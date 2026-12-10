@@ -43,16 +43,7 @@ public final class RaidLeader {
 
     /** The cause that killed most of the band; ties go to the first in {@link DeathCause} order. OTHER if none. */
     public DeathCause worstLoss() {
-        DeathCause worst = DeathCause.OTHER;
-        int most = 0;
-        for (DeathCause c : DeathCause.values()) {
-            int n = losses.getOrDefault(c, 0);
-            if (n > most) {
-                worst = c;
-                most = n;
-            }
-        }
-        return worst;
+        return DeathCause.worst(losses);
     }
 
     /**

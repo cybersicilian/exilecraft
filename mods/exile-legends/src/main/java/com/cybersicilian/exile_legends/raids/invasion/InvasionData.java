@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile.rules.defence.RaidRole;
+import com.cybersicilian.exile_legends.raids.DeathCause;
+import com.cybersicilian.exile_legends.raids.Trick;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -77,6 +80,14 @@ public final class InvasionData extends SavedData {
         public int lastSide;
         /** The side a bell rung as a lure draws the next wave to (#1912), or -1. */
         public int lure = -1;
+        /** Repeat steps it comes bigger by and the trick it brings, from its record at the town (#1909). */
+        public int steps;
+        public Trick trick = Trick.NONE;
+        /** How its invaders died so far: a win teaches the repeat the answer to the worst of it (#1909). */
+        public final Map<DeathCause, Integer> losses = new EnumMap<>(DeathCause.class);
+        /** The standard-bearer, once named (#1909): killed, it drops the invasion's war banner. */
+        @Nullable
+        public UUID bearer;
 
         public Active(UUID runId, String id, UUID town, String dimension, int x, int y, int z, long startDay,
                       double firstAngle) {
@@ -103,6 +114,10 @@ public final class InvasionData extends SavedData {
     }
 
     public final Map<String, Long> lastEnded = new HashMap<>();
+    /** Each invasion's record per town, by {@link InvasionRecord#key} (#1909). */
+    public final Map<String, InvasionRecord> records = new HashMap<>();
+    /** War banners hung in towns (#1909): by town, the banner's block position and the invasion it was won from. */
+    public final Map<UUID, Map<Long, String>> banners = new HashMap<>();
     @Nullable
     public Herald herald;
     @Nullable
@@ -112,6 +127,11 @@ public final class InvasionData extends SavedData {
     public static InvasionData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(InvasionData::new, InvasionData::load, null), NAME);
+    }
+
+    /** The record of {@code invasion} at {@code town}, made empty the first time it is asked for. */
+    public InvasionRecord record(String invasion, UUID town) {
+        return records.computeIfAbsent(InvasionRecord.key(invasion, town), k -> new InvasionRecord());
     }
 
     /** Whether an invasion is heralded or under way, so the nightly raid band stays home. */
@@ -125,6 +145,25 @@ public final class InvasionData extends SavedData {
         lastEnded.forEach(ended::putLong);
         tag.put("lastEnded", ended);
         tag.putLong("lastRollDay", lastRollDay);
+        CompoundTag recs = new CompoundTag();
+        records.forEach((k, r) -> {
+            CompoundTag rt = new CompoundTag();
+            rt.putInt("steps", r.steps);
+            rt.putString("trick", r.trick.id());
+            rt.putInt("won", r.won);
+            rt.putInt("lost", r.lost);
+            recs.put(k, rt);
+        });
+        tag.put("records", recs);
+        ListTag hung = new ListTag();
+        banners.forEach((town, at) -> at.forEach((pos, inv) -> {
+            CompoundTag bt = new CompoundTag();
+            bt.putUUID("town", town);
+            bt.putLong("pos", pos);
+            bt.putString("id", inv);
+            hung.add(bt);
+        }));
+        tag.put("banners", hung);
         if (herald != null) {
             CompoundTag h = new CompoundTag();
             h.putString("id", herald.id());
@@ -167,6 +206,12 @@ public final class InvasionData extends SavedData {
             c.putString("named", roles(a.named));
             c.putInt("lastSide", a.lastSide);
             c.putInt("lure", a.lure);
+            c.putInt("steps", a.steps);
+            c.putString("trick", a.trick.id());
+            CompoundTag lost = new CompoundTag();
+            a.losses.forEach((cause, n) -> lost.putInt(cause.name(), n));
+            c.put("losses", lost);
+            if (a.bearer != null) c.putUUID("bearer", a.bearer);
             tag.put("active", c);
         }
         return tag;
@@ -177,6 +222,20 @@ public final class InvasionData extends SavedData {
         CompoundTag ended = tag.getCompound("lastEnded");
         for (String k : ended.getAllKeys()) d.lastEnded.put(k, ended.getLong(k));
         d.lastRollDay = tag.contains("lastRollDay") ? tag.getLong("lastRollDay") : -1;
+        CompoundTag recs = tag.getCompound("records");
+        for (String k : recs.getAllKeys()) {
+            CompoundTag rt = recs.getCompound(k);
+            InvasionRecord r = new InvasionRecord();
+            r.steps = rt.getInt("steps");
+            r.trick = Trick.byId(rt.getString("trick"));
+            r.won = rt.getInt("won");
+            r.lost = rt.getInt("lost");
+            d.records.put(k, r);
+        }
+        for (Tag t : tag.getList("banners", Tag.TAG_COMPOUND)) {
+            CompoundTag bt = (CompoundTag) t;
+            if (bt.hasUUID("town")) d.banners.computeIfAbsent(bt.getUUID("town"), u -> new HashMap<>()).put(bt.getLong("pos"), bt.getString("id"));
+        }
         if (tag.contains("herald")) {
             CompoundTag h = tag.getCompound("herald");
             d.herald = new Herald(h.getString("id"), h.getUUID("town"), h.getLong("day"), h.getDouble("angle"),
@@ -210,6 +269,13 @@ public final class InvasionData extends SavedData {
                 a.named.addAll(roles(c.getString("named")));
                 a.lastSide = c.getInt("lastSide");
                 a.lure = c.contains("lure") ? c.getInt("lure") : -1;
+                a.steps = c.getInt("steps");
+                a.trick = Trick.byId(c.getString("trick"));
+                CompoundTag lost = c.getCompound("losses");
+                for (DeathCause cause : DeathCause.values()) {
+                    if (lost.contains(cause.name())) a.losses.put(cause, lost.getInt(cause.name()));
+                }
+                if (c.hasUUID("bearer")) a.bearer = c.getUUID("bearer");
                 d.active = a;
             }
         }

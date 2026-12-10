@@ -23,7 +23,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * The world side of a {@link RaidForce}: where it comes from and what it leaves (#1284). A force with {@code biomes}
  * is drawn only by a town with one of them near it, on the surface or under it (the kobold warrens' swamps and caves);
  * a force with a {@code snare} lays it on the march, one per member, once the member is within {@link #LAY} blocks of
- * where the band is going. Friendly and allied towns are never drawn ({@link FactionHooks#spares}).
+ * where the band is going. Friendly and allied towns are never drawn ({@link FactionHooks#spares}), nor a town that
+ * hangs a war banner won from the force's faction (#1909).
  */
 public final class ForceHabits {
     /** How far out from the centre the biomes are looked at (eight points on a ring, and the centre). */
@@ -42,6 +43,8 @@ public final class ForceHabits {
     static Optional<RaidForce> choose(MinecraftServer server, ServerLevel level, SettlementData.Town town, double pollution, int act) {
         List<RaidForce> open = RaidsInit.Forces.INSTANCE.all().stream()
                 .filter(f -> !FactionHooks.spares(server, town.settlement.id, f.id()))
+                // a war banner won from its faction's invasion hangs in the town: its bands keep away (#1909)
+                .filter(f -> !com.cybersicilian.exile_legends.raids.invasion.WarBanners.stops(server, town.settlement.id, f.id()))
                 .filter(f -> near(level, town.center, f.biomes())).toList();
         return RaidForce.choose(open, pollution, act);
     }

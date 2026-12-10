@@ -1,6 +1,7 @@
 {
   "name": "The Hollowed Muster",
   "unlock": "boss/tolling_ring",
+  "ends": "boss/hollow_star",
   "min_tier": 0,
   "chance": 0.12,
   "cooldown_days": 10,

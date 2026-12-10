@@ -95,6 +95,7 @@ public final class RaidsInit {
         game.addListener(InvasionManager::onDeath);
         game.addListener(InvasionManager::onJoin);
         game.addListener(InvasionManager::onStopping);
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.WarBanners::onPlace); // hung war banners (#1909)
         // Outriders scout a town's roads before its invasion is heralded (#2185).
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onServerTick);
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.OutriderManager::onDeath);

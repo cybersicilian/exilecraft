@@ -33,7 +33,7 @@ code on 2026-12-02.
 | Disaster relief | Legends `relief/ReliefHooks` | Reachable for disasters; the sack written 2026-12-09 (#555), not compiled | A lost invasion sacks the town (`ReliefHooks.sacked`): 15% of every store, two relief asks, on top of the pace (`PaceHooks.SACKED`) and Safety |
 | Realm siege: `Siege` step raises `SiegeRaised` when players are near; `SiegeOutcome` feeds the result back | rules `realm/step/Siege`, `realm/event/RealmEvent` | Compiled | No mod code consumes it |
 | #556 pieces: alarm bell, barbed coping, listening drum, strongbox, pitch arrows, storm lens, damper, spotter's glass, weak points layer | [invasions-and-defense.md](../invasions-and-defense.md) | Doc | Two names are taken: `strongbox` is a Plundering perk, `storm_lens` is the Gale Orrery's item (Frontier) |
-| Repeats keep a per-town record, standard-bearer, war banners, sacked | same | Doc | #555, #557 |
+| Repeats keep a per-town record, standard-bearer, war banners, sacked | Legends `raids/invasion/InvasionRecord`, `InvasionAftermath`, `WarBanners`; `relief/ReliefHooks.sacked` | Written 2026-12-10, not compiled (#1909); banners stop their faction's bands; bestiary weaknesses near a banner not yet | #555, #557, #1909 |
 | Summoning sentries | [combat-classes.md](../progression/combat-classes.md) | Doc | #543 |
 | MineTorio bot network: construction robots mend biter damage | MineTorio itself; calls in #1336 | Reachable (the mod's own) | Not tied to invasions or the Command Post |
 | Raider war engines (bombard role) | doc | Doc | Superb Warfare guns are the town's, not the raiders' |

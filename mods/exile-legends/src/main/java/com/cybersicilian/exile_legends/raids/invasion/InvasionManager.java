@@ -144,10 +144,18 @@ public final class InvasionManager {
         return level == null ? server.overworld().isNight() : com.cybersicilian.exile_commons.world.TownClock.night(level, town);
     }
 
-    /** Whether its unlock flag is set: Frontier's {@code boss/} or Commons' {@code killed/} (none: always). */
+    /**
+     * Whether it may come: its unlock flag is set (Frontier's {@code boss/} or Commons' {@code killed/}; none: always)
+     * and its {@code ends} flag is not (the Star's fall ends the Hollowed, #1909).
+     */
     static boolean unlocked(MinecraftServer server, InvasionDefinition def) {
-        return def.unlock().isEmpty() || FoundryData.get(server).hasFlag(def.unlock())
-                || SettlementData.get(server).hasFlag(def.unlock());
+        return flag(server, def.unlock(), true) && !flag(server, def.ends(), false);
+    }
+
+    /** Whether a world flag is set in Frontier's or Commons' flags; {@code empty} when there is none. */
+    private static boolean flag(MinecraftServer server, String flag, boolean empty) {
+        if (flag.isEmpty()) return empty;
+        return FoundryData.get(server).hasFlag(flag) || SettlementData.get(server).hasFlag(flag);
     }
 
     /** Whether its cooldown since it last ended is over. */
@@ -225,7 +233,8 @@ public final class InvasionManager {
         double angle = riders.camp(def.id(), town.settlement.id).orElse(RNG.nextDouble() * Math.PI * 2);
         riders.heralded(def.id(), town.settlement.id);
         if (level != null && def.fromWater()) angle = InvasionSpawner.waterSide(level, town.center, angle).orElse(angle);
-        List<RaidRole> roles = level == null ? List.copyOf(def.roles()) : InvasionMuster.named(level, def, town.center, angle);
+        List<RaidRole> roles = InvasionAftermath.named(data, def.id(), town.settlement.id,
+                level == null ? List.copyOf(def.roles()) : InvasionMuster.named(level, def, town.center, angle));
         data.herald = new InvasionData.Herald(def.id(), town.settlement.id, day, angle, roles);
         data.setDirty();
         alarm(server, town.dimension, l -> CommandDefence.herald(l, town.settlement.id, true)); // the town's posts go to alert
@@ -271,7 +280,10 @@ public final class InvasionManager {
         data.herald = null;
         data.active = new InvasionData.Active(UUID.randomUUID(), def.id(), town.settlement.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ(), day, angle);
-        data.active.named.addAll(named.isEmpty() ? InvasionMuster.named(level, def, town.center, angle) : named);
+        data.active.named.addAll(named.isEmpty()
+                ? InvasionAftermath.named(data, def.id(), town.settlement.id, InvasionMuster.named(level, def, town.center, angle))
+                : named);
+        InvasionAftermath.begun(data, data.active); // a repeat comes as big as its record says, with its trick (#1909)
         BlockPos goal = target.get();
         data.active.targetX = goal.getX();
         data.active.targetY = goal.getY();
@@ -319,6 +331,7 @@ public final class InvasionManager {
         // A summoned night climbs till dawn at most (#1171), and a dark-only one (Smog Night's biters) comes only in the
         // dark: the wave on the field at first light is its last.
         if (def.get().stopsAtDawn() && a.stopAt < 0 && !com.cybersicilian.exile_commons.world.TownClock.night(level, town.get())) a.stopAt = a.wavesSent;
+        if (a.stopAt >= 0) InvasionAftermath.bearerAtStop(level, a); // its last wave is known now: it carries the standard
         long now = level.getGameTime();
         int last = InvasionPlan.lastWave(def.get().waveCount(), a.stopAt);
         InvasionPlan.Step step = InvasionPlan.step(a.wavesSent, last, a.fieldPoints(),
@@ -371,20 +384,27 @@ public final class InvasionManager {
         BlockPos goal = new BlockPos(a.targetX, a.targetY, a.targetZ);
         // Each invader marches at its role's weak point on the wave's side, then on the goal (#1906); not from the water.
         Map<RaidRole, BlockPos> aims = def.fromWater() ? Map.of() : RaiderRoles.aims(level, center, angle);
+        // The last wave carries the standard (#1909): its first invader that isn't a breacher bears it.
+        boolean standard = a.bearer == null && InvasionRecord.bearerWave(w, InvasionPlan.lastWave(def.waveCount(), a.stopAt));
         for (InvasionDefinition.Group g : wave.groups()) {
-            int count = bought ? g.count() : InvasionPlan.count(g.count(), players);
+            // A repeat after a win comes a step bigger (#1909); a muster's budget has grown already.
+            int count = bought ? g.count() : InvasionRecord.grown(InvasionPlan.count(g.count(), players), a.steps);
             if (erupt && g.role() == RaidRole.ERUPTER) {
                 for (int i = 0; i < count; i++) {
                     InvasionSpawner.erupt(level, a, g, w, goal, center, at.get(), def.eruption().get());
                 }
                 continue;
             }
+            List<RaidRole> roles = InvasionRecord.roles(g.role(), count, a.trick); // its trick turns some fighters
             for (int i = 0; i < count; i++) {
                 boolean ashore = g.role() == RaidRole.LANDER && !shore.isEmpty();
                 Mob m = InvasionSpawner.spawn(level, ashore ? shore.get(RNG.nextInt(shore.size())) : at.get(), g, a.runId);
                 if (m == null) continue;
                 InvasionSpawner.variant(level, m, def.variant()); // the Eclipse's Starborn (#2287)
-                RaiderRoles.give(m, g.role(), ashore ? null : aims.get(g.role()), goal);
+                RaidRole role = roles.get(i);
+                RaiderRoles.give(m, role, ashore ? null : aims.get(role), goal);
+                InvasionAftermath.ward(m, a.trick, role);
+                if (standard && a.bearer == null && g.role() != RaidRole.BREACHER) InvasionAftermath.bear(a, m);
                 a.alive.put(m.getUUID(), new InvasionData.Member(g.points(), w, g.role() == RaidRole.BREACHER,
                         m.blockPosition().asLong()));
                 a.lastWavePoints += g.points();
@@ -402,6 +422,7 @@ public final class InvasionManager {
             a.lastWavePoints += l.points();
             a.sentPoints += l.points();
         });
+        if (standard) InvasionAftermath.bearerAtStop(level, a); // a wave of breachers only: one of them bears it
         // The horn sounds at the muster point, conveying the direction of the incoming wave.
         Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(at.get()), SoundEvents.RAID_HORN.value(),
                 64F, 1F, net.minecraft.core.particles.ParticleTypes.SMOKE, 6);
@@ -411,6 +432,7 @@ public final class InvasionManager {
         InvasionData.Active a = data.active;
         data.active = null;
         data.lastEnded.put(a.id, day);
+        InvasionAftermath.ended(data, a, how); // its record at the town: a win makes the repeat bigger (#1909)
         data.setDirty();
         TownPace pace = TownPace.get(server);
         pace.blow(a.town, Blow.INVASION, a.id); // the rest starts when it ends
@@ -464,7 +486,7 @@ public final class InvasionManager {
         }
         // Like Terraria's, the bar fills with kills: what was sent plus what the waves still to come are worth.
         int planned = a.sentPoints, last = InvasionPlan.lastWave(def.waveCount(), a.stopAt);
-        for (int w = a.wavesSent; w < last; w++) planned += def.wavePoints(w);
+        for (int w = a.wavesSent; w < last; w++) planned += InvasionRecord.grown(def.wavePoints(w), a.steps);
         bar.setName(Component.translatable("exile_legends.invasion.bar", def.name(), a.wavesSent, last));
         bar.setProgress(Math.min(1F, (float) a.killedPoints / Math.max(1, planned)));
         List<ServerPlayer> near = watchers(level, center);
@@ -508,6 +530,7 @@ public final class InvasionManager {
             data.active.killedPoints += m.points;
             data.setDirty();
             Optional<InvasionDefinition> def = InvasionDefinitions.INSTANCE.get(data.active.id);
+            InvasionAftermath.fell(event, data.active, def); // how it died, and the standard-bearer's banner (#1909)
             // Its drops, and on a climbing night those its wave has reached: the deeper wave pays more (#1171).
             def.ifPresent(d -> d.dropsFor(m.wave).forEach(x -> drop(event, x)));
             if (InvasionLeader.leader(event.getEntity())) def.ifPresent(d -> leaderFell(level, data.active, d, event));

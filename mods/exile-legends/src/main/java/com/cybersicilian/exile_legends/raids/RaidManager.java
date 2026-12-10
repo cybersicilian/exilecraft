@@ -474,7 +474,7 @@ public final class RaidManager {
     }
 
     /** How a raider died, from its damage type. */
-    static DeathCause cause(DamageSource s) {
+    public static DeathCause cause(DamageSource s) {
         if (s.is(DamageTypeTags.IS_EXPLOSION)) return DeathCause.EXPLOSION;
         if (s.is(DamageTypeTags.IS_PROJECTILE)) return DeathCause.PROJECTILE;
         if (s.is(DamageTypeTags.IS_FIRE)) return DeathCause.FIRE;

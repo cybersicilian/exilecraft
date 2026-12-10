@@ -52,14 +52,16 @@ public final class InvasionMuster {
 
     /**
      * Wave {@code w} of a muster file: its budget, scaled for the {@code players} watching, bought among the roles the
-     * herald named against the town's edge now. The counts are final: they are not scaled again.
+     * herald named against the town's edge now, grown by the repeat's steps. The counts are final: they are not scaled
+     * again.
      */
     static InvasionDefinition.Wave wave(InvasionDefinition def, InvasionData.Active a, int w, List<Front> fronts, int act,
                                         int players) {
         InvasionDefinition.MusterSpec m = def.muster().orElseThrow();
         int base = m.budget().get(Math.min(w, m.budget().size() - 1));
         Random rng = new Random(a.runId.getMostSignificantBits() ^ a.runId.getLeastSignificantBits() ^ w);
-        List<Muster.Pick> picks = Muster.compose(Muster.budget(base, players, 0), m.roster(), act, Set.copyOf(a.named),
+        // A repeat after a win at this town comes its record's steps bigger (#1909).
+        List<Muster.Pick> picks = Muster.compose(Muster.budget(base, players, a.steps), m.roster(), act, Set.copyOf(a.named),
                 fronts, rng);
         return InvasionDefinition.Wave.of(picks);
     }

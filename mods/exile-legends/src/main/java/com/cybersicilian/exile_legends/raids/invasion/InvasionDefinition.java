@@ -49,13 +49,15 @@ import java.util.Set;
  *                     the walls"), if any
  * @param variant      the mob variant every invader and its leader comes as (Exile Core's {@code mob_variants} rule by
  *                     name, the Eclipse's {@code starborn}, #2287), or empty for none
+ * @param ends         world flag that ends it for good once set (the Hollowed Muster's {@code boss/hollow_star}: the
+ *                     Star's fall ends the Hollowed, #555, #1909), or empty for never
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
                                  List<Wave> waves, List<String> requires, double minPollution, RaidTarget target,
                                  When when, List<String> biomes, boolean fromWater, Optional<Drop> drop,
                                  Optional<Leader> leader, Optional<TargetBlock> block, Optional<Summon> summon,
                                  Optional<Climb> climb, List<WaveDrop> drops, Optional<Eruption> eruption,
-                                 boolean darkOnly, Optional<MusterSpec> muster, String variant) {
+                                 boolean darkOnly, Optional<MusterSpec> muster, String variant, String ends) {
     /** The nights an invasion comes on. */
     public enum When {
         NIGHT,
@@ -320,7 +322,7 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         }
         return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
                 line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader, block, summon,
-                climb, List.copyOf(drops), eruption, darkOnly, muster, variant);
+                climb, List.copyOf(drops), eruption, darkOnly, muster, variant, str(o, "ends", ""));
     }
 
     /**

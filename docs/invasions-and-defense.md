@@ -194,7 +194,9 @@ invader goes for the player nearest it near the town (not creative or a spectato
 16 blocks. The Gleaning goes for the stores and Storm Night for the players; the Hush and the Eclipse use `loudest`
 and `players` once their mobs exist.
 
-**Standard-bearer.** The last wave carries one standard-bearer. Killed, it drops that invasion's war banner (below).
+**Standard-bearer** (built 2026-12-10, #1909; not compiled). The last wave carries one standard-bearer: its first
+invader that isn't a breacher wears a black banner and glows (a night that stops at dawn names one from the wave on
+the field then). Killed, it drops that invasion's war banner (below). `InvasionAftermath`, `InvasionAftermathGameTest`.
 
 **Sacked** (decided, Ian, 2026-11-29; built 2026-12-09, #555). A defeat sacks the town through `relief/ReliefHooks`
 like a disaster (`ReliefHooks.sacked`, the `sack` disaster in `ReliefRules`): 15% of every store is taken (thieves'
@@ -393,7 +395,11 @@ bands from that force (below).
 it stops that force's nightly bands at that town: the force has been beaten there, and its small parties keep away.
 The invasion itself still comes back (rule 5). Its bestiary weaknesses also show to anyone within 16 blocks. One of
 each kind counts per town, so a town with every banner is left to the invasions alone, and a wall of banners in the
-town hall is the record of what it has beaten.
+town hall is the record of what it has beaten. **Built 2026-12-10 (#1909), not compiled:** `WarBanners`, a black
+banner named for its invasion and marked with its id (custom data, kept on the block and back on the item by Legends'
+`black_banner` loot table). Placed inside a town it is noted against the town, and a force whose faction musters that
+invasion draws no bands there (`ForceHabits.choose`); a noted banner is forgotten once its loaded chunk no longer
+holds it. Not yet: the bestiary weaknesses within 16 blocks (#1909).
 
 **Faction standing** (built, #1239; Ian's call: reputation by trade, not a truce; design in
 [mob-uses-and-factions.md](mob-uses-and-factions.md) § 4). Each force is also a faction, `legends/factions/<name>.json`:
@@ -533,6 +539,10 @@ the hurt, and a lost invasion sacks the town into relief (#555), where friends w
   still matter, but the town has to keep more than one. A repeat after a loss comes at the same size.
 - The answers still make repeats easier than the first: the first time is the test, and later times are the farm
   for drops and banners.
+- **Built 2026-12-10 (#1909), not compiled:** `InvasionRecord`, per invasion per town in `InvasionData`. A file's
+  groups and a muster's budgets grow by `Muster.budget` steps; the trick turns a share of each wave's fighters as a
+  band's does (`RaidDirector.band`), fire ward wards them all, and the herald names the trick's role. The Hollowed
+  Muster's `"ends": "boss/hollow_star"`: the Star's fall ends it. JUnit `InvasionRecordTest`.
 
 ## Build plan
 
