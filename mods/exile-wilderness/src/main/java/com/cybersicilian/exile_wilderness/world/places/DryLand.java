@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_core.world.WaterPlan;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
 import com.cybersicilian.exile_wilderness.world.island.SkyIslandStructure;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkStructure;
 import java.util.Comparator;
@@ -28,6 +30,11 @@ import net.minecraft.world.level.levelgen.structure.Structure;
  * {@code #exile_wilderness:starts_on_water} (bridges, ships, sea islands whose lists also name land), and Exile's
  * landmarks and sky islands, which site themselves. DryLandMixin runs it after Structure.findValidGenerationPoint,
  * which chunk generation, /locate and the world map's forecast all call, so the three agree.
+ *
+ * <p>The noise shows only the sea's water: streams, rivers and lakes are the drainage plan's, painted into the ground
+ * after every structure stands, so a house could start on a planned river and be left on a dirt pad over it (Ian,
+ * 2026-12-10, "more river shittery"). A surface start is also refused where the plan ({@link WaterPlan}) puts a river
+ * or lake at the start or near it, or a stream right under it ({@link #onPlannedWater}).
  */
 public final class DryLand {
     public static final TagKey<Structure> ON_WATER =
@@ -53,13 +60,36 @@ public final class DryLand {
                 ctx.heightAccessor(), ctx.randomState());
         int surface = gen.getFirstOccupiedHeight(start.getX(), start.getZ(), Heightmap.Types.WORLD_SURFACE_WG,
                 ctx.heightAccessor(), ctx.randomState());
-        if (surface <= floor || start.getY() < floor - NEAR || start.getY() > surface + NEAR) {
+        boolean sea = surface > floor && start.getY() >= floor - NEAR && start.getY() <= surface + NEAR;
+        boolean planned = !sea && start.getY() >= surface - NEAR && start.getY() <= surface + NEAR
+                && gen.getBiomeSource() instanceof RingBiomeSource && onPlannedWater(start.getX(), start.getZ());
+        if (!sea && !planned) {
             return false;
         }
         String id = ctx.registryAccess().registryOrThrow(Registries.STRUCTURE).getResourceKey(structure)
                 .map(k -> k.location().toString()).orElse("unknown");
         REFUSED.computeIfAbsent(id, k -> new LongAdder()).increment();
         return true;
+    }
+
+    /** How far out from a start the plan is read for a river or lake: about a small house's half width. */
+    static final int PLANNED_REACH = 6;
+
+    /**
+     * True when the drainage plan puts a river or lake at (x, z) or {@link #PLANNED_REACH} blocks off it on either
+     * axis, or a stream at (x, z) itself. Five answers a start, as {@link WaterPlan} asks; no plan yet reads as dry.
+     */
+    static boolean onPlannedWater(int x, int z) {
+        WaterPlan.Kind here = WaterPlan.at(x, z);
+        if (here == WaterPlan.Kind.STREAM || wide(here)) {
+            return true;
+        }
+        return wide(WaterPlan.at(x + PLANNED_REACH, z)) || wide(WaterPlan.at(x - PLANNED_REACH, z))
+                || wide(WaterPlan.at(x, z + PLANNED_REACH)) || wide(WaterPlan.at(x, z - PLANNED_REACH));
+    }
+
+    private static boolean wide(WaterPlan.Kind k) {
+        return k == WaterPlan.Kind.RIVER || k == WaterPlan.Kind.LAKE;
     }
 
     /** True for a structure that may start on water. */

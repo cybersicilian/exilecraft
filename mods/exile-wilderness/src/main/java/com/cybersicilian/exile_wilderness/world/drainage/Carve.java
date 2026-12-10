@@ -86,6 +86,8 @@ final class Carve {
         final LongOpenHashSet buried = new LongOpenHashSet();
         final LongOpenHashSet surface = new LongOpenHashSet();
         final LongOpenHashSet beds = new LongOpenHashSet();
+        /** Trunk blocks cleared over a cut, whose branches and leaves go after them ({@link Crowns}). */
+        final LongOpenHashSet felled = new LongOpenHashSet();
         /** The stream's heading at each of its water blocks; water not here (a lake, a pond's fill) is still. */
         final Long2ByteOpenHashMap headings = new Long2ByteOpenHashMap();
 
@@ -131,6 +133,7 @@ final class Carve {
                 level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
             }
         }
+        Crowns.fell(level, work.felled, m); // a felled trunk's crown, so none hangs over the water
         for (long p : work.buried) {
             if (level.getBlockState(m.set(p)).getFluidState().isEmpty()) {
                 level.setBlock(m, Blocks.CAVE_AIR.defaultBlockState(), 2);
@@ -148,7 +151,7 @@ final class Carve {
             for (Direction d : SIDES) {
                 long n = BlockPos.offset(p, d);
                 if (!planned(cols, BlockPos.getX(n), BlockPos.getZ(n)) && open(level.getBlockState(m.set(n)))) {
-                    levee(level, m, at, 8);
+                    levee(level, cols, m.set(n), at, 8);
                 }
             }
         }
@@ -207,10 +210,11 @@ final class Carve {
                 work.open.add(BlockPos.asLong(x, y, z));
             }
         }
-        // A trunk rooted in the cut goes all the way up, so no tree is left standing on nothing over the water; the
-        // crown's leaves stay, as a bank's trees overhang a stream.
+        // A trunk rooted in the cut goes all the way up, and its branches and crown after it (Crowns), so no tree is
+        // left hanging on nothing over the water. A bank's trees, rooted beside the cut, still overhang it.
         for (int y = top + 3; trunk(level.getBlockState(m.set(x, y, z))); y++) {
             work.open.add(BlockPos.asLong(x, y, z));
+            work.felled.add(BlockPos.asLong(x, y, z));
         }
         work.surface.add(BlockPos.asLong(x, waterTop, z));
         work.beds.add(BlockPos.asLong(x, bed - 1, z));
@@ -324,7 +328,7 @@ final class Carve {
                 if (open(level.getBlockState(m.set(n)))) {
                     // A stream's levee is low; a lake's runs down to the ground, so a rim a neighbouring chunk slopes
                     // (LakeShores) stands on solid ground rather than a hanging pillar.
-                    levee(level, m, at, work.headings.containsKey(p) ? 8 : 64);
+                    levee(level, cols, m, at, work.headings.containsKey(p) ? 8 : 64);
                 }
             }
         }
@@ -349,7 +353,7 @@ final class Carve {
                 n.set(x + d.getStepX(), y, z + d.getStepZ());
                 if (planned(cols, n.getX(), n.getZ()) && waterTop(cols, n.getX(), n.getZ()) < y
                         && open(level.getBlockState(n))) {
-                    levee(level, m.set(n), at, 64);
+                    levee(level, cols, m.set(n), at, 64);
                 }
             }
         }
@@ -362,7 +366,7 @@ final class Carve {
                 for (Direction d : SIDES) {
                     int nx = x + d.getStepX(), nz = z + d.getStepZ();
                     if (y <= lakeTop(cols, nx, nz) && level.getFluidState(n.set(nx, y, nz)).is(FluidTags.WATER)) {
-                        levee(level, m.set(x, y, z), at, 64);
+                        levee(level, cols, m.set(x, y, z), at, 64);
                         break;
                     }
                 }
@@ -386,12 +390,24 @@ final class Carve {
         return Math.max(lvl, lakeTop(cols, x, z));
     }
 
-    /** Fills an open block beside water with the local ground, and up to deepest open blocks under it down to the ground. */
-    private static void levee(WorldGenLevel level, BlockPos.MutableBlockPos m, BlockPos.MutableBlockPos at, int deepest) {
+    /**
+     * Fills an open block beside water with the local ground, and up to deepest open blocks under it down to the ground.
+     * A stream's or spill's levee that stands {@link Buttress#POST} or more blocks over the ground beside it gets a
+     * sloped bank round it ({@link Buttress}), so it never stands as a one-block pillar of dirt by a fall (Ian,
+     * 2026-12-10). A lake's deep levees are left to {@link LakeShores}, which slopes its rims.
+     */
+    private static void levee(WorldGenLevel level, Channel.Columns cols, BlockPos.MutableBlockPos m,
+                              BlockPos.MutableBlockPos at, int deepest) {
         BlockState bank = bank(level, m, at);
         level.setBlock(m, bank, 2);
-        for (int y = m.getY() - 1, i = 0; i < deepest && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--, i++) {
+        int filled = 0;
+        for (int y = m.getY() - 1; filled < deepest && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--) {
             level.setBlock(at, bank, 2);
+            filled++;
+        }
+        if (deepest <= Buttress.MOST && filled + 1 >= Buttress.POST) {
+            Buttress.round(level, m.getX(), m.getY(), m.getZ(), filled + 1, bank,
+                    (x, z) -> planned(cols, x, z), at);
         }
     }
 
