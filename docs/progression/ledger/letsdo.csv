@@ -2247,7 +2247,7 @@ wok_and_bowl,wok_and_bowl:wok_and_bowl_banner,Completionist Banner: §6Wok & Bow
 wok_and_bowl,wok_and_bowl:wok_and_bowl_wall_banner,Wok And Bowl Wall Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 brewery,mob:brewery:beer_elemental,Booze,mob,-,Cut,,,,cut,config,none: brewing events are off,
 meadow,mob:meadow:umbra_cow,Umbra Cattle,mob,0,Act 0 wilds,,,,keep,none,,Systema: Bos taurus umbrosus
-meadow,mob:meadow:warped_cow,Warped Cow,mob,0,Act 0 wilds,,,,keep,none,,Systema: Bos taurus distortus
+meadow,mob:meadow:warped_cow,Warped Cow,mob,4,"Warped forests in the Nether; a wooly cow that crosses a portal turns warped",,,,keep,none,,Systema: Bos taurus distortus
 meadow,mob:meadow:water_buffalo,Water Buffalo,mob,0,Act 0 wilds,,,,keep,none,,Systema: Bubalus bubalis
 meadow,mob:meadow:wooly_cow,Highland Cattle,mob,0,Act 0 wilds,,,,keep,none,,Systema: Bos taurus lanatus
 alpinewhispers,mob:alpinewhispers:alpine_sheep,Alpine Sheep,mob,0,Act 0 wilds,,,,keep,none,,Systema: Ovis aries alpina

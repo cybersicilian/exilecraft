@@ -334,16 +334,15 @@
   "minecraft:bogged": {
     "kind": "monster",
     "job": "proposed",
-    "habitat": ["minecraft:trial_chambers"],
     "lore": "Swamp skeletons that shoot poison arrows.",
-    "behaviour": "A skeleton of swamps and trial chambers that shoots arrows of Poison, more slowly than a skeleton; shearing it takes its mushrooms. Drops bones, arrows and arrows of Poison."
+    "behaviour": "Shoots poisoned arrows in swamps, more slowly than a dry skeleton. The plague dead of old delves rise as these."
   },
   "minecraft:breeze": {
     "kind": "monster",
-    "habitat": ["minecraft:trial_chambers"],
+    "habitat": ["nova_structures:lone_citadel"],
     "resistances": ["ranged"],
-    "lore": "A wind creature of the trial chambers. It deflects arrows.",
-    "behaviour": "Leaps about and fires wind charges that knock back whatever they hit; it deflects most projectiles. Drops breeze rods, worked into wind charges at the alchemy bench."
+    "lore": "A wind creature. It deflects arrows.",
+    "behaviour": "Leaps about and fires wind charges that knock back whatever they hit. Deflects most projectiles."
   },
   "minecraft:stray": {
     "kind": "monster",
