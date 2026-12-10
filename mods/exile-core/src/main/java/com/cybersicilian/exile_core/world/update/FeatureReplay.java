@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.world.update;
 import com.cybersicilian.exile.rules.world.WorldUpdateLedger;
 import com.cybersicilian.exile.rules.world.WorldUpdateLedger.Replay;
 import com.cybersicilian.exile_core.ExileCore;
+import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -34,7 +35,9 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * queue, and a few a tick, once the eight around them are loaded too (a feature may spill one chunk over, as in
  * generation), get each feature the ledger lists for them, placed as the {@code /place feature} command does with
  * the biome check (so a feature lands only in biomes whose biome modifiers carry it). The nine chunks are then saved
- * and sent again to players who see them (ores are written straight into sections, which sends nothing).
+ * and sent again to players who see them (ores are written straight into sections, which sends nothing). Replays in
+ * one tick share their resend: each column touched is sent once, after the tick's last replay (#3085), so a 2x2 batch
+ * of neighbours costs 16 chunk packets, not 36.
  */
 final class FeatureReplay {
     private static final int CHUNKS_PER_TICK = 4;
@@ -67,6 +70,7 @@ final class FeatureReplay {
         LongLinkedOpenHashSet queue = QUEUE.get(level.dimension());
         if (queue == null || queue.isEmpty()) return;
         int done = 0;
+        LongLinkedOpenHashSet touched = new LongLinkedOpenHashSet();
         for (int looked = 0; looked < LOOKS_PER_TICK && done < CHUNKS_PER_TICK && !queue.isEmpty(); looked++) {
             long key = queue.removeFirstLong();
             LevelChunk chunk = level.getChunkSource().getChunkNow(ChunkPos.getX(key), ChunkPos.getZ(key));
@@ -75,8 +79,16 @@ final class FeatureReplay {
                 queue.add(key); // to the back
                 continue;
             }
-            catchUp(level, chunk);
+            if (catchUp(level, chunk)) touch(touched, chunk.getPos());
             done++;
+        }
+        if (!touched.isEmpty()) refresh(level, touched);
+    }
+
+    /** Notes the nine columns a placement at {@code centre} can touch, in the order first met. */
+    private static void touch(LongLinkedOpenHashSet touched, ChunkPos centre) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) touched.add(ChunkPos.asLong(centre.x + dx, centre.z + dz));
         }
     }
 
@@ -89,8 +101,8 @@ final class FeatureReplay {
         return true;
     }
 
-    /** Places what the chunk missed, then stamps it current. */
-    private static void catchUp(ServerLevel level, LevelChunk chunk) {
+    /** Places what the chunk missed, then stamps it current; true when anything was placed. */
+    private static boolean catchUp(ServerLevel level, LevelChunk chunk) {
         WorldUpdateLedger ledger = WorldUpdates.ledger();
         List<Replay> replays = ledger.replays(WorldUpdates.dimension(level), WorldUpdates.stampOf(chunk, chunk.getInhabitedTime()));
         boolean placed = false;
@@ -116,21 +128,23 @@ final class FeatureReplay {
             }
         }
         chunk.setData(WorldUpdates.EPOCH.get(), ledger.latest());
-        if (placed) refresh(level, chunk.getPos());
+        return placed;
     }
 
-    /** Saves the nine chunks a placement can touch and sends them again to players who already have them. */
-    private static void refresh(ServerLevel level, ChunkPos centre) {
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                LevelChunk chunk = level.getChunkSource().getChunkNow(centre.x + dx, centre.z + dz);
-                if (chunk == null) continue;
-                chunk.setUnsaved(true);
-                List<ServerPlayer> watching = level.getChunkSource().chunkMap.getPlayers(chunk.getPos(), false);
-                if (watching.isEmpty()) continue;
-                var packet = new ClientboundLevelChunkWithLightPacket(chunk, level.getLightEngine(), null, null);
-                for (ServerPlayer player : watching) player.connection.send(packet);
-            }
+    /**
+     * Saves the columns this tick's placements touched and sends each, once and in its final state, to players who
+     * already have it.
+     */
+    private static void refresh(ServerLevel level, LongLinkedOpenHashSet columns) {
+        for (LongIterator it = columns.iterator(); it.hasNext(); ) {
+            long key = it.nextLong();
+            LevelChunk chunk = level.getChunkSource().getChunkNow(ChunkPos.getX(key), ChunkPos.getZ(key));
+            if (chunk == null) continue;
+            chunk.setUnsaved(true);
+            List<ServerPlayer> watching = level.getChunkSource().chunkMap.getPlayers(chunk.getPos(), false);
+            if (watching.isEmpty()) continue;
+            var packet = new ClientboundLevelChunkWithLightPacket(chunk, level.getLightEngine(), null, null);
+            for (ServerPlayer player : watching) player.connection.send(packet);
         }
     }
 }
