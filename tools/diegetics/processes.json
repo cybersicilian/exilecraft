@@ -610,6 +610,27 @@
     "items": ["exile_tinkers:gun_barrel[custom_data={Material:\"tconstruct:iron\"}]", "exile_tinkers:gun_lock[custom_data={Material:\"tconstruct:iron\"}]", "exile_tinkers:gun_stock[custom_data={Material:\"tconstruct:wood\"}]", "apotheosis:sigil_of_socketing 2", "exile_tinkers:loose_granite", "tconstruct:repair_kit[tconstruct:material=\"tconstruct:wood\"]", "minecraft:redstone 45", "minecraft:writable_book"],
     "note": "clamp the work in the vise, lay the sigil of socketing on it, strike with the granite to seat it; bare hand unclamps. For a Tinkers tool (the tinker_station kit makes one): lay the repair kit, redstone or a written book and quill and strike"
   },
+  "exile_tinkers:quench": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "tconstruct:tinkers_anvil"},
+      {"at": [2, 0, 0], "block": "minecraft:campfire[lit=true]"},
+      {"at": [-2, 0, 0], "block": "minecraft:water_cauldron[level=3]"}
+    ],
+    "items": ["alloyed:steel_ingot 2", "tconstruct:sledge_hammer"],
+    "note": "forge a steel part on the anvil (heat it at the fire, strike the chalk); it comes off soft and hot: use it on the water cauldron while it glows. Reheat at the fire if it has cooled"
+  },
+  "exile_tinkers:socket": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_tinkers:gunsmith_vise[facing=toward]"}
+    ],
+    "items": ["apotheosis:sigil_of_socketing 2", "apotheosis:sigil_of_withdrawal", "exile_tinkers:loose_granite"],
+    "note": "clamp a Tinkers tool or a gun, lay a sigil of socketing and strike to add a socket, then lay a gem (the Apotheosis creative tab) and strike to set it; the card stands on the first gem set. A sigil of withdrawal takes the gems back out",
+    "gap": "no tool or gem is given: make a Tinkers tool with the tinker_station kit (or a gun with the guns kit) and take a gem from the Apotheosis creative tab"
+  },
+  "exile_core:mortar": {
+    "items": ["exile_core:mortar_and_pestle", "minecraft:sugar 8"],
+    "note": "hold the mortar in the main hand and sugar in the off hand, then use it a few times; the sugar's tooltip shows how ground it is"
+  },
   "exile_command:alarm_bell": {
     "blocks": [
       {"at": [0, 0, 1], "block": "minecraft:stone_bricks"},

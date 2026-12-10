@@ -140,6 +140,23 @@
         "LogicCardWritingGameTest"
       ],
       "hub": "arcana"
+    },
+    "mortar": {
+      "act": 0,
+      "skill": "alchemy",
+      "hint": "exile_core.hint.process.mortar",
+      "kit": "alchemy",
+      "feeds": [
+        "cauldron"
+      ],
+      "steps": 3,
+      "icons": [
+        "exile_core:mortar_and_pestle",
+        "minecraft:sugar",
+        "exile_core:cauldron"
+      ],
+      "hub": "none",
+      "standalone": "Worked in the hands, anywhere: one tool, one stroke, no stages."
     }
   }
 }

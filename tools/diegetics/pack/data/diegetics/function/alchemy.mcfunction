@@ -1,4 +1,4 @@
-# Cauldrons, paddle, ladle, bellows and the alchemy bench.
+# Cauldrons, paddle, ladle, bellows, the mortar and pestle and the alchemy bench.
 gamemode creative @s
 give @s exile_core:cauldron
 give @s exile_core:clay_cauldron
@@ -17,3 +17,4 @@ give @s minecraft:water_bucket 4
 give @s minecraft:campfire 4
 give @s minecraft:coal 64
 give @s tconstruct:flint_and_brick
+give @s exile_core:mortar_and_pestle

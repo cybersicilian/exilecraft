@@ -182,6 +182,42 @@
         "StationWorkGameTest"
       ],
       "hub": "smithy"
+    },
+    "quench": {
+      "act": 1,
+      "skill": "smithing",
+      "hint": "exile_tinkers.hint.process.quench",
+      "kit": "forging",
+      "feeds": [
+        "assembly"
+      ],
+      "steps": 3,
+      "icons": [
+        "tconstruct:pick_head",
+        "minecraft:campfire",
+        "minecraft:water_bucket"
+      ],
+      "tests": [
+        "ForgeGameTest"
+      ],
+      "hub": "smithy"
+    },
+    "gem_setting": {
+      "act": 1,
+      "skill": "gemcutting",
+      "hint": "exile_tinkers.hint.process.socket",
+      "kit": "guns",
+      "steps": 4,
+      "icons": [
+        "exile_tinkers:gunsmith_vise",
+        "apotheosis:gem",
+        "#exile_core:forming_hammers",
+        "apotheosis:sigil_of_socketing"
+      ],
+      "tests": [
+        "GemSettingGameTest"
+      ],
+      "hub": "smithy"
     }
   }
 }

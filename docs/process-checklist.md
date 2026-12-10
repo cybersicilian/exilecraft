@@ -15,6 +15,15 @@ Goal: Steers a brew across the map on its liquid to an effect, then bottles it.
 - [ ] 5. Bottle it with a glass bottle, or a flask body for flasks.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
+### Mortar and pestle
+
+Goal: Grinds an alchemy ingredient finer, so its path runs further on the cauldron's chart.
+
+- [ ] 1. Hold the mortar and pestle in one hand and an alchemy ingredient in the other.
+- [ ] 2. Use it: each use grinds the ingredient finer, up to 100%; its tooltip shows how far.
+- [ ] 3. Add the ground ingredient to a heated cauldron.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
 ## apothecary
 
 ### Apothecary room
@@ -62,6 +71,15 @@ Goal: Catches critters for study and the bestiary.
 - [ ] 3. Brush gilt onto a gilded one to study it.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
+### Specimen case
+
+Goal: Pin netted insects in a glass case; a whole family is a collection.
+
+- [ ] 1. Net an insect.
+- [ ] 2. Use the full net on a specimen case to pin it.
+- [ ] 3. Pin every insect of one family (or six of a big one) in one case.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
 ## defence
 
 ### Base defence
@@ -94,6 +112,15 @@ Goal: Hammers hot metal into graded tool parts, then tempers them.
 - [ ] 2. With both hands empty, sneak-use to lift it, and hold use toward a fire to heat it; it glows above 550 °C.
 - [ ] 3. Use a hammer on the chalked outline; too cold and it can crack.
 - [ ] 4. Quench it in a bath; how long sets its temper.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+### Quenching steel
+
+Goal: Hardens forged steel: quenched near its working heat it comes out hard, cooler tough, below 727 °C still soft.
+
+- [ ] 1. Take the steel part off the anvil; it comes off soft.
+- [ ] 2. If it has cooled, hold use toward a fire to heat it again.
+- [ ] 3. While it is hot, use it on water or brine (a water cauldron too; scorchsteel only in lava).
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## furnaces
@@ -151,6 +178,16 @@ Goal: Fits gems, sigils and fittings to guns and gear; repairs, modifies, swaps 
 - [ ] 2. Use a gem, sigil, gun part, repair material, modifier item, part or book and quill on it; a wet sponge strips the newest modifier, a slime crystal extracts it or reads a book into crystals.
 - [ ] 3. Use a hammer to seat it; the rest of the cost (more of the same, lapis, gold, a wet sponge) comes from your pack.
 - [ ] 4. Sneak with an empty hand to pry the last one out; below Gemcutting 20 the gem turns to dust.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+### Gem setting
+
+Goal: Sets gems in gear at the gunsmith's vise, adds sockets and takes gems out.
+
+- [ ] 1. Use a tool, armour or gun on the vise to clamp it.
+- [ ] 2. Use a gem on it.
+- [ ] 3. Hit it with a hammer to set the gem.
+- [ ] 4. To add a socket (up to 2), use a Sigil of Socketing on it and hit it; a Sigil of Withdrawal takes every gem out whole.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## kitchen
@@ -524,6 +561,16 @@ Goal: Your first crafting place: planks, sticks, cordage, bindings and patterns.
 - [ ] 2. Lay ingredients on the top's cells, or use the side and pick a recipe card.
 - [ ] 3. Use the side again to craft; sneak with an empty hand for a batch.
 - [ ] 4. The outer cells cost 3 garnet beads each to open.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+### Joinery bench
+
+Goal: General crafting on a grid that grows with its tier: 3x3, then 4x4, 5x5 and 6x6.
+
+- [ ] 1. Lay a recipe on the top's cells, or use the side for its cards; use the side to craft.
+- [ ] 2. Give it a room of its own with a carpenter's table beside it: it works to 4x4.
+- [ ] 3. Make the engineering bench on it; it takes the workbench's place and works to 5x5.
+- [ ] 4. Form the grand assembly table with a hammer: an iron or steel block at each end, a mechanical press over one, a deployer over the other: 6x6.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Recipe card rack

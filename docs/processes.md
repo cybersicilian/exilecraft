@@ -1,6 +1,6 @@
 # Diegetic processes: how each one works
 
-The 43 things worked in the world that teach themselves with a process card (`exile/hints/*.json` with
+The 46 things worked in the world that teach themselves with a process card (`exile/hints/*.json` with
 `"tooltip": true`; how cards behave is in [feedback.md](feedback.md) § "How a process is taught"). For each one, this
 page gives the steps as the code runs them (checked against the code on 2026-12-06), what the player sees at each step,
 and where it is still unclear. The steps are written one verb each so that the step strips
@@ -40,6 +40,7 @@ hand empty too.
 | **Cauldrons** (`first_clay_cauldron`, `iron_cauldron`) | 1. Set it over a fire and fill it with water. 2. Add an ingredient (it sets a path). 3. Stir with a paddle to follow it; ladle draws to the middle, salt turns the path. 4. On a draught, pump the bellows three times. 5. Bottle it (glass bottle, or flask body for flasks). | Stir slosh; bubbles while heated; heat dial on the bellows; dark smoke when it curdles. | Fire is checked only by the bellows, so a cold pot looks fine until then. |
 | **Brew stands** (`first_brew`) | 1. Sneak-use a brew on a block's top, up to four. | Glass clink. | Clear. |
 | **Alchemy bench** (`alchemy_bench`) | 1. With an empty hand, use it for known brews. 2. Pick one for the room's cauldrons. 3. Holding a brew in the main hand, use it to finish the vial. | Dust puffs at each part of the room it found. | The cauldron must be heated, or the repeat is refused. |
+| **Mortar and pestle** (`mortar`) | 1. Hold the mortar in one hand and an alchemy ingredient in the other. 2. Use it, once per grind, up to 100 %. 3. Add the ground ingredient to a heated cauldron. | Grindstone sound and a fill dial at your hands per use; the ingredient's tooltip shows how ground it is. A use with no ingredient in the other hand does nothing; one that isn't an alchemy ingredient knocks with the wrong-tool mark. | The card stands on the first use, before anything is ground. |
 
 ## Workshops and tools
 
@@ -50,7 +51,9 @@ hand empty too.
 | **Chemist's bench and appliances** (`workshop_table`, `appliance`, `flame_test`) | 1. Use the bench and pick a recipe (sneak-pick up to 16). 2. The batch moves to an appliance it needs. 3. Use the appliance to speed it (paddle or bellows double). 4. Take the products, or let an out crate take them. | Brew sound at the appliance it went to; stroke sounds and dial; done burst. | A busy roasting hearth takes a flame test as a stroke. |
 | **Tool assembly** (`tinker_station`, `assembly`) | 1. Sneak-use a part on a station's top. 2. Use the other parts on it. 3. With an empty hand, use it to pick the tool. 4. Hit with a hammer while the head hangs straight to seat it. 5. Hit the side it leans toward to drive it straight. | The head sways and leans; each drive rings higher; done cue. | Fixed 2026-12-07: a hit with a hammer is a blow and no longer breaks the work. |
 | **Forging** (`workpiece`) | 1. Use an ingot on an anvil's top. 2. Lift it (sneak-use, both hands empty) and hold use toward a fire to heat it. 3. Hit the chalked outline with a hammer. | It glows above 550 °C; a ring per good blow, smoke on a crack. | Too cold is a knock, but the blow still lands and can crack it. |
+| **Quenching** (`quench`) | 1. Take the steel part off the anvil (it comes off soft). 2. If it has cooled, hold use toward a fire to heat it again. 3. While it is hot, use it on water or brine, a water cauldron, oil or forge oil (scorchsteel only in lava). | Fire-out hiss and a cloud of steam; the done cue. In the wrong bath it stays soft and knocks with the wrong-tool mark. | The temper is read from the heat at the quench (hard near its working heat, tough cooler, soft below 727 °C); below Smithing 45 a hard quench comes out bronze. Water cracks a straw-hard part a grade down 15 % of the time, brine 5 %, oils never (none with the Differential Hardening perk). |
 | **Gunsmith's vise** (`vise`) | 1. Use a tool, armour or gun on it. 2. Use a gem, sigil or gun part on it. 3. Hit it with a hammer to seat it. | Chain clamp sound; ring and done cue on seating. | Prying below Gemcutting 20 turns the gem to dust with no warning before it. |
+| **Gem setting** (`socket`) | 1. Use a tool, armour or gun on the vise to clamp it. 2. Use a gem on it. 3. Hit it with a hammer to set it. 4. A Sigil of Socketing used and struck adds a socket (up to 2); a Sigil of Withdrawal takes every gem out whole. | Chain clamp; ring and done cue on seating; the card stands the first time a gem is set. | Swapping a gem into a full item needs the swap perk, and a third socket the Socketwright perk; without them the strike is refused. |
 | **Drawn vehicles** (`drawn_vehicle`) | 1. Use it to take hold. 2. Sneak-use to open the hold (or raise the plough's share). 3. Pushing a wheelbarrow, sneak-use it to tip it. | The load shows on the model and slows you. | Clear. |
 
 ## Town, trade and defence
