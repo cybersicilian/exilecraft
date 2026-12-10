@@ -304,14 +304,20 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - **Climb** a piercing mountain. ParCool helps; the last stretch is steep.
 - **Fly**: a jetpack, an elytra, a paraglider on a strong updraft. Crossing keeps your speed.
 - **Build** a tower to 293 and go on from the packed-snow pad.
+- **Airships dock, they don't cross**: see Gotchas (#1607).
 
 ## Gotchas
 
 - Crossing is still a dimension change: sounds and music stop, and with a shader pack on Iris rebuilds its pipeline, a
   freeze of a few seconds (#1611). Not yet seen in a client (#1609).
-- Airships (Sable sub-levels) do not cross yet: a ship rising into the deck stays in the overworld while its
-  passengers cross alone. Contraptions likewise; entity types tagged `exile_wilderness:below_the_clouds` never cross
-  (#1607).
+- **Ships and contraptions stay below the deck, by decision (#1607, 2026-12-10).** A Sable sub-level is not an
+  entity: it lives in a plot of the level it was assembled in, and nothing in `SkyCrossing` (which moves entities)
+  can carry it. Create has no cross-dimension contraption move, and tagged entity types
+  (`exile_wilderness:below_the_clouds`) never cross. Moving a plot whole between levels would mean re-homing every
+  block, block entity and passenger on Sable's side; we do not own that, so we do not fork it. A ship rising into
+  the deck stays in the overworld (build limit 320); players who leave it cross alone. The road for a base is
+  **docking**: bring the ship to a mountain's cloud line, then climb, glide or jet up from its deck, and build the
+  Welkin base from a packed-snow pad. Revisit only if Sable ships a level-to-level sub-level move.
 - The lift changes overworld terrain above 240 in **new chunks only**. An existing world shows a seam where old high
   ground meets newly generated chunks; start a new world.
 - Blocks placed in the band both worlds hold (272 to 320) are not mirrored; only the crossing pad carries anything
@@ -337,7 +343,6 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - #1888: the ground of the crossing band is the same on both sides (`CloudLine`); still to look at in a client on
   three peaks.
 - #1609: cross without the loading screen (with #1572).
-- #1607: airships and contraptions across the deck.
 - #1672: summits, Welkin life and Welkin weather in a client: where cairns and storm-watches stand, their names and
   signs, the register, the spawns, what the per-chunk summit check costs, how thin air feels and how often
   thunderheads come and flash.
