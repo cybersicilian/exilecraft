@@ -20,6 +20,150 @@
     {
       "id": "#immersive_weathering:leaf_piles",
       "required": false
+    },
+    {
+      "id": "immersive_weathering:dune_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:bluff_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_bluff_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:dry_bush",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:dry_bush_tall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:dry_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:jungle_fern",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_jungle_fern",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:tropical_red_fern",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:rattan_branch",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:pampas_grass",
+      "required": false
+    },
+    {
+      "id": "goetydelight:metamorphic_scent_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossgrass",
+      "required": false
+    },
+    {
+      "id": "alexscaves:archaic_vine",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:wild_vines",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:ivy",
+      "required": false
+    },
+    {
+      "id": "spawn:broad_grass",
+      "required": false
+    },
+    {
+      "id": "spawn:short_windswept_grass",
+      "required": false
+    },
+    {
+      "id": "spawn:tall_windswept_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:silkgrass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_silkgrass",
+      "required": false
+    },
+    {
+      "id": "species:alphacene_grass",
+      "required": false
+    },
+    {
+      "id": "species:alphacene_tall_grass",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:glowing_grass",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:glowing_roots",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:gloomy_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:blooming_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:sungrass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_sungrass",
+      "required": false
+    },
+    {
+      "id": "goety:large_sienna_fern",
+      "required": false
+    },
+    {
+      "id": "goety:sienna_fern",
+      "required": false
+    },
+    {
+      "id": "goety:sienna_grass",
+      "required": false
+    },
+    {
+      "id": "goety:sienna_vine",
+      "required": false
+    },
+    {
+      "id": "goety:tall_sienna_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:red_oat_grass",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_red_oat_grass",
+      "required": false
     }
   ]
 }

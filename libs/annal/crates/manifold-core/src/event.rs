@@ -170,6 +170,18 @@ mod tests {
         assert!(skipped > 0);
     }
 
+    /// What the fine window costs a line: seven real days are 604,800 measured steps.
+    #[test]
+    fn seven_real_days_of_a_line_by_measured_steps() {
+        let mut line = sample::line(3);
+        let end = line.time + 7 * 24 * 60 * 60 * 20;
+        let started = std::time::Instant::now();
+        line.advance(end);
+        println!("seven real days of one {}-stage line by measured steps: {:?}", line.stages.len(), started.elapsed());
+        line.check().unwrap();
+        assert!(started.elapsed().as_secs() < 30);
+    }
+
     /// A year of game time for a mine that fills its chest in the first hour is a handful of steps.
     #[test]
     fn a_year_of_a_blocked_line_is_a_few_steps() {

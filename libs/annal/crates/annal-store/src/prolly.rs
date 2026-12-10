@@ -161,17 +161,126 @@ pub fn entries<D: Dir>(dir: &D, root: Hash) -> Res<Vec<Entry>> {
     }
     Ok(out)
 }
+type Edits = BTreeMap<Vec<u8>, Option<Vec<u8>>>;
 
-/// The snapshot after `edits` (a value sets a key, `None` removes it).
-pub fn apply<D: Dir>(dir: &mut D, root: Hash, edits: BTreeMap<Vec<u8>, Option<Vec<u8>>>) -> Res<Hash> {
-    let mut map: BTreeMap<Vec<u8>, Vec<u8>> = entries(dir, root)?.into_iter().collect();
-    for (key, value) in edits {
-        match value {
-            Some(value) => map.insert(key, value),
-            None => map.remove(&key),
-        };
+/// The node of `level` that holds `key`'s place: the first whose last key is at or past `key`, else the level's
+/// last node. With `after`, the first node wholly past `key` instead, or `None` when there is none.
+fn find<D: Dir>(dir: &D, root: &Hash, level: u8, key: &[u8], after: bool) -> Res<Option<Node>> {
+    let mut node = load(dir, root)?;
+    if node.level < level {
+        return Err(BAD);
     }
-    build(dir, map.into_iter().collect())
+    let past = |entry: &&Entry| if after { entry.0.as_slice() > key } else { entry.0.as_slice() >= key };
+    if after && node.entries.iter().find(past).is_none() {
+        return Ok(None);
+    }
+    while node.level > level {
+        let pick = node.entries.iter().find(past).or(node.entries.last()).ok_or(BAD)?;
+        node = load(dir, &child(&pick.1)?)?;
+    }
+    Ok(Some(node))
+}
+
+fn flush<D: Dir>(dir: &mut D, level: u8, node: &mut Vec<Entry>, up: &mut Edits) -> Res<()> {
+    let bytes = encode(level, node);
+    let id = Hash::of(&bytes);
+    if !dir.exists(&chunk_file(&id))? {
+        dir.write_atomic(&chunk_file(&id), &bytes)?;
+    }
+    up.insert(node[node.len() - 1].0.clone(), Some(id.0.to_vec()));
+    node.clear();
+    Ok(())
+}
+
+/// Applies `edits` to one level's entries and returns the edits that makes to the level above: each node it
+/// replaced, gone, and each node it made, there. It re-cuts from the start of the first node an edit falls in, and
+/// stops as soon as a cut lands where an old node ended: from there on the old nodes stand as they are.
+fn rewrite_level<D: Dir>(dir: &mut D, root: &Hash, level: u8, edits: Edits) -> Res<Edits> {
+    let mut up = Edits::new();
+    let mut edits = edits.into_iter().peekable();
+    while let Some((first, _)) = edits.peek() {
+        let mut old = find(dir, root, level, first, false)?.ok_or(BAD)?;
+        let mut pending: Vec<Entry> = Vec::new();
+        loop {
+            let last_key = old.entries.last().ok_or(BAD)?.0.clone();
+            up.entry(last_key.clone()).or_insert(None);
+            let next = find(dir, root, level, &last_key, true)?;
+            let mut olds = old.entries.into_iter().peekable();
+            loop {
+                let from_edits = match (olds.peek(), edits.peek()) {
+                    (None, None) => break,
+                    // Past this node's last entry: edits belong to the next node, unless this is the last one.
+                    (None, Some(_)) if next.is_some() => break,
+                    (None, Some(_)) => true,
+                    (Some(_), None) => false,
+                    (Some(o), Some((k, _))) => k <= &o.0,
+                };
+                let entry = if from_edits {
+                    let (key, value) = edits.next().ok_or(BAD)?;
+                    if olds.peek().is_some_and(|o| o.0 == key) {
+                        olds.next();
+                    }
+                    match value {
+                        Some(value) => (key, value),
+                        None => continue,
+                    }
+                } else {
+                    olds.next().ok_or(BAD)?
+                };
+                let ends = boundary(level, &entry.0);
+                pending.push(entry);
+                if (ends && pending.len() >= 2) || pending.len() == MAX_NODE {
+                    flush(dir, level, &mut pending, &mut up)?;
+                }
+            }
+            match next {
+                // The cut ran past the old node's end: take the next node in too.
+                Some(node) if !pending.is_empty() => old = node,
+                Some(_) => break,
+                None => {
+                    if !pending.is_empty() {
+                        flush(dir, level, &mut pending, &mut up)?;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    Ok(up)
+}
+
+/// The snapshot `root` with `edits` applied (`None` removes a key): the root [`build`] would give for the same
+/// entries. It reads and writes only the chunks along the paths the edits touch, so its cost follows the change
+/// and the tree's height, not the size of the map.
+pub fn apply<D: Dir>(dir: &mut D, root: Hash, edits: BTreeMap<Vec<u8>, Option<Vec<u8>>>) -> Res<Hash> {
+    if edits.is_empty() {
+        return Ok(root);
+    }
+    if root == Hash::ZERO {
+        return build(dir, edits.into_iter().filter_map(|(k, v)| v.map(|v| (k, v))).collect());
+    }
+    let top = load(dir, &root)?.level;
+    let mut edits = edits;
+    for level in 0..=top {
+        edits = rewrite_level(dir, &root, level, edits)?;
+    }
+    // What is left names the nodes of the old root's level. More than one: the tree grows until one holds them.
+    let mut nodes: Vec<Entry> = edits.into_iter().filter_map(|(k, v)| v.map(|v| (k, v))).collect();
+    let mut level = top;
+    while nodes.len() > 1 {
+        level += 1;
+        nodes = chunk_level(dir, level, nodes)?;
+    }
+    let Some(only) = nodes.pop() else { return Ok(Hash::ZERO) };
+    // The root is the lowest level that is a single node: step down through nodes with one child.
+    let mut id = child(&only.1)?;
+    loop {
+        let node = load(dir, &id)?;
+        if node.level == 0 || node.entries.len() != 1 {
+            return Ok(id);
+        }
+        id = child(&node.entries[0].1)?;
+    }
 }
 
 /// Where two snapshots differ, in key order. Chunks both hold are never opened.
@@ -306,5 +415,105 @@ mod tests {
         let victim = chunk_file(&after);
         dir.files.get_mut(&victim).unwrap()[3] ^= 1;
         assert!(get(&dir, after, b"added").is_err());
+    }
+}
+
+#[cfg(test)]
+mod apply_tests {
+    use super::*;
+    use crate::dir::MemDir;
+    use annal_det::Stream;
+    use std::cell::Cell;
+
+    /// A folder that counts what is asked of it.
+    #[derive(Default)]
+    struct Counting {
+        inner: MemDir,
+        reads: Cell<usize>,
+        writes: usize,
+    }
+
+    impl Dir for Counting {
+        fn read(&self, name: &str) -> Res<Option<Vec<u8>>> {
+            self.reads.set(self.reads.get() + 1);
+            self.inner.read(name)
+        }
+        fn write_atomic(&mut self, name: &str, bytes: &[u8]) -> Res<()> {
+            self.writes += 1;
+            self.inner.write_atomic(name, bytes)
+        }
+        fn append(&mut self, name: &str, bytes: &[u8]) -> Res<()> {
+            self.inner.append(name, bytes)
+        }
+        fn list(&self) -> Res<Vec<String>> {
+            self.inner.list()
+        }
+        fn remove(&mut self, name: &str) -> Res<()> {
+            self.inner.remove(name)
+        }
+        fn exists(&self, name: &str) -> Res<bool> {
+            self.inner.exists(name)
+        }
+    }
+
+    fn key(n: u64) -> Vec<u8> {
+        n.to_be_bytes().to_vec()
+    }
+
+    /// 400 seeded maps, each edited several times over (inserts, changes, removals, whole stretches removed, the
+    /// lot removed): the edited snapshot's root is always the root of the same entries built afresh.
+    #[test]
+    fn an_edited_snapshot_is_the_snapshot_built_afresh() {
+        for case in 0..400u64 {
+            let s = Stream::new(0xA991, case);
+            let size = [0u64, 1, 2, 3, 40, 300, 3000, 9000][s.below(0, 8) as usize];
+            let space = 1 + size * 2;
+            let mut map: BTreeMap<Vec<u8>, Vec<u8>> = (0..size).map(|i| (key(s.below(1000 + i, space)), vec![i as u8; 1 + (i % 5) as usize])).collect();
+            let mut dir = MemDir::default();
+            let mut root = build(&mut dir, map.clone().into_iter().collect()).unwrap();
+            for round in 0..4u64 {
+                let r = s.child(round);
+                let mut edits = Edits::new();
+                match r.below(0, 6) {
+                    0 => map.keys().for_each(|k| drop(edits.insert(k.clone(), None))),
+                    1 => {
+                        let (lo, hi) = (r.below(1, space), r.below(2, space));
+                        map.range(key(lo.min(hi))..key(lo.max(hi))).for_each(|(k, _)| drop(edits.insert(k.clone(), None)));
+                    }
+                    _ => {
+                        for i in 0..1 + r.below(3, 30) {
+                            let k = key(r.below(100 + i, space + 50));
+                            edits.insert(k, (r.below(200 + i, 3) != 0).then(|| vec![round as u8, i as u8]));
+                        }
+                    }
+                }
+                for (k, v) in &edits {
+                    match v {
+                        Some(v) => map.insert(k.clone(), v.clone()),
+                        None => map.remove(k),
+                    };
+                }
+                root = apply(&mut dir, root, edits).unwrap();
+                let afresh = build(&mut MemDir::default(), map.clone().into_iter().collect()).unwrap();
+                assert_eq!(root, afresh, "case {case}, round {round}, {} entries", map.len());
+            }
+        }
+    }
+
+    #[test]
+    fn an_edit_costs_the_same_in_a_small_map_and_a_large_one() {
+        let cost = |size: u64| {
+            let mut dir = Counting::default();
+            let root = build(&mut dir, (0..size).map(|i| (key(i * 2), vec![1; 8])).collect()).unwrap();
+            let edits: Edits = [(key(size), Some(vec![2; 8])), (key(size + 1), Some(vec![3])), (key(7), None)].into();
+            dir.reads.set(0);
+            dir.writes = 0;
+            apply(&mut dir, root, edits).unwrap();
+            (dir.reads.get(), dir.writes)
+        };
+        let (small, large) = (cost(20_000), cost(400_000));
+        println!("3 edits: {small:?} reads and writes in 20,000 entries, {large:?} in 400,000");
+        assert!(large.0 < 120 && large.1 < 40, "{large:?}");
+        assert!(large.0 < small.0 * 3, "twenty times the map, about the same work");
     }
 }

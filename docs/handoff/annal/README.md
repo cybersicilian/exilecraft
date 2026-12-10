@@ -160,7 +160,7 @@ laws it must tag. Tick boxes as you land work.
 
 ### U1 Kernel ([#3165](https://github.com/cybersicilian/exilecraft/issues/3165), K, 4 weeks) — in progress
 - [x] Manifest `annal-manifest-1` (atomic replace): named branches (canon first), each with its segments and snapshots.
-- [x] Prolly-tree snapshots (`prolly.rs`): same entries, same root; a small change writes few chunks; `diff` opens only what differs. `apply` still re-chunks the whole map (time grows with the map; writes do not): the cursor rewrite is [#3183](https://github.com/cybersicilian/exilecraft/issues/3183).
+- [x] Prolly-tree snapshots (`prolly.rs`): same entries, same root; a small change writes few chunks; `diff` opens only what differs. `apply` rewrites only the chunks along the paths its edits touch (3 edits: 59 chunk reads in 400,000 entries, 39 in 20,000) and gives the root `build` would: 400 seeded cases.
 - [x] Branches and rollback: `branch(name, at_seq)` shares whole segments, `checkout`; a re-roll is the two together. Tested: the re-rolled rows fold to the very root the snapshot recorded; canon is untouched.
 - [x] Seeded fault injection (`fault.rs`): 10,000 crashes on one branch and 3,000 across branches, snapshots and checkouts; every acknowledged row survives, every branch opens. A failed write poisons the log until reopened.
 - [x] `WAIST.md` (the written description) and the Python reference reader.
@@ -176,7 +176,7 @@ laws it must tag. Tick boxes as you land work.
 - [ ] The sockets themselves (Unix-domain, loopback TCP fallback) belong to `annald` and the clients.
 - [x] `annald` (`libs/annal/crates/annald`): one process per world, serving its log over a Unix socket (append, seal, head, streamed rows, snapshot, branch, checkout, audit, stop), a thread per connection, with a Rust client. Tested end to end: two clients, a re-roll over the wire, a restart.
 - [x] Batched appends (`Log::append_batch`, `log.append_batch`): one write and one wait for the disk. 1,000 rows over the socket in 5.9 ms, against 27 s one at a time. A crash may keep a batch's first rows without its last (3,000 seeded cases), so a batch that must stand or fall together ends with a row saying it is whole: that row is the T2 schema's to define (U5).
-- [ ] Still to come in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): the rules (`libs/exile-sim/rules`, needs Ian's word to build), sidecar start and stop, loopback TCP, reads by segment.
+- [ ] Still to come in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): the rules (`libs/exile-sim/rules`, needs Ian's word to build), sidecar start and stop, loopback TCP, identity. `log.rows` now reads only the segments its range touches and sends each part as it is made.
 - [x] The Java client (`libs/annal/jvm/AnnalClient.java`, plain Java 21, no libraries): canonical values, BLAKE3 for frame tags, frames, calls with streamed parts, over a Unix-domain socket. `jvm/client.sh` starts the real daemon and runs the client's check through it: 301 rows written and read back, then the Python reader reads the folder. Passed 2026-12-10.
 - [ ] `annal-jvm` as a module the mods use: the client packaged into Exile Core's build, and the in-process engine (Chicory, `jvm/Bench.java`) behind the same calls as fallback. Needs a Gradle build: Ian's word.
 - [ ] Identity: a signing key per world in the save; signed deed batches; owner token sees all, players nothing by default.
@@ -197,12 +197,14 @@ laws it must tag. Tick boxes as you land work.
 - **Done when:** fifty recorded lines give the same stores in Java and Rust. **Not yet**: the Rust side holds its fifty; Java has not been run against them.
 
 ### U4 Cut-over; delete SpacetimeDB ([#3168](https://github.com/cybersicilian/exilecraft/issues/3168), H, 2 weeks)
-- [ ] The schedule function: which slices are due = f(ledger at last attendance, wall clock). First seven real days: economy every in-game hour, seasons every 42 in-game days; after: seasons only, towns in aggregate, factories at F3 (Ian: "Keep the switch").
+- [x] The schedule function (`libs/annal/crates/annal-sim`, tier 3: `clock.rs`, `schedule.rs`): `due(attended, from, to)` gives the slices in order. For seven real days after the last attendance: the economy every in-game hour and a season every 42 in-game days, fine; after: seasons only, coarse (Ian: "Keep the switch"). Cutting the stretch anywhere gives the same slices. Draft laws S1-S3 in `laws/T3/LAWS.curve`.
+- [ ] The runtime that runs the due slices (the realm from `libs/exile-sim/rules/src/simcore`, factory lines from `manifold-core`), and what coarse means for towns and factories (F3).
 - [ ] Catch-up on open equals a daemon that ran live; checkpoint restore equals re-running.
 - [ ] Migration step 3: the game's simulation service switches to the socket client; hosted side read-only 30 days.
 - [ ] Migration step 4: delete `libs/exile-sim/module`, `new-server.sh`, the HTTP client and contract shims; rewrite `/exile sim`; CI fails if a SpacetimeDB dependency or endpoint returns. Close #1442 with the commit.
 - [ ] Decision 17: retire Commons' offline economy once the in-process engine conforms.
 - **Done when:** catch-up equals live on three worlds; the CI check passes.
+- **Towards the stop rule (2026-12-10):** seven real days of one five-stage line take 207 ms by measured steps on a loaded machine, so about 145 such lines fit in 30 s on one thread before the economy is counted. Lines are independent, so they can run in parallel.
 - **Stop rule:** a seven-day absence taking more than 30 s to catch up → shorten the fine window and say so on #3168.
 - **Needs Ian:** deleting the Maincloud databases is his act.
 
@@ -271,17 +273,19 @@ campaign runs with no Exilecraft content.
 
 ## Triage
 
-- Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the O(change) snapshot update ([#3183](https://github.com/cybersicilian/exilecraft/issues/3183)), the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
+- Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: belts, fluids and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), medium), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
-- Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): reads by segment, loopback TCP, sidecar start and stop. Small-medium each. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
+- Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): loopback TCP, sidecar start and stop, identity. Small-medium each. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
-- Blocked: U4 on U1-U3; everything after on U4.
+- Blocked: U4's cut-over on U2's dual-run (Ian); U5 onward on U4, by the plan's order.
 
 ## Progress log
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: `annal-sim` landed with the clock and the schedule function (U4's first box). `cargo test -p annal-sim -p manifold-core`: 5 and 9 passed.
+- 2026-12-10: snapshot `apply` in time proportional to the change (#3183 closed) and ranged reads by segment landed. `cargo test -p annal-store -p annald`: 22 and 1 passed; `jvm/client.sh` passed again.
 - 2026-12-10: the plain-Java client landed and passed against the running daemon (`jvm/client.sh`).
 - 2026-12-10: batched appends landed (store 19 tests, daemon 1 test pass).
 - 2026-12-10: `annald` landed: the kernel over a Unix socket with a client; end-to-end test passes (1 test, 27 s: one disk sync per append).

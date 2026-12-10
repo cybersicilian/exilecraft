@@ -1,0 +1,360 @@
+{
+ "head": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "head_safety_band": {
+  "material": "safety_orange",
+  "finish": [
+   "chipped",
+   "seams"
+  ]
+ },
+ "head_pin_rows": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ]
+ },
+ "head_seam_spoil": {
+  "material": "spoil",
+  "finish": [
+   "soot"
+  ]
+ },
+ "vent_l": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "vent_frame_l": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "vent_r": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "vent_frame_r": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "jaw_lower": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "jaw_chisel": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ]
+ },
+ "lens_eye": {
+  "material": "ruby_lens",
+  "finish": [
+   "glow"
+  ]
+ },
+ "eye_socket": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "maw": {
+  "material": "ink",
+  "finish": [
+   "soot"
+  ]
+ },
+ "cutter": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "cutter_arms": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ]
+ },
+ "petal_0": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ],
+  "cracks": "metal"
+ },
+ "petal_0_teeth": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "metal"
+ },
+ "petal_1": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ],
+  "cracks": "metal",
+  "same": "petal_0"
+ },
+ "petal_1_teeth": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "metal",
+  "same": "petal_0_teeth"
+ },
+ "petal_2": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ],
+  "cracks": "metal",
+  "same": "petal_0"
+ },
+ "petal_2_teeth": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "metal",
+  "same": "petal_0_teeth"
+ },
+ "petal_3": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ],
+  "cracks": "metal",
+  "same": "petal_0"
+ },
+ "petal_3_teeth": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "metal",
+  "same": "petal_0_teeth"
+ },
+ "petal_4": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ],
+  "cracks": "metal",
+  "same": "petal_0"
+ },
+ "petal_4_teeth": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "metal",
+  "same": "petal_0_teeth"
+ },
+ "petal_5": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ],
+  "cracks": "metal",
+  "same": "petal_0"
+ },
+ "petal_5_teeth": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "metal",
+  "same": "petal_0_teeth"
+ },
+ "car_body": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "car_flank_l": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "car_flank_r": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ],
+  "same": "car_flank_l"
+ },
+ "car_band": {
+  "material": "safety_orange",
+  "finish": [
+   "chipped",
+   "seams"
+  ]
+ },
+ "car_band_l": {
+  "material": "safety_orange",
+  "finish": [
+   "chipped",
+   "seams"
+  ]
+ },
+ "car_band_r": {
+  "material": "safety_orange",
+  "finish": [
+   "chipped",
+   "seams"
+  ],
+  "same": "car_band_l"
+ },
+ "car_hopper_lid": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "car_lid_hardware": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ]
+ },
+ "car_lens_l": {
+  "material": "ruby_lens",
+  "finish": [
+   "glow"
+  ]
+ },
+ "car_lens_r": {
+  "material": "ruby_lens",
+  "finish": [
+   "glow"
+  ],
+  "same": "car_lens_l"
+ },
+ "car_lens_rim_l": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "car_lens_rim_r": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ],
+  "same": "car_lens_rim_l"
+ },
+ "car_lamp": {
+  "material": "amber_lamp",
+  "finish": [
+   "glow"
+  ]
+ },
+ "car_lamp_cage": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "car_drawbar": {
+  "material": "gunmetal",
+  "finish": [
+   "seams",
+   "rivets",
+   "soot"
+  ]
+ },
+ "car_drawbar_pins": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ]
+ },
+ "car_cutter_folded": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ]
+ },
+ "car_rivets_l": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ]
+ },
+ "car_rivets_r": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ],
+  "same": "car_rivets_l"
+ },
+ "car_spoil_l": {
+  "material": "spoil",
+  "finish": [
+   "soot"
+  ]
+ },
+ "car_spoil_r": {
+  "material": "spoil",
+  "finish": [
+   "soot"
+  ],
+  "same": "car_spoil_l"
+ }
+}

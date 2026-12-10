@@ -9,7 +9,8 @@
 //! log.append_batch [[kind, time, ..]..]  -> the first row's seq; one write and one wait for the disk
 //! log.seal     []                       -> segment id, or nil when nothing was unsealed
 //! log.head     []                       -> [next seq, head id, branch name]
-//! log.rows     [from, to]               -> parts of up to 256 rows (each a row's bytes), then the count
+//! log.rows     [from, to]               -> parts of up to 256 rows (each a row's bytes) as they are read, a
+//!                                          segment at a time, then the count
 //! log.snapshot [root]                   -> nil
 //! log.branch   [name, at seq]           -> nil
 //! log.checkout [name]                   -> next seq on that branch
@@ -17,8 +18,7 @@
 //! daemon.stop  []                       -> nil; the daemon then stops (answered by the socket layer)
 //! ```
 //!
-//! Not here yet: the rules that turn deeds into events (they run above the log), identity and signed batches, and
-//! reading rows without loading the whole branch.
+//! Not here yet: the rules that turn deeds into events (they run above the log), and identity and signed batches.
 #![forbid(unsafe_code)]
 
 #[cfg(unix)]
@@ -115,17 +115,16 @@ impl<D: Dir> World<D> {
             }
             "log.rows" => {
                 let a = list(args, 2)?;
-                let rows = log.rows().map_err(store)?;
-                let to = (num(&a[1])? as usize).min(rows.len());
-                let from = (num(&a[0])? as usize).min(to);
-                for rows in rows[from..to].chunks(ROWS_PER_PART) {
-                    part(Value::List(rows.iter().map(|row| {
-                        let mut bytes = Vec::new();
-                        row.write(&mut bytes);
-                        Value::Bytes(bytes)
-                    }).collect()));
-                }
-                Ok(int((to - from) as u64))
+                let mut emit = |run: &[annal_store::Row]| {
+                    for rows in run.chunks(ROWS_PER_PART) {
+                        part(Value::List(rows.iter().map(|row| {
+                            let mut bytes = Vec::new();
+                            row.write(&mut bytes);
+                            Value::Bytes(bytes)
+                        }).collect()));
+                    }
+                };
+                log.rows_in(num(&a[0])?, num(&a[1])?, &mut emit).map(int).map_err(store)
             }
             "log.snapshot" => {
                 let Value::Bytes(root) = &list(args, 1)?[0] else { return Err(bad()) };

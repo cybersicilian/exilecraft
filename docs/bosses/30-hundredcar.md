@@ -94,20 +94,31 @@ player and not inside solid ground; the rest are positions. Cars inside opaque g
 | Name | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
 | `rise` | summon scene | 100 | the head breaches, arcs over the charge with the crown open, and dives; the first cars stream after |
-| `swim` | loop | 40 | the crown turns slowly, vents pulse |
+| `idle` | loop | 40 | it swims: the crown turns slowly, vents pulse |
 | `crown_open` | event 70 | 20 | petals spread, the eye flares, the crown spins up (the Breach tell) |
-| `bite` | event 71 | 12 | petals snap shut |
+| `bite` | event 71 | 18 | petals snap shut |
 | `rear` | event 72 | 24 | the head lifts 6 blocks off the ground, cars bunching behind it |
-| `slam` | event 73 | 10 | the head comes down |
-| `turn_out` | event 74 | 30 | a cut piece's lead car unfolds its cutter into a small crown (a new head) |
-| `stall` | event 75 | 60 | a short piece lurches, lids bang open, lenses go dark car by car |
-| `burnout` | event 76 | 40 | the stalled cars split along their seams and burn out from the front back |
+| `slam` | event 73 | 16 | the head comes down |
+| `stagger` | event 78 | 24 | a part struck off: the head jerks back and the crown shudders |
+| `overrun` | finisher | 28 | the head rears over a held player and comes down on them |
 | `death` | event 77 | 200 | every car stalls in a chain from the tail to the head; the head grinds to a stop on the surface |
 
 Car states (synced data, not clips): `hopper_lid` (shut, tipping), `lens` (dark, charging, firing), `lamp` (off,
 amber), `drawbar` (whole, broken). Bespoke particles: `hundredcar:spoil` (its own rubble, flecked orange), `:lens_beam`
 (a thin ruby beam with a white core), `:coupling_spark`, `:crest_dust` (tinted by the block below). No vanilla
 stand-ins.
+
+## Car animations
+
+The cars' own clips, on their own articulated model, `hundredcar_car` (one model shared by every car).
+
+| Clip | Trigger | Ticks | What moves |
+| --- | --- | --- | --- |
+| `idle` | loop | 40 | the hopper lid rattles, the lamp sways |
+| `lid_tip` | event | 32 | the hopper lid tips open and spills spoil |
+| `turn_out` | event 74 | 30 | a cut piece's lead car unfolds its cutter into a small crown (a new head) |
+| `stall` | event 75 | 24 | a short piece lurches, lids bang open, lenses go dark car by car |
+| `burnout` | event 76 | 40 | the stalled cars split along their seams and burn out from the front back |
 
 ## Attacks
 

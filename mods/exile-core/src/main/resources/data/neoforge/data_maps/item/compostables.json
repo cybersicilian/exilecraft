@@ -60,6 +60,357 @@
     },
     "exile_core:rainleaf_bloom": {
       "chance": 0.65
+    },
+    "alexscaves:archaic_vine": {
+      "chance": 0.5
+    },
+    "alexscaves:curly_fern": {
+      "chance": 0.65
+    },
+    "alexscaves:licoroot": {
+      "chance": 0.65
+    },
+    "alexscaves:licoroot_sprout": {
+      "chance": 0.65
+    },
+    "alexscaves:licoroot_vine": {
+      "chance": 0.5
+    },
+    "alpinewhispers:christmas_rose": {
+      "chance": 0.65
+    },
+    "alpinewhispers:hoarfrost_grass": {
+      "chance": 0.3
+    },
+    "alpinewhispers:snow_gentian": {
+      "chance": 0.65
+    },
+    "alpinewhispers:tall_hoarfrost_grass": {
+      "chance": 0.5
+    },
+    "bloomingnature:amaryllis": {
+      "chance": 0.65
+    },
+    "bloomingnature:anemone": {
+      "chance": 0.65
+    },
+    "bloomingnature:barrel_cactus": {
+      "chance": 0.5
+    },
+    "bloomingnature:bird_of_paradise": {
+      "chance": 0.65
+    },
+    "bloomingnature:blooming_oak_sapling": {
+      "chance": 0.3
+    },
+    "bloomingnature:bluebell": {
+      "chance": 0.65
+    },
+    "bloomingnature:bluff_grass": {
+      "chance": 0.3
+    },
+    "bloomingnature:cardinal": {
+      "chance": 0.65
+    },
+    "bloomingnature:daphne": {
+      "chance": 0.65
+    },
+    "bloomingnature:desert_lily": {
+      "chance": 0.65
+    },
+    "bloomingnature:fen_moss": {
+      "chance": 0.3
+    },
+    "bloomingnature:forest_moss": {
+      "chance": 0.3
+    },
+    "bloomingnature:forsythia": {
+      "chance": 0.65
+    },
+    "bloomingnature:foxglove_pink": {
+      "chance": 0.65
+    },
+    "bloomingnature:foxglove_white": {
+      "chance": 0.65
+    },
+    "bloomingnature:freesia_pink": {
+      "chance": 0.65
+    },
+    "bloomingnature:freesia_yellow": {
+      "chance": 0.65
+    },
+    "bloomingnature:genisteae": {
+      "chance": 0.65
+    },
+    "bloomingnature:gladiolus": {
+      "chance": 0.65
+    },
+    "bloomingnature:goatsbeard": {
+      "chance": 0.65
+    },
+    "bloomingnature:golden_rod": {
+      "chance": 0.65
+    },
+    "bloomingnature:hyssop": {
+      "chance": 0.65
+    },
+    "bloomingnature:joe_pye": {
+      "chance": 0.65
+    },
+    "bloomingnature:jungle_fern": {
+      "chance": 0.65
+    },
+    "bloomingnature:lupine_blue": {
+      "chance": 0.65
+    },
+    "bloomingnature:lupine_purple": {
+      "chance": 0.65
+    },
+    "bloomingnature:mossgrass": {
+      "chance": 0.3
+    },
+    "bloomingnature:mountain_laurel": {
+      "chance": 0.65
+    },
+    "bloomingnature:mountain_snowbell": {
+      "chance": 0.65
+    },
+    "bloomingnature:munstead": {
+      "chance": 0.65
+    },
+    "bloomingnature:myosotis": {
+      "chance": 0.65
+    },
+    "bloomingnature:pampas_grass": {
+      "chance": 0.3
+    },
+    "bloomingnature:prickly_pear_cactus": {
+      "chance": 0.5
+    },
+    "bloomingnature:red_oat_grass": {
+      "chance": 0.3
+    },
+    "bloomingnature:silkgrass": {
+      "chance": 0.3
+    },
+    "bloomingnature:small_cactus": {
+      "chance": 0.5
+    },
+    "bloomingnature:sungrass": {
+      "chance": 0.3
+    },
+    "bloomingnature:tall_bluff_grass": {
+      "chance": 0.5
+    },
+    "bloomingnature:tall_jungle_fern": {
+      "chance": 0.5
+    },
+    "bloomingnature:tall_lupine_blue": {
+      "chance": 0.5
+    },
+    "bloomingnature:tall_lupine_purple": {
+      "chance": 0.5
+    },
+    "bloomingnature:tall_mountain_laurel": {
+      "chance": 0.5
+    },
+    "bloomingnature:tall_red_oat_grass": {
+      "chance": 0.5
+    },
+    "bloomingnature:tall_silkgrass": {
+      "chance": 0.5
+    },
+    "bloomingnature:tall_sungrass": {
+      "chance": 0.5
+    },
+    "bloomingnature:white_orchid": {
+      "chance": 0.65
+    },
+    "bloomingnature:wild_vines": {
+      "chance": 0.5
+    },
+    "brewery:hops": {
+      "chance": 0.65
+    },
+    "brewery:wild_hops": {
+      "chance": 0.65
+    },
+    "candlelight:rose": {
+      "chance": 0.65
+    },
+    "exile_wilderness:foxfire": {
+      "chance": 0.65
+    },
+    "exile_wilderness:foxfire_cap": {
+      "chance": 0.65
+    },
+    "exile_wilderness:rush": {
+      "chance": 0.5
+    },
+    "farm_and_charm:barley": {
+      "chance": 0.65
+    },
+    "farm_and_charm:barley_seeds": {
+      "chance": 0.3
+    },
+    "farm_and_charm:oat": {
+      "chance": 0.65
+    },
+    "farm_and_charm:oat_seeds": {
+      "chance": 0.3
+    },
+    "farm_and_charm:wild_barley": {
+      "chance": 0.65
+    },
+    "farm_and_charm:wild_emmer": {
+      "chance": 0.65
+    },
+    "farm_and_charm:wild_nettle": {
+      "chance": 0.65
+    },
+    "farm_and_charm:wild_oat": {
+      "chance": 0.65
+    },
+    "farm_and_charm:wild_ribwort": {
+      "chance": 0.65
+    },
+    "goety:berserk_fungus": {
+      "chance": 0.65
+    },
+    "goety:corpse_blossom": {
+      "chance": 0.65
+    },
+    "goety:end_grass": {
+      "chance": 0.3
+    },
+    "goety:end_grass_sprout": {
+      "chance": 0.3
+    },
+    "goety:end_growth_vines": {
+      "chance": 0.5
+    },
+    "goety:firethorn_berries": {
+      "chance": 0.3
+    },
+    "goety:henbane_flower": {
+      "chance": 0.65
+    },
+    "goety:henbane_seeds": {
+      "chance": 0.3
+    },
+    "goety:large_sienna_fern": {
+      "chance": 0.65
+    },
+    "goety:nightshade_blossom": {
+      "chance": 0.65
+    },
+    "goety:nightshade_seeds": {
+      "chance": 0.3
+    },
+    "goety:sienna_fern": {
+      "chance": 0.65
+    },
+    "goety:sienna_grass": {
+      "chance": 0.3
+    },
+    "goety:sienna_vine": {
+      "chance": 0.5
+    },
+    "goety:snap_fungus": {
+      "chance": 0.65
+    },
+    "goety:tall_end_grass": {
+      "chance": 0.5
+    },
+    "goety:tall_sienna_grass": {
+      "chance": 0.5
+    },
+    "herbalbrews:hibiscus": {
+      "chance": 0.65
+    },
+    "herbalbrews:lavender": {
+      "chance": 0.65
+    },
+    "herbalbrews:lavender_blossom": {
+      "chance": 0.65
+    },
+    "herbalbrews:rooibos_leaf": {
+      "chance": 0.65
+    },
+    "herbalbrews:wild_rooibos_plant": {
+      "chance": 0.65
+    },
+    "herbalbrews:wild_yerba_mate_plant": {
+      "chance": 0.65
+    },
+    "herbalbrews:yerba_mate_leaf": {
+      "chance": 0.65
+    },
+    "immersive_weathering:dune_grass": {
+      "chance": 0.3
+    },
+    "immersive_weathering:frosty_fern": {
+      "chance": 0.65
+    },
+    "immersive_weathering:frosty_grass": {
+      "chance": 0.3
+    },
+    "immersive_weathering:ivy": {
+      "chance": 0.5
+    },
+    "mcwholidays:snowy_fern": {
+      "chance": 0.65
+    },
+    "mcwholidays:snowy_grass": {
+      "chance": 0.3
+    },
+    "mcwholidays:snowy_tall_fern": {
+      "chance": 0.5
+    },
+    "mcwholidays:snowy_tall_grass": {
+      "chance": 0.5
+    },
+    "meadow:alpine_poppy": {
+      "chance": 0.65
+    },
+    "meadow:delphinium": {
+      "chance": 0.65
+    },
+    "meadow:enzian": {
+      "chance": 0.65
+    },
+    "meadow:eriophorum": {
+      "chance": 0.65
+    },
+    "meadow:fire_lily": {
+      "chance": 0.65
+    },
+    "meadow:saxifrage": {
+      "chance": 0.65
+    },
+    "meadow:tall_eriophorum": {
+      "chance": 0.5
+    },
+    "ribbits:swamp_daisy": {
+      "chance": 0.65
+    },
+    "species:alphacene_grass": {
+      "chance": 0.3
+    },
+    "species:alphacene_tall_grass": {
+      "chance": 0.5
+    },
+    "undergarden:blue_mogmoss": {
+      "chance": 0.3
+    },
+    "undergarden:mogmoss": {
+      "chance": 0.3
+    },
+    "wok_and_bowl:rattan_branch": {
+      "chance": 0.65
+    },
+    "immersive_weathering:moss_clump": {
+      "chance": 0.3
     }
   }
 }

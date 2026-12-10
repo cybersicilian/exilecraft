@@ -92,3 +92,23 @@ fn a_branch_at_any_point_holds_exactly_the_rows_before_it() {
     assert_eq!(log.snapshots().len(), 3);
     assert_eq!(log.snapshots().last(), Some(&Snapshot { seq: 1500, root: Hash::of(b"b") }));
 }
+
+#[test]
+fn a_range_reads_the_same_rows_as_the_whole() {
+    let log = fixture::build(9, 1000, 300).unwrap();
+    let all = log.rows().unwrap();
+    assert_eq!(log.segments().len(), 3);
+    for (from, to) in [(0u64, 1000u64), (0, 0), (5, 5), (299, 301), (300, 600), (250, 950), (899, 900), (900, 1000), (990, 5000), (1000, 1000), (2000, 3000), (7, 3)] {
+        let mut got: Vec<Row> = Vec::new();
+        let mut runs = 0;
+        let count = log.rows_in(from, to, |run| {
+            assert!(!run.is_empty());
+            got.extend_from_slice(run);
+            runs += 1;
+        });
+        let (lo, hi) = ((from.min(1000)) as usize, (to.min(1000)) as usize);
+        let want = if lo < hi { &all[lo..hi] } else { &all[0..0] };
+        assert_eq!((count.unwrap(), &got[..]), (want.len() as u64, want), "rows {from}..{to}");
+        assert!(runs <= 4);
+    }
+}

@@ -1,0 +1,8 @@
+# TIER 3 (SIMULATION RUNTIME) LAWS. DRAFT FOR IAN'S REVIEW: none is accepted until he says so.
+#
+# S1 Catch-up equals live: the slices due over a stretch are the same however the stretch is cut up.      [conformed: catching_up_runs_what_running_live_would_have, a_stretch_holds_its_moments_however_it_is_cut]
+# S2 The seven-day switch: for seven real days after the last attendance every slice is fine; past them
+#    only seasons are due, and they are coarse. Attendance starts the window again.                        [conformed: seven_days_fine_then_seasons_only, a_season_at_the_windows_last_tick_is_fine_and_the_next_is_not]
+# S3 World time never goes back, and runs at twenty ticks a real second.                                   [conformed: a_second_is_twenty_ticks_and_time_never_goes_back]
+# Still to state (U4): a checkpoint restored equals the run repeated; a slice's result depends only on
+# the ledger before it and its own place in the schedule.

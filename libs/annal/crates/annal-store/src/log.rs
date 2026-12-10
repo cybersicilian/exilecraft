@@ -379,6 +379,30 @@ impl<D: Dir> Log<D> {
     }
 
     /// State is a fold of the log: the same rows through the same step give the same state.
+    /// Rows `from..to` of the current branch, handed to `each` a run at a time in order: one run per sealed
+    /// segment the range touches, then the tail. Segments outside the range are not read. Returns the row count.
+    pub fn rows_in(&self, from: u64, to: u64, mut each: impl FnMut(&[Row])) -> Res<u64> {
+        let to = to.min(self.next_seq);
+        if from >= to {
+            return Ok(0);
+        }
+        for (at, seg) in self.segments().iter().enumerate() {
+            if seg.end() <= from || seg.first_seq >= to {
+                continue;
+            }
+            let bytes = self.dir.read(&seg.file())?.ok_or(StoreError::Chain { at })?;
+            let rows = segment::open(&bytes)?.rows;
+            each(&rows[from.saturating_sub(seg.first_seq) as usize..(to.min(seg.end()) - seg.first_seq) as usize]);
+        }
+        if let Some(first) = self.hot.first() {
+            let (lo, hi) = (from.saturating_sub(first.seq) as usize, to.saturating_sub(first.seq) as usize);
+            if lo < hi {
+                each(&self.hot[lo..hi]);
+            }
+        }
+        Ok(to - from)
+    }
+
     pub fn fold<S>(&self, init: S, mut step: impl FnMut(S, &Row) -> S) -> Res<S> {
         Ok(self.rows()?.iter().fold(init, |s, row| step(s, row)))
     }

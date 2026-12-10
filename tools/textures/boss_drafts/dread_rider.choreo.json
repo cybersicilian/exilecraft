@@ -35,86 +35,44 @@
    "keys": [
     {
      "t": 0.0,
-     "pose": {
-      "rider_leg_fl": [
-       -14,
-       0,
-       0
-      ],
-      "rider_leg_br": [
-       -14,
-       0,
-       0
-      ],
-      "rider_leg_fr": [
-       12,
-       0,
-       0
-      ],
-      "rider_leg_bl": [
-       12,
-       0,
-       0
-      ]
-     }
+     "pose": {}
     },
     {
      "t": 1.0,
      "pose": {
-      "rider_leg_fl": [
-       12,
-       0,
-       0
-      ],
-      "rider_leg_br": [
-       12,
-       0,
-       0
-      ],
-      "rider_leg_fr": [
-       -14,
-       0,
-       0
-      ],
-      "rider_leg_bl": [
-       -14,
-       0,
-       0
-      ],
       "rider_horse": {
+       "rotation": [
+        0,
+        0,
+        1.5
+       ],
        "position": [
         0,
-        0.5,
+        0.6,
         0
        ]
-      }
+      },
+      "rider_neck": [
+       -5,
+       0,
+       0
+      ],
+      "rider_head": [
+       4,
+       0,
+       0
+      ],
+      "rider_knight": [
+       0,
+       0,
+       -1.5
+      ]
      },
      "ease": "in_out"
     },
     {
      "t": 2.0,
-     "pose": {
-      "rider_leg_fl": [
-       -14,
-       0,
-       0
-      ],
-      "rider_leg_br": [
-       -14,
-       0,
-       0
-      ],
-      "rider_leg_fr": [
-       12,
-       0,
-       0
-      ],
-      "rider_leg_bl": [
-       12,
-       0,
-       0
-      ]
-     },
+     "pose": {},
      "ease": "in_out"
     }
    ],
@@ -598,18 +556,11 @@
         0
        ]
       },
-      "rider_pole": {
-       "rotation": [
-        0,
-        0,
-        85
-       ],
-       "position": [
-        0,
-        0,
-        0
-       ]
-      }
+      "rider_pole": [
+       0,
+       0,
+       4
+      ]
      },
      "ease": "in_cubic"
     },
@@ -628,18 +579,11 @@
         0
        ]
       },
-      "rider_pole": {
-       "rotation": [
-        0,
-        0,
-        88
-       ],
-       "position": [
-        0,
-        0,
-        0
-       ]
-      }
+      "rider_pole": [
+       0,
+       0,
+       0
+      ]
      },
      "ease": "out"
     }
@@ -670,18 +614,11 @@
         0
        ]
       },
-      "rider_pole": {
-       "rotation": [
-        0,
-        0,
-        88
-       ],
-       "position": [
-        0,
-        0,
-        0
-       ]
-      }
+      "rider_pole": [
+       0,
+       0,
+       0
+      ]
      }
     },
     {
