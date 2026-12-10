@@ -1,5 +1,5 @@
 {
-  "_comment": "#2880: Burnt keeps the burn (char that greens again) and the generic char set; its flags, extinguisher, fire barrel, soot, golden-apple route and per-vanilla-species doors are cut (ledger burnt.csv). The smoke detector keeps its own recipe until the Act 3 pack recipe lands (#3068).",
+  "_comment": "#2880: Burnt keeps the burn (char that greens again) and the generic char set; its flags, extinguisher, fire barrel, soot, golden-apple route and per-vanilla-species doors are cut (ledger burnt.csv). The smoke detector's recipe is the pack's Act 3 one at the same id (data/burnt/recipe/smoke_detector.json: brass casing, redstone and a charcoal wafer at the workbench, #3068), so it is not removed here.",
   "remove": [
     "burnt:*_flag_recipe",
     "burnt:extinguisher_recipe",

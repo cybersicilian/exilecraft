@@ -28,7 +28,8 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * carries it to the gap in hand and sets it. A plan for air (a town's builder clearing its site, #2519) it walks to and
  * takes down into the stores. A gap someone else has since filled is struck off, and one another crew has taken
  * (MineTorio's robots, #1911) is left to it, while a gap a mender takes holds the other crews off ({@link CoreRepairs}),
- * so a broken block is mended once. Nothing is set without its block from the stores.
+ * so a broken block is mended once. Burnt's char left in a gap is cleared and the block set back once the fire is out
+ * (#3068). Nothing is set without its block from the stores.
  */
 public final class Mender extends Work {
     /** How far a mender looks for gaps... */
@@ -70,12 +71,13 @@ public final class Mender extends Work {
         for (GapBook.Gap d : near.subList(0, Math.min(LOOK, near.size()))) {
             BlockState now = level.getBlockState(d.pos());
             boolean done = d.state().isAir() ? !PlanBook.clearable(level, d.pos(), now) // a take-down: gone, or not ours to take
-                    : now.equals(d.state()) || !now.canBeReplaced(); // already there, or something else stands there now
+                    : now.equals(d.state()) || !now.canBeReplaced() && !DamageLedger.burnt(now); // already there, or something else stands there now
             if (done) {
                 from.clear(d.pos());
                 continue;
             }
             if (upperWaitingOnLower(from, d)) continue;
+            if (DamageLedger.stillBurning(now)) continue; // Burnt's fire is still at it (#3068)
             if (CoreRepairs.claimed(level, d.pos())) continue; // the robots have it (#1911)
             if (duty == Alarm.Duty.SAFE_GAPS && !hostiles(level, new net.minecraft.world.phys.AABB(d.pos()).inflate(Alarm.GAP_CLEAR)).isEmpty()) {
                 continue; // in battle, no gap with a hostile near it
@@ -148,7 +150,8 @@ public final class Mender extends Work {
     }
 
     private void place(ServerLevel level, GapBook.Gap d) {
-        if (level.getBlockState(d.pos()).canBeReplaced()) {
+        BlockState now = level.getBlockState(d.pos());
+        if (now.canBeReplaced() || DamageLedger.burnt(now) && !DamageLedger.stillBurning(now)) { // char is cleared away (#3068)
             BlockState set = d.mended();
             level.setBlock(d.pos(), set, 3);
             SoundType sound = set.getSoundType(level, d.pos(), mob);

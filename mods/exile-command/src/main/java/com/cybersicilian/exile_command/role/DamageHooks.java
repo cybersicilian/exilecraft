@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 /**
  * Feeds the {@link DamageLedger}: explosions not set off by a player (event), blocks a mob destroys
  * ({@code mixin/LevelDestroyBlockMixin}), doors a mob breaks down ({@code mixin/BreakDoorGoalMixin}) and blocks fire
- * burns out ({@code mixin/FireBurnOutMixin}). A player
+ * burns out ({@code mixin/FireBurnOutMixin}, and Burnt's own burns through {@code mixin/BurntCharMixin}). A player
  * placing a block on a recorded spot clears it: the player rebuilt it, or wants something else there. Rebuilding it
  * with the same block while the town is at battle trains Siegecraft ({@code exile_command:repair_defence}, #915).
  */
@@ -39,6 +39,20 @@ public final class DamageHooks {
     /** Fire is about to burn out the block at {@code pos} ({@code mixin/FireBurnOutMixin}). */
     public static void burnsOut(Level level, BlockPos pos) {
         if (level instanceof ServerLevel server) DamageLedger.get(server).record(server, pos);
+    }
+
+    /**
+     * {@code next} is about to replace the block at {@code pos} ({@code mixin/BurntCharMixin}): when it is one of Burnt's
+     * fire stages or char and what stands there is not, Burnt's fire is taking the block, and the town records it as
+     * fire burning it out (#3068); not grassy ground, which Burnt greens again itself. Cheap first: most block changes
+     * stop at the mod check or the namespace.
+     */
+    public static void charred(Level level, BlockPos pos, BlockState next) {
+        if (!DamageLedger.BURNT || !(level instanceof ServerLevel server) || !DamageLedger.burnt(next)) return;
+        BlockState now = level.getBlockState(pos);
+        if (DamageLedger.burnt(now)) return; // a later stage of a burn already recorded
+        if (now.is(GapBook.MENDED_WITH_DIRT)) return; // burnt ground greens again by itself (Burnt's recovery)
+        DamageLedger.get(server).record(server, pos);
     }
 
     public static void onDetonate(ExplosionEvent.Detonate event) {

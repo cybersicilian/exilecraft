@@ -36,6 +36,22 @@ public final class DamageLedger extends GapBook {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(DamageLedger::new, DamageLedger::load, null), NAME);
     }
 
+    /** Whether Burnt is in the pack: its fire leaves wreckage of its own blocks in a gap (#3068). */
+    public static final boolean BURNT = ModList.get().isLoaded("burnt");
+
+    /** One of Burnt's blocks (a burn stage, its fire, char, a collapsed log): what its fire leaves where a block stood. */
+    public static boolean burnt(BlockState s) {
+        return BURNT && "burnt".equals(s.getBlock().builtInRegistryHolder().key().location().getNamespace());
+    }
+
+    /** Burnt's fire still at work there (smoldering, blazing, embers, flames): a mender waits for it to go out. */
+    public static boolean stillBurning(BlockState s) {
+        if (!burnt(s)) return false;
+        String path = s.getBlock().builtInRegistryHolder().key().location().getPath();
+        return path.startsWith("smoldering_") || path.startsWith("blazing_") || path.startsWith("ember_")
+                || path.contains("fire") || path.contains("flame");
+    }
+
     /** Whether a block standing here now would be recorded if a mob or blast took it. */
     public static boolean worthMending(ServerLevel level, BlockPos pos, BlockState s) {
         if (s.isAir() || !s.getFluidState().isEmpty() || s.hasBlockEntity() || s.is(NOT_MENDED)) return false;

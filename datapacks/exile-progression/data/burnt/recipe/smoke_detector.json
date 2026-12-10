@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "burnt"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "group": "burnt",
+  "category": "redstone",
+  "pattern": [
+    " c ",
+    "rBr"
+  ],
+  "key": {
+    "c": {
+      "item": "minecraft:charcoal"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "burnt:smoke_detector"
+  }
+}
