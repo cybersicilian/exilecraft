@@ -243,6 +243,10 @@ public final class HudPlate {
         float dt = lastFrame == 0 ? 1f : Math.min(1f, (now - lastFrame) / 1000f);
         lastFrame = now;
         int w = g.guiWidth(), h = g.guiHeight();
+        if (seenFor != p) {   // joined or respawned: name the bars again
+            seenFor = p;
+            FIRST_SEEN.clear();
+        }
         int rightRows = 0;
         for (HudSide side : HudSide.values()) {
             boolean left = side == HudSide.LEFT;
@@ -279,6 +283,7 @@ public final class HudPlate {
             HudWing.Feather f = new HudWing.Feather(top, tall, CrownLayout.BAR_W, 0f, colour);
             HudWing.feather(g, w, h, left, f, 0, 0);
             if (last != null) HudWing.socket(g, w, h, left, f, last, DuskArt.argb(Dusk.TEXT, 90), 0);
+            if (last != null) HudWing.label(g, w, h, left, f, name(row.id), labelAlpha(row.id, now));
             return;
         }
         VITAL_GLYPHS.put(row.id, r.glyph());
@@ -290,8 +295,39 @@ public final class HudPlate {
         HudWing.Feather f = new HudWing.Feather(top, tall, CrownLayout.BAR_W, shown, colour);
         HudWing.feather(g, w, h, left, f, dx, ring);
         HudWing.socket(g, w, h, left, f, r.glyph(), ink(r, breath), dx);
+        HudWing.label(g, w, h, left, f, name(row.id), labelAlpha(row.id, now));
         float ahead = Fidelity.ahead(r.fraction(), trend(row.id, r.fraction(), now));
         if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) HudWing.mark(g, w, h, left, f, ahead, dx, DuskArt.argb(Dusk.GILT_HI, 150));
+    }
+
+    /** How long a bar's name shows the first time it appears after you join or respawn, and its fade. */
+    static final long LABEL_MS = 5000, LABEL_FADE_MS = 600;
+    /** When each bar first showed for this player entity; cleared on join and respawn, so the names show again. */
+    static final Map<ResourceLocation, Long> FIRST_SEEN = new HashMap<>();
+    static final Map<ResourceLocation, net.minecraft.network.chat.Component> NAMES = new HashMap<>();
+    static LocalPlayer seenFor;
+
+    /**
+     * A bar's name: {@code hud.<namespace>.<path>} in the language file ({@code /} as {@code .}), else its id's last
+     * word, so another mod's gauge is named without a key.
+     */
+    static net.minecraft.network.chat.Component name(ResourceLocation id) {
+        return NAMES.computeIfAbsent(id, k -> {
+            String path = k.getPath(), last = path.substring(path.lastIndexOf('/') + 1).replace('_', ' ');
+            String plain = last.isEmpty() ? path : Character.toUpperCase(last.charAt(0)) + last.substring(1);
+            return net.minecraft.network.chat.Component.translatableWithFallback(
+                    "hud." + k.getNamespace() + "." + path.replace('/', '.'), plain);
+        });
+    }
+
+    /**
+     * How strongly a bar's name shows: fully while Alt is held (the key that shows words for icons everywhere,
+     * {@code IconLine.words}), and for {@link #LABEL_MS} the first time the bar appears after you join or respawn.
+     */
+    static int labelAlpha(ResourceLocation id, long now) {
+        if (com.cybersicilian.exile_core.ui.client.IconLine.words()) return 255;
+        long left = FIRST_SEEN.computeIfAbsent(id, k -> now) + LABEL_MS - now;
+        return left <= 0 ? 0 : Math.round(255 * Mth.clamp(left / (float) LABEL_FADE_MS, 0f, 1f));
     }
 
     /** Each vital's last colour, so an empty feather keeps its own tint. */
@@ -339,6 +375,7 @@ public final class HudPlate {
                 ease(row.id, r.fraction(), dt), Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f));
         HudWing.feather(g, w, h, left, f, dx, ring);
         HudWing.socket(g, w, h, left, f, r.glyph(), ink(r, breath), dx);
+        HudWing.label(g, w, h, left, f, name(row.id), labelAlpha(row.id, now));
         if (r.signal() == HudGauge.Signal.READY) {
             int inner = CrownLayout.rowOuter(h, f.top()) - CrownLayout.ROW_W - 3;
             int[] s = CrownLayout.span(w, left, inner, inner + 1);

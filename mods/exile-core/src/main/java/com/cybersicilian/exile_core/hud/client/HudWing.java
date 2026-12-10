@@ -117,4 +117,19 @@ final class HudWing {
         String n = Integer.toString(level);
         g.drawString(font, n, cx - (font.width(n) - 1) / 2, y0 + 2, ink, true);
     }
+
+    /**
+     * A feather's name beside its socket, on the outer side, on a dark tag (Ian, 2026-12-10: "I'm still not sure what
+     * some of those bars are"). {@code alpha} fades it in and out; the left wing's names end at the socket.
+     */
+    static void label(GuiGraphics g, int w, int h, boolean left, Feather f, net.minecraft.network.chat.Component name, int alpha) {
+        if (alpha <= 8) return;
+        Font font = Minecraft.getInstance().font;
+        int mid = CrownLayout.socketMid(f.top(), f.tall());
+        int from = CrownLayout.vitalOuter(h, mid) + CrownLayout.SOCKET_GAP + CrownLayout.SOCKET_W + 3;
+        int tw = font.width(name);
+        int x = left ? Math.max(2, w / 2 - from - tw) : Math.min(w - 2 - tw, w / 2 + from), y = mid - 3;
+        g.fill(x - 2, y - 1, x + tw + 1, y + 8, DuskArt.argb(Dusk.EDGE, Math.round(alpha * 0.7f)));
+        g.drawString(font, name, x, y, DuskArt.argb(Bezel.mix(f.colour(), Dusk.TEXT, 0.55f), Math.max(alpha, 9)), true);
+    }
 }

@@ -8487,5 +8487,19 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "Make the netherite spell book, the last and largest.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "A netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "hud.exile_core.health": "Health",
+  "hud.exile_core.stamina": "Stamina",
+  "hud.exile_core.mana": "Mana",
+  "hud.exile_core.calories": "Calories",
+  "hud.exile_core.air": "Air",
+  "hud.exile_core.mount": "Mount",
+  "hud.exile_core.jump": "Jump",
+  "hud.exile_core.adrenaline": "Adrenaline",
+  "hud.exile_core.continence": "Bladder",
+  "hud.exile_core.casting": "Casting",
+  "hud.exile_core.ars_mana": "Glyph mana",
+  "hud.exile_core.instrument.heading": "Heading",
+  "hud.exile_core.instrument.hour": "Hour",
+  "hud.exile_core.instrument.depth": "Depth"
 }
