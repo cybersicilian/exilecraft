@@ -32,7 +32,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Slice 3 (#2525): the RBMK's blocks, items and block entities. Columns ({@link ColumnType}), lid, biological shield,
- * console and its world panel (lever, AZ-5, gauge, keypad), the cooling tower and meltdown debris; fuel rods and neutron
+ * console and its world panel (lever, AZ-5, gauge, keypad), the cooling tower, the fuel crane and meltdown debris; fuel rods and neutron
  * sources ({@link RodSpec}) and the tritium cell the outgasser fills.
  */
 public final class RbmkRegistry {
@@ -74,6 +74,8 @@ public final class RbmkRegistry {
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(4f, 12f).sound(SoundType.STONE).requiresCorrectToolForDrops());
     public static final DeferredBlock<DebrisBlock> DEBRIS = block("rbmk_debris", DebrisBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3f, 6f).sound(SoundType.BASALT).lightLevel(s -> 4));
+    /** The fuel crane and its rack, the autoloader (#2774). */
+    public static final DeferredBlock<Crane.CraneBlock> CRANE = block("rbmk_crane", Crane.CraneBlock::new, steel());
 
     public static final Map<RodSpec, DeferredItem<FuelRodItem>> ROD_ITEMS = new EnumMap<>(RodSpec.class);
 
@@ -100,6 +102,9 @@ public final class RbmkRegistry {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoolingTower.TowerEntity>> TOWER_BE = BLOCK_ENTITIES.register("rbmk_cooling_tower",
             () -> BlockEntityType.Builder.of(CoolingTower.TowerEntity::new, COOLING_TOWER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Crane.CraneEntity>> CRANE_BE = BLOCK_ENTITIES.register("rbmk_crane",
+            () -> BlockEntityType.Builder.of(Crane.CraneEntity::new, CRANE.get()).build(null));
 
     private RbmkRegistry() {}
 
@@ -126,6 +131,7 @@ public final class RbmkRegistry {
 
     private static void capabilities(RegisterCapabilitiesEvent e) {
         e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TOWER_BE.get(), (be, side) -> be);
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CRANE_BE.get(), (be, side) -> be.rack());
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent e) {

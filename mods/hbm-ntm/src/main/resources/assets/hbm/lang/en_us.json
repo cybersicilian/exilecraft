@@ -26,6 +26,7 @@
   "block.hbm.rbmk_lid": "RBMK Column Lid",
   "block.hbm.rbmk_shield": "Biological Shield",
   "block.hbm.rbmk_cooling_tower": "Cooling Tower Return",
+  "block.hbm.rbmk_crane": "RBMK Fuel Crane",
   "block.hbm.rbmk_debris": "Reactor Debris",
   "block.hbm.rbmk_console": "RBMK Console",
   "block.hbm.rbmk_az5": "AZ-5 Button",

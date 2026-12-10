@@ -24,7 +24,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * contamination; AZ-5 drives the rods in and holds them; a speed upgrade drives rods faster; a boiler column next to a
  * hot core shows Create a heater level. Breeders (#2775): a breeder rod between neutron sources comes out as the fuel it
  * bred, and breeds more under a yield upgrade. Shape (#2776): a strip core padded out to the square with blank columns
- * burns exactly as the bare strip, so the square templates lose no core shape.
+ * burns exactly as the bare strip, so the square templates lose no core shape. Crane (#2774): with nobody at the lid, the
+ * fuel crane swaps a spent rod into storage for a fresh one from its rack, faster under a speed upgrade.
  */
 @GameTestHolder(HbmNtm.MODID)
 @PrefixGameTestTemplate(false)
@@ -242,5 +243,47 @@ public final class RbmkGameTest {
         h.assertTrue(!square.melted() && !strip.melted(), "a three-rod strip melted down");
         h.assertTrue(b > 0 && Math.abs(a - b) <= b * 1e-9, "the blank-padded strip burned " + a + ", the bare strip " + b);
         h.succeed();
+    }
+
+    /**
+     * #2774: with nobody at the lid, the fuel crane lifts a spent rod into the storage column and lowers a fresh one from
+     * its rack into the emptied fuel column; a speed upgrade makes each move quicker.
+     */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void craneSwapsSpentRodFasterUnderSpeed(GameTestHelper h) {
+        ColumnType F = ColumnType.FUEL, S = ColumnType.STORAGE;
+        List<BlockPos> cells = build(h, new ColumnType[][] {{F, S}});
+        BlockPos at = new BlockPos(0, 3, 0);
+        h.setBlock(at, RbmkRegistry.CRANE.get());
+        Crane.CraneEntity crane = (Crane.CraneEntity) h.getLevel().getBlockEntity(h.absolutePos(at));
+        ReactorUpgrades was = ReactorUpgrades.get();
+        try {
+            int slow = craneSwapTicks(h, cells, crane);
+            ReactorUpgrades.install((level, console) -> new Boost(2, 1, 1, Boost.BASE_GRID, 1));
+            int quick = craneSwapTicks(h, cells, crane);
+            h.assertTrue(slow > 0, "the crane never swapped the spent rod");
+            h.assertTrue(quick > 0 && quick * 1.5 < slow, "a speed upgrade swapped in " + quick + " ticks, without it " + slow);
+        } finally {
+            ReactorUpgrades.install(was);
+        }
+        h.succeed();
+    }
+
+    /** Loads a spent rod and racks a fresh one, opens the reactor afresh, and counts crane ticks to the swap (-1 never). */
+    private static int craneSwapTicks(GameTestHelper h, List<BlockPos> cells, Crane.CraneEntity crane) {
+        ColumnBlockEntity fuel = column(h, 0, 0), store = column(h, 1, 0);
+        fuel.takeRod();
+        while (!store.takeRod().isEmpty()) store.setChanged();
+        load(h, 0, 0, new Rod(RodSpec.MEU, 0, 0, 20, 20));
+        h.assertTrue(crane.rack().insertItem(0, new ItemStack(RbmkRegistry.ROD_ITEMS.get(RodSpec.MEU).get()), false).isEmpty(), "the rack took no rod");
+        RbmkReactors.close(h.getLevel(), h.absolutePos(new BlockPos(0, 1, 0)));
+        RbmkReactor r = open(h, cells);
+        r.tick();
+        for (int t = 1; t <= Crane.MOVE_TICKS * 6; t++) {
+            crane.tick(h.getLevel());
+            Rod now = fuel.peekRod();
+            if (now != null && !Crane.spent(now) && store.peekRod() != null) return t;
+        }
+        return -1;
     }
 }

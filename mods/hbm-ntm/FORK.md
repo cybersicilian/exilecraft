@@ -53,6 +53,7 @@ rows: `docs/progression/ledger/nuclear.csv`.
 | `rbmk/LidBlock` | `RBMKBase` lid states | a lid block you load through; a column without its lid leaks contamination |
 | `rbmk/ControlBlocks`, `DisplayBlock` | `TileEntityRBMKConsole`, `RBMKAZ5`, `RBMKKeypad`, `RBMKDisplay` | a world panel of separate blocks (lever of four notches, AZ-5, heat gauge, four-key band keypad) instead of the console GUI |
 | `rbmk/CoolingTower` | `MachineCoolingTower` | drain-only water return of the boilers' condensate |
+| `rbmk/Crane` (2026-12-10, #2774) | `TileEntityCraneConsole`, `TileEntityRBMKAutoloader` | merged into one block with no player seat: it swaps spent rods into storage, loads fresh ones from a hopper-fed rack and gives cooled rods out, each move timed by the speed upgrade |
 | `rbmk/Meltdown` | `TileEntityRBMKBase.meltdown`, `spawnDebris` | local: lids flung as debris, columns to debris, the console wrecked, an entity-only blast, contamination through `ContaminationSink` (SPILL) |
 | `rbmk/Outgassing` | `RBMKOutgasserRecipes` | lithium to `hbm:tritium_cell`, bismuth to ChemLib's polonium |
 | `api/ReactorUpgrades`, `api/ReactorCrew` | none | seams Exile Core fills: upgrades as a `Boost`, Engineering XP and refusal cues |
