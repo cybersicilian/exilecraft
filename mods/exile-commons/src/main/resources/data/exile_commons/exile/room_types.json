@@ -859,7 +859,7 @@
   "barracks": {
     "act": 1,
     "group": "civic",
-    "bonus": 5.0,
+    "bonus": 10.0,
     "requires": [
       {
         "need": "bed_3",

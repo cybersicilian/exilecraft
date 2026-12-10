@@ -2,7 +2,7 @@
   "brewinandchewin:keg": {
     "category": "pot",
     "value": 6,
-    "room": "kitchen",
+    "room": "any",
     "act": 1
   },
   "brewinandchewin:heating_cask": {

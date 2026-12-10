@@ -1,0 +1,72 @@
+{
+  "chapel": {
+    "want": {"nave [3,1,4,12,10,16]": "chapel"},
+    "why": "The cross-plan chapel (tag praying) held only chests; an altar in the apse and four spruce benches in the transept arms make the nave a Chapel. The altar is Alex's Caves' abyssal altar, the only non-dark altar the furniture table knows.",
+    "edits": [
+      {"file": "a_5", "pos": [7, 1, 15], "block": "alexscaves:abyssal_altar"},
+      {"file": "a_5", "pos": [4, 1, 9], "block": "handcrafted:spruce_bench", "props": {"facing": "east"}},
+      {"file": "a_5", "pos": [4, 1, 10], "block": "handcrafted:spruce_bench", "props": {"facing": "east"}},
+      {"file": "a_5", "pos": [11, 1, 9], "block": "handcrafted:spruce_bench", "props": {"facing": "west"}},
+      {"file": "a_5", "pos": [11, 1, 10], "block": "handcrafted:spruce_bench", "props": {"facing": "west"}}
+    ]
+  },
+  "fortress_a_barracks": {
+    "want": {"bunks [18,4,25,25,6,28]": "barracks"},
+    "why": "The fortress barracks' four-bed room read as a plain Bunkroom; a weapon rack and an armour rack by the east wall make it a Barracks.",
+    "edits": [
+      {"file": "a_3", "pos": [25, 4, 25], "block": "exile_core:weapon_rack", "props": {"facing": "west"}},
+      {"file": "a_3", "pos": [25, 4, 26], "block": "exile_core:armour_rack", "props": {"facing": "west"}}
+    ]
+  },
+  "dressmaker": {
+    "want": {"upstairs [8,5,6,13,7,12]": "weaving_room", "downstairs [8,1,7,13,3,12]": "bunkroom"},
+    "why": "The dressmaker (tag loom, Tailor) kept its upstairs as a chest store; two loom tables between the north doors make it the Weaving Room, the family keeps the bunkroom below.",
+    "edits": [
+      {"file": "a_4", "pos": [10, 5, 6], "block": "chipped:loom_table", "props": {"facing": "south"}},
+      {"file": "a_4", "pos": [11, 5, 6], "block": "chipped:loom_table", "props": {"facing": "south"}}
+    ]
+  },
+  "farm": {
+    "want": {"east store [11,1,13,17,5,17]": "granary", "house [4,1,3,8,6,11]": "bunkroom"},
+    "why": "The farmer's raised east storeroom is where the harvest goes; a basket and a storage jar make it a Granary.",
+    "edits": [
+      {"file": "a_5", "pos": [11, 2, 16], "block": "exile_core:basket"},
+      {"file": "a_5", "pos": [16, 2, 15], "block": "exile_core:storage_jar"}
+    ]
+  },
+  "workshop": {
+    "want": {"workroom [4,1,2,6,4,6]": "workshop"},
+    "why": "The central workshop (tag centralworkshop) was only a chest store; a crafting station and a part builder clear of its four doors make it a Workshop.",
+    "edits": [
+      {"file": "a_3", "pos": [4, 1, 2], "block": "tconstruct:crafting_station", "props": {"facing": "east"}},
+      {"file": "a_3", "pos": [4, 1, 6], "block": "tconstruct:part_builder", "props": {"facing": "east"}}
+    ]
+  },
+  "inn": {
+    "want": {"front room [4,1,3,11,6,6]": "tavern", "rooms": "bedroom"},
+    "why": "The inn (tags inn, leisure) had guest bedrooms but its front hall read as a store; a bar counter, a table and seats make the hall the Tavern.",
+    "edits": [
+      {"file": "a_4", "pos": [4, 1, 3], "block": "brewery:bar_counter", "props": {"facing": "south"}},
+      {"file": "a_4", "pos": [6, 1, 6], "block": "handcrafted:spruce_table"},
+      {"file": "a_4", "pos": [4, 1, 6], "block": "handcrafted:spruce_chair", "props": {"facing": "east"}},
+      {"file": "a_4", "pos": [7, 1, 6], "block": "handcrafted:spruce_chair", "props": {"facing": "west"}},
+      {"file": "a_4", "pos": [7, 1, 4], "block": "handcrafted:spruce_chair", "props": {"facing": "west"}},
+      {"file": "a_4", "pos": [4, 5, 3], "block": "handcrafted:spruce_bench", "props": {"facing": "south"}}
+    ]
+  },
+  "church_a_warehouse": {
+    "want": {"store [24,5,4,27,9,7]": "storehouse"},
+    "why": "The church's warehouse wing left its west room empty (no type); four barrels in its corners make it the Storehouse.",
+    "edits": [
+      {"file": "a_4", "pos": [24, 5, 4], "block": "minecraft:barrel", "props": {"facing": "up"}},
+      {"file": "a_4", "pos": [27, 5, 4], "block": "minecraft:barrel", "props": {"facing": "up"}},
+      {"file": "a_4", "pos": [24, 5, 7], "block": "minecraft:barrel", "props": {"facing": "up"}},
+      {"file": "a_4", "pos": [27, 5, 7], "block": "minecraft:barrel", "props": {"facing": "up"}}
+    ]
+  },
+  "archives": {
+    "want": {"hall [3,1,5,16,9,13]": "library"},
+    "why": "The archives already read as a Library; listed so a later change that breaks it shows.",
+    "edits": []
+  }
+}

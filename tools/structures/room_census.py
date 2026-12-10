@@ -8,6 +8,9 @@ ported from `RoomTypeRules` and the data types from `room_types.json`. Light, cl
 source in the room makes it lit; no cold, no animals), so treat a verdict on those as a hint.
 
     python3 -I tools/structures/room_census.py PATH...            # rooms of each .nbt (or every .nbt under a folder)
+    python3 -I tools/structures/room_census.py --jars pack-run/client/mods [--only NS:] [--rooms-only] [--json OUT]
+                                                    # every template that spawns in the world (the pack's override where
+                                                    # it ships one, else the mod jar's own)
     python3 -I tools/structures/room_census.py --blueprints STYLE [--only ID] [--last]
                                                     # a Command style's buildings stage by stage (each stage laid over
                                                     # the ones before), with each blueprint's tags and trades
@@ -22,6 +25,7 @@ import glob
 import json
 import os
 import re
+import zipfile
 import sys
 from collections import Counter, deque
 from pathlib import Path
@@ -104,6 +108,23 @@ def _tag_ids(path):
 
 TAGS = ROOT / "mods/exile-core/src/main/resources/data/exile_core/tags/block"
 WORK_TAG = _tag_ids(TAGS / "work_blocks.json")
+
+
+def _fixture_words() -> set[str]:
+    """Work fixtures the room catalogue names. A template stores no block data for a fixture placed by hand (or by
+    room_fit.py), though the game gives it its block entity when the piece is placed; these count as work blocks."""
+    cat = json.load(open(ROOT / "mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json"))
+    words: set[str] = set()
+    for k, e in cat.items():
+        if k.startswith("_"):
+            continue
+        for g in e.get("requires", []):
+            words.update(g.get("work", []))
+        words.update(e.get("weights", {}).get("work", {}))
+    return words
+
+
+FIXTURE_WORDS = _fixture_words()
 WORKROOM = {Path(f).stem: _tag_ids(f) for f in glob.glob(str(TAGS / "workroom/*.json"))}
 
 
@@ -111,8 +132,8 @@ def kind(name: str) -> str:
     path = name.split(":")[-1]
     if path.endswith(("_door", "trapdoor", "fence_gate")):
         return "DOOR"
-    if "glass" in path:
-        return "WINDOW"
+    if "glass" in path and furniture(name) is None and not any(f in name for f in FIXTURE_WORDS):
+        return "WINDOW"  # the game asks the glass tags; a glassblower's bench is not a window
     row = furniture(name)
     if row is not None:
         # LevelBlockGrid: a full block of decor (a Chipped variant, a timber frame) is wall; guessed by its shape name
@@ -139,11 +160,48 @@ def rewrite(at: dict) -> dict:
     return out
 
 
+def raw(path: str) -> bytes:
+    """A template's bytes: a file, or ``JAR!entry`` inside a mod jar."""
+    if "!" in path:
+        jar, entry = path.split("!", 1)
+        with zipfile.ZipFile(jar) as z:
+            return z.read(entry)
+    return open(path, "rb").read()
+
+
+TEMPLATE_ENTRY = re.compile(r"^data/([^/]+)/structures?/(.+)\.nbt$")
+OVERRIDES = ROOT / "datapacks"
+
+
+def override_of(ns: str, rel: str) -> str | None:
+    """The pack's own copy of a mod's template (a data pack override), if it ships one: that copy is what spawns."""
+    for pack in sorted(OVERRIDES.glob("*/data")):
+        for folder in ("structure", "structures"):
+            f = pack / ns / folder / f"{rel}.nbt"
+            if f.exists():
+                return str(f)
+    return None
+
+
+def jar_templates(mods: str):
+    """Every structure template in a mods folder, as (ns:path, readable path): the pack's override where it has one."""
+    for jar in sorted(glob.glob(os.path.join(mods, "*.jar"))):
+        try:
+            z = zipfile.ZipFile(jar)
+        except (zipfile.BadZipFile, OSError):
+            continue
+        with z:
+            for name in z.namelist():
+                m = TEMPLATE_ENTRY.match(name)
+                if m:
+                    yield f"{m.group(1)}:{m.group(2)}", override_of(m.group(1), m.group(2)) or f"{jar}!{name}"
+
+
 def load(*paths: str) -> tuple[tuple, dict]:
     """A template's blocks; several paths are a Command building's stages, each laid over the last."""
     at, size = {}, None
     for path in paths:
-        root = read_nbt(open(path, "rb").read())
+        root = read_nbt(raw(path))
         has_nbt = {tuple(b["pos"]) for b in root.get("blocks") or [] if b.get("nbt")}
         for x, y, z, n, p in blocks_of(root):
             if n != "minecraft:structure_void":
@@ -157,6 +215,8 @@ def rooms(size, at):
     seen_all, out = set(), []
 
     def cell(p):
+        if p[1] < 0 and 0 <= p[0] < sx and 0 <= p[2] < sz:
+            return "WALL"  # below the template is the ground it stands on (a pot sunk into the floor is not a leak)
         if not (0 <= p[0] < sx and 0 <= p[1] < sy and 0 <= p[2] < sz):
             return "OUT"
         b = at.get(p)
@@ -206,7 +266,7 @@ def summary(cells, doors, windows, shell, at):
         if row and props.get("part") != "foot" and props.get("half") != "upper":  # LevelBlockGrid counts a bed once
             furn[row["category"]] += 1
             hints[row.get("room", "any")] += 1
-        if (nbt or name in WORK_TAG) and not name.endswith("_bed"):
+        if (nbt or name in WORK_TAG or any(f in name for f in FIXTURE_WORDS)) and not name.endswith("_bed"):
             work.add(name)
         for fam, ids in WORKROOM.items():
             if name in ids:
@@ -271,8 +331,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="*")
     ap.add_argument("--blueprints")
-    ap.add_argument("--only", help="one blueprint id")
+    ap.add_argument("--only", help="one blueprint id; with --jars, a template id prefix such as yungs_better_mineshafts:")
     ap.add_argument("--last", action="store_true", help="only each variant's finished building (its last stage)")
+    ap.add_argument("--jars", help="a mods folder: every template in its jars (the pack's override where it ships one)")
+    ap.add_argument("--rooms-only", action="store_true", help="with --jars, print only templates holding a room")
     ap.add_argument("--json")
     a = ap.parse_args()
     report = {}
@@ -286,6 +348,18 @@ def main() -> None:
             label = f"{bp['id']} ({os.path.basename(path)[0]}) [{bp.get('category')}; tags {','.join(bp.get('tags', []))}; trades {','.join(bp.get('trades', []))}] stage {stage['stage']} act {stage.get('act')}  {os.path.relpath(path, ROOT)}"
             show(path, rs, label)
             report[os.path.relpath(path, ROOT)] = {"blueprint": bp["id"], "tags": bp.get("tags", []), "rooms": rs}
+    if a.jars:
+        for tid, path in jar_templates(a.jars):
+            if a.only and not tid.startswith(a.only):
+                continue
+            try:
+                rs = judge(path)
+            except Exception as e:  # an unreadable or odd template is reported, not fatal
+                print(f"!! {tid}: {e}")
+                continue
+            if rs or not a.rooms_only:
+                show(path, rs, f"{tid}  {os.path.basename(path.split('!')[0])}")
+            report[tid] = {"path": path, "rooms": rs}
     for p in a.paths:
         files = sorted(glob.glob(os.path.join(p, "**/*.nbt"), recursive=True)) if os.path.isdir(p) else [p]
         for f in files:

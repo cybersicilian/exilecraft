@@ -2,7 +2,7 @@
   "brewery:bar_counter": {
     "category": "bar",
     "value": 3,
-    "room": "kitchen",
+    "room": "any",
     "act": 0
   },
   "brewery:barrel_head_right": {

@@ -1,0 +1,43 @@
+{
+  "_note": "Norman buildings fitted to the room each plainly is (#3198, docs/rooms.md). Fixtures go in each building's last stage.",
+  "armoury": {
+    "want": {"workroom [1,1,6,5,6,10]": "smithy", "lodging [1,1,1,5,6,4]": "bunkroom"},
+    "why": "The smith's armoury: its hearth-and-anvil room read as a kitchen (the iron anvil is not a smithy anvil), so two steel anvils stand at the west wall.",
+    "edits": [
+      {"file": "a_3", "pos": [1, 1, 8], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}},
+      {"file": "a_3", "pos": [1, 1, 10], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}}
+    ]
+  },
+  "weaverhouse": {
+    "want": {"workroom [1,1,1,5,6,6]": "weaving_room", "lodging [1,1,8,4,5,12]": "bunkroom"},
+    "why": "The tailor's house: its front room held only chests, so two loom tables stand at the west wall.",
+    "edits": [
+      {"file": "a_5", "pos": [2, 1, 3], "block": "chipped:loom_table", "props": {"facing": "east"}},
+      {"file": "a_5", "pos": [2, 1, 4], "block": "chipped:loom_table", "props": {"facing": "east"}}
+    ]
+  },
+  "carpenterhouse": {
+    "want": {"workroom [3,1,8,6,5,12]": "joinery", "lodging [2,1,2,12,7,6]": "bunkroom"},
+    "why": "The builder's carpentry: its back room held only chests, so a workbench and a carpenter's table stand in its east corners, clear of both doors.",
+    "edits": [
+      {"file": "a_4", "pos": [5, 1, 8], "block": "exile_core:workbench", "props": {"facing": "south"}},
+      {"file": "a_4", "pos": [5, 1, 12], "block": "chipped:carpenters_table", "props": {"facing": "north"}}
+    ]
+  },
+  "guardhouse": {
+    "want": {"guardroom [1,1,2,5,9,6]": "barracks"},
+    "why": "The watch's guardhouse: four beds, but the ladder shaft ran open to the lookout so it never closed; a spruce hatch over the ladder closes it, and a weapon rack and armour rack make it a barracks.",
+    "edits": [
+      {"file": "a_3", "pos": [5, 10, 2], "block": "minecraft:spruce_trapdoor", "props": {"facing": "south", "half": "bottom", "open": "false", "powered": "false", "waterlogged": "false"}},
+      {"file": "a_3", "pos": [4, 1, 2], "block": "exile_core:weapon_rack", "props": {"facing": "south"}},
+      {"file": "a_3", "pos": [1, 1, 5], "block": "exile_core:armour_rack", "props": {"facing": "east"}}
+    ]
+  },
+  "glassblower": {
+    "want": {"workroom [11,1,1,15,7,11]": "glassworks", "lodging [1,1,6,4,5,11]": "bunkroom"},
+    "why": "The glassblower's shop: its hearth room read as a kitchen, so a glassblower stands at the east wall. room_census.kind() reads any id with 'glass' in it as a window, so the census cannot see chipped:glassblower; the game (c:glass_blocks/panes tags) does.",
+    "edits": [
+      {"file": "a_5", "pos": [15, 1, 8], "block": "chipped:glassblower", "props": {"facing": "west"}}
+    ]
+  }
+}
