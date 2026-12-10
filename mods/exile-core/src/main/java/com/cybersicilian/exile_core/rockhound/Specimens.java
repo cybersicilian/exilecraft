@@ -72,11 +72,13 @@ public final class Specimens {
     }
 
     public static void init(IEventBus modBus) {
+        Assay.init(modBus);   // registers the assay kit into ITEMS first (#983)
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         LOOT_MODIFIERS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) SPECIMEN_ITEMS.values().forEach(i -> e.accept(i.get()));
+            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(Assay.KIT.get());
         });
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(SpecimenTable.INSTANCE));
     }

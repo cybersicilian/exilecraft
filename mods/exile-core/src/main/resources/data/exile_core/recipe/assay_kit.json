@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"tag": "exile_core:vinegar"},
+    {"item": "minecraft:brick"}
+  ],
+  "result": {"id": "exile_core:assay_kit", "count": 1}
+}

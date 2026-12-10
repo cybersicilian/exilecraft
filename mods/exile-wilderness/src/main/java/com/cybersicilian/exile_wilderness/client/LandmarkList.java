@@ -92,9 +92,9 @@ final class LandmarkList {
                 }
             }
         }
-        List<Place> now = AtlasPlaces.merge(seen);
-        if (!now.equals(places)) {
-            places = now;
+        List<Place> merged = AtlasPlaces.merge(seen);
+        if (!merged.equals(places)) {
+            places = merged;
         }
     }
 

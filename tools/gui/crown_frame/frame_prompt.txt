@@ -1,0 +1,13 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./frame_raw.png in the current directory and stop. Do not write code to draw it.
+
+The attached image is the style guide: follow its drawing style (Minecraft-style pixel art enlarged with hard square pixels, a one-pixel near-black outline, light from the top left, 4 to 6 clear shades per material in clean clusters, no gradients, dithering, noise or blur).
+
+Draw the ORNATE GILT FRAME PIECES of a video-game HUD that sits over the hotbar: an antique gold filigree frame on a dark smoky brown-black panel, regal and ornate but crisp and geometric, every slanted edge at exactly 45 degrees. Gold ramp: deep shade #7D6334, body #C9A45A, highlight #F0D58E; panel ramp: #080504, #1B1510, #2A2118. Details few and bold, at least two sprite pixels wide, so each still reads when reduced to the small sizes given.
+
+Flat pure magenta #FF00FF background everywhere, no grid lines, no text, letters, numbers, faces or creatures. 2 columns by 3 rows, each piece centred in its own equal cell, none touching a neighbour. Pieces, left to right, top to bottom (the size is what it will be reduced to, in game pixels; keep each piece's proportions exactly):
+1 a CREST: a wide low gold crown-like ornament with a small cut gem in its middle and scrolling filigree to both sides, flat along its bottom edge, 45 wide by 9 tall;
+2 a WING FINIAL: a gold end cap for the right-hand end of a bar slanted at 45 degrees (its left edge is a straight 45-degree diagonal rising to the right), with a pointed scroll flourish on its right, 14 wide by 15 tall;
+3 a SPINE CAP: a small gold bracket that caps the right end of a thin horizontal bar, flat on its left, a pointed scroll on its right, 9 wide by 7 tall;
+4 a BORDER STRIP: a seamless horizontally repeating gold filigree border band (its left and right ends meet when tiled), 32 wide by 4 tall;
+5 a PANEL TILE: a seamless dark brown-black panel with faint engraved filigree lines one shade lighter, tiling in both directions, 32 wide by 16 tall;
+6 a CORNER: a gold filigree corner piece joining a horizontal border (top) and a 45-degree diagonal border (right), 8 wide by 8 tall.

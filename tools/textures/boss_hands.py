@@ -2,14 +2,18 @@
 attention paid to their hand posing").
 
 ``SPECS[model]`` names the model's hands, the pose each takes when a clip says nothing, what each clip does with each
-hand over time, and the props held. ``posed(model, geo, clips)`` is the hook ``bosses.py`` and ``bake_clips.py`` call
-after ``unclip``: a model without a spec passes through untouched. Times are the clip's seconds; poses are
+hand over time, and the props held. ``posed(model, geo, clips, hide, skip)`` is the hook ``bosses.py`` and
+``bake_clips.py`` call after ``unclip``: a model without a spec passes through untouched. Closing a fist and turning a
+wrist onto a haft moves the prop off the path ``unclip`` cleared (Vohr's scythe fittings into her arm, #2161), so the
+clips are cleared once more after the hands are posed, with the fingers and what they hold left as posed
+(``carried``): the wrist and the joints above it turn instead, carrying fist and prop together. Times are the clip's seconds; poses are
 ``geo_hands.POSES`` names (rest, grip, fist, claw, splay, cup, point, clench), eased from one key to the next.
 """
 from __future__ import annotations
 
 from geo_grip import Prop
 from geo_hands import Follow, Hand, Hold, Link, Spec, posed as hands_posed
+from geo_unclip import unclip
 
 
 def bone_hand(side: str) -> Hand:
@@ -121,6 +125,32 @@ ANU = Spec(
 SPECS: dict[str, Spec] = {"dread_lich": LICH, "vohr_ym_terat": VOHR, "kaplan": KAPLAN, "anu": ANU}
 
 
-def posed(model: str, geo: dict, clips: dict) -> dict:
+def carried(model: str, geo: dict) -> set[str]:
+    """The bones a model's hands close and carry: everything under each palm (fingers, a held prop and its parts) and
+    the joints ``links`` flex. The palm itself is not among them: turning the wrist keeps the fist shut on its prop."""
     spec = SPECS.get(model)
-    return hands_posed(geo, clips, spec) if spec else clips
+    if spec is None:
+        return set()
+    children: dict[str, list[str]] = {}
+    for bone in geo["bones"]:
+        children.setdefault(bone.get("parent"), []).append(bone["name"])
+    out = set(spec.links)
+    for hand in spec.hands:
+        todo = list(children.get(hand.palm, []))
+        while todo:
+            name = todo.pop()
+            out.add(name)
+            todo.extend(children.get(name, []))
+    return out
+
+
+def posed(model: str, geo: dict, clips: dict, hide: set[str] | None = None, skip: set[str] = frozenset()) -> dict:
+    """``clips`` with the model's hands posed; given ``hide`` (``geo_unclip.still``) and ``skip`` (the clips left as
+    drafted), turned clear of itself again with the hands' work kept (see the module)."""
+    spec = SPECS.get(model)
+    if not spec:
+        return clips
+    out = hands_posed(geo, clips, spec)
+    if hide is not None:
+        out, _ = unclip(geo, out, hide, skip, keep=carried(model, geo))
+    return out

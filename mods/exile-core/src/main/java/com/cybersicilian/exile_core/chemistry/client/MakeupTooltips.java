@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.chemistry.MakeupData;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
+import com.cybersicilian.exile_core.rockhound.Assay;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -16,7 +17,6 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -115,15 +115,15 @@ public final class MakeupTooltips {
      */
     static @Nullable Component subtitle(ItemStack stack) {
         String id = id(stack);
+        if (Assay.hidden(id)) return Component.translatableWithFallback("exile_core.assay.unknown", "Unknown mineral")
+                .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);   // named once assayed (#983)
         String text = minerals.getOrDefault(id, formulas.get(id));
         if (text == null) text = GemStacks.gem(stack).map(minerals::get).orElse(null);
         return text == null ? null : Component.literal(text).withStyle(ChatFormatting.GRAY);
     }
 
     /** The id whose row an item reads: its own, or a Seamless Ores variant's base ore (#3066). */
-    private static String id(ItemStack stack) {
-        return BuiltInRegistries.ITEM.getKey(com.cybersicilian.exile_core.compat.SeamlessOres.base(stack.getItem())).toString();
-    }
+    private static String id(ItemStack stack) { return Assay.id(stack); }
 
     static int parseColor(String hex) {
         try {
@@ -135,6 +135,10 @@ public final class MakeupTooltips {
 
     static void append(ItemStack stack, List<Component> tooltip) {
         if (stack.isEmpty()) return;
+        String id = id(stack);
+        if (Assay.hidden(id)) return;   // an unassayed mineral shows no makeup either (#983)
+        Component assay = Assay.line(id);
+        if (assay != null) tooltip.add(assay);
         List<String> makeup = MakeupData.of(stack).elements();
         if (makeup.isEmpty()) return;
         boolean names = Screen.hasShiftDown();

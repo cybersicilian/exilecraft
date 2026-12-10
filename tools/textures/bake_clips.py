@@ -3,7 +3,8 @@
     python3 tools/textures/bake_clips.py BOSS MODEL [CLIP ...] [--check]
 
 ``bosses.py --only BOSS`` repaints the skins and re-bakes every clip, which takes most of an hour on a loaded machine.
-This runs the same clip steps as ``bosses.outputs()`` (stumps, paint for the UVs, separate, bake, effects, unclip, hands)
+This runs the same clip steps as ``bosses.outputs()`` (stumps, paint for the UVs, separate, bake, effects, unclip, hands
+and unclip again)
 for the clips whose choreography differs from HEAD's, plus any named, and leaves every other clip in the shipped file
 byte for byte.
 ``--check`` re-bakes them and reports which differ from the shipped file instead of writing it. Skins, glowmasks and
@@ -72,7 +73,7 @@ def main(argv: list[str]) -> int:
     clips, turned = unclip(geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()))
     for clip, frames in turned.items():
         print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
-    clips = hands_posed(model, geo, clips)
+    clips = hands_posed(model, geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()))
     shipped_path = os.path.join(ASSETS, "animations", "entity", model + ".animation.json")
     with open(shipped_path) as f:
         shipped = json.load(f)

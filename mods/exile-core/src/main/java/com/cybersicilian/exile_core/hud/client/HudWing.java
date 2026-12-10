@@ -62,7 +62,8 @@ final class HudWing {
     static void label(GuiGraphics g, int w, int h, boolean left, Band b, net.minecraft.network.chat.Component name, int alpha) {
         if (alpha <= 8) return;
         Font font = Minecraft.getInstance().font;
-        int mid = b.top() + CrownLayout.BAND_H / 2, from = CrownLayout.outer(h, mid) + 4, tw = font.width(name);
+        int mid = b.top() + CrownLayout.BAND_H / 2, tw = font.width(name);
+        int from = CrownLayout.outer(h, mid) + CrownLayout.PAD + CrownLayout.FRAME + 3;
         int x = left ? Math.max(2, w / 2 - from - tw) : Math.min(w - 2 - tw, w / 2 + from), y = mid - 3;
         g.fill(x - 2, y - 1, x + tw + 1, y + 8, DuskArt.argb(Dusk.EDGE, Math.round(alpha * 0.7f)));
         g.drawString(font, name, x, y, DuskArt.argb(Bezel.mix(b.colour(), Dusk.TEXT, 0.55f), Math.max(alpha, 9)), true);
@@ -122,6 +123,70 @@ final class HudWing {
     static void gem(GuiGraphics g, int w, int h, int rim, int face, String text, int ink) {
         piece(g, w, h, -CrownLayout.GEM_AT, CrownLayout::gemHalf, rim, face);
         tiny(g, text, w / 2 - CrownLayout.GEM_AT, CrownLayout.pieceY(h) + CrownLayout.MID_ROW - 2, ink);
+    }
+
+    static final net.minecraft.resources.ResourceLocation CREST = sprite("crest"), FINIAL = sprite("finial"),
+            CAP = sprite("cap"), STRIP = sprite("strip");
+
+    static net.minecraft.resources.ResourceLocation sprite(String name) {
+        return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "hud/crown/" + name);
+    }
+
+    /**
+     * The plate and its border, under everything else: a dark panel over the whole crown so no gap between pieces is
+     * dead space, a gilt border along its top and slanted ends (the outermost pixel in shade, the inner lit) and a gilt
+     * foot on the hotbar's edge. The top border is the drawn filigree strip, tiled, when the pack has it.
+     */
+    static void frame(GuiGraphics g, int w, int h) {
+        int cx = w / 2, top = CrownLayout.plateTop(h), foot = CrownLayout.plateFoot(h), b = CrownLayout.FRAME;
+        int panel = DuskArt.argb(Dusk.PANEL, 225), lit = DuskArt.opaque(Dusk.GILT), hi = DuskArt.opaque(Dusk.GILT_HI);
+        int shade = DuskArt.opaque(Dusk.GILT_DIM);
+        for (int y = top; y <= foot; y++) {
+            int half = CrownLayout.plateHalf(h, y);
+            if (y < top + b || y == foot) {
+                g.fill(cx - half, y, cx + half, y + 1, y == top || y == foot ? shade : lit);
+                continue;
+            }
+            g.fill(cx - half + b, y, cx + half - b, y + 1, panel);
+            g.fill(cx - half, y, cx - half + 1, y + 1, shade);
+            g.fill(cx + half - 1, y, cx + half, y + 1, shade);
+            g.fill(cx - half + 1, y, cx - half + b, y + 1, hi);
+            g.fill(cx + half - b, y, cx + half - 1, y + 1, hi);
+        }
+        if (Bezel.hasSprite(STRIP)) {
+            int half = CrownLayout.plateHalf(h, top + b - 1) - b;
+            g.blitSprite(STRIP, cx - half, top - 1, 2 * half, CrownLayout.FRAME + 2);   // one row proud of the plate, clear of the band
+        }
+    }
+
+    /**
+     * The drawn ornaments, over everything: the crest on the hex, a finial at each wing's end, a cap at each end of
+     * the spine; the left ones mirrored. Missing art leaves the plain frame, and the crest falls back to a gilt gem.
+     */
+    static void ornaments(GuiGraphics g, int w, int h) {
+        int cx = w / 2, top = CrownLayout.plateTop(h);
+        if (Bezel.hasSprite(CREST)) {
+            g.blitSprite(CREST, cx - CrownLayout.CREST_W / 2, top - CrownLayout.CREST_H + CrownLayout.FRAME + 1,
+                    CrownLayout.CREST_W, CrownLayout.CREST_H);
+        } else {
+            DuskArt.diamond(g, cx, top, 3, DuskArt.opaque(Dusk.EDGE));
+            DuskArt.diamond(g, cx, top, 2, DuskArt.opaque(Dusk.GILT_HI));
+        }
+        int tip = CrownLayout.plateHalf(h, top);
+        if (Bezel.hasSprite(FINIAL)) mirrored(g, w, FINIAL, tip - CrownLayout.FINIAL_W + 3, top - 1, CrownLayout.FINIAL_W, CrownLayout.FINIAL_H);
+        int spine = CrownLayout.spineY(h);
+        if (Bezel.hasSprite(CAP)) mirrored(g, w, CAP, CrownLayout.spineHalf(0), spine - 2, CrownLayout.CAP_W, CrownLayout.CAP_H);
+    }
+
+    /** {@code sprite} at {@code from} columns right of the middle, and its mirror image as far left. */
+    static void mirrored(GuiGraphics g, int w, net.minecraft.resources.ResourceLocation sprite, int from, int y, int sw, int sh) {
+        int cx = w / 2;
+        g.blitSprite(sprite, cx + from, y, sw, sh);
+        g.pose().pushPose();
+        g.pose().translate(cx - from, y, 0);
+        g.pose().scale(-1f, 1f, 1f);
+        g.blitSprite(sprite, 0, 0, sw, sh);
+        g.pose().popPose();
     }
 
     /** Digits 3 x 5 and a 1-wide point, for figures in the HUD's small shapes, where the game's font won't fit. */

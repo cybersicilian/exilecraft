@@ -249,6 +249,7 @@ public final class HudPlate {
             FIRST_SEEN.clear();
         }
         int rightRows = 0;
+        HudWing.frame(g, w, h);   // the plate first: every piece stands on it
         for (HudSide side : HudSide.values()) {
             boolean left = side == HudSide.LEFT;
             List<Row> vitals = vitals(p, now, side);
@@ -258,6 +259,7 @@ public final class HudPlate {
             if (side == HudSide.RIGHT) rightRows = rows.size();   // the quill sits above them; read once a frame (#1880)
         }
         middle(g, w, h, dt, now);
+        HudWing.ornaments(g, w, h);
         SkillRows.render(g, w, h, now);
         body(g, p, CrownLayout.figureX(w), h - CrownLayout.FIG_H - 2, now);
         HudStrip.render(g, HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true)), CrownLayout.badgesX(w), h - 2);
