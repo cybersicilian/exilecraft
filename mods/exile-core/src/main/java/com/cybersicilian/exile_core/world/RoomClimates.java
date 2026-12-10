@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world;
 
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
@@ -65,7 +66,7 @@ public final class RoomClimates {
      * scanned at most once per {@link #REFRESH_TICKS} per spot. For blocks that ask often (racks, pans); server only.
      */
     public static RoomClimate.Reading nearby(Level level, BlockPos pos, boolean open) {
-        return nearby(level, pos, open, sunNow(level));
+        return nearby(level, pos, open, sunNow(level, pos));
     }
 
     /** As {@link #nearby(Level, BlockPos, boolean)}, with the sun given ({@link RoomClimate#AVERAGE_SUN} for a day's average). */
@@ -80,7 +81,7 @@ public final class RoomClimates {
      */
     public static RoomClimate.Reading inRoom(Level level, BlockPos pos) {
         RoomClimate.Effects fx = cachedEffects(level, pos);
-        return fx.enclosed() ? RoomClimate.read(fx, outdoor(level, pos), sunNow(level)) : null;
+        return fx.enclosed() ? RoomClimate.read(fx, outdoor(level, pos), sunNow(level, pos)) : null;
     }
 
     private static synchronized RoomClimate.Effects cachedEffects(Level level, BlockPos pos) {
@@ -129,8 +130,8 @@ public final class RoomClimates {
         return new RoomClimate.Outdoor(WarmSprings.warm(level, pos, celsius), Math.min(1.0, humidity));
     }
 
-    /** Sun on a glass roof now: 1 by day, 0 by night. */
-    public static double sunNow(Level level) { return level.isDay() ? 1.0 : 0.0; }
+    /** Sun on a glass roof at {@code pos} now: 1 by day, 0 by night, by the sun over it (#1689). */
+    public static double sunNow(Level level, BlockPos pos) { return LocalSky.dayAt(level, pos) ? 1.0 : 0.0; }
 
     /** Counts one room's climate effects while {@link RoomSummaries} walks its interior and shell. */
     static final class Tally {

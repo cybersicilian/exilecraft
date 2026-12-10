@@ -75,9 +75,9 @@ Ian's card: "Local sun drives the game".
 - **Server.** Whatever is being ticked asks the sun over itself (`sky/SkyContext`, one stack per thread, since Async
   ticks entities on several): entities (undead burn, endermen,
   foxes), players (sleep is kept up), block entities (daylight sensors, CelesTech's solar panels and star sights), and
-  getting into bed. Monster spawning reads the sun over the very block. Anything asked outside a tick gets the world
-  clock, the prime meridian's sun ([#1689](https://github.com/cybersicilian/exilecraft/issues/1689) moves our own
-  night systems over).
+  getting into bed. Monster spawning reads the sun over the very block. Outside a tick the level alone answers with
+  the world clock, the prime meridian's sun, so our own systems that ask there (events, interactions, random ticks,
+  server-wide jobs) ask `LocalSky` for the place instead (#1689, § Night outside a tick).
 - **Sleep** opens by your local night. Half the players in a dimension asleep skip the night: a new world starts with
   `playersSleepingPercentage` at 50 (`sky/SleepShare`, in place of Morpheus, Ian 2026-12-09; vanilla's default is 100,
   and `/gamerule` still changes it). When enough are asleep, the clock runs on to the last sleeper's own
@@ -92,6 +92,49 @@ Ian's card: "Local sun drives the game".
   form. `LocalNightGameTest` checks both at a night column and a day column at one clock.
 - **Client.** The camera's sky is worked out once per tick and chunk (`sky/client/ClientSky`); every colour and light
   level reads it, and the sky renderer turns the sun, moon and stars by its frame.
+
+## Night outside a tick
+
+Exile Core's `LocalSky` answers for a block from anywhere on the server: `dayAt` and `isNightAt` (vanilla's `isDay`
+and `isNight` there), `timeOfDayOver` (`getTimeOfDay`), `tickOfDayAt` (the hour in vanilla's ticks, 0 sunrise, 18,000
+midnight) and `localDayAt` (the day count, turning at the local sunrise). Where the sun is not local they give the
+level's own answer, and on the client the camera's. Code run inside a tick (player, entity and block entity ticks and
+their events) may ask the level as vanilla does.
+
+| Reads the sun over its place | Where |
+|---|---|
+| Werewolf form: its night, and which night (a call lasts from local dusk to dawn) | `forms/Werewolf` |
+| Vampire's sun burn, a carrier's night bite | `forms/Vampire`, `forms/Forms` |
+| Open-day and moonlit traits, hot country | `character/CharacterVerbs`, `OddVerbs` |
+| Glass-roof sun for rooms, greenhouses, frost, crop bands, cellars | `world/RoomClimates.sunNow(level, pos)` |
+| Dew cairns and cisterns at dawn | `world/capture/CaptureBlockEntity` |
+| Campfire weather (drying racks, salt pans) | `food/campfire/CampWeather` |
+| Night variants | `variant/VariantRules` |
+| Stealth: how bright the sky is over the one seen | `stealth/WorldSight` |
+| Night perks on events (Finale, Lord of Night, Dark Running, Catnap, Witching Hour, the night cue, stargazing) | `skills/`, `event/NicheActs` |
+| Grave robbing: the witching hour and Restless Help | `crime/Graves` |
+| Rum Run, the Night Market, a jail tunnel, townsfolk's "night" talk | Commons `law/`, `world/TownTopics` |
+| A hall's bell by day, a night toll heard | Legends `calendar/CalendarHooks`, `raids/invasion/InvasionToll` |
+| Starfall Night: each player's own night on the feast's date | Legends `calendar/StarfallNight` |
+| Shades of the restless dead, the Wreckers' shore lights | by the town's clock (`TownClock.night`) |
+| Sun Disc's dazzle, Shadow Reap | Tinkers `artefact/verb/Act5Verbs`, `Act9Verbs` |
+| The Archivist's daytime refusal | Frontier `foundry/BoundCaptives` |
+
+**Kept on the world clock** (the prime meridian's sun), on purpose:
+
+- **Days are counted on the world clock**: pay, stock, the daily step, the calendar's dates and feasts
+  ([calendar.md](calendar.md)), and the moon's phase (one moon for the world).
+- **The nightly rolls for raids and invasions** (Legends `RaidManager`, `InvasionManager`): one roll a world night,
+  or at any town's own night for raids. The raid or invasion itself then keeps its town's hours (`TownClock`, #2781).
+- **Hearthwatch's muster herald** goes out at the world clock's dusk the evening before the feast: one herald for the
+  world, as the feast is one date for the world.
+- **Exile Command's alarms** step down at first light by each town's clock with Commons, and by the world clock only
+  without it.
+- **Enhanced Celestials' lunar events** (blood moon and the like) start and end on the world clock: one event over the
+  whole world, as the moon's phase is. Its moon is drawn where the globe puts it (§ What draws it), and its spawn rules
+  only matter where it is dark over the ground anyway, since monsters spawn by the sun over each block.
+- **Other mods' own clocks**: Cosy Critters' moths (our `DaytimeMothGateMixin` only matches its rule) and anything else
+  that reads `dayTime` itself rather than the level's time of day.
 
 ## Seasons
 
@@ -192,8 +235,9 @@ laid. Land generated before this keeps its bare rocks.
 
 ## Calls made by default
 
-1. **The world clock is the prime meridian's sun.** Systems that ask outside a tick get it, so nothing breaks before
-   it moves to the local sun.
+1. **The world clock is the prime meridian's sun.** Vanilla and other mods asking outside a tick get it; our own
+   systems ask `LocalSky` for their place (§ Night outside a tick), and the few kept on the world clock are listed
+   there. Enhanced Celestials' lunar events stay one world-wide event on it.
 2. **Waking matches vanilla's sun** (12.4° up), not "first light", so the prime meridian's equator sleeps exactly as
    vanilla does.
 3. **The moon's lit limb faces the real sun**, and the moon's slot in shader packs stays opposite the sun, as packs

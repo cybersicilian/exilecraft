@@ -3,6 +3,7 @@ package com.cybersicilian.exile_legends.calendar;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.calendar.CalendarEvents;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.reeve.ReeveRules;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -70,8 +71,9 @@ public final class CalendarHooks {
         for (SettlementData.Town t : SettlementData.get(server).towns()) {
             ServerLevel level = RaidManager.level(server, t.dimension);
             // Only by day: a hall's bell at night is a toll, and a loud enough toll summons the Long Toll (#1171).
-            if (level == null || level.isNight()) continue;
+            // Night over the hall itself, as the toll reads it (InvasionToll, #1689).
             BlockPos hall = t.center;
+            if (level == null || LocalSky.isNightAt(level, hall)) continue;
             if (!level.hasNearbyAlivePlayer(hall.getX() + 0.5, hall.getY() + 0.5, hall.getZ() + 0.5, EARSHOT)) continue;
             level.playSound(null, hall, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, BELL_VOLUME, pitch);
         }

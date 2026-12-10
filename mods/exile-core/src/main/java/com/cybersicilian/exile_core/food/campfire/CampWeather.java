@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile.rules.RoomClimate;
@@ -31,7 +32,7 @@ public final class CampWeather {
             if (level.getBlockState(pos.relative(d)).isAir()) open++;
         }
         RoomClimate.Reading air = RoomClimates.nearby(level, pos, sky);
-        return new CampRules.Weather(sky, level.isDay(), wet, open, fireBelow(level, pos, fireDepth), air.tempC(),
+        return new CampRules.Weather(sky, LocalSky.dayAt(level, pos), wet, open, fireBelow(level, pos, fireDepth), air.tempC(),
                 air.humidity());
     }
 

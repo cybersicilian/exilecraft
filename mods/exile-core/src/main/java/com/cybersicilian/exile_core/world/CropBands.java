@@ -69,7 +69,7 @@ public final class CropBands extends SimpleJsonResourceReloadListener {
         Table t = INSTANCE.table;
         CropBand band = t.crops().get(state.getBlock());
         if (band == null) return 1.0;
-        RoomClimate.Reading open = RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, pos), RoomClimates.sunNow(level));
+        RoomClimate.Reading open = RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, pos), RoomClimates.sunNow(level, pos));
         if (band.fits(open) || Greenhouses.climate(level, pos).isPresent()) return 1.0;
         RoomClimate.Reading room = RoomClimates.inRoom(level, pos);
         return band.growth(room == null ? open : room, t.outside());

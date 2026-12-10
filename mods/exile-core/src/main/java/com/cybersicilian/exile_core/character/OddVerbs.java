@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -108,7 +109,7 @@ public final class OddVerbs {
     private static boolean inHotCountry(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         BlockPos at = p.blockPosition();
-        return level.isDay() && level.canSeeSky(at.above()) && level.getBiome(at).value().getBaseTemperature() > HOT;
+        return LocalSky.dayAt(level, at) && level.canSeeSky(at.above()) && level.getBiome(at).value().getBaseTemperature() > HOT;
     }
 
     private static boolean playingDead(Player p) {

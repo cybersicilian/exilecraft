@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
@@ -57,7 +58,7 @@ public final class BoundCaptives {
             captive.discard();
             return;
         }
-        if (level.isDay()) {
+        if (LocalSky.dayAt(level, captive.blockPosition())) {   // the sun over him (#1689)
             Cue.say(captive, Component.translatable("exile_frontier.captive.archivist.day"));
             return;
         }

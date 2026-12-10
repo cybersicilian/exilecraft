@@ -69,7 +69,7 @@ final class CoreRoomFacts {
     /** Its own temperature and air, how it keeps food, and whether crops in it are too cold to grow. */
     private static void climate(RoomFacts.Here h, List<Fact> out) {
         RoomSummary s = h.summary();
-        RoomClimate.Reading r = RoomClimate.read(s.climate(), RoomClimates.outdoor(h.level(), h.feet()), RoomClimates.sunNow(h.level()));
+        RoomClimate.Reading r = RoomClimate.read(s.climate(), RoomClimates.outdoor(h.level(), h.feet()), RoomClimates.sunNow(h.level(), h.feet()));
         RoomClimate.Warmth w = r.warmth();
         String icon = switch (w) {
             case FREEZING -> "minecraft:packed_ice";

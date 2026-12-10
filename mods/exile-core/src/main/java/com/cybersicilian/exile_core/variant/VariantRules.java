@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.variant;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -47,7 +48,7 @@ public final class VariantRules extends SimpleJsonResourceReloadListener {
                        String soursTo, String drop) {
         boolean holds(ServerLevel level, BlockPos pos) {
             if (!flag.isEmpty() && !flags.test(level.getServer(), flag)) return false;
-            if (night && !level.isNight()) return false;
+            if (night && !LocalSky.isNightAt(level, pos)) return false;
             if (blocks.isEmpty() && biomes.isEmpty()) return true;
             return (!blocks.isEmpty() && ground(level.getBlockState(pos.below()), blocks))
                     || (!biomes.isEmpty() && biome(level.getBiome(pos), biomes));

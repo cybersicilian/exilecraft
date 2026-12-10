@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.lockpick.LockItems;
 import com.cybersicilian.exile_core.lockpick.LockRecord;
 import com.cybersicilian.exile_core.lockpick.Locks;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -265,7 +266,7 @@ final class Jail {
         BlockPos pos = e.getPos();
         if (s == null || !s.holds(pos) || !level.dimension().location().toString().equals(s.dimension)) return;
         long day = Watch.day(level);
-        if (s.wall(pos) && Watch.level(p, "doing_time") >= WatchRules.TUNNEL && level.isNight() && s.tunnelDay != day) {
+        if (s.wall(pos) && Watch.level(p, "doing_time") >= WatchRules.TUNNEL && LocalSky.isNightAt(level, pos) && s.tunnelDay != day) {
             s.tunnelDay = day;
             data.setDirty();
             return;

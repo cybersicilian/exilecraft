@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.artefact.verb;
 
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -307,10 +308,10 @@ final class Act5Verbs {
         }
     }
 
-    /** Whether {@code who} stands in daylight under open sky. */
+    /** Whether {@code who} stands in daylight under open sky, by the sun over them (#1689). */
     static boolean sunlit(LivingEntity who) {
         Level level = who.level();
-        return level.isDay() && !level.isRaining() && level.canSeeSky(BlockPos.containing(who.getEyePosition()));
+        return LocalSky.dayAt(level, who.blockPosition()) && !level.isRaining() && level.canSeeSky(BlockPos.containing(who.getEyePosition()));
     }
 
     /** A dazzled foe's blows miss; a pack strikes harder together; a warded summon turns a blow back; Sculptor's Lute shares harm. */

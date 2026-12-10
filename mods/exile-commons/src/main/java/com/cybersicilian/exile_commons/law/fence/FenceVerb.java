@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.cue.Marks;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.network.chat.Component;
@@ -45,7 +46,7 @@ final class FenceVerb implements Verb {
 
     /** Night Market (Smuggling 70, #2720): after dark the button shows the banned good the fence wants this week. */
     private static boolean nightMarket(Context c) {
-        return c.level().isNight() && Contraband.level(c.player()) >= ContrabandRules.NIGHT_MARKET
+        return LocalSky.isNightAt(c.level(), c.player().blockPosition()) && Contraband.level(c.player()) >= ContrabandRules.NIGHT_MARKET
                 && !Smuggling.wanted(c.level(), c.town()).isEmpty();
     }
 

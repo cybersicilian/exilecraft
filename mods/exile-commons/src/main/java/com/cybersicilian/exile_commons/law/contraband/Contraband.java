@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.shop.ShopValues;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.HelmPerks;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -101,7 +102,7 @@ public final class Contraband {
 
     /** Rum Run: at night aboard a boat, the guards of a town don't stop or shadow this player. */
     public static boolean rumRun(ServerPlayer p) {
-        return p.level().isNight() && HelmPerks.aboard(p) && ExileSkills.has(p, RUM_RUN);
+        return LocalSky.isNightAt(p.level(), p.blockPosition()) && HelmPerks.aboard(p) && ExileSkills.has(p, RUM_RUN);
     }
 
     /**

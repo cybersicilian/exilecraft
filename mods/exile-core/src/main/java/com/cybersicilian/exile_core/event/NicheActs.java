@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.house.HouseData;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.BiPredicate;
@@ -423,7 +424,7 @@ public final class NicheActs {
     public void onUseItem(PlayerInteractEvent.RightClickItem e) {
         if (e.isCanceled() || e.getLevel().isClientSide() || !real(e.getEntity()) || !e.getItemStack().is(Items.SPYGLASS)) return;
         Player p = e.getEntity();
-        if (p.getXRot() > LOOK_UP || !p.level().isNight() || !p.level().canSeeSky(p.blockPosition().above())) return;
+        if (p.getXRot() > LOOK_UP || !LocalSky.isNightAt(p.level(), p.blockPosition()) || !p.level().canSeeSky(p.blockPosition().above())) return;
         int point = Math.floorMod(Math.round(p.getYRot() / 45F), 8);
         if (oncePerDay(p, "stars" + point)) pay(p, STARGAZE, null, 0);
     }

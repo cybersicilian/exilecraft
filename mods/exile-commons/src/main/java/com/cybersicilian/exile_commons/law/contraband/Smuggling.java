@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.law.fence.FenceSale;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -56,7 +57,7 @@ public final class Smuggling {
     public static long fencePrice(ServerPlayer p, SettlementData.Town town, ItemStack stack) {
         ServerLevel level = p.serverLevel();
         if (!bannedIn(level, town.settlement.id, stack)) return 0;
-        boolean wanted = level.isNight() && Contraband.level(p) >= ContrabandRules.NIGHT_MARKET
+        boolean wanted = LocalSky.isNightAt(level, p.blockPosition()) && Contraband.level(p) >= ContrabandRules.NIGHT_MARKET
                 && stack.is(wanted(level, town).getItem());
         return ContrabandRules.fencePays(FenceSale.honest(p, stack), wanted);
     }

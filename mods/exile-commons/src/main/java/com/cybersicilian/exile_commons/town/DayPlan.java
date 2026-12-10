@@ -35,13 +35,7 @@ public final class DayPlan {
      * same plan as one on the world clock. Inverts vanilla's {@code DimensionType.timeOfDay} smoothing by bisection.
      */
     public static long dayTicks(double timeOfDay) {
-        double t = timeOfDay - Math.floor(timeOfDay), lo = 0, hi = 1;
-        for (int i = 0; i < 40; i++) {
-            double mid = (lo + hi) / 2;
-            if ((mid * 2 + 0.5 - Math.cos(mid * Math.PI) / 2) / 3 < t) lo = mid;
-            else hi = mid;
-        }
-        return Math.floorMod(Math.round(((lo + hi) / 2 + 0.25) * 24000), 24000L);
+        return com.cybersicilian.exile.rules.sky.Sky.vanillaTickOfDay(timeOfDay);
     }
 
     /** Whether vanilla calls this time of day night, in clear weather: its sky darkness ({@code skyDarken}) 4 or more. */

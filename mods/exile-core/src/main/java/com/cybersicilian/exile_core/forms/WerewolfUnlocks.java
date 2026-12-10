@@ -81,7 +81,7 @@ public final class WerewolfUnlocks {
 
     /** Whether the player holds the howl's pose: a werewolf crouched on an Overworld night, looking up. */
     static boolean howling(ServerPlayer p) {
-        return p.isCrouching() && p.getXRot() <= SKYWARD && Forms.has(p, Werewolf.FORM) && Werewolf.night(p.level());
+        return p.isCrouching() && p.getXRot() <= SKYWARD && Forms.has(p, Werewolf.FORM) && Werewolf.night(p);
     }
 
     /** The howl: as a human it calls the change (45), in beast shape the pack (70). */
@@ -96,7 +96,7 @@ public final class WerewolfUnlocks {
     }
 
     /** Call the Change: the beast is out from now until dawn. */
-    static void callTheChange(ServerPlayer p) { Forms.state(p).calledNight = Werewolf.nightOf(p.level()); }
+    static void callTheChange(ServerPlayer p) { Forms.state(p).calledNight = Werewolf.nightOf(p); }
 
     /** Pack Howl: each wolf the player has tamed nearby stands up and comes to them; how many came. */
     static int packHowl(ServerPlayer p) {

@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.net.PrivateGlow;
 import com.cybersicilian.exile_core.skills.SkillTable;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -178,7 +179,7 @@ public final class CharacterVerbs {
 
     static boolean underOpenDay(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
-        return level.isDay() && !level.isRainingAt(p.blockPosition()) && level.canSeeSky(p.blockPosition().above());
+        return LocalSky.dayAt(level, p.blockPosition()) && !level.isRainingAt(p.blockPosition()) && level.canSeeSky(p.blockPosition().above());
     }
 
     private static boolean inSnowCountry(ServerPlayer p) {
@@ -190,7 +191,7 @@ public final class CharacterVerbs {
     /** Out under the sky at night with any moon up and no rain: light enough for night eyes. */
     private static boolean moonlit(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
-        return !level.isDay() && level.getMoonBrightness() > 0 && !level.isRainingAt(p.blockPosition());
+        return !LocalSky.dayAt(level, p.blockPosition()) && level.getMoonBrightness() > 0 && !level.isRainingAt(p.blockPosition());
     }
 
     /**

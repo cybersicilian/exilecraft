@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.forms;
 
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.EntityTypeTags;
@@ -44,7 +45,7 @@ public final class Vampire {
     /** Whether the sun reaches this player: daytime, clear, an open sky above their head, nothing on it. */
     static boolean inSun(ServerPlayer p) {
         Level level = p.level();
-        if (!level.isDay() || level.isRaining() || p.isInWaterRainOrBubble()) return false;
+        if (!LocalSky.dayAt(level, p.blockPosition()) || level.isRaining() || p.isInWaterRainOrBubble()) return false;
         if (!p.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) return false;
         return level.canSeeSky(BlockPos.containing(p.getX(), p.getEyeY(), p.getZ()));
     }

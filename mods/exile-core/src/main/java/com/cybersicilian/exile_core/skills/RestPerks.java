@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -135,7 +136,7 @@ public final class RestPerks {
     /** Catnap: a daytime lie-down; the bed's own refusal still shows. */
     private static void onBed(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel().getBlockState(e.getPos()).getBlock() instanceof BedBlock)) return;
-        if (!p.level().isDay() || p.isShiftKeyDown() || !NicheActs.real(p) || !ExileSkills.has(p, CATNAP)) return;
+        if (!LocalSky.dayAt(p.level(), e.getPos()) || p.isShiftKeyDown() || !NicheActs.real(p) || !ExileSkills.has(p, CATNAP)) return;
         CompoundTag d = data(p);
         long now = p.level().getGameTime();
         if (now - d.getLong("napped") < NAP_GAP) return;

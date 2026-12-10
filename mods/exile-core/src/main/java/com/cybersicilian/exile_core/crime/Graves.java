@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.crime;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.CrimeActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -63,9 +64,9 @@ public final class Graves {
 
     static int level(ServerPlayer p) { return CrimeActs.level(p, "grave_robbing"); }
 
-    /** Midnight to dawn. */
-    public static boolean witching(ServerLevel level) {
-        long t = level.getDayTime() % 24000L;
+    /** Midnight to dawn, by the sun over {@code pos} (#1689). */
+    public static boolean witching(ServerLevel level, BlockPos pos) {
+        long t = LocalSky.tickOfDayAt(level, pos);
         return t >= 18000 && t < 23000;
     }
 
@@ -79,7 +80,7 @@ public final class Graves {
 
     /** The grave's dead wake: after {@code p}, or beside them (Restless Help at night), or not at all (Hush Now). */
     public static @Nullable Mob wake(ServerPlayer p, ServerLevel level, BlockPos pos) {
-        boolean helps = level.isNight() && ExileSkills.has(p, RESTLESS_HELP);
+        boolean helps = LocalSky.isNightAt(level, pos) && ExileSkills.has(p, RESTLESS_HELP);
         if (!helps && level(p) >= HUSH_NOW) return null;
         Mob dead = rise(level, pos);
         if (dead == null) return null;

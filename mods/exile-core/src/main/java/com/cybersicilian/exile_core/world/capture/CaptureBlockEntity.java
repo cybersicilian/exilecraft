@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.world.capture;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.WaterCapture;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -87,10 +88,10 @@ public final class CaptureBlockEntity extends BlockEntity {
         add(whole);
     }
 
-    /** Once each morning: a cairn gathers dew; an open cistern in a hot place loses to the sun. */
+    /** Once each morning, by the sun over it (#1689): a cairn gathers dew; an open cistern in a hot place loses to the sun. */
     private void dawn(ServerLevel level, boolean dew) {
-        long day = Catch.today(level);
-        if (lastDay == day || level.getDayTime() % 24000L >= DAWN_TICKS) return;
+        long day = LocalSky.localDayAt(level, worldPosition);
+        if (lastDay == day || LocalSky.tickOfDayAt(level, worldPosition) >= DAWN_TICKS) return;
         lastDay = day;
         setChanged();
         if (dew) {

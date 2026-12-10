@@ -37,6 +37,13 @@ class SkyTest {
     }
 
     @Test
+    void vanillasHoursAreReadBackFromItsTimeOfDay() {
+        for (long t = 0; t < 24000; t += 250) assertEquals(t, Sky.vanillaTickOfDay(Sky.vanillaTimeOfDay(t)), 1.0, "tick " + t);
+        assertEquals(6000, Sky.vanillaTickOfDay(0));
+        assertEquals(18000, Sky.vanillaTickOfDay(0.5));
+    }
+
+    @Test
     void theCalendarPlacesTheSolsticesAndEquinoxes() {
         var r = Reckonings.FALL;
         assertEquals(146.5, FALL.winterSolstice(), EPS, "Hearthwatch, the 7th of Longnight");

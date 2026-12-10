@@ -145,7 +145,7 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     /** The climate a house holds at {@code pos} now. */
     static RoomClimate.Reading held(ServerLevel level, GreenhouseIndex.House h, BlockPos pos) {
         boolean lit = level.getGameTime() < h.burnsUntil();
-        return Greenhouse.hold(RoomClimates.outdoor(level, pos), lit, ventOpen(level, h), RoomClimates.sunNow(level));
+        return Greenhouse.hold(RoomClimates.outdoor(level, pos), lit, ventOpen(level, h), RoomClimates.sunNow(level, pos));
     }
 
     /** A vent is open when its trapdoor is, or when it is gone (a hole in the roof). */

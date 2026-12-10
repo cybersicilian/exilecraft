@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills.passive;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.CombatEvents;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.Locale;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -52,7 +53,7 @@ public enum Cue {
         LivingEntity other = hit.other();
         DamageSource source = hit.source();
         return switch (this) {
-            case NIGHT -> p.level().isNight();
+            case NIGHT -> LocalSky.isNightAt(p.level(), at);
             case DARK -> p.level().getMaxLocalRawBrightness(at) <= DIM;
             case UNDERGROUND -> !p.level().canSeeSky(at.above()) && at.getY() < p.level().getSeaLevel();
             case STORM -> p.level().isRainingAt(at.above());

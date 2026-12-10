@@ -47,8 +47,8 @@ public final class FormUnlocksGameTest {
         try {
             check(WerewolfUnlocks.level(p) >= WerewolfUnlocks.CALL_THE_CHANGE, "the level didn't take");
             WerewolfUnlocks.callTheChange(p);
-            check(Forms.state(p).calledNight == Werewolf.nightOf(p.level()), "the call wasn't kept for tonight");
-            check(Werewolf.beast(p) == Werewolf.night(p.level()), "a called werewolf isn't the beast at night");
+            check(Forms.state(p).calledNight == Werewolf.nightOf(p), "the call wasn't kept for tonight");
+            check(Werewolf.beast(p) == Werewolf.night(p), "a called werewolf isn't the beast at night");
             check(!WerewolfUnlocks.howling(p), "standing up straight counts as the howl");
         } finally {
             MockPlayers.leave(p);

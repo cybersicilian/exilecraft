@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.forms.Forms;
 import com.cybersicilian.exile_core.forms.Vampire;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.function.Predicate;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -113,7 +114,7 @@ public final class VampirePerks {
     /** Lord of Night: a fresh mark at night doesn't take, unless the vampire has struck lately. */
     private static void onTarget(LivingChangeTargetEvent e) {
         if (!(e.getNewAboutToBeSetTarget() instanceof ServerPlayer p) || e.getEntity().getType().is(Tags.EntityTypes.BOSSES)
-                || !p.level().isNight() || !vampire(p) || !ExileSkills.has(p, LORD_OF_NIGHT)) return;
+                || !LocalSky.isNightAt(p.level(), p.blockPosition()) || !vampire(p) || !ExileSkills.has(p, LORD_OF_NIGHT)) return;
         var data = p.getPersistentData();
         if (data.contains(STRUCK) && p.level().getGameTime() - data.getLong(STRUCK) < SEEN) return;
         e.setCanceled(true);

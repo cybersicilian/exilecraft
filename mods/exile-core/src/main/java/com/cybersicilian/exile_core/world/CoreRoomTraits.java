@@ -31,7 +31,7 @@ public final class CoreRoomTraits {
             if (room.interior().isEmpty()) return;
             Pos p = room.interior().iterator().next();
             BlockPos at = new BlockPos(p.x(), p.y(), p.z());
-            Spoilage.Storage keeps = RoomClimate.read(s.climate(), RoomClimates.outdoor(level, at), RoomClimates.sunNow(level)).storage();
+            Spoilage.Storage keeps = RoomClimate.read(s.climate(), RoomClimates.outdoor(level, at), RoomClimates.sunNow(level, at)).storage();
             if (keeps == Spoilage.Storage.CELLAR || keeps == Spoilage.Storage.ICEBOX || keeps == Spoilage.Storage.COLD_ROOM) {
                 out.put(RoomTraits.COLD_STORE, 1);
             }

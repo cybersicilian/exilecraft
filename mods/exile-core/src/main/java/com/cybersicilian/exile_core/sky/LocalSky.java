@@ -303,6 +303,44 @@ public final class LocalSky {
     }
 
     /**
+     * Vanilla's {@code isDay()} over this block, asked from anywhere (#1689): its own sun under a local sky, else the
+     * level's answer. Outside a tick the level alone answers with the world clock (the prime meridian's sun), so
+     * events, interactions, random ticks and scheduled jobs ask here. On the client the level's answer is the camera's.
+     */
+    public static boolean dayAt(Level level, BlockPos pos) {
+        int darken = level.isClientSide() ? -1 : darkenAt(level, pos.getX(), pos.getZ());
+        return darken < 0 ? level.isDay() : Sky.isDay(darken);
+    }
+
+    /** Vanilla's {@code isNight()} over this block, as {@link #dayAt}: never night where time stands still. */
+    public static boolean isNightAt(Level level, BlockPos pos) {
+        return !level.dimensionType().hasFixedTime() && !dayAt(level, pos);
+    }
+
+    /** Vanilla's {@code getTimeOfDay} (0 noon, 0.5 midnight) over this block, as {@link #dayAt}. */
+    public static float timeOfDayOver(Level level, BlockPos pos) {
+        double t = level.isClientSide() ? Double.NaN : timeOfDayAt(level, pos.getX(), pos.getZ());
+        return Double.isNaN(t) ? level.getTimeOfDay(1.0F) : (float) t;
+    }
+
+    /**
+     * The tick within the day (0 sunrise, 6,000 noon, 18,000 midnight) over this block: the local sun's, in vanilla's
+     * hours, where the sun is local; else the world clock's {@code getDayTime() % 24000}. For rules kept in hours.
+     */
+    public static long tickOfDayAt(Level level, BlockPos pos) {
+        double t = level.isClientSide() ? Double.NaN : timeOfDayAt(level, pos.getX(), pos.getZ());
+        return Double.isNaN(t) ? Math.floorMod(level.getDayTime(), (long) DAY) : Sky.vanillaTickOfDay(t);
+    }
+
+    /**
+     * The local day this block is in: the world's day count, turning at the local sunrise ({@link #tickOfDayAt} 0)
+     * rather than the world clock's, so a once-a-morning rule fires once a local day wherever it stands.
+     */
+    public static long localDayAt(Level level, BlockPos pos) {
+        return Math.floorDiv(level.getDayTime() - tickOfDayAt(level, pos) + (long) DAY / 2, (long) DAY);
+    }
+
+    /**
      * Runs the world clock on to the deepest night over {@code pos} (its own sun under a local sky, else vanilla's
      * midnight). False, and the clock untouched, where no night comes within a day (a polar summer). The clock only
      * goes forward, as sleep moves it, so the year turns with it. For operators calling a night boss (#2695).

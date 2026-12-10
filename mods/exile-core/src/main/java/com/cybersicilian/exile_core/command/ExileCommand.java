@@ -71,7 +71,7 @@ public final class ExileCommand {
                     ctx.getSource().sendSuccess(() -> Component.literal("Type " + typed.type() + " (" + typed.source() + ")"), false);
                     com.cybersicilian.exile.rules.RoomClimate.Effects fx = summary.climate();
                     com.cybersicilian.exile.rules.RoomClimate.Reading now = com.cybersicilian.exile.rules.RoomClimate.read(
-                            fx, RoomClimates.outdoor(player.level(), at), RoomClimates.sunNow(player.level()));
+                            fx, RoomClimates.outdoor(player.level(), at), RoomClimates.sunNow(player.level(), at));
                     ctx.getSource().sendSuccess(() -> Component.literal(String.format(
                             "Climate %.1f °C %s, humidity %.2f %s, food keeps as %s (heat %d, cold %d, water %d,"
                                     + " sky glass %d, cover %d, insulation %.2f)",

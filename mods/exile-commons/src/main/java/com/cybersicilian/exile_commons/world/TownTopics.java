@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile_commons.town.TopicLines;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.cue.Talk;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -128,7 +129,7 @@ public final class TownTopics {
     private static String sky(ServerLevel level, TownspersonEntity e) {
         if (level.isThundering()) return "storm";
         if (level.isRainingAt(e.blockPosition().above())) return "rain";
-        return level.isNight() ? "night" : "clear";
+        return LocalSky.isNightAt(level, e.blockPosition()) ? "night" : "clear";
     }
 
     /** Two people of their town who are in the world now, by name and trade. */

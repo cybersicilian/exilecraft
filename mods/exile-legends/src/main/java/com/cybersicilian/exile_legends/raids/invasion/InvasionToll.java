@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_legends.raids.RaidData;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.ArrayList;
@@ -30,9 +31,11 @@ public final class InvasionToll {
     }
 
     public static void onSound(PlayLevelSoundEvent.AtPosition event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || event.getSound() == null || !level.isNight()) return;
+        if (!(event.getLevel() instanceof ServerLevel level) || event.getSound() == null) return;
+        BlockPos at = BlockPos.containing(event.getPosition());
+        if (!LocalSky.isNightAt(level, at)) return;   // night over the bell, by its own sun (#1689)
         SoundEvent sound = event.getSound().value();
-        heard(level, BlockPos.containing(event.getPosition()), sound.getLocation().toString(), event.getOriginalVolume());
+        heard(level, at, sound.getLocation().toString(), event.getOriginalVolume());
     }
 
     /** One toll of {@code sound} at {@code pos}; summons or ends a summoned invasion at its town when loud enough. */

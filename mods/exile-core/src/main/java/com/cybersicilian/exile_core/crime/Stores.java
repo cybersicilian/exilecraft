@@ -282,7 +282,7 @@ public final class Stores {
         if (goods <= 0 && haul <= 0) return;
         ResourceLocation act = CrimeActs.stores(level, at);
         if (CrimeActs.GRAVE_ROB.equals(act)) {
-            int rolls = Graves.witching(level) && ExileSkills.has(p, Graves.WITCHING_HOUR) ? 2 : 1;
+            int rolls = Graves.witching(level, at) && ExileSkills.has(p, Graves.WITCHING_HOUR) ? 2 : 1;
             for (int i = 0; i < rolls; i++) if (random.nextDouble() < goods) com.cybersicilian.exile_core.skills.ChestFinds.growOne(loot, random);
         } else if (CrimeActs.PLUNDER.equals(act) && random.nextDouble() < haul) {
             com.cybersicilian.exile_core.skills.ChestFinds.growOne(loot, random);

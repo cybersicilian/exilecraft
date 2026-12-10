@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Iterator;
@@ -136,7 +137,7 @@ public final class TrickPerks {
     /** Finale: counts each rocket a player sets off. */
     private static void onJoin(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof FireworkRocketEntity rocket)
-                || !(rocket.getOwner() instanceof ServerPlayer p) || p.isFallFlying() || !p.level().isNight() || !NicheActs.real(p)
+                || !(rocket.getOwner() instanceof ServerPlayer p) || p.isFallFlying() || !LocalSky.isNightAt(p.level(), p.blockPosition()) || !NicheActs.real(p)
                 || !ExileSkills.has(p, FINALE)) return;
         long now = p.level().getGameTime();
         Deque<Long> show = SHOWS.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());

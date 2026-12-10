@@ -79,7 +79,7 @@ public final class InvasionManager {
         if (data.active != null && data.active.leader != null) leaderTick(server, data.active);
         if (server.getTickCount() % CHECK_TICKS != 21) return;
         long day = ChronicleData.day(server);
-        boolean night = server.overworld().isNight();
+        boolean night = server.overworld().isNight();   // the nightly roll keeps the world clock (docs/sky.md, #1689)
         if (data.active != null) {
             fight(server, data, day);
         } else if (data.herald != null) {
@@ -93,8 +93,9 @@ public final class InvasionManager {
                 town.ifPresent(t -> alarm(server, t.dimension, l -> CommandDefence.herald(l, h.town(), false)));
             } else if (InvasionPlan.begins(def.get().when(), h.day(), day, townNight(server, town.get()))) { // the town's (#2758)
                 begin(server, data, def.get(), town.get(), day, h.angle(), h.roles());
-            } else if (night && def.get().landers()) {
-                // The Wreckers' herald (#1295): lights over the shore where they will land, the night before.
+            } else if (def.get().landers() && townNight(server, town.get())) {
+                // The Wreckers' herald (#1295): lights over the shore where they will land, the night before, by the
+                // town's own night (#1689).
                 ServerLevel level = RaidManager.level(server, town.get().dimension);
                 if (level != null) InvasionSpawner.shoreLights(level, town.get().center, watchers(level, town.get().center));
             }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.dead;
 
+import com.cybersicilian.exile_commons.world.TownClock;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -265,7 +266,7 @@ public final class DeadHooks implements TownEvents.Listener, Risen.Listener {
                     break;
                 }
             }
-            if (!DeadRules.maySpawnShade(d, day, level.isNight(), alive, near != null)) continue;
+            if (!DeadRules.maySpawnShade(d, day, TownClock.night(level, town.get()), alive, near != null)) continue;
             BlockPos at = shadeSpot(level, town.get(), near.blockPosition(), level.getRandom());
             if (at == null) continue;
             ShadeEntity shade = DeadInit.SHADE.get().create(level);

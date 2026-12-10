@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -63,7 +64,7 @@ public final class GritPerks {
     /** Witching Hour: a critical every blow in the minute after three. */
     private static void onCrit(CriticalHitEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.isCriticalHit()) return;
-        long hour = p.level().getDayTime() % 24000L - WITCHING;
+        long hour = LocalSky.tickOfDayAt(p.level(), p.blockPosition()) - WITCHING;   // the hour where they stand (#1689)
         if (hour < 0 || hour >= WITCHING_TICKS || !ExileSkills.has(p, WITCHING_HOUR)) return;
         e.setCriticalHit(true);
         e.setDamageMultiplier(Math.max(e.getDamageMultiplier(), 1.5F));

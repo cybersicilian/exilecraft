@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.artefact.verb;
 
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -219,9 +220,9 @@ final class Act9Verbs {
         }
     }
 
-    /** Where the sun stands, as a unit vector from you to it (by day: east is +x, west -x). */
-    static Vec3 sun(Level level) {
-        double a = level.getTimeOfDay(1.0F) * Math.PI * 2;
+    /** Where the sun over {@code at} stands (#1689), as a unit vector from you to it (by day: east is +x, west -x). */
+    static Vec3 sun(Level level, BlockPos at) {
+        double a = LocalSky.timeOfDayOver(level, at) * Math.PI * 2;
         return new Vec3(-Math.sin(a), Math.cos(a), 0);
     }
 
@@ -231,10 +232,10 @@ final class Act9Verbs {
      */
     static boolean inShadow(LivingEntity caster, LivingEntity l) {
         Level level = caster.level();
-        if (!level.isDay() || !level.canSeeSky(caster.blockPosition().above())) return false;
+        if (!LocalSky.dayAt(level, caster.blockPosition()) || !level.canSeeSky(caster.blockPosition().above())) return false;
         Vec3 to = l.position().subtract(caster.position()).multiply(1, 0, 1);
         double d = to.length();
-        Vec3 s = sun(level);
+        Vec3 s = sun(level, caster.blockPosition());
         if (Math.abs(s.x) < 0.25) return d <= SHADOW_NOON;
         return d <= SHADOW_REACH && d > 1.0E-3 && to.scale(1 / d).dot(new Vec3(-Math.signum(s.x), 0, 0)) > 0.5;
     }

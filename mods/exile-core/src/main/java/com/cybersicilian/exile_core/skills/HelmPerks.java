@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -88,7 +89,7 @@ public final class HelmPerks {
 
     /** Dark Running: an unlit boat at night can't be seen from beyond 32 blocks. */
     private static void onVisibility(LivingEvent.LivingVisibilityEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getLookingEntity() == null || !aboard(p) || !p.level().isNight()
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getLookingEntity() == null || !aboard(p) || !LocalSky.isNightAt(p.level(), p.blockPosition())
                 || p.distanceToSqr(e.getLookingEntity()) <= DARK_SIGHT * DARK_SIGHT || !ExileSkills.has(p, DARK_RUNNING)) return;
         for (Entity aboard : p.getVehicle().getPassengers()) {
             if (aboard instanceof Player crew && (lit(crew.getMainHandItem()) || lit(crew.getOffhandItem()))) return;

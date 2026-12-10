@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.stealth;
 import com.cybersicilian.exile.rules.stealth.Glimpse;
 import com.cybersicilian.exile.rules.stealth.Notice;
 import com.cybersicilian.exile_core.api.Sight;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
@@ -45,15 +46,18 @@ final class WorldSight implements Sight {
         double[] cover = cover(level, eyes, target);
         boolean blind = observer.hasEffect(MobEffects.BLINDNESS) || observer.hasEffect(MobEffects.DARKNESS);
         return new Glimpse(level.getBrightness(LightLayer.BLOCK, at), level.getBrightness(LightLayer.SKY, at),
-                daylight(level), level.getMoonBrightness(), distance, facing(observer, target, eyes), cover[0], cover[1],
+                daylight(level, at), level.getMoonBrightness(), distance, facing(observer, target, eyes), cover[0], cover[1],
                 target.isCrouching(), Stealth.speed(target), Math.min(1, target.getArmorValue() / 20.0),
                 Stealth.quiet(target), blind, target.isInvisible());
     }
 
-    /** The sky's brightness now, 0..1, by the same curve vanilla darkens the sky with: the sun's height, dimmed by rain and storm. */
-    static double daylight(Level level) {
+    /**
+     * The sky's brightness over {@code at} now, 0..1, by the same curve vanilla darkens the sky with: the height of the
+     * sun over it (#1689), dimmed by rain and storm.
+     */
+    static double daylight(Level level, BlockPos at) {
         if (!level.dimensionType().hasSkyLight() || level.dimensionType().hasFixedTime()) return 0;
-        double sun = 0.5 + 2 * Mth.clamp(Mth.cos(level.getTimeOfDay(1f) * Mth.TWO_PI), -0.25, 0.25);
+        double sun = 0.5 + 2 * Mth.clamp(Mth.cos(LocalSky.timeOfDayOver(level, at) * Mth.TWO_PI), -0.25, 0.25);
         double weather = 1 - level.getRainLevel(1f) * 5 / 16 - level.getThunderLevel(1f) * 5 / 16;
         return Mth.clamp(sun * weather, 0, 1);
     }

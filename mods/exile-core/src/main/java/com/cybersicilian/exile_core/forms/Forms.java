@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.body.Needs;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
@@ -180,7 +181,7 @@ public final class Forms {
         if (by == null) return;
         for (FormTable.Def d : FormTable.all()) {
             if (d.carriers() == null || !by.getType().is(d.carriers())) continue;
-            if (d.carrierAtNight() && !p.level().isNight()) continue;
+            if (d.carrierAtNight() && !LocalSky.isNightAt(p.level(), p.blockPosition())) continue;
             if (p.getRandom().nextFloat() < d.carrierChance()) afflict(p, d.id());
         }
     }

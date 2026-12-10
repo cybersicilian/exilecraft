@@ -2,9 +2,11 @@ package com.cybersicilian.exile_core.forms;
 
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -33,19 +35,19 @@ public final class Werewolf {
         WerewolfUnlocks.init();
     }
 
-    /** Whether it is night under the moon where this player stands: the Overworld, after dusk. */
-    static boolean night(Level level) { return level.dimension() == Level.OVERWORLD && level.isNight(); }
+    /** Whether it is night under the moon where this player stands: the Overworld, after dusk by the sun over them (#1689). */
+    static boolean night(Entity e) { return e.level().dimension() == Level.OVERWORLD && LocalSky.isNightAt(e.level(), e.blockPosition()); }
 
-    /** Which night it is: the day count, the same from dusk to dawn (the day turns over at sunrise). */
-    static long nightOf(Level level) { return level.getDayTime() / 24000L; }
+    /** Which night it is: the local day count, the same from dusk to dawn (the day turns over at the local sunrise). */
+    static long nightOf(Entity e) { return LocalSky.localDayAt(e.level(), e.blockPosition()); }
 
     /**
      * Whether the player is in beast shape now: a werewolf on an Overworld night when the moon is full (until Master of
      * the Moon, 99) or when it called the change tonight (Call the Change, 45).
      */
     public static boolean beast(ServerPlayer p) {
-        if (!Forms.has(p, FORM) || !night(p.level())) return false;
-        boolean called = Forms.state(p).calledNight == nightOf(p.level()), full = p.level().getMoonPhase() == 0;
+        if (!Forms.has(p, FORM) || !night(p)) return false;
+        boolean called = Forms.state(p).calledNight == nightOf(p), full = p.level().getMoonPhase() == 0;
         return turns(called, full, called || !full ? 0 : WerewolfUnlocks.level(p));   // the level only when it matters
     }
 
@@ -59,7 +61,7 @@ public final class Werewolf {
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, HOLD_TICKS, 0, true, false));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, HOLD_TICKS, 0, true, false));
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, HOLD_TICKS + 200, 0, true, false));
-        long night = nightOf(p.level());
+        long night = nightOf(p);
         FormState s = Forms.state(p);
         if (s.lastTurnNight != night) {
             s.lastTurnNight = night;

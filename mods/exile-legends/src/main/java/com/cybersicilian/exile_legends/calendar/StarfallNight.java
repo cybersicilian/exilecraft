@@ -3,6 +3,7 @@ package com.cybersicilian.exile_legends.calendar;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.music.ExileMusic;
 import com.cybersicilian.exile_core.music.MusicLayer;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import com.cybersicilian.exile_frontier.boss.StarStreak;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
@@ -45,9 +46,12 @@ final class StarfallNight {
     private StarfallNight() {
     }
 
-    /** Whether tonight is a Starfall night in {@code level}: the feast's date, night, and the Ring fallen. */
+    /**
+     * Whether tonight is a Starfall night in {@code level}: the feast's date and the Ring fallen. The night itself is
+     * each player's own, by the sun over them (#1689, {@link #check}).
+     */
     static boolean tonight(MinecraftServer server, ServerLevel level) {
-        return level.dimensionType().hasSkyLight() && level.isNight()
+        return level.dimensionType().hasSkyLight()
                 && WorldCalendar.reckoning().feastOn(WorldCalendar.today(server)).filter(f -> f.id().equals(FEAST)).isPresent()
                 && FoundryData.get(server).hasFlag(TollingRingEntity.FLAG);
     }
@@ -59,7 +63,7 @@ final class StarfallNight {
         Set<UUID> now = new HashSet<>();
         if (on) {
             for (ServerPlayer p : overworld.players()) {
-                if (p.isSpectator()) continue;
+                if (p.isSpectator() || !LocalSky.isNightAt(overworld, p.blockPosition())) continue;
                 now.add(p.getUUID());
                 if (HEARING.add(p.getUUID())) ExileMusic.push(p, MusicLayer.GROUND, KEY, TRACK);
                 sky(overworld, p);

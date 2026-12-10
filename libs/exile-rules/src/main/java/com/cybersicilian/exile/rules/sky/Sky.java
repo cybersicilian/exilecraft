@@ -43,6 +43,20 @@ public final class Sky {
         return (d * 2.0 + e) / 3.0;
     }
 
+    /**
+     * The tick within the day (0 sunrise, 6,000 noon, 18,000 midnight) at which vanilla's clock shows this time of day:
+     * {@link #vanillaTimeOfDay} inverted by bisection. What a rule kept in vanilla's hours reads at a local sun.
+     */
+    public static long vanillaTickOfDay(double timeOfDay) {
+        double t = frac(timeOfDay), lo = 0, hi = 1;
+        for (int i = 0; i < 40; i++) {
+            double mid = (lo + hi) / 2;
+            if ((mid * 2 + 0.5 - Math.cos(mid * Math.PI) / 2) / 3 < t) lo = mid;
+            else hi = mid;
+        }
+        return Math.floorMod(Math.round(((lo + hi) / 2 + 0.25) * DAY), (long) DAY);
+    }
+
     /** Vanilla's moon phase for a day time: 0 full, 4 new, one a day. */
     public static int vanillaMoonPhase(long dayTime) {
         return (int) Math.floorMod(Math.floorDiv(dayTime, (long) DAY), (long) SkyCalibration.MOON_PHASES);
