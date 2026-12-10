@@ -226,11 +226,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-09 21:49 MST** · codex-mcp-client · `h-24de77` — Landed 1f95375c2e on local main. **Next:** Full client/server pack boot with current built artifacts remains under #2489.
 - **2026-12-09 20:11 MST** · local-agent-mode-eng-journal · `h-f13ff1` — Ore geodes and every ore drawn as its mineral (Ian 2026-12-09). **Next:** #3128: build exile-core and exile-wilderness, place each geode feature in a client, look at the ores in stone, deepslate, granite and netherrack, judge art at 16 px. **Issues:** opened #3128, #3129.
 - **2026-12-09 20:05 MST** · codex-mcp-client · `h-0371d0` — Exile Core short-circuits AE2 facade category presence and constructs creation editor picture cells only for intersecting rows. **Next:** Build before the full-pack -Xmx8G client check in #3126. **Issues:** opened #3124, #3125, #3126; closed #3124, #3125.
 - **2026-12-09 17:13 MST** · codex-mcp-client · `h-91f1a1` — Five read-only workers and the installed client logs identified specific work in Creative tab callbacks, Ledger search and layout, preview/upload and save-list I/O, machine plates, chunk replay, town growth, and portal prep. **Next:** Prioritize the narrow Every Compat tab guard and Chisels & Bits metadata reuse, then Ledger append-only layout/search and machine-plate visibility. **Issues:** opened #3079, #3080, #3081, #3082, #3083, #3084, #3085, #3086, #3087, #3088, #3089, #3090.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-09 17:09 MST** · local-agent-mode-eng-journal · `h-e22969` — Planned the Hundredcar, Endless Burrower (1667e03f, 59672077): an Act 7 side boss, the artificers' hundred-car boring train (150 blocks) that swims through natural ground in open country, after Ian asked for a Destroyer-like worm. **Next:** Ian: confirm placement (Act 7 side vs Act 8) and the no-core drop on #3078. **Issues:** opened #3078.
 <!-- /composite:deltas -->
 
