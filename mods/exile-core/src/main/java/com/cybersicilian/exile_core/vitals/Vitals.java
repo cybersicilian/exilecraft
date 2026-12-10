@@ -97,10 +97,30 @@ public final class Vitals {
         return ExileXp.of(player).progress().attribute(pool) + Math.max(0, outside.vessels(player, pool));
     }
 
-    /** Health added to every limb: Heart Containers and gear. */
+    /** Health added to every limb: Heart Containers, gear, and vanilla max health from anything else. */
     public static int limbBonus(Player player) {
         if (!(player instanceof ServerPlayer sp)) return 0;
-        return Attribute.points(raises(sp, Attribute.VITALITY), Attribute.VITALITY.limbHealth) + gear(player, LIMB_HEALTH);
+        return Attribute.points(raises(sp, Attribute.VITALITY), Attribute.VITALITY.limbHealth) + gear(player, LIMB_HEALTH)
+                + vanillaHearts(player);
+    }
+
+    /**
+     * Vanilla max health above the base, one point on every limb per heart (2 health), as a Heart Container gives
+     * (#3109): First Aid ignores vanilla max health ({@code scaleMaxHealth = false}), so without this the Hearty affix,
+     * species hearts and the Vigor flask gave the body nothing. Paraglider's own modifier is left out, since its Heart
+     * Containers already count as vessels. Never below zero: a species with fewer hearts keeps the body's base.
+     */
+    static int vanillaHearts(Player player) {
+        AttributeInstance inst = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (inst == null) return 0;
+        double extra = inst.getValue() - inst.getBaseValue();
+        for (var m : inst.getModifiers()) {
+            if (m.id().getNamespace().equals("paraglider")
+                    && m.operation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE) {
+                extra -= m.amount();
+            }
+        }
+        return (int) Math.max(0, Math.floor(extra / 2 + 1e-6));
     }
 
     /** Stamina added to the bar: Stamina Vessels and gear. */
