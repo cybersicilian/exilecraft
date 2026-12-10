@@ -209,19 +209,31 @@ public final class WornMesh {
                 pose.scale(grow, grow, grow);
                 pose.translate(-p.root.x / 16, -p.root.y / 16, -p.root.z / 16);
             }
-            // as vanilla's ModelPart.Cube.compile: the normal once a face, each corner through one scratch vector, and the
-            // whole vertex in one call, which the buffer writes on its fast path
-            PoseStack.Pose at = pose.last();
-            Matrix4f m = at.pose();
-            for (Quad q : p.quads) {
-                Vector3f n = at.transformNormal(q.nx, q.ny, q.nz, NORMAL);
-                float nx = n.x, ny = n.y, nz = n.z;
-                for (int i = 0; i < 4; i++) {
-                    Vector3f c = m.transformPosition(q.at[i * 3], q.at[i * 3 + 1], q.at[i * 3 + 2], CORNER);
-                    out.addVertex(c.x, c.y, c.z, colour, q.uv[i * 2], q.uv[i * 2 + 1], overlay, light, nx, ny, nz);
-                }
-            }
+            emit(pose, out, p, light, overlay, colour);
             pose.popPose();
+        }
+    }
+
+    /**
+     * Only its boxes on {@code bone}, at rest, in the pose as it stands, which is taken to be that bone's own frame: a
+     * head drawn with no body under it (a grave's skull, #2840).
+     */
+    public void drawBone(PoseStack pose, VertexConsumer out, Bone bone, int light, int overlay) {
+        for (Part p : parts) if (p.bone == bone) emit(pose, out, p, light, overlay, 0xFFFFFFFF);
+    }
+
+    private static void emit(PoseStack pose, VertexConsumer out, Part p, int light, int overlay, int colour) {
+        // as vanilla's ModelPart.Cube.compile: the normal once a face, each corner through one scratch vector, and the
+        // whole vertex in one call, which the buffer writes on its fast path
+        PoseStack.Pose at = pose.last();
+        Matrix4f m = at.pose();
+        for (Quad q : p.quads) {
+            Vector3f n = at.transformNormal(q.nx, q.ny, q.nz, NORMAL);
+            float nx = n.x, ny = n.y, nz = n.z;
+            for (int i = 0; i < 4; i++) {
+                Vector3f c = m.transformPosition(q.at[i * 3], q.at[i * 3 + 1], q.at[i * 3 + 2], CORNER);
+                out.addVertex(c.x, c.y, c.z, colour, q.uv[i * 2], q.uv[i * 2 + 1], overlay, light, nx, ny, nz);
+            }
         }
     }
 

@@ -789,7 +789,8 @@ A player is shown as their character: the look they built (body, boxes, species 
   and anything a mod compares by name keep the account's. A name a player types into another mod reaches either name
   (`names.TypedNameMixin`, `ChosenNames`): a Supplementaries present's recipient, a Create Mobile Packages address, a
   name on an Immersive Engineering turret's list. What those mods write down themselves (a present's sender, a turret's
-  owner) stays the account's, since they compare it. A grave's skull shows the character's face, not its look's boxes.
+  owner) stays the account's, since they compare it. A grave's skull shows the character's face and its look's boxes
+  on the head: horns, ears, snouts, hair over the crown (#2840; `GraveSkullMixin`, `HeadBoxes`, `WornMesh.drawBone`).
 
 ## Levers (data format)
 
