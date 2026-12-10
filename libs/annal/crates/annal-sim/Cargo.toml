@@ -1,0 +1,13 @@
+[package]
+name = "annal-sim"
+description = "The simulation runtime's clock: how a world's time follows the wall clock, and which slices of work are due after any stretch of it, attended or not."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 3
+may = ["annal-det", "annal-store"]
+
+[dependencies]
