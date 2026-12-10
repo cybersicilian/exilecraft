@@ -148,12 +148,18 @@ one per `Ammo.Kind`: **Ammo** (arrows and rockets, Curios slot `ammo`) and **Bul
   then nearest), aims (`Turrets.aim`, low ballistic arc) and draws a round from the containers touching it.
   - **Arrow turret** (Act 1, `ArrowLauncher`): fires the drawn arrow as a dispenser would (`ProjectileItem`), 16 blocks,
     once a second; tipped and spectral arrows keep their effects; arrows have no owner, so kills train nothing.
+  - **Musket turret** (Act 1, `GunLauncher`, #478): draws loose Iron's Arms bullets (`#irons_artifice:ammo` within
+    `#exile_core:ammo/bullets`) from the ammo crates touching it and fires Iron's Arms' own bullet with a musket's shot
+    profile, 24 blocks, every two seconds. `compat/guns/IronsArmsTurret` installs the shot when Iron's Arms is loaded;
+    without it the turret holds fire. Built from a musket (recipe on `irons_artifice` being loaded).
   - **Fire control** (Act 3, `CannonFireControl`): placed on a CBC cannon mount's firing side, it aims the mount
     (`compat/cbc/CbcMounts`, by reflection) and powers it while it has a target, loading it from munitions racks
     through the mount's item handler. Pack-run check pending (#477).
 - Tests: exile-rules `AmmoRefillTest`, `TurretsTest`; GameTests `AmmoStoreGameTest` (tags, nearby storage, refill)
   and `TurretGameTest` (one batch each, off the template's barrier-roofed column: the turret hits a spider with an
-  arrow from its rack, holds fire with no ammo, fire control stays idle without a mount). A block on a turret's top blinds it. Textures: `tools/textures/ammo_and_turrets.py`.
+  arrow from its rack, holds fire with no ammo, fire control stays idle without a mount; the musket turret's case runs
+  only with Iron's Arms, as in the pack run). A block on a turret's top blinds it. Models: `tools/textures/works_models_arms.py`
+  (written by `working_blocks.py`).
 
 ## Dry fields ([#475](https://github.com/cybersicilian/exilecraft/issues/475), `docs/irrigation-and-water.md`)
 

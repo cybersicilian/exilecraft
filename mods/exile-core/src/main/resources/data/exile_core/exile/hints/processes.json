@@ -217,6 +217,12 @@
     "text": "exile_core.hint.process.arrow_turret",
     "tooltip": true
   },
+  "musket_turret": {
+    "trigger": "look",
+    "match": "exile_core:musket_turret",
+    "text": "exile_core.hint.process.musket_turret",
+    "tooltip": true
+  },
   "coin_turret": {
     "trigger": "look",
     "match": "exile_core:coin_turret",

@@ -57,7 +57,7 @@ public final class CoreWorks {
     private static final Drive DRAWN = (be, p, now) ->
             be.parts().ease(LOADED, be.want(LOADED), 8, false, now) * (1 - be.parts().pulse(KICK, 1, 2, 8, now));
 
-    static final List<Moving> ARROW_TURRET, COIN_TURRET, FIRE_CONTROL;
+    static final List<Moving> ARROW_TURRET, COIN_TURRET, MUSKET_TURRET, FIRE_CONTROL;
 
     static {
         Moving head = head("arrow_turret"), bow = pitch("arrow_turret", head, "bow");
@@ -66,6 +66,8 @@ public final class CoreWorks {
         Moving coin = head("coin_turret"), tilt = pitch("coin_turret", coin, "barrel");
         COIN_TURRET = List.of(coin, part("coin_turret", "barrel", KICK, Drive.pulse(1, 1, 6), Motion.slide(0, 0, 2)).on(tilt),
                 part("coin_turret", "heap", ROUNDS, Drive.ease(20), Motion.grow(8, 15, 12.5f)).on(coin));
+        Moving musket = head("musket_turret"), lay = pitch("musket_turret", musket, "barrel");
+        MUSKET_TURRET = List.of(musket, part("musket_turret", "barrel", KICK, Drive.pulse(1, 1, 8), Motion.slide(0, 0, 1.5f)).on(lay));
         FIRE_CONTROL = List.of(part("fire_control", "lever", LEVER, Drive.ease(4), Motion.turn(1, 0, 0, 8, 8, 4.5f, -25, 25)),
                 part("fire_control", "needle_0", ROUNDS, Drive.ease(20), needle(4, 11, 8.5f)),
                 part("fire_control", "needle_1", READY, Drive.ease(10), needle(12, 11, 8.5f)),
@@ -127,9 +129,11 @@ public final class CoreWorks {
         PartRenderer.register(modBus, DefenseRegistry.DRUM_BE, LISTENING_DRUM);
         List<Moving> turrets = new ArrayList<>(ARROW_TURRET);
         turrets.addAll(COIN_TURRET);
+        turrets.addAll(MUSKET_TURRET);
         turrets.addAll(FIRE_CONTROL);
         PartRenderer.register(modBus, DefenseRegistry.TURRET_BE, state -> state.is(DefenseRegistry.ARROW_TURRET.get()) ? ARROW_TURRET
-                : state.is(DefenseRegistry.COIN_TURRET.get()) ? COIN_TURRET : FIRE_CONTROL, turrets);
+                : state.is(DefenseRegistry.COIN_TURRET.get()) ? COIN_TURRET
+                : state.is(DefenseRegistry.MUSKET_TURRET.get()) ? MUSKET_TURRET : FIRE_CONTROL, turrets);
         PartRenderer.load(modBus, AMMO_CRATE);   // drawn by the storage boxes' own renderer
         PartOutlines.init();
     }

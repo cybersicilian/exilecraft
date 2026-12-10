@@ -4294,6 +4294,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:musket_turret",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:pitch_arrow",
       "act": 5,
       "change": "keep"

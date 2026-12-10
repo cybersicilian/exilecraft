@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [{ "type": "neoforge:mod_loaded", "modid": "irons_artifice" }],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "PIP",
+    "P P"
+  ],
+  "key": {
+    "M": { "item": "irons_artifice:musket" },
+    "P": { "tag": "minecraft:planks" },
+    "I": { "tag": "c:ingots/iron" }
+  },
+  "result": { "id": "exile_core:musket_turret", "count": 1 }
+}

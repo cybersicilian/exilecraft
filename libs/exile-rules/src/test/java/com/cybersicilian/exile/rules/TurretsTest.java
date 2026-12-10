@@ -75,6 +75,13 @@ class TurretsTest {
     }
 
     @Test
+    void aMusketShotAimsAlmostLevelAcrossItsWholeReach() {
+        Aim a = Turrets.aim(Turrets.GUN.range(), 0, 0, Turrets.GUN.speed(), Turrets.GUN.gravity());
+        assertNotNull(a);
+        assertTrue(a.elevation() >= 0 && a.elevation() < 1, "a bullet barely falls over 24 blocks: " + a.elevation());
+    }
+
+    @Test
     void aTargetBeyondReachHasNoAim() {
         assertNull(Turrets.aim(500, 0, 0, 1.0, 0.05));
     }

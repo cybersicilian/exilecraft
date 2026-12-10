@@ -24444,6 +24444,7 @@
 ["vehicles","mechanic:vehicles:fan_dyeing","Fan dyeing and washing of vehicle colour sets","mechanic",3,"Encased fan through Dragons Plus dye fluid (Garnished dye blowing); fan splashing clears","recipe","construction","15","create:encased_fan",""],
 ["vehicles","exile_core:arrow_turret","Arrow Turret","block",1,"A longbow, iron and planks","keep","","","",""],
 ["vehicles","exile_core:fire_control","Fire Control","block",3,"Brass (instrument), an observer, a compass and a repeater; works only on a cannon mount (Act 3; #1083)","keep","","","",""],
+["vehicles","exile_core:musket_turret","Musket Turret","block",1,"A musket, iron and planks","keep","","","",""],
 ["vehicles","exile_core:coin_turret","Coin Turret","block",3,"A Coin Cannon, iron and a repeater (Exile Commons' recipe)","keep","","","",""],
 ["vehicles","exile_core:barbed_coping","Barbed Coping","block",2,"Three iron nuggets over three stone bricks (makes three)","keep","","","",""],
 ["vehicles","exile_core:listening_drum","Listening Drum","block",3,"A rumble sac over planks and a brass nugget, on iron-nugget feet","keep","","","",""],

@@ -9,8 +9,9 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * What a turret fires ({@link TurretBlockEntity} picks the target and finds the ammo; exile-rules {@link Turrets} keeps
- * the shared rules). One launcher per ammo kind: the arrow turret's {@link ArrowLauncher}, and {@link CannonFireControl},
- * which fires a Create Big Cannons mount by redstone. A gun turret over Iron's Arms joins here once guns merge.
+ * the shared rules). One launcher per ammo kind: the arrow turret's {@link ArrowLauncher}, the coin turret's
+ * {@link CoinLauncher}, the musket turret's {@link GunLauncher} (Iron's Arms bullets, #478), and {@link CannonFireControl},
+ * which fires a Create Big Cannons mount by redstone.
  */
 public interface Launcher {
     /** Range, interval and the round's ballistics. */

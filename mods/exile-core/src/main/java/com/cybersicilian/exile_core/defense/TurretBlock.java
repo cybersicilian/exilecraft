@@ -34,7 +34,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * A base-defence turret ({@code docs/ammo-and-turrets.md}): the arrow turret (Act 1) and CBC fire control (Act 3).
+ * A base-defence turret ({@code docs/ammo-and-turrets.md}): the arrow and musket turrets (Act 1), the coin turret and CBC
+ * fire control (Act 3).
  * Which it is is its {@link Kind}; the brain is {@link TurretBlockEntity}. {@link #POWERED} is fire control's signal to
  * the cannon mount it sits against; the arrow turret never powers. The head turns to its target, the string stands drawn
  * while there is a round to loose, and fire control's dials and lever say the rest; using it says how many rounds it reaches.
@@ -46,6 +47,7 @@ public final class TurretBlock extends FacingEntityBlock implements Tell.Source 
     public enum Kind {
         ARROW(ArrowLauncher::new),
         COIN(CoinLauncher::new),
+        GUN(GunLauncher::new),
         CANNON(CannonFireControl::new);
 
         private final Supplier<Launcher> make;

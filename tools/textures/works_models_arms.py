@@ -35,6 +35,18 @@ def coin_turret() -> Works:
                           box(5.5, 9.5, 6, 10.5, 14.5, 7, "copper"), box(7, 11, 10, 9, 13, 12, "brass")]})
 
 
+def musket_turret() -> Works:
+    """The arrow turret's tripod and cheeks with a musket laid in them (#478): a stock behind, the barrel out past the front."""
+    return Works(
+        still=tripod("post", "bar", "timber"),
+        parts={"mount": [box(5, 8, 5, 11, 9, 11, "plate"), box(5, 9, 6, 6.5, 13, 10, "timber"), box(9.5, 9, 6, 11, 13, 10, "timber")],
+               "barrel": [box(7, 10.5, 8, 9, 13, 15, "post", south="end"), box(7.5, 10, 13, 8.5, 10.5, 15, "bar"),
+                          box(7.25, 11.25, -3, 8.75, 12.75, 8, "bar"),
+                          box(7, 11, -3.5, 9, 13, -2.5, "brass"), box(7, 11, 3, 9, 13, 4, "brass"),
+                          box(8.75, 11, 7, 9.25, 12.5, 10, "brass"), box(8.5, 12.5, 8.5, 9, 14, 9.5, "bar"),
+                          box(7.75, 12.75, -2.5, 8.25, 13.5, -1.5, "brass")]})
+
+
 def fire_control() -> Works:
     bolts = [box(1.5, 1, 1.5, 2.5, 2, 2, "brass"), box(1.5, 5, 1.5, 2.5, 6, 2, "brass")]
     return Works(
@@ -123,6 +135,7 @@ def vent_cap() -> Works:
 
 
 def models() -> dict[str, Works]:
-    return {"arrow_turret": arrow_turret(), "coin_turret": coin_turret(), "fire_control": fire_control(), "arrow_rack": arrow_rack(),
+    return {"arrow_turret": arrow_turret(), "coin_turret": coin_turret(), "musket_turret": musket_turret(),
+            "fire_control": fire_control(), "arrow_rack": arrow_rack(),
             "ammo_crate": ammo_crate(), "munitions_rack": munitions_rack(), "breaker": breaker(),
             "electric_heater": electric_heater(), "vent_cap": vent_cap()}

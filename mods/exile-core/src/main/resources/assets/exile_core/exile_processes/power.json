@@ -98,6 +98,7 @@
       "blocks": [
         "exile_core:arrow_turret",
         "exile_core:coin_turret",
+        "exile_core:musket_turret",
         "exile_command:alarm_bell",
         "exile_core:barbed_coping",
         "exile_core:listening_drum"

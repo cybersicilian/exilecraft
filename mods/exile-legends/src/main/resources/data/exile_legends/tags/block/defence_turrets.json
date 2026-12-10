@@ -3,6 +3,7 @@
     "exile_core:arrow_turret",
     "exile_core:fire_control",
     "exile_core:coin_turret",
+    "exile_core:musket_turret",
     {"id": "minetorio:gun_turret", "required": false},
     {"id": "minetorio:laser_turret", "required": false},
     {"id": "minetorio:flamethrower_turret", "required": false},

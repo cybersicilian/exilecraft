@@ -32,6 +32,11 @@ public final class Turrets {
     public static final Profile CANNON = new Profile(48, 5, 4.0, 0.025);
     /** The coin turret (#505): the Coin Cannon's flat shot (gravity 0.01), a little quicker than the arrow turret, 16 blocks. */
     public static final Profile COIN = new Profile(16, 15, 2.5, 0.01);
+    /**
+     * The musket turret (#478): Iron's Arms' musket shot (18 blocks a tick, its bullets' gravity 0.05), so nearly flat,
+     * out to 24 blocks; one shot every two seconds, a single barrel loaded between shots.
+     */
+    public static final Profile GUN = new Profile(24, 40, 18.0, 0.05);
 
     /**
      * Someone a turret might shoot: the offset from the muzzle to them, whether they are a raider, whether in sight,

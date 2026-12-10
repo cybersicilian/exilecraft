@@ -21,11 +21,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Base defence ({@code docs/ammo-and-turrets.md}): the arrow turret (Act 1, draws arrows from the arrow racks touching
- * it) and CBC fire control (Act 3, lays and fires a Create Big Cannons mount, loading it from munitions racks); and the
- * answers to the raider roles (docs/invasions-and-defense.md, #1907): barbed coping against climbers (Act 2) and the
- * listening drum against sappers (Act 3, from the Undermining's rumble sacs); and the pitch arrow, the arrow turret's fire
- * round against the Cinder Host (Act 5, from its cinder pitch). The bound chest, against thieves, is a
- * store ({@code StorageRegistry}). ExileCore calls {@link #init} once.
+ * it), the musket turret (Act 1, Iron's Arms bullets from the ammo crates touching it, #478) and CBC fire control
+ * (Act 3, lays and fires a Create Big Cannons mount, loading it from munitions racks); and the answers to the raider
+ * roles (docs/invasions-and-defense.md, #1907): barbed coping against climbers (Act 2) and the listening drum against
+ * sappers (Act 3, from the Undermining's rumble sacs); and the pitch arrow, the arrow turret's fire round against the
+ * Cinder Host (Act 5, from its cinder pitch). The bound chest, against thieves, is a store ({@code StorageRegistry}).
+ * ExileCore calls {@link #init} once.
  */
 public final class DefenseRegistry {
     private DefenseRegistry() {}
@@ -48,6 +49,11 @@ public final class DefenseRegistry {
             p -> new TurretBlock(TurretBlock.Kind.COIN, p), BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
                     .strength(3.0f).sound(SoundType.COPPER).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredItem<BlockItem> COIN_TURRET_ITEM = ITEMS.registerSimpleBlockItem(COIN_TURRET);
+    /** Fires Iron's Arms bullets from the ammo crates touching it (#478), a musket's shot; holds fire without Iron's Arms. */
+    public static final DeferredBlock<TurretBlock> MUSKET_TURRET = BLOCKS.registerBlock("musket_turret",
+            p -> new TurretBlock(TurretBlock.Kind.GUN, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
+    public static final DeferredItem<BlockItem> MUSKET_TURRET_ITEM = ITEMS.registerSimpleBlockItem(MUSKET_TURRET);
 
     /** A wall's top course with a lip of barbs out over its face: climbers can't pass it, and one that touches it falls, cut. */
     public static final DeferredBlock<BarbedCopingBlock> BARBED_COPING = BLOCKS.registerBlock("barbed_coping", BarbedCopingBlock::new,
@@ -67,7 +73,8 @@ public final class DefenseRegistry {
     public static final DeferredItem<PitchArrowItem> PITCH_ARROW = ITEMS.registerItem("pitch_arrow", PitchArrowItem::new);
 
     public static final Supplier<BlockEntityType<TurretBlockEntity>> TURRET_BE = BLOCK_ENTITIES.register("turret",
-            () -> BlockEntityType.Builder.of(TurretBlockEntity::new, ARROW_TURRET.get(), FIRE_CONTROL.get(), COIN_TURRET.get()).build(null));
+            () -> BlockEntityType.Builder.of(TurretBlockEntity::new, ARROW_TURRET.get(), FIRE_CONTROL.get(), COIN_TURRET.get(),
+                    MUSKET_TURRET.get()).build(null));
     public static final Supplier<BlockEntityType<ListeningDrumBlockEntity>> DRUM_BE = BLOCK_ENTITIES.register("listening_drum",
             () -> BlockEntityType.Builder.of(ListeningDrumBlockEntity::new, LISTENING_DRUM.get()).build(null));
 
@@ -80,6 +87,7 @@ public final class DefenseRegistry {
                 e.accept(ARROW_TURRET_ITEM);
                 e.accept(FIRE_CONTROL_ITEM);
                 e.accept(COIN_TURRET_ITEM);
+                e.accept(MUSKET_TURRET_ITEM);
                 e.accept(LISTENING_DRUM_ITEM);
             }
             if (e.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) e.accept(BARBED_COPING_ITEM);

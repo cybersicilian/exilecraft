@@ -112,6 +112,26 @@ public final class TurretGameTest {
     }
 
     /**
+     * The musket turret (#478) shoots a hostile with an Iron's Arms bullet from the ammo crate beside it. Iron's Arms is
+     * compile-only in Exile Core's dev run, so there this passes at once; it runs in the pack run, where the mod is.
+     */
+    @GameTest(template = "empty", batch = "defense_musket", timeoutTicks = 400)
+    public static void musketTurretShootsAHostileWithBulletsFromItsCrate(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("irons_artifice")) {
+            helper.succeed();
+            return;
+        }
+        armed(helper, TARGET, () -> {
+            helper.setBlock(TURRET, DefenseRegistry.MUSKET_TURRET.get());
+            helper.setBlock(RACK, StorageRegistry.AMMO_CRATE.get());
+            StorageBoxBlockEntity crate = (StorageBoxBlockEntity) helper.getBlockEntity(RACK);
+            crate.setItem(0, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("irons_artifice", "bullet")), 16));
+            succeedOnHit(helper, crate, target(helper));
+        });
+    }
+
+    /**
      * The target stands two blocks into the chunk next to the turret's, nearer border first, so the shot always
      * crosses a chunk border, as many of the shoot test's runs did by chance before #530. It loads a chunk the other
      * tests don't, so it gets twice their time: on a loaded machine 400 ticks ran out with it still loading (#2458).
@@ -135,7 +155,7 @@ public final class TurretGameTest {
 
     private static void succeedOnHit(GameTestHelper helper, StorageBoxBlockEntity rack, Spider spider) {
         helper.succeedWhen(() -> {
-            helper.assertTrue(rack.getItem(0).getCount() < 16, "the turret drew no arrow from the rack: "
+            helper.assertTrue(rack.getItem(0).getCount() < 16, "the turret drew no round from its store: "
                     + TurretBlockEntity.explain(helper.getLevel(), helper.absolutePos(TURRET)));
             helper.assertTrue(spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(), "the spider was not hit: "
                     + arrows(helper));
