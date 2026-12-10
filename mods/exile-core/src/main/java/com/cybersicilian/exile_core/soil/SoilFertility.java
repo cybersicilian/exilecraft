@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
@@ -25,8 +26,10 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  * the soil holds its comfort level, with odds easing as its limiting nutrient empties below that
  * ({@link SoilNutrients#growthOdds}, #2604), and draws its demand when it grows; a surplus drains at the soil's pace;
  * left fallow the soil recovers toward its own base by game time, so a field worked every season wears out and a rested
- * one comes back. Amendments (night soil, bone meal, Create: Biomass's mechanical fertilizer) put nutrients back when
- * spread on the soil or on a crop standing on it. Dynamic Trees' rooty soil reads and drains the same nutrients
+ * one comes back. Amendments (night soil, bone meal, bone ash, potash, saltpeter, ammonia, Create: Biomass's mechanical
+ * fertilizer) put nutrients back when spread on the soil or on a crop standing on it. Each soil also has a pH (#979):
+ * lime raises it, acid rain lowers it, it drifts back to the soil's own, and a crop below its {@code ph_min} slows
+ * ({@link SoilTable#phOdds}). Dynamic Trees' rooty soil reads and drains the same nutrients
  * ({@code mixin/compat/dynamictrees/RootySoilNutrientsMixin}). Immersive Weathering's loamy, silty, sandy and earthen
  * clay farmlands each carry their own base. Server thread only.
  */
@@ -56,6 +59,22 @@ public final class SoilFertility {
         double days = Math.max(0, now - stored.tick()) / DAY;
         double rise = days * soil.recovery();
         return stored.nutrients().recoveredToward(soil.base(), rise, rise * soil.drainage());
+    }
+
+    /** The soil's pH now (#979), drifted back toward its own since last set. */
+    public static double ph(ServerLevel level, BlockPos pos, SoilTable.Soil soil) {
+        SoilData.StoredPh stored = SoilData.get(level).ph(pos);
+        if (stored == null) return soil.ph();
+        double step = Math.max(0, level.getGameTime() - stored.tick()) / DAY * soil.phRecovery();
+        return stored.ph() < soil.ph() ? Math.min(soil.ph(), stored.ph() + step) : Math.max(soil.ph(), stored.ph() - step);
+    }
+
+    /** Sets the soil's pH, kept within the table's bounds; a soil back at its own pH is forgotten. */
+    public static void setPh(ServerLevel level, BlockPos pos, SoilTable.Soil soil, double ph) {
+        double v = Math.clamp(ph, SoilTable.PH_LOW, SoilTable.PH_HIGH);
+        SoilData data = SoilData.get(level);
+        if (Math.abs(v - soil.ph()) < 0.005) data.forgetPh(pos);
+        else data.putPh(pos, v, level.getGameTime());
     }
 
     /**
@@ -93,12 +112,18 @@ public final class SoilFertility {
 
     /** {@code add} put on every soil within {@code radius} of {@code at} (same height and one below). Returns how many. */
     public static int amend(ServerLevel level, BlockPos at, int radius, SoilNutrients add) {
+        return amend(level, at, radius, add, 0);
+    }
+
+    /** As {@link #amend(ServerLevel, BlockPos, int, SoilNutrients)}, also moving each soil's pH by {@code ph} (lime, #979). */
+    public static int amend(ServerLevel level, BlockPos at, int radius, SoilNutrients add, double ph) {
         int n = 0;
         for (BlockPos p : BlockPos.betweenClosed(at.offset(-radius, -1, -radius), at.offset(radius, 0, radius))) {
             Optional<SoilTable.Soil> soil = SoilTable.INSTANCE.soil(level.getBlockState(p));
             if (soil.isEmpty()) continue;
             BlockPos fixed = p.immutable();
             set(level, fixed, soil.get(), nutrients(level, fixed, soil.get()).amendedBy(add));
+            if (ph != 0) setPh(level, fixed, soil.get(), ph(level, fixed, soil.get()) + ph);
             n++;
         }
         return n;
@@ -111,7 +136,8 @@ public final class SoilFertility {
         Optional<SoilTable.Soil> soil = SoilTable.INSTANCE.soil(level.getBlockState(at));
         if (soil.isEmpty()) return;
         SoilNutrients have = nutrients(level, at, soil.get());
-        double odds = have.growthOdds(SoilTable.INSTANCE.demand(e.getState()), soil.get().comfortLevel());
+        double odds = have.growthOdds(SoilTable.INSTANCE.demand(e.getState()), soil.get().comfortLevel())
+                * SoilTable.phOdds(ph(level, at, soil.get()), SoilTable.INSTANCE.phMin(e.getState()));
         if (odds < 1 && level.random.nextDouble() >= odds) e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
     }
 
@@ -124,9 +150,10 @@ public final class SoilFertility {
     }
 
     /**
-     * An amendment spread on a soil, or on a crop standing on one: its nutrients go into the soil around (a deployer
-     * spreads it too). One that replaces bone meal is used up here and grows nothing; bone meal and night soil still
-     * do their own growth afterwards.
+     * An amendment spread on a soil, or on a crop standing on one: its nutrients and pH go into the soil around (a
+     * deployer spreads it too). Bone meal and night soil on a crop they can grow still do their own growth afterwards,
+     * and are used up by it; anywhere else (on the soil itself, a ripe crop) and for one that replaces bone meal, the
+     * item is used up here and grows nothing, so one bone meal is never an endless supply of phosphorus.
      */
     @SubscribeEvent
     public static void onUse(PlayerInteractEvent.RightClickBlock e) {
@@ -136,10 +163,13 @@ public final class SoilFertility {
         if (a.isEmpty()) return;
         BlockPos at = e.getPos();
         BlockState clicked = level.getBlockState(at);
-        BlockPos centre = SoilTable.INSTANCE.soil(clicked).isPresent() ? at : soilUnder(level, at);
+        boolean onSoil = SoilTable.INSTANCE.soil(clicked).isPresent();
+        BlockPos centre = onSoil ? at : soilUnder(level, at);
         if (centre == null) return;
-        int amended = amend(level, centre.above(), a.get().radius(), a.get().add());
-        if (amended == 0 || !a.get().replacesBonemeal()) return;
+        int amended = amend(level, centre.above(), a.get().radius(), a.get().add(), a.get().ph());
+        if (amended == 0) return;
+        if (!a.get().replacesBonemeal() && !onSoil && clicked.getBlock() instanceof BonemealableBlock b
+                && b.isValidBonemealTarget(level, at, clicked)) return;   // its own use grows the crop and spends it
         if (!e.getEntity().getAbilities().instabuild) held.shrink(1);
         level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, centre.above(), 15);
         level.playSound(null, centre, SoundEvents.ROOTED_DIRT_PLACE, SoundSource.BLOCKS, 0.6f, 1.1f);

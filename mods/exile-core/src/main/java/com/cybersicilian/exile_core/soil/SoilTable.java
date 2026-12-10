@@ -32,10 +32,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * entry for the same block or item wins):
  * <pre>{
  *   "soils":      [ { "blocks": "minecraft:farmland", "base": [0.6, 0.6, 0.6], "recovery": 0.05,
- *                     "comfort": 0.5, "drainage": 1.0 } ],
- *   "crops":      [ { "blocks": "#minecraft:crops", "demand": [0.03, 0.02, 0.02], "gives": [0, 0, 0] } ],
+ *                     "comfort": 0.5, "drainage": 1.0, "ph": 6.5, "ph_recovery": 0.05 } ],
+ *   "crops":      [ { "blocks": "#minecraft:crops", "demand": [0.03, 0.02, 0.02], "gives": [0, 0, 0], "ph_min": 5.5 } ],
  *   "tree_demand": [0.02, 0.01, 0.03],
- *   "amendments": [ { "items": "exile_core:night_soil", "add": [0.3, 0.15, 0.05], "radius": 0,
+ *   "default_ph_min": 5.5,
+ *   "amendments": [ { "items": "exile_core:night_soil", "add": [0.3, 0.15, 0.05], "ph": 0, "radius": 0,
  *                     "replaces_bonemeal": false } ],
  *   "acid_rain":  { "clean": 20, "heavy": 400, "leach": [0.0, 0.01, 0.03] }
  * }</pre>
@@ -52,16 +53,26 @@ import net.minecraft.world.level.block.state.BlockState;
  * that, its own bone-meal growth refused. {@code acid_rain} (#2639): a crop that grows in the rain under air holding
  * sulphur dioxide loses up to {@code leach} more from its soil that stage, none at or below {@code clean} of sulphur
  * dioxide and all of it at {@code heavy} ({@link AcidRain}).
+ * <p>pH (#979): a soil holds its own {@code ph} (default 6.5) untouched and drifts back to it by {@code ph_recovery} a
+ * day (default 0.05), from below or above. An amendment's {@code ph} (default 0) moves it: lime raises it, ammonia
+ * lowers it a little. A crop grows at full pace at or above its {@code ph_min} ({@code default_ph_min} when unnamed),
+ * slower below, and not at all {@link #PH_SPAN} under it ({@link #phOdds}): beets and beans mind a sour field, potatoes
+ * hardly do. Trees ignore pH. pH stays between {@link #PH_LOW} and {@link #PH_HIGH}.
  */
 public final class SoilTable extends SimpleJsonResourceReloadListener {
     public static final SoilTable INSTANCE = new SoilTable();
     private static final SoilNutrients DEFAULT_DEMAND = new SoilNutrients(0.03, 0.02, 0.02);
+    private static final double DEFAULT_PH = 6.5, DEFAULT_PH_MIN = 5.5;
+    /** How far under its {@code ph_min} a crop stops growing: odds ease linearly across it. */
+    public static final double PH_SPAN = 1.5;
+    /** The pH any soil stays within, however much it is limed or soured. */
+    public static final double PH_LOW = 3.5, PH_HIGH = 9.0;
 
     /**
      * A soil block's own nutrients, how fast it recovers a day fallow, the share of its base a crop grows at full pace
-     * above, and how fast it drains a surplus (times its recovery).
+     * above, how fast it drains a surplus (times its recovery), and its own pH and how far it drifts back to it a day.
      */
-    public record Soil(SoilNutrients base, double recovery, double comfort, double drainage) {
+    public record Soil(SoilNutrients base, double recovery, double comfort, double drainage, double ph, double phRecovery) {
         /** What a crop grows at full pace above: {@code comfort} of the base. */
         public SoilNutrients comfortLevel() { return base.scaled(comfort); }
     }
@@ -74,11 +85,14 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
         public SoilNutrients at(double sulphurDioxide) { return leach.scaled(curve.pressure(sulphurDioxide)); }
     }
 
-    /** A crop's draw on its soil each growth stage, and what it puts back after (a legume's nitrogen). */
-    public record Crop(SoilNutrients demand, SoilNutrients gives) {}
+    /**
+     * A crop's draw on its soil each growth stage, what it puts back after (a legume's nitrogen), and the pH it grows at
+     * full pace above (NaN: the table's default).
+     */
+    public record Crop(SoilNutrients demand, SoilNutrients gives, double phMin) {}
 
-    /** What one use of an amendment item does. */
-    public record Amendment(SoilNutrients add, int radius, boolean replacesBonemeal) {}
+    /** What one use of an amendment item does: nutrients added, pH moved, over {@code radius}. */
+    public record Amendment(SoilNutrients add, double ph, int radius, boolean replacesBonemeal) {}
 
     private record Entry<T>(BlockMatch blocks, T value) {}
 
@@ -96,6 +110,7 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
     private volatile SoilNutrients defaultDemand = DEFAULT_DEMAND;
     private volatile SoilNutrients treeDemand = new SoilNutrients(0.02, 0.01, 0.03);
     private volatile AcidRain acidRain = AcidRain.DEFAULT;
+    private volatile double defaultPhMin = DEFAULT_PH_MIN;
 
     private SoilTable() { super(new Gson(), "exile/soil"); }
 
@@ -112,6 +127,17 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
     /** What a crop of this state puts back into its soil each growth stage ({@link SoilNutrients#EMPTY} for most). */
     public SoilNutrients gives(BlockState crop) {
         return last(crops, crop).map(Crop::gives).orElse(SoilNutrients.EMPTY);
+    }
+
+    /** The pH a crop of this state grows at full pace at or above (#979). */
+    public double phMin(BlockState crop) {
+        double named = last(crops, crop).map(Crop::phMin).orElse(Double.NaN);
+        return Double.isNaN(named) ? defaultPhMin : named;
+    }
+
+    /** A crop's growth odds from its soil's pH: 1 at or above {@code phMin}, easing to 0 at {@link #PH_SPAN} under it. */
+    public static double phOdds(double ph, double phMin) {
+        return Math.clamp((ph - (phMin - PH_SPAN)) / PH_SPAN, 0, 1);
     }
 
     /** What a Dynamic Trees tree draws from its rooty soil per unit of fertility. */
@@ -140,11 +166,13 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
         List<ItemEntry> as = new ArrayList<>();
         SoilNutrients[] demands = {DEFAULT_DEMAND, new SoilNutrients(0.02, 0.01, 0.03)};
         AcidRain[] acid = {AcidRain.DEFAULT};
+        double[] phMin = {DEFAULT_PH_MIN};
         new TreeMap<>(files).forEach((file, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
                 if (o.has("default_demand")) demands[0] = npk(o.getAsJsonArray("default_demand"));
                 if (o.has("tree_demand")) demands[1] = npk(o.getAsJsonArray("tree_demand"));
+                if (o.has("default_ph_min")) phMin[0] = GsonHelper.getAsDouble(o, "default_ph_min");
                 if (o.has("acid_rain")) {
                     JsonObject a = o.getAsJsonObject("acid_rain");
                     acid[0] = new AcidRain(new AirEffects(GsonHelper.getAsDouble(a, "clean", 20), GsonHelper.getAsDouble(a, "heavy", 400), 1),
@@ -155,12 +183,15 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
                     ss.add(new Entry<>(BlockMatch.parse(s.get("blocks")),
                             new Soil(npk(s.getAsJsonArray("base")), Math.max(0, GsonHelper.getAsDouble(s, "recovery", 0.05)),
                                     Math.clamp(GsonHelper.getAsDouble(s, "comfort", 0.5), 0, 1),
-                                    Math.max(0, GsonHelper.getAsDouble(s, "drainage", 1)))));
+                                    Math.max(0, GsonHelper.getAsDouble(s, "drainage", 1)),
+                                    Math.clamp(GsonHelper.getAsDouble(s, "ph", DEFAULT_PH), PH_LOW, PH_HIGH),
+                                    Math.max(0, GsonHelper.getAsDouble(s, "ph_recovery", 0.05)))));
                 }
                 if (o.has("crops")) for (JsonElement e : o.getAsJsonArray("crops")) {
                     JsonObject c = e.getAsJsonObject();
                     cs.add(new Entry<>(BlockMatch.parse(c.get("blocks")), new Crop(npk(c.getAsJsonArray("demand")),
-                            c.has("gives") ? npk(c.getAsJsonArray("gives")) : SoilNutrients.EMPTY)));
+                            c.has("gives") ? npk(c.getAsJsonArray("gives")) : SoilNutrients.EMPTY,
+                            GsonHelper.getAsDouble(c, "ph_min", Double.NaN))));
                 }
                 if (o.has("amendments")) for (JsonElement e : o.getAsJsonArray("amendments")) as.add(amendment(e.getAsJsonObject()));
             } catch (RuntimeException ex) {
@@ -173,6 +204,7 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
         defaultDemand = demands[0];
         treeDemand = demands[1];
         acidRain = acid[0];
+        defaultPhMin = phMin[0];
         ExileCore.LOGGER.info("Exile Core: {} soils, {} crop demands, {} amendments", ss.size(), cs.size(), as.size());
     }
 
@@ -189,7 +221,7 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
             else BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(name)).ifPresent(items::add);
         }
         return new ItemEntry(Set.copyOf(items), List.copyOf(tags), new Amendment(npk(a.getAsJsonArray("add")),
-                Math.max(0, Math.min(4, GsonHelper.getAsInt(a, "radius", 0))), GsonHelper.getAsBoolean(a, "replaces_bonemeal", false)));
+                GsonHelper.getAsDouble(a, "ph", 0), Math.max(0, Math.min(4, GsonHelper.getAsInt(a, "radius", 0))), GsonHelper.getAsBoolean(a, "replaces_bonemeal", false)));
     }
 
     private static SoilNutrients npk(JsonArray a) {

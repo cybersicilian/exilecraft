@@ -1,30 +1,37 @@
 {
-  "_comment": "Soil N-P-K (#2501, #21; Exile Core soil/SoilFertility): each field soil's own nitrogen, phosphorus and potassium (0-1) and how much it recovers a day fallow; what crops draw each growth stage (and what legumes give back: nitrogen, for crop rotation); what amendments put back. A crop grows at full pace while the soil holds its comfort (default half its base), slower as its limiting nutrient empties below that, and not at all once spent (#2604), so a worked field slows over its second harvest and comes back rested or amended. Drainage (default 1) is how fast an amendment's surplus above the base washes out, times the recovery: sand drains it, clay holds it. Acid rain (#2639): a crop growing in the rain under air holding sulphur dioxide draws up to acid_rain.leach more that stage, none at or below clean units of sulphur dioxide and all at heavy (the air curve's own bounds); potassium leaches most, phosphorus some, nitrogen none. Figures are agent defaults (rule 10), recorded in DESIGN-CALLS.md. Unknown blocks and items (a mod not loaded) are skipped.",
+  "_comment": "Soil N-P-K (#2501, #21; Exile Core soil/SoilFertility): each field soil's own nitrogen, phosphorus and potassium (0-1) and how much it recovers a day fallow; what crops draw each growth stage (and what legumes give back: nitrogen, for crop rotation); what amendments put back. A crop grows at full pace while the soil holds its comfort (default half its base), slower as its limiting nutrient empties below that, and not at all once spent (#2604), so a worked field slows over its second harvest and comes back rested or amended. Drainage (default 1) is how fast an amendment's surplus above the base washes out, times the recovery: sand drains it, clay holds it. Acid rain (#2639): a crop growing in the rain under air holding sulphur dioxide draws up to acid_rain.leach more that stage, none at or below clean units of sulphur dioxide and all at heavy (the air curve's own bounds); potassium leaches most, phosphorus some, nitrogen none. pH (#979): each soil holds its own ph (sand a little sour, clay a little sweet) and drifts back by ph_recovery a day; a crop grows at full pace at or above its ph_min (default_ph_min when unnamed), slower below and not at all 1.5 under it, so beets and beans mind a sour field and potatoes hardly do; lime (quicklime, slaked lime) raises it, potash and bone ash a little, ammonia lowers it a little. Fertilizers each restore their own nutrient: night soil N, bone ash and bone meal P, potash K, saltpeter N and K, Haber ammonia N (Act 7). Figures are agent defaults (rule 10), recorded in DESIGN-CALLS.md. Unknown blocks and items (a mod not loaded) are skipped.",
   "default_demand": [0.03, 0.02, 0.02],
+  "default_ph_min": 5.5,
   "tree_demand": [0.02, 0.01, 0.03],
   "acid_rain": { "clean": 20, "heavy": 400, "leach": [0.0, 0.01, 0.03] },
   "soils": [
-    { "blocks": "minecraft:farmland", "base": [0.6, 0.6, 0.6], "recovery": 0.05 },
-    { "blocks": "immersive_weathering:loamy_farmland", "base": [0.8, 0.7, 0.7], "recovery": 0.06 },
-    { "blocks": "immersive_weathering:silty_farmland", "base": [0.7, 0.6, 0.5], "recovery": 0.05, "drainage": 0.75 },
-    { "blocks": "immersive_weathering:sandy_farmland", "base": [0.35, 0.4, 0.5], "recovery": 0.04, "drainage": 2.5 },
-    { "blocks": "immersive_weathering:earthen_clay_farmland", "base": [0.5, 0.8, 0.8], "recovery": 0.03, "drainage": 0.5 },
-    { "blocks": "#dynamictrees:rooty_soil", "base": [0.7, 0.6, 0.6], "recovery": 0.05 }
+    { "blocks": "minecraft:farmland", "base": [0.6, 0.6, 0.6], "recovery": 0.05, "ph": 6.5 },
+    { "blocks": "immersive_weathering:loamy_farmland", "base": [0.8, 0.7, 0.7], "recovery": 0.06, "ph": 6.5 },
+    { "blocks": "immersive_weathering:silty_farmland", "base": [0.7, 0.6, 0.5], "recovery": 0.05, "drainage": 0.75, "ph": 6.8 },
+    { "blocks": "immersive_weathering:sandy_farmland", "base": [0.35, 0.4, 0.5], "recovery": 0.04, "drainage": 2.5, "ph": 6.0 },
+    { "blocks": "immersive_weathering:earthen_clay_farmland", "base": [0.5, 0.8, 0.8], "recovery": 0.03, "drainage": 0.5, "ph": 7.2 },
+    { "blocks": "#dynamictrees:rooty_soil", "base": [0.7, 0.6, 0.6], "recovery": 0.05, "ph": 6.0 }
   ],
   "crops": [
     { "blocks": "minecraft:wheat", "demand": [0.04, 0.02, 0.02] },
-    { "blocks": "minecraft:potatoes", "demand": [0.02, 0.02, 0.05] },
+    { "blocks": "minecraft:potatoes", "demand": [0.02, 0.02, 0.05], "ph_min": 4.8 },
     { "blocks": "minecraft:carrots", "demand": [0.02, 0.02, 0.04] },
-    { "blocks": "minecraft:beetroots", "demand": [0.03, 0.02, 0.04] },
+    { "blocks": "minecraft:beetroots", "demand": [0.03, 0.02, 0.04], "ph_min": 6.0 },
     { "blocks": ["minecraft:pumpkin_stem", "minecraft:melon_stem"], "demand": [0.02, 0.03, 0.03] },
     { "blocks": ["expandeddelight:peanut_crop", "culturaldelights:budding_beans", "culturaldelights:rope_beans",
         "culturaldelights:stick_beans", "pamhc2crops:pamchickpeacrop", "pamhc2crops:pamlentilcrop",
         "pamhc2crops:pampeascrop", "pamhc2crops:pamsoybeancrop", "pamhc2crops:pamalfalfacrop"],
-      "demand": [0.0, 0.02, 0.02], "gives": [0.04, 0.0, 0.0] }
+      "demand": [0.0, 0.02, 0.02], "gives": [0.04, 0.0, 0.0], "ph_min": 6.0 }
   ],
   "amendments": [
     { "items": "exile_core:night_soil", "add": [0.3, 0.15, 0.05], "radius": 0, "replaces_bonemeal": false },
     { "items": "minecraft:bone_meal", "add": [0.0, 0.25, 0.0], "radius": 0, "replaces_bonemeal": false },
-    { "items": "createbiomass:mechanical_fertilizer", "add": [0.35, 0.35, 0.15], "radius": 1, "replaces_bonemeal": true }
+    { "items": "createbiomass:mechanical_fertilizer", "add": [0.35, 0.35, 0.15], "radius": 1, "replaces_bonemeal": true },
+    { "items": "chemlib:hydroxylapatite", "add": [0.0, 0.35, 0.0], "ph": 0.1, "radius": 0, "replaces_bonemeal": true },
+    { "items": "chemlib:potassium_carbonate_dust", "add": [0.0, 0.0, 0.35], "ph": 0.3, "radius": 0, "replaces_bonemeal": true },
+    { "items": ["chemlib:potassium_nitrate_dust", "#c:dusts/saltpeter"], "add": [0.3, 0.0, 0.15], "radius": 0, "replaces_bonemeal": true },
+    { "items": "chemlib:ammonia", "add": [0.5, 0.0, 0.0], "ph": -0.2, "radius": 1, "replaces_bonemeal": true },
+    { "items": "chemlib:calcium_oxide_dust", "add": [0.0, 0.0, 0.0], "ph": 1.0, "radius": 1, "replaces_bonemeal": true },
+    { "items": "chemlib:calcium_hydroxide_dust", "add": [0.0, 0.0, 0.0], "ph": 0.8, "radius": 1, "replaces_bonemeal": true }
   ]
 }

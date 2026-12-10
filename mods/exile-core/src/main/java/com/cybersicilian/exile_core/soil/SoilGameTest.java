@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
@@ -27,9 +30,10 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Headless checks for soil N-P-K (#2501), run through the real crop-growth hooks ({@code CommonHooks.canCropGrow} and
- * {@code fireCropGrowPost}, as vanilla's crops call them): a spent field refuses its crop, a growth stage draws the
- * crop's demand, and an amendment puts nutrients back. Wet farmland, so dry-field irrigation (#475) stays out of it.
+ * Headless checks for soil N-P-K (#2501) and pH (#979), run through the real crop-growth hooks ({@code
+ * CommonHooks.canCropGrow} and {@code fireCropGrowPost}, as vanilla's crops call them): a spent field refuses its crop, a
+ * growth stage draws the crop's demand, an amendment puts nutrients back, and a soured field refuses a crop that minds
+ * acid until it is limed. Wet farmland, so dry-field irrigation (#475) stays out of it.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -131,6 +135,67 @@ public final class SoilGameTest {
         if (amended != 1) h.fail("A radius-0 amendment reached " + amended + " soils, not 1");
         else if (!near(here, add)) h.fail("Amended soil held " + here + ", not " + add);
         else if (!near(beside, SoilNutrients.EMPTY)) h.fail("The soil beside was amended too: " + beside);
+        else h.succeed();
+    }
+
+    /**
+     * Fertilizers (#979): night soil on spent farmland puts back mostly nitrogen, bone ash (ChemLib's hydroxylapatite)
+     * mostly phosphorus, each through its own table row. Without ChemLib only night soil is checked.
+     */
+    @GameTest(template = "empty")
+    public static void fertilizersRestoreTheirOwnNutrient(GameTestHelper h) {
+        plot(h);
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilTable.Soil soil = soil(h);
+        SoilNutrients night = spread(h, soil, "exile_core:night_soil");
+        SoilNutrients ash = spread(h, soil, "chemlib:hydroxylapatite");
+        boolean ashLoaded = BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("chemlib:hydroxylapatite"));
+        SoilData.get(h.getLevel()).forget(soilAt);
+        SoilData.get(h.getLevel()).forgetPh(soilAt);
+        if (night == null) h.fail("Night soil is not a soil amendment");
+        else if (!(night.nitrogen() > night.phosphorus() && night.nitrogen() > night.potassium())) h.fail("Night soil put back " + night + ": not mostly nitrogen");
+        else if (ash == null && ashLoaded) h.fail("Bone ash is loaded but not a soil amendment");
+        else if (ash != null && !(ash.phosphorus() > ash.nitrogen() && ash.phosphorus() > ash.potassium())) h.fail("Bone ash put back " + ash + ": not mostly phosphorus");
+        else h.succeed();
+    }
+
+    /** Spent soil, then one use of {@code item} by its table row: what the soil holds after; null if it is no amendment or not loaded. */
+    @Nullable
+    private static SoilNutrients spread(GameTestHelper h, SoilTable.Soil soil, String item) {
+        Optional<Item> it = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(item));
+        Optional<SoilTable.Amendment> a = it.flatMap(i -> SoilTable.INSTANCE.amendment(new ItemStack(i)));
+        if (a.isEmpty()) return null;
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilFertility.set(level, soilAt, soil, SoilNutrients.EMPTY);
+        SoilFertility.amend(level, h.absolutePos(CROP), a.get().radius(), a.get().add(), a.get().ph());
+        return SoilFertility.nutrients(level, soilAt).orElse(SoilNutrients.EMPTY);
+    }
+
+    /**
+     * pH (#979): beetroot, which minds a sour field, never grows on farmland soured a full span under its ph_min, and
+     * grows again once lime brings the soil back to its own pH.
+     */
+    @GameTest(template = "empty")
+    public static void limeSweetensSouredSoil(GameTestHelper h) {
+        plot(h);
+        BlockState beet = Blocks.BEETROOTS.defaultBlockState();
+        h.setBlock(CROP, beet);
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilTable.Soil soil = soil(h);
+        SoilFertility.set(level, soilAt, soil, soil.base());
+        double sour = SoilTable.INSTANCE.phMin(beet) - SoilTable.PH_SPAN;
+        SoilFertility.setPh(level, soilAt, soil, sour);
+        int soured = grows(h, beet);
+        SoilFertility.amend(level, h.absolutePos(CROP), 0, SoilNutrients.EMPTY, soil.ph() - sour);
+        double limed = SoilFertility.ph(level, soilAt, soil);
+        int after = grows(h, beet);
+        SoilData.get(level).forget(soilAt);
+        SoilData.get(level).forgetPh(soilAt);
+        if (soured > 0) h.fail("Beetroot grew " + soured + " of " + TRIES + " times at pH " + sour);
+        else if (Math.abs(limed - soil.ph()) > 0.01) h.fail("Lime left the soil at pH " + limed + ", not " + soil.ph());
+        else if (after == 0) h.fail("Beetroot never grew on limed soil");
         else h.succeed();
     }
 
