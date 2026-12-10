@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.capital;
 
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.RealmSites;
 import com.cybersicilian.exile_wilderness.city.CityStyle;
+import com.cybersicilian.exile_wilderness.world.landmark.HistorySeats;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkNames;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -26,6 +29,10 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * centres, each sampled across the city's whole footprint, the flattest dry one wins and the city is levelled to its
  * median ground. The city is cut into one piece per chunk ({@link CapitalPiece}), each replanning the same city from
  * the style and seed and laying its own share.
+ *
+ * <p>In a world with a history, the structure set's {@code "seat"} stands the city on its people's seat (HistorySeats,
+ * #1685), and a city on a seat bears the seat's name in its title ("Ashford, Seat of the Crown" with the ledger's name
+ * for Ashford), so the Chronicle and the city agree.
  */
 public final class CapitalStructure extends Structure {
     public static final MapCodec<CapitalStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -85,8 +92,11 @@ public final class CapitalStructure extends Structure {
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L ^ capital.hashCode();
         RandomSource rnd = RandomSource.create(seed);
         LandmarkNames.Culture culture = LandmarkNames.culture(style.culture());
-        String name = LandmarkNames.claim("capital:" + capital, String.format(style.titles().get(rnd.nextInt(style.titles().size())),
-                LandmarkNames.name(culture, rnd)), culture, style.titles(), seed);
+        String title = style.titles().get(rnd.nextInt(style.titles().size()));
+        // On its people's seat in the history (#1685) the city bears the seat's name, as the Chronicle spells it.
+        String first = HistorySeats.near(ExileServices.realmSites(), capital, chunk.getMiddleBlockX(), chunk.getMiddleBlockZ())
+                .map(RealmSites.Placed::name).orElseGet(() -> LandmarkNames.name(culture, rnd));
+        String name = LandmarkNames.claim("capital:" + capital, String.format(title, first), culture, style.titles(), seed);
         return Optional.of(new GenerationStub(origin, builder -> {
             for (BoundingBox tile : tiles(origin, reach)) {
                 builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile));

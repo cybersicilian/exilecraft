@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.RealmSites;
 import com.cybersicilian.exile_wilderness.world.globe.GlobeDensity;
 import com.cybersicilian.exile_wilderness.world.globe.GlobeMap;
 import com.cybersicilian.exile_wilderness.world.globe.Globes;
@@ -46,6 +48,10 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  * on the sphere): "even" shares out the ground of the ball, not of the map, and the outer circles hold as many slots
  * as fit round them on the ball, so copies stand min_spacing apart by great circle. A set without it is flat.
  *
+ * <p>{@code "seat": "<people>"} stands the first guaranteed copy at that people's seat in the world's history
+ * (HistorySeats, #1685) when one lies inside the ring, steered toward the preferred biome like any copy: the faction
+ * capitals on their realms' seats. A world without a history, or whose seat lies outside the ring, keeps the spread.
+ *
  * <p>Every position is a pure function of the world seed and the salt, so it is the same on every run and needs no
  * saved state. /locate, explorer maps and eyes of ender find these through LandmarkLocate (a mixin on vanilla's
  * search, which only knows rings and random spread); /exile_wilderness landmarks lists the positions.
@@ -55,7 +61,7 @@ public final class LandmarkPlacement extends StructurePlacement {
      * products can't add ten more in one step. */
     record Params(int innerRadius, int outerRadius, int count, int guaranteedWithin, int minSpacing, float spacingGrowth,
                   Optional<HolderSet<Biome>> preferred, String spread, int steerRadius, int steerY,
-                  Optional<ResourceKey<Level>> globe, Optional<Float> bearing) {
+                  Optional<ResourceKey<Level>> globe, Optional<Float> bearing, Optional<String> seat) {
         static final MapCodec<Params> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.INT.fieldOf("inner_radius").forGetter(Params::innerRadius),
                 Codec.INT.fieldOf("outer_radius").forGetter(Params::outerRadius),
@@ -68,7 +74,8 @@ public final class LandmarkPlacement extends StructurePlacement {
                 Codec.INT.optionalFieldOf("steer_radius", 160).forGetter(Params::steerRadius),
                 Codec.INT.optionalFieldOf("steer_y", 64).forGetter(Params::steerY),
                 Level.RESOURCE_KEY_CODEC.optionalFieldOf("globe").forGetter(Params::globe),
-                Codec.FLOAT.optionalFieldOf("bearing").forGetter(Params::bearing)
+                Codec.FLOAT.optionalFieldOf("bearing").forGetter(Params::bearing),
+                Codec.STRING.optionalFieldOf("seat").forGetter(Params::seat)
         ).apply(i, Params::new));
     }
 
@@ -88,7 +95,12 @@ public final class LandmarkPlacement extends StructurePlacement {
     private final Optional<HolderSet<Biome>> preferred;
     private final boolean even;
     private final Map<ChunkGeneratorStructureState, List<ChunkPos>> inner = new WeakHashMap<>();
+    /** The inner copies with the seat's in place, and the history they were read from (it is installed at each start). */
+    private final Map<ChunkGeneratorStructureState, Seated> seated = new WeakHashMap<>();
     private final Map<Long, ChunkPos> outerSlots = new ConcurrentHashMap<>();
+
+    private record Seated(RealmSites by, List<ChunkPos> at) {
+    }
 
     @SuppressWarnings("deprecation")
     public LandmarkPlacement(Vec3i locateOffset, FrequencyReductionMethod method, float frequency, int salt,
@@ -152,6 +164,26 @@ public final class LandmarkPlacement extends StructurePlacement {
     }
 
     private List<ChunkPos> innerPositions(ChunkGeneratorStructureState state) {
+        List<ChunkPos> ring = ringPositions(state);
+        if (params.seat().isEmpty() || ring.isEmpty()) {
+            return ring;
+        }
+        RealmSites sites = ExileServices.realmSites();
+        synchronized (seated) {
+            Seated s = seated.get(state);
+            if (s == null || s.by() != sites) {
+                List<ChunkPos> at = new ArrayList<>(ring);
+                HistorySeats.seat(sites, params.seat().get(), innerRadius, outerRadius).ifPresent(p ->
+                        at.set(0, steer(state, p.at().x(), p.at().z(), state.getLevelSeed())));
+                s = new Seated(sites, List.copyOf(at));
+                seated.put(state, s);
+            }
+            return s.at();
+        }
+    }
+
+    /** The guaranteed copies as the spread lays them, before any stands on a seat. */
+    private List<ChunkPos> ringPositions(ChunkGeneratorStructureState state) {
         synchronized (inner) {
             return inner.computeIfAbsent(state, s -> {
                 List<ChunkPos> out = new ArrayList<>();

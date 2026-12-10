@@ -26,6 +26,7 @@ public final class ExileServices {
     private static volatile ChronicleAccess both = ChronicleAccess.NONE;
     private static volatile SimService sim = SimService.NONE;
     private static volatile LandSurveyor lands = LandSurveyor.NONE;
+    private static volatile RealmSites realmSites = RealmSites.NONE;
     private static volatile Function<String, SurfaceMetric> surfaces = d -> SurfaceMetric.FLAT;
     private static volatile java.util.function.BiFunction<net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, String> rings = (l, p) -> null;
 
@@ -140,6 +141,14 @@ public final class ExileServices {
 
     public static void installLands(LandSurveyor l) {
         lands = l == null ? LandSurveyor.NONE : l;
+    }
+
+    /** The history's sites on the map (#1685); {@link RealmSites#NONE} until Exile Legends installs a world's. */
+    public static RealmSites realmSites() { return realmSites; }
+
+    /** Exile Legends calls this before each start's spawn is prepared, and with null when the server stops. */
+    public static void installRealmSites(RealmSites s) {
+        realmSites = s == null ? RealmSites.NONE : s;
     }
 
     /**

@@ -7,6 +7,7 @@
   ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "seat": "settler",
     "salt": 1701405840,
     "inner_radius": 1600,
     "outer_radius": 2800,

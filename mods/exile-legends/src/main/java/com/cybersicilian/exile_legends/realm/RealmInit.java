@@ -16,6 +16,7 @@ public final class RealmInit {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RealmPeoples.INSTANCE));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> RealmCommand.register(e.getDispatcher()));
         WorldPrep.beforeSpawn(RealmHistory::beforeSpawn);
+        RealmSitesShown.init();   // the ledger's sites to worldgen: capitals on their seats (#1685)
         RealmSeasons.init();
         RealmHamlets.init();
         RealmHomes.init();    // the history's settlements as homes for new characters
