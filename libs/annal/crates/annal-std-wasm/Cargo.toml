@@ -8,7 +8,7 @@ publish.workspace = true
 
 [package.metadata.annal]
 tier = 4
-may = ["annal-det", "annal-std-geo", "annal-std-ecology", "annal-std-demography", "annal-std-culture", "annal-std-faith-tales", "annal-std-artifacts"]
+may = ["annal-det", "annal-std-geo", "annal-std-ecology", "annal-std-demography", "annal-std-culture", "annal-std-faith-tales", "annal-std-artifacts", "annal-std-economy", "annal-std-kin-polity"]
 
 [lib]
 crate-type = ["cdylib", "rlib"]
@@ -21,3 +21,5 @@ annal-std-demography = { path = "../annal-std-demography" }
 annal-std-culture = { path = "../annal-std-culture" }
 annal-std-faith-tales = { path = "../annal-std-faith-tales" }
 annal-std-artifacts = { path = "../annal-std-artifacts" }
+annal-std-economy = { path = "../annal-std-economy" }
+annal-std-kin-polity = { path = "../annal-std-kin-polity" }

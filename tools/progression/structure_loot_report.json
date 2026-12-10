@@ -1,16 +1,16 @@
 {
  "summary": {
-  "tables": 1103,
+  "tables": 1114,
   "by_place": {
-   "overworld": 864,
+   "overworld": 875,
    "the Aether": 59,
    "the End": 44,
    "the Nether": 86,
    "the Otherside": 6,
    "the Twilight Forest": 44
   },
-  "hand_made_bases": 74,
-  "graded_by_ring": 796
+  "hand_made_bases": 81,
+  "graded_by_ring": 807
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -22046,6 +22046,230 @@
     "emerald->coin",
     "filler minecraft:sand",
     "late minecraft:gold_ingot"
+   ]
+  },
+  "vampirism:chests/crypt": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late vampirism:blood_bottle",
+    "late vampirism:vampire_book",
+    "late vampirism:vampire_fang",
+    "late vampirism:vampire_orchid"
+   ]
+  },
+  "vampirism:chests/dungeon/vampire_dungeon": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late vampirism:blood_bottle",
+    "late vampirism:vampire_book",
+    "late vampirism:vampire_fang"
+   ]
+  },
+  "vampirism:chests/hunter_outpost_alchemy": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut vampirism:oil_bottle",
+    "late minecraft:blaze_rod",
+    "late minecraft:redstone"
+   ]
+  },
+  "vampirism:chests/hunter_outpost_smith": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:bucket",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:lava_bucket",
+    "late minecraft:netherite_ingot",
+    "late minecraft:raw_gold",
+    "late minecraft:raw_iron"
+   ]
+  },
+  "vampirism:chests/hunter_outpost_tent": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:iron_ingot",
+    "late vampirism:garlic_bread",
+    "late vampirism:purified_garlic"
+   ]
+  },
+  "vampirism:chests/hunter_outpost_tower_basic": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:gold_block",
+    "late minecraft:iron_ingot",
+    "late vampirism:garlic_bread",
+    "late vampirism:vampire_book"
+   ]
+  },
+  "vampirism:chests/hunter_outpost_tower_food": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "vampirism:chests/hunter_outpost_tower_special": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:gold_block",
+    "late minecraft:iron_ingot",
+    "late minecraft:spyglass",
+    "late vampirism:garlic_bread",
+    "late vampirism:vampire_book"
+   ]
+  },
+  "vampirism:chests/vampire_altar": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot",
+    "late vampirism:blood_bottle",
+    "late vampirism:pure_blood_0",
+    "late vampirism:pure_blood_1",
+    "late vampirism:pure_blood_2",
+    "late vampirism:pure_blood_3",
+    "late vampirism:pure_blood_4",
+    "late vampirism:vampire_fang"
+   ]
+  },
+  "vampirism:chests/vampire_hut": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late vampirism:blood_bottle",
+    "late vampirism:vampire_book",
+    "late vampirism:vampire_fang"
+   ]
+  },
+  "vampirism:chests/village/hunter_trainer": {
+   "from": "Vampirism-1.21-1.10.13.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:iron_ingot",
+    "late vampirism:holy_water_bottle_enhanced",
+    "late vampirism:holy_water_bottle_normal",
+    "late vampirism:holy_water_bottle_ultimate",
+    "late vampirism:vampire_blood_bottle",
+    "late vampirism:vampire_book"
    ]
   }
  }

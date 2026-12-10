@@ -12,3 +12,7 @@ may = ["annal-det"]
 
 [dependencies]
 annal-det = { path = "../annal-det" }
+# F3's exact fractions: pure Rust, builds for WebAssembly.
+num-bigint = { version = "0.4", default-features = false }
+num-rational = { version = "0.4", default-features = false, features = ["num-bigint"] }
+num-traits = { version = "0.2", default-features = false }

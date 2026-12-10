@@ -1,0 +1,15 @@
+{
+  "entity": "vampirism:vampire_baron",
+  "kind": "monster",
+  "act": 5,
+  "level": 450,
+  "habitat": [
+    "vampirism:vampire_forest"
+  ],
+  "drops": "vampirism:entities/vampire_baron",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.vampirism.vampire_baron.lore",
+  "behaviour": "exile_core.bestiary.vampirism.vampire_baron.behaviour"
+}

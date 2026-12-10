@@ -54,7 +54,9 @@ dependencies = [
  "annal-std-culture",
  "annal-std-demography",
  "annal-std-ecology",
+ "annal-std-economy",
  "annal-std-faith-tales",
+ "annal-std-kin-polity",
  "annal-store",
 ]
 
@@ -99,6 +101,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-std-economy"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-std-faith-tales"
 version = "0.0.1"
 dependencies = [
@@ -119,6 +131,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-std-kin-polity"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-std-wasm"
 version = "0.0.1"
 dependencies = [
@@ -127,8 +149,10 @@ dependencies = [
  "annal-std-culture",
  "annal-std-demography",
  "annal-std-ecology",
+ "annal-std-economy",
  "annal-std-faith-tales",
  "annal-std-geo",
+ "annal-std-kin-polity",
 ]
 
 [[package]]
@@ -160,6 +184,12 @@ name = "arrayvec"
 version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+
+[[package]]
+name = "autocfg"
+version = "1.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "blake3"
@@ -221,10 +251,65 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
+name = "manifold-annal"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-slice",
+ "annal-std-economy",
+ "annal-store",
+ "manifold-core",
+ "num-traits",
+]
+
+[[package]]
 name = "manifold-core"
 version = "0.0.1"
 dependencies = [
  "annal-det",
+ "num-bigint",
+ "num-rational",
+ "num-traits",
+]
+
+[[package]]
+name = "num-bigint"
+version = "0.4.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367"
+dependencies = [
+ "num-integer",
+ "num-traits",
+]
+
+[[package]]
+name = "num-integer"
+version = "0.1.47"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b"
+dependencies = [
+ "num-traits",
+]
+
+[[package]]
+name = "num-rational"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
+dependencies = [
+ "num-bigint",
+ "num-integer",
+ "num-traits",
+]
+
+[[package]]
+name = "num-traits"
+version = "0.2.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+dependencies = [
+ "autocfg",
 ]
 
 [[package]]

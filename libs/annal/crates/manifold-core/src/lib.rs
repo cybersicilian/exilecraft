@@ -7,7 +7,7 @@
 //! Fidelities (the paper's Table 5): **F1 measured** steps every 20 ticks, limited by inputs and room
 //! ([`Line::advance`]); **F2 next-event** jumps over stretches where nothing changes and lands on exactly F1's
 //! state ([`Line::advance_by_events`]). F0 (live, in the game) is the game's own; F3 (steady state) comes with the
-//! ledger coupling.
+//! ledger coupling: [`steady`] solves it exactly in rationals by a linear programme.
 //!
 //! [`belt`] is the conveyor: stacks in transit between two stores, a gap apart, with their own conservation.
 //!
@@ -21,6 +21,7 @@ pub mod event;
 pub mod handover;
 pub mod line;
 pub mod sample;
+pub mod steady;
 pub mod vectors;
 
 pub use belt::{Belt, Draw, Lane, Parcel};

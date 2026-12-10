@@ -1,0 +1,15 @@
+{
+  "entity": "vampirism:ghost",
+  "kind": "monster",
+  "act": 5,
+  "level": 420,
+  "habitat": [
+    "vampirism:vampire_forest"
+  ],
+  "drops": "vampirism:entities/ghost",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.vampirism.ghost.lore",
+  "behaviour": "exile_core.bestiary.vampirism.ghost.behaviour"
+}

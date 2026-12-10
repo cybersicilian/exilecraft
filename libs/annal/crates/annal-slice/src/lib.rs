@@ -21,7 +21,9 @@ use annal_sim::spread::Graph;
 use annal_std_artifacts::{Site, SHRINE};
 use annal_std_culture::Culture;
 use annal_std_demography::{natural, People};
+use annal_std_economy::{self as econ, Market};
 use annal_std_ecology::Land;
+use annal_std_kin_polity::Realm;
 use annal_std_faith_tales::{self as tales, Distortion, BALLAD, CHRONICLE};
 use annal_store::dir::{MemDir, Res};
 use annal_store::Log;
@@ -56,9 +58,28 @@ pub const FAITHS: u64 = 7;
 pub const NAMED: u64 = 8;
 pub const WORKS: u64 = 9;
 pub const CULTURES: u64 = 10;
+pub const POLITIES: u64 = 11;
 
+/// The goods the slice's markets trade.
+pub const GRAIN: u32 = 1;
+pub const TOOLS: u32 = 2;
+
+mod polity;
 mod spread;
 pub use spread::Outbreak;
+
+/// Goods reaching a region's market from outside it in a year: a factory line, a caravan.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Supply {
+    pub good: u32,
+    pub amount: u64,
+    /// The entity it came from (a line, say).
+    pub source: u64,
+}
+
+/// What comes into a region's market from outside in a year: a pure function of the region and the year, so a
+/// world with one is the same on any number of threads.
+pub type SupplyHook = dyn Fn(u32, u32) -> Vec<Supply> + Sync + Send;
 
 pub fn ent(space: u64, n: u64) -> u64 {
     (space << 40) | n
@@ -125,6 +146,9 @@ pub struct Region {
     pub culture: Option<Culture>,
     /// The year the site fell to ruin, while it lies in ruin.
     pub ruined_at: Option<u32>,
+    pub market: Market,
+    /// People who went hungry this year.
+    pub hungry: u64,
 }
 
 impl Region {
@@ -146,6 +170,8 @@ impl Region {
             land: None,
             culture: None,
             ruined_at: None,
+            market: Market::default(),
+            hungry: 0,
         }
     }
 
@@ -175,6 +201,7 @@ struct Shared<'a> {
     graph: &'a Graph,
     schema: &'a Schema,
     faith_place: Option<u32>,
+    supply: Option<&'a SupplyHook>,
 }
 
 pub(crate) fn ratio(n: i64, d: i64) -> Fix {
@@ -190,6 +217,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
     let time = year * YEAR_DAYS;
     let s = Stream::new(sh.cfg.seed, u64::from(r.index));
     let y = u64::from(year);
+    r.hungry = 0;
     if r.people.is_none() {
         // The first settlers come in the first sixty years; wanderers, rarely, ever after.
         if (year < 60 && s.child(1).chance(y, ratio(1, 4))) || s.child(17).chance(y, ratio(1, 80)) {
@@ -281,6 +309,23 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
         let (born, died) = natural(people.pool.count, s.child(5), y);
         people.census(schema, &mut lane, time, born, died + hungry, vec![]).expect(KNOWN);
     }
+    // The market: the harvest's surplus, the smiths' tools and what comes from outside, priced for the year.
+    r.hungry = hungry;
+    r.market.supply(GRAIN, harvest.yield_.saturating_sub(harvest.fed));
+    r.market.supply(TOOLS, people.pool.count / 200);
+    let mut moved: BTreeMap<u32, Vec<Cause>> = BTreeMap::new();
+    for got in sh.supply.map(|f| f(r.index, year)).unwrap_or_default() {
+        r.market.supply(got.good, got.amount);
+        moved.entry(got.good).or_default().push(econ::supplied(schema, &mut lane, time, r.place, got.good, got.source, got.amount, vec![people.last]).expect(KNOWN));
+    }
+    for sale in r.market.season(&econ::sample_goods(), people.pool.total()) {
+        let from = moved.remove(&sale.good);
+        if from.is_some() || year % 10 == 5 {
+            let mut causes = vec![people.last];
+            causes.extend(from.unwrap_or_default());
+            econ::priced(schema, &mut lane, time, r.place, &sale, causes).expect(KNOWN);
+        }
+    }
     if !r.tales.is_empty() && s.child(7).chance(y, ratio(1, 12)) {
         let (&named, &heard) = r.tales.iter().nth(s.child(8).below(y, r.tales.len() as u64) as usize).expect("in range");
         if let Some((singer, _)) = people.promote(schema, &mut lane, time, SINGER, vec![heard.claim]).expect(KNOWN) {
@@ -321,6 +366,10 @@ pub struct World {
     pub regions: Vec<Region>,
     pub tales: Vec<Tale>,
     pub outbreak: Option<Outbreak>,
+    pub realm: Realm,
+    /// Loans not yet due.
+    pub loans: Vec<econ::Loan>,
+    pub supply: Option<Box<SupplyHook>>,
 }
 
 /// The slice's schema: every kind of the three packs.
@@ -330,6 +379,8 @@ pub fn schema() -> Schema {
     kinds.extend(annal_std_culture::kinds());
     kinds.extend(tales::kinds());
     kinds.extend(annal_std_artifacts::kinds());
+    kinds.extend(econ::kinds());
+    kinds.extend(annal_std_kin_polity::kinds());
     Schema::new(kinds).expect("the packs' kinds do not collide")
 }
 
@@ -342,7 +393,7 @@ impl World {
     /// A world over a given graph (a planet plan's regions, say); `cfg.regions` is taken from it.
     pub fn on(mut cfg: Config, graph: Graph) -> Res<World> {
         cfg.regions = graph.len() as u32;
-        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None })
+        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None, realm: Realm::default(), loans: Vec::new(), supply: None })
     }
 
     /// Runs every year of the configuration over a given graph.
@@ -355,25 +406,26 @@ impl World {
         Ok(world)
     }
 
-    pub(crate) fn write(&mut self, lanes: Vec<Lane>) -> Result<(), ModelError> {
+    pub(crate) fn write(&mut self, lanes: Vec<Lane>) -> Result<Vec<(u64, Vec<u64>)>, ModelError> {
         for lane in &lanes {
             for p in &lane.proposals {
                 self.schema.admit(p.kind, &p.roles)?;
             }
         }
-        for (target, given) in commit(&mut self.log, lanes)? {
-            self.regions[target as usize].settle_causes(&given);
-            if let Some(Some(c)) = self.outbreak.as_mut().map(|o| &mut o.at[target as usize]) {
-                c.settle(&given);
+        let written = commit(&mut self.log, lanes)?;
+        for (target, given) in &written {
+            self.regions[*target as usize].settle_causes(given);
+            if let Some(Some(c)) = self.outbreak.as_mut().map(|o| &mut o.at[*target as usize]) {
+                c.settle(given);
             }
         }
-        Ok(())
+        Ok(written)
     }
 
     /// One year: the local phase, then the spread phase, then the year is sealed.
     pub fn year(&mut self, year: u32) -> Result<(), ModelError> {
         let faith_place = (year == FAITH_YEAR).then(|| self.regions.iter().filter(|r| r.living()).max_by_key(|r| (r.people.as_ref().map(|p| p.pool.count), std::cmp::Reverse(r.index))).map(|r| r.index)).flatten();
-        let shared = Shared { cfg: self.cfg, year, graph: &self.graph, schema: &self.schema, faith_place };
+        let shared = Shared { cfg: self.cfg, year, graph: &self.graph, schema: &self.schema, faith_place, supply: self.supply.as_deref() };
         let lanes = run_lanes(&mut self.regions, &shared, self.cfg.threads, local);
         self.write(lanes)?;
         for r in &mut self.regions {
@@ -381,6 +433,7 @@ impl World {
         }
         let lanes = self.spread(year)?;
         self.write(lanes)?;
+        self.polities(year)?;
         if (year + 1) % self.cfg.seal_every.max(1) == 0 {
             self.log.seal()?;
         }

@@ -1,0 +1,22 @@
+[package]
+name = "manifold-annal"
+description = "The factory coupling: a production line's output over a span, found by the steady state (F3) or by stepping, handed to a world's markets as supplies, so factory goods are priced in towns. No setting."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 5
+may = ["annal-det", "manifold-core", "annal-slice", "annal-std-economy", "annal-store", "annal-model", "annal-sim"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+manifold-core = { path = "../manifold-core" }
+annal-slice = { path = "../annal-slice" }
+annal-std-economy = { path = "../annal-std-economy" }
+num-traits = { version = "0.2", default-features = false }
+
+[dev-dependencies]
+annal-store = { path = "../annal-store" }
+annal-model = { path = "../annal-model" }

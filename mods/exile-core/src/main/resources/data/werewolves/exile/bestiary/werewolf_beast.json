@@ -1,0 +1,16 @@
+{
+  "entity": "werewolves:werewolf_beast",
+  "kind": "monster",
+  "act": 2,
+  "level": 200,
+  "habitat": [
+    "#c:is_taiga",
+    "werewolves:werewolf_heaven"
+  ],
+  "drops": "werewolves:entities/werewolf_beast",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.werewolves.werewolf_beast.lore",
+  "behaviour": "exile_core.bestiary.werewolves.werewolf_beast.behaviour"
+}

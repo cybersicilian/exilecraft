@@ -1753,6 +1753,12 @@
       "Saurischia",
       "Luxtructosauridae"
     ],
+    "Lycanthropus": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Canidae"
+    ],
     "Lymantria": [
       "Animalia",
       "Insecta",
@@ -2076,6 +2082,12 @@
       "Enderia",
       "Natantes",
       "Nocturodontidae"
+    ],
+    "Nosferatus": [
+      "Necrota",
+      "Revenantia",
+      "Sanguisugae",
+      "Nosferatidae"
     ],
     "Notor": [
       "Machinae",
@@ -3120,6 +3132,12 @@
       "Reptilia",
       "Saurischia",
       "Tyrannosauridae"
+    ],
+    "Umbra": [
+      "Animae",
+      "Umbrae",
+      "Spectrales",
+      "Umbridae"
     ],
     "Ursus": [
       "Animalia",
@@ -4766,12 +4784,25 @@
     "undergarden:smog_mog": "Talpa muscifera fumosa",
     "undergarden:sploogie": "Gelatinosus sputator",
     "undergarden:stoneborn": "Lithogenes mercator",
+    "vampirism:advanced_vampire": "Nosferatus sanguisugus",
+    "vampirism:advanced_vampire_imob": "Nosferatus sanguisugus",
+    "vampirism:blinding_bat": "Desmodus caecans",
+    "vampirism:ghost": "Umbra cryptarum",
+    "vampirism:remains_defender": "Custos radicis",
+    "vampirism:vampire": "Nosferatus sanguisugus",
+    "vampirism:vampire_baron": "Nosferatus dominus",
+    "vampirism:vampire_imob": "Nosferatus sanguisugus",
     "variantsandventures:gelid": "Necrosus vulgaris glacialis",
     "variantsandventures:murk": "Ossarius sagittarius submersus",
     "variantsandventures:thicket": "Necrosus vulgaris silvestris",
     "variantsandventures:verdant": "Ossarius sagittarius silvicola",
     "vinery:mule": "Equus mulus",
     "vinery:wandering_winemaker": "Vicanus mercator vagans",
+    "werewolves:alpha_werewolf": "Lycanthropus ferox",
+    "werewolves:human_werewolf": "Lycanthropus ferox",
+    "werewolves:task_master_werewolf": "Lycanthropus ferox",
+    "werewolves:werewolf_beast": "Lycanthropus ferox",
+    "werewolves:werewolf_survivalist": "Lycanthropus ferox",
     "wildernature:beaver": "Castor fiber",
     "wildernature:bison": "Bison bison",
     "wildernature:boar": "Sus scrofa silvestris",

@@ -8044,6 +8044,15 @@ Defaults settled while building the last hook rows; change any by editing the co
 - **The target designator stays.** It is the only way to aim the Enderic Laser and to link power poles in the Oritech fork, so it outlives the drone port's cut.
 - **Moon rams carry moonhorn.** Moonrams (1 in 5, player kills) and Ringhorns (1-2, always) drop moonhorn, a second road to the Act 9 material besides the Selenarch (#2654). Skippers give coins only. Moon fauna spawn in any light: the Moon's beasts are abroad by day.
 
+## Afflictions worldgen (#3062)
+
+Defaults settled finishing the #2881 audit.
+
+- **Rings.** `vampirism:vampire_forest` joins the Hardlands ring (Acts 5 to 6) and `werewolves:werewolf_heaven` the Settling ring (Acts 1 to 2). The crypt, vampire hut, altar and the Mother start no nearer than the Hardlands; hunter camps and outposts no nearer than the Settling ring (`rings/structures.json`).
+- **Chests.** Vampirism's structure chests are rebuilt by `structure_loot.py` like every other mod's, graded by ring. Its injections into vanilla chests stay empty (skipped in `structure_loot.json`).
+- **Names and pages.** Vampire *Nosferatus sanguisugus* (the advanced vampire folds under it), Vampire Baron *N. dominus*, Cryptwraith *Umbra cryptarum*, Blinding Bat *Desmodus caecans*, every werewolf form *Lycanthropus ferox*. Pages for the vampire, baron, cryptwraith, bat and werewolf.
+- **Hanging signs.** Jacaranda and magic wood get no hanging sign blocks of their own: the Framed Hanging Sign takes either wood's planks as its look.
+
 ## Cavern towns (2026-12-07, Ian's cards plus agent defaults, #2661-#2663)
 
 Ian: "let's also maybe have underground / cavern cities too?" Design in `docs/cavern-towns.md`.
