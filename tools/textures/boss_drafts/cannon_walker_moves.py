@@ -297,8 +297,8 @@ def choreo(geo: dict) -> dict:
 
 # -- effects --------------------------------------------------------------------------------------------------------
 
-SAND = 'minecraft:block{block_state:"minecraft:sand"}'
-PLATE = 'minecraft:block{block_state:"minecraft:white_concrete"}'
+SAND = "exile_frontier:cannon_walker/spoil"
+PLATE = "exile_frontier:cannon_walker/spoil"
 
 
 def fx(t, particle=None, sound=None, **kw) -> dict:
@@ -327,40 +327,40 @@ def effects() -> dict:
     clips = {
         "idle": [fx(1.0, sound="minecraft:block.comparator.click", volume=0.6, pitch=1.5, note="the lenses tick"),
                  fx(3.0, sound="minecraft:block.comparator.click", volume=0.6, pitch=1.3),
-                 fx([0.0, 3.5], "minecraft:smoke", every=0.5, **{"from": "bores"}, count=1, up=0.03)],
+                 fx([0.0, 3.5], "exile_frontier:cannon_walker/smoke", every=0.5, **{"from": "bores"}, count=1, up=0.03)],
         "walk": step(1.0, "fl") + step(1.0, "br") + step(0.0, "fr") + step(0.0, "bl") + [
             fx(0.05, sound="minecraft:block.piston.contract", volume=0.8, pitch=0.6, note="the hydraulic hiss"),
             fx(1.05, sound="minecraft:block.piston.contract", volume=0.8, pitch=0.62)],
         "fire": [fx(0.0, sound="minecraft:entity.generic.explode", volume=4.0, pitch=0.5, note="the report"),
                  fx(0.0, sound="minecraft:item.mace.smash_ground_heavy", volume=3.0, pitch=0.5),
-                 fx(0.0, "minecraft:explosion", **{"from": "muzzle"}, count=2, spread=0.3),
-                 fx(0.0, "minecraft:flame", **{"from": "muzzle"}, count=20, speed=0.25, spread=0.3),
-                 fx(0.05, "minecraft:large_smoke", **{"from": "muzzle"}, count=16, speed=0.1, spread=0.5),
+                 fx(0.0, "exile_frontier:cannon_walker/blast", **{"from": "muzzle"}, count=2, spread=0.3),
+                 fx(0.0, "exile_frontier:cannon_walker/flash", **{"from": "muzzle"}, count=20, speed=0.25, spread=0.3),
+                 fx(0.05, "exile_frontier:cannon_walker/smoke", **{"from": "muzzle"}, count=16, speed=0.1, spread=0.5),
                  fx(0.05, SAND, **{"from": "feet"}, ground=1, ring=1.5, count=10, speed=0.2),
-                 fx([0.2, 1.0], "minecraft:smoke", every=0.2, **{"from": "muzzle"}, count=2, up=0.04)],
+                 fx([0.2, 1.0], "exile_frontier:cannon_walker/smoke", every=0.2, **{"from": "muzzle"}, count=2, up=0.04)],
         "vent": [fx(0.0, sound="minecraft:block.iron_trapdoor.open", volume=1.4, pitch=0.8, note="louvres clatter"),
                  fx(0.02, sound="minecraft:block.fire.extinguish", volume=2.0, pitch=0.6, note="the steam hiss"),
-                 fx([0.0, 0.45], "minecraft:cloud", every=0.05, **{"from": "louvres"}, count=4, dir=[0, 0.1, 1], speed=0.5)],
+                 fx([0.0, 0.45], "exile_frontier:cannon_walker/vapour", every=0.05, **{"from": "louvres"}, count=4, dir=[0, 0.1, 1], speed=0.5)],
         "mortar": [fx(0.0, sound="minecraft:block.piston.contract", volume=2.4, pitch=0.5, note="thoomp"),
                    fx(0.12, sound="minecraft:block.piston.contract", volume=2.4, pitch=0.45, note="thoomp"),
-                   fx(0.0, "minecraft:flame", **{"from": "bore_l"}, count=10, speed=0.2, up=0.3),
-                   fx(0.12, "minecraft:flame", **{"from": "bore_r"}, count=10, speed=0.2, up=0.3),
-                   fx(0.02, "minecraft:large_smoke", **{"from": "bores"}, count=8, spread=0.3, up=0.2)],
+                   fx(0.0, "exile_frontier:cannon_walker/flash", **{"from": "bore_l"}, count=10, speed=0.2, up=0.3),
+                   fx(0.12, "exile_frontier:cannon_walker/flash", **{"from": "bore_r"}, count=10, speed=0.2, up=0.3),
+                   fx(0.02, "exile_frontier:cannon_walker/smoke", **{"from": "bores"}, count=8, spread=0.3, up=0.2)],
         "fuze_set": [fx(0.0, sound="minecraft:block.iron_trapdoor.open", volume=1.4, pitch=1.0)]
                     + [fx(at, sound="minecraft:block.comparator.click", volume=1.6, pitch=0.8) for at in (0.35, 0.5, 0.65)]
                     + [fx(0.85, sound="minecraft:block.iron_trapdoor.close", volume=1.4, pitch=1.0),
-                       fx([0.35, 0.65], "minecraft:electric_spark", every=0.15, **{"from": "hatch"}, count=3)],
+                       fx([0.35, 0.65], "exile_frontier:cannon_walker/spark", every=0.15, **{"from": "hatch"}, count=3)],
         "displace": [fx(0.3, sound="minecraft:block.note_block.flute", volume=3.0, pitch=0.7, note="the two-tone whistle"),
                      fx(0.65, sound="minecraft:block.note_block.flute", volume=3.0, pitch=0.94),
-                     fx([0.3, 1.0], "minecraft:cloud", every=0.05, **{"from": "whistle"}, count=2, up=0.2),
+                     fx([0.3, 1.0], "exile_frontier:cannon_walker/vapour", every=0.05, **{"from": "whistle"}, count=2, up=0.2),
                      fx(0.4, sound="minecraft:block.piston.extend", volume=1.6, pitch=0.5)],
         "dig_in": [x for i, leg in enumerate(("fl", "br", "fr", "bl")) for x in (
             fx(1.0 + 0.2 * i, sound="minecraft:entity.ravager.step", volume=2.0, pitch=0.5),
             fx(1.0 + 0.2 * i, SAND, **{"from": f"foot_{leg}"}, ground=1, ring=1.2, count=14, speed=0.2, up=0.1))],
         "shed_mantlet": [x for i, at in BOLTS for x in (
             fx(at, sound="minecraft:block.piston.extend", volume=2.0, pitch=1.8, note="a bolt pops"),
-            fx(at, "minecraft:crit", **{"from": f"bolt_{i}"}, count=8, speed=0.3),
-            fx(at, "minecraft:smoke", **{"from": f"bolt_{i}"}, count=4, speed=0.05))] + [
+            fx(at, "exile_frontier:cannon_walker/spark", **{"from": f"bolt_{i}"}, count=8, speed=0.3),
+            fx(at, "exile_frontier:cannon_walker/smoke", **{"from": f"bolt_{i}"}, count=4, speed=0.05))] + [
             fx(2.0, sound="minecraft:block.anvil.use", volume=1.6, pitch=0.5),
             fx(2.7, sound="minecraft:item.mace.smash_ground_heavy", volume=3.0, pitch=0.5, note="the slab lands"),
             fx(2.7, sound="minecraft:block.anvil.land", volume=2.0, pitch=0.6),
@@ -368,22 +368,22 @@ def effects() -> dict:
             fx(2.72, PLATE, **{"from": "plate"}, count=10, spread=1.0, speed=0.2)],
         "star_shell": [fx(0.1, sound="minecraft:block.piston.extend", volume=1.4, pitch=0.5),
                        fx(0.9, sound="minecraft:entity.firework_rocket.launch", volume=3.0, pitch=0.5, note="one slow shell"),
-                       fx(0.9, "minecraft:firework", **{"from": "muzzle"}, count=10, speed=0.15),
-                       fx(0.92, "minecraft:large_smoke", **{"from": "muzzle"}, count=8, spread=0.4)],
+                       fx(0.9, "exile_frontier:cannon_walker/star", **{"from": "muzzle"}, count=10, speed=0.15),
+                       fx(0.92, "exile_frontier:cannon_walker/smoke", **{"from": "muzzle"}, count=8, spread=0.4)],
         "kneel": [fx(0.0, sound="minecraft:entity.iron_golem.hurt", volume=2.0, pitch=0.4, note="a long metal groan"),
                   fx(0.1, sound="minecraft:block.piston.contract", volume=2.0, pitch=0.4),
                   fx(1.5, sound="minecraft:entity.ravager.step", volume=2.4, pitch=0.5),
                   fx(1.5, SAND, **{"from": "feet"}, ground=1, ring=1.5, count=12, speed=0.2),
-                  fx([1.6, 6.4], "minecraft:smoke", every=0.6, **{"from": "louvres"}, count=2, up=0.05),
+                  fx([1.6, 6.4], "exile_frontier:cannon_walker/smoke", every=0.6, **{"from": "louvres"}, count=2, up=0.05),
                   fx(6.5, sound="minecraft:block.piston.extend", volume=2.0, pitch=0.45)],
         "summon": [fx(0.3, sound="minecraft:block.beacon.activate", volume=1.8, pitch=0.8, note="the rangefinder wakes"),
-                   fx(0.35, "minecraft:end_rod", **{"from": "lenses"}, count=4, spread=0.1),
+                   fx(0.35, "exile_frontier:cannon_walker/glint", **{"from": "lenses"}, count=4, spread=0.1),
                    fx([1.0, 2.2], every=0.35, sound="minecraft:block.comparator.click", volume=1.0, pitch=1.4),
                    fx(2.2, sound="minecraft:block.piston.extend", volume=2.2, pitch=0.45, note="it rises"),
-                   fx([2.2, 3.6], "minecraft:cloud", every=0.2, **{"from": "louvres"}, count=2, up=0.05),
+                   fx([2.2, 3.6], "exile_frontier:cannon_walker/vapour", every=0.2, **{"from": "louvres"}, count=2, up=0.05),
                    fx(4.0, sound="minecraft:block.note_block.flute", volume=3.0, pitch=0.7),
                    fx(4.35, sound="minecraft:block.note_block.flute", volume=3.0, pitch=0.94),
-                   fx([4.0, 4.8], "minecraft:cloud", every=0.05, **{"from": "whistle"}, count=2, up=0.2)],
+                   fx([4.0, 4.8], "exile_frontier:cannon_walker/vapour", every=0.05, **{"from": "whistle"}, count=2, up=0.2)],
         "death": [x for leg, at in DEATH_ORDER for x in (
             fx(at, sound="minecraft:block.anvil.destroy", volume=2.0, pitch=0.5, note="a leg gives way"),
             fx(at + 0.4, sound="minecraft:entity.ravager.step", volume=2.0, pitch=0.5),
@@ -391,7 +391,7 @@ def effects() -> dict:
             fx(3.2, sound="minecraft:item.mace.smash_ground_heavy", volume=3.0, pitch=0.45, note="the deck hits the sand"),
             fx(3.2, SAND, **{"from": "feet"}, ground=1, ring=3.0, count=30, speed=0.3),
             fx(3.8, sound="minecraft:block.comparator.click", volume=1.6, pitch=0.6, note="a last misfire click"),
-            fx([1.0, 3.9], "minecraft:smoke", every=0.3, **{"from": "louvres"}, count=2, up=0.05)],
+            fx([1.0, 3.9], "exile_frontier:cannon_walker/smoke", every=0.3, **{"from": "louvres"}, count=2, up=0.05)],
     }
     for leg in LEGS:
         clips[f"stomp_{leg}"] = [fx(0.0, sound="minecraft:block.fire.extinguish", volume=1.6, pitch=0.6, note="the lift hiss"),

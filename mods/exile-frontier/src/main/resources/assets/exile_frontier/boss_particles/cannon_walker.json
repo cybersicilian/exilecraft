@@ -1,0 +1,54 @@
+{
+ "_doc": "The Cannon Walker's own particles (#2061): the gun platform's matter, apart from the Loom's lint and the Abbot's spoil. The muzzle blast and its flame, powder smoke, breech vapour from the louvres and the whistle, the star shell, spade spoil kicked up by its feet and spades, sheared-bolt and fuze sparks, and the rangefinder's lens glint. Each is exile_frontier:cannon_walker/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/cannon_walker/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/cannon_walker.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). The Concord Engine throws it too, from the Walker's own parts. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["cannon_walker"],
+ "particles": {
+  "blast": {
+   "_doc": "The muzzle blast: a white-hot burst that blooms orange and breaks into a ring of smoke and embers, seen far.",
+   "replaces": ["minecraft:explosion"],
+   "frames": 3, "pick": "age", "life": [6, 10], "size": [0.5, 0.8], "scale": [0.8, 1.3, 1.6], "alpha": [1, 0.9, 0],
+   "friction": 0.6, "glow": true, "far": true
+  },
+  "flash": {
+   "_doc": "Flame out of the muzzle and the mortar bores: a tongue, white at the heart, that flares and gutters.",
+   "replaces": ["minecraft:flame"],
+   "frames": 4, "pick": "age", "life": [6, 12], "size": [0.1, 0.18], "scale": [1, 1.2, 0.6], "alpha": [1, 0.9, 0],
+   "gravity": -0.004, "friction": 0.88, "glow": true
+  },
+  "smoke": {
+   "_doc": "Powder smoke: a dun-grey billow off the muzzle, the bores and the louvres that swells and hangs.",
+   "replaces": ["minecraft:smoke", "minecraft:large_smoke"],
+   "frames": 4, "pick": "age", "life": [20, 40], "size": [0.15, 0.28], "scale": [0.7, 1.3, 1.8],
+   "alpha": [0.9, 0.7, 0], "gravity": -0.005, "friction": 0.9
+  },
+  "vapour": {
+   "_doc": "Breech vapour vented from the louvres and the whistle: a white billow that leaps up and thins fast.",
+   "replaces": ["minecraft:cloud"],
+   "frames": 4, "pick": "age", "life": [12, 22], "size": [0.15, 0.25], "scale": [0.6, 1.2, 1.6],
+   "alpha": [0.9, 0.6, 0], "gravity": -0.01, "friction": 0.88
+  },
+  "star": {
+   "_doc": "The star shell's burning star: a magnesium-white point that flickers and sinks slowly, seen far.",
+   "replaces": ["minecraft:firework"],
+   "frames": 3, "pick": "flicker", "life": [30, 50], "size": [0.1, 0.14], "gravity": 0.006, "friction": 0.96,
+   "glow": true, "far": true
+  },
+  "spoil": {
+   "_doc": "Spade spoil: sand clods kicked up by a foot, a spade or the mantlet, that fall and bounce.",
+   "replaces": ["minecraft:block{block_state:\"minecraft:sand\"}",
+                "minecraft:block{block_state:\"minecraft:white_concrete\"}"],
+   "frames": 3, "pick": "random", "life": [12, 24], "size": [0.05, 0.09], "gravity": 0.04, "friction": 0.96,
+   "collide": true
+  },
+  "spark": {
+   "_doc": "A sheared bolt's or a fuze's spark: a short gold streak that falls and dies.",
+   "replaces": ["minecraft:crit", "minecraft:electric_spark"],
+   "frames": 3, "pick": "age", "life": [5, 10], "size": [0.05, 0.08], "gravity": 0.03, "friction": 0.9,
+   "glow": true
+  },
+  "glint": {
+   "_doc": "The rangefinder's lens catching light as it ranges: a pale cross that shrinks to a point.",
+   "replaces": ["minecraft:end_rod"],
+   "frames": 3, "pick": "age", "life": [8, 16], "size": [0.08, 0.12], "friction": 0.85, "glow": true
+  }
+ }
+}

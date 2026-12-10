@@ -9002,82 +9002,82 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "0.0001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "0.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "0.5001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "1.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "1.0001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "1.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "1.5001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "2.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "2.0001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "2.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "2.5001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "3.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "3.0001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "3.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     },
     "3.5001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 1; v.up = 0.03; v.oy = 28;"
     }
@@ -13276,22 +13276,22 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 8; v.speed = 0.12; v.ring = 0.8; v.ground = 1; v.oy = -5;"
     },
     "0.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 8; v.speed = 0.12; v.ring = 0.8; v.ground = 1; v.oy = -5;"
     },
     "1.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 8; v.speed = 0.12; v.ring = 0.8; v.ground = 1; v.oy = -5;"
     },
     "1.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 8; v.speed = 0.12; v.ring = 0.8; v.ground = 1; v.oy = -5;"
     }
@@ -15926,62 +15926,62 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:cannon_walker/blast",
      "locator": "barrel",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -103;"
     },
     "0.0001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:cannon_walker/flash",
      "locator": "barrel",
      "pre_effect_script": "v.count = 20; v.spread = 0.3; v.speed = 0.25; v.oz = -103;"
     },
     "0.0500": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "barrel",
      "pre_effect_script": "v.count = 16; v.spread = 0.5; v.speed = 0.1; v.oz = -103;"
     },
     "0.0501": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 10; v.speed = 0.2; v.ring = 1.5; v.ground = 1; v.oy = -5;"
     },
     "0.0502": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 10; v.speed = 0.2; v.ring = 1.5; v.ground = 1; v.oy = -5;"
     },
     "0.0503": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 10; v.speed = 0.2; v.ring = 1.5; v.ground = 1; v.oy = -5;"
     },
     "0.0504": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 10; v.speed = 0.2; v.ring = 1.5; v.ground = 1; v.oy = -5;"
     },
     "0.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "barrel",
      "pre_effect_script": "v.count = 2; v.up = 0.04; v.oz = -103;"
     },
     "0.4000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "barrel",
      "pre_effect_script": "v.count = 2; v.up = 0.04; v.oz = -103;"
     },
     "0.6000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "barrel",
      "pre_effect_script": "v.count = 2; v.up = 0.04; v.oz = -103;"
     },
     "0.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "barrel",
      "pre_effect_script": "v.count = 2; v.up = 0.04; v.oz = -103;"
     },
     "1.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "barrel",
      "pre_effect_script": "v.count = 2; v.up = 0.04; v.oz = -103;"
     }
@@ -16209,52 +16209,52 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.0500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.1000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.1500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.2000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.2500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.3000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.3500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.4000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     },
     "0.4500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 4; v.speed = 0.5; v.oz = 6; v.dy = 0.1; v.dz = 1;"
     }
@@ -17444,22 +17444,22 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:cannon_walker/flash",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 10; v.speed = 0.2; v.up = 0.3; v.oy = 28;"
     },
     "0.0200": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_l",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.up = 0.2; v.oy = 28;"
     },
     "0.0201": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.up = 0.2; v.oy = 28;"
     },
     "0.1200": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:cannon_walker/flash",
      "locator": "mortar_r",
      "pre_effect_script": "v.count = 10; v.speed = 0.2; v.up = 0.3; v.oy = 28;"
     }
@@ -17698,17 +17698,17 @@
    },
    "particle_effects": {
     "0.3500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:cannon_walker/spark",
      "locator": "breech",
      "pre_effect_script": "v.count = 3; v.oy = 9; v.oz = -2;"
     },
     "0.5000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:cannon_walker/spark",
      "locator": "breech",
      "pre_effect_script": "v.count = 3; v.oy = 9; v.oz = -2;"
     },
     "0.6500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:cannon_walker/spark",
      "locator": "breech",
      "pre_effect_script": "v.count = 3; v.oy = 9; v.oz = -2;"
     }
@@ -21707,77 +21707,77 @@
    },
    "particle_effects": {
     "0.3000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.3500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.4000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.4500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.5000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.5500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.6000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.6500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.7000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.7500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.8000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.8500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.9000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "0.9500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "1.0000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     }
@@ -25354,22 +25354,22 @@
    },
    "particle_effects": {
     "1.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 14; v.speed = 0.2; v.up = 0.1; v.ring = 1.2; v.ground = 1; v.oy = -5;"
     },
     "1.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 14; v.speed = 0.2; v.up = 0.1; v.ring = 1.2; v.ground = 1; v.oy = -5;"
     },
     "1.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 14; v.speed = 0.2; v.up = 0.1; v.ring = 1.2; v.ground = 1; v.oy = -5;"
     },
     "1.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 14; v.speed = 0.2; v.up = 0.1; v.ring = 1.2; v.ground = 1; v.oy = -5;"
     }
@@ -28733,12 +28733,12 @@
    },
    "particle_effects": {
     "0.9000": {
-     "effect": "minecraft:firework",
+     "effect": "exile_frontier:cannon_walker/star",
      "locator": "barrel",
      "pre_effect_script": "v.count = 10; v.speed = 0.15; v.oz = -103;"
     },
     "0.9200": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "barrel",
      "pre_effect_script": "v.count = 8; v.spread = 0.4; v.oz = -103;"
     }
@@ -38627,52 +38627,52 @@
    },
    "particle_effects": {
     "0.3000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:cannon_walker/spark",
      "locator": "bolt_2",
      "pre_effect_script": "v.count = 8; v.speed = 0.3;"
     },
     "0.3001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "bolt_2",
      "pre_effect_script": "v.count = 4; v.speed = 0.05;"
     },
     "0.8000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:cannon_walker/spark",
      "locator": "bolt_3",
      "pre_effect_script": "v.count = 8; v.speed = 0.3;"
     },
     "0.8001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "bolt_3",
      "pre_effect_script": "v.count = 4; v.speed = 0.05;"
     },
     "1.3000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:cannon_walker/spark",
      "locator": "bolt_0",
      "pre_effect_script": "v.count = 8; v.speed = 0.3;"
     },
     "1.3001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "bolt_0",
      "pre_effect_script": "v.count = 4; v.speed = 0.05;"
     },
     "1.8000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:cannon_walker/spark",
      "locator": "bolt_1",
      "pre_effect_script": "v.count = 8; v.speed = 0.3;"
     },
     "1.8001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "bolt_1",
      "pre_effect_script": "v.count = 4; v.speed = 0.05;"
     },
     "2.7200": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "mantlet",
      "pre_effect_script": "v.count = 40; v.speed = 0.3; v.up = 0.1; v.ring = 3; v.ground = 1; v.oy = -12; v.oz = -2;"
     },
     "2.7201": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "mantlet",
      "pre_effect_script": "v.count = 10; v.spread = 1; v.speed = 0.2; v.oy = -12; v.oz = -2;"
     }
@@ -54077,67 +54077,67 @@
    },
    "particle_effects": {
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 12; v.speed = 0.2; v.ring = 1.5; v.ground = 1; v.oy = -5;"
     },
     "1.5001": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 12; v.speed = 0.2; v.ring = 1.5; v.ground = 1; v.oy = -5;"
     },
     "1.5002": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 12; v.speed = 0.2; v.ring = 1.5; v.ground = 1; v.oy = -5;"
     },
     "1.5003": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 12; v.speed = 0.2; v.ring = 1.5; v.ground = 1; v.oy = -5;"
     },
     "1.6000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "2.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "2.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "3.4000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "4.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "4.6000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "5.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "5.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "6.4000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     }
@@ -65867,132 +65867,132 @@
    },
    "particle_effects": {
     "0.3500": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:cannon_walker/glint",
      "locator": "rangefinder",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.ox = 23; v.oz = -5;"
     },
     "2.2000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "2.4000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "2.6000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "2.8000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "3.0000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "3.2000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "3.4000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "3.6000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "4.0000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.0500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.1000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.1500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.2000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.2500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.3000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.3500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.4000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.4500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.5000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.5500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.6000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.6500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.7000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.7500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     },
     "4.8000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:cannon_walker/vapour",
      "locator": "whistle",
      "pre_effect_script": "v.count = 2; v.up = 0.2; v.oy = 9;"
     }
@@ -75436,92 +75436,92 @@
    },
    "particle_effects": {
     "0.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 10; v.speed = 0.15; v.ring = 1; v.ground = 1; v.oy = -5;"
     },
     "1.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "1.3000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "1.6000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "1.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 10; v.speed = 0.15; v.ring = 1; v.ground = 1; v.oy = -5;"
     },
     "1.9000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "2.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "2.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 10; v.speed = 0.15; v.ring = 1; v.ground = 1; v.oy = -5;"
     },
     "2.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "2.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "3.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 10; v.speed = 0.15; v.ring = 1; v.ground = 1; v.oy = -5;"
     },
     "3.1001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "3.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 30; v.speed = 0.3; v.ring = 3; v.ground = 1; v.oy = -5;"
     },
     "3.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 30; v.speed = 0.3; v.ring = 3; v.ground = 1; v.oy = -5;"
     },
     "3.2002": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 30; v.speed = 0.3; v.ring = 3; v.ground = 1; v.oy = -5;"
     },
     "3.2003": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 30; v.speed = 0.3; v.ring = 3; v.ground = 1; v.oy = -5;"
     },
     "3.4000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     },
     "3.7000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:cannon_walker/smoke",
      "locator": "breech",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oz = 6;"
     }
@@ -79686,27 +79686,27 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fl_foot",
      "pre_effect_script": "v.count = 26; v.speed = 0.3; v.up = 0.08; v.ring = 2; v.ground = 1; v.oy = -5;"
     }
@@ -83850,27 +83850,27 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_fr_foot",
      "pre_effect_script": "v.count = 26; v.speed = 0.3; v.up = 0.08; v.ring = 2; v.ground = 1; v.oy = -5;"
     }
@@ -88014,27 +88014,27 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_bl_foot",
      "pre_effect_script": "v.count = 26; v.speed = 0.3; v.up = 0.08; v.ring = 2; v.ground = 1; v.oy = -5;"
     }
@@ -92178,27 +92178,27 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 3; v.up = -0.05; v.oy = -5;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:sand\"}",
+     "effect": "exile_frontier:cannon_walker/spoil",
      "locator": "leg_br_foot",
      "pre_effect_script": "v.count = 26; v.speed = 0.3; v.up = 0.08; v.ring = 2; v.ground = 1; v.oy = -5;"
     }

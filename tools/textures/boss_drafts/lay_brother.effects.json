@@ -42,7 +42,7 @@
    },
    {
     "t": 0.25,
-    "particle": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+    "particle": "exile_frontier:drill_abbot/clod",
     "from": "bit",
     "ground": 1,
     "count": 4,
@@ -59,7 +59,7 @@
    },
    {
     "t": 0.45,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:drill_abbot/swarf",
     "from": "bit",
     "count": 4,
     "speed": 0.2
@@ -74,7 +74,7 @@
    },
    {
     "t": 0.8,
-    "particle": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+    "particle": "exile_frontier:drill_abbot/clod",
     "from": "roller",
     "count": 8,
     "spread": 0.3,

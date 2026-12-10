@@ -2233,7 +2233,7 @@
    },
    "particle_effects": {
     "0.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "lb_drill",
      "pre_effect_script": "v.count = 4; v.speed = 0.1; v.ground = 1; v.oz = -6;"
     }
@@ -2669,7 +2669,7 @@
    },
    "particle_effects": {
     "0.4500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "lb_drill",
      "pre_effect_script": "v.count = 4; v.speed = 0.2; v.oz = -6;"
     }
@@ -3232,7 +3232,7 @@
    },
    "particle_effects": {
     "0.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "lb_roller",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.1; v.oy = -2;"
     }

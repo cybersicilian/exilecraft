@@ -372,9 +372,9 @@ def choreo(geo: dict) -> dict:
 
 # -- effects --------------------------------------------------------------------------------------------------------
 
-DUST = 'minecraft:block{block_state:"minecraft:red_sand"}'
-SPOIL = 'minecraft:block{block_state:"minecraft:coarse_dirt"}'
-PLATE = 'minecraft:block{block_state:"minecraft:white_concrete"}'
+DUST = "exile_frontier:drill_abbot/grit"
+SPOIL = "exile_frontier:drill_abbot/clod"
+PLATE = "exile_frontier:drill_abbot/grit"
 
 
 def fx(t, particle=None, sound=None, **kw) -> dict:
@@ -399,34 +399,34 @@ def effects() -> dict:
                                                             volume=volume, pitch=pitch, **({"note": note} if note else {}))
     whine = lambda t, pitch: fx(t, sound="minecraft:block.grindstone.use", volume=1.6, pitch=pitch)
     clips = {
-        "idle": [fx([0.0, 3.5], "minecraft:smoke", every=0.5, **{"from": "censer"}, count=1, up=0.02),
+        "idle": [fx([0.0, 3.5], "exile_frontier:drill_abbot/incense", every=0.5, **{"from": "censer"}, count=1, up=0.02),
                  fx(2.0, sound="minecraft:block.chain.step", volume=0.5, pitch=0.8)],
         "roll": [fx(0.0, sound="minecraft:entity.minecart.riding", volume=0.8, pitch=0.6, note="tread clatter"),
                  fx([0.0, 0.9], DUST, every=0.15, **{"from": "treads"}, count=2, ground=1, speed=0.05)],
         "mark": [intone(0.0, 0.5, 2.4, "one low chant note"),
-                 fx(0.3, "minecraft:end_rod", **{"from": "lantern"}, count=3, spread=0.05, speed=0.02)],
+                 fx(0.3, "exile_frontier:drill_abbot/glint", **{"from": "lantern"}, count=3, spread=0.05, speed=0.02)],
         "spin_up": [whine(0.0, 0.5), whine(0.5, 0.8), whine(1.0, 1.2),
-                    fx([0.5, 1.5], "minecraft:crit", every=0.1, **{"from": "bit"}, count=2, speed=0.2, spread=0.4)],
+                    fx([0.5, 1.5], "exile_frontier:drill_abbot/swarf", every=0.1, **{"from": "bit"}, count=2, speed=0.2, spread=0.4)],
         "spin": [whine(0.0, 1.3), whine(0.5, 1.3),
-                 fx([0.0, 0.95], "minecraft:crit", every=0.1, **{"from": "bit"}, count=2, speed=0.2, spread=0.4)],
+                 fx([0.0, 0.95], "exile_frontier:drill_abbot/swarf", every=0.1, **{"from": "bit"}, count=2, speed=0.2, spread=0.4)],
         "charge": [fx(0.0, sound="minecraft:entity.ravager.roar", volume=1.0, pitch=0.5, note="tread roar"), whine(0.0, 1.4),
                    fx([0.0, 0.95], DUST, every=0.05, **{"from": "treads"}, count=3, ground=1, speed=0.15, up=0.1),
-                   fx([0.0, 0.95], "minecraft:crit", every=0.1, **{"from": "tip"}, count=2, speed=0.3)],
+                   fx([0.0, 0.95], "exile_frontier:drill_abbot/swarf", every=0.1, **{"from": "tip"}, count=2, speed=0.3)],
         "undercut": [whine(0.0, 1.2), fx(0.6, sound="minecraft:block.deepslate.break", volume=2.4, pitch=0.5, note="the tip bites"),
                      fx(0.6, DUST, **{"from": "tip"}, ground=1, ring=1.0, count=18, speed=0.25, up=0.15)],
         "stall": [fx(0.0, sound="minecraft:block.anvil.land", volume=2.0, pitch=0.5, note="it stops dead"),
                   fx(0.05, sound="minecraft:block.grindstone.use", volume=2.0, pitch=0.4),
-                  fx(0.05, "minecraft:large_smoke", **{"from": "tip"}, count=10, spread=0.5, up=0.1),
+                  fx(0.05, "exile_frontier:drill_abbot/plume", **{"from": "tip"}, count=10, spread=0.5, up=0.1),
                   fx(0.2, sound="minecraft:block.iron_trapdoor.open", volume=2.0, pitch=0.6, note="the hatch swings open"),
                   fx(0.45, sound="minecraft:block.iron_door.close", volume=1.6, pitch=0.5),
-                  fx(0.3, "minecraft:electric_spark", **{"from": "gearbox"}, count=10, spread=0.3, speed=0.1)],
+                  fx(0.3, "exile_frontier:drill_abbot/swarf", **{"from": "gearbox"}, count=10, spread=0.3, speed=0.1)],
         "tear_free": [fx(0.0, sound="minecraft:block.grindstone.use", volume=2.4, pitch=0.5, note="treads grinding, rising"),
                       fx(0.3, sound="minecraft:block.grindstone.use", volume=2.4, pitch=0.7),
                       fx(0.6, sound="minecraft:block.grindstone.use", volume=2.4, pitch=0.9),
                       fx([0.0, 0.8], DUST, every=0.05, **{"from": "treads"}, count=4, ground=1, speed=0.25, up=0.15),
                       fx(0.85, sound="minecraft:block.deepslate.break", volume=3.0, pitch=0.4, note="the drill rips free"),
                       fx(0.85, SPOIL, **{"from": "tip"}, count=24, spread=0.6, speed=0.3, up=0.3),
-                      fx(0.85, "minecraft:explosion", **{"from": "rear"}, count=1)],
+                      fx(0.85, "exile_frontier:drill_abbot/plume", **{"from": "rear"}, count=1)],
         "tread_pivot": [fx(0.0, sound="minecraft:block.iron_trapdoor.open", volume=2.0, pitch=0.5, note="skirts clank up"),
                         fx(0.08, sound="minecraft:block.iron_trapdoor.open", volume=2.0, pitch=0.55),
                         fx(1.0, sound="minecraft:block.grindstone.use", volume=2.0, pitch=0.6, note="a tread squeal"),
@@ -441,12 +441,12 @@ def effects() -> dict:
                          fx(0.2, sound="minecraft:block.chain.step", volume=2.0, pitch=0.7),
                          fx(0.0, sound="minecraft:block.fire.extinguish", volume=1.4, pitch=0.5, note="a rising hiss"),
                          fx(0.6, sound="minecraft:block.fire.extinguish", volume=1.8, pitch=0.8),
-                         fx([0.0, 1.2], "minecraft:smoke", every=0.1, **{"from": "censer"}, count=2, up=0.05),
-                         fx([0.6, 1.2], "minecraft:flame", every=0.1, **{"from": "censer"}, count=1, speed=0.02)],
+                         fx([0.0, 1.2], "exile_frontier:drill_abbot/incense", every=0.1, **{"from": "censer"}, count=2, up=0.05),
+                         fx([0.6, 1.2], "exile_frontier:drill_abbot/ember", every=0.1, **{"from": "censer"}, count=1, speed=0.02)],
         "censer_sweep": [fx(q * 0.5, sound="minecraft:entity.player.attack.sweep", volume=2.4, pitch=0.5,
                             **({"note": "a heavy whoosh each quarter turn"} if q == 0 else {})) for q in range(4)]
-                        + [fx([0.0, 2.0], "minecraft:flame", every=0.05, **{"from": "censer"}, count=2, speed=0.03),
-                           fx([0.0, 2.0], "minecraft:large_smoke", every=0.1, **{"from": "censer"}, count=1, speed=0.02),
+                        + [fx([0.0, 2.0], "exile_frontier:drill_abbot/ember", every=0.05, **{"from": "censer"}, count=2, speed=0.03),
+                           fx([0.0, 2.0], "exile_frontier:drill_abbot/plume", every=0.1, **{"from": "censer"}, count=1, speed=0.02),
                            fx([0.0, 2.0], DUST, every=0.1, **{"from": "censer"}, count=2, speed=0.1)],
         "descent": [intone(0.3, 0.5, 3.0, "one long chant note"), intone(1.5, 0.5, 3.0), intone(2.7, 0.47, 3.0),
                     whine(1.5, 0.6), whine(2.2, 1.0), whine(3.0, 1.3),
@@ -466,13 +466,13 @@ def effects() -> dict:
                    fx(2.6, sound="minecraft:block.beacon.activate", volume=1.6, pitch=0.7, note="the lantern lights"),
                    intone(3.2, 0.5, 3.0, "the chant"),
                    fx(3.5, sound="minecraft:block.chain.place", volume=1.6, pitch=0.6),
-                   fx([3.5, 4.8], "minecraft:smoke", every=0.1, **{"from": "censer"}, count=2, up=0.05)],
+                   fx([3.5, 4.8], "exile_frontier:drill_abbot/incense", every=0.1, **{"from": "censer"}, count=2, up=0.05)],
         "death": [fx(0.0, sound="minecraft:block.anvil.land", volume=2.0, pitch=0.45, note="one last stall"),
                   whine(0.0, 1.0), whine(0.6, 0.7), whine(1.2, 0.5),
                   fx(1.8, sound="minecraft:block.iron_trapdoor.open", volume=2.0, pitch=0.5, note="the hatch falls open"),
                   fx(2.1, sound="minecraft:block.anvil.land", volume=1.4, pitch=0.6),
-                  fx(2.1, "minecraft:end_rod", **{"from": "gearbox"}, count=8, spread=0.2, speed=0.02),
-                  fx([0.0, 2.6], "minecraft:large_smoke", every=0.2, **{"from": "gearbox"}, count=1, up=0.05)],
+                  fx(2.1, "exile_frontier:drill_abbot/glint", **{"from": "gearbox"}, count=8, spread=0.2, speed=0.02),
+                  fx([0.0, 2.6], "exile_frontier:drill_abbot/plume", every=0.2, **{"from": "gearbox"}, count=1, up=0.05)],
     }
     return {"_doc": "What each Drill Abbot clip throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx plays "
                     "it). The server keeps what lands: the dust stripe, the plume, the spoil heaps, the censer band, the "
@@ -530,6 +530,6 @@ def lay_effects() -> dict:
                       "tamp": [fx(0.25, sound="minecraft:block.gravel.place", volume=1.0, pitch=0.8, note="a tamp"),
                                fx(0.25, SPOIL, **{"from": "bit"}, ground=1, count=4, speed=0.1)],
                       "drill": [fx(0.0, sound="minecraft:block.grindstone.use", volume=1.0, pitch=1.6, note="the hand drill whirs"),
-                                fx(0.45, "minecraft:crit", **{"from": "bit"}, count=4, speed=0.2)],
+                                fx(0.45, "exile_frontier:drill_abbot/swarf", **{"from": "bit"}, count=4, speed=0.2)],
                       "death": [fx(0.0, sound="minecraft:block.chain.break", volume=1.0, pitch=1.2),
                                 fx(0.8, SPOIL, **{"from": "roller"}, count=8, spread=0.3, speed=0.1)]}}

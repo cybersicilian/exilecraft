@@ -5734,42 +5734,42 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.up = 0.02; v.oy = -11;"
     },
     "0.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.up = 0.02; v.oy = -11;"
     },
     "1.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.up = 0.02; v.oy = -11;"
     },
     "1.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.up = 0.02; v.oy = -11;"
     },
     "2.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.up = 0.02; v.oy = -11;"
     },
     "2.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.up = 0.02; v.oy = -11;"
     },
     "3.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.up = 0.02; v.oy = -11;"
     },
     "3.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.up = 0.02; v.oy = -11;"
     }
@@ -7965,72 +7965,72 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.1501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.4500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.4501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.6001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.7500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.7501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     },
     "0.9001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 2; v.speed = 0.05; v.ground = 1; v.oy = -8;"
     }
@@ -9463,7 +9463,7 @@
    },
    "particle_effects": {
     "0.3000": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:drill_abbot/glint",
      "locator": "lantern",
      "pre_effect_script": "v.count = 3; v.spread = 0.05; v.speed = 0.02; v.oz = -4;"
     }
@@ -11389,57 +11389,57 @@
    },
    "particle_effects": {
     "0.5000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.6000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.7000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.8000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.9000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "1.0000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "1.1000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "1.2000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "1.3000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "1.4000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "1.5000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     }
@@ -12226,52 +12226,52 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.1000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.2000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.3000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.4000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.5000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.6000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.7000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.8000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     },
     "0.9000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.2; v.oz = -6;"
     }
@@ -14254,252 +14254,252 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.0002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.0501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.1001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.1002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.1501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.2002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.2501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.3002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.3500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.3501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.4002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.4500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.4501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.5001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.5002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.5500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.5501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.6001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.6002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.6500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.6501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.7001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.7002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.7500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.7501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.8001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.8002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.8500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.8501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.9001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.9002": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "bit",
      "pre_effect_script": "v.count = 2; v.speed = 0.3; v.oz = -34;"
     },
     "0.9500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     },
     "0.9501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 3; v.speed = 0.15; v.up = 0.1; v.ground = 1; v.oy = -8;"
     }
@@ -15862,7 +15862,7 @@
    },
    "particle_effects": {
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 18; v.speed = 0.25; v.up = 0.15; v.ring = 1; v.ground = 1; v.oz = -34;"
     }
@@ -17059,12 +17059,12 @@
    },
    "particle_effects": {
     "0.0500": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "bit",
      "pre_effect_script": "v.count = 10; v.spread = 0.5; v.up = 0.1; v.oz = -34;"
     },
     "0.3000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:drill_abbot/swarf",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 10; v.spread = 0.3; v.speed = 0.1; v.oz = 3;"
     }
@@ -20250,182 +20250,182 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.0501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.1001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.1501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.2501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.3500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.3501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.4500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.4501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.5001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.5500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.5501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.6001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.6500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.6501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.7001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.7500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.7501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.8001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.speed = 0.25; v.up = 0.15; v.ground = 1; v.oy = -8;"
     },
     "0.8500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 24; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.8501": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "hull",
      "pre_effect_script": "v.count = 1; v.oy = -12; v.oz = 30;"
     }
@@ -23948,12 +23948,12 @@
    },
    "particle_effects": {
     "1.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 24; v.speed = 0.3; v.up = 0.1; v.ring = 2; v.ground = 1; v.oy = -8;"
     },
     "1.0501": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 24; v.speed = 0.3; v.up = 0.1; v.ring = 2; v.ground = 1; v.oy = -8;"
     }
@@ -26204,32 +26204,32 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "hopper",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = 12; v.oz = -7;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "hopper",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = 12; v.oz = -7;"
     },
     "0.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "hopper",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = 12; v.oz = -7;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "hopper",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = 12; v.oz = -7;"
     },
     "0.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "hopper",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = 12; v.oz = -7;"
     },
     "1.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "hopper",
      "pre_effect_script": "v.count = 30; v.spread = 0.6; v.speed = 0.5; v.up = 0.6; v.oy = 12; v.oz = -7;"
     }
@@ -27995,102 +27995,102 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.1000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.3000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.4000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.6000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.6001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.7000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.7001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.8001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.9000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "0.9001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "1.0001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.1000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "1.1001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "1.2001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     }
@@ -30416,417 +30416,417 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.0001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.0002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.0500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.1000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.1001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.1002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.1500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.2000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.2001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.2002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.2500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.3000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.3001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.3002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.3500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.4000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.4001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.4002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.4500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.5000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.5001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.5002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.5500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.6000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.6001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.6002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.6500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.7000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.7001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.7002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.7500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.8000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.8001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.8002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.8500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.9000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "0.9001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "0.9002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "0.9500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.0001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.0002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.0500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.1000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.1001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.1002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.1500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.2000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.2001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.2002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.2500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.3000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.3001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.3002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.3500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.4000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.4001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.4002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.4500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.5000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.5001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.5002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.5500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.6000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.6001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.6002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.6500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.7000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.7001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.7002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.7500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.8000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.8001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.8002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.8500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.9000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "1.9001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "1.9002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     },
     "1.9500": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "2.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:drill_abbot/ember",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.03; v.oy = -11;"
     },
     "2.0001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "censer",
      "pre_effect_script": "v.count = 1; v.speed = 0.02; v.oy = -11;"
     },
     "2.0002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.speed = 0.1; v.oy = -11;"
     }
@@ -40559,537 +40559,537 @@
    },
    "particle_effects": {
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "1.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "1.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "1.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "1.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "2.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.0002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.2002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.4002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.6001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.6002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.8001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "3.8002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "3.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.0002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.2002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.4002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.6001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.6002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.8001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "4.8002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "4.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.0002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.2002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.4002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.6001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.6002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.8001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "5.8002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "5.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.0002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.2002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.4002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.6001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.6002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.8001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "6.8002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "6.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "7.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "7.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "7.0002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "7.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "7.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "7.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "7.2002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "7.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "7.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "7.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:white_concrete\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 6; v.spread = 2; v.speed = 0.2; v.oy = -8;"
     },
     "7.4002": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     },
     "7.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.5; v.speed = 0.3; v.up = 0.2; v.oz = -34;"
     }
@@ -43672,312 +43672,312 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.0501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.1001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.1501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.2501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.3500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.3501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.4500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.4501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.5001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.5500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.5501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.6001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.6500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.6501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.7001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.7500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.7501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.8001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.8500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.8501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.9001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.9500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "0.9501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.0501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.1001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.1501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.2501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.3500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.3501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.4500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.4501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     },
     "1.5001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.2; v.up = 0.2; v.oy = -8;"
     }
@@ -45849,97 +45849,97 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.3500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.4500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.5500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.6500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.7500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.8500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.6; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     }
@@ -52575,237 +52575,237 @@
    },
    "particle_effects": {
     "0.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.5500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.6500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.7500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.8500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "0.9500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.3500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.4500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.5500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.6500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.7500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.8500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.9000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "1.9500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "2.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:drill_abbot/clod",
      "locator": "bit",
      "pre_effect_script": "v.count = 4; v.spread = 0.8; v.speed = 0.3; v.up = 0.3; v.oz = -34;"
     },
     "2.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_l",
      "pre_effect_script": "v.count = 20; v.speed = 0.2; v.ring = 2; v.ground = 1; v.oy = -8;"
     },
     "2.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+     "effect": "exile_frontier:drill_abbot/grit",
      "locator": "tread_r",
      "pre_effect_script": "v.count = 20; v.speed = 0.2; v.ring = 2; v.ground = 1; v.oy = -8;"
     },
     "3.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "3.6000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "3.7000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "3.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "3.9000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.1000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.3000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.4000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.6000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.7000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     },
     "4.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:drill_abbot/incense",
      "locator": "censer",
      "pre_effect_script": "v.count = 2; v.up = 0.05; v.oy = -11;"
     }
@@ -58707,77 +58707,77 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "0.2000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "0.4000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "0.6000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "0.8000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "1.0000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "1.2000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "1.4000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "1.6000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "1.8000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "2.0000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "2.1000": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:drill_abbot/glint",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 8; v.spread = 0.2; v.speed = 0.02; v.oz = 3;"
     },
     "2.2000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "2.4000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     },
     "2.6000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:drill_abbot/plume",
      "locator": "gearbox",
      "pre_effect_script": "v.count = 1; v.up = 0.05; v.oz = 3;"
     }
