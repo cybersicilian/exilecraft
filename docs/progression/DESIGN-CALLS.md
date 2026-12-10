@@ -11441,3 +11441,14 @@ Ian asked for "a very long burrowing worm boss like the destroyer from terraria"
 3. **Its own verb, not the Destroyer's:** cut it short. A cut length under 12 cars burns out (1% of the bar a car); a longer one becomes a second train. No probes: rule 1 of the boss brief.
 4. **Open country, no arena:** called anywhere at night with a Sounding Charge, as the Tolling Ring is; it swims through natural ground without changing it, so there is no world damage, and it is refused near claims and towns.
 5. **No core:** a trophy side boss with a material (Drawsteel, Disjoint: a hit on a breakable part strikes the part half again as hard), like Anu.
+
+## The Regent's Forge stands on the Nether's polar axis (2026-12-09, agent default, #1594)
+
+The Descent lands in the Undergarden (#1573), so the Regent's Forge no longer rides on a Nether landing. It is built
+once per world on the Nether's polar axis, just under the roof's arrival hollow at (0, 0), where digging down through
+the Undergarden's floor at the landing comes out (#1574); older worlds get it on their next start. The Kindled
+Crucible now works only within 5 blocks of the great furnace's mouth (it was anywhere within 48 blocks of the axis).
+The way in is an antechamber round the arrival hollow, a tunnel and a ladder well to the court's west gate. The flue
+stacks are 3 high with the damper on top (in reach, as the built flues read it), not the plan's 7-high stacks with
+side wheels. Options were: (a) under the roof hollow; (b) on the first floor below it. Default applied: (a), since it
+is where a player arrives.

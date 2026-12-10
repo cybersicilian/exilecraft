@@ -37,15 +37,20 @@ that.")
 
 ## Summon and arena
 
-**Where.** The Regent's Forge, a round court built with the Nether landing (`FoundryBuilder.buildNetherLanding`).
-The landing's east doorway opens onto a 9-block causeway of polished blackstone on a basalt foundation, ending at
-the court's west gate.
+**Where.** The Regent's Forge, a round court in the Nether on the polar axis (#1594, built: `RegentCourt`), under
+the roof's arrival hollow at (0, 0). Digging down through the Undergarden's floor at the Descent's landing comes out
+there (the seams map at ×0.5, #1574). The court is built once per world, the first time the server starts with a
+Nether (older worlds on their next start); its floor is 26 blocks under the Nether's roof (y 101 in a vanilla-height
+Nether), its ceiling closed so no lava pours in. The way in: a lined antechamber round the arrival hollow, a tunnel
+west above the court's ceiling, a ladder well down outside the wall and the court's west gate. The causeway from the
+old Nether landing is gone with that landing (#1573).
 
 **Summon.** Use a Kindled Crucible on the **great furnace's mouth**, a 3×3 cold opening in the furnace on the
 court's north rim. It pours (20 ticks), the furnace lights over 60 ticks (glow runs along the floor seams, all four
 stacks belch flame as their dampers bang open), and the Regent climbs out of the mouth (the emerge, 60 ticks; it
-takes no damage and deals none). The boss bar appears when it stands. This replaces the built rule (anywhere within
-48 blocks of the landing); the furnace mouth's lit state makes the gate visible.
+takes no damage and deals none). The boss bar appears when it stands. Built (#1594): the Crucible works only within
+5 blocks of the mouth, and the Regent stands six blocks out from it; the pour, lighting and emerge beats, and the
+mouth's lit state, are still to build.
 
 **Shape (court centre 0,0; north is −z).**
 - A disc of radius 15 (31 across) of Forge stone floor, walled 5 high. Forge stone is
@@ -408,8 +413,10 @@ stand-in ravager roar, #2163).
 - Blocks: `FlueStackBlock` with a `DamperWheelBlock` (OPEN, crank progress in its block entity; a held use spins it,
   like Create's valve handle but needing no network), `MoltenSlagBlock` (not a fluid, light 15, slag damage),
   `ClinkerBlock`, `CrustSlabBlock`, `GreatFurnaceMouthBlock` (LIT), the tap plug.
-- `KindledCrucibleItem`: used on the furnace mouth; `FoundryBuilder.buildNetherLanding` also builds causeway and
-  court.
+- `KindledCrucibleItem`: used at the furnace mouth (built, #1594); `RegentCourt` builds the court, the furnace, the
+  four stacks and the way in on the Nether's axis (built: 2×2 stacks of forge pillar with the damper on top of the
+  inner corner, 3 high so it is in reach, as #1130's flues read it; the side damper wheels and 7-high stacks are
+  still the plan).
 - Client: `SlagRegentModel`, `SlagRegentAnimations` (using `Keys`), `SlagRegentRenderer` with the three glow layers,
   replacing the Blaze stand-in.
 - Data: damage type `exile_frontier:slag` (not `#is_fire`), loot table, sounds, lang, the existing bestiary entry

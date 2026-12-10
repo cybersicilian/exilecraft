@@ -20,17 +20,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Keeper's Crucible metal, rekindled with magma cream. Used in the Nether under the Foundry, it calls the Slag
- * Regent. One is used up per summon.
- *
- * <p>The design has it poured into a cold great furnace that isn't built yet, so for now using it anywhere within
- * {@link #AXIS_REACH} blocks of the Nether's centre column stands in for that. The column is the polar axis under
- * the Descent ({@code docs/globe.md}): older worlds' Nether landing stands on it, and digging down through the
- * Undergarden's landing reaches it.
+ * Keeper's Crucible metal, rekindled with magma cream. Poured into the great furnace's mouth in the Regent's Forge
+ * ({@link RegentCourt}, the Nether's polar axis under the roof hollow at (0, 0)), it calls the Slag Regent out of the
+ * furnace. One is used up per summon; anywhere else it gutters.
  */
 public class KindledCrucibleItem extends Item {
-    /** Blocks out from the Nether's centre column (x 0, z 0), at any height. */
-    static final double AXIS_REACH = 48.0;
     private static final double SUMMON_DISTANCE = 8.0;
 
     public KindledCrucibleItem(Properties properties) {
@@ -47,7 +41,7 @@ public class KindledCrucibleItem extends Item {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
-        if (player.getX() * player.getX() + player.getZ() * player.getZ() > AXIS_REACH * AXIS_REACH) {
+        if (!RegentCourt.atMouth(server, player)) {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
@@ -55,7 +49,7 @@ public class KindledCrucibleItem extends Item {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
-        if (call(server, player) == null) {
+        if (wake(server, player, RegentCourt.emerge(server), RegentCourt.centre(server), RegentCourt.vents(server)) == null) {
             return InteractionResultHolder.fail(stack);
         }
         stack.consume(1, player);
@@ -63,21 +57,36 @@ public class KindledCrucibleItem extends Item {
     }
 
     /**
-     * The Regent bursts up beside {@code player}, its flues with it, and the fight starts: the summon's own half, after
-     * the Nether and the axis are checked. The operators' {@code /exile boss slag_regent} calls it too
-     * ({@link BossCallTable}).
+     * The operators' {@code /exile boss slag_regent} ({@link BossCallTable}): in the built Forge the Regent climbs out
+     * of its furnace as a pour would call it; anywhere else it bursts up beside {@code player} with stand-in stacks.
      */
     public static SlagRegentEntity call(ServerLevel server, Player player) {
+        if (RegentCourt.inCourt(server, player)) {
+            return wake(server, player, RegentCourt.emerge(server), RegentCourt.centre(server), RegentCourt.vents(server));
+        }
+        BlockPos at = findStand(server, player);
+        return wake(server, player, at, at, null);
+    }
+
+    /**
+     * The Regent stands at {@code at} and the fight starts, leashed to {@code centre}: it breathes through the court's
+     * {@code vents}, or, given none, through four stand-in stacks stamped round it ({@link RegentFlues#build}).
+     */
+    static SlagRegentEntity wake(ServerLevel server, Player player, BlockPos at, BlockPos centre,
+            @org.jetbrains.annotations.Nullable java.util.List<BlockPos> vents) {
         SlagRegentEntity regent = FrontierRegistries.SLAG_REGENT.get().create(server);
         if (regent == null) {
             return null;
         }
-        BlockPos at = findStand(server, player);
         float yaw = (float) (Mth.atan2(player.getZ() - (at.getZ() + 0.5), player.getX() - (at.getX() + 0.5))
                 * Mth.RAD_TO_DEG) - 90.0F;
         regent.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0.0F);
-        regent.setArena(at);
-        regent.flues().build(server, at); // the stacks it breathes through (#1130), until the court is built
+        regent.setArena(centre);
+        if (vents == null) {
+            regent.flues().build(server, at); // stand-in stacks (#1130), away from the Forge
+        } else {
+            regent.flues().set(vents); // the court's own stacks, which outlive the fight
+        }
         regent.setTarget(player);
         server.addFreshEntity(regent);
         regent.reveal(); // its reveal scene and theme, cut to its summon clip (docs/score-and-scenes.md)

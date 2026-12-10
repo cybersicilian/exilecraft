@@ -2265,7 +2265,7 @@
 ["bosses","loot:minecraft:chests/illager_mansion/*","Dungeons and Taverns' new minecraft: tables (manor, its fortress pieces, jungle and swamp houses, ruins)","loot",1,"by the ring each chest stands in","loot","","","",""],
 ["bosses","mechanic:streamsreflowing_streams","Streams, tiered lakes, river currents","mechanic",null,"Not offered: see replaced_by","cut","","","","exile_wilderness drainage (mechanic:drainage): streams, lakes, outlets and currents from one seed plan"],
 ["bosses","streamsreflowing:stream","Stream water","block",null,"Not offered: see replaced_by","cut","","","","minecraft:water"],
-["bosses","mob:exile_frontier:slag_regent","The Slag Regent","boss",5,"a Kindled Crucible (Keeper's Crucible metal, magma cream and a cobalt ingot) used within 48 blocks of the Nether landing, standing in for relighting its cold great furnace; level band 360-450","keep","","","",""],
+["bosses","mob:exile_frontier:slag_regent","The Slag Regent","boss",5,"a Kindled Crucible (Keeper's Crucible metal, magma cream and a cobalt ingot) poured into the great furnace's mouth in the Regent's Forge (the Nether, on the polar axis under the roof hollow at 0, 0); level band 360-450","keep","","","",""],
 ["bosses","mob:exile_frontier:gale_orrery","The Gale Orrery","boss",5,"a Storm Lens held to a lightning rod above y 140 in a thunderstorm, Overworld; level band 360-450","keep","","","",""],
 ["bosses","mob:exile_frontier:splinter_matriarch","The Splinter Matriarch","boss",2,"the third Discord Heart broken in the Dissonance calls her to its heart hollow","hook","","","",""],
 ["bosses","exile_frontier:splinter_core","Splinter Core","item",2,"the Splinter Matriarch's core (her Act 2 kill)","hook","","","",""],
