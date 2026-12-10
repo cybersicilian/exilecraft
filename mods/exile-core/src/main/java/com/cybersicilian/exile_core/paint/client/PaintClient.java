@@ -29,6 +29,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 @EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT)
 public final class PaintClient {
     private static final boolean FLYWHEEL = ModList.get().isLoaded("flywheel");
+    private static final boolean CREATE = ModList.get().isLoaded("create");
 
     private PaintClient() {}
 
@@ -57,7 +58,10 @@ public final class PaintClient {
         if (FLYWHEEL && mc.level != null) PaintFlywheel.refresh(mc.level, p);
     }
 
-    /** The Ghost Coat follows the wires' rule: shown while you hold a wrench or wear goggles. */
+    /**
+     * The Ghost Coat follows the wires' rule: shown while you hold a wrench or wear goggles. Contraptions carrying a
+     * Ghost re-mesh too, since their blocks are not in the level's sections (#1597).
+     */
     @SubscribeEvent
     static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
@@ -65,6 +69,7 @@ public final class PaintClient {
         if (now == PaintView.revealed()) return;
         PaintView.setRevealed(now);
         PaintView.forEachGhost(PaintClient::redraw);
+        if (CREATE && mc.level != null) PaintContraptions.revealChanged(mc.level);
     }
 
     /**

@@ -17,6 +17,8 @@
     "benches.EveryCompatBenchFactoryMixin",
     "everycomp.DedicatedTabOnlyMixin",
     "sable.BlockPropertiesOnceMixin",
+    "sable.SubLevelAttachmentSyncMixin",
+    "sable.SablePaintMoveMixin",
     "numismatics.CoinAccessor",
     "numismatics.CoinMixin",
     "numismatics.SliderStylePriceBehaviourMixin",

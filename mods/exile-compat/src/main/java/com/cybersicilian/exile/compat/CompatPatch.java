@@ -22,6 +22,13 @@ public enum CompatPatch {
      */
     SABLE_BLOCK_PROPERTIES_ONCE("BlockPropertiesOnceMixin", null, Mods.SABLE),
     /**
+     * A sub-level's plot chunks are sent with their data attachments when a player starts tracking it: Sable sends them
+     * past the vanilla sender, so NeoForge never synced them ({@code sable.SubLevelAttachmentSyncMixin}, #1597).
+     */
+    SABLE_SUBLEVEL_ATTACHMENTS("SubLevelAttachmentSyncMixin", null, Mods.SABLE),
+    /** Exile Core's paint moves with the blocks Sable moves into and out of sub-levels ({@code sable.SablePaintMoveMixin}, #1597). */
+    SABLE_PAINT("SablePaintMoveMixin", null, Mods.SABLE, Mods.EXILE_CORE),
+    /**
      * Create: Numismatics' machines on the pack's four coins (#507): denominations in copper, payments from the Core
      * purse, bank accounts on the Town Ledger, and none of its own coins ever made ({@code numismatics.NumismaticsBridge}).
      */

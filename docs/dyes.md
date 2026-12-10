@@ -220,8 +220,9 @@ drawn ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554), the spi
   the colour; a coat adds to what is there. Each stroke is a splash of the colour and a soft sound; nothing goes to
   chat. Breaking or replacing a block loses its paint; a state change such as a door opening keeps it.
 - **Everyone sees it.** Paint is kept with the chunk and sent to every player who has it loaded.
-- **It moves with its block.** A piston's push or pull, a falling block (drawn painted while it falls) and a Create
-  contraption (carried through its save and put back where it assembles) all keep the paint.
+- **It moves with its block.** A piston's push or pull, a falling block (drawn painted while it falls), a Create
+  contraption (carried through its save and put back where it assembles) and a Sable or Aeronautics ship (moved into
+  its sub-level and back out) all keep the paint.
 - **Drawn on every path** (see below). Terrain takes no animated programs, so paint has no flowing or starry looks;
   those stay on what you wear.
 
@@ -252,7 +253,9 @@ different block (`LevelChunk.setBlockState`), and kept through state changes and
 | Flywheel (Create's parts) | `ColoredLitInstance`, which every instance type a block's visual uses in the pack extends, holds the tint over its visual's own colour; reached through `collectCrumblingInstances` when Flywheel adds, updates or remakes a visual | yes | yes | yes (hidden) |
 | Iris, Exile Lantern | the Sodium hooks stay in force (Iris writes its per-vertex data inside `bufferQuad`); Lantern multiplies by the vertex colour | yes | yes: true emission on terrain, see below | yes |
 | Falling blocks | `FallingBlockRenderer.render` gets a tinting buffer source from the paint the entity carries (`exile_core:falling_paint`, synced) | yes | yes | yes (not drawn) |
-| Create contraptions | the contraption's `VirtualRenderWorld` holds the carried paint; the vanilla mesher's `putQuadData` hook reads it there, and Flywheel's `BlockModelBuilder` reaches it through the wrapped getter Create meshes with | yes | yes | yes: its quads are dropped (a reveal shows once the contraption re-meshes) |
+| Create contraptions | the contraption's `VirtualRenderWorld` holds the carried paint; the vanilla mesher's `putQuadData` hook reads it there, and Flywheel's `BlockModelBuilder` reaches it through the wrapped getter Create meshes with | yes | yes | yes: its quads are dropped; when the reveal flips, each contraption carrying a Ghost re-meshes (`PaintContraptions`, #1597) |
+| Block entities on a contraption | Create draws them through `BlockEntityRenderHelper.renderBlockEntities`, not the dispatcher; `compat/create/ContraptionBlockEntityPaintMixin` gives the same tinting buffer source and light, reading the paint from the contraption's render copy. With Flywheel on, the contraption makes their visuals itself, and `ContraptionVisualPaintMixin` paints each as it is made (#1597) | yes | yes | yes (not drawn) |
+| Sable / Aeronautics sub-levels | a ship's blocks are real chunks of the level (its plot), meshed like any other, so the rows above draw them once the paint is there (#1597, below) | yes | yes | yes |
 
 Seen in the full pack (Sodium 0.8.13, Iris with Exile Lantern, Create 6.0.10) with the `paint` tour of Exile Lens: a
 painted calcite, a Create casing, a chest, a shaft and a cogwheel each show their colour, the Glow blocks stay lit at
@@ -271,12 +274,15 @@ and reading the code, and still wants a look on a machine with OpenGL 4.3 or lat
   moving piston at its new place (the extending head takes none); the moving piston is a block entity, so it is drawn
   painted, and the paint stays when it settles. A falling block's entity takes the paint and puts it back where it
   lands. A Create contraption picks the paint up as it gathers its blocks, keeps it in its save under its own local
-  positions, and puts it back on each block that assembles as the same block.
-- **Left out:** no placed block stays unpaintable. Still losing or not showing paint: blocks in Sable/Aeronautics
-  sub-levels until the paint moves with their blocks (they mesh as real chunks through the Sodium path); block entities
-  riding a Create contraption (Create draws them through its own helper, not the dispatcher, so they are plain while
-  they ride, though the paint comes back when they assemble); the Create drawing path is compiled and read, not yet
-  seen in game; a block set over a piston's moving block in the middle of its move keeps the moved block's paint.
+  positions, and puts it back on each block that assembles as the same block. Sable moves every block into or out of a
+  sub-level through `SubLevelAssemblyHelper.moveBlocks` (Sable's own assembly and splits, Aeronautics' and Simulated's
+  assembly and disassembly); Exile Compat's `sable.SablePaintMoveMixin` picks the paint up before any block moves and
+  puts it on each block where it arrived. Sable sends a sub-level's chunks to a player itself, past the vanilla sender,
+  so no chunk attachment went with them; `sable.SubLevelAttachmentSyncMixin` sends them right after (paint, and every
+  other mod's chunk and block entity attachments). Plot chunks save their attachments, so the paint stays on a reload.
+- **Left out:** no placed block stays unpaintable. The Create drawing paths and the Sable move and sync (#1597) are
+  written and read, not yet seen in game. A block set over a piston's moving block in the middle of its move keeps the
+  moved block's paint.
   Parts a block entity renderer draws outside its buffer source (its own GL calls, the end portal's shader) take no
   colour, though Ghost still hides them. Overlays stay as they are: the cracks, and the aim outline, which shows a
   Ghost's shape. Immersive Engineering's and Pantographs' wire spans are not blocks.
