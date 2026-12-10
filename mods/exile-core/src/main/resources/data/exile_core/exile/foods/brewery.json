@@ -1,0 +1,57 @@
+{
+  "brewery:sausage": {
+    "calories": 320,
+    "carbs": 2,
+    "protein": 10,
+    "fat": 9,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "brewery:pretzel": {
+    "calories": 380,
+    "carbs": 20,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "brewery:mashed_potatoes": {
+    "calories": 600,
+    "carbs": 20,
+    "protein": 4,
+    "fat": 6,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked",
+    "intermediate": true
+  },
+  "brewery:dumplings": {
+    "calories": 900,
+    "carbs": 22,
+    "protein": 10,
+    "fat": 6,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "brewery:half_chicken": {
+    "calories": 1100,
+    "carbs": 4,
+    "protein": 22,
+    "fat": 12,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "brewery:pork_knuckle": {
+    "calories": 1300,
+    "carbs": 4,
+    "protein": 24,
+    "fat": 16,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  }
+}

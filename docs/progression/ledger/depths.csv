@@ -186,7 +186,7 @@ alexscaves,alexscaves:*underweed,Underweed,block,6,the Forlorn Hollows (Act 6),,
 alexscaves,alexscaves:bone_worms,Bone worms,block,6,the Forlorn Hollows (Act 6),,,,keep,none,,
 alexscaves,alexscaves:moth_ball,Moth ball,block,6,the Forlorn Hollows (Act 6),,,,keep,none,,keeps gloomoths off lights
 alexscaves,alexscaves:*radrock*,Radrock palette,block,8,the Toxic Caves (Act 8); pieces at the station,exile:masonry_table,construction,55,keep,none,,Toxic Caves stone
-alexscaves,alexscaves:cinder_*,Cinder bricks and blocks,block,8,the Toxic Caves (Act 8); pieces at the station,exile:masonry_table,construction,55,keep,none,,industrial ruin decor
+alexscaves,alexscaves:cinder_*,Cinder bricks and blocks,block,4,"Cinder bricks from any concrete (#alexscaves:concrete holds #c:concretes), the blocks from them; pieces at the station",exile:masonry_table,construction,55,keep,none,,"industrial ruin decor; the Toxic Caves (Act 8) hold the found ones. Act 4 as the merged TFMG cinder block (materials.csv), not 8: its bricks craft from concrete long before the caves (#1640 item 7)"
 alexscaves,alexscaves:hazmat_*block,Hazmat blocks,block,8,the Toxic Caves (Act 8); pieces at the station,exile:workbench,construction,55,keep,none,,plastic plates (Act 7) in place of polymer
 alexscaves,alexscaves:radon_lamp_*,Radon lamps (16 colours),block,8,the Toxic Caves (Act 8); pieces at the station,exile:workbench,construction,55,keep,none,,radon gas and glowstone: lamp (furniture rows)
 alexscaves,alexscaves:sulfur*,Sulfur crystals,block,8,the Toxic Caves (Act 8),,,,keep,none,,"clusters break to sulfur dust (merged, row below)"

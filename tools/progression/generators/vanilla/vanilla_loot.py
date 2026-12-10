@@ -340,18 +340,14 @@ def write(path, obj):
 def mod_overrides():
     """Other jars' minecraft: tables (Wave 2). Incendium's wither drops a netherite artifact sword: emptied (the nether
     star is dropped by the Wither's code, not its table). Oritech's jungle_leaves adds bananas but tests for
-    minecraft:shears, which gear cuts: rebuilt from NeoForge's table (the shears_dig ability, so Tinkers shears work)
-    plus Oritech's banana pool. Incendium's ghast, silverfish and *_log tables and Nullscape's amethyst_block are
+    minecraft:shears, which gear cuts: rebuilt from NeoForge's table (the shears_dig ability, so Tinkers shears work),
+    without a banana pool (Alex's Mobs' banana is the one). Incendium's ghast, silverfish and *_log tables and Nullscape's amethyst_block are
     act-correct and stay as they are."""
     write("entities/wither", {"_comment": "Vanilla family (docs/progression/families/vanilla.md): act 6. Overrides Incendium's table, which dropped a named netherite sword (no vanilla gear). The nether star comes from the Wither's code.", "type": "minecraft:entity", "pools": [], "random_sequence": "minecraft:entities/wither"})
     nf = json.load(open(IDX + "neoforge-21.1.267-universal.json"))["loot_tables"]["minecraft:blocks/jungle_leaves"]
-    ori = json.load(open(IDX + "oritech-neoforge-1.21.1-1.2.14.json"))["loot_tables"]["minecraft:blocks/jungle_leaves"]
-    shear = nf["pools"][0]["entries"][0]["children"][0]["conditions"][0]
-    banana = copy.deepcopy([pl for pl in ori["pools"] if "oritech:banana" in json.dumps(pl)][0])
-    banana["conditions"] = [{"condition": "minecraft:inverted", "term": copy.deepcopy(shear)}]
-    t = copy.deepcopy(nf)
-    t["pools"].append(banana)
-    write("blocks/jungle_leaves", {"_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work) plus Oritech's banana pool. Oritech's own override tested for minecraft:shears, which gear cuts.", **t})
+    # No banana pool of its own (Ian, 2026-12-01, by card: Alex's Mobs' banana, #1640 item 5): Oritech's pool and
+    # its oritech:banana are left out, so a re-run keeps the one banana.
+    write("blocks/jungle_leaves", {"_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work), in place of Oritech's override, which tested for minecraft:shears (gear cuts them). No banana pool of its own (Ian, 2026-12-01, by card: \"Alex's Mobs' banana\"; #1403): Alex's Mobs' loot modifier alexsmobs:banana_drop already adds alexsmobs:banana to this table (1 in 200, sooner with Fortune, never with Silk Touch or shears), so Oritech's pool would have been a second roll for the same fruit.", **copy.deepcopy(nf)})
 
 
 REQUESTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../bosses/structures/request_minecraft_loot")
