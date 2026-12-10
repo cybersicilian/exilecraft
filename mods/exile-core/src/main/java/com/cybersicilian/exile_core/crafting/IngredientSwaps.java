@@ -9,6 +9,7 @@ import com.google.gson.JsonObject;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -41,7 +43,8 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  * <pre>{ "swaps": { "minecraft:piston": "create:mechanical_piston", "minecraft:crafting_table": "#exile_core:crafting_stumps" } }</pre>
  * A value starting with {@code #} is an item tag. An entry whose either side isn't registered is skipped. Stonecutting
  * and cooking recipes, whose ingredient list is a copy, are re-pointed on their field (#1624); another mod's recipe
- * whose list is a copy is untouched (logged) and needs its own override.
+ * whose list is a copy is untouched (logged) and needs its own override. A recipe whose type lists no ingredients at
+ * all (a custom type that keeps them elsewhere) can't be seen: the rewrite logs those types once per load.
  */
 public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
     public static final IngredientSwaps INSTANCE = new IngredientSwaps();
@@ -95,9 +98,10 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
     /**
      * Sets slot {@code i} of a recipe to {@code to}; false when it didn't land. Stonecutting and cooking recipes hand
      * out a fresh list on every call, so a set on the list lands on a copy: their one ingredient is set on the field
-     * instead (#1624). Other mods' one-ingredient recipes that copy still need an override.
+     * instead (#1624). Other mods' one-ingredient recipes that copy still need an override. Package-visible for
+     * {@link IngredientSwapsGameTest}.
      */
-    private static boolean put(Recipe<?> recipe, NonNullList<Ingredient> list, int i, Ingredient to) {
+    static boolean put(Recipe<?> recipe, NonNullList<Ingredient> list, int i, Ingredient to) {
         try {
             list.set(i, to);
             if (holds(recipe, i, to)) return true;
@@ -121,15 +125,19 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
         IngredientRoles roles = IngredientRoles.INSTANCE;
         if (table.isEmpty() && !roles.active()) return;
         Map<Item, Ingredient> resolved = new HashMap<>();
+        Map<String, Integer> unseen = new TreeMap<>();   // recipe type -> recipes that list no ingredients (#1624)
         int changed = 0;
         for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
             Recipe<?> recipe = holder.value();
             NonNullList<Ingredient> list;
+            String type = String.valueOf(BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType()));
             try {
                 list = recipe.getIngredients();
             } catch (RuntimeException ex) {
+                unseen.merge(type, 1, Integer::sum);
                 continue;
             }
+            if (list.isEmpty() && !(recipe instanceof CustomRecipe)) unseen.merge(type, 1, Integer::sum);
             String id = holder.id().toString();
             for (int i = 0; i < list.size(); i++) {
                 Item cut = onlyCut(list.get(i), table);
@@ -149,6 +157,11 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
             }
         }
         if (changed > 0) ExileCore.LOGGER.info("Re-pointed {} ingredients that asked for cut parts", changed);
+        if (!unseen.isEmpty()) {
+            ExileCore.LOGGER.info("{} recipes list no ingredients, so cut-part swaps and ingredient roles can't reach them"
+                    + " (one that asks for a cut part needs an override), by type: {}",
+                    unseen.values().stream().mapToInt(Integer::intValue).sum(), unseen);
+        }
         roles.report();
     }
 

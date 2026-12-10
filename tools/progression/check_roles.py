@@ -8,8 +8,8 @@ the recipes (ids or globs, minus `except`) whose matching slots Core points at t
 tag's members and how many slots each recipe pattern re-points, as world.load's rewrite (ingredient_rewrite.py) matched
 them the way Core does: a slot that asks only for a stands_for item, or is exactly a stands_for tag. A glob (or "*") takes whatever it finds; a recipe named by its
 exact id must have such a slot. With --check it exits 1 when a pattern re-points no live recipe, a named recipe has no
-such slot (stale after a mod update) or a single ingredient (its `getIngredients()` is a copy, #1624; under a glob that
-is only a note), a covered recipe would turn a stand-in back into the original (add it to `except`), the role tag
+such slot (stale after a mod update) or a single ingredient of another mod's type (its `getIngredients()` is a copy
+Core can't set, #1624; vanilla's stonecutting and cooking recipes are set on their field; under a glob it is only a note), a covered recipe would turn a stand-in back into the original (add it to `except`), the role tag
 lacks what it stands for, or two roles match one slot (Core's order between them is undefined).
 """
 import os, sys
@@ -43,8 +43,8 @@ def check_role(role, w, entries):
             if e.also:
                 problems.append(f"{name}: {rid} slot {e.before} also matches {', '.join(e.also)}: Core's order is undefined")
         if not es[0].landed:
-            # one-ingredient recipes hand Core a copy of their list (#1624): a glob may cover them, a name may not
-            (problems.append if named else notes.append)(f"{name}: {rid} has one ingredient; Core can't re-point it yet (#1624)")
+            # another mod's one-ingredient recipe hands Core a copy of its list (#1624): a glob may cover it, a name may not
+            (problems.append if named else notes.append)(f"{name}: {rid} has one ingredient in a copied list; Core can't re-point it (#1624)")
             continue
         outs, _ = world.recipe_io(j, w)
         if set(outs) & originals:
