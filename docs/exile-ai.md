@@ -124,6 +124,14 @@ realm issue):
 | **The main quest** | **The saga**: the Starfall spine and the acts stay authored (the advancement tabs). Each world adds one saga, its central conflict picked from its own history (a house's century-old claim, a beast that razed a kingdom, a usurper's line) and threaded across the acts as each act band opens. It gates nothing | The whole ledger, the act table |
 | **The journal and the compass** | **The Ledger's Journal spread** (entries in the player's own hand) and **atlas pins**. No quest log menu, no HUD tracker ([feedback.md](feedback.md)) | Ledger, atlas |
 
+**The saga, built ([#1664](https://github.com/cybersicilian/exilecraft/issues/1664); rules, not compiled or booted).**
+`story.Saga.of(world, config)` picks the world's one central conflict from the director's hooks: a claim (or a
+disputed heir), a usurper's line, or a beast that still raids, the weightiest first with a year added for every year
+it has stood, up to a century. Its beats are the conflict's own salient ledger events (those its cast figures in, and
+its hook), oldest to newest, one to each ring's act band as it opens (three to five), each citing the event it tells
+(`Fact.Told`) and the part it is about. Text keys `story.saga.<kind>` and `story.saga.<kind>.<n>`. It gates nothing.
+`StorySagaTest` prints the sagas of three seeds. Not yet: Legends tells each beat as its band opens (#1660).
+
 ## RimWorld's part: the pace, and the small stories
 
 Ian, 2026-12-01: "another major inspiration for narrative and story telling here is Rimworld btw". RimWorld's lesson:
