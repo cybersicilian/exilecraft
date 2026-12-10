@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.SplittableRandom;
 import java.util.UUID;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -114,15 +115,36 @@ public final class TownGrowth {
             t.layout = l.get().id();
         }
         Blueprints.Layout layout = bps.layout(t.layout).orElseThrow();
-        Map<ResourceLocation, Long> stock = stores(level, t, town.hall());
-        Map<Item, Integer> claims = claims(level, t);
-        VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock, afterClaims ? claims : Map.of()).isEmpty();
+        // The stores and the claims are read on the first affordability check that needs them (#3088): an evaluation
+        // that stops for its rest time, the works cap or no candidate never scans them. Both last this one evaluation only.
+        Once<Map<ResourceLocation, Long>> stock = new Once<>(() -> stores(level, t, town.hall()));
+        Once<Map<Item, Integer>> claims = new Once<>(() -> claims(level, t));
+        VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock.get(), afterClaims ? claims.get() : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getLeastSignificantBits());
         Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps.upTo(town.act()), t.buildings(), t.works.size(),
                 town.needs(), purse, now, rng);
         if (c.isEmpty()) return true; // idle time and the pending project are remembered
         launch(level, book, t, town, c.get(), now);
         return true;
+    }
+
+    /** A value worked out on its first use and kept for the rest of one growth choice (#3088). */
+    private static final class Once<T> implements Supplier<T> {
+        private Supplier<T> make;
+        private T value;
+
+        Once(Supplier<T> make) {
+            this.make = make;
+        }
+
+        @Override
+        public T get() {
+            if (make != null) {
+                value = make.get();
+                make = null;
+            }
+            return value;
+        }
     }
 
     static void launch(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, VillageGrowth.Candidate c, long now) {
