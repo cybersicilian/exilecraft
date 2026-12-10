@@ -51,6 +51,15 @@ SETS = {
     "bone": (["exile_tinkers:skeleton_guise"], 1, "smithing",
              [{"tag": "c:bones"}, {"tag": "c:bones"}, {"tag": "c:bones"}],
              "Bone", "With the full set on, skeletons and strays take you for one of their own until you hit one."),
+    # #3020: Steampunk, a gadget a piece (PIECE_TRAITS), each running on steam from a working Create boiler
+    "steampunk": ([], 2, "engineering",
+                  [{"tag": "c:ingots/brass"}, {"tag": "c:ingots/brass"}, {"item": "create:fluid_pipe"}],
+                  "Steampunk", "Runs on steam: stand by a working boiler to fill it."),
+}
+# Sets whose pieces are each born with their own trait instead of one for the set.
+PIECE_TRAITS = {
+    "steampunk": {"helmet": ["exile_tinkers:steam_radar"], "chestplate": ["exile_tinkers:steam_clock"],
+                  "leggings": ["exile_tinkers:steam_jump"], "boots": ["exile_tinkers:steam_jet"]},
 }
 
 MODIFIER_LANG = {
@@ -76,6 +85,21 @@ MODIFIER_LANG = {
     "modifier.exile_tinkers.skeleton_guise.description": ("With all four pieces, skeletons and strays won't take "
                                                           "aim at you. Hit one and they all see through it for 30 "
                                                           "seconds."),
+    "modifier.exile_tinkers.steam_radar": "Steam radar",
+    "modifier.exile_tinkers.steam_radar.flavor": "Something moves out there",
+    "modifier.exile_tinkers.steam_radar.description": ("Every 3 seconds, hostile creatures within 24 blocks glow for "
+                                                       "a moment. 3 mB of steam a sweep that finds one."),
+    "modifier.exile_tinkers.steam_clock": "Steam clock",
+    "modifier.exile_tinkers.steam_clock.flavor": "Keeps good time",
+    "modifier.exile_tinkers.steam_clock.description": ("Chimes each hour of the day, higher as the day goes on. "
+                                                       "1 mB of steam a chime."),
+    "modifier.exile_tinkers.steam_jump": "Steam jump",
+    "modifier.exile_tinkers.steam_jump.flavor": "A kick of steam",
+    "modifier.exile_tinkers.steam_jump.description": "Jumps go higher. 10 mB of steam a jump.",
+    "modifier.exile_tinkers.steam_jet": "Steam jet",
+    "modifier.exile_tinkers.steam_jet.flavor": "Lands on a cushion of steam",
+    "modifier.exile_tinkers.steam_jet.description": ("A fall that would hurt is caught: no fall damage, for 2 mB of "
+                                                     "steam a block fallen."),
 }
 
 
@@ -152,7 +176,7 @@ def main(root):
         for slot in SLOTS:
             piece = f"{name}_{slot}"
             d = define(read(os.path.join(root, f"data/exile_tinkers/tinkering/tool_definitions/divine_{slot}.json")),
-                       traits)
+                       PIECE_TRAITS.get(name, {}).get(slot, traits))
             w(root, f"data/exile_tinkers/tinkering/tool_definitions/{piece}.json", d)
             w(root, f"data/exile_tinkers/exile_tinkers/prefab_plans/{piece}.json",
               {"output": f"exile_tinkers:{piece}", "act": act, "skill": skill, "parts": parts(d), "fittings": fittings})
@@ -180,7 +204,7 @@ MOB_CHANCE = 0.025     # a slot's chance, as its upstream mobEntityUseImmersiveA
 # Rolled material tiers by set (plating and maille), after the act the set is made at; the wooden set is always wood
 # plating and cordage maille, the Act 0 armour it is.
 TIERS = {"heavy": (1, 2), "warrior": (1, 2), "divine": (1, 2), "wither": (2, 3), "bone": (1, 2), "prismarine": (2, 3),
-         "robe": (2, 3)}
+         "robe": (2, 3), "steampunk": (1, 2)}
 FIXED = {"wooden": ["tconstruct:wood", "exile_tinkers:cordage"]}
 MOB_SLOTS = {"helmet": "head", "chestplate": "chest", "leggings": "legs", "boots": "feet"}
 

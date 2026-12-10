@@ -93,6 +93,8 @@ public final class Prefabs {
             // Prismarine, Robe and Bone (#3019): Tideborn, Spellward and Skeleton guise
             Set.full("prismarine", immersive("prismarine")), Set.full("robe", immersive("robe")),
             Set.full("bone", immersive("bone")),
+            // Steampunk (#3020): a gadget a piece, on steam from Create's boilers (modifier/SteamGadgets)
+            Set.full("steampunk", immersive("steampunk")),
             Set.full("fur", null),
             Set.worn("bloomwrap", "hexalia", prefixed("bloomwrap", slots("hat", "robes", "leggings", "boots"))),
             Set.worn("silkweave", "hexalia", prefixed("silkweave", HOOD)),

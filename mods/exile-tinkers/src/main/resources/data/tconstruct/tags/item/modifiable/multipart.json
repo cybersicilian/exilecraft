@@ -244,6 +244,10 @@
     "exile_tinkers:bone_helmet",
     "exile_tinkers:bone_chestplate",
     "exile_tinkers:bone_leggings",
-    "exile_tinkers:bone_boots"
+    "exile_tinkers:bone_boots",
+    "exile_tinkers:steampunk_helmet",
+    "exile_tinkers:steampunk_chestplate",
+    "exile_tinkers:steampunk_leggings",
+    "exile_tinkers:steampunk_boots"
   ]
 }

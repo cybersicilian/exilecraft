@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:steampunk_chestplate",
+  "act": 2,
+  "skill": "engineering",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "c:ingots/brass"
+    },
+    {
+      "tag": "c:ingots/brass"
+    },
+    {
+      "item": "create:fluid_pipe"
+    }
+  ]
+}
