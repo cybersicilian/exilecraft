@@ -7,12 +7,14 @@
 The manifest is the boss's own row in the progression ledger (`docs/progression/ledger/bosses.csv`, a `mob:` row),
 in its `slot` column, so there is no second table:
 
-    trophy=todo #543; painting=todo #1484; disc=todo #1484; dye=todo #1539; material=exile_frontier:bellbronze_ingot; artefact=todo #2510
+    trophy=todo #2984; painting=todo #1484; disc=todo #1484; dye=todo #1539; material=exile_frontier:bellbronze_ingot; artefact=todo #2510
 
 Every boss has the six slots, each once: its trophy (part or wall trophy, #543), painting and disc (#1484), signature
 dye (the dye's source item, or `exile_core:wearable_dye` for a dye the boss drops as the vial itself, #1539), material (its row in `material-roles.md`) and Artefact (the found Artefacts of its
 act, #2486, #2510). A slot holds an item id, or `todo #N` naming the open issue that will make the item; only the
-Artefact slot may be `none` (a boss no act's found pool names).
+Artefact slot may be `none` (a boss no act's found pool names). A trophy part is a Tinkers part of the boss's own
+trophy material, written `part@material` (`tconstruct:hammer_head@exile_tinkers:tolling_bell`, #2984): the part is
+the id checked, and the loot table must drop that part in that material (`exile_tinkers:random_part`).
 
 A problem (exit 1):
 - a boss with a plan in `docs/bosses/` (not marked Superseded) and no manifest row, or a slot missing, repeated,
@@ -51,7 +53,7 @@ PLAN_BOSSES = {"21-echoes": ["echo_fall", "echo_chord", "echo_voice"],
                "31-mother": ["vulnerable_remains_dummy"]}  # Vampirism's Mother: the creature her bar and fight read by
 # A boss whose loot table is not named for it: entities/<file>.json.
 LOOT_FILE = {"wither": "the_wither"}
-ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9/._-]+")
+ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9/._-]+(@[a-z0-9_.-]+:[a-z0-9/._-]+)?")
 TODO = re.compile(r"todo #(\d+)")
 GONE = {"cut", "merge", "hide"}
 
@@ -118,6 +120,9 @@ def loot_items(table: str, seen: set[str] | None = None) -> set[str] | None:
             kind = node.get("type")
             if kind == "minecraft:item" and isinstance(node.get("name"), str):
                 out.add(node["name"])
+                for fn in node.get("functions", []):   # a Tinkers part in a set material: part@material
+                    if isinstance(fn, dict) and fn.get("function") == "exile_tinkers:random_part":
+                        out.update(f"{node['name']}@{m}" for m in fn.get("materials", []))
             elif kind == "minecraft:loot_table":
                 ref = node.get("value", node.get("name"))
                 if isinstance(ref, str) and ref.startswith("exile_frontier:"):
@@ -190,7 +195,7 @@ def report(only: list[str] | None = None) -> tuple[list[str], list[str]]:
                 if m:
                     open_.append(f"{slot} #{m.group(1)}")
                     continue
-                look = known.look("item", value)
+                look = known.look("item", value.split("@", 1)[0])
                 if look is None:
                     problems.append(f"{where}: {slot} {value} is no id the ledger or our mods know")
                 elif look.change in GONE:

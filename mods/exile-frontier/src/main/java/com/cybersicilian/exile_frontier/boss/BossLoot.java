@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile.rules.combat.FightArchetype;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.mojang.serialization.Codec;
@@ -9,6 +11,7 @@ import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
@@ -18,6 +21,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.minecraft.world.level.storage.loot.providers.number.LootNumberProviderType;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
@@ -32,6 +36,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *       pool's rolls it gives one roll per player ("1 per player", "25% per player" with a {@code random_chance}).</li>
  *   <li>{@code {"condition": "exile_frontier:dissonant"}} holds while the world is in Dissonant ({@link Resonance}), for
  *       a boss's Dissonant-only drop (#2732).</li>
+ *   <li>{@code {"type": "exile_frontier:trained_fighters", "archetype": "melee", "radius": 48}}, a number: the players
+ *       within {@code radius} whose most-trained archetype ({@link FightArchetype}) is {@code archetype}, none at
+ *       least. As a trophy pool's rolls it gives the boss's trophy part to each fighter it is for (#2984); the others
+ *       take its material and core from the other pools. A {@code random_chance} on the entry makes it "10% per
+ *       fighter" for the repeat kills.</li>
  * </ul>
  */
 public final class BossLoot {
@@ -53,6 +62,10 @@ public final class BossLoot {
             CONDITIONS.register("dissonant", () -> new LootItemConditionType(Dissonant.CODEC));
     private static final Supplier<LootNumberProviderType> FIGHTERS =
             NUMBERS.register("fighters", () -> new LootNumberProviderType(Fighters.CODEC));
+    private static final Supplier<LootNumberProviderType> TRAINED =
+            NUMBERS.register("trained_fighters", () -> new LootNumberProviderType(TrainedFighters.CODEC));
+    /** How far from the dying boss a fighter counts for its trophy: a big arena's far wall. */
+    private static final double TROPHY_RADIUS = 48.0;
 
     private BossLoot() {
     }
@@ -118,6 +131,39 @@ public final class BossLoot {
             long near = context.getLevel().players().stream()
                     .filter(p -> !p.isSpectator() && p.distanceToSqr(boss) <= r2).count();
             return Math.max(1, near);
+        }
+    }
+
+    /** The players near the dying boss whose most-trained archetype is {@code archetype}; may be none. */
+    public record TrainedFighters(String archetype, double radius) implements NumberProvider {
+        static final MapCodec<TrainedFighters> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Codec.STRING.fieldOf("archetype").forGetter(TrainedFighters::archetype),
+                Codec.DOUBLE.optionalFieldOf("radius", TROPHY_RADIUS).forGetter(TrainedFighters::radius))
+                .apply(i, TrainedFighters::new));
+
+        @Override
+        public LootNumberProviderType getType() {
+            return TRAINED.get();
+        }
+
+        @Override
+        public Set<LootContextParam<?>> getReferencedContextParams() {
+            return Set.of(LootContextParams.THIS_ENTITY);
+        }
+
+        @Override
+        public float getFloat(LootContext context) {
+            Entity boss = context.getParamOrNull(LootContextParams.THIS_ENTITY);
+            FightArchetype wanted = FightArchetype.byId(archetype).orElse(null);
+            if (boss == null || wanted == null) return 0.0F;
+            double r2 = radius * radius;
+            int n = 0;
+            for (ServerPlayer p : context.getLevel().players()) {
+                if (p.isSpectator() || p instanceof FakePlayer || p.distanceToSqr(boss) > r2) continue;
+                var progress = ExileXp.of(p).progress();
+                if (wanted.mostTrainedBy(progress::xp)) n++;
+            }
+            return n;
         }
     }
 }

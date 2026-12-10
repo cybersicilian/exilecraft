@@ -30,6 +30,10 @@
       "copper": 40
     }
   ],
+  "verb": {
+    "id": "exile_tinkers:trophy_swap",
+    "copper": 120
+  },
   "likes": [
     "mechanist",
     "exile_frontier:sapper"

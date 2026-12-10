@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:tolling_ring",
+  "part": "tconstruct:hammer_head",
+  "material": "exile_tinkers:tolling_bell",
+  "archetype": "melee",
+  "rung": 1
+}

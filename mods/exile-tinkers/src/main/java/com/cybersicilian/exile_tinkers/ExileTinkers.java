@@ -40,6 +40,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.artefact.ArtefactItems.register(modBus);   // the 132 Artefacts' items (#2509)
         com.cybersicilian.exile_tinkers.prefab.LegendaryLoot.register(modBus);
         com.cybersicilian.exile_tinkers.prefab.RandomPart.register(modBus);   // parts of the act's materials in loot (#127)
+        com.cybersicilian.exile_tinkers.trophy.TrophyParts.register();   // bosses' trophy parts and the Tinker-Smith's swap (#2984)
         com.cybersicilian.exile_tinkers.resist.MaterialResists.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);

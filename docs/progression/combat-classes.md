@@ -165,7 +165,8 @@ lash. It's the ladder's one hybrid step, and it needs no new item.
 | 11 | The Echoes | Magic | Echo focus |
 
 Each boss's trophy is one slot of its drop manifest (the `slot` column of its row in `ledger/bosses.csv`, beside its
-painting, disc, dye, material and Artefact): an item id once the part exists, `todo #543` until then.
+painting, disc, dye, material and Artefact): the part and its trophy material (`tconstruct:hammer_head@exile_tinkers:tolling_bell`)
+once the part exists, `todo #2984` until then.
 `tools/textures/boss_checks.py --drops` checks it, and that a built loot table drops it (#2518).
 
 **Who gets which (fewer clicks).** Each player's drop is the trophy for their most-trained archetype: the one whose
@@ -173,6 +174,16 @@ skills hold the most XP. The boss's trophy goes to that player if it matches; ot
 and core as usual. The Tinker-Smith trades a trophy part for another boss's part of the same rung for coin, so nobody
 farms a boss for the wrong part. Recommended over a choice screen at the pedestal: no new screen, and no extra
 decision.
+
+**Built (#2984, uncompiled):** the rule is `FightArchetype.mostTrained` and the swap `TrophyLadder` in exile-rules
+(`combat/`); a tie counts for every archetype in it, and Throwing and Siegecraft count for none. A trophy is a Tinkers
+part of the boss's own trophy material, one nothing can cast or build (`craftable: false`, no fluid), whose trait is
+the trophy's verb; the boss's loot table drops one for each fighter within 48 blocks it is for
+(`exile_frontier:trained_fighters`), first kill always, repeats 10%. The ladder is data
+(`data/exile_tinkers/exile_tinkers/trophies/<boss>.json`); the Tinker-Smith's Swap trophy button
+(`exile_tinkers:trophy_swap`) trades a held part for the next one on its rung, 120 copper a rung. Built so far: the
+Tolling hammer head (`exile_tinkers:tolling_bell`, Tolling, mended with bell shards). The other bosses' parts are
+`todo #2984` in their manifests.
 
 ## Findings
 

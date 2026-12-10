@@ -6,6 +6,10 @@
         "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 6, "max": 12 } } ] } ] },
     { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "exile_frontier:bell_shard",
         "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 6 } } ] } ] },
+    { "rolls": { "type": "exile_frontier:trained_fighters", "archetype": "melee" }, "conditions": [{"condition": "exile_frontier:first_kill", "flag": "boss/tolling_ring"}],
+      "entries": [ { "type": "minecraft:item", "name": "tconstruct:hammer_head", "functions": [ { "function": "exile_tinkers:random_part", "materials": ["exile_tinkers:tolling_bell"] } ] } ] },
+    { "rolls": { "type": "exile_frontier:trained_fighters", "archetype": "melee" }, "conditions": [{"condition": "minecraft:inverted", "term": {"condition": "exile_frontier:first_kill", "flag": "boss/tolling_ring"}}],
+      "entries": [ { "type": "minecraft:item", "name": "tconstruct:hammer_head", "conditions": [{"condition": "minecraft:random_chance", "chance": 0.1}], "functions": [ { "function": "exile_tinkers:random_part", "materials": ["exile_tinkers:tolling_bell"] } ] } ] },
     { "rolls": 1, "conditions": [{"condition": "exile_frontier:dissonant"}, {"condition": "exile_frontier:first_kill", "flag": "boss/tolling_ring/dissonant"}], "entries": [{"type": "minecraft:item", "name": "tconstruct:modifier_crystal", "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:afterring\"}"}]}]},
     { "rolls": 1, "conditions": [{"condition": "exile_frontier:dissonant"}, {"condition": "minecraft:inverted", "term": {"condition": "exile_frontier:first_kill", "flag": "boss/tolling_ring/dissonant"}}, {"condition": "minecraft:random_chance", "chance": 0.2}], "entries": [{"type": "minecraft:item", "name": "tconstruct:modifier_crystal", "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:afterring\"}"}]}]}
   ]
