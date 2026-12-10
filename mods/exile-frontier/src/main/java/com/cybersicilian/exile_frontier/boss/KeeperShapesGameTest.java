@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
@@ -15,11 +16,20 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Tong Clap spares a player hugging it or behind it and hits one in its arc; the Blowout's six lines spare a player
  * standing between two of them and hit one on a line; the Mould Torch covers its lane out to its reach and turns
  * slower than a player walks round it; a Whirligig bursts on its fuse, hitting inside its ring and sparing outside.
+ *
+ * <p>The tests that put a keeper, a rotor or a snowball in the level do it once every chunk round the template ticks
+ * entities ({@link #loaded}): the 1-block template forces only its own chunk, so in a run whose origin falls on a
+ * chunk's last column what stood a block over was in an unforced chunk and hidden from entity queries (#2090).
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class KeeperShapesGameTest {
     private KeeperShapesGameTest() {
+    }
+
+    /** Runs {@code body} once every chunk from (-3, -3) to (5, 5) round the template ticks entities. */
+    private static void loaded(GameTestHelper helper, Runnable body) {
+        Arena.whenLoaded(helper, new BlockPos(-3, 0, -3), new BlockPos(5, 0, 5), body);
     }
 
     @GameTest(template = "empty", timeoutTicks = 20, batch = "boss_keeper_shapes")
@@ -36,8 +46,12 @@ public final class KeeperShapesGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 20, batch = "boss_keeper_shapes")
+    @GameTest(template = "empty", timeoutTicks = 60, batch = "boss_keeper_shapes")
     public static void keeperBlowoutBetweenLines(GameTestHelper helper) {
+        loaded(helper, () -> blowoutBetweenLines(helper));
+    }
+
+    private static void blowoutBetweenLines(GameTestHelper helper) {
         FoundryKeeperEntity keeper = helper.spawn(FrontierRegistries.FOUNDRY_KEEPER.get(), new BlockPos(1, 2, 1));
         Vec3 at = keeper.position();
         // Its lines run from yaw 0 (+z) every 60 degrees; half way between two is 30 degrees off.
@@ -72,8 +86,12 @@ public final class KeeperShapesGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "boss_keeper_shapes")
+    @GameTest(template = "empty", timeoutTicks = 160, batch = "boss_keeper_shapes")
     public static void keeperWhirligigBurstRing(GameTestHelper helper) {
+        loaded(helper, () -> whirligigBurstRing(helper));
+    }
+
+    private static void whirligigBurstRing(GameTestHelper helper) {
         Whirligigs rotors = KeeperRanged.whirligigs();
         Vec3 ground = Vec3.ZERO;
         helper.assertTrue(rotors.covers(ground, new Vec3(1.9, 0.0, 0.0)), "a player in the ring was spared");
@@ -95,8 +113,12 @@ public final class KeeperShapesGameTest {
     }
 
     /** Cold quenches a rotor (#2054): a snowball in its way puts it out, and it never bursts. */
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "boss_keeper_shapes")
+    @GameTest(template = "empty", timeoutTicks = 160, batch = "boss_keeper_shapes")
     public static void keeperWhirligigColdQuenches(GameTestHelper helper) {
+        loaded(helper, () -> whirligigColdQuenches(helper));
+    }
+
+    private static void whirligigColdQuenches(GameTestHelper helper) {
         Whirligigs rotors = KeeperRanged.whirligigs();
         Vec3 from = helper.absoluteVec(new Vec3(1.5, 4.0, 1.5));
         rotors.fling(from, List.of(), 1, helper.getLevel().getRandom());

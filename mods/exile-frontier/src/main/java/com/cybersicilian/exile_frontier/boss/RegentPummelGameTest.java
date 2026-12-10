@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
@@ -7,6 +8,7 @@ import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -21,8 +23,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * in its lane stops it short; and a Regent whose maul is broken has no fist to throw.
  *
  * <p>Each test is a batch of its own: a test that passes discards every entity within a block of its small "empty"
- * structure, and the Regent's lane runs far past it. Each waits for the Regent's first tick, which builds its hitboxes
- * and poses, since a test's chunks can start ticking entities a few ticks late.
+ * structure, and the Regent's lane runs far past it. Each spawns the Regent only once every chunk under its floor ticks
+ * entities ({@link Arena#whenLoaded}: the 1-block template forces only its own chunk, so in a run whose origin falls
+ * on a chunk's last column the Regent stood in an unforced chunk and never ticked, #2090), then waits for its first
+ * tick, which builds its hitboxes and poses.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -30,14 +34,19 @@ public final class RegentPummelGameTest {
     private RegentPummelGameTest() {
     }
 
-    /** A Regent on a stone floor wide enough for its lane, gone when the test ends, passed or failed. */
-    private static SlagRegentEntity regent(GameTestHelper helper) {
+    /**
+     * A stone floor wide enough for the Regent's lane and, once every chunk under it ticks entities, a Regent on it for
+     * {@code body}, gone when the test ends, passed or failed.
+     */
+    private static void regent(GameTestHelper helper, Consumer<SlagRegentEntity> body) {
         for (int x = -6; x <= 8; x++) {
             for (int z = -4; z <= 16; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
         }
-        SlagRegentEntity regent = helper.spawn(FrontierRegistries.SLAG_REGENT.get(), new BlockPos(1, 2, 1));
-        TestEnd.then(helper, regent::discard);
-        return regent;
+        Arena.whenLoaded(helper, new BlockPos(-6, 0, -4), new BlockPos(8, 0, 16), () -> {
+            SlagRegentEntity regent = helper.spawn(FrontierRegistries.SLAG_REGENT.get(), new BlockPos(1, 2, 1));
+            TestEnd.then(helper, regent::discard);
+            body.accept(regent);
+        });
     }
 
     /** A player south of the Regent, a block inside the bonk's reach. */
@@ -50,9 +59,12 @@ public final class RegentPummelGameTest {
                 "the bonk reaches " + regent.pummel().reach() + " blocks");
     }
 
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "regent_pummel_bonk")
+    @GameTest(template = "empty", timeoutTicks = 160, batch = "regent_pummel_bonk")
     public static void bonkLandsPastTheSlam(GameTestHelper helper) {
-        SlagRegentEntity regent = regent(helper);
+        regent(helper, regent -> bonkLandsPastTheSlamWith(helper, regent));
+    }
+
+    private static void bonkLandsPastTheSlamWith(GameTestHelper helper, SlagRegentEntity regent) {
         TestPlayer[] player = new TestPlayer[1];
         helper.startSequence().thenWaitUntil(() -> ready(helper, regent)).thenExecute(() -> {
             player[0] = mark(helper, regent, "pummel_bonk");
@@ -72,9 +84,12 @@ public final class RegentPummelGameTest {
      * stride once turned it straight back at the player the tick it aimed, and a body that moved kept that facing, so
      * the fist, which runs off to its side, went past.)
      */
-    @GameTest(template = "empty", timeoutTicks = 200, batch = "regent_pummel_stride")
+    @GameTest(template = "empty", timeoutTicks = 240, batch = "regent_pummel_stride")
     public static void bonkHoldsItsAimOnTheMove(GameTestHelper helper) {
-        SlagRegentEntity regent = regent(helper);
+        regent(helper, regent -> bonkHoldsItsAimOnTheMoveWith(helper, regent));
+    }
+
+    private static void bonkHoldsItsAimOnTheMoveWith(GameTestHelper helper, SlagRegentEntity regent) {
         TestPlayer[] player = new TestPlayer[1];
         boolean[] shove = new boolean[1];
         helper.onEachTick(() -> {
@@ -93,9 +108,12 @@ public final class RegentPummelGameTest {
                 .thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "regent_pummel_wall")
+    @GameTest(template = "empty", timeoutTicks = 160, batch = "regent_pummel_wall")
     public static void wallInTheLaneStopsTheFist(GameTestHelper helper) {
-        SlagRegentEntity regent = regent(helper);
+        regent(helper, regent -> wallInTheLaneStopsTheFistWith(helper, regent));
+    }
+
+    private static void wallInTheLaneStopsTheFistWith(GameTestHelper helper, SlagRegentEntity regent) {
         TestPlayer[] player = new TestPlayer[1];
         List<BlockPos> wall = new ArrayList<>();
         TestEnd.then(helper, () -> wall.forEach(p -> helper.getLevel().removeBlock(p, false)));
@@ -117,13 +135,12 @@ public final class RegentPummelGameTest {
                 "the fist went through a wall: hit " + player[0].hits.size() + " times")).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 60, batch = "regent_pummel_maul")
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "regent_pummel_maul")
     public static void brokenMaulCannotPummel(GameTestHelper helper) {
-        SlagRegentEntity regent = regent(helper);
-        helper.startSequence().thenWaitUntil(() -> ready(helper, regent)).thenExecute(() -> {
+        regent(helper, regent -> helper.startSequence().thenWaitUntil(() -> ready(helper, regent)).thenExecute(() -> {
             TestPlayer player = mark(helper, regent, "pummel_maul");
             regent.parts().shatter("maul", true);
             helper.assertFalse(regent.pummel().start(helper.getLevel(), player), "pummelled with a broken maul");
-        }).thenSucceed();
+        }).thenSucceed());
     }
 }

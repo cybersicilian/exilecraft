@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -21,8 +23,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * the gimbal's hoop turns in the ring that carries it (#2043).
  *
  * <p>Each test is a batch of its own: a test that passes discards every entity within a block of its small "empty"
- * structure, and the Orrery is big enough to reach into its neighbours'. Each waits for the Orrery's first tick, which
- * builds its hitboxes and poses, since a test's chunks can start ticking entities a few ticks late.
+ * structure, and the Orrery is big enough to reach into its neighbours'. Each spawns the Orrery only once every chunk
+ * round it ticks entities ({@link Arena#whenLoaded}: the 1-block template forces only its own chunk, so in a run whose
+ * origin falls near a chunk's edge the Orrery stood in an unforced chunk and never posed, #2090), then waits for its
+ * first tick, which builds its hitboxes and poses.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -30,13 +34,25 @@ public final class OrreryRingsGameTest {
     private OrreryRingsGameTest() {
     }
 
+    /** How far round the Orrery its rings and loose planets reach, in blocks, for the chunks forced under it. */
+    private static final int SPAN = 10;
+
+    /** The Orrery at (3, 2, 3) for {@code body}, once every chunk within its span of it ticks entities. */
+    private static void orrery(GameTestHelper helper, Consumer<GaleOrreryEntity> body) {
+        Arena.whenLoaded(helper, new BlockPos(3 - SPAN, 0, 3 - SPAN), new BlockPos(3 + SPAN, 0, 3 + SPAN),
+                () -> body.accept(helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(3, 2, 3))));
+    }
+
     private static Set<String> hitboxBones(GaleOrreryEntity orrery) {
         return orrery.parts().hitboxes().stream().map(BossPartEntity::bone).collect(Collectors.toSet());
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100, batch = "orrery_rings_parts")
+    @GameTest(template = "empty", timeoutTicks = 140, batch = "orrery_rings_parts")
     public static void everySegmentIsItsOwnPart(GameTestHelper helper) {
-        GaleOrreryEntity orrery = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(3, 2, 3));
+        orrery(helper, orrery -> everySegmentIsItsOwnPartWith(helper, orrery));
+    }
+
+    private static void everySegmentIsItsOwnPartWith(GameTestHelper helper, GaleOrreryEntity orrery) {
         helper.startSequence().thenWaitUntil(() -> {
             Set<String> bones = hitboxBones(orrery);
             helper.assertTrue(bones.containsAll(OrreryRings.ALL), "ring segments without a hitbox: "
@@ -64,9 +80,12 @@ public final class OrreryRingsGameTest {
      * The gimbal's hoop turns through its pins (#2043): over six seconds a segment moves round the gale ring that carries
      * it by about a quarter turn, where a hoop that only rocked would keep within a few degrees of the same slab.
      */
-    @GameTest(template = "empty", timeoutTicks = 100, batch = "orrery_rings_turn")
+    @GameTest(template = "empty", timeoutTicks = 140, batch = "orrery_rings_turn")
     public static void gimbalHoopTurnsInTheRing(GameTestHelper helper) {
-        GaleOrreryEntity orrery = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(3, 2, 3));
+        orrery(helper, orrery -> gimbalHoopTurnsInTheRingWith(helper, orrery));
+    }
+
+    private static void gimbalHoopTurnsInTheRingWith(GameTestHelper helper, GaleOrreryEntity orrery) {
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(OrreryRings.at(orrery, "gimbal_0", 0) != null,
                 "no pose for the gimbal segment")).thenExecute(() -> {
             double now = bearing(orrery, "gimbal_0", 0) - bearing(orrery, "segment_0", 0);
@@ -77,9 +96,12 @@ public final class OrreryRingsGameTest {
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100, batch = "orrery_rings_calm")
+    @GameTest(template = "empty", timeoutTicks = 140, batch = "orrery_rings_calm")
     public static void gimbalGapIsStillAir(GameTestHelper helper) {
-        GaleOrreryEntity orrery = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(3, 2, 3));
+        orrery(helper, orrery -> gimbalGapIsStillAirWith(helper, orrery));
+    }
+
+    private static void gimbalGapIsStillAirWith(GameTestHelper helper, GaleOrreryEntity orrery) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(OrreryRings.at(orrery, "gimbal_0", 0) != null,
                 "no pose for the gimbal segment")).thenExecute(() -> {
@@ -96,9 +118,12 @@ public final class OrreryRingsGameTest {
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100, batch = "orrery_rings_derail")
+    @GameTest(template = "empty", timeoutTicks = 140, batch = "orrery_rings_derail")
     public static void trackGapDerailsItsPlanet(GameTestHelper helper) {
-        GaleOrreryEntity orrery = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(3, 2, 3));
+        orrery(helper, orrery -> trackGapDerailsItsPlanetWith(helper, orrery));
+    }
+
+    private static void trackGapDerailsItsPlanetWith(GameTestHelper helper, GaleOrreryEntity orrery) {
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(OrreryRings.at(orrery, "planet_a", 0) != null,
                 "no pose for planet A")).thenExecute(() -> {
             orrery.derail(helper.getLevel());
