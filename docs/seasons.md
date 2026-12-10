@@ -45,7 +45,7 @@ The answers already in the pack. Nothing here is new; the table is the check tha
 | Storage | Cellar, icebox, cold room and hot room rates in `Spoilage.Storage`, read from `RoomClimate` | Rule built; containers don't apply it yet (#84 item 2) |
 | Blizzards | Leather, a Warm Belly dish, a fire within 3 blocks, a roof | Built |
 | Hunting has seasons | Migrants arrive and leave by latitude and season | Built (#1780) |
-| Knowing the season | The Calendar (date, month's work, next feast); grass and leaf colour; the season sensor | Built |
+| Knowing the season | The Calendar (date, month's work, next feast, next season where you stand, #2236); grass and leaf colour; the season sensor | Built |
 | Fishing | Tide's fish read the local season | Built |
 
 ## New for players

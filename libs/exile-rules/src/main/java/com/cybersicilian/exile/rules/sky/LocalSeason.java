@@ -3,6 +3,7 @@ package com.cybersicilian.exile.rules.sky;
 import com.cybersicilian.exile.rules.calendar.Reckoning;
 import com.cybersicilian.exile.rules.calendar.Reckonings;
 import com.cybersicilian.exile.rules.calendar.Season;
+import java.util.Optional;
 
 /**
  * The season where you stand (docs/sky.md § Seasons, #1786). North of the equator a place has the calendar's season;
@@ -37,6 +38,31 @@ public record LocalSeason(int month, Season season, double dayOfYear, double hem
         int month = Math.floorMod(midsummer + (int) Math.rint(off * swing), months);
         return new LocalSeason(month, Season.values()[month / r.monthsPerSeason()],
                 month * r.daysPerMonth() + (day - own * r.daysPerMonth()), day, swing);
+    }
+
+    /**
+     * The next turn of season at a place (#2236): the season it turns to, the calendar month whose weather brings it
+     * there, and the days until it does. A place's season changes only when the calendar's month does, so this looks
+     * at each month's start over the coming year. Empty where the season never turns (the deep tropics).
+     */
+    public record Turn(Season season, int month, double days) {
+    }
+
+    /** {@link #nextTurn(Reckoning, SkyCalibration, double, double)} on the pack's calendar and sky. */
+    public static Optional<Turn> nextTurn(double dayOfYear, double latitude) {
+        return nextTurn(Reckonings.FALL, SkyCalibration.FALL, dayOfYear, latitude);
+    }
+
+    public static Optional<Turn> nextTurn(Reckoning r, SkyCalibration c, double dayOfYear, double latitude) {
+        Season now = at(r, c, dayOfYear, latitude).season();
+        double perMonth = r.daysPerMonth();
+        double monthStart = Math.floor(dayOfYear / perMonth) * perMonth;
+        for (int k = 1; k <= r.months().size(); k++) {
+            double day = monthStart + k * perMonth;
+            LocalSeason then = at(r, c, day, latitude);
+            if (then.season() != now) return Optional.of(new Turn(then.season(), then.month(), day - dayOfYear));
+        }
+        return Optional.empty();
     }
 
     /** How much of the seasonal swing reaches a latitude: from none on the equator to all of it at the tropics. */

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.sky;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile.rules.calendar.Reckonings;
@@ -65,5 +66,48 @@ class LocalSeasonTest {
     void theYearWraps() {
         assertEquals(LocalSeason.at(3, -50), LocalSeason.at(3 + YEAR, -50));
         assertEquals(LocalSeason.at(YEAR - 3, 10), LocalSeason.at(-3, 10));
+    }
+
+    @Test
+    void theNextTurnCountsDownToItsMonth() {
+        int frost = Reckonings.FALL.monthIndex("frost"), thaw = Reckonings.FALL.monthIndex("thaw");
+        // Five days into Salting in the north: Frost (winter) in 9 days.
+        LocalSeason.Turn north = LocalSeason.nextTurn((frost - 1) * 14 + 5, 45).orElseThrow();
+        assertEquals(Season.WINTER, north.season());
+        assertEquals(frost, north.month());
+        assertEquals(9, north.days(), 1e-9);
+        // The same day in the south is Blossom's: summer comes at Haying, in 9 days.
+        LocalSeason.Turn south = LocalSeason.nextTurn((frost - 1) * 14 + 5, -45).orElseThrow();
+        assertEquals(Season.SUMMER, south.season());
+        assertEquals(9, south.days(), 1e-9);
+        // On a month's first day the turn a whole season off is three months away.
+        LocalSeason.Turn far = LocalSeason.nextTurn(frost * 14, 60).orElseThrow();
+        assertEquals(Season.SPRING, far.season());
+        assertEquals(thaw, far.month());
+        assertEquals(42, far.days(), 1e-9);
+    }
+
+    @Test
+    void theNextTurnMatchesTheSeasonAtItsDay() {
+        for (double lat = -90; lat <= 90; lat += 7.5) {
+            for (double day = 0; day < YEAR; day += 3.5) {
+                LocalSeason now = LocalSeason.at(day, lat);
+                double here = lat;
+                double from = day;
+                LocalSeason.nextTurn(day, lat).ifPresent(turn -> {
+                    assertTrue(turn.days() > 0 && turn.days() <= YEAR, "from " + from + " at " + here);
+                    assertEquals(turn.season(), LocalSeason.at(from + turn.days(), here).season());
+                    assertEquals(now.season(), LocalSeason.at(from + turn.days() - 0.01, here).season());
+                });
+            }
+        }
+    }
+
+    @Test
+    void theDeepTropicsNeverTurn() {
+        for (double day = 0; day < YEAR; day += 1) {
+            assertFalse(LocalSeason.nextTurn(day, 0).isPresent());
+            assertFalse(LocalSeason.nextTurn(day, -1).isPresent());
+        }
     }
 }
