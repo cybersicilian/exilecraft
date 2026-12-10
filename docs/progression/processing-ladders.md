@@ -173,7 +173,7 @@ more of the old.
 | Crushing wheels, fan washing | 1-3 | Rotation | Create's own | Feed | Create |
 | Gas-wash plant | 6 (acid grade 7) | Electricity | One formed plant after Mekanism's design (no jar): ore washed with oxygen gives ×3; its Act 7 grade takes hydrochloric acid for ×4 (#2490 M10) | Wash with gas | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340) (the multiblocks session builds the form step) |
 | Oritech's chain | 7 | Electricity | Oritech's pulverizer and its own chain | Feed | Oritech |
-| Dissolving plant | 9 | Electricity | Moon ores (wolframite, bauxite) dissolved and recrystallised into tungsten powder and aluminium: new metals, ×1, no multiplier. Sintering tungsten into carbide is the materials ladder's (#1080) | Dissolve | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
+| Dissolving plant | 9 | Electricity | Moon ores (wolframite, bauxite) dissolved and recrystallised into tungsten powder and aluminium: new metals, ×1, no multiplier. Sintering tungsten into carbide is the materials ladder's (#1080). Written (`chemistry/dissolving/DissolvingPlant`), not compiled; the Moon's ore rows are #943's | Dissolve | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
 | Flotation and electrolysis | 3-7 | Electricity | The lab's purity line, toward Act 7's purity signature (the clean room) | Refine | The materials and lab sessions' |
 
 The parts of the built dressing rungs (`exile_core` `dressing/`, #2336):

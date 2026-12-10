@@ -1,0 +1,81 @@
+package com.cybersicilian.exile_core.crafting;
+
+import com.cybersicilian.exile.rules.station.StationLadder;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.tier.StationLadders;
+import com.cybersicilian.exile_core.crafting.tier.StationTiers;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
+import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.sky.LocalSky;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The formed observatory's done criteria (#2303): built from its own file under the open sky and struck with a forming
+ * hammer, it forms; the Arcana bench set against the plinth counts it as its tier 4 part
+ * ({@code formed:exile_core:observatory}, arcana.json) with the open sky over it; by day the telescope refuses the night
+ * working with the {@link Why#TIME} mark and the bench won't let the archmage book come off; a stone roof over the
+ * telescope makes it {@link Why#MISSING}; breaking the plinth unforms it. The clock is put back after. Without a forming
+ * hammer it strikes past the tool test, as {@link FormGameTest} does.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class ObservatoryFormGameTest {
+    private ObservatoryFormGameTest() {}
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "observatory_form", timeoutTicks = 100)
+    public static void anObservatoryFormsUnderTheSkyAndRefusesTheNightWorkByDay(GameTestHelper h) {
+        if (!FormGameTest.placeable(Observatory.ID)) {
+            ExileCore.LOGGER.warn("Observatory GameTest skipped: {} not placeable here", Observatory.ID);
+            h.succeed();
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        FormGameTest.Frame f = FormGameTest.build(h, Observatory.ID, FormGameTest.hammer());
+        BlockPos bench = f.controller().south(), scope = f.controller().above();
+        long was = level.getDayTime();
+        try {
+            h.setBlock(bench, CraftingRegistry.STATIONS.get(StationKind.ARCANA_BENCH).get());
+            StationLadder arcana = StationLadders.INSTANCE.family("arcana").orElseThrow(() -> new AssertionError("no arcana ladder"));
+            String part = StationTiers.FORMED + Observatory.ID;
+            h.assertTrue(arcana.tier(arcana.top()).parts().contains(part), "the arcana ladder's top tier names the observatory");
+            h.assertTrue(FormGameTest.strike(h, f) == FormService.Outcome.FORMED, "the observatory didn't form");
+            Set<String> kinds = StationTiers.kinds(level, h.absolutePos(bench), arcana);
+            h.assertTrue(kinds.contains(part) && kinds.contains(StationTiers.OPEN_SKY), "the formed observatory under the sky is the bench's part: " + kinds);
+            if (!(level.getBlockEntity(h.absolutePos(f.controller())) instanceof FormedMasterBlockEntity master))
+                throw new AssertionError("no master at the plinth");
+
+            if (LocalSky.nightAt(level, h.absolutePos(scope))) level.setDayTime(level.getDayTime() + 12000);   // to the bench's day
+            if (!LocalSky.nightAt(level, h.absolutePos(scope))) {   // a polar night has no day to test
+                h.assertTrue(Observatory.refusal(master).equals(Optional.of(Why.TIME)), "by day the telescope refuses the night work");
+                h.assertFalse(SkyWorkings.INSTANCE.allows(level, h.absolutePos(bench), ResourceLocation.parse("ars_nouveau:archmage_book_upgrade")),
+                        "by day the bench won't let the archmage book come off");
+            }
+            h.setBlock(scope.above(2), Blocks.STONE);
+            h.assertTrue(Observatory.refusal(master).equals(Optional.of(Why.MISSING)), "a stone roof shuts the telescope's sky");
+            h.setBlock(scope.above(2), Blocks.AIR);
+
+            level.destroyBlock(h.absolutePos(f.controller().west()), true);
+            h.assertFalse(level.getBlockState(h.absolutePos(f.controller())).is(FormRegistry.MASTER.get()), "breaking the plinth unforms it");
+            StationTiers.forget(level, h.absolutePos(bench));
+            h.assertFalse(StationTiers.kinds(level, h.absolutePos(bench), arcana).contains(part), "unformed, it is no tier 4 part");
+            h.succeed();
+        } finally {
+            level.setDayTime(was);
+            h.setBlock(bench, Blocks.AIR);
+            h.setBlock(scope.above(2), Blocks.AIR);
+            FormGameTest.clear(h, f);
+        }
+    }
+}

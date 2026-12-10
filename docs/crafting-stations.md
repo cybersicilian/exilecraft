@@ -133,7 +133,12 @@ brazier (`exile_core:workshop/arcana/ritual`). Tier 4 also wants the open sky ov
 skylight counts and a stone or wooden one doesn't. The observatory's workings that need the night or a moon phase are
 `exile/sky_workings/*.json` (`crafting/SkyWorkings`): by day, or under the wrong moon, the bench refuses them with the
 time mark before a stroke is spent, and a worker waits. Marked so far (agent defaults): the archmage book upgrade at
-night; the end crystal under a full or gibbous moon (phases 0, 1, 7). Tested by `crafting/ObservatoryGameTest`. Not read
+night; the end crystal under a full or gibbous moon (phases 0, 1, 7). Tested by `crafting/ObservatoryGameTest`. The
+observatory itself is formed (#2303, `exile/multiblocks/observatory.json`): a stone plinth with a telescope (a lightning
+rod) on it and an orrery (a daylight detector) beside it; the bench against the plinth stands at tier 4 only with it
+(arcana.json's `"formed"`). An empty hand on the orrery reads the moon's phase; on the telescope it says whether the
+night workings can come off now, a time mark by day and a missing mark under a shut sky (`crafting/Observatory`,
+`crafting/ObservatoryFormGameTest`; written, not compiled; no model yet). Not read
 yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyGameTest`. It is also where enchanting happens (#2416): use the bench with lapis and it opens Apothic Enchanting's screen, reading the bookshelves around the bench as a table would. The vanilla and Apothic enchanting tables are cut.
 
 | Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
@@ -141,7 +146,7 @@ yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyG
 | 1 | Arcana bench | 1 | Arcana 0 | 4 | Plain | none | Tray; a wand laid along it takes cards in slot order (#1518) |
 | 2 | Bench in its study | 3 | Arcana 15 | 6 | Fine | a lectern and candles, the workroom | The same block |
 | 3 | Bench at a scribe's desk | 5 | Arcana 45 | 9 | Superior | an inscription table, scroll forge or scribe's table (by tag), the workroom | The same block |
-| 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | a ritual brazier (the ritual circle), the open sky over the bench (glass counts), the workroom | Workings at night or under a moon phase (`exile/sky_workings`) |
+| 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | the formed observatory against the bench (#2303), a ritual brazier (the ritual circle), the open sky over the bench (glass counts), the workroom | Workings at night or under a moon phase (`exile/sky_workings`) |
 
 ### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
 
