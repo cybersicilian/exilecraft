@@ -134,6 +134,17 @@ second homes, as the Wake's plants keep theirs, since a palette-only biome shows
 | Nether (Act 4) | Ashpetal (basalt deltas), Soulwick (soul sand valley) |
 | End (Act 8) | Starwort (End highlands) |
 
+Each plant is also an Alchemy ingredient ([#1585](https://github.com/cybersicilian/exilecraft/issues/1585)): one more
+road into a brew its look or lore suggests, so none is dye-only. They key no new brews, since those brews already
+exist (lean; README rule 13 gives later problems more roads), so each plant's verb is that brew's. Pearlrush leads to
+Kelp, Gildleaf to Gilt oil, Four O'Clock (jalap, a purge) to Purging, Wispbell to Lantern, Nightsedge to Wary,
+Prismheath (heather tea) to Hush, Duskthorn to Bramble, Mirage Lily to Mirage, Dunebell to Cool, Weepwort to Mending,
+Ochrebloom (an ore-indicator plant) to Prospector's, Rimebloom to Frostward, Brimstone Thistle to Ember-hide,
+Ghostbriar to Veil, Nightglory to Moonstep, Ashpetal to Smolder, Soulwick to Soulsight and Starwort to Arcane. The paths
+are in `exile_wilderness/exile/alchemy_ingredients/dye_plants.json`, written by
+`mods/exile-wilderness/tools/gen_dye_plant_alchemy.py`, which checks each road against the maps as written (a few of
+the plant, ground, with the brew's own depth reagents). Rerun it when gen_alchemy.py moves a target node.
+
 The Dyer (the townsfolk trade, #1525) buys rare dye plants and sells effect dyes from them, as Terraria's dye trader
 does ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)). Every boss rung drops its own effect dye
 ([#1539](https://github.com/cybersicilian/exilecraft/issues/1539)); the Warden, Wither and Ender Dragon have theirs in

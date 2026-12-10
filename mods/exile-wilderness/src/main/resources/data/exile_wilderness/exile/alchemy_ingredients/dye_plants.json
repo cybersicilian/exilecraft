@@ -1,0 +1,275 @@
+{
+  "_comment": "The rare dye plants on the Alchemy map (#1585), by mods/exile-wilderness/tools/gen_dye_plant_alchemy.py: each is a road into one brew (pearlrush to kelp_draught; gildleaf to gilt_oil; four_oclock to purging_draught; wispbell to lantern_draught; nightsedge to wary_draught; prismheath to hush_draught; duskthorn to bramble; mirage_lily to mirage_draught; dunebell to cool_draught; weepwort to mending; ochrebloom to prospectors_draught; rimebloom to frostward_draught; brimstone_thistle to ember_hide_draught; ghostbriar to veil_draught; nightglory to moonstep_draught; ashpetal to smolder; soulwick to soulsight_draught; starwort to arcane).",
+  "ingredients": {
+    "pearlrush": {
+      "items": [
+        "exile_wilderness:pearlrush"
+      ],
+      "path": [
+        [
+          -1.475,
+          1.575
+        ],
+        [
+          0.975,
+          1.925
+        ]
+      ]
+    },
+    "gildleaf": {
+      "items": [
+        "exile_wilderness:gildleaf"
+      ],
+      "path": [
+        [
+          -0.446,
+          0.403
+        ],
+        [
+          0.226,
+          0.557
+        ]
+      ]
+    },
+    "four_oclock": {
+      "items": [
+        "exile_wilderness:four_oclock"
+      ],
+      "path": [
+        [
+          -0.237,
+          0.333
+        ],
+        [
+          0.232,
+          0.337
+        ]
+      ]
+    },
+    "wispbell": {
+      "items": [
+        "exile_wilderness:wispbell"
+      ],
+      "path": [
+        [
+          1.55,
+          0.712
+        ],
+        [
+          1.2,
+          -1.212
+        ]
+      ]
+    },
+    "nightsedge": {
+      "items": [
+        "exile_wilderness:nightsedge"
+      ],
+      "path": [
+        [
+          -0.163,
+          -0.3
+        ],
+        [
+          -0.338,
+          0.05
+        ]
+      ]
+    },
+    "prismheath": {
+      "items": [
+        "exile_wilderness:prismheath"
+      ],
+      "path": [
+        [
+          -0.729,
+          0.749
+        ],
+        [
+          0.454,
+          0.941
+        ]
+      ]
+    },
+    "duskthorn": {
+      "items": [
+        "exile_wilderness:duskthorn"
+      ],
+      "path": [
+        [
+          0.412,
+          0.475
+        ],
+        [
+          0.588,
+          -0.225
+        ]
+      ]
+    },
+    "mirage_lily": {
+      "items": [
+        "exile_wilderness:mirage_lily"
+      ],
+      "path": [
+        [
+          0.249,
+          -0.719
+        ],
+        [
+          -0.591,
+          -0.481
+        ]
+      ]
+    },
+    "dunebell": {
+      "items": [
+        "exile_wilderness:dunebell"
+      ],
+      "path": [
+        [
+          1.703,
+          1.419
+        ],
+        [
+          1.917,
+          -1.114
+        ]
+      ]
+    },
+    "weepwort": {
+      "items": [
+        "exile_wilderness:weepwort"
+      ],
+      "path": [
+        [
+          -0.5,
+          1.512
+        ],
+        [
+          1.25,
+          0.988
+        ]
+      ]
+    },
+    "ochrebloom": {
+      "items": [
+        "exile_wilderness:ochrebloom"
+      ],
+      "path": [
+        [
+          1.512,
+          0.5
+        ],
+        [
+          0.988,
+          -1.25
+        ]
+      ]
+    },
+    "rimebloom": {
+      "items": [
+        "exile_wilderness:rimebloom"
+      ],
+      "path": [
+        [
+          -2.202,
+          0.608
+        ],
+        [
+          -0.183,
+          2.277
+        ]
+      ]
+    },
+    "brimstone_thistle": {
+      "items": [
+        "exile_wilderness:brimstone_thistle"
+      ],
+      "path": [
+        [
+          -1.3,
+          -0.537
+        ],
+        [
+          -0.95,
+          1.038
+        ]
+      ]
+    },
+    "ghostbriar": {
+      "items": [
+        "exile_wilderness:ghostbriar"
+      ],
+      "path": [
+        [
+          0.671,
+          -1.225
+        ],
+        [
+          -0.921,
+          -1.05
+        ]
+      ]
+    },
+    "nightglory": {
+      "items": [
+        "exile_wilderness:nightglory"
+      ],
+      "path": [
+        [
+          -0.218,
+          2.28
+        ],
+        [
+          2.068,
+          0.985
+        ]
+      ]
+    },
+    "ashpetal": {
+      "items": [
+        "exile_wilderness:ashpetal"
+      ],
+      "path": [
+        [
+          -1.163,
+          -1.0
+        ],
+        [
+          -1.337,
+          0.75
+        ]
+      ]
+    },
+    "soulwick": {
+      "items": [
+        "exile_wilderness:soulwick"
+      ],
+      "path": [
+        [
+          1.19,
+          1.466
+        ],
+        [
+          1.785,
+          -0.616
+        ]
+      ]
+    },
+    "starwort": {
+      "items": [
+        "exile_wilderness:starwort"
+      ],
+      "path": [
+        [
+          -1.237,
+          0.363
+        ],
+        [
+          -0.083,
+          1.287
+        ]
+      ]
+    }
+  }
+}
