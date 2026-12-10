@@ -11,6 +11,7 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.UncheckedIOException;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -43,16 +44,24 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * them to the same loaders. An integrated server (singleplayer, or the host of an e4mc game) already filled those
  * tables in this JVM, so the host skips the copy.
  *
+ * <p>The tables are packed only when some player needs them, and the packed bytes are kept for the server's current
+ * resource manager (one per reload), so later joins reuse them instead of reading and gzipping every file again
+ * (#3086). A reload gives the server a new manager, which packs afresh; {@link #share} drops the kept bytes too.
+ *
  * <p>A mod shares a folder with {@link #share}, naming the loader its listener uses ({@code KnapTable::load}).
  */
 public final class ViewerTables {
     private ViewerTables() {}
 
     private static final Map<String, Consumer<Map<ResourceLocation, JsonElement>>> SHARED = new LinkedHashMap<>();
+    /** The manager the kept payload was packed from; weak, so a stopped server's manager is not held. */
+    private static WeakReference<ResourceManager> packedFrom = new WeakReference<>(null);
+    private static Tables packed;
 
     /** Shares a {@code data/<ns>/<folder>/*.json} table with clients, loaded there by {@code loader}. */
     public static synchronized void share(String folder, Consumer<Map<ResourceLocation, JsonElement>> loader) {
         SHARED.put(folder, loader);
+        packed = null;
     }
 
     /** Exile Core's own tables: every one a recipe viewer page reads. */
@@ -92,18 +101,28 @@ public final class ViewerTables {
 
     private static void onSync(OnDatapackSyncEvent event) {
         MinecraftServer server = event.getPlayerList().getServer();
+        // The host's own client shares this JVM's tables; sending them is harmless but wasted.
+        List<ServerPlayer> remote = event.getRelevantPlayers()
+                .filter(p -> server.isDedicatedServer() || !server.isSingleplayerOwner(p.getGameProfile()))
+                .toList();
+        if (remote.isEmpty()) return;
         Tables tables;
         try {
-            tables = new Tables(pack(server.getResourceManager()));
+            tables = tablesFor(server.getResourceManager());
         } catch (RuntimeException e) {
             ExileCore.LOGGER.error("Could not pack the viewer tables: {}", e.getMessage());
             return;
         }
-        event.getRelevantPlayers().forEach((ServerPlayer p) -> {
-            // The host's own client shares this JVM's tables; sending them is harmless but wasted.
-            if (!server.isDedicatedServer() && server.isSingleplayerOwner(p.getGameProfile())) return;
-            ToClient.send(p, tables);
-        });
+        for (ServerPlayer p : remote) ToClient.send(p, tables);
+    }
+
+    /** The payload for this resource manager: packed once, then reused until a reload swaps the manager. */
+    private static synchronized Tables tablesFor(ResourceManager rm) {
+        if (packed != null && packedFrom.get() == rm) return packed;
+        Tables tables = new Tables(pack(rm));
+        packed = tables;
+        packedFrom = new WeakReference<>(rm);
+        return tables;
     }
 
     private static synchronized byte[] pack(ResourceManager rm) {
