@@ -112,4 +112,10 @@ public final class Ae2BeamGameTest {
     public static void spatialPortTakesTheBeam(GameTestHelper helper) {
         if (!skipped(helper)) Ae2BeamChecks.spatialPortTakesTheBeam(helper);
     }
+
+    /** A real transfer through a pylon frame: refused without the beam charge, made and paid from it with (#1248). */
+    @GameTest(template = "room7", timeoutTicks = 200)
+    public static void spatialTransferRunsOnTheBeam(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2BeamChecks.spatialTransferRunsOnTheBeam(helper);
+    }
 }
