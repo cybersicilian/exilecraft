@@ -37,7 +37,8 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
  * The Systema's scientific name under an item's name, in grey italics as a naturalist writes it: a plant's every item
  * ("Quercus robur" on an oak sapling, log, leaves and seed) from the herbarium, every part of a tree by its stem
  * ({@link PlantNames}), and a creature's items from its species: its
- * spawn egg, its bucket ({@code cod_bucket}) and an item that is the creature itself ({@code minecraft:cod}). The same
+ * spawn egg, its bucket ({@code cod_bucket}), an item that is the creature itself ({@code minecraft:cod}), a wrapper
+ * around it ({@link #WRAPS}) and a jar or cage holding it ({@link HeldCreatures}). The same
  * names show on Jade's look-at panel for creatures and plant blocks ({@code compat/jade/SystemaJade}); a person of a
  * playable species (a townsperson, a player) shows their species' name from the table's {@code peoples}, not their
  * entity type's.
@@ -52,6 +53,33 @@ public final class TaxonTooltips {
     /** Item path wrappers around a creature's entity path: {@code axolotl_bucket}, {@code fox_spawn_egg}. */
     static final List<String> SUFFIXES = List.of("_bucket", "_spawn_egg");
     static final List<String> PREFIXES = List.of("spawn_egg_");
+    /**
+     * Other mods' wrappers (#1404): Bok's Butterflies' bottles, scrolls, nets and eggs ({@code bottled_caterpillar_luna}
+     * is {@code luna_caterpillar}), and a bucket's variant words: Fish of Thieves' {@code ruby_splashtail_bucket} is a
+     * splashtail.
+     */
+    static final List<Wrap> WRAPS = List.of(new Wrap("", "_bucket", "", true),
+            new Wrap("bottled_butterfly_", "", "", false), new Wrap("bottled_caterpillar_", "", "_caterpillar", false),
+            new Wrap("butterfly_scroll_", "", "", false), new Wrap("caterpillar_", "", "_caterpillar", false),
+            new Wrap("butterfly_net_", "", "", false), new Wrap("fireproof_butterfly_net_", "", "", false),
+            new Wrap("spawn_egg_butterfly_", "", "", false), new Wrap("spawn_egg_caterpillar_", "", "_caterpillar", false),
+            new Wrap("spawn_egg_chrysalis_", "", "_chrysalis", false), new Wrap("spawn_egg_egg_", "", "_egg", false));
+
+    /**
+     * One wrapper: an item path {@code prefix + creature + suffix} stands for the entity path {@code creature + append}.
+     * With {@code variants}, the creature's leading words are variant names, each dropped in turn
+     * ({@code ancient_stormfish}, then {@code stormfish}).
+     */
+    record Wrap(String prefix, String suffix, String append, boolean variants) {
+        void unwrap(String ns, String path, List<String> out) {
+            if (!path.startsWith(prefix) || !path.endsWith(suffix) || path.length() <= prefix.length() + suffix.length()) return;
+            String creature = path.substring(prefix.length(), path.length() - suffix.length());
+            out.add(ns + creature + append);
+            for (int cut = creature.indexOf('_'); variants && cut >= 0; cut = creature.indexOf('_', cut + 1)) {
+                out.add(ns + creature.substring(cut + 1) + append);
+            }
+        }
+    }
 
     private static Map<String, String> entities = Map.of();
     private static Systema systema = new Systema(Map.of(), Map.of());
@@ -122,7 +150,20 @@ public final class TaxonTooltips {
             String named = entities.get(BuiltInRegistries.ENTITY_TYPE.getKey(egg.getType(stack)).toString());
             if (named != null) return named;
         }
-        for (String entity : creatureIds(id)) {
+        String named = creature(id);
+        if (named != null) return named;
+        for (String held : HeldCreatures.ids(stack)) {   // a Supplementaries jar or cage holding a caught mob
+            named = entities.get(held);
+            ResourceLocation item = named == null ? ResourceLocation.tryParse(held) : null;
+            if (item != null && BuiltInRegistries.ITEM.containsKey(item)) named = creature(item);   // a caught bucket
+            if (named != null) return named;
+        }
+        return null;
+    }
+
+    /** The creature an item id is or wraps, by its scientific name; {@code null} when none. */
+    private static @Nullable String creature(ResourceLocation item) {
+        for (String entity : creatureIds(item)) {
             String named = entities.get(entity);
             if (named != null) return named;
         }
@@ -154,12 +195,13 @@ public final class TaxonTooltips {
         return named != null ? PlantLatin.shown(named) : picked.isEmpty() ? null : taxon(picked);
     }
 
-    /** The entity ids an item id may stand for: itself, then with a bucket or spawn-egg wrapper taken off. */
+    /** The entity ids an item id may stand for: itself, then with a bucket, spawn-egg or other wrapper taken off. */
     static List<String> creatureIds(ResourceLocation item) {
         String ns = item.getNamespace() + ":", path = item.getPath();
         List<String> out = new ArrayList<>(List.of(ns + path));
         for (String s : SUFFIXES) if (path.endsWith(s)) out.add(ns + path.substring(0, path.length() - s.length()));
         for (String p : PREFIXES) if (path.startsWith(p)) out.add(ns + path.substring(p.length()));
+        for (Wrap w : WRAPS) w.unwrap(ns, path, out);
         return out;
     }
 }

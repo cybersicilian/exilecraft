@@ -381,7 +381,10 @@
     {
       "id": "exile_core:alum",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "exile_core:bellows",

@@ -1,5 +1,5 @@
 {
-  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7), Core's tannin and Iron's common ink (iron-gall, #1124); the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Alum and salt keep their own sources (rule 1); saltpeter is made here, from night soil and potash (#1651); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
+  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7), Core's tannin and Iron's common ink (iron-gall, #1124); the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Salt keeps its own sources (rule 1); alum is made here from clay, sulfur and potash (#1404); saltpeter is made here, from night soil and potash (#1651); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
   "exile_core:lab/potash": {
     "result": {
       "item": "chemlib:potassium_carbonate_dust",
@@ -51,6 +51,36 @@
       "chemistry.quick_leach": "half_time"
     },
     "xp": 4
+  },
+  "exile_core:lab/alum": {
+    "_note": "Potash alum, KAl(SO₄)₂·12H₂O (#1404), as the alum works made it: clay's alumina soured with roasted brimstone in the tub's water, potash added so the alum crystallises as the liquor cools. Its formula is its makeup line (tools/wiki/makeup.json). Replaces the stump's clay-and-bone-meal craft, which made none of its elements.",
+    "result": {
+      "item": "exile_core:alum",
+      "count": 2
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:clay_ball"
+      },
+      {
+        "item": "chemlib:sulfur_dust"
+      },
+      {
+        "item": "chemlib:potassium_carbonate_dust"
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 20,
+    "calories": 15,
+    "first_xp": 30,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 3
   },
   "exile_core:lab/tannin": {
     "result": {
