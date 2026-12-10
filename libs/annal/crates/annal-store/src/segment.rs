@@ -54,62 +54,116 @@ pub fn seal(prev: Hash, rows: &[Row]) -> Res<Vec<u8>> {
     Ok(out)
 }
 
+const BAD: StoreError = StoreError::Corrupt("segment");
+
 fn col<'a>(r: &mut Reader<'a>) -> Res<Reader<'a>> {
     Ok(Reader::new(r.blob()?))
 }
 
-/// Reads a segment back, refusing bytes `seal` would not have written.
-pub fn open(bytes: &[u8]) -> Res<Segment> {
-    let bad = StoreError::Corrupt("segment");
+/// A place in a segment's columns: the next row to read from each.
+struct Walk<'a> {
+    kinds: Reader<'a>,
+    times: Reader<'a>,
+    precisions: Reader<'a>,
+    role_counts: Reader<'a>,
+    roles: Reader<'a>,
+    cause_counts: Reader<'a>,
+    causes: Reader<'a>,
+    payload_lens: Reader<'a>,
+    payloads: Reader<'a>,
+    last_time: i64,
+}
+
+impl Walk<'_> {
+    /// Reads the next row, which has number `seq`. With `keep` it is built and checked; without, it is stepped
+    /// over and nothing is allocated for it.
+    fn row(&mut self, seq: u64, keep: bool) -> Res<Option<Row>> {
+        self.last_time += unzigzag(self.times.varint()?);
+        let time = u32::try_from(self.last_time).map_err(|_| BAD)?;
+        let (kind, precision) = (self.kinds.varint_u32()?, self.precisions.u8()?);
+        let (n_roles, n_causes, len) = (self.role_counts.count(0)?, self.cause_counts.count(0)?, self.payload_lens.count(0)?);
+        if !keep {
+            for _ in 0..n_roles {
+                self.roles.varint()?;
+                self.roles.varint()?;
+            }
+            for _ in 0..n_causes {
+                self.causes.varint()?;
+            }
+            self.payloads.bytes(len)?;
+            return Ok(None);
+        }
+        let mut roles = Vec::with_capacity(n_roles.min(256));
+        for _ in 0..n_roles {
+            roles.push((self.roles.varint_u32()?, self.roles.varint()?));
+        }
+        let mut causes = Vec::with_capacity(n_causes.min(256));
+        for _ in 0..n_causes {
+            causes.push(back(seq, self.causes.varint()?)?);
+        }
+        let row = Row { seq, kind, time, precision, roles, causes, payload: self.payloads.bytes(len)?.to_vec() };
+        row.check()?;
+        Ok(Some(row))
+    }
+}
+
+/// A segment's header (the hash before it, its first row's number, its count of rows), a walk at its first row,
+/// and whatever follows its columns.
+fn begin(bytes: &[u8]) -> Res<(Hash, u64, usize, Walk<'_>, Reader<'_>)> {
     let mut r = Reader::new(bytes);
     if r.bytes(8)? != MAGIC {
-        return Err(bad);
+        return Err(BAD);
     }
-    let prev = Hash(r.bytes(32)?.try_into().map_err(|_| bad.clone())?);
+    let prev = Hash(r.bytes(32)?.try_into().map_err(|_| BAD)?);
     let first = r.varint()?;
     let count = r.count(4)?;
     if count == 0 || count > crate::limits::MAX_SEGMENT_ROWS {
-        return Err(bad);
+        return Err(BAD);
     }
-    let (mut kinds, mut times, mut precisions) = (col(&mut r)?, col(&mut r)?, col(&mut r)?);
-    let (mut role_counts, mut roles) = (col(&mut r)?, col(&mut r)?);
-    let (mut cause_counts, mut causes) = (col(&mut r)?, col(&mut r)?);
-    let (mut payload_lens, mut payloads) = (col(&mut r)?, col(&mut r)?);
+    let (kinds, times, precisions) = (col(&mut r)?, col(&mut r)?, col(&mut r)?);
+    let (role_counts, roles) = (col(&mut r)?, col(&mut r)?);
+    let (cause_counts, causes) = (col(&mut r)?, col(&mut r)?);
+    let (payload_lens, payloads) = (col(&mut r)?, col(&mut r)?);
+    Ok((prev, first, count, Walk { kinds, times, precisions, role_counts, roles, cause_counts, causes, payload_lens, payloads, last_time: 0 }, r))
+}
+
+/// Reads a segment back, refusing bytes `seal` would not have written.
+pub fn open(bytes: &[u8]) -> Res<Segment> {
+    let (prev, first, count, mut walk, r) = begin(bytes)?;
     let mut rows = Vec::with_capacity(count);
-    let mut last_time = 0i64;
     for i in 0..count {
-        let seq = first.checked_add(i as u64).ok_or(bad.clone())?;
-        last_time += unzigzag(times.varint()?);
-        let time = u32::try_from(last_time).map_err(|_| bad.clone())?;
-        let n = role_counts.count(0)?;
-        let mut row_roles = Vec::with_capacity(n.min(256));
-        for _ in 0..n {
-            row_roles.push((roles.varint_u32()?, roles.varint()?));
-        }
-        let n = cause_counts.count(0)?;
-        let mut row_causes = Vec::with_capacity(n.min(256));
-        for _ in 0..n {
-            row_causes.push(back(seq, causes.varint()?)?);
-        }
-        let len = payload_lens.count(0)?;
-        let row = Row {
-            seq,
-            kind: kinds.varint_u32()?,
-            time,
-            precision: precisions.u8()?,
-            roles: row_roles,
-            causes: row_causes,
-            payload: payloads.bytes(len)?.to_vec(),
-        };
-        row.check()?;
-        rows.push(row);
+        rows.extend(walk.row(first.checked_add(i as u64).ok_or(BAD)?, true)?);
     }
+    let Walk { kinds, times, precisions, role_counts, roles, cause_counts, causes, payload_lens, payloads, .. } = walk;
     for column in [kinds, times, precisions, role_counts, roles, cause_counts, causes, payload_lens, payloads] {
         column.finish()?;
     }
     r.finish()?;
     Ok(Segment { prev, rows })
 }
+
+/// The rows at these places in a segment (0 is its first row), which must ascend. Rows not asked for are stepped
+/// over without being built, and nothing after the last one asked for is read. It is the reader for a segment
+/// already on the log's chain, whose bytes the audit vouches for; `open` is the one that refuses anything `seal`
+/// would not have written.
+pub fn pick(bytes: &[u8], places: &[u64]) -> Res<Vec<Row>> {
+    let (_, first, count, mut walk, _) = begin(bytes)?;
+    let mut rows = Vec::with_capacity(places.len());
+    let mut at = 0u64;
+    for &place in places {
+        if place < at || place >= count as u64 {
+            return Err(StoreError::Row("no such row in the segment, or places not ascending"));
+        }
+        while at < place {
+            walk.row(first.checked_add(at).ok_or(BAD)?, false)?;
+            at += 1;
+        }
+        rows.extend(walk.row(first.checked_add(at).ok_or(BAD)?, true)?);
+        at += 1;
+    }
+    Ok(rows)
+}
+
 /// A sealed segment as text, a line a row, for a reader with no code of ours:
 ///
 /// ```text

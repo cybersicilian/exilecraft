@@ -363,6 +363,10 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 7. #1577 realm portals and the ziggurat's Egress on Exile Portals. The Twilight Forest pool (`compat/twilight`) and
    the ziggurat's lit Egress Stone (Exile Frontier `ziggurat/ZigguratEgressWindow`) are **written**, uncompiled; the
    other realm gates are not.
+   Left (2026-12-10): the Aether portal (`aether`) and the Otherside portal (`deeperdarker`) are the pack's other
+   realm gates. Each needs a `TwilightPortalLitMixin`-style hook plus `TwilightPools`' convert path, but the jars
+   aren't in this checkout, so the lit-portal method names can't be checked: read them from the pack jars first. The
+   pack has no biter-world mod, so there is no burrow gate to convert; the Outlands burrows are Exile's own (`Descents`).
 
 #1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does. Their GameTests are written but not yet run. Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
 
