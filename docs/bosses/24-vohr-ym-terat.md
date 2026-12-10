@@ -43,6 +43,12 @@ with one name on it, crossed out and written again), and her bestiary page says 
   4 blocks over the floor for 60 ticks becomes the next Long Step's target, and the Long Step reaches anything 10
   blocks up. Hollow seals the arena (#183).
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** Her lights-out is an attack, not wreck: it
+snuffs the light blocks within 14, and a light held in hand is beyond her. Nothing else on the stage breaks, and
+placed blocks stand (lights are the lever). **At rest** she rehearses a routine alone on her stage, the stretching
+steps of her dance, to no music. **In the fight** the seats of the dead applaud a reap that takes someone, a ripple of
+ghostly clapping along the tiers, and stay silent at one that takes no one (her stagger).
+
 ## Model
 
 **As built (2026-12-03).** A GeckoLib model from `tools/textures/boss_drafts/vohr_ym_terat_rig.py`, painted and

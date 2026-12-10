@@ -146,6 +146,13 @@ has cut, and pays for it with one player under his whole attention.
 so each phase opens with one gap. At least two bays always stand: a fall that would leave one makes the chains re-lay
 the oldest gap as it goes (60 ticks, plainly). The Last Fall always has its King's Bay.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy, through the bays only.** A bay falls when
+its keys are cut (the verb) or when his Felling Run tears out a bay with one key left; masonry and timber don't break
+otherwise, placed blocks char (the rule above), and the donjon's chains re-lay fallen bays at each Climb. **At rest**
+he kneels before the empty throne, head bowed, axe planted, smoke drifting from his mask. **In the fight**, from phase
+3, his Ember Wake: his footprints burn for 80 ticks, plainly drawn, 5% a second; don't follow in his steps
+(Dissonant's Kiln sets the bays he strides on alight).
+
 ## Model
 
 **Silhouette:** a hooded giant, stooped, a domed charcoal clamp on his back smoking from three vents, and a bearded

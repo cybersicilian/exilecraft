@@ -63,6 +63,13 @@ at first wake to 12 blocks above the tallest generated pillar, whichever is high
   the templates captured at first wake, ridges are cleared and the sky's crack closes.
 - **Hollow:** the curtain at radius 64 is solid both ways, void to ceiling, until the fight ends.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy, as this plan has it.** Pillars topple
+(`PillarToppler`) and its strikes raise ridges; its body breaks only logged placed blocks, not vanilla's sweep, and
+the winches, end stone and pillar stumps are `#minecraft:dragon_immune`. A wipe rebuilds the pillars from their
+templates. **At rest** it lies coiled round the exit portal, wings folded, plates glowing, and each breath lifts a
+drift of purple mist (first fight and every repeat). **In the fight** vanilla's breath pools are its passive; nothing
+is added over the harpoon's read.
+
 ## Model
 
 **Silhouette:** vanilla's dragon, unchanged, wearing the artificers' harness: an enamel collar at the base of the

@@ -55,6 +55,13 @@ lightning. The only test it has left for whoever calls it is whether they can st
   reach them. The blocks drop as items, and the same 25-tick aim line shows through the rock first. A hole gives lee
   against the wind but not against the weights.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: light.** Its wind strips leaves, snow layers and
+loose plants in the arena, nothing harder. The summit's crags and boulders (`#exile_frontier:summit_natural`) and the
+storm pins give lee and are never touched (placed blocks are torn loose by the rule above, not by this). **At rest**
+(waiting with nobody inside radius 36) its rings turn to the true sky, following sun and moon behind the storm. **In
+the fight** its gusts blow out candles and campfires within its rings (their lit state, mended after); torches stay,
+so the storm-dark summit keeps its light.
+
 ## Model
 
 **As built (2026-12-03):** a GeckoLib armillary from the pipeline in the [README](README.md)

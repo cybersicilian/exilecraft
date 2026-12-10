@@ -40,6 +40,12 @@ the hum is loudest. Break enough hearts and the lines go slack, and she comes do
 - **If the walls are gone** (a group pre-dug the bowl), she spits crystal posts 3 blocks tall to anchor on, so the
   web always has six strands.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The hollow's stone is held by the hum. **At
+rest** (at the knot after a reset, or alone before she leaves) she spins: she walks her strands and lays the capture
+spiral again between them, silk glinting. **In the fight** the splinters she sheds land as small chiming crystal
+clusters on the floor that chime when a player passes within 2. They are her own crystal, fight blocks gone at her
+death or a reset, and they never grow on a terrace or within 2 blocks of a peg, so every peg stays in reach.
+
 ## Model
 
 **Silhouette:** a long-legged crystal spider, ink-violet chitin, a swollen abdomen crowned with five leaning glass

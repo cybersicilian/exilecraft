@@ -53,6 +53,12 @@ Starfall woke it hungry. Ledger margin: "Armour everywhere but where it stretche
   - **Outside damage.** Damage from outside the vault is refused (the Hollow seal makes it plain).
   - **Hollow** seals both stairs and the chute behind a soft blue-white Resonance pane until the fight ends.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy, in the spoil only.** Its breaches and lunges
+crater the yard's spoil and break placed blocks; the plate under the spoil, the walls, walkway, gallery, anchor and
+chain keep Foundry-stone rules, and `FightBlocks` restores the spoil over 300 ticks. **At rest** it dozes coiled in
+its stall, hull steaming. **In the fight** it undermines: the spoil behind it slumps into a trench, cracking with dust
+first, and refills over 300 ticks. A slump never crosses the gouge ring, so its reach line always reads.
+
 ## Model
 
 **Silhouette in one line:** a worm as thick as a cart is wide, ringed in verdigrised bronze bands over oxblood flesh,

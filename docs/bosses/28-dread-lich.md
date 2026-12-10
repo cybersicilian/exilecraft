@@ -38,6 +38,11 @@ book on him and he has no one to call."
   lectern (a kill spends it).
 - **Hollow** seals the court's stair with a slab that lets nothing out.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The floor and graves are protected; the ash
+that fills towers and holes is the rule above, not wreck. **At rest** he walks his grave rows reading the names, and
+the lids rattle as he passes (they don't open). **In the fight** ash drifts from his robes where he walks, a pale
+trail; the floor never changes.
+
 ## Model
 
 **Silhouette in one line:** a hunched five-block skeleton in a hooded robe of grey funeral linen gone to rags, a

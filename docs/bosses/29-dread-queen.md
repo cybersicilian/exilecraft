@@ -41,6 +41,10 @@ court, a pale woman with a sword."
   seal returns to the throne (a kill spends it).
 - **Hollow** closes the stable doors and the main door with a banner that lets nothing out.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** **At rest** she holds court on the dais,
+and in the stables the horses stamp and the knights stand to. **In the fight** candles near her gutter low as she
+passes and burn up again, never out, so the hall keeps the light the riders are read by.
+
 ## Model
 
 **Silhouette in one line:** a tall, pale queen in a black gown and a crown of iron spikes, a long thin sword and a

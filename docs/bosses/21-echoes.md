@@ -68,6 +68,11 @@ fork rule). One Echo fight at a time per shard.
 | Broken Chord | Square-ish slab, 44 × 44, flat | Nothing: a chord needs room to gather and scatter | At 50% it splits along a cross into four quadrant islands with 3-block gaps (one sprint jump, or wings). At 25% the islands turn slowly round the well (one turn per 2400 ticks), gaps unchanged |
 | First Voice | Round, radius 26 | Eight sounding boards (shell slabs 3 wide, 7 tall, 1 thick) at radius 20, every 45°, facing in | At 50% the four boards on the diagonals crack and fall into the void; at 25% the last four follow |
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** Shard stone can't be mined; the shards'
+splits at 50% and 25% are the fights' own changes. **At rest** each Echo replays its last fight in its well, a faint
+ghost going through it. **In the fight** none beyond each one's verb: every Echo is a read (a ghost ahead, a chord, a
+first voice), and a passive would be noise on it.
+
 ## Model
 
 All three are boxes only, Box UV, 1/16 texel, no scaled parts, typed `HierarchicalModel` classes with vanilla

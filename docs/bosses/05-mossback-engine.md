@@ -90,6 +90,13 @@ back up over 200 ticks (the shrine stone is artificer work and holds its shape).
 
 **Hollow** seals the four arches with grown cogvine walls for the whole fight.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: light.** It rolls through plants, fences and
+saplings in its path, nothing harder. Shrine tile, piers and wall are arena blocks; a pier's footing breaks only to
+its own burrow, as above (the lever). **At rest** it sleeps in its mound, which is its foreshadowing: the two whistle
+pipes puff steam on a slow breath, and the moss within 3 blocks of the mound is grazed bare in patches, a boulder that
+eats. **In the fight** moss sloughs off its back where it walks, soft mats on the tile, until the Burn-off strips it.
+The mats are look only, never ground the cogvines favour, so where the vines come from stays the root rule's alone.
+
 ## Model
 
 **Built 2026-12-03** on the GeckoLib pipeline (README § Building a boss's look): the rig is

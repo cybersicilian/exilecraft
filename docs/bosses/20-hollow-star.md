@@ -56,6 +56,11 @@ off the Landing, or 600 ticks after the first player arrives, so nobody gets lef
 - **Hollow seal.** The rift closes behind the group when the fight starts and opens again only on a win or a wipe.
   The arena box's faces show a black Nullium lattice.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: light.** Its pull drags dropped items and placed
+blocks (which crumble anyway) toward it. Rubble, outcrops, Nullium, the Landing and the Slag Reefs never move, so
+cover stays cover. **At rest** (sealed, between attempts) it draws dust and dropped items slowly in. **In the fight**
+loose dust streams toward it across the field, showing the Draw's pull and its direction.
+
 ## Model
 
 **Silhouette:** a hollow black cube 24 blocks on a side, its seams leaking cold blue-white light, with eight rays of

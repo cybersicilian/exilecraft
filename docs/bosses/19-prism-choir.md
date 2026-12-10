@@ -83,6 +83,11 @@ above the floor, 2 px thick) that faces one of 8 horizontal bearings.
 - **The door** stays open in Standard and Dissonant. A beam that reaches the arch stops at its light curtain. In
   Hollow the curtain is solid until the fight ends.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** Chantry glass can't be broken in the fight.
+**At rest** (over the tuning stone, before it rises away) it sings scales, and light walks across the walls. **In the
+fight** glass near it rings with its hymn: a sound and a shimmer on the dome's lattice, never on a mirror, a pane or
+the floor, so the beams' paths stay the only light lines on the floor.
+
 ## Model
 
 **Silhouette:** the Tolling Ring turned over: eight mouth-up crystal bells sit in cradles on a faceted octagonal

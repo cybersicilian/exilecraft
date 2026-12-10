@@ -47,6 +47,13 @@ ground is out of tune. The Ledger's note in the margin: "We built it to listen. 
 - **Ending.** It fades at dawn (built), and only one Ring can be awake within 128 blocks (built). Hollow seals the
   arena (see Resonance modes).
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The fight never changes terrain, since the
+Ring can be called beside someone's base, so its tolls break nothing. **At rest** (home at its anchor with nobody in
+the fight, until dawn takes it) it tolls the hour: one deep note each game hour, heard across its valley, its bells
+swaying. **In the fight** each toll shivers the ground: a ring of dust runs out from the anchor on the beat, and loose
+snow and leaves shed their particles. The shiver is shown and changes nothing; it puts the beat under your feet as
+well as in your ears.
+
 ## Model
 
 **Silhouette:** a crown of eight bronze bells hung from an iron hoop, with a great tenor bell hanging under the hub

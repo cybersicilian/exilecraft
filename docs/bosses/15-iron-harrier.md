@@ -55,6 +55,12 @@ stand back."
   - **Outside.** Damage from outside the shaft or the rim circle is refused.
   - **Hollow** seals the side tunnel and, in phase two, rings the rim circle with a soft blue-white Resonance pane.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The shaft is eyrie stone; the nets, ladders
+and rails are the fall safety and never touched; its blows break placed blocks within 2 (the rule above). **At rest**
+it roosts at the shaft's top, preening its sails, and flakes of rust drift down the shaft. **In the fight** its
+downwash blows a ring of dust off the deck or gallery under it, and its shadow runs ahead of each stoop onto where it
+will land.
+
 ## Model
 
 **Silhouette in one line:** an iron raptor the size of a barn on four beating sail-wings, a hooked ram for a beak, a

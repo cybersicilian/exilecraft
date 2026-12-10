@@ -76,6 +76,12 @@ sending them at you.
            P   P
 ```
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** Her comb, wax and pillars are
+`#exile_frontier:boss_proof` and arena blocks. **At rest** the hive works: drones carry wax along the spokes and patch
+the comb, and the royal comb hums. **In the fight** her hum warms the comb and honey drips from the dome in plain
+drips with a drip sound, harmless. No drip lands on a ring or spoke line or on a smoke pot, so the dial stays
+readable; phase 2's honey flood stays its own attack.
+
 ## Model
 
 **Silhouette:** a bloated, long-bodied queen bee with a cathedral of old comb grown over her back and a blue-white

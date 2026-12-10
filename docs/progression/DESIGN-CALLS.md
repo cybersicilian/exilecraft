@@ -11624,3 +11624,56 @@ docs/worldgen.md § Ores (Ore geodes, How ores look).
 3. **Declined: the hand grid reaching into a holder.** Your own grid is laid by hand; a right-click takes a stack out of
    the holder as from a bundle, so a lend-the-selected-line hook there would be a second way to do one thing (rule 1).
 4. **The worn pack folds.** The pack's rows fold with your own 36 slots as one inventory, your own slots first.
+
+## Boss plans take their wreck and passives rows (2026-12-09, agent defaults, #2718)
+
+Every boss plan (`docs/bosses/NN-*.md`) now ends its Summon and arena section with a "Wreck and passives" paragraph,
+checked against its counterplay (wreck-and-passives.md rule 7: destruction never takes the counterplay away; levers
+are spared). The roster in wreck-and-passives.md matches the plans. Rows changed for a plan's reason:
+
+1. **Tolling Ring: wreck light to none.** Its plan says the fight never changes terrain because it can be called
+   beside someone's base; cracking glass and lanterns within 8 would break a base's windows. The toll's shiver stays,
+   as particles that change nothing.
+2. **Foundry Keeper: wreck light to none, and a caster's passives.** The roster read it as a jailer (cell block, keys,
+   doors slamming); it is a caster in a hall with no doors. At rest it pours at its casting bench; in the fight the
+   lava channel's grates glow with its heat, a second readout for its verb (quench it at white heat).
+3. **Mossback Engine:** at rest it sleeps in its mound (its foreshadowing), so it grazes the moss round the mound
+   instead of walking about; the sloughed moss is look only, not "ground its vines can grip", so the root rule alone
+   says where cogvines come.
+4. **Warden: none to light, field only,** since its sculk creep changes the ground; plain sculk only, never sensors or
+   shriekers, never over wool or carpet (the quiet road).
+5. **Wither:** gets an at-rest passive (it hovers over the dais between a reset and the next player); the court is
+   boss-proof and the bridge `arena_built`, so a kill never cuts the way back; furrows and Tithe Post plates never
+   turn to soul soil (levers).
+6. **Ender Dragon:** at rest it lies coiled round the portal (its plan's wake), not circling; its wreck is its plan's
+   toppled pillars and ridges, the body breaking placed blocks only.
+7. **Gleam Consort:** rests in its gel bed (there is no altar); "flowers and grass wilt" became a look-only dimming of
+   the ender slime grass, since its grade is none.
+8. **Sapper Leviathan:** heavy in the spoil only (its hangar is plate under Foundry-stone rules); its undermining
+   slump never crosses the gouge ring, the line that shows its reach.
+9. **Crane Foreman:** works in its bay at rest (it is called out of it); its floor chalk is a plain white tally, never
+   a head's glyph or colour, so it can't be read as a target's chalk; girder stacks and tower frames are spared.
+10. **Iron Harrier: light to none** (eyrie stone; the nets, ladders and rails are its fall safety); roosts at the
+    shaft's top.
+11. **Crucible Wyrm:** its wake glows and boils but never sets solid, since its plan forbids a bridge over the glass;
+    "melts sand" dropped (there is none).
+12. **Arc Tyrant: light to none** (charged copper, no grass); the flicker spares the spire caps and breaker lamps,
+    which show live or grounded.
+13. **Hollow Star: heavy to light:** its pull drags dropped items and placed blocks only; rubble, outcrops and the Slag
+    Reefs are cover and never move.
+14. **Selenarch: heavy to light, dents cut.** A dent that held it near the edge took the push off the Lip away; its
+    steps throw up hanging dust instead.
+15. **Vohr Ym Terat:** the lingering shadow is cut, because a second dark shape on the boards would read as her reap's
+    shadow (the verb's line); the seats of the dead applaud a reap that takes someone instead. Her lights-out is an
+    attack, not wreck.
+16. **Dread Lich:** "soil turns to soul soil, where the dead rise" cut: his floor is protected and new adds are not a
+    passive; an ash trail instead.
+17. **Dread Queen:** candles gutter low, never out, so the hall keeps the light the riders are read by.
+18. **Anu, Archon:** at rest they are where their plans put them (Anu weighing at the altar, the Archon in the twelfth
+    pod), not on a throne or mirroring the door.
+19. **The Hundredcar** joins the roster: wreck none (it swims without changing the ground), no rest passive, its crest
+    of dust its fight passive.
+20. **The Echoes** take no fight passive beyond their verbs: each is a read, and a passive would be noise on it.
+
+Options were: (a) copy each roster row into its plan as written; (b) fold each in and change the rows a plan's
+counterplay or arena contradicts. Default applied: (b). Ian can overrule any row.

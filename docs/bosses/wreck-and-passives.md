@@ -50,37 +50,40 @@ mends and the player's block left in place.
 
 ## The roster
 
-Built: the Slag Regent. Every other row is the proposal its plan takes in when it is built or next reworked
-([#2717](https://github.com/cybersicilian/exilecraft/issues/2717) for the built bosses,
-[#2718](https://github.com/cybersicilian/exilecraft/issues/2718) for the plans).
+Built: the Slag Regent. Every plan (`NN-*.md`) carries its row as a "Wreck and passives" paragraph at the end of its
+Summon and arena section, checked against its counterplay (#2718; rows changed for a plan's reason are in DESIGN-CALLS,
+"Boss plans take their wreck and passives rows"). The built bosses' code takes them in under
+[#2717](https://github.com/cybersicilian/exilecraft/issues/2717). The superseded Siege Loom, Cannon Walker and Drill
+Abbot carry none.
 
 | Boss | Wreck | At rest | In the fight |
 | --- | --- | --- | --- |
-| The Tolling Ring | light: its tolls crack glass, panes and lanterns within 8 | Tolls the hour, once a game hour, heard across its valley | Each toll shivers the ground: loose snow and leaves drop |
-| The Ooze Regent | light: dissolves leaves, plants, wool and carpet it slides over | Drinks: settles into its pool, which fills as it sips | A gel trail where it slid, plainly wet, that slows |
-| The Splinter Matriarch | none | Spins: re-webs the lines between her perches | Shed splinters grow into small chiming crystal clusters where they fall |
-| The Thrummother | none (her comb is boss-proof) | The hive works: drones carry wax and patch the comb | Her hum warms the comb: honey drips from the ceiling in plain drips |
-| The Mossback Engine | light: rolls through plants, fences and saplings | Grazes: crops the moss and grass round it to bare ground, its vents puffing | Moss sloughs off its back where it walks, ground its vines can grip |
-| The Foundry Keeper | light: its tongs wrench doors and bars aside in its path | Walks its cell block, rattling its keys at each door | Lockstep: doors and trapdoors within 12 slam shut as it passes |
+| The Tolling Ring | none: it can be called beside a base, and its fight never changes terrain | Tolls the hour, once a game hour, heard across its valley | Each toll shivers the ground: a ring of dust runs out from the anchor, loose snow and leaves shed particles; nothing changes |
+| The Ooze Regent | light: dissolves leaves, plants, wool and carpet it slides over | Drinks: settles into its pool, which rises and falls as it sips | A gel trail where it slid, plainly wet, that slows and dries in 100 ticks |
+| The Splinter Matriarch | none | Spins: re-lays the spiral between her strands | Shed splinters land as small chiming crystal clusters, never on a terrace or by a peg |
+| The Thrummother | none (her comb is boss-proof) | The hive works: drones carry wax and patch the comb | Her hum warms the comb: honey drips from the dome in plain drips, never on the dial's lines |
+| The Mossback Engine | light: rolls through plants, fences and saplings | Sleeps in its mound, whistles puffing; the moss round it grazed bare in patches | Moss sloughs off its back where it walks (look only) until the Burn-off |
+| The Foundry Keeper | none: its hall is Foundry stone; sluices are levers | Pours at its casting bench: ladle to casting basin, the cast hissing in the quench | Its heat shows in the floor: the lava channel's grates glow with its heat and flare white with it |
 | **The Slag Regent** | **heavy** (built) | **Walks its four flues and throws each damper open** | **Wades through anything softer than stone; its heat scorches the ground within 4.5; shed, it leaves molten footprints** |
-| The Gale Orrery | light: its wind strips leaves, snow and loose plants | Its rings turn to the true sky, following sun and moon | Its gusts blow out torches and candles within its rings |
-| The Warden | none beyond vanilla | Listens, sniffs and settles; sculk creeps from where it stood | Vanilla's darkness is its passive |
-| The Wither | heavy (vanilla) | none: it is summoned into the fight | Ashen ground: soil it passes over turns to soul soil |
-| The Ender Dragon | heavy (vanilla, dragon-immune spared) | Circles the island | Vanilla's |
-| The Gleam Consort | none | Waits at the altar, veil drifting | Flowers and grass wilt in a ring round her |
-| The Sapper Leviathan | heavy: bores through stone along its path | Dozes in its trench, hull steaming | Undermine: the floor behind it slumps into a trench, marked as it cracks |
-| The Crane Foreman | light: knocks scaffolding and stacked crates down | Works the yard: lifts and stacks crates from post to post | Its chalk marks stay on the floor after a blow lands |
-| The Iron Harrier | light: its downwash strips leaves and snow under it | Perched in its mews, oiling its sails | Its shadow runs ahead of each stoop |
-| The Selenarch | heavy: its steps crack the regolith into dents | Stands as a statue, dust sloughing from it | Each step leaves a dent that holds it if pushed toward the edge |
-| The Concord Engine | heavy: tramples what is in its way | Idles, pistons ticking | Its couplings vent steam where it stands |
-| Vohr Ym Terat | none | Rehearses a routine alone on her stage | Her shadow lingers where she danced (built: it breaks what it passes) |
-| The Escapement | none | Ticks: clocks near it keep its time | Falling sand and water near it hang still |
-| The Crucible Wyrm | heavy: burns through and melts sand to glass in its path | Coiled in its kiln, glow pulsing | A glass wake where its body passed |
-| The Arc Tyrant | light: scorches grass, flickers lamps | Conducts a storm over its spire | Lamps within its reach flicker before each strike |
-| The Prism Choir | none | Sings scales; light walks across the walls | Glass near it rings with its hymn |
-| The Hollow Star | heavy: its pull tears loose sand and gravel toward it | Draws dust and dropped items slowly in | Loose blocks slide toward it across the floor |
-| Kaplan | heavy (built: bays fall) | Kneels on his spawn, smoke drifting | Ember Wake (Flare, in his plan) |
-| Anu | none | Holds court on his throne; his attendants bow | Sand blows from his wrappings where he walks |
-| The Dread Lich | none | Walks his grave rows, reading names | Soil near him turns to soul soil, where the dead rise |
-| The Dread Queen | none | Holds court; her guards stand to | Candles gutter out round her |
-| The Afterlight four | none | The Archon waits, mirroring whoever comes in; the echoes replay their last fight | Their own plans' |
+| The Gale Orrery | light: its wind strips leaves, snow layers and loose plants; crags and pins spared | Its rings turn to the true sky, following sun and moon | Its gusts blow out candles and campfires within its rings; torches stay |
+| The Warden | light, its field only | Listens, sniffs and settles; plain sculk creeps from where it stood, never over wool | Vanilla's darkness is its passive |
+| The Wither | heavy (vanilla); the court is boss-proof and the bridge mends | Hovers over the dais, heads turning to watch the gates | Ashen ground: soil beyond the court turns to soul soil; furrows and post plates never |
+| The Ender Dragon | heavy (its plan's toppled pillars and ridges; body breaks placed blocks only) | Lies coiled round the exit portal, breath misting | Vanilla's breath pools |
+| The Gleam Consort | none | Settles in its gel bed, veil drifting | The ender slime grass dims in a ring round it (look only) |
+| The Sapper Leviathan | heavy, in the spoil only | Dozes coiled in its stall, hull steaming | Undermine: the spoil behind it slumps into a trench, marked as it cracks; never across the gouge ring |
+| The Crane Foreman | light: knocks scaffolding and placed blocks down; girders and frames spared | In its bay, swings girders from rack to rack | A white tally chalked on the sand where a blow landed, never a head's glyph |
+| The Iron Harrier | none: eyrie stone; nets, ladders and rails spared | Roosts at the shaft's top, preening, rust drifting down | Its downwash rings dust off the deck; its shadow runs ahead of each stoop |
+| The Selenarch | light: its charges break placed blocks; the Shelf is protected | Stands as a statue on the crater floor, dust sloughing from it | Each step throws up regolith dust that hangs in the low gravity; no dents |
+| The Concord Engine | heavy: craters the yard, tramples placed blocks; cover, gantry and trenches spared | Its three engines idle in their cradles, pistons ticking | Its couplings vent steam as they strain |
+| Vohr Ym Terat | none (lights-out is an attack, not wreck) | Rehearses a routine alone on her stage | The seats of the dead applaud a reap that takes someone, and stay silent at one that misses |
+| The Escapement | none | Ticks: clocks near it keep its time | Falling sand and water within 6 hang still |
+| The Crucible Wyrm | heavy (its plan's breaches and phase-two decks) | Coiled under the glass at the basin's centre, glow pulsing | Its wake glows: the glass it swam through boils bright for 60 ticks, never solid |
+| The Arc Tyrant | none: charged copper | Conducts a storm over its throne spire | Players' lamps and torches near its perch flicker before each strike; caps and breaker lamps never |
+| The Prism Choir | none | Sings scales; light walks across the walls | Glass near it rings with its hymn, never a mirror or the floor |
+| The Hollow Star | light: its pull drags dropped items and placed blocks; rubble and outcrops never move | Draws dust and dropped items slowly in | Loose dust streams toward it, showing the Draw |
+| Kaplan | heavy, through the bays only (built: bays fall) | Kneels before the empty throne, smoke drifting | Ember Wake (from phase 3) |
+| Anu | none | Weighs at the altar before he sinks; the Assessors' eyes follow you | Sand blows from his wrappings where he walks |
+| The Dread Lich | none | Walks his grave rows, reading names, lids rattling | Ash drifts from his robes, a pale trail; the floor never changes |
+| The Dread Queen | none | Holds court; the stabled horses stamp, the knights stand to | Candles near her gutter low, never out |
+| The Hundredcar | none: it swims without changing the ground | none: it dives away when nobody is left | Its crest of dust over every car |
+| The Afterlight four | none | The Archon lies in the twelfth pod; the echoes replay their last fight | Frost runs the Archon's lanes at each Count; the Echoes none beyond their verbs |

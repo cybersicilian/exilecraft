@@ -59,6 +59,12 @@ and fences over 200 ticks); the Abbot's deck rules (only the spoil third is digg
 loose); the Loom's card rules (a card checks its holes, not who filled them). Anyone above the rim for 40 ticks gets
 an airburst at their height with the normal tell. Hollow seals the yard.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy.** Its brackets crater the yard and its body
+tramples placed blocks. The traverses, the bunker, the gantry and its piers, the cradle and any dug trench are spared,
+so every coupling's road stays open; the yard restores in 200 ticks (the rule above). **At rest** the three engines
+idle in their cradles, pistons ticking. **In the fight** its couplings vent steam as they strain, a puff at each, no
+damage, never hiding a coupling.
+
 ## Model
 
 **Silhouette:** a 12-block colossus: the Walker's four heron legs and gun deck for hips, the hooded Abbot riding the

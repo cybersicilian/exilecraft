@@ -56,6 +56,13 @@ nothing anyway: nothing is hurt in the glass, and the Wyrm only comes up to stri
 sinks (any rider is shrugged off onto footing, see the catch; cracks stay), and it heals 1% of max health a second
 until someone returns. Hollow seals the citadel gate behind the group until the fight ends.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy, as this plan has it.** Its breaches and
+lunges break placed blocks at once, and in phase 2 the decks go down with their chains and catwalks (its own attack).
+The Strand, wall and sea gate are never broken; the beach lunge leaves its lane blistered and glowing for the rest of
+the fight, look only. **At rest** it lies coiled under the glass at the basin's centre, its glow pulsing through the
+surface. **In the fight** its wake glows: the glass it swims through stays bright and boiling for 60 ticks, so its
+path under the surface reads. It never sets solid, so the wake is no bridge.
+
 ## Model
 
 **Silhouette:** a sea serpent made of glowing glass beads strung on iron collars, each collar with two lugs like a

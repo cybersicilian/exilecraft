@@ -74,6 +74,14 @@ Nether's lava sea, open to the cavern above.
 - **Reset:** if no player is inside the court for 600 ticks the Wither returns to the dais at full health; the
   skulls are lost (you hunt three more).
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy, as vanilla.** Its skull blasts and its rage
+break blocks. The court (tithe brick, dais, posts, walls and gate grates) is boss-proof, so what breaks is placed
+blocks and the fortress beyond the walls within its leash. A wipe or reset mends it all, and the bridge's nether brick
+is `#exile_frontier:arena_built`, so a kill mends it too and the way back is never cut. **At rest** (between a reset
+and the next player) it hovers over the dais, its three heads turning to watch the gates. **In the fight** the ground
+goes ashen: ash falls where it hovers, and netherrack and soil beyond the court turn to soul soil. The soul furrows
+and the posts' soul sand plates are levers and never change.
+
 ## Model
 
 **Silhouette:** the vanilla Wither's, kept and redrawn: three skulls on a shoulder yoke, a ribcage on a spine, and a

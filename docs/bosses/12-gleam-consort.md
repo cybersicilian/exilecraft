@@ -42,6 +42,10 @@ the light is coming down again, and it is awake and wants company. It means no h
   more ticks the rim sinks, the arena is restored and the crown drops back on the bed. **Hollow** seals the arena:
   the rim rises to 6 blocks and stays up until the fight ends.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The rim, glaze and bed are fight blocks the
+arena records and puts back. **At rest** it settles in its gel bed at the centre, veil drifting. **In the fight** the
+ender slime grass dims in a ring of 3 round it, a shimmer of glaze over the ground; look only, the ground unchanged.
+
 ## Model
 
 **Silhouette:** a 4-block cube of translucent violet ender gel that hovers 1.5 blocks up. A cracked white-enamel

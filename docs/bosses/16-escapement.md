@@ -47,6 +47,11 @@ attack waits 40 ticks after it stands.
   any other. Nothing punishes flying as such.
 - **Hollow seal.** A brass grille closes the dome's ribs and the rim's edge (the catch ring stays inside the seal).
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** Clockwork plate holds, and placed blocks
+break at each lock (the rule above). **At rest** it ticks: clocks near it keep its time, and the dial's inlaid hands
+sweep with its beat. **In the fight** falling sand and flowing water within 6 of it hang still with a glint of brass
+light, the stopped moment leaking out of it.
+
 ## Model
 
 **Silhouette:** a longcase clock that stands up and walks: a clock-hood head with a dial for a face, a trunk with a

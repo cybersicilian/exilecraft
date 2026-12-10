@@ -52,6 +52,12 @@ a new seam. Ledger margin: "Don't cut the middle. You'll have two."
   bait, a mirror line bending laser power onto a breach hole, servants posted at a turn. Each is the lever met at its
   honest cost.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** It swims through natural ground without
+changing it, and its body breaks placed blocks only (the rule above). **At rest** it has none: it is called up, and
+with nobody left it dives away; while the leash stands empty before it leaves, its crest circles under the charge,
+rumbling. **In the fight** the crest of dust and break particles over every car is its passive: its whole length reads
+from above, down to the tail's amber lamps.
+
 ## Model
 
 **Silhouette in one line:** a train a hundred and fifty blocks long and two thick, gunmetal cars with a safety-orange

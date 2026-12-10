@@ -66,6 +66,12 @@ anvil finding it. Do not reach in for the anvil."
 - **Hollow** seals the arena (#183): a 4-block gel curtain rises at radius R + 1 and holds until the fight ends. On a
   sky island it also stops rim falls.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: light.** It dissolves leaves, plants, wool and
+carpet it slides over, nothing harder; the island's congealed slime, slime grass, pool and tree trunks are never
+touched, and a wipe mends it all. **At rest** it drinks: settled in its pool, it sips, and the pool's gel rises and
+falls with its breath. **In the fight** it leaves a gel trail where it slid, plainly wet and dripping, that slows
+anyone on it (no damage) and dries after 100 ticks, so a rescuer is never slowed long getting a diver out.
+
 ## Model
 
 **Built (2026-12-03) on the GeckoLib pipeline** ([README](README.md#building-a-bosss-look-geckolib-2026-12-03)): the rig

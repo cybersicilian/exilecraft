@@ -70,6 +70,12 @@ Busbar Lash lane or a Landfall that crosses a wire burns it through, and sparks 
 - **Falls.** Fall damage inside the arena is capped at 30% (the copper net under the roof catches you).
 - **Hollow** seals the parapet. Arcs run along its top, and touching it does 20% and pushes you back in.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The floor is charged copper and placed
+blocks pop (the rule above); only a Busbar Lash or a Landfall burns wire, as Wiring says. **At rest** it conducts a
+storm over the throne spire, arcs crawling up its coil rings. **In the fight** lamps and torches players set within 8
+of its perch flicker before each strike. The spire caps and the breaker lamps never flicker; they keep showing live or
+grounded.
+
 ## Model
 
 **Silhouette:** a gaunt crowned conductor: a toroid crown over a stacked porcelain-insulator neck, a copper coil for a

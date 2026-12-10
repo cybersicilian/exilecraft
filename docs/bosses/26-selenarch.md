@@ -61,6 +61,12 @@ nine blocks at the shoulder, its horns ringed with every orbit since, and it wil
   and broken plates regrow. The Air Lure is spent and you make another.
 - **Hollow** seals the Shelf: a pale dust curtain at the Lip that lets the ram fall through and nothing else.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: light.** Its charges and butts break placed blocks
+(the rule above). The Shelf is basalt the fight protects, and the tors and dome, which hold the Lip, are never
+touched. **At rest** it stands as a statue on the crater floor by the Lodestar, dust sloughing off it. **In the
+fight** each step throws up regolith dust that hangs in the low gravity for 40 ticks, so its path reads. Its steps
+leave no dents: a dent that held it would take the push off the Lip away.
+
 ## Model
 
 **Silhouette in one line:** a colossal lunar ram, nine blocks at the shoulder, in pale anorthosite plates laid like

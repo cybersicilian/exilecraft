@@ -47,6 +47,11 @@ back. Ledger margin: "He was found wanting once. Help the scales along."
   pan (it is not spent on a reset, only on a kill).
 - **Hollow** seals the hall's door with a linen curtain that lets nothing out.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The soul soil floor and the pillars are
+protected, and placed blocks crumble (the rule above). **At rest**, before he sinks, he stands at the altar weighing:
+the great scales' pans swing and settle, and the Assessors' eyes follow whoever comes in. **In the fight** sand blows
+from his wrappings where he walks.
+
 ## Model
 
 **Silhouette in one line:** a gaunt piglin god seven blocks tall, wrapped in tar-black linen under a beaten-gold tusked

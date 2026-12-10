@@ -51,6 +51,11 @@ and his first attack waits 40 ticks after that.
   behind the pod saves you from neither. His Long Step reaches players who hide.
 - **Hollow seal.** At his first attack a rime gate shuts the door. The dead stay out and can watch through its bars.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** Archon's stone holds, and placed blocks
+break at each Count's zero (the rule above). **At rest** he lies in the twelfth pod, its panel reading `Iteration 0`,
+frost breathing from its vents. **In the fight** frost runs along the ice-glass lanes from the pods to the plinth at
+each Count's zero; look only.
+
 ## Model
 
 **Silhouette:** a tall, thin artificer in a long work coat and breather hood. He wears the twelfth pod's inner shell

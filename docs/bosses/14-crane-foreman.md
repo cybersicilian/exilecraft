@@ -52,6 +52,13 @@ Ledger margin: "It never forgets who it chalked. Make it reach across itself."
   - **Reset.** The yard snapshots at summon; girders, frames and scorched sand are restored over 200 ticks.
   - **Hollow** seals the stair and the rim behind a soft blue-white Resonance pane until the fight ends.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: light.** Its blows knock down scaffolding and
+placed blocks within 2 (the rule above). The girder stacks and tower frames are the cover and phase two's ground: only
+the hook's own lift takes girders, as Attacks says. **At rest**, in its bay behind the Cast Lock, it works: its hook
+swings girders from rack to rack, chains clanking, heard through the door. **In the fight** a plain white tally stays
+chalked on the sand where a blow landed, for 200 ticks: never a head's glyph or colour, so it never reads as a
+target's chalk.
+
 ## Model
 
 **Silhouette in one line:** a squat, blued-black crane on four splayed outriggers, five arms rising off it like the

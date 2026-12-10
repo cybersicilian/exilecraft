@@ -47,6 +47,11 @@ hears what you do." Ring the Sculk Tuning Bell and you are telling it the city i
     as any placed block (+40) and the city takes them back in 200 ticks, so a carpeted plaza is not a silent one.
 - **Hollow** seals the arena: a sculk veil (barrier blocks dressed as sculk vein, removed after) stands at radius 23.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: light, its field only.** Its blows break nothing
+beyond vanilla's (they break nothing). **At rest** it listens, sniffs and settles, and sculk creeps from where it
+stood: plain sculk, never sensors or shriekers (the fight's noise is the players'), never over wool or carpet (the
+quiet road stays), mended on a reset. **In the fight** vanilla's darkness is its passive.
+
 ## Model
 
 **Kept and extended.** The Warden keeps vanilla's geometry and texture (it is a rework, and players must recognise it

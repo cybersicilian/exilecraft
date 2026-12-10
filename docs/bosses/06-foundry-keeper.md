@@ -80,6 +80,13 @@ water all at once. The crew knew that, and they hung the sluices.
 - **Hollow** seals the stair at the ceiling and floor with Keeper's Seal blocks until the fight ends (#183).
 - **Fight end.** On death or reset, every temporary block (molten tiles, cast ridges) is put back.
 
+**Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The hall is Foundry stone, placed blocks
+already melt by the hall's rule, and the sluice plates, tanks and pull chains are levers, never touched. **At rest**,
+seated at its casting bench, it pours: every so often its ladle tips into a casting basin and the cast hisses as it
+goes into the quench basins. **In the fight** its heat shows in the floor: the copper grates over the lava channel
+glow brighter as its heat climbs and flare white when it does, so its heat reads from anywhere in the hall, not only
+off its body.
+
 ## Model
 
 **As built (#1967, reworked for #2045, 2026-12-03).** A GeckoLib model from
