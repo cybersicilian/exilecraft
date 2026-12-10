@@ -650,7 +650,7 @@ hash = "b56b169d0f244b32f0c9a9b58e70669c78f6a8b529b9f1e56fe2ffc028b8fa3f"
 
 [[files]]
 file = "config/seamless_loading_screen.json"
-hash = "971d0ea6caeca441f26ce393546f88988f954345ed9dfd5356ccb7ac5457e61d"
+hash = "297b55b9b3ca46ace9fc7c63717d427386110ce46b21febcc15e5e1307b41acb"
 
 [[files]]
 file = "config/seamlessores.json"

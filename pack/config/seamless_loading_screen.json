@@ -4,5 +4,6 @@
   "tintStrength": 0.35,
   "enableScreenshotBlur": true,
   "updateWorldIcon": true,
-  "saveScreenshotsByUsername": true
+  "saveScreenshotsByUsername": true,
+  "disableCamera": false
 }
