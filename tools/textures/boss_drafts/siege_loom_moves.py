@@ -308,9 +308,9 @@ def fx(t, particle=None, sound=None, **kw) -> dict:
     return out
 
 
-SPARK, ROD, CRIT = "minecraft:electric_spark", "minecraft:end_rod", "minecraft:crit"
-DUST = 'minecraft:block{block_state:"minecraft:light_gray_concrete_powder"}'
-CARDS = 'minecraft:block{block_state:"minecraft:purple_concrete"}'
+SPARK, ROD, CRIT = "exile_frontier:siege_loom/spark", "exile_frontier:siege_loom/thread_light", "exile_frontier:siege_loom/spark"
+DUST = "exile_frontier:siege_loom/fibre"
+CARDS = "exile_frontier:siege_loom/chaff"
 
 
 def effects() -> dict:
@@ -332,7 +332,7 @@ def effects() -> dict:
         for side in sides:
             m = f"mouth_{side}"
             out += [fx(0.0, sound="minecraft:block.iron_trapdoor.open", volume=1.8, pitch=0.7, note="the lid bangs open"),
-                    fx([0.3, 1.0], "minecraft:smoke", every=0.35, **{"from": m}, count=1, spread=0.1),
+                    fx([0.3, 1.0], "exile_frontier:siege_loom/lint", every=0.35, **{"from": m}, count=1, spread=0.1),
                     fx(1.2, sound="minecraft:block.piston.extend", volume=2.0, pitch=1.5, note="the stick snaps"),
                     fx(1.2, CRIT, **{"from": m}, count=10, speed=0.4, spread=0.2),
                     fx(1.21, SPARK, **{"from": m}, count=8, speed=0.3)]
@@ -341,13 +341,13 @@ def effects() -> dict:
     clips = {
         "idle": [fx(0.95, sound="minecraft:block.comparator.click", volume=0.8, pitch=0.6, note="the loop ticks a card"),
                  fx(1.0, ROD, **{"from": "lamps"}, count=1, spread=0.05)],
-        "roll": [fx([0.0, 1.4], "minecraft:smoke", every=0.35, **{"from": "wheels"}, count=1, spread=0.1),
+        "roll": [fx([0.0, 1.4], "exile_frontier:siege_loom/lint", every=0.35, **{"from": "wheels"}, count=1, spread=0.1),
                  fx(0.0, sound="minecraft:entity.minecart.riding", volume=0.9, pitch=0.6)],
         "pick_l": [brake] + picks(("l",)), "pick_r": [brake] + picks(("r",)), "pick_both": [brake] + picks(("l", "r")),
         "beat": [brake] + [fx(0.1 + 0.22 * i, sound="minecraft:block.chain.place", volume=1.4, pitch=0.6 + 0.05 * i)
                            for i in range(5)] + [
             fx(1.5, sound="minecraft:block.piston.contract", volume=2.0, pitch=0.5, note="brakes off"),
-            fx([1.5, 2.2], "minecraft:large_smoke", every=0.1, **{"from": "wheels"}, count=2, spread=0.2),
+            fx([1.5, 2.2], "exile_frontier:siege_loom/lint", every=0.1, **{"from": "wheels"}, count=2, spread=0.2),
             fx([1.5, 2.2], SPARK, every=0.1, **{"from": "wheels"}, count=2, speed=0.2),
             fx(1.85, sound="minecraft:item.mace.smash_ground_heavy", volume=2.2, pitch=0.6, note="the reed rams wire"),
             fx(1.85, CRIT, **{"from": "teeth"}, count=6, speed=0.4, spread=0.3),
@@ -363,7 +363,7 @@ def effects() -> dict:
                  fx([0.2, 1.4], ROD, every=0.2, **{"from": "foot"}, count=1, spread=0.3, up=-0.05),
                  fx(1.45, sound="minecraft:block.chain.break", volume=1.8, pitch=0.7, note="the threads snap down")],
         "drop_box": [brake] + [fx(0.15 + 0.35 * i, sound="minecraft:block.chain.step", volume=1.6, pitch=0.7) for i in range(3)] + [
-            fx([0.1, 1.1], "minecraft:white_ash", every=0.2, **{"from": "fairleads"}, count=2, spread=0.1),
+            fx([0.1, 1.1], "exile_frontier:siege_loom/fibre", every=0.2, **{"from": "fairleads"}, count=2, spread=0.1),
             fx(1.2, sound="minecraft:block.chain.break", volume=2.0, pitch=0.6, note="the chains run"),
             fx(1.4, sound="minecraft:item.mace.smash_ground_heavy", volume=2.4, pitch=0.7, note="the carriage hits the plate"),
             fx(1.4, sound="minecraft:block.anvil.land", volume=1.6, pitch=0.5),
@@ -374,10 +374,10 @@ def effects() -> dict:
         "misread": [fx(0.0, sound="minecraft:block.grindstone.use", volume=2.0, pitch=0.5, note="grinding gears"),
                     fx([0.0, 0.6], SPARK, every=0.1, **{"from": "drum"}, count=3, speed=0.3),
                     fx(0.32, sound="minecraft:block.tripwire.attach", volume=2.0, pitch=0.5, note="the sprung twang"),
-                    fx(0.4, "minecraft:large_smoke", **{"from": "needles"}, count=6, spread=0.4, up=0.03),
+                    fx(0.4, "exile_frontier:siege_loom/lint", **{"from": "needles"}, count=6, spread=0.4, up=0.03),
                     fx(1.3, sound="minecraft:block.anvil.land", volume=1.4, pitch=0.6),
                     fx(1.3, DUST, **{"from": "foot"}, ground=1, ring=2.2, count=24, speed=0.2),
-                    fx([1.5, 5.1], "minecraft:smoke", every=0.4, **{"from": "housing"}, count=1, up=0.04),
+                    fx([1.5, 5.1], "exile_frontier:siege_loom/lint", every=0.4, **{"from": "housing"}, count=1, up=0.04),
                     fx([1.5, 5.1], SPARK, every=0.6, **{"from": "drum"}, count=2, speed=0.15),
                     fx([5.3, 6.2], every=0.17, sound="minecraft:block.chain.place", volume=1.2, pitch=0.8)],
         "curtain": [fx(0.0, sound="minecraft:block.note_block.didgeridoo", volume=3.0, pitch=0.5, note="the siege horn"),
@@ -402,7 +402,7 @@ def effects() -> dict:
                    fx([0.9, 2.5], ROD, every=0.4, **{"from": "drum"}, count=3, spread=0.4),
                    fx(1.0, sound="minecraft:block.amethyst_block.resonate", volume=3.0, pitch=0.5,
                       note="the warp sheet draws tight"),
-                   fx(2.4, "minecraft:large_smoke", **{"from": "housing"}, count=12, spread=0.6, up=0.04),
+                   fx(2.4, "exile_frontier:siege_loom/lint", **{"from": "housing"}, count=12, spread=0.6, up=0.04),
                    fx([2.4, 3.5], every=0.2, sound="minecraft:block.chain.place", volume=1.4, pitch=0.7),
                    fx(3.65, sound="minecraft:item.mace.smash_ground_heavy", volume=2.0, pitch=0.7, note="it beats once"),
                    fx(3.65, CRIT, **{"from": "teeth"}, count=6, speed=0.4),
@@ -410,10 +410,10 @@ def effects() -> dict:
         "death": [fx(0.2, sound="minecraft:block.chain.break", volume=2.0, pitch=1.4, note="needles like rain on tin"),
                   fx([0.2, 0.9], CRIT, every=0.1, **{"from": "needles"}, count=3, spread=0.8, up=-0.1),
                   fx(0.6, sound="minecraft:entity.iron_golem.death", volume=2.0, pitch=0.5, note="the beam groans"),
-                  fx([0.6, 3.2], "minecraft:white_ash", every=0.3, **{"from": "girder"}, count=3, spread=0.3),
+                  fx([0.6, 3.2], "exile_frontier:siege_loom/fibre", every=0.3, **{"from": "girder"}, count=3, spread=0.3),
                   fx(2.6, sound="minecraft:item.mace.smash_ground_heavy", volume=2.0, pitch=0.6),
                   fx(2.6, DUST, **{"from": "foot"}, ground=1, ring=2.5, count=30, speed=0.25),
-                  fx([1.0, 3.8], "minecraft:large_smoke", every=0.4, **{"from": "housing"}, count=2, up=0.05)],
+                  fx([1.0, 3.8], "exile_frontier:siege_loom/lint", every=0.4, **{"from": "housing"}, count=2, up=0.05)],
     }
     return {"_doc": "What each Siege Loom clip throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx "
                     "plays it). The server keeps what lands: the shuttle and its wall, the threads, the cells, the "

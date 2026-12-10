@@ -62,6 +62,18 @@
    "_doc": "Where a bolt lands: a white-blue starburst flat on the ground, gone in a blink, seen from afar.",
    "frames": 3, "pick": "age", "life": [6, 10], "size": [0.6, 0.8],
    "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "splash": {
+   "_doc": "The loose storm's rain where it lands (LooseStormEntity): a pale storm-water bead that hops off the ground, flattens and breaks into beads.",
+   "replaces": ["minecraft:rain", "minecraft:splash"],
+   "frames": 4, "pick": "age", "life": [6, 12], "size": [0.05, 0.08], "pop": [0.04, 0.12], "gravity": 0.04,
+   "friction": 0.96, "collide": true
+  },
+  "drip": {
+   "_doc": "A drop out of the loose storm's belly: a long storm-water drop, lit at the tip, that falls and stops on the ground.",
+   "replaces": ["minecraft:falling_water"],
+   "frames": 2, "pick": "random", "life": [20, 40], "size": [0.05, 0.07], "gravity": 0.04, "friction": 0.98,
+   "collide": true
   }
  }
 }

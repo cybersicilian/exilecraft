@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -200,7 +199,7 @@ public class LooseStormEntity extends Entity implements GeoEntity {
 
     /**
      * Client: the rain splashing where it lands under the cloud (the model draws it falling), and a drip or two out of
-     * its belly. Only where the ground is in its reach.
+     * its belly, both the Orrery's own storm water (#2061). Only where the ground is in its reach.
      */
     private void rain() {
         double half = getBbWidth() / 2.0;
@@ -209,10 +208,10 @@ public class LooseStormEntity extends Entity implements GeoEntity {
             double z = getZ() + (random.nextDouble() * 2.0 - 1.0) * half * 0.6;
             int ground = level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
             if (ground > getY() || ground < getY() - RAIN_REACH) continue;
-            level().addParticle(i < 4 ? ParticleTypes.RAIN : ParticleTypes.SPLASH, x, ground + 0.05, z, 0.0, 0.0, 0.0);
+            level().addParticle(FX.get("splash"), x, ground + 0.05, z, 0.0, 0.0, 0.0);
         }
         if (random.nextInt(3) == 0) {
-            level().addParticle(ParticleTypes.FALLING_WATER, getX() + (random.nextDouble() * 2.0 - 1.0) * half,
+            level().addParticle(FX.get("drip"), getX() + (random.nextDouble() * 2.0 - 1.0) * half,
                     getY() + 0.8, getZ() + (random.nextDouble() * 2.0 - 1.0) * half * 0.7, 0.0, 0.0, 0.0);
         }
     }

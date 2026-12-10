@@ -1,0 +1,35 @@
+{
+ "_doc": "The Siege Loom's own particles (#2061): the loom's matter, apart from the Walker's gunsmoke and the Abbot's spoil. Lint off its rollers and needles, thread fibres, the punched chaff of its violet cards, the Resonance light that runs its threads, and sparks off its needles. Each is exile_frontier:siege_loom/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/siege_loom/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/siege_loom.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). The Concord Engine throws it too, from the Loom's own parts. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["siege_loom"],
+ "particles": {
+  "lint": {
+   "_doc": "Lint shaken off the rollers, the brakes and the housing: a grey-white fluff that billows, swells and thins.",
+   "replaces": ["minecraft:smoke", "minecraft:large_smoke"],
+   "frames": 4, "pick": "age", "life": [16, 30], "size": [0.12, 0.22], "scale": [0.7, 1.2, 1.6],
+   "alpha": [0.9, 0.7, 0], "gravity": -0.004, "friction": 0.9
+  },
+  "fibre": {
+   "_doc": "A loose thread fibre, curled, that drifts down turning; it rains off the fairleads and the girder.",
+   "replaces": ["minecraft:white_ash", "minecraft:block{block_state:\"minecraft:light_gray_concrete_powder\"}"],
+   "frames": 3, "pick": "random", "life": [30, 60], "size": [0.06, 0.1], "alpha": [1, 1, 0], "gravity": 0.004,
+   "friction": 0.94, "jitter": 0.004, "spin": 0.06
+  },
+  "chaff": {
+   "_doc": "A card's punched chaff: a violet fleck with its hole, fluttering down as the card loop runs out.",
+   "replaces": ["minecraft:block{block_state:\"minecraft:purple_concrete\"}"],
+   "frames": 3, "pick": "random", "life": [30, 50], "size": [0.06, 0.1], "gravity": 0.02, "friction": 0.92,
+   "jitter": 0.01, "spin": 0.08, "collide": true
+  },
+  "thread_light": {
+   "_doc": "Resonance running a thread: a blue-white glint drawn out along it, that shortens and goes out.",
+   "replaces": ["minecraft:end_rod"],
+   "frames": 4, "pick": "age", "life": [12, 24], "size": [0.08, 0.12], "friction": 0.9, "glow": true
+  },
+  "spark": {
+   "_doc": "A spark off a needle or the reed: a short chrome streak, Resonance-blue at its tail, that falls and dies.",
+   "replaces": ["minecraft:crit", "minecraft:electric_spark"],
+   "frames": 3, "pick": "age", "life": [5, 10], "size": [0.05, 0.08], "gravity": 0.03, "friction": 0.9,
+   "glow": true
+  }
+ }
+}

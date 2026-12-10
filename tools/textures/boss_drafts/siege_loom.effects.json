@@ -132,7 +132,7 @@
    },
    {
     "t": 1.0,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:siege_loom/thread_light",
     "from": "lamps",
     "count": 1,
     "spread": 0.05
@@ -144,7 +144,7 @@
      0.0,
      1.4
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.35,
     "from": "wheels",
     "count": 1,
@@ -177,7 +177,7 @@
      0.3,
      1.0
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.35,
     "from": "mouth_l",
     "count": 1,
@@ -192,7 +192,7 @@
    },
    {
     "t": 1.2,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "mouth_l",
     "count": 10,
     "speed": 0.4,
@@ -200,7 +200,7 @@
    },
    {
     "t": 1.21,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "mouth_l",
     "count": 8,
     "speed": 0.3
@@ -226,7 +226,7 @@
      0.3,
      1.0
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.35,
     "from": "mouth_r",
     "count": 1,
@@ -241,7 +241,7 @@
    },
    {
     "t": 1.2,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "mouth_r",
     "count": 10,
     "speed": 0.4,
@@ -249,7 +249,7 @@
    },
    {
     "t": 1.21,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "mouth_r",
     "count": 8,
     "speed": 0.3
@@ -275,7 +275,7 @@
      0.3,
      1.0
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.35,
     "from": "mouth_l",
     "count": 1,
@@ -290,7 +290,7 @@
    },
    {
     "t": 1.2,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "mouth_l",
     "count": 10,
     "speed": 0.4,
@@ -298,7 +298,7 @@
    },
    {
     "t": 1.21,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "mouth_l",
     "count": 8,
     "speed": 0.3
@@ -315,7 +315,7 @@
      0.3,
      1.0
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.35,
     "from": "mouth_r",
     "count": 1,
@@ -330,7 +330,7 @@
    },
    {
     "t": 1.2,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "mouth_r",
     "count": 10,
     "speed": 0.4,
@@ -338,7 +338,7 @@
    },
    {
     "t": 1.21,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "mouth_r",
     "count": 8,
     "speed": 0.3
@@ -394,7 +394,7 @@
      1.5,
      2.2
     ],
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.1,
     "from": "wheels",
     "count": 2,
@@ -405,7 +405,7 @@
      1.5,
      2.2
     ],
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "every": 0.1,
     "from": "wheels",
     "count": 2,
@@ -420,7 +420,7 @@
    },
    {
     "t": 1.85,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "teeth",
     "count": 6,
     "speed": 0.4,
@@ -455,7 +455,7 @@
    },
    {
     "t": 0.72,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:siege_loom/thread_light",
     "from": "card",
     "count": 6,
     "spread": 1.2
@@ -477,7 +477,7 @@
    },
    {
     "t": 0.2,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "needles",
     "count": 10,
     "spread": 0.6,
@@ -497,7 +497,7 @@
      0.2,
      1.4
     ],
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:siege_loom/thread_light",
     "every": 0.2,
     "from": "foot",
     "count": 1,
@@ -543,7 +543,7 @@
      0.1,
      1.1
     ],
-    "particle": "minecraft:white_ash",
+    "particle": "exile_frontier:siege_loom/fibre",
     "every": 0.2,
     "from": "fairleads",
     "count": 2,
@@ -571,7 +571,7 @@
    },
    {
     "t": 1.4,
-    "particle": "minecraft:block{block_state:\"minecraft:light_gray_concrete_powder\"}",
+    "particle": "exile_frontier:siege_loom/fibre",
     "from": "foot",
     "ground": 1,
     "ring": 2.5,
@@ -581,7 +581,7 @@
    },
    {
     "t": 1.4,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "housing",
     "count": 6,
     "speed": 0.4
@@ -611,7 +611,7 @@
      0.0,
      0.6
     ],
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "every": 0.1,
     "from": "drum",
     "count": 3,
@@ -626,7 +626,7 @@
    },
    {
     "t": 0.4,
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "from": "needles",
     "count": 6,
     "spread": 0.4,
@@ -640,7 +640,7 @@
    },
    {
     "t": 1.3,
-    "particle": "minecraft:block{block_state:\"minecraft:light_gray_concrete_powder\"}",
+    "particle": "exile_frontier:siege_loom/fibre",
     "from": "foot",
     "ground": 1,
     "ring": 2.2,
@@ -652,7 +652,7 @@
      1.5,
      5.1
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.4,
     "from": "housing",
     "count": 1,
@@ -663,7 +663,7 @@
      1.5,
      5.1
     ],
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "every": 0.6,
     "from": "drum",
     "count": 2,
@@ -715,7 +715,7 @@
      0.6,
      4.5
     ],
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:siege_loom/thread_light",
     "every": 0.25,
     "from": "drum",
     "count": 2,
@@ -726,7 +726,7 @@
      1.0,
      4.8
     ],
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:siege_loom/thread_light",
     "every": 0.3,
     "from": "lamps",
     "count": 1,
@@ -739,7 +739,7 @@
      0.4,
      2.4
     ],
-    "particle": "minecraft:block{block_state:\"minecraft:purple_concrete\"}",
+    "particle": "exile_frontier:siege_loom/chaff",
     "every": 0.1,
     "from": "drum",
     "count": 6,
@@ -773,7 +773,7 @@
    },
    {
     "t": 4.5,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:siege_loom/thread_light",
     "from": "lamps",
     "count": 10,
     "speed": 0.15
@@ -789,7 +789,7 @@
    },
    {
     "t": 0.62,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "housing",
     "count": 10,
     "speed": 0.3
@@ -830,7 +830,7 @@
      0.9,
      2.5
     ],
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:siege_loom/thread_light",
     "every": 0.4,
     "from": "drum",
     "count": 3,
@@ -845,7 +845,7 @@
    },
    {
     "t": 2.4,
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "from": "housing",
     "count": 12,
     "spread": 0.6,
@@ -870,7 +870,7 @@
    },
    {
     "t": 3.65,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "teeth",
     "count": 6,
     "speed": 0.4
@@ -895,7 +895,7 @@
      0.2,
      0.9
     ],
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "every": 0.1,
     "from": "needles",
     "count": 3,
@@ -914,7 +914,7 @@
      0.6,
      3.2
     ],
-    "particle": "minecraft:white_ash",
+    "particle": "exile_frontier:siege_loom/fibre",
     "every": 0.3,
     "from": "girder",
     "count": 3,
@@ -928,7 +928,7 @@
    },
    {
     "t": 2.6,
-    "particle": "minecraft:block{block_state:\"minecraft:light_gray_concrete_powder\"}",
+    "particle": "exile_frontier:siege_loom/fibre",
     "from": "foot",
     "ground": 1,
     "ring": 2.5,
@@ -940,7 +940,7 @@
      1.0,
      3.8
     ],
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.4,
     "from": "housing",
     "count": 2,
