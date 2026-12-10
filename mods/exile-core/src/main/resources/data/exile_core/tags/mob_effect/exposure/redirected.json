@@ -1,0 +1,7 @@
+{
+  "_comment": "Effects never applied to a player, on either side, so they never show: an exile/exposure 'effect' source doses its sickness in their stead (#2953, body/EffectExposure).",
+  "replace": false,
+  "values": [
+    "#exile_core:exposure/radiation"
+  ]
+}

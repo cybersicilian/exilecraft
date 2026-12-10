@@ -159,8 +159,8 @@ adds no second uranium:
 - Six recipes are off. Shard to raw and raw to shard would dupe through crushing: nine ChemLib nuggets would make a
   raw uranium that crushes to 1.75 ingots. The raw-uranium block pair and ore-to-raw smelting are off too.
 - `radrock_uranium_ore` becomes the Toxic Caves' uranium deposit: Act 8, Mining 55, `hook` on the Act 8 mining tier.
-- AC's Irradiated effect is a second radiation status beside Core's planned hazard. It is a `hook` row:
-  `mechanic:alexscaves:irradiated`.
+- AC's Irradiated effect never lands on a player: each second it would have lasted doses Core's radiation sickness by
+  its level, so the pack has one radiation status (`mechanic:alexscaves:irradiated`, built in #2953).
 - No `material-roles.md` row changes: uranium stays "fission fuel". Neodymium is new, with its own verb, polarity:
   magnets push or pull up to 27 metal blocks, and the Magnetic Caves' crystals supply it. Nickel keeps "coils and
   motors".
@@ -228,8 +228,8 @@ Tremorzilla atomica.
 - gear: put `alexscaves:radrock_uranium_ore` in the Act 8 mining tier tag. Tinkers material and modifier candidates:
   tectonic shard, heavy bone, tough hide, heart of iron, heavyweight, telecore, neodymium, shadow silk, pure darkness,
   corrodent teeth and sweet tooth, with the modifier ideas in the cut rows.
-- late-tech: make Core's radiation hazard apply `alexscaves:irradiated`, so the pack has one radiation status. The
-  hazmat set is cut for Tinkers lead lining.
+- late-tech: done (#2953): `alexscaves:irradiated` doses Core's radiation sickness in its stead, one radiation status.
+  The hazmat set is cut for Tinkers lead lining.
 - food: review `foods/alexscaves.json`. Have candy-block bites read the table (`mechanic:alexscaves:edible_terrain`).
 - bosses: plans for the six bosses above. Bestiary pages in Exile Frontier for the 43 mobs.
 - fishing: Tide could add lanternfish, tripodfish, radgill and sweetish fish to its cave catch tables (#322).

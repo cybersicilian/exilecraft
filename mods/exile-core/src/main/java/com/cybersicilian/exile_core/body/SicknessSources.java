@@ -39,7 +39,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * food poisoning, starving hurts the torso, and the {@link ExposureTable} sources build lung sickness (smoke, mining
  * dust, ash air), Resonance sickness (working Arcana machines), radiation sickness (a dose from fission,
  * {@link RadiationDose}) and pressure sickness (the Deep, #1170); {@code area} sources dose by place, a band at a time
- * ({@link AreaExposure}).
+ * ({@link AreaExposure}); {@code effect} sources stand in for another mod's status effect ({@link EffectExposure}).
  * Exposure fades in clean air. Infection is the body's own
  * ({@link BodyEvents}).
  */
@@ -119,6 +119,12 @@ public final class SicknessSources {
             double n = carried(player, s);
             if (n <= 0) continue;
             expose(player, s, s.amount() * n);
+            topped.add(s.sickness());
+        }
+        for (Source s : ExposureTable.INSTANCE.sources(Trigger.EFFECT)) {
+            int levels = EffectExposure.levels(player, s);
+            if (levels == 0) continue;
+            expose(player, s, s.amount() * levels);
             topped.add(s.sickness());
         }
         ExileBody.data(player).sicknesses.airOut(1, ExileBody.cfg(), topped);

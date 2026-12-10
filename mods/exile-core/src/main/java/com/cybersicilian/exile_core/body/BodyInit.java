@@ -66,6 +66,7 @@ public final class BodyInit {
         }
         NeoForge.EVENT_BUS.register(new BodyEvents());
         NeoForge.EVENT_BUS.register(new SicknessSources());
+        NeoForge.EVENT_BUS.register(new EffectExposure());   // Alex's Caves' Irradiated becomes radiation sickness (#2953)
         NeoForge.EVENT_BUS.register(new MetalLoad());   // mercury and arsenic eaten (#981)
         ResonanceVisions.init();   // Resonance sickness's private hallucinations (#2421)
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(ExposureTable.INSTANCE));

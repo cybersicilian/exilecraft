@@ -1,0 +1,14 @@
+{
+  "_comment": "Alex's Caves' Irradiated becomes radiation sickness (#2953, ledger mechanic:alexscaves:irradiated): uranium carried, unrefined waste, the fallout of a broken radioactive block or a critical nuclear furnace, nukes, radgill, the raygun and Tremorzilla still 'irradiate', but the effect never lands on a player (#exile_core:exposure/redirected); each second it would have lasted doses radiation sickness by its level. Lead lining cuts it as it cuts the reactor's; a Raycat or a cure that removes Irradiated ends the dose still to come.",
+  "sources": [
+    {
+      "_comment": "Level I (a pocket of uranium, waste underfoot, radgill): about 33 minutes of it sets radiation sickness in, so a 90-second brush is a twentieth of the way; Level III (Tremorzilla's beam, 5 minutes) nearly half; a nuke's high levels do it in minutes.",
+      "sickness": "radiation_sickness",
+      "trigger": "effect",
+      "effects": "#exile_core:exposure/radiation",
+      "amount": 0.0005,
+      "protected_by": "#exile_core:radiation_shielding",
+      "protection": 0.9
+    }
+  ]
+}

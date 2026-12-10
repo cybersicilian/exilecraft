@@ -1,0 +1,7 @@
+{
+  "_comment": "Other mods' radiation effects that dose Exile Core's radiation sickness in their stead (#2953; exile/exposure/alexscaves.json, body/EffectExposure). One radiation status in the pack.",
+  "replace": false,
+  "values": [
+    {"id": "alexscaves:irradiated", "required": false}
+  ]
+}

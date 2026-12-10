@@ -16,6 +16,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -36,21 +37,33 @@ import net.minecraft.world.level.block.Block;
  * A {@code carried} source may name a {@code "state"}: an id registered with {@link SicknessSources#carriedState}, a
  * measure of the stack's own state from 0 to 1 that weighs each item, so a spent fuel rod doses more than a fresh one
  * (#2821). A state nobody registered weighs nothing: the row sleeps without its mod.
+ * {@code effect} stands the body's exposure in for another mod's status effect (#2953): each effect of the
+ * {@code effects} tag that would have reached the player doses {@code amount} each second per level for as long as it
+ * would have lasted ({@link EffectExposure}; it names no {@code blocks}). List the tag in
+ * {@code #exile_core:exposure/redirected} too, so the effect itself never lands on a player and never shows.
  * Worn armour in {@code protected_by} cuts it by {@code protection}.
  */
 public final class ExposureTable extends SimpleJsonResourceReloadListener {
     public static final ExposureTable INSTANCE = new ExposureTable();
 
-    public enum Trigger { NEAR, BREAKING, USING, RADIATING, AREA, CARRIED }
+    public enum Trigger { NEAR, BREAKING, USING, RADIATING, AREA, CARRIED, EFFECT }
 
     /**
-     * One exposure source; {@code blocks} is null for an {@code area} or {@code carried} source, {@code where} for every
-     * source but {@code area}, and {@code items} for every source but {@code carried}; {@code state} is null unless a
-     * {@code carried} source weighs its items by their state (#2821).
+     * One exposure source; {@code blocks} is null for an {@code area}, {@code carried} or {@code effect} source,
+     * {@code where} for every source but {@code area}, {@code items} for every source but {@code carried}, and
+     * {@code effects} for every source but {@code effect}; {@code state} is null unless a {@code carried} source weighs
+     * its items by their state (#2821).
      */
     public record Source(Sickness sickness, Trigger trigger, TagKey<Block> blocks, int radius, double amount,
                          boolean underground, TagKey<Item> protectedBy, double protection, AreaExposure.Where where,
-                         TagKey<Item> items, ResourceLocation state) {
+                         TagKey<Item> items, ResourceLocation state, TagKey<MobEffect> effects) {
+        /** A source that stands in for no status effect (every trigger but {@code effect}). */
+        public Source(Sickness sickness, Trigger trigger, TagKey<Block> blocks, int radius, double amount,
+                      boolean underground, TagKey<Item> protectedBy, double protection, AreaExposure.Where where,
+                      TagKey<Item> items, ResourceLocation state) {
+            this(sickness, trigger, blocks, radius, amount, underground, protectedBy, protection, where, items, state, null);
+        }
+
         /** A source that weighs every item alike (no {@code state}). */
         public Source(Sickness sickness, Trigger trigger, TagKey<Block> blocks, int radius, double amount,
                       boolean underground, TagKey<Item> protectedBy, double protection, AreaExposure.Where where,
@@ -85,12 +98,14 @@ public final class ExposureTable extends SimpleJsonResourceReloadListener {
         TagKey<Item> shield = o.has("protected_by") ? TagKey.create(Registries.ITEM, tagId(GsonHelper.getAsString(o, "protected_by"))) : null;
         boolean area = t == Trigger.AREA;
         boolean carried = t == Trigger.CARRIED;
-        TagKey<Block> blocks = area || carried ? null : TagKey.create(Registries.BLOCK, tagId(GsonHelper.getAsString(o, "blocks")));
+        boolean effect = t == Trigger.EFFECT;
+        TagKey<Block> blocks = area || carried || effect ? null : TagKey.create(Registries.BLOCK, tagId(GsonHelper.getAsString(o, "blocks")));
         TagKey<Item> items = carried ? TagKey.create(Registries.ITEM, tagId(GsonHelper.getAsString(o, "items"))) : null;
+        TagKey<MobEffect> effects = effect ? TagKey.create(Registries.MOB_EFFECT, tagId(GsonHelper.getAsString(o, "effects"))) : null;
         return new Source(s, t, blocks, GsonHelper.getAsInt(o, "radius", 0), GsonHelper.getAsDouble(o, "amount"),
                 GsonHelper.getAsBoolean(o, "underground", false), shield, GsonHelper.getAsDouble(o, "protection", 0),
                 area ? AreaExposure.parse(o) : null, items,
-                carried && o.has("state") ? ResourceLocation.parse(GsonHelper.getAsString(o, "state")) : null);
+                carried && o.has("state") ? ResourceLocation.parse(GsonHelper.getAsString(o, "state")) : null, effects);
     }
 
     static ResourceLocation tagId(String s) {
