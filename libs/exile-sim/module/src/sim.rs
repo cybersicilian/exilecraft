@@ -1,5 +1,7 @@
 //! A world taken out of its rows and put back, and the two ways a season turns.
 
+use exile_sim_rules::econ::far;
+use exile_sim_rules::econ::trade::{Season as Trade, Town};
 use exile_sim_rules::realm::calc::geo::Geo;
 use exile_sim_rules::realm::config::TurnConfig;
 use exile_sim_rules::realm::event::RealmEvent;
@@ -129,6 +131,11 @@ impl Sim {
     /// The story's view of this world (#2437): its records as they stand, and `history`, every season's events so far.
     pub fn story<R>(&self, history: &[RealmEvent], f: impl FnOnce(&StoryWorld) -> R) -> R {
         f(&StoryWorld::new(&self.state, &self.view, &self.geo, &self.config, history))
+    }
+
+    /// A season of the far towns' trade (#1920) on the records as they now stand, from `kept`, last season's rows.
+    pub fn far(&self, kept: &[Town]) -> (Vec<Town>, Trade) {
+        far::season(&self.state, &self.view, &self.geo, &self.config, kept)
     }
 
     /// The world's seed, for the season's dice in the economy's rows.

@@ -6,6 +6,7 @@
 
 mod contract;
 mod econ;
+mod far;
 mod rows;
 mod seasons;
 mod sim;
@@ -177,6 +178,7 @@ pub fn open(ctx: &ReducerContext, world: u64, turn: i32) -> Result<(), String> {
         ctx.db.deed().id().delete(d.id);
     }
     story::rewound(ctx, w.id, turn);
+    far::rewound(ctx, w.id);
     w.turn = turn;
     w.opened = rows::OWN_TURN;
     w.show(1, 0);
@@ -238,6 +240,7 @@ pub(crate) fn season(ctx: &ReducerContext, w: &mut World, report: &str) -> Resul
         sim.live(report, acts)?
     };
     w.turn = sim.turn();
+    far::trade(ctx, w.id, &sim); // the far towns trade the season through (#1920)
     ctx.db.season().insert(Season { id: 0, world: w.id, turn: w.turn, events });
     write(ctx, w, &sim);
     for l in ctx.db.ledger().by_turn().filter((w.id, i32::MIN..(w.turn - KEPT))).collect::<Vec<_>>() {

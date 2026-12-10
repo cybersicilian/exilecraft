@@ -6,8 +6,8 @@ web UI so I can see this info even if I'm NOT in game."
 
 Status (2026-12-03): **the first loop is built and unit-tested, not yet seen in a world.** Who lives in a town now sets
 what it wants, that sets its prices, and every shop, link, merchant and wage reads those prices. The economy's web page
-reads a snapshot the game writes each day. Off-screen trade between towns nobody visits has its rules in Rust, not yet
-called by the module. Open work is under § Open work.
+reads a snapshot the game writes each day. Off-screen trade between the realm's far towns runs in the module after
+every season (#1920, § Realm towns nobody visits). Open work is under § Open work.
 
 ## What was already there
 
@@ -109,6 +109,17 @@ is not for sale at any price; the tray for it shows sold out. Wants have no rese
 | Town and town (near players or not) | Commons' daily step along each link | Midpoint of the two prices, less loss and toll; food and staples on the tab |
 | Merchant and town | At the square | Buys at the town's price, sells where it fetches most per day walked |
 | Realm towns nobody visits | The off-screen simulation, each season | The same curves, as rows (below) |
+
+### Realm towns nobody visits
+
+After each season a world turns, the towns of its records trade a season's grain along their ties (towns on the same
+or neighbouring land), under the realms' law on the roads (#1920; rules `econ::far`, module `far`, table `realm_far`).
+The law is Java `TradeLaw`'s, ported: free within a realm, between allies and across land no realm holds; tolled by
+standing, 2‰ a point below 60, at most 250‰; shut by war or by an embargo at standing -60 or below. Each town's land
+grows 0.85 to 1.35 times what its people eat, a famine (the history's fed 450) about half of that; each keeps its stores
+and purse from season to season, starting from its target and its treasury. So a far famine shows as dear grain and a
+draining purse, eased by open neighbours and kept dear by an embargo. It changes nothing in the records: the world turn
+and its golden histories stay as they are (as `TradeLaw` does), and the player's towns trade in the economy's database.
 
 ### Purses
 
@@ -312,7 +323,7 @@ Recorded in `docs/progression/DESIGN-CALLS.md` § The economy's needs and wants.
 ## Open work
 
 - #1459: call `RegionalStaples` so towns' land gives them cheap staples and price gaps.
-- #1920: the module's town rows and a seasonal reducer calling `econ::trade::season`; far famines as rumours.
+- #1920: far famines as rumours (the trade itself runs, `econ::far`; `my_far_towns` holds each town's prices).
 - #2123: the market board. #2124: wants in talk. #2125: price slips. #2126: the short haggle.
 - #2127: the web page follows the economy's database on Maincloud (wired and run locally; publishing waits on Ian).
 - #2206 terrain travel time, #2207 spoil rates, #2208 mood from the sim, #2210 seats and hired hands, #2211 townsfolk
