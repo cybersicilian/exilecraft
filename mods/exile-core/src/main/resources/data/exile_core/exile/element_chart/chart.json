@@ -149,7 +149,9 @@
     },
     "Rs": {
       "fantasy": true,
-      "canonical": [],
+      "canonical": [
+        "exile_core:resonium_dust"
+      ],
       "glimpse": [
         "exile_core:starglass_shard"
       ],
@@ -161,7 +163,9 @@
     },
     "Tn": {
       "fantasy": true,
-      "canonical": [],
+      "canonical": [
+        "exile_core:tensium_dust"
+      ],
       "colour": "8A6CFF",
       "skill": [
         "arcana",
@@ -170,7 +174,9 @@
     },
     "Py": {
       "fantasy": true,
-      "canonical": [],
+      "canonical": [
+        "exile_core:pyrrhium_dust"
+      ],
       "colour": "8A6CFF",
       "skill": [
         "arcana",
@@ -179,7 +185,9 @@
     },
     "Fg": {
       "fantasy": true,
-      "canonical": [],
+      "canonical": [
+        "exile_core:fulgurium_dust"
+      ],
       "colour": "8A6CFF",
       "skill": [
         "arcana",
@@ -188,7 +196,9 @@
     },
     "Px": {
       "fantasy": true,
-      "canonical": [],
+      "canonical": [
+        "exile_core:prismium_dust"
+      ],
       "colour": "8A6CFF",
       "skill": [
         "arcana",
@@ -197,7 +207,9 @@
     },
     "Nl": {
       "fantasy": true,
-      "canonical": [],
+      "canonical": [
+        "exile_core:nullium_dust"
+      ],
       "colour": "8A6CFF",
       "skill": [
         "arcana",
