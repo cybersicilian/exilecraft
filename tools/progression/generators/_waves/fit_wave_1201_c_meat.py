@@ -57,9 +57,6 @@ SKIP_WORDS = ("summon", "peacemaker", "_player", "follower")
 # an undead witch's cat; a cow variant that drops beef; a boss with its own feast; the quest ram (one per world)
 SKIP = {"enderzoology:wither_cat", "meadow:wooly_cow", "twilightforest:minoshroom", "twilightforest:quest_ram"}
 SMALL = {"Rodentia", "Lagomorpha", "Eulipotyphla", "Chiroptera", "Cingulata"}
-EXTRA = {"crittersandcompanions:otter": "predator", "crittersandcompanions:red_panda": "predator",
-         "crittersandcompanions:ferret": "predator", "crittersandcompanions:shima_enaga": "fowl",
-         "hybrid_birds:peacock": "fowl", "hybrid_birds:swan": "fowl"}  # no Systema rows yet (#1498): placed by hand
 COUNT = {"game": (1, 2), "predator": (1, 2), "small_game": (1, 1), "fowl": (1, 1), "reptile": (1, 2)}
 MEATY = ("meat", "beef", "pork", "mutton", "chicken", "venison", "ribs", "fillet", "steak", "_cut", "haunch",
          "drumstick", "bushmeat", "morsel", "raw_")
@@ -110,7 +107,7 @@ def has_meat(tables, key, depth=0):
 
 def animals(tables):
     genera = json.load(open(os.path.join(TAXA, "genera.json"), encoding="utf-8"))
-    found = dict(EXTRA)
+    found = {}
     for f in sorted(glob.glob(os.path.join(TAXA, "species", "*.json"))):
         ns = os.path.basename(f)[:-5]
         if ns in OWNED_ELSEWHERE:
