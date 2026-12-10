@@ -1,0 +1,404 @@
+{
+ "_doc": "Written by arc_tyrant_moves.py; edit that, not this.",
+ "points": {
+  "claws": {
+   "left_spark": [
+    0,
+    0,
+    0
+   ],
+   "right_spark": [
+    0,
+    0,
+    0
+   ]
+  },
+  "right_claw": {
+   "right_spark": [
+    0,
+    0,
+    0
+   ]
+  },
+  "left_claw": {
+   "left_spark": [
+    0,
+    0,
+    0
+   ]
+  },
+  "crown": {
+   "crown": [
+    0,
+    2,
+    0
+   ]
+  },
+  "coil": {
+   "coil": [
+    0,
+    0,
+    -6
+   ]
+  },
+  "tail": {
+   "tail_3": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": [
+     0,
+     1.5
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "claws",
+    "every": 0.5,
+    "count": 1,
+    "spread": 0.1
+   },
+   {
+    "t": [
+     0,
+     1.5
+    ],
+    "particle": "exile_frontier:arc_tyrant/static_mote",
+    "from": "tail",
+    "every": 0.5,
+    "count": 1,
+    "spread": 0.3
+   }
+  ],
+  "earthed_idle": [
+   {
+    "t": [
+     0,
+     1.2
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "tail",
+    "every": 0.3,
+    "ground": 1,
+    "count": 3,
+    "spread": 0.4
+   }
+  ],
+  "summon": [
+   {
+    "t": 0,
+    "sound": "minecraft:entity.lightning_bolt.thunder",
+    "volume": 4.0,
+    "pitch": 0.8
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "tail",
+    "ground": 1,
+    "ring": 2.5,
+    "count": 30,
+    "speed": 0.3
+   },
+   {
+    "t": 2.6,
+    "sound": "minecraft:entity.lightning_bolt.impact",
+    "volume": 3.0,
+    "pitch": 1.2
+   },
+   {
+    "t": 2.6,
+    "particle": "exile_frontier:arc_tyrant/crown_flare",
+    "from": "crown",
+    "count": 1
+   }
+  ],
+  "leader": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.beacon.power_select",
+    "volume": 2.0,
+    "pitch": 1.6
+   },
+   {
+    "t": [
+     0,
+     1.9
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "claws",
+    "every": 0.1,
+    "count": 2,
+    "spread": 0.15
+   },
+   {
+    "t": [
+     1.0,
+     1.9
+    ],
+    "particle": "exile_frontier:arc_tyrant/static_mote",
+    "from": "crown",
+    "every": 0.2,
+    "count": 2,
+    "spread": 0.6
+   }
+  ],
+  "landfall": [
+   {
+    "t": 0,
+    "sound": "minecraft:entity.lightning_bolt.impact",
+    "volume": 3.0,
+    "pitch": 0.8
+   },
+   {
+    "t": 0.2,
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "claws",
+    "ground": 1,
+    "ring": 2.0,
+    "count": 24,
+    "speed": 0.25
+   }
+  ],
+  "earthed_fall": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 3.0,
+    "pitch": 0.7
+   },
+   {
+    "t": [
+     0.3,
+     1.0
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "tail",
+    "every": 0.1,
+    "ground": 1,
+    "count": 4,
+    "spread": 0.5
+   }
+  ],
+  "swat": [
+   {
+    "t": [
+     0,
+     0.75
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "right_claw",
+    "every": 0.1,
+    "count": 2,
+    "spread": 0.1
+   },
+   {
+    "t": 0.75,
+    "sound": "minecraft:entity.lightning_bolt.impact",
+    "volume": 2.0,
+    "pitch": 1.4
+   },
+   {
+    "t": 1.05,
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "right_claw",
+    "count": 14,
+    "spread": 0.3,
+    "speed": 0.25
+   }
+  ],
+  "recoil": [
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.beacon.activate",
+    "volume": 3.0,
+    "pitch": 1.2
+   },
+   {
+    "t": 1.1,
+    "particle": "exile_frontier:arc_tyrant/crown_flare",
+    "from": "crown",
+    "count": 1
+   },
+   {
+    "t": 1.1,
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "claws",
+    "count": 16,
+    "spread": 0.4,
+    "speed": 0.3
+   }
+  ],
+  "lash": [
+   {
+    "t": [
+     0,
+     1.25
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "claws",
+    "every": 0.1,
+    "count": 2,
+    "spread": 0.15
+   },
+   {
+    "t": 1.55,
+    "sound": "minecraft:entity.lightning_bolt.impact",
+    "volume": 3.0,
+    "pitch": 1.0
+   },
+   {
+    "t": 1.55,
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "claws",
+    "count": 20,
+    "spread": 0.3,
+    "speed": 0.3
+   }
+  ],
+  "trip": [
+   {
+    "t": [
+     0.4,
+     1.5
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "left_claw",
+    "every": 0.1,
+    "count": 1,
+    "spread": 0.05
+   }
+  ],
+  "charged_air": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "volume": 2.5,
+    "pitch": 1.4
+   },
+   {
+    "t": [
+     0.6,
+     2.0
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "claws",
+    "every": 0.1,
+    "count": 3,
+    "spread": 0.2
+   },
+   {
+    "t": [
+     0.6,
+     2.0
+    ],
+    "particle": "exile_frontier:arc_tyrant/static_mote",
+    "from": "coil",
+    "every": 0.2,
+    "count": 3,
+    "spread": 1.0
+   }
+  ],
+  "crown_charge": [
+   {
+    "t": [
+     1.0,
+     19.9
+    ],
+    "particle": "exile_frontier:arc_tyrant/static_mote",
+    "from": "crown",
+    "every": 0.5,
+    "count": 2,
+    "spread": 1.0
+   },
+   {
+    "t": [
+     1.0,
+     19.9
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "claws",
+    "every": 0.5,
+    "count": 2,
+    "spread": 0.2
+   }
+  ],
+  "grand_fall": [
+   {
+    "t": 0,
+    "sound": "minecraft:entity.lightning_bolt.thunder",
+    "volume": 3.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 2.2,
+    "sound": "minecraft:entity.generic.explode",
+    "volume": 3.0,
+    "pitch": 0.7
+   },
+   {
+    "t": 2.2,
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "tail",
+    "ground": 1,
+    "ring": 4.0,
+    "count": 60,
+    "speed": 0.4,
+    "up": 0.1
+   }
+  ],
+  "ground_fault": [
+   {
+    "t": [
+     0,
+     1.0
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "tail",
+    "every": 0.1,
+    "ground": 1,
+    "count": 4,
+    "spread": 0.6
+   }
+  ],
+  "death": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 4.0,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.7,
+     2.8
+    ],
+    "particle": "exile_frontier:arc_tyrant/crown_flare",
+    "from": "crown",
+    "every": 0.3,
+    "count": 1
+   },
+   {
+    "t": [
+     0,
+     3.5
+    ],
+    "particle": "exile_frontier:arc_tyrant/arc_spark",
+    "from": "coil",
+    "every": 0.25,
+    "count": 2,
+    "spread": 0.6
+   },
+   {
+    "t": 3.8,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 3.0,
+    "pitch": 0.6
+   }
+  ]
+ }
+}

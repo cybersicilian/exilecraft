@@ -1,0 +1,570 @@
+{
+ "tail_3": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "tail_2": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "tail_1": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "tail_collar": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "tail_collar_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "skirt": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "chest": {
+  "material": "storm_cloud",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "split"
+ },
+ "coil": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split"
+ },
+ "coil_bindings": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "chest_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "chest_patina": {
+  "material": "verdigris",
+  "finish": [
+   "worn"
+  ]
+ },
+ "yoke": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "yoke_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "yoke_patina": {
+  "material": "verdigris",
+  "finish": [
+   "worn"
+  ]
+ },
+ "neck": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "neck_porcelain": {
+  "material": "fired_clay",
+  "finish": [
+   "chipped",
+   "frost"
+  ]
+ },
+ "neck_bands": {
+  "material": "enamel",
+  "finish": [
+   "chipped",
+   "frost"
+  ]
+ },
+ "head": {
+  "material": "storm_cloud",
+  "finish": [
+   "seams"
+  ],
+  "cracks": "split"
+ },
+ "head_rims": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "eye": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "jaw": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "head_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "crown": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "crown_seg_0": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split"
+ },
+ "crown_lamp_0": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "crown_seg_1": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split",
+  "same": "crown_seg_0"
+ },
+ "crown_lamp_1": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "crown_seg_2": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split",
+  "same": "crown_seg_0"
+ },
+ "crown_lamp_2": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "crown_seg_3": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split",
+  "same": "crown_seg_0"
+ },
+ "crown_lamp_3": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "crown_seg_4": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split",
+  "same": "crown_seg_0"
+ },
+ "crown_lamp_4": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "crown_seg_5": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split",
+  "same": "crown_seg_0"
+ },
+ "crown_lamp_5": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "crown_seg_6": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split",
+  "same": "crown_seg_0"
+ },
+ "crown_lamp_6": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "crown_seg_7": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split",
+  "same": "crown_seg_0"
+ },
+ "crown_lamp_7": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "left_arm": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "left_shoulder_porcelain": {
+  "material": "fired_clay",
+  "finish": [
+   "chipped",
+   "frost"
+  ]
+ },
+ "left_shoulder_bands": {
+  "material": "enamel",
+  "finish": [
+   "chipped",
+   "frost"
+  ]
+ },
+ "left_arm_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "left_arm_patina": {
+  "material": "verdigris",
+  "finish": [
+   "worn"
+  ]
+ },
+ "left_forearm": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "left_elbow_porcelain": {
+  "material": "fired_clay",
+  "finish": [
+   "chipped",
+   "frost"
+  ]
+ },
+ "left_elbow_bands": {
+  "material": "enamel",
+  "finish": [
+   "chipped",
+   "frost"
+  ]
+ },
+ "left_forearm_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "left_forearm_patina": {
+  "material": "verdigris",
+  "finish": [
+   "worn"
+  ]
+ },
+ "left_claw": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split"
+ },
+ "left_claw_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "left_claw_patina": {
+  "material": "verdigris",
+  "finish": [
+   "worn"
+  ]
+ },
+ "left_prong_a": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "left_tip_a": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "left_prong_b": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "left_tip_b": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "left_spark": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none"
+ },
+ "right_arm": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "same": "left_arm"
+ },
+ "right_shoulder_porcelain": {
+  "material": "fired_clay",
+  "finish": [
+   "chipped",
+   "frost"
+  ],
+  "same": "left_shoulder_porcelain"
+ },
+ "right_shoulder_bands": {
+  "material": "enamel",
+  "finish": [
+   "chipped",
+   "frost"
+  ],
+  "same": "left_shoulder_bands"
+ },
+ "right_arm_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ],
+  "same": "left_arm_bolts"
+ },
+ "right_arm_patina": {
+  "material": "verdigris",
+  "finish": [
+   "worn"
+  ],
+  "same": "left_arm_patina"
+ },
+ "right_forearm": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "same": "left_forearm"
+ },
+ "right_elbow_porcelain": {
+  "material": "fired_clay",
+  "finish": [
+   "chipped",
+   "frost"
+  ],
+  "same": "left_elbow_porcelain"
+ },
+ "right_elbow_bands": {
+  "material": "enamel",
+  "finish": [
+   "chipped",
+   "frost"
+  ],
+  "same": "left_elbow_bands"
+ },
+ "right_forearm_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ],
+  "same": "left_forearm_bolts"
+ },
+ "right_forearm_patina": {
+  "material": "verdigris",
+  "finish": [
+   "worn"
+  ],
+  "same": "left_forearm_patina"
+ },
+ "right_claw": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "cracks": "split",
+  "same": "left_claw"
+ },
+ "right_claw_bolts": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ],
+  "same": "left_claw_bolts"
+ },
+ "right_claw_patina": {
+  "material": "verdigris",
+  "finish": [
+   "worn"
+  ],
+  "same": "left_claw_patina"
+ },
+ "right_prong_a": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "same": "left_prong_a"
+ },
+ "right_tip_a": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none",
+  "same": "left_tip_a"
+ },
+ "right_prong_b": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "same": "left_prong_b"
+ },
+ "right_tip_b": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none",
+  "same": "left_tip_b"
+ },
+ "right_spark": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "cracks": "none",
+  "same": "left_spark"
+ }
+}

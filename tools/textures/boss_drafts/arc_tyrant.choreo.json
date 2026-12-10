@@ -1,0 +1,7794 @@
+{
+ "_doc": "Written by arc_tyrant_moves.py; edit that, not this.",
+ "model": "arc_tyrant",
+ "fps": 20,
+ "springs": {
+  "tail_1": {
+   "driver": "chest",
+   "stiffness": 50,
+   "damping": 5,
+   "gain": 0.1,
+   "limit": 16,
+   "except": [
+    "earthed_idle"
+   ]
+  },
+  "left_claw": {
+   "driver": "left_forearm",
+   "stiffness": 90,
+   "damping": 7,
+   "gain": 0.07,
+   "limit": 12
+  },
+  "right_claw": {
+   "driver": "right_forearm",
+   "stiffness": 90,
+   "damping": 7,
+   "gain": 0.07,
+   "limit": 12
+  }
+ },
+ "clips": {
+  "idle": {
+   "length": 2.0,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        4.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -4.304,
+        0,
+        2.787
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -5.997,
+        0,
+        -0.117
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        2.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -2.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -2.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        2.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        0.0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.25,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        4.243,
+        0,
+        2.828
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -0.088,
+        0,
+        4.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -4.365,
+        0,
+        2.745
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        3.414
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -3.414
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -3.414
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        3.414
+       ]
+      },
+      "chest": {
+       "rotation": [
+        1.061,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        0.849,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.5,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        6.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        4.18,
+        0,
+        2.869
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -0.175,
+        0,
+        3.998
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        4.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -4.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -4.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        4.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        1.5,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        1.2,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.75,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        4.243,
+        0,
+        -2.828
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        5.999,
+        0,
+        0.058
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        4.117,
+        0,
+        2.91
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        3.414
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -3.414
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -3.414
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        3.414
+       ]
+      },
+      "chest": {
+       "rotation": [
+        1.061,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        0.849,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        -4.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        4.304,
+        0,
+        -2.787
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        5.997,
+        0,
+        0.117
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        2.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -2.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -2.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        2.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        0.0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.25,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        -4.243,
+        0,
+        -2.828
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.088,
+        0,
+        -4.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        4.365,
+        0,
+        -2.745
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.586
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.586
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.586
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.586
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.061,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -0.849,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        -6.0,
+        0,
+        -0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -4.18,
+        0,
+        -2.869
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.175,
+        0,
+        -3.998
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.5,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -1.2,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.75,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        -4.243,
+        0,
+        2.828
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -5.999,
+        0,
+        -0.058
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -4.117,
+        0,
+        -2.91
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.586
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.586
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.586
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.586
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.061,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -0.849,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "linear",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        -0.0,
+        0,
+        4.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -4.304,
+        0,
+        2.787
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -5.997,
+        0,
+        -0.117
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        2.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -2.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -2.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        2.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.0,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -0.0,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "earthed_idle": {
+   "length": 1.5,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        15,
+        0.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.3,
+     "ease": "out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        19,
+        3.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        6,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.6,
+     "ease": "out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        15,
+        0.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        19,
+        3.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        6,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.2,
+     "ease": "out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        15,
+        0.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        19,
+        3.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        6,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "in_out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        15,
+        0.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "summon": {
+   "length": 3.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {
+      "root": {
+       "position": [
+        0,
+        40,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150,
+        0,
+        -20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -150,
+        0,
+        20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -3.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -3.3,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -3.7,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.5,
+     "ease": "in_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        25,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -30,
+        0,
+        -40
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -40,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -30,
+        0,
+        40
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -40,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        7.5
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        8.25
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        9.25
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        18,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -20,
+        0,
+        -30
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -20,
+        0,
+        30
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.6,
+     "ease": "out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        -8,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -70
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        20
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -20
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        70
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -20
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        20
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 3.0,
+     "ease": "in_out",
+     "pose": {
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -12,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -12,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "leader": {
+   "length": 2.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 1.5,
+     "ease": "in_out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        15,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -70,
+        0,
+        -10
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -10,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        20
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -20
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -70,
+        0,
+        10
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -10,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -20
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        20
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -3.6,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -3.96,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -4.44,
+        0,
+        0.0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        15,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -70,
+        0,
+        -10
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -10,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        20
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -20
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -70,
+        0,
+        10
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -10,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -20
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        20
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -3.6,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -3.96,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -4.44,
+        0,
+        0.0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "landfall": {
+   "length": 1.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -60,
+        0,
+        -40
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -60,
+        0,
+        40
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -6.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -6.6,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -7.4,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.2,
+     "ease": "in_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        22,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -30,
+        0,
+        -30
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -40,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -30,
+        0,
+        30
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -40,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        11.1
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -6,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.5,
+     "ease": "out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        10,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        -3.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        -3.3
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        -3.7
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ]
+  },
+  "earthed_fall": {
+   "length": 1.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 0.3,
+     "ease": "out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        -12,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -60,
+        0,
+        -30
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -60,
+        0,
+        30
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        15,
+        0.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "swat": {
+   "length": 1.5,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 0.75,
+     "ease": "out_cubic",
+     "pose": {
+      "right_arm": {
+       "rotation": [
+        70,
+        0,
+        20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -25
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        25
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        -25,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.05,
+     "ease": "in_cubic",
+     "pose": {
+      "right_arm": {
+       "rotation": [
+        -95,
+        0,
+        5
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        10,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        12,
+        20,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ]
+  },
+  "recoil": {
+   "length": 1.25,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        27.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        29.7,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        33.3,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -20,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "in_out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        24,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        24.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        26.4,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        29.6,
+        0,
+        0.0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -30,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -30,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -10,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.1,
+     "ease": "out_cubic",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -80
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        20
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -20
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        80
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -20
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        20
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -2.4,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -2.64,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -2.96,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -10,
+        0.0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.25,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        -60
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -0.0,
+        0,
+        60
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "lash": {
+   "length": 2.25,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 1.25,
+     "ease": "out_cubic",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -170,
+        0,
+        10
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -170,
+        0,
+        -10
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -14,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        3.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        3.3,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        3.7,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.55,
+     "ease": "in_cubic",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -60,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        6,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        15
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -15
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -60,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        6,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -15
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        15
+       ]
+      },
+      "chest": {
+       "rotation": [
+        22,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -4.8,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -5.28,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -5.92,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.75,
+     "ease": "out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -55,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        15
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -15
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -55,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -15
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        15
+       ]
+      },
+      "chest": {
+       "rotation": [
+        18,
+        0.0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.25,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ]
+  },
+  "trip": {
+   "length": 1.5,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 0.4,
+     "ease": "out_cubic",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -80,
+        0,
+        -30
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        18
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -18
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        20,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        5,
+        20,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -80,
+        0,
+        -30
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        18
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -18
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        20,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        5,
+        20,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "charged_air": {
+   "length": 2.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 0.6,
+     "ease": "out_cubic",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -30,
+        0,
+        -85
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        25
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -25
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -30,
+        0,
+        85
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -25
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        25
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -30,
+        0,
+        -85
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        25
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -25
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -30,
+        0,
+        85
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -25
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        25
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "crown_charge": {
+   "length": 20.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 1.0,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.9,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 4.8,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 6.7,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 8.6,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 10.5,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 12.4,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 14.3,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 16.2,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 18.1,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 20.0,
+     "ease": "linear",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -160,
+        0,
+        20
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160,
+        0,
+        -20
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -6,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        0.0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "grand_fall": {
+   "length": 3.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 0.25,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -93.659,
+        0,
+        -50
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -26.341,
+        0,
+        50
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        11.1
+       ]
+      },
+      "crown": {
+       "rotation": [
+        12.884,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.5,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -96.372,
+        0,
+        -50
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -23.628,
+        0,
+        50
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        -9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        -9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        -11.1
+       ]
+      },
+      "crown": {
+       "rotation": [
+        19.709,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.75,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -65.645,
+        0,
+        -50
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -54.355,
+        0,
+        50
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        11.1
+       ]
+      },
+      "crown": {
+       "rotation": [
+        17.264,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -29.728,
+        0,
+        -50
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -90.272,
+        0,
+        50
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        -9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        -9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        -11.1
+       ]
+      },
+      "crown": {
+       "rotation": [
+        6.7,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.25,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -21.643,
+        0,
+        -50
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -98.357,
+        0,
+        50
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        11.1
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -7.016,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -48.823,
+        0,
+        -50
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -71.177,
+        0,
+        50
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        -9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        -9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        -11.1
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -17.432,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.75,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -86.279,
+        0,
+        -50
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -33.721,
+        0,
+        50
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        11.1
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -19.649,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -99.574,
+        0,
+        -50
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -20.426,
+        0,
+        50
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        0.0,
+        0,
+        -9.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        0.0,
+        0,
+        -9.9
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        0.0,
+        0,
+        -11.1
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -12.625,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.2,
+     "ease": "in_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        30,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -20,
+        0,
+        -40
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -40,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -20,
+        0,
+        40
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -40,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -8,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 3.0,
+     "ease": "in_out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        10,
+        0.0,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "ground_fault": {
+   "length": 1.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 1.0,
+     "ease": "out_cubic",
+     "pose": {
+      "tail_1": {
+       "rotation": [
+        25.5,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        28.05,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        31.45,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        50,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -100,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -100,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -20,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        10
+       ]
+      },
+      "head": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -16,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "death": {
+   "length": 4.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 0.7,
+     "ease": "in_quad",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        4,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        4,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        4,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_quad",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_1": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        7,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        4,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -3,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        4,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -3,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.3,
+     "ease": "in_quad",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_1": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_2": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        10,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        4,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -6,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        4,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -6,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.6,
+     "ease": "in_quad",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_1": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_2": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_3": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        13,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        4,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -9,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        4,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.9,
+     "ease": "in_quad",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_1": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_2": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_3": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_4": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        16,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        4,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -12,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        4,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -12,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.2,
+     "ease": "in_quad",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_1": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_2": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_3": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_4": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_5": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        19,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        4,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        4,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.5,
+     "ease": "in_quad",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_1": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_2": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_3": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_4": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_5": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_6": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        22,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        4,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -18,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        4,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -18,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.8,
+     "ease": "in_quad",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_1": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_2": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_3": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_4": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_5": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_6": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_7": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        25,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        4,
+        0,
+        -0.0
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -21,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        4,
+        0,
+        0.0
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -21,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 4.0,
+     "ease": "out_cubic",
+     "pose": {
+      "crown_seg_0": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_1": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_2": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_3": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_4": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_5": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_6": {
+       "rotation": [
+        40,
+        0,
+        -30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "crown_seg_7": {
+       "rotation": [
+        40,
+        0,
+        30
+       ],
+       "position": [
+        0,
+        -60,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        40,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        18.0,
+        0,
+        6.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        19.8,
+        0,
+        6.6
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        22.2,
+        0,
+        7.4
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        10,
+        0,
+        6
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        10,
+        0,
+        -6
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -30,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        30,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "stagger": {
+   "length": 0.8,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 0.15,
+     "ease": "out_cubic",
+     "pose": {
+      "chest": {
+       "rotation": [
+        -14,
+        6,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -25,
+        0,
+        -40
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        15
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -15
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -25,
+        0,
+        40
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -15
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        15
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -12,
+        0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        7.2,
+        0,
+        -3.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        7.92,
+        0,
+        -3.3
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        8.88,
+        0,
+        -3.7
+       ]
+      },
+      "head": {
+       "rotation": [
+        -10,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "in_out",
+     "pose": {
+      "chest": {
+       "rotation": [
+        5,
+        0.0,
+        0
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        6,
+        0,
+        -10
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        6,
+        0,
+        10
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        5,
+        0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -3.0,
+        0,
+        1.8
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -3.3,
+        0,
+        1.98
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -3.7,
+        0,
+        2.22
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.8,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ]
+  },
+  "lift": {
+   "length": 1.2,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {}
+    },
+    {
+     "t": 0.4,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -40,
+        0,
+        -6
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -40,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        22
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -22
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -40,
+        0,
+        6
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -40,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -22
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        22
+       ]
+      },
+      "chest": {
+       "rotation": [
+        20,
+        0.0,
+        0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -3.0,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -3.3,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -3.7,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.6,
+     "ease": "in_cubic",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -45,
+        0,
+        -4
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -42,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -45,
+        0,
+        4
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -42,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        22,
+        0.0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "out_cubic",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -165,
+        0,
+        12
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -165,
+        0,
+        -12
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -20,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -8,
+        0,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.2,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -165,
+        0,
+        12
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -165,
+        0,
+        -12
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -8,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -8,
+        0,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "rod_stroke": {
+   "length": 2.0,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -165,
+        0,
+        12
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -165,
+        0,
+        -12
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -8,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -8,
+        0,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -165,
+        0,
+        12
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -165,
+        0,
+        -12
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -12,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -8.0,
+        0,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -3.6,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -3.96,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -4.44,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_cubic",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -165,
+        0,
+        12
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -165,
+        0,
+        -12
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -8.0,
+        0,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        6.0,
+        0,
+        3.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        6.6,
+        0,
+        3.3
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        7.4,
+        0,
+        3.7
+       ]
+      },
+      "root": {
+       "position": [
+        0,
+        -3,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.3,
+     "ease": "out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -165,
+        0,
+        12
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -165,
+        0,
+        -12
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -10,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -8.0,
+        0,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      },
+      "tail_1": {
+       "rotation": [
+        -1.8,
+        0,
+        0.0
+       ]
+      },
+      "tail_2": {
+       "rotation": [
+        -1.98,
+        0,
+        0.0
+       ]
+      },
+      "tail_3": {
+       "rotation": [
+        -2.22,
+        0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": {
+       "rotation": [
+        -165,
+        0,
+        12
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "left_prong_a": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "left_prong_b": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -165,
+        0,
+        -12
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_prong_a": {
+       "rotation": [
+        0,
+        0,
+        -0.0
+       ]
+      },
+      "right_prong_b": {
+       "rotation": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -8,
+        0.0,
+        0
+       ]
+      },
+      "crown": {
+       "rotation": [
+        -8.0,
+        0,
+        0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -15,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
