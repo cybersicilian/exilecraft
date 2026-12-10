@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Wages;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_commons.economy.Coins;
@@ -10,6 +11,9 @@ import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.Payroll;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.pottery.KilnHatchBlock;
 import com.cybersicilian.exile_core.pottery.KilnHatchBlockEntity;
@@ -25,6 +29,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -191,6 +196,30 @@ public final class StationHandGameTest {
         h.assertTrue(LedgerNotes.of(h.getLevel().getServer(), employer).contains("exile_commons.ledger.note.worker_quit"),
                 "the employer's Ledger Notes should say the worker left");
         h.succeed();
+    }
+
+    /** A day's wage paid from the in crate trains the employer's Middle Management, once that day (#1008). */
+    @GameTest(template = "field")
+    public static void aPaidWageTrainsTheEmployersMiddleManagement(GameTestHelper h) {
+        kiln(h);
+        crate(h, IN, WorkMark.IN, new ItemStack(CommonsRegistries.coin(Coins.Kind.SAPPHIRE)));
+        crate(h, OUT, WorkMark.OUT);
+        TownspersonEntity worker = worker(h);
+        town(h, worker, "Wageby");
+        ServerPlayer boss = MockPlayers.join(h, "foreman");
+        try {
+            Skill mm = Skill.require("middle_management");
+            long before = ExileXp.of(boss).xp(mm);
+            h.assertTrue(Payroll.hire(h.getLevel(), worker, h.absolutePos(HATCH), Characters.id(boss)), "the town should hire the worker");
+            h.assertTrue(Payroll.payday(h.getLevel(), worker) == Payroll.Pay.PAID, "the sapphire bead should pay the day");
+            long paid = ExileXp.of(boss).xp(mm);
+            h.assertTrue(paid > before, "paying a worker's wage should train the employer's Middle Management");
+            Payroll.payday(h.getLevel(), worker);
+            h.assertValueEqual(paid, ExileXp.of(boss).xp(mm), "a day already paid should train nothing more");
+            h.succeed();
+        } finally {
+            MockPlayers.leave(boss);
+        }
     }
 
     @GameTest(template = "field")

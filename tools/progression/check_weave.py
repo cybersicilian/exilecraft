@@ -13,6 +13,8 @@ pack's disabled ones, plus its own). Reports:
   matrix          which industry mod takes parts from which (an ingredient counts as a part when every item it can be
                   is one mod's: a specific item or a one-mod tag; shared #c: materials are not hand-offs)
   islands         industry mods, other than the roots, that take no part from any other industry mod
+  magic seams     each magic mod in `magic`: the industry mods it takes parts from and gives parts to, its declared
+                  hand-offs, and ISLAND when it has none of these either way (#558; reported, not failing)
 Writes the report to docs/progression/weave.md (or --out) and exits 1 when a part or product hand-off is MISSING or ACT,
 or a seam is ONE-WAY.
 """
@@ -90,11 +92,33 @@ def direction(h):
     return h["from"], h["to"]
 
 
+def magic_seams(w, spec, industry, magic, status_of):
+    """Report lines for the magic mods: parts each takes from and gives to industry, and its declared hand-offs (#558)."""
+    _, edges, examples = scan(w, {**industry, **magic})
+    lines = ["", "## Magic seams (magic and industry, both ways)", "",
+             "Recipes of the magic mod that take an industry part, recipes of an industry mod that take the magic mod's part,"
+             " and the declared hand-offs (OK parts and products, and flows) between them. ISLAND: none of these either way.", "",
+             "| | Magic mod | Takes from industry | Gives to industry | Declared |", "| --- | --- | --- | --- | --- |"]
+    for m, name in magic.items():
+        takes = {s: n for s, n in edges[m].items() if s in industry}
+        gives = {c: edges[c][m] for c in industry if edges[c][m]}
+        declared = [h for h in spec["handoffs"] if m in direction(h) and status_of.get(id(h), "OK") == "OK"
+                    and set(direction(h)) & set(industry)]
+        fmt = lambda d: ", ".join(f"{industry[k]} {v}" for k, v in sorted(d.items(), key=lambda kv: -kv[1])) or "none"
+        status = "ISLAND" if not (takes or gives or declared) and w.idx and m in w.idx["ids"] else "OK"
+        lines.append(f"| {status} | {name} | {fmt(takes)} | {fmt(gives)} | {len(declared)} |")
+    for (cm, sm), labels in sorted(examples.items()):
+        if (cm in magic) != (sm in magic):
+            lines.append(f"- {({**industry, **magic})[cm]} ← {({**industry, **magic})[sm]}: " + ", ".join(f"`{l}`" for l in sorted(labels)[:6]))
+    return lines
+
+
 def main(argv):
     idxdir = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
     spec = json.load(open(argv[argv.index("--weave") + 1] if "--weave" in argv else WEAVE, encoding="utf-8"))
     out = argv[argv.index("--out") + 1] if "--out" in argv else REPORT
-    industry, roots = spec["industry"], set(spec.get("roots", []))
+    industry, roots, magic = spec["industry"], set(spec.get("roots", [])), spec.get("magic", {})
+    names = {**industry, **magic}
     w = world.load(idxdir)
     makers, edges, examples = scan(w, industry)
 
@@ -120,7 +144,7 @@ def main(argv):
 
     lines += ["", "## Flows (in the world, checked in game)", "", "| Carrier | From | Into | How | Check |", "| --- | --- | --- | --- | --- |"]
     for h in (h for h in spec["handoffs"] if h["kind"] == "flow"):
-        lines.append(f"| {h['carrier']} | {industry.get(h['from'], h['from'])} | {industry.get(h['to'], h['to'])} | {h['how']} | {h.get('issue', '')} |")
+        lines.append(f"| {h['carrier']} | {names.get(h['from'], h['from'])} | {names.get(h['to'], h['to'])} | {h['how']} | {h.get('issue', '')} |")
 
     lines += ["", "## Seams (each pair hands off both ways)", "",
               "A direction counts a part or product hand-off that checks OK, or a declared flow.", "",
@@ -149,6 +173,8 @@ def main(argv):
     lines += ["", "## Example parts per seam", ""]
     for (cm, sm), labels in sorted(examples.items()):
         lines.append(f"- {industry[cm]} ← {industry[sm]}: " + ", ".join(f"`{l}`" for l in sorted(labels)[:6]))
+    if magic:
+        lines += magic_seams(w, spec, industry, magic, status_of)
     lines += ["", "## Open calls", ""] + [f"- {c}" for c in spec.get("open_calls", [])]
     text = "\n".join(lines) + "\n"
     # split into parts past the size limit, as the committed report is (split_report.py); --check writes nothing (#1069)

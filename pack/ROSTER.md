@@ -56,12 +56,11 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Monster Expansion (our private port) | — (built from `mods/monster-expansion`) | 1.20.1-v0.7.6, ported to NeoForge 1.21.1 | All Rights Reserved (Saksolm): decompiled and ported for this pack only, never published (Ian, 2026-12-01) | Monster Hunter-style large monsters with hitzones, part breaks and tail severs, per-part weaknesses, ice and fire, stagger, a roll; Skrythe (2), Ignathos (3), Rakoth (4), Leivekilth (5), Rhyza (8), held to the rings; Kobeko companion and Arborix mount. Gear becomes Tinkers prefabs (#1470); hunt family, `docs/progression/families/hunt.md`; port notes `mods/monster-expansion/FORK.md`; boot #1469 |
 | Mowzie's Mobs | `mowzies-mobs` | 1.8.2 | LicenseRef-Mowzies-Mobs-License |  |
 | Legendary Monsters | `legendary-monsters` | 2.2.4 | ARR | Sixteen side bosses in thirteen structures (Ian, 2026-11-29), placed on Acts 2 to 8 in their rings and found with locator eyes that need the previous act's metal; drops are the act's materials, coins and discs. All gear, the summoners, warpers and Enderitium are cut; projectile immunity off so archers can fight them. Bosses family (`docs/progression/families/bosses.md`); leftovers #642, #643 |
+| YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | YUNG's Better Dungeons | `yungs-better-dungeons` | 1.21.1-NeoForge-5.1.4 | LGPL-3.0-only |  |
 | YUNG's Better Mineshafts | `yungs-better-mineshafts` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
 | YUNG's Better Ocean Monuments | `yungs-better-ocean-monuments` | 1.21.1-NeoForge-4.1.2 | LGPL-3.0-only |  |
-| YUNG's Better Desert Temples | `yungs-better-desert-temples` | 1.21.1-NeoForge-4.1.5 | LGPL-3.0-only |  |
 | YUNG's Better Jungle Temples | `yungs-better-jungle-temples` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only |  |
-| YUNG's Better Witch Huts | `yungs-better-witch-huts` | 1.21.1-NeoForge-4.1.1 | LGPL-3.0-only |  |
 | YUNG's Better Nether Fortresses | `yungs-better-nether-fortresses` | 1.21.1-NeoForge-3.1.5 | LGPL-3.0-only |  |
 | YUNG's Better End Island | `yungs-better-end-island` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only | Kept as the base of our Act 8 Ender Dragon rework (Ian, 2026-12-05, #2295) |
 | Abridged | `abridged` | 2.0.2-neoforge-21.1 | MIT | Eleven bridges over creeks, rivers and canyons; replaced YUNG's Bridges (Ian, 2026-11-29). Needs Lithostitched. The pillager and badlands mining bridges keep chests, rewritten to Acts 1 and 3; its page warns of odd placement on Tectonic terrain (checked in the #632 boot) |
@@ -109,7 +108,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
 | Ding | `ding` | 1.5.0 | LGPL-3.0-only | Ian, 2026-11-29. A sound when the game reaches the main menu, joins a server or finishes reloading resources: a long modded load tells you it's done. Client only; needs iChunUtil |
 | Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. Kept as shipped (#608, DESIGN-CALLS); its overlay against the UI kit is #592 |
-| Confluence: Otherworld | `confluence` | 1.2.13+1.21.1 | LGPL-3.0-only | Added 2026-12-08 (Ian). Terraria fusion: blocks, weapons, accessories, wiring, shimmer; verdict pass by family: #2882 |
 
 ## World generation
 
@@ -132,8 +130,8 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Immersive Weathering: Renewed | `immersive-weather-renewed` | V1.0.4-NeoForge (beta) | LGPL-3.0-only | **Pre-release**, a community port of MehVahdJukaar's Immersive Weathering (the original has no NeoForge 1.21.1 build). Moss, cracks, rust, bark, leaf piles, frost and soot, extended to every fitting block family in the pack, not only vanilla's (Ian, 2026-11-29: "weave this through ALL the content"). Needs Moonlight. Ledger family `weathering` |
 | Additional Structures | `additional-structures` | v.6.3.2 | LicenseRef-ARR-Expanded | Both sides (Ian, 2026-11-29). 200+ overworld structures. Owes the worldgen rule's Exile Lens tour, spacing against YUNG's, the Commons pools and Dungeons and Taverns, adopted names and remapped loot (#589) |
 | Underground Bunkers | `underground-bunkers` | 1.0.4 | ARR | Both sides (Ian, 2026-12-01). One buried jigsaw dungeon at y -20, adopted as the Artificer **Buried Vault** (verb: a vault to break into: spawner rooms, TNT traps, lever doors). Act 3, held to the Frontier ring and out (`rings/structures.json`, #618), thinned to 48/24 chunks, black concrete out of its palette, loot rebuilt by structure_loot.py (Act 3, treasure Act 4; no gear, diamonds or emeralds; rerun once the jar is in pack-run). Its manifest declares Minecraft `[1.21,1.21.1)`: load, tour and loot checks #1466 (`docs/progression/design-calls-mod-wave-1201-a.md`) |
-| Seamless Ores | `seamless-ores` | 6.1.0 | PolyForm-Shield-1.0.0 | Ian's "Universal Ores" (card, 2026-12-08): ore variants for every stone, by geology. Wiring into the globe's ore table: #2878 |
-| The Roads More Travelled | `the-roads-more-travelled` | 0.6 | CC-BY-NC-4.0 | Both sides (Ian, 2026-12-08). Ground wears into paths where feet pass; worn ground counts as road for Via Romana charting and `exile_core:roads`. Charted roads keep their wear, traders wear their routes: #2887 |
+| Seamless Ores | `seamless-ores` | 6.1.0 | PolyForm-Shield-1.0.0 | Ian's "Universal Ores" (card, 2026-12-08): ore wears the stone it sits in. Look only (#2878): `config/seamlessores.json` turns off every key that moves ore (geology, lush and sulfur caves, cinnabar, basalt, blackstone) and the hosts and ores the pack cut; variants hidden, their smelting removed (ledger `seamless-ores.csv`). Variants miss the base ore's act gate and name until the alias hook: #3066 |
+| The Roads More Travelled | `the-roads-more-travelled` | 0.6 | CC-BY-NC-4.0 | Both sides (Ian, 2026-12-08). Ground wears into paths where feet pass; worn ground counts as road for Via Romana charting (TRMT ships the tag itself) and `exile_core:roads`. Charted roads keep their wear (exile_compat `trmt.ChartedRoadHoldsMixin`), and peddlers, wayfarers and wanderers wear their routes (`config/trmt.json`; #2887) |
 
 ## Tech: late tier and space
 
@@ -141,7 +139,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | Oritech | `oritech` | 1.2.14 | CC-BY-4.0 | Upstream 1.2.15 for compat; our fork in mods/oritech replaces it (#8) |
 | Nuclear Science | `nuclear-science` | 1.21.1-0.9.4 | LicenseRef-AURILISDEV-LICENSE-1.0.2 (pack use allowed with credit to Sebastian Siljuholtet Johansen and a link to https://modrinth.com/mod/nuclear-science) | Both sides (Ian, 2026-12-08: "one extension of the chemistry system"; by card the radiochemistry branch). Kept: heavy-water extractor, radioactive processor, iodine tablets, decontamination foam, fallout scrubber, irradiated ground, lead-lined blocks; reactors, accelerator, hazmat and its radiation cut or merged (HBM port, Oritech, Exile Core). docs/progression/nuclear-science.md, #2889 |
-| Electrodynamics | `electrodynamics` | 1.21.1-1.1.1 | LicenseRef-AURILISDEV-LICENSE-1.0.2 (credit as above; https://modrinth.com/mod/electrodynamics) | Library for Nuclear Science, every item hidden and cut; ore generation off (#2889) |
+| Electrodynamics | `electrodynamics` | 1.21.1-1.1.1 | LicenseRef-AURILISDEV-LICENSE-1.0.2 (credit as above; https://modrinth.com/mod/electrodynamics) | Library for Nuclear Science, every item hidden and cut; its 19 ores off in `config/electrodynamics-common.toml` (the globe's ore table owns ore; #2889) |
 | Voltaic | `voltaic` | 1.21.1-1.2.2 | LicenseRef-AURILISDEV-LICENSE-1.0.2 (credit as above; https://modrinth.com/mod/voltaic) | API under Electrodynamics and Nuclear Science |
 | HBM's Nuclear Tech (our port) | — (built from `mods/hbm-ntm`) | 0.1.0 (upstream d45f587, Forge 1.7.10) | LGPL-3.0-only | Both sides. Ported to 1.21.1 and trimmed to the plan's keep list (docs/plans/hbm-port.md, #2492); its source is public in this repository, as the LGPL asks. Slice 1 (#2523): yellowcake, HF, UF6 by grade, enriched and depleted uranium; enrichment in Oritech's centrifuge; FORK.md |
 | Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Rockets on Sable; its titanium ore is the pack's titanium (Act 8). Back 2026-11-29 (Ian) |
@@ -341,9 +339,9 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Seed Delight | `seed-delight` | 1.0.1 | GPL-3.0-only | Both sides (Ian's list, 2026-11-29). Rosehips, cherries and pinecones cut on Farmer's Delight's board, and about 25 jams, teas, pies and nut dishes. Its acorn is Critters and Companions', its sunflower seeds Spawn's, its pine nuts Alex's Caves'; its two pot wines are cut (the keg ferments). Cherries come off cherry leaves on the board, since its own leaf drop sits at a 1.20 path (docs/progression/design-calls-mod-wave-1129d.md) |
 | Distracting Trims | `distracting-trims` | 21.1.1 | ARR | Both sides (Ian's list, 2026-11-29). A gold trim inlaid on Tinkers armour keeps piglins neutral, as gold armour would: gold's piglin role on the pack's real armour (rule 6). Tag `distractingtrims:distracts_piglins` holds gold only. Needs Bookshelf and Prickle |
 | Drop the Meat | `dropthemeat` | 1.7.2 | MIT code; its art All Rights Reserved | Every animal is meat (Ian, 2026-12-01, "extend, of course"): vanilla animals keep its own meats; squid, frog, polar bear and golem meat off (their owners), trades off (config). Extended: every pack animal with no meat drop gives Alex's Mobs Delight's cut for its Systema class and order (56 animals); meats break into Farmer's Delight cuts. Calls: design-calls-mod-wave-1201-c.md (#1495) |
-| Vampirism | `vampirism` | 1.21-1.10.13 | LGPL-3.0-only | Added 2026-12-08 (Ian). An affliction on any species, caught in play, never picked at creation (card): #2881 |
-| Werewolves | `werewolves` | 1.21-2.0.3.3 | LGPL-3.0-only | Vampirism addon; the same affliction rule (#2881) |
-| Burnt | `burnt-basic` | 1.10.5.4 | MIT | Added 2026-12-08 (Ian). Fire enhancement; fire behaviour and item verdicts: #2880 |
+| Vampirism | `vampirism` | 1.21-1.10.13 | LGPL-3.0-only | Added 2026-12-08 (Ian). An affliction on any species, caught in play, never picked at creation (card): #2881. Verdict (ledger `afflictions.csv`): the mod owns the bitten body (blood, sun, forms); our Vampire skill owns progress (its skill points, tasks, minions, lord levels, village capture and player hunters off in `config/vampirism-*.toml`); bridge into Exile Core's forms #3056, local sun #3057, factions #3058, looks #3059, rites/brews/prefabs #3060, the Mother #3061, worldgen #3062 |
+| Werewolves | `werewolves` | 1.21-2.0.3.3 | LGPL-3.0-only | Vampirism addon; the same affliction rule (#2881, ledger `afflictions.csv`). Its silver ore off (the globe's silver), tooth infection off (caught only by a bite), players can't pass it by biting; full moon on the local sky: #3057 |
+| Burnt | `burnt-basic` | 1.10.5.4 | All Rights Reserved (jar licence; installed from Modrinth by packwiz) | Added 2026-12-08 (Ian). Fire leaves charred land that greens again (#2880, ledger `burnt.csv`); Exile Wildfires still starts the fires. Soot, flags, extinguisher and fire barrel cut; one generic char set for every wood; Burnt fires are `#exile_core:heat/fire`; tick radius trimmed in `config/burnt_basic.json`. Town losses, Dynamic Trees and the smoke detector: #3068 |
 
 ## Let's Do (satisfyu), 2026-11-29
 
@@ -394,6 +392,7 @@ are not part of this set.
 |---|---|---|---|---|
 | e4mc | `e4mc` | 6.2.3-neoforge | MIT |  |
 | Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: pre-generation is a server job (it once crashed singleplayer world creation through Distant Horizons, now cut, #151) |
+| Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.27 | LicenseRef-All-Rights-Reserved | Added (#39, second wave): proximity voice, both sides. Server needs UDP 24454 open. Not booted yet |
 | Auth Me | `auth-me` | 9.0.1+1.21.1 | MIT | Client only. Re-logs into a Microsoft account from the "invalid session" disconnect screen, so nobody restarts the launcher mid-session (Ian, 2026-11-29) |
 | TrashSlot | `trashslot` | 21.1.11+neoforge-1.21.1 | ARR | Both sides. A delete slot in the inventory screen (Ian, 2026-11-29); Trash Cans, the block, stays cut. UI kit check (#592). Needs Balm |
 | Mouse Tweaks | `mouse-tweaks` | 2.26.1 | BSD-3-Clause | Client only (#882). Drag to spread or gather a stack, scroll to move items, in every screen we keep (inventory, chests, stations with slots). Defaults kept. Check it beside the 1x1 inventory and pack frames at #672 (Inventory Profiles Next was left out for clashing with them) |
@@ -421,9 +420,9 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Better Animations Collection | `better-animations-collection` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Vanilla mobs' parts move (ghast and squid tentacles, wolf tails, wings). Needs Puzzles Lib |
 | Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Kept for both (#608, DESIGN-CALLS), the shake at half strength and less with Bravery (`skills/Bravery`); its chromatic aberration is off in `pack/config/perception.yaml`, as it blacked out the screen on explosions. The shake off switch for motion-sick players is its own `enabledShakesModule` (trails have one too); the fps cost is #36 |
 | Punchy! | `punchy-fpa` | 3.2c | ARR (modpack use allowed) | Client (Ian, 2026-12-08). First-person hands and held-item animation; our clips and rules season every system through Exile Core's `anim/Moves` (docs/animation.md, #2883) |
-| Punchy! Moves | `punchymoves` | 1.1 | ARR (modpack use allowed) | Client (Ian, 2026-12-08). Third-person body animation, framing camera, emotes, faces; clips from resource packs. Lanes #2883-#2886; Not Enough Animations cut for it (#2883, DESIGN-CALLS: same arms, one poser) |
+| Punchy! Moves | `punchymoves` | 1.1 | ARR (modpack use allowed) | Client (Ian, 2026-12-08). Third-person body animation, framing camera, emotes, faces; clips from resource packs. Lanes #2883-#2886; yields to ParCool and Paragliders on the body: #3067; Not Enough Animations cut for it (#2883, DESIGN-CALLS: same arms, one poser) |
 | Fluid & Foolish | `fluid-foolish` (resource pack) | 1.0.1 | ARR | Client. Punchy! Moves' base clips, on by default below `mod_resources` (`config/defaultoptions/options.txt`) so our clips win |
-| Dive in | `dive-in` | 0.1.14-1.21.1-neo | MIT | Both sides (Ian, 2026-12-09): a dive when falling from height into water or lava, seen by other players, through playerAnimator. Its split with Punchy! Moves' `splash_in`: #2899 |
+| Dive in | `dive-in` | 0.1.14-1.21.1-neo | MIT | Both sides (Ian, 2026-12-09): a dive when falling from height into water or lava, seen by other players, through playerAnimator. It owns entries faster than its trigger (about a three-block drop); our `splash_in` clip plays only for slower ones (Exile Core `LivingMoves`, #2899) |
 
 ## Performance and shaders
 
@@ -554,7 +553,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | CodxLib | `codxlib` | 1.6.1-neoforge+1.21.1 | CC-BY-NC-ND-4.0 | alexs-mobs-continued, alexs-caves-continued, both Alex's Delight bridges |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
 | Strut Your Stuff (Struts) | `strut-your-stuff` | 1.3.1 | MIT | create-bits-n-bobs |
-| YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
 | Bookshelf | `bookshelf-lib` | 21.1.81 | LGPL-2.1-only | distracting-trims |
 | Prickle | `prickle` | 21.1.11 | LGPL-2.1-only | distracting-trims (Bookshelf's config library) |
@@ -655,7 +653,7 @@ Pinned by `packwiz modrinth add` on branch `claude/mod-wave-1129c`; ledger, gati
 | Name | Slug | Version | License | Role and pending fit |
 | --- | --- | --- | --- | --- |
 | ME Requester | `merequester` | 1.21.1-1.5.1 | LGPL-3.0 | Ian asked for it again, reversing the 28 Nov "out": one block keeps chosen items and fluids in stock (fewer clicks than a level emitter and crafting card per item). Act of AE2; late-tech ledger rows pending |
-| Terra Curio | `terra-curio` | 1.1.1 | LGPL-3.0 | 150+ Terraria accessories into the accessory pool (docs/accessories.md). Pending: cut its duplicates of Artifacts (cloud in a bottle and others), loot by act, recipes onto pack materials |
+| Terra Curio | `terra-curio` | 1.1.1 | LGPL-3.0 | 150+ Terraria accessories into the accessory pool (docs/accessories.md), ledger `accessories.csv`. Standalone again since Confluence was dropped (Ian, 2026-12-09); Modrinth's newest for 1.21.1 is 1.1.1, which the ledger and the crafting-stump combos were written against. Pending: cut its duplicates of Artifacts, loot by act, recipes onto pack materials |
 | Trail&Tales Delight | `trailtales-delight` | 2.40 | MIT | Farmer's Delight dishes from 1.20 content (cherry, pitcher, sniffer egg). Food family fit pending (fit_kitchen_mods pattern) |
 | GravelMiner | `gravelminer` | 21.1.3 | ARR | Breaks falling gravel that drops into a mined gap. QoL, no items; needs Balm (in the pack) |
 | Fish of Thieves | `fish-of-thieves` | 21.1.3.1 | MIT | Sea of Thieves fish as mobs. Pending: its catches into Tide's tables (Tide is the one fishing engine, #322), its 24 placed features, 3 structures and fishing loot against the rings and acts |

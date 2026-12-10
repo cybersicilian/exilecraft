@@ -1,5 +1,5 @@
 {
-  "about": "The industry weave: how the marquee tech mods hand off to each other, act by act. Each tier's signature parts go into the next tier's signature parts, so no tier is an island and an old factory keeps feeding the new one. tools/progression/check_weave.py checks every 'part' hand-off against the pack's effective recipes and writes docs/progression/weave.md. 'flow' hand-offs (power, fluids, heat, ore) happen in the world, not in a recipe; each names the issue that checks it in game. Every declared seam must hand off both ways: the old tier feeds the new one, and the new tier hands something back (Ian, 2026-11-29: the core engineering mods 'tightly integrate with each other and nicely flow to and from each other'). 'product' hand-offs are a machine of one mod making another mod's part.",
+  "about": "The industry weave: how the marquee tech mods hand off to each other, act by act. Each tier's signature parts go into the next tier's signature parts, so no tier is an island and an old factory keeps feeding the new one. tools/progression/check_weave.py checks every 'part' hand-off against the pack's effective recipes and writes docs/progression/weave.md. 'flow' hand-offs (power, fluids, heat, ore) happen in the world, not in a recipe; each names the issue that checks it in game. Every declared seam must hand off both ways: the old tier feeds the new one, and the new tier hands something back (Ian, 2026-11-29: the core engineering mods 'tightly integrate with each other and nicely flow to and from each other'). 'product' hand-offs are a machine of one mod making another mod's part. 'magic' lists the magic mods (#558, magic-industry.md): the report shows which industry mods each takes parts from and gives parts to, and flags a magic island, one with no part and no declared flow either way.",
   "industry": {
     "create": "Create",
     "createaddition": "Crafts & Additions",
@@ -13,6 +13,13 @@
     "aeronautics": "Create Aeronautics"
   },
   "roots": ["create"],
+  "magic": {
+    "ars_nouveau": "Ars Nouveau",
+    "irons_spellbooks": "Iron's Spells",
+    "botania": "Botania",
+    "neovitae": "Neo Vitae",
+    "create_enchantment_industry": "Liquid Resonance (CEI)"
+  },
   "handoffs": [
     {"kind": "part", "from": "create:andesite_alloy", "to": "createaddition:alternator", "why": "First electricity is built from Create's kinetic parts."},
     {"kind": "part", "from": "createaddition:copper_spool", "to": "createaddition:electric_motor", "why": "The motor is wound from the Act 1 rolling-mill wire."},
@@ -56,7 +63,18 @@
     {"kind": "flow", "carrier": "fluid", "from": "oritech", "to": "createdieselgenerators", "how": "Oritech's refinery makes the heavy oil and diesel that Diesel's engines burn and its asphalt binds with (ruling R1)."},
     {"kind": "flow", "carrier": "fluid", "from": "createdieselgenerators", "to": "oritech", "how": "Diesel's farm biodiesel (fermented ethanol mixed with pressed plant oil) is the refinery's renewable feed: with catalyst beads it refines to diesel and naphtha, so an old fermenting floor keeps the plastic line running after the oil springs run dry.", "issue": "#759"},
     {"kind": "flow", "carrier": "heat", "from": "tfmg", "to": "create", "how": "TFMG's coke fires Create's Hot heat level (Act 1) and the smeltery."},
-    {"kind": "flow", "carrier": "ore", "from": "create", "to": "oritech", "how": "The one ore chain: the same five steps at three tiers (by hand, Create, Oritech), each recovering more per ore. A Create crushing line hands its crushed ore to Oritech's fragment forge or pulverizer mid-chain, worth what the raw ore is, so Create drills and crushing wheels stay the front end of an Oritech refinery (part hand-off below).", "issue": "#759"}
+    {"kind": "flow", "carrier": "ore", "from": "create", "to": "oritech", "how": "The one ore chain: the same five steps at three tiers (by hand, Create, Oritech), each recovering more per ore. A Create crushing line hands its crushed ore to Oritech's fragment forge or pulverizer mid-chain, worth what the raw ore is, so Create drills and crushing wheels stay the front end of an Oritech refinery (part hand-off below).", "issue": "#759"},
+    {"kind": "product", "by": "create:filling", "to": "ae2:charged_certus_quartz_crystal", "why": "Magic seam 5 (#558): a Create spout fills certus with 100 mB of Liquid Resonance; charged certus is Resonium in certus, and no FE charger makes it."},
+    {"kind": "part", "from": "ae2:charged_certus_quartz_crystal", "to": "exile_core:resonance_coil", "why": "Magic seam 2 (#558): the Resonance Coil holds its Resonance in charged certus, beside an Oritech magnetic coil."},
+    {"kind": "product", "by": "oritech:particle_collision", "to": "celestech:stardust", "why": "Magic seam 6 (#558): the accelerator collides each space find with charged certus into stardust, its one route."},
+    {"kind": "flow", "carrier": "fluid", "from": "create", "to": "create_enchantment_industry", "how": "Create pipes, tanks and spouts carry Liquid Resonance from the Act 3 refining onward (the Resonance Bridge, magic-roots.md).", "issue": "#558"},
+    {"kind": "flow", "carrier": "fluid", "from": "create_enchantment_industry", "to": "ars_nouveau", "how": "A pipe fills a Source jar with Liquid Resonance, and the jar feeds Ars spell turrets beside a production line (magic seam 1).", "issue": "#558"},
+    {"kind": "flow", "carrier": "fluid", "from": "create_enchantment_industry", "to": "botania", "how": "A pipe fills a mana pool through its fluid face (the Resonance Bridge).", "issue": "#558"},
+    {"kind": "flow", "carrier": "fluid", "from": "create_enchantment_industry", "to": "neovitae", "how": "A pipe fills the blood altar's basin through its fluid face (the Resonance Bridge).", "issue": "#558"},
+    {"kind": "flow", "carrier": "FE", "from": "create_enchantment_industry", "to": "oritech", "how": "A Resonance Coil burns piped Liquid Resonance into FE on every face, one way only (magic seam 2, 50 FE per mB).", "issue": "#558"},
+    {"kind": "flow", "carrier": "items", "from": "ae2", "to": "botania", "how": "AE2 pattern providers and Create funnels drop a pattern's inputs into the mana pool (magic seam 4, checked in game).", "issue": "#558"},
+    {"kind": "flow", "carrier": "items", "from": "ae2", "to": "ars_nouveau", "how": "AE2 pattern providers fill the enchanting apparatus's pedestals (magic seam 4, checked in game).", "issue": "#558"},
+    {"kind": "flow", "carrier": "items", "from": "ae2", "to": "neovitae", "how": "AE2 pattern providers feed the blood altar (magic seam 4, checked in game).", "issue": "#558"}
   ],
   "seams": [["create", "createaddition"], ["create", "tfmg"], ["create", "createdieselgenerators"], ["createdieselgenerators", "oritech"], ["create", "oritech"], ["create", "ae2"], ["createaddition", "oritech"], ["oritech", "ae2"], ["oritech", "celestech"], ["ae2", "celestech"]],
   "open_calls": [

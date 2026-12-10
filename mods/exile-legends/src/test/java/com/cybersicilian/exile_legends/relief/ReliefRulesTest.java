@@ -39,6 +39,27 @@ class ReliefRulesTest {
     }
 
     @Test
+    void aSackTakesAShareOfEveryStoreAndAsksForTheWorst() {
+        ReliefRules.Struck s = ReliefRules.strike(Disaster.SACK, 1, Map.of("cloth", 200.0, "stone", 100.0, "glass", 5.0), 10);
+        assertEquals(30, s.lost().get("cloth"));
+        assertEquals(15, s.lost().get("stone"));
+        assertFalse(s.lost().containsKey("glass"), "nothing taken from a store too small to take from");
+        assertEquals(0, s.safetyHit(), "the invasion's own loss is the safety hit");
+        assertEquals("cloth", s.relief().get(0).commodity());
+        assertEquals(32, s.relief().get(0).amount());
+        assertEquals("stone", s.relief().get(1).commodity());
+        assertEquals(16, s.relief().get(1).amount());
+    }
+
+    @Test
+    void aSackedTownWithNothingAsksForGrainAndTimber() {
+        ReliefRules.Struck s = ReliefRules.strike(Disaster.SACK, 1, Map.of(), 9);
+        assertEquals("grain", s.relief().get(0).commodity());
+        assertEquals("timber", s.relief().get(1).commodity());
+        assertEquals(12, s.relief().get(0).amount());
+    }
+
+    @Test
     void reliefIsARealShareOfAMetAsk() {
         assertEquals(Optional.of(Relationship.Event.RELIEF), ReliefRules.reward(true, 4, 16));
         assertEquals(Optional.of(Relationship.Event.LIKED_GIFT), ReliefRules.reward(true, 3, 16));

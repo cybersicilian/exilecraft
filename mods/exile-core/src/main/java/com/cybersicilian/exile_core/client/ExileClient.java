@@ -29,6 +29,9 @@ public final class ExileClient {
         }));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init(modBus);
         com.cybersicilian.exile_core.client.perf.PerfClient.init();
+        com.cybersicilian.exile_core.client.perf.FrameWatch.init();   // a stalled frame's stack goes to the log
+        ArrivalHush.init();   // no toasts while a character spawns in
+        NagScreens.init();    // other mods' tours and warnings never open (Punchy)
         com.cybersicilian.exile_core.sky.client.ClientSky.init();   // the sky over the camera (docs/sky.md)
         com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
         com.cybersicilian.exile_core.client.wiki.WikiLookup.init(modBus);
@@ -61,6 +64,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.combat.client.AimSway.init();   // the crosshair shows a shot's stray by skill (#2473)
         com.cybersicilian.exile_core.combat.client.CombatMoves.init();   // combat and magic on the body (#2885)
         com.cybersicilian.exile_core.survey.client.InstrumentRoll.init(modBus);
+        com.cybersicilian.exile_core.survey.client.InstrumentGauges.init();   // carried instruments read on the HUD plate (#1174)
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> e.register(

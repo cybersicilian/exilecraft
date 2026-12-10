@@ -11,6 +11,12 @@ A fish's water is what the Fishing skill must open before it bites (libs/exile-r
   legendary    Tide's #tide:legendary_fish (Fishing 99)
 River and lake fish (Tide's freshwater, and vanilla fish) carry no tag. A fish in several tags counts as the hardest.
 crates.json takes Tide's #tide:crates. Entries are optional, so Exile Core loads without Tide.
+
+Quest fish (#1182): the Angler's ask (exile_commons:fish_request) picks one fish a day from quest.json, or, where the
+town lies in one of Exile Frontier's fishing regions (frontier_waters.json), from quest/<region>.json: that region's
+fresh fish, the river's, the fish that bite in any fresh water, and Tide's own regional fish whose biome tag falls in
+it (QUEST_REGIONS). quest.json is every such fresh fish plus the sea's. Never a fish of a water above the sea
+(cave, sky, lava, night and storm, void) nor a legendary, so the ask stays in Acts 0-5.
 Other mods' fish ported from Tide Extra Compatibility (tools/fishing/port_tide_compat.py, listed in
 tide_compat_ported.json) take their water the same way, by folder, and their legal lengths load only with their own mod;
 their food stays their mod's own.
@@ -40,6 +46,14 @@ DISHES = {
     "grilled_tuna": (350, 520, 16, 22, 4, 6, 10),
 }
 RAW_ONLY_KCAL = 220  # fish with no cooked dish (Nether, End and legendary fish)
+# Tide's regional fish (their found_in biome tags) by the Frontier region they belong to, for the quest tags
+QUEST_REGIONS = {
+    "#tide:has_cherry_grove_fish": ["temperate"],
+    "#tide:has_frozen_fish": ["frozen"],
+    "#tide:has_desert_fish": ["arid"],
+    "#tide:has_swamp_fish": ["wet"],
+    "#tide:has_jungle_fish": ["wet"],
+}
 
 
 def food(kcal, protein, fat, tier, group, poison=None):
@@ -89,6 +103,35 @@ def optional(ids):
     return [{"id": i, "required": False} for i in sorted(set(ids))]
 
 
+def write_quest(tags, legendary):
+    """quest.json and quest/<region>.json (#1182), from Tide's fresh fish and the sea's."""
+    table = json.loads((ROOT / "tools/fishing/frontier_waters.json").read_text())
+    regions, placed = list(table["regions"]), table["fish"]
+    hard = set(legendary).union(*(tags[w] for w in ("cave", "sky", "lava", "night_storm", "void")))
+    by_region = {r: [] for r in regions}
+    fresh = []
+    for f in sorted((TIDE / "fishing/fish/freshwater").glob("*.json")):
+        data = json.loads(f.read_text())
+        fish = data["fish"]
+        if fish in hard:
+            continue
+        fresh.append(fish)
+        found = [b for c in data.get("conditions", []) if c["type"] == "tide:found_in" for b in c.get("biomes", [])]
+        if fish in placed:
+            homes = regions if "river" in placed[fish] else [r for r in placed[fish] if r in by_region]
+        elif not found:
+            homes = regions
+        else:
+            homes = sorted({r for b in found for r in QUEST_REGIONS.get(b, [])})
+        for r in homes:
+            by_region[r].append(fish)
+    (OUT / "quest.json").write_text(json.dumps({"values": optional(fresh + [f for f in tags["sea"] if f not in hard])}, indent=2) + "\n")
+    (OUT / "quest").mkdir(exist_ok=True)
+    for r, ids in by_region.items():
+        (OUT / "quest" / f"{r}.json").write_text(json.dumps({"values": optional(ids)}, indent=2) + "\n")
+        print(f"quest/{r}: {len(ids)}")
+
+
 def main():
     tags = {"cave": [], "sky": [], "sea": [], "lava": [], "night_storm": [], "void": []}
     all_fish, legal = set(), {}
@@ -111,6 +154,7 @@ def main():
     for name, ids in tags.items():
         (OUT / f"{name}.json").write_text(json.dumps({"values": optional(ids)}, indent=2) + "\n")
     (OUT / "legendary.json").write_text(json.dumps({"values": optional(legendary)}, indent=2) + "\n")
+    write_quest(tags, legendary)
     (OUT / "crates.json").write_text(json.dumps({"values": [{"id": "#tide:crates", "required": False}]}, indent=2) + "\n")
     for name, ids in {**tags, "legendary": legendary}.items():
         print(f"{name}: {len(set(ids))}")

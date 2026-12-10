@@ -22,8 +22,9 @@ ground is out of tune. The Ledger's note in the margin: "We built it to listen. 
 ## Summon and arena
 
 - **Summon (built).** A Cracked Tuning Fork, struck at night under open sky (`CrackedTuningForkItem`). It also
-  fizzles in rain and thunder: the roster says "cloudless nights". Tuning towers (worldgen) are where the Leads
-  chapter points, but any open ground works.
+  fizzles in rain and thunder: the roster says "cloudless nights". Tuning towers (the wayside's, on the Settling
+  ring's high ground, #43) are where it hung: the Ring's omen rises over each, and the tuner's log there tells of the
+  fork and the clear sky. Any open ground works.
 - **Arrival.** The Ring appears 14 blocks above the strike point and comes down over 60 ticks to its orbit height,
   with the summon note. It can't be hurt and doesn't attack during the arrival. Hostile mobs in reach that don't
   need to persist are shaken apart by the arrival toll (a puff and a crack). After that, natural hostile spawns

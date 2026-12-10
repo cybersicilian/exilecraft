@@ -3278,7 +3278,7 @@
     {
       "id": "botania:lexica_botania",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "botania:lexica_botania_elven",

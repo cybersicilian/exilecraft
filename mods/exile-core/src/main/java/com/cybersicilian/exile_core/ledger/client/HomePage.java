@@ -40,6 +40,40 @@ final class HomePage {
     /** The room on the right-hand page, by its place in the home; kept while the game runs, as the open page is. */
     private static int selected = -1;
 
+    /** How the table is ordered: a click on a heading orders by it, a second click goes back to the best rooms first. */
+    enum Sort {
+        BEST, QUALITY, AESTHETICS, NAME;
+
+        Comparator<Integer> order(LedgerView.Home h) {
+            return switch (this) {
+                case BEST -> Comparator.comparingDouble((Integer i) -> -h.rooms().get(i).room().score());
+                case QUALITY -> Comparator.comparingDouble((Integer i) -> -h.rooms().get(i).room().reading().quality());
+                case AESTHETICS -> Comparator.comparingDouble((Integer i) -> -h.rooms().get(i).room().reading().aesthetics());
+                case NAME -> Comparator.comparing((Integer i) -> roomName(h.rooms().get(i).room().type()).getString());
+            };
+        }
+    }
+
+    private static Sort sort = Sort.BEST;
+
+    /** More rooms than this and the table gets its search line. */
+    private static final int SEARCH_FROM = 4;
+
+    /** The rooms' search: by kind and by what they lack. The screen routes keys to it on this page. */
+    static final ListSearch<LedgerView.HomeRoom> SEARCH = new ListSearch<>(r -> roomName(r.room().type()).getString() + " "
+            + String.join(" ", r.room().problems().stream().map(p -> tr("lack." + p).getString()).toList()));
+
+    /** Icon filters: rooms that lack something, and rooms the home counts in full. */
+    private static List<ListSearch.Filter<LedgerView.HomeRoom>> filters() {
+        return List.of(
+                new ListSearch.Filter<>("state", "lacking", Items.BARRIER, tr("rooms_lacking"), r -> !r.room().problems().isEmpty()),
+                new ListSearch.Filter<>("state", "counted", Items.RED_BED, tr("rooms_counted"),
+                        r -> r.room().problems().isEmpty() && r.share() >= 1));
+    }
+
+    /** Orders the table by {@code by}, or back to the best rooms first when it already is. */
+    private static void sortBy(Sort by) { sort = sort == by ? Sort.BEST : by; }
+
     private HomePage() {}
 
     static Component roomName(String type) {
@@ -63,18 +97,26 @@ final class HomePage {
             c.header(tr("rooms_title"), c.rx());
             return;
         }
-        List<Integer> order = IntStream.range(0, h.rooms().size()).boxed()
-                .sorted(Comparator.comparingDouble((Integer i) -> -h.rooms().get(i).room().score())).toList();
+        // Search and filters over the rooms once there are enough to look for one (2026-12-09, the Rooms table).
+        if (h.rooms().size() > SEARCH_FROM) {
+            y = SEARCH.draw(c.g(), c.font(), x, y, w(), h.rooms(), filters(), c.hot());
+        }
+        List<LedgerView.HomeRoom> kept = h.rooms().size() > SEARCH_FROM ? SEARCH.kept() : h.rooms();
+        List<Integer> order = IntStream.range(0, h.rooms().size()).boxed().filter(i -> kept.contains(h.rooms().get(i)))
+                .sorted(sort.order(h)).toList();
+        if (order.isEmpty()) order = IntStream.range(0, h.rooms().size()).boxed().sorted(sort.order(h)).toList();
         if (selected < 0 || selected >= h.rooms().size()) selected = order.get(0);
 
         int foot = c.bottom() - 24;
-        int rows = Math.min(h.rooms().size(), (foot - 4 - 11 - 4 - y - MIN_PLAN) / ROW_H);   // the rest are on the plan
+        int rows = Math.max(1, Math.min(order.size(), (foot - 4 - 11 - 4 - y - MIN_PLAN) / ROW_H));   // the rest scroll
         int rowsTop = foot - 4 - rows * ROW_H, head = rowsTop - 11;
+        int from = SEARCH.scroll().from(order.size(), rows, x, rowsTop, w(), rows * ROW_H);
         int row = c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= rowsTop ? (c.mouseY() - rowsTop) / ROW_H : -1;
-        if (row >= 0 && row < rows) selected = order.get(row);
+        if (row >= 0 && row < rows && from + row < order.size()) selected = order.get(from + row);
         HomePlan.Shade shade = head(c, x, head);
         HomePlan.draw(c, h, x, y, head - 4 - y, selected, shade, i -> selected = i);
-        for (int i = 0; i < rows; i++) row(c, h, order.get(i), x, rowsTop + i * ROW_H);
+        for (int i = 0; i < rows && from + i < order.size(); i++) row(c, h, order.get(from + i), x, rowsTop + i * ROW_H);
+        SEARCH.scroll().arrows(c.g(), c.font(), x + w() / 2 - 12, head, rows, c.hot());
         reckoning(c, h, x, foot);
         HomeRoomPage.draw(c, selected, h.rooms().get(selected));
     }
@@ -101,15 +143,20 @@ final class HomePage {
     private static HomePlan.Shade head(LedgerCtx c, int x, int y) {
         HomePlan.north(c.g(), x + 1, y);
         int aesthetics = x + w() - HEARTHS - 4;
-        boolean q = heading(c, "quality", aesthetics - FIGURE, y), a = heading(c, "aesthetics", aesthetics, y);
+        boolean q = heading(c, "quality", aesthetics - FIGURE, y, Sort.QUALITY), a = heading(c, "aesthetics", aesthetics, y, Sort.AESTHETICS);
+        int nameW = c.font().width(tr("rooms_by_name"));
+        c.text(tr("rooms_by_name"), x + 10, y, sort == Sort.NAME ? RED_INK : FADED);
+        c.hot().add(x + 10, y, nameW, 10, () -> sortBy(Sort.NAME), List.of(tr("rooms_sort_tip")));
         c.g().fill(x, y + 10, x + w(), y + 11, PAPER_EDGE);
         return q ? HomePlan.Shade.QUALITY : a ? HomePlan.Shade.AESTHETICS : HomePlan.Shade.KIND;
     }
 
-    private static boolean heading(LedgerCtx c, String stat, int xRight, int y) {
+    private static boolean heading(LedgerCtx c, String stat, int xRight, int y, Sort by) {
         c.g().blitSprite(sprite("stat/" + stat), xRight - 8, y + 1, 8, 8);
         int x = xRight - FIGURE + 2;
-        c.hot().add(x, y, FIGURE, 10, null, List.of(tr(stat).copy().withStyle(ChatFormatting.GOLD), tr(stat + "_tip")));
+        if (sort == by) c.g().fill(x, y + 9, xRight, y + 10, RED_INK);
+        c.hot().add(x, y, FIGURE, 10, () -> sortBy(by),
+                List.of(tr(stat).copy().withStyle(ChatFormatting.GOLD), tr(stat + "_tip"), tr("rooms_sort_tip")));
         return c.mouseX() >= x && c.mouseX() < x + FIGURE && c.mouseY() >= y && c.mouseY() < y + 10;
     }
 

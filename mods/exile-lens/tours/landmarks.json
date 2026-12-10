@@ -237,6 +237,50 @@
       ]
     },
     {
+      "name": "hollowed_hall-0",
+      "phases": [
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:hollowed_hall 0"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~16 ~ ~16"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 10 135 14"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hollowed_hall-1",
+      "phases": [
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:hollowed_hall 1"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~-16 ~ ~16"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 10 225 14"
+          ]
+        }
+      ]
+    },
+    {
       "name": "reliquary-0",
       "phases": [
         {

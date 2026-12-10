@@ -1,22 +1,4 @@
 {
- "twilightforest:raspberry": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 7,
-  "tier": "raw",
-  "group": "fruit"
- },
- "twilightforest:blackberry": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 7,
-  "tier": "raw",
-  "group": "fruit"
- },
  "twilightforest:maloberry": {
   "calories": 80,
   "carbs": 4,

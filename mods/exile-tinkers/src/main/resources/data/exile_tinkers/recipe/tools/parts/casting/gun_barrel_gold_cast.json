@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:gun_barrel_cast"
+  },
+  "item_cost": 3,
+  "result": "exile_tinkers:gun_barrel"
+}

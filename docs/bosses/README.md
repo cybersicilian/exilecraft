@@ -41,6 +41,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 6 *side* | The Dread Lich | new (2026-12-06, from Ice and Fire by Ian's word; #2536) | Close the lid on him: he re-forms from one of nine graves, and a closed lid leaves him spent | A hunched five-block skeleton in rotted linen, black-iron ribs, a cold-blue flame for a face, a lantern staff | [28](28-dread-lich.md) |
 | 6 *side* | The Dread Queen | new (2026-12-06, from Ice and Fire by Ian's word; #2537) | Unhorse her standards: four riders carry her colours, and she is Commanding while any flies | A tall pale queen in black with an iron crown on a dread-stone throne, four knights on black horses carrying banners | [29](29-dread-queen.md) |
 | 7 | The Wither | new (vanilla rework) | Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post | Three skulls on an obsidian yoke, star in a cage | [10](10-wither.md) |
+| 7 *side* | The Hundredcar | new (2026-12-09, Ian: a Destroyer-length burrowing worm; [#3078](https://github.com/cybersicilian/exilecraft/issues/3078)) | Cut it short: break its couplings where they bend open, near the amber tail, since a length under 12 cars burns out and a longer one becomes a second train | A boring train of a hundred gunmetal cars, 150 blocks long and 2 thick, led by a six-petal cutter crown; it swims through natural ground | [30](30-hundredcar.md) |
 | 8 | The Ender Dragon | new (vanilla rework) | Haul it out of the sky: harpoon and winch it down together | Vanilla dragon plus an enamel Seal harness | [11](11-ender-dragon.md) |
 | 9 *side* | The Gleam Consort | drafted (#55) | Cut your friend out: free the swallowed player before it digests them | Violet gel cube under an enamel veil | [12](12-gleam-consort.md) |
 | 9 *side* | Vohr Ym Terat | slice 1 built (#2069); placement Ian's (#2068) | Move the light: her reap falls along her shadow, so set the light that throws it off your friends | Six-block white harlequin, a gold mask clasped to a spike through a shadow head, a scythe | [24](24-vohr-ym-terat.md) |
@@ -419,8 +420,10 @@ the clip's particles and sounds). Nothing exists on the server: no AI, hitbox, m
 - **Where they stand** (#2041): the Slag Regent's in the Undergarden landing, by the south wall facing the arrival
   (`FoundryBuilder.carveLanding`), over the Nether column where the Kindled Crucible calls it; the Gale Orrery's at
   every storm-watch in the Welkin (`SummitBuilders.stormWatch`, exile-wilderness), drawn 14 blocks over the rod where
-  the Storm Lens raises it (the Lens doesn't work in the Welkin yet: #2044). The Tolling Ring's waits for the tuning
-  towers (#43); the Foundry Keeper needs none, sitting at its bench. Landings and storm-watches built before keep none.
+  the Storm Lens raises it (the Lens doesn't work in the Welkin yet: #2044). The Tolling Ring's stands in every tuning
+  tower (`TuningTowerBuilder`, exile-wilderness, #43): its block on the rubble at the tower's heart, the Ring drawn 4
+  blocks over the tallest wall, where its crown hung. The Foundry Keeper needs none, sitting at its bench. Landings,
+  storm-watches and towers built before keep none.
 - **Stand**: `{stand: [x, y, z]}` draws the boss that many blocks from the omen's block, for a boss that rises where
   no block can be. The Orrery's omen sits on the dais beside the socket, since a block in the rod's column would keep
   the lightning off it. A builder in exile-frontier calls `BossOmenBlockEntity.show(type, stand)`; another mod sets

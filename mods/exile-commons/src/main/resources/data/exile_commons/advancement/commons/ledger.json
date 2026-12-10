@@ -1,0 +1,32 @@
+{
+  "parent": "exile_commons:commons/town",
+  "display": {
+    "icon": {
+      "id": "exile_commons:town_ledger"
+    },
+    "title": {
+      "translate": "exile_commons.adv.commons.ledger"
+    },
+    "description": {
+      "translate": "exile_commons.adv.commons.ledger.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_commons:town_ledger",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

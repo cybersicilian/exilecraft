@@ -216,8 +216,11 @@ public final class SicknessSources {
         return false;
     }
 
-    /** {@link #shielded}, spending what a registered shield uses up (backtank air, #1608) when it is the one that counts. */
-    private static boolean shield(ServerPlayer player, TagKey<Item> tag) {
+    /**
+     * {@link #shielded}, spending what a registered shield uses up (backtank air, #1608) when it is the one that counts.
+     * Public for a test run about once a second outside an exposure source (Cosmonautics' vacuum, #942).
+     */
+    public static boolean shield(ServerPlayer player, TagKey<Item> tag) {
         if (wearing(player, tag)) return true;
         for (Shield shield : SHIELDS) {
             if (!shield.counts().equals(tag) || !shield.worn().test(player)) continue;

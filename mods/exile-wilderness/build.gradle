@@ -105,7 +105,17 @@ repositories {
 }
 
 tasks.named('test') {
-    useJUnitPlatform()
+    // Wall-clock budgets fail on a loaded machine, not on a regression (#2954): they run in timingTest, outside build.
+    useJUnitPlatform { excludeTags 'timing' }
+}
+
+tasks.register('timingTest', Test) {
+    description = 'The wall-clock budget tests (@Tag("timing")); run on a quiet machine.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform { includeTags 'timing' }
+    shouldRunAfter tasks.named('test')
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

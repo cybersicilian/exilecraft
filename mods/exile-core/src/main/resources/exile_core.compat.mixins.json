@@ -39,6 +39,12 @@
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
     "celestech.CieloLocalSkyMixin",
+    "celestech.MissionReturnsMixin",
+    "celestech.BuildCostsMixin",
+    "celestech.ImplantStrengthMixin",
+    "celestech.LearningImplantMixin",
+    "celestech.CreatePipePortsMixin",
+    "celestech.ChemLibGasesMixin",
     "goety.SoulEnergyMixin",
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
@@ -54,6 +60,7 @@
     "weathering.SkyTickRainMixin",
     "paraglider.StillFanWindMixin",
     "effortless.EffortlessCapsMixin",
+    "firstaid.KnockdownNoticeMixin",
     "weathering.RustRainMixin",
     "weathering.FrostRainMixin",
     "weathering.IcicleRainMixin",
@@ -148,7 +155,10 @@
     "iris.ShadowMatricesSkyMixin",
     "sereneseasons.client.SeasonColorHandlersMixin",
     "sereneseasons.client.ModClientMixin",
-    "create.BeltDriveRenderMixin"
+    "create.BeltDriveRenderMixin",
+    "jei.StartEventObserverHoldMixin",
+    "jei.farmersdelight.CuttingRegistrationMixin",
+    "jei.farmersdelight.CuttingToolIngredientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

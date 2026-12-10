@@ -9,6 +9,7 @@ import com.cybersicilian.exile_wilderness.world.places.Discoveries;
 import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.cybersicilian.exile_wilderness.world.places.PrivilegedPlaces;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -241,6 +242,28 @@ public final class LandmarkDiscovery {
         StructureStart village = level.structureManager().getStructureWithPieceAt(pos, StructureTags.VILLAGE);
         String key = village.isValid() ? villageKey(level.dimension(), village.getChunkPos()) : null;
         return key != null && all.contains(key) ? key : null;
+    }
+
+    /**
+     * The name of the mapped landmark a place lies in, whoever stands there, or empty: what the Chronicle calls the
+     * place before its region (#157, through {@code LandSurveyor.landmarkAt}). Wayside finds are not named.
+     */
+    public static Optional<String> nameAt(ServerLevel level, BlockPos pos) {
+        for (Structure structure : level.structureManager().getAllStructuresAt(pos).keySet()) {
+            if (!(structure instanceof LandmarkStructure)) {
+                continue;
+            }
+            StructureStart start = level.structureManager().getStructureWithPieceAt(pos, structure);
+            if (!start.isValid()) {
+                continue;
+            }
+            for (StructurePiece piece : start.getPieces()) {
+                if (piece instanceof LandmarkPiece lp && lp.kind().announce && !lp.name().isBlank()) {
+                    return Optional.of(lp.name());
+                }
+            }
+        }
+        return Optional.empty();
     }
 
     /** The name of {@link #keyHere}, or null. */

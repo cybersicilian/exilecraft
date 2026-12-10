@@ -25,9 +25,11 @@
   "landmark.exile_wilderness.observatory": "Starfall Observatory",
   "itemGroup.exile_wilderness": "Exile Wilderness",
   "landmark.exile_wilderness.hedge_hut": "Hedge House",
+  "landmark.exile_wilderness.bell_tower": "Drowned Bell Tower",
   "landmark.exile_wilderness.failed_gate": "Failed Gate",
   "landmark.exile_wilderness.sealed_gate": "Sealed Gate",
   "landmark.exile_wilderness.hollowed_watch": "Hollowed Watch",
+  "landmark.exile_wilderness.hollowed_hall": "Hollowed Hall",
   "landmark.exile_wilderness.reliquary": "Reliquary",
   "landmark.exile_wilderness.trapper_lodge": "Trapper's Lodge",
   "landmark.exile_wilderness.summit_cairn": "Summit Cairn",
@@ -593,5 +595,7 @@
   "entity.exile_wilderness.skyjelly": "Skyjelly",
   "exile_core.bestiary.exile_wilderness.skyjelly.behaviour": "Drifts round the high islands by day, bobbing on warm air, and rides the updrafts off an island's rim. Out at sunrise, gone at dusk.",
   "entity.exile_wilderness.sky_moth": "Sky Moth",
-  "exile_core.bestiary.exile_wilderness.sky_moth.behaviour": "Flutters round the small floating islands at night and makes for the brightest light near it. Lanterns set out on a high platform draw them in."
+  "exile_core.bestiary.exile_wilderness.sky_moth.behaviour": "Flutters round the small floating islands at night and makes for the brightest light near it. Lanterns set out on a high platform draw them in.",
+  "landmark.exile_wilderness.tuning_tower": "Tuning Tower",
+  "landmark.exile_wilderness.workshop_ruin": "Workshop Ruin"
 }

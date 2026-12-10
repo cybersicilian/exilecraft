@@ -43,6 +43,20 @@ public final class Cooking {
         return Cuisine.rollGrade(cookingLevel, false, random.nextDouble(), random.nextDouble(), ExileFood.CFG);
     }
 
+    /**
+     * A rolled grade with the flavor of the ingredients that went in (#1014): one grade more when at least half of them
+     * are savoury ({@link ExileFood#SAVOURY}, {@link Cuisine#flavorGrades}), never past the top grade.
+     */
+    public static int withFlavor(int grade, java.util.List<ItemStack> used) {
+        int savoury = 0, all = 0;
+        for (ItemStack s : used) {
+            if (s.isEmpty()) continue;
+            all += s.getCount();
+            if (s.has(ExileFood.SAVOURY.get())) savoury += s.getCount();
+        }
+        return Cuisine.withFlavor(grade, savoury, all, ExileFood.CFG);
+    }
+
     /** The Cooking skill file's flat bonus that adds quality grades. */
     public static final String QUALITY = "cooking.quality";
 

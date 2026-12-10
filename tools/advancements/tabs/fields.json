@@ -100,6 +100,110 @@
           "match": "mysticalagriculture:coal_essence|mysticalagriculture:iron_essence|mysticalagriculture:copper_essence"
         }
       ]
+    },
+    "paddy": {
+      "parent": "sow",
+      "icon": "farmersdelight:rice",
+      "title": "A rice paddy",
+      "description": "Wheat takes dry ground. Rice wants its feet wet, and a flooded patch gives more grain than a field twice its size.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farmersdelight:rice"
+        }
+      ]
+    },
+    "rich_soil": {
+      "parent": "harvest",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "farmersdelight:rich_soil",
+      "title": "Rich soil",
+      "description": "Compost turned into the dirt until it crumbles. Crops in it grow without waiting for rain.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "farmersdelight:organic_compost|farmersdelight:rich_soil"
+        }
+      ]
+    },
+    "fertigation": {
+      "parent": "sprinkler",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "create_things_and_misc:diluted_bonemeal_bucket",
+      "title": "Fertigation",
+      "description": "Bonemeal by hand is tedious. Thinned in water and run through the sprinklers, it feeds the whole field in one pass.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create_things_and_misc:diluted_bonemeal_bucket"
+        }
+      ]
+    },
+    "inferium": {
+      "parent": "sprinkler",
+      "after": [
+        "exile_frontier:wither/root"
+      ],
+      "frame": "goal",
+      "icon": "mysticalagriculture:inferium_seeds",
+      "title": "Essence seeds",
+      "description": "A seed that grows its own essence. Crops from stone and water, if I can find the right farmland to put them in.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:inferium_seeds|mysticalagriculture:inferium_essence"
+        }
+      ]
+    },
+    "imperium": {
+      "parent": "inferium",
+      "after": [
+        "exile_frontier:ender_dragon/root"
+      ],
+      "icon": "mysticalagriculture:imperium_essence",
+      "title": "Higher essence",
+      "description": "Each tier of essence asks for the one below and something harder to find. The fourth is the first that smells of the stars.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:imperium_essence"
+        }
+      ]
+    },
+    "harvester": {
+      "parent": "imperium",
+      "after": [
+        "exile_frontier:ender_dragon/root"
+      ],
+      "icon": "mysticalagriculture:harvester",
+      "title": "The reaper",
+      "description": "A field this size takes a day to cut by hand. A machine to reap and replant it would leave me the evening.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:harvester"
+        }
+      ]
+    },
+    "supremium": {
+      "parent": "imperium",
+      "after": [
+        "exile_frontier:above_the_sky/root"
+      ],
+      "icon": "mysticalagriculture:supremium_essence",
+      "title": "Supreme essence",
+      "description": "The last tier before the strange ones. Grown, not mined, and worth more than a vein of diamond.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:supremium_essence"
+        }
+      ]
     }
   }
 }

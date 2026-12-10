@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createcafe"
+    }
+  ],
+  "type": "create:emptying",
+  "ingredients": [
+    {
+      "item": "createcafe:coconut_milk_tea"
+    }
+  ],
+  "results": [
+    {
+      "id": "createcafe:boba_cup"
+    },
+    {
+      "amount": 250,
+      "id": "createcafe:coconut_tea"
+    }
+  ]
+}

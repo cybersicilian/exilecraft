@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "parent": "exile_core:dark_arts/focus",
+  "display": {
+    "icon": {
+      "id": "goety:bolting_focus"
+    },
+    "title": {
+      "translate": "exile_core.adv.dark_arts.bolting"
+    },
+    "description": {
+      "translate": "exile_core.adv.dark_arts.bolting.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "goety:bolting_focus|goety:electrocute_focus|goety:blizzard_focus|goety:cyclone_focus",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

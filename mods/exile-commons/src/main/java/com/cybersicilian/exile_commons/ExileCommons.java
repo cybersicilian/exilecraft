@@ -38,10 +38,16 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.town.MoodModifiers.register(com.cybersicilian.exile_commons.town.Affinities::offset);
         com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.TownLessons()); // paid lessons (docs/station-work.md)
         com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.HireTalk()); // hire for a day (#2508)
+        com.cybersicilian.exile_core.progress.ProgressGroups.register("town", p -> com.cybersicilian.exile_commons.world.SettlementData
+                .get(p.getServer()).townAt(p.serverLevel(), p.blockPosition())
+                .filter(t -> t.member(p) || t.accounts.containsKey(p.getUUID())) // a citizen: charter holder, housemate or account holder
+                .map(t -> t.settlement.id.toString())); // shared nodes (#262)
+        com.cybersicilian.exile_commons.world.RefusalNotes.init(); // refusals as Ledger objectives (#26)
         com.cybersicilian.exile_commons.world.HiredHands.init();   // hired hands follow, fight and report their death (#2508)
         com.cybersicilian.exile_commons.world.Escorts.init();   // townsfolk hired to lead you somewhere and walk home (#2764)
         com.cybersicilian.exile_commons.world.TownShop.init();   // counter gifts and deals (#2508), everyday errands (#2279)
         com.cybersicilian.exile_commons.world.Humblebrag.init();   // townsfolk who see you work a skill at 99 (#2104)
+        com.cybersicilian.exile_commons.world.NightWatch.init();   // Watchkeeping: a night on a town's walls or roofs (#1008)
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
@@ -53,6 +59,7 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.world.Coaches.init();   // a town road's signpost is a coach stop (2026-12-05)
         com.cybersicilian.exile_commons.world.CoachYard.init();   // a carter and a hitched cart by each stop (#2330)
         com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
+        com.cybersicilian.exile_commons.resident.verbs.Verbs.installAnglers();   // the Ledger's Fish page shows the Angler's ask (#1182)
         com.cybersicilian.exile_commons.room.CommonsRoomFacts.init();      // what a town room opens, on the room card (#2454)
         modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
         modBus.addListener(com.cybersicilian.exile_commons.compat.RegionTowns::enqueue); // towns for the atlas's region entries (#1452)
@@ -60,6 +67,8 @@ public final class ExileCommons {
                 event.put(CommonsRegistries.TOWNSPERSON.get(), TownspersonEntity.createAttributes().build()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent event) ->
                 event.addListener(new ResidentDefinitions()));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
+                event.addListener(new com.cybersicilian.exile_commons.world.ProfessionWares()));   // the Scribe's stock (#549)
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));

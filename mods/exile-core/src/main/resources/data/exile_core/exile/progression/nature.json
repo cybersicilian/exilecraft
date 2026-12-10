@@ -9497,6 +9497,36 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:loose_coal",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_copper",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_emerald",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_iron",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_tin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:loose_zinc",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:lychee_branch",
       "act": 0,
       "change": "hide"
@@ -13795,6 +13825,27 @@
       "change": "cut"
     },
     {
+      "id": "mysticalagriculture:arsenic_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:arsenic_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:arsenic_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
       "id": "mysticalagriculture:attack_aoe_i_augment",
       "act": -1,
       "change": "cut"
@@ -14933,6 +14984,27 @@
       "id": "mysticalagriculture:end_steel_seeds",
       "act": 8,
       "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:enderite_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:enderite_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:enderite_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
     },
     {
       "id": "mysticalagriculture:enderium_crop",
@@ -16428,6 +16500,27 @@
       "id": "mysticalagriculture:menril_seeds",
       "act": 7,
       "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:mercury_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:mercury_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:mercury_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
     },
     {
       "id": "mysticalagriculture:mining_aoe_i_augment",
@@ -18060,6 +18153,27 @@
       "id": "mysticalagriculture:starmetal_seeds",
       "act": 8,
       "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:starsteel_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:starsteel_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:starsteel_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
     },
     {
       "id": "mysticalagriculture:steel_crop",

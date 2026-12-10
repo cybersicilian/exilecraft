@@ -86,7 +86,7 @@ r(T,"dtterralith:amethyst_*","Amethyst tree","block",2,"Amethyst canyons and rai
 # ---------------- Complicated Bees ----------------
 B="complicated_bees"
 # wild
-r(B,"complicated_bees:bee_nest","Wild bee nest","block",0,"Found in plains, deserts, jungles, forests (Overworld); Nether and End nests later","worldgen","datapack",skill="farming",level=1,notes="Tree-shaped nest features replaced by ground nests so no non-dynamic trees generate")
+r(B,"complicated_bees:bee_nest","Wild bee nest","block",0,"Found in plains, deserts, jungles, forests (Overworld); Nether and End nests later","worldgen","datapack",skill="husbandry",level=1,notes="Tree-shaped nest features replaced by ground nests so no non-dynamic trees generate")
 r(B,"complicated_bees:princess","Princess","item",0,"From a wild nest","keep","none",skill="farming",level=1)
 r(B,"complicated_bees:drone","Drone","item",0,"From a wild nest","keep","none",skill="farming",level=1)
 r(B,"complicated_bees:queen","Queen","item",2,"A princess and a drone in an apiary","keep","none",skill="farming",level=10)

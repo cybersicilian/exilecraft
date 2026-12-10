@@ -104,6 +104,9 @@ public final class WorktableWork implements ItemFitter {
         int shrink = recipe.shrinkToolSlotBy(made);
         recipe.updateInputs(made, bench, chosen, true);
         bench.finish();
+        if (recipe instanceof EnchantmentConvertingRecipe) {
+            com.cybersicilian.exile_core.event.SkillActs.bridged(smith, held);   // the Tinkers bridge trains Enchanting
+        }
         if (ItemStack.isSameItem(out, held)) {
             return Optional.of(out);   // the piece itself, worked
         }

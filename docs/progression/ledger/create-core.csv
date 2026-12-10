@@ -668,10 +668,10 @@ create_pattern_schematics,create_pattern_schematics:pattern_schematic_and_quill,
 extendedwrenches,extendedwrenches:*,Extended Wrench,item,-,Not offered: see replaced_by,,,,cut,datapack,create:wrench,Wave 3: a second wrench (cosmetic parts and augments); Create's wrench is the one
 extendedwrenches,extendedwrenches:wrench_cog_augment,,item,-,Not offered: see replaced_by,,,,cut,datapack,create:wrench,Wave 3: a second wrench (cosmetic parts and augments); Create's wrench is the one
 extendedwrenches,extendedwrenches:nope_fake_wrench_name_i_hate_you_registrate,,item,0,Internal,,,,hide,datapack,,
-create_things_and_misc,create_things_and_misc:acacia_sail,Acacia Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:acacia_sail,Acacia Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:andesite_casing_trapdoor,Andesite Casing Trapdoor,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:bamboo_sail,Bamboo Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:birch_sail,Birch Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:bamboo_sail,Bamboo Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
+create_things_and_misc,create_things_and_misc:birch_sail,Birch Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:blaze_balloon_fire,Blaze Balloon Canon,item,-,Not offered: see replaced_by,,,,cut,datapack,aeronautics:adjustable_burner,"A sail on a blaze burner that floats a Balloon Blaze entity, plus a cannon that fires them; no tie to Aeronautics envelopes. Flight is vehicles'"
 create_things_and_misc,create_things_and_misc:brass_brick_slab,Brass Bricks Slab,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_brick_stairs,Brass Bricks Stairs,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
@@ -686,11 +686,11 @@ create_things_and_misc,create_things_and_misc:card,Card,item,1,Engineering 5; it
 create_things_and_misc,create_things_and_misc:card_press,Card Inscriber,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:card_reader,Card Reader,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:card_reader_on,Card Reader on,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:cherry_sail,Cherry Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:cherry_sail,Cherry Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:copper_casing_trapdoor,Copper Casing Trapdoor,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:crimson_sail,Crimson Sail,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
+create_things_and_misc,create_things_and_misc:crimson_sail,Crimson Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:crushed_magma,Crushed Magma,item,-,Not offered: see replaced_by,,,,cut,datapack,minecraft:magma_cream,Wave 3: a second magma cream route; the vanilla recipe stands
-create_things_and_misc,create_things_and_misc:dark_oak_sail,Dark Oak Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:dark_oak_sail,Dark Oak Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:diluted_bonemeal,Diluted Bonemeal,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:diluted_bonemeal_bucket,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:empty_card,Empty Card,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: material-acts
@@ -703,11 +703,11 @@ create_things_and_misc,create_things_and_misc:green_sing_3,Train Sign,item,1,Eng
 create_things_and_misc,create_things_and_misc:green_sing_4,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_things_and_misc,create_things_and_misc:green_sing_5,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_things_and_misc,create_things_and_misc:green_sing_6,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:jungle_sail,Jungle Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:mangrove_sail,Mangrove Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:jungle_sail,Jungle Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
+create_things_and_misc,create_things_and_misc:mangrove_sail,Mangrove Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:neon_tube,Neon Tube,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:neon_tube_block,Neon Tube Block,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:oak_sail,Oak Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:oak_sail,Oak Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:obsidian_sand_paper,Obsidian Sand Paper,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 create_things_and_misc,create_things_and_misc:powdered_obsidian_block,Powdered Obsidian Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:radar,Radar,item,4,Engineering 22; nether quartz's pulse (Act 4),exile:workbench,engineering,22,keep,none,,"verb: the pack's one radar (DESIGN-CALLS ""One radar"", 2026-11-30): used, it lights every living thing within 25 blocks for 3 s (25 s cooldown) and points at the 3 nearest biter nests within 7 chunks with a mark and dial each, charting them on MineTorio's map (Exile Core NestRadar); it absorbs the worn radar (terra_curio:radar) and MineTorio's radar (minetorio:radar); ring 4 recipe (#700)"
@@ -724,7 +724,7 @@ create_things_and_misc,create_things_and_misc:spout_gun_water,Spout Gun,item,2,E
 create_things_and_misc,create_things_and_misc:sprinkler,Sprinkler,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,"verb: waters the crops round it: the early sprinkler, from Act 1; Ian, 2026-12-01, by card: both sprinklers stay, as two tiers (Farm & Charm's is the powered Act 3 one)"
 create_things_and_misc,create_things_and_misc:sprinkler_head,Sprinkler Head,item,-,Not offered: see replaced_by,,,,cut,datapack,create_things_and_misc:sprinkler,Wave 3: folded; the sprinkler takes copper ingots
 create_things_and_misc,create_things_and_misc:sprinkleron,Sprinkler,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,"verb: waters the crops round it: the early sprinkler, from Act 1; Ian, 2026-12-01, by card: both sprinklers stay, as two tiers (Farm & Charm's is the powered Act 3 one)"
-create_things_and_misc,create_things_and_misc:spruce_sail,Spruce Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:spruce_sail,Spruce Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:sticky_launcher,Copper Sticky Launcher,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:sturdy_sheet_block,Sturdy Sheet Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:sturdy_sheet_slab,Sturdy Sheet Slab,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
@@ -741,7 +741,7 @@ create_things_and_misc,create_things_and_misc:train_sing_yellow_3,Train Sign,ite
 create_things_and_misc,create_things_and_misc:train_sing_yellow_4,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
 create_things_and_misc,create_things_and_misc:train_sing_yellow_5,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
 create_things_and_misc,create_things_and_misc:train_stop,Track Buffer,item,4,Not offered: see replaced_by,,,,merge,datapack,railways:buffer,Wave 3: Steam 'n' Rails' buffers (every style) do the job
-create_things_and_misc,create_things_and_misc:warped_sail,Warped Sail,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
+create_things_and_misc,create_things_and_misc:warped_sail,Warped Sail,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:*_knife,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers dagger (gear family),Gear rule 6
 create_things_and_misc,create_things_and_misc:sticky_boots_boots,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers boots (gear family),Gear rule 6
 create_things_and_misc,create_things_and_misc:spout_gun*,,item,-,Not offered: see replaced_by,,,,cut,datapack,Create spouts and Tinkers tools,Gear rule 6
@@ -750,9 +750,7 @@ create_things_and_misc,create_things_and_misc:experience_sheet,,item,-,Not offer
 create_things_and_misc,create_things_and_misc:mending_rune,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers repair (Mending leaves the pack),
 create_things_and_misc,create_things_and_misc:incomplete_mending_rune,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers repair,
 create_things_and_misc,create_things_and_misc:netherite_portable_whistle,,item,-,Not offered: see replaced_by,,,,cut,datapack,create_things_and_misc:portable_whistle,
-create_things_and_misc,create_things_and_misc:*_sail,,item,1,"Engineering 5; Engineering 5; planks, sticks, alloy (wood sails)",exile:workbench,engineering,5,recipe,datapack,,Recipes fixed: forge: tags and 1.20 result format don't load on NeoForge 1.21.1; paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:crimson_sail,,item,4,Engineering 22; Crimson planks (Nether),exile:workbench,engineering,22,keep,none,,
-create_things_and_misc,create_things_and_misc:warped_sail,,item,4,Engineering 22; Warped planks (Nether),exile:workbench,engineering,22,keep,none,,
+create_things_and_misc,create_things_and_misc:*_sail,,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:vibration_mechanism,,item,6,Engineering 38; Amethyst and sculk (Act 6),exile:engineering_bench,engineering,38,keep,none,,
 create_things_and_misc,create_things_and_misc:incomplete_vibration_mechanism,,item,6,Engineering 38; ,exile:engineering_bench,engineering,38,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_speaker,,item,6,Engineering 38; Vibration mechanism,exile:engineering_bench,engineering,38,keep,none,,paced: material-acts
@@ -767,9 +765,9 @@ create_things_and_misc,create_things_and_misc:blaze_balloon_fire,,item,-,Not off
 create_things_and_misc,create_things_and_misc:sturdy_sheet*,,item,4,Engineering 22; Sturdy sheet (obsidian),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:powdered_obsidian_block,,item,4,Engineering 22; Powdered obsidian,exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:crushed_magma,,item,-,Not offered: see replaced_by,,,,cut,datapack,minecraft:magma_cream,Wave 3: a second magma cream route; the vanilla recipe stands
-create_things_and_misc,create_things_and_misc:chorus_sail,,item,8,Wood from a mod not in the pack,,,,hide,datapack,,
-create_things_and_misc,create_things_and_misc:jaboticaba_sail,,item,0,Wood from a mod not in the pack,,,,hide,datapack,,
-create_things_and_misc,create_things_and_misc:ramboutan_sail,,item,0,Wood from a mod not in the pack,,,,hide,datapack,,
+create_things_and_misc,create_things_and_misc:chorus_sail,,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
+create_things_and_misc,create_things_and_misc:jaboticaba_sail,,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
+create_things_and_misc,create_things_and_misc:ramboutan_sail,,item,-,Not offered: see replaced_by,,,,cut,datapack,create:white_sail,"Rule 1 and consistency (#2933): wood sails came in 14 woods only, a partial family; Create's dyeable sail turns the windmill"
 create_things_and_misc,create_things_and_misc:magnifying_glass,,item,3,Engineering 15; amethyst,exile:workbench,engineering,15,cut,core-hook,"create:goggles (worn, or set in a Tinkers helmet: exile_tinkers:goggles, #2503)",An inspection tool like the goggles; Cut: the goggles already read what it reads (#2647)
 create_things_and_misc,create_things_and_misc:*card*,,item,1,Engineering 5; keycards: a wiring trigger,exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,mechanic:things_recipe_format,,mechanic,0,Recipe removed: see replaced_by,,,,recipe,datapack,,"20 recipes rewritten to 1.21.1 results (id, not item); unverified in game"

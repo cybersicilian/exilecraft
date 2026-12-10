@@ -5,15 +5,34 @@
     "exile_core:alchemy/flask",
     "exile_core:alchemy/cure",
     "exile_core:alchemy/elixir",
-    "exile_core:alchemy/many_brews"
+    "exile_core:alchemy/many_brews",
+    "exile_core:alchemy/bench",
+    "exile_core:alchemy/alum",
+    "exile_core:alchemy/brine",
+    "exile_core:alchemy/coating",
+    "exile_core:alchemy/bandolier",
+    "exile_core:alchemy/recipes",
+    "exile_core:alchemy/storm",
+    "exile_core:alchemy/catalyst",
+    "exile_core:alchemy/nog"
   ],
   "required": [
     "exile_core:alchemy/cauldron",
     "exile_core:alchemy/flask",
     "exile_core:alchemy/cure",
     "exile_core:alchemy/elixir",
-    "exile_core:alchemy/many_brews"
+    "exile_core:alchemy/many_brews",
+    "exile_core:alchemy/bench",
+    "exile_core:alchemy/alum",
+    "exile_core:alchemy/brine",
+    "exile_core:alchemy/coating",
+    "exile_core:alchemy/bandolier",
+    "exile_core:alchemy/recipes",
+    "exile_core:alchemy/storm",
+    "exile_core:alchemy/catalyst",
+    "exile_core:alchemy/nog"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

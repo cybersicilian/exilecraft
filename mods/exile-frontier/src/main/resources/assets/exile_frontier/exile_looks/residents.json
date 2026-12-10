@@ -561,6 +561,146 @@
      }
     }
    }
+  },
+  "exile_frontier:tinker_smith": {
+   "look": {
+    "tone": "tan",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "side_shave",
+      "colour": "chestnut"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "outfit": {
+      "part": "gunsmith"
+     }
+    }
+   }
+  },
+  "exile_frontier:verdant": {
+   "look": {
+    "tone": "sienna",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "twin_braids",
+      "colour": "dark_brown"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "herbalist"
+     }
+    }
+   }
+  },
+  "exile_frontier:gemcutter": {
+   "look": {
+    "tone": "umber_brown",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "black"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   }
+  },
+  "exile_frontier:netmender": {
+   "look": {
+    "tone": "rosy",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "shag",
+      "colour": "silver"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "outfit": {
+      "part": "angler"
+     }
+    }
+   }
+  },
+  "exile_frontier:wallwright": {
+   "look": {
+    "tone": "brown",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "grey"
+     },
+     "beard": {
+      "part": "mutton_chops"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "face": {
+      "part": "broad_nose"
+     },
+     "outfit": {
+      "part": "master_builder"
+     }
+    }
+   }
+  },
+  "exile_frontier:hollowed_defector": {
+   "look": {
+    "tone": "fair",
+    "eyes": "black",
+    "picks": {
+     "hair": {
+      "part": "slicked",
+      "colour": "grey"
+     },
+     "face": {
+      "part": "hollow"
+     },
+     "scar": {
+      "part": "brow"
+     },
+     "outfit": {
+      "part": "hexer"
+     }
+    }
+   }
+  },
+  "exile_frontier:piglin_prisoner": {
+   "look": {
+    "tone": "bristle",
+    "eyes": "red",
+    "picks": {
+     "ears": {
+      "part": "pig"
+     },
+     "face": {
+      "part": "snout"
+     },
+     "hide": {
+      "part": "bristles"
+     },
+     "scar": {
+      "part": "burn"
+     },
+     "outfit": {
+      "part": "refugee"
+     }
+    }
+   }
   }
  }
 }

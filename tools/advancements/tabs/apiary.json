@@ -64,6 +64,95 @@
           "match": "complicated_bees:mellarium_*"
         }
       ]
+    },
+    "nest": {
+      "parent": "wild_bee",
+      "icon": "complicated_bees:bee_nest",
+      "title": "A wild nest",
+      "description": "Bees in a hollow tree, humming. If I could move one without losing it, I would have a colony.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "complicated_bees:bee_nest"
+        }
+      ]
+    },
+    "frame": {
+      "parent": "hive",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "complicated_bees:frame",
+      "title": "Frames",
+      "description": "A hive is just a box until the frames are in it. Each one changes what the bees make, or how they live.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "complicated_bees:frame|complicated_bees:cold_frame|complicated_bees:dry_frame|complicated_bees:wet_frame"
+        }
+      ]
+    },
+    "jelly": {
+      "parent": "hive",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "complicated_bees:royal_jelly",
+      "title": "Royal jelly",
+      "description": "Wax and honey are the least of what a hive gives. Jelly and propolis are what the queen is fed on.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "complicated_bees:royal_jelly|complicated_bees:propolis|complicated_bees:beeswax"
+        }
+      ]
+    },
+    "microscope": {
+      "parent": "frame",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "complicated_bees:microscope",
+      "title": "The microscope",
+      "description": "I can tell a bee by its colour. A lens under the light tells me what it carries and which line to keep.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "complicated_bees:microscope"
+        }
+      ]
+    },
+    "sorter": {
+      "parent": "microscope",
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "icon": "complicated_bees:bee_sorter",
+      "title": "The sorter",
+      "description": "Dozens of bees and a chest of drones. Something to sort them by trait would save my eyes.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "complicated_bees:bee_sorter"
+        }
+      ]
+    },
+    "twisted": {
+      "parent": "frame",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "frame": "goal",
+      "icon": "complicated_bees:twisted_upgrade",
+      "title": "Twisted bees",
+      "description": "Down in the Nether the frames do not behave. A hot frame, a twisting one, and a hive that has stopped being quite a hive.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "complicated_bees:hot_frame|complicated_bees:twisting_frame|complicated_bees:twisted_upgrade"
+        }
+      ]
     }
   }
 }

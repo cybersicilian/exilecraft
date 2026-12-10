@@ -16,9 +16,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * and the medicines ({@code body/client/BodyClient}); its body overlay ({@code firstaid:hud_overlay}) is hidden by
  * {@code hud/client/HudPlate.HIDDEN}. What stays is the rescuer's prompt ({@code renderRescuePrompt}), how another
  * player learns a downed friend can be helped. The screen effects that aren't drawn on the GUI (pain blur, the
- * medicines' colour, the narrowed view, sway, muffled sound) stay too. Everything First Aid does (parts, knockdown,
- * medicines, rescue) is untouched. Applied only with First Aid ({@code CompatMixinPlugin}); {@code require = 0} so a
- * First Aid update brings an overlay back, not a crash.
+ * medicines' colour, the narrowed view, muffled sound) stay too, all but the wobble ({@code AdrenalineFeedbackMixin}).
+ * Everything First Aid does (parts, knockdown, medicines, rescue) is untouched. Applied only with First Aid
+ * ({@code CompatMixinPlugin}); {@code require = 0} so a First Aid update brings an overlay back, not a crash.
  */
 @Mixin(targets = "ichttt.mods.firstaid.client.StatusEffectLayer")
 abstract class StatusOverlayMixin {

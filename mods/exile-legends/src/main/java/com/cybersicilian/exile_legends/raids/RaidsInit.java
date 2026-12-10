@@ -98,6 +98,8 @@ public final class RaidsInit {
         // The Long Toll: a loud enough toll at a town at night calls a summoned invasion, and ends its climb (#1171).
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionToll::onSound);
         game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionToll::onStopping);
+        // The Hush's listeners go to the loudest block heard in town while it is under way (#2978).
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionTargets::onSound);
         // Leaders as barred minibosses: grace from big hits, and a stack-fed leader's half damage (#1166).
         game.addListener(InvasionLeader::onIncomingDamage);
         game.addListener(InvasionLeader::onDamage);

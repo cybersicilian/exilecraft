@@ -2279,32 +2279,50 @@
     {
       "id": "createcafe:coconut_iced_coffee",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 20,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_syrup",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_syrup_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coconut_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:coffee",
@@ -29439,7 +29457,7 @@
     {
       "id": "rusticdelight:bell_pepper_black",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -29462,7 +29480,7 @@
     {
       "id": "rusticdelight:bell_pepper_blue",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -29485,7 +29503,7 @@
     {
       "id": "rusticdelight:bell_pepper_green",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -29508,7 +29526,7 @@
     {
       "id": "rusticdelight:bell_pepper_medley",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29516,7 +29534,7 @@
     {
       "id": "rusticdelight:bell_pepper_orange",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -29547,7 +29565,7 @@
     {
       "id": "rusticdelight:bell_pepper_pink",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -29570,7 +29588,7 @@
     {
       "id": "rusticdelight:bell_pepper_purple",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -29616,7 +29634,7 @@
     {
       "id": "rusticdelight:bell_pepper_roll_black",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29624,7 +29642,7 @@
     {
       "id": "rusticdelight:bell_pepper_roll_blue",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29632,7 +29650,7 @@
     {
       "id": "rusticdelight:bell_pepper_roll_green",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29640,7 +29658,7 @@
     {
       "id": "rusticdelight:bell_pepper_roll_orange",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29648,7 +29666,7 @@
     {
       "id": "rusticdelight:bell_pepper_roll_pink",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29656,7 +29674,7 @@
     {
       "id": "rusticdelight:bell_pepper_roll_purple",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29672,7 +29690,7 @@
     {
       "id": "rusticdelight:bell_pepper_roll_white",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29680,7 +29698,7 @@
     {
       "id": "rusticdelight:bell_pepper_roll_yellow",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -29703,7 +29721,7 @@
     {
       "id": "rusticdelight:bell_pepper_slice_black",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -29711,7 +29729,7 @@
     {
       "id": "rusticdelight:bell_pepper_slice_blue",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -29719,7 +29737,7 @@
     {
       "id": "rusticdelight:bell_pepper_slice_green",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -29727,7 +29745,7 @@
     {
       "id": "rusticdelight:bell_pepper_slice_orange",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -29735,7 +29753,7 @@
     {
       "id": "rusticdelight:bell_pepper_slice_pink",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -29743,7 +29761,7 @@
     {
       "id": "rusticdelight:bell_pepper_slice_purple",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -29759,7 +29777,7 @@
     {
       "id": "rusticdelight:bell_pepper_slice_white",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -29767,7 +29785,7 @@
     {
       "id": "rusticdelight:bell_pepper_slice_yellow",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -29783,7 +29801,7 @@
     {
       "id": "rusticdelight:bell_pepper_white",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -29806,7 +29824,7 @@
     {
       "id": "rusticdelight:bell_pepper_yellow",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -30020,7 +30038,7 @@
     {
       "id": "rusticdelight:dark_bell_pepper_medley",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30028,7 +30046,7 @@
     {
       "id": "rusticdelight:dark_bell_pepper_seeds",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -30043,7 +30061,7 @@
     {
       "id": "rusticdelight:dark_bell_peppers",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -30136,7 +30154,7 @@
     {
       "id": "rusticdelight:pale_bell_pepper_medley",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30144,7 +30162,7 @@
     {
       "id": "rusticdelight:pale_bell_pepper_seeds",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -30159,7 +30177,7 @@
     {
       "id": "rusticdelight:pale_bell_peppers",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -30261,7 +30279,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_black",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "minecraft:campfire"
@@ -30269,7 +30287,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_blue",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "minecraft:campfire"
@@ -30277,7 +30295,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_green",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "minecraft:campfire"
@@ -30285,7 +30303,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_orange",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "minecraft:campfire"
@@ -30293,7 +30311,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_pink",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "minecraft:campfire"
@@ -30301,7 +30319,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_purple",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "minecraft:campfire"
@@ -30317,7 +30335,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_slice_black",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -30325,7 +30343,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_slice_blue",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -30333,7 +30351,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_slice_green",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -30341,7 +30359,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_slice_orange",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -30349,7 +30367,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_slice_pink",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -30357,7 +30375,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_slice_purple",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -30373,7 +30391,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_slice_white",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -30381,7 +30399,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_slice_yellow",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "farmersdelight:cutting_board"
@@ -30389,7 +30407,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_white",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "minecraft:campfire"
@@ -30397,7 +30415,7 @@
     {
       "id": "rusticdelight:roasted_bell_pepper_yellow",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 5,
       "station": "minecraft:campfire"
@@ -30423,7 +30441,7 @@
     {
       "id": "rusticdelight:stuffed_bell_pepper_black",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30431,7 +30449,7 @@
     {
       "id": "rusticdelight:stuffed_bell_pepper_blue",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30439,7 +30457,7 @@
     {
       "id": "rusticdelight:stuffed_bell_pepper_green",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30447,7 +30465,7 @@
     {
       "id": "rusticdelight:stuffed_bell_pepper_orange",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30455,7 +30473,7 @@
     {
       "id": "rusticdelight:stuffed_bell_pepper_pink",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30463,7 +30481,7 @@
     {
       "id": "rusticdelight:stuffed_bell_pepper_purple",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30479,7 +30497,7 @@
     {
       "id": "rusticdelight:stuffed_bell_pepper_white",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30487,7 +30505,7 @@
     {
       "id": "rusticdelight:stuffed_bell_pepper_yellow",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 10,
       "station": "exile:kitchen"
@@ -30581,14 +30599,14 @@
     {
       "id": "rusticdelight:wild_dark_bell_peppers",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
     {
       "id": "rusticdelight:wild_pale_bell_peppers",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },

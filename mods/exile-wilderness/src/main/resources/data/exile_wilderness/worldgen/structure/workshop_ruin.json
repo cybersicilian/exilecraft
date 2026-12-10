@@ -1,0 +1,10 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "workshop_ruin",
+  "biomes": "#exile_wilderness:has_structure/workshop_ruin",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "min_radius": 2000,
+  "max_radius": 5400
+}

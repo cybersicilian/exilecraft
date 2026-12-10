@@ -23,7 +23,8 @@ import org.jetbrains.annotations.Nullable;
  *   "nodes": ["exile_core:landfall/stump", ...],            // in the tab's order
  *   "required": ["exile_core:landfall/stump", ...],         // act tabs: what opens the next act
  *   "notes": { "exile_core:landfall/clay": ["exile_core:first_clay"] },
- *   "flags": { "pottery": "exile_core:landfall/clay" } }</pre>
+ *   "flags": { "pottery": "exile_core:landfall/clay" },
+ *   "shared": { "exile_commons:commons/founding": "town" } }   // nodes a group closes together (#262)</pre>
  * Vanilla's advancement tree holds the nodes; this holds what it can't: the act, the order, notes and old flags.
  */
 public final class ProgressTabs extends SimpleJsonResourceReloadListener {
@@ -31,7 +32,8 @@ public final class ProgressTabs extends SimpleJsonResourceReloadListener {
 
     /** One tab: its root, its act ({@code -1} for a trade tab), its nodes in order, and what earning a node writes. */
     public record Tab(ResourceLocation id, ResourceLocation root, int act, List<ResourceLocation> nodes,
-                      List<ResourceLocation> required, Map<ResourceLocation, List<String>> notes) {
+                      List<ResourceLocation> required, Map<ResourceLocation, List<String>> notes,
+                      Map<ResourceLocation, String> shared) {
         public boolean isAct() { return act >= 0; }
     }
 
@@ -62,6 +64,13 @@ public final class ProgressTabs extends SimpleJsonResourceReloadListener {
         return colon < 0 ? null : flags.get(flag.substring(colon + 1));
     }
 
+    /** The kind of group that shares {@code node} ({@code town}), or null when it is the player's alone. */
+    @Nullable
+    public String sharedKind(ResourceLocation node) {
+        Tab t = byNode.get(node);
+        return t == null ? null : t.shared().get(node);
+    }
+
     /** The notes earning {@code node} writes. */
     public List<String> notes(ResourceLocation node) {
         Tab t = byNode.get(node);
@@ -88,8 +97,13 @@ public final class ProgressTabs extends SimpleJsonResourceReloadListener {
                     o.getAsJsonObject("flags").entrySet()
                             .forEach(e -> fl.put(e.getKey(), ResourceLocation.parse(e.getValue().getAsString())));
                 }
+                Map<ResourceLocation, String> shared = new HashMap<>();
+                if (o.has("shared")) {
+                    o.getAsJsonObject("shared").entrySet()
+                            .forEach(e -> shared.put(ResourceLocation.parse(e.getKey()), e.getValue().getAsString()));
+                }
                 out.add(new Tab(file, root, GsonHelper.getAsInt(o, "act", -1), ids(o, "nodes"), ids(o, "required"),
-                        Map.copyOf(notes)));
+                        Map.copyOf(notes), Map.copyOf(shared)));
             } catch (RuntimeException e) {
                 ExileCore.LOGGER.error("Bad progression tab {}: {}", file, e.getMessage());
             }

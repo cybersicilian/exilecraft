@@ -27,5 +27,8 @@
   "item.exile_genomics.bee_box": "Bee Box",
   "item.exile_genomics.bee_box.of": "Bee Box of %s",
   "block.exile_genomics.pinned_packet": "Pinned Seed Packet",
-  "exile_genomics.greenhouse.cross": "%s × %s"
+  "exile_genomics.greenhouse.cross": "%s × %s",
+  "exile_genomics.gene.flavor": "Flavor",
+  "exile_genomics.allele.flavor.bland": "Bland",
+  "exile_genomics.allele.flavor.savoury": "Savoury"
 }

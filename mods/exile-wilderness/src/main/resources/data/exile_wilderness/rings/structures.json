@@ -2,6 +2,10 @@
   "_comment": "Minimum rings for structures the ring filter cannot hold (RingStructures, #618; the bosses family's hook 2): oceans and caves pass it, so these would otherwise start in every ring, by spawn too. Structure id -> the innermost ring (a name from rings/overworld.json) it may start in. Ids a run doesn't have never match.",
   "structures": {
     "betteroceanmonuments:ocean_monument": "hardlands",
+    "cataclysm:acropolis": "hardlands",
+    "cataclysm:amethyst_nest": "settling",
+    "cataclysm:ancient_factory": "outlands",
+    "cataclysm:sunken_city": "outlands",
     "explorify:dark_forest_settlement": "settling",
     "explorify:supply_cache/dark": "settling",
     "explorify:supply_cache/taiga": "settling",
@@ -25,6 +29,7 @@
     "monsterexpansion:leivekilth_structure": "hardlands",
     "monsterexpansion:rakoth_structure": "frontier",
     "monsterexpansion:skrythe_structure": "settling",
+    "mowziesmobs:wrought_chamber": "frontier",
     "mvs:acacia_log_pile": "settling",
     "mvs:azelea_house": "settling",
     "mvs:boulder": "settling",

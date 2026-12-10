@@ -67,16 +67,22 @@ public final class Livestock {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Livestock::onInteract);
     }
 
-    /** The animal ate today (server side; the client never decides). */
+    /** Whether the animal last ate in a stable (house/RoomUses, 2026-12-09): it stays fed a day longer. */
+    public static final Supplier<AttachmentType<Boolean>> STABLED = ATTACHMENTS.register("husbandry_stabled",
+            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).build());
+
+    /** The animal ate today (server side; the client never decides), in a stable or not: one room scan per meal. */
     public static void ate(Animal animal) {
         if (animal.level().isClientSide()) return;
         animal.setData(LAST_FED, Husbandry.ate(FoodStacks.today(animal.level())));
+        animal.setData(STABLED, com.cybersicilian.exile_core.house.RoomUses.stabled(animal));
     }
 
-    /** Whether the animal ate today. Never true on the client, which has no copy of the attachment. */
+    /** Whether the animal is still fed today. Never true on the client, which has no copy of the attachment. */
     public static boolean fed(Animal animal) {
         if (animal.level().isClientSide() || !animal.hasData(LAST_FED)) return false;
-        return Husbandry.fed(animal.getData(LAST_FED), FoodStacks.today(animal.level()));
+        long days = animal.getData(STABLED) ? com.cybersicilian.exile_core.house.RoomUses.STABLE_FED_DAYS : Husbandry.FED_DAYS;
+        return Husbandry.fed(animal.getData(LAST_FED), FoodStacks.today(animal.level()), days);
     }
 
     /**

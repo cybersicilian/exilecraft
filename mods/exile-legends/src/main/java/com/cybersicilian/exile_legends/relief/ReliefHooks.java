@@ -81,9 +81,11 @@ public final class ReliefHooks implements TownEvents.Listener {
         hit.lost().forEach((c, n) -> s.market.addStock(c, -n));
         s.safety = Math.max(0, s.safety - hit.safetyHit());
         SettlementData.get(server).setDirty();
-        TownPace pace = TownPace.get(server); // counted, never held (#1718)
-        pace.blow(s.id, Blow.DISASTER, d.word);
-        pace.hurt(s.id, PaceHooks.DISASTER);
+        if (d != Disaster.SACK) { // a sack's pace is its invasion's, counted when it ends
+            TownPace pace = TownPace.get(server); // counted, never held (#1718)
+            pace.blow(s.id, Blow.DISASTER, d.word);
+            pace.hurt(s.id, PaceHooks.DISASTER);
+        }
         FolkData folk = FolkData.get(server);
         for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("disaster", -3, day, 6, null, d.word), day);
         folk.setDirty();
@@ -95,6 +97,14 @@ public final class ReliefHooks implements TownEvents.Listener {
         neighboursAid(server, town, data.relief(s.id));
         tell(server, town, s.name, Component.translatable("exile_legends.relief.struck." + d.word, s.name));
         return true;
+    }
+
+    /**
+     * A lost invasion sacks the town (docs/invasions-and-defense.md, Sacked; #555, #1909): handled like a disaster, a
+     * share of every store taken and two relief asks on its notice board, so friends can rally to it.
+     */
+    public static boolean sacked(MinecraftServer server, SettlementData.Town town) {
+        return strike(server, town, Disaster.SACK, 1);
     }
 
     /** After Commons' daily step: relief that has run out of time closes, met or not. */

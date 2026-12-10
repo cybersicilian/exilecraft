@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "bloomingnature:marlstone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:chiseled_marlstone",
+      "required": false
+    }
+  ]
+}

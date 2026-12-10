@@ -9,15 +9,15 @@
   "category": "misc",
   "pattern": [
     "PGP",
-    "ICI",
+    "CRC",
     "PPP"
   ],
   "key": {
     "P": {
       "tag": "minecraft:planks"
     },
-    "I": {
-      "tag": "c:ingots/silver"
+    "R": {
+      "item": "exile_frontier:royal_comb"
     },
     "C": {
       "tag": "complicated_bees:comb"

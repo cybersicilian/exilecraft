@@ -58,7 +58,8 @@ def person_ending(s: Spec, person: str, gender: str = "none") -> str:
 def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, case: str,
             gloss: str, definite: str = "none", gender: str = "none", agree: bool = False,
             person: str = "none", cfirst: bool = False, clast: bool = False, aspect: str = "none",
-            evidence: str = "none", dual: bool = False) -> list[tuple[str, str]]:
+            evidence: str = "none", dual: bool = False, rfirst: bool = False,
+            rlast: bool = False) -> list[tuple[str, str]]:
     """A root and its endings, in a fixed order: (not) stem, plural, derivation, tense, article, case. Particles
     become words of their own; the gloss rides on the stem's word. definite: none, def or indef (an article that is
     an ending; an article that is a word comes as its own root). gender: the phrase's gender class, which picks a
@@ -68,7 +69,8 @@ def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, 
     (complementizer: x+ or x- on the first, +x or -x on the last), outside every other ending. aspect: prog or
     perf (aspect.progressive, aspect.perfect), before the tense; evidence: direct, inferred or reported
     (evidential.X), after the person; dual: the dual ending in place of the plural (a dual person ending falls
-    back to the plural's when the language has none of its own)."""
+    back to the plural's when the language has none of its own). rfirst, rlast: the first or last word said in a
+    relative clause, which takes relative.mark the same way (spec.relative_mark)."""
     a = s.g["affixes"]
     before: list[tuple[str, str]] = []
     after: list[tuple[str, str]] = []
@@ -87,6 +89,9 @@ def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, 
     cm = s.g["complement"]["mark"]
     if cm and ((clast and cm[0] in "+-") or (cfirst and cm[-1] in "+-" and cm[0] not in "+-")):
         steps.append((True, cm, "THAT"))
+    rm = s.relative_mark()
+    if rm and ((rlast and rm[0] in "+-") or (rfirst and rm[-1] in "+-" and rm[0] not in "+-")):
+        steps.append((True, rm, "REL"))
     for on, affix, tag in steps:
         if not on or not affix:
             continue

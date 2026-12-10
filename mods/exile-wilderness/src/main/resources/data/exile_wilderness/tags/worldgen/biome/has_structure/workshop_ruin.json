@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:is_plains",
+      "required": false
+    },
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    "#minecraft:is_savanna",
+    "minecraft:meadow",
+    "#minecraft:is_badlands"
+  ]
+}

@@ -11,7 +11,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-/** Placeholder look for the rat: the silverfish model and texture. Art need: a rat model and texture. */
+/**
+ * The rat's fallback look, the silverfish model and texture: Exile Core's remodel ({@code remodel/Remodel.ALL}) draws it
+ * with the pack's rat model in its black coat over this, wherever GeckoLib and the model are in the jar.
+ */
 @EventBusSubscriber(modid = ExileLegends.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class VerminClient {
     private VerminClient() {}

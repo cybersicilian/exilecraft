@@ -1,0 +1,15 @@
+{
+  "_comment": "#2879: the Sift's siftite and monarch gear upgrades are vanilla smithing on vanilla gear (rule 6: siftite's verb is rifting, not armor); its emerald smelting goes with its emerald ore; its redstone parts from Sift stone repeat vanilla's, which the pack makes at its own stations.",
+  "remove": [
+    "the_sift:siftite_*_smithing",
+    "the_sift:siftite_upgrade_smithing_template",
+    "the_sift:monarch_upgrade_smithing_template",
+    "the_sift:monarch_elytra_smithing",
+    "the_sift:emerald_from_*",
+    "the_sift:dispenser_from_*",
+    "the_sift:dropper_from_*",
+    "the_sift:lever_from_*",
+    "the_sift:observer_from_*",
+    "the_sift:piston_from_*"
+  ]
+}

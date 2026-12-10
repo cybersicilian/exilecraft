@@ -24,7 +24,9 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * <p>RightClickHarvest (4.7.2, NeoForge) posts a {@code BlockEvent.BreakEvent} for the ripe crop before every
  * right-click harvest (for claim mods), so a right-click harvest pays Farming XP and calories here exactly like
  * breaking the crop (#101). Listening at the lowest priority means a break or harvest that a claim mod cancels pays
- * nothing.
+ * nothing. It posts that break before its place check, so a crop's break (a block with an {@code age}) pays once the
+ * click has run and the crop really changed: a harvest the place check refused pays nothing. Its place event names the
+ * ripe crop still standing, which is no placement, so it never marks the crop as player-placed ({@link #onPlace}).
  *
  * <p>Picking pays too: right-clicking a block in a state its {@code "use"} entry names (fruit on Fruits Delight's
  * leaves, a ripe berry bush) pays once the click has run and the block's state has changed, so a click that did
@@ -35,18 +37,36 @@ public final class WorkEvents {
     public void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         if (Carrying.moving(player)) return; // a lift, not a break (#298)
-        SkillXpTable.Award a = SkillXpTable.INSTANCE.forBlock(event.getState());
-        if (a != null && PlacedBlocks.takeBack(player.level(), event.getPos(), event.getState())) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        BlockPos pos = event.getPos().immutable();
+        BlockState state = event.getState();
+        if (!HarvestEvents.aged(state)) {
+            broke(player, level, pos, state);
+            return;
+        }
+        MinecraftServer server = level.getServer();
+        server.tell(new TickTask(server.getTickCount(), () -> {
+            if (!player.isRemoved() && level.getBlockState(pos) != state) broke(player, level, pos, state);
+        }));
+    }
+
+    private static void broke(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState state) {
+        SkillXpTable.Award a = SkillXpTable.INSTANCE.forBlock(state);
+        if (a != null && PlacedBlocks.takeBack(level, pos, state)) {
             ExileXp.of(player).calories().drain(a.calories()); // set down by a player: the work, not the XP (#81)
             return;
         }
         work(player, a);
     }
 
-    /** A block a player (or a deployer) set down pays no work XP when broken again ({@link PlacedBlocks}). */
+    /**
+     * A block a player (or a deployer) set down pays no work XP when broken again ({@link PlacedBlocks}). An event
+     * whose block was already standing there (RightClickHarvest's permission check on a ripe crop) places nothing.
+     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (event.isCanceled() || !(event.getEntity() instanceof Player)) return;
+        if (event.getBlockSnapshot().getState() == event.getPlacedBlock()) return;
         if (event.getLevel() instanceof ServerLevel level) PlacedBlocks.placed(level, event.getPos(), event.getPlacedBlock());
     }
 

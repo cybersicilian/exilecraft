@@ -9,14 +9,6 @@
       ],
       "label": "Jungle Temple"
     },
-    "minecraft:mansion": {
-      "culture": "hollowed",
-      "titles": [
-        "%s Manor",
-        "Hollowed Hall of %s"
-      ],
-      "label": "Woodland Mansion"
-    },
     "minecraft:monument": {
       "culture": "artificer",
       "titles": [
@@ -1074,6 +1066,230 @@
         "%s Vault"
       ],
       "label": "Buried Vault"
+    },
+    "additionalstructures:pyramid_dungeon": {
+      "culture": "artificer",
+      "titles": [
+        "Pyramid Vault of %s",
+        "%s Pyramid Vault"
+      ],
+      "label": "Pyramid Vault"
+    },
+    "additionalstructures:maya_temple": {
+      "culture": "artificer",
+      "titles": [
+        "Step Temple of %s",
+        "%s Step Temple"
+      ],
+      "label": "Step Temple"
+    },
+    "additionalstructures:temple_1": {
+      "culture": "artificer",
+      "titles": [
+        "Sand Shrine of %s",
+        "%s Sand Shrine"
+      ],
+      "label": "Sand Shrine"
+    },
+    "additionalstructures:temple_2": {
+      "culture": "artificer",
+      "titles": [
+        "Jungle Shrine of %s",
+        "%s Jungle Shrine"
+      ],
+      "label": "Jungle Shrine"
+    },
+    "additionalstructures:sphinx": {
+      "culture": "artificer",
+      "titles": [
+        "Sphinx of %s",
+        "%s Sphinx"
+      ],
+      "label": "Sphinx"
+    },
+    "additionalstructures:tomb_1": {
+      "culture": "artificer",
+      "titles": [
+        "Barrow of %s",
+        "%s Barrow"
+      ],
+      "label": "Barrow"
+    },
+    "additionalstructures:tomb_2": {
+      "culture": "artificer",
+      "titles": [
+        "Barrow of %s",
+        "%s Barrow"
+      ],
+      "label": "Barrow"
+    },
+    "additionalstructures:tomb_3": {
+      "culture": "artificer",
+      "titles": [
+        "Barrow of %s",
+        "%s Barrow"
+      ],
+      "label": "Barrow"
+    },
+    "additionalstructures:desert_tomb_1": {
+      "culture": "artificer",
+      "titles": [
+        "Desert Tomb of %s",
+        "%s Desert Tomb"
+      ],
+      "label": "Desert Tomb"
+    },
+    "additionalstructures:desert_tomb_2": {
+      "culture": "artificer",
+      "titles": [
+        "Desert Tomb of %s",
+        "%s Desert Tomb"
+      ],
+      "label": "Desert Tomb"
+    },
+    "additionalstructures:ruin_1": {
+      "culture": "artificer",
+      "titles": [
+        "Hill Ruin of %s",
+        "%s Hill Ruin"
+      ],
+      "label": "Hill Ruin"
+    },
+    "additionalstructures:underground_stollen_1": {
+      "culture": "artificer",
+      "titles": [
+        "Old Adit of %s",
+        "%s Old Adit"
+      ],
+      "label": "Old Adit"
+    },
+    "additionalstructures:sewage_system_1": {
+      "culture": "artificer",
+      "titles": [
+        "Old Sewer of %s",
+        "%s Old Sewer"
+      ],
+      "label": "Old Sewer"
+    },
+    "additionalstructures:underground_nether_portal": {
+      "culture": "artificer",
+      "titles": [
+        "Buried Gate of %s",
+        "%s Buried Gate"
+      ],
+      "label": "Buried Gate"
+    },
+    "additionalstructures:underground_dungeon_1": {
+      "culture": "hollowed",
+      "titles": [
+        "Spawning Den of %s",
+        "%s Spawning Den"
+      ],
+      "label": "Spawning Den"
+    },
+    "additionalstructures:underground_dungeon_2": {
+      "culture": "hollowed",
+      "titles": [
+        "Spawning Den of %s",
+        "%s Spawning Den"
+      ],
+      "label": "Spawning Den"
+    },
+    "additionalstructures:illager_house_1": {
+      "culture": "hollowed",
+      "titles": [
+        "Raider House of %s",
+        "%s Raider House"
+      ],
+      "label": "Raider House"
+    },
+    "additionalstructures:underground_base_1": {
+      "culture": "settler",
+      "titles": [
+        "Dugout of %s",
+        "%s Dugout"
+      ],
+      "label": "Dugout"
+    },
+    "additionalstructures:underground_base_2": {
+      "culture": "settler",
+      "titles": [
+        "Dugout of %s",
+        "%s Dugout"
+      ],
+      "label": "Dugout"
+    },
+    "additionalstructures:mushroom_house_1": {
+      "culture": "settler",
+      "titles": [
+        "Mushroom House of %s",
+        "%s Mushroom House"
+      ],
+      "label": "Mushroom House"
+    },
+    "additionalstructures:mushroom_house_2": {
+      "culture": "settler",
+      "titles": [
+        "Mushroom House of %s",
+        "%s Mushroom House"
+      ],
+      "label": "Mushroom House"
+    },
+    "additionalstructures:oasis_1": {
+      "culture": "settler",
+      "titles": [
+        "Oasis of %s",
+        "%s Oasis"
+      ],
+      "label": "Oasis"
+    },
+    "additionalstructures:oasis_2": {
+      "culture": "settler",
+      "titles": [
+        "Oasis of %s",
+        "%s Oasis"
+      ],
+      "label": "Oasis"
+    },
+    "additionalstructures:tower_1": {
+      "culture": "settler",
+      "titles": [
+        "Hill Tower of %s",
+        "%s Hill Tower"
+      ],
+      "label": "Hill Tower"
+    },
+    "additionalstructures:tower_2": {
+      "culture": "settler",
+      "titles": [
+        "Hill Tower of %s",
+        "%s Hill Tower"
+      ],
+      "label": "Hill Tower"
+    },
+    "additionalstructures:stone_circle_1": {
+      "culture": "starwatch",
+      "titles": [
+        "Stone Circle of %s",
+        "%s Stone Circle"
+      ],
+      "label": "Stone Circle"
+    },
+    "additionalstructures:stone_circle_2": {
+      "culture": "starwatch",
+      "titles": [
+        "Stone Circle of %s",
+        "%s Stone Circle"
+      ],
+      "label": "Stone Circle"
+    },
+    "additionalstructures:stone_circle_3": {
+      "culture": "starwatch",
+      "titles": [
+        "Stone Circle of %s",
+        "%s Stone Circle"
+      ],
+      "label": "Stone Circle"
     }
   }
 }

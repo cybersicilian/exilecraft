@@ -110,17 +110,16 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    What: the uranium reactor's spent fuel and waste irradiate; lead lining protects. Why: Act 8's hazard. Where: Core
    hazards plus an Oritech fork hook on the reactor. Done when the Act 8 reactor has a hazard that a lead-lined set
    blocks, shared with create-power's hook 2.
-5. **Implants on Core stats** (CelesTech fork).
-   What: implants write Exile Core stats, sit in body parts and weaken with a hurt limb; tiers II-III merge into one
-   upgradable implant; the learning implant boosts skill XP (no vanilla XP). Why: the body-part and skill rules. Where:
-   CelesTech's implant classes. Done when one implant per kind remains and its effect is a Core stat.
-6. **CelesTech plumbing, gases and chips** (CelesTech fork).
-   What: confirm its gases are fluid stacks Create pipes move, then stop its recipes asking for its own pipes and tanks
-   and cut the pipes, gas pipes and tanks I-V. Make its code-made helium, argon and nitrogen ChemLib's, and have its
-   recipes (`fluidos_entrada`) accept `#c:helium`, `#c:argon` and `#c:nitrogen`. Chip levels II-III stay as tiers (Ian, 2026-12-01). Why: one pipe
-   system (Create) and one set of gases (ChemLib's; frameworks). Where: CelesTech's fluid handlers, gas machines and
-   recipe parser. Done when CelesTech needs no pipe of its own and makes no gas of its own. The liquid gases,
-   nebula gas, enriched gas and deuterium stay CelesTech's.
+5. **Implants on Core stats** (done, #939). CelesTech keeps its surgery; Exile Core scales each implant by the health
+   of the body part its zone sits in, and the learning implant raises skill XP, not vanilla XP (`CelestechImplants`,
+   docs/implants.md). Tiers II-III stay as upgrades in place, each its act's grade (DESIGN-CALLS: CelesTech implants on
+   Core's body).
+6. **CelesTech plumbing and gases** (done, #940). Its machines open their fluid ports to Create's pipes, pumps, valves
+   and tanks (`#exile_core:celestech_fluid_conduits`); its nine pipes are cut to Create's fluid pipe and the recipes
+   that took them take it. Its code-made hydrogen, oxygen, helium, argon and nitrogen are ChemLib's (one fluid holder,
+   `ChemLibGasesMixin`), and its recipes take `#c:helium` and `#c:argon`. Its tanks stay (Ian's 2026-12-01 card on tank
+   tiers); chip levels II-III stay as tiers (Ian, 2026-12-01). The liquid gases, nebula gas, enriched gas and
+   deuterium stay CelesTech's.
 7. **Asteroid loot and multiblock costs** (CelesTech fork).
    What: mission returns become loot tables returning only what maps don't drop; multiblock build costs use Act 8-9
    materials. Why: missions must not short-cut the acts. Where: CelesTech's mission and multiblock code. Done when

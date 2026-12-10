@@ -103,6 +103,30 @@ public final class ReliefGameTest {
         }
     }
 
+    /** #555: a lost invasion sacks the town: 15% of every store taken, two relief asks up, the sack in the Chronicle. */
+    @GameTest(template = "empty")
+    public static void aSackedTownLosesAShareOfItsStoresAndAsksForRelief(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        MinecraftServer server = level.getServer();
+        SettlementData.Town town = SettlementData.get(server).found(level, h.absolutePos(new BlockPos(1, 2, 1)), "Sackford");
+        town.settlement.people.add(new Townsperson(UUID.randomUUID(), null));
+        town.settlement.market.setStock("cloth", 2000);
+        town.settlement.market.setStock("stone", 100);
+        double safety = town.settlement.safety;
+        if (!ReliefHooks.sacked(server, town)) { h.fail("the sack did not strike"); return; }
+        ReeveData data = ReeveData.get(server);
+        List<Ask> relief = data.relief(town.settlement.id);
+        data.asks().removeIf(a -> a.town.equals(town.settlement.id));
+        if (town.settlement.market.stock("cloth") != 1700) { h.fail("the sack should take 300 cloth, left " + town.settlement.market.stock("cloth")); return; }
+        if (town.settlement.market.stock("stone") != 85) { h.fail("the sack should take 15 stone, left " + town.settlement.market.stock("stone")); return; }
+        if (relief.size() != 2 || !relief.get(0).commodity.equals("cloth")) { h.fail("expected two relief asks, cloth first, got " + relief.size()); return; }
+        if (town.settlement.safety != safety) { h.fail("the sack's safety is the invasion's, not its own"); return; }
+        boolean chronicled = ChronicleData.get(server).chronicle.all().stream()
+                .anyMatch(e -> e.kind().equals("disaster_sack") && e.args().getOrDefault("town", "").equals("Sackford"));
+        if (!chronicled) h.fail("the sack should be in the Chronicle");
+        else h.succeed();
+    }
+
     /** #901: relief that lapses unmet lowers the struck town's standing with its road neighbour. */
     @GameTest(template = "empty")
     public static void lapsedReliefLowersStandingWithTheNeighbours(GameTestHelper h) {

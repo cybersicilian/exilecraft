@@ -19,6 +19,7 @@ public final class RoomPanelConfig {
 
     private static final ModConfigSpec.EnumValue<Placement> PLACEMENT;
     private static final ModConfigSpec.EnumValue<Folded> FOLDED;
+    private static final ModConfigSpec.BooleanValue OUTLINE;
     static final ModConfigSpec SPEC;
 
     static {
@@ -27,6 +28,8 @@ public final class RoomPanelConfig {
                 .defineEnum("placement", Placement.TOP_LEFT);
         FOLDED = b.comment("After the card has shown in full for a few seconds: STAY folded to the room's name and icons, or VANISH until you enter another room.")
                 .defineEnum("folded", Folded.STAY);
+        OUTLINE = b.comment("Trace the edge of the room's floor for a moment when you walk in, so you see what counts as the room.")
+                .define("outline", true);
         SPEC = b.build();
     }
 
@@ -41,6 +44,8 @@ public final class RoomPanelConfig {
     public static Placement placement() { return get(PLACEMENT); }
 
     public static Folded folded() { return get(FOLDED); }
+
+    public static boolean outline() { return get(OUTLINE); }
 
     private static <T> T get(ModConfigSpec.ConfigValue<T> v) {
         try {

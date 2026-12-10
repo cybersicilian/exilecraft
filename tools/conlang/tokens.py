@@ -26,7 +26,10 @@ MORPH = ["past", "part", "3s", "pl", "gen", "ing", "cmp", "sup", "ly", "ord", "b
 LEX = ["can_noun", "can_verb", "can_adj", "can_adv", "pron", "posspron", "det", "pldet", "demo", "conj", "joinconj",
        "casep", "postp", "of", "ofword", "to", "art", "art_def", "art_indef", "num", "name", "there", "time", "and", "comma", "close", "q",
        "be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg", "aux_past", "slotword", "that_w",
-       "report", "two", "both", "evid_direct", "evid_inferred", "evid_reported"]
+       "report", "two", "both", "evid_direct", "evid_inferred", "evid_reported", "wh", "relw"]
+WH = {"who", "whom", "what", "where", "when", "why", "how"}   # question words: where each goes is wh.at
+ASKS = {"do", "aux_past", "be_pres", "be_past", "fut", "can", "must", "have"}  # what follows a question adverb
+RELW = {"who", "whom", "which"}  # relative pronouns after a noun ("that" too, unless a verb of saying precedes it)
 OPEN = ("nouns", "verbs", "adjectives", "adverbs")
 
 
@@ -91,6 +94,22 @@ def sentences(V: Vocab, text: str) -> list[list[Token]]:
     return [_sentence(V, x.strip(), names) for x in re.split(r"(?<=[.!?;:])\s+|\n+", text.strip()) if x.strip()]
 
 
+def comma_relatives(ws: list[Word]) -> list[Word]:
+    """"The king, who built the hall, slept": a relative clause set off by commas reads as one without them (the
+    commas are never said). The comma between a noun or name and who, whom or which goes, and so does the next comma
+    before the sentence ends, which closes the clause (#2964)."""
+    out, i = list(ws), 1
+    while i < len(out) - 1:
+        before, after = out[i - 1], out[i + 1]
+        if out[i].low == "," and after.low in RELW and (before.pos & {"noun", "name"} or before.name):
+            del out[i]
+            j = next((k for k in range(i + 1, len(out)) if out[k].low in ".,!?;:"), None)
+            if j is not None and out[j].low == ",":
+                del out[j]
+        i += 1
+    return out
+
+
 def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
     s = V.spec
     known = lambda sec, w: s.known(sec, w) or (sec in CLOSED and w in CLOSED[sec] and sec != "adverbs")  # noqa: E731
@@ -104,7 +123,7 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
             ws.append(classify(t, i == 0 or prev in '"“(—-', known))
         else:
             ws.append(Word(t, t, "", {"punct"}))
-    ws = join_degree(join_numbers(ws))
+    ws = comma_relatives(join_degree(join_numbers(ws)))
     english = set(V.english)
     toks = [Token(None)]
     for w in ws:
@@ -145,7 +164,7 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
                                 ("have", low in HAVE), ("do", low in DO), ("fut", low in FUTURE),
                                 ("can", MODAL.get(low) == "can"), ("must", MODAL.get(low) == "must"),
                                 ("neg", low in NEG), ("aux_past", low in {"was", "were", "had", "did"}),
-                                ("that_w", low == "that"), ("report", w.lemma in REPORT and "verb" in pos)) if ok}
+                                ("that_w", low == "that"), ("wh", low in WH), ("relw", low in RELW), ("report", w.lemma in REPORT and "verb" in pos)) if ok}
         if "num" in pos and w.value == 2:  # "two kings", "we two": a dual where the language has one
             lx.add("two")
         if low == "both":
@@ -176,6 +195,9 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
             t.gender = s.gender_of(t.lemma if "pron" not in lx else low, word)
         if lx & {"pron", "demo"} and low in PERSON:
             t.person = PERSON[low]
+    for a, b in zip(toks[1:], toks[2:]):  # "where did he sleep?": a question adverb, not "where" opening a clause
+        if "wh" in a.lex and "can_adv" in a.lex and b.lex & ASKS:
+            a.lex -= {"conj", "joinconj"}
     if not toks[-1].lex & {"close"}:  # an unmarked end still closes the clause, but says nothing
         toks.append(Token(Word(".", ".", ".", {"punct"}), ".", {"close", "synth"}))
     if len(toks) > P:

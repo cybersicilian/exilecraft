@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.room;
 
 import com.cybersicilian.exile.rules.RoomSummary;
+import com.cybersicilian.exile.rules.RoomTraits;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -21,14 +22,30 @@ public final class RoomTypeRules {
     public static final double HINT_WEIGHT = 3.0;
     /** Open blocks a Market Hall needs: a proper building, about a 7 by 6 floor three blocks high. */
     public static final int MARKET_HALL_MIN_VOLUME = 120;
-    /** Types that score nothing without their fixture: a Town Hall's ledger, a Market Hall's Trading Post, a cell's bars. */
-    public static final java.util.Set<RoomType> NEEDS_FIXTURE =
-            java.util.EnumSet.of(RoomType.TOWN_HALL, RoomType.MARKET_HALL, RoomType.CELL);
+    /**
+     * Types that score nothing without their fixture: a Town Hall's ledger, a Market Hall's Trading Post, a cell's bars,
+     * and every type named for a system's verdict or a condition (2026-12-09): the judge may pick one only when the
+     * rules scored it, so it never calls a room a clean room that failed the test.
+     */
+    public static final java.util.Set<RoomType> NEEDS_FIXTURE = java.util.EnumSet.of(RoomType.TOWN_HALL, RoomType.MARKET_HALL,
+            RoomType.CELL, RoomType.SMITHY, RoomType.JOINERY, RoomType.APOTHECARY, RoomType.LABORATORY, RoomType.WEAVING_ROOM,
+            RoomType.GREENHOUSE, RoomType.CLEAN_ROOM, RoomType.APIARY, RoomType.COLD_STORE, RoomType.DINING_ROOM,
+            RoomType.LIBRARY, RoomType.BATHROOM, RoomType.STABLE, RoomType.MINE);
     /** A cell is at most this many open blocks, with a bed and this many iron bars in its walls (one beside an iron door). */
     public static final int CELL_MAX_VOLUME = 40, CELL_MIN_BARS = 3;
 
+    /** A library needs this many shelves; fewer is a study's. */
+    public static final int LIBRARY_MIN_SHELVES = 6;
+    /** A mine is at least this rough and this narrow, in percent ({@link RoomTraits#ROUGH}, {@link RoomTraits#NARROW}). */
+    public static final int MINE_MIN_ROUGH = 50, MINE_MIN_NARROW = 60;
+    /** A greenhouse lit by the sun needs crops and this much glass. */
+    public static final int GLASSHOUSE_MIN_WINDOWS = 8, GREENHOUSE_MIN_CROPS = 4;
+
     private static final Map<RoomType, Map<String, Double>> FURNITURE = new EnumMap<>(RoomType.class);
     private static final Map<RoomType, Map<String, Double>> WORK = new EnumMap<>(RoomType.class);
+    /** Weight per counted trait ({@link RoomTraits}), each trait's count capped at {@link #TRAIT_CAP}. */
+    private static final Map<RoomType, Map<String, Double>> TRAITS = new EnumMap<>(RoomType.class);
+    static final int TRAIT_CAP = 4;
 
     static {
         FURNITURE.put(RoomType.BEDROOM, Map.of("bed", 4.0, "storage", 0.5, "wardrobe", 1.0, "lamp", 0.5));
@@ -60,6 +77,26 @@ public final class RoomTypeRules {
         // in a shop, so a room with the post always reads as the hall once it is big enough.
         FURNITURE.put(RoomType.MARKET_HALL, Map.of("trading_post", 6.0, "counter", 2.0, "display", 2.5, "register", 3.0,
                 "seat", 0.25, "table", 0.5));
+
+        // The rooms the pack's systems judge (2026-12-09): a workroom family's blocks outweigh the generic workshop's
+        // anvil and workbench, so a smithy reads as a smithy; the kitchen and the Arcana study keep their own names.
+        TRAITS.put(RoomType.SMITHY, Map.of(RoomTraits.workroom("smithy"), 5.0));
+        TRAITS.put(RoomType.JOINERY, Map.of(RoomTraits.workroom("joinery"), 5.0));
+        TRAITS.put(RoomType.APOTHECARY, Map.of(RoomTraits.workroom("apothecary"), 5.0));
+        TRAITS.put(RoomType.LABORATORY, Map.of(RoomTraits.workroom("lab"), 5.0));
+        TRAITS.put(RoomType.WEAVING_ROOM, Map.of(RoomTraits.workroom("textile"), 5.0));
+        TRAITS.put(RoomType.KITCHEN, Map.of(RoomTraits.workroom("kitchen"), 3.0));
+        TRAITS.put(RoomType.STUDY, Map.of(RoomTraits.workroom("arcana"), 3.0));
+        TRAITS.put(RoomType.GREENHOUSE, Map.of(RoomTraits.GROW_LIT, 8.0));
+        TRAITS.put(RoomType.CLEAN_ROOM, Map.of(RoomTraits.CLEAN, 12.0));
+        TRAITS.put(RoomType.APIARY, Map.of(RoomTraits.HIVE, 4.0));
+        TRAITS.put(RoomType.COLD_STORE, Map.of(RoomTraits.COLD_STORE, 3.0));
+        TRAITS.put(RoomType.STABLE, Map.of(RoomTraits.ANIMAL, 1.5));
+        FURNITURE.put(RoomType.COLD_STORE, Map.of("storage", 0.5, "food_storage", 1.0));
+        FURNITURE.put(RoomType.DINING_ROOM, Map.of("table", 2.0, "seat", 0.75, "tableware", 1.5));
+        FURNITURE.put(RoomType.LIBRARY, Map.of("shelf", 1.25, "seat", 0.5, "desk", 0.5));
+        FURNITURE.put(RoomType.BATHROOM, Map.of("sink", 3.0, "toilet", 4.0));
+        FURNITURE.put(RoomType.STABLE, Map.of("trough", 2.0));
 
         WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "minecraft:crafter", 3.0, "create:mechanical_crafter", 4.0,
                 "create:", 1.5, "tconstruct:", 2.0));
@@ -122,6 +159,28 @@ public final class RoomTypeRules {
         return s + Math.min(bars, 4) * 0.75 + (ironDoor ? 2.0 : 0);
     }
 
+    /** Whether the room is a mine: rough walls and a narrow floor, whatever stands in it. */
+    public static boolean mine(RoomSummary room) {
+        return room.trait(RoomTraits.ROUGH) >= MINE_MIN_ROUGH && room.trait(RoomTraits.NARROW) >= MINE_MIN_NARROW;
+    }
+
+    /** The newer types' conditions (2026-12-09): what makes a score count, or adds to it, beyond the weights. */
+    private static double special(RoomType type, RoomSummary room, double s) {
+        return switch (type) {
+            // Outranks whatever a miner leaves in the tunnel: a chest and a torch don't make it a storehouse.
+            case MINE -> mine(room) ? 6.0 + s : 0;
+            case LIBRARY -> room.count("shelf") >= LIBRARY_MIN_SHELVES ? s : 0;
+            // A bar makes it a tavern, a stove a kitchen; a table and two seats is the least that dines.
+            case DINING_ROOM -> room.count("bar") > 0 || room.count("table") == 0 || room.count("seat") < 2 ? 0 : s;
+            case GREENHOUSE -> room.crops() >= GREENHOUSE_MIN_CROPS && (room.trait(RoomTraits.GROW_LIT) > 0
+                    || room.windows() >= GLASSHOUSE_MIN_WINDOWS) ? s + Math.min(room.crops(), 16) * 0.25 + 2.0 : 0;
+            case STABLE -> room.trait(RoomTraits.ANIMAL) >= 2 ? s : 0;
+            case APIARY -> room.trait(RoomTraits.HIVE) > 0 ? s : 0;
+            case BATHROOM -> room.count("sink") > 0 ? s : 0;
+            default -> s;
+        };
+    }
+
     public static Verdict classify(RoomSummary room) {
         List<Score> scores = new ArrayList<>();
         for (RoomType type : RoomType.values()) {
@@ -149,9 +208,13 @@ public final class RoomTypeRules {
                 }
             }
             s += room.hints().getOrDefault(type.id(), 0) * HINT_WEIGHT;
+            for (Map.Entry<String, Double> w : TRAITS.getOrDefault(type, Map.of()).entrySet()) {
+                s += Math.min(room.trait(w.getKey()), TRAIT_CAP) * w.getValue();
+            }
             if (type == RoomType.FARMHOUSE) {
                 s += Math.min(room.crops(), 16) * 0.25;
             }
+            s = special(type, room, s);
             if (type == RoomType.SHRINE) {
                 s += room.materials().entrySet().stream()
                         .filter(e -> e.getKey().contains("stained_glass")).mapToInt(Map.Entry::getValue).sum() * 0.1;

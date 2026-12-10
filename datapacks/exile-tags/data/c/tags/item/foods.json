@@ -1070,6 +1070,14 @@
       "required": false
     },
     {
+      "id": "createcafe:coconut_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:coconut_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:coffee_fruit",
       "required": false
     },

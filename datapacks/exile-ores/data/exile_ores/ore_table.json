@@ -12,7 +12,8 @@
       "max_y": 192,
       "size": 17,
       "count": 18,
-      "requires_mod": null
+      "requires_mod": null,
+      "sample": "exile_core:loose_coal"
     },
     {
       "name": "copper",
@@ -25,7 +26,8 @@
       "max_y": 112,
       "size": 14,
       "count": 12,
-      "requires_mod": null
+      "requires_mod": null,
+      "sample": "exile_core:loose_copper"
     },
     {
       "name": "iron",
@@ -38,7 +40,8 @@
       "max_y": 72,
       "size": 9,
       "count": 10,
-      "requires_mod": null
+      "requires_mod": null,
+      "sample": "exile_core:loose_iron"
     },
     {
       "name": "zinc",
@@ -51,7 +54,8 @@
       "max_y": 64,
       "size": 9,
       "count": 6,
-      "requires_mod": "create"
+      "requires_mod": "create",
+      "sample": "exile_core:loose_zinc"
     },
     {
       "name": "redstone",
@@ -76,7 +80,8 @@
       "max_y": 80,
       "size": 9,
       "count": 7,
-      "requires_mod": "exile_wilderness"
+      "requires_mod": "exile_wilderness",
+      "sample": "exile_core:loose_tin"
     },
     {
       "name": "gold",
@@ -140,7 +145,8 @@
       "size": 3,
       "count": 24,
       "requires_mod": null,
-      "biomes": "#c:is_mountain"
+      "biomes": "#c:is_mountain",
+      "sample": "exile_core:loose_emerald"
     },
     {
       "name": "wet_stone",
@@ -324,6 +330,17 @@
       "count": 3,
       "biomes": "#c:is_snowy",
       "requires_mod": "quark"
+    },
+    {
+      "name": "wet_stone_wet",
+      "act": 0,
+      "block": "exile_legends:wet_stone",
+      "min_y": 8,
+      "max_y": 56,
+      "size": 24,
+      "count": 4,
+      "biomes": "#exile_core:floods",
+      "requires_mod": "exile_legends"
     },
     {
       "name": "red_corundum",

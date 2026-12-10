@@ -64,14 +64,26 @@ public final class BreakHooks {
         return Breaks.clock(s, p, data.folk, around(server.get(), s), Towns.day(server.get()));
     }
 
-    /** The roads out of this town and who in it is kin, as the rules ask. */
+    /** The roads out of this town, who in it is kin and who shares a home, as the rules ask. */
     static Breaks.Around around(MinecraftServer server, Settlement s) {
         FamilyTree tree = FamilyData.get(server).tree;
+        ServerLevel level = Towns.town(server, s).map(t -> Towns.level(server, t)).orElse(null);
         return new Breaks.Around(p -> {
             boolean stays = tree.spouse(p.id).flatMap(tree::get).filter(m -> m.player).isPresent()
                     || tree.expecting(p.id).isPresent();
             return stays ? Optional.empty() : Towns.town(server, s).flatMap(t -> RoadsManager.walkOutTo(server, t, p));
-        }, (a, b) -> tree.related(a, b) || tree.spouse(a).filter(b::equals).isPresent());
+        }, (a, b) -> tree.related(a, b) || tree.spouse(a).filter(b::equals).isPresent(),
+                (a, b) -> level != null && housemates(level, a, b));
+    }
+
+    /** Beds this near count as one house: the folk who sleep in them share a home. */
+    private static final double HOUSE_REACH = 6;
+
+    /** Both sleep in a bed of their own (Commons' {@code FolkDay} keeps it on the person) and the beds share a house. */
+    private static boolean housemates(ServerLevel level, UUID a, UUID b) {
+        BlockPos ba = level.getEntity(a) instanceof TownspersonEntity pa ? pa.bed() : null;
+        BlockPos bb = ba != null && level.getEntity(b) instanceof TownspersonEntity pb ? pb.bed() : null;
+        return bb != null && ba.closerThan(bb, HOUSE_REACH);
     }
 
     /** Posts word on the Census Board of a town from someone who went. */

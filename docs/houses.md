@@ -137,9 +137,24 @@ behind a screen and under F3.
 - **Which room** (Ian, 2026-12-07: the card showed in sealed purpose rooms but "not every building that's placed"): the
   card and `Buildings` fill the room bounded by the sky as well as its walls (`RoomScan.scan` and `HouseScan.scan` with a
   bound, `Buildings.roofed`), so a doorway with no door, an arch or an empty window is an opening, listed with the doors,
-  not a leak into the world. A room that opens on the sky counts only when most of its walls were worked
-  (`Buildings.built`), so a cave mouth or a tree's shade has no card; a sealed one counts as before. Halls up to 8192
+  not a leak into the world. A room counts when it has a real door (a cellar cut in rock), else only when most of its
+  walls were worked, sealed or not (`Buildings.built`; 2026-12-09, sealed cave pockets were getting cards), so a cave
+  pocket, a cave mouth or a tree's shade has no card. A tree's own leaves (not persistent) count as unworked, like bare
+  ground (`LevelBlockGrid.unworked`), so a forest canopy is no ceiling. Halls up to 8192
   cells (`Buildings.ROOM_VOLUME`). The judge and every other scan keep the sealed rule.
+- **Types and traits** (2026-12-09, Ian's cards): `RoomSummary.traits` carries what the systems that already judge
+  rooms found (`exile.rules.RoomTraits`): a workroom family's blocks (`workroom/<family>`, from the
+  `exile_core:workroom/*` tags), `grow_lit`, `clean`, `cold_store` (`world/CoreRoomTraits`), `hive`
+  (`#exile_core:room/hive`), `animal`, and the shape traits `rough` and `narrow` (percent). Commons' rules name rooms
+  for them: Smithy, Joinery, Apothecary, Laboratory, Weaving room, Greenhouse, Clean room, Apiary, Cold store; and the
+  home rooms Dining room, Library, Bathroom, Stable; and a Mine for a rough, narrow way. Each specialised type counts
+  as its parent for a town (`RoomType.parent`: a smithy is a workshop). `room/RoomTypeNeeds` is each type's checklist,
+  `RoomTyper.progress` what a room is near. Defaults in DESIGN-CALLS § Room detection.
+- **The card** (`docs/mockups/room-card.html`): emblem, name and grade on the title line (`RoomGlyphs.emblem`: a drawn
+  `textures/gui/room_emblem/<type>.png`, else a stand-in item); the facts as an icon table (icon, line, figure on the
+  right); "also reads as" for a mixed room; for an untyped room, what it could become with its checklist (+ has,
+  x lacks), kept open. `house/client/RoomCardLines` measures and draws each row. On entering a room a gilt line traces
+  its floor's edge for a moment (`RoomOutline`; `outline` in the panel config). In a doorway the card stays.
 - **Owner**: whoever rents the room (`HouseData` leases; yours says the days left), else the building's owner line from
   `Buildings` (home, lock holder, a `Landlord` such as a Commons town), else nobody.
 - **Facts**: `house/RoomFacts` is the extension point; any mod registers a `Source` that reads the scanned

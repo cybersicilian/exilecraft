@@ -140,6 +140,10 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         return shadow;
     }
 
+    VohrAttacks attacks() {
+        return attacks;
+    }
+
     /** Busy: winding a blow, mid-stride, or hanging Unpaid. */
     boolean busy() {
         return windingUp() || strideFrom != null || unpaid > 0;

@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "complicated_bees"
+    }
+  ],
+  "parent": "exile_core:apiary/hive",
+  "display": {
+    "icon": {
+      "id": "complicated_bees:royal_jelly"
+    },
+    "title": {
+      "translate": "exile_core.adv.apiary.jelly"
+    },
+    "description": {
+      "translate": "exile_core.adv.apiary.jelly.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "complicated_bees:royal_jelly|complicated_bees:propolis|complicated_bees:beeswax",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

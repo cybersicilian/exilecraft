@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_things_and_misc"
+    }
+  ],
+  "parent": "exile_core:fields/sprinkler",
+  "display": {
+    "icon": {
+      "id": "create_things_and_misc:diluted_bonemeal_bucket"
+    },
+    "title": {
+      "translate": "exile_core.adv.fields.fertigation"
+    },
+    "description": {
+      "translate": "exile_core.adv.fields.fertigation.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "create_things_and_misc:diluted_bonemeal_bucket",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

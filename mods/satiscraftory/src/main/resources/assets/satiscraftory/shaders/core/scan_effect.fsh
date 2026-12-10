@@ -3,16 +3,14 @@ Credit - Scannable by Sangar: https://modrinth.com/mod/scannable | https://www.c
 Code adapted from: https://github.com/MightyPirates/Scannable/blob/1.21.1/common/src/main/resources/assets/scannable/shaders/core/scan_effect.fsh
 */
 
-#version 330
+#version 150
 
-layout(std140) uniform ScanEffectUniforms {
-    mat4 invViewProjMat;
-    vec4 pos;
-    vec4 center;
-    float radius;
-};
+uniform mat4 InvViewProjMat;
+uniform vec3 CamPos;
+uniform vec3 Center;
+uniform float Radius;
 
-uniform sampler2D depthTex;
+uniform sampler2D DepthTex;
 
 in vec2 texCoord;
 out vec4 fragColor;
@@ -31,21 +29,21 @@ float scanlines() {
 
 vec3 worldpos(float depth) {
     vec4 clipSpacePosition = vec4(texCoord * 2.0 - 1.0, depth, 1.0);
-    vec4 viewSpacePosition = invViewProjMat * clipSpacePosition;
+    vec4 viewSpacePosition = InvViewProjMat * clipSpacePosition;
     viewSpacePosition /= viewSpacePosition.w;
 
-    return pos.xyz + viewSpacePosition.xyz;
+    return CamPos + viewSpacePosition.xyz;
 }
 
 void main() {
     vec4 color = vec4(0, 0, 0, 0);
 
-    float depth = texture(depthTex, texCoord).r;
+    float depth = texture(DepthTex, texCoord).r;
     vec3 fragWorldPos = worldpos(depth);
-    float dist = distance(fragWorldPos, center.xyz);
+    float dist = distance(fragWorldPos, Center);
 
-    if (dist < radius && dist > radius - width && depth < 1) {
-        float diff = 1.0 - (radius - dist) / width;
+    if (dist < Radius && dist > Radius - width && depth < 1) {
+        float diff = 1.0 - (Radius - dist) / width;
         vec4 edge = mix(midColor, outerColor, pow(diff, sharpness));
         color = mix(innerColor, edge, diff) + scanlines() * scanlineColor;
         color *= diff;

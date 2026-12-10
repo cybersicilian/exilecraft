@@ -4,10 +4,10 @@ import java.util.List;
 import java.util.function.Predicate;
 
 /**
- * The stub material table for heat (data/exile_legends/legends/heat/materials.json): rows of a block id or
- * {@code #tag}, each with an ignition and a melting point in degrees C ({@link Double#NaN} = never). The first row
- * that matches a block wins. No Minecraft types. Materials as data (#52) replaces this with the one material table;
- * it only has to hand {@code HeatEvents.install} a lookup from block to {@link Material}.
+ * The material table for heat (data/exile_legends/legends/heat/materials.json, which a data pack can replace): rows
+ * of a block id or {@code #tag}, each with an ignition and a melting point in degrees C ({@link Double#NaN} = never).
+ * The first row that matches a block wins. No Minecraft types. Materials as data (#52) closed without block heat
+ * points, so this file is the table; a later one only has to hand {@code HeatEvents.install} a lookup.
  */
 public final class HeatTable {
     public static final double NEVER = Double.NaN;
@@ -29,16 +29,24 @@ public final class HeatTable {
 
     public static final double DEFAULT_FIRE_C = 600;
     public static final double DEFAULT_LAVA_C = 1000;
+    /** A hearth's side wall: hay catches, wood and wool do not (a stove set against a plank wall is safe). */
+    public static final double DEFAULT_HEARTH_C = 260;
     public static final HeatTable EMPTY = new HeatTable(List.of(), DEFAULT_FIRE_C, DEFAULT_LAVA_C);
 
     private final List<Material> rows;
     public final double fireC;
     public final double lavaC;
+    public final double hearthC;
 
     public HeatTable(List<Material> rows, double fireC, double lavaC) {
+        this(rows, fireC, lavaC, DEFAULT_HEARTH_C);
+    }
+
+    public HeatTable(List<Material> rows, double fireC, double lavaC, double hearthC) {
         this.rows = List.copyOf(rows);
         this.fireC = fireC;
         this.lavaC = lavaC;
+        this.hearthC = hearthC;
     }
 
     public List<Material> rows() { return rows; }

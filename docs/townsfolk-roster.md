@@ -79,7 +79,7 @@ data in `mods/exile-frontier/src/main/resources/data/exile_frontier/exile/townsf
 | Specialist | Terraria cousin | Arrives when | Act | Their one verb | State |
 | --- | --- | --- | --- | --- | --- |
 | Wayfinder | Guide | always, first | 0 | Names your next step (Exile Core's hints) | in (`exile_commons:guide`) |
-| Peddler | Merchant | someone in town holds a coin | 0 | Sells the staples nobody in town makes | in; goods now sold |
+| Peddler | Merchant | someone in town holds a coin | 0 | Sells the staples nobody in town makes, and Vinery wine (red, noir, clark after the Tolling Ring; cristel after the Foundry Keeper, #619) | in; goods now sold |
 | Realtor | (none) | someone in town holds a painting | 0 | Comes home with you and assesses how each room looks ([houses.md](houses.md)) | in (`exile_commons:appraise`) |
 | Mender | Nurse | someone in town holds a flask | 0-1 | Heals your wounds for coin (First Aid) | in (`exile_commons:mend`) |
 | Archivist | Clothier | freed when the Foundry Keeper falls | 4 | Fills a bestiary page from a creature's drop | in (`exile_commons:study`) |

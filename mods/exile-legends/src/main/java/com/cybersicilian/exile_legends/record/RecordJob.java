@@ -96,5 +96,6 @@ public final class RecordJob {
         ExileLegends.LOG.info("The Founding Record is written: {} figures, {} events, {} books",
                 done.record().figures().size(), done.record().events().size(), done.books().size());
         RecordSites.drainPending(server);
+        RecordShelves.install(server);
     }
 }

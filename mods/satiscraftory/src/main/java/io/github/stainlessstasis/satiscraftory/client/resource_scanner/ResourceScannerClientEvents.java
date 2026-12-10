@@ -54,7 +54,8 @@ public final class ResourceScannerClientEvents {
         scanRange = Math.min(scanRange, 2048);
         double scanDurationTicks = scanRange / ClientResourceScanState.PING_SPEED_BLOCKS_PER_TICK;
         float scanDurationMillis = (float) (scanDurationTicks / 20f * 1000f);
-        ScanEffectRenderer.INSTANCE.render(scanRange, scanDurationMillis);
+        ScanEffectRenderer.INSTANCE.render(scanRange, scanDurationMillis, event.getProjectionMatrix(),
+                event.getModelViewMatrix(), event.getCamera().getPosition());
     }
 
     private static void openRadialMenu() {

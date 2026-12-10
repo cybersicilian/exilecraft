@@ -92,6 +92,14 @@ helmet -> the turret. Creative physics staff.
    FE without a tensioning device. Why: an unofficial port is the biggest crash risk. Where: the Mac dev instance.
    Done when all three pass or the failures have issues.
 
+**Where the hooks stand (2026-12-09, #128):** 1 done (#544). 2 done (#956; Exploration from finds, not distance; the
+borehead's Mining #2608). 3 done (#2502, #2607: FuelTable, EngineBurnRateMixin, the goggle readout in W and MJ per km).
+4 moves to the signal-wiring hook, #2498 (Core's wires carry energy only so far). 5 waits on the respirator modifier,
+#935. 6 done: pollution draws raids (Legends' ThreatPressure, #1115) and the turrets are kept rows. 7 done (#654).
+8 is #958 (the jetpack's armour half landed). 9 is a play check for Ian. The paraglider's updrafts and shared stamina
+wheel are built (`compat/movement`), and carts count as nearby storage (#2246); the seed drill's soil and a loaded
+cart's calories are #912.
+
 ## Requests to other families
 
 - **materials**: unify the CBC and Pantographs duplicates above; adopt `pantographsandwires:graphite_ingot` as

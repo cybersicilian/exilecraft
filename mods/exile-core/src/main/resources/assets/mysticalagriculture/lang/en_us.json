@@ -403,5 +403,13 @@
   "item_text.mysticalagriculture.zanite_essence.does": "Makes 4 zanite at a crafting grid. Grown from zanite seeds.",
   "item_text.mysticalagriculture.zinc_essence.formerly": "Zinc Essence",
   "jei.category.mysticalagriculture.infusion": "Infusion",
-  "tooltip.mysticalagriculture.inferium_output": "Coarse grist: %s"
+  "tooltip.mysticalagriculture.inferium_output": "Coarse grist: %s",
+  "crop.exile_core.mercury": "Mercury",
+  "item_text.mysticalagriculture.mercury_essence.does": "Makes 8 mercury at a crafting grid. Grown from mercury seeds.",
+  "crop.exile_core.arsenic": "White arsenic",
+  "item_text.mysticalagriculture.arsenic_essence.does": "Makes 8 white arsenic at a crafting grid. Grown from white arsenic seeds.",
+  "crop.exile_core.starsteel": "Starsteel",
+  "item_text.mysticalagriculture.starsteel_essence.does": "Makes 2 starsteel at a crafting grid. Grown from starsteel seeds.",
+  "crop.exile_core.enderite": "Enderite",
+  "item_text.mysticalagriculture.enderite_essence.does": "Makes 2 enderite at a crafting grid. Grown from enderite seeds."
 }

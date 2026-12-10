@@ -5396,7 +5396,7 @@
               ]
             },
             "dynamic_tree": {
-              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/hawthorn.json"
+              "source": "mods/exile-core/src/main/resources/trees/exile_core/species/wild_hawthorn.json"
             },
             "crafting_stump": {
               "item": "exile_core:hawthorn_crafting_stump",

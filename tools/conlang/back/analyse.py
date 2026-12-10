@@ -56,6 +56,8 @@ class Src:
     aspect: str = "none"                              # prog or perf on the main verb (Hesk mak-ir, mak-an)
     evid: str = "none"                                # how the speaker knows, on the finite word (Hesk -mos)
     dual: bool = False                                # the dual ending (Hesk tor-ad, two kings)
+    rfirst: bool = False                              # first or last word of a relative clause, as relative.mark
+    rlast: bool = False                               # marks it (Hesk "-ne": makta-ne, built-REL; Lirenna "ki")
     kind: set[str] = field(default_factory=set)       # bos close comma qmark qword cop cop_past cop_fut mod ...
     slot: int = -1
     english: str = ""                                 # a slot's English (a name, a figure, a coined word's lemma)
@@ -290,6 +292,8 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
     cm = g.get("complement", {}).get("mark", "")
     cword = cm.strip("+").lower() if cm.startswith("+") or cm.endswith("+") else ""
     cpending: set[str] = set()
+    rm = s.relative_mark() if hasattr(s, "relative_mark") else ""
+    rword = rm.strip("+").lower() if rm.startswith("+") or rm.endswith("+") else ""
     for text, kind, v in items:
         low = text.lower()
         if not kind and cword and low == cword and (low not in r.roots or (cm.startswith("+") and words_ and
@@ -300,6 +304,12 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
                 cpending.add("cfirst")
             elif words_:
                 words_[-1][4].add("clast")
+            continue
+        if not kind and rword and low == rword and low not in r.roots:  # the relative mark as a word (#2957)
+            if rm.endswith("+"):
+                cpending.add("rfirst")
+            elif words_:
+                words_[-1][4].add("rlast")
             continue
         if not kind and low in r.particles and low not in r.roots and low != q.get("word"):
             if r.particles[low] == "before":
@@ -312,7 +322,8 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
     toks = [Src("", kind={"bos"})]
     nslot = 0
     for k, (text, kind, v, parts, cflags) in enumerate(words_):
-        t = Src(text, cfirst="cfirst" in cflags, clast="clast" in cflags)
+        t = Src(text, cfirst="cfirst" in cflags, clast="clast" in cflags, rfirst="rfirst" in cflags,
+                rlast="rlast" in cflags)
         low = text.lower()
         if kind:
             t.kind |= {kind, "slot"} | ({"one"} if v == 1 else set())
@@ -332,6 +343,8 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
         else:
             a = r.analyse(low, tuple(parts))
             low, a = _complement_affix(r, t, low, parts, a)
+            low, a = _edge_affix(r, t, low, parts, a, r.spec.relative_mark() if hasattr(r.spec, "relative_mark")
+                                 else "", "r")
             if a:
                 t.root = a[0][0]
                 t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = a[1:7]
@@ -429,7 +442,12 @@ def _after_verb(r: Reader, low: str, parts: list[str]) -> bool:
 def _complement_affix(r: Reader, t: Src, low: str, parts: list[str], a: tuple | None) -> tuple[str, tuple | None]:
     """A complementizer said as an ending (-x on a clause's last word, x- on its first): strip it when the rest
     reads as a word and the language's speller, given the mark, spells it back."""
-    cm = r.spec.g.get("complement", {}).get("mark", "")
+    return _edge_affix(r, t, low, parts, a, r.spec.g.get("complement", {}).get("mark", ""), "c")
+
+
+def _edge_affix(r: Reader, t: Src, low: str, parts: list[str], a: tuple | None, cm: str,
+                edge: str) -> tuple[str, tuple | None]:
+    """A clause's edge mark said as an ending: the complementizer (edge "c") or relative.mark (edge "r", #2957)."""
     if not cm or cm.startswith("+") or cm.endswith("+"):
         return low, a
     last, m = cm.startswith("-"), cm.strip("-").lower()
@@ -441,9 +459,10 @@ def _complement_affix(r: Reader, t: Src, low: str, parts: list[str], a: tuple | 
     kw = {k: v for k, v in (("definite", definite), ("gender", gender), ("person", person), ("aspect", aspect),
                             ("evidence", evid)) if v != "none"} | ({"dual": True} if dual else {})
     spelt = W.inflect(r.spec, b[0][0], neg=neg, pl=pl, deriv=deriv, tense=tense, case=case, gloss="", agree=agree,
-                      **kw, **({"clast": True} if last else {"cfirst": True}))
+                      **kw, **({edge + "last": True} if last else {edge + "first": True}))
     if any(w.lower() == low for w, _ in spelt) and (a is None or _cost(b[1:]) < _cost(a[1:])):
-        t.clast, t.cfirst = (True, False) if last else (False, True)
+        setattr(t, edge + "last", last)
+        setattr(t, edge + "first", not last)
         return rest, b
     return low, a
 

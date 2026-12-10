@@ -186,6 +186,19 @@ def _cvc(w: str) -> bool:
     return groups == 1 and len(w) >= 3 and w[-1] not in VOWELS + "wxy" and w[-2] in VOWELS and w[-3] not in VOWELS
 
 
+WH = {"what", "whom", "who", "where", "when", "why", "how"}
+AUX_FIRST = {"do", "does", "did", "will", "can", "must", "is", "are", "am", "was", "were", "has", "have", "had"}
+
+
+def front_wh(words: list[str]) -> list[str]:
+    """English fronts a question word (#2203), whatever the language does (wh.at): "did the king build what?" ->
+    "what did the king build?". Only a question that opens with its auxiliary, and only a bare question word."""
+    if len(words) < 3 or words[-1] != "?" or words[0].split()[0].lower() not in AUX_FIRST:
+        return words
+    k = next((i for i in range(1, len(words) - 1) if words[i].lower() in WH), None)
+    return words if k is None else [words[k]] + words[:k] + words[k + 1:]
+
+
 def render(words: list[str]) -> str:
     out = ""
     for w in words:

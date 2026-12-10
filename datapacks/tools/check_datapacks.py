@@ -4,7 +4,7 @@
 
 Fails (exit 1) when: a JSON file doesn't parse; a placed feature or biome modifier names a feature that doesn't
 exist (unless it is switched off with a count of 0, or it is the mod's own feature named by an override of that mod's
-own biome modifier, which the checker can't see in the jar); an ore block is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed in its dimension; or
+own biome modifier, which the checker can't see in the jar); an ore block (not a stone blob) is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed in its dimension; or
 ore_table.json disagrees with the features (regenerate with gen_ores.py); or a rich deposit is not held to the Frontier
 ring or beyond (#1271); or one of our recipes makes an item the
 ledger cuts (its result is in a recipe rule's remove_outputs, such as the generated ledger_cuts.json, #922).
@@ -68,9 +68,13 @@ def placed_blocks(d):
         return [v for k, v in d.get("config", {}).items() if k.endswith("Id") and isinstance(v, str) and ":" in v]
     return []
 
+# Stone blobs (ore_table.json "stones") are rock, not ore: one may be laid by several features, one per climate, as wet
+# stone is everywhere and again in wet ground (#2940). Ores keep one feature each.
+_table = ROOT / "exile-ores/data/exile_ores/ore_table.json"
+stone_blocks = {row["block"] for row in json.loads(_table.read_text()).get("stones", [])} if _table.exists() else set()
 for name, d in configured.items():
     for b in placed_blocks(d):
-        if b in ore_blocks:
+        if b in ore_blocks and b not in stone_blocks:
             errors.append(f"{b} is placed by both {ore_blocks[b]} and {name}")
         ore_blocks[b] = name
         feature_blocks.setdefault(name, set()).add(b)

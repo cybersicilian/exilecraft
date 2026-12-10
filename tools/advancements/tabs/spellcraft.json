@@ -58,6 +58,130 @@
           "match": "irons_spellbooks:frostward_ring|irons_spellbooks:poisonward_ring|irons_spellbooks:fireward_ring"
         }
       ]
+    },
+    "forge": {
+      "parent": "scroll",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "irons_spellbooks:scroll_forge",
+      "title": "The scroll forge",
+      "description": "An inscription is slow work. A forge presses ink and pigment into a scroll in a way no pen could.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "irons_spellbooks:scroll_forge"
+        }
+      ]
+    },
+    "uncommon_ink": {
+      "parent": "scroll",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "irons_spellbooks:uncommon_ink",
+      "title": "Better ink",
+      "description": "Common ink makes common scrolls. The next shade up holds a stronger spell, and costs something to make.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:uncommon_ink"
+        }
+      ]
+    },
+    "rare_ink": {
+      "parent": "uncommon_ink",
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "icon": "irons_spellbooks:rare_ink",
+      "title": "Rare ink",
+      "description": "A blue that glows a little in the dark. Whatever I write in it will matter.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:rare_ink"
+        }
+      ]
+    },
+    "blood_cauldron": {
+      "parent": "rare_ink",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "icon": "irons_spellbooks:blood_cauldron",
+      "title": "The blood cauldron",
+      "description": "Some schools are written in something other than ink. The cauldron takes what the dead king left behind.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "irons_spellbooks:blood_cauldron"
+        }
+      ]
+    },
+    "diamond_book": {
+      "parent": "tome",
+      "after": [
+        "exile_frontier:warden/root"
+      ],
+      "frame": "goal",
+      "icon": "irons_spellbooks:diamond_spell_book",
+      "title": "The diamond tome",
+      "description": "An iron book holds a handful of spells. A diamond one holds enough that I stop choosing and start combining.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:diamond_spell_book"
+        }
+      ]
+    },
+    "epic_ink": {
+      "parent": "rare_ink",
+      "after": [
+        "exile_frontier:warden/root"
+      ],
+      "icon": "irons_spellbooks:epic_ink",
+      "title": "Epic ink",
+      "description": "Violet and thick, it dries slowly and keeps a spell that no common scroll could hold.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:epic_ink"
+        }
+      ]
+    },
+    "legendary_ink": {
+      "parent": "epic_ink",
+      "after": [
+        "exile_frontier:wither/root"
+      ],
+      "icon": "irons_spellbooks:legendary_ink",
+      "title": "Legendary ink",
+      "description": "Gold, and not for show. A spell written in it has been waiting a long time to be read.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:legendary_ink"
+        }
+      ]
+    },
+    "netherite_book": {
+      "parent": "diamond_book",
+      "after": [
+        "exile_frontier:ender_dragon/root"
+      ],
+      "frame": "goal",
+      "icon": "irons_spellbooks:netherite_spell_book",
+      "title": "The netherite tome",
+      "description": "The last book. It holds more than I can read in a night, and doesn't mind waiting.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:netherite_spell_book"
+        }
+      ]
     }
   }
 }

@@ -62,6 +62,7 @@ public final class LedgerClient {
         RecipeKeys.init(modBus);
         PinnedList.init(modBus);
         RecipeBook.add(CorePages::write);
+        com.cybersicilian.exile_core.compat.jei.JeiHold.init();   // JEI starts when the Craft spreads first want it (#3009)
         NeoForge.EVENT_BUS.addListener(LedgerClient::optionsInBook);
     }
 

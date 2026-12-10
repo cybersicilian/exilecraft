@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "bloomingnature:slate",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:slate_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:chiseled_slate",
+      "required": false
+    }
+  ]
+}

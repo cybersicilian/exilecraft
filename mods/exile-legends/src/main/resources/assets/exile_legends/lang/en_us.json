@@ -450,5 +450,7 @@
   "story.order.vigil.pilgrimage": "Kneel with the dead at the Vigil",
   "story.order.vigil.shot": "Go to the Cannon at the south pole",
   "story.order.vigil.shot.charge": "Help charge the Cannon",
-  "story.order.vigil.shot.warn": "Warn a ruler what the Vigil means to do"
+  "story.order.vigil.shot.warn": "Warn a ruler what the Vigil means to do",
+  "exile_legends.relief.disaster.sack": "sack",
+  "exile_legends.relief.struck.sack": "%s has been sacked. Its notice board asks for relief."
 }

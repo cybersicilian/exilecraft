@@ -1,0 +1,10 @@
+{
+  "_comment": "Birds whose song a Supplementaries cage carries down the mine: silence is bad air (#321, mine/Canaries).",
+  "replace": false,
+  "values": [
+    {
+      "id": "naturalist:canary",
+      "required": false
+    }
+  ]
+}

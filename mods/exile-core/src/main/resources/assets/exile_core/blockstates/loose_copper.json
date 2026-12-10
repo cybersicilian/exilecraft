@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "exile_core:block/loose_copper"
+      },
+      {
+        "model": "exile_core:block/loose_copper",
+        "y": 90
+      },
+      {
+        "model": "exile_core:block/loose_copper",
+        "y": 180
+      },
+      {
+        "model": "exile_core:block/loose_copper",
+        "y": 270
+      }
+    ]
+  }
+}

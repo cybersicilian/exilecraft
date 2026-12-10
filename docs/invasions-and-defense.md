@@ -14,7 +14,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Piece | Where | State |
 | --- | --- | --- |
 | Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
-| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; four rosters, the Hollowed Muster (#421 playtest), the Cinder Host (Friends&Foes' Wildfire, #1166), Smog Night (MineTorio's biters, #1146), the Drowned Muster (Alex's Caves' Deep Ones, #1240), the Wreckers (#1172) and the Long Toll, summoned by a toll (#1171) |
+| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; four rosters, the Hollowed Muster (#421 playtest), the Cinder Host (Friends&Foes' Wildfire, #1166), Smog Night (MineTorio's biters, #1146), the Drowned Muster (Alex's Caves' Deep Ones, #1240), the Wreckers (#1172) and the Long Toll, summoned by a toll (#1171); Storm Night (#2702), the Undermining and the Gleaning (#557) written, not compiled |
 | Leaders: an invasion's leader comes with a wave as a barred miniboss (its own health bar, AttackDirector grace, party scaling, BossArena's leash, its invasion's verb, its own drop) | Legends `raids/invasion/InvasionLeader`, the file's `leader` | Built (#1166) for the Wildfire and the Stackfed; the Gleaning's elder and the Eclipse's elite wait on their invasions; GameTests unrun |
 | Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air, its biomes and the act of the players near it; MineTorio's biters are the polluter band, the kobolds come from swamps and caves and lay snares | Legends `raids/RaidForce`, `raids/ForceHabits`, `legends/raid_forces/*.json` | Built (#1146, #1284); in-game unverified |
 | Biters played for horror: burrowers erupt inside a smoky town (not through concrete), a biter pack thickens the fog and chitters before it's seen, nests blight and creep toward the polluter, the biter dimension is a midnight hive whose Queens and Overminds hunt | Legends `raids/Eruption(s)`, `raids/Dread`, `raids/DreadHunt`, `raids/client/Dread*`; Exile Core `pollution/NestBlight`; data pack dimension type | Built 2026-11-30 (#1327); in-game unverified; Ian's calls #1328 |
@@ -89,7 +89,7 @@ read as fighter and shield), so a leader's Trick and an invasion's role are one 
 - **Breachers** break doors, planks and glass in front of them, as before.
 - **Thieves** go for the nearest store with anything in it (any block with an item handler, not a strongbox), lift its
   biggest stack into their hand and walk out; killed, they drop it whole, and past 48 blocks out they are gone with it.
-  The strongbox is the `#exile_legends:strongboxes` block tag: Exile Core's bound chest (#556).
+  A thief carrying a stack can't teleport (#555), so the Gleaning's endermen have to be caught on foot. The strongbox is the `#exile_legends:strongboxes` block tag: Exile Core's bound chest (#556).
 - **Fire-throwers** throw a fire charge every four seconds at something that burns, once near the town.
 - **Archers** of any kind keep 6 to 14 blocks off and shoot, unless the mob shoots its own way (skeletons, and the
   `#exile_legends:own_ranged` entity tag: the biters' spitters).
@@ -148,7 +148,10 @@ up; heard in the town or within 48 blocks of its centre), so a sound level calls
 `last`): past the file's last wave that wave comes again with every count times 1 + step for each wave past it
 (rounded, never fewer), up to wave `last`; a summoned night's climb stops at the wave on the field when its toll
 rings loud again or at first light. `drops` (a list of `wave`, `item`, `count`): what each invader killed in that
-wave or deeper leaves on top of `drop`, so the deeper wave pays more.
+wave or deeper leaves on top of `drop`, so the deeper wave pays more. **Written, not compiled (#2978):** `when: day`
+(heralded the night before like a night one; it begins at the town's next daylight) and `when: first_on` (needs an
+`unlock` flag: the first comes at once, day or night, at a watched town that fits, with no chance or pace to wait on;
+after that it is heralded like a night one).
 
 **`leader`** (built, #1166; [terraria/bosses.md](progression/terraria/bosses.md) thin spot 5). Every Terraria event
 ends on a boss-sized enemy; ours end on their leader. The file's optional `leader` names an `entity` that comes once
@@ -182,12 +185,25 @@ no block scan); the waves march on the nearest one and walk right up to it; each
 blocks strikes it once, its cracks show, and at `health` blows it breaks. The invasion is **lost** the moment the
 machine is gone, broken by the invaders or by anyone. It is the Backlash's field (roster 16); the file waits on the
 Harmonizer (#13).
+**Written, not compiled (#2978):** `stores`, `loudest` and `players`, for invasions only (`InvasionTargets`). `stores`
+is the nearest block entity within 4 chunks of the centre with anything in it that isn't a strongbox (the thief's
+rule); once it is emptied the waves move on to the next. `loudest` is the loudest block sound (a bell, a machine)
+heard within 64 blocks of the centre in the last ten seconds, heard only while such an invasion is under way; the
+goal follows it each check, so ringing the alarm bell at a killing ground draws them there. With `players` each
+invader goes for the player nearest it near the town (not creative or a spectator), and sets on one it can see within
+16 blocks. The Gleaning goes for the stores and Storm Night for the players; the Hush and the Eclipse use `loudest`
+and `players` once their mobs exist.
 
 **Standard-bearer.** The last wave carries one standard-bearer. Killed, it drops that invasion's war banner (below).
 
-**Sacked** (decided, Ian, 2026-11-29). A defeat fires a `sacked` town event that `relief/ReliefHooks` handles like a disaster: 15% of every
-store is taken (thieves' stolen stacks come on top), Safety falls as now, and two relief asks go up. A thief who
-reaches the edge of town teleports away and its stack is gone, counted in the sack.
+**Sacked** (decided, Ian, 2026-11-29; built 2026-12-09, #555). A defeat sacks the town through `relief/ReliefHooks`
+like a disaster (`ReliefHooks.sacked`, the `sack` disaster in `ReliefRules`): 15% of every store is taken (thieves'
+stolen stacks come on top), Safety falls by the invasion's own loss and no more, two relief asks go up for the two
+goods it lost most of (grain and timber if it had nothing), the reeve's letter goes out and the Chronicle records it.
+The sack's pace is the invasion's (`PaceHooks.SACKED`), not counted twice. A thief who reaches the edge of town is
+gone with its stack, counted in the sack; while it carries one it can't teleport (an enderman thief walks out like any
+other, `RaiderRoles.onEnderTeleport`). Written, not compiled: `ReliefRulesTest` (JUnit) and
+`ReliefGameTest.aSackedTownLosesAShareOfItsStoresAndAsksForRelief`.
 
 ## The roster
 
@@ -205,7 +221,7 @@ Seventeen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.m
 | 8 | **Smog Night** | 7 | After the Wither, a town over the pollution line | MineTorio's biters: biters, spitters, chargers, burrowers, bombardiers, behemoths, a tanker | Guard the stacks, clean the air | Polluter |
 | 9 | **The Starfall Muster** | 8 | After the Ender Dragon, night | Hollowed and Starborn, with bombards | Siege from range (sortie or counter-fire) | Centre |
 | 10 | **The Eclipse** | 8 | One day in ten after the Seal breaks | Starborn elites in daylight | A hunt, not a siege: elites with one trick each | Players |
-| 11 | **Hangar crews** (three) | 9 | First when its hangar opens, then recurs | The war engine's crew | An exam: two earlier verbs at once (below) | Centre |
+| 11 | ~~**Hangar crews** (three)~~ | 9 | Struck: Ian, 2026-12-05 (#533 call 4, hangar musters too extra) | | | |
 | 12 | **Reach incursions** (four) | 10 | First when its key is taken, then recurs | The Reach's mobs, with its hazard over the town for the night | Defend under the Reach's hazard | Centre |
 | 13 | **The Last Muster** | 11 | First when the fourth key is taken, then recurs until the Hollow Star falls | Every Hollowed role at once; Hollowed defectors fight for the town | The final exam | Centre |
 | 14 | **The Drowned Muster** | 4 | After the Foundry Keeper, new moon, seaside towns | Deep Ones: deep ones, knights, mages | Hold the water side (sea wall, iron portcullis on the water gate) | Centre |
@@ -220,12 +236,17 @@ Notes, one per row:
    answer is an overhang: a wall with a one-block lip, or barbed coping, which knocks a climber off and cuts it.
 3. **Undermining.** Creepers that learned to dig come up from the caves under a town. Sappers tunnel at the wall's
    lowest point and blow inside. A wall with three blocks of foundation, or water or lava beneath it, stops them;
-   the listening drum, made from their rumble sacs, warns where they dig.
+   the listening drum, made from their rumble sacs, warns where they dig. **Written, not compiled (#557):**
+   `legends/invasions/undermining.json`, three waves of Creeper Overhaul's cave and dripstone creepers, every one a
+   sapper, after `boss/mossback_engine`; each leaves a rumble sac. The wild sac drop stays (DESIGN-CALLS).
 4. **Gleaning.** Endermen come at new moon, lift a stack from the stores and walk for the edge of town, the stack
    held in their arms where everyone can see it. One carrying can't teleport, so it can be caught (the fair tell).
    Strongboxes are passed by, and a thief killed in town drops what it carried. Its leader, an elder, is a barred
    miniboss whose verb is **catch it before it blinks**: it carries the best stack and can't teleport while it holds
-   it (#1166; a `verb` of its own once the Thief role exists, #555).
+   it (#1166; a `verb` of its own once the Thief role exists, #555). **Written, not compiled (#557):**
+   `legends/invasions/gleaning.json`, three new-moon waves after `boss/foundry_keeper`: endermen and Enderman
+   Overhaul's cave endermen as thieves, its scarabs and spirits as fighters, and the elder (its End enderman at three
+   times its health) leading the last wave. The elder's own verb is still to come.
 5. **Cinder Host.** The Nether answers the Slag Regent's fall (built, #1166: `legends/invasions/cinder_host.json`;
    needs Friends&Foes). Four waves of blazes, whose fire charges are the arsonists' fire until the Arsonist role
    lands (#555), and piglin brutes, the breachers, who don't zombify here. **The Wildfire** comes with the last wave
@@ -254,12 +275,12 @@ Notes, one per row:
 9. **Starfall Muster.** Bombards set up out of turret range behind shields and shell the walls. The town sallies
    (a Command Post sortie) or counter-fires: the spotter's glass lets a commander call fire control's cannons on a
    spot.
-10. **The Eclipse.** A daytime hunt, not a siege: each elite has one Resonance trick, and they drop Resonant motes,
-    the war engines' summon ingredient (canon). Its last elite walks out of the Starwake as a barred miniboss whose
+10. **The Eclipse.** A daytime hunt, not a siege: each elite has one Resonance trick, and their drop is open: Resonant
+    motes, the war engines' old summon ingredient, were dropped (Ian, 2026-12-05, #533 call 2). Its last elite walks out of the Starwake as a barred miniboss whose
     trick changes with the crater it stands in, the Starwake's one fight (#1166; a `verb` of its own once the
     Starborn and the Eclipse exist).
-11. **Hangar crews.** Each crew combines two earlier verbs: the Loom's crew climbs and breaches (loomwire up the
-    walls), the Walker's crew bombards and breaches, the Abbot's crew digs and burns.
+11. **Hangar crews. Struck** (Ian, 2026-12-05, #533 call 4: hangar musters too extra). Each was to combine two earlier
+    verbs (climb and breach, bombard and breach, dig and burn) for the old Act 9 trio.
 12. **Reach incursions.** Taking a key brings that Reach's force home, and it keeps coming back, with its hazard over the town
     (gusts, radiant heat, arcing, glare). The defence has to work under it: the Stormwire's arcing reaches turrets.
 13. **The Last Muster.** Every Hollowed role at once, before the Dark Realm. Hollowed townsfolk (defectors) stand
@@ -350,17 +371,17 @@ bands from that force (below).
 
 | Invasion | Drop | What it makes | Resident after the first win |
 | --- | --- | --- | --- |
-| Hollowed Muster | Its mobs' drops (as now) | Nothing new: stone holds | **The Wallwright**, a captive freed from the muster's cage: sells portcullises and coping, and later each act's defence pieces |
+| Hollowed Muster | Its mobs' drops (as now) | Nothing new: stone holds | **The Wallwright**, a captive freed from the muster's cage: sells portcullises and coping, and later each act's defence pieces (written, not compiled: `exile/townsfolk/wallwright.json`, #557) |
 | Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip; built, of iron barbs, #1907) | |
 | Undermining | Rumble sacs | The **listening drum**: set near a wall, it hears digging within 24 blocks, points at it and gives a signal to ring the alarm (built, #1907) | |
 | Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox**, the iron-banded bound chest, which thieves pass by (built, #556) | |
-| Cinder Host | Cinder pitch (waits on #556); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | |
+| Cinder Host | Cinder pitch (waits on #556); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | **The piglin prisoner**, a captive freed from the Host's train: sells Nether goods (quartz, soul sand, magma cream, nether wart, crying obsidian) for copper (written, not compiled: `exile/townsfolk/piglin_prisoner.json`, #2996) |
 | Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
-| Smog Night | Soot (canon: carbon black for rubber and ink); eight from the Stackfed (built, #1166) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side |
+| Smog Night | Soot (canon: carbon black for rubber and ink); eight from the Stackfed (built, #1166) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side (written, not compiled: `exile/townsfolk/hollowed_defector.json`, after the Wither in a town the Wallwright lives in; sells the illificers' gun fittings, #557) |
 | Starfall Muster | Spotter's glass | Fitted to the Command Post: mark a spot and every fire control in range shells it | |
-| The Eclipse | Resonant motes (canon) | The war engines' summons | |
-| Hangar crews | Act 9 Create parts | | |
+| The Eclipse | Open: Resonant motes were dropped (Ian, 2026-12-05, #533 call 2) | | |
+| ~~Hangar crews~~ (struck, #533 call 4) | | | |
 | Reach incursions | That Reach's material, at a low rate | A second source of each key's material | |
 | The Last Muster | The broken creed (a lore item) | The Chronicle's last Hollowed line | Defectors stay |
 | Drowned Muster | Abyssmarine, two per invader (built, #1240) | The **sea wall**, cut at the masonry table; Macaw's iron portcullis on the water gate | |
@@ -483,15 +504,15 @@ Each of the three shows its how-to card, standing by it, the first time you look
 - **Spotter's glass** (Act 8, Exile Command). Fitted to a post: right-click a spot in the view and every fire control
   in range shells it.
 
-And one view: the Command Post gets a **weak points** layer, toggled like the town edge, that marks where the wall
+And one view (built, #1908): the Command Post gets a **weak points** layer, toggled like the town edge, that marks where the wall
 fails each role the herald named: soft blocks for breachers, faces with no lip for climbers, shallow foundations for
 sappers, flammable roofs for arsonists, stores outside strongboxes for thieves. The herald says what is coming, and
 the layer says where the town is not ready.
 
 ### After the fight
 
-Already built, now joined up: menders put back what was broken from the stores, haulers bring in the drops, the
-medic tends the hurt, and a lost invasion goes to relief, where friends who bring goods are remembered.
+Built and joined up: menders put back what was broken from the stores, haulers bring in the drops, the medic tends
+the hurt, and a lost invasion sacks the town into relief (#555), where friends who bring goods are remembered.
 
 ## Scaling and fairness
 
@@ -514,7 +535,7 @@ medic tends the hurt, and a lost invasion goes to relief, where friends who brin
 | Shared `RaidRole` with a goal per role; `when`, `target`, standard-bearer, `sacked` into relief, world spacing; heralds name roles | Exile Legends | #555 |
 | Barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
 | The alarm bell (built, #1922), spotter's glass and the weak points layer (built, #1908) | Exile Command | #556 |
-| Rosters 2 to 13 as data, war banners, the Wallwright and the defector (Frontier `residents/`) | Legends, Frontier | #557 (each roster waits on its mobs) |
+| Rosters 2 to 13 as data, the Wallwright and the defector (Frontier `exile/townsfolk/`); war banners are #1909's | Legends, Frontier | #557 (each roster waits on its mobs; Undermining, Gleaning, Wallwright and defector written) |
 | Leaders as barred minibosses: the `leader` block, the Wildfire and the Stackfed built; the elder and the Eclipse elite with their invasions | Legends | #1166 |
 | Ian's calls below | Ian | #554 |
 | The muster reads the walls: shared roles, edge survey, least-ready side, the herald's roles, the `muster` block (built 2026-12-02); what follows (role behaviours, weak points layer, aftermath, on-screen sieges) | exile-rules, Legends, Command | [plans/tower-defence-deepening.md](plans/tower-defence-deepening.md) |

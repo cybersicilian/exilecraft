@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "parent": "exile_core:kitchen/root",
+  "display": {
+    "icon": {
+      "id": "farmersdelight:cutting_board"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.board"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.board.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "farmersdelight:cutting_board",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

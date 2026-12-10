@@ -1,0 +1,10 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "tuning_tower",
+  "biomes": "#exile_wilderness:has_structure/tuning_tower",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "min_radius": 1200,
+  "max_radius": 3000
+}

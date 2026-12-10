@@ -1773,6 +1773,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:davy_lamp",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:deck_card",
       "act": 3,
       "change": "keep"
@@ -3155,6 +3163,22 @@
       "change": "keep",
       "skill": "smithing",
       "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:gun_barrel_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "tconstruct:smeltery_controller"
+    },
+    {
+      "id": "exile_tinkers:gun_barrel_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "tconstruct:smeltery_controller"
     },
     {
       "id": "exile_tinkers:gun_lock",

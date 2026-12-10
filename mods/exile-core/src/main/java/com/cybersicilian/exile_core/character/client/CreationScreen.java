@@ -455,6 +455,12 @@ final class CreationScreen extends Screen implements CoversWorld {
     @Override
     public boolean shouldCloseOnEsc() { return !draft.view.first(); }
 
+    /**
+     * Pauses a singleplayer world while the sheet is open (a server or a LAN world goes on as before): the world
+     * behind is not drawn, and on 9 Dec its integrated server ran 2 to 25 s behind on mob AI while a sheet was being
+     * filled in, taking the machine from the sheet and queueing Wake behind the lag. Wake still lands: the packet
+     * is handled between paused ticks, and closing the sheet resumes the world.
+     */
     @Override
-    public boolean isPauseScreen() { return false; }
+    public boolean isPauseScreen() { return true; }
 }

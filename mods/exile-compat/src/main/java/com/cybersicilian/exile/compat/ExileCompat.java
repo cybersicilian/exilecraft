@@ -35,6 +35,7 @@ public final class ExileCompat {
             if (net.neoforged.fml.ModList.get().isLoaded("create")) com.cybersicilian.exile.compat.manifold.ManifoldBelts.install(); // #2400
         }
         if (CompatPatch.MANIFOLD_PACE.active()) com.cybersicilian.exile.compat.manifold.ManifoldPace.install();
+        if (CompatPatch.COSMONAUTICS_VACUUM_AIR.active()) com.cybersicilian.exile.compat.cosmonautics.VacuumAir.install(); // #942
         if (CompatPatch.SATISCRAFTORY_SCAN_READING.active()) com.cybersicilian.exile.compat.satiscraftory.ScannerReading.install(); // #2370
         if (CompatPatch.ONE_DODGE.active()) {
             com.cybersicilian.exile.compat.monsterexpansion.OneDodge.install();

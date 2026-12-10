@@ -66,7 +66,7 @@ Part tree, model pixels, y up from the floor, front at -z, her left at +x. Bones
 | --- | --- | --- | --- |
 | left_leg / right_leg | root | (±3, 48, 0) | thigh 4x23x4 in diamond tights |
 | *_shin, *_foot, *_ribbon | the leg | (±3, 25, 0) | shin, a pointed foot en pointe, a ribbon wound up the shin in spiral bands |
-| body, hips, peplum | root | (0, 48, 0) | the hip pivot; hips 9x5x6; a peplum of gold-edged tabs |
+| body, hips, peplum, peplum_left / peplum_right | root | (0, 48, 0), (±4.5, 51.5, 0.5) | the hip pivot; hips 9x5x6; a peplum of gold-edged tabs, the side tab over each hip its own bone, hinged at its top |
 | coat_back, coat_left / coat_right (+ hems) | hips | (0, 51, 3), (±5, 51, 0) | the coat's tails: a dagged 14x46x1 panel behind, the side tails flared 5° out; sprung |
 | waist, belt | body | (0, 52, 0) | 6x8x4.5, stretched by her reaching moves; an ornate belt with a buckle |
 | chest | body | (0, 60, 0) | none: the torso pivot, leaning 5° forward |
@@ -123,8 +123,8 @@ cut: "don't feel nearly elegant or eerily uncanny valley enough"; then "she shou
   above it, and springs on the hands and talons), a body that sways in an S over its toes, a bourrée to cross the
   floor, a fouetté in every sweep, an arabesque, a grand jeté, a port de bras, a grand battement, pirouettes and
   fouettés en dehors with the head spotting, a révérence to bow and to die on. Moves glide on long eases and finish
-  on a held line. Her clothes keep clear of her limbs on their own (`dressed` in the clips): a coat panel opens with
-  a leg raised to its side, the peplum lifts ahead of a leg raised in front, a pauldron stays seated as its arm opens.
+  on a held line. Her clothes keep clear of her limbs on their own (`dressed` in the clips): a coat panel and the
+  peplum's side tab open with a leg raised to their side, the peplum lifts ahead of a leg raised in front, a pauldron stays seated as its arm opens.
 - **Something wearing one.** Her head is steadied (`anim.py` "steady"): it holds where it looks while the body
   sways, winds, folds and spins under it, so the mask floats and always faces where the blow lands. It moves on its
   own clock and in dropped frames, as on film with frames missing. She holds still too long, creeping, then snaps.
@@ -352,8 +352,10 @@ breaking), `hit` and `part_break` (porcelain struck and breaking). `lights_out` 
 - Combos (2026-12-03): `boss/BossCombo` (the shared runner: a graph of links read on each beat, the director's
   rules, no partner struck twice, a count to dance to, a clean end), `VohrCombos` (her choreography, reads, count and
   glide), the backhand, arabesque, pirouette, fouettés, port de bras and révérence in `VohrAttacks` (events 80 to 85);
-  `BossComboGameTest` proves the runner's rules. The six link clips come from the clip pass; until a clip is baked its
-  link is never danced ([#2073](https://github.com/cybersicilian/exilecraft/issues/2073)).
+  `BossComboGameTest` proves the runner's rules, and `VohrGameTest` proves them on her: a player who slips behind her
+  during the sweep gets the Turning, and a lone player is struck once in a string (batches `vohr_turning`,
+  `vohr_lone`; `VohrCombos.rehearseForTest` narrows her moves to one branch). The six link clips are baked (efce22be);
+  a link whose clip is missing is never danced ([#2073](https://github.com/cybersicilian/exilecraft/issues/2073)).
 - Art: `vohr_ym_terat_rig.py` (model, materials, choreography), `vohr_ym_terat_clips.py`, `vohr_ym_terat.effects.json`,
   the `wraith_white` and `umbra` ramps and the `harlequin` and `gilt` finishes in `skin.py`; her particle set
   (`vohr_ym_terat.particles.txt`, `boss_particles/vohr_ym_terat.json`); her reveal scene
@@ -361,7 +363,7 @@ breaking), `hit` and `part_break` (porcelain struck and breaking). `lights_out` 
   for the limbs.
 
 **To build:** the Masque Stage and the obol's place at the Vigil (#2068); the Dissonant encore and the Hollow counter
-(#2069); her own sounds and theme B23 (#2070); the obol's sprite (#2071); the clips' limb crossings (#2072); GameTests: `vohr_shadow_falls_from_the_light`,
+(#2069); her own sounds and theme B23 (#2070); the obol's sprite (#2071); the clips' last limb crossings (#2161); GameTests: `vohr_shadow_falls_from_the_light`,
 `vohr_unpaid_staggers`, `vohr_great_reap_spares_the_lit` (#2069).
 
 **Shared:** `VohrShadow`'s key-light search is general ("where does the brightest light near X come from"); if a

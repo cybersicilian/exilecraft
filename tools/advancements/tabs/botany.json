@@ -136,6 +136,52 @@
           "match": "botania:gaia_guardian"
         }
       ]
+    },
+    "managlass": {
+      "parent": "mana_pool",
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "icon": "botania:managlass",
+      "title": "Managlass",
+      "description": "Sand and mana, melted. Clear, and humming slightly. Useful for more than windows.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "botania:managlass"
+        }
+      ]
+    },
+    "alfglass": {
+      "parent": "terrasteel",
+      "after": [
+        "exile_frontier:warden/root"
+      ],
+      "icon": "botania:alfglass",
+      "title": "Alfglass",
+      "description": "Glass that Alfheim would call its own. Pure, and a little warm.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "botania:alfglass|botania:bifrost"
+        }
+      ]
+    },
+    "elementium": {
+      "parent": "terrasteel",
+      "after": [
+        "exile_frontier:warden/root"
+      ],
+      "frame": "goal",
+      "icon": "botania:elementium_ingot",
+      "title": "Elementium",
+      "description": "A metal made by a door that wasn't meant to open. It does something different with the mana it carries.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "botania:elementium_ingot"
+        }
+      ]
     }
   }
 }

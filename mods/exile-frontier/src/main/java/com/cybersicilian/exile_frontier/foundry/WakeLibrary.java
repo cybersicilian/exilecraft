@@ -163,7 +163,8 @@ final class WakeLibrary {
 
     /**
      * Gepetto (#2248): his corpse sat against the wall west of the door, facing out, over the open grave he was dug from,
-     * its earth heaped beside it; and against the wall at his right hand, his cairn, carved "Gepetto, Loyal Father" and
+     * its earth heaped beside it; and against the wall at his right hand, his cairn with candles burning on it, carved
+ * "Gepetto, Loyal Father" and
      * the same in Urun under it, cut into its dressed stone ({@code cairn_gepetto} in the Grove's inscriptions,
      * tools/urun/grove.py; {@link com.cybersicilian.exile_frontier.carving.CarvedStoneBlock}).
      */
@@ -181,6 +182,10 @@ final class WakeLibrary {
         b.set(-6, y + 1, z, Blocks.COBBLESTONE); // the cairn: fieldstones piled against the wall round the cut one
         b.set(-6, y + 2, z, Blocks.MOSSY_COBBLESTONE);
         b.set(-5, y + 2, z, Blocks.COBBLESTONE_WALL);
+        // candles left burning on the cairn at his right hand: they light him, so he is seen from the door
+        b.set(-5, y + 3, z, Blocks.CANDLE.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.CandleBlock.CANDLES, 3)
+                .setValue(net.minecraft.world.level.block.CandleBlock.LIT, true));
         List<net.minecraft.network.chat.Component> words = new java.util.ArrayList<>();
         for (net.minecraft.network.chat.Component line : GroveLore.lines("cairn_gepetto")) {
             if (!line.getString().isEmpty()) {

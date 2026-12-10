@@ -32,12 +32,20 @@ public final class ReliefRules {
     public static final int AID_STANDING = 10;
     /** Standing a town loses toward each road neighbour when its relief lapses unmet (#901). */
     public static final int LAPSE_STANDING = 5;
+    /** The share of every store a sacking takes (thieves' stolen stacks are gone on top). */
+    public static final double SACK_SHARE = 0.15;
 
     /** The disasters a town can suffer, by the word the notices and the Chronicle use. */
     public enum Disaster {
         WILDFIRE("fire", List.of(new Loss("timber", 0.30), new Loss("cloth", 0.25), new Loss("grain", 0.15))),
         FLOOD("flood", List.of(new Loss("grain", 0.40), new Loss("produce", 0.30), new Loss("cloth", 0.20))),
-        TORNADO("tornado", List.of(new Loss("timber", 0.25), new Loss("glass", 0.30), new Loss("stone", 0.15)));
+        TORNADO("tornado", List.of(new Loss("timber", 0.25), new Loss("glass", 0.30), new Loss("stone", 0.15))),
+        /**
+         * A lost invasion (docs/invasions-and-defense.md, Sacked; #555, #1909): {@link #SACK_SHARE} of every store is
+         * carried off, the two worst losses become relief asks (grain and timber if it had nothing). Its safety is the
+         * invasion's own loss, so the sack adds none.
+         */
+        SACK("sack", List.of(new Loss("grain", SACK_SHARE), new Loss("timber", SACK_SHARE)));
 
         public final String word;
         /** What it spoils, worst-needed first; the first two become relief asks. */
@@ -74,11 +82,13 @@ public final class ReliefRules {
             case WILDFIRE -> 1.0;
             case FLOOD -> 0.5 + 0.5 * Math.max(1, Math.min(2, size));
             case TORNADO -> Math.min(1.75, 0.5 + 0.25 * Math.max(0, size));
+            case SACK -> 1.0;
         };
     }
 
     /** The strike on a town with this stock and population. */
     public static Struck strike(Disaster d, int size, Map<String, Double> stock, int population) {
+        if (d == Disaster.SACK) return sack(stock, population);
         double sev = severity(d, size);
         Map<String, Integer> lost = new LinkedHashMap<>();
         for (Loss l : d.losses) {
@@ -91,6 +101,26 @@ public final class ReliefRules {
             relief.add(new Need(l.commodity(), amount(need)));
         }
         return new Struck(lost, (int) Math.round(8 * sev), relief);
+    }
+
+    /**
+     * A sacking: {@link #SACK_SHARE} of every commodity in stock is taken; relief asks go up for the two it lost most
+     * of (by count, ties by name), else for {@link Disaster#SACK}'s own grain and timber.
+     */
+    static Struck sack(Map<String, Double> stock, int population) {
+        Map<String, Integer> lost = new LinkedHashMap<>();
+        stock.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
+            int n = (int) Math.floor(Math.max(0, e.getValue()) * SACK_SHARE);
+            if (n > 0) lost.put(e.getKey(), n);
+        });
+        List<String> worst = new ArrayList<>(lost.keySet());
+        worst.sort((a, b) -> Integer.compare(lost.get(b), lost.get(a)));
+        for (Loss l : Disaster.SACK.losses) if (!worst.contains(l.commodity())) worst.add(l.commodity());
+        List<Need> relief = new ArrayList<>();
+        for (String c : worst.subList(0, 2)) {
+            relief.add(new Need(c, amount(Math.max(lost.getOrDefault(c, 0), Math.max(1, population)))));
+        }
+        return new Struck(lost, 0, relief);
     }
 
     /** An ask's size: rounded up to a multiple of four, between four and sixty-four. */

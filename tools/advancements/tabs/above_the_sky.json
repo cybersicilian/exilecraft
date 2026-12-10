@@ -9,10 +9,10 @@
   "signature": {
     "node": "rocket",
     "type": "life_support",
-    "challenge": "Go where the world kills you: a rocket must lift you out of the air and a sealed suit keep you breathing on the far side.",
+    "challenge": "Go where the world kills you: a rocket must lift you out of the air, and air you carry must keep you breathing on the far side.",
     "keystones": [
       "rocketnautics:rocket_thruster",
-      "rocketnautics:space_helmet"
+      "celestech:implante_sellado_hermetico_1"
     ]
   },
   "nodes": {
@@ -143,10 +143,7 @@
           "match": "rocketnautics:rocket_thruster"
         }
       ],
-      "parent": "titanium_alloy",
-      "after": [
-        "space_suit"
-      ]
+      "parent": "titanium_alloy"
     },
     "orbit": {
       "pillar": "explore",
@@ -155,7 +152,7 @@
       ],
       "icon": "rocketnautics:rocket_thruster",
       "title": "Orbit",
-      "description": "The stars that fell came from somewhere. A rocket strong enough, a suit that holds air, and I could go and look.",
+      "description": "The stars that fell came from somewhere. A rocket strong enough and air I carry with me (a hermetic seal implant, an oxygen tank on Tinkers armour, or a clearbreath draught), and I could go and look.",
       "criteria": [
         {
           "kind": "raw",
@@ -256,23 +253,6 @@
         }
       ]
     },
-    "space_suit": {
-      "pillar": "survive",
-      "parent": "rocket",
-      "icon": "rocketnautics:space_helmet",
-      "title": "Dressed for vacuum",
-      "description": "There's no air up there and nothing to hold me down. A sealed helmet and boots that grip metal would let me step outside.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "rocketnautics:space_helmet"
-        },
-        {
-          "kind": "have",
-          "match": "rocketnautics:copper_anchor_boots"
-        }
-      ]
-    },
     "implant": {
       "pillar": "survive",
       "parent": "orbit",
@@ -354,7 +334,6 @@
         "moon",
         "star_radar",
         "spatial",
-        "space_suit",
         "factory_building"
       ],
       "frame": "challenge",
@@ -385,7 +364,6 @@
         "moon",
         "star_radar",
         "spatial",
-        "space_suit",
         "factory_building"
       ],
       "frame": "challenge",
@@ -416,7 +394,6 @@
         "moon",
         "star_radar",
         "spatial",
-        "space_suit",
         "factory_building"
       ],
       "frame": "challenge",

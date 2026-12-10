@@ -18,13 +18,13 @@
     },
     {
       "id": "create_ltab:potion_of_luck",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_ltab:potion_of_luck_lore",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "exile_frontier:air_lure",

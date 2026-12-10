@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <pre>{
  *   "soils":      [ { "blocks": "minecraft:farmland", "base": [0.6, 0.6, 0.6], "recovery": 0.05,
  *                     "comfort": 0.5, "drainage": 1.0 } ],
- *   "crops":      [ { "blocks": "#minecraft:crops", "demand": [0.03, 0.02, 0.02] } ],
+ *   "crops":      [ { "blocks": "#minecraft:crops", "demand": [0.03, 0.02, 0.02], "gives": [0, 0, 0] } ],
  *   "tree_demand": [0.02, 0.01, 0.03],
  *   "amendments": [ { "items": "exile_core:night_soil", "add": [0.3, 0.15, 0.05], "radius": 0,
  *                     "replaces_bonemeal": false } ],
@@ -44,7 +44,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * the soil holds {@code comfort} of its base (default half), slower as it empties below that (#2604). An amendment's
  * surplus above the base washes out at {@code recovery} times {@code drainage} a day (default 1): sand drains it fast,
  * clay holds it. A crop's {@code demand} is drawn
- * from the soil under it each growth stage; a crop no entry names draws {@code default_demand}. {@code tree_demand} is
+ * from the soil under it each growth stage; a crop no entry names draws {@code default_demand}. A crop's {@code gives}
+ * (default none) goes back into its soil each stage after the draw: beans, peas and peanuts fix nitrogen, so a legume
+ * year rests a field worn by grain (crop rotation, #21). {@code tree_demand} is
  * a Dynamic Trees tree's draw on its rooty soil per unit of fertility. An amendment spread on a soil (or on a crop
  * standing on one) adds {@code add} to every soil within {@code radius}; one that {@code replaces_bonemeal} does only
  * that, its own bone-meal growth refused. {@code acid_rain} (#2639): a crop that grows in the rain under air holding
@@ -72,6 +74,9 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
         public SoilNutrients at(double sulphurDioxide) { return leach.scaled(curve.pressure(sulphurDioxide)); }
     }
 
+    /** A crop's draw on its soil each growth stage, and what it puts back after (a legume's nitrogen). */
+    public record Crop(SoilNutrients demand, SoilNutrients gives) {}
+
     /** What one use of an amendment item does. */
     public record Amendment(SoilNutrients add, int radius, boolean replacesBonemeal) {}
 
@@ -86,7 +91,7 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
     }
 
     private volatile List<Entry<Soil>> soils = List.of();
-    private volatile List<Entry<SoilNutrients>> crops = List.of();
+    private volatile List<Entry<Crop>> crops = List.of();
     private volatile List<ItemEntry> amendments = List.of();
     private volatile SoilNutrients defaultDemand = DEFAULT_DEMAND;
     private volatile SoilNutrients treeDemand = new SoilNutrients(0.02, 0.01, 0.03);
@@ -101,7 +106,12 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
 
     /** What a crop of this state draws from its soil each growth stage. */
     public SoilNutrients demand(BlockState crop) {
-        return last(crops, crop).orElse(defaultDemand);
+        return last(crops, crop).map(Crop::demand).orElse(defaultDemand);
+    }
+
+    /** What a crop of this state puts back into its soil each growth stage ({@link SoilNutrients#EMPTY} for most). */
+    public SoilNutrients gives(BlockState crop) {
+        return last(crops, crop).map(Crop::gives).orElse(SoilNutrients.EMPTY);
     }
 
     /** What a Dynamic Trees tree draws from its rooty soil per unit of fertility. */
@@ -126,7 +136,7 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         List<Entry<Soil>> ss = new ArrayList<>();
-        List<Entry<SoilNutrients>> cs = new ArrayList<>();
+        List<Entry<Crop>> cs = new ArrayList<>();
         List<ItemEntry> as = new ArrayList<>();
         SoilNutrients[] demands = {DEFAULT_DEMAND, new SoilNutrients(0.02, 0.01, 0.03)};
         AcidRain[] acid = {AcidRain.DEFAULT};
@@ -149,7 +159,8 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
                 }
                 if (o.has("crops")) for (JsonElement e : o.getAsJsonArray("crops")) {
                     JsonObject c = e.getAsJsonObject();
-                    cs.add(new Entry<>(BlockMatch.parse(c.get("blocks")), npk(c.getAsJsonArray("demand"))));
+                    cs.add(new Entry<>(BlockMatch.parse(c.get("blocks")), new Crop(npk(c.getAsJsonArray("demand")),
+                            c.has("gives") ? npk(c.getAsJsonArray("gives")) : SoilNutrients.EMPTY)));
                 }
                 if (o.has("amendments")) for (JsonElement e : o.getAsJsonArray("amendments")) as.add(amendment(e.getAsJsonObject()));
             } catch (RuntimeException ex) {

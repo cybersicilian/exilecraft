@@ -26,6 +26,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -181,6 +183,30 @@ public final class PollutionGameTest {
         helper.assertTrue(acid >= 1, "ten steps of scrubbing sulphurous air made acid (got " + acid + ")");
         helper.assertTrue(taken.is(ScrubberBlockEntity.acidItem()), "a hopper takes the acid out");
         helper.assertTrue(Math.abs(so2 - 0.8) < 0.05, "scrubbing keeps the air's mix (sulphur dioxide " + so2 + ")");
+        helper.succeed();
+    }
+
+    /**
+     * A roast's sulphur dioxide piped into a scrubber becomes acid (#795): a bucket makes four, and nothing drains back
+     * out. Skipped without ChemLib's acid or a fluid in {@code #c:sulfur_dioxide}.
+     */
+    @GameTest(template = "empty")
+    public static void scrubberTurnsPipedSulphurDioxideIntoAcid(GameTestHelper helper) {
+        var gas = BuiltInRegistries.FLUID.getTag(ScrubberBlockEntity.SULPHUR_DIOXIDE).flatMap(t -> t.stream().findFirst());
+        if (ScrubberBlockEntity.acidItem() == null || gas.isEmpty()) {
+            helper.succeed();
+            return;
+        }
+        BlockPos rel = new BlockPos(1, 1, 1), at = helper.absolutePos(rel);
+        helper.setBlock(rel, PollutionRegistry.SCRUBBER.get().defaultBlockState());
+        IFluidHandler in = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, at, null);
+        int took = in == null ? 0 : in.fill(new FluidStack(gas.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+        int water = in == null ? 0 : in.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
+        int acid = helper.getLevel().getBlockEntity(at) instanceof ScrubberBlockEntity s ? s.acid() : -1;
+        helper.setBlock(rel, Blocks.AIR.defaultBlockState());
+        helper.assertTrue(took == 1000, "the scrubber takes a bucket of sulphur dioxide (took " + took + ")");
+        helper.assertTrue(water == 0, "the scrubber takes no other fluid");
+        helper.assertTrue(acid == 1000 / ScrubberBlockEntity.GAS_PER_ACID, "a bucket of gas makes four acid (got " + acid + ")");
         helper.succeed();
     }
 

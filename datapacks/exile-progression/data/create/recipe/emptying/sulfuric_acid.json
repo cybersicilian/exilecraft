@@ -1,0 +1,14 @@
+{
+  "_comment": "The air scrubber's sulphuric acid poured out at an item drain (#795): one acid is 250 mB of the pack's one sulphuric acid fluid, Oritech's, so a roast's four acid fill one leach.",
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "chemlib" },
+    { "type": "neoforge:mod_loaded", "modid": "oritech" }
+  ],
+  "type": "create:emptying",
+  "ingredients": [
+    { "item": "chemlib:sulfuric_acid" }
+  ],
+  "results": [
+    { "id": "oritech:still_sulfuric_acid", "amount": 250 }
+  ]
+}

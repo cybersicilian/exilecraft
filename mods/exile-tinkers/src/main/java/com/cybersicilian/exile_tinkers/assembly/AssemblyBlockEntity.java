@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.food.TableEffects;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_tinkers.forge.ForgedTools;
@@ -188,11 +189,14 @@ public class AssemblyBlockEntity extends BlockEntity {
         ForgeQuality grade = ForgedTools.grade(chosen.ordered(), Optional.of(fit));
         ExileXp.awardFirst(player, chosen.skill(), XP_PER_TOOL * parts.size() * (1.0 + 0.25 * grade.ordinal()),
                 "assemble:" + BuiltInRegistries.ITEM.getKey(tool.getItem()));
+        List<ItemStack> byproducts = chosen.byproducts();
+        chosen.act().ifPresent(act -> NicheActs.credit(player, act,
+                BuiltInRegistries.ITEM.getKey(chosen.ordered().getFirst().getItem()), 1 + byproducts.size()));
         parts.clear();
         Cue.done(server, worldPosition);
         server.removeBlock(worldPosition, false);
         Block.popResource(server, worldPosition, tool);
-        for (ItemStack more : chosen.byproducts()) Block.popResource(server, worldPosition, more.copy());
+        for (ItemStack more : byproducts) Block.popResource(server, worldPosition, more.copy());
     }
 
     /** Everything laid here, for lifting back or for breaking the block. */

@@ -282,8 +282,8 @@ a group of four can do. The curtain seals the door.
 
 ## Drops
 
-- **Key of Light** (first kill in the world): the clapper from its heart. It sits in the Prism Array, the Stellar
-  Cannon's aiming gate. Repeat kills drop a **Prism facet** (the Reach token) instead.
+- **Key of Light** (first kill in the world): the clapper from its heart, one of the four keys loaded into the
+  Stellar Cannon's chargers (#1962). Repeat kills drop a **Prism facet** (the Reach token) instead.
 - **Tinkers material:** 6-10 Prismium (8-12 on the first kill). Prismium is the Prism's exotic, a head and armor
   material whose role is "light into power". The proposed trait, *Lit*, gives +1% damage per light level at the
   target, up to +15% at 15, and nothing in the dark (see Open questions).

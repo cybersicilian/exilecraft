@@ -50,5 +50,6 @@
   "notes": {},
   "flags": {
     "electricity": "exile_frontier:first_spark/spark"
-  }
+  },
+  "shared": {}
 }

@@ -53,11 +53,13 @@ public final class ExileCore {
         com.cybersicilian.exile_core.dressing.DressingRegistry.init(modBus);   // the ore ladder's hand and crank rungs (#2336)
         com.cybersicilian.exile_core.stock.StockRegistry.init(modBus);   // the metal stock ladder's hand and crank rungs (#2337)
         com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
+        com.cybersicilian.exile_core.rockhound.OreSamples.init(modBus);   // surface ore samples over shallow veins (#792)
         com.cybersicilian.exile_core.holder.Holders.init(modBus);   // one-kind holders that keep each thing whole (docs/holders.md)
         com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
         com.cybersicilian.exile_core.skills.SkillLevels.init(modBus);   // bonus skill levels from gear, past 99
         com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.gear.client.BrokenClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
@@ -70,6 +72,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.stoneworks.StoneRegistry.init(modBus);   // the stone ladder's hand and crank rungs (#2335)
         com.cybersicilian.exile_core.house.Houses.init();
         com.cybersicilian.exile_core.house.Buildings.init();   // what building you stand in and whose, for the location tag
+        com.cybersicilian.exile_core.world.CoreRoomTraits.init();   // what grow, clean and cold rooms add to a room's traits
         com.cybersicilian.exile_core.house.RoomCards.init();   // the room you stand in, its owner and uses, for the room panel
         com.cybersicilian.exile_core.house.Sleep.init();
         com.cybersicilian.exile_core.body.Grime.init(modBus);
@@ -109,12 +112,14 @@ public final class ExileCore {
         com.cybersicilian.exile_core.shop.PriceSlip.init(modBus);   // price slips carried between towns (#2125)
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)
         com.cybersicilian.exile_core.explosive.Explosives.init(modBus);   // thrown charges, Terraria's spread (docs/explosives.md)
+        com.cybersicilian.exile_core.mine.DeepMine.init(modBus);   // firedamp, the canary, the Davy lamp, cave-ins (#321)
         if (FMLEnvironment.dist == Dist.CLIENT && net.neoforged.fml.ModList.get().isLoaded("geckolib"))
             com.cybersicilian.exile_core.remodel.client.RemodelClient.init(modBus);   // other mods' mobs on our models (docs/creatures.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.pickpocket.client.PocketClient.init();
         com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
         com.cybersicilian.exile_core.resist.Resistances.init(modBus);   // what clothes and armour resist (docs/resistances.md)
         com.cybersicilian.exile_core.paint.Paints.init(modBus);   // paint on any placed block (#1555)
+        com.cybersicilian.exile_core.loot.ActAtLeast.register(modBus);   // mob drops by act (#127)
         com.cybersicilian.exile_core.artefact.Artefacts.init(modBus);   // one-per-server weapons (#2485)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.artefact.client.ArtefactTooltip.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
@@ -162,6 +167,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.ui.board.BoardRelay.init(modBus);   // world boards seen by the players around
         com.cybersicilian.exile_core.workshop.Workshops.init(modBus);
+        com.cybersicilian.exile_core.chemistry.FantasyElements.init(modBus);
         com.cybersicilian.exile_core.chemistry.SaltLine.init(modBus);
         com.cybersicilian.exile_core.chemistry.ChemistsChart.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);

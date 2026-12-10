@@ -763,7 +763,18 @@
         0,
         -8
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "peplum_left",
+     "pivot": [
+      4.5,
+      51.5,
+      0.5
+     ],
+     "parent": "peplum",
+     "cubes": [
       {
        "origin": [
         4.25,
@@ -789,7 +800,18 @@
         0,
         -12
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "peplum_right",
+     "pivot": [
+      -4.5,
+      51.5,
+      0.5
+     ],
+     "parent": "peplum",
+     "cubes": [
       {
        "origin": [
         -5.25,

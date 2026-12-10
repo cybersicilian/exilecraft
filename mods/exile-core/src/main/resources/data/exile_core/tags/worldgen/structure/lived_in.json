@@ -35,6 +35,10 @@
       "required": false
     },
     {
+      "id": "exile_wilderness:hollowed_hall",
+      "required": false
+    },
+    {
       "id": "exile_wilderness:trapper_lodge",
       "required": false
     },

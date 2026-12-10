@@ -19,16 +19,40 @@ import java.util.TreeSet;
  * @param doors      doors into the room
  * @param crops      crop or farmland blocks inside or under a glass roof
  * @param climate    what moves the room's temperature and humidity; read it with {@link RoomClimate#read}
+ * @param traits     what the systems that judge rooms found in it, by count: {@code workroom/<family>} (the blocks of a
+ *                   workroom family), {@code grow_lit}, {@code clean}, {@code cold_store}, {@code hive}, {@code animal},
+ *                   and its shape, {@code rough} and {@code narrow} as percent of walls and of floor ({@link RoomTraits})
  */
 public record RoomSummary(int volume, Map<String, Integer> furniture, Map<String, Integer> hints,
                           Map<String, Integer> materials, Set<String> workBlocks, int light, int windows, int doors,
-                          int crops, RoomClimate.Effects climate) {
+                          int crops, RoomClimate.Effects climate, Map<String, Integer> traits) {
     public RoomSummary {
         furniture = Map.copyOf(furniture);
         hints = Map.copyOf(hints);
         materials = Map.copyOf(materials);
         workBlocks = Set.copyOf(workBlocks);
         if (climate == null) climate = RoomClimate.Effects.NONE;
+        traits = traits == null ? Map.of() : Map.copyOf(traits);
+    }
+
+    /** A summary with no traits read. */
+    public RoomSummary(int volume, Map<String, Integer> furniture, Map<String, Integer> hints,
+                       Map<String, Integer> materials, Set<String> workBlocks, int light, int windows, int doors,
+                       int crops, RoomClimate.Effects climate) {
+        this(volume, furniture, hints, materials, workBlocks, light, windows, doors, crops, climate, Map.of());
+    }
+
+    /** The same room with these traits besides its own (the larger count where both name one). */
+    public RoomSummary withTraits(Map<String, Integer> more) {
+        if (more.isEmpty()) return this;
+        Map<String, Integer> all = new java.util.HashMap<>(traits);
+        more.forEach((k, v) -> all.merge(k, v, Math::max));
+        return new RoomSummary(volume, furniture, hints, materials, workBlocks, light, windows, doors, crops, climate, all);
+    }
+
+    /** A trait's count, 0 when the room hasn't it. */
+    public int trait(String id) {
+        return traits.getOrDefault(id, 0);
     }
 
     /** A summary with no climate scan (tests, callers that only type rooms). */
@@ -68,6 +92,10 @@ public record RoomSummary(int volume, Map<String, Integer> furniture, Map<String
                 .limit(3).map(Map.Entry::getKey).sorted().forEach(m -> sb.append(m).append(','));
         sb.append(';');
         new TreeSet<>(workBlocks).forEach(w -> sb.append(w).append(','));
+        sb.append(';');
+        // Shape traits are percents: bucket them by tenths so a block more of floor doesn't make a new room.
+        new TreeMap<>(traits).forEach((k, v) -> sb.append(k).append('=')
+                .append(RoomTraits.SHAPE.contains(k) ? v / 10 : bucket(v, 1)).append(','));
         return sb.toString();
     }
 
@@ -84,6 +112,7 @@ public record RoomSummary(int volume, Map<String, Integer> furniture, Map<String
                 .append(",\"doors\":").append(doors).append(",\"crops\":").append(crops);
         sb.append(",\"furniture\":").append(map(furniture));
         sb.append(",\"hints\":").append(map(hints));
+        sb.append(",\"traits\":").append(map(traits));
         sb.append(",\"materials\":").append(map(materials));
         sb.append(",\"work_blocks\":[");
         boolean first = true;

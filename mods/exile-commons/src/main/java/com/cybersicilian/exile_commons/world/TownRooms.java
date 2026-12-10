@@ -19,7 +19,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
-/** Rebuilds the room ledger from doors in loaded town ground; public for the growth lane's GameTests (#2450). */
+/** Rebuilds the room ledger from doors in loaded town ground, and the tier features standing on it ({@link TownFeatures}); public for the growth lane's GameTests (#2450). */
 public final class TownRooms {
     private TownRooms() {}
 
@@ -35,13 +35,14 @@ public final class TownRooms {
                 if (!level.hasChunk(cx, cz)) return;
 
         List<BlockPos> doors = new ArrayList<>();
+        Set<String> features = new HashSet<>();   // tier features standing on town ground (#29)
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int cx = minX >> 4; cx <= maxX >> 4; cx++) {
             for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++) {
                 var chunk = level.getChunk(cx, cz);
                 for (int sy = level.getSectionIndex(minY); sy <= level.getSectionIndex(maxY); sy++) {
                     var section = chunk.getSection(sy);
-                    if (section.hasOnlyAir() || !section.maybeHas(s -> s.getBlock() instanceof DoorBlock)) continue;
+                    if (section.hasOnlyAir() || !section.maybeHas(s -> s.getBlock() instanceof DoorBlock || TownFeatures.of(s) != null)) continue;
                     int y0 = level.getSectionYFromSectionIndex(sy) << 4;
                     for (int x = Math.max(minX, cx << 4); x <= Math.min(maxX, (cx << 4) + 15); x++)
                         for (int z = Math.max(minZ, cz << 4); z <= Math.min(maxZ, (cz << 4) + 15); z++)
@@ -49,10 +50,13 @@ public final class TownRooms {
                                 var state = chunk.getBlockState(at.set(x, y, z));
                                 if (state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER
                                         && town.contains(level, at)) doors.add(at.immutable());
+                                String feature = TownFeatures.of(state);
+                                if (feature != null && town.contains(level, at)) features.add(feature);
                             }
                 }
             }
         }
+        TownFeatures.report(town.settlement.features, features);
         doors.sort(Comparator.comparingLong(BlockPos::asLong));
         var counts = new java.util.EnumMap<RoomType, Integer>(RoomType.class);
         List<Double> homes = new ArrayList<>();
@@ -79,7 +83,8 @@ public final class TownRooms {
                         town.dimension, HouseScan.bounds(room));
                 RoomType type = typed == null ? RoomType.UNKNOWN : RoomType.byId(typed.type());
                 if (type == null) type = RoomType.UNKNOWN;
-                counts.merge(type, 1, Integer::sum);
+                // A specialised room counts as its parent too: a smithy is a workshop to the town's smith (2026-12-09).
+                for (RoomType t = type; t != null; t = t.parent()) counts.merge(t, 1, Integer::sum);
                 placed.add(box(type.id(), room));
                 if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
                 boolean bed = HomeScore.bedroomProblems(room).isEmpty();

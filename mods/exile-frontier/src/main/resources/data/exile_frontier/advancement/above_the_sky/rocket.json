@@ -29,23 +29,11 @@
         "match": "rocketnautics:rocket_thruster",
         "count": 1
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:above_the_sky/space_suit"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

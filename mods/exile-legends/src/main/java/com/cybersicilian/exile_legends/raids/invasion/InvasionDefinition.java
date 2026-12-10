@@ -29,8 +29,10 @@ import java.util.Set;
  * @param waves        in order; each comes from a different side
  * @param requires     mods the file waits for ({@code InvasionDefinitions} leaves it out while one is missing)
  * @param minPollution the pollution line: only towns whose air pressure (0 to 1) is at least this are heralded
- * @param target       what the waves march on: the centre, or the polluter (docs/invasions-and-defense.md)
- * @param when         which nights it comes on (#1240): any night, or only a new moon
+ * @param target       what the waves march on: the centre, the polluter, a machine, the stores, the loudest block or
+ *                     the players (docs/invasions-and-defense.md, #2978)
+ * @param when         when it comes (#1240, #2978): any night, a new moon, a thunder night, by day, or at once when
+ *                     its unlock flag is first set
  * @param biomes       ids or {@code #tags}; only a town with one of them near it is heralded (none: any town)
  * @param fromWater    {@code "from": "water"}: each wave musters on open water where the town has some (#1240)
  * @param drop         what each invader killed leaves, the stuff of its answer (invasion rule 4), if any
@@ -63,7 +65,14 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
          */
         THUNDER,
         /** Never by chance and never heralded: a loud enough toll at a town at night calls it there and then (#1171). */
-        SUMMONED
+        SUMMONED,
+        /** By day (the Eclipse, #2978): heralded the night before like a night one, it begins at the town's next daylight. */
+        DAY,
+        /**
+         * At once when its {@code unlock} flag is first set (a hangar opened, a Reach key taken; #2978): the first begins
+         * at a watched town that fits without waiting for night, chance or the pace; after that it recurs like a night one.
+         */
+        FIRST_ON
     }
 
     /**
@@ -267,6 +276,7 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         if ((when == When.SUMMONED) != summon.isPresent()) {
             throw new IllegalArgumentException(id + ": \"when\": \"summoned\" and a \"summon\" go together");
         }
+        if (when == When.FIRST_ON && unlock.isEmpty()) throw new IllegalArgumentException(id + ": \"when\": \"first_on\" needs an unlock flag");
         Optional<Climb> climb = Optional.empty();
         if (o.has("climb")) {
             if (muster.isPresent()) throw new IllegalArgumentException(id + ": a climb repeats the file's last wave; a muster has none");

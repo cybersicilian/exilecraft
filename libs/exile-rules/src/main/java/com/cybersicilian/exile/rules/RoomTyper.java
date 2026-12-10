@@ -23,6 +23,30 @@ public interface RoomTyper {
     /** A player disputes a room's type: one more judge call, once per room change. False when it can't. */
     default boolean contest(RoomSummary room, String dimension, int[] bounds) { return false; }
 
+    /**
+     * One thing a type asks of a room, and whether this room has it.
+     *
+     * @param need a translation key naming it ("a stove or smoker")
+     */
+    record Check(String need, boolean done) {}
+
+    /**
+     * How near a room is to being a type, by the rules: its score, and the checklist of what the type asks.
+     *
+     * @param close whether it scores near enough the room's own type to split its use (a mixed room)
+     */
+    record Progress(String type, double score, boolean close, java.util.List<Check> checks) {
+        public Progress { checks = java.util.List.copyOf(checks); }
+
+        public long done() { return checks.stream().filter(Check::done).count(); }
+    }
+
+    /**
+     * The types a room is nearest to besides its own, nearest first, at most {@code limit}: what an untyped room could
+     * become and what it lacks, or what a typed room also reads as. Rules only, never the judge.
+     */
+    default java.util.List<Progress> progress(RoomSummary room, String type, int limit) { return java.util.List.of(); }
+
     /** The most common room hint of the room's furniture, ignoring "any". */
     RoomTyper HINTS = (room, changed, dim, bounds) -> room.hints().entrySet().stream()
             .filter(e -> !e.getKey().equals("any") && !e.getKey().isBlank())

@@ -21,7 +21,8 @@ import slimeknights.tconstruct.library.tools.part.IToolPart;
  * cut). Sneak-use a finished Tinkers piece on a bench top and it lies in an assembly on its own; the same hammer blows
  * that seat a tool knock it apart, and its parts come off the bench, each of its own material. Modifiers are lost,
  * and a broken piece loses its first part (the head, the part that broke). Trains Smithing, as assembly does. A piece
- * laid with anything else is no salvage: the plan matches the piece alone.
+ * laid with anything else is no salvage: the plan matches the piece alone. It also trains Salvage, one level a part
+ * that comes off (#1008).
  */
 public final class Salvage implements PlanSource {
     public static final Salvage INSTANCE = new Salvage();
@@ -100,6 +101,12 @@ public final class Salvage implements PlanSource {
         public List<ItemStack> byproducts() {
             List<ItemStack> parts = parts(piece);
             return parts.size() <= 1 ? List.of() : parts.subList(1, parts.size());
+        }
+
+        /** Salvage trains the Salvage skill as well as Smithing (#1008): act {@code exile_tinkers:salvage}. */
+        @Override
+        public java.util.Optional<ResourceLocation> act() {
+            return java.util.Optional.of(ID);
         }
     }
 }

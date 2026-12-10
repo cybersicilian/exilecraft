@@ -79,8 +79,9 @@ public final class InvasionPlan {
     public static final int NEW_MOON = 4;
 
     /**
-     * Whether an invasion that comes {@code when} may be heralded on {@code day}: it comes the next night (#1240). A
-     * summoned one never is: only its toll calls it (#1171).
+     * Whether an invasion that comes {@code when} may be heralded on {@code day}: it comes the next night (#1240), or
+     * the next daylight for a day one (#2978). A summoned one never is: only its toll calls it (#1171). A first-on one
+     * is heralded like a night one once its first has come.
      */
     public static boolean heralds(InvasionDefinition.When when, long day) {
         if (when == InvasionDefinition.When.SUMMONED) return false;
@@ -122,6 +123,11 @@ public final class InvasionPlan {
     /** A heralded invasion begins on the first night after the day it was heralded. */
     public static boolean begins(long heraldDay, long day, boolean night) {
         return night && day > heraldDay;
+    }
+
+    /** As {@link #begins(long, long, boolean)}, but a {@code day} invasion begins in the first daylight after it (#2978). */
+    public static boolean begins(InvasionDefinition.When when, long heraldDay, long day, boolean night) {
+        return when == InvasionDefinition.When.DAY ? !night && day > heraldDay : begins(heraldDay, day, night);
     }
 
     /**

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "bloomingnature:travertin",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:travertin_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:chiseled_travertin",
+      "required": false
+    }
+  ]
+}

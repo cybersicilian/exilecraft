@@ -27,6 +27,7 @@ mod('exile-frontier')
 mod('exile-legends')      // the living world: Chronicle, storied items, townsfolk memories, travelers (#153)
 mod('exile-wilderness')   // redwoods and wild biomes (docs/worldgen.md)
 mod('exile-ramps')        // Eco-style ramps for anything with stairs, with corners
+mod('exile-portals')      // see-through windows between places: the implementation of Core's SeeThroughPortals (#1572)
 mod('exile-compat')       // compat patches between third-party mods
 mod('exile-lens')         // dev only: camera tours for judging world generation
 mod('exile-scp')          // Exile: SCP, anomalous specimens from the echo worlds (docs/exile-scp.md)

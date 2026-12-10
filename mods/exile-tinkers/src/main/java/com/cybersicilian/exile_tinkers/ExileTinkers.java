@@ -39,6 +39,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
         com.cybersicilian.exile_tinkers.artefact.ArtefactItems.register(modBus);   // the 132 Artefacts' items (#2509)
         com.cybersicilian.exile_tinkers.prefab.LegendaryLoot.register(modBus);
+        com.cybersicilian.exile_tinkers.prefab.RandomPart.register(modBus);   // parts of the act's materials in loot (#127)
         com.cybersicilian.exile_tinkers.resist.MaterialResists.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
@@ -62,6 +63,9 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();
         com.cybersicilian.exile_tinkers.vessel.VesselTraits.register();   // vessel trait verbs (#2401)
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.AfterringModifier.register();   // the Dissonant boss drops (#1019)
+        com.cybersicilian.exile_tinkers.modifier.BrittleCastModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
@@ -79,6 +83,7 @@ public final class ExileTinkers {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(FoundryBreakers::hookFrontier);
         com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
+        com.cybersicilian.exile_tinkers.compat.TinkersWield.register();   // head material's act -> wield level (#241)
         com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
         com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();

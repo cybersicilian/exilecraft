@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:beehives",
+    { "id": "complicated_bees:apiary", "required": false },
+    { "id": "complicated_bees:bee_nest", "required": false }
+  ]
+}

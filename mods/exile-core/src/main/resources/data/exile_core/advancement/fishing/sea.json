@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tide"
+    }
+  ],
+  "parent": "exile_core:fishing/line",
+  "display": {
+    "icon": {
+      "id": "tide:tuna"
+    },
+    "title": {
+      "translate": "exile_core.adv.fishing.sea"
+    },
+    "description": {
+      "translate": "exile_core.adv.fishing.sea.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tide:tuna|tide:swordfish|tide:sailfish|tide:mahi_mahi|tide:great_white_shark|tide:manta_ray|tide:red_snapper",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

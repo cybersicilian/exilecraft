@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "parent": "exile_core:glyphcraft/apprentice",
+  "display": {
+    "icon": {
+      "id": "ars_nouveau:glyph_orbit"
+    },
+    "title": {
+      "translate": "exile_core.adv.glyphcraft.orbit"
+    },
+    "description": {
+      "translate": "exile_core.adv.glyphcraft.orbit.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "ars_nouveau:glyph_orbit|ars_nouveau:glyph_linger|ars_nouveau:glyph_wall|ars_nouveau:glyph_burst",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cybersicilian.exile_portals.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ServerLevelMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

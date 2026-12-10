@@ -41,6 +41,10 @@ file = "config/accdelight.json"
 hash = "a1b31e07d9a68db706efc28a11a667543b8c166d41f4f18f1d6201c33c324658"
 
 [[files]]
+file = "config/additionalstructures-client.toml"
+hash = "e3ab9abddb6cd6383ba955c1282b22f15f015856ffe8ef0e51d3ebdbe0e2cfa7"
+
+[[files]]
 file = "config/ae2-common.toml"
 hash = "648d1c6310078caf18ec7975a0cace3b61c507b8d451fe446ab239f88b5e1f8e"
 
@@ -161,6 +165,10 @@ file = "config/ars_nouveau/glyph_summon_wolves.toml"
 hash = "20c24982df525ccf66ab4a99366f80b0e76b8373ef49bfc558e801768e6150ce"
 
 [[files]]
+file = "config/ascended_quark-common.toml"
+hash = "5cc3101b9f2ff8c701c8bc34d1ba8acb8d8df6ba7fa69e0df9196e96a9ce15bc"
+
+[[files]]
 file = "config/betteradvancements-client.toml"
 hash = "a3b313d95e7064ac9c9915ec5a22145cf64f24f5bf1ce20132a2cf31acf5a8f9"
 
@@ -199,6 +207,10 @@ hash = "ed4ac28a31b8c9663a69fcd73a151093b7b1bb59dbae21e0001f166ffe84dc88"
 [[files]]
 file = "config/brewery-common.toml"
 hash = "46f29d6a66d63d3a8401e89480840001c4cf095f3946619e76a58cc3e0f5f429"
+
+[[files]]
+file = "config/burnt_basic.json"
+hash = "781938e97b72075bf5054a13c4e814b97c3b8868f96aa157d6aff55181069cc0"
 
 [[files]]
 file = "config/camping-common.toml"
@@ -333,6 +345,10 @@ file = "config/dynamictrees-server.toml"
 hash = "e31c2c821c4cc5ce1f16270829657bba3aa6eba652fd7db0213bebeb1cd143a7"
 
 [[files]]
+file = "config/electrodynamics-common.toml"
+hash = "7ef345cf5bcbd285445f845ed56f348fed6d26e1e524debb7d04d9841e9d6673"
+
+[[files]]
 file = "config/enhancedcelestials2core/translations.json"
 hash = "ea7c963ce83be425b53929bc8d4334b7b74c30a158e96eaad339f3786c7c0125"
 
@@ -358,7 +374,7 @@ hash = "a6235607beb343b96c1f72b646b867142964f09b18199ead0f7bd9a49b198cb6"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "1da49c718973cc01947a9bad05111d7ba64830fa6839c901d4f0657b78b94ed4"
+hash = "0e7780b61dfc359f1bf0fb1e70f95e12cb9c43a7c6a057cef444675a6f91258b"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -446,11 +462,15 @@ hash = "6337667adf742191a1a8f4d8f97351eaf8fc30c710e650f46273fdac408360af"
 
 [[files]]
 file = "config/firstaid-server.toml"
-hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
+hash = "00e6bca666fc7aec1cb824fcd53fcd94197f9a999c56226ea7053b0ab078b413"
 
 [[files]]
 file = "config/fml.toml"
 hash = "94898d6cefb129a5418f7825edbbee53ef9bb5dd3f75b0b0b2a9f4a9b7300fcb"
+
+[[files]]
+file = "config/foundation-common.toml"
+hash = "569e7c945788d2df34314f45dccd3c4f90c9f2246e3717e2efc40fc316ffa4dd"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"
@@ -503,6 +523,10 @@ hash = "ad90b5d685d49db989113e2481789e71a1bd0a277ab9cf5f9f86353974bb918d"
 [[files]]
 file = "config/jade/jade.json"
 hash = "6a07113fcc2396926c856189a6c414686faf2900966d0d779e2934dd49d4f647"
+
+[[files]]
+file = "config/jei/client/default/jei-client.ini"
+hash = "7d9643583144020e77a1ca21af12358e3b453a202509159ab41f7ecd7b59f914"
 
 [[files]]
 file = "config/legendary_monsters-common.toml"
@@ -625,6 +649,10 @@ file = "config/seamless_loading_screen.json"
 hash = "971d0ea6caeca441f26ce393546f88988f954345ed9dfd5356ccb7ac5457e61d"
 
 [[files]]
+file = "config/seamlessores.json"
+hash = "1f51b8d0835cf9ca477b319b582bdbc70b62896f677c9fcfa3b0b1f0c16d94e0"
+
+[[files]]
 file = "config/sereneseasons/fertility.toml"
 hash = "a2b8d2a3bb98519fad6774b41d34cb9458343a32b4a9687daf28cad16224acc5"
 
@@ -693,8 +721,28 @@ file = "config/tide/tide_server.json"
 hash = "4d0db7298ac27d5a2bf39bacab395ba781f90b9e11bec9e6eccb218ed70c728c"
 
 [[files]]
+file = "config/trmt.json"
+hash = "1ed1bb5dcad7f6be05dcad193308e1d2bcc5900588f3d0e46e2c918253b1db32"
+
+[[files]]
 file = "config/twilightforest-common.toml"
 hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
+
+[[files]]
+file = "config/vampirism-balance.toml"
+hash = "4d328df60513a0b673664ab393649a8a9158fb28f0a76d4e70f8eb250c445607"
+
+[[files]]
+file = "config/vampirism-client.toml"
+hash = "3d945d652639cb36e8f3660deefe015f8b0bcec787c43e46aab03fc366a5f395"
+
+[[files]]
+file = "config/vampirism-common.toml"
+hash = "821a91f508c1a71eacc5936e02386b7f09553927fcdd2e9f47e8bc5420e9ff2d"
+
+[[files]]
+file = "config/vampirism-server.toml"
+hash = "a8858c6aacebec30ea67769fe0234f9ac9a0f1ba7a7c5e86a6595569c4e88d9c"
 
 [[files]]
 file = "config/via_romana.json"
@@ -707,6 +755,18 @@ hash = "8a1870c036b9039ff713a929186f60d0fc2b7092463a1424e8d160dcef3d77a4"
 [[files]]
 file = "config/voltaic-common.toml"
 hash = "a0a8068849159bc4d482e91febd42398d651fa0687de8b8deffcc2e71df9f307"
+
+[[files]]
+file = "config/werewolves-balance.toml"
+hash = "d69ad8ea6f7325e7692bbbfeeed5c2d8b8fe332f8f320537669db522d4f41b4f"
+
+[[files]]
+file = "config/werewolves-common.toml"
+hash = "3d675a636dfa4adda570baee2ad1c90dce9489b234772331c8e0f9dfc1c8b059"
+
+[[files]]
+file = "config/werewolves-server.toml"
+hash = "3342ef62c9739dee6676d45f5deeb2c99c924febab44d3aa282f01fe9a89c079"
 
 [[files]]
 file = "config/wildernature-common.toml"
@@ -1104,11 +1164,6 @@ metafile = true
 [[files]]
 file = "mods/configurable.pw.toml"
 hash = "dcd40eb17aefa2335e200f44114967260f5b5bc3dbae4e426c19dabcc89a6019"
-metafile = true
-
-[[files]]
-file = "mods/confluence.pw.toml"
-hash = "92a386185d98a3425a02acf3cbc1740f4f38f53a06de3032d684071951970419"
 metafile = true
 
 [[files]]
@@ -2542,6 +2597,11 @@ hash = "b66eafdfececfbf620287485b229d72ae613dc4766e23879e590bb8508acfc4a"
 metafile = true
 
 [[files]]
+file = "mods/simple-voice-chat.pw.toml"
+hash = "6f9502735fcac7a35468358e2aa0fd9333b12df885db3325c472d298ce315a72"
+metafile = true
+
+[[files]]
 file = "mods/smartbrainlib.pw.toml"
 hash = "6e7ce9c2aee5bb72d2698eb89035c9b2458d20daa0782e1a03cfba7a6647621e"
 metafile = true
@@ -2772,11 +2832,6 @@ hash = "dde31f05114c72cb2f58e522417487730b872e456f77fdd02c032c9235791f6c"
 metafile = true
 
 [[files]]
-file = "mods/yungs-better-desert-temples.pw.toml"
-hash = "c2cb28859e7bcc0eb4ce59c5792f90fa5f8ab8865f5867ba26a5a345ec60b498"
-metafile = true
-
-[[files]]
 file = "mods/yungs-better-dungeons.pw.toml"
 hash = "1496ffa30020676979e65921b91e583a2fdc77e50001e2ed55f99edf1a0ae880"
 metafile = true
@@ -2804,11 +2859,6 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-ocean-monuments.pw.toml"
 hash = "a2d7176026abf4a68a663b375811a603c508f36062cc7fb5b45416e1462682a8"
-metafile = true
-
-[[files]]
-file = "mods/yungs-better-witch-huts.pw.toml"
-hash = "9854b699d5a067c46ac99b1dedeeb529bff3fc18dd079e29b438c4cbf9725f68"
 metafile = true
 
 [[files]]

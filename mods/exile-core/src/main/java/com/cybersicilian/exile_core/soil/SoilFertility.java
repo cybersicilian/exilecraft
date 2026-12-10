@@ -82,6 +82,15 @@ public final class SoilFertility {
                 set(level, pos, soil, nutrients(level, pos, soil).depletedBy(demand)));
     }
 
+    /**
+     * A crop's growth stage on the soil at {@code pos}: {@code demand} drawn, then {@code gives} put back (a legume's
+     * nitrogen, #21), as one change; nothing if it is no soil.
+     */
+    public static void grow(ServerLevel level, BlockPos pos, SoilNutrients demand, SoilNutrients gives) {
+        SoilTable.INSTANCE.soil(level.getBlockState(pos)).ifPresent(soil ->
+                set(level, pos, soil, nutrients(level, pos, soil).depletedBy(demand).amendedBy(gives)));
+    }
+
     /** {@code add} put on every soil within {@code radius} of {@code at} (same height and one below). Returns how many. */
     public static int amend(ServerLevel level, BlockPos at, int radius, SoilNutrients add) {
         int n = 0;
@@ -110,7 +119,8 @@ public final class SoilFertility {
     public static void onPost(CropGrowEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         BlockPos soil = soilUnder(level, e.getPos());
-        if (soil != null) draw(level, soil, SoilTable.INSTANCE.demand(e.getOriginalState()));
+        if (soil != null) grow(level, soil, SoilTable.INSTANCE.demand(e.getOriginalState()),
+                SoilTable.INSTANCE.gives(e.getOriginalState()));
     }
 
     /**

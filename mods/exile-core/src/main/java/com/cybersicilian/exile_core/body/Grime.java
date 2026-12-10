@@ -55,7 +55,9 @@ public final class Grime {
             if (e.getEntity() instanceof ServerPlayer p) used(p, e.getItemStack());
         });
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && p.level().getBlockState(e.getPos()).is(GRIMY_BLOCKS)) soil(p);
+            if (!(e.getEntity() instanceof ServerPlayer p)) return;
+            if (p.level().getBlockState(e.getPos()).is(GRIMY_BLOCKS)) soil(p);
+            else if (com.cybersicilian.exile_core.house.RoomUses.washes(p, e.getPos())) washAtSink(p);
         });
         NeoForge.EVENT_BUS.addListener((BlockEvent.BreakEvent e) -> {
             if (e.getPlayer() instanceof ServerPlayer p && e.getState().is(GRIMY_BLOCKS)) soil(p);
@@ -83,6 +85,20 @@ public final class Grime {
         d.setGrimy(true);
         GrimeSync.changed(player);
         Cue.burst(player.serverLevel(), player.position().add(0, 1, 0), SoundEvents.MUD_STEP, 0.6f, 0.8f, GRIME, 8);
+    }
+
+    /**
+     * A sink in a bathroom (house/RoomUses, 2026-12-09): plain water washes there, grime and Soiled both, where
+     * elsewhere only soap or rain does.
+     */
+    private static void washAtSink(ServerPlayer player) {
+        boolean soiled = player.hasEffect(com.cybersicilian.exile_core.body.continence.ExileContinence.SOILED);
+        if (soiled) player.removeEffect(com.cybersicilian.exile_core.body.continence.ExileContinence.SOILED);
+        if (!ExileXp.of(player).grimy() && soiled) {
+            Cue.burst(player.serverLevel(), player.position().add(0, 1, 0), SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, 0.7f, 1.2f,
+                    ParticleTypes.BUBBLE_POP, 10);
+        }
+        wash(player);
     }
 
     /** Washes the player clean (bubbles and a splash). */

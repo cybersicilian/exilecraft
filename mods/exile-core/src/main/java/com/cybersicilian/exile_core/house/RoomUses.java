@@ -1,0 +1,75 @@
+package com.cybersicilian.exile_core.house;
+
+import com.cybersicilian.exile.rules.BuildingRules;
+import com.cybersicilian.exile.rules.Cuisine;
+import com.cybersicilian.exile.rules.FurnitureSpec;
+import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.data.FurnitureTable;
+import com.cybersicilian.exile_core.world.LoadedBlockGrid;
+import com.cybersicilian.exile_core.world.RoomSummaries;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/**
+ * What the home rooms do (2026-12-09, Ian's card "home rooms, new verbs"), each through a system that already exists:
+ * a meal's table effect lasts longer eaten in a dining room ({@code food/FoodEvents}); a book first read in a library
+ * pays Reading twice ({@code event/NicheMakes}); a sink in a bathroom washes off grime and Soiled ({@code body/Grime});
+ * an animal fed in a stable stays fed an extra day ({@code food/husbandry/Livestock}). Room types are Exile Commons'
+ * ids, compared as strings, since Core does not see its enum. A room is found as the room card finds it: walls and the
+ * sky bound it, and a room open on the sky counts only when built ({@link Buildings#built}).
+ */
+public final class RoomUses {
+    public static final String DINING_ROOM = "dining_room", LIBRARY = "library", BATHROOM = "bathroom", STABLE = "stable";
+    /** How much longer a table effect lasts eaten in a dining room. */
+    public static final double DINING_EFFECT = 1.5;
+    /** Reading XP for a book first read in a library, times the usual. */
+    public static final double LIBRARY_READ = 2.0;
+    /** Days a meal keeps an animal fed when it ate in a stable (one elsewhere, {@code Husbandry.FED_DAYS}). */
+    public static final long STABLE_FED_DAYS = 2;
+
+    private RoomUses() {}
+
+    /** The room type round a player: the room card's while it stands, else one scan. "" outside any room. */
+    public static String typeAt(ServerPlayer p) {
+        String card = RoomCards.typeOf(p);
+        return card != null ? card : typeAt(p.serverLevel(), p.blockPosition());
+    }
+
+    /** The room type round {@code pos} (an open cell: feet, an animal's place), by one scan; "" outside any room. */
+    public static String typeAt(ServerLevel level, BlockPos pos) {
+        if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) return "";
+        LoadedBlockGrid grid = new LoadedBlockGrid(level);
+        Pos seed = new Pos(pos.getX(), pos.getY(), pos.getZ());
+        if (!Buildings.open(grid, seed)) seed = seed.offset(0, 1, 0);
+        if (!Buildings.open(grid, seed) || !BuildingRules.closedIn(grid, seed, Buildings.REACH, Buildings.roofed(level))) return "";
+        RoomScan.Room room = RoomScan.scan(grid, seed, Buildings.ROOM_VOLUME, Buildings.roofed(level));
+        if (!room.enclosed() || room.interior().isEmpty() || !Buildings.built(grid, room)) return "";
+        return ExileServices.roomTyper().type(RoomSummaries.of(level, room), System.currentTimeMillis(),
+                level.dimension().location().toString(), null).type();
+    }
+
+    /** The table effect as eaten here: half as long again in a dining room. */
+    public static Cuisine.TableEffect dine(ServerPlayer p, Cuisine.TableEffect t, long now) {
+        if (!DINING_ROOM.equals(typeAt(p))) return t;
+        return new Cuisine.TableEffect(t.effect(), now + Math.round((t.untilTick() - now) * DINING_EFFECT));
+    }
+
+    /** Reading XP's scale for a book read here. */
+    public static double reading(ServerPlayer p) { return LIBRARY.equals(typeAt(p)) ? LIBRARY_READ : 1.0; }
+
+    /** Whether using the block at {@code pos} washes the player: a sink, in a bathroom. */
+    public static boolean washes(ServerPlayer p, BlockPos pos) {
+        FurnitureSpec spec = FurnitureTable.INSTANCE.forBlock(p.level().getBlockState(pos));
+        return spec != null && "sink".equals(spec.category()) && BATHROOM.equals(typeAt(p));
+    }
+
+    /** Whether an animal eating now eats in a stable. */
+    public static boolean stabled(Animal animal) {
+        return animal.level() instanceof ServerLevel level && STABLE.equals(typeAt(level, animal.blockPosition()));
+    }
+}

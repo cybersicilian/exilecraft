@@ -109,6 +109,11 @@
       "{name} Watch over {river}",
       "{name} Watch on {peak}"
     ],
+    "hollowed_hall": [
+      "Hollowed Hall {on} {region}",
+      "{name} Manor",
+      "Hall of {name} by {river}"
+    ],
     "reliquary": [
       "Sand Reliquary {on} {region}",
       "Reliquary of {name}",

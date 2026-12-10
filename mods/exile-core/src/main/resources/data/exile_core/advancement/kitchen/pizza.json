@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ],
+  "parent": "exile_core:kitchen/pot",
+  "display": {
+    "icon": {
+      "id": "brewinandchewin:pizza"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.pizza"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.pizza.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "brewinandchewin:pizza|brewinandchewin:quiche|brewinandchewin:cheesy_pasta|brewinandchewin:ham_and_cheese_sandwich",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

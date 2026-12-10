@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-23 problems, 100 roads: 43 built, 24 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
+23 problems, 100 roads: 46 built, 22 wired, 32 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -30,7 +30,7 @@ not the answers: anything that meets a problem's test solves it.
 | 8 | radiation | alchemy, build, gear, knowledge (4/3) | 2 of 4 |  |
 | 9 | moon | magic, move, tech (3/3) | 3 of 3 |  |
 | 9 | second-starfall | build, people, summon, tech (4/3) | 0 of 4 |  |
-| 9 | vacuum | alchemy, build, gear, tech (4/3) | 0 of 4 |  |
+| 9 | vacuum | alchemy, build, gear, tech (4/3) | 3 of 4 |  |
 | 9 | war-engines | build, fight, summon, tech (4/3) | 0 of 4 |  |
 | 10 | reach-gates | build, husbandry, knowledge, magic, tech (5/3) | 0 of 12 |  |
 | 10 | reach-hazards | alchemy, build, gear (3/3) | 1 of 3 |  |
@@ -145,7 +145,7 @@ _Pressure sickness (slows, drains stamina) is its own sickness, cured by sleepin
 | gear | wear a breathing helmet | Respiration on a Tinkers helmet cuts the squeeze as it cuts drowning (an oxygen bonus of n keeps n breaths in n + 1). | `tconstruct:modifiers` | ◐ wired #1170 |
 | gear | carry a tank of air | Tinkers' tank modifier on worn armour, filled with oxygen from electrolysis (#exile_tinkers:breathable), gives back the breath the water takes, drowning and the squeeze alike, until it runs dry (1,000 mB is about four minutes of plain diving). | `tconstruct:modifiers`, `chemlib:elements` | ◐ wired #1299 |
 | build | build a pocket of air | A sealed room on the sea floor holds air: a diving bell you build and come back to; sleeping in a sealed room cures pressure sickness. | `exile_core:home` | ◐ wired #1170 |
-| build | light the deep | Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose. | `minecraft:building` | ◐ wired #1170 |
+| build | light the deep | Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose. Plain torches and lanterns drown in water (#exile_core:drowning_lights), so the lights that burn wet (#exile_core:wet_lights) are the road (what burns where, #2187). | `minecraft:building` | ◐ wired #1170 |
 | alchemy | drink before the dive | A kelp or diver's draught (water breathing) makes the squeeze moot for the dive; pressure still builds. | `exile_core:alchemy` | ◐ wired #1170 |
 | tech | pilot down | The Alex's Caves submarine seals its crew off from the water: no squeeze, no dose. | `alexscaves:tech` | ◐ wired #1170 |
 | knowledge | chart the descent | Tide's depth meter, held, reads the Deep's band beside the depth below sea level ("-57 m, Deep band 4"), by depth alone, so it reads from a diving bell too and the dive is planned band by band. | `tide:fishing` | ◐ wired #1299 |
@@ -316,14 +316,14 @@ _The systems exist and the Hollowed Muster uses them at Act 1; the Act 9 roster 
 
 Breathe on the Moon and in orbit.
 
-**Test:** air
+**Test:** standing where Create Cosmonautics marks the air as drowning (deep space, the Moon, airless heights): breath runs out unless the player wears air (#exile_core:air_supplies), checked last so nothing else overrules it (Exile Compat VacuumAir, #942)
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| tech | fit an implant | The hermetic seal implant. | `celestech:implants` | ◐ wired #942 |
-| gear | wear a suit | A vacuum suit. | `rocketnautics:vacuum_gear` | ◐ wired #942 |
+| tech | fit an implant | CelesTech's hermetic seal implant (Implant Table II) is worn air: it never runs out. | `celestech:implants` | ● built |
+| gear | carry a tank of oxygen | A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air in vacuum, 2 mB a second. | `tconstruct:modifiers`, `chemlib:elements` | ● built |
 | build | seal a room | An airlocked room the scanner judges sealed counts as a home. | `exile_core:home` | ○ designed #1075 |
-| alchemy | drink a held breath | A held-breath draught: minutes of air from a bottle, for a dash across open vacuum. | `exile_core:alchemy` | ○ designed #942 |
+| alchemy | drink before the dash | The clearbreath draught counts as worn air in vacuum, for a dash across it. | `exile_core:alchemy` | ● built |
 
 ## Act 9: war-engines
 
@@ -348,18 +348,18 @@ _Each gate has three roads from at least two lenses (#1131); the quantities, thr
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| tech | burn fuel in engines | Great Flywheel: steam or Diesel engines on its input shaft. | `create:steam`, `createdieselgenerators:engines` | ○ designed #461 |
-| tech | turn grid power into motion | Great Flywheel: Crafts & Additions electric motors on FE from CelesTech's generators or any grid. | `createaddition:power` | ○ designed #461 |
-| husbandry | set draft animals walking | Great Flywheel: a paddock of horse cranks, each draft animal walking its circle; slower, over days. | `createhorsepower:horse_crank` | ○ designed #461 |
-| tech | feed caged blazes | Mega Foundry: Create blaze burners on blaze cake under the hearth. | `create:burner` | ○ designed #462 |
-| magic | pipe Source to the burners | Mega Foundry: Sorcerer Blaze Burners fed from Source jars, four source tubes each to Seething. | `createarscompact:sorcerer_burner`, `ars_nouveau:source` | ○ designed #462 |
-| tech | burn star matter | Mega Foundry: star matter in its fuel port holds the hearth at Starfire (Pyrrhium coils later do it with no fuel, #448). | `celestech:stellar` | ○ designed #462 |
-| tech | wire the grid to it | Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires. | `oritech:power`, `createaddition:power` | ○ designed #463 |
-| magic | grow Resonance and pipe it in | Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports. | `botania:mana`, `ars_nouveau:source`, `create_enchantment_industry:resonance` | ○ designed #463 |
-| knowledge | catch a storm's lightning | Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar. | `weather2:storms` | ○ designed #463 |
-| tech | bounce lasers into it | Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink. | `oritech:machines` | ○ designed #464 |
-| build | aim a field of mirrors at the sun | Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night. | `exile_frontier:reach_gates`, `weather2:storms` | ○ designed #464 |
-| tech | focus a far star | Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus. | `celestech:stellar` | ○ designed #464 |
+| tech | burn fuel in engines | Great Flywheel: steam or Diesel engines on its input shaft. | `create:steam`, `createdieselgenerators:engines` | ○ designed #2286 |
+| tech | turn grid power into motion | Great Flywheel: Crafts & Additions electric motors on FE from CelesTech's generators or any grid. | `createaddition:power` | ○ designed #2286 |
+| husbandry | set draft animals walking | Great Flywheel: a paddock of horse cranks, each draft animal walking its circle; slower, over days. | `createhorsepower:horse_crank` | ○ designed #2286 |
+| tech | feed caged blazes | Mega Foundry: Create blaze burners on blaze cake under the hearth. | `create:burner` | ○ designed #2286 |
+| magic | pipe Source to the burners | Mega Foundry: Sorcerer Blaze Burners fed from Source jars, four source tubes each to Seething. | `createarscompact:sorcerer_burner`, `ars_nouveau:source` | ○ designed #2286 |
+| tech | burn star matter | Mega Foundry: star matter in its fuel port holds the hearth at Starfire (Pyrrhium coils later do it with no fuel, #448). | `celestech:stellar` | ○ designed #2286 |
+| tech | wire the grid to it | Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires. | `oritech:power`, `createaddition:power` | ○ designed #2286 |
+| magic | grow Resonance and pipe it in | Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports. | `botania:mana`, `ars_nouveau:source`, `create_enchantment_industry:resonance` | ○ designed #2286 |
+| knowledge | catch a storm's lightning | Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar. | `weather2:storms` | ○ designed #2286 |
+| tech | bounce lasers into it | Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink. | `oritech:machines` | ○ designed #2286 |
+| build | aim a field of mirrors at the sun | Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night. | `exile_frontier:reach_gates`, `weather2:storms` | ○ designed #2286 |
+| tech | focus a far star | Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus. | `celestech:stellar` | ○ designed #2286 |
 
 ## Act 10: reach-hazards
 

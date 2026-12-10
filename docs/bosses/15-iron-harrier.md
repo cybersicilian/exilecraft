@@ -28,9 +28,10 @@ stand back."
 ## Summon and arena
 
 - **Where.** The Eyrie, under the Tusk Steppe (the hangar row in the Act 9 plot): a round launch shaft sealed by a Cast
-  Lock on its side tunnel until a hangar key cast from Resonant motes opens it.
-- **Call.** A **lure**: a falconer's lure of brass and Resonance glass, four Resonant motes pressed round a lit
-  Resonance lamp in a Create mechanical press, swung on its line from the deck's falconer's post. The iris groans, the
+  Lock on its side tunnel until a hangar key opens it (what the key is cast from is open: Resonant motes were dropped,
+  #533 call 2).
+- **Call.** A **lure**: a falconer's lure of brass and Resonance glass pressed round a lit Resonance
+  lamp in a Create mechanical press, swung on its line from the deck's falconer's post. The iris groans, the
   Harrier drops from its roost at the top of the shaft, and it swings round the lure once, close enough to feel (100
   ticks, invulnerable; the intro card stamps *The Iron Harrier, Stooping Terror*).
 - **Shape.** The shaft is 40 across and 56 deep, walls of eyrie stone (Foundry-stone rules: unbreakable without a
@@ -225,8 +226,7 @@ not a climb. Move the lure.
 
 | Drop | First kill | Repeat |
 | --- | --- | --- |
-| Harrier Core (keys the Act 10 tab, as the Abbot Core did) | One per player present | One |
-| Resonant motes from its engine (the Act 9 hangar keys and calls) | 8 to 12 | 4 to 6 |
+| Harrier Core (goes into the Stellar Cannon's frame, Ian's card 2026-12-05 on #563) | One per player present | One |
 | Trophy part: **Harrier's talon**, a hooked iron scythe blade with its own model | One | Never |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |
 | Exile Core coins | 2 platinum per player | 1 platinum |
@@ -299,6 +299,7 @@ Foreman's mast as its spotter, and when the coupled engine is broken apart it is
 
 ## Open questions
 
-1. **A material for its slot.** Default applied: none (engine bronze was cut, C8), and its engine's Resonant motes fill
-   the slot. Or give it a Tinkers material from its airframe (aluminium airframe sheet, whose source the ladder still
+1. **A material for its slot.** Default applied: none (engine bronze was cut, C8). Its engine's Resonant motes filled
+   the slot until motes were dropped (#533 call 2, 2026-12-05), so the slot is empty again. Or give it a Tinkers
+   material from its airframe (aluminium airframe sheet, whose source the ladder still
    lacks, Act 9 Make row).

@@ -289,7 +289,7 @@
       "why": "Pure grist (MA's supremium) and the fifth-grade seeds it feeds (diamond, netherite, platinum and the boss alloys) are the farm's top tier: the Orbital Age, a step after bolted grist (Act 8), so Act 9 has a farm to grow. The grade's own recipe carries the soft key, so the seeds wait with it.",
       "rows": [
         {"family": "nature", "from": [8], "item": "^mysticalagriculture:supremium_(essence|block|farmland)$"},
-        {"family": "nature", "from": [7, 8], "item": "^mysticalagriculture:(diamond|netherite|platinum|manyullyn|queens_slime|hepatizon|terrasteel|cinderslime|gravitite|echo_shard|adamant|energite|chromatic_compound|refined_radiance|shadow_steel|duratium)_(seeds|essence)$"},
+        {"family": "nature", "from": [7, 8], "item": "^mysticalagriculture:(diamond|netherite|platinum|manyullyn|queens_slime|hepatizon|terrasteel|cinderslime|gravitite|echo_shard|adamant|energite|chromatic_compound|refined_radiance|starsteel|shadow_steel|duratium|enderite)_(seeds|essence)$"},
         {"family": "nature", "from": [8], "item": "^mysticalagradditions:supremium_paxel$"}
       ],
       "keys": {"skill": "farming", "from_rows": true}

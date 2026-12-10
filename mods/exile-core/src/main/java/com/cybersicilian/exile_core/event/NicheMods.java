@@ -130,10 +130,16 @@ public final class NicheMods {
 
     // ---- Musicianship (Immersive Melodies) ------------------------------------------------------------------------
 
-    /** A song struck up outside a fight; a song the player has never played pays more (level 1). */
+    /**
+     * A song struck up outside a fight; a song the player has never played pays more (level 1). In a fight it is
+     * Performance's instead ({@link SkillActs#foughtSong}).
+     */
     public static void songStarted(Entity musician, @Nullable ResourceLocation melody) {
         if (!(musician instanceof Player p) || !NicheActs.real(p)) return;
-        if (p.getLastHurtByMob() != null && p.tickCount - p.getLastHurtByMobTimestamp() < FIGHT_TICKS) return;
+        if (p.getLastHurtByMob() != null && p.tickCount - p.getLastHurtByMobTimestamp() < FIGHT_TICKS) {
+            SkillActs.foughtSong(p, melody);
+            return;
+        }
         boolean fresh = melody != null && NicheMakes.firstTime(p, "songs", melody.toString());
         if (fresh || NicheActs.rationed(p, "song", SONG_GAP)) NicheActs.credit(p, SONG, melody, fresh ? 1 : 0);
     }

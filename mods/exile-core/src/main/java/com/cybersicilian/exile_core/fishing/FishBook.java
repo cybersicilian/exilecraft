@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.fishing;
 
 import com.cybersicilian.exile.rules.FishingHours;
+import com.cybersicilian.exile.rules.calendar.Season;
+import com.cybersicilian.exile_core.sky.LocalSeasons;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -10,11 +12,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
 /**
@@ -32,8 +36,18 @@ public final class FishBook {
      * @param hours    the hours it bites ({@link FishingHours#clock}), or ""
      * @param weather  the weathers it bites in, comma-separated, or ""
      * @param moon     the moon phases it bites under, comma-separated, or ""
+     * @param seasons  the seasons it bites in (Tide's ids: spring, summer, fall, winter), comma-separated, or "" for all
      */
-    public record Fish(Item item, @Nullable ResourceLocation creature, double recordCm, String hours, String weather, String moon) {}
+    public record Fish(Item item, @Nullable ResourceLocation creature, double recordCm, String hours, String weather, String moon,
+                       String seasons) {
+        /** Whether it bites in the season at {@code pos} (local on the globe, #1786); any season when it names none. */
+        public boolean inSeason(Level level, BlockPos pos) {
+            if (seasons.isEmpty()) return true;
+            Season now = LocalSeasons.at(level, pos).season();
+            String id = now == Season.AUTUMN ? "fall" : now.id();
+            return List.of(seasons.split(",")).contains(id);
+        }
+    }
 
     private static ResourceManager seen;
     private static Map<Item, Fish> fish = Map.of();
@@ -51,7 +65,7 @@ public final class FishBook {
                 if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) return;
                 Item item = BuiltInRegistries.ITEM.get(id);
                 String[] when = when(json);
-                out.putIfAbsent(item, new Fish(item, creature(json, id), record(json), when[0], when[1], when[2]));
+                out.putIfAbsent(item, new Fish(item, creature(json, id), record(json), when[0], when[1], when[2], when[3]));
             } catch (Exception e) {
                 // A file Tide itself would reject: the fish is left out of the gallery.
             }
@@ -80,10 +94,10 @@ public final class FishBook {
         return size.has("record_high_cm") ? size.get("record_high_cm").getAsDouble() : 0;
     }
 
-    /** {hours, weather, moon} from its bite conditions. */
+    /** {hours, weather, moon, seasons} from its bite conditions. */
     private static String[] when(JsonObject json) {
         List<FishingHours.Span> spans = new ArrayList<>();
-        List<String> weather = new ArrayList<>(), moon = new ArrayList<>();
+        List<String> weather = new ArrayList<>(), moon = new ArrayList<>(), seasons = new ArrayList<>();
         if (json.has("conditions")) for (JsonElement e : json.getAsJsonArray("conditions")) {
             JsonObject c = e.getAsJsonObject();
             switch (c.get("type").getAsString()) {
@@ -91,9 +105,10 @@ public final class FishBook {
                         r.getAsJsonObject().get("min").getAsInt(), r.getAsJsonObject().get("max").getAsInt())));
                 case "tide:weather" -> c.getAsJsonArray("types").forEach(w -> weather.add(w.getAsString()));
                 case "tide:moon_phase" -> c.getAsJsonArray("any_of").forEach(m -> moon.add(m.getAsString()));
+                case "tide:seasons" -> c.getAsJsonArray("seasons").forEach(x -> seasons.add(x.getAsString()));
                 default -> {}
             }
         }
-        return new String[] {FishingHours.clock(spans), String.join(",", weather), String.join(",", moon)};
+        return new String[] {FishingHours.clock(spans), String.join(",", weather), String.join(",", moon), String.join(",", seasons)};
     }
 }

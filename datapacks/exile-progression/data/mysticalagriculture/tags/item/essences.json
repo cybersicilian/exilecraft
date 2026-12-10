@@ -10,6 +10,14 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:mercury_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:arsenic_essence",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:cast_iron_essence",
       "required": false
     },
@@ -118,11 +126,19 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:starsteel_essence",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:shadow_steel_essence",
       "required": false
     },
     {
       "id": "mysticalagriculture:duratium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:enderite_essence",
       "required": false
     },
     {

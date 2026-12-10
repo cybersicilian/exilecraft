@@ -3,13 +3,30 @@
   "nodes": [
     "exile_core:spellcraft/scroll",
     "exile_core:spellcraft/tome",
-    "exile_core:spellcraft/ward_ring"
+    "exile_core:spellcraft/ward_ring",
+    "exile_core:spellcraft/forge",
+    "exile_core:spellcraft/uncommon_ink",
+    "exile_core:spellcraft/rare_ink",
+    "exile_core:spellcraft/blood_cauldron",
+    "exile_core:spellcraft/diamond_book",
+    "exile_core:spellcraft/epic_ink",
+    "exile_core:spellcraft/legendary_ink",
+    "exile_core:spellcraft/netherite_book"
   ],
   "required": [
     "exile_core:spellcraft/scroll",
     "exile_core:spellcraft/tome",
-    "exile_core:spellcraft/ward_ring"
+    "exile_core:spellcraft/ward_ring",
+    "exile_core:spellcraft/forge",
+    "exile_core:spellcraft/uncommon_ink",
+    "exile_core:spellcraft/rare_ink",
+    "exile_core:spellcraft/blood_cauldron",
+    "exile_core:spellcraft/diamond_book",
+    "exile_core:spellcraft/epic_ink",
+    "exile_core:spellcraft/legendary_ink",
+    "exile_core:spellcraft/netherite_book"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

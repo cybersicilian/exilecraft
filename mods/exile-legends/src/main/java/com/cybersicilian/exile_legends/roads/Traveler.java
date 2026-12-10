@@ -145,6 +145,7 @@ public final class Traveler {
     /** Takes someone off their town's ledger and on the road as they are; a hired hand's post is left behind. */
     public void carry(Settlement town, Townsperson p) {
         town.remove(p.id);
+        com.cybersicilian.exile_commons.town.TownEvents.left(town, p, "took_the_road");
         p.employment = null;
         p.spawnPending = false;
         folk.add(p.id);

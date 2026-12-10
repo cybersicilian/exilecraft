@@ -93,8 +93,12 @@ A cistern and a Create fluid tank are both fluid handlers, so a pump, a pipe or 
      reach.
    - `#exile_core:crops/dry` is empty: no dry-band crop is in the pack yet (millet and sorghum are #58's).
    - Seen in a dev client 2026-11-29 (Lens tour `irrigation`, comment on #475): the watered row ripens and drinks its
-     water block while the dry row lags at about a third. No readout yet (the Ledger's climate line could say "dry:
-     fields need water").
+     water block while the dry row lags at about a third.
+   - Readout (2026-12-09, Core `compat/jade/FieldJade`): looking at a crop in a dry place shows "Parched: grows at
+     33%" with "Water within 4 blocks brings it to full pace", or "Watered: each stage drinks 25 mB" (38 when hot).
+     Moderate and wet places and dry-band crops show nothing. Compiled: no; not yet seen in a client.
+   - The greenhouse's cistern (#2381, Act 3) is a hand-filled cauldron that wets a greenhouse's beds; it is not
+     step 2's rain cistern, which fills from the sky.
 2. Capture: cistern, dew cairn, well (with the region aquifer as saved data). Rates in exile-rules `WaterCapture`,
    tested per biome.
 3. Ditch and olla, drawing from the stores in step 2.

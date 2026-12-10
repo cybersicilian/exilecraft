@@ -1,0 +1,33 @@
+{
+  "parent": "exile_commons:commons/founding",
+  "display": {
+    "icon": {
+      "id": "exile_commons:market_stall"
+    },
+    "title": {
+      "translate": "exile_commons.adv.commons.stall"
+    },
+    "description": {
+      "translate": "exile_commons.adv.commons.stall.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_commons:market_stall",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagriculture"
+    }
+  ],
+  "parent": "exile_core:fields/sprinkler",
+  "display": {
+    "icon": {
+      "id": "mysticalagriculture:inferium_seeds"
+    },
+    "title": {
+      "translate": "exile_core.adv.fields.inferium"
+    },
+    "description": {
+      "translate": "exile_core.adv.fields.inferium.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "mysticalagriculture:inferium_seeds|mysticalagriculture:inferium_essence",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

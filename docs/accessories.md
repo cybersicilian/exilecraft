@@ -87,8 +87,12 @@ combination and listing its parts in the tooltip. Combinations chain: a part can
 
 The cost is the combining fee, one silver coin at every act (coins are not tied to the act, Ian 2026-12-01), and a part from the tier both came from (Act 1 brass plate, Act 2 electrum, Act 3
 bronze, Act 4 Scorchsteel, Act 5 cobalt). The name goes in Exile Core's lang as `combo.exile_core.combo.<name>`.
-Recipes: `datapacks/exile-progression/data/exile_core/recipe/combo/` (27 so far: 14 are Terra Curio's, #1298). Acts 6 and
-8 take an echo shard and platinum.
+Recipes: `datapacks/exile-progression/data/exile_core/recipe/combo/` (33 so far: 14 are Terra Curio's, #1298). Act 6
+takes an echo shard, Act 7 nickel and Act 8 platinum. Every act from 1 to 8 has at least two, and two chains run three
+deep (#420): the Guardian's Locket (Act 1) takes a crystal heart into the Heartward Locket (Act 5) and a chorus totem
+into the Deathless Locket (Act 8); the Artificer's Codex (Act 6) takes the IFF into the Marshal's Codex (Act 7). Iron's
+three ward rings make the Warding Band (Act 4). Botania's rings, Ars' belts and amulets and Twilight's charms were cut
+before they could join; Frontier's own boss accessories come with the class accessories (#543).
 
 How the parts keep working: each part of a worn combined accessory is worn as a mirror in a hidden Curios slot
 (`fused`: no screen shows it, only mirrors fit it, and it is destroyed on death, never dropped). Every mod that looks

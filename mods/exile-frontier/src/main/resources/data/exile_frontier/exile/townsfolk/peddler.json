@@ -38,6 +38,34 @@
       "count": 1,
       "copper": 16,
       "per_day": 2
+    },
+    {
+      "item": "vinery:red_wine",
+      "count": 1,
+      "copper": 24,
+      "after": "boss/tolling_ring",
+      "per_day": 2
+    },
+    {
+      "item": "vinery:noir_wine",
+      "count": 1,
+      "copper": 24,
+      "after": "boss/tolling_ring",
+      "per_day": 2
+    },
+    {
+      "item": "vinery:clark_wine",
+      "count": 1,
+      "copper": 24,
+      "after": "boss/tolling_ring",
+      "per_day": 2
+    },
+    {
+      "item": "vinery:cristel_wine",
+      "count": 1,
+      "copper": 60,
+      "after": "boss/foundry_keeper",
+      "per_day": 1
     }
   ]
 }

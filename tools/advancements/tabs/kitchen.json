@@ -144,6 +144,125 @@
           "match": "garnished:chorus_cookie|garnished:chorus_bowl"
         }
       ]
+    },
+    "board": {
+      "icon": "farmersdelight:cutting_board",
+      "title": "The cutting board",
+      "description": "A knife on bare stone dulls and slips. A board of wood under the blade, and the onions come apart the way they should.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farmersdelight:cutting_board"
+        }
+      ]
+    },
+    "pot": {
+      "parent": "stove",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "farmersdelight:cooking_pot",
+      "title": "The pot",
+      "description": "One pan, one dish. A pot over the flame takes whatever I throw in and turns it into a meal that lasts the evening.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farmersdelight:cooking_pot"
+        }
+      ]
+    },
+    "pizza": {
+      "parent": "pot",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "brewinandchewin:pizza",
+      "title": "Baked dishes",
+      "description": "Dough, cheese and whatever is left in the cellar, baked until the edges blister. It is the first dish that feels like a place to sit.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "brewinandchewin:pizza|brewinandchewin:quiche|brewinandchewin:cheesy_pasta|brewinandchewin:ham_and_cheese_sandwich"
+        }
+      ]
+    },
+    "pierogi": {
+      "parent": "keg",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "icon": "brewinandchewin:scarlet_pierogi",
+      "title": "Scarlet cheese",
+      "description": "Left in the warmth, cheese turns red and sharp. A heating cask keeps the cellar warm enough to ripen it, and it tastes of the Nether.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "brewinandchewin:scarlet_pierogi|brewinandchewin:scarlet_cheese_wedge|brewinandchewin:fiery_fondue"
+        }
+      ]
+    },
+    "spirits": {
+      "parent": "keg",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "icon": "brewinandchewin:red_rum",
+      "title": "Strong spirits",
+      "description": "Beer and mead are for the evening. Something darker and stronger, aged until it burns going down, is for when the evening has been long.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "brewinandchewin:red_rum|brewinandchewin:steel_toe_stout|brewinandchewin:glittering_grenadine"
+        }
+      ]
+    },
+    "sky_larder": {
+      "parent": "feast",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "icon": "aether:enchanted_berry",
+      "title": "The sky's larder",
+      "description": "The islands grow things I've no name for. Fruit, gummy and golden, and a gingerbread man for good measure. All of it is food, if I trust my stomach.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "aether:blue_gummy_swet|aether:golden_gummy_swet|aether:gingerbread_man|aether:enchanted_berry"
+        }
+      ]
+    },
+    "dross": {
+      "parent": "pierogi",
+      "after": [
+        "exile_frontier:wither/root"
+      ],
+      "frame": "goal",
+      "icon": "brewinandchewin:withering_dross",
+      "title": "Withering dross",
+      "description": "A drink brewed from what the Wither leaves behind. I would not serve it to a guest, but the cellar can hold it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "brewinandchewin:withering_dross"
+        }
+      ]
+    },
+    "nutwork": {
+      "parent": "salt",
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "icon": "garnished:cracked_almond",
+      "title": "Cracked and garnished",
+      "description": "Nuts in the shell are a chore. Cracked, ungarnished and coated, they are a snack that keeps for the road.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "garnished:cracked_almond|garnished:cracked_cashew|garnished:cracked_hazelnut|garnished:cracked_pecan|garnished:cracked_walnut|garnished:cracked_pistachio"
+        }
+      ]
     }
   }
 }

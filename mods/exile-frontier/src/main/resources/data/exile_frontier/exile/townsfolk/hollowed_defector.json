@@ -1,0 +1,56 @@
+{
+  "_comment": "The Hollowed defector (docs/invasions-and-defense.md, What invasions leave behind; #557): from Act 7 (the Wither put down, Commons' killed/minecraft:wither), one of the Hollowed asks to move into a town that has beaten their muster, read as a town the Wallwright already lives in (arrival 'with'; DESIGN-CALLS, #557). Sells what the Hollowed make: the illificers' gun fittings (Iron's Artifice), seated at the gunsmith's vise like any other. Tells their side in their greetings. At the Last Muster defectors stand with the guards (row 13, waits on that roster).",
+  "name": "Hollowed Defector",
+  "order": 75,
+  "arrival": {
+    "kind": "flag",
+    "flag": "killed/minecraft:wither",
+    "with": [
+      "exile_frontier:wallwright"
+    ]
+  },
+  "slim": false,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.hollowed_defector.greet.1",
+      "exile_frontier.hollowed_defector.greet.2",
+      "exile_frontier.hollowed_defector.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "irons_artifice:breaching_shell_modifier",
+      "count": 1,
+      "copper": 300,
+      "per_day": 1
+    },
+    {
+      "item": "irons_artifice:chain_shot_modifier",
+      "count": 1,
+      "copper": 300,
+      "per_day": 1
+    },
+    {
+      "item": "irons_artifice:incendiary_tip_modifier",
+      "count": 1,
+      "copper": 500,
+      "per_day": 1
+    },
+    {
+      "item": "irons_artifice:mechanical_repeater_modifier",
+      "count": 1,
+      "copper": 600,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "exile_frontier:wallwright",
+    "exile_frontier:gunsmith"
+  ],
+  "dislikes": [
+    "cleric",
+    "exile_frontier:archivist"
+  ]
+}

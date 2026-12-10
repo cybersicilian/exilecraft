@@ -31,10 +31,11 @@ import net.minecraft.world.item.Item;
  * up ({@link FishBook}), each with its water, its Bestiary page and how far that is studied (a catch is a study), its
  * scientific name once the page shows it, the angler's best length against the species record, and which waters the
  * Fishing level has opened. With the Tide Reader node (Deepwater, Fishing 30) each catch also shows its best hours,
- * weather and moon. Every bait and what it does (Tide's bait and live critters, #2188) is listed too. Sent inside the Ledger's pages under {@code "fishing"}; the client keeps the last one in
- * {@link #latest}.
+ * weather and moon. Every bait and what it does (Tide's bait and live critters, #2188) is listed too, and the nearest
+ * town Angler's fish of the day with its water and hours (#1182). Sent inside the Ledger's pages under {@code "fishing"};
+ * the client keeps the last one in {@link #latest}.
  */
-public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters, boolean reader, List<BaitLine> baits) {
+public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters, boolean reader, List<BaitLine> baits, Ask ask) {
     /**
      * One species caught.
      *
@@ -53,8 +54,22 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
     /** One bait: an item, or a critter in a net ({@code critter}); its bite speed and luck levels; whether it works in lava. */
     public record BaitLine(String id, boolean critter, int speed, int luck, boolean lava) {}
 
+    /**
+     * The fish a town's Angler wants today (#1182): its item id ("" when no Angler is near), its water and hours, the
+     * town, and whether this player has already brought it today.
+     */
+    public record Ask(String item, String water, String hours, String town, boolean done) {
+        public static final Ask NONE = new Ask("", "", "", "", false);
+    }
+
+    /** What an Angler near a player asks today: the fish, the town's name, whether it was brought. Set by Exile Commons. */
+    public record Wanted(Item fish, String town, boolean done) {}
+
+    /** Exile Commons installs its Anglers here; without it no fish is asked for. */
+    public static volatile java.util.function.Function<ServerPlayer, java.util.Optional<Wanted>> anglers = p -> java.util.Optional.empty();
+
     static final String KEY = "fishing", FIRST = "catch:", READER = "fishing.tide_reader";
-    public static final FishingPage EMPTY = new FishingPage(List.of(), 0, List.of(), false, List.of());
+    public static final FishingPage EMPTY = new FishingPage(List.of(), 0, List.of(), false, List.of(), Ask.NONE);
     /** Client: the page from the last Ledger the server sent. */
     public static FishingPage latest = EMPTY;
 
@@ -107,6 +122,15 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
         t.put("waters", waters);
         t.putBoolean("reader", reader);
         t.put("baits", baits(player));
+        anglers.apply(player).ifPresent(w -> {
+            CompoundTag a = new CompoundTag();
+            a.putString("item", BuiltInRegistries.ITEM.getKey(w.fish()).toString());
+            a.putString("water", Fishing.waterOf(w.fish().builtInRegistryHolder()).id());
+            a.putString("hours", FishBook.of(player.server, w.fish()).map(FishBook.Fish::hours).orElse(""));
+            a.putString("town", w.town());
+            a.putBoolean("done", w.done());
+            t.put("ask", a);
+        });
         return t;
     }
 
@@ -154,6 +178,9 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
             CompoundTag b = (CompoundTag) x;
             baits.add(new BaitLine(b.getString("id"), b.getBoolean("critter"), b.getInt("speed"), b.getInt("luck"), b.getBoolean("lava")));
         }
-        return new FishingPage(caught, t.getInt("total"), waters, t.getBoolean("reader"), baits);
+        CompoundTag a = t.getCompound("ask");
+        Ask ask = a.getString("item").isEmpty() ? Ask.NONE
+                : new Ask(a.getString("item"), a.getString("water"), a.getString("hours"), a.getString("town"), a.getBoolean("done"));
+        return new FishingPage(caught, t.getInt("total"), waters, t.getBoolean("reader"), baits, ask);
     }
 }

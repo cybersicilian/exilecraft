@@ -65,6 +65,13 @@ public final class TinkersModifiers {
     public static final ModifierId PIPING = new ModifierId(ExileTinkers.id("piping"));
     /** The Ooze Regent's Dissonant drop (#2732): the fifth gel-coated hit in 4 seconds roots a mob. */
     public static final ModifierId GUMMED = new ModifierId(ExileTinkers.id("gummed"));
+    /** The Act 1-3 bosses' Dissonant-only drops (#1019, DESIGN-CALLS bosses 11), each set from its own modifier crystal:
+     * the Tolling Ring's Afterring, the Foundry Keeper's Brittle Cast, the Slag Regent's Smother, the Gale Orrery's
+     * Updraft. */
+    public static final ModifierId AFTERRING = new ModifierId(ExileTinkers.id("afterring"));
+    public static final ModifierId BRITTLE_CAST = new ModifierId(ExileTinkers.id("brittle_cast"));
+    public static final ModifierId SMOTHER = new ModifierId(ExileTinkers.id("smother"));
+    public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("updraft"));
     /** The Ooze Regent's cured slime binding (#2732): one more upgrade slot (data). */
     public static final ModifierId CURED_BINDING = new ModifierId(ExileTinkers.id("cured_binding"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
@@ -106,6 +113,10 @@ public final class TinkersModifiers {
         event.registerStatic(WHIRLING, new com.cybersicilian.exile_tinkers.classtools.WhirlingModifier());
         event.registerStatic(PIPING, new PipingModifier());
         event.registerStatic(GUMMED, new GummedModifier());
+        event.registerStatic(AFTERRING, new AfterringModifier());
+        event.registerStatic(BRITTLE_CAST, new BrittleCastModifier());
+        event.registerStatic(SMOTHER, new SmotherModifier());
+        event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }

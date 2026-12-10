@@ -111,19 +111,29 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
    items (Frontier or Exile Tinkers), then `data/mowziesmobs/loot_table/entities/*.json` and magic's
    `data/irons_spellbooks/loot_table/entities/{dead_king,fire_boss}.json`. Done when each drops its core and a recipe of
    its act needs it.
+   **Landed, unbuilt (2026-12-09, #114):** six Frontier items (`frostmaw_core`, `umvuthi_core`, `sculptor_core`,
+   `wroughtnaut_core`, `dead_king_core`, `tyros_core`) and share files in `exile-progression` (`data/{mowziesmobs,irons_spellbooks}/exile/boss_shares`),
+   so Core's BossShares pays each core once per player. Left: real art (textures are copies of the Ember), the Dead King's
+   Tinkers trophy part, and recipes of each act that need its core.
 2. **Structure starts follow the rings.**
    What: `data/exile_wilderness/rings/structures.json`, a minimum ring per structure, checked in the structure-start hook
    Frontier uses for the Foundry exclusion. Why: oceans and caves pass the ring filter, so the Sunken City (Act 8),
    Acropolis (6), monuments (5) and the Amethyst Nest (2) can sit by spawn. Where: Exile Wilderness. Done when the Lens
    survey shows each in its ring. The file's contents are drafted in "Ring edits" below. Landed for D&T and Trek (#618):
    the file holds the three entries from "Requests"; the Cataclysm and monument rings below wait on their rows.
+   **Landed:** `rings/structures.json` (`RingStructures`) now holds 142 structures, monuments and ancient cities in the
+   Hardlands (2e209c52). The Sunken City, Acropolis and Amethyst Nest left with Cataclysm (#541).
 3. **Ring-scaled loot.**
    What: biome tags per ring (`#exile_wilderness:ring/<name>`, generated from `overworld.json`) and a Core loot modifier
    that adds a pool by ring. Why: dungeons and mineshafts sit under every ring, so their tables are capped at Act 1.
    Where: Exile Wilderness (tags), Exile Core loot rules (#16). Done when a Hardlands dungeon chest rolls Act 5 materials.
+   **Landed:** the `exile_wilderness:ring` loot condition (`world/rings/InRing`); `tools/progression/structure_loot.py`
+   writes each overworld chest with one copy of its pools per act behind it, so a chest rolls by the ring it stands in.
 4. **Tinkers gear in loot chests.**
    What: the Apotheosis-to-Tinkers bridge adds an affixed Tinkers gear pool to the chests that lost vanilla gear (today
    those slots give act materials). Where: gear family (#6). Done when the bridge adds the pool.
+   **Landed (gear family, #119, #2503):** Apotheosis' affix loot entries name Tinkers items, built of the world tier's
+   metal (`AffixLootBuildMixin`), and `scrub_gear_loot.py` rebuilds tables' swords and armour as Tinkers builds.
 5. **Wing membrane in the End-ship frame.**
    What: `lootr:chests/elytra` gives platinum and shulker shells until Exile Tinkers has a wing membrane. Where: Exile
    Tinkers, then that table. Done when the frame holds a membrane.
@@ -141,6 +151,7 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 7. **Ancient Factory and Harbinger tour check.**
    What: the factory's start is underground; with its tag on Outlands surface biomes it must still find a start; check
    the Harbinger's wake item. Where: world generation's Exile Lens tour. Done when the tour finds a factory and wakes it.
+   **Void:** the Ancient Factory and the Harbinger were Cataclysm's, which left the pack (#541).
 
 ## Requests to other families
 
@@ -525,7 +536,7 @@ settled in `ledger/bosses.csv`:
 - **Scenery on purpose** (`verb:` on the row): Moog's log piles, lantern posts, boulders, statues and follies (35),
   Explorify's two guide posts, six common Trek scraps, three D&T remnants, Create LTAB's cave rig and jungle well
   (salvage sites: their Create parts are Act 0 to 1), four of Moog's End landmarks, and Additional Structures as a
-  whole on its glob row (124 of its 198 hold no chest; the hook #589 stays). `docs/worldgen.md` "Storytelling through
+  whole on its glob row (124 of its 198 hold no chest; fitted in #589: chests by ring, sets thinned, 28 sites adopted). `docs/worldgen.md` "Storytelling through
   the world" wants this set dressing.
 - **Additional Structures duplicates cut** (rule 1, one structure per job, as the 29 Nov pass cut the same kinds
   from Moog's, Trek, Explorify and D&T): its wells (to our Old Well), camps (Cold Camp), the two small pyramids (the
@@ -542,4 +553,5 @@ Open, for an issue each: fixed chest contents that the loot rules can't reach (G
 `minecraft:diamond_hoe`; Moog's lamp chest holds bread and charcoal), Moog's End Manuscript Shrine and Astral
 Hideaway with empty chests and bare lecterns, and the same-kind pairs still standing (Additional Structures' villager
 statues, rocks, fossils, log scraps and Nether pillars beside Moog's and Trek's; its `meteor` beside Frontier's
-craters): #589's tour decides those.
+craters) stay as set dressing by default: Ian's look at them in game (#589's play-check) is the only thing that would
+cut one, as a frequency-0 set like the wells.

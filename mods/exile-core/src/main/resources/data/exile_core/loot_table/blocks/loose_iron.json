@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "exile_core:blocks/loose_iron",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:loose_iron"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.IEventBus;
@@ -40,7 +41,11 @@ public final class Stamina {
     public static final float JUMP_COST = 5.0F;
     /** Jumping's Hop to It: a jump costs no stamina. */
     public static final String HOP_TO_IT = "jumping.hop_to_it";
+    /** A swing at the reference speed (a sword's 1.6 attacks a second); other weapons scale from it (#2966). */
     public static final float MELEE_COST = 4.0F;
+    static final double MELEE_REFERENCE_SPEED = 1.6;
+    /** A swing never costs less than half the reference nor more than three times it (fists, sledges). */
+    static final float MELEE_MIN_FACTOR = 0.5F, MELEE_MAX_FACTOR = 3.0F;
     public static final float REGEN_PER_SECOND = 20.0F;
     public static final int REGEN_DELAY_TICKS = 20;
     public static final float LOW_CALORIES = 0.10F;
@@ -54,6 +59,8 @@ public final class Stamina {
      * every other move still spend through {@link #spend}.
      */
     public static final String PACE_SETTER = "agility.pace_setter";
+    /** Agility's Ledge Hang (Climber, 40): holding on to a ledge (ParCool's hang_on) spends nothing ({@code ParCoolStamina}). */
+    public static final String LEDGE_HANG = "agility.ledge_hang";
     /** Self Awareness: Last Reserves (once a day a dry bar gets a quarter back), Steady Breathing (regen half a second sooner). */
     public static final String LAST_RESERVES = "self_awareness.last_reserves", STEADY_BREATHING = "self_awareness.steady_breathing";
     static final float RESERVE_SHARE = 0.25F;
@@ -227,6 +234,12 @@ public final class Stamina {
         return player.server.overworld().getGameTime();
     }
 
+    /**
+     * One charge per swing. Better Combat (2.4.0) keeps to this with no code of its own: a swing that hits sends one
+     * attack request, served in one tick as {@code player.attack} per target (each an {@link AttackEntityEvent}, folded
+     * into one charge here); a swing that hits nothing posts NeoForge's LeftClickEmpty on the client, which sends
+     * {@link Miss}. Its vanilla click is cancelled, so a swing never reaches both paths.
+     */
     private static void melee(ServerPlayer player) {
         if (!enabled(player) || !player.isAlive()) return;
         Meter meter = meter(player);
@@ -234,7 +247,17 @@ public final class Stamina {
         if (meter.lastMelee == now) return; // one action if an integration also reports the same swing
         meter.lastMelee = now;
         for (Predicate<ServerPlayer> free : FREE_SWINGS) if (free.test(player)) return;
-        spend(player, MELEE_COST);
+        spend(player, swingCost(player.getAttributeValue(Attributes.ATTACK_SPEED)));
+    }
+
+    /**
+     * What one swing costs at an attack speed: inversely to the speed, so a slow sledge swing is dear and a quick
+     * dagger jab cheap (#2966). A dagger at 2.0 pays 3.2, a sword 4, an axe at 0.8 pays 8, anything at 0.53 or
+     * slower 12. Speed is the held weapon's live attribute, so Wielding's grip and stance changes count too.
+     */
+    static float swingCost(double attackSpeed) {
+        if (!Double.isFinite(attackSpeed) || attackSpeed <= 0) return MELEE_COST * MELEE_MAX_FACTOR;
+        return MELEE_COST * (float) Math.clamp(MELEE_REFERENCE_SPEED / attackSpeed, MELEE_MIN_FACTOR, MELEE_MAX_FACTOR);
     }
 
     /** Gives back some stamina, never past the maximum (a lick of salt, Licking). */

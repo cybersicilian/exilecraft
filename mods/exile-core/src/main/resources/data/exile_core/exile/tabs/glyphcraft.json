@@ -5,15 +5,24 @@
     "exile_core:glyphcraft/glyphs",
     "exile_core:glyphcraft/chimera",
     "exile_core:glyphcraft/apparatus",
-    "exile_core:glyphcraft/ritual"
+    "exile_core:glyphcraft/ritual",
+    "exile_core:glyphcraft/parchment",
+    "exile_core:glyphcraft/apprentice",
+    "exile_core:glyphcraft/orbit",
+    "exile_core:glyphcraft/archmage"
   ],
   "required": [
     "exile_core:glyphcraft/source",
     "exile_core:glyphcraft/glyphs",
     "exile_core:glyphcraft/chimera",
     "exile_core:glyphcraft/apparatus",
-    "exile_core:glyphcraft/ritual"
+    "exile_core:glyphcraft/ritual",
+    "exile_core:glyphcraft/parchment",
+    "exile_core:glyphcraft/apprentice",
+    "exile_core:glyphcraft/orbit",
+    "exile_core:glyphcraft/archmage"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

@@ -87,7 +87,14 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     s3.term([("close",)], ("z_end", 0, 1))
     s3.term([("iopen",)] + notv, ("z_conj", 0, 1))
     s3.term([("copen",)] + notv, ("z_S", 0, 1))  # a complement's first word ("told him the hall"): its subject
-    s3.term([("!", "open"), ("!", "postv")] + notv, ("z_S", 0, 1))
+    front = g["wh"]["at"] == "front"  # a question word English fronts (program.question_words, #2203)
+    wh = [("!", "whf")] if front else [("!", "whobj"), ("!", "whadv")]
+    s3.term([("!", "open"), ("!", "postv")] + wh + notv, ("z_S", 0, 1))
+    if front:  # first in its clause, before the subject
+        s3.term([("whf",), ("!", "open")] + notv, ("z_conj", 0, 1))
+    else:      # where its answer would go: "what" the object's place, "where" a place's
+        s3.term([("whobj",), ("!", "open")] + notv, ("z_O", 0, 1))
+        s3.term([("whadv",), ("!", "open")] + notv, ("z_X", 0, 1))
     late = [("!", "open"), ("postv",)] + notv
     s3.term(late + [("z_pp",), ("!", "R_adv"), ("!", "R_ger")], ("z_X", 0, 1))
     s3.term(late + [("R_adv",)], ("z_X", 0, 1))
@@ -98,8 +105,8 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     s3.term([("!", "modh"), ("inof",), ("!", "R_n"), ("!", "date"), ("!", "ofword")] + notv, ("plain", 0, 1))
     said = ["R_n", "R_ger", "date", "R_adj", "m_det", "m_num", "own", "R_v", "postp_tok", "conjw", "R_adv", "bemark",
             "rd_punct", "ofword", "m_art"] + [m for m in ("can", "must") if g["modals"].get(m)]
-    s3.term([], ("emitted", 0, 1))
-    s3.term([("!", f) for f in said], ("emitted", 0, -1))
+    s3.term([("!", "ropen")], ("emitted", 0, 1))  # a relative pronoun goes unsaid (relative.py)
+    s3.term([("!", f) for f in said] + [("!", "ropen")], ("emitted", 0, -1))
     for ev in EVIDS[1:]:  # "reportedly": said as the finite word's ending
         s3.term([("evid_" + ev,)], ("emitted", 0, -1))
     if g["affixes"].get("dual"):  # "we two": the pronoun's dual says it
@@ -130,6 +137,7 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
         for voice in ([("!", "cBE")], [("cBE",), ("cPROG",)]):  # "was building the hall" is no passive
             s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("!", "iobj"), ("!", "lone_adj")] + voice,
                     ("o_case", C(obj), 1))
+        s3.term(bear + [("whobj",)], ("o_case", C(obj), 1))  # "what did the king build": what-ACC
         if rcp != "none":
             s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("iobj",)], ("o_case", C(rcp), 1))
         if time != "none":
@@ -221,12 +229,19 @@ def block_f(L: Layout, s: Spec) -> Block:
     less_k = np.tril(np.full((K, K), B, DT), -1)   # key b < key a
     less_p = np.tril(np.full((P, P), B, DT), -1)
     more_p = np.triu(np.full((P, P), B, DT), 1)
-    nest, mark = s.g["complement"]["at"] != "end", bool(s.g["complement"]["mark"])
+    import relative
+    rel = "hkey" in L.slots  # the forward translator's layout (relative.py), not back/'s English one
+    nest = s.g["complement"]["at"] != "end"
+    mark = bool(s.g["complement"]["mark"]) or (rel and bool(s.relative_mark()))
     same = HeadBuilder(L, "rank_in_clause").bilinear("clause_r", "clause_r", np.eye(P) * B) \
         .bilinear("key", "key", less_k).const("emitted", B).const("bos", 3 * B).route("bos", "x_same")
     prev = HeadBuilder(L, "rank_before_clause").bilinear("clause_r", "clause_r", less_p).const("emitted", B) \
         .const("bos", 2 * B).route("bos", "x_prev")
     heads = [same, prev]
+    if rel:  # a relative clause's words skip its host clause, then count the host's words before the clause
+        prev.bilinear("rel_r", "clause_r", -np.eye(P, dtype=DT) * B)
+        prev.bilinear("rel_r", "rel_r", -np.eye(P, dtype=DT) * B)  # nor another relative of that host: x_sib
+        heads += relative.f_heads(L, s)
     dual = bool(s.g["affixes"].get("dual"))
     if dual:  # "two kings slept": the finite word reads its subject's "two" (known only once E gathered it)
         heads.append(HeadBuilder(L, "subject_two").bilinear("clause_r", "clause_r", np.eye(P) * B)
@@ -236,6 +251,8 @@ def block_f(L: Layout, s: Spec) -> Block:
         heads.append(HeadBuilder(L, "rank_after_clause").bilinear("clause_r", "clause_r", more_p)
                      .bilinear("root_r", "root_r", np.eye(P) * B).const("emitted", B).const("close", -B)
                      .const("bos", 3 * B).const("bos", 10 * B, qs="early").route("bos", "x_next"))
+        if rel:  # not a relative clause of its own: those come in by x_rl
+            heads[-1].bilinear("clause_r", "rel_r", -np.eye(P, dtype=DT) * B)
     if mark:  # the words after it in its clause, to find a complement's last word
         heads.append(HeadBuilder(L, "after_in_clause").bilinear("clause_r", "clause_r", np.eye(P) * B)
                      .bilinear("key", "key", np.triu(np.full((K, K), B, DT), 1)).const("emitted", B)
@@ -247,7 +264,7 @@ def block_f(L: Layout, s: Spec) -> Block:
         w[L.i(src)] = G
         s1.raw(w, -0.7 * G, [(L.i(flag), 1.0)])
         s1.raw(w.copy(), -0.7 * G - 1, [(L.i(flag), -1.0)])
-    for src in ("x_same", "x_prev") + (("x_next",) if nest else ()):
+    for src in ("x_same", "x_prev") + (("x_next",) if nest else ()) + (("x_hb", "x_rl", "x_sib") if rel else ()):
         for k in range(P - 1):
             m = (1 / (k + 1) + 1 / (k + 2)) / 2
             w = np.zeros(L.d, DT)
@@ -264,8 +281,11 @@ def block_f(L: Layout, s: Spec) -> Block:
     for k in range(P):
         s3.term([("rank_oh", k), ("emitted",)], ("rank_e", k, 1))
     if mark:
-        s3.term([("cfirst",), ("incomp",), ("emitted",), ("!", "close")], ("o_cfirst", 0, 1))
-        s3.term([("clast",), ("incomp",), ("emitted",), ("!", "close")], ("o_clast", 0, 1))
+        not_rel = [("!", "inrel")] if rel else []
+        s3.term([("cfirst",), ("incomp",), ("emitted",), ("!", "close")] + not_rel, ("o_cfirst", 0, 1))
+        s3.term([("clast",), ("incomp",), ("emitted",), ("!", "close")] + not_rel, ("o_clast", 0, 1))
+        if rel:
+            relative.f_marks(s3)
     mlps = [s1.build(), s2.build(), s3.build()]
     if dual:
         s4 = Logic(L)
@@ -279,7 +299,7 @@ def block_f(L: Layout, s: Spec) -> Block:
 def decoder(L: Layout) -> Head:
     h = HeadBuilder(L, "read_out").bilinear("outpos", "rank_e", np.eye(P) * B).const("emitted", B).const("bos", 1.5 * B)
     for f in ("root", "slot", "o_neg", "o_pl", "o_deriv", "o_tense", "o_case", "o_def", "o_gen", "o_agr", "o_pn",
-              "o_cfirst", "o_clast", "lemma", "o_asp", "o_evid", "o_du"):
+              "o_cfirst", "o_clast", "lemma", "o_asp", "o_evid", "o_du", "o_rfirst", "o_rlast"):
         h.route(f, f)
     h.route("bos", "o_end")
     return h.build()
@@ -288,4 +308,4 @@ def decoder(L: Layout) -> Head:
 FIELDS = {"root": "root", "slot": "slot", "neg": "o_neg", "pl": "o_pl", "deriv": "o_deriv", "tense": "o_tense",
           "case": "o_case", "def": "o_def", "gen": "o_gen", "agr": "o_agr", "pn": "o_pn", "cfirst": "o_cfirst",
           "clast": "o_clast", "lemma": "lemma", "asp": "o_asp", "evid": "o_evid", "du": "o_du",
-          "end": "o_end"}
+          "rfirst": "o_rfirst", "rlast": "o_rlast", "end": "o_end"}

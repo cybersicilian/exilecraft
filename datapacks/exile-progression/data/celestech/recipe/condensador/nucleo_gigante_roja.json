@@ -1,0 +1,40 @@
+{
+  "energia": 250,
+  "entradas": [
+    {
+      "components": {
+        "celestech:astro": "gigante_roja"
+      },
+      "count": 1,
+      "items": "celestech:stellar_matter",
+      "type": "neoforge:components"
+    },
+    {
+      "count": 2,
+      "item": "celestech:stardust"
+    }
+  ],
+  "fluidos_entrada": [
+    {
+      "amount": 3000,
+      "fluid": "celestech:enriched_gas"
+    },
+    {
+      "amount": 3000,
+      "tag": "c:helium"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "components": {
+          "celestech:astro": "gigante_roja"
+        },
+        "count": 1,
+        "id": "celestech:nebula_core"
+      }
+    }
+  ],
+  "ticks": 1200,
+  "type": "celestech:condensador"
+}

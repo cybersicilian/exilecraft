@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -43,7 +42,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class RightClickHarvestGameTest {
     private static final TagKey<Block> C_CROPS = TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:crops"));
-    private static final TagKey<Block> RCH_BLACKLIST =
+    static final TagKey<Block> RCH_BLACKLIST =
             TagKey.create(Registries.BLOCK, ResourceLocation.parse("rightclickharvest:blacklist"));
     private static final ResourceLocation EXEMPT = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "exile/right_click_harvest.json");
 
@@ -63,8 +62,7 @@ public final class RightClickHarvestGameTest {
     }
 
     static boolean plant(BlockState s) {
-        boolean aged = s.getProperties().stream().anyMatch(p -> p instanceof IntegerProperty && "age".equals(p.getName()));
-        return aged && (s.getBlock() instanceof BushBlock || s.is(BlockTags.CROPS) || s.is(C_CROPS));
+        return HarvestEvents.aged(s) && (s.getBlock() instanceof BushBlock || s.is(BlockTags.CROPS) || s.is(C_CROPS));
     }
 
     static boolean covered(BlockState s) {

@@ -21,7 +21,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
 | --- | --- |
 | 0 | Dynamic trees everywhere, whole-tree felling (Logging XP from Core), seeds, mega seeds, dynamic mushrooms and cacti; seasons and crop fertility; wild bee nests (princesses and drones), the scoop; the calendar |
 | 1 | The Breeder's Loupe reads bees (Exile Genomics, #804; the analyzer is cut); the Ledger's climate readout in place of the meter (#807); season sensor (brass); cocoa and arid trees |
-| 2 | Apiary (silver, glass; Royal Comb later), frames, combs pressed on the Create press into beeswax, honey, propolis, royal jelly, silk; queens; wax decor; honey bread and porkchop; microscope and Apid Library (hooks); tree tonics on the cauldron map (burgeoning, gigas, depletion, harvest; #809) |
+| 2 | Apiary (the Thrummother's Royal Comb, glass), frames, combs pressed on the Create press into beeswax, honey, propolis, royal jelly, silk; queens; wax decor; honey bread and porkchop; microscope and Apid Library (hooks); tree tonics on the cauldron map (burgeoning, gigas, depletion, harvest; #809) |
 | 3 | Mellarium, the alveary (bronze; energy cell on first electricity), mutator, temperature and humidity units, bee sorter, ambrosia |
 | 4 | Nether trees and bees (infernal line), hot, twisting and deadly frames, twisted upgrade, steel frame housing, temporal simulator |
 | 5 | Large frame housing (cobalt) |
@@ -35,7 +35,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
   metal and mineral bee mutations. The first-join guide book loot table is emptied.
 - **New (24):** `complicated_bees:pressing/*`, one `create:pressing` recipe per comb and for propolis, with the old
   centrifuge chances. Ore combs press to wax and honey only.
-- **Rewritten (19):** apiary (silver, glass panes), analyzer (brass), microscope and Apid Library (silver), autolyzer and
+- **Rewritten (19):** apiary (Royal Comb, glass panes), analyzer (brass), microscope and Apid Library (silver), autolyzer and
   bee sorter (bronze, brass), every mellarium part (bronze at Act 3, copper wire on the energy cell, steel for the second
   frame housing and the temporal simulator, cobalt for the third, amethyst bronze in the mutator), the calendar (paper
   and ink, was a clock) and the season sensor (brass, was Nether quartz). All on `#c:` tags.
@@ -103,7 +103,10 @@ sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tool
 3. **Royal Comb gates the apiary**
    What: the apiary recipe takes the Royal Comb from the Thrummother (Exile Frontier, Waxen Hollow). Why: design Act 2
    row. Where: `data/complicated_bees/recipe/apiary*.json` (generator `tools/progression/generators/nature/`). Done when
-   the recipe uses the comb and the silver stand-in is gone.
+   the recipe uses the comb and the silver stand-in is gone. **Done 2026-12-09 (#806):** `apiary.json` and its `_r9`
+   twin take `exile_frontier:royal_comb` where the silver was (`PGP / CRC / PPP`: two combs flank it). She drops it by
+   kill (`exile_frontier:entities/thrummother`: one per player present on the first kill, then one a kill), so each
+   apiary costs a Royal Comb. The skep's Breeding page and first royal jelly stay with #54.
 4. **Meter folds into the Ledger's climate readout**
    What: the Ledger shows temperature and humidity where you stand. Why: one climate source. Where: Exile Core climate
    (#21). Done when `complicated_bees:meter` is cut. **Done 2026-11-30:** the Home spread reads the climate where you
@@ -113,6 +116,11 @@ sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tool
    What: dynamic tree growth and seeding drain and need the same N-P-K as farmland; `diseaseChance` then stands for
    depleted soil. Why: one soil system. Where: Exile Core soil (#21) and `dynamictrees-server.toml`. Done when a tree on
    spent soil grows slower.
+   **Done 2026-12-09:** `RootySoilNutrientsMixin` caps rooty soil's fertility by its N-P-K, draws a tree's demand for
+   each fertility spent, and below comfort lets its growth roll through only at the soil's odds (#2501, #2633); test
+   `SoilGameTest.wornRootySoilSlowsItsTree`. Seedlings land on rooty soil, so seeding reads the same store.
+   `diseaseChance` stays 0: DT's disease strikes every fully grown tree, not only worn soil (DESIGN-CALLS, "Rooty
+   soil: spent soil, not disease").
 6. **Dendro potions become cauldron brews**
    What: the tree verbs (grow, shrink, mega, change species, stop growth, strip) as tree tonics on the cauldron map.
    Why: one brewing method. Where: Exile Core alchemy. Done when the brewing-stand dendro recipes are gone.
@@ -220,8 +228,8 @@ Requests: none new. Old worlds: none exist yet, so no conversion recipes for the
    redwood stays as Exile Wilderness has it, listed as a gap.
 2. **Ore bees.** Cut outright now (default applied), or keep the species in the data and gate them at Act 7 as the
    design's "few Resonant bees" allow. Recommend cutting now and adding one Resonant line in the fork.
-3. **The apiary's act gate.** Silver (Act 2, applied) as a stand-in for the Royal Comb. Recommend the Royal Comb once
-   Frontier ships the Thrummother.
+3. **The apiary's act gate.** Settled 2026-12-09 (#806): the Thrummother's Royal Comb replaced the silver stand-in;
+   each apiary takes one (DESIGN-CALLS § Royal Comb: each apiary takes one).
 - Integration (boot test): the six three-output comb recipes (stringy, royal, silky, mysterious, simmering, rotten) became create:milling, because Create pressing allows only two outputs. Carry this into the nature generator before re-running it.
 
 ## Mystical Agriculture (#332, 2026-11-29)
@@ -339,7 +347,9 @@ they are (ROSTER). Meteor and space moss ids are lang keys left from older versi
 - Materials: a shared silk tag (`c:silk`, new) with `butterflies:silk` and `crittersandcompanions:silk`, so moth and
   spider silk do the same jobs (string, silk lead, grappling hook, Tinkers bowstrings).
 - Materials: `c:rubbers` is empty; if rubber gets that tag, the hidden MA rubber crop can open (Act 7). Done
-  2026-11-30: `c:rubbers` holds `#c:ingots/rubber` (TFMG's rubber sheet) and the rubber crop is open.
+  2026-11-30: the rubber crop is open. The tag MA reads is `c:rubber` (singular, `ModCrops`); the file
+  (`datapacks/exile-progression/data/c/tags/item/rubber.json`, holding `#c:ingots/rubber`, TFMG's rubber sheet from
+  latex) landed 2026-12-09 (#621).
 
 **Design calls.**
 1. Pig iron crop: hidden (default), since pig iron is merged into cast iron and the iron crop covers iron. Cast iron
@@ -373,17 +383,17 @@ give less per recipe (eight grist: 6, 4, 2, 1 from fine to insanium; three sifte
 
 | Grade | Act | Crops |
 | --- | --- | --- |
-| Sifted (2) | 7 | andesite alloy, salt |
+| Sifted (2) | 7 | andesite alloy, salt, mercury, white arsenic |
 | Fine (3) | 7 | cast iron, bellbronze, scarlet and azure neodymium, cloggrum |
 | Bolted (4) | 8 | froststeel, utherium, regalium, rogdorium, scorchsteel, forgotten metal, cinderite, zanite, ambrosium, golden amber, icestone, jade, cursed metal, nethersteel, lithium |
-| Pure (5) | 8 | cinderslime, gravitite, echo shard, adamant, energite, chromatic compound, refined radiance, shadow steel, duratium |
+| Pure (5) | 8 | cinderslime, gravitite, echo shard, adamant, energite, chromatic compound, refined radiance, starsteel, shadow steel, duratium, enderite |
 | Insanium (6, Agradditions) | 9 | titanium, tungsten, prometheum |
 
 Insanium is Mystical Agradditions' grade, registered by its own plugin in whatever order the mod scan gives: those three
 crops are made on grade 5 and moved to the grade of value 6 once every plugin has run (off without Agradditions).
 Agradditions' kept insanium crops (Nether Star, dragon egg, Gaia spirit) now pay Farming XP too (11, like ours).
 
-**Rubber.** `c:rubbers` (empty) now holds `#c:ingots/rubber`, so MA's own rubber crop opens (sifted, Act 7); its grist
+**Rubber.** `c:rubber` (the tag MA's rubber crop reads) holds `#c:ingots/rubber`, so MA's own rubber crop opens (sifted, Act 7); its grist
 and infusion recipes left the recipe rules.
 
 **Seasons.** `#mysticalagriculture:crops` and `#mysticalagriculture:seeds` are year-round in Serene Seasons: resource
@@ -391,8 +401,10 @@ crops are magic, and an infinite source that stops for winter isn't one.
 
 **Not given a crop** (each with its reason): mob and boss drops (carminite, ender slime; hunting supplies them, as for
 MA's cut mob crops); the war engines' loot-only metals (engine bronze, gunmetal, drill carbide, C8); coins; processed
-forms whose base has a crop (coke, plates, wires); materials with no item yet (resonium's salts, starsteel, verdigris,
-enderite, the Reach metals) and ChemLib's hidden arsenic and mercury: these get a row in `CROPS` when their item lands (#1010).
+forms whose base has a crop (coke, plates, wires; verdigris dust, crushed from oxidized copper, which the copper crop
+feeds); materials with no item yet (resonium's salts, verdigris alloy, the Reach metals): these get a row in `CROPS`
+when their item lands (resonium #948, verdigris alloy #934, the Reach metals #2286). Starsteel, enderite, mercury
+(`chemlib:mercury`, from the retort) and white arsenic (`chemlib:arsenic_dust`) got their items and their crops (#1010).
 
 **Design calls.** (1) Which materials get crops: every made or mined one with an item (default), or only those of a
 listed act. (2) Insanium for Act 9 metals (default) rather than pure grist with a later act. (3) Year-round resource

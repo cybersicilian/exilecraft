@@ -1,0 +1,5 @@
+{
+  "_comment": "#2881: silver comes from the globe's ore table (chemlib silver); Werewolves' silver ore never generates.",
+  "replace": true,
+  "values": []
+}

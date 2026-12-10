@@ -152,12 +152,12 @@
       "id": "vacuum",
       "act": 9,
       "problem": "Breathe on the Moon and in orbit.",
-      "test": "air",
+      "test": "standing where Create Cosmonautics marks the air as drowning (deep space, the Moon, airless heights): breath runs out unless the player wears air (#exile_core:air_supplies), checked last so nothing else overrules it (Exile Compat VacuumAir, #942)",
       "roads": [
-        {"lens": "tech", "how": "The hermetic seal implant.", "verb": "fit an implant", "by": ["celestech:implants"], "status": "wired", "issue": "#942"},
-        {"lens": "gear", "how": "A vacuum suit.", "verb": "wear a suit", "by": ["rocketnautics:vacuum_gear"], "status": "wired", "issue": "#942"},
+        {"lens": "tech", "how": "CelesTech's hermetic seal implant (Implant Table II) is worn air: it never runs out.", "verb": "fit an implant", "by": ["celestech:implants"], "status": "built"},
+        {"lens": "gear", "how": "A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air in vacuum, 2 mB a second.", "verb": "carry a tank of oxygen", "by": ["tconstruct:modifiers", "chemlib:elements"], "status": "built"},
         {"lens": "build", "how": "An airlocked room the scanner judges sealed counts as a home.", "verb": "seal a room", "by": ["exile_core:home"], "status": "designed", "issue": "#1075"},
-        {"lens": "alchemy", "how": "A held-breath draught: minutes of air from a bottle, for a dash across open vacuum.", "verb": "drink a held breath", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#942"}
+        {"lens": "alchemy", "how": "The clearbreath draught counts as worn air in vacuum, for a dash across it.", "verb": "drink before the dash", "by": ["exile_core:alchemy"], "status": "built"}
       ]
     },
     {
@@ -201,18 +201,18 @@
       "problem": "Open a Reach: deliver its tech gate's quantity.",
       "test": "a quantity delivered (reach-gates.md): stress stored in the Great Flywheel (1.57 GJ), the Mega Foundry's hearth at Blazing or above for a day, one Discharge Tower pulse of 16.4 million FE, light held at the Prism Array's focus (1,024 FE/t for a quarter day)",
       "roads": [
-        {"lens": "tech", "how": "Great Flywheel: steam or Diesel engines on its input shaft.", "verb": "burn fuel in engines", "by": ["create:steam", "createdieselgenerators:engines"], "status": "designed", "issue": "#461"},
-        {"lens": "tech", "how": "Great Flywheel: Crafts & Additions electric motors on FE from CelesTech's generators or any grid.", "verb": "turn grid power into motion", "by": ["createaddition:power"], "status": "designed", "issue": "#461"},
-        {"lens": "husbandry", "how": "Great Flywheel: a paddock of horse cranks, each draft animal walking its circle; slower, over days.", "verb": "set draft animals walking", "by": ["createhorsepower:horse_crank"], "status": "designed", "issue": "#461"},
-        {"lens": "tech", "how": "Mega Foundry: Create blaze burners on blaze cake under the hearth.", "verb": "feed caged blazes", "by": ["create:burner"], "status": "designed", "issue": "#462"},
-        {"lens": "magic", "how": "Mega Foundry: Sorcerer Blaze Burners fed from Source jars, four source tubes each to Seething.", "verb": "pipe Source to the burners", "by": ["createarscompact:sorcerer_burner", "ars_nouveau:source"], "status": "designed", "issue": "#462"},
-        {"lens": "tech", "how": "Mega Foundry: star matter in its fuel port holds the hearth at Starfire (Pyrrhium coils later do it with no fuel, #448).", "verb": "burn star matter", "by": ["celestech:stellar"], "status": "designed", "issue": "#462"},
-        {"lens": "tech", "how": "Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires.", "verb": "wire the grid to it", "by": ["oritech:power", "createaddition:power"], "status": "designed", "issue": "#463"},
-        {"lens": "magic", "how": "Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports.", "verb": "grow Resonance and pipe it in", "by": ["botania:mana", "ars_nouveau:source", "create_enchantment_industry:resonance"], "status": "designed", "issue": "#463"},
-        {"lens": "knowledge", "how": "Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar.", "verb": "catch a storm's lightning", "by": ["weather2:storms"], "status": "designed", "issue": "#463"},
-        {"lens": "tech", "how": "Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink.", "verb": "bounce lasers into it", "by": ["oritech:machines"], "status": "designed", "issue": "#464"},
-        {"lens": "build", "how": "Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night.", "verb": "aim a field of mirrors at the sun", "by": ["exile_frontier:reach_gates", "weather2:storms"], "status": "designed", "issue": "#464"},
-        {"lens": "tech", "how": "Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus.", "verb": "focus a far star", "by": ["celestech:stellar"], "status": "designed", "issue": "#464"}
+        {"lens": "tech", "how": "Great Flywheel: steam or Diesel engines on its input shaft.", "verb": "burn fuel in engines", "by": ["create:steam", "createdieselgenerators:engines"], "status": "designed", "issue": "#2286"},
+        {"lens": "tech", "how": "Great Flywheel: Crafts & Additions electric motors on FE from CelesTech's generators or any grid.", "verb": "turn grid power into motion", "by": ["createaddition:power"], "status": "designed", "issue": "#2286"},
+        {"lens": "husbandry", "how": "Great Flywheel: a paddock of horse cranks, each draft animal walking its circle; slower, over days.", "verb": "set draft animals walking", "by": ["createhorsepower:horse_crank"], "status": "designed", "issue": "#2286"},
+        {"lens": "tech", "how": "Mega Foundry: Create blaze burners on blaze cake under the hearth.", "verb": "feed caged blazes", "by": ["create:burner"], "status": "designed", "issue": "#2286"},
+        {"lens": "magic", "how": "Mega Foundry: Sorcerer Blaze Burners fed from Source jars, four source tubes each to Seething.", "verb": "pipe Source to the burners", "by": ["createarscompact:sorcerer_burner", "ars_nouveau:source"], "status": "designed", "issue": "#2286"},
+        {"lens": "tech", "how": "Mega Foundry: star matter in its fuel port holds the hearth at Starfire (Pyrrhium coils later do it with no fuel, #448).", "verb": "burn star matter", "by": ["celestech:stellar"], "status": "designed", "issue": "#2286"},
+        {"lens": "tech", "how": "Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires.", "verb": "wire the grid to it", "by": ["oritech:power", "createaddition:power"], "status": "designed", "issue": "#2286"},
+        {"lens": "magic", "how": "Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports.", "verb": "grow Resonance and pipe it in", "by": ["botania:mana", "ars_nouveau:source", "create_enchantment_industry:resonance"], "status": "designed", "issue": "#2286"},
+        {"lens": "knowledge", "how": "Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar.", "verb": "catch a storm's lightning", "by": ["weather2:storms"], "status": "designed", "issue": "#2286"},
+        {"lens": "tech", "how": "Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink.", "verb": "bounce lasers into it", "by": ["oritech:machines"], "status": "designed", "issue": "#2286"},
+        {"lens": "build", "how": "Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night.", "verb": "aim a field of mirrors at the sun", "by": ["exile_frontier:reach_gates", "weather2:storms"], "status": "designed", "issue": "#2286"},
+        {"lens": "tech", "how": "Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus.", "verb": "focus a far star", "by": ["celestech:stellar"], "status": "designed", "issue": "#2286"}
       ],
       "notes": "Each gate has three roads from at least two lenses (#1131); the quantities, thresholds and roads are in reach-gates.md, and any other source of the quantity counts. Thresholds are defaults (design-calls-sweep-1130.md)."
     },

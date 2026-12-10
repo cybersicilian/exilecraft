@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.corpse;
 
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.work.Step;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,9 +36,10 @@ import org.jetbrains.annotations.Nullable;
  * A corpse that can be searched: a skeleton slumped where it fell, facing {@link #FACING}, its back to whatever it
  * leant on. Searched (used), it opens on what it carried, rolled from its loot table for each player apart, like a
  * Lootr chest ({@link LootedCorpseBlockEntity}). A structure places one with {@link #place}; it is scenery, so it
- * can't be broken and nothing bumps into it. The first one lies outside the Wake Library's door with an atlas.
+ * can't be broken and nothing bumps into it. Looked at, it shows the TAKE mark, so a player knows it can be searched
+ * ({@link #tellAt}). The first one lies outside the Wake Library's door with an atlas.
  */
-public class LootedCorpseBlock extends BaseEntityBlock {
+public class LootedCorpseBlock extends BaseEntityBlock implements Tell.Source {
     public static final MapCodec<LootedCorpseBlock> CODEC = simpleCodec(LootedCorpseBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 11, 14);
@@ -99,5 +102,11 @@ public class LootedCorpseBlock extends BaseEntityBlock {
             level.playSound(null, pos, SoundEvents.SKELETON_STEP, SoundSource.BLOCKS, 0.8f, 0.8f);
         }
         return InteractionResult.CONSUME;
+    }
+
+    /** Read at rest (cue/Tell): a corpse always says it can be searched, with the TAKE mark and no dial. */
+    @Override
+    public @Nullable Tell tellAt(ServerLevel level, BlockPos pos) {
+        return Tell.Reading.of(null, new Step.Take(net.minecraft.world.item.ItemStack.EMPTY));
     }
 }

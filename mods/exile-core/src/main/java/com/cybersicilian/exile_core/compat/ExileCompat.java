@@ -63,6 +63,7 @@ public final class ExileCompat {
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded("apothic_enchanting")) com.cybersicilian.exile_core.compat.apothic.ArcanaEnchanting.init(game);   // #2416
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
+        if (mods.isLoaded("celestech")) com.cybersicilian.exile_core.compat.celestech.HermeticSeal.init();   // worn air (#942)
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosKindSlots.init();   // perk slots, #265
         if (mods.isLoaded(TWILIGHT) && com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.get().isPresent()) {
@@ -134,6 +135,7 @@ public final class ExileCompat {
         if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
         if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);
         if (mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarActs.init();   // blood altar trains Arcana (#1030)
+        if (mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.HeldSigils.init(modBus);   // Animus' cleansing and mending sigils (#874)
         if (mods.isLoaded(VITAE) && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.vitae.DemonRealmRites.init();   // Demon Realm from the brazier (#2505)
     }
 }

@@ -15,21 +15,26 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Lets DataFixerUpper's rewrite caches go (#1047). Mods ship structure templates saved by older game versions, and each
- * one is upgraded as world generation first places it. DFU builds an optimised rewrite for every (source version,
- * type) pair it meets and keeps it in static maps for the life of the JVM: about half a gigabyte in a singleplayer
- * world of this pack, held long after the templates themselves are cached upgraded. A measured 8 GB run (30 Nov) held
- * 3.5 million DFU type objects (about 330 MB) in fewer than 10,000 cache entries, so the size bar is low: every minute,
- * once the caches pass it, this empties them (the rewrite cache, the fixer's per-version rule cache and the two
- * memo maps DFU's package-private {@code Fold} keeps for recursive types); a template met later rebuilds what it needs. The spawn area's
- * generation fills them hardest, so they are emptied once the server has started, and again on leaving a world.
- * In-flight rewrites are untouched: they live in DFU's separate pending map and re-enter the cache they finish into.
+ * Lets DataFixerUpper's rewrite caches go when memory is short (#1047). Mods ship structure templates saved by older
+ * game versions, and each one is upgraded as world generation first places it. DFU builds an optimised rewrite for every
+ * (source version, type) pair it meets and keeps it in static maps for the life of the JVM: about half a gigabyte in a
+ * singleplayer world of this pack. A measured 8 GB run (30 Nov) held 3.5 million DFU type objects (about 330 MB) in
+ * fewer than 10,000 cache entries. Emptying them every minute regardless (the first version) cost more than it saved: a
+ * fresh world exploring on 9 Dec refilled 175,000 to 363,000 rewrites between trims, so world generation kept rebuilding
+ * the same rewrites while the server fell 2 to 10 seconds behind. So the caches are emptied (the rewrite cache, the
+ * fixer's per-version rule cache and the two memo maps DFU's package-private {@code Fold} keeps for recursive types) only
+ * when {@link HeapPressure} reads the tenured heap at least {@link #PRESSURE} full, checked every minute and once the
+ * server has started, and always on leaving a world, where rebuilding costs no play. A template met later rebuilds what
+ * it needs. In-flight rewrites are untouched: they live in DFU's separate pending map and re-enter the cache they
+ * finish into.
  */
 public final class DfuCacheTrim {
     /** A minute of server ticks between checks. */
     private static final int CHECK_TICKS = 20 * 60;
     /** Entries below this are left alone: rebuilding costs more than the few megabytes they hold. */
     private static final int MIN_ENTRIES = 500;
+    /** The tenured heap's live share at which the rewrites are worth rebuilding to get the memory back. */
+    private static final double PRESSURE = 0.75;
 
     /** The caches emptied together; the rewrite cache comes first and its size decides. */
     private static List<Map<?, ?>> caches;
@@ -42,11 +47,20 @@ public final class DfuCacheTrim {
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
             if (++ticks >= CHECK_TICKS) {
                 ticks = 0;
-                trim(MIN_ENTRIES);
+                trimIfShort();
             }
         });
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> trim(0));
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> trimIfShort());
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> trim(0));
+    }
+
+    /** Empties the caches when the heap is short and they hold enough to matter; returns how many were dropped. */
+    static int trimIfShort() {
+        double fill = HeapPressure.tenuredFill();
+        if (fill < PRESSURE) return 0;
+        int dropped = trim(MIN_ENTRIES);
+        if (dropped > 0) ExileCore.LOGGER.info("Exile budget: tenured heap was {}% full", Math.round(fill * 100));
+        return dropped;
     }
 
     /** Empties the caches when they hold at least {@code min} rewrites; returns how many were dropped. */

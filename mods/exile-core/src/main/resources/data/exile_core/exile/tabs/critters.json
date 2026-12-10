@@ -7,7 +7,12 @@
     "exile_core:critters/companion",
     "exile_core:critters/bred",
     "exile_core:critters/dig_site",
-    "exile_core:critters/moa"
+    "exile_core:critters/moa",
+    "exile_core:critters/field_guide",
+    "exile_core:critters/feeder",
+    "exile_core:critters/lens",
+    "exile_core:critters/ember_net",
+    "exile_core:critters/wraptor"
   ],
   "required": [
     "exile_core:critters/net",
@@ -16,8 +21,14 @@
     "exile_core:critters/companion",
     "exile_core:critters/bred",
     "exile_core:critters/dig_site",
-    "exile_core:critters/moa"
+    "exile_core:critters/moa",
+    "exile_core:critters/field_guide",
+    "exile_core:critters/feeder",
+    "exile_core:critters/lens",
+    "exile_core:critters/ember_net",
+    "exile_core:critters/wraptor"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

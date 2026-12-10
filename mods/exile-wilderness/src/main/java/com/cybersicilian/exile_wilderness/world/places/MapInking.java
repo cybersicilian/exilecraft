@@ -85,8 +85,15 @@ public final class MapInking {
         return (byte) (colour << 2 | shade.ordinal());
     }
 
-    /** Plain land; ink on a pixel by water and on the one you stand on. Ink already down (a path) stays. */
+    /**
+     * Plain land; ink on a pixel by water and on the one you stand on. Ink already down (a path) stays, and so does a
+     * pixel drawn finer by someone with the terrain layer ({@link MapInk#finerThanOutline}, #520).
+     */
     private static byte outline(ServerPlayer player, MapItemSavedData data, int px, int pz, int bpp) {
+        byte had = data.colors[px + pz * 128];
+        if (MapInk.finerThanOutline((had & 0xFF) >> 2, MapInk.Shade.values()[had & 3], MapColor.SAND.id, WATER)) {
+            return had;
+        }
         boolean you = Math.floorDiv(player.getBlockX() - data.centerX, bpp) + 64 == px
                 && Math.floorDiv(player.getBlockZ() - data.centerZ, bpp) + 64 == pz;
         if (you || data.colors[px + pz * 128] == INK || water(data, px - 1, pz) || water(data, px + 1, pz)

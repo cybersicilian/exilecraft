@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_legends"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#exile_core:floods",
+  "features": "exile_ores:wet_stone_wet",
+  "step": "underground_ores"
+}

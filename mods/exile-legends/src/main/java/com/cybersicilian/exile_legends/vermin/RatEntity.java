@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * {@code exile_legends:rat}: a small pest that comes to open food. It runs from cats, goes straight for the store
  * it was drawn to, spoils what it reaches, and bites only when cornered, sometimes passing on food poisoning.
- * Placeholder look: the silverfish model and texture (art need: a rat model and texture).
+ * Its look is Exile Core's rat remodel in black (the silverfish only where that is missing).
  */
 public class RatEntity extends Monster {
     private BlockPos store;

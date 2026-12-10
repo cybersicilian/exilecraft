@@ -6,6 +6,7 @@ import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.RealmLands;
 import com.cybersicilian.exile_wilderness.world.drainage.Drainage;
+import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import java.util.Locale;
 import java.util.Optional;
@@ -70,5 +71,10 @@ final class RealmSurveyor implements LandSurveyor {
     public Optional<String> regionAt(ServerLevel level, BlockPos at) {
         Geography geo = Places.of(level);
         return geo == null ? Optional.empty() : geo.keyNow(at.getX(), at.getZ()).map(k -> k.id());
+    }
+
+    @Override
+    public Optional<String> landmarkAt(ServerLevel level, BlockPos at) {
+        return LandmarkDiscovery.nameAt(level, at);
     }
 }

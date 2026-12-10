@@ -8,7 +8,15 @@
     "exile_core:kitchen/feast",
     "exile_core:kitchen/chocolate",
     "exile_core:kitchen/far_cuisine",
-    "exile_core:kitchen/end_cuisine"
+    "exile_core:kitchen/end_cuisine",
+    "exile_core:kitchen/board",
+    "exile_core:kitchen/pot",
+    "exile_core:kitchen/pizza",
+    "exile_core:kitchen/pierogi",
+    "exile_core:kitchen/spirits",
+    "exile_core:kitchen/sky_larder",
+    "exile_core:kitchen/dross",
+    "exile_core:kitchen/nutwork"
   ],
   "required": [
     "exile_core:kitchen/stove",
@@ -18,8 +26,17 @@
     "exile_core:kitchen/feast",
     "exile_core:kitchen/chocolate",
     "exile_core:kitchen/far_cuisine",
-    "exile_core:kitchen/end_cuisine"
+    "exile_core:kitchen/end_cuisine",
+    "exile_core:kitchen/board",
+    "exile_core:kitchen/pot",
+    "exile_core:kitchen/pizza",
+    "exile_core:kitchen/pierogi",
+    "exile_core:kitchen/spirits",
+    "exile_core:kitchen/sky_larder",
+    "exile_core:kitchen/dross",
+    "exile_core:kitchen/nutwork"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

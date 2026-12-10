@@ -339,8 +339,8 @@
     {
       "id": "immersive_melodies:lute",
       "act": 4,
-      "change": "hook",
-      "skill": "summoning",
+      "change": "recipe",
+      "skill": "construction",
       "level": 22,
       "station": "exile:carpentry_bench"
     },
@@ -385,8 +385,8 @@
     {
       "id": "immersive_melodies:trumpet",
       "act": 1,
-      "change": "hook",
-      "skill": "summoning",
+      "change": "recipe",
+      "skill": "smithing",
       "level": 5,
       "station": "exile:forge"
     },

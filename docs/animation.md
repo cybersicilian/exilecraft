@@ -33,7 +33,7 @@ so lanes never edit each other's files:
 | First-person rules | `assets/exile/punchy_rules/<lane>.json` (`{"rules": [...]}`: `kind`, `conditions`, `moments`, `camera_kicks`; rules cannot bind clips) |
 | First-person compat | `assets/punchy/compat/exile_<lane>.json`: item groups (`match` by `tags`/`items`), `customAnimation` (attack, mining, useItem, eating, drinking, `triggerable` with `"on": "exile:..."`), `betterCombat` `melee_combo`. Punchy! reads compat only under `assets/punchy/` or `assets/minecraft/`, never the `exile` namespace |
 | Third-person clips | `assets/punchy_moves/animations/exile/<lane>/*.json` (later path wins over Fluid & Foolish's same-named clip) |
-| Third-person compat | `assets/punchy_moves/compat/exile_<lane>.json` (`"format_version": 2`; one error drops the whole file). Groups are Moves' fixed names (PICKAXE, SWORD, CONSUMABLE, ...) chosen by vanilla tags; anything else goes under `items` by exact id. Moves cannot hear `exile:` moments or conditions |
+| Third-person compat | `assets/punchy_moves/compat/exile_<lane>.json` (`"format_version": 2`; one error drops the whole file). Groups are Moves' fixed names (PICKAXE, SWORD, CONSUMABLE, ...) chosen by vanilla tags; anything else goes under `items` by exact id. Moves cannot hear `exile:` moments or conditions. Moves' only Java API is `punchymoves.api.client.AnimationIntent` (`register(player -> Kind)`, Kind `UNSPECIFIED`/`BASE_MOVEMENT`/`SPECIAL_ACTION`): it tells Moves to yield to another animator and plays no clips (checked in the 1.1 jar) |
 | Faces | `assets/punchy_moves/faces/looks/exile_*`, `shapes/exile_*` |
 
 Clips are Bedrock `"format_version": "1.8.0"` keyframes; Punchy! Studio (F6, Ctrl+E) exports them, and its
@@ -61,7 +61,8 @@ Blockbench rig export takes the look kit's species bodies.
   never sent.
 - **`Moves.moment`, `condition` and `play` are local.** They animate your own first-person hands; other players
   never see them, and Moves (third person) cannot hear them. A beat others must see (a forge strike, a ladle stir)
-  has to show as shared state (a swing, item use, a pose) or come from a server packet to watchers; the gap is
+  has to show as shared state (a swing, item use, a pose) or come from a server packet to watchers, posed by our own
+  renderer with `AnimationIntent` set to `SPECIAL_ACTION` so Moves yields; the gap is
   [#2893](https://github.com/cybersicilian/exilecraft/issues/2893).
 
 ## Lane 1: hands (done unbuilt, 2026-12-09)
@@ -186,7 +187,8 @@ Moves' own riding, seat, climbing and swimming actions and the emote wheel, whic
 | Horses, donkeys, mules, camels, llamas | Moves `mount_state` | none | `saddle_rest`, `saddle` |
 | Seats (`*:seat`, `*:chair`, `*:bench`, `*:stool`) | Moves `sitting_state` | none | `seat`, idle `seat_breathe` |
 | Ladders, vines, ropes | Moves `climbing` (vertical_delta clock) | `rope_grab` on `living/rope_grab` (rope = `#exile:living/ropes`) | `climbing`, hand over hand |
-| Swimming, treading water | Moves `swimming` | `splash_in` on entering | `swim_surface`, `swim_under`, `treading` |
+| Swimming, treading water | Moves `swimming` | `splash_in` on entering, only slower than a dive (below) | `swim_surface`, `swim_under`, `treading` |
+| A long fall into water or lava | Dive in (both sides, through playerAnimator, so everyone sees it): falling faster than its `triggerSensitivity` (0.615 blocks a tick, about a three-block drop) over fluid at least `triggerDepth` (2) deep | none: `LivingMoves` skips `splash_in` when Dive in is loaded and the entry is that fast (#2899) | Dive in's `dive`, `lava_dive` |
 | Wheelbarrow, hand cart | `CartControls` use (`living/take_hold`, sneak-use `living/tip_barrow`); held `living/pushing_barrow`, `pulling_cart`, `hauling_heavy` (load ≥ ½) | `take_hold`, `tip_barrow` + camera kicks | Moves' walk (#2893) |
 | Carrying (Carry On) | held `living/carrying`, `carrying_heavy` (Core's weight class, or a creature); `living/lift`, `set_down` | `lift`, `set_down` + kicks | Moves' walk (#2893) |
 | Sleeping, Wake Hall pod | held `living/sleeping`, `in_pod` (`exile_frontier:cryopod`); `living/wake`, `pod_step_out` | `wake`, `pod_step_out` | vanilla poses |

@@ -29,7 +29,7 @@ Every system below is made of these pieces. Deepening one of them deepens every 
 | Heat ladder | Core `Heat.at`, kiln and furnace heat rungs | One heat quantity for fire, kiln, furnace, forge, cauldron bellows | Forge, crucible, salt pan, lab hearth, cauldron |
 | Part kit | Core `part/` (`Part`, `Moves`, `PartState`); #1842 | A use goes to the part you point at (lid, lever, drawer) and state is animated | Bench shelves, racks; sweep of the rest open (#1842) |
 | Ledger | Core `ledger/` | The drawn journal: eight chapters, recipe viewer (Craft), Diary of hints, Home cutaway, brews remembered | **Menu** by choice (2026-12-01): the one book every system writes into |
-| Surfaces framework | #38 | Act-styled panels on block faces and held items | Designed; the boards and cards above are its built half |
+| Surfaces framework | #38; rules `surface/`; docs/surfaces.md | Act-styled panels on block faces and held items | Part: machines and stations got a plate in the world plus a Dusk panel instead (#2552, #2556); the boards and cards above are the rest; the pure `Panel`/`Style` core is unused |
 
 ## 2. Inventory
 

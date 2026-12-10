@@ -2,5 +2,6 @@
   "_comment": "Commanding (docs/progression/skills-niche-10.md), fired by Exile Command skill/Commanding. order_kill: a hostile mob or raider felled by a unit under the player's orders, level 1 for a hostile, 3 for a raider. plan_raised: a block a builder raises from a plan the player drew at the post. battle_held: a town's battle ends while the player is at its post, level the hostiles felled in it (at most 5); a battle where nothing fell trains no one.",
   "exile_command:order_kill": { "skill": "commanding", "xp": 2, "per_level": 2 },
   "exile_command:plan_raised": { "skill": "commanding", "xp": 2 },
-  "exile_command:battle_held": { "skill": "commanding", "xp": 6, "per_level": 4 }
+  "exile_command:battle_held": { "skill": "commanding", "xp": 6, "per_level": 4 },
+  "exile_command:repair_defence": { "skill": "siegecraft", "xp": 2, "_why": "a player putting back a block mobs, blasts or fire broke (role/DamageLedger) with the same block while its town is at battle; the gap is struck off as it is placed, so each pays once (#915)" }
 }

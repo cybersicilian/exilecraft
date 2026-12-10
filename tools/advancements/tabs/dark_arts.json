@@ -88,6 +88,67 @@
           "match": "neovitae:dungeon"
         }
       ]
+    },
+    "focus": {
+      "parent": "servant",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "icon": "goety:empty_focus",
+      "title": "A focus",
+      "description": "A wand that does one thing is a stick. A focus changes what the wand does, and a bag holds them all.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "goety:empty_focus|goety:focus_bag"
+        }
+      ]
+    },
+    "bloodstone": {
+      "parent": "blood_altar",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "icon": "neovitae:bloodstone",
+      "title": "Bloodstone",
+      "description": "The altar writes itself into the walls of the room. After that, it's the room that holds the blood.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "neovitae:bloodstone|neovitae:bloodstone_brick"
+        }
+      ]
+    },
+    "bolting": {
+      "parent": "focus",
+      "after": [
+        "exile_frontier:warden/root"
+      ],
+      "icon": "goety:bolting_focus",
+      "title": "Lightning on a leash",
+      "description": "A focus for a storm that obeys. It still scares me.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "goety:bolting_focus|goety:electrocute_focus|goety:blizzard_focus|goety:cyclone_focus"
+        }
+      ]
+    },
+    "flight": {
+      "parent": "bolting",
+      "after": [
+        "exile_frontier:above_the_sky/root"
+      ],
+      "frame": "goal",
+      "icon": "goety:flying_focus",
+      "title": "Flight",
+      "description": "The last of the foci, and the one the books are wary of. I wasn't meant to leave the ground.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "goety:flying_focus"
+        }
+      ]
     }
   }
 }

@@ -49,6 +49,10 @@ public final class ExileGenomics {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<PlantedGenes>> HAND_POLLEN =
             ATTACHMENTS.register("hand_pollen", () -> AttachmentType.builder(PlantedGenes::new)
                     .serialize(PlantedGenes.CODEC, p -> !p.isEmpty()).build());
+    /** Failed mutation tries per field (#1013, {@link CropMutations}). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<CropMutations.Tries>> MUTATION_TRIES =
+            ATTACHMENTS.register("mutation_tries", () -> AttachmentType.builder(CropMutations.Tries::new)
+                    .serialize(CropMutations.Tries.CODEC, t -> !t.isEmpty()).build());
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<CropHarvest>> CROP_HARVEST =
             LOOT_MODIFIERS.register("crop_harvest", () -> CropHarvest.CODEC);
     public static final DeferredItem<BreedersLoupe> BREEDERS_LOUPE = ITEMS.registerItem("breeders_loupe", BreedersLoupe::new);
@@ -59,6 +63,7 @@ public final class ExileGenomics {
     public ExileGenomics(IEventBus modBus, ModContainer container) {
         PlantedGenes.type = PLANTED;
         PlantedGenes.pollen = HAND_POLLEN;
+        CropMutations.Tries.type = MUTATION_TRIES;
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         LOOT_MODIFIERS.register(modBus);

@@ -1,7 +1,8 @@
 # name: Hesk
 # Demo of the switches added on 2026-12-04 (#2154): dual number on nouns, pronouns and verbs; progressive and
 # perfect aspect; evidentials cued by "reportedly" and "apparently"; object complements ("left the hall empty");
-# a long place phrase fronted before the subject. Verb-final, postpositions.
+# a long place phrase fronted before the subject. Verb-final, postpositions; a relative clause goes before its
+# noun, its last word marked -ne (#2204).
 # order: SXOV
 # np: of owner det num adj N
 # adposition: post
@@ -30,6 +31,8 @@
 # person.1du: -wa
 # person.3du: -ka
 # copula.past: hen
+# relative.place: before
+# relative.mark: -ne
 # digits: nul en tu ri va pe se ko ok no
 [nouns]
 king = tor
@@ -60,6 +63,11 @@ she = to
 her = to
 they = tai
 them = tai
+who = tov
+whom = tov
+what = sanel
+[adverbs]
+where = sadai
 [determiners]
 both = ul
 [prepositions]
@@ -91,3 +99,16 @@ The hall was empty. => Mesk vash hen.
 The queen of the king slept. => Tori sav nenta.
 In the great hall of the old king the queen slept. => Gel tori hav meskde sav nenta.
 In the old hall of two kings, the queen built the great oak. => Tu toradi gel meskde sav hav durno makta.
+What did the king build? => Tor sanelo makta?
+Who built the hall? => Tov mesko makta?
+Whom did the queen see? => Sav tovo hulta?
+What will the kings build? => Torek sanelo maksuru?
+Where did the king sleep? => Tor sadai nenta?
+The king who built the hall slept. => Mesko maktane tor nenta.
+The kings who built the hall slept. => Mesko maktarune torek nentaru.
+The king saw the hall that the queen built. => Tor sav maktane mesko hulta.
+The hall that the king built was old. => Tor maktane mesk gel hen.
+The queen saw the king who slept. => Sav nentane toro hulta.
+The king, who built the hall, slept. => Mesko maktane tor nenta.
+The queen who was old slept. => Gel henne sav nenta.
+The king who built the hall saw the queen who slept. => Mesko maktane tor nentane savo hulta.

@@ -27,7 +27,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * Exploration's Core Samples (richness on IE's core sample, {@code mixin.compat.ie.CoresampleRichnessMixin}) and Reading's
  * Squint and Bookmark ({@code reading.client.LegibleText}, {@code reading.client.Bookmarks}), and Navigation's Star Bearing and
  * Back Bearing (Exile Wilderness's compass card), Observation's Long Look ({@code compat.jade.ObservationClient}), and
- * Self Awareness's Gut Feeling, Pins and Needles and Body Clock ({@code hud.client.InnerEar}). Same shape
+ * Self Awareness's Gut Feeling, Pins and Needles and Body Clock ({@code hud.client.InnerEar}), and Agility's Ledge Hang
+ * (ParCool's stamina lives on the client, {@code compat.movement.ParCoolStamina}). Same shape
  * as {@code combat.AimSync}. Any perk the client must know joins {@link #CLIENT_PERKS}.
  */
 public record FightSync(List<String> perks) implements CustomPacketPayload {
@@ -39,7 +40,8 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
             NavigationPerks.STAR_BEARING, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
             Precision.RULE_OF_THUMB, Precision.DEAD_RECKONING,
-            Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK);
+            Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
+            com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG);
 
     public static final Type<FightSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fight_perks"));
     public static final StreamCodec<FriendlyByteBuf, FightSync> CODEC = StreamCodec.composite(

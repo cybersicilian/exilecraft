@@ -134,11 +134,10 @@ public final class SleeperArrival {
         }
         CompoundTag body = stored.map(CompoundTag::copy).orElseGet(() -> player.saveWithoutId(new CompoundTag()));
         carryAccount(awake, body);
+        stampId(body, target, choice.kind() == Kind.NEW);
         player.getAdvancements().reload(server.getAdvancements());
         player.load(body);
         EventHooks.firePlayerLoadingEvent(player, io, account.toString());
-        CharacterData d = player.getData(Characters.DATA);
-        if (d.id == null || choice.kind() == Kind.NEW) d.id = target;   // a body saved before ids existed takes the register's
         if (choice.kind() == Kind.WAKE) {
             roster.wake(target);
         } else if (leaving) {   // the newborn's line now, so the one leaving isn't awake; otherwise it joins at login (Sleepers)
@@ -168,6 +167,21 @@ public final class SleeperArrival {
         return roster.sleepers().stream().filter(s -> s.created() && !s.id().equals(leaving))
                 .max(Comparator.comparingLong(Roster.Sleeper::lastAwake))
                 .map(s -> new Choice(Kind.WAKE, s.id())).orElse(new Choice(Kind.NEW, null));
+    }
+
+    /**
+     * Writes the character id into the body before it is read: a body saved before ids existed (or a newborn's,
+     * {@code always}) takes the register's. Done on the tag because the player has no connection yet: creating the
+     * synced attachment with {@code getData} would send it, and the null connection refused the join ("Invalid player
+     * data", 2026-12-09).
+     */
+    private static void stampId(CompoundTag body, UUID target, boolean always) {
+        String key = String.valueOf(NeoForgeRegistries.ATTACHMENT_TYPES.getKey(Characters.DATA.get()));
+        CompoundTag all = body.getCompound(AttachmentHolder.ATTACHMENTS_NBT_KEY);
+        CompoundTag data = all.getCompound(key);
+        if (always || !data.hasUUID("id")) data.putUUID("id", target);
+        all.put(key, data);
+        body.put(AttachmentHolder.ATTACHMENTS_NBT_KEY, all);
     }
 
     /** The character id kept in a saved body, or the account's for a body from before ids (the first character's). */

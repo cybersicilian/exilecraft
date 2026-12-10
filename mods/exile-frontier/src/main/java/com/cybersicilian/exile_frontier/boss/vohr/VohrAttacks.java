@@ -95,6 +95,10 @@ final class VohrAttacks {
         this.combos = new VohrCombos(her, this);
     }
 
+    VohrCombos combos() {
+        return combos;
+    }
+
     /**
      * Server, every tick after her blows have landed: flies the spike and draws a live reap's shadows; dances the string
      * on, or opens the next when she has rested.

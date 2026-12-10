@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "exile_core:block/loose_iron"
+      },
+      {
+        "model": "exile_core:block/loose_iron",
+        "y": 90
+      },
+      {
+        "model": "exile_core:block/loose_iron",
+        "y": 180
+      },
+      {
+        "model": "exile_core:block/loose_iron",
+        "y": 270
+      }
+    ]
+  }
+}

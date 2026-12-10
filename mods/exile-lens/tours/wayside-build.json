@@ -282,6 +282,74 @@
           ]
         }
       ]
+    },
+    {
+      "name": "tuning_tower",
+      "phases": [
+        {
+          "commands": [
+            "tp @s ~30 200 ~-10"
+          ],
+          "wait_ticks": 60
+        },
+        {
+          "commands": [
+            "@ground 0 0 0"
+          ],
+          "wait_ticks": 20
+        },
+        {
+          "commands": [
+            "exile_wilderness build tuning_tower"
+          ],
+          "wait_ticks": 20
+        },
+        {
+          "commands": [
+            "tp @s ~13 ~4 ~13"
+          ],
+          "wait_ticks": 10
+        },
+        {
+          "commands": [
+            "@ground 12 135 8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "workshop_ruin",
+      "phases": [
+        {
+          "commands": [
+            "tp @s ~30 200 ~-10"
+          ],
+          "wait_ticks": 60
+        },
+        {
+          "commands": [
+            "@ground 0 0 0"
+          ],
+          "wait_ticks": 20
+        },
+        {
+          "commands": [
+            "exile_wilderness build workshop_ruin"
+          ],
+          "wait_ticks": 20
+        },
+        {
+          "commands": [
+            "tp @s ~10 ~ ~10"
+          ],
+          "wait_ticks": 10
+        },
+        {
+          "commands": [
+            "@ground 9 135 16"
+          ]
+        }
+      ]
     }
   ]
 }

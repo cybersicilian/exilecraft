@@ -34,4 +34,10 @@ public interface Plan {
 
     /** The skill assembling it trains: Smithing for tools, Gunsmithing for guns (#548). */
     default com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.SMITHING; }
+
+    /**
+     * A niche act the bench also credits when the joint locks, its row in {@code act_xp} saying which skill: a
+     * salvage trains Salvage (#1008). None for a plain build.
+     */
+    default java.util.Optional<ResourceLocation> act() { return java.util.Optional.empty(); }
 }

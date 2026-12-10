@@ -232,7 +232,7 @@ botania,botania:rune_of_lust,Rune of Lust,item,6,two mana diamonds and mana quar
 botania,botania:rune_of_pride,Rune of Pride,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:rune_of_sloth,Rune of Sloth,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
 botania,botania:rune_of_wrath,Rune of Wrath,item,6,two mana diamonds and mana quartz on the apparatus (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
-botania,botania:lexica_botania,Lexica Botania,item,0,a book and a sapling,,,,hook,core-hook,The Ledger (#45),Guide books stay until the Ledger holds them (rule 11). Tracked: #45.
+botania,botania:lexica_botania,Lexica Botania,item,0,a book and a sapling,,,,keep,none,,"verb: read: Botania's guide, shelved in the Wake Hall library (exile/library/mod_guides.json) and placeable as a book (DESIGN-CALLS, 1 Dec library). Guide books stay until the Ledger holds them (rule 11), as Ars' notebook does; #45 (lore books) closed without moving its pages"
 botania,botania:lexica_botania_elven,Elven Lexica Botania,item,-,removed,,,,cut,datapack,lexica_botania,Made only by the elven trade
 botania,botania:wand_of_the_forest*,Wand of the Forest,item,3,livingwood twigs and petals,,arcana,15,keep,datapack,,Binds flowers and spreaders
 botania,botania:wand_of_the_elven_forest*,Wand of the Elven Forest,item,6,dreamwood twigs and petals,,,,keep,datapack,,

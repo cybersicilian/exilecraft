@@ -28,9 +28,15 @@ public enum LandmarkKind {
     /** Replaces the pillager outpost: a Hollowed watchtower, its sigil, its tents and its captive. */
     HOLLOWED_WATCH("hollowed_watch", LandmarkNames.Culture.HOLLOWED, List.of("%s Watch", "Hollowed Watch at %s", "Watchtower of %s"),
             13, 10, 26, 0, HollowedWatchBuilder::build),
+    /** Replaces the woodland mansion: a Hollowed manor of dark oak, held by evokers and vindicators. */
+    HOLLOWED_HALL("hollowed_hall", LandmarkNames.Culture.HOLLOWED, List.of("%s Manor", "Hollowed Hall of %s", "%s Hall"),
+            13, 8, 20, 0, HollowedHallBuilder::build),
     /** Replaces the desert pyramid: an Artificer reliquary half drowned in sand, its vault sealed with a trap. */
     RELIQUARY("reliquary", LandmarkNames.Culture.ARTIFICER, List.of("Reliquary of %s", "Sand Reliquary at %s", "%s Tomb"),
             13, 16, 14, 0, ReliquaryBuilder::build),
+    /** A settlers' bell tower half-drowned in swamp shallows, its bell still hung (the Tolling Ring). */
+    BELL_TOWER("bell_tower", LandmarkNames.Culture.SETTLER, List.of("%s Bell Tower", "Drowned Bell of %s", "Belfry at %s"),
+            6, 14, 14, 6, BellTowerBuilder::build),
     /** Replaces the igloo: a trapper's lodge sunk in the snow, with a cold cellar under the floor. */
     TRAPPER_LODGE("trapper_lodge", LandmarkNames.Culture.SETTLER, List.of("%s Lodge", "Trapper's Lodge at %s", "%s Fur Post"),
             9, 10, 10, 0, TrapperLodgeBuilder::build),
@@ -54,6 +60,10 @@ public enum LandmarkKind {
     RELAY_PYLON("relay_pylon", LandmarkNames.Culture.ARTIFICER, List.of("%s Relay"), 40, 4, 14, Siting.WAYSIDE_HIGH, RelayPylonBuilder::build),
     /** A surveyor's post fallen in: a cold lamp, a chart table and the last survey note. */
     SURVEY_POST("survey_post", LandmarkNames.Culture.ARTIFICER, List.of("Survey Post %s"), 5, 4, 7, Siting.WAYSIDE_FLAT, SurveyPostBuilder::build),
+    /** A tuning tower sunk in its rubble on the high ground, its bell frame empty: the Tolling Ring hung there (#43). */
+    TUNING_TOWER("tuning_tower", LandmarkNames.Culture.ARTIFICER, List.of("%s Tower"), 7, 10, 18, Siting.WAYSIDE_HIGH, TuningTowerBuilder::build),
+    /** A roofless Artificer workshop: a cracked kiln, gearwork seized mid-fit, a day book that stops mid-sentence (#43). */
+    WORKSHOP_RUIN("workshop_ruin", LandmarkNames.Culture.ARTIFICER, List.of("%s Works"), 6, 6, 7, Siting.WAYSIDE_FLAT, WorkshopRuinBuilder::build),
 
     // The Welkin's summits (docs/welkin.md, "Summits"): sited on a great peak's top by their structure's "summit"
     // field and titled with the peak's own name from the overworld's geography.

@@ -66,6 +66,9 @@ class Grammar:
         self.s_first = self.obj != "none" or g["order"].index("S") < g["order"].index("O")
         self.q_end = g["question"].get("at", "end") == "end"
         self.x_after_s = g["order"].index("S") < g["order"].index("X")
+        o = g["order"]  # a question word fronted with no object case to tell it (#2956): "what the king built?"
+        self.wh_bare = g.get("wh", {}).get("at") == "front" and self.obj == "none" and \
+            o.index("S") < o.index("V") < o.index("O")
         self.cases = s.cases()
 
     def side(self, kind: str) -> str:
@@ -96,7 +99,7 @@ def layout(V, P: int, SLOTS: int, K: int, n_slots: int) -> Layout:
         prior_bare c_v c_cop c_cop_past c_cop_fut c_cop_neg c_mod c_q c_vneg
         hz_S hz_O hz_X s_pl s_1s n_and needcop copular cnt_pl comp
         R_art is_def is_indef artish nl_isn nr_isn ph_and prior_left ph_def ph_indef h_def h_indef
-        m_prog m_perf m_du""".split()
+        m_prog m_perf m_du prior_wh wh_pre""".split()
     for f in flags:
         L.add(f)
     for name, n in (("nl_oh", P), ("nr_oh", P), ("head_oh", P), ("clause_r", P), ("ph_case", C), ("ph_gown", P),
@@ -335,7 +338,8 @@ def block_d(L: Layout, G: Grammar) -> Block:
                      ("ph_def", "h_def"), ("ph_indef", "h_indef")):
         read.route(src, dst)
     prior = HeadBuilder(L, "bare_before").bilinear("clause_r", "clause_r", np.eye(P, dtype=DT) * 2 * B) \
-        .bilinear("pos_oh", "pos_oh", table("before")).const("bare", B).const("bos", HAS).route("bare", "prior_bare")
+        .bilinear("pos_oh", "pos_oh", table("before")).const("bare", B).const("bos", HAS).route("bare", "prior_bare") \
+        .route("k_wh", "prior_wh")
     hasgen = HeadBuilder(L, "has_of").bilinear("pos_oh", "ph_gown", np.eye(P, dtype=DT) * 2 * B) \
         .const("is_gen", B).const("bos", HAS).route("is_gen", "ph_hasgen")
     later = HeadBuilder(L, "bare_after").bilinear("clause_r", "clause_r", np.eye(P, dtype=DT) * 2 * B) \
@@ -348,7 +352,11 @@ def block_d(L: Layout, G: Grammar) -> Block:
     opener = HeadBuilder(L, "clause_opener").bilinear("clause_r", "pos_oh", np.eye(P, dtype=DT) * B) \
         .route("imp_open", "c_imp")
     and_next = _step(L, "next_and", "next", [("npand", "n_and")])  # "the king and ...": the first of two joined
-    heads = [read, prior, hasgen, later, obj_later, left, opener, and_next,
+    # a bare phrase later in the clause with no verb ahead of it: what a fronted question object leaves (#2956)
+    pre = HeadBuilder(L, "bare_before_verb").bilinear("clause_r", "clause_r", np.eye(P, dtype=DT) * 2 * B) \
+        .bilinear("pos_oh", "pos_oh", table("after")).const("bare", B).const("lv", -2 * B) \
+        .route("bare", "wh_pre")
+    heads = [read, prior, hasgen, later, obj_later, left, opener, and_next, pre,
              _clause_has(L, "clause_verb", "R_v", [("R_v", "c_v"), ("m_tense", "c_vtense"), ("m_neg", "c_vneg")]),
              _clause_has(L, "clause_copula", "k_cop", [("k_cop", "c_cop"), ("k_cop_past", "c_cop_past"),
                                                        ("k_cop_fut", "c_cop_fut"), ("m_neg", "c_cop_neg")]),
@@ -357,8 +365,17 @@ def block_d(L: Layout, G: Grammar) -> Block:
     s1 = Logic(L)  # roles, on nouns: by case first; bare phrases in the order the spec says S and O come
     first, second = ("hz_S", "hz_O") if G.s_first else ("hz_O", "hz_S")
     base = [("R_n",), ("!", "is_gen")]
-    s1.term(base + [("bare",), ("!", "ph_and"), ("!", "prior_bare")], (first, 0, 1))
-    s1.term(base + [("bare",), ("!", "ph_and"), ("prior_bare",)], (second, 0, 1))
+    lone, after = base + [("bare",), ("!", "ph_and"), ("!", "prior_bare")], base + [("bare",), ("!", "ph_and"), ("prior_bare",)]
+    if G.wh_bare:  # "Elav lo rev facit?": a question word with another bare phrase before the verb is the object
+        s1.term(lone + [("!", "k_wh")], (first, 0, 1))
+        s1.term(lone + [("k_wh",), ("!", "wh_pre")], (first, 0, 1))
+        s1.term(lone + [("k_wh",), ("wh_pre",)], (second, 0, 1))
+        s1.term(after + [("!", "prior_wh")], (second, 0, 1))
+        s1.term(after + [("prior_wh",), ("lv",)], (second, 0, 1))
+        s1.term(after + [("prior_wh",), ("!", "lv")], (first, 0, 1))
+    else:
+        s1.term(lone, (first, 0, 1))
+        s1.term(after, (second, 0, 1))
     s1.term(base + [("bare",), ("ph_and",), ("!", "prior_left")], (first, 0, 1))  # the same role as the noun before
     s1.term(base + [("bare",), ("ph_and",), ("prior_left",)], (second, 0, 1))
     s1.term(base + [("o_head",)], ("hz_O", 0, 1))

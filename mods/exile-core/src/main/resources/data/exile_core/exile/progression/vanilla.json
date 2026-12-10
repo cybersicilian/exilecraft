@@ -7922,7 +7922,7 @@
     {
       "id": "minecraft:redstone_block",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 5,
       "station": "exile:forge"

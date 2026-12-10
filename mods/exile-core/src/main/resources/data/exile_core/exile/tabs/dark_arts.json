@@ -5,15 +5,24 @@
     "exile_core:dark_arts/servant",
     "exile_core:dark_arts/blood_altar",
     "exile_core:dark_arts/sigil",
-    "exile_core:dark_arts/demon_realm"
+    "exile_core:dark_arts/demon_realm",
+    "exile_core:dark_arts/focus",
+    "exile_core:dark_arts/bloodstone",
+    "exile_core:dark_arts/bolting",
+    "exile_core:dark_arts/flight"
   ],
   "required": [
     "exile_core:dark_arts/dark_altar",
     "exile_core:dark_arts/servant",
     "exile_core:dark_arts/blood_altar",
     "exile_core:dark_arts/sigil",
-    "exile_core:dark_arts/demon_realm"
+    "exile_core:dark_arts/demon_realm",
+    "exile_core:dark_arts/focus",
+    "exile_core:dark_arts/bloodstone",
+    "exile_core:dark_arts/bolting",
+    "exile_core:dark_arts/flight"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

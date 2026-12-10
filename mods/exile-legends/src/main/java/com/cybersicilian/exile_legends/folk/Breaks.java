@@ -85,9 +85,17 @@ public final class Breaks {
         }
     }
 
-    /** What the rules ask of the world: where someone could go (empty: nowhere, or they may not), and who is kin. */
-    public record Around(Function<Townsperson, Optional<UUID>> road, BiPredicate<UUID, UUID> kin) {
+    /**
+     * What the rules ask of the world: where someone could go (empty: nowhere, or they may not), who is kin, and who
+     * shares a home (their beds in one house), which makes ties as shared work does.
+     */
+    public record Around(Function<Townsperson, Optional<UUID>> road, BiPredicate<UUID, UUID> kin,
+                         BiPredicate<UUID, UUID> housemates) {
         public static final Around NOWHERE = new Around(p -> Optional.empty(), (a, b) -> false);
+
+        public Around(Function<Townsperson, Optional<UUID>> road, BiPredicate<UUID, UUID> kin) {
+            this(road, kin, (a, b) -> false);
+        }
     }
 
     public enum Step { SIGN, BREAK, FOUGHT, HEADED_OFF }

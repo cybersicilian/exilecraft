@@ -37,6 +37,11 @@ public interface LandSurveyor {
     /** The region at a place, as {@code Land.regionKey} has it. */
     Optional<String> regionAt(ServerLevel level, BlockPos at);
 
+    /** The name of the mapped landmark a place lies in (the Chronicle's place name before its region, #157); empty if none. */
+    default Optional<String> landmarkAt(ServerLevel level, BlockPos at) {
+        return Optional.empty();
+    }
+
     LandSurveyor NONE = new LandSurveyor() {
         @Override
         public Optional<CompletableFuture<LandSurvey>> survey(MinecraftServer server, Progress progress) {

@@ -80,7 +80,7 @@ b:dig_speed=ore_pick+haste b:hand_ore=ore+plus b:underwater=ore_pick+wave
 tap_test=ore_pick+ear assayer=ore+scroll dowsing=pump_valve+eye vein_map=map+pick lodestar=star_big+pick
 lamp_hook=helm+spark cave_sense=cave_mouth+out gas_nose=nose+alert dust_mask=mask+fume stoneheart=eye+moon
 tunneler=ore_pick+right clean_break=brick_pair+check vein_chaser=ore+link blast_charges=dynamite+pick survey_stakes=banner+pick
-float=ore+down gossan=ore+leaf chalk_marks=brick_pair+left pebble_drop=pit+ear stone_stairs=platform_stairs+pick shoring=log+shield
+float=ore+down gossan=ore+leaf way_back=footprints+left pebble_drop=pit+ear stone_stairs=platform_stairs+pick shoring=log+shield
 [musicianship] lute
 b:coin_busking=lute+coin
 20=ear+note 45=lute+people 70=ship+note 99=quill+note

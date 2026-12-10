@@ -1,0 +1,68 @@
+{
+  "_comment": "The Wallwright (docs/invasions-and-defense.md, What invasions leave behind; #557): a mason the Hollowed held in the muster's cage, freed by the first Hollowed Muster won (its victory flag, InvasionDefinition.victoryFlag). Sells the gate and each act's defence pieces as the acts open, the answer to each invasion's verb: the portcullis (breachers), barbed coping (climbers), the listening drum (sappers), the bound chest (thieves), the iron portcullis (the water gate) and the storm lens (fliers). Every piece stays craftable; the Wallwright is a second road, at a price.",
+  "name": "Wallwright",
+  "order": 16,
+  "arrival": {
+    "kind": "flag",
+    "flag": "invasion/hollowed_muster"
+  },
+  "slim": false,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.wallwright.greet.1",
+      "exile_frontier.wallwright.greet.2",
+      "exile_frontier.wallwright.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "mcwdoors:wooden_portcullis",
+      "count": 1,
+      "copper": 160,
+      "per_day": 2
+    },
+    {
+      "item": "exile_core:barbed_coping",
+      "count": 4,
+      "copper": 120,
+      "after": "boss/splinter_matriarch"
+    },
+    {
+      "item": "exile_core:listening_drum",
+      "count": 1,
+      "copper": 320,
+      "after": "boss/mossback_engine",
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:bound_chest",
+      "count": 1,
+      "copper": 400,
+      "after": "boss/foundry_keeper",
+      "per_day": 2
+    },
+    {
+      "item": "mcwdoors:iron_portcullis",
+      "count": 1,
+      "copper": 480,
+      "after": "boss/foundry_keeper",
+      "per_day": 1
+    },
+    {
+      "item": "exile_frontier:storm_lens",
+      "count": 1,
+      "copper": 640,
+      "after": "boss/gale_orrery",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "mason",
+    "exile_frontier:builder"
+  ],
+  "dislikes": [
+    "exile_frontier:sapper"
+  ]
+}

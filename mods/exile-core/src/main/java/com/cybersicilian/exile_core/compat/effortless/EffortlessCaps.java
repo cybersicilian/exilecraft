@@ -12,8 +12,10 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -43,6 +45,21 @@ public final class EffortlessCaps {
             int level = ExileSkills.level(p, Skill.CONSTRUCTION);
             if (inst != null && inst.getBaseValue() != level) inst.setBaseValue(level);
         });
+        game.addListener(EventPriority.LOWEST, (ServerStartedEvent e) -> noWelcome());
+    }
+
+    /**
+     * No welcome line in chat when a character spawns in (Ian, 2026-12-09). Effortless Building keeps the switch in each
+     * world's own {@code effortlessbuilding/server_config.json}, read when the server has started, so it is turned off
+     * after that read rather than in a pack config.
+     */
+    static void noWelcome() {
+        try {
+            Class<?> config = Class.forName("neoforge.nl.requios.effortlessbuilding.config.ServerConfig");
+            config.getField("showWelcomeMessage").setBoolean(config.getField("INSTANCE").get(null), false);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            ExileCore.LOGGER.warn("Effortless Building's welcome message could not be turned off: {}", ex.toString());
+        }
     }
 
     /** A survival player's Construction caps; null in creative (or before the attribute exists), leaving the config's. */

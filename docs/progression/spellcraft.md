@@ -253,6 +253,8 @@ Tier I words are made at the scribe's table, as in Ars now. Everything above tha
 - **Boss loot**: every boss drops one word, scroll or deck card of the school its act opens, as the Lich does now.
 - **Unravelling** (Skyrim's disenchanting): break a found wand, card, sentry or scroll at the Arcana bench to learn
   the words and cards in it. The item is gone; the knowledge is yours.
+  Built for Iron's scrolls (#1028, `compat/irons/ScrollUnravel`): use one on the bench and its spell goes on Iron's
+  learned list (Arcana's circle gate, a first's Arcana). Wands, sentries and Ars words are not unravelled yet.
 - **Copying** (D&D's wizard): copy a found scroll into a tome page with charged ink. An Arcana roll decides it; a
   failed copy spends the ink and keeps the scroll.
 - **Friends**: write any card you know onto a scroll and hand it over. In a pack for friends, spells are something
@@ -442,7 +444,8 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   `assets/ars_nouveau/lang` override); a school's reagent says "Component: writes Fire words". Every kept boss drops one
   word of its act (`tools/progression/generators/magic/spellcraft_words.py`: an Iron's scroll of an open school, or an
   Ars glyph whose act has come, the newly opened school weighted three to one), and Iron's library and bookshelf chests
-  hold a tier I glyph one time in four. The town Scribe's stock waits for the town act system.
+  hold a tier I glyph one time in four. The town Scribe sells eight a day of the scrolls, glyphs and deck cards its town's act has opened (#549:
+  `exile_commons` `profession_wares/scribe.json`, `world/ProfessionWares`; the town's act is the furthest-along player near it).
 - **Circles** (#552): `CircleGate` asks Channeling for casting and Arcana for writing, one circle over allowed
   (overreach, surges not yet), further refused with a line on the action bar. Iron's spellbook and imbued casts are
   checked at Iron's pre-cast (scrolls are exempt: anyone can read one); Ars sentences at Ars' cast event; inscribing an

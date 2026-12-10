@@ -219,4 +219,14 @@ class CuisineTest {
         assertTrue(Kitchen.cookSeconds(10, k, food) < Kitchen.cookSeconds(10, bare, food), "a fuller kitchen is faster");
         assertEquals(10, Kitchen.cookSeconds(10, Kitchen.scan(table, p -> null, 8), food), 1e-9);
     }
+
+    @Test
+    void savouryIngredientsRaiseTheGrade() {
+        assertEquals(1, Cuisine.flavorGrades(1, 2), "half savoury is one grade more");
+        assertEquals(1, Cuisine.flavorGrades(3, 3));
+        assertEquals(0, Cuisine.flavorGrades(1, 3), "a third savoury is not enough");
+        assertEquals(0, Cuisine.flavorGrades(0, 0));
+        assertTrue(Cuisine.withFlavor(1, 2, 2, food) > Cuisine.withFlavor(1, 0, 2, food), "the savoury dish grades higher");
+        assertEquals(food.maxGrade(), Cuisine.withFlavor(food.maxGrade(), 2, 2, food), "never past the top grade");
+    }
 }

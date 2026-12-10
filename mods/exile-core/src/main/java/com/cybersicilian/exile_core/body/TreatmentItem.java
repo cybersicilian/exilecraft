@@ -20,7 +20,8 @@ import net.minecraft.world.level.Level;
 
 /**
  * A bandage or a splint (Design tab: The body, "Treated by"). No screen: hold use to dress the part that most needs
- * it, or use it on a friend to dress theirs. Treating trains nothing; making it trains its own skill.
+ * it, or use it on a friend to dress theirs. Treating trains Warding (#915), more on a friend; making it trains its own
+ * skill.
  * <p>Warding's <b>Splint Self</b> puts your own splint on in half the time; its <b>Field Surgeon</b> dresses a second
  * part of an ally's in the same go (#2421).
  */
@@ -71,6 +72,7 @@ public final class TreatmentItem extends Item {
             return;
         }
         ExileHints.fire(healer, "exile_core:limb_treated", stack);   // the progression's "Patched up"
+        com.cybersicilian.exile_core.event.SkillActs.treated(healer, patient, stack);   // before the last one is used up
         stack.consume(1, healer);
         if (healer != patient && com.cybersicilian.exile_core.skills.ExileSkills.has(healer, FIELD_SURGEON)) ExileBody.treatNeediest(patient, treatment);
         if (healer != patient) com.cybersicilian.exile_core.skills.SoothePerks.healed(healer, patient);   // Warding's Soothe (#2421)

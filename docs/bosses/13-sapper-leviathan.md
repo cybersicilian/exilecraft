@@ -27,9 +27,9 @@ Starfall woke it hungry. Ledger margin: "Armour everywhere but where it stretche
 ## Summon and arena
 
 - **Hangar.** The Stall, buried under the Stonewood Barrens (the hangar row in the Act 9 plot), sealed behind a Cast
-  Lock until a hangar key cast from Resonant motes opens it. The Pilot, the Act 9 resident, is found in the crew room
-  off its gallery once the Leviathan falls.
-- **Call.** A **gorging cask**: four Resonant motes, sixteen raw meat of any kind and a bronze cask hoop, packed in a
+  Lock until a hangar key opens it (what the key is cast from is open: Resonant motes were dropped, #533 call 2).
+  The Pilot, the Act 9 resident, is found in the crew room off its gallery once the Leviathan falls.
+- **Call.** A **gorging cask**: sixteen raw meat of any kind and a bronze cask hoop, packed in a
   Create mixer. Rolled into the feed chute in the west wall, it tumbles into the yard, the spoil heaves, plates grind,
   and the head rises out of the floor at the anchor end (100 ticks, invulnerable, the intro card stamps *The Sapper
   Leviathan, Last Heresy*).
@@ -229,7 +229,7 @@ the bait.
 
 | Drop | First kill | Repeat |
 | --- | --- | --- |
-| Leviathan Core (keys the Act 10 tab, as the Loom Core did) | One per player present | One |
+| Leviathan Core (goes into the Stellar Cannon's frame, Ian's card 2026-12-05 on #563) | One per player present | One |
 | Carbide teeth: tungsten's form (DESIGN-CALLS C8, drill carbide folded into tungsten) | 10 to 14 | 4 to 6 |
 | Trophy part: **Sapper's jaw**, a three-pronged pickaxe head cut from its maw, with its own model | One | Never |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |

@@ -1,0 +1,5 @@
+# Additional Structures: only the keys the pack changes; NeoForge fills in every other key.
+# No update notice when a character spawns in (Ian, 2026-12-09): the pack pins its own versions.
+
+[general]
+	update-checker = false

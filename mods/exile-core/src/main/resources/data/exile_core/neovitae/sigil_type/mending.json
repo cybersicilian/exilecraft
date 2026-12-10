@@ -1,0 +1,8 @@
+{
+  "effect": {
+    "type": "exile_core:mending",
+    "every": 40,
+    "points": 1
+  },
+  "lp_cost_active": 150
+}

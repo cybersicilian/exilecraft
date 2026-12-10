@@ -13,6 +13,9 @@ import net.neoforged.bus.api.IEventBus;
  * automation and stays silent.
  *
  * <p>Laser power (#1104): the quantum link and spatial IO run only on a beam ({@code compat/ae2/Ae2Beams}).
+ *
+ * <p>Wireless resupply (#543): a carried or worn wireless terminal in range refills empty ammo slots from its network
+ * ({@code compat/ae2/WirelessResupply}).
  */
 final class Ae2Compat {
     private Ae2Compat() {}
@@ -20,5 +23,6 @@ final class Ae2Compat {
     static void init(IEventBus game) {
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.
         com.cybersicilian.exile_core.compat.ae2.Ae2Beams.init(game);
+        com.cybersicilian.exile_core.compat.ae2.WirelessResupply.init(game);
     }
 }

@@ -22,7 +22,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Every wayside kind builds on open ground, in each facing, with the things that make it what it is: the camp's
  * dead fire and pack, the shrine's candles, the well's water at the bottom of its shaft, the stand's ladder, bees
- * in the apiary's hives, a flock in the fold, copper pylons in a line, and the survey note on its lectern. Each is
+ * in the apiary's hives, a flock in the fold, copper pylons in a line, the survey note on its lectern, a fallen bell
+ * by the tuning tower and the workshop's brick kiln, each with its log on a lectern. Each is
  * built with the build command's live ground on a field of earth laid in the void test world.
  */
 @GameTestHolder(ExileWilderness.MODID)
@@ -46,6 +47,8 @@ public final class WaysideGameTest {
             check(helper, level, LandmarkKind.RELAY_PYLON, base, i++, facing, s -> s.is(Blocks.OXIDIZED_CUT_COPPER)
                     || s.is(Blocks.WEATHERED_CUT_COPPER), 5, false);
             check(helper, level, LandmarkKind.SURVEY_POST, base, i++, facing, s -> s.is(Blocks.LECTERN), 1, true);
+            check(helper, level, LandmarkKind.TUNING_TOWER, base, i++, facing, s -> s.is(Blocks.BELL), 1, true);
+            check(helper, level, LandmarkKind.WORKSHOP_RUIN, base, i++, facing, s -> s.is(Blocks.BRICKS), 12, true);
         }
         helper.succeed();
     }
@@ -93,8 +96,8 @@ public final class WaysideGameTest {
         if (kind == LandmarkKind.APIARY) {
             helper.assertTrue(bees, what + ": no bees in the hives");
         }
-        if (kind == LandmarkKind.SURVEY_POST) {
-            helper.assertTrue(book, what + ": no survey note on the lectern");
+        if (kind == LandmarkKind.SURVEY_POST || kind == LandmarkKind.TUNING_TOWER || kind == LandmarkKind.WORKSHOP_RUIN) {
+            helper.assertTrue(book, what + ": no log on the lectern");
         }
         if (kind == LandmarkKind.SHEEPFOLD) {
             AABB inside = AABB.of(box).inflate(1);

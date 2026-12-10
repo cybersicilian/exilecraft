@@ -53,9 +53,9 @@ def turn_of(pose: dict, bone: str) -> list[float]:
 
 def dressed(pose: dict) -> dict:
     """Her clothes kept clear of her limbs wherever a pose leaves them be: a coat panel opens with a leg raised to its
-    side (at the leg's angle, since their pivots sit together), the peplum's front lifts ahead of a leg raised in front,
-    and a pauldron keeps most of its seat on the shoulder as the arm opens under it, so its spike never swings in at
-    the mask."""
+    side (at the leg's angle, since their pivots sit together), and so does the peplum's side tab over that hip; the
+    peplum's front lifts ahead of a leg raised in front, and a pauldron keeps its seat on the shoulder as the arm
+    opens under it, so its spike never swings in at the mask."""
     lx, _, lz = turn_of(pose, "left_leg")
     rx, _, rz = turn_of(pose, "right_leg")
     cloth = {}
@@ -63,12 +63,22 @@ def dressed(pose: dict) -> dict:
         cloth["coat_left"] = [0, 0, lz]
     if rz > 8:
         cloth["coat_right"] = [0, 0, rz]
+    # The peplum's side tab hangs over the hip joint: it opens with the thigh from the first degree, and a little for
+    # a thigh swung far forward or back and for hips sunk onto the thighs (the body lowered), whose roots it brushes.
+    body = pose.get("body")
+    sink = max(0.0, -((body or {}).get("position") or [0, 0, 0])[1]) if isinstance(body, dict) else 0.0
+    lopen = min(lz, -(4.0 * sink + 0.15 * abs(lx)))
+    ropen = max(rz, 4.0 * sink + 0.15 * abs(rx))
+    if lopen < 0:  # sunk, the tab's hinge itself comes down beside the thigh's root: it stands out from it as well
+        cloth["peplum_left"] = {"rotation": [0, 0, lopen], "position": [0.5 * sink, 0, 0]}
+    if ropen > 0:
+        cloth["peplum_right"] = {"rotation": [0, 0, ropen], "position": [-0.5 * sink, 0, 0]}
     if min(lx, rx) < -15:
         cloth["peplum"] = [0.6 * min(lx, rx), 0, 0]
     for side, s in (("left", -1), ("right", 1)):
         ax, _, az = turn_of(pose, f"{side}_arm")
         if az * s > 25 and ax > -120:
-            cloth[f"{side}_pauldron"] = [0, 0, -0.7 * az]
+            cloth[f"{side}_pauldron"] = [0, 0, -az]  # level: at 0.7 the spike still tipped in at her cocked head
     return {**{b: v for b, v in cloth.items() if b not in pose}, **pose}
 
 
@@ -348,7 +358,7 @@ def feint() -> dict:
         key(0.68, "linear", fifth, torso(1.12, [-10, 20, 0])), key(0.78, "out_expo", second),
         key(1.0, "linear", second, chest=[-8, 0, 0])],
         "tracks": gaze((0.0, None, [0, 0, 0]), (0.45, "in_out", [-6, 0, 4]), (0.68, None, [-6, 0, 5]),
-                       (0.7, "step", [8, 0, 40]), (1.0, None, [8, 0, 43])),
+                       (0.7, "step", [8, 0, 34]), (1.0, None, [8, 0, 36])),  # cocked short of the pauldron's spike
         "marks": [{"t": 0.7, "label": "Open: the feint is read (14 ticks)"}]}
 
 
@@ -420,7 +430,7 @@ def turning() -> dict:
     prep = stance(right_arm=[30, 0, 25], right_forearm=[40, 0, 0], scythe=[-60, 0, 0], chest=[-6, 20, 0],
                   left_arm=[-50, 0, -26], left_forearm=[-20, 0, 0])
     hook = stance(shin("left", 1.1), reach("left", 1.2, (-8, 0, 0)), tails(32), right_arm=[72, 0, 10],
-                  right_forearm=[100, 0, 0], scythe=[-60, 0, 0], chest=[-12, -15, 0], left_arm=[-95, 0, -20],
+                  right_forearm=[100, 0, 0], scythe=[-60, 0, -24], chest=[-12, -15, 0], left_arm=[-95, 0, -20],
                   left_hand=[0, 0, -12], left_claws=[-4, 0, 0], left_leg=[32, 0, 0], left_foot=[20, 0, 0])
     return {"length": 1.6, "loop": False, "keys": [
         key(0.0, None, stance()), key(0.72, "linear", stance()), key(0.8, "in_out", prep), key(1.0, "in_cubic", hook),
@@ -614,7 +624,7 @@ def summon() -> dict:
     body turns under the head, which never moves, while her arms unfold to their full length, wrists leading; she
     draws the scythe up. Twelve beats at 90 bpm."""
     back = stance(torso(0.97, [12, 0, 0]), root=[0, 180, 0], left_arm=[4, 0, -2], right_arm=[4, 0, 2],
-                  left_forearm=[-6, 0, 0], right_forearm=[-6, 0, 0], scythe=[6, 0, 0])
+                  left_forearm=[-6, 0, 0], right_forearm=[-6, 0, 0], scythe=[6, 0, -8])
     unfurl = stance(torso(1.06, [-2, 0, 0]), arms(-20, 30), reach("left", 1.15, (-30, 0, 0)),
                     reach("right", 1.15, (-30, 0, 0)), root=[0, 270, 0], left_hand=[0, 0, 30], right_hand=[0, 0, -30],
                     scythe=[30, 0, -20])
@@ -622,8 +632,11 @@ def summon() -> dict:
                     root=[0, 360, 0], left_hand=[0, 0, 10], right_hand=[0, 0, -10], scythe=[0, 0, -20])
     return {"bpm": SUMMON_BPM, "beats": 12, "loop": False, "keys": [
         key(0, None, back), key(6.0, "linear", back), key(7.0, "in_out_cubic", unfurl), key(8.0, "in_out_quint", turned),
-        key(9.0, "in_out", turned, left_hand=[0, 0, -30], right_hand=[0, 0, 30]),
-        key(10.0, "in_out", stance(torso(1.2, [-10, 0, 0]), rise(3)), root=[0, 360, 0], right_arm=[-165, 0, 10],
+        key(9.0, "in_out", turned, left_hand=[0, 0, -30], right_hand=[0, 0, 30], scythe=[0, 0, -50]),
+        # The scythe comes up outside her right arm, the haft swung out and over, never across the ruff or the mask.
+        key(9.5, "in_out", turned, torso(1.18, [-9, 0, 0]), rise(3), root=[0, 360, 0], right_arm=[-60, 0, 100],
+            right_forearm=[0, 0, 0], right_hand=[0, 0, 0], scythe=[90, 0, -60], left_hand=[0, 0, -10]),
+        key(10.0, "in_out", stance(torso(1.2, [-10, 0, 0]), rise(3)), root=[0, 360, 0], right_arm=[-165, 0, -12],
             right_forearm=[0, 0, 0], scythe=UP, left_arm=[-40, 0, -50], left_forearm=[-20, 0, 0], left_hand=[0, 0, 24]),
         key(11.0, "out", stance(torso(1.1, [-4, 0, 0]), rise(1)), root=[0, 360, 0], right_arm=[-60, 0, 8],
             right_forearm=[0, 0, 0], scythe=[60, 0, 0], left_arm=[-10, 0, -15]),

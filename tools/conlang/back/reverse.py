@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -23,10 +23,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "adapters")]
 from analyse import EVIDS, PERSONAL, POSSESSIVE, Reader, Src, add_dropped, sentences  # noqa: E402
-from clauses import spans, top  # noqa: E402
+from clauses import gap, groups, relatives, spans, top  # noqa: E402
 from conlang import load  # noqa: E402
 from decide import FIELDS, block_e, decoder, extend, rank  # noqa: E402
-from english_out import AGR, AUX, EVID_WORD, FORMS, Out, possessives, render, spell  # noqa: E402
+from english_out import AGR, AUX, EVID_WORD, FORMS, Out, front_wh, possessives, render, spell  # noqa: E402
 from net import Grammar, block_a, block_b, block_c, block_d, embed, layout  # noqa: E402
 from nn import DT, Model  # noqa: E402
 from progress import Bar  # noqa: E402
@@ -35,6 +35,7 @@ from translator import compile_spec, translate, weight_arrays, weights_hash  # n
 
 P, SLOTS = 32, 12
 PUNCT = ".!?;:,"
+RELATIVE = ("who", "that")
 # when several prepositions stand for one case, English says the plainest
 PREFERRED = ["in", "to", "from", "with", "of", "at", "on", "by", "for", "into", "toward", "out"]
 
@@ -56,7 +57,8 @@ class RVocab:
         r = Reader.build(s)
         pairs = sorted({(rd, lemma) for d in r.roots.values() for rd, lemma in d.items() if not rd.startswith("cop_")}
                        | {("punct", p) for p in PUNCT}
-                       | {("poss" if p in POSSESSIVE else "pron", p) for p in PERSONAL})  # a coined one reads too
+                       | {("poss" if p in POSSESSIVE else "pron", p) for p in PERSONAL}  # a coined one reads too
+                       | {("pron", p) for p in RELATIVE})  # the relative pronoun put back (#2957)
         english = sorted({lemma for _, lemma in pairs} | {"be"})
         case_prep: dict[str, str] = {}
         rank = {p: i for i, p in enumerate(PREFERRED)}
@@ -97,9 +99,48 @@ def run(model: Model, V: RVocab, text: str, trace: dict | None = None) -> list[t
     """Conlang text to English, one (sentence, "") pair per sentence."""
     out = []
     for toks in sentences(V.reader, text, P, SLOTS):
-        words = _clause(model, V, toks, spans(V.spec, toks), trace)
-        out += [(render([w for w, _ in words]), "")] if words else []
+        words = _sentence(model, V, toks, trace)
+        out += [(render(front_wh([w for w, _ in words])), "")] if words else []
     return out
+
+
+def _sentence(model: Model, V: RVocab, row: list[Src], trace: dict | None) -> list[tuple[str, Src | None]]:
+    """A row's English with its relative clauses (#2957) said after their host nouns: the network reads the row
+    without them, and each clause on its own with its unsaid pronoun put back where its role goes ("who" for a
+    subject, "that" for an object), which English then says first."""
+    found = relatives(V.spec, row)
+    outer = [x for x in found if not any(o != x and o[0] <= x[0] and x[1] <= o[1] for o in found)]
+    if not outer:
+        return _clause(model, V, row, spans(V.spec, row), trace)
+    held = {i for a, b, _ in outer for i in range(a, b + 1)}
+    words = _sentence(model, V, [t for i, t in enumerate(row) if i not in held], trace)
+    for a, b, h in outer:
+        sub, pron = _relative_row(V, row, a, b, h)
+        rel = [w for w in _sentence(model, V, sub, None) if w[1] is not sub[-1]]
+        k = next((i for i, w in enumerate(rel) if w[1] is pron), None)
+        rel.insert(0, rel.pop(k) if k is not None else (pron.text, pron))
+        host = row[h] if h >= 0 else None
+        ins = next((i + 1 for i in range(len(words) - 1, -1, -1) if host is not None and words[i][1] is host),
+                   max(len(words) - 1, 0))
+        words[ins:ins] = rel
+    return words
+
+
+def _relative_row(V: RVocab, row: list[Src], a: int, b: int, h: int) -> tuple[list[Src], Src]:
+    """A relative clause as a clause of its own: its pronoun back in the role it plays, where the order puts it."""
+    s, o = V.spec, V.spec.g["order"]
+    vg = groups(row, a, b, s.g["verb_group"])
+    if gap(s, row, a, b) == "S":
+        many = h >= 0 and (row[h].pl or row[h].dual or "plpron" in row[h].kind)  # "the kings who sleep"
+        pron = Src("who", lemmas={"pron": "who"}, kind={"wh"} | ({"plpron"} if many else set()))
+        at = a if o.index("S") < o.index("V") or not vg else vg[0][1] + 1
+    else:
+        obj = s.role("object")
+        pron = Src("that", lemmas={"pron": "that"}, case=obj if obj != "none" else "none")
+        at = (vg[0][1] + 1 if vg else b + 1) if o.index("O") > o.index("V") else (vg[0][0] if vg else a)
+    edge = lambda t: replace(t, rfirst=False, rlast=False) if t.rfirst or t.rlast else t  # noqa: E731  read once
+    toks = [edge(t) for t in row[a:at]] + [pron] + [edge(t) for t in row[at:b + 1]]
+    return [Src("", kind={"bos"})] + toks + [Src(".", root=".", kind={"close", "synth"})], pron
 
 
 def _clause(model: Model, V: RVocab, row: list[Src], found: list[tuple[int, int]], trace: dict | None):
