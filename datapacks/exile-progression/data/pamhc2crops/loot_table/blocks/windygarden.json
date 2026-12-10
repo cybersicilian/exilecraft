@@ -1,0 +1,94 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "function": "minecraft:explosion_decay"
+    },
+    {
+      "enchantment": "minecraft:fortune",
+      "formula": "minecraft:uniform_bonus_count",
+      "function": "minecraft:apply_bonus",
+      "parameters": {
+        "bonusMultiplier": 2
+      }
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:alfalfaitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:amaranthitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:artichokeitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:barley"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rusticdelight:bell_pepper_red"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sunflower"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "culturaldelights:cucumber"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:elderberryitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:flax"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:lettuce"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:mustardseedsitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:onion"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:parsnipitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expandeddelight:peanut"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:strawberry"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:sunchokeitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:wintersquashitem"
+        }
+      ],
+      "name": "windygarden0",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "pamhc2crops:blocks/windygarden"
+}

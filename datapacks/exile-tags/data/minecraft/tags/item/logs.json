@@ -2,6 +2,30 @@
   "replace": false,
   "values": [
     {
+      "id": "burnt:broken_burnt_log",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_bamboo_log",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_log",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:stripped_broken_burnt_log",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:petrified_log",
+      "required": false
+    },
+    {
       "id": "fishofthieves:budding_prismarized_log",
       "required": false
     },

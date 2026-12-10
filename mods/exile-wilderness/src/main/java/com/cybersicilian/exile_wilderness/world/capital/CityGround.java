@@ -5,6 +5,8 @@ import com.cybersicilian.exile_wilderness.city.CityPlan;
 import com.cybersicilian.exile_wilderness.city.CityPlan.Building;
 import com.cybersicilian.exile_wilderness.city.CityStyle;
 import com.cybersicilian.exile_wilderness.city.Rect;
+import com.cybersicilian.exile_wilderness.city.Side;
+import com.cybersicilian.exile_wilderness.city.Terraces;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -17,6 +19,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * The capital's ground: inside the wall the land is levelled to the city's ground (cut down, or filled up on its own
  * footing) and paved by what each cell is (avenue, lane, plaza, yard); past the wall it eases back into the land over
  * a skirt. Then the street lamps, and the seat's plaza features (a well, a brazier, a sundial).
+ *
+ * <p>In a terraced city (#2264) each cell is levelled to its own terrace's height ({@link CityGrid#height}): a terrace
+ * is filled up on its own footing, its edge is a retaining wall of the city's wall stone with a parapet on top
+ * ({@link CityGrid#LEDGE}), and where a street climbs from one terrace to the next it is paved with stairs, a block a
+ * cell, facing up the climb (ground key {@code stair}, stone brick stairs by default).
  */
 final class CityGround {
     /** How deep the fill under the levelled city may reach before it stops (a ravine stays a ravine below). */
@@ -61,16 +68,22 @@ final class CityGround {
                     }
                     continue;
                 }
-                // Level: cut the land and any water above the city's ground, fill below it.
-                for (int y = 0; y < Math.max(surf[k], 1); y++) {
+                // Level: cut the land and any water above the cell's ground (its terrace's), fill below it; a
+                // terrace's retaining wall is laid in the wall's stone all the way down.
+                int h = g.height(x, z);
+                for (int y = h; y < Math.max(surf[k], h + 1); y++) {
                     c.set(x, y, z, CityCanvas.AIR);
                 }
-                for (int y = -2; y >= Math.max(top[k] + 1, -FILL); y--) {
-                    c.set(x, y, z, y < -4 ? stone : dirt);
+                BlockState ledge = v == CityGrid.LEDGE ? CityCanvas.vary(gr.get("wall"), x, z, Blocks.STONE_BRICKS.defaultBlockState()) : null;
+                for (int y = h - 2; y >= Math.max(top[k] + 1, -FILL); y--) {
+                    c.set(x, y, z, ledge != null ? ledge : y < h - 4 ? stone : dirt);
                 }
-                c.set(x, -1, z, paving(s, gr, v, x, z, out > 0));
-                if (v == CityGrid.OPEN && Blocks.GRASS_BLOCK.defaultBlockState().equals(c.get(x, -1, z))) {
-                    scatter(c, x, z);
+                Side up = CityGrid.street(v) ? Terraces.ascent(g, x, z) : null;
+                c.set(x, h - 1, z, ledge != null ? ledge : up != null ? CityCanvas.facing(stair(gr), up) : paving(s, gr, v, x, z, out > 0));
+                if (ledge != null) {
+                    c.set(x, h, z, CityCanvas.first(gr.get("wall_top"), Blocks.COBBLESTONE_WALL.defaultBlockState()));
+                } else if (v == CityGrid.OPEN && Blocks.GRASS_BLOCK.defaultBlockState().equals(c.get(x, h - 1, z))) {
+                    scatter(c, x, h, z);
                 }
             }
         }
@@ -88,6 +101,11 @@ final class CityGround {
             default -> "yard";
         };
         return CityCanvas.vary(gr.get(key), x, z, Blocks.DIRT_PATH.defaultBlockState());
+    }
+
+    /** The stair a street climbs a terrace's edge by. */
+    private static BlockState stair(Map<String, String> gr) {
+        return CityCanvas.first(gr.get("stair"), Blocks.STONE_BRICK_STAIRS.defaultBlockState());
     }
 
     /** Past the wall: the levelled ground eases into the land, t from 0 at the wall's foot to 1 where the land is left. */
@@ -111,13 +129,13 @@ final class CityGround {
     }
 
     /** A little grass and the odd flower on open ground; the same tufts whichever chunk draws them. */
-    private static void scatter(CityCanvas c, int x, int z) {
+    private static void scatter(CityCanvas c, int x, int y, int z) {
         int h = Math.floorMod(CityCanvas.hash(x * 7 + 3, z * 13 + 1), 64);
         BlockState s = h < 10 ? Blocks.SHORT_GRASS.defaultBlockState()
                 : h == 10 ? Blocks.DANDELION.defaultBlockState()
                 : h == 11 ? Blocks.POPPY.defaultBlockState()
                 : h == 12 ? Blocks.CORNFLOWER.defaultBlockState() : null;
-        c.set(x, 0, z, s);
+        c.set(x, y, z, s);
     }
 
     /** Street lamps: the palette's lamp post, or a lantern on a pole of the city's wood. */
@@ -125,7 +143,8 @@ final class CityGround {
         ResourceLocation palette = ResourceLocation.parse(plan.style().palette());
         BlockState pole = CityCanvas.first(plan.style().ground().get("lamp_pole"), Blocks.SPRUCE_FENCE.defaultBlockState());
         for (int[] l : plan.lamps()) {
-            if (!c.inside(l[0], 0, l[1])) {
+            int y = plan.grid().height(l[0], l[1]);
+            if (!c.inside(l[0], y, l[1])) {
                 continue;
             }
             BlockState lamp = c.decor(palette, "lamp_post", null, c.rnd(l[0], 0, l[1]));
@@ -133,11 +152,11 @@ final class CityGround {
                 continue;
             }
             if (lamp.getBlock() instanceof LanternBlock) {
-                c.set(l[0], 0, l[1], pole);
-                c.set(l[0], 1, l[1], pole);
-                c.set(l[0], 2, l[1], CityCanvas.with(lamp, "hanging", "false"));
+                c.set(l[0], y, l[1], pole);
+                c.set(l[0], y + 1, l[1], pole);
+                c.set(l[0], y + 2, l[1], CityCanvas.with(lamp, "hanging", "false"));
             } else {
-                c.set(l[0], 0, l[1], lamp);
+                c.set(l[0], y, l[1], lamp);
             }
         }
     }
@@ -150,7 +169,7 @@ final class CityGround {
         String kind = plan.style().ground().getOrDefault("feature", "well");
         for (int x : new int[] {r.x0() + 2, r.x1() - 2}) {
             if (plan.grid().get(x, z) == CityGrid.PLAZA && c.touches(new Rect(x - 2, z - 2, x + 2, z + 2))) {
-                feature(c, plan.style(), kind, x, z);
+                feature(c.lift(plan.grid().height(x, z)), plan.style(), kind, x, z);
             }
         }
     }

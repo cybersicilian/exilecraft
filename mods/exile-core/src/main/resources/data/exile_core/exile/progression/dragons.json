@@ -333,27 +333,27 @@
     },
     {
       "id": "iceandfire:banner_pattern_amphithere",
-      "act": 0,
+      "act": 3,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_bird",
-      "act": 0,
+      "act": 3,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_dread",
-      "act": 0,
+      "act": 6,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_eye",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_fae",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -363,62 +363,62 @@
     },
     {
       "id": "iceandfire:banner_pattern_fire",
-      "act": 0,
+      "act": 8,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_fire_head",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_gorgon",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_hippocampus",
-      "act": 0,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_hippogryph_head",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_ice",
-      "act": 0,
+      "act": 8,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_ice_head",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_lightning",
-      "act": 0,
+      "act": 8,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_lightning_head",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_mermaid",
-      "act": 0,
+      "act": 4,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_sea_serpent",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
       "id": "iceandfire:banner_pattern_troll",
-      "act": 0,
+      "act": 3,
       "change": "keep"
     },
     {
@@ -2083,7 +2083,7 @@
     },
     {
       "id": "iceandfire:pixie_wand",
-      "act": 2,
+      "act": 6,
       "change": "keep"
     },
     {
@@ -2348,7 +2348,7 @@
     },
     {
       "id": "iceandfire:siren_flute",
-      "act": 4,
+      "act": 8,
       "change": "keep"
     },
     {

@@ -45,6 +45,10 @@
       "required": false
     },
     {
+      "id": "iceandfire:ghost_ingot",
+      "required": false
+    },
+    {
       "id": "minecraft:gold_ingot",
       "required": false
     },

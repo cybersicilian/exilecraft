@@ -57,10 +57,9 @@ public final class CapitalPiece extends StructurePiece {
         CityCanvas canvas = new CityCanvas(level, chunkBox, origin, seed);
         CityGround.lay(canvas, plan);
         CityWalls.raise(canvas, plan);
-        CityMason mason = new CityMason(canvas, plan);
-        plan.buildings().forEach(mason::build);
-        CityInterior interior = new CityInterior(canvas, plan);
-        plan.buildings().forEach(interior::furnish);
+        // Each building stands on its own terrace's ground (floorY; 0 in a city on one level).
+        plan.buildings().forEach(b -> new CityMason(canvas.lift(b.floorY()), plan).build(b));
+        plan.buildings().forEach(b -> new CityInterior(canvas.lift(b.floorY()), plan).furnish(b));
     }
 
     /** The city's name: "Ashford, Seat of the Crown". */

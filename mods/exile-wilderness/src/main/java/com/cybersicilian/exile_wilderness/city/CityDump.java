@@ -17,7 +17,8 @@ import java.util.List;
  * size, doorways and fittings. The Jev pass (tools/capitals/jev_rooms.py) reads this to judge each room, and the docs
  * count from it. Run by tools/capitals/plan.sh; no Minecraft needed.
  *
- * <p>Usage: {@code CityDump <styles dir> <seed> [style id]}
+ * <p>Usage: {@code CityDump <styles dir> <seed> [style id] [layout json]}: a layout given replaces the style's, to see
+ * a people's city laid out another way ({@code '{"kind": "terraces", "rings": [0.62, 0.34], "step": 6}'}).
  */
 public final class CityDump {
     private CityDump() {
@@ -26,7 +27,8 @@ public final class CityDump {
     public static void main(String[] args) throws IOException {
         Path dir = Path.of(args[0]);
         long seed = Long.parseLong(args[1]);
-        String only = args.length > 2 ? args[2] : null;
+        String only = args.length > 2 && !args[2].isEmpty() ? args[2] : null;
+        JsonObject layout = args.length > 3 ? JsonParser.parseString(args[3]).getAsJsonObject() : null;
         JsonArray cities = new JsonArray();
         try (var files = Files.list(dir)) {
             for (Path p : files.sorted().toList()) {
@@ -34,8 +36,7 @@ public final class CityDump {
                 if (!p.toString().endsWith(".json") || (only != null && !only.equals(id))) {
                     continue;
                 }
-                CityStyle style = CityStyle.parse(id, JsonParser.parseString(Files.readString(p)));
-                cities.add(json(CityPlanner.plan(style, seed ^ id.hashCode(), Terrain.FLAT)));
+                cities.add(json(CityPlanner.plan(style(p, layout), seed ^ id.hashCode(), Terrain.FLAT)));
             }
         }
         System.out.println(new GsonBuilder().setPrettyPrinting().create().toJson(cities));
@@ -74,11 +75,28 @@ public final class CityDump {
         }
         o.add("buildings", bs);
         o.add("map", map(plan));
+        if (s.layout().rise() > 0) {
+            o.add("heights", heights(plan));
+        }
         return o;
     }
 
+    /** A terraced city's ground heights as text, a row per z: each cell's height in base 36, blank outside the wall. */
+    static JsonArray heights(CityPlan plan) {
+        CityGrid g = plan.grid();
+        JsonArray rows = new JsonArray();
+        for (int z = -g.r; z <= g.r; z++) {
+            StringBuilder sb = new StringBuilder();
+            for (int x = -g.r; x <= g.r; x++) {
+                sb.append(g.get(x, z) == CityGrid.OUTSIDE ? ' ' : Character.forDigit(Math.clamp(g.height(x, z), 0, 35), 36));
+            }
+            rows.add(sb.toString());
+        }
+        return rows;
+    }
+
     /** The grid as text, a row per z: street ':', avenue '=', plaza '+', wall '#', tower 'T', gate 'G', yard ',', open
-     * '.', building a letter by its index, lamp '*'. */
+     * '.', terrace edge '|', stair '^', building a letter by its index, lamp '*'. */
     static JsonArray map(CityPlan plan) {
         CityGrid g = plan.grid();
         java.util.Set<Long> lamps = new java.util.HashSet<>();
@@ -96,11 +114,13 @@ public final class CityDump {
                     case CityGrid.TOWER -> 'T';
                     case CityGrid.GATE -> 'G';
                     case CityGrid.YARD -> ',';
+                    case CityGrid.LEDGE -> '|';
                     case CityGrid.OPEN -> '.';
                     case CityGrid.BUILDING -> (char) ('a' + g.owner(x, z) % 26);
                     default -> ' ';
                 };
-                sb.append(lamps.contains(((long) x << 32) ^ (z & 0xffffffffL)) ? '*' : c);
+                boolean stair = CityGrid.street(v) && (Terraces.upward(g, x, z) != null || Terraces.overLower(g, x, z));
+                sb.append(lamps.contains(((long) x << 32) ^ (z & 0xffffffffL)) ? '*' : stair ? '^' : c);
             }
             rows.add(sb.toString());
         }
@@ -144,17 +164,30 @@ public final class CityDump {
         return a;
     }
 
-    /** For tests: plans one style file. */
+    /** A style file, its layout replaced by {@code layout} when one is given. */
+    static CityStyle style(Path file, JsonObject layout) throws IOException {
+        String id = file.getFileName().toString().replace(".json", "");
+        JsonObject json = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+        if (layout != null) {
+            json.add("layout", layout.deepCopy());
+        }
+        return CityStyle.parse(id, json);
+    }
+
+    /** For tests: plans every style file in a folder. */
     static List<CityPlan> planAll(Path dir, long seed) throws IOException {
         try (var files = Files.list(dir)) {
-            return files.filter(p -> p.toString().endsWith(".json")).sorted().map(p -> {
-                try {
-                    String id = p.getFileName().toString().replace(".json", "");
-                    return CityPlanner.plan(CityStyle.parse(id, JsonParser.parseString(Files.readString(p))), seed ^ id.hashCode(), Terrain.FLAT);
-                } catch (IOException e) {
-                    throw new java.io.UncheckedIOException(e);
-                }
-            }).toList();
+            return files.filter(p -> p.toString().endsWith(".json")).sorted().map(p -> plan(p, seed, null)).toList();
+        }
+    }
+
+    /** For tests: plans one style file, laid out by {@code layout} when one is given. */
+    static CityPlan plan(Path file, long seed, JsonObject layout) {
+        try {
+            CityStyle style = style(file, layout);
+            return CityPlanner.plan(style, seed ^ style.id().hashCode(), Terrain.FLAT);
+        } catch (IOException e) {
+            throw new java.io.UncheckedIOException(e);
         }
     }
 }

@@ -2,15 +2,18 @@ package com.cybersicilian.exile_wilderness.city;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile_wilderness.city.CityPlan.Building;
 import com.cybersicilian.exile_wilderness.city.CityPlan.Fit;
 import com.cybersicilian.exile_wilderness.city.CityPlan.Room;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,11 +22,14 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-/** The three capitals as data plans them (docs/capitals.md), on flat ground, for two seeds. */
+/** The three capitals as data plans them (docs/capitals.md), on flat ground, for two seeds; and a terraced layout. */
 class CityPlannerTest {
     static final Path DATA = Path.of("src/main/resources/data/exile_wilderness/exile");
     static final long[] SEEDS = {2027L, 4049L};
     static final List<String> LIGHTS = List.of("lamp", "candle", "brazier", "lantern", "hearth", "fire", "chandelier");
+    /** Terraces climbing to the seat (#2264), as Grand Aester and Olsyippius will have them. */
+    static final String TERRACES = "{\"kind\": \"terraces\", \"avenue\": 5, \"lane\": 3, \"rings\": [0.62, 0.34], \"spokes\": 8, "
+            + "\"plaza\": 7, \"step\": 6}";
     static List<CityPlan> plans;
 
     @BeforeAll
@@ -122,5 +128,77 @@ class CityPlannerTest {
         for (CityPlan p : CityDump.planAll(DATA.resolve("capitals"), SEEDS[0])) {
             assertEquals(first.get(p.style().id()), CityDump.json(p).toString(), p.style().id() + " planned differently");
         }
+    }
+
+    @Test
+    void aTerracedCityClimbsByStairs() {
+        JsonObject layout = JsonParser.parseString(TERRACES).getAsJsonObject();
+        for (String id : List.of("starwatch", "hollowed")) { // a round wall and a square one
+            for (long seed : SEEDS) {
+                CityPlan p = CityDump.plan(DATA.resolve("capitals/" + id + ".json"), seed, layout);
+                CityGrid g = p.grid();
+                int step = p.style().layout().step();
+                int top = p.style().layout().rise();
+                assertTrue(p.buildings().size() >= 20, id + " terraced has only " + p.buildings().size() + " buildings");
+                assertEquals(top, p.buildings().get(0).floorY(), id + ": the seat stands on the top terrace");
+                boolean[] reached = walk(g);
+                for (Building b : p.buildings()) {
+                    String where = id + "/" + b.kind().id();
+                    Rect r = b.rect();
+                    for (int x = r.x0(); x <= r.x1(); x++) {
+                        for (int z = r.z0(); z <= r.z1(); z++) {
+                            assertEquals(b.floorY(), g.height(x, z), where + " straddles two terraces");
+                        }
+                    }
+                    int ox = b.doorX() + b.front().dx;
+                    int oz = b.doorZ() + b.front().dz;
+                    assertTrue(CityGrid.street(g.get(ox, oz)), where + "'s door opens on " + g.get(ox, oz));
+                    assertEquals(b.floorY(), g.height(ox, oz), where + "'s door is not level with its street");
+                    assertTrue(reached[cell(g, ox, oz)], where + "'s street is not reached by stairs from a gate");
+                }
+                for (int h = 0; h <= top; h += step) {
+                    boolean any = false;
+                    for (int x = -g.r; x <= g.r && !any; x++) {
+                        for (int z = -g.r; z <= g.r && !any; z++) {
+                            any = reached[cell(g, x, z)] && g.height(x, z) == h;
+                        }
+                    }
+                    assertTrue(any, id + ": no stair reaches the terrace at " + h);
+                }
+            }
+        }
+        // Terraces too small for the seat and its plaza do not plan: the Crown Hall is too broad for this top terrace.
+        assertThrows(IllegalArgumentException.class, () -> CityDump.plan(DATA.resolve("capitals/settler.json"), SEEDS[0], layout));
+    }
+
+    /** The street cells a walker reaches from the gates, never climbing or dropping more than a block a step. */
+    static boolean[] walk(CityGrid g) {
+        boolean[] seen = new boolean[(2 * g.r + 1) * (2 * g.r + 1)];
+        ArrayDeque<int[]> todo = new ArrayDeque<>();
+        for (int x = -g.r; x <= g.r; x++) {
+            for (int z = -g.r; z <= g.r; z++) {
+                if (g.get(x, z) == CityGrid.GATE) {
+                    seen[cell(g, x, z)] = true;
+                    todo.add(new int[] {x, z});
+                }
+            }
+        }
+        while (!todo.isEmpty()) {
+            int[] c = todo.poll();
+            for (Side sd : Side.values()) {
+                int nx = c[0] + sd.dx;
+                int nz = c[1] + sd.dz;
+                if (g.in(nx, nz) && !seen[cell(g, nx, nz)] && CityGrid.street(g.get(nx, nz))
+                        && Math.abs(g.height(nx, nz) - g.height(c[0], c[1])) <= 1) {
+                    seen[cell(g, nx, nz)] = true;
+                    todo.add(new int[] {nx, nz});
+                }
+            }
+        }
+        return seen;
+    }
+
+    static int cell(CityGrid g, int x, int z) {
+        return (z + g.r) * (2 * g.r + 1) + (x + g.r);
     }
 }

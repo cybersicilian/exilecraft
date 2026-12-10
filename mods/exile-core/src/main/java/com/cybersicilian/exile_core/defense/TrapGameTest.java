@@ -1,0 +1,129 @@
+package com.cybersicilian.exile_core.defense;
+
+import com.cybersicilian.exile.rules.Turrets;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.gametest.Arena;
+import com.cybersicilian.exile_core.part.FacingEntityBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Structure traps (#1197): the dart trap shoots a player after its tell, never a mob, stops when its store is empty,
+ * and drops nothing. Laid out as {@link TurretGameTest} is (each in a batch of its own, the shot's chunks force-loaded),
+ * the trap facing south at the player six blocks before its face.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class TrapGameTest {
+    private static final BlockPos TRAP = new BlockPos(3, 1, 0), FRONT = new BlockPos(3, 1, 6);
+    private static final int REACH = (int) Turrets.ARROW.range() + 2;
+
+    private TrapGameTest() {}
+
+    private static void armed(GameTestHelper helper, Runnable test) {
+        Arena.whenLoaded(helper, TRAP, FRONT, () -> {
+            Arena.clear(helper, TRAP, REACH);
+            test.run();
+        });
+    }
+
+    private static TurretBlockEntity trap(GameTestHelper helper, int darts) {
+        helper.setBlock(TRAP, DefenseRegistry.DART_TRAP.get().defaultBlockState().setValue(FacingEntityBlock.FACING, Direction.SOUTH));
+        TurretBlockEntity be = (TurretBlockEntity) helper.getBlockEntity(TRAP);
+        if (darts > 0) be.trap().stock(new ItemStack(Items.ARROW, darts));
+        return be;
+    }
+
+    private static ServerPlayer walker(GameTestHelper helper) {
+        ServerPlayer player = MockPlayers.join(helper, "trap_walker");
+        player.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(FRONT)));
+        return player;
+    }
+
+    private static int rounds(GameTestHelper helper) {
+        return TurretBlock.rounds(helper.getLevel(), helper.absolutePos(TRAP));
+    }
+
+    @GameTest(template = "empty", batch = "trap_player", timeoutTicks = 400)
+    public static void aTrapShootsAPlayerAfterItsTell(GameTestHelper helper) {
+        armed(helper, () -> {
+            TurretBlockEntity be = trap(helper, 4);
+            ServerPlayer player = walker(helper);
+            helper.succeedWhen(() -> {
+                Trap t = be.trap();
+                helper.assertTrue(rounds(helper) < 4, "the trap loosed no dart at the player before it");
+                helper.assertTrue(t.shotAt() - t.toldAt() >= Turrets.TRAP_TELL,
+                        "it shot " + (t.shotAt() - t.toldAt()) + " ticks after its tell, not " + Turrets.TRAP_TELL);
+                helper.assertTrue(player.getHealth() < player.getMaxHealth(), "the dart missed the player");
+                MockPlayers.leave(player);
+                helper.setBlock(TRAP, Blocks.AIR);
+            });
+        });
+    }
+
+    @GameTest(template = "empty", batch = "trap_mob", timeoutTicks = 200)
+    public static void aTrapNeverShootsAMob(GameTestHelper helper) {
+        armed(helper, () -> {
+            trap(helper, 4);
+            Spider spider = helper.spawn(EntityType.SPIDER, FRONT);
+            spider.setNoAi(true);
+            helper.runAfterDelay(60, () -> {
+                if (rounds(helper) != 4) helper.fail("the trap spent a dart with only a spider before it");
+                else if (spider.getHealth() < spider.getMaxHealth()) helper.fail("the spider was hurt");
+                else helper.succeed();
+                helper.setBlock(TRAP, Blocks.AIR);
+            });
+        });
+    }
+
+    @GameTest(template = "empty", batch = "trap_spent", timeoutTicks = 400)
+    public static void anEmptyTrapIsSpent(GameTestHelper helper) {
+        armed(helper, () -> {
+            TurretBlockEntity be = trap(helper, 1);
+            ServerPlayer player = walker(helper);
+            helper.runAfterDelay(80, () -> {
+                long told = be.trap().toldAt(), shot = be.trap().shotAt();
+                if (rounds(helper) != 0) {
+                    MockPlayers.leave(player);
+                    helper.fail("the trap never loosed its one dart");
+                    return;
+                }
+                player.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(FRONT)));   // back before it after the dart's knock
+                helper.runAfterDelay(60, () -> {
+                    MockPlayers.leave(player);
+                    helper.setBlock(TRAP, Blocks.AIR);
+                    if (be.trap().toldAt() != told || be.trap().shotAt() != shot) helper.fail("a spent trap clicked or shot again");
+                    else helper.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template = "empty", batch = "trap_drops", timeoutTicks = 40)
+    public static void aBrokenTrapDropsNothing(GameTestHelper helper) {
+        trap(helper, 8);
+        BlockPos at = helper.absolutePos(TRAP);
+        helper.getLevel().destroyBlock(at, true);
+        helper.runAfterDelay(2, () -> {
+            if (!helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(3)).isEmpty()) {
+                helper.fail("a broken trap dropped something");
+            } else {
+                helper.succeed();
+            }
+        });
+    }
+}

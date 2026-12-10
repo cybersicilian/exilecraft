@@ -39,6 +39,9 @@ import net.minecraft.world.phys.BlockHitResult;
  * Which it is is its {@link Kind}; the brain is {@link TurretBlockEntity}. {@link #POWERED} is fire control's signal to
  * the cannon mount it sits against; the arrow turret never powers. The head turns to its target, the string stands drawn
  * while there is a round to loose, and fire control's dials and lever say the rest; using it says how many rounds it reaches.
+ *
+ * <p>A {@link #trap()} block is a structure's dart trap (#1197): a full block set in a wall, the same brain in trap mode
+ * ({@link Trap}), placed only by structure templates ({@link TrapStage}); no recipe, and it drops nothing.
  */
 public final class TurretBlock extends FacingEntityBlock implements Tell.Source {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
@@ -57,20 +60,31 @@ public final class TurretBlock extends FacingEntityBlock implements Tell.Source 
 
     public static final MapCodec<TurretBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.xmap(Kind::valueOf, Kind::name).fieldOf("launcher").forGetter(TurretBlock::kind),
+            Codec.BOOL.optionalFieldOf("trap", false).forGetter(TurretBlock::trap),
             propertiesCodec()).apply(i, TurretBlock::new));
 
     private final Kind kind;
+    private final boolean trap;
     private final Launcher launcher;
 
     public TurretBlock(Kind kind, Properties props) {
-        super(kind == Kind.CANNON ? Shapes.or(box(0, 0, 1, 16, 8, 16), box(0, 8, 8, 16, 16, 16))
+        this(kind, false, props);
+    }
+
+    /** {@code trap}: a structure's dart trap (#1197), a full block that shoots players after a tell. */
+    public TurretBlock(Kind kind, boolean trap, Properties props) {
+        super(trap ? Shapes.block() : kind == Kind.CANNON ? Shapes.or(box(0, 0, 1, 16, 8, 16), box(0, 8, 8, 16, 16, 16))
                 : Shapes.or(box(1, 0, 1, 15, 8, 15), box(4, 8, 4, 12, 14, 12)), props);
         this.kind = kind;
+        this.trap = trap;
         this.launcher = kind.make.get();
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
     }
 
     public Kind kind() { return kind; }
+
+    /** Whether this is a structure's dart trap (#1197) rather than a base turret. */
+    public boolean trap() { return trap; }
 
     Launcher launcher() { return launcher; }
 
@@ -122,6 +136,7 @@ public final class TurretBlock extends FacingEntityBlock implements Tell.Source 
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (trap) return InteractionResult.PASS;   // a trap is a wall stone to the hand: it says nothing of its store
         if (level instanceof ServerLevel server && player instanceof net.minecraft.server.level.ServerPlayer sp) {
             if (launcher.muzzle(server, pos) == null) Cue.no(sp, pos, Why.MISSING);
             else Cue.glance(sp, pos, Cue.Gauge.FILL, Math.min(1.0, TurretBlockEntity.rounds(server, pos, launcher) / (double) TurretBlockEntity.FULL));
@@ -132,13 +147,14 @@ public final class TurretBlock extends FacingEntityBlock implements Tell.Source 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
-        lines.add(Component.translatable("exile_core.turret." + kind.name().toLowerCase(java.util.Locale.ROOT) + ".desc")
+        lines.add(Component.translatable("exile_core.turret." + (trap ? "trap" : kind.name().toLowerCase(java.util.Locale.ROOT)) + ".desc")
                 .withStyle(ChatFormatting.GRAY));
     }
 
     /** Read at rest while a player looks (cue/Tell, #2624): the turret shows its rounds, or the brass mark when it has no muzzle, as a click shows. */
     @Override
     public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (trap) return null;   // a trap shows nothing at rest: its tell is the click before it fires
         if (launcher.muzzle(level, pos) == null) return Tell.Reading.of(null, new com.cybersicilian.exile_core.work.Step.Blocked(java.util.List.of(pos)));
         return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, Math.min(1.0, TurretBlockEntity.rounds(level, pos, launcher) / (double) TurretBlockEntity.FULL)));
     }

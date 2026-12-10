@@ -1,0 +1,94 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "function": "minecraft:explosion_decay"
+    },
+    {
+      "enchantment": "minecraft:fortune",
+      "formula": "minecraft:uniform_bonus_count",
+      "function": "minecraft:apply_bonus",
+      "parameters": {
+        "bonusMultiplier": 2
+      }
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:aloeitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:arrowrootitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "garnished:bok_choy"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:calabashitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:hamimelon_slice"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createcafe:coffee_beans"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "culturaldelights:eggplant"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vinery:red_grape"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createcafe:coffee_beans"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:flax"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:kiwi"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:pineapple"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:sesameseedsitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:soybeanitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:taroitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ubesdelight:ginger"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:sorghumitem"
+        }
+      ],
+      "name": "tropicalgarden0",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "pamhc2crops:blocks/tropicalgarden"
+}

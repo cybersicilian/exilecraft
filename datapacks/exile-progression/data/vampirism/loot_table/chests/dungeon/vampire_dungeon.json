@@ -1,0 +1,107 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vampirism:vampire_fang",
+          "weight": 35
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "vampirism:set_blood",
+              "maxBlood": 9,
+              "minBlood": 9
+            }
+          ],
+          "name": "vampirism:blood_bottle",
+          "weight": 20
+        }
+      ],
+      "rolls": 7.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "vampirism:add_book_nbt"
+            }
+          ],
+          "name": "vampirism:vampire_book",
+          "weight": 70
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 30
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "damage": {
+                "type": "minecraft:uniform",
+                "max": 0.99,
+                "min": 0.6
+              },
+              "function": "minecraft:set_damage"
+            },
+            {
+              "charge": {
+                "type": "minecraft:uniform",
+                "max": 2000.0,
+                "min": 500.0
+              },
+              "function": "vampirism:set_item_blood_charge"
+            }
+          ],
+          "name": "vampirism:heart_seeker_enhanced",
+          "weight": 21
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "damage": {
+                "type": "minecraft:uniform",
+                "max": 0.99,
+                "min": 0.6
+              },
+              "function": "minecraft:set_damage"
+            },
+            {
+              "charge": {
+                "type": "minecraft:uniform",
+                "max": 2000.0,
+                "min": 500.0
+              },
+              "function": "vampirism:set_item_blood_charge"
+            }
+          ],
+          "name": "exile_tinkers:heartseeker",
+          "weight": 21
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 40
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "vampirism:chests/dungeon/vampire_dungeon"
+}

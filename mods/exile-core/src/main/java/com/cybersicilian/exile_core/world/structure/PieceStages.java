@@ -24,6 +24,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public final class PieceStages {
     /** The order of Exile Core's structure rewrites (swaps, loot holds, stations). */
     public static final int REWRITES = 900;
+    /** The order of Exile Core's structure traps (dispensers become dart traps, #1197), after the rewrites. */
+    public static final int TRAPS = 950;
     /** The order of Exile Wilderness's decor motifs, after the rewrites. */
     public static final int MOTIFS = 1000;
 

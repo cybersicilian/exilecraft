@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "#c:storage_blocks/amethyst",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/biomass",
       "required": false
     },
@@ -63,6 +67,10 @@
     },
     {
       "id": "#c:storage_blocks/plastic",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/quartz",
       "required": false
     },
     {

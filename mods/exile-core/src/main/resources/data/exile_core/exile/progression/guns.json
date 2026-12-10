@@ -229,7 +229,7 @@
     },
     {
       "id": "cgs:nail_steel",
-      "act": 3,
+      "act": 4,
       "change": "keep"
     },
     {
@@ -321,7 +321,7 @@
     },
     {
       "id": "cgs:round_gatling_piercing",
-      "act": 3,
+      "act": 4,
       "change": "keep"
     },
     {

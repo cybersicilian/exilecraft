@@ -2,6 +2,14 @@
   "replace": false,
   "values": [
     {
+      "id": "burnt:burnt_leaves",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dreadwood_leaves",
+      "required": false
+    },
+    {
       "id": "meadow:alpine_birch_leaves",
       "required": false
     },

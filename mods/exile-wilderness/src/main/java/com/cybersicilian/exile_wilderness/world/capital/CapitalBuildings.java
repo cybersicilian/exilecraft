@@ -57,10 +57,11 @@ public final class CapitalBuildings {
             }
             BlockPos at = pos.subtract(city.origin);
             for (CityPlan.Building b : plan.buildings()) {
-                if (!b.rect().contains(at.getX(), at.getZ()) || at.getY() < 0 || b.height() <= 0) {
+                int y = at.getY() - b.floorY();
+                if (!b.rect().contains(at.getX(), at.getZ()) || y < 0 || b.height() <= 0) {
                     continue;
                 }
-                int floor = at.getY() / b.height();
+                int floor = y / b.height();
                 for (CityPlan.Room r : b.rooms()) {
                     CityStyle.RoomTemplate t = style.rooms().get(r.template());
                     if (r.floor() == floor && r.area().contains(at.getX(), at.getZ()) && t != null && !t.type().isEmpty()) {
@@ -79,7 +80,7 @@ public final class CapitalBuildings {
             return Optional.empty();
         }
         for (CityPlan.Building b : plan.buildings()) {
-            if (b.rect().contains(at.getX(), at.getZ()) && at.getY() <= b.topY() + ROOF) {
+            if (b.rect().contains(at.getX(), at.getZ()) && at.getY() <= b.floorY() + b.topY() + ROOF) {
                 long key = city.origin.asLong() * 31 + b.index() + 1;
                 return Optional.of(new Buildings.Building(key == 0 ? 1 : key, Component.literal(title(b.kind().name())),
                         Buildings.ownedBy(Component.literal(city.name))));

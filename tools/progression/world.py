@@ -263,12 +263,16 @@ def load(idxdir):
 
 
     def enabled(j):
+        if not isinstance(j, dict):  # a recipe file that parses to null or a list never loads (Pam's, #3070)
+            return False
         conds = j.get("neoforge:conditions") or j.get("conditions") or []
         vs = [cond_ok(c) for c in conds] if isinstance(conds, list) else []
         return not (False in vs or None in vs)
 
     def possible(j):
         """True unless a condition is known to fail: a mod's own feature flag (Copycats+, Supplementaries) counts."""
+        if not isinstance(j, dict):
+            return False
         conds = j.get("neoforge:conditions") or j.get("conditions") or []
         return not (isinstance(conds, list) and False in [cond_ok(c) for c in conds])
 

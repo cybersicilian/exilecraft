@@ -131,7 +131,8 @@ public final class CoreWorks {
         turrets.addAll(COIN_TURRET);
         turrets.addAll(MUSKET_TURRET);
         turrets.addAll(FIRE_CONTROL);
-        PartRenderer.register(modBus, DefenseRegistry.TURRET_BE, state -> state.is(DefenseRegistry.ARROW_TURRET.get()) ? ARROW_TURRET
+        PartRenderer.register(modBus, DefenseRegistry.TURRET_BE, state -> state.is(DefenseRegistry.DART_TRAP.get()) ? List.<Moving>of()
+                : state.is(DefenseRegistry.ARROW_TURRET.get()) ? ARROW_TURRET
                 : state.is(DefenseRegistry.COIN_TURRET.get()) ? COIN_TURRET
                 : state.is(DefenseRegistry.MUSKET_TURRET.get()) ? MUSKET_TURRET : FIRE_CONTROL, turrets);
         PartRenderer.load(modBus, AMMO_CRATE);   // drawn by the storage boxes' own renderer

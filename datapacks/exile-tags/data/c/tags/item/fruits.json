@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "#c:fruits/banana",
+      "id": "#c:fruits/avocado",
       "required": false
     },
     {
@@ -10,47 +10,43 @@
       "required": false
     },
     {
-      "id": "#c:fruits/durian",
+      "id": "#c:fruits/candlenut",
       "required": false
     },
     {
-      "id": "#c:fruits/fig",
+      "id": "#c:fruits/cinnamon",
       "required": false
     },
     {
-      "id": "#c:fruits/kiwi",
+      "id": "#c:fruits/coconut",
       "required": false
     },
     {
-      "id": "#c:fruits/lemon",
+      "id": "#c:fruits/grapes",
       "required": false
     },
     {
-      "id": "#c:fruits/lychee",
+      "id": "#c:fruits/maple",
       "required": false
     },
     {
-      "id": "#c:fruits/mango",
+      "id": "#c:fruits/nutmeg",
       "required": false
     },
     {
-      "id": "#c:fruits/orange",
+      "id": "#c:fruits/olive",
       "required": false
     },
     {
-      "id": "#c:fruits/peach",
-      "required": false
-    },
-    {
-      "id": "#c:fruits/persimmon",
-      "required": false
-    },
-    {
-      "id": "#c:fruits/pineapple",
+      "id": "#c:fruits/peppercorn",
       "required": false
     },
     {
       "id": "#c:fruits/sweet",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/vanillabean",
       "required": false
     }
   ]

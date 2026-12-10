@@ -54,6 +54,15 @@ public final class DefenseRegistry {
             p -> new TurretBlock(TurretBlock.Kind.GUN, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                     .strength(2.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
     public static final DeferredItem<BlockItem> MUSKET_TURRET_ITEM = ITEMS.registerSimpleBlockItem(MUSKET_TURRET);
+    /**
+     * A structure's dart trap (#1197): the arrow turret's brain in trap mode, set in a wall, shooting players after a
+     * tell. Only structure templates place it (their dispensers become these, {@link TrapStage}); no recipe, no loot
+     * table, so it drops nothing. The item is for building templates, in no creative tab.
+     */
+    public static final DeferredBlock<TurretBlock> DART_TRAP = BLOCKS.registerBlock("dart_trap",
+            p -> new TurretBlock(TurretBlock.Kind.ARROW, true, p), BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .strength(3.0f, 6.0f).sound(SoundType.STONE).noLootTable());
+    public static final DeferredItem<BlockItem> DART_TRAP_ITEM = ITEMS.registerSimpleBlockItem(DART_TRAP);
 
     /** A wall's top course with a lip of barbs out over its face: climbers can't pass it, and one that touches it falls, cut. */
     public static final DeferredBlock<BarbedCopingBlock> BARBED_COPING = BLOCKS.registerBlock("barbed_coping", BarbedCopingBlock::new,
@@ -74,7 +83,7 @@ public final class DefenseRegistry {
 
     public static final Supplier<BlockEntityType<TurretBlockEntity>> TURRET_BE = BLOCK_ENTITIES.register("turret",
             () -> BlockEntityType.Builder.of(TurretBlockEntity::new, ARROW_TURRET.get(), FIRE_CONTROL.get(), COIN_TURRET.get(),
-                    MUSKET_TURRET.get()).build(null));
+                    MUSKET_TURRET.get(), DART_TRAP.get()).build(null));
     public static final Supplier<BlockEntityType<ListeningDrumBlockEntity>> DRUM_BE = BLOCK_ENTITIES.register("listening_drum",
             () -> BlockEntityType.Builder.of(ListeningDrumBlockEntity::new, LISTENING_DRUM.get()).build(null));
 
@@ -98,5 +107,7 @@ public final class DefenseRegistry {
             if (e.getTabKey() == CreativeModeTabs.COMBAT) e.accept(PITCH_ARROW);
         });
         EntityTicks.server(LivingEntity.class, BarbedCopingBlock::onTick);
+        com.cybersicilian.exile_core.world.structure.PieceStages.register(
+                com.cybersicilian.exile_core.world.structure.PieceStages.TRAPS, TrapStage.STAGE);
     }
 }

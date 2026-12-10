@@ -14279,6 +14279,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_commons:folk_face",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_commons:garnet_bead",
       "act": 0,
       "change": "keep"

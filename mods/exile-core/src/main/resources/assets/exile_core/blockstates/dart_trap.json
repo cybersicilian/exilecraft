@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "exile_core:block/dart_trap"},
+    "facing=east": {"model": "exile_core:block/dart_trap", "y": 90},
+    "facing=south": {"model": "exile_core:block/dart_trap", "y": 180},
+    "facing=west": {"model": "exile_core:block/dart_trap", "y": 270}
+  }
+}

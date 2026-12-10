@@ -272,6 +272,38 @@
       "change": "loot"
     },
     {
+      "id": "exile_core:challenge_gorget",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:fletchers_satchel",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:knife_bandolier",
+      "act": 2,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:weighted_pommel",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
       "id": "simplehats:acornhat",
       "act": 0,
       "change": "keep"

@@ -18,6 +18,22 @@
       "station": "ars_nouveau:ritual_brazier"
     },
     {
+      "id": "exile_core:sigil_cleansing",
+      "act": 7,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 46,
+      "station": "ars_nouveau:enchanting_apparatus"
+    },
+    {
+      "id": "exile_core:sigil_mending",
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55,
+      "station": "ars_nouveau:enchanting_apparatus"
+    },
+    {
       "id": "modonomicon:leaflet",
       "act": 0,
       "change": "hide"

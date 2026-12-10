@@ -131,6 +131,29 @@ public final class Turrets {
         return new Aim(yaw, (float) Math.toDegrees(Math.atan(tan)));
     }
 
+    /**
+     * A structure's trap turret (#1197): ticks from its tell (a click and a puff of dust) to its shot. The shot goes
+     * where the tell aimed, so a player who reads the tell and moves is missed (the boss brief's fairness rule).
+     */
+    public static final int TRAP_TELL = 10;
+
+    /** Half the angle, in degrees, of the cone before a trap's face in which it sees a player for itself. */
+    public static final double TRAP_CONE = 35;
+
+    /** Half the angle of the trap's front, in degrees: a plate or tripwire sets it on whoever stands there. */
+    public static final double TRAP_FRONT = 90;
+
+    /**
+     * Whether the offset (dx, dy, dz) from a trap's muzzle lies within {@code halfAngle} degrees of the level direction
+     * (fx, fz) its face points. A point on the muzzle itself counts as in front.
+     */
+    public static boolean inCone(double dx, double dy, double dz, double fx, double fz, double halfAngle) {
+        double len = Math.sqrt(dx * dx + dy * dy + dz * dz), face = Math.sqrt(fx * fx + fz * fz);
+        if (len < 1e-6) return true;
+        if (face < 1e-6) return false;
+        return (dx * fx + dz * fz) / (len * face) >= Math.cos(Math.toRadians(halfAngle)) - 1e-9;
+    }
+
     /** Whether a turret that last fired at {@code last} may fire at {@code now} (game ticks). */
     public static boolean ready(long now, long last, int interval) {
         return now - last >= interval || now < last;   // a clock that went back (a /time set) never jams it

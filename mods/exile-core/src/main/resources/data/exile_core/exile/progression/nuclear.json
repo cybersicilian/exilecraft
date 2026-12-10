@@ -9,6 +9,3601 @@
       "level": 55
     },
     {
+      "id": "electrodynamics:advancedcompressor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:advanceddecompressor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:advanceddowngradetransformer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:advancedsolarpanel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:advancedthermoelectricmanipulator",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:advancedupgradetransformer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:battery",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:batterybox",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:canisterreinforced",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:carbynebattery",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:carbynebatterybox",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ceramiccooked",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ceramicfuse",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ceramicplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ceramicwet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chargerhv",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chargerlv",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chargermv",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chemicalcrystallizer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chemicalmixer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chemicalreactor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chemicalreactorextramiddle",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chemicalreactorextratop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chromotographycardargon",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chromotographycardcarbondioxide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chromotographycardnitrogen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chromotographycardoxygen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:chromotographycardsulfurdioxide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:circuitadvanced",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:circuitbasic",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:circuitbreaker",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:circuitelite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:circuitmonitor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:circuitultimate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:coalcoke",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:coalgenerator",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:coil",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:combatarmorboots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:combatarmorchestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:combatarmorhelmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:combatarmorleggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:combustionchamber",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compositearmorboots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compositearmorchestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compositearmorhelmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compositearmorleggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compositeplating",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compositeplatingraw",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compressor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compressoraddontank",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:compressorside",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:coolantresavoir",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:creativefluidsource",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:creativegassource",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:creativepowersource",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalaluminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalchromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalcopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalgold",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalhalite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystaliron",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystallead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystallithium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalmolybdenum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalnetherite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalpotassiumchloride",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalsilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystaltin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystaltitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:crystalvanadium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:currentregulator",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:decompressor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateorealuminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateorechromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateorefluorite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateorelead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateorelithium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoremolybdenum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoremonazite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoreniter",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoresalt",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoresilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoresulfur",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoresylvite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateorethorium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoretin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoretitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateoreuranium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:deepslateorevanadium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:downgradetransformer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:drillheadhslasteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:drillheadstainlesssteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:drillheadsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:drillheadtitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:drillheadtitaniumcarbide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustaluminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustbronze",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustchromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustcopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustendereye",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustgold",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustiron",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustlead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustlithium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustmolybdenum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustnetherite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustniter",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustobsidian",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustsalt",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustsilica",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustsilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:duststeel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustsulfur",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustsuperconductive",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dusttin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dusttitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:dustvanadium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricarcfurnace",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricarcfurnacedouble",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricarcfurnacetriple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricbaton",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricbatonon",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricchainsaw",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricchainsawon",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricdrill",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricdrillon",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricfurnace",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricfurnacedouble",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricfurnacetriple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electricpump",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electrolosischamber",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:electrolyticseparator",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:energizedalloyer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:fermentationplant",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:fiberglasssheet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:fluidpipefilter",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:fluidpipepump",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:fluidvalve",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:fluidvoid",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:frame",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:framecorner",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gascollector",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gaspipefilter",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gaspipepump",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gaspipeuninsulatedcopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gaspipeuninsulatedplastic",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gaspipeuninsulatedsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gastankhsla",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gastankreinforced",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gastanksteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gasvalve",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gasvent",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gearbronze",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gearcopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:geariron",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:gearsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:geartin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:glassaluminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:glassclear",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:hammer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:hydraulicboots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:hydroelectricgenerator",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustaluminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustchromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustcopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustgold",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustiron",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustlead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustlithium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustmolybdenum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustnetherite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustsilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredusttin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredusttitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:impuredustvanadium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotaluminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotbronze",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotchromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingothslasteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotlead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotlithium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotmolybdenum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotsilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotstainlesssteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotsuperconductive",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingottin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingottitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingottitaniumcarbide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotvanadium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:ingotvanadiumsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:insulation",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:insulationceramic",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:itemcanister",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:jetpack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:laminatedcoil",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:lathe",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:lithiumbattery",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:lithiumbatterybox",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:logisticalmanager",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mechanicalvalve",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mechanizedcrossbow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mineralcrusher",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mineralcrusherdouble",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mineralcrushertriple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mineralgrinder",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mineralgrinderdouble",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mineralgrindertriple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:mineralwasher",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:molybdenumfertilizer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:motor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:motorcomplex",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:multimeter",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:multimeterblock",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nightvisiongoggles",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nuggetcopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nuggethslasteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nuggetsilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nuggetstainlesssteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nuggetsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nuggetsuperconductive",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nuggettin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:nuggettitaniumcarbide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:orealuminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:orechromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:orefluorite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:orelead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:orelithium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oremolybdenum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oremonazite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oreniter",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oresalt",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oresilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oresulfur",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oresylvite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:orethorium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oretin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oretitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oreuranium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:orevanadium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidationfurnace",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidecalciumcarbonate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidechromite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidechromiumdisilicide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidedisulfur",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidedititanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidesodiumcarbonate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidesulfurdichloride",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidethionylchloride",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidetrisulfur",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:oxidevanadium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:pipecopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:pipesteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:plasticfibers",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platealuminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platebronze",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platecopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platehslasteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:plateiron",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platelead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platelithium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platestainlesssteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platesteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platetitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platetitaniumcarbide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:platevanadiumsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:portablecylinder",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:potentiometer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:pressuregauge",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:quarry",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:railgunkinetic",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:railgunplasma",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworeblockchromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworeblocklead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworeblocksilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworeblockthorium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworeblocktin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworeblocktitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworeblockuranium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworechromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworefluorite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworelead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworelepidolite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworesilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworethorium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworetin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworetitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworeuranium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:raworevanadinite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:reinforcedalloyer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:relay",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblockaluminum",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblockbronze",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblockchromium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblockhslasteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblocklead",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblocksilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblockstainlesssteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblocksteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblocktin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblocktitanium",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblocktitaniumcarbide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:resourceblockvanadiumsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:rodhslasteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:rodstainlesssteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:rodsteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:rodtitaniumcarbide",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:rotaryunifier",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:rubberboots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:seismicmarker",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:seismicrelay",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:seismicscanner",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:servoleggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:sheetplastic",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:slag",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:solarpanel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:solarpanelplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:steelscaffold",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:tankhsla",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:tankreinforced",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:tanksteel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:thermoelectricgenerator",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:thermoelectricmanipulator",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:titaniumheatcoil",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:upgradetransformer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:windmill",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcoppercyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcoppergray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcoppergreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcoppermagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldcyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldgreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironcyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedirongray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedirongreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilvercyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilvergray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilvergreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilvermagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilveryellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductiveblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductiveblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivebrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivecyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivegray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivegreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivelightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivelightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivelime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivemagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductiveorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivepink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivepurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivered",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivewhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductiveyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtincyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtingray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtingreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirecopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wiregold",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcoppercyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcoppergray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcoppergreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcoppermagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldcyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldgreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironcyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedirongray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedirongreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilvercyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilvergray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilvergreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilvermagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilveryellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductiveblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductiveblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivebrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivecyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivegray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivegreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivelightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivelightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivelime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivemagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductiveorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivepink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivepurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivered",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivewhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductiveyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtincyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtingray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtingreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcoppercyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcoppergray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcoppergreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcoppermagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldcyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldgreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironcyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedirongray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedirongreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilvercyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilvergray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilvergreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilvermagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilveryellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductiveblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductiveblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivebrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivecyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivegray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivegreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivelightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivelightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivelime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivemagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductiveorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivepink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivepurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivered",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivewhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductiveyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtincyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtingray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtingreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wireiron",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticscoppergreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldgreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsirongreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilvergreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilveryellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductiveblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductiveblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductivebrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductivegreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductivered",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductivewhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductiveyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinblack",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinbrown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticstingreen",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinred",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinwhite",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinyellow",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecoppercyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecoppergray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecoppermagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldcyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironcyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireirongray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilvercyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilvergray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilvermagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivecyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivegray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivelightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivelightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivelime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivemagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductiveorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivepink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivepurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretincyan",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretingray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinlightblue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinlightgray",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinlime",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinmagenta",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinorange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinpink",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinpurple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wiremill",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wiremilldouble",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wiremilltriple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wiresilver",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wiresuperconductive",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "electrodynamics:wiretin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "hbm:depleted_uranium",
       "act": 8,
       "change": "keep",
@@ -231,11 +3826,61 @@
       "station": "exile_core:leaching_tub"
     },
     {
+      "id": "nuclearscience:actinium225",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:actiniumoxide",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:antidote",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:atomicassembler",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:canisterlead",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:cellantimatterlarge",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:cellantimattersmall",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:cellantimatterverylarge",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:celldarkmatter",
+      "act": 0,
+      "change": "cut"
+    },
+    {
       "id": "nuclearscience:celldeuterium",
       "act": 8,
       "change": "keep",
       "skill": "chemistry",
       "level": 55
+    },
+    {
+      "id": "nuclearscience:cellelectromagnetic",
+      "act": 0,
+      "change": "cut"
     },
     {
       "id": "nuclearscience:cellempty",
@@ -252,11 +3897,31 @@
       "level": 55
     },
     {
+      "id": "nuclearscience:celltritium",
+      "act": 0,
+      "change": "cut"
+    },
+    {
       "id": "nuclearscience:chemicalextractor",
       "act": 8,
       "change": "keep",
       "skill": "chemistry",
       "level": 55
+    },
+    {
+      "id": "nuclearscience:chunkloader",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:cloudchamber",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:controlrodmodule",
+      "act": 0,
+      "change": "cut"
     },
     {
       "id": "nuclearscience:decontaminationfoam",
@@ -267,6 +3932,36 @@
       "station": "exile_core:retort"
     },
     {
+      "id": "nuclearscience:electromagnet",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:electromagneticbooster",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:electromagneticdiode",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:electromagneticgateway",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:electromagneticglass",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:electromagneticswitch",
+      "act": 0,
+      "change": "cut"
+    },
+    {
       "id": "nuclearscience:falloutscrubber",
       "act": 8,
       "change": "keep",
@@ -274,9 +3969,114 @@
       "level": 60
     },
     {
+      "id": "nuclearscience:fissiledust",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fissilesalt",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fissioncontrolrod",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fissioninterface",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fissionreactorcore",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:flinak",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:freezeplug",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:frequencycard",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fuelheuo2",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fuelleuo2",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fuelplutonium",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fuelreprocessor",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fuelspent",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fusioninterface",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:fusionreactorcore",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:gascentrifuge",
+      "act": 0,
+      "change": "cut"
+    },
+    {
       "id": "nuclearscience:geigercounter",
       "act": 0,
       "change": "merge"
+    },
+    {
+      "id": "nuclearscience:hazmatboots",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:hazmathelmet",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:hazmatlegs",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:hazmatplate",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:heatexchanger",
+      "act": 0,
+      "change": "cut"
     },
     {
       "id": "nuclearscience:iodinesolution",
@@ -308,9 +4108,99 @@
       "change": "keep"
     },
     {
+      "id": "nuclearscience:lifthf4uf4",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:logisticscablebase",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:logisticscontroller",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:meltedreactor",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:moltensaltpipevanadiumsteelceramic",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:moltensaltsupplier",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:monitormodule",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:mscontrolrod",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:msinterface",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:msreactorcore",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:msrfuelpreprocessor",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:nuclearboiler",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:particleinjector",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:plasma",
+      "act": 0,
+      "change": "cut"
+    },
+    {
       "id": "nuclearscience:plutonium239",
       "act": 0,
       "change": "merge"
+    },
+    {
+      "id": "nuclearscience:plutoniumoxide",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:polonium210",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:polonium210chunk",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:quantumcapacitor",
+      "act": 0,
+      "change": "cut"
     },
     {
       "id": "nuclearscience:radiationshieldingbase",
@@ -333,6 +4223,11 @@
       "change": "keep"
     },
     {
+      "id": "nuclearscience:radioactiveair",
+      "act": 0,
+      "change": "cut"
+    },
+    {
       "id": "nuclearscience:radioactiveprocessor",
       "act": 8,
       "change": "keep",
@@ -340,11 +4235,76 @@
       "level": 60
     },
     {
+      "id": "nuclearscience:radioisotopegenerator",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:reinforcedhazmatboots",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:reinforcedhazmathelmet",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:reinforcedhazmatlegs",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:reinforcedhazmatplate",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:siren",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:steamfunnel",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:supplymodule",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:teleporter",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:thermometermodule",
+      "act": 0,
+      "change": "cut"
+    },
+    {
       "id": "nuclearscience:thorianitedust",
       "act": 8,
       "change": "keep",
       "skill": "chemistry",
       "level": 60
+    },
+    {
+      "id": "nuclearscience:turbine",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:uranium235",
+      "act": 0,
+      "change": "cut"
+    },
+    {
+      "id": "nuclearscience:uranium238",
+      "act": 0,
+      "change": "cut"
     },
     {
       "id": "nuclearscience:uraniumhexafluoride",
@@ -355,6 +4315,96 @@
       "id": "nuclearscience:yellowcake",
       "act": 0,
       "change": "merge"
+    },
+    {
+      "id": "voltaic:guidebook",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:multiblockslave",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:multisubnode",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradeadvancedcapacity",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradeadvancedspeed",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradebasiccapacity",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradebasicspeed",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradeexperience",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradefortune",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradeimprovedsolarcell",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradeiteminput",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradeitemoutput",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradeitemvoid",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgraderange",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradesilktouch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradestator",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:upgradeunbreaking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "voltaic:wrench",
+      "act": 0,
+      "change": "hide"
     }
   ]
 }

@@ -483,6 +483,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:royal_comb",
+      "act": 2,
+      "change": "loot"
+    },
+    {
       "id": "exile_frontier:scorchsteel_ingot",
       "act": 4,
       "change": "keep"
