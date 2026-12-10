@@ -4,6 +4,7 @@
     "minecraft:tripwire_hook",
     "minecraft:trapped_chest",
     "minecraft:dispenser",
-    "#minecraft:pressure_plates"
+    "#minecraft:pressure_plates",
+    "exile_core:dart_trap"
   ]
 }

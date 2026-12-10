@@ -4284,6 +4284,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:dart_trap",
+      "act": 1,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:fire_control",
       "act": 3,
       "change": "keep"

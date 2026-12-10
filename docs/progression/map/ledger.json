@@ -24446,6 +24446,7 @@
 ["vehicles","exile_core:fire_control","Fire Control","block",3,"Brass (instrument), an observer, a compass and a repeater; works only on a cannon mount (Act 3; #1083)","keep","","","",""],
 ["vehicles","exile_core:musket_turret","Musket Turret","block",1,"A musket, iron and planks","keep","","","",""],
 ["vehicles","exile_core:coin_turret","Coin Turret","block",3,"A Coin Cannon, iron and a repeater (Exile Commons' recipe)","keep","","","",""],
+["vehicles","exile_core:dart_trap","Dart Trap","block",1,"World-only: structure templates' dispensers become dart traps (#1197); no recipe, drops nothing","hide","","","",""],
 ["vehicles","exile_core:barbed_coping","Barbed Coping","block",2,"Three iron nuggets over three stone bricks (makes three)","keep","","","",""],
 ["vehicles","exile_core:listening_drum","Listening Drum","block",3,"A rumble sac over planks and a brass nugget, on iron-nugget feet","keep","","","",""],
 ["vehicles","exile_core:rumble_sac","Rumble Sac","item",3,"Cave and dripstone creepers killed by a player drop one, until the Undermining invasion brings its own","keep","","","",""],

@@ -100,6 +100,18 @@ class TurretsTest {
     }
 
     @Test
+    void aTrapSeesOnlyWhatStandsBeforeItsFace() {
+        // facing south (+z)
+        assertTrue(Turrets.inCone(0, -0.5, 6, 0, 1, Turrets.TRAP_CONE), "straight ahead, a little low");
+        assertTrue(Turrets.inCone(3, 0, 6, 0, 1, Turrets.TRAP_CONE), "about 27 degrees off");
+        assertFalse(Turrets.inCone(6, 0, 3, 0, 1, Turrets.TRAP_CONE), "about 63 degrees off");
+        assertFalse(Turrets.inCone(0, 0, -4, 0, 1, Turrets.TRAP_CONE), "behind it");
+        assertTrue(Turrets.inCone(6, 0, 3, 0, 1, Turrets.TRAP_FRONT), "anywhere before its face on a trigger");
+        assertFalse(Turrets.inCone(0, 0, -4, 0, 1, Turrets.TRAP_FRONT), "never behind it");
+        assertFalse(Turrets.inCone(0, 8, 0.5, 0, 1, Turrets.TRAP_CONE), "nearly overhead");
+    }
+
+    @Test
     void profilesRefuseNonsense() {
         assertThrows(IllegalArgumentException.class, () -> new Turrets.Profile(0, 20, 3, 0.05));
         assertThrows(IllegalArgumentException.class, () -> new Turrets.Profile(16, 20, 3, -1));

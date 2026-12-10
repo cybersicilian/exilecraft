@@ -91,23 +91,38 @@ chute, arm or a hopper pointing in already reaches the crate, the haulers leave 
 `exile_core:turret_depots` and `turret_feeders`). The card is saved on the turret
 and travels on its item. A turret with nothing to fire doesn't count as a gun when raiders read the walls.
 
-## Trap mode: turrets as structure traps (designed, #1197)
+## Trap mode: turrets as structure traps (#1197)
 
 Ian, 2026-11-30, asked how structures should make dart traps once the dispenser was cut: "Use our turret system from
-base defence?" The same core, in a mode only structure templates set (a block-state or NBT flag):
+base defence?" The same core, in a mode only structure templates set: the `exile_core:dart_trap` block is the arrow
+turret's brain with a trap flag (`TurretBlock#trap()`, a full stone block in a wall, no turret head drawn), and its
+block entity carries a `Trap` (`defense/Trap.java`) in place of the base turret's watch.
 
-- **It targets players**, in its cone or on a plate or tripwire signal at its back, in place of `Enemy` mobs. That is
-  the one predicate that changes; range, cooldown and the `Launcher` stay as they are.
-- **A tell before it fires**: a click and a puff of dust about 10 ticks before the shot. Every trap can be read in time
-  (the boss brief's fairness rule, used for traps).
-- **Finite.** It draws from a hidden ammo store behind the wall, filled by the template. Darts are tipped arrows on the
-  arrow launcher; flame and bolts can come later as launchers. A store emptied by a player who digs round to it spends
-  the trap.
-- **World-only.** No recipe, and it drops nothing when broken.
-- Ways past it that differ in what the player does: dodge the tell, block its line, empty its store, or set it off
-  with something thrown.
-- A template processor swaps the dispensers in YUNG's and Terramity's templates for trap turrets. Users: the desert
-  pyramid (#1196), the Sunken Foundry (#1198), the jungle temples, the Act 9 hangars.
+- **It targets players**, never mobs (creative and spectators aside). It sees one for itself within 35 degrees of its
+  face (`Turrets.TRAP_CONE`) and in sight, within the arrow turret's 16 blocks. A plate or tripwire wired to it, as a
+  dispenser was (a signal into the block or the one above), sets it on the nearest player anywhere before its face
+  (`TRAP_FRONT`); with nobody there a trigger still looses a dart straight out, so a thrown item or a pet on the plate
+  spends one. Range and cooldown are the arrow launcher's.
+- **A tell before it fires**: a click (the dispenser's dry click, pitched up) and a puff of dust, `Turrets.TRAP_TELL`
+  (10) ticks before the shot. The shot goes where the tell aimed, so a player who reads it and moves is missed (the
+  boss brief's fairness rule, used for traps).
+- **Finite.** It draws from its own hidden store first: the template dispenser's nine places, its items or its loot
+  table (rolled once, the first time the trap ticks), then from any container touching it, as every turret does.
+  Darts are the arrows it holds, tipped ones keeping their effect. Empty, it is spent: no tell, no shot. Haulers and
+  the Command Post never feed a trap.
+- **World-only.** No recipe and no loot table: broken, it drops nothing, and its rounds go with it (in creative too:
+  the store is a spilled key, so it never rides on the item). The item exists only for building templates and is
+  hidden from the recipe viewer. Breaking one inside a structure trains Disarm (`niche/traps`).
+- Ways past it that differ in what the player does: dodge the tell (move), block its line (build), come at it from
+  behind, out of its cone, and break it (it shows nothing at rest, so it is found by knowing how tombs are built), or
+  set it off with something thrown.
+- **The swap.** `TrapStage`, a piece stage (`PieceStages.TRAPS`, after the rewrites), turns every dispenser a
+  structure template places, from any mod (YUNG's desert temples, Terramity's ruins, our own), into a dart trap facing
+  the same way, keeping its items and loot table. A dispenser facing up or down stays as built. Users: the desert
+  pyramid (#1196), the Sunken Foundry (#1198), the jungle temples, the Act 9 hangars. Flame and bolt traps can come
+  later as new `Launcher` kinds with their own trap blocks.
+- Tests: `TrapGameTest` (shoots a player after its tell, never a mob, stops when its store is empty, drops nothing)
+  and `TurretsTest.aTrapSeesOnlyWhatStandsBeforeItsFace`.
 
 ## Decisions (Ian, 2026-11-29)
 

@@ -75,9 +75,22 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     /** A spot a spotter called fire on (#2983), shelled until {@link #calledUntil}; not saved, a fire mission is short. */
     @javax.annotation.Nullable private Vec3 called;
     private long calledUntil;
+    /** A structure's dart trap's mode (#1197), on trap blocks only; null on every base turret. */
+    @javax.annotation.Nullable private final Trap trap;
 
     public TurretBlockEntity(BlockPos pos, BlockState state) {
         super(DefenseRegistry.TURRET_BE.get(), pos, state);
+        this.trap = state.getBlock() instanceof TurretBlock t && t.trap() ? new Trap() : null;
+    }
+
+    /** The trap mode, when this is a structure's dart trap (#1197). */
+    @javax.annotation.Nullable
+    Trap trap() { return trap; }
+
+    /** A trap's hidden store never rides on its item, even broken in creative: a trap drops nothing (#1197). */
+    @Override
+    public java.util.Set<String> spilledKeys() {
+        return trap == null ? java.util.Set.of() : Trap.SAVE_KEYS;
     }
 
     @Override
@@ -109,11 +122,13 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
             // an unknown name from a later version reads as the default
         }
         settings = new Settings(p, tag.getBoolean("stood_down"), !tag.contains("fed") || tag.getBoolean("fed"));
+        if (trap != null) trap.load(tag, registries);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (trap != null) trap.save(tag, registries);
         if (settings.equals(Settings.DEFAULT)) return; // a plain turret's item carries nothing, so it still stacks
         tag.putString("priority", settings.priority().name());
         tag.putBoolean("stood_down", settings.stoodDown());
@@ -143,7 +158,7 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
      * down, with no cannon on it, or out of range of the spot refuses. No sight line is needed: the spotter sees for it.
      */
     public boolean call(Vec3 spot, int ticks) {
-        if (!(level instanceof ServerLevel server) || settings.stoodDown()) return false;
+        if (!(level instanceof ServerLevel server) || settings.stoodDown() || trap != null) return false;
         Launcher launcher = launcher();
         if (!(launcher instanceof CannonFireControl)) return false;
         Vec3 muzzle = launcher.muzzle(server, worldPosition);
@@ -161,6 +176,10 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     void tick(ServerLevel level, BlockPos pos) {
         Launcher launcher = launcher();
         if (launcher == null) return;
+        if (trap != null) {
+            trap.tick(this, level, pos, launcher);
+            return;
+        }
         Turrets.Profile p = launcher.profile();
         long now = level.getGameTime();
         if (!Turrets.ready(now, last, p.interval())) return;
@@ -235,14 +254,14 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
 
     // --- ammo from the containers touching the turret ---
 
-    private static boolean hasRound(ServerLevel level, BlockPos pos, Launcher launcher) {
+    static boolean hasRound(ServerLevel level, BlockPos pos, Launcher launcher) {
         for (IItemHandler h : neighbours(level, pos)) {
             for (int i = 0; i < h.getSlots(); i++) if (launcher.accepts(h.getStackInSlot(i)) && !h.extractItem(i, 1, true).isEmpty()) return true;
         }
         return false;
     }
 
-    private static ItemStack draw(ServerLevel level, BlockPos pos, Launcher launcher) {
+    static ItemStack draw(ServerLevel level, BlockPos pos, Launcher launcher) {
         for (IItemHandler h : neighbours(level, pos)) {
             for (int i = 0; i < h.getSlots(); i++) {
                 if (!launcher.accepts(h.getStackInSlot(i))) continue;
@@ -277,9 +296,9 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         return b.toString();
     }
 
-    /** Rounds the containers touching the turret hold for its launcher (the block's use shows it). */
+    /** Rounds the containers touching the turret hold for its launcher, and a trap's own store (the block's use shows it). */
     static int rounds(ServerLevel level, BlockPos pos, Launcher launcher) {
-        int n = 0;
+        int n = level.getBlockEntity(pos) instanceof TurretBlockEntity be && be.trap != null ? be.trap.rounds(launcher) : 0;
         for (IItemHandler h : neighbours(level, pos)) {
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack s = h.getStackInSlot(i);
@@ -303,7 +322,8 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     static final TagKey<Block> FEEDERS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("exile_core", "turret_feeders"));
 
     static Optional<Feed> feed(ServerLevel level, BlockPos pos, Launcher launcher) {
-        if (!(level.getBlockEntity(pos) instanceof TurretBlockEntity be) || !be.settings.fed() || !launcher.drawsRounds()) return Optional.empty();
+        if (!(level.getBlockEntity(pos) instanceof TurretBlockEntity be) || !be.settings.fed() || be.trap != null
+                || !launcher.drawsRounds()) return Optional.empty();
         int rounds = rounds(level, pos, launcher);
         if (rounds >= FEED_BELOW) return Optional.empty();
         BlockPos crate = null;
