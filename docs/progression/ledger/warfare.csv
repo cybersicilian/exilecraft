@@ -76,7 +76,7 @@ superbwarfare,superbwarfare:data_chip_substrate,Data Chip Substrate,item,-,cut,,
 superbwarfare,superbwarfare:deepslate_galena_ore,Deepslate Galena Ore,block,-,cut,,,,cut,datapack,the pack's ores (datapacks/exile-ores),biome modifier off
 superbwarfare,superbwarfare:deepslate_scheelite_ore,Deepslate Scheelite Ore,block,-,cut,,,,cut,datapack,the pack's ores (datapacks/exile-ores),biome modifier off
 superbwarfare,superbwarfare:deepslate_silver_ore,Deepslate Silver Ore,block,-,cut,,,,cut,datapack,the pack's ores (datapacks/exile-ores),biome modifier off
-superbwarfare,superbwarfare:defuser,Defuser,item,3,its recipe,,engineering,,keep,none,,makes a mine safe to lift
+superbwarfare,superbwarfare:defuser,Defuser,item,3,"An iron ingot, an iron nugget and two sticks",,engineering,,recipe,datapack,,"makes a mine safe to lift; recipe rewritten: iron for the steel (Act 4), so it comes with the claymore (#1093)"
 superbwarfare,superbwarfare:desperado,Desperado,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:detonator,Detonator,item,3,a redstone torch and a copper sheet,,engineering,,recipe,datapack,,plastic swapped for copper: a switch carries power
 superbwarfare,superbwarfare:devotion,Devotion,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's

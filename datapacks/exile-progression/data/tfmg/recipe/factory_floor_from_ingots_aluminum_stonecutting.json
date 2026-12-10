@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "tag": "c:ingots/cast_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfmg:factory_floor"
+  },
+  "type": "minecraft:stonecutting"
+}

@@ -203,8 +203,8 @@ quark,quark:crab_bucket*,Crab bucket,item,0,Catch a crab in a water bucket,,,,ke
 quark,quark:axolotl_bucket_*,Axolotl bucket variants,item,0,Vanilla axolotl bucket (Buckets Show Inhabitants model ids),,,,keep,none,,
 quark,quark:tropical_fish_bucket_*,Tropical fish bucket variants,item,0,Vanilla tropical fish bucket (model ids),,,,keep,none,,
 quark,quark:*_spawn_egg,Quark spawn eggs,item,0,Creative only,,,,hide,none,,Spawn eggs are creative only; hidden from EMI
-quark,quark:ender_watcher,Ender watcher,block,1,"Redstone, an ender eye and obsidian",exile:workbench,engineering,5,hook,core-hook,wiring (#22),"Redstone sensor: stays until Terraria-style wiring lands, then cut or rebuilt as a wiring sensor. Tracked: #2498."
-quark,quark:redstone_randomizer,Redstone randomizer,block,1,"Redstone torch, prismarine crystals and stone",exile:workbench,engineering,5,hook,core-hook,wiring (#22),Wiring will need a random gate: this is the candidate model. Tracked: #2498.
+quark,quark:ender_watcher,Ender watcher,block,4,"Redstone, an ender eye and obsidian",exile:workbench,engineering,22,hook,core-hook,wiring (#22),"Redstone sensor: stays until Terraria-style wiring lands, then cut or rebuilt as a wiring sensor. Tracked: #2498. Raised: its eye of ender and obsidian open at Act 4 (#1093)"
+quark,quark:redstone_randomizer,Redstone randomizer,block,3,"Redstone torch, prismarine crystals and stone",exile:workbench,engineering,15,hook,core-hook,wiring (#22),Wiring will need a random gate: this is the candidate model. Tracked: #2498. Raised: its prismarine crystals open at Act 3 (#1093)
 quark,quark:obsidian_pressure_plate,Obsidian pressure plate,block,4,Obsidian,exile:workbench,engineering,22,hook,core-hook,wiring (#22),Player-only plate. Tracked: #2498.
 quark,quark:iron_button,Iron button,block,1,Iron and a wooden button,exile:workbench,engineering,5,hook,core-hook,wiring (#22),Tracked: #2498.
 quark,quark:gold_button,Gold button,block,2,Gold and a wooden button,exile:workbench,engineering,10,hook,core-hook,wiring (#22),Tracked: #2498.

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "apotheosis",
+  "key": {
+    "B": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "E": {
+      "item": "apotheosis:gem_cutting_table"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "BEB",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "apotheosis:gem_case"
+  }
+}

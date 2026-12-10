@@ -155,7 +155,7 @@ chemlib,chemlib:plutonium,,item,8,no recipe makes it in this pack,,,,hide,datapa
 chemlib,chemlib:promethium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:water,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:water_bucket,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sodium_chloride,,item,0,no recipe makes it in this pack,,,,hide,datapack,chemlib:sodium_chloride_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:sodium_chloride_dust,,item,0,made from sodium_chloride (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sodium_chloride_dust,,item,0,"Mined from alpine salt ore, or dried from sea water in the salt pan (Act 0); Garnished's limestone chain is a later road",,,,keep,none,,canonical form (Almost Unified); its gate named a hidden item (#1093)
 chemlib,chemlib:hydroxylapatite,,item,0,Roasting hearth: bones on a fire (Chemist's lab),exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Bone ash (#1120); the cupel bed and phosphorus's source
 chemlib,chemlib:calcium_carbonate,,item,0,no recipe makes it in this pack,,,,hide,datapack,create:limestone,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:calcium_carbonate_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
@@ -536,7 +536,7 @@ tfmg,tfmg:cinder_block,,block,4,Not offered: see replaced_by,,,,merge,datapack,a
 tfmg,tfmg:cinderflour_block,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
 tfmg,tfmg:debug_cinderblock,,block,0,debug,,,,hide,datapack,,
 tfmg,tfmg:*caution_block,Caution blocks,block,1,decor,,construction,5,keep,none,,
-tfmg,tfmg:factory_floor,Factory Floor,block,1,decor,,construction,5,keep,none,,
+tfmg,tfmg:factory_floor,Factory Floor,block,1,Decor: one cast iron ingot at the stonecutter,,construction,5,recipe,datapack,,recipe rewritten: cast iron for the aluminium (Act 9) (#1093)
 tfmg,tfmg:concrete_encased_*,Concrete-encased pipe and cable,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),
 tfmg,tfmg:gas_lamp,Gas Lamp,block,-,burns LPG,,,,cut,datapack,minecraft:lantern and Supplementaries lamps,its fuel comes from the cut distillation tower
 tfmg,tfmg:cast_iron_ingot,Cast Iron Ingot,item,1,"iron with coal in a heated basin (Create), or the smeltery",create:mechanical_press,smithing,5,keep,none,,canonical cast iron; replaces Tinkers pig iron

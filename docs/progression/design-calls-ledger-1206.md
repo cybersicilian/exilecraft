@@ -40,12 +40,16 @@ Agent defaults made while clearing the ledger's open flags; each can be overturn
    mangrove propagule, sunflower, nether star, glow goop, golden amber, icestone, the Legendary Monsters eyes and soul
    candle, Tide's baits, jelly torch and enchanted pocket watch, gelatinous slime drop. Their ledger act is the earliest
    road in. The audit has no skip list; adding one with a reason per row is a check-tools change (new issue).
-3. **Left as wrong recipes, for the recipe lane (the #1093 list):** `tfmg:factory_floor` (1 to 9), the Apotheosis tables,
-   sigils, gem case and god-fused pearl, `apothic_enchanting:raven_enchanting_table`, `pantographsandwires:pencil`,
-   `chemlib:sodium_chloride_dust`, `horseman:copper_horn`, `tconstruct:tinkers_chest`, `quark:ender_watcher` and
-   `redstone_randomizer`, `dndesires:*_asphalt`, `cgs:nail_steel` and `round_gatling_piercing`,
-   `superbwarfare:defuser`, `botania` and `ore_map`/`travellers_wings` (hook rows). Each takes a reagent of its own act in
-   a data pack override, or its ledger act is raised once the recipe is settled.
+3. **The wrong-recipe list, settled (#1093, 10 Dec 2026).** Where the late reagent is incidental, the recipe takes one
+   of the row's own act by data pack override: the Tinkers' chest takes copper ingots for the lapis, the gem case a
+   wooden chest and polished deepslate for the ender chest and basalt, the factory floor cast iron for the aluminium,
+   and the defuser iron for the steel (so it comes with the claymore at Act 3). Where the late reagent is the thing's
+   point, the row rises: the reforging table to Act 6 (arcane sands, the epic material, for rerolls up to mythic); the
+   augmenting table, the Sigil of Enhancement and the God-Fused Pearl to Act 9 (the godforged pearl, mythic); the ender
+   watcher to Act 4 (an eye of ender); the redstone randomizer to Act 3 (prismarine crystals); the copper horn to Act 3
+   (the goat horn it is built on); and the steel nail and piercing gatling round to Act 4 (steel), split from `cgs:*`.
+   ChemLib's salt is mined and pan-dried at Act 0, which its gate now says. The simple reforging table, raven table,
+   pencil and asphalt had settled already. The hook rows (`ore_map`, `travellers_wings`) still wait on their hooks.
 
 ## Early-rows sweep, 7 Dec 2026 (#2512)
 
