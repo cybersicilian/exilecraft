@@ -409,6 +409,13 @@ public final class HudPlate {
         int gemFace = !waiting ? face : Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
         HudWing.gem(g, w, h, DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT_DIM), gemFace,
                 Integer.toString(Math.min(9, s.drafts())), DuskArt.opaque(waiting ? Dusk.TEXT : Dusk.MUTED));
+        // Their names above the crown, each in its piece's colour (Ian, 2026-12-10: "Yes, add names"): as the bars'
+        // names, the first time after you join and while Alt is held.
+        int cx = w / 2, y1 = CrownLayout.plateTop(h) - 16, y2 = y1 - 10;
+        HudWing.tag(g, name(SPINE), cx, y1, 0, Dusk.GILT_HI, labelAlpha(SPINE, now));
+        HudWing.tag(g, name(CHOICES), cx - CrownLayout.GEM_AT + 3, y1, -1, 0xF06050, labelAlpha(CHOICES, now));
+        HudWing.tag(g, name(MEALS), cx + CrownLayout.TRI_UP_AT - 3, y1, 1, Dusk.CALORIES, labelAlpha(MEALS, now));
+        HudWing.tag(g, name(HOME), cx + CrownLayout.TRI_DOWN_AT - 3, y2, 1, HEARTH, labelAlpha(HOME, now));
     }
 
     /** The home multiplier's triangle rim: hearth brown. */
@@ -420,7 +427,9 @@ public final class HudPlate {
     /** A multiplier's colour: green above 1, red below, plain at 1. */
     static int tone(float m) { return m > 1.04f ? Dusk.UNCOMMON : m < 0.96f ? 0xE07060 : Dusk.TEXT; }
 
-    static final ResourceLocation SPINE = id("level");
+    /** The centre pieces' ids, for their names ({@link #name}: "Level", "Choices waiting", "Meals bonus", "Home bonus"). */
+    static final ResourceLocation SPINE = id("level"), CHOICES = id("choices_waiting"), MEALS = id("meals_bonus"),
+            HOME = id("home_bonus");
 
     /** The body, when something is wrong with it: the hurt limbs, the sickness drops, the downed countdown. */
     static void body(GuiGraphics g, LocalPlayer p, int x, int y, long now) {

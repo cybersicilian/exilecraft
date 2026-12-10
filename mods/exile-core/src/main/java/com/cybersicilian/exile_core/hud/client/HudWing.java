@@ -69,6 +69,18 @@ final class HudWing {
         g.drawString(font, name, x, y, DuskArt.argb(Bezel.mix(b.colour(), Dusk.TEXT, 0.55f), Math.max(alpha, 9)), true);
     }
 
+    /**
+     * A centre piece's name on a dark tag above the crown, in the piece's colour: {@code align} -1 ends it at
+     * {@code x}, 0 centres it, 1 starts it there; {@code alpha} fades it.
+     */
+    static void tag(GuiGraphics g, net.minecraft.network.chat.Component name, int x, int y, int align, int colour, int alpha) {
+        if (alpha <= 8) return;
+        Font font = Minecraft.getInstance().font;
+        int tw = font.width(name), x0 = align < 0 ? x - tw : align == 0 ? x - tw / 2 : x;
+        g.fill(x0 - 2, y - 1, x0 + tw + 1, y + 8, DuskArt.argb(Dusk.EDGE, Math.round(alpha * 0.7f)));
+        g.drawString(font, name, x0, y, DuskArt.argb(Bezel.mix(colour, Dusk.TEXT, 0.4f), Math.max(alpha, 9)), true);
+    }
+
     /** The level's spine across the hotbar: ends on the slant, filled left to right with the way to the next level. */
     static void spine(GuiGraphics g, int w, int h, float fraction) {
         int cx = w / 2, y0 = CrownLayout.spineY(h);
