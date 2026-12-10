@@ -158,6 +158,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive() || isTrading()) return super.mobInteract(player, hand);
         if (!level().isClientSide && level() instanceof ServerLevel server) {
+            if (HoldUp.draw(server, this, player)) return InteractionResult.SUCCESS;   // stand and deliver (#1501)
             RoadsManager.talk(server, this, player);
             // Offers are made fresh for each customer: the pack has changed, and goodwill sets their prices.
             offers = new MerchantOffers();

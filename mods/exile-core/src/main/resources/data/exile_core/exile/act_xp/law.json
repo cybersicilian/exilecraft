@@ -1,6 +1,7 @@
 {
-  "_comment": "The law (#1427, docs/crime/law.md), fired by Exile Commons' law/Theft. Burglary (#1501): goods taken from an owned room's container with no townsperson seeing; level is the goods' worth by garnet hundreds (at most 8). Smuggling (#2645): banned goods a guard's or toll post's search missed, fired by law/contraband/Contraband; level by their worth in hundreds, 1 to 8.",
+  "_comment": "The law (#1427, docs/crime/law.md), fired by Exile Commons' law/Theft. Burglary (#1501): goods taken from an owned room's container with no townsperson seeing; level is the goods' worth by garnet hundreds (at most 8). Smuggling (#2645): banned goods a guard's or toll post's search missed, fired by law/contraband/Contraband; level by their worth in hundreds, 1 to 8. Rustling (#1501): a town's livestock led off its ground on a lead, fired by law/Rustling; level is the head led off together (at most 8).",
   "exile_commons:burgle": { "skill": "burglary", "xp": 4, "per_level": 2 },
   "exile_commons:smuggle": { "skill": "smuggling", "xp": 5, "per_level": 3 },
-  "exile_legends:evade_toll": { "skill": "tax_evasion", "xp": 5, "per_level": 3 }
+  "exile_legends:evade_toll": { "skill": "tax_evasion", "xp": 5, "per_level": 3 },
+  "exile_commons:rustle": { "skill": "rustling", "xp": 5, "per_level": 3 }
 }
