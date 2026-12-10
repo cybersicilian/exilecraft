@@ -11935,3 +11935,16 @@ All laws stay drafts until Ian accepts them in `LAWS.curve`. Nothing is built; U
 Wired, not built or booted: **Bounty Hunting 15 Description** (a hunter sees a puff mark on every named foe within 48 blocks, per player, every two seconds; `Bounty.onTick`) and **70 Trail** (a named foe that flees a hunter who hit it shows that hunter its new camp, marked and in the action bar; Legends calls `CrimeActs.escaped` from `RaidManager`'s escape branch). No GameTest yet.
 
 Left, each needing a system Legends lacks, and kept open on #1553: Plundering 99 First Pick (sieges), 70 Trophy and 90 Dread Name (factions per camp), Grave Robbing 45 Heirloom (artifacts, R9), 99 Barrow King (a crypt master tomb; the Wake Hall may be it, #1522), Bounty Hunting 50 Stakeout (camp captains that ride out at dusk). No stand-in is invented: each waits for its system rather than a hook on nothing.
+
+## Settlement site needs, and the world's history (2026-12-10, Ian's ask and agent defaults, #3091, #3197)
+
+Ian, 2026-12-10, after seeing no villages or Via Romana roads: "improve the placement rules and tie it into the annal work".
+
+1. **Fewer needs.** A hamlet needs one of water, a crossing and shelter (was two), a hub two (was all three and always a
+   ruin). The spread sets still keep them apart, and the best spot still wins. Why: the ruin sets that shelter a site
+   were halved the same day (590bc043), and hubs needing a ruin within six chunks almost never stood.
+2. **History counts.** `SiteHistory` (Exile Command) is the hook for the Annal plan (#3163): a region whose history ends
+   living is a seat, where a settlement needs one size less; a region whose site fell to ruin counts as shelter. Nothing
+   installs one until the #3194 adapter reads the plan (#3197), so worlds place by the needs alone for now.
+3. **Roads follow history next.** Trunk roads are to run along the region graph's edges between living seats, into
+   Commons `TownLinks` and Via Romana's charted roads (#3197). Until then roads join founded towns as before (#2699).

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Cavern towns 1 (#2661), its done-when piece by piece: a site is scored for water, a crossing and shelter and a
- * steading needs one, a hamlet two (on a test's own rock, no generated world); the mouth is a stair you can walk from
+ * steading and a hamlet need one, a hub two (#3091; on a test's own rock, no generated world); the mouth is a stair you can walk from
  * the chamber floor to the ground; and a cavern town is registered as a town unless its hall is inside another town's
  * column, where it is refused, while a surface settlement over a cavern town joins it.
  */
@@ -54,7 +54,7 @@ public final class CavernSiteGameTest {
         h.assertTrue(s.water(), "the pool in the room was not read as water");
         h.assertTrue(s.crossing(), "three passages meeting were not read as a crossing");
         h.assertTrue(s.enough(Settlements.Size.HAMLET), "water and a crossing should site a hamlet");
-        h.assertFalse(s.enough(Settlements.Size.HUB), "a hub needs shelter too");
+        h.assertTrue(s.enough(Settlements.Size.HUB), "water and a crossing should site a hub, a ruin or not (#3091)");
         h.succeed();
     }
 
@@ -67,8 +67,10 @@ public final class CavernSiteGameTest {
                 "a steading was sited with no need met");
         Optional<SiteScore.Pick> sheltered = CavernSite.choose(end, 0, 0, -10, (x, z) -> 10, Settlements.Size.STEADING, true);
         h.assertTrue(sheltered.isPresent() && sheltered.get().floor() == 0, "a delve-ruin near should shelter a steading on the room's floor");
-        h.assertTrue(CavernSite.choose(end, 0, 0, -10, (x, z) -> 10, Settlements.Size.HAMLET, true).isEmpty(),
-                "a hamlet needs two needs met");
+        h.assertTrue(CavernSite.choose(end, 0, 0, -10, (x, z) -> 10, Settlements.Size.HAMLET, true).isPresent(),
+                "a delve-ruin alone should site a hamlet (#3091)");
+        h.assertTrue(CavernSite.choose(end, 0, 0, -10, (x, z) -> 10, Settlements.Size.HUB, true).isEmpty(),
+                "a hub needs two needs met");
         h.assertTrue(CavernSite.choose((x, y, z) -> CavernSite.Cell.SOLID, 0, 0, -10, (x, z) -> 10, Settlements.Size.STEADING, true).isEmpty(),
                 "solid rock has no cave floor to stand on");
         h.succeed();

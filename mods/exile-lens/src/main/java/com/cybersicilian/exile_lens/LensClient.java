@@ -5,15 +5,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.Util;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
@@ -49,7 +45,7 @@ import java.util.UUID;
  * "@key <mapping name>" presses a key binding; "@close" closes any open screen.
  *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
- * "@biome <id>" flies to the nearest biome of that id; "@recipes kind|recipe <id>", "@recipes catalogue [words]" and
+ * "@biome <id>" and "@structure <id> [chunks]" fly to the nearest such biome or structure (LensSeek); "@recipes kind|recipe <id>", "@recipes catalogue [words]" and
  * "@recipes plan" open the Ledger's recipe pages (LensRecipes) and "@close" closes them. A stop may give "phases" instead of "commands". "@use" right-clicks the block or
  * entity under the crosshair (else the nearest entity), "@use <dx> <dy> <dz>" right-clicks a block near the player,
  * "@cursor <x> <y>" moves the mouse, "@key <name>" presses a key binding by its mapping name (key.exile_core.ledger)
@@ -165,7 +161,7 @@ final class LensClient {
         if (mc.screen instanceof PauseScreen) {
             mc.setScreen(null);
         }
-        if (LensPerf.busy() || seeking) return; // a @biome search holds the tour until it lands (#71)
+        if (LensPerf.busy() || LensSeek.seeking()) return; // a @biome or @structure search holds the tour until it lands (#71)
         if (waitTicks > 0) {
             waitTicks--;
             return;
@@ -429,7 +425,11 @@ final class LensClient {
             return;
         }
         if (c.startsWith("@biome ")) {
-            gotoBiome(mc, c.substring("@biome ".length()).trim());
+            LensSeek.biome(mc, c.substring("@biome ".length()).trim());
+            return;
+        }
+        if (c.startsWith("@structure ")) {
+            LensSeek.structure(mc, c.substring("@structure ".length()));
             return;
         }
         if (c.equals("@use")) {
@@ -584,47 +584,6 @@ final class LensClient {
         } catch (ReflectiveOperationException e) {
             ExileLens.LOGGER.warn("Exile Lens: @cursor couldn't reach MouseHandler.onMove: {}", e.toString());
         }
-    }
-
-    /** A @biome search is running on the server; the tour's countdown waits for it (a far biome takes a minute). */
-    private static volatile boolean seeking;
-
-    /**
-     * "@biome <id>": fly to the nearest such biome, high up so its chunks generate. Vanilla /locate can't feed a
-     * teleport, so this asks the integrated server directly (single player only).
-     */
-    private static void gotoBiome(Minecraft mc, String id) {
-        IntegratedServer server = mc.getSingleplayerServer();
-        if (server == null || mc.player == null) {
-            ExileLens.LOGGER.warn("Exile Lens: @biome needs a single player world");
-            return;
-        }
-        UUID uuid = mc.player.getUUID();
-        ResourceLocation biome = ResourceLocation.parse(id);
-        seeking = true;
-        server.execute(() -> {
-            try {
-                seek(server, uuid, biome, id);
-            } finally {
-                seeking = false;
-            }
-        });
-    }
-
-    private static void seek(IntegratedServer server, UUID uuid, ResourceLocation biome, String id) {
-        ServerPlayer p = server.getPlayerList().getPlayer(uuid);
-        if (p == null) {
-            return;
-        }
-        ServerLevel level = p.serverLevel();
-        Pair<BlockPos, Holder<Biome>> found = level.findClosestBiome3d(h -> h.is(biome), p.blockPosition(), 6400, 32, 64);
-        if (found == null) {
-            ExileLens.LOGGER.warn("Exile Lens: no {} within 6400 blocks", id);
-            return;
-        }
-        BlockPos pos = found.getFirst();
-        ExileLens.LOGGER.info("Exile Lens: {} at {} {}", id, pos.getX(), pos.getZ());
-        p.teleportTo(level, pos.getX() + 0.5, 250, pos.getZ() + 0.5, p.getYRot(), p.getXRot());
     }
 
     private static List<String> strings(JsonArray a) {

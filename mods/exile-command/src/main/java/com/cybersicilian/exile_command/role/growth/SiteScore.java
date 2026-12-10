@@ -11,8 +11,8 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 
 /**
  * How a settlement's site is scored and picked, whatever ground it reads (#2756): the builder's three needs,
- * <b>water</b>, a <b>crossing</b> and <b>shelter</b> (a ruin nearby, {@link #near}); a steading needs one, a hamlet
- * two, a hub all three and always the ruin. A few {@link #SPOTS} round the placement point are scored and the best that
+ * <b>water</b>, a <b>crossing</b> and <b>shelter</b> (a ruin nearby, {@link #near}); a steading and a hamlet need
+ * one, a hub two ({@link #needs}), a seat of the world's history one size less ({@link #needsFor}, {@link SiteHistory}). A few {@link #SPOTS} round the placement point are scored and the best that
  * meets enough is taken, ties to the nearer ({@link #choose}). What each need means on the ground is the site kind's:
  * {@link CavernSite} reads cave floors in the rock, {@link SurfaceSite} open ground; both hand their scores here.
  * {@link #passages} counts the ways out round a ring of spokes, which both kinds read a crossing from.
@@ -41,9 +41,9 @@ public final class SiteScore {
             return (water ? 1 : 0) + (crossing ? 1 : 0) + (shelter ? 1 : 0);
         }
 
-        /** Whether this meets what a settlement of {@code size} needs: its count, and a hub its ruin. */
+        /** Whether this meets what a settlement of {@code size} needs: its count (#3091: no longer a hub's ruin). */
         boolean enough(Settlements.Size size) {
-            return count() >= needs(size) && (size != Settlements.Size.HUB || shelter);
+            return count() >= needs(size);
         }
 
         public int marks() {
@@ -64,11 +64,29 @@ public final class SiteScore {
     private SiteScore() {
     }
 
+    /**
+     * How many of the three needs a settlement of {@code size} must meet. Until 2026-12-10 a hamlet needed two and a hub
+     * all three and always its ruin; with the ruins thinned that left worlds with almost no hamlets or hubs (#3091), so a
+     * hamlet now needs one, like a steading (the spread sets keep them apart), and a hub two, a ruin or not. The best
+     * spot still wins: {@link #choose} takes the one meeting the most.
+     */
     static int needs(Settlements.Size size) {
         return switch (size) {
-            case STEADING -> 1;
-            case HAMLET -> 2;
-            case HUB -> 3;
+            case STEADING, HAMLET -> 1;
+            case HUB -> 2;
+        };
+    }
+
+    /**
+     * The size whose needs a start of {@code size} must meet where history left {@code mark} ({@link SiteHistory}): a
+     * seat, where people still live, needs one size less (a steading's seat needs nothing a steading would not); a ruin
+     * is read as shelter by the caller, not here.
+     */
+    static Settlements.Size needsFor(Settlements.Size size, SiteHistory.Mark mark) {
+        if (mark != SiteHistory.Mark.LIVING) return size;
+        return switch (size) {
+            case STEADING, HAMLET -> Settlements.Size.STEADING;
+            case HUB -> Settlements.Size.HAMLET;
         };
     }
 

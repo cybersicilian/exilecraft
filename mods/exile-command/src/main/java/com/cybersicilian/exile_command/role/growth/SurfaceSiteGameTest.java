@@ -43,7 +43,8 @@ public final class SurfaceSiteGameTest {
         Optional<SiteScore.Pick> steading = SurfaceSite.choose(plain(), 0, 0, Settlements.Size.STEADING, true);
         h.assertTrue(steading.isPresent() && steading.get().floor() == GROUND + 1 && steading.get().x() == 0,
                 "a ruin near should shelter a steading on the middle spot, standing on the ground");
-        h.assertTrue(SurfaceSite.choose(plain(), 0, 0, Settlements.Size.HAMLET, true).isEmpty(), "a hamlet needs two needs met");
+        h.assertTrue(SurfaceSite.choose(plain(), 0, 0, Settlements.Size.HAMLET, true).isPresent(), "a ruin alone should site a hamlet (#3091)");
+        h.assertTrue(SurfaceSite.choose(plain(), 0, 0, Settlements.Size.HUB, true).isEmpty(), "a hub needs two needs met");
         h.assertTrue(SurfaceSite.choose((x, z) -> new SurfaceSite.Column(GROUND + 20, SurfaceSite.Water.NONE), 0, 0,
                 Settlements.Size.STEADING, false).isEmpty(), "a high plain is no pass");
         h.succeed();
@@ -55,9 +56,12 @@ public final class SurfaceSiteGameTest {
         SiteScore.Score s = SurfaceSite.score(stream, 0, 0, false);
         h.assertTrue(s.water() && s.crossing(), "a stream beside the spot should be water and a ford");
         h.assertTrue(s.enough(Settlements.Size.HAMLET), "water and a crossing should site a hamlet");
-        h.assertFalse(s.enough(Settlements.Size.HUB), "a hub needs its ruin too");
-        h.assertTrue(SurfaceSite.choose(stream, 0, 0, Settlements.Size.HUB, false).isEmpty(), "a hub was sited with no ruin");
-        h.assertTrue(SurfaceSite.choose(stream, 0, 0, Settlements.Size.HUB, true).isPresent(), "a stream, its ford and a ruin should site a hub");
+        h.assertTrue(s.enough(Settlements.Size.HUB), "water and a crossing should site a hub, a ruin or not (#3091)");
+        h.assertTrue(SurfaceSite.choose(stream, 0, 0, Settlements.Size.HUB, false).isPresent(), "a stream and its ford should site a hub");
+        h.assertTrue(SiteScore.needsFor(Settlements.Size.HUB, SiteHistory.Mark.LIVING) == Settlements.Size.HAMLET,
+                "a seat of history should need a size less");
+        h.assertTrue(SurfaceSite.choose(plain(), 0, 0, SiteScore.needsFor(Settlements.Size.HUB, SiteHistory.Mark.LIVING), true).isPresent(),
+                "a ruin on a living seat should site a hub");
         h.succeed();
     }
 

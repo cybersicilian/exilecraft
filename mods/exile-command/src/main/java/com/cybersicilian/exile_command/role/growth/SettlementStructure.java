@@ -82,22 +82,26 @@ public final class SettlementStructure extends Structure {
         if (above.is(BiomeTags.IS_OCEAN) || above.is(BiomeTags.IS_RIVER) || above.is(BiomeTags.IS_BEACH)) return Optional.empty();
         long seed = ctx.seed() ^ chunk.toLong() * 0x9E3779B97F4A7C15L;
         boolean cavern = site == Settlements.Site.CAVERN;
+        // The world's history (Annal, #3194): a seat needs one size less, a ruin of history shelters like a ruin structure.
+        SiteHistory.Mark history = SiteHistory.current().at(ctx.seed(), mx, mz);
+        Settlements.Size needs = SiteScore.needsFor(size, history);
+        boolean ruinOfHistory = history == SiteHistory.Mark.RUIN;
         // A cavern site: clear of every other settlement's column, on the best-scoring cave floor near the chunk's middle.
         Optional<SiteScore.Pick> pick = Optional.empty();
         CavernSite.Rock rock = cavern ? CavernSite.noise(gen, height, noise) : null;
         if (cavern) {
             if (SiteScore.near(ctx, this.cavern.clearOf(), this.cavern.clearChunks())) return Optional.empty();
             // A hub that carves its own ruin hall is sheltered by it (#2662); under a layer's own roof the band is read as it is.
-            boolean shelter = (size == Settlements.Size.HUB && this.cavern.ruinHall())
+            boolean shelter = ruinOfHistory || (size == Settlements.Size.HUB && this.cavern.ruinHall())
                     || SiteScore.near(ctx, this.cavern.shelterFrom(), SiteScore.SHELTER_CHUNKS);
             pick = CavernSite.choose(rock, mx, mz, Math.max(height.getMinBuildHeight() + 8, this.cavern.minFloor()),
                     (gx, gz) -> Math.min(this.cavern.maxFloor(), keep(gen, height, noise, gx, gz) - (this.cavern.ceiling() ? 0 : CavernPiece.ROOF)),
-                    size, shelter);
+                    needs, shelter);
             if (pick.isEmpty()) return Optional.empty();
         } else {
             // A surface site: the best-scoring dry spot near the chunk's middle for water, a crossing and a ruin (#2752).
-            pick = SurfaceSite.choose(SurfaceSite.noise(gen, height, noise, ctx.biomeSource()), mx, mz, size,
-                    SiteScore.near(ctx, this.surface.shelterFrom(), this.surface.shelterChunks()));
+            pick = SurfaceSite.choose(SurfaceSite.noise(gen, height, noise, ctx.biomeSource()), mx, mz, needs,
+                    ruinOfHistory || SiteScore.near(ctx, this.surface.shelterFrom(), this.surface.shelterChunks()));
             if (pick.isEmpty()) return Optional.empty();
         }
         int floor = pick.map(SiteScore.Pick::floor).orElse(0);
