@@ -36,7 +36,7 @@
       "beats": [
         {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 2]}, {"id": "exile_core:crucible", "at": [1, 2, 2]}], "focus": [1, 2, 2], "item": "exile_core:crucible", "smoke": true},
         {"focus": [1, 2, 2], "item": "exile_lapidary:native_copper", "why": {"mark": "heat", "at": [1, 2, 2], "say": "on a cold fire it won't take the metal."}},
-        {"set": [{"id": "minecraft:air", "at": [1, 2, 2]}], "focus": [1, 2, 2], "sneak": true},
+        {"set": [{"id": "minecraft:air", "at": [1, 2, 2]}], "focus": [1, 2, 2]},
         {"show": [{"id": "exile_core:ingot_mould", "at": [3, 1, 2]}], "focus": [3, 1, 2], "item": "exile_core:crucible", "smoke": true},
         {"focus": [3, 1, 2]}
       ]
@@ -83,7 +83,7 @@
         {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [2, 1, 2]}], "item": "exile_tinkers:throwing_knife", "focus": [2, 1, 2]},
         {"item": "minecraft:lapis_lazuli", "focus": [2, 1, 2]},
         {"item": "minecraft:flint", "focus": [2, 1, 2]},
-        {"sneak": true, "why": {"mark": "unskilled", "at": [2, 1, 2], "say": "below Gemcutting 20 the gem turns to dust."}, "focus": [2, 1, 2]}
+        {"why": {"mark": "unskilled", "at": [2, 1, 2], "say": "below Gemcutting 20 the gem turns to dust."}, "focus": [2, 1, 2]}
       ]
     },
     "assembly": {

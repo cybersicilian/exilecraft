@@ -2,6 +2,9 @@ package com.cybersicilian.exile_tinkers.vise;
 
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.WorkpieceBlock;
+import com.cybersicilian.exile_core.part.Part;
+import com.cybersicilian.exile_core.part.Turned;
+import java.util.List;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,11 +31,19 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/** The gunsmith's vise ({@link Vise}): a bench vise whose jaws run across {@link #FACING}. */
-public class ViseBlock extends BaseEntityBlock {
+/**
+ * The gunsmith's vise ({@link Vise}): a bench vise whose jaws run across {@link #FACING}. Parts, not sneak modes
+ * (#1842): with an empty hand, the {@link #WORK} between the jaws gives back the laid fitting, else the last one seated;
+ * the {@link #JAWS} (and the rest of it) open to give back what is clamped.
+ */
+public class ViseBlock extends BaseEntityBlock implements Part.Parted {
     public static final MapCodec<ViseBlock> CODEC = simpleCodec(ViseBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    private static final VoxelShape SHAPE = Shapes.or(Block.box(2, 0, 2, 14, 4, 14), Block.box(4, 4, 3, 12, 10, 13));
+    static final String WORK = "work";
+    static final String JAWS = "jaws";
+    /** As it faces north: the gap between the jaws (z 6 to 10) and what is clamped over it, then the rest. */
+    private static final List<Part> PARTS = List.of(Part.of(WORK, 3, 4, 6, 13, 14, 10), Part.of(JAWS, 0, 0, 0, 16, 16, 16));
+    private static final VoxelShape[] SHAPES = Turned.shapes(Shapes.or(Block.box(2, 0, 2, 14, 4, 14), Block.box(4, 4, 3, 12, 10, 13)));
 
     public ViseBlock(Properties properties) {
         super(properties);
@@ -56,7 +67,12 @@ public class ViseBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return SHAPES[state.getValue(FACING).get2DDataValue()];
+    }
+
+    @Override
+    public List<Part> parts(BlockState state) {
+        return PARTS;
     }
 
     @Override
@@ -101,7 +117,7 @@ public class ViseBlock extends BaseEntityBlock {
                                                BlockHitResult hit) {
         if (!level.isClientSide && player instanceof ServerPlayer server
                 && level.getBlockEntity(pos) instanceof ViseBlockEntity vise) {
-            ItemStack back = player.isSecondaryUseActive() ? vise.takeLast(server) : vise.unclamp(server);
+            ItemStack back = Part.is(WORK, state, pos, hit.getLocation()) ? vise.takeLast(server) : vise.unclamp(server);
             if (!back.isEmpty() && !player.getInventory().add(back)) {
                 player.drop(back, false);
             }

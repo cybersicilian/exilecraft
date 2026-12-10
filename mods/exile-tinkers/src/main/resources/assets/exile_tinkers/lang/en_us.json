@@ -187,7 +187,7 @@
   "exile_tinkers.recipes.assembly.strike": "Strike with a hammer: seat the head when it hangs straight, then strike the side it leans to until it locks",
   "recipe_kind.exile_tinkers.vise": "Gunsmith's Vise",
   "exile_tinkers.recipes.vise.clamp": "Use a gun on the vise to clamp it; use with an empty hand to unclamp",
-  "exile_tinkers.recipes.vise.lay": "Use a fitting on the clamped gun to lay it in place; sneak with an empty hand to take the last one out",
+  "exile_tinkers.recipes.vise.lay": "Use a fitting on the clamped gun to lay it in place; use the gun between the jaws with an empty hand to take the last one out, the jaws to unclamp it",
   "exile_tinkers.recipes.vise.strike": "Strike with a hammer to seat the fitting",
   "tag.item.exile_tinkers.fibre_cutters": "Fibre Cutters",
   "tag.item.exile_tinkers.hammerstones": "Hammerstones",

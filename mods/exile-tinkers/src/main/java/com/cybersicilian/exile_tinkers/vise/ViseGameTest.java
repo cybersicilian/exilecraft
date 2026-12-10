@@ -25,7 +25,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * The vise, headless, with Iron's Arms on the runtime ({@code ORG_GRADLE_PROJECT_withGuns=true}; skipped without
  * it): a musket clamped, an
- * Iron's modifier laid on it and struck goes into the gun's own slots; sneak-use takes it back out; a stick is not
+ * Iron's modifier laid on it and struck goes into the gun's own slots; an empty hand on the work between the jaws takes it back out; a stick is not
  * clamped.
  */
 @GameTestHolder(ExileTinkers.MODID)
@@ -71,7 +71,7 @@ public final class ViseGameTest {
         }
         ItemStack back = vise.takeLast(smith);
         if (!back.is(modifier.getItem()) || !IronsArms.modifiers(vise.clamped()).isEmpty()) {
-            helper.fail("sneak-use did not take the modifier back out: " + back);
+            helper.fail("the work did not give the modifier back: " + back);
             return;
         }
         if (!vise.unclamp(smith).is(item("irons_artifice:musket")) || !vise.clamped().isEmpty()) {

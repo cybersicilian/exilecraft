@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.body.continence;
 
+import com.cybersicilian.exile_core.part.Part;
 import com.mojang.serialization.MapCodec;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,16 +28,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A fired clay toilet (formed on the clay table, fired in the pit kiln). Use it with an empty hand to go; the night
- * soil collects in it, up to {@link #CAPACITY}, and anything over spills out. Sneak-use with an empty hand to scoop it
- * out, or put a hopper (or any pipe) under it to carry it off to the fields. It is home furniture (category
- * {@code toilet}). No block entity: the stored count is a blockstate, and breaking the toilet spills it.
+ * soil collects in it, up to {@link #CAPACITY}, and anything over spills out. Use its {@link #PAN} (the foot of the
+ * bowl, where the soil sits) with an empty hand to scoop it out, or put a hopper (or any pipe) under it to carry it off
+ * to the fields; the {@link #SEAT} and tank are for going (#1842: parts, not a sneak mode). It is home furniture
+ * (category {@code toilet}). No block entity: the stored count is a blockstate, and breaking the toilet spills it.
  */
-public final class ToiletBlock extends HorizontalDirectionalBlock implements WorldlyContainerHolder {
+public final class ToiletBlock extends HorizontalDirectionalBlock implements WorldlyContainerHolder, Part.Parted {
     public static final int CAPACITY = 8;
     public static final IntegerProperty NIGHT_SOIL = IntegerProperty.create("night_soil", 0, CAPACITY);
     public static final MapCodec<ToiletBlock> CODEC = simpleCodec(ToiletBlock::new);
     private static final VoxelShape SHAPE = Shapes.or(box(3, 0, 3, 13, 10, 13), box(2, 4, 0, 14, 16, 5));
     private static final VoxelShape[] SHAPES = new VoxelShape[4];
+    static final String PAN = "pan";
+    static final String SEAT = "seat";
+    /** The bowl's foot (square, so the same whichever way it faces), then the seat, tank and the rest. */
+    private static final List<Part> PARTS = List.of(Part.of(PAN, 3, 0, 3, 13, 6, 13), Part.of(SEAT, 0, 0, 0, 16, 16, 16));
 
     public ToiletBlock(Properties properties) {
         super(properties);
@@ -78,10 +85,13 @@ public final class ToiletBlock extends HorizontalDirectionalBlock implements Wor
     }
 
     @Override
+    public List<Part> parts(BlockState state) { return PARTS; }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
-        if (player.isSecondaryUseActive()) {
+        if (player.getMainHandItem().isEmpty() && Part.is(PAN, state, pos, hit.getLocation())) {
             int stored = state.getValue(NIGHT_SOIL);
             if (stored == 0) return InteractionResult.PASS;
             level.setBlock(pos, state.setValue(NIGHT_SOIL, 0), Block.UPDATE_ALL);

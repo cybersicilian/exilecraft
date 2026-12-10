@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
@@ -57,14 +58,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * alchemist's one). Set over a fire, filled with a base, its liquid surface is the
  * brew map. Everything is done with things in hand: an ingredient (used, or dropped in), the paddle to stir, the
  * ladle, a salt, the bellows to heat, a vial or flask body to bottle, paper to write a recipe card, a recipe card to
- * repeat one; an empty hand on a fresh pot follows a bookmarked brew from memory (#1220). Sneak with an empty hand to tip it out. Plain water still does what the vanilla cauldron did (bottles,
+ * repeat one; an empty hand on a fresh pot follows a bookmarked brew from memory (#1220). Take its rim (the top band of its wall,
+ * {@link #rim}) with an empty hand to tip it out (#1842: a part, not a sneak mode). Plain water still does what the vanilla cauldron did (bottles,
  * buckets, washing dye off), and vanilla cauldrons met in the world become this block (see AlchemyEvents).
  *
  * <p>Two tiers share this block (Ian, 29 Nov 2026: "a clay cauldron for basic alchemy"): the clay cauldron of Act 0,
  * shaped on the clay forming table and fired in the pit kiln, holds only water, sits over a campfire and reaches only
  * the middle of the water map (the basic draughts); the iron Cauldron reaches every base's whole map.
  */
-public class AlchemistCauldronBlock extends BaseEntityBlock {
+public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Parted {
     public static final MapCodec<AlchemistCauldronBlock> CODEC = simpleCodec(AlchemistCauldronBlock::new);
     public static final MapCodec<AlchemistCauldronBlock> CLAY_CODEC = simpleCodec(p -> new AlchemistCauldronBlock(p, AlchemistCauldronBlock.CLAY));
     /** Blocks that heat the cauldron from below (campfires must be lit). */
@@ -103,14 +105,30 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
     public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 10, 4,
             Shapes.join(box(2, 0, 2, 14, 13.5, 14), box(4, 10, 4, 12, 16, 12), BooleanOp.ONLY_FIRST));
 
+    static final String LIQUID = "liquid";
+    static final String RIM = "rim";
+
     private final Vessel vessel;
+    private final List<Part> parts;
 
     public AlchemistCauldronBlock(Properties props) { this(props, IRON); }
 
     public AlchemistCauldronBlock(Properties props, Vessel vessel) {
         super(props);
         this.vessel = vessel;
+        this.parts = List.of(Part.of(LIQUID, 8 - vessel.radius(), vessel.floor(), 8 - vessel.radius(), 8 + vessel.radius(), 16, 8 + vessel.radius()),
+                rim(vessel));
     }
+
+    /** The top two texels of the vessel's wall, all round its mouth: where you take hold of it to tip it. */
+    static Part rim(Vessel vessel) {
+        double top = vessel.shape().max(net.minecraft.core.Direction.Axis.Y) * 16, out = vessel.radius() + 2;
+        return Part.of(RIM, 8 - out, top - 2, 8 - out, 8 + out, top, 8 + out);
+    }
+
+    /** The liquid in its mouth (hits land on the hollow's floor and inner walls), then the rim. */
+    @Override
+    public List<Part> parts(BlockState state) { return parts; }
 
     public Vessel vessel() { return vessel; }
 
@@ -231,7 +249,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return InteractionResult.PASS;
         if (level.isClientSide()) return be.view().liquid() ? InteractionResult.SUCCESS : InteractionResult.PASS;
         if (!be.hasLiquid()) return InteractionResult.PASS;
-        if (player.isShiftKeyDown()) {
+        if (Part.is(RIM, state, pos, hit.getLocation())) {
             be.reset();
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 0.8f);
         } else if (player instanceof ServerPlayer sp) {

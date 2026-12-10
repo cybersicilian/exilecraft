@@ -32,8 +32,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Clay on the ground, being formed (By hand tab: clay forming). Sneak-use a clay ball on a flat top to lay it. Then:
  * use with clay in either hand to add a voxel where you aim, on the working layer; attack to pinch away the top voxel
- * of the column you aim at; use with both hands empty to step to the next form, sneak-use with both hands empty to
- * step back (#286: anything in a hand, clay or not, never changes the form). Match the form exactly and it pops off
+ * of the column you aim at; with both hands empty, use the right half of the board (as you look at it) to step to the
+ * next form and the left half to step back, as pages turn (#1842: where you point, not a sneak mode; #286: anything in
+ * a hand, clay or not, never changes the form). Match the form exactly and it pops off
  * as the unfired piece. While any clay is laid, attacking pinches instead of breaking, in creative too; an empty
  * forming spot breaks like any block and hands back its clay.
  */
@@ -99,15 +100,16 @@ public class ClayFormingBlock extends BaseEntityBlock {
     }
 
     /**
-     * Changes the form, only with both hands empty: forward, or back when sneaking. Clay in the off hand passes on to
-     * that hand's add; any other held thing passes too, so running out of clay can't switch the form under you.
+     * Changes the form, only with both hands empty: forward on the right half of the board as you look at it, back on
+     * the left ({@link #back}). Clay in the off hand passes on to that hand's add; any other held thing passes too, so
+     * running out of clay can't switch the form under you.
      */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()) return InteractionResult.PASS;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (level.getBlockEntity(pos) instanceof ClayFormingBlockEntity be && player instanceof ServerPlayer sp) {
-            be.cycle(sp, sp.isShiftKeyDown());
+            be.cycle(sp, back(player, pos, hit.getLocation()));
         }
         return InteractionResult.CONSUME;
     }
@@ -133,6 +135,16 @@ public class ClayFormingBlock extends BaseEntityBlock {
             if (balls > 0) popResource(level, pos, new ItemStack(Items.CLAY_BALL, balls));
         }
         super.onRemove(state, level, pos, newState, moved);
+    }
+
+    /**
+     * Whether {@code at} is on the left half of the board as {@code player} looks at it: the board has no front, so its
+     * halves are the looker's, as a book's pages are.
+     */
+    static boolean back(Player player, BlockPos pos, Vec3 at) {
+        Vec3 look = player.getLookAngle();
+        double dx = at.x - (pos.getX() + 0.5), dz = at.z - (pos.getZ() + 0.5);
+        return dx * -look.z + dz * look.x < 0;   // (-look.z, look.x) points to the looker's right
     }
 
     /** The voxel column (x, z) under the point aimed at, nudged into the block from the face hit. */

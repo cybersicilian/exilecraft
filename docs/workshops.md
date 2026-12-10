@@ -24,8 +24,8 @@ appliances (docs/workshops-in-the-world.md).
 - **Bigger grids need skill.** A recipe's `ring` is the grid ring it needs; the worker's ring cap grows with the
   domain's skill (`SkillRules.ringCap`).
 - **Use the table.** Right-click to stand up the recipe rack: lit cards can be made now, dimmed ones are one ingredient
-  short; a pick starts the batch, a sneaking pick one batch per idle appliance (#1157). Sneak-right-click with an empty
-  hand to make the last recipe again. The work takes calories and time, and the worker earns XP in the recipe's skills
+  short; a pick starts the batch, a sneaking pick one batch per idle appliance (#1157). Use the retort standing on the
+  top with an empty hand to make the last recipe again (#1842). The work takes calories and time, and the worker earns XP in the recipe's skills
   (or the domain's).
 - **The appliance works the batch** (#1156). A batch goes to an idle Core appliance of a kind the recipe needs; the
   appliance shows its first ingredient while it works and its products when done (#1161: the tub's crystals, the

@@ -115,7 +115,7 @@ public class ViseBlockEntity extends BlockEntity {
         return true;
     }
 
-    /** Sneak-use with an empty hand: the laid fitting back, else the last one seated taken out. */
+    /** An empty hand on the work between the jaws: the laid fitting back, else the last one seated taken out. */
     public ItemStack takeLast(ServerPlayer player) {
         ItemStack out = laid;
         laid = ItemStack.EMPTY;
@@ -132,7 +132,7 @@ public class ViseBlockEntity extends BlockEntity {
         return out;
     }
 
-    /** Use with an empty hand: the clamped item back (any laid fitting goes with it, into the inventory). */
+    /** An empty hand on the jaws: the clamped item back (any laid fitting goes with it, into the inventory). */
     public ItemStack unclamp(ServerPlayer player) {
         if (!laid.isEmpty() && !player.getInventory().add(laid)) {
             player.drop(laid, false);

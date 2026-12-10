@@ -25,21 +25,24 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A workshop's table (docs/workshops.md), the hub every appliance joins: the Chemist's bench is the lab's. One block
  * class for every workshop; the domain names which. Right-click to open its recipe rack (#1157: lit cards can be made
- * now, dimmed ones are one ingredient short; a pick starts the batch); sneak-right-click with an empty hand to make the
- * last recipe again. Under the top, from any side, is its shelf ({@link TableShelf#ROUND}, #1863): what the hand holds
- * goes there, an empty hand takes it back.
+ * now, dimmed ones are one ingredient short; a pick starts the batch); use its {@link #RETORT} (the flask standing on
+ * the top) with an empty hand to make the last recipe again (#1842: a part, not a sneak mode). Under the top, from
+ * any side, is its shelf ({@link TableShelf#ROUND}, #1863): what the hand holds goes there, an empty hand takes it back.
  */
 public final class WorkshopTableBlock extends BaseEntityBlock implements Part.Parted {
     public static final MapCodec<WorkshopTableBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.fieldOf("domain").forGetter(WorkshopTableBlock::domain),
             propertiesCodec()).apply(i, WorkshopTableBlock::new));
-    private static final VoxelShape SHAPE = box(0, 0, 0, 16, 14, 16);
-    private static final List<Part> PARTS = List.of(TableShelf.ROUND.part());
+    static final String RETORT = "retort";
+    /** The top, and the retort standing on it (its body and neck, as the model draws them) so it can be pointed at. */
+    private static final VoxelShape SHAPE = Shapes.or(box(0, 0, 0, 16, 14, 16), box(10, 14, 10, 14, 17, 14), box(11, 17, 11, 13, 19, 13));
+    private static final List<Part> PARTS = List.of(TableShelf.ROUND.part(), Part.of(RETORT, 10, 14, 10, 14, 19, 14));
 
     private final String domain;
 
@@ -92,7 +95,7 @@ public final class WorkshopTableBlock extends BaseEntityBlock implements Part.Pa
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof WorkshopTableBlockEntity table) {
             if (TableShelf.use(sp, state, pos, hit.getLocation(), table.shelf())) return InteractionResult.CONSUME;
-            if (sp.isShiftKeyDown() && sp.getMainHandItem().isEmpty()) table.make(sp);
+            if (sp.getMainHandItem().isEmpty() && Part.is(RETORT, state, pos, hit.getLocation())) table.make(sp);
             else table.openRack(sp);
         }
         return InteractionResult.CONSUME;

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.pottery;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -29,8 +30,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A fired crucible (By hand tab: first metal). Set it on a lit fire (a campfire, or a burning pit kiln) and drop in
  * native copper, copper nuggets or ore bits by using them on it: they melt one by one into molten metal, up to four
- * ingots' worth. Use it with an empty hand to see what it holds; sneak-use with an empty hand to lift it, metal and
- * all, and pour it into a clay mould on the ground.
+ * ingots' worth. With an empty hand, use its mouth (the top) to look in and see what it holds, or take it by its
+ * side to lift it, metal and all, and pour it into a clay mould on the ground (#1842: where you take hold of it, not
+ * a sneak mode). Its parts go by the face you use, since it sits down into its fire by {@link #seat}.
  *
  * <p>Set on a heat source lower than a block (a campfire is 7 px tall), it sits down onto it instead of floating over
  * it: its shape and its drawing ({@code PotteryRenderers.Crucible}) drop by {@link #seat}. The pot is drawn by its
@@ -104,11 +106,11 @@ public class CrucibleBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof CrucibleBlockEntity c) || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
-        if (!sp.isShiftKeyDown()) {
+        if (hit.getDirection() == Direction.UP) {   // the mouth: a look in
             c.status(sp);
             return InteractionResult.CONSUME;
         }
-        // lift it: the metal goes with it as item data, unmelted pieces back to the hand
+        // taken by the side, it lifts: the metal goes with it as item data, unmelted pieces back to the hand
         ItemStack charge = c.takeCharge();
         if (!charge.isEmpty() && !sp.getInventory().add(charge)) sp.drop(charge, false);
         ItemStack item = new ItemStack(PotteryRegistry.CRUCIBLE_ITEM.get());

@@ -56,7 +56,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * worker, the <i>in</i> crates touching the table and the room's storage, spends calories, and hands the batch to an
  * idle Core appliance it needs (#1156), which works it, takes strokes and shows when it is done. A batch whose
  * appliances are all other mods' stays on the table and pops out on top, as before. Right-click opens the recipe rack
- * (#1157); sneak-right-click with an empty hand makes the last recipe again. The world speeds a batch through the
+ * (#1157); an empty hand on the retort on its top makes the last recipe again (#1842). The world speeds a batch through the
  * workshop's boosts (#1159), never slows it. A townsperson works it as a station (#1160): the lid sample of an
  * <i>out</i> crate touching the table names what to make. Upgrades standing against the table (it alone: the room
  * grows) shorten a batch and cut its smoke ({@link MachineUpgradeHost}, #2406). Under the top it keeps a {@link Shelf}
