@@ -5,7 +5,7 @@
 import { POLE } from './sphere.js';
 import { ihash } from './hash.js';
 import { texFrame, sphereDot, graticule, coastDistance } from './ink.js';
-import { RING_STYLE, BEYOND } from './real.js';
+import { RING_STYLE, BEYOND, inland } from './real.js';
 
 export const TEX = 2048;
 export const MODES = [
@@ -111,20 +111,22 @@ function cellColors(world, mode, dry) {
   const pal = dry ? (world.dryPalette ||= biomePalette(world.biomes, true)) : (world.palette ||= biomePalette(world.biomes));
   const col = new Uint8ClampedArray(N * N * 3);
   const sea = world.seaLevel;
+  const planned = !!ex.grid.water; // the drainage plan's streams and lakes, not only the River biome (#1627)
   for (let k = 0; k < N * N; k++) {
     let c;
     const wet = water[k] === 1;
     const seaC = () => (ring[k] === BEYOND ? SEA_BOUNDARY : mix(SEA_SHALLOW, SEA_DEEP, Math.min(1, Math.max(0, (sea - top[k] - 4) / 40))));
     if (wet && mode !== 'regions') c = seaC();
-    else if (mode === 'height') c = water[k] === 2 && !dry ? wash(RIVER, 0.25) : wash(hypso(top[k]), 0.25);
+    else if (mode === 'height') c = inland(water[k]) && !dry ? wash(RIVER, 0.25) : wash(hypso(top[k]), 0.25);
     else if (mode === 'rings') {
       const r = ex.rings[ring[k]];
       c = r ? wash(RING_STYLE[r.name]?.color || [200, 200, 200], 0.3) : SEA_BOUNDARY;
-      if (water[k] === 2) c = mix(c, SEA_DEEP, 0.5);
+      if (inland(water[k]) && !dry) c = mix(c, SEA_DEEP, 0.5);
     } else if (mode === 'regions') {
       c = region[k] === meta.VOID ? SEA_BOUNDARY : wash(regionColor(region[k]), 0.3);
       if (wet) c = mix(c, SEA_DEEP, 0.6);
-    } else c = biome[k] === meta.VOID ? SEA_BOUNDARY : pal[biome[k]];
+    } else if (biome[k] === meta.VOID) c = SEA_BOUNDARY;
+    else c = planned && !dry && inland(water[k]) ? wash(RIVER, 0.25) : pal[biome[k]];
     col[k * 3] = c[0];
     col[k * 3 + 1] = c[1];
     col[k * 3 + 2] = c[2];
@@ -169,7 +171,7 @@ export function baseImage(world, mode, opts) {
   const col = cellColors(world, mode, opts.dry);
   const sh = hillshade(world);
   const coast = (world.coast ||= coastDistance(N, world.frame, (k) => water[k] === 1, 520));
-  const wetA = (k) => water[k] === 1 || (!opts.dry && water[k] === 2);
+  const wetA = (k) => water[k] === 1 || (!opts.dry && inland(water[k]));
   const img = new ImageData(size, size);
   const d = img.data;
   const f = N / size;
@@ -220,7 +222,7 @@ export function baseImage(world, mode, opts) {
       const kd = Math.min(N - 1, jn + 1) * N + ir;
       let e = 0;
       let ec = INK;
-      if (wetA(k) !== wetA(kr) || wetA(k) !== wetA(kd)) e = water[k] === 2 || water[kr] === 2 || water[kd] === 2 ? 0.4 : 0.78;
+      if (wetA(k) !== wetA(kr) || wetA(k) !== wetA(kd)) e = inland(water[k]) || inland(water[kr]) || inland(water[kd]) ? 0.4 : 0.78;
       else if (opts.borders === 'rings' && (ring[kr] !== ring[k] || ring[kd] !== ring[k])) {
         e = 0.55;
         ec = RUBRIC;

@@ -290,6 +290,27 @@ public final class DrainagePlan {
         return blocks;
     }
 
+    /** What a cell holds, as a map draws it; the ordinal is the world-map export's code (docs/worldmap.md, #1627). */
+    public enum Water { DRY, SEA, LAKE, STREAM, BURIED }
+
+    /**
+     * What this cell holds, as {@link #solve} sorted it: SEA for still water level with the sea and open to it (and the
+     * open sea past the circle), LAKE where a lake stands over the ground, BURIED where the water runs under more than
+     * {@code tunnelCover} blocks of ground, STREAM where any other wet cell runs, else DRY.
+     */
+    public Water water(int cell) {
+        if (sea(cell)) {
+            return grid.water(cell) || grid.sink(cell) ? Water.SEA : Water.DRY;
+        }
+        if (!wet(cell)) {
+            return Water.DRY;
+        }
+        if (lake[cell] != DRY && (grid.top(cell) < lake[cell] || grid.water(cell))) {
+            return Water.LAKE;
+        }
+        return grid.top(cell) - level[cell] > config.tunnelCover() ? Water.BURIED : Water.STREAM;
+    }
+
     /** True where a stream runs: catchment enough for one, short of the sea. */
     public boolean stream(int cell) {
         return catchment[cell] >= config.streamArea() && !sea(cell);

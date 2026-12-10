@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.worldmap;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.world.drainage.Drainage;
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns;
 import com.cybersicilian.exile_wilderness.world.globe.GlobeLayers;
 import com.cybersicilian.exile_wilderness.world.places.Places;
@@ -42,7 +43,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * and named regions, ungenerated land included) and writes a web map, one page that opens from disk, to
  * {@code <world>/exile_worldmap/<dimension>.html} beside its data ({@code .json}). The step defaults to 16 blocks; the
  * radius to the Boundary Seas' wrapping edge, or half the world border (at most 10,000) where there is no sea. In the
- * overworld it also maps the globe (docs/worldmap.md): the underground at true scale (cells of 8 blocks on a grid of
+ * overworld it also carries the drainage plan's streams and lakes (quick too) and maps the globe (docs/worldmap.md): the underground at true scale (cells of 8 blocks on a grid of
  * twice the step), the Undergarden, the Nether and the Core as the layers below, and the forecast structure sites and
  * the founded towns. Off the server thread, a few minutes for the whole disc. {@code quick} maps only the surface, its
  * sites and its names (no underground, no layers below): a fraction of the time, for checking the land and the sites.
@@ -146,6 +147,13 @@ public final class WorldMapCommand {
             ExecutorService pool = WorldMapJobs.pool(threads);
             try {
                 WorldMapSampler.Result top = sampler.run(pool, "surface", progress);
+                // The pack's own streams and lakes, from the drainage plan (#1627); null where there is none.
+                WorldMapWater.Result water = null;
+                if (globe) {
+                    Drainage.await(level);
+                    Drainage.Planned drained = Drainage.now();
+                    water = drained == null ? null : WorldMapWater.run(pool, drained, top, seaLevel, progress);
+                }
                 WorldMapVolume.Result under = volume == null ? null : volume.run(pool, progress);
                 List<WorldMapPage.Layer> layers = new ArrayList<>();
                 for (Lower l : lower) {
@@ -164,7 +172,7 @@ public final class WorldMapCommand {
                 progress.accept("World map: writing");
                 return WorldMapPage.write(WorldMapPage.json(new WorldMapPage.Top(top, dim, seed, seaLevel, minY, maxY,
                         border, rings == null ? null : rings.layout(), sea), layers, biomes.all(), under, sites,
-                        names, System.currentTimeMillis() - t0), dir, name);
+                        names, water, System.currentTimeMillis() - t0), dir, name);
             } catch (Exception e) {
                 throw new IllegalStateException(e);
             } finally {

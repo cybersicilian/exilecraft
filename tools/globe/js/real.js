@@ -1,7 +1,8 @@
 // The globe's world, from a world-map export: the real generator's samples (biome, surface height, region, ring)
 // read onto the globe's map grid over [-POLE, POLE], the Foundry at the centre and the rim the south pole. Each cell
 // takes the export sample nearest its centre, so every value shown is one the game produced. Past the export's square
-// (round the pole) is the open Boundary Seas. The places, named geography and lower layers come from version 2.
+// (round the pole) is the open Boundary Seas. The places, named geography and lower layers come from version 2, and
+// the pack's own streams and lakes from the drainage plan's `water` grid and `drainage` cells (#1627).
 import { POLE, metricFrame } from './sphere.js';
 
 export const N = 1024;
@@ -18,6 +19,18 @@ export const RING_STYLE = {
   hardlands: { acts: '5–6', act: 6, color: [120, 140, 170] },
   outlands: { acts: '7–9', act: 9, color: [170, 100, 140] },
 };
+
+/**
+ * The globe's water codes: open sea, a river or stream, a lake, a stream run underground. An export with the drainage
+ * plan's `water` grid (#1627) gives all four; an older one only the sea and the River biome (as RIVER).
+ */
+export const WATER = { DRY: 0, SEA: 1, RIVER: 2, LAKE: 3, BURIED: 4 };
+/** The export's water codes (0 dry, 1 sea, 2 lake, 3 stream, 4 buried; docs/worldmap.md) as the globe's. */
+const FROM_EXPORT = [WATER.DRY, WATER.SEA, WATER.LAKE, WATER.RIVER, WATER.BURIED];
+/** Open water inland, drawn and revealed with the rivers: a river, a stream or a lake. */
+export const inland = (w) => w === WATER.RIVER || w === WATER.LAKE;
+/** The neighbour each drainage `down` code (1 to 8) points to, as [di, dj] (docs/worldmap.md). */
+const DOWN = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -73,7 +86,7 @@ export async function buildWorld(ex, progress = () => {}) {
   const top = new Int16Array(n).fill(sea - 40);
   const region = new Uint16Array(n).fill(VOID);
   const ring = new Uint8Array(n).fill(NONE);
-  const water = new Uint8Array(n); // 1 open sea, 2 river
+  const water = new Uint8Array(n); // WATER codes
   const ground = biomes.map((b) => b.ground);
   for (let j = 0; j < N; j++) {
     if (j % 128 === 0) {
@@ -95,17 +108,65 @@ export async function buildWorld(ex, progress = () => {}) {
       top[k] = G.height[s];
       region[k] = G.region[s];
       ring[k] = G.ring[s];
-      water[k] = ground[b] === 'ocean' ? 1 : ground[b] === 'river' ? 2 : 0;
+      water[k] = G.water ? FROM_EXPORT[G.water[s]] ?? WATER.DRY
+        : ground[b] === 'ocean' ? WATER.SEA : ground[b] === 'river' ? WATER.RIVER : WATER.DRY;
     }
   }
   progress('Measuring it on the ball');
   await tick();
   const frame = metricFrame(N, STEP, POLE);
   const places = readPlaces(ex);
-  const world = { ex, meta, biomes, N, STEP, frame, biome, top, region, ring, water, places, layers: readLayers(ex), seaLevel: sea };
+  const reach = ex.drainage ? seaReach(ex.drainage, water) : null;
+  const world = { ex, meta, biomes, N, STEP, frame, biome, top, region, ring, water, reach, places, layers: readLayers(ex), seaLevel: sea };
   world.stats = measure(world);
   world.ms = Math.round(performance.now() - t0);
   return world;
+}
+
+/** Each drainage cell's count of cells to the sea along its `down` links (0 at the sea or off the plan). */
+function stepsToSea(D) {
+  const n = D.size * D.size;
+  const steps = new Int32Array(n).fill(-1);
+  const next = (k) => {
+    const d = D.down[k];
+    if (d === 0 || D.kind[k] === WATER.SEA) return -1;
+    const i = (k % D.size) + DOWN[d - 1][0];
+    const j = ((k / D.size) | 0) + DOWN[d - 1][1];
+    return i < 0 || j < 0 || i >= D.size || j >= D.size ? -1 : j * D.size + i;
+  };
+  const path = [];
+  for (let c = 0; c < n; c++) {
+    let k = c;
+    while (steps[k] < 0) {
+      const p = next(k);
+      if (p < 0 || path.length > n) {
+        steps[k] = 0;
+        break;
+      }
+      path.push(k);
+      k = p;
+    }
+    let s = steps[k];
+    while (path.length) steps[path.pop()] = ++s;
+  }
+  return steps;
+}
+
+/**
+ * For each globe cell of inland water, how many drainage cells its water runs before it reaches the sea along the
+ * plan's parent links (0 elsewhere), so the reveal runs the rivers in from the sea.
+ */
+function seaReach(D, water) {
+  const steps = stepsToSea(D);
+  const out = new Uint16Array(N * N);
+  for (let k = 0; k < N * N; k++) {
+    if (!inland(water[k])) continue;
+    const [x, z] = cellPos(k);
+    const i = Math.floor((x - D.origin) / D.cell);
+    const j = Math.floor((z - D.origin) / D.cell);
+    if (i >= 0 && j >= 0 && i < D.size && j < D.size) out[k] = Math.min(65535, steps[j * D.size + i]);
+  }
+  return out;
 }
 
 /** The export's numbers, each counted on the ball (a cell weighs the sphere area it stands for). */
@@ -121,9 +182,9 @@ function measure(world) {
     if (Math.hypot(x, z) > POLE) continue;
     const a = frame.k[k];
     ball += a;
-    if (water[k] === 1) seaA += a;
+    if (water[k] === WATER.SEA) seaA += a;
     else {
-      if (water[k] === 2) riverA += a;
+      if (inland(water[k])) riverA += a;
       land.push(top[k]);
     }
     if (biome[k] !== meta.VOID) present.add(biome[k]);
@@ -132,7 +193,7 @@ function measure(world) {
   const pct = (p) => (land.length ? land[Math.min(land.length - 1, Math.floor(p * land.length))] : 0);
   const kinds = {};
   for (const r of ex.regions) kinds[r.kind] = (kinds[r.kind] || 0) + 1;
-  return { sea: seaA / ball, river: riverA / Math.max(1, ball - seaA), land: [pct(0.1), pct(0.5), pct(0.9), pct(0.99)], present: present.size, kinds };
+  return { sea: seaA / ball, river: riverA / Math.max(1, ball - seaA), planned: !!ex.grid.water, land: [pct(0.1), pct(0.5), pct(0.9), pct(0.99)], present: present.size, kinds };
 }
 
 /** Everything the export says about the column under a block position. */
@@ -155,7 +216,7 @@ export function sample(world, x, z) {
     ring: ringRec ? { index: rk, name: cap(ringRec.name), ...(RING_STYLE[ringRec.name] || { acts: '?', act: 0, color: [200, 200, 200] }) } : null,
     beyond: rk === BEYOND,
     region: rg === meta.VOID ? null : ex.regions[rg] || null,
-    water: ['', 'sea', 'river'][world.water[k]],
+    water: ['', 'sea', 'river', 'lake', 'buried stream'][world.water[k]],
   };
 }
 

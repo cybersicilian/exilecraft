@@ -37,7 +37,8 @@ viewer beside it in resources (`viewer.html` and its modules, inlined into one p
 ## Data: worldmap JSON, version 2
 
 Version 1's fields stay at the top level and describe the overworld; version 2 adds `globe`, `maps`, `volume`,
-`places` and (later) `holdings`. A grid is a little-endian array, gzipped, then base64. Biome and region grids are
+`places`, `names`, the `water` grid and `drainage` (2026-12-09, #1627; readers treat them as optional) and (later)
+`holdings`. A grid is a little-endian array, gzipped, then base64. Biome and region grids are
 u16 with VOID (65535) for no sample; height grids are signed i16. Sample `(i, j)` of a grid of
 `size` stands at `x = origin + i * step`, `z = origin + j * step`, row-major (`j * size + i`).
 
@@ -51,7 +52,8 @@ u16 with VOID (65535) for no sample; height grids are signed i16. Sample `(i, j)
 | `rings` | `[{name, outer}]` |
 | `biomes` | `[{id, name, ground, deep, temperature, downfall, water, grass?, foliage?, modifier}]`, shared by every grid |
 | `regions` | `[{id, title, kind, voice, ring, levels?, x, z, peak?}]`, `levels` the recommended character levels, "50-200" |
-| `grids` | `{biome: u16, height: u16, region: u16, ring: u8}` over the overworld grid |
+| `grids` | `{biome: u16, height: u16, region: u16, ring: u8, water?: u8}` over the overworld grid. `water` (overworld, with the drainage plan on; #1627) is the pack's own water at each sample: 0 dry, 1 sea (ground under still sea water), 2 lake (inside the lake's painted shore), 3 stream (the sample's drainage cell carries running water), 4 buried stream (it runs under more than the plan's `tunnel_cover` of ground). A stream is marked over its whole drainage cell, so `drainage` is the way to ink its course; off the map, 0 |
+| `drainage` | The drainage plan the overworld generates with (`geo/drainage/DrainagePlan`, #1627), at its own cells: `{cell, origin, size, streamArea, riverArea, kind: u8, down: u8, catchment: f32}`. Cell `(i, j)` covers blocks `origin + i * cell` to `origin + (i + 1) * cell` on each axis, row-major. `kind` uses the `water` codes. `down` is the neighbour the cell drains to, `0` where it reaches the sea, else `d` in 1 to 8 for `(di, dj)` = `(1,0) (1,1) (0,1) (-1,1) (-1,0) (-1,-1) (0,-1) (1,-1)` (east first, turning toward the south). `catchment` is the rain gathered there in cells of full rain: a cell of `streamArea` or more carries a stream, a course ending at `riverArea` or more is a river. Follow `down` to walk a course to the sea, or reverse it to run the rivers inland from the sea |
 | `globe` | `{layers: [{name, dimension, scale, disc, sphere, map}]}`, crust first; `map` is -1 for the top-level map, else an index into `maps`; a layer whose dimension isn't loaded is left out |
 | `maps` | `[{dimension, step, origin, size, seaLevel, minY, maxY, ceiling, grids: {biome: u16, height: i16}}]`: the lower layers. With a ceiling, `height` is the floor of the highest open space (down through the roof to the first open block, then on to the first solid one), or -32768 where the column is rock all the way down; the biome is read at the floor, or at sea level where the column is rock |
 | `volume` | The overworld's underground: `{step, origin, size, minY, cellHeight, cells, kinds, cell: u8, bandHeight, bands, biome: u16}`. `cell[(j * size + i) * cells + c]` is an index into `kinds` (`air`, `stone`, `water`, `lava`, `ore`) for the cell `c` up from `minY`, read at the cell's middle with the aquifer and ore veins on (structures and carvers aren't in it). `biome[(j * size + i) * bands + b]` is the biome at band `b`'s middle y. Off the map (past the border or the sea's square): VOID biome, air |

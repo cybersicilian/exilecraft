@@ -59,10 +59,11 @@ public final class WorldMapPage {
                         boolean ceiling, WorldMapSampler.Result grids) {
     }
 
-    /** The whole export as JSON; layers, volume and places are empty or null where they weren't made. */
+    /** The whole export as JSON; layers, volume, places, names and water are empty or null where they weren't made. */
     public static JsonObject json(Top top, List<Layer> layers, List<Holder<Biome>> biomes,
                                   @Nullable WorldMapVolume.Result volume, @Nullable WorldMapPlaces.Result places,
-                                  @Nullable WorldMapNames.Result names, long millis) throws IOException {
+                                  @Nullable WorldMapNames.Result names, @Nullable WorldMapWater.Result water,
+                                  long millis) throws IOException {
         WorldMapSampler.Result r = top.grids();
         BoundarySea sea = top.sea();
         RingLayout layout = top.layout();
@@ -111,6 +112,10 @@ public final class WorldMapPage {
         grids.addProperty("height", pack(r.height()));
         grids.addProperty("region", pack(r.region()));
         grids.addProperty("ring", gzip(r.ring()));
+        if (water != null) {
+            grids.addProperty("water", gzip(water.water()));
+            o.add("drainage", WorldMapWater.plan(water.planned()));
+        }
         o.add("grids", grids);
         if (!layers.isEmpty()) {
             o.add("globe", globe(top, layers));
@@ -368,7 +373,7 @@ public final class WorldMapPage {
         return gzip(buf.array());
     }
 
-    private static String gzip(byte[] bytes) throws IOException {
+    static String gzip(byte[] bytes) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream(bytes.length / 4);
         try (GZIPOutputStream z = new GZIPOutputStream(out)) {
             z.write(bytes);

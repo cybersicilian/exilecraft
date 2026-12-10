@@ -2,24 +2,26 @@
 // runs from pure noise toward it, coarse structure first and detail last, in the order the generator itself works.
 //   1. The noise router: continents, erosion and height (the hypsometric map, its relief rising on the globe).
 //   2. The biome source: climate picks each column's biome, ring by ring (washes settle over the relief).
-//   3. Rivers: the River biome along the router's valleys, from the sea inland.
+//   3. Rivers: the drainage plan's streams and lakes run in from the sea along its parent links (#1627); an export
+//      without the plan shows the River biome along the router's valleys, by height from the sea up.
 //   4. Regions: claimed, grown and named.
 //   5. Places: structure sets placed by their spacing, settlements founded (version 2 exports).
 // Each stage denoises a pyramid of its picture: the level drawn falls from 8 pixels across to the full texture while
 // the noise's weight falls to nothing. It is a presentation of the export, not a recording of the game generating.
 import { texFrame, graticule } from './ink.js';
 import { baseImage, paintPlaces, paintFrame, css, INK, RIVER, wash } from './realpaint.js';
+import { inland } from './real.js';
 
 export const STAGES = [
   { id: 'router', name: 'Noise router', what: 'continents, erosion and height', until: 0.34 },
   { id: 'biomes', name: 'Biome source', what: 'climate picks each column’s biome, ring by ring', until: 0.62 },
-  { id: 'rivers', name: 'Rivers', what: 'the River biome along the router’s valleys, from the sea inland', until: 0.76 },
+  { id: 'rivers', name: 'Rivers', what: 'streams and lakes, from the sea inland', until: 0.76 },
   { id: 'regions', name: 'Regions', what: 'claimed, grown and named', until: 0.88 },
   { id: 'places', name: 'Places', what: 'structure sets by their spacing; settlements founded', until: 1 },
 ];
 const SIZE = 1024;
 const LEVELS = 8; // 1024 down to 8 pixels across
-const BANDS = 8; // rivers appear in this many height bands, lowest first
+const BANDS = 8; // rivers appear in this many bands, nearest the sea first
 
 const canvas = (w = SIZE) => {
   const c = document.createElement('canvas');
@@ -68,14 +70,17 @@ function noiseCanvas(seed) {
   return c;
 }
 
-/** River pixels split into height bands, each a transparent overlay, so rivers can run in from the sea. */
+/**
+ * Inland water split into bands, each a transparent overlay, so rivers run in from the sea: by the drainage cells the
+ * water runs to reach the sea where the export has the plan (`world.reach`), else by height.
+ */
 function riverBands(world) {
-  const { N, water, top } = world;
-  const sea = world.seaLevel;
+  const { N, water, top, reach } = world;
+  const key = reach || top;
   const ys = [];
-  for (let k = 0; k < N * N; k++) if (water[k] === 2) ys.push(top[k]);
+  for (let k = 0; k < N * N; k++) if (inland(water[k])) ys.push(key[k]);
   ys.sort((a, b) => a - b);
-  const cut = Array.from({ length: BANDS }, (_, b) => ys[Math.floor(((b + 1) / BANDS) * (ys.length - 1))] ?? sea);
+  const cut = Array.from({ length: BANDS }, (_, b) => ys[Math.floor(((b + 1) / BANDS) * (ys.length - 1))] ?? 0);
   const imgs = Array.from({ length: BANDS }, () => new ImageData(SIZE, SIZE));
   const ink = wash(RIVER, 0.15);
   const f = N / SIZE;
@@ -83,9 +88,9 @@ function riverBands(world) {
     const j = Math.min(N - 1, Math.floor((py + 0.5) * f));
     for (let px = 0; px < SIZE; px++) {
       const k = j * N + Math.min(N - 1, Math.floor((px + 0.5) * f));
-      if (water[k] !== 2) continue;
+      if (!inland(water[k])) continue;
       let b = 0;
-      while (b < BANDS - 1 && top[k] > cut[b]) b++;
+      while (b < BANDS - 1 && key[k] > cut[b]) b++;
       const d = imgs[b].data;
       const o = (py * SIZE + px) * 4;
       d[o] = ink[0];

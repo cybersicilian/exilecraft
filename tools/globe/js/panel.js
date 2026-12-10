@@ -178,7 +178,7 @@ export function renderStats(table, world) {
     ['Sampled', `every ${ex.grid.step} blocks, ${fmt(ex.grid.size)}² samples`],
     ['Sea', `${pct(stats.sea)} of the ball`],
     ['Land heights', `<span class="mono">Y ${stats.land.join(' / ')}</span> <span class="muted">(10th / 50th / 90th / 99th percentile)</span>`],
-    ['Rivers', `${pct(stats.river)} of the land is River biome`],
+    ['Rivers', stats.planned ? `${pct(stats.river)} of the land is streams and lakes (the drainage plan)` : `${pct(stats.river)} of the land is River biome`],
     ['Biomes', `${stats.present} of ${world.biomes.length} present`],
     ['Regions', `${ex.regions.length} <span class="muted">· ${kinds}</span>`],
     meta.version >= 2 && ['Places', `${byLayer('settlement')} settlement sites · ${places.towns.length} towns · ${byLayer('landmark')} landmarks · ${byLayer('structure')} structures`],
