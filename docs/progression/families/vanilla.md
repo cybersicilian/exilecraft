@@ -167,9 +167,10 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Why: a mob's static table can't follow where it died, so a zombie drops copper even in the Act 5 ring.
    - Where: Exile Core (#106, #16).
    - Done when: mob and fishing tables can branch on the act.
-   - State: condition built (#127, 2026-12-09, not compiled): `exile_core:act_at_least` (`loot/ActAtLeast`). Open: no table
-     uses it yet; fishing has no mob level. Mobs carry an Exile level from where they spawn
-     (event/MobLevels), which a condition can read.
+   - State: in use (#127, #2948, 2026-12-10, not compiled): `exile_core:act_at_least` (`loot/ActAtLeast`) reads the
+     Exile level a mob carries from where it spawned (event/MobLevels). The zombie, husk and zombie villager's rare metal
+     is an `alternatives` on it: copper, iron from Act 1, gold from Act 2, cobalt from Act 5; a mob with no level drops
+     copper. No other vanilla mob table rolls an act-swapped metal. Fishing has no mob level, so it does not branch.
 9. **No villager-summoned golems**
    - What: villagers never summon iron golems; golems become Commons town guards.
    - Why: golem farms are infinite iron.

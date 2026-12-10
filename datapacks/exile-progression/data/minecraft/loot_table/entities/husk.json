@@ -1,5 +1,5 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 0. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 0. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's. Its rare metal follows the act where it spawned (exile_core:act_at_least, #2948): copper, iron from Act 1, gold from Act 2, cobalt from Act 5.",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -50,8 +50,43 @@
       ],
       "entries": [
         {
-          "name": "minecraft:copper_ingot",
-          "type": "minecraft:item"
+          "children": [
+            {
+              "conditions": [
+                {
+                  "act": 5,
+                  "condition": "exile_core:act_at_least"
+                }
+              ],
+              "name": "tconstruct:cobalt_ingot",
+              "type": "minecraft:item"
+            },
+            {
+              "conditions": [
+                {
+                  "act": 2,
+                  "condition": "exile_core:act_at_least"
+                }
+              ],
+              "name": "minecraft:gold_ingot",
+              "type": "minecraft:item"
+            },
+            {
+              "conditions": [
+                {
+                  "act": 1,
+                  "condition": "exile_core:act_at_least"
+                }
+              ],
+              "name": "minecraft:iron_ingot",
+              "type": "minecraft:item"
+            },
+            {
+              "name": "minecraft:copper_ingot",
+              "type": "minecraft:item"
+            }
+          ],
+          "type": "minecraft:alternatives"
         },
         {
           "name": "minecraft:carrot",
