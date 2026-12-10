@@ -8,6 +8,7 @@
 
 mod clock;
 mod factory;
+mod links;
 pub(crate) mod rows;
 mod seed;
 mod snap;
@@ -206,6 +207,7 @@ pub fn econ_tick(ctx: &ReducerContext, _clock: EconClock) -> Result<(), String> 
         let time = loaded.world.time;
         let w = EconWorld { time, day: time.div_euclid(DAY_TICKS), price_level, ..w };
         clock::store(ctx, &w, loaded, &report);
+        links::grow(ctx, w.id, report.dawns.len()); // the towns' builders lay their links (#2326)
         factory::run(ctx, &w);
         let w = ctx.db.econ_world().id().update(w);
         crate::seasons::poke(ctx, &w); // a realm on this clock whose season has come (#2322)

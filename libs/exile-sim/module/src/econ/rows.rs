@@ -118,7 +118,13 @@ pub struct EconTown {
     pub month: i32,
     #[default(1.0)]
     pub swing: f64,
+    /// Its buildings a link's kind may need ("dock", "train_station"), as a JSON list (#2326); none before.
+    #[default(None::<String>)]
+    pub features: Option<String>,
 }
+
+/// A road nobody is laying (`EconRoad::building`).
+pub const NOT_BUILDING: i32 = -1;
 
 /// A town's month when the game didn't send one.
 pub const UNKNOWN_MONTH: i32 = -1;
@@ -242,6 +248,15 @@ pub struct EconRoad {
     pub sea: bool,
     #[default(false)]
     pub pass: bool,
+    /// The kind its builders are laying (its rank, trail 0 to train 3, as Commons `Transport.Kind`'s order;
+    /// [`NOT_BUILDING`] for none) and the blocks of it laid from town a (#2326): the database's, grown at each dawn
+    /// (`econ::links`); `kind` is the best finished end to end. A realm road (`trunk`) is built whatever its length.
+    #[default(NOT_BUILDING)]
+    pub building: i32,
+    #[default(0.0)]
+    pub laid: f64,
+    #[default(false)]
+    pub trunk: bool,
 }
 
 /// Goods bought in one town on their way to another: paid for when they left, in the buyer's stores when they arrive.

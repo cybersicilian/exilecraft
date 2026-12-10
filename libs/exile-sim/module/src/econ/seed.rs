@@ -6,6 +6,7 @@
 //! through `econ_sync`, never as a push. The dead are the database's too: a person the realm's season killed
 //! (`econ_gone`, #2321) is not brought back by a push that still has them, before the game has buried them.
 
+use crate::econ::links;
 use crate::econ::rows::*;
 use crate::econ::snap;
 use spacetimedb::{ReducerContext, Table};
@@ -33,6 +34,7 @@ pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
             population: (t.population - dead).max(0),
             treasury: t.treasury, mood: t.mood, dimension: t.dimension.clone(), x: t.x, z: t.z, purses: t.purses,
             wages: t.wages, spent: t.spent, alms: t.alms, month: t.month.unwrap_or(UNKNOWN_MONTH), swing: t.swing.unwrap_or(1.0),
+            features: serde_json::to_string(&t.features).ok(),
         };
         match old_towns.get(&t.id) {
             Some(o) => {
@@ -107,15 +109,20 @@ fn shape(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
             });
         }
     }
-    let owed: BTreeMap<(String, String), (i64, i64)> =
-        ctx.db.econ_road().world().filter(w).map(|r| ((r.a, r.b), (r.owed_ab, r.owed_ba))).collect();
+    let old: BTreeMap<(String, String), EconRoad> =
+        ctx.db.econ_road().world().filter(w).map(|r| ((r.a.clone(), r.b.clone()), r)).collect();
     ctx.db.econ_road().world().delete(w);
     for l in &s.links {
-        let (ab, ba) = owed.get(&(l.a.clone(), l.b.clone())).copied().unwrap_or((0, 0));
+        let was = old.get(&(l.a.clone(), l.b.clone()));
+        let (ab, ba) = was.map_or((0, 0), |r| (r.owed_ab, r.owed_ba));
+        let (kind, building, laid) = links::kept(was, l);
+        let carries = if kind == l.kind { l.carries } else { links::carries(&kind, l) };
+        let cargo_per_day = if kind == l.kind { l.cargo_per_day } else { links::cargo(&kind, l.cargo_per_day) };
         ctx.db.econ_road().insert(EconRoad {
-            id: 0, world: w, a: l.a.clone(), b: l.b.clone(), kind: l.kind.clone(), length: l.length, carries: l.carries,
-            cargo_per_day: l.cargo_per_day, owed: l.owed, pace: road_kind(&l.kind).0, owed_ab: ab, owed_ba: ba,
-            terrain: if l.terrain >= 1.0 { l.terrain } else { 1.0 }, sea: l.sea, pass: l.pass,
+            id: 0, world: w, a: l.a.clone(), b: l.b.clone(), pace: road_kind(&kind).0, kind, length: l.length, carries,
+            cargo_per_day, owed: l.owed, owed_ab: ab, owed_ba: ba,
+            terrain: if l.terrain >= 1.0 { l.terrain } else { 1.0 }, sea: l.sea, pass: l.pass, building, laid,
+            trunk: l.trunk,
         });
     }
 }

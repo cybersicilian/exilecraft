@@ -195,7 +195,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | Price level, inflation | module `econ_tick` at each dawn (rules `econ::price_level`), census from Commons `EconomyExport.inflation` | day | no | yes, golden (30 days) | **done** (#2323): the game reads it back (`EconomyLink`), and steps it itself only while unlinked |
 | Town tier, mood, needs, migration, arrivals, upkeep fees | Commons `Settlement.step` | day | no (migration needs a loaded body today) | no | #2324 |
 | Folk lives, family, reeve, relief, the dead, grapevine | Legends day hooks | day | no | no | #2325, after #2324 |
-| Town links and trade planning | Commons `TownLinks.step` | day | no (paving does) | caravans only | #2326 |
+| Town links and trade planning | growth: module `econ_tick` at each dawn (rules `econ::links`, a port of `Transport`); opening: Commons `TownLinks.step` | day | no (paving does) | yes, golden (road and train) | **growth done** (#2326): kind, kind under way and blocks laid are the database's and `EconomyLink` reads them back; opening links (which pairs, length on the globe, realm feeds) stays in the game (#2326) |
 | Calendar, season of a place | Core `WorldCalendar`, rules `Reckoning`, `LocalSeason` | day | no | yes, golden | **done for the realm's seasons** (`simcore::calendar`, #2322); `LocalSeason` stays in the game |
 | Town pace and tension | Legends `PaceHooks` | 100 ticks | no | no | with #2324 |
 | Story director, questlines | libs/exile-rules `story` (unused in play) | on demand | no | the director (`story::plan`), the pace (`story::pace`) and adapting (`story::adapt`), golden; events and letters, ties, delves not yet | #1756 |

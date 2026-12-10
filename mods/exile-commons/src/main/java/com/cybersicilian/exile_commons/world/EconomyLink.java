@@ -8,6 +8,7 @@ import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
+import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -229,7 +230,46 @@ public final class EconomyLink {
             BASE.put(id, figures);
             RUN.add(id);
         }));
+        grown(data, sim.links());
         data.setDirty();
+    }
+
+    /**
+     * How far the database's builders have got on each link between two towns it runs (#2326): the kind finished, the
+     * kind under way and the blocks of it laid, which {@link RoadWorks} paves. A better kind the game has (a road a
+     * player charted since the push) stands until the next push carries it up.
+     */
+    private static void grown(SettlementData data, Map<String, Grown> links) {
+        for (Transport.Link link : data.links()) {
+            Grown g = links.get(TownLinks.key(link.a, link.b));
+            if (g == null || !RUN.contains(link.a) || !RUN.contains(link.b) || g.built().ordinal() < link.built.ordinal()) {
+                continue;
+            }
+            link.built = g.built();
+            link.building = g.building();
+            link.laid = g.laid();
+        }
+    }
+
+    /** A link as the database grew it. */
+    private record Grown(Transport.Kind built, Transport.Kind building, double laid) {
+    }
+
+    /** The database's links by {@link TownLinks#key}; one of a kind this game doesn't know is left out. */
+    private static Map<String, Grown> grown(List<Map<String, Object>> roads) {
+        Map<String, Grown> out = new HashMap<>();
+        Transport.Kind[] kinds = Transport.Kind.values();
+        for (Map<String, Object> r : roads) {
+            Object built = r.get("kind"), building = r.get("building"), laid = r.get("laid");
+            if (built == null || building == null || laid == null) continue;   // a module from before #2326
+            Transport.Kind k = null;
+            for (Transport.Kind x : kinds) if (x.name().equalsIgnoreCase(String.valueOf(built))) k = x;
+            int under = EconomySync.num(building).intValue();
+            if (k == null) continue;
+            out.put(TownLinks.key(EconomySync.id(r.get("a")), EconomySync.id(r.get("b"))),
+                    new Grown(k, under >= 0 && under < kinds.length ? kinds[under] : null, EconomySync.num(laid).doubleValue()));
+        }
+        return out;
     }
 
     /**
@@ -271,14 +311,18 @@ public final class EconomyLink {
         SettlementData.get(server).economy().release();
     }
 
-    /** What a round reads back: each town's figures, the database's dead (#2321), and its price level (0: none). */
-    private record Read(Map<UUID, EconomySync.Figures> figures, List<EconomySync.Gone> gone, double level) {
+    /**
+     * What a round reads back: each town's figures, the database's dead (#2321), its price level (0: none, #2323), and
+     * its links' growth (#2326).
+     */
+    private record Read(Map<UUID, EconomySync.Figures> figures, List<EconomySync.Gone> gone, double level,
+                        Map<String, Grown> links) {
     }
 
     /** The towns' figures, the dead, and the caravans on the move with their times on the game's clock ({@code time} sent). */
     private static Read read(SpacetimeLink l, String key, long time) throws IOException {
         Map<String, Object> world = world(l, key);
-        if (world == null) return new Read(Map.of(), List.of(), 0);
+        if (world == null) return new Read(Map.of(), List.of(), 0, Map.of());
         Object w = world.get("id");
         String mine = " WHERE world = " + (w instanceof Number n ? n.longValue() : w);
         Caravans.read(l.rows("econ_caravan" + mine), EconomySync.num(world.get("time")).longValue() - time);
@@ -292,7 +336,8 @@ public final class EconomyLink {
         }
         // The database steps the level from the census this game pushes (#2323); a contract-3 module always does.
         Object level = world.get("price_level");
-        return new Read(figures, gone, level == null ? 0 : EconomySync.num(level).doubleValue());
+        return new Read(figures, gone, level == null ? 0 : EconomySync.num(level).doubleValue(),
+                grown(l.rows("econ_road" + mine)));
     }
 
     /** The world's {@code econ_world} row, or null before its first push. */

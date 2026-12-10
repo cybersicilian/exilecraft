@@ -16,6 +16,7 @@ import java.util.Collection;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 /**
  * The economy as one JSON document, for the web view outside the game ({@code libs/exile-sim/view/economy.html},
@@ -76,6 +77,10 @@ public final class EconomyView {
             o.addProperty("terrain", round(link.terrain, 3));
             o.addProperty("sea", link.sea);
             o.addProperty("pass", link.pass);
+            // its growth, the database's once it has the link (#2326): the kind under way, how far, a realm road
+            if (link.building != null) o.addProperty("building", lower(link.building.name()));
+            o.addProperty("laid", link.laid);
+            o.addProperty("trunk", link.trunk);
             l.add(o);
         }
         root.add("links", l);
@@ -109,6 +114,9 @@ public final class EconomyView {
         o.addProperty("dimension", place.dimension());
         o.addProperty("x", place.x());
         o.addProperty("z", place.z());
+        JsonArray features = new JsonArray();   // the kinds of link it may have (#2326)
+        new TreeSet<>(s.features).forEach(features::add);
+        o.add("features", features);
         if (s.season != null) { // the town's local month and swing, for the database's yields (docs/seasons.md)
             o.addProperty("month", s.season.month());
             o.addProperty("swing", round(s.season.swing(), 3));

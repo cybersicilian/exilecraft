@@ -77,6 +77,8 @@ pub struct Town {
     /// Trades the game works in the world (#2467: a worked district, a worked station): their people make no
     /// abstract figure here, their goods reaching the market as items. Empty from a game that doesn't send it.
     pub real_work: Vec<String>,
+    /// Its buildings (Commons `Settlement.features`), for the kinds of link it may have (#2326).
+    pub features: Vec<String>,
 }
 
 #[derive(Deserialize, Default)]
@@ -137,6 +139,11 @@ pub struct Link {
     /// The route crosses open sea (a sea lane, which never freezes), or climbs over the snow line (a pass).
     pub sea: bool,
     pub pass: bool,
+    /// The kind under construction ("" or none for none), the blocks of it laid, and whether it is a realm road
+    /// (#2326): the game's, taken when the database first sees the link; it grows them after.
+    pub building: Option<String>,
+    pub laid: f64,
+    pub trunk: bool,
 }
 
 #[derive(Deserialize, Default)]

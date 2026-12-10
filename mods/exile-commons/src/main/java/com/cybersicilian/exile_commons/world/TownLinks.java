@@ -93,10 +93,13 @@ public final class TownLinks {
                     continue;
                 }
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
+                // Between two towns the economy's database runs, it plans and builds the link and EconomyLink reads
+                // how far back (#2326); here it is only opened and paved. It also runs their trade, by its caravans
+                // (docs/economy.md § What runs where).
+                boolean database = Settlement.SIMULATED.test(a.settlement) && Settlement.SIMULATED.test(b.settlement);
+                if (database) continue;
                 Transport.day(link, ends, builders(from), from.settlement.market);
                 // the realms' law on the roads (docs/realms.md R3): free, tolled or shut each way; free with no history
-                // towns the economy's database runs trade by its caravans (docs/economy.md § What runs where)
-                if (Settlement.SIMULATED.test(a.settlement) && Settlement.SIMULATED.test(b.settlement)) continue;
                 hauled.addAll(TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law()));
             }
         }
