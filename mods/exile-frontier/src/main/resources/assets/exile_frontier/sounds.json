@@ -1,4 +1,168 @@
 {
+  "entity.ooze_regent.squelch": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.squelch",
+    "sounds": ["exile_frontier:entity/ooze_regent/squelch_1", "exile_frontier:entity/ooze_regent/squelch_2"]
+  },
+  "entity.ooze_regent.slap": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.slap",
+    "sounds": ["exile_frontier:entity/ooze_regent/slap_1", "exile_frontier:entity/ooze_regent/slap_2"]
+  },
+  "entity.ooze_regent.heartbeat": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.heartbeat",
+    "sounds": ["exile_frontier:entity/ooze_regent/heartbeat_1", "exile_frontier:entity/ooze_regent/heartbeat_2"]
+  },
+  "entity.ooze_regent.stretch": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.stretch",
+    "sounds": ["exile_frontier:entity/ooze_regent/stretch_1"]
+  },
+  "entity.ooze_regent.creak": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.creak",
+    "sounds": ["exile_frontier:entity/ooze_regent/creak_1", "exile_frontier:entity/ooze_regent/creak_2"]
+  },
+  "entity.ooze_regent.land": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.land",
+    "sounds": ["exile_frontier:entity/ooze_regent/land_1", "exile_frontier:entity/ooze_regent/land_2"]
+  },
+  "entity.ooze_regent.splash": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.splash",
+    "sounds": ["exile_frontier:entity/ooze_regent/splash_1", "exile_frontier:entity/ooze_regent/splash_2"]
+  },
+  "entity.ooze_regent.suck": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.suck",
+    "sounds": ["exile_frontier:entity/ooze_regent/suck_1", "exile_frontier:entity/ooze_regent/suck_2"]
+  },
+  "entity.ooze_regent.slosh": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.slosh",
+    "sounds": ["exile_frontier:entity/ooze_regent/slosh_1"]
+  },
+  "entity.ooze_regent.gurgle": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.gurgle",
+    "sounds": ["exile_frontier:entity/ooze_regent/gurgle_1"]
+  },
+  "entity.ooze_regent.bounce": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.bounce",
+    "sounds": ["exile_frontier:entity/ooze_regent/bounce_1", "exile_frontier:entity/ooze_regent/bounce_2"]
+  },
+  "entity.ooze_regent.gulp": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.gulp",
+    "sounds": ["exile_frontier:entity/ooze_regent/gulp_1", "exile_frontier:entity/ooze_regent/gulp_2"]
+  },
+  "entity.ooze_regent.spit": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.spit",
+    "sounds": ["exile_frontier:entity/ooze_regent/spit_1", "exile_frontier:entity/ooze_regent/spit_2"]
+  },
+  "entity.ooze_regent.cork_pop": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.cork_pop",
+    "sounds": ["exile_frontier:entity/ooze_regent/cork_pop_1", "exile_frontier:entity/ooze_regent/cork_pop_2"]
+  },
+  "entity.ooze_regent.inhale": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.inhale",
+    "sounds": ["exile_frontier:entity/ooze_regent/inhale_1"]
+  },
+  "entity.ooze_regent.whoosh": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.whoosh",
+    "sounds": ["exile_frontier:entity/ooze_regent/whoosh_1", "exile_frontier:entity/ooze_regent/whoosh_2"]
+  },
+  "entity.ooze_regent.erupt": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.erupt",
+    "sounds": ["exile_frontier:entity/ooze_regent/erupt_1"]
+  },
+  "entity.ooze_regent.swell": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.swell",
+    "sounds": ["exile_frontier:entity/ooze_regent/swell_1", "exile_frontier:entity/ooze_regent/swell_2"]
+  },
+  "entity.ooze_regent.hiss": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.hiss",
+    "sounds": ["exile_frontier:entity/ooze_regent/hiss_1"]
+  },
+  "entity.ooze_regent.pulse_hum": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.pulse_hum",
+    "sounds": ["exile_frontier:entity/ooze_regent/pulse_hum_1"]
+  },
+  "entity.ooze_regent.pulse": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.pulse",
+    "sounds": ["exile_frontier:entity/ooze_regent/pulse_1"]
+  },
+  "entity.ooze_regent.wake": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.wake",
+    "sounds": ["exile_frontier:entity/ooze_regent/wake_1"]
+  },
+  "entity.ooze_regent.death": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.death",
+    "sounds": ["exile_frontier:entity/ooze_regent/death_1"]
+  },
+  "entity.ooze_regent.crack": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.crack",
+    "sounds": ["exile_frontier:entity/ooze_regent/crack_1", "exile_frontier:entity/ooze_regent/crack_2"]
+  },
+  "entity.ooze_regent.shatter": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.shatter",
+    "sounds": ["exile_frontier:entity/ooze_regent/shatter_1"]
+  },
+  "entity.ooze_regent.rise": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.rise",
+    "sounds": ["exile_frontier:entity/ooze_regent/rise_1"]
+  },
+  "entity.ooze_regent.geyser": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.geyser",
+    "sounds": ["exile_frontier:entity/ooze_regent/geyser_1"]
+  },
+  "entity.ooze_regent.drink": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.drink",
+    "sounds": ["exile_frontier:entity/ooze_regent/drink_1"]
+  },
+  "entity.ooze_regent.spray": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.spray",
+    "sounds": ["exile_frontier:entity/ooze_regent/spray_1", "exile_frontier:entity/ooze_regent/spray_2"]
+  },
+  "entity.ooze_regent.splat": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.splat",
+    "sounds": ["exile_frontier:entity/ooze_regent/splat_1", "exile_frontier:entity/ooze_regent/splat_2"]
+  },
+  "entity.ooze_regent.cork_seat": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.cork_seat",
+    "sounds": ["exile_frontier:entity/ooze_regent/cork_seat_1", "exile_frontier:entity/ooze_regent/cork_seat_2"]
+  },
+  "entity.ooze_regent.cork_squish": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.cork_squish",
+    "sounds": ["exile_frontier:entity/ooze_regent/cork_squish_1", "exile_frontier:entity/ooze_regent/cork_squish_2"]
+  },
+  "entity.ooze_regent.cork_hop": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.cork_hop",
+    "sounds": ["exile_frontier:entity/ooze_regent/cork_hop_1", "exile_frontier:entity/ooze_regent/cork_hop_2"]
+  },
+  "entity.ooze_regent.cork_death": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.cork_death",
+    "sounds": ["exile_frontier:entity/ooze_regent/cork_death_1", "exile_frontier:entity/ooze_regent/cork_death_2"]
+  },
+  "entity.ooze_regent.line": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.line",
+    "sounds": ["exile_frontier:entity/ooze_regent/line_1", "exile_frontier:entity/ooze_regent/line_2"]
+  },
+  "entity.ooze_regent.tug": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.tug",
+    "sounds": ["exile_frontier:entity/ooze_regent/tug_1", "exile_frontier:entity/ooze_regent/tug_2"]
+  },
+  "entity.ooze_regent.drip": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.drip",
+    "sounds": ["exile_frontier:entity/ooze_regent/drip_1", "exile_frontier:entity/ooze_regent/drip_2"]
+  },
+  "entity.ooze_regent.melt": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.melt",
+    "sounds": ["exile_frontier:entity/ooze_regent/melt_1"]
+  },
+  "entity.ooze_regent.curtain": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.curtain",
+    "sounds": ["exile_frontier:entity/ooze_regent/curtain_1"]
+  },
+  "entity.ooze_regent.clench": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.clench",
+    "sounds": ["exile_frontier:entity/ooze_regent/clench_1"]
+  },
+  "entity.ooze_regent.gape": {
+    "subtitle": "subtitles.exile_frontier.entity.ooze_regent.gape",
+    "sounds": ["exile_frontier:entity/ooze_regent/gape_1", "exile_frontier:entity/ooze_regent/gape_2"]
+  },
   "block.cryopod.hiss": {
     "subtitle": "subtitles.exile_frontier.block.cryopod.hiss",
     "sounds": [

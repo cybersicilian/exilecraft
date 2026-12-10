@@ -54,19 +54,19 @@
    },
    {
     "t": 0.3,
-    "sound": "minecraft:block.bubble_column.whirlpool_inside",
+    "sound": "exile_frontier:entity.ooze_regent.gurgle",
     "volume": 1.5,
     "pitch": 0.6
    },
    {
     "t": 0.8,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 1.5,
     "pitch": 0.6
    },
    {
     "t": 1.2,
-    "sound": "minecraft:entity.player.splash.high_speed",
+    "sound": "exile_frontier:entity.ooze_regent.splash",
     "volume": 1.5,
     "pitch": 0.6
    },
@@ -93,13 +93,13 @@
    },
    {
     "t": 2.2,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.3,
     "pitch": 0.45
    },
    {
     "t": 2.2,
-    "sound": "minecraft:block.mud.fall",
+    "sound": "exile_frontier:entity.ooze_regent.land",
     "volume": 1.8,
     "pitch": 0.6
    },
@@ -142,13 +142,13 @@
    },
    {
     "t": 0.6,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 1.2,
-    "sound": "minecraft:entity.slime.jump",
+    "sound": "exile_frontier:entity.ooze_regent.bounce",
     "volume": 2.0,
     "pitch": 0.5
    },
@@ -163,13 +163,13 @@
    },
    {
     "t": 2.0,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.5,
     "pitch": 0.45
    },
    {
     "t": 2.0,
-    "sound": "minecraft:block.mud.fall",
+    "sound": "exile_frontier:entity.ooze_regent.land",
     "volume": 2.0,
     "pitch": 0.6
    },
@@ -196,13 +196,13 @@
   "spit": [
    {
     "t": 0.45,
-    "sound": "minecraft:entity.generic.drink",
+    "sound": "exile_frontier:entity.ooze_regent.gulp",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 0.75,
-    "sound": "minecraft:entity.llama.spit",
+    "sound": "exile_frontier:entity.ooze_regent.spit",
     "volume": 2.0,
     "pitch": 0.5
    },
@@ -223,25 +223,25 @@
   "spray": [
    {
     "t": 0.45,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.2,
     "pitch": 0.8
    },
    {
     "t": 0.75,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.2,
     "pitch": 0.8
    },
    {
     "t": 1.0,
-    "sound": "minecraft:entity.llama.spit",
+    "sound": "exile_frontier:entity.ooze_regent.spit",
     "volume": 2.0,
     "pitch": 0.6
    },
    {
     "t": 1.0,
-    "sound": "minecraft:entity.llama.spit",
+    "sound": "exile_frontier:entity.ooze_regent.spit",
     "volume": 1.5,
     "pitch": 0.75
    },
@@ -314,7 +314,7 @@
   "corks": [
    {
     "t": 0.5,
-    "sound": "minecraft:entity.item.pickup",
+    "sound": "exile_frontier:entity.ooze_regent.cork_pop",
     "volume": 1.5,
     "pitch": 0.5
    },
@@ -335,7 +335,7 @@
    },
    {
     "t": 0.66,
-    "sound": "minecraft:entity.item.pickup",
+    "sound": "exile_frontier:entity.ooze_regent.cork_pop",
     "volume": 1.5,
     "pitch": 0.5
    },
@@ -358,25 +358,25 @@
   "inhale": [
    {
     "t": 0.0,
-    "sound": "minecraft:entity.breeze.inhale",
+    "sound": "exile_frontier:entity.ooze_regent.inhale",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
     "t": 1.0,
-    "sound": "minecraft:block.bubble_column.whirlpool_inside",
+    "sound": "exile_frontier:entity.ooze_regent.gurgle",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 2.0,
-    "sound": "minecraft:block.bubble_column.whirlpool_inside",
+    "sound": "exile_frontier:entity.ooze_regent.gurgle",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 3.0,
-    "sound": "minecraft:block.bubble_column.whirlpool_inside",
+    "sound": "exile_frontier:entity.ooze_regent.gurgle",
     "volume": 1.5,
     "pitch": 0.5
    },
@@ -408,7 +408,7 @@
   "buffet": [
    {
     "t": 0.4,
-    "sound": "minecraft:entity.slime.attack",
+    "sound": "exile_frontier:entity.ooze_regent.slap",
     "volume": 2.0,
     "pitch": 0.5
    },
@@ -429,31 +429,31 @@
   "drink": [
    {
     "t": 0.3,
-    "sound": "minecraft:entity.generic.drink",
+    "sound": "exile_frontier:entity.ooze_regent.gulp",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 0.9,
-    "sound": "minecraft:entity.generic.drink",
+    "sound": "exile_frontier:entity.ooze_regent.gulp",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 1.5,
-    "sound": "minecraft:entity.generic.drink",
+    "sound": "exile_frontier:entity.ooze_regent.gulp",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 2.1,
-    "sound": "minecraft:entity.generic.drink",
+    "sound": "exile_frontier:entity.ooze_regent.gulp",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 0.5,
-    "sound": "minecraft:block.bubble_column.whirlpool_inside",
+    "sound": "exile_frontier:entity.ooze_regent.gurgle",
     "volume": 1.5,
     "pitch": 0.5
    },
@@ -474,13 +474,13 @@
   "erupt": [
    {
     "t": 0.0,
-    "sound": "minecraft:block.rooted_dirt.break",
+    "sound": "exile_frontier:entity.ooze_regent.erupt",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
     "t": 0.1,
-    "sound": "minecraft:entity.generic.explode",
+    "sound": "exile_frontier:entity.ooze_regent.erupt",
     "volume": 0.6,
     "pitch": 1.4
    },
@@ -506,7 +506,7 @@
    },
    {
     "t": 0.6,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.0,
     "pitch": 0.5
    }
@@ -514,31 +514,31 @@
   "surge": [
    {
     "t": 0.35,
-    "sound": "minecraft:item.bucket.empty",
+    "sound": "exile_frontier:entity.ooze_regent.slosh",
     "volume": 1.0,
     "pitch": 0.7
    },
    {
     "t": 0.7,
-    "sound": "minecraft:item.bucket.empty",
+    "sound": "exile_frontier:entity.ooze_regent.slosh",
     "volume": 1.2,
     "pitch": 0.6
    },
    {
     "t": 1.15,
-    "sound": "minecraft:item.bucket.empty",
+    "sound": "exile_frontier:entity.ooze_regent.slosh",
     "volume": 1.6,
     "pitch": 0.5
    },
    {
     "t": 1.5,
-    "sound": "minecraft:entity.player.splash.high_speed",
+    "sound": "exile_frontier:entity.ooze_regent.splash",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
     "t": 1.5,
-    "sound": "minecraft:block.water.ambient",
+    "sound": "exile_frontier:entity.ooze_regent.slosh",
     "volume": 2.0,
     "pitch": 0.6
    },
@@ -557,13 +557,13 @@
    },
    {
     "t": 1.9,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.5,
     "pitch": 0.4
    },
    {
     "t": 1.9,
-    "sound": "minecraft:block.mud.fall",
+    "sound": "exile_frontier:entity.ooze_regent.land",
     "volume": 2.0,
     "pitch": 0.5
    },
@@ -590,13 +590,13 @@
    },
    {
     "t": 2.2,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
     "t": 2.4,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.5,
     "pitch": 0.6
    }
@@ -604,25 +604,25 @@
   "sky_slam": [
    {
     "t": 0.35,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 0.5,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 2.0,
     "pitch": 0.45
    },
    {
     "t": 0.9,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 2.0,
     "pitch": 0.55
    },
    {
     "t": 1.25,
-    "sound": "minecraft:entity.slime.jump",
+    "sound": "exile_frontier:entity.ooze_regent.bounce",
     "volume": 2.0,
     "pitch": 0.4
    },
@@ -639,25 +639,25 @@
    },
    {
     "t": 1.8,
-    "sound": "minecraft:entity.breeze.whirl",
+    "sound": "exile_frontier:entity.ooze_regent.whoosh",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 2.0,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 3.0,
     "pitch": 0.35
    },
    {
     "t": 2.0,
-    "sound": "minecraft:entity.player.splash.high_speed",
+    "sound": "exile_frontier:entity.ooze_regent.splash",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
     "t": 2.0,
-    "sound": "minecraft:block.mud.fall",
+    "sound": "exile_frontier:entity.ooze_regent.land",
     "volume": 2.5,
     "pitch": 0.5
    },
@@ -680,13 +680,13 @@
    },
    {
     "t": 2.75,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 2.0,
     "pitch": 0.6
    },
    {
     "t": 3.0,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.5,
     "pitch": 0.6
    }
@@ -694,19 +694,19 @@
   "subsume": [
    {
     "t": 0.3,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
     "t": 0.8,
-    "sound": "minecraft:item.bucket.fill",
+    "sound": "exile_frontier:entity.ooze_regent.suck",
     "volume": 2.0,
     "pitch": 0.4
    },
    {
     "t": 1.2,
-    "sound": "minecraft:entity.player.splash.high_speed",
+    "sound": "exile_frontier:entity.ooze_regent.splash",
     "volume": 2.0,
     "pitch": 0.6
    },
@@ -725,19 +725,19 @@
    },
    {
     "t": 1.4,
-    "sound": "minecraft:entity.generic.drink",
+    "sound": "exile_frontier:entity.ooze_regent.gulp",
     "volume": 2.5,
     "pitch": 0.35
    },
    {
     "t": 1.4,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.5,
     "pitch": 0.4
    },
    {
     "t": 1.95,
-    "sound": "minecraft:entity.generic.drink",
+    "sound": "exile_frontier:entity.ooze_regent.gulp",
     "volume": 2.0,
     "pitch": 0.45
    },
@@ -756,25 +756,25 @@
   "subsume_kill": [
    {
     "t": 0.0,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 2.0,
     "pitch": 1.2
    },
    {
     "t": 0.6,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 2.0,
     "pitch": 0.4
    },
    {
     "t": 1.0,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 3.0,
     "pitch": 0.3
    },
    {
     "t": 1.0,
-    "sound": "minecraft:entity.player.hurt_drown",
+    "sound": "exile_frontier:entity.ooze_regent.gurgle",
     "volume": 1.5,
     "pitch": 0.7
    },
@@ -789,13 +789,13 @@
   "expel": [
    {
     "t": 0.25,
-    "sound": "minecraft:entity.puffer_fish.blow_up",
+    "sound": "exile_frontier:entity.ooze_regent.swell",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 0.4,
-    "sound": "minecraft:entity.llama.spit",
+    "sound": "exile_frontier:entity.ooze_regent.spit",
     "volume": 2.0,
     "pitch": 0.4
    },
@@ -816,43 +816,43 @@
   "wake": [
    {
     "t": 0.0,
-    "sound": "minecraft:block.amethyst_block.resonate",
+    "sound": "exile_frontier:entity.ooze_regent.pulse_hum",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
     "t": 0.3,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.0,
     "pitch": 0.4
    },
    {
     "t": 0.3,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 2.0,
     "pitch": 1.0
    },
    {
     "t": 0.6,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 2.0,
     "pitch": 1.1
    },
    {
     "t": 0.9,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 2.0,
     "pitch": 1.2
    },
    {
     "t": 1.15,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 2.0,
     "pitch": 1.3
    },
    {
     "t": 1.45,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 2.0,
     "pitch": 1.4
    },
@@ -876,7 +876,7 @@
    },
    {
     "t": 1.7,
-    "sound": "minecraft:block.respawn_anchor.charge",
+    "sound": "exile_frontier:entity.ooze_regent.wake",
     "volume": 1.5,
     "pitch": 1.2
    }
@@ -884,25 +884,25 @@
   "death": [
    {
     "t": 0.0,
-    "sound": "minecraft:entity.slime.death",
+    "sound": "exile_frontier:entity.ooze_regent.death",
     "volume": 2.0,
     "pitch": 0.4
    },
    {
     "t": 0.5,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.0,
     "pitch": 0.4
    },
    {
     "t": 0.8,
-    "sound": "minecraft:entity.puffer_fish.blow_out",
+    "sound": "exile_frontier:entity.ooze_regent.hiss",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
     "t": 1.4,
-    "sound": "minecraft:entity.puffer_fish.blow_out",
+    "sound": "exile_frontier:entity.ooze_regent.hiss",
     "volume": 1.5,
     "pitch": 0.4
    },
@@ -919,19 +919,19 @@
    },
    {
     "t": 1.6,
-    "sound": "minecraft:block.amethyst_cluster.break",
+    "sound": "exile_frontier:entity.ooze_regent.crack",
     "volume": 1.5,
     "pitch": 0.7
    },
    {
     "t": 2.0,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 2.8,
-    "sound": "minecraft:block.slime_block.fall",
+    "sound": "exile_frontier:entity.ooze_regent.land",
     "volume": 1.5,
     "pitch": 0.6
    },
@@ -947,31 +947,31 @@
   "gape_open": [
    {
     "t": 0.1,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.2,
     "pitch": 0.9
    },
    {
     "t": 0.3,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.2,
     "pitch": 1.0
    },
    {
     "t": 0.5,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.2,
     "pitch": 1.1
    },
    {
     "t": 0.65,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 0.7,
-    "sound": "minecraft:item.bucket.fill",
+    "sound": "exile_frontier:entity.ooze_regent.suck",
     "volume": 1.5,
     "pitch": 0.5
    },
@@ -1002,31 +1002,31 @@
   "gape_two": [
    {
     "t": 0.1,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.2,
     "pitch": 0.9
    },
    {
     "t": 0.3,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.2,
     "pitch": 1.0
    },
    {
     "t": 0.5,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 1.2,
     "pitch": 1.1
    },
    {
     "t": 0.65,
-    "sound": "minecraft:block.honey_block.slide",
+    "sound": "exile_frontier:entity.ooze_regent.stretch",
     "volume": 1.5,
     "pitch": 0.5
    },
    {
     "t": 0.7,
-    "sound": "minecraft:item.bucket.fill",
+    "sound": "exile_frontier:entity.ooze_regent.suck",
     "volume": 1.5,
     "pitch": 0.5
    },
@@ -1080,91 +1080,91 @@
   "clench": [
    {
     "t": 0.0,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 0.8
    },
    {
     "t": 0.5,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 0.8600000000000001
    },
    {
     "t": 0.9,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 0.92
    },
    {
     "t": 1.2,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 0.98
    },
    {
     "t": 1.45,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 1.04
    },
    {
     "t": 1.62,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 1.1
    },
    {
     "t": 1.76,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 1.1600000000000001
    },
    {
     "t": 1.88,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 1.22
    },
    {
     "t": 0.0,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.5
    },
    {
     "t": 0.4,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.6
    },
    {
     "t": 0.8,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.7
    },
    {
     "t": 1.2,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.8
    },
    {
     "t": 1.6,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.9
    },
    {
     "t": 2.0,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.5,
     "pitch": 0.35
    },
    {
     "t": 2.0,
-    "sound": "minecraft:entity.player.splash",
+    "sound": "exile_frontier:entity.ooze_regent.splash",
     "volume": 1.5,
     "pitch": 0.6
    },
@@ -1196,91 +1196,91 @@
   "clench_two": [
    {
     "t": 0.0,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 0.8
    },
    {
     "t": 0.5,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 0.8600000000000001
    },
    {
     "t": 0.9,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 0.92
    },
    {
     "t": 1.2,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 0.98
    },
    {
     "t": 1.45,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 1.04
    },
    {
     "t": 1.62,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 1.1
    },
    {
     "t": 1.76,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 1.1600000000000001
    },
    {
     "t": 1.88,
-    "sound": "minecraft:entity.warden.heartbeat",
+    "sound": "exile_frontier:entity.ooze_regent.heartbeat",
     "volume": 1.6,
     "pitch": 1.22
    },
    {
     "t": 0.0,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.5
    },
    {
     "t": 0.4,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.6
    },
    {
     "t": 0.8,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.7
    },
    {
     "t": 1.2,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.8
    },
    {
     "t": 1.6,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.2,
     "pitch": 0.9
    },
    {
     "t": 2.0,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.5,
     "pitch": 0.35
    },
    {
     "t": 2.0,
-    "sound": "minecraft:entity.player.splash",
+    "sound": "exile_frontier:entity.ooze_regent.splash",
     "volume": 1.5,
     "pitch": 0.6
    },
@@ -1325,19 +1325,19 @@
   "half_clench_front": [
    {
     "t": 0.2,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.1,
     "pitch": 0.6
    },
    {
     "t": 0.7,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.1,
     "pitch": 0.75
    },
    {
     "t": 1.2,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.1,
     "pitch": 0.9
    },
@@ -1359,7 +1359,7 @@
    },
    {
     "t": 1.5,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.0,
     "pitch": 0.5
    },
@@ -1380,19 +1380,19 @@
   "half_clench_back": [
    {
     "t": 0.2,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.1,
     "pitch": 0.6
    },
    {
     "t": 0.7,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.1,
     "pitch": 0.75
    },
    {
     "t": 1.2,
-    "sound": "minecraft:block.wooden_door.open",
+    "sound": "exile_frontier:entity.ooze_regent.creak",
     "volume": 1.1,
     "pitch": 0.9
    },
@@ -1414,7 +1414,7 @@
    },
    {
     "t": 1.5,
-    "sound": "minecraft:entity.slime.squish",
+    "sound": "exile_frontier:entity.ooze_regent.squelch",
     "volume": 2.0,
     "pitch": 0.5
    },

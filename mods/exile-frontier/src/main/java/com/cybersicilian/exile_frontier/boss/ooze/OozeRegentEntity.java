@@ -22,6 +22,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -57,7 +58,7 @@ import net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity;
  * <p>Slice 3 (#2650): its leash is its own, rim + 4 ({@link BossArena#setLeash}), so a weighed arena reaches the doc's
  * 20; Dissonant wakes its nucleus at 25% for a third phase whose Pulse rides the film ({@link OozePulse}); the Drink
  * drains the pool and leaves a crater ({@link OozeTerrain}); placed blocks soften, a dug hole Seeps full of gel, and
- * Hollow's curtain stands at rim + 1 ({@link OozeGround}). Still to come: its own sounds.
+ * Hollow's curtain stands at rim + 1 ({@link OozeGround}). Its sounds are its own ({@link OozeRig#sound}, #3024).
  */
 public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.Fight {
     public static final String FLAG = "boss/ooze_regent";
@@ -554,6 +555,17 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
     @Override
     protected int deathTicks() {
         return OozeRig.DEATH_TICKS;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return OozeRig.soundEvent("squelch");
+    }
+
+    /** None of vanilla's: its death cue plays from {@link #die} and its death clip. */
+    @Override
+    protected @Nullable SoundEvent getDeathSound() {
+        return null;
     }
 
     @Override

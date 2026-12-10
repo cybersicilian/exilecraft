@@ -27214,19 +27214,19 @@
    },
    "sound_effects": {
     "0.1000": {
-     "effect": "minecraft:entity.slime.squish|1.2|0.9"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.2|0.9"
     },
     "0.3000": {
-     "effect": "minecraft:entity.slime.squish|1.2|1"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.2|1"
     },
     "0.5000": {
-     "effect": "minecraft:entity.slime.squish|1.2|1.1"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.2|1.1"
     },
     "0.6500": {
-     "effect": "minecraft:block.honey_block.slide|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|1.5|0.5"
     },
     "0.7000": {
-     "effect": "minecraft:item.bucket.fill|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.suck|1.5|0.5"
     }
    }
   },
@@ -27971,19 +27971,19 @@
    },
    "sound_effects": {
     "0.1000": {
-     "effect": "minecraft:entity.slime.squish|1.2|0.9"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.2|0.9"
     },
     "0.3000": {
-     "effect": "minecraft:entity.slime.squish|1.2|1"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.2|1"
     },
     "0.5000": {
-     "effect": "minecraft:entity.slime.squish|1.2|1.1"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.2|1.1"
     },
     "0.6500": {
-     "effect": "minecraft:block.honey_block.slide|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|1.5|0.5"
     },
     "0.7000": {
-     "effect": "minecraft:item.bucket.fill|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.suck|1.5|0.5"
     }
    }
   },
@@ -31126,49 +31126,49 @@
    },
    "sound_effects": {
     "0.0000": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|0.8"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|0.8"
     },
     "0.0001": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.5"
     },
     "0.4000": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.6"
     },
     "0.5000": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|0.86"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|0.86"
     },
     "0.8000": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.7"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.7"
     },
     "0.9000": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|0.92"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|0.92"
     },
     "1.2000": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|0.98"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|0.98"
     },
     "1.2001": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.8"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.8"
     },
     "1.4500": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|1.04"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|1.04"
     },
     "1.6000": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.9"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.9"
     },
     "1.6200": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|1.1"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|1.1"
     },
     "1.7600": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|1.16"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|1.16"
     },
     "1.8800": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|1.22"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|1.22"
     },
     "2.0000": {
-     "effect": "minecraft:entity.slime.squish|2.5|0.35"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2.5|0.35"
     },
     "2.0001": {
-     "effect": "minecraft:entity.player.splash|1.5|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.splash|1.5|0.6"
     }
    }
   },
@@ -34316,49 +34316,49 @@
    },
    "sound_effects": {
     "0.0000": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|0.8"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|0.8"
     },
     "0.0001": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.5"
     },
     "0.4000": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.6"
     },
     "0.5000": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|0.86"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|0.86"
     },
     "0.8000": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.7"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.7"
     },
     "0.9000": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|0.92"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|0.92"
     },
     "1.2000": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|0.98"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|0.98"
     },
     "1.2001": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.8"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.8"
     },
     "1.4500": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|1.04"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|1.04"
     },
     "1.6000": {
-     "effect": "minecraft:block.wooden_door.open|1.2|0.9"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.2|0.9"
     },
     "1.6200": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|1.1"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|1.1"
     },
     "1.7600": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|1.16"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|1.16"
     },
     "1.8800": {
-     "effect": "minecraft:entity.warden.heartbeat|1.6|1.22"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|1.6|1.22"
     },
     "2.0000": {
-     "effect": "minecraft:entity.slime.squish|2.5|0.35"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2.5|0.35"
     },
     "2.0001": {
-     "effect": "minecraft:entity.player.splash|1.5|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.splash|1.5|0.6"
     }
    }
   },
@@ -35053,16 +35053,16 @@
    },
    "sound_effects": {
     "0.2000": {
-     "effect": "minecraft:block.wooden_door.open|1.1|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.1|0.6"
     },
     "0.7000": {
-     "effect": "minecraft:block.wooden_door.open|1.1|0.75"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.1|0.75"
     },
     "1.2000": {
-     "effect": "minecraft:block.wooden_door.open|1.1|0.9"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.1|0.9"
     },
     "1.5000": {
-     "effect": "minecraft:entity.slime.squish|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2|0.5"
     }
    }
   },
@@ -35757,16 +35757,16 @@
    },
    "sound_effects": {
     "0.2000": {
-     "effect": "minecraft:block.wooden_door.open|1.1|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.1|0.6"
     },
     "0.7000": {
-     "effect": "minecraft:block.wooden_door.open|1.1|0.75"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.1|0.75"
     },
     "1.2000": {
-     "effect": "minecraft:block.wooden_door.open|1.1|0.9"
+     "effect": "exile_frontier:entity.ooze_regent.creak|1.1|0.9"
     },
     "1.5000": {
-     "effect": "minecraft:entity.slime.squish|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2|0.5"
     }
    }
   },
@@ -39598,19 +39598,19 @@
    },
    "sound_effects": {
     "0.3000": {
-     "effect": "minecraft:block.bubble_column.whirlpool_inside|1.5|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.gurgle|1.5|0.6"
     },
     "0.8000": {
-     "effect": "minecraft:block.honey_block.slide|1.5|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|1.5|0.6"
     },
     "1.2000": {
-     "effect": "minecraft:entity.player.splash.high_speed|1.5|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.splash|1.5|0.6"
     },
     "2.2000": {
-     "effect": "minecraft:entity.slime.squish|2.3|0.45"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2.3|0.45"
     },
     "2.2001": {
-     "effect": "minecraft:block.mud.fall|1.8|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.land|1.8|0.6"
     }
    }
   },
@@ -40697,16 +40697,16 @@
    },
    "sound_effects": {
     "0.6000": {
-     "effect": "minecraft:entity.slime.squish|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.5|0.5"
     },
     "1.2000": {
-     "effect": "minecraft:entity.slime.jump|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.bounce|2|0.5"
     },
     "2.0000": {
-     "effect": "minecraft:entity.slime.squish|2.5|0.45"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2.5|0.45"
     },
     "2.0001": {
-     "effect": "minecraft:block.mud.fall|2|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.land|2|0.6"
     }
    }
   },
@@ -41258,10 +41258,10 @@
    },
    "sound_effects": {
     "0.4500": {
-     "effect": "minecraft:entity.generic.drink|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gulp|1.5|0.5"
     },
     "0.7500": {
-     "effect": "minecraft:entity.llama.spit|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.spit|2|0.5"
     }
    }
   },
@@ -41973,16 +41973,16 @@
    },
    "sound_effects": {
     "0.4500": {
-     "effect": "minecraft:entity.slime.squish|1.2|0.8"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.2|0.8"
     },
     "0.7500": {
-     "effect": "minecraft:entity.slime.squish|1.2|0.8"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.2|0.8"
     },
     "1.0000": {
-     "effect": "minecraft:entity.llama.spit|2|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.spit|2|0.6"
     },
     "1.0001": {
-     "effect": "minecraft:entity.llama.spit|1.5|0.75"
+     "effect": "exile_frontier:entity.ooze_regent.spit|1.5|0.75"
     }
    }
   },
@@ -42233,10 +42233,10 @@
    },
    "sound_effects": {
     "0.5000": {
-     "effect": "minecraft:entity.item.pickup|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.cork_pop|1.5|0.5"
     },
     "0.6600": {
-     "effect": "minecraft:entity.item.pickup|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.cork_pop|1.5|0.5"
     }
    }
   },
@@ -43726,16 +43726,16 @@
    },
    "sound_effects": {
     "0.0000": {
-     "effect": "minecraft:entity.breeze.inhale|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.inhale|2|0.5"
     },
     "1.0000": {
-     "effect": "minecraft:block.bubble_column.whirlpool_inside|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gurgle|1.5|0.5"
     },
     "2.0000": {
-     "effect": "minecraft:block.bubble_column.whirlpool_inside|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gurgle|1.5|0.5"
     },
     "3.0000": {
-     "effect": "minecraft:block.bubble_column.whirlpool_inside|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gurgle|1.5|0.5"
     }
    }
   },
@@ -44087,7 +44087,7 @@
    },
    "sound_effects": {
     "0.4000": {
-     "effect": "minecraft:entity.slime.attack|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.slap|2|0.5"
     }
    }
   },
@@ -45710,19 +45710,19 @@
    },
    "sound_effects": {
     "0.3000": {
-     "effect": "minecraft:entity.generic.drink|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gulp|1.5|0.5"
     },
     "0.5000": {
-     "effect": "minecraft:block.bubble_column.whirlpool_inside|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gurgle|1.5|0.5"
     },
     "0.9000": {
-     "effect": "minecraft:entity.generic.drink|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gulp|1.5|0.5"
     },
     "1.5000": {
-     "effect": "minecraft:entity.generic.drink|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gulp|1.5|0.5"
     },
     "2.1000": {
-     "effect": "minecraft:entity.generic.drink|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.gulp|1.5|0.5"
     }
    }
   },
@@ -46181,13 +46181,13 @@
    },
    "sound_effects": {
     "0.0000": {
-     "effect": "minecraft:block.rooted_dirt.break|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.erupt|2|0.5"
     },
     "0.1000": {
-     "effect": "minecraft:entity.generic.explode|0.6|1.4"
+     "effect": "exile_frontier:entity.ooze_regent.erupt|0.6|1.4"
     },
     "0.6000": {
-     "effect": "minecraft:entity.slime.squish|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2|0.5"
     }
    }
   },
@@ -49229,31 +49229,31 @@
    },
    "sound_effects": {
     "0.3500": {
-     "effect": "minecraft:item.bucket.empty|1|0.7"
+     "effect": "exile_frontier:entity.ooze_regent.slosh|1|0.7"
     },
     "0.7000": {
-     "effect": "minecraft:item.bucket.empty|1.2|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.slosh|1.2|0.6"
     },
     "1.1500": {
-     "effect": "minecraft:item.bucket.empty|1.6|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.slosh|1.6|0.5"
     },
     "1.5000": {
-     "effect": "minecraft:entity.player.splash.high_speed|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.splash|2|0.5"
     },
     "1.5001": {
-     "effect": "minecraft:block.water.ambient|2|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.slosh|2|0.6"
     },
     "1.9000": {
-     "effect": "minecraft:entity.slime.squish|2.5|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2.5|0.4"
     },
     "1.9001": {
-     "effect": "minecraft:block.mud.fall|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.land|2|0.5"
     },
     "2.2000": {
-     "effect": "minecraft:block.honey_block.slide|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|2|0.5"
     },
     "2.4000": {
-     "effect": "minecraft:entity.slime.squish|1.5|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.5|0.6"
     }
    }
   },
@@ -56289,34 +56289,34 @@
    },
    "sound_effects": {
     "0.3500": {
-     "effect": "minecraft:entity.slime.squish|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.5|0.5"
     },
     "0.5000": {
-     "effect": "minecraft:block.honey_block.slide|2|0.45"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|2|0.45"
     },
     "0.9000": {
-     "effect": "minecraft:block.honey_block.slide|2|0.55"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|2|0.55"
     },
     "1.2500": {
-     "effect": "minecraft:entity.slime.jump|2|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.bounce|2|0.4"
     },
     "1.8000": {
-     "effect": "minecraft:entity.breeze.whirl|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.whoosh|1.5|0.5"
     },
     "2.0000": {
-     "effect": "minecraft:entity.slime.squish|3|0.35"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|3|0.35"
     },
     "2.0001": {
-     "effect": "minecraft:entity.player.splash.high_speed|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.splash|2|0.5"
     },
     "2.0002": {
-     "effect": "minecraft:block.mud.fall|2.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.land|2.5|0.5"
     },
     "2.7500": {
-     "effect": "minecraft:block.honey_block.slide|2|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|2|0.6"
     },
     "3.0000": {
-     "effect": "minecraft:entity.slime.squish|1.5|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|1.5|0.6"
     }
    }
   },
@@ -59531,22 +59531,22 @@
    },
    "sound_effects": {
     "0.3000": {
-     "effect": "minecraft:block.honey_block.slide|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|2|0.5"
     },
     "0.8000": {
-     "effect": "minecraft:item.bucket.fill|2|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.suck|2|0.4"
     },
     "1.2000": {
-     "effect": "minecraft:entity.player.splash.high_speed|2|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.splash|2|0.6"
     },
     "1.4000": {
-     "effect": "minecraft:entity.generic.drink|2.5|0.35"
+     "effect": "exile_frontier:entity.ooze_regent.gulp|2.5|0.35"
     },
     "1.4001": {
-     "effect": "minecraft:entity.slime.squish|2.5|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2.5|0.4"
     },
     "1.9500": {
-     "effect": "minecraft:entity.generic.drink|2|0.45"
+     "effect": "exile_frontier:entity.ooze_regent.gulp|2|0.45"
     }
    }
   },
@@ -60240,16 +60240,16 @@
    },
    "sound_effects": {
     "0.0000": {
-     "effect": "minecraft:entity.warden.heartbeat|2|1.2"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|2|1.2"
     },
     "0.6000": {
-     "effect": "minecraft:block.honey_block.slide|2|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|2|0.4"
     },
     "1.0000": {
-     "effect": "minecraft:entity.slime.squish|3|0.3"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|3|0.3"
     },
     "1.0001": {
-     "effect": "minecraft:entity.player.hurt_drown|1.5|0.7"
+     "effect": "exile_frontier:entity.ooze_regent.gurgle|1.5|0.7"
     }
    }
   },
@@ -60954,10 +60954,10 @@
    },
    "sound_effects": {
     "0.2500": {
-     "effect": "minecraft:entity.puffer_fish.blow_up|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.swell|1.5|0.5"
     },
     "0.4000": {
-     "effect": "minecraft:entity.llama.spit|2|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.spit|2|0.4"
     }
    }
   },
@@ -62280,28 +62280,28 @@
    },
    "sound_effects": {
     "0.0000": {
-     "effect": "minecraft:block.amethyst_block.resonate|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.pulse_hum|2|0.5"
     },
     "0.3000": {
-     "effect": "minecraft:entity.slime.squish|2|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2|0.4"
     },
     "0.3001": {
-     "effect": "minecraft:entity.warden.heartbeat|2|1"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|2|1"
     },
     "0.6000": {
-     "effect": "minecraft:entity.warden.heartbeat|2|1.1"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|2|1.1"
     },
     "0.9000": {
-     "effect": "minecraft:entity.warden.heartbeat|2|1.2"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|2|1.2"
     },
     "1.1500": {
-     "effect": "minecraft:entity.warden.heartbeat|2|1.3"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|2|1.3"
     },
     "1.4500": {
-     "effect": "minecraft:entity.warden.heartbeat|2|1.4"
+     "effect": "exile_frontier:entity.ooze_regent.heartbeat|2|1.4"
     },
     "1.7000": {
-     "effect": "minecraft:block.respawn_anchor.charge|1.5|1.2"
+     "effect": "exile_frontier:entity.ooze_regent.wake|1.5|1.2"
     }
    }
   },
@@ -65926,25 +65926,25 @@
    },
    "sound_effects": {
     "0.0000": {
-     "effect": "minecraft:entity.slime.death|2|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.death|2|0.4"
     },
     "0.5000": {
-     "effect": "minecraft:entity.slime.squish|2|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.squelch|2|0.4"
     },
     "0.8000": {
-     "effect": "minecraft:entity.puffer_fish.blow_out|2|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.hiss|2|0.5"
     },
     "1.4000": {
-     "effect": "minecraft:entity.puffer_fish.blow_out|1.5|0.4"
+     "effect": "exile_frontier:entity.ooze_regent.hiss|1.5|0.4"
     },
     "1.6000": {
-     "effect": "minecraft:block.amethyst_cluster.break|1.5|0.7"
+     "effect": "exile_frontier:entity.ooze_regent.crack|1.5|0.7"
     },
     "2.0000": {
-     "effect": "minecraft:block.honey_block.slide|1.5|0.5"
+     "effect": "exile_frontier:entity.ooze_regent.stretch|1.5|0.5"
     },
     "2.8000": {
-     "effect": "minecraft:block.slime_block.fall|1.5|0.6"
+     "effect": "exile_frontier:entity.ooze_regent.land|1.5|0.6"
     }
    }
   }

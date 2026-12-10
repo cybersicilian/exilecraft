@@ -3,13 +3,13 @@
   "walk": [
    {
     "t": 0.25,
-    "sound": "minecraft:entity.slime.jump_small",
+    "sound": "exile_frontier:entity.ooze_regent.cork_hop",
     "volume": 0.6,
     "pitch": 1.2
    },
    {
     "t": 0.5,
-    "sound": "minecraft:entity.slime.squish_small",
+    "sound": "exile_frontier:entity.ooze_regent.cork_squish",
     "volume": 0.6,
     "pitch": 1.2
    }
@@ -17,13 +17,13 @@
   "pop": [
    {
     "t": 0.0,
-    "sound": "minecraft:entity.item.pickup",
+    "sound": "exile_frontier:entity.ooze_regent.cork_pop",
     "volume": 1.0,
     "pitch": 0.6
    },
    {
     "t": 1.1,
-    "sound": "minecraft:entity.slime.squish_small",
+    "sound": "exile_frontier:entity.ooze_regent.cork_squish",
     "volume": 1.0,
     "pitch": 1.0
    }
@@ -31,13 +31,13 @@
   "seat": [
    {
     "t": 0.3,
-    "sound": "minecraft:block.amethyst_block.hit",
+    "sound": "exile_frontier:entity.ooze_regent.cork_seat",
     "volume": 1.0,
     "pitch": 0.8
    },
    {
     "t": 0.3,
-    "sound": "minecraft:entity.slime.squish_small",
+    "sound": "exile_frontier:entity.ooze_regent.cork_squish",
     "volume": 1.0,
     "pitch": 0.8
    }
@@ -45,7 +45,7 @@
   "bite": [
    {
     "t": 0.25,
-    "sound": "minecraft:entity.slime.attack",
+    "sound": "exile_frontier:entity.ooze_regent.slap",
     "volume": 1.0,
     "pitch": 1.6
    }
@@ -53,13 +53,13 @@
   "death": [
    {
     "t": 0.0,
-    "sound": "minecraft:entity.slime.death_small",
+    "sound": "exile_frontier:entity.ooze_regent.cork_death",
     "volume": 1.0,
     "pitch": 1.0
    },
    {
     "t": 0.45,
-    "sound": "minecraft:block.amethyst_cluster.break",
+    "sound": "exile_frontier:entity.ooze_regent.crack",
     "volume": 0.8,
     "pitch": 1.4
    },

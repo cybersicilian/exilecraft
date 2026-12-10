@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.ooze;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import java.util.List;
@@ -11,8 +12,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -65,7 +64,7 @@ final class OozeRig {
             List.of(BossParts.Zone.weak(GEL_ZONE, GEL_HIT),
                     BossParts.Zone.breaks(CROWN_ZONE, GEL_HIT, 1.0F, GEL_HIT).chips(Blocks.BLUE_ICE.defaultBlockState()),
                     BossParts.Zone.weak(NUCLEUS_ZONE, NUCLEUS_HIT)),
-            Blocks.SLIME_BLOCK.defaultBlockState(), SoundEvents.SLIME_SQUISH, SoundEvents.SLIME_DEATH);
+            Blocks.SLIME_BLOCK.defaultBlockState(), soundEvent("crack"), soundEvent("shatter"));
 
     /** Clips on the "action" controller by entity event (70 on). */
     enum Act {
@@ -98,26 +97,17 @@ final class OozeRig {
         }
     }
 
-    // ---- sounds: vanilla stand-ins until #2163's own ----
+    // ---- sounds: its own, exile_frontier:entity.ooze_regent.<name> (tools/sounds/ooze_regent_sounds.py, #3024) ----
 
-    private static final Map<String, SoundEvent> SOUND = Map.ofEntries(
-            Map.entry("rise", SoundEvents.SLIME_BLOCK_PLACE), Map.entry("gape", SoundEvents.HONEY_BLOCK_SLIDE),
-            Map.entry("creak", SoundEvents.SLIME_BLOCK_STEP), Map.entry("clench", SoundEvents.SLIME_SQUISH),
-            Map.entry("gurgle", SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT), Map.entry("land", SoundEvents.SLIME_BLOCK_FALL),
-            Map.entry("slosh", SoundEvents.BUCKET_EMPTY), Map.entry("slap", SoundEvents.SLIME_ATTACK),
-            Map.entry("hiss", SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT), Map.entry("geyser", SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE),
-            Map.entry("drink", SoundEvents.GENERIC_DRINK), Map.entry("death", SoundEvents.SLIME_DEATH),
-            Map.entry("gulp", SoundEvents.HONEY_DRINK), Map.entry("spray", SoundEvents.SLIME_JUMP),
-            Map.entry("splat", SoundEvents.HONEY_BLOCK_FALL), Map.entry("cork_pop", SoundEvents.SLIME_JUMP_SMALL),
-            Map.entry("cork_seat", SoundEvents.HONEY_BLOCK_PLACE), Map.entry("cork_squish", SoundEvents.SLIME_HURT_SMALL),
-            Map.entry("line", SoundEvents.LEASH_KNOT_PLACE), Map.entry("tug", SoundEvents.FISHING_BOBBER_RETRIEVE),
-            Map.entry("pulse_hum", SoundEvents.AMETHYST_BLOCK_RESONATE), Map.entry("pulse", SoundEvents.AMETHYST_CLUSTER_BREAK),
-            Map.entry("drip", SoundEvents.POINTED_DRIPSTONE_DRIP_WATER), Map.entry("melt", SoundEvents.HONEY_BLOCK_BREAK),
-            Map.entry("curtain", SoundEvents.HONEY_BLOCK_SLIDE), Map.entry("wake", SoundEvents.BEACON_POWER_SELECT));
+    /** Its sound events' prefix; the cue names are the synthesiser's {@code CUES}. */
+    static final String SOUNDS = "entity.ooze_regent.";
+
+    static SoundEvent soundEvent(String name) {
+        return BossSound.event(SOUNDS + name);
+    }
 
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
-        SoundEvent sound = SOUND.get(name);
-        if (sound != null) level.playSound(null, at.x, at.y, at.z, sound, SoundSource.HOSTILE, volume, pitch);
+        BossSound.play(level, at, SOUNDS + name, volume, pitch);
     }
 
     // ---- particles (boss_particles/ooze_regent.json) ----

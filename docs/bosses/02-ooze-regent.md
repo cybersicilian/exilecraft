@@ -21,7 +21,7 @@ fight and whom it targets are measured from the pool's centre out to the leash (
 counts, and the Hollow curtain seals round the pool (`ArenaSeal.anchorAt`); a Spit glob's blow goes to the legs, split
 between them (`ExileBody.hurt`), or is a plain hit without Exile Core's body; the weight is made at the engineering
 bench (its station file names the recipe); the loot adds a chipped Apotheosis gem and 30-40 copper (by kill since #2730, below); a fallen Regent's
-quiet corks go in a jar (`tools/guides/critters.json`); GameTest `theFarRimIsInTheFight`. Left: its own sounds, the
+quiet corks go in a jar (`tools/guides/critters.json`); GameTest `theFarRimIsInTheFight`. Its sounds are its own (§ Sound, #3024). Left: the
 film's and the Seep gel's own textures, and the art for its two Tinkers drops (#2732 left them on vanilla stand-ins). Modelled and
 animated on GeckoLib (2026-12-03).
 **Signature verb:** go inside. Its heart can only be struck from within its gel, so the group chooses who dives in
@@ -177,7 +177,7 @@ out: the middle follows the body, the cap follows the middle, and in Sky Slam th
 | wake (Dissonant) | 40 | a squeeze; the nucleus shudders and flares |
 | death | 70, held (body gone at 56) | a full clench; each tier slumps; the crown slides off; the nucleus slides 50 px out the front and rests there |
 
-Each clip's effects (`ooze_regent.effects.json`: its own particles, vanilla sounds as stand-ins) are baked on its clock:
+Each clip's effects (`ooze_regent.effects.json`: its own particles and its own sounds) are baked on its clock:
 splashes on every landing and clench, drips off a sliding rind, bubbles in the clenched half, the cloud drawn in by
 Undertow, the wave's spray down Surge's lane, the bulb's splash, a heartbeat through Subsume, sparks from the nucleus
 as it wakes. **Its own particles** (`boss_particles/ooze_regent.json`, sprites hand-pixeled in
@@ -274,6 +274,9 @@ heartbeat for 30 ticks, a 60-tick hold, then the kill.
   Broken, it plays `expel`: it heaves and spits them out the front, and they drop free with the 40-tick grace.
 - **Code:** a `BossFinishers` entry, `new Spec("ooze_regent", Rung.EARLY, 1.5, 3.5, Grip.at(0.0, 1.0), new
   Clips(null, "subsume", 28, "subsume_kill", 20, "expel"), ...)`: the grip a fixed point at its middle, 1 block up.
+  **Built** (#3023): `OozeFinisher.SPEC`; `OozeInside` counts the pinned player in (no push, no pressure, no Clench)
+  and spits them out of its front when the hold lets go of them alive; `OozeRegentEntity.hurtPart` calls `free()` at
+  3% struck on the nucleus from inside; GameTest `OozeFinisherGameTest`.
 
 ## The memorable moment
 
@@ -370,21 +373,29 @@ whoever placed them.
 
 ## Sound
 
-All are `exile_frontier:entity.ooze_regent.*` unless marked as a cork.
-- `rise`: a pool heaving and a long wet inhale. `gather`: gel compressing with a low gurgle. `land`: a heavy wet slap
-  and a thud through the ground.
-- `gape_open`: the rind peeling down with a long suction draw. `clench_creak`: a rising wood-and-rubber creak, exactly 40
-  ticks. `clench`: a hard wet squeeze.
-- `half_clench`: a shorter creak, 30 ticks, panned to the clenched side.
-- `spit_gulp`, `spit_splat`, `spray` (three pumps). `inhale`: a hiss rising to a roar of air, looping for 60 ticks.
-- `buffet`: a wet slap. `inside_loop`: the nucleus's heartbeat, heard muffled, while your camera is inside.
-- `drink`: draining gurgles. `upwell_bubble`: bubbling under you, 40 ticks. `erupt`: ground cracking, then a gel
-  burst.
-- `surge`: a rushing slosh down the lane. `sky_slam_rise`: gel stretching, a long creaking groan; `sky_slam_land`: a
-  heavy wet slap and a splash.
-- `subsume`: a swallowing gulp; `subsume_kill`: a squeeze, muffled.
-- `pulse_hum` (Dissonant): a rising tone. `death`: a long deflation, then the nucleus slopping out onto the ground.
-- Corks: `cork_pop`, `cork_seat` (a squelching seal), `cork_squish`.
+**Built** (#3024): every cue is its own, synthesised by `tools/sounds/ooze_regent_sounds.py` (no recordings, no vanilla
+stand-ins) into `sounds/entity/ooze_regent/<cue>_<n>.ogg`, listed in `sounds.json` as
+`exile_frontier:entity.ooze_regent.<cue>` with a subtitle each. The server plays them by name (`OozeRig.sound`), its
+parts crack and shatter with them (`OozeRig.PARTS`), its hurt sound is `squelch`, and the clips' keyframes name them
+(`boss_drafts/ooze_regent_fx.py`, baked into both models' animations). Nothing of the Regent's or its corks' plays a
+vanilla sound but its Seep gel and film blocks, which step and break as honey.
+
+| Cue | What it is | Where it plays |
+| --- | --- | --- |
+| `squelch` | bubbles, a wet burst and a falling "thup" | most landings and clenches; its hurt sound |
+| `slap`, `land`, `splat` | a sharp wet slap; a deep wet thud; a glob hitting the floor | Buffet, a let-go spit; Settle and Sky Slam landings; a glob's splat |
+| `heartbeat` | a muffled lub-dub | the nucleus racing through a clench tell, Subsume's kill, the wake |
+| `stretch`, `creak` | sticky goo pulling apart; the rind's stick-slip rubber creak | gapes, Surge, Sky Slam; clench and half-clench tells |
+| `gape`, `clench`, `suck` | a wet unsealing; a creaking squeeze to a hard squelch; a suction draw | the face opening; the Clench; gape and Subsume's lunge |
+| `gurgle`, `gulp`, `drink`, `slosh` | low bubbling; a glug; four descending gulps over a whirlpool; liquid swell | summon, Drink, the weight's heave; Spit, Subsume; the Drink; Surge |
+| `splash`, `geyser`, `spit`, `spray` | a big splash with droplets; a gel jet; a spit; three spits | Surge and Sky Slam; the Drink's geysers; Spit; Spray |
+| `inhale`, `whoosh`, `swell`, `hiss` | air drawn in through gel; the pseudopod's swing; inflating; gas out | Undertow; Sky Slam; expel; death, a deflation |
+| `erupt`, `rise`, `curtain`, `melt`, `drip` | a ground burst; rising from the pool; a falling gel sheet; a block softening; a drip | Erupt; the rise; Hollow's curtain; placed blocks; a Seep |
+| `pulse_hum`, `pulse`, `wake`, `crack`, `shatter` | crystal hum; a chime and a wump; a rising charge; a crystal crack; the crown bursting | Dissonant's Pulse; the nucleus waking; part cracks and the crown's break |
+| `death` | a long falling moan, squelches, bubbles and the final slump | its death |
+| `bounce` | a springy jelly boing | Settle and Sky Slam's hop |
+| `line`, `tug` | rope paying out; a taut twang | the Sounding Weight |
+| `cork_pop`, `cork_seat`, `cork_squish`, `cork_hop`, `cork_death` | a cork popping; seating with a crystal tick; a small squish; a tiny hop; a burst | its gel corks |
 
 ## Build plan
 
