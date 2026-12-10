@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.holder.client;
 
 import com.cybersicilian.exile_core.holder.HolderItem;
 import com.cybersicilian.exile_core.holder.HolderLines;
+import com.cybersicilian.exile_core.holder.Holders;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.Locale;
 import net.minecraft.client.gui.Font;
@@ -26,6 +27,7 @@ public final class HolderClient implements IItemDecorator {
     public static void init(IEventBus modBus) {
         modBus.addListener(HolderClient::decorators);
         modBus.addListener(HolderBelt::addLayers);
+        CritterJarRenderer.init(modBus);   // the critter jar draws its critters alive (#2714)
         HolderItem.READ = HolderClient::read;
     }
 
@@ -45,11 +47,14 @@ public final class HolderClient implements IItemDecorator {
         HolderLines c = HolderItem.lines(stack);
         if (c.isEmpty()) return false;
         PoseStack pose = g.pose();
-        pose.pushPose();
-        pose.translate(x + WINDOW_X, y + WINDOW_Y, 100);
-        pose.scale(0.5F, 0.5F, 0.5F);
-        g.renderItem(c.selectedItem(), 0, 0);
-        pose.popPose();
+        ItemStack selected = c.selectedItem();
+        if (!(stack.is(Holders.CRITTER_JAR.get()) && CritterJarRenderer.live(selected))) {   // a live critter is drawn in the glass
+            pose.pushPose();
+            pose.translate(x + WINDOW_X, y + WINDOW_Y, 100);
+            pose.scale(0.5F, 0.5F, 0.5F);
+            g.renderItem(selected, 0, 0);
+            pose.popPose();
+        }
         String n = count(c.total());
         pose.pushPose();
         pose.translate(0, 0, 300);

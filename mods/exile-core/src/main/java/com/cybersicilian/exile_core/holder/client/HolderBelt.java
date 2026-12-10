@@ -55,7 +55,12 @@ public final class HolderBelt extends RenderLayer<AbstractClientPlayer, PlayerMo
             pose.mulPose(Axis.ZP.rotationDegrees(180F));   // the item hangs upright, its top at the belt
             pose.mulPose(Axis.ZP.rotationDegrees((i % 2 == 0 ? 1 : -1) * (8F + limbSwingAmount * 10F * (float) Math.sin(limbSwing))));
             pose.scale(SCALE, SCALE, SCALE);
-            items.renderStatic(belt.get(i), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffer, p.level(), p.getId() + i);
+            CritterJarRenderer.onBelt = true;   // a jar on the belt shows its selected critter, not a terrarium
+            try {
+                items.renderStatic(belt.get(i), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffer, p.level(), p.getId() + i);
+            } finally {
+                CritterJarRenderer.onBelt = false;
+            }
             pose.popPose();
         }
     }

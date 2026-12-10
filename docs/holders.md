@@ -63,6 +63,11 @@ its job.
 - **The worn pack folds too (#2686).** Your own 36 slots and the rows of the pack on your back fold as one
   inventory, your own slots first: seeds in the pack join the packet you carry, and two loose stacks in the pack fold
   into a packet there.
+- **The critter jar shows its critters alive (#2714).** In the hand, in a slot and on the belt the selected critter
+  stands in the glass as its own creature, turning and bobbing, a butterfly's wings beating. Set on a shelf (anything
+  that displays items fixed) or dropped, the jar is a small terrarium: a moss floor and up to four of its critters side
+  by side. A netted critter is the creature saved when it was caught; a bottled butterfly is the butterfly of its
+  species. Anything else in a jar shows as its item in the window.
 - **Quick drink (#2930).** Y drinks a flask from the brew bandolier on your belt without letting go of what you
   hold: its selected line if that flask has a charge, else its first that does (a loose flask in the hotbar or off
   hand serves when no bandolier does). The drink is instant; the flask's drink time follows as a cooldown on every
@@ -96,6 +101,7 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
   - `HolderStore`: a holder in a container slot as storage, for crafting from nearby storage.
   - `client/HolderClient`: the decorator and the letter reader.
   - `client/HolderBelt`: the waist layer.
+  - `client/CritterJarRenderer`: the critter jar's live critters and its terrarium look.
   - `HolderGameTest`.
 - **Genomics:**
   - the seed packet and bee box items (`ExileGenomics`);
@@ -111,7 +117,6 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
 ## Limits and what's next
 
 - Sprites are vanilla stand-ins (#2685).
-- The critter jar shows the item icon, not the live critter; the terrarium is #2714 (with #1181, #1480).
 - Bees in a box are not discovered by their inventory tick (#2715).
 - Nothing is compiled or booted yet; the check is #2712.
 - A seed library, storage made for seeds beyond the packet, is #2684.
