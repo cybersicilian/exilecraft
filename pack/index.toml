@@ -377,6 +377,10 @@ file = "config/everycomp-hazardous.toml"
 hash = "f9e5f5ecb719bf1f6ced2df5631177cc4e44d749a58acd15f54bd4f41c5be295"
 
 [[files]]
+file = "config/exile_command/annal-seats-2027.txt"
+hash = "906d56603cbbe6d588cdd9b1032e9a4e1641fd6b57e6a5e856796f08a7c667b3"
+
+[[files]]
 file = "config/exile_compat/unload.json"
 hash = "84e51d5da41887eaf4b68f741b2476121c9d17f28336a11cf1eee5fef21b6b37"
 
