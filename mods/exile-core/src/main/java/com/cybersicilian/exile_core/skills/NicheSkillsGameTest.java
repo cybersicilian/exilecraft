@@ -371,6 +371,15 @@ public final class NicheSkillsGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aNightOnABedrollFarFromTownTrainsBushcraft(GameTestHelper helper) {
+        gains(helper, "nk_camp", skill("bushcraft"), 1, p -> {
+            BlockPos far = p.blockPosition().offset(20_000, 0, 0);   // no home and no town out there
+            if (!NicheActs.wild(helper.getLevel(), far)) helper.fail("far country isn't the wild");
+            NicheActs.campOut(p, helper.getLevel(), far);
+        });
+    }
+
+    @GameTest(template = "empty")
     public static void doingNothingTrainsStandingStill(GameTestHelper helper) {
         gains(helper, "nk_still", skill("standing_still"), 1, p -> {
             for (int s = 0; s < 45; s++) NicheTicks.second(p);

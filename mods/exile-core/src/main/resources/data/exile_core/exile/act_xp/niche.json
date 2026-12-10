@@ -9,6 +9,7 @@
   "exile_core:improvised_hit": { "skill": "improvised_weapons", "xp": 3 },
   "exile_core:eat": { "skill": "eating", "xp": 2, "per_level": 0.5 },
   "exile_core:sleep": { "skill": "napping", "xp": 10 },
+  "exile_core:camp_out": { "skill": "bushcraft", "xp": 10 },
   "exile_core:light_fire": { "skill": "firemaking", "xp": 3 },
   "exile_core:pet": { "skill": "petting", "xp": 4 },
   "exile_core:hug": { "skill": "hugging", "xp": 6 },

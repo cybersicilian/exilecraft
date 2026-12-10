@@ -94,7 +94,7 @@ public final class NicheActs {
             CAROUSE = act("carouse"), SPIT = act("spit_seeds"), DODGE = act("dodge"),
             LANDFILL = act("landfill"), FORM_CLAY = act("form_clay"), FIRE_CLAY = act("fire_clay"), HOARD = act("hoard"),
             CURATE = act("curate"), IMPLANTS = act("implants"), GOSSIP = act("gossip"), TIDY = act("tidy"),
-            GARDEN = act("garden"), FREELOAD = act("freeload"), HOST = act("host");
+            GARDEN = act("garden"), FREELOAD = act("freeload"), HOST = act("host"), CAMP_OUT = act("camp_out");
 
     public static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE, id("vermin"));
     public static final TagKey<Item> JUNK = TagKey.create(Registries.ITEM, id("improvised_armour"));
@@ -104,6 +104,8 @@ public final class NicheActs {
     public static final TagKey<net.minecraft.world.level.block.Block> BREAKABLES =
             TagKey.create(Registries.BLOCK, id("niche/breakables"));
     public static final TagKey<net.minecraft.world.level.block.Block> TRAPS = TagKey.create(Registries.BLOCK, id("niche/traps"));
+    /** What a night in the wild is slept on: Let's Do Camping's sleeping bags, and any tent that sleeps. */
+    public static final TagKey<net.minecraft.world.level.block.Block> BEDROLLS = TagKey.create(Registries.BLOCK, id("bedrolls"));
 
     static final float FALL_HURTS = 3.5F;          // vanilla: a fall over 3 blocks hurts
     static final float LOW = 0.1F, HALF = 0.5F;    // Last Legs and Running Away's health fractions
@@ -113,6 +115,8 @@ public final class NicheActs {
     static final float LOOK_UP = -30F;
     static final double DODGE_RANGE = 3;
     static final long GUEST_GAP = 6_000;
+    /** Bushcraft: how far from any home or town a camp must be to count as the wild. */
+    public static final int WILD = 64;
     public static final long TIDY_GAP = 100;
     static final long DODGE_GAP = 40;
 
@@ -340,7 +344,7 @@ public final class NicheActs {
         return player instanceof Player p && homeOwnerAt(player.level(), pos).map(o -> Characters.is(p, o)).orElse(false);
     }
 
-    /** Napping: sleeping through a night. */
+    /** Napping: sleeping through a night; Bushcraft when the night was on a bedroll out in the wild. */
     @SubscribeEvent
     public void onNightSlept(SleepFinishedTimeEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
@@ -349,9 +353,27 @@ public final class NicheActs {
                 pay(p, SLEEP, null, 0);
                 OddJobs.slept(p);
                 memo(p).putLong(NicheTicks.SLEPT, level.getDayTime() / 24_000L + 1);
-                p.getSleepingPos().ifPresent(bed -> guest(p, bed));
+                p.getSleepingPos().ifPresent(bed -> {
+                    guest(p, bed);
+                    if (level.getBlockState(bed).is(BEDROLLS)) campOut(p, level, bed);
+                });
             }
         }
+    }
+
+    /**
+     * Bushcraft (#3015): a night slept on a bedroll ({@link #BEDROLLS}) {@value #WILD} blocks or more from any home or
+     * town. Public so GameTests can wake on cue.
+     */
+    public static void campOut(ServerPlayer p, ServerLevel level, BlockPos bed) {
+        if (wild(level, bed)) pay(p, CAMP_OUT, null, 0);
+    }
+
+    /** Whether no found home and no town lies within {@value #WILD} blocks of {@code at}. */
+    public static boolean wild(ServerLevel level, BlockPos at) {
+        if (level.getServer() == null) return false;
+        return !HouseData.get(level.getServer()).homeNear(level.dimension().location().toString(), at, WILD)
+                && !com.cybersicilian.exile_core.api.ExileServices.townsNear().within(level, at, WILD);
     }
 
     /** Firemaking (a fire starter that lights something), Licking (sneak-use, empty hand, on a block). */

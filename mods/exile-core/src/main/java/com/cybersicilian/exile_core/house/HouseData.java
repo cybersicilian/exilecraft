@@ -217,6 +217,12 @@ public final class HouseData extends SavedData {
         return java.util.Optional.empty();
     }
 
+    /** Whether anyone's found home lies within {@code margin} blocks of {@code p} in dimension {@code dim} (Bushcraft, #3015). */
+    public boolean homeNear(String dim, BlockPos p, int margin) {
+        for (House h : houses.values()) if (h.found() && h.near(dim, p, margin)) return true;
+        return false;
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag list = new ListTag();

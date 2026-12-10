@@ -14,6 +14,7 @@ public final class ExileServices {
     private static volatile StockpileAccess stockpiles = StockpileAccess.NONE;
     private static volatile com.cybersicilian.exile.rules.RoomTyper roomTyper = com.cybersicilian.exile.rules.RoomTyper.HINTS;
     private static volatile TrophyWards trophyWards = TrophyWards.NONE;
+    private static volatile TownsNear townsNear = TownsNear.NONE;
     private static volatile MultiblockAccess multiblocks = MultiblockAccess.NONE;
     private static volatile PollutionAccess pollution = PollutionAccess.NONE;
     private static volatile CropTraits cropTraits = CropTraits.NONE;
@@ -34,6 +35,13 @@ public final class ExileServices {
 
     public static void installTrophyWards(TrophyWards w) {
         trophyWards = w == null ? TrophyWards.NONE : w;
+    }
+
+    /** Whether a town stands near a place (#3015); {@link TownsNear#NONE} until Exile Commons installs its towns. */
+    public static TownsNear townsNear() { return townsNear; }
+
+    public static void installTownsNear(TownsNear t) {
+        townsNear = t == null ? TownsNear.NONE : t;
     }
 
     public static JudgeService judge() { return judge; }

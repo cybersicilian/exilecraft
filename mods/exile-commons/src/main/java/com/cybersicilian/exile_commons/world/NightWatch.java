@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * town's bounds ({@link SettlementData#townAt}) at night over that spot ({@link LocalSky#nightAt}), standing under the
  * open sky with a drop of at least {@link #DROP} blocks within {@link #EDGE} of them, trains Watchkeeping: act
  * {@code exile_commons:night_watch}, its row in Core's {@code act_xp/niche.json}. A hilltop has no drop beside it, so
- * only a height you stand on counts, not high ground.
+ * only a height you stand on counts, not high ground. It also installs Core's {@code TownsNear} from the same towns.
  */
 public final class NightWatch {
     public static final ResourceLocation ACT = ExileCommons.id("night_watch");
@@ -32,6 +33,9 @@ public final class NightWatch {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(NightWatch::onTick);
+        // Core asks whether a town stands near a place (Bushcraft's wild camp, #3015): a town's ground is a circle round its centre
+        ExileServices.installTownsNear((level, at, blocks) ->
+                SettlementData.get(level.getServer()).nearest(level, at, SettlementData.TOWN_RADIUS + blocks).isPresent());
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
