@@ -101,7 +101,8 @@ class ArtifactsTest(unittest.TestCase):
         run_server.chmod(0o755)
         run_env = dict(os.environ, PACK_RUN=str(run), BOOT_OURS="1", BOOT_NO_INSTALL="1",
                        BOOT_CLIENT="1", BOOT_TIMEOUT="2", BOOT_CLIENT_TIMEOUT="2",
-                       BOOT_CLIENT_CMD="echo Sound engine started > logs/latest.log", BOOT_SKIP="")
+                       BOOT_CLIENT_CMD="echo Sound engine started > logs/latest.log", BOOT_SKIP="",
+                       BOOT_TIMING="0")
         cmd = ["bash", tools / "boot-test.sh"]
         failed = subprocess.run(cmd, env=run_env, text=True, capture_output=True, timeout=8)
         self.assertNotEqual(failed.returncode, 0)

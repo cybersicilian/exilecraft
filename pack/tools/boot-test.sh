@@ -10,6 +10,8 @@
 #   BOOT_SKIP="name1 name2" temporarily omit matching JARs in the test instances
 #   BOOT_CLIENT=1     after the server boot, boot the client too (pack/tools/boot-client.sh; needs BOOT_CLIENT_CMD)
 #   BOOT_TIMEOUT=SEC  give up on reaching Done after SEC seconds (default 900; a loaded machine needs longer)
+#   BOOT_TIMING=0|1   the wall-clock budget tests first (:exile-wilderness:timingTest, #3034): default runs them only
+#                     on a quiet machine (1-minute load under half the cores) and says so when it skips; 1 always, 0 never
 set -euo pipefail
 export PATH="$PATH:$HOME/go/bin"  # packwiz installs here via go install
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -19,6 +21,19 @@ NEOFORGE="$(sed -n 's/^neoforge = "\(.*\)"/\1/p' "$PACK/pack.toml")"
 mkdir -p "$RUN/server" "$RUN/client"
 RUN="$(cd "$RUN" && pwd)"
 BOOT="$RUN/packwiz-installer-bootstrap.jar"
+# The wall-clock budgets (@Tag("timing"), outside `build` since #2954) run here, before the install and the boot load
+# the machine: on a busy Mac they fail on load, not on a regression, so by default they wait for a quiet one.
+TIMING="${BOOT_TIMING:-auto}"
+if [ "$TIMING" = auto ]; then
+  CORES="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 1)"
+  LOAD="$(uptime | sed -n 's/.*load averages*: *\([0-9.]*\).*/\1/p')"
+  if awk -v l="${LOAD:-}" -v c="$CORES" 'BEGIN { exit !(l != "" && l + 0 < c / 2) }'; then TIMING=1
+  else TIMING=0; echo "Timing tests skipped: load ${LOAD:-unknown} on $CORES cores (BOOT_TIMING=1 runs them anyway)"; fi
+fi
+if [ "$TIMING" = 1 ]; then
+  (cd "$ROOT" && python3 tools/game-slot/build.py :exile-wilderness:timingTest) \
+    || { echo "Timing tests failed: :exile-wilderness:timingTest (#3034); BOOT_TIMING=0 boots without them" >&2; exit 1; }
+fi
 if [ "${BOOT_NO_INSTALL:-0}" != 1 ]; then
 (cd "$PACK" && packwiz refresh)
 [ -f "$BOOT" ] || curl -fL -o "$BOOT" https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
