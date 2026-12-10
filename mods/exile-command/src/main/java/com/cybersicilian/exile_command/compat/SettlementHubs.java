@@ -26,7 +26,8 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  * nearest the Foundry (the map's centre), so each hamlet and steading feeds toward its hub and each hub toward the next
  * hub in. Commons opens a link along every feed whatever the distance; it stays a worn footpath until both ends could
  * lay a road (a hamlet grows to a village), and between hubs it is paved and charted. Towns that were never generated
- * settlements (converted villages, player towns) are left out, as are worlds or dimensions with no hub yet. A cavern
+ * settlements (converted villages, player towns) are left out, as are worlds or dimensions with no hub yet; a faction
+ * capital's town is the exception and counts as a hub ({@code SettlementData.Town#capital}, #1686). A cavern
  * town's roads end at its mouth ({@code RoadWorks.gate}, #2661). Only
  * called once {@code ModList} says Commons is loaded.
  */
@@ -52,7 +53,8 @@ public final class SettlementHubs {
         Map<String, TownBuilds> books = new LinkedHashMap<>();
         for (SettlementData.Town t : data.towns()) {
             TownBuilds book = books.computeIfAbsent(t.dimension, d -> book(server, d));
-            Settlements.Size size = book == null ? null : book.existing(t.settlement.id).map(b -> b.size).orElse(null);
+            Settlements.Size size = t.capital ? Settlements.Size.HUB    // a faction capital heads its region (#1686)
+                    : book == null ? null : book.existing(t.settlement.id).map(b -> b.size).orElse(null);
             if (size != null) byDim.computeIfAbsent(t.dimension, d -> new ArrayList<>()).add(new Sized(t, size));
         }
         List<FeederTree.Group<UUID>> out = new ArrayList<>();

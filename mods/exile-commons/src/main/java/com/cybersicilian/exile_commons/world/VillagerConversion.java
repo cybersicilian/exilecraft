@@ -157,13 +157,19 @@ public final class VillagerConversion {
     }
 
     private static SettlementData.Town found(ServerLevel level, SettlementData data, BlockPos near) {
-        BlockPos center = oneTown(level, near).orElseGet(() -> level.getPoiManager().findClosest(
+        java.util.Optional<BlockPos> capital = oneTown(level, near);
+        BlockPos center = capital.orElseGet(() -> level.getPoiManager().findClosest(
                 h -> h.is(PoiTypes.MEETING), near, 48, PoiManager.Occupancy.ANY).orElse(near));
         List<String> taken = new ArrayList<>();
         data.towns().forEach(t -> taken.add(t.settlement.name));
         String name = PlaceNamer.name(level, center, taken); // the place's own name when the world has one
         ExileCommons.LOG.info("Villagers at {} became the town of {}", center.toShortString(), name);
-        return data.found(level, center, name);
+        SettlementData.Town town = data.found(level, center, name);
+        if (capital.isPresent()) {
+            town.capital = true;   // heads its region's road tree (#1686)
+            data.setDirty();
+        }
+        return town;
     }
 
     /**

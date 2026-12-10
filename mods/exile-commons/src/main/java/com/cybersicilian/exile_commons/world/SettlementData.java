@@ -48,6 +48,11 @@ public final class SettlementData extends SavedData {
         public long waresDay;
         /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
         public String village = "";
+        /**
+         * Whether the town was founded in a faction capital (the Settler or Starwatch city, {@code VillagerConversion}'s
+         * one-town structures): it heads its region's settlement road tree like a generated hub (#1686).
+         */
+        public boolean capital;
         /** The character who set the town's charter down, or null (towns raised by the world, or older saves; #2309). */
         @javax.annotation.Nullable public UUID charteredBy;
         /**
@@ -441,6 +446,7 @@ public final class SettlementData extends SavedData {
         tag.putString("dim", t.dimension);
         tag.putLong("center", t.center.asLong());
         if (!t.village.isEmpty()) tag.putString("village", t.village);
+        if (t.capital) tag.putBoolean("capital", true);
         if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
         if (t.charteredBy != null) tag.putUUID("charteredBy", t.charteredBy);
         if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
@@ -556,6 +562,7 @@ public final class SettlementData extends SavedData {
         for (Tag f : tag.getList("features", Tag.TAG_STRING)) s.features.add(f.getAsString());
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
         t.village = tag.getString("village");
+        t.capital = tag.getBoolean("capital");
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
