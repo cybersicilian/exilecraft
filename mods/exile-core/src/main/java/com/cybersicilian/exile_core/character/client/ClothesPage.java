@@ -61,15 +61,15 @@ final class ClothesPage {
     }
 
     private void items(Garment now, ItemStack worn) {
-        List<Picture> cells = new ArrayList<>();
-        cells.add(new Picture(pick(tr("none"), worn.isEmpty(), Garment.NONE), (g, x, y, w, h) -> {}));
-        for (Item item : Wardrobe.choices(open)) {
+        List<Item> choices = Wardrobe.choices(open);
+        rows.pictures(CELL, CELL, choices.size() + 1, index -> {
+            if (index == 0) return new Picture(pick(tr("none"), worn.isEmpty(), Garment.NONE), (g, x, y, w, h) -> {});
+            Item item = choices.get(index - 1);
             Garment g0 = now.withItem(BuiltInRegistries.ITEM.getKey(item).toString());
             ItemStack shown = Wardrobe.stack(open, g0, Draft.registries()).orElse(ItemStack.EMPTY);
-            cells.add(new Picture(pick(shown.getHoverName(), worn.is(item), g0),
-                    (g, x, y, w, h) -> g.renderItem(shown, x + (w - 16) / 2, y + (h - 16) / 2)));
-        }
-        rows.pictures(CELL, CELL, cells);
+            return new Picture(pick(shown.getHoverName(), worn.is(item), g0),
+                    (g, x, y, w, h) -> g.renderItem(shown, x + (w - 16) / 2, y + (h - 16) / 2));
+        });
     }
 
     private void colours(Garment now, ItemStack worn) {
@@ -99,20 +99,20 @@ final class ClothesPage {
 
     /** A cloak's cut (#2151), the plain cape first: each drawn as the shape its cloth hangs in, in the cloak's colour. */
     private void cuts(Garment now, ItemStack worn) {
-        List<Picture> cells = new ArrayList<>();
         int colour = 0xFF000000 | CloakItem.color(worn).getTextureDiffuseColor();
         CloakItem.Cut picked = Wardrobe.cut(now).orElse(CloakItem.Cut.CAPE);
-        for (CloakItem.Cut c : CloakItem.Cut.values()) {
+        CloakItem.Cut[] cuts = CloakItem.Cut.values();
+        rows.label(tr("cut"), tr("cut." + picked.getSerializedName()));
+        rows.pictures(DESIGN_W, DESIGN_H, cuts.length, index -> {
+            CloakItem.Cut c = cuts[index];
             Garment g0 = now.withCut(c == CloakItem.Cut.CAPE ? "" : c.getSerializedName());
-            cells.add(new Picture(pick(tr("cut." + c.getSerializedName()), c == picked, g0), (g, x, y, w, h) -> {
+            return new Picture(pick(tr("cut." + c.getSerializedName()), c == picked, g0), (g, x, y, w, h) -> {
                 int cw = Math.max(3, Math.round((w - 2) * c.width / WIDEST)), ch = Math.max(3, Math.round((h - 4) * c.length / LONGEST));
                 int left = x + (w - cw) / 2, top = y + 2;
                 g.fill(left, top, left + cw, top + ch, 0xFF3A2A1A);
                 g.fill(left + 1, top + 1, left + cw - 1, top + ch - 1, colour);
-            }));
-        }
-        rows.label(tr("cut"), tr("cut." + picked.getSerializedName()));
-        rows.pictures(DESIGN_W, DESIGN_H, cells);
+            });
+        });
     }
 
     private static float max(java.util.function.ToDoubleFunction<CloakItem.Cut> of) {
@@ -120,14 +120,22 @@ final class ClothesPage {
     }
 
     private void designs(Garment now, ItemStack worn) {
-        List<Picture> cells = new ArrayList<>();
-        cells.add(design(now, "", tr("plain")));
         DyeColor ink = Wardrobe.contrast(CloakItem.color(worn));
-        for (Holder<BannerPattern> d : Wardrobe.designs(Draft.registries())) {
-            cells.add(design(now, d.getRegisteredName(), Component.translatable(d.value().translationKey() + "." + ink.getName())));
-        }
-        rows.label(tr("design"), cells.stream().filter(c -> c.choice().on()).map(c -> c.choice().name()).findFirst().orElse(Component.empty()));
-        rows.pictures(DESIGN_W, DESIGN_H, cells);
+        List<Holder<BannerPattern>> patterns = Wardrobe.designs(Draft.registries());
+        Component plain = tr("plain");
+        Component selected = now.design().isEmpty() ? plain : patterns.stream()
+                .filter(pattern -> pattern.getRegisteredName().equals(now.design()))
+                .findFirst().map(pattern -> designName(pattern, ink)).orElse(Component.empty());
+        rows.label(tr("design"), selected);
+        rows.pictures(DESIGN_W, DESIGN_H, patterns.size() + 1, index -> {
+            if (index == 0) return design(now, "", plain);
+            Holder<BannerPattern> pattern = patterns.get(index - 1);
+            return design(now, pattern.getRegisteredName(), designName(pattern, ink));
+        });
+    }
+
+    private static Component designName(Holder<BannerPattern> pattern, DyeColor ink) {
+        return Component.translatable(pattern.value().translationKey() + "." + ink.getName());
     }
 
     private Picture design(Garment now, String id, Component name) {

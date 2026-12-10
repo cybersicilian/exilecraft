@@ -9,6 +9,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHAD
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntFunction;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -132,18 +133,22 @@ final class ChoiceRows {
         at += rows(colours.size(), perRow) * (SWATCH + GAP) + 4;
     }
 
-    void pictures(int cw, int ch, List<Picture> pictures) {
+    /** Only ask for pictures in rows intersecting the viewport; all rows still contribute to the scroll height. */
+    void pictures(int cw, int ch, int count, IntFunction<Picture> picture) {
         int perRow = Math.max(1, (w + GAP) / (cw + GAP));
-        for (int i = 0; i < pictures.size(); i++) {
-            Picture p = pictures.get(i);
-            int px = x + (i % perRow) * (cw + GAP), py = at + (i / perRow) * (ch + GAP);
-            if (py >= y + h || py + ch <= y) continue;
+        int stride = ch + GAP;
+        int firstRow = Math.max(0, Math.floorDiv(y - at - ch, stride) + 1);
+        int lastRow = Math.min(rows(count, perRow), Math.floorDiv(y + h - 1 - at, stride) + 1);
+        int end = Math.min(count, lastRow * perRow);
+        for (int i = firstRow * perRow; i < end; i++) {
+            Picture p = picture.apply(i);
+            int px = x + (i % perRow) * (cw + GAP), py = at + (i / perRow) * stride;
             boolean over = hit(px, py, cw, ch, p.choice);
             g.fill(px, py, px + cw, py + ch, p.choice.on() ? GOLD : PAPER_EDGE);
             g.fill(px + 1, py + 1, px + cw - 1, py + ch - 1, p.choice.on() || over ? PAPER_SHADE : PAPER);
             p.painter.paint(g, px + 1, py + 1, cw - 2, ch - 2);
         }
-        at += rows(pictures.size(), perRow) * (ch + GAP) + 2;
+        at += rows(count, perRow) * stride + 2;
     }
 
     private static int rows(int n, int perRow) { return (n + perRow - 1) / perRow; }
