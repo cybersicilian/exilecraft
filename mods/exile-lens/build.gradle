@@ -18,6 +18,10 @@ def lensPack = (project.findProperty('lensPack') ?: '').toString()
 // somewhere no build writes while the run reads them. (Shaders need a real install: tools/lens/make_boss_trailer.py.)
 def lensJars = (project.findProperty('lensJars') ?: '').toString()
 def jarsHoldCore = lensJars && file(lensJars).listFiles()?.any { it.name.startsWith('exile_core') }
+// Pack jars a dev client cannot load, which a -PlensPack or -PlensJars run leaves out (production clients load them).
+// Seamless Loading Screen (#1588): its mixin ships no refmap and targets lambda names the recompiled dev Minecraft
+// numbers differently, so the client fails at load with it in.
+def devAside = ['seamless-loading-screen']
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -153,7 +157,8 @@ dependencies {
         localRuntime fileTree(dir: "../${m.trim()}/build/libs", include: '*.jar', exclude: '*-sources.jar')
     }
     if (lensJars) {
-        localRuntime fileTree(dir: lensJars, include: '*.jar', exclude: '*-sources.jar')
+        localRuntime fileTree(dir: lensJars, include: '*.jar',
+                excludes: ['*-sources.jar'] + devAside.collect { "${it}*.jar".toString() })
     }
     // A built jar carries none of its mod's dependencies, so Core's required playerAnimator (the pack's pin) comes
     // here; the project Core above brings it itself, and a -PlensPack install has it in its mods/.
@@ -196,6 +201,35 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 // Dev-only: no dist/ jar, Exile Lens is never installed into the pack.
+
+// A -PlensPack run moves the devAside jars from <dir>/mods to <dir>/mods-dev-aside before the game starts (after its
+// game slot) and puts them back when the run ends, crashed or not, so the install stays whole for boot-test.sh (#1588).
+if (lensPack) {
+    def packMods = file("${lensPack}/mods")
+    def aside = file("${lensPack}/mods-dev-aside")
+    def putBack = tasks.register('restoreLensPackJars') {
+        doLast {
+            aside.listFiles()?.each { File f ->
+                // A jar left from a killed run is dropped when the install has had a fresh copy since.
+                def prefix = devAside.find { f.name.startsWith(it) }
+                def fresh = packMods.listFiles()?.any { it.name.endsWith('.jar') && prefix && it.name.startsWith(prefix) }
+                fresh ? f.delete() : f.renameTo(new File(packMods, f.name))
+            }
+        }
+    }
+    tasks.matching { it.name == 'runClient' }.configureEach { Task run ->
+        run.doFirst {
+            aside.mkdirs()
+            packMods.listFiles()?.findAll { File f -> f.name.endsWith('.jar') && devAside.any { f.name.startsWith(it) } }
+                    ?.each { File f ->
+                        if (f.renameTo(new File(aside, f.name))) {
+                            run.logger.lifecycle("lens: ${f.name} set aside for this dev run (#1588)")
+                        }
+                    }
+        }
+        run.finalizedBy putBack
+    }
+}
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
