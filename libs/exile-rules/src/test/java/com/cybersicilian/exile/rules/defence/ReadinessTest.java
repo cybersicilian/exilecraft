@@ -82,6 +82,33 @@ class ReadinessTest {
     }
 
     @Test
+    void aListeningDrumAnswersSappersOnAShallowStretch() {
+        Front shallow = new Front(4, true, true, 0, 1);
+        Front drummed = new Front(4, true, true, 0, 1, true);
+        List<Front> fronts = ring(SOUND);
+        fronts.set(2, shallow);
+        fronts.set(5, drummed);
+        Line sappers = find(Readiness.lines(town(fronts, -1, EnumSet.of(RaidRole.SAPPER), 0, 0)), Answer.FOOTING);
+        assertEquals(1, sappers.count(), "only the undrummed shallow stretch lacks its answer");
+        assertEquals(2, sappers.stretch());
+        assertEquals(0, WeakPoints.pull(RaidRole.SAPPER, drummed), 1e-9, "a sapper shuns a stretch a drum hears");
+        assertTrue(WeakPoints.pull(RaidRole.SAPPER, shallow) > Readiness.OPEN);
+        assertEquals(List.of(), Readiness.open(drummed, List.of(RaidRole.SAPPER)));
+    }
+
+    @Test
+    void theShoreTheGroundAndTheStandOffsShowCounts() {
+        Readiness.Town t = new Readiness.Town(ring(SOUND), 0, EnumSet.of(RaidRole.LANDER, RaidRole.ERUPTER, RaidRole.BOMBARD),
+                0, 0, 3, 140, 0, 0, 0, 2, 2, true);
+        List<Line> lines = Readiness.lines(t);
+        assertEquals(3, find(lines, Answer.SEA_WALL).count());
+        assertEquals(140, find(lines, Answer.FLOOR).count());
+        assertEquals(0, find(lines, Answer.SORTIE).count());
+        assertTrue(find(lines, Answer.SORTIE).met(), "a gun reaches every stand-off: ticked");
+        assertFalse(find(lines, Answer.SEA_WALL).met());
+    }
+
+    @Test
     void anUnreadEdgeListsNoWallCounts() {
         List<Line> lines = Readiness.lines(town(List.of(), -1, EnumSet.of(RaidRole.CLIMBER), 0, 0));
         assertEquals(Readiness.UNREAD, find(lines, Answer.LIP).count());

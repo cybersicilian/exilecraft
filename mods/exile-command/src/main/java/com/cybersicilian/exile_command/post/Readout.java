@@ -61,7 +61,10 @@ public final class Readout {
         Readiness.Town t = new Readiness.Town(survey.map(Defences.Survey::fronts).orElse(List.of()),
                 survey.map(Defences.Survey::side).orElse(-1), survey.map(Defences.Survey::named).orElse(Set.of()),
                 survey.map(Defences.Survey::openStores).orElse(Readiness.UNREAD),
-                survey.map(Defences.Survey::burningRoofs).orElse(Readiness.UNREAD), dry,
+                survey.map(Defences.Survey::burningRoofs).orElse(Readiness.UNREAD),
+                survey.map(Defences.Survey::landings).orElse(Readiness.UNREAD),
+                survey.map(Defences.Survey::bareGround).orElse(Readiness.UNREAD),
+                survey.map(Defences.Survey::outranged).orElse(Readiness.UNREAD), dry,
                 Repairs.pending(level, s.post(), s.range()), guards, wanted, rally.isPresent());
         List<Readiness.Line> lines = Readiness.lines(t, unmanned);
         if (survey.isEmpty()) {

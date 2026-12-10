@@ -141,7 +141,7 @@ public final class Eruptions {
      * Whether an eruption can come up at this column: ticking, earth on top ({@link #BURROWABLE}) with room for a
      * biter above, and no concrete ({@link #STOPS_BURROWERS}) on top or in the two blocks under it.
      */
-    static boolean open(ServerLevel level, int x, int z) {
+    public static boolean open(ServerLevel level, int x, int z) {
         BlockPos at = surface(level, x, z);
         if (!level.isPositionEntityTicking(at)) return false;
         BlockPos ground = at.below();

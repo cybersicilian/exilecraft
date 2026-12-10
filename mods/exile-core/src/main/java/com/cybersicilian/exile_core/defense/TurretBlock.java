@@ -80,6 +80,14 @@ public final class TurretBlock extends FacingEntityBlock implements Tell.Source 
         return level.getBlockState(pos).getBlock() instanceof TurretBlock t ? TurretBlockEntity.rounds(level, pos, t.launcher) : -1;
     }
 
+    /**
+     * How far the turret at {@code pos} reaches, in blocks, or -1 when no turret of this kind stands there: the Command
+     * Post counts the sides a bombard could shell the town from beyond every gun (#1946).
+     */
+    public static double range(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() instanceof TurretBlock t ? t.launcher.profile().range() : -1;
+    }
+
     /** The crate a fed turret wants topped up, if it does (#1924; the Command Post's haulers read it). */
     public static java.util.Optional<TurretBlockEntity.Feed> feed(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
         return level.getBlockState(pos).getBlock() instanceof TurretBlock t ? TurretBlockEntity.feed(level, pos, t.launcher) : java.util.Optional.empty();

@@ -25,10 +25,13 @@ public final class Defences {
      * {@code barriers} (blocks from the centre to each side's barrier, -1 for none) run round from it; {@code side} is
      * where the next wave strikes (-1 unknown); {@code named} the roles a herald or the night's waves bring (empty when
      * nobody is coming); {@code aims} the spot each role on the strike side goes for; {@code openStores} the town's
-     * stores outside strongboxes and {@code burningRoofs} roof blocks a fire-thrower can light.
+     * stores outside strongboxes and {@code burningRoofs} roof blocks a fire-thrower can light; {@code landings} the
+     * landing points open on its shore, {@code bareGround} the bare ground an erupter can burst up through and
+     * {@code outranged} the sides whose bombard stand-off no gun reaches (#1946; {@code Readiness.UNREAD} for unread).
      */
     public record Survey(double first, List<Front> fronts, List<Integer> barriers, int side, Set<RaidRole> named, boolean heralded,
-                         Map<RaidRole, BlockPos> aims, List<BlockPos> turrets, int openStores, int burningRoofs) {
+                         Map<RaidRole, BlockPos> aims, List<BlockPos> turrets, int openStores, int burningRoofs,
+                         int landings, int bareGround, int outranged) {
     }
 
     /** Reads a town's edge round {@code center}. */

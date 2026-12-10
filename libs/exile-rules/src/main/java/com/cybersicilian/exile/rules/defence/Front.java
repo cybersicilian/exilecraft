@@ -12,8 +12,9 @@ package com.cybersicilian.exile.rules.defence;
  * @param footing blocks under it a sapper can't dig through (stone-brick tough, or water or lava), counted up to
  *                {@link #DEEP}
  * @param guns    turrets whose reach covers it
+ * @param heard   a listening drum hears digging under it (#1946): a sapper there is met before it is through
  */
-public record Front(double wall, boolean hard, boolean lip, int footing, int guns) {
+public record Front(double wall, boolean hard, boolean lip, int footing, int guns, boolean heard) {
     /** A barrier at least this high stops a walker: one block is a step, a fence (1.5) is not. */
     public static final double BARRIER = 1.5;
     /** Footing this deep stops a sapper (docs: three blocks of foundation). */
@@ -26,6 +27,11 @@ public record Front(double wall, boolean hard, boolean lip, int footing, int gun
         footing = Math.min(footing, DEEP);
     }
 
+    /** A stretch no drum hears. */
+    public Front(double wall, boolean hard, boolean lip, int footing, int guns) {
+        this(wall, hard, lip, footing, guns, false);
+    }
+
     /** Whether anything on this bearing stops a walker. */
     public boolean walled() {
         return wall >= BARRIER;
@@ -33,6 +39,11 @@ public record Front(double wall, boolean hard, boolean lip, int footing, int gun
 
     /** The same stretch with {@code n} turrets covering it. */
     public Front withGuns(int n) {
-        return new Front(wall, hard, lip, footing, n);
+        return new Front(wall, hard, lip, footing, n, heard);
+    }
+
+    /** Whether a sapper is answered here: footing too deep to dig, or a listening drum that hears it (docs: either). */
+    public boolean sapperAnswered() {
+        return footing >= DEEP || heard;
     }
 }

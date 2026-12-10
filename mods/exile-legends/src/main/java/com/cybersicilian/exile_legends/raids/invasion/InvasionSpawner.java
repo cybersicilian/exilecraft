@@ -33,7 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
 /** Puts invaders in the world and moves them: musters a wave on one side, marches it on the centre, breaches. */
-final class InvasionSpawner {
+public final class InvasionSpawner {
     /** A wave musters this far from the town's centre. */
     static final int MUSTER = 48;
     /** Persistent-data key naming the invasion run an invader belongs to. */
@@ -73,7 +73,7 @@ final class InvasionSpawner {
      * in ({@link InvasionPlan#shore}), where it is ticking. Each lander takes one at random, so a wave comes ashore
      * along the whole waterfront, where the Drowned Muster's waves rise at one spot on the water.
      */
-    static List<BlockPos> landings(ServerLevel level, BlockPos center) {
+    public static List<BlockPos> landings(ServerLevel level, BlockPos center) {
         List<BlockPos> out = new ArrayList<>();
         for (int i = 0; i < InvasionPlan.LANDING_BEARINGS; i++) {
             double a = i * Math.PI * 2 / InvasionPlan.LANDING_BEARINGS;

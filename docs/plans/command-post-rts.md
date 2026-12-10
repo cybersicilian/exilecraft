@@ -351,7 +351,7 @@ this round and compiled through `tools/game-slot/build.py`; the GameTests named 
 | Command | Fog on rough terrain (draped sheet, leaves pass 3); the town's land growing | invasions-and-command | Fog landed unbuilt; land growth open | #523, #524 |
 | Results | Kill bar, Chronicle lines, victory flag | invasions-and-command §1 | Reachable | — |
 | Results | Prep list and weak-points layer | C5 | Reachable | #1908 closed |
-| Results | The listening drum counts as the sappers' answer; sea walls, floors and sorties read (not "?") | #1946 items 2 and 3 | Doc | #1946 |
+| Results | The listening drum counts as the sappers' answer; sea walls, floors and sorties read (not "?") | #1946 items 2 and 3 | **Landed 2026-12-09**, unbuilt: `Front.heard` (EdgeWalk, `WallSurvey` asks `ListeningDrums.watched`), a drum that hears rings the nearest bell (`CommandDefence.dug`); Legends `raids/defence/OffWall` counts open landings, bare ground round the goal and outranged stand-offs into `Defences.Survey`; `ReadinessTest`, `EdgeWalkTest`, `WallSurveyGameTest` | #1946 |
 | Results | **Battle report**: foes felled (by players, units, the town's works), the town's own lost, how long; live in battle, kept after | new this round | **Landed**: `post/Battles`, `PrepList` strip; `CommandingGameTest` checks it | #2307 |
 | Results | Aftermath: standard-bearer, war banner, sack into relief, bigger repeats | tower-defence P4 | Doc | #1909 |
 | Results | Town page and chain readout | C6 | Doc | #753 |

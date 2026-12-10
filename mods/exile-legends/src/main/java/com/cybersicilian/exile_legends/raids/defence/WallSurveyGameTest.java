@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * The weak points read in a real world (docs/invasions-and-defense.md): a stone-brick wall with a lip and a footing
  * reads hard, lipped and deep; a plank wall on dirt reads soft, lipless and shallow; a log is walked round; a turret
  * near the wall counts as a gun. Barbed coping on a wall's top reads as a lip when its lip leans out, and not when it
- * leans in (#1907).
+ * leans in (#1907). A listening drum near a shallow wall marks its stretch heard, answered against sappers (#1946).
  */
 @GameTestHolder(ExileLegends.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -81,6 +81,22 @@ public final class WallSurveyGameTest {
         h.assertTrue(Math.abs(out.wall() - 3) < 1e-6, "the coping is the wall's top course: " + out);
         Front in = WallSurvey.front(level, h.absolutePos(new BlockPos(0, 2, 2)), 0, 4, 0, List.of());
         h.assertTrue(in.walled() && !in.lip(), "coping leaning in is no lip to a climber outside: " + in);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aListeningDrumMarksTheStretchItHears(GameTestHelper h) {
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 2; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        }
+        // A plank wall two high at x 2 on dirt: no footing a sapper can't dig.
+        h.setBlock(new BlockPos(2, 1, 0), Blocks.DIRT);
+        h.setBlock(new BlockPos(2, 2, 0), Blocks.OAK_PLANKS);
+        h.setBlock(new BlockPos(2, 3, 0), Blocks.OAK_PLANKS);
+        h.setBlock(new BlockPos(2, 2, 2), DefenseRegistry.LISTENING_DRUM.get());
+        Front f = WallSurvey.front(h.getLevel(), h.absolutePos(new BlockPos(0, 2, 0)), 0, 4, 0, List.of());
+        h.assertTrue(f.walled() && f.footing() == 0, "the plank wall reads shallow: " + f);
+        h.assertTrue(f.heard() && f.sapperAnswered(), "the drum two blocks off hears under it: " + f);
         h.succeed();
     }
 }

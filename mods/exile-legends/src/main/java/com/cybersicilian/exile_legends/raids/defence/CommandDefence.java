@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.defence.Front;
 import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.post.Defences;
+import com.cybersicilian.exile_core.defense.ListeningDrums;
 import com.cybersicilian.exile_legends.raids.RaidData;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
@@ -35,8 +36,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  * The raids' view of the Command Post (#1908, #1922), called only once {@link #loaded} says it is there. It tells the
  * post what the raiders read of a town ({@link #survey}: the eight stretches as {@link WallSurvey} reads them, the side
  * and roles a herald or the night's invasion brings, where each role aims, the turrets, the stores a thief would take
- * from and the roofs a fire-thrower would light), who counts as an invader, and moves the town's alarm with the
- * invasion: a herald sets alert, each wave battle, the end peace.
+ * from and the roofs a fire-thrower would light, and the shore, ground and stand-offs {@link OffWall} reads), who counts
+ * as an invader, and moves the town's alarm with the invasion: a herald sets alert, each wave battle, the end peace; a
+ * listening drum that hears a sapper rings the nearest bell ({@link #dug}).
  */
 public final class CommandDefence {
     /** How far round the town's middle the post counts roofs that burn. */
@@ -74,12 +76,14 @@ public final class CommandDefence {
         InvasionData data = InvasionData.get(level.getServer());
         double first = 0;
         int side = -1;
+        BlockPos goal = center;
         Set<RaidRole> named = Set.of();
         boolean heralded = false;
         if (data.active != null && data.active.town.equals(town)) {
             first = data.active.firstAngle;
             side = data.active.lastSide;
             named = roles(data.active.named);
+            goal = new BlockPos(data.active.targetX, data.active.targetY, data.active.targetZ);
         } else if (data.herald != null && data.herald.town().equals(town)) {
             first = data.herald.angle();
             side = 0; // the first wave comes from the herald's side
@@ -111,7 +115,22 @@ public final class CommandDefence {
             });
         }
         return Optional.of(new Defences.Survey(first, List.copyOf(fronts), List.copyOf(barriers), side, named, heralded, aims,
-                turrets, openStores(level, center), burningRoofs(level, center)));
+                turrets, openStores(level, center), burningRoofs(level, center), OffWall.landings(level, center),
+                OffWall.bareGround(level, goal, center), OffWall.outranged(level, center, first, guns)));
+    }
+
+    /**
+     * A sapper dug where a listening drum hears it (#1946): the alarm bell nearest the first drum that heard rings,
+     * calling the town to battle with its guards at the bell, unless the town is at battle already (so a sapper at work
+     * doesn't toll the bell at every block).
+     */
+    public static void dug(ServerLevel level, BlockPos at) {
+        for (BlockPos drum : ListeningDrums.hearing(level, at)) {
+            Optional<BlockPos> bell = Alarms.nearestBell(level, drum, Alarms.BELL_REACH);
+            if (bell.isEmpty()) continue;
+            if (Alarms.state(level, Alarms.town(level, bell.get())) != Alarm.State.BATTLE) Alarms.ring(level, bell.get());
+            return;
+        }
     }
 
     private static Set<RaidRole> roles(List<RaidRole> roles) {

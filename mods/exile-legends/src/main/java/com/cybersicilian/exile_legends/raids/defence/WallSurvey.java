@@ -30,7 +30,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * as a {@link Front}. A block is solid by its collision (plants and fluids aren't; logs and leaves are walked round, since
  * a tree is no wall), too hard for a breacher by {@link InvasionPlan#breakable}, too deep for a sapper at
  * {@link InvasionPlan#SAP_RESISTANCE} or as water or lava. A block in {@code #exile_legends:overhangs} (Exile Core's
- * barbed coping) whose lip leans out along the bearing is a lip in itself. Guns are the
+ * barbed coping) whose lip leans out along the bearing is a lip in itself. A stretch whose foot an Exile Core listening
+ * drum hears ({@code ListeningDrums.watched}) reads as heard, answered against sappers (#1946). Guns are the
  * {@code #exile_legends:defence_turrets} block entities in reach. Loaded chunks only: nothing is generated, kept or
  * scanned block by block.
  */
@@ -170,6 +171,11 @@ public final class WallSurvey {
             BlockState s = level.getBlockState(p);
             return !s.getFluidState().isEmpty() || s.getDestroySpeed(level, p) < 0
                     || s.getBlock().getExplosionResistance() >= InvasionPlan.SAP_RESISTANCE;
+        }
+
+        @Override
+        public boolean heard(int r, int y) {
+            return com.cybersicilian.exile_core.defense.ListeningDrums.watched(level, at(r, y));
         }
 
         @Override

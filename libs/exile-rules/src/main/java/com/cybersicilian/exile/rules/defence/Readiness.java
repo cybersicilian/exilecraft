@@ -39,11 +39,11 @@ public final class Readiness {
         STRONGBOX,
         /** Roofs that don't burn: fire-throwers. */
         STONE_ROOF,
-        /** A sea wall or a harbour boom: landers. Not read yet. */
+        /** A sea wall or a harbour boom: landers. Counted as the landing points still open on the shore. */
         SEA_WALL,
-        /** A built floor: erupters. Not read yet. */
+        /** A built floor: erupters. Counted as the bare ground an eruption can come up through. */
         FLOOR,
-        /** A sortie or counter-fire: bombards. Not read yet. */
+        /** A sortie or counter-fire: bombards. Counted as the sides whose stand-off no gun reaches. */
         SORTIE;
 
         /** Whether this answer is read off the eight stretches. */
@@ -73,7 +73,7 @@ public final class Readiness {
             case GUNS -> f.guns() == 0;
             case HARD_WALL -> f.walled() && !f.hard();
             case LIP -> f.walled() && !f.lip();
-            case FOOTING -> f.walled() && f.footing() < Front.DEEP;
+            case FOOTING -> f.walled() && !f.sapperAnswered();
             default -> false;
         };
     }
@@ -93,6 +93,9 @@ public final class Readiness {
      * @param named        the roles the herald named; empty before a herald, when every wall answer is listed
      * @param openStores   stores holding something outside a strongbox, or {@link #UNREAD}
      * @param burningRoofs roof blocks that burn, or {@link #UNREAD}
+     * @param landings     landing points open on the shore (no harbour boom closes them), or {@link #UNREAD}
+     * @param bareGround   columns of bare ground an erupter can burst up through, or {@link #UNREAD}
+     * @param outranged    sides whose bombard stand-off no gun reaches, or {@link #UNREAD}
      * @param dryTurrets   turrets with nothing to fire
      * @param repairs      gaps waiting for a mender
      * @param guards       units on guard
@@ -100,10 +103,18 @@ public final class Readiness {
      * @param rally        whether the rally point is set
      */
     public record Town(List<Front> fronts, int side, Set<RaidRole> named, int openStores, int burningRoofs,
+                       int landings, int bareGround, int outranged,
                        int dryTurrets, int repairs, int guards, int guardsWanted, boolean rally) {
         public Town {
             fronts = List.copyOf(fronts);
             named = named.isEmpty() ? Set.of() : Set.copyOf(EnumSet.copyOf(named));
+        }
+
+        /** A town whose shore, ground and stand-offs nothing has read. */
+        public Town(List<Front> fronts, int side, Set<RaidRole> named, int openStores, int burningRoofs,
+                    int dryTurrets, int repairs, int guards, int guardsWanted, boolean rally) {
+            this(fronts, side, named, openStores, burningRoofs, UNREAD, UNREAD, UNREAD, dryTurrets, repairs, guards,
+                    guardsWanted, rally);
         }
     }
 
@@ -144,7 +155,9 @@ public final class Readiness {
                 case GUNS, HARD_WALL, LIP, FOOTING -> read ? lacking(a, t.fronts()) : UNREAD;
                 case STRONGBOX -> t.openStores();
                 case STONE_ROOF -> t.burningRoofs();
-                default -> UNREAD;
+                case SEA_WALL -> t.landings();
+                case FLOOR -> t.bareGround();
+                case SORTIE -> t.outranged();
             };
             int stretch = a.onWall() && read ? worst(a, roles, t.fronts(), t.side()) : -1;
             out.add(new Line(Need.ANSWER, a, roles, count, stretch, count == 0));

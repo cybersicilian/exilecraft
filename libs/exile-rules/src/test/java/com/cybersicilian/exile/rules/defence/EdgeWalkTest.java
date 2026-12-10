@@ -43,6 +43,8 @@ class EdgeWalkTest {
         final Set<Long> coping = new HashSet<>();
         int guns;
         int unloadedFrom = Integer.MAX_VALUE;
+        /** Spots a listening drum hears (#1946). */
+        final Set<Long> drummed = new HashSet<>();
 
         Grid() {
             for (int r = 0; r <= OUTER + 1; r++) column(r, -8, -1, Cell.DIRT);
@@ -75,6 +77,7 @@ class EdgeWalkTest {
         @Override public boolean deep(int r, int y) { return at(r, y).deep; }
         @Override public int guns(int r, int y) { return guns; }
         @Override public boolean overhangs(int r, int y) { return coping.contains(((long) r << 32) | (y & 0xffffffffL)); }
+        @Override public boolean heard(int r, int y) { return drummed.contains(((long) r << 32) | (y & 0xffffffffL)); }
 
         Grid coping(int r, int y) {
             set(r, y, Cell.STONE);
@@ -110,6 +113,16 @@ class EdgeWalkTest {
         assertTrue(f.walled());
         assertFalse(f.hard() || f.lip());
         assertEquals(0, f.footing());
+    }
+
+    @Test
+    void aDrumHeardUnderAShallowWallReadsHeard() {
+        Grid g = new Grid().column(10, 0, 1, Cell.PLANKS);
+        assertFalse(walk(g).heard(), "no drum, nothing heard");
+        g.drummed.add((10L << 32) | (-1 & 0xffffffffL)); // the block under the wall's foot
+        Front f = walk(g);
+        assertTrue(f.heard() && f.sapperAnswered(), "a drum that hears under the wall answers the sapper: " + f);
+        assertEquals(0, f.footing(), "the footing is as shallow as ever");
     }
 
     @Test

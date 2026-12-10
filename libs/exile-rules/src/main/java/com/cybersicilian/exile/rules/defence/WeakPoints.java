@@ -36,7 +36,8 @@ public final class WeakPoints {
             case SHIELD -> 1 - exposed(f);
             case BREACHER -> !f.walled() ? NOTHING_TO_WORK : f.hard() ? 0 : 1;
             case CLIMBER -> !f.walled() ? NOTHING_TO_WORK : f.lip() ? 0 : 1;
-            case SAPPER -> !f.walled() ? NOTHING_TO_WORK : 1 - (double) f.footing() / Front.DEEP;
+            // A sapper shuns a stretch a listening drum hears: it would be met in its own tunnel (#1946).
+            case SAPPER -> !f.walled() ? NOTHING_TO_WORK : f.heard() ? 0 : 1 - (double) f.footing() / Front.DEEP;
             case THIEF, ARSONIST, LANDER, ERUPTER, BOMBARD -> UNREAD;
         };
     }

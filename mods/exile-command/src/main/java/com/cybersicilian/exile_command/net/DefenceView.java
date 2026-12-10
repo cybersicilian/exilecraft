@@ -99,6 +99,7 @@ public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos
             b.writeBoolean(f.lip());
             b.writeVarInt(f.footing());
             b.writeVarInt(f.guns());
+            b.writeBoolean(f.heard());
         }
         b.writeVarInt(v.barriers.size());
         for (int r : v.barriers) b.writeVarInt(r + 1);
@@ -149,7 +150,9 @@ public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos
         double first = b.readFloat();
         int n = cap(b.readVarInt());
         List<Front> fronts = new ArrayList<>(n);
-        for (int i = 0; i < n; i++) fronts.add(new Front(b.readFloat(), b.readBoolean(), b.readBoolean(), b.readVarInt(), b.readVarInt()));
+        for (int i = 0; i < n; i++) {
+            fronts.add(new Front(b.readFloat(), b.readBoolean(), b.readBoolean(), b.readVarInt(), b.readVarInt(), b.readBoolean()));
+        }
         n = cap(b.readVarInt());
         List<Integer> barriers = new ArrayList<>(n);
         for (int i = 0; i < n; i++) barriers.add(b.readVarInt() - 1);

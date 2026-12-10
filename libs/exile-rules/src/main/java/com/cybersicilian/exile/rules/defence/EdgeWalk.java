@@ -7,7 +7,7 @@ package com.cybersicilian.exile.rules.defence;
  * block no taller than one, and stops at the first thing it can't pass. That thing is the stretch's {@link Front}: how
  * high it stands above the walker's feet, whether every block of it is too tough for a breacher, whether its outer face
  * has a lip at the top (an overhang beside it, or a block whose own lip hangs out), how deep a footing a sapper meets
- * under it, and the guns covering its top. A bearing that reaches the town's middle with nothing in the way reads as
+ * under it (and whether a listening drum hears digging there), and the guns covering its top. A bearing that reaches the town's middle with nothing in the way reads as
  * open. No Minecraft types: the world answers through
  * {@link Bearing} (Legends' {@code WallSurvey}).
  */
@@ -54,6 +54,11 @@ public final class EdgeWalk {
          * whatever stands beside it.
          */
         default boolean overhangs(int r, int y) {
+            return false;
+        }
+
+        /** A listening drum hears digging at this spot (#1946): a sapper under it would be heard. */
+        default boolean heard(int r, int y) {
             return false;
         }
     }
@@ -108,6 +113,7 @@ public final class EdgeWalk {
         boolean lip = top >= foot + 2 && b.solid(r + 1, top) && !b.solid(r + 1, top - 1) || b.overhangs(r, top);
         int footing = 0;
         while (footing < Front.DEEP && b.deep(r, foot - 1 - footing)) footing++;
-        return new Front(wall, hard, lip, footing, b.guns(r, top));
+        // A drum that hears a dig just under the wall's foot hears any sapper working there (#1946).
+        return new Front(wall, hard, lip, footing, b.guns(r, top), b.heard(r, foot - 1));
     }
 }
