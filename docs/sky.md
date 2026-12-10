@@ -226,9 +226,17 @@ laid. Land generated before this keeps its bare rocks.
 
 ## Limits
 
-- The stars keep their place against the sun through the year (the frame turns with the sun, as vanilla's and
-  CelesTech's do), so the night sky doesn't change with the seasons.
-  [#1691](https://github.com/cybersicilian/exilecraft/issues/1691)
+- **Kept: the stars keep their place against the sun through the year** (#1691). The frame turns with the sun, as
+  vanilla's and CelesTech's do, so the night sky doesn't change with the seasons. A sidereal frame would need
+  CelesTech's catalogue placed by true right ascension and vanilla's star buffer turned by a frame of its own, in
+  every renderer that turns by ours (vanilla, CelesTech, Iris, Exile Lantern); left as it is until someone asks to
+  see the winter sky.
+- **Exile Lantern's Sun Path Tilt** applies only off the globe; its option says so. On the globe Iris's sun, moon and
+  shadow camera follow the frame (the real tilt) and Lantern's stars wheel in it (#1691).
+- **Other mods' suns.** Weather mods (Weather, Storms & Tornadoes, Immersive Weather) and Enhanced Celestials read
+  the camera's time of day through vanilla, which is right for colour and light. One that turns a sun or moon of its
+  own by vanilla's angle, not through `LocalSky.hereAt` or the renderer's frame, would still draw it at vanilla's
+  place; Enhanced Celestials' moon is moved (§ What draws it). Kept (#1691).
 - Headings (F3 Facing, the Ledger) keep the map's compass (#1630; Ian, [#1690](https://github.com/cybersicilian/exilecraft/issues/1690)),
   so the sun rises in the map's east on the prime meridian and round the Foundry. Elsewhere it rises where the sky shows.
 - Not yet booted: [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) is the look and play check.

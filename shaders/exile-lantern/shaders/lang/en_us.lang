@@ -26,6 +26,7 @@ value.SHADOW_FILTER.3=Softest
 option.shadowMapResolution=Shadow Detail
 option.shadowDistance=Shadow Distance
 option.sunPathRotation=Sun Path Tilt
+option.sunPathRotation.comment=Only off the globe. In the overworld and the Welkin the sun's path tilts by where you stand and the season.
 
 option.PBR_MODE=Materials
 option.PBR_MODE.comment=How blocks get normals and specular. Generated builds them for textures that have no maps.
