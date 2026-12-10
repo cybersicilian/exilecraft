@@ -548,7 +548,10 @@ layer half damage while its own hoop holds, a hoop's slab falling marked onto th
 phase 4 and ×2 after, the mask over a ×2 face, the beard breaking, the axe head a clang; the server poses the hitboxes
 on each action cue. His feet's IK is client-only, so the leg hitboxes stand in the clip's pose, not the stride's.
 Still to come: the hand and clamp clips (events 75 to 96, #2202) and Flared's brown-black smoke; the Hand's hold, the
-Bearded Hook and the Last Fall's hands with their slices (#1942); the Bellwood billet and Kaplan's Beard drops.
+Bearded Hook and the Last Fall's hands with their slices (#1942). His parts' drops (#2835, `KaplanDrops`): a hoop
+broken by blows drops a Bellwood billet and the beard Kaplan's Beard, laid on the deck of the standing bay nearest
+under the break (else the landing), never into the Pit; a hoop shed with its layer drops nothing. Both are plain
+items with stand-in icons until Bellwood is a Tinkers material and the Beard a trophy part.
 
 **The fight (Exile Frontier, `boss/kaplan/`, [#1942](https://github.com/cybersicilian/exilecraft/issues/1942)), split
 in small classes:**

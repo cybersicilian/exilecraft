@@ -27,8 +27,9 @@ import net.minecraft.world.phys.Vec3;
  *   <li><b>The axe's beard</b> breaks at {@link #BEARD}. <b>The axe head</b> clangs: sparks, no damage.</li>
  *   <li><b>The fire</b> on his back, banked under the earth (half damage) until phase 4, then double.</li>
  * </ul>
- * The Hand's hold (3% frees a held player), the Last Fall's hands, the Bearded Hook and the drops (Bellwood billets,
- * Kaplan's Beard) come with the slices that build them.
+ * A hoop broken by blows drops a Bellwood billet and the beard Kaplan's Beard ({@link KaplanDrops}); a hoop shed with
+ * its layer drops nothing. The Hand's hold (3% frees a held player), the Last Fall's hands and the Bearded Hook come
+ * with the slices that build them.
  */
 final class KaplanParts {
     private KaplanParts() {
@@ -106,6 +107,7 @@ final class KaplanParts {
             if (!zone.equals(hoop(i))) continue;
             him.parts().shatter("earth_" + LAYERS.get(i) + "_bound", true);
             slab(him, level, at);
+            KaplanDrops.drop(him, level, at, KaplanDrops.BELLWOOD_BILLET.get());
             return;
         }
         if (zone.equals("mask")) { // his face bared: the ember eyes flare
@@ -113,6 +115,7 @@ final class KaplanParts {
             BossSound.play(level, at, "entity.kaplan.roar", 4.0F, 0.5F);
         } else if (zone.equals("axe_beard")) {
             level.sendParticles(KaplanEntity.FX.get("lava_spark"), at.x, at.y, at.z, 24, 0.5, 0.5, 0.5, 0.25);
+            KaplanDrops.drop(him, level, at, KaplanDrops.KAPLANS_BEARD.get());
         }
     }
 
