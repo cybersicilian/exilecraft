@@ -322,7 +322,11 @@ What #1572 takes from the spike:
 
 1. **The far world's lightmap** goes with every window.
 2. **Under shaders, an unshaded far image** is composited after the pack. It must keep the held item in front.
-   STENCIL comes back once Exile Lantern can light window geometry by the far world's rules (#1601).
+   Under Exile Lantern the stencil draw is back (#1601, written 2026-12-09, not yet booted): the mod sets the pack's
+   `exileWindow` uniform (1 + the far world's `DIM_*` code) on the terrain program while the far mesh draws, and the
+   pack lights it with that world's ambient and sun, and composite fogs it with that world's fog
+   (`mods/exile-portals/.../client/LanternWindow.java`, `lib/lighting.glsl`, `fogOf` in `lib/atmosphere.glsl`).
+   Another shader pack, which doesn't declare the uniform, keeps the flat fallback.
 3. **The far mesh is culled** to the view through the window.
 4. **Remeshing is per section.** The spike's whole-box rebuild took 426 ms.
 5. **Meshes are built in the active renderer's vertex format.** Iris swaps in its 52-byte terrain format inside

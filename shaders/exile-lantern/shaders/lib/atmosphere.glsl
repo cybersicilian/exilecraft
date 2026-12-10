@@ -108,41 +108,51 @@ Place biomeAdjust(Place p) {
     return p;
 }
 
+// A world's air by its DIM_* code. Where the code is this folder's DIMENSION the compiler folds the branches away; a
+// window's far side (Exile Portals, #1601) asks at run time. The overworld's rings and the biome weights belong to
+// where the camera stands, so the overworld and elsewhere give the plain air here and currentPlace() adds them.
+Place placeOf(int dim) {
+    if (dim == DIM_NETHER)
+        // The reworked Nether, reached only through the Foundry: soot above, molten glow below.
+        return makePlace(vec3(1.0), 1.0, 0.0, P_MOLTEN_DK, P_SOOT_MID, vec3(1.06, 0.92, 0.88), vec3(1.08, 0.96, 0.84), 0.92, 0.0);
+    if (dim == DIM_END)
+        return makePlace(vec3(1.0), 1.0, 0.0, hex(0x33303a), P_SOOT, vec3(0.98, 0.96, 1.04), vec3(1.0, 1.0, 1.04), 0.85, 0.0);
+    if (dim == DIM_GEARWARD)
+        // Reach of motion: brass haze over endless works.
+        return makePlace(vec3(1.06, 0.96, 0.78), 1.1, 0.8, hex(0xd8c08a), hex(0x6e6a5c), vec3(1.04, 0.98, 0.9), vec3(1.06, 1.0, 0.86), 0.95, 1.3);
+    if (dim == DIM_KILN)
+        // Reach of heat: a sky like the inside of a kiln.
+        return makePlace(vec3(1.1, 0.82, 0.6), 1.4, 0.4, P_MOLTEN_LT, P_MOLTEN_DK, vec3(1.06, 0.92, 0.86), vec3(1.08, 0.96, 0.82), 0.95, 0.0);
+    if (dim == DIM_STORMWIRE)
+        // Reach of current: iron-grey storm light.
+        return makePlace(vec3(0.9, 0.95, 1.06), 1.2, 0.6, hex(0x8d99a5), hex(0x36363d), vec3(0.95, 0.98, 1.05), vec3(1.0, 1.0, 1.04), 0.8, 0.6);
+    if (dim == DIM_PRISM)
+        // Reach of light: pale starglass air that splits at the edges.
+        return makePlace(vec3(1.04, 1.02, 0.96), 0.7, 0.3, hex(0xfff9e6), hex(0xa3b0c4), vec3(1.0, 0.98, 1.04), vec3(1.04, 1.02, 0.96), 1.1, 1.4);
+    if (dim == DIM_DARK)
+        return makePlace(vec3(0.9), 1.3, 0.0, P_SOOT_MID, P_SOOT, vec3(0.96, 0.95, 1.04), vec3(1.0, 0.98, 1.04), 0.6, 0.0);
+    if (dim == DIM_AETHER)
+        // Above the clouds: thin cold-gold air, the sky deep blue overhead, little fog, long sunbeams.
+        return makePlace(vec3(1.02, 1.0, 0.96), 0.45, 0.0, hex(0xe6e2d2), hex(0x3a6cc0), vec3(0.97, 0.99, 1.04), vec3(1.05, 1.02, 0.94), 1.04, 1.6);
+    if (dim == DIM_TWILIGHT)
+        // The forest's endless dusk: violet overhead, moss-green mist in the trees.
+        return makePlace(vec3(0.82, 0.92, 0.86), 1.5, 1.8, hex(0x8a8fa0), hex(0x2e3156), vec3(0.94, 1.0, 1.04), vec3(1.02, 1.0, 0.94), 0.92, 1.2);
+    if (dim == DIM_OTHERSIDE)
+        // Sculk under a stone sky: verdigris-soot, the one cold teal.
+        return makePlace(vec3(0.8, 0.95, 0.95), 1.6, 0.0, hex(0x1d3a3c), P_SOOT, vec3(0.92, 1.0, 1.02), vec3(0.96, 1.02, 1.02), 0.7, 0.0);
+    if (dim == DIM_SPACE)
+        // No air: no fog, no mist, a hard white sun on grey dust.
+        return makePlace(vec3(1.0), 0.0, 0.0, P_SOOT_MID, P_SOOT, vec3(0.98, 0.98, 1.02), vec3(1.0, 1.0, 1.0), 0.85, 0.0);
+    // The overworld past the rings, and another world with a sky (pocket dimensions, spatial storage): the plain air.
+    return ringPlace(5);
+}
+
 Place currentPlace() {
-#if DIMENSION == DIM_NETHER
-    // The reworked Nether, reached only through the Foundry: soot above, molten glow below.
-    return makePlace(vec3(1.0), 1.0, 0.0, P_MOLTEN_DK, P_SOOT_MID, vec3(1.06, 0.92, 0.88), vec3(1.08, 0.96, 0.84), 0.92, 0.0);
-#elif DIMENSION == DIM_END
-    return makePlace(vec3(1.0), 1.0, 0.0, hex(0x33303a), P_SOOT, vec3(0.98, 0.96, 1.04), vec3(1.0, 1.0, 1.04), 0.85, 0.0);
-#elif DIMENSION == DIM_GEARWARD
-    // Reach of motion: brass haze over endless works.
-    return makePlace(vec3(1.06, 0.96, 0.78), 1.1, 0.8, hex(0xd8c08a), hex(0x6e6a5c), vec3(1.04, 0.98, 0.9), vec3(1.06, 1.0, 0.86), 0.95, 1.3);
-#elif DIMENSION == DIM_KILN
-    // Reach of heat: a sky like the inside of a kiln.
-    return makePlace(vec3(1.1, 0.82, 0.6), 1.4, 0.4, P_MOLTEN_LT, P_MOLTEN_DK, vec3(1.06, 0.92, 0.86), vec3(1.08, 0.96, 0.82), 0.95, 0.0);
-#elif DIMENSION == DIM_STORMWIRE
-    // Reach of current: iron-grey storm light.
-    return makePlace(vec3(0.9, 0.95, 1.06), 1.2, 0.6, hex(0x8d99a5), hex(0x36363d), vec3(0.95, 0.98, 1.05), vec3(1.0, 1.0, 1.04), 0.8, 0.6);
-#elif DIMENSION == DIM_PRISM
-    // Reach of light: pale starglass air that splits at the edges.
-    return makePlace(vec3(1.04, 1.02, 0.96), 0.7, 0.3, hex(0xfff9e6), hex(0xa3b0c4), vec3(1.0, 0.98, 1.04), vec3(1.04, 1.02, 0.96), 1.1, 1.4);
-#elif DIMENSION == DIM_DARK
-    return makePlace(vec3(0.9), 1.3, 0.0, P_SOOT_MID, P_SOOT, vec3(0.96, 0.95, 1.04), vec3(1.0, 0.98, 1.04), 0.6, 0.0);
-#elif DIMENSION == DIM_AETHER
-    // Above the clouds: thin cold-gold air, the sky deep blue overhead, little fog, long sunbeams.
-    return makePlace(vec3(1.02, 1.0, 0.96), 0.45, 0.0, hex(0xe6e2d2), hex(0x3a6cc0), vec3(0.97, 0.99, 1.04), vec3(1.05, 1.02, 0.94), 1.04, 1.6);
-#elif DIMENSION == DIM_TWILIGHT
-    // The forest's endless dusk: violet overhead, moss-green mist in the trees.
-    return makePlace(vec3(0.82, 0.92, 0.86), 1.5, 1.8, hex(0x8a8fa0), hex(0x2e3156), vec3(0.94, 1.0, 1.04), vec3(1.02, 1.0, 0.94), 0.92, 1.2);
-#elif DIMENSION == DIM_OTHERSIDE
-    // Sculk under a stone sky: verdigris-soot, the one cold teal.
-    return makePlace(vec3(0.8, 0.95, 0.95), 1.6, 0.0, hex(0x1d3a3c), P_SOOT, vec3(0.92, 1.0, 1.02), vec3(0.96, 1.02, 1.02), 0.7, 0.0);
-#elif DIMENSION == DIM_SPACE
-    // No air: no fog, no mist, a hard white sun on grey dust.
-    return makePlace(vec3(1.0), 0.0, 0.0, P_SOOT_MID, P_SOOT, vec3(0.98, 0.98, 1.02), vec3(1.0, 1.0, 1.0), 0.85, 0.0);
-#elif DIMENSION == DIM_ELSEWHERE
-    // Another world with a sky (pocket dimensions, spatial storage): the plain air, no rings, no Foundry.
+#if DIMENSION == DIM_ELSEWHERE
+    // Another world with a sky: the plain air, no rings, no Foundry.
     return biomeAdjust(ringPlace(5));
+#elif DIMENSION != DIM_OVERWORLD
+    return placeOf(DIMENSION);
 #else
     float d = length(cameraPosition.xz);
   #ifdef RING_GRADING
@@ -194,27 +204,22 @@ vec3 sunlightColor(DayState s) {
 #endif
 }
 
-vec3 ambientColor(DayState s, Place p) {
-#if DIMENSION == DIM_NETHER
-    return mix(P_MOLTEN_DK, P_MOLTEN, 0.25) * 0.55;
-#elif DIMENSION == DIM_END
-    return hex(0x33303a) * 0.9 + P_PLATINUM * 0.05;
-#elif DIMENSION == DIM_KILN
-    return mix(P_MOLTEN_DK, P_MOLTEN, 0.4) * 0.7;
-#elif DIMENSION == DIM_DARK
-    return P_SOOT_MID * 0.6;
-#elif DIMENSION == DIM_OTHERSIDE
-    return mix(P_SOOT_MID, P_VERD_DARK, 0.45) * 0.7;
-#elif DIMENSION == DIM_SPACE
-    return P_SOOT_MID * 0.35 + P_PLATINUM * 0.03; // no sky to fill the shadows
-#else
+// A world's ambient light by its DIM_* code (folded where it is this folder's DIMENSION; run time for a window, #1601).
+vec3 ambientOf(int dim, DayState s, Place p) {
+    if (dim == DIM_NETHER) return mix(P_MOLTEN_DK, P_MOLTEN, 0.25) * 0.55;
+    if (dim == DIM_END) return hex(0x33303a) * 0.9 + P_PLATINUM * 0.05;
+    if (dim == DIM_KILN) return mix(P_MOLTEN_DK, P_MOLTEN, 0.4) * 0.7;
+    if (dim == DIM_DARK) return P_SOOT_MID * 0.6;
+    if (dim == DIM_OTHERSIDE) return mix(P_SOOT_MID, P_VERD_DARK, 0.45) * 0.7;
+    if (dim == DIM_SPACE) return P_SOOT_MID * 0.35 + P_PLATINUM * 0.03; // no sky to fill the shadows
     vec3 day = mix(p.zenith, p.horizon, 0.35) * 0.62;
     vec3 night = vec3(0.07, 0.085, 0.13) * 0.55;
     vec3 c = mix(night, day, s.day);
     c = mix(c, c * vec3(1.15, 0.92, 0.78), s.twilight * 0.5);
     return c * (1.0 - rainStrength * 0.45);
-#endif
 }
+
+vec3 ambientColor(DayState s, Place p) { return ambientOf(DIMENSION, s, p); }
 
 // Lamplight: everything that burns is warm (molten and starglass), never white.
 vec3 lampColor(float blockLight) {
@@ -228,16 +233,17 @@ vec3 lampColor(float blockLight) {
 // melts into exactly the sky behind it.
 vec3 sunDirWorld() { return normalize(mat3(gbufferModelViewInverse) * sunPosition); }
 
-vec3 skyGradient(vec3 dir, DayState s, Place p) {
-#if DIMENSION == DIM_NETHER
-    float h = dir.y * 0.5 + 0.5;
-    return mix(P_MOLTEN_DK * 0.9, P_SOOT * 0.6, smoothstep(0.2, 0.8, h));
-#elif defined WORLD_VOID || DIMENSION == DIM_SPACE
-    return mix(p.horizon, p.zenith, saturate(dir.y)) * 0.5;
-#elif DIMENSION == DIM_KILN
-    float h = dir.y * 0.5 + 0.5;
-    return mix(P_MOLTEN_LT * 0.9, P_MOLTEN_DK, smoothstep(0.3, 0.9, h));
-#else
+// A world's sky by its DIM_* code (folded where it is this folder's DIMENSION; run time for a window, #1601).
+vec3 skyGradientOf(int dim, vec3 dir, DayState s, Place p) {
+    if (dim == DIM_NETHER) {
+        float h = dir.y * 0.5 + 0.5;
+        return mix(P_MOLTEN_DK * 0.9, P_SOOT * 0.6, smoothstep(0.2, 0.8, h));
+    }
+    if (worldVoid(dim) || dim == DIM_SPACE) return mix(p.horizon, p.zenith, saturate(dir.y)) * 0.5;
+    if (dim == DIM_KILN) {
+        float h = dir.y * 0.5 + 0.5;
+        return mix(P_MOLTEN_LT * 0.9, P_MOLTEN_DK, smoothstep(0.3, 0.9, h));
+    }
     vec3 sd = sunDirWorld();
     float up = saturate(dir.y);
     float hor = pow(1.0 - up, 4.5);
@@ -260,48 +266,48 @@ vec3 skyGradient(vec3 dir, DayState s, Place p) {
     // Rain greys it all, horizon included.
     c = mix(c, vec3(luma(c)) * vec3(0.95, 0.97, 1.0) * 0.7, rainStrength * 0.75);
     return c;
-#endif
 }
 
+vec3 skyGradient(vec3 dir, DayState s, Place p) { return skyGradientOf(DIMENSION, dir, s, p); }
+
 // ---------------------------------------------------------------------------------------------
-// Fog. Returns transmittance in w (1 = clear) and in-scattered colour in rgb.
-vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
+// Fog. Returns transmittance in w (1 = clear) and in-scattered colour in rgb. fogOf takes the world by its DIM_* code
+// and the camera's own place as numbers: fw the Sunken Foundry weight, caveDark how far from the sky the eye is (0..1),
+// mist the ground mist round the camera (exileMist). fogFor is this folder's world from where the camera stands; a
+// window's far side (#1601) calls fogOf with its own world.
+vec4 fogOf(int dim, vec3 worldDir, float dist, float worldY, DayState s, Place p, float fw, float caveDark, vec2 mist) {
     vec3 col;
-    float density;
-#if DIMENSION == DIM_NETHER
-    // Two layers: molten glow near the lava sea, soot above.
-    float low = 1.0 - smoothstep(31.0, 90.0, worldY);
-    col = mix(P_SOOT_MID * 1.2, mix(P_MOLTEN_DK, P_MOLTEN, 0.35) * 1.3, low);
-    density = 0.010 + 0.012 * low;
-    float edge = smoothstep(fogFar() * 0.45, fogFar() * 0.95, dist);
-#elif defined WORLD_VOID
-    col = mix(p.horizon, P_PLATINUM * 0.15, 0.2) * 0.6;
-    density = DIMENSION == DIM_OTHERSIDE ? 0.009 : 0.004;
-    float edge = smoothstep(fogFar() * 0.6, fogFar(), dist);
-#else
-    col = skyGradient(worldDir, s, p) * p.fogTint;
-    density = 0.0018 * p.fogDensity;
-    density += rainStrength * 0.006;
-    // Ground mist: thick at dawn, hugging sea level, thin by noon.
-    float mist = p.lowMist * (0.25 + 0.75 * s.morning + 0.4 * s.night) * exp(-max(worldY - 62.0, 0.0) / 14.0);
-    density += 0.006 * mist;
-    // Dawn mist lying in low ground (Exile Wilderness): thick under its top, clear above.
-    density += 0.03 * exileMist.x * (1.0 - smoothstep(exileMist.y, exileMist.y + 5.0, worldY));
-    density *= mix(1.0, 0.65, s.day * (1.0 - s.twilight)); // noon air is clearest
-    float edge = smoothstep(fogFar() * 0.72, fogFar() * 1.0, dist);
-#endif
+    float density, edge;
+    if (dim == DIM_NETHER) {
+        // Two layers: molten glow near the lava sea, soot above.
+        float low = 1.0 - smoothstep(31.0, 90.0, worldY);
+        col = mix(P_SOOT_MID * 1.2, mix(P_MOLTEN_DK, P_MOLTEN, 0.35) * 1.3, low);
+        density = 0.010 + 0.012 * low;
+        edge = smoothstep(fogFar() * 0.45, fogFar() * 0.95, dist);
+    } else if (worldVoid(dim)) {
+        col = mix(p.horizon, P_PLATINUM * 0.15, 0.2) * 0.6;
+        density = dim == DIM_OTHERSIDE ? 0.009 : 0.004;
+        edge = smoothstep(fogFar() * 0.6, fogFar(), dist);
+    } else {
+        col = skyGradientOf(dim, worldDir, s, p) * p.fogTint;
+        density = 0.0018 * p.fogDensity;
+        density += rainStrength * 0.006;
+        // Ground mist: thick at dawn, hugging sea level, thin by noon.
+        float lowMist = p.lowMist * (0.25 + 0.75 * s.morning + 0.4 * s.night) * exp(-max(worldY - 62.0, 0.0) / 14.0);
+        density += 0.006 * lowMist;
+        // Dawn mist lying in low ground (Exile Wilderness): thick under its top, clear above.
+        density += 0.03 * mist.x * (1.0 - smoothstep(mist.y, mist.y + 5.0, worldY));
+        density *= mix(1.0, 0.65, s.day * (1.0 - s.twilight)); // noon air is clearest
+        edge = smoothstep(fogFar() * 0.72, fogFar() * 1.0, dist);
+    }
     density *= FOG_DENSITY;
 
     // The Sunken Foundry: soot-red air that smells of old fires.
-    float fw = foundryWeight();
     col = mix(col, mix(P_SOOT_MID, P_MOLTEN_DK, 0.55), fw);
     density = mix(density, 0.022, fw * 0.7);
 
     // In caves with no sky, fog darkens to soot rather than glowing like the sky.
-    float caveDark = 1.0 - smoothstep(0.0, 0.6, float(eyeBrightnessSmooth.y) / 240.0);
-#if defined HAS_SKY
-    col = mix(col, P_SOOT_MID * 0.6, caveDark * (1.0 - fw) * 0.85);
-#endif
+    if (worldHasSky(dim)) col = mix(col, P_SOOT_MID * 0.6, caveDark * (1.0 - fw) * 0.85);
 
     // Being inside a fluid.
     if (isEyeInWater == 1) { col = mix(P_VERD_DARK, P_VERDIGRIS, 0.35) * mix(0.15, 0.6, float(eyeBrightnessSmooth.y) / 240.0); density = 0.06; edge = 0.0; }
@@ -317,6 +323,17 @@ vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
         col = mix(col, P_SOOT * 0.3, closeIn);
     }
     return vec4(col, t);
+}
+
+vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
+    float caveDark = 1.0 - smoothstep(0.0, 0.6, float(eyeBrightnessSmooth.y) / 240.0);
+    return fogOf(DIMENSION, worldDir, dist, worldY, s, p, foundryWeight(), caveDark, exileMist);
+}
+
+// Fog on a window's far side (#1601): its own world's fog, with the surface's own sky light standing in for the eye's
+// (a cave seen from under open sky still fogs like a cave) and none of the camera's Foundry or ground mist.
+vec4 windowFog(int dim, vec3 worldDir, float dist, float worldY, DayState s, float skyLight) {
+    return fogOf(dim, worldDir, dist, worldY, s, placeOf(dim), 0.0, 1.0 - smoothstep(0.0, 0.6, skyLight), vec2(0.0));
 }
 
 #endif

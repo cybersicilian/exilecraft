@@ -28,6 +28,10 @@
 #define HAS_SKY
 #define HAS_SUN
 #endif
+// The same classes at run time, for a world other than this folder's: a window's far side (Exile Portals, #1601).
+bool worldHot(int dim) { return dim == DIM_NETHER || dim == DIM_KILN; }
+bool worldVoid(int dim) { return dim == DIM_END || dim == DIM_DARK || dim == DIM_OTHERSIDE; }
+bool worldHasSky(int dim) { return !worldHot(dim) && !worldVoid(dim); } // a world with a sky has a sun too
 
 // Material ids from block.properties / entity.properties.
 #define MAT_NONE      0
@@ -61,6 +65,8 @@ float paintGlowOf(int id) { return id >= MAT_PAINT_GLOW ? 1.0 : 0.0; }
 #define CODE_GLASS  2.0
 #define CODE_CLOUD  3.0
 #define CODE_HAND   4.0
+// A window's far side (#1601): CODE_WINDOW + the DIM_* code of the world it shows, so composite fogs it by that world.
+#define CODE_WINDOW 64.0
 
 uniform mat4 gbufferModelView;
 uniform mat4 gbufferModelViewInverse;
@@ -94,6 +100,10 @@ uniform vec3 exileSkyY;
 uniform vec3 exileSkyZ;
 uniform vec3 exileNorthPole;
 uniform vec2 exileMist; // ground mist round the camera: thickness 0..1, height of its top
+// Exile Portals (#1601) sets this on the terrain programs only while a window's far mesh draws: 1 + the DIM_* code of
+// the world the window shows (from this pack's dimension.properties), else 0. Packs that don't declare it get the
+// mod's unshaded fallback instead.
+uniform int exileWindow;
 uniform float screenBrightness;
 
 uniform int worldTime;

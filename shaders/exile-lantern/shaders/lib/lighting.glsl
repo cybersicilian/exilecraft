@@ -98,7 +98,8 @@ vec3 shadeSurface(Surface s, DayState ds, Place pl) {
   // Iris lists a toggle only if some file tests it with a bare "#ifdef NAME" line: not "#if defined", no trailing comment.
   #ifdef SHADOWS
     #ifndef PROGRAM_DH // Distant Horizons land lies past the shadow map
-    if ((diffuse > 0.001 || sss > 0.0) && skyAccess > 0.001) vis *= sampleShadow(s.playerPos, worldNormal, saturate(abs(NdotLgeo)), s.screen);
+    // A window's far side (#1601) lies outside this world's shadow map: it takes the sky-access term alone.
+    if ((diffuse > 0.001 || sss > 0.0) && skyAccess > 0.001 && exileWindow == 0) vis *= sampleShadow(s.playerPos, worldNormal, saturate(abs(NdotLgeo)), s.screen);
     #endif
   #endif
     sun = sunCol * diffuse * vis;
@@ -131,6 +132,18 @@ vec3 shadeSurface(Surface s, DayState ds, Place pl) {
 
     // The floor: dark is soot, never black. Night vision lifts it.
     vec3 floorLight = P_SOOT_MID * 0.06 + vec3(0.25, 0.27, 0.3) * nightVision;
+
+#ifdef PROGRAM_TERRAIN
+    // A window's far side (Exile Portals, #1601) is lit by its own world's rules, not this one's: that world's ambient
+    // (flat where it has no sky, as its own folder does), no sun where it has none, and no Foundry breath from here.
+    if (exileWindow > 0) {
+        int farDim = exileWindow - 1;
+        vec3 farAmb = ambientOf(farDim, ds, placeOf(farDim));
+        amb = worldHasSky(farDim) ? farAmb * (pow(s.lm.y, 2.2) * (0.6 + 0.4 * upness)) : farAmb * (0.75 + 0.25 * upness);
+        if (!worldHasSky(farDim)) { sun = vec3(0.0); spec = vec3(0.0); }
+        foundry = vec3(0.0);
+    }
+#endif
 
     vec3 light = (sun + amb + lamp + foundry + floorLight) * s.ao;
     vec3 diffuseAlbedo = s.albedo * (1.0 - s.metal);

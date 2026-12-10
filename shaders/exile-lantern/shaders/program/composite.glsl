@@ -210,7 +210,9 @@ void main() {
     if (!skip && (solid1 || isEyeInWater != 0)) {
         float dist = solid1 ? dist1 : far * 1.5;
         vec3 wp = viewToWorld(view1) + cameraPosition;
-        vec4 fog = fogFor(normalize(viewToWorld(view1)), dist, wp.y, ds, pl);
+        vec4 fog = code >= CODE_WINDOW
+            ? windowFog(int(code - CODE_WINDOW), normalize(viewToWorld(view1)), dist, wp.y, ds, skyLight) // #1601
+            : fogFor(normalize(viewToWorld(view1)), dist, wp.y, ds, pl);
         base = mix(fog.rgb, base, fog.a);
     }
     if (code == CODE_CLOUD && isEyeInWater == 0) {

@@ -160,6 +160,9 @@ void main() {
     outData = vec4(CODE_HAND / 255.0, s.lm.y, 0.0, 1.0);
 #else
     outData = vec4(CODE_NONE, s.lm.y, surfaceHeat(m, s.lm.x), 1.0);
+  #ifdef PROGRAM_TERRAIN
+    if (exileWindow > 0) outData.r = (CODE_WINDOW + float(exileWindow - 1)) / 255.0; // composite fogs it by its world
+  #endif
 #endif
 }
 #endif
