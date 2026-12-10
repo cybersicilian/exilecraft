@@ -6,7 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "alexscaves.AbyssalAltarAccess",
-    "alexscaves.DeepOneBarterMixin"
+    "alexscaves.DeepOneBarterMixin",
+    "MadeByMixin"
   ],
   "injectors": {
     "defaultRequire": 1

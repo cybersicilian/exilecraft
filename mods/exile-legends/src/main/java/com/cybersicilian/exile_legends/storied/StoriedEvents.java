@@ -18,7 +18,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractFurnaceMenu;
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.ItemStack;
@@ -63,6 +65,24 @@ public final class StoriedEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ItemStack stack = event.getCrafting();
         if (stack.isEmpty()) stack = shiftClicked(player, event.getInventory());
+        sign(player, stack);
+    }
+
+    /**
+     * Made outside the crafting grid (#3049): anything that hands a player a result calls {@code ItemStack.onCraftedBy}
+     * ({@code mixin.compat.MadeByMixin}): Core's crafting stumps and work stations, the Tinker Station, the assembly
+     * bench (exile-tinkers calls it when a joint locks), a smithing upgrade. A trade or a furnace's output is bought or
+     * smelted, not made, so neither is signed. Machines (Create's crafters, presses, deployers) have no hand to sign
+     * with: they never call it, and a deployer's fake player holds no skill, so their work stays unsigned.
+     */
+    public static void craftedBy(ItemStack stack, Player player) {
+        if (!(player instanceof ServerPlayer server)) return;
+        if (player.containerMenu instanceof MerchantMenu || player.containerMenu instanceof AbstractFurnaceMenu) return;
+        sign(server, stack);
+    }
+
+    /** Signs {@code stack} with the player's name when it can be signed, is unsigned, and they are skilled enough. */
+    public static void sign(ServerPlayer player, ItemStack stack) {
         if (!eligible(stack) || stack.has(StoriedInit.STORY.get())) return;
         Skill skill = Skill.byId(MakerRule.skillFor(kind(stack))).orElse(Skill.SMITHING);
         if (!MakerRule.signs(ExileSkills.level(player, skill))) return;

@@ -1,8 +1,12 @@
 package com.cybersicilian.exile_tinkers.assembly;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile.rules.assembly.Fitting;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.forge.Carved;
 import com.cybersicilian.exile_tinkers.forge.Craft;
@@ -12,6 +16,7 @@ import com.cybersicilian.exile_tinkers.forge.ForgedTools;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -24,6 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -77,6 +83,37 @@ public final class AssemblyGameTest {
         if (stack.getUpgrades().getLevel(ForgedTools.qualityModifier(ForgeQuality.FINE)) != 1
                 || stack.getUpgrades().getLevel(ForgedTools.FIT_LOOSE) != 1) {
             helper.fail("expected a Fine pickaxe with a loose fit, got " + stack.getUpgrades());
+            return;
+        }
+        helper.succeed();
+    }
+
+    /**
+     * A tool struck together on the bench is made by that hand (#3049): with Legends in, a smith at its maker's level
+     * (Smithing 30) signs it, as a crafted one would be.
+     */
+    @GameTest(template = "empty")
+    public static void benchMadeToolIsSigned(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("exile_legends")) {
+            helper.succeed();   // nothing signs without Legends
+            return;
+        }
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(helper.getLevel());
+        PlayerData data = ExileXp.of(smith);
+        long was = data.progress().xp(Skill.SMITHING);
+        data.progress().restoreXp(Skill.SMITHING, XpCurve.xpForLevel(30));
+        ItemStack tool;
+        try {
+            tool = assemble(helper, false);
+        } finally {
+            data.progress().restoreXp(Skill.SMITHING, was);
+        }
+        if (tool == null) {
+            return;
+        }
+        DataComponentType<?> story = BuiltInRegistries.DATA_COMPONENT_TYPE.get(ResourceLocation.parse("exile_legends:story"));
+        if (story == null || !tool.has(story)) {
+            helper.fail("the bench-made pickaxe carries no maker's story: " + tool.getComponents());
             return;
         }
         helper.succeed();

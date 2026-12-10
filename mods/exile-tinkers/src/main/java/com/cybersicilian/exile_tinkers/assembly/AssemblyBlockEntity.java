@@ -192,6 +192,11 @@ public class AssemblyBlockEntity extends BlockEntity {
         List<ItemStack> byproducts = chosen.byproducts();
         chosen.act().ifPresent(act -> NicheActs.credit(player, act,
                 BuiltInRegistries.ITEM.getKey(chosen.ordered().getFirst().getItem()), 1 + byproducts.size()));
+        // A new piece was made by this hand (the vanilla call): Legends signs a skilled maker's work (#3049). A trim or
+        // a salvage works on a piece that already was, so it isn't made again.
+        if (chosen.act().isEmpty() && chosen.ordered().stream().noneMatch(p -> p.is(tool.getItem()))) {
+            tool.onCraftedBy(server, player, tool.getCount());
+        }
         parts.clear();
         Cue.done(server, worldPosition);
         server.removeBlock(worldPosition, false);
