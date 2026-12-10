@@ -15,7 +15,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Gummed (#2732): four coated hits only coat; the fifth within the window roots the mob, then it rests for the
- * cooldown; hits spread past the window start the count again; a boss (the Wither) is slowed, not rooted.
+ * cooldown; hits spread past the window start the count again; a boss (the Wither) is slowed, not rooted. Both
+ * vanilla bosses refuse every effect ({@code addEffect} returns false), so the boss's slow is read from
+ * {@link GummedModifier#pin}, the effect the coat gives, not from the Wither (#2920).
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -43,8 +45,9 @@ public final class GummedGameTest {
         WitherBoss wither = helper.spawnWithNoFreeWill(EntityType.WITHER, new BlockPos(3, 2, 3));
         for (int i = 0; i < GummedModifier.HITS - 1; i++) GummedModifier.coat(wither, t + i);
         helper.assertTrue(GummedModifier.coat(wither, t + 4) == Coat.SLOWED, "a boss was not slowed instead");
-        MobEffectInstance bossSlow = wither.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
-        helper.assertTrue(bossSlow != null && bossSlow.getAmplifier() == 1, "the boss's slow is " + bossSlow);
+        MobEffectInstance bossSlow = GummedModifier.pin(true);
+        helper.assertTrue(bossSlow.is(MobEffects.MOVEMENT_SLOWDOWN) && bossSlow.getAmplifier() == 1
+                && bossSlow.getDuration() == GummedModifier.BOSS_SLOW, "the boss's slow is " + bossSlow);
         wither.discard();
         helper.succeed();
     }

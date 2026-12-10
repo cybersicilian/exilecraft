@@ -97,9 +97,10 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
         return out;
     }
 
+    /** A fitting goes beside the parts already laid, never on an empty bench (a bench starts with a part, #2920). */
     @Override
-    public boolean lays(ItemStack stack) {
-        return specs.stream().anyMatch(s -> s.fittings().stream().anyMatch(f -> f.test(stack)));
+    public boolean lays(ItemStack stack, List<ItemStack> laid) {
+        return !laid.isEmpty() && specs.stream().anyMatch(s -> s.fittings().stream().anyMatch(f -> f.test(stack)));
     }
 
     /** A gun the laid parts make. */

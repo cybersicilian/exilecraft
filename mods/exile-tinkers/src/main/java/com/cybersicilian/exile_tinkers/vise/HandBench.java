@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.vise;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.IntFunction;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +30,7 @@ final class HandBench implements IMutableTinkerStationContainer {
     private final @Nullable ServerPlayer smith;
     private final Level level;
     private final int key;
-    /** For each input, the inventory slot it stands for, or -1 for the key input. */
+    /** For each input, the inventory slot it stands for, or -1 for the key input (and an empty one). */
     private final int[] slots;
     /** The inventory slot whose stack joined the laid fitting in the key input, or -1. */
     private final int pack;
@@ -46,15 +47,29 @@ final class HandBench implements IMutableTinkerStationContainer {
         this.keyStack = keyStack;
     }
 
-    /** The bench with the laid fitting (and the smith's matching stack) as its one input. */
+    /**
+     * Input slots a bench worked "alone" shows, as the Tinkers anvil's: the laid fitting in the first, the rest empty.
+     * Part swapping refuses a tool with more parts than the table has inputs ({@code TOO_MANY_PARTS}), so one slot
+     * would never swap a pickaxe's head (#2920).
+     */
+    private static final int TABLE_INPUTS = 6;
+
+    /** The bench with the laid fitting (and the smith's matching stack) as its one filled input. */
     static HandBench alone(ItemStack held, ItemStack laid, ServerPlayer smith) {
         int pack = packSlot(smith, laid, List.of());
-        return new HandBench(held, smith, smith.level(), 0, new int[] {-1}, pack, merged(smith, laid, pack));
+        return new HandBench(held, smith, smith.level(), 0, empties(), pack, merged(smith, laid, pack));
     }
 
     /** The laid fitting alone, with no smith: for asking whether a recipe would take it, never for working it. */
     static HandBench probe(ItemStack held, ItemStack laid, Level level) {
-        return new HandBench(held, null, level, 0, new int[] {-1}, -1, laid.copy());
+        return new HandBench(held, null, level, 0, empties(), -1, laid.copy());
+    }
+
+    /** A table's inputs standing for no inventory slot: the key input (0) and empty ones. */
+    private static int[] empties() {
+        int[] slots = new int[TABLE_INPUTS];
+        Arrays.fill(slots, -1);
+        return slots;
     }
 
     /**
@@ -152,7 +167,7 @@ final class HandBench implements IMutableTinkerStationContainer {
         if (index == key) {
             return keyStack;
         }
-        return smith == null ? ItemStack.EMPTY : smith.getInventory().items.get(slots[index]);
+        return smith == null || slots[index] < 0 ? ItemStack.EMPTY : smith.getInventory().items.get(slots[index]);
     }
 
     @Override
@@ -176,7 +191,7 @@ final class HandBench implements IMutableTinkerStationContainer {
     public void setInput(int index, ItemStack stack) {
         if (index == key) {
             keyStack = stack;
-        } else if (smith != null && index >= 0 && index < slots.length) {
+        } else if (smith != null && index >= 0 && index < slots.length && slots[index] >= 0) {
             smith.getInventory().items.set(slots[index], stack);
         }
     }

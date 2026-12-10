@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.VanillaGameEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 
@@ -26,7 +26,7 @@ public final class Hushed {
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(Hushed::onIncomingDamage);
+        NeoForge.EVENT_BUS.addListener(Hushed::onDamage);
         NeoForge.EVENT_BUS.addListener(Hushed::onGameEvent);
     }
 
@@ -42,8 +42,12 @@ public final class Hushed {
         return false;
     }
 
-    /** A hit from a hushed weapon marks its target, so the damage and death events it raises this tick stay silent. */
-    static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    /**
+     * A hit from a hushed weapon marks its target, so the damage and death events it raises this tick stay silent.
+     * Marked as the damage lands ({@code LivingDamageEvent.Pre}, just before the wound's game event), not as it comes
+     * in: a cancelable incoming event another listener cancels skips this one, and the wound was heard (#2920).
+     */
+    static void onDamage(LivingDamageEvent.Pre event) {
         if (event.getSource().getEntity() instanceof LivingEntity attacker && hushed(attacker.getMainHandItem())) {
             event.getEntity().getPersistentData().putLong(STRUCK, event.getEntity().level().getGameTime());
         }

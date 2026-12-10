@@ -50,6 +50,16 @@ public final class GummedModifier extends NoLevelsModifier implements MeleeHitMo
         }
     }
 
+    /**
+     * What the fifth hit gives: a boss Slowness II (30%) for {@link #BOSS_SLOW} ticks, a mob a high amplifier that
+     * stops its walk outright for {@link #ROOT}. A target that refuses effects (the vanilla Wither and Dragon) shrugs
+     * it off.
+     */
+    static MobEffectInstance pin(boolean boss) {
+        return boss ? new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BOSS_SLOW, 1)
+                : new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ROOT, 9, false, true);
+    }
+
     /** One gel-coated hit on {@code target} at {@code now}: counts it, and pins it on the fifth. */
     static Coat coat(LivingEntity target, long now) {
         CompoundTag data = target.getPersistentData().getCompound(KEY);
@@ -60,9 +70,7 @@ public final class GummedModifier extends NoLevelsModifier implements MeleeHitMo
         Coat coat = Coat.COATED;
         if (hits >= HITS) {
             boolean boss = target.getType().is(Tags.EntityTypes.BOSSES);
-            // Slowness II is 30%; a high amplifier stops a mob's walk outright.
-            target.addEffect(boss ? new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BOSS_SLOW, 1)
-                    : new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ROOT, 9, false, true));
+            target.addEffect(pin(boss));
             if (!boss && target instanceof Mob mob) mob.getNavigation().stop();
             data.putLong("Rest", now + COOLDOWN);
             hits = 0;

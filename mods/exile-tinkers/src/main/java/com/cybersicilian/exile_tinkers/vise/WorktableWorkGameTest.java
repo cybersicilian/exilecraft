@@ -56,7 +56,10 @@ public final class WorktableWorkGameTest {
         helper.assertTrue(vise.clamped().is(pickaxe), "the pickaxe stays in the jaws");
         helper.assertTrue(ToolStack.from(vise.clamped()).getModifierLevel(HASTE) == 0, "Haste is stripped");
         helper.assertTrue(smith.getInventory().contains(new ItemStack(Items.SPONGE)), "the sponge comes back dry");
-        helper.assertFalse(vise.lay(smith, new ItemStack(Items.STICK)), "a stick is no worktable input");
+        // Asked of the worktable's work alone: since #2559 the vise also runs the station's work, where a stick is
+        // wood's repair material and so lays on a wooden pickaxe (#2920).
+        helper.assertFalse(WorktableWork.INSTANCE.fits(vise.clamped(), new ItemStack(Items.STICK)),
+                "a stick is no worktable input");
         helper.succeed();
     }
 

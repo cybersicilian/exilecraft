@@ -118,9 +118,11 @@ public final class ArtefactVerbsGameTest {
 
     @GameTest(template = "empty")
     public static void theRodDrawsPoisonAndGivesItOn(GameTestHelper h) {
-        Zombie first = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
-        Zombie second = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 1, 1));
+        // Pigs, not zombies: the undead ignore poison (#ignores_poison_and_regen), so a zombie never takes it (#2920).
+        Pig first = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        Pig second = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 1));
         first.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 1));
+        h.assertTrue(first.hasEffect(MobEffects.POISON), "the first foe is poisoned");
         ItemStack rod = new ItemStack(Items.STICK);
         Act0Verbs.drawOrGive(rod, first, null);
         h.assertFalse(first.hasEffect(MobEffects.POISON), "the poison is drawn out");
