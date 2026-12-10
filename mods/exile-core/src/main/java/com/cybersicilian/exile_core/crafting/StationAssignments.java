@@ -66,7 +66,7 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
 
     /** Used until the data loads (or if a pack drops the file): the design's Act 0 numbers. */
     private static final Station STUMP_FALLBACK = new Station(STUMP, Skill.CONSTRUCTION, 0.5, 4,
-            Map.of(3, new Cost(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "coins/copper")), 3)));
+            Map.of(3, new Cost(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "coins/garnet")), 3)));
 
     private final Map<ResourceLocation, Station> stations = new HashMap<>();
     private final Map<ResourceLocation, ResourceLocation> byRecipe = new HashMap<>();
