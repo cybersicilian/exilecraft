@@ -1,13 +1,281 @@
 {
- "hips": {
-  "material": "cast_iron",
+ "left_leg": {
+  "material": "steel",
   "finish": [
-   "seams",
+   "heat",
+   "seams"
+  ]
+ },
+ "left_thigh_flash": {
+  "material": "steel",
+  "finish": [
    "heat"
   ]
  },
+ "left_knee": {
+  "material": "copper",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "left_knee_patina": {
+  "material": "verdigris",
+  "finish": []
+ },
+ "left_shin": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "seams"
+  ]
+ },
+ "left_boot": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "soot"
+  ]
+ },
+ "left_boot_collar": {
+  "material": "iron",
+  "finish": [
+   "heat",
+   "rivets"
+  ]
+ },
+ "left_arm": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "seams"
+  ]
+ },
+ "left_pauldron": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "chipped"
+  ]
+ },
+ "left_elbow": {
+  "material": "copper",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "left_forearm": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "seams"
+  ]
+ },
+ "left_forearm_flash": {
+  "material": "steel",
+  "finish": [
+   "heat"
+  ]
+ },
+ "left_cuff": {
+  "material": "copper",
+  "finish": []
+ },
+ "left_cuff_rivets": {
+  "material": "iron",
+  "finish": []
+ },
+ "left_cuff_patina": {
+  "material": "verdigris",
+  "finish": []
+ },
+ "left_tongs": {
+  "material": "iron",
+  "finish": [
+   "heat",
+   "rivets"
+  ]
+ },
+ "left_jaw_in": {
+  "material": "blackened_iron",
+  "finish": [
+   "heat",
+   "chipped"
+  ]
+ },
+ "left_jaw_out": {
+  "material": "blackened_iron",
+  "finish": [
+   "heat",
+   "chipped"
+  ]
+ },
+ "hips": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "seams"
+  ]
+ },
  "belt": {
-  "material": "copper"
+  "material": "copper",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "belt_buckle_stamp": {
+  "material": "iron",
+  "finish": [
+   "soot"
+  ]
+ },
+ "belt_patina": {
+  "material": "verdigris",
+  "finish": []
+ },
+ "apron": {
+  "material": "linen",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "apron_canvas": {
+  "material": "linen",
+  "finish": [
+   "stitching"
+  ]
+ },
+ "apron_hem": {
+  "material": "soot_cloth",
+  "finish": [
+   "soot"
+  ]
+ },
+ "apron_ties": {
+  "material": "linen",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "ledger_chain": {
+  "material": "iron",
+  "finish": []
+ },
+ "ledger": {
+  "material": "leather",
+  "finish": [
+   "stitching"
+  ]
+ },
+ "ledger_pages": {
+  "material": "parchment",
+  "finish": []
+ },
+ "ledger_clasps": {
+  "material": "copper",
+  "finish": []
+ },
+ "shell": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "seams"
+  ]
+ },
+ "shoulder_slopes": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "seams"
+  ]
+ },
+ "chest_ribs": {
+  "material": "steel",
+  "finish": [
+   "heat"
+  ]
+ },
+ "hoop_brackets": {
+  "material": "iron",
+  "finish": [
+   "heat",
+   "rivets"
+  ]
+ },
+ "maker_plate": {
+  "material": "cobalt",
+  "finish": []
+ },
+ "maker_plate_frame": {
+  "material": "copper",
+  "finish": []
+ },
+ "maker_plate_rivets": {
+  "material": "copper",
+  "finish": []
+ },
+ "crucible": {
+  "material": "raw_clay",
+  "finish": []
+ },
+ "crucible_rim": {
+  "material": "raw_clay",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "crucible_foot": {
+  "material": "blackened_iron",
+  "finish": [
+   "soot"
+  ]
+ },
+ "crucible_molten": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "spout_glow": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "crucible_seam": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "cradle": {
+  "material": "copper",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "cradle_patina": {
+  "material": "verdigris",
+  "finish": []
+ },
+ "mask": {
+  "material": "steel",
+  "finish": [
+   "seams"
+  ]
+ },
+ "visor": {
+  "material": "blackened_iron",
+  "finish": [
+   "soot"
+  ]
+ },
+ "eyes": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
  },
  "ladle": {
   "material": "iron",
@@ -16,172 +284,133 @@
    "soot"
   ]
  },
- "visor": {
-  "material": "cast_iron",
+ "ladle_straps": {
+  "material": "leather",
   "finish": [
-   "soot"
-  ]
- },
- "shell": {
-  "material": "iron",
-  "finish": [
-   "seams",
-   "heat",
-   "soot"
-  ]
- },
- "maker_plate": {
-  "material": "cobalt"
- },
- "crucible": {
-  "material": "raw_clay",
-  "finish": [
-   "soot"
-  ]
- },
- "crucible_molten": {
-  "material": "ember"
- },
- "spout_glow": {
-  "material": "ember"
- },
- "crucible_seam": {
-  "material": "ember"
- },
- "cradle": {
-  "material": "copper"
- },
- "mask": {
-  "material": "iron",
-  "finish": [
-   "seams"
-  ]
- },
- "eyes": {
-  "material": "ember"
- },
- "right_nozzle": {
-  "material": "iron",
-  "finish": [
-   "heat",
-   "soot"
-  ]
- },
- "right_pilot": {
-  "material": "ember"
- },
- "left_leg": {
-  "material": "iron",
-  "finish": [
-   "seams",
-   "heat"
-  ]
- },
- "left_knee": {
-  "material": "copper"
- },
- "left_boot": {
-  "material": "iron",
-  "finish": [
-   "heat",
-   "soot"
-  ]
- },
- "left_arm": {
-  "material": "iron",
-  "finish": [
-   "seams",
-   "heat"
-  ]
- },
- "left_pauldron": {
-  "material": "copper"
- },
- "left_elbow": {
-  "material": "copper"
- },
- "left_forearm": {
-  "material": "iron",
-  "finish": [
-   "heat"
-  ]
- },
- "left_cuff": {
-  "material": "copper"
- },
- "left_tongs": {
-  "material": "iron",
-  "finish": [
-   "heat"
-  ]
- },
- "left_jaw_in": {
-  "material": "iron",
-  "finish": [
-   "heat"
-  ]
- },
- "left_jaw_out": {
-  "material": "iron",
-  "finish": [
-   "heat"
+   "stitching"
   ]
  },
  "right_leg": {
-  "material": "iron",
+  "material": "steel",
   "finish": [
-   "seams",
-   "heat"
+   "heat",
+   "seams"
   ]
  },
  "right_knee": {
-  "material": "copper"
+  "material": "copper",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "right_shin": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "seams"
+  ]
  },
  "right_boot": {
-  "material": "iron",
+  "material": "steel",
   "finish": [
    "heat",
    "soot"
   ]
  },
  "right_arm": {
-  "material": "iron",
+  "material": "steel",
   "finish": [
-   "seams",
-   "heat"
+   "heat",
+   "seams"
   ]
  },
  "right_pauldron": {
-  "material": "copper"
+  "material": "steel",
+  "finish": [
+   "heat",
+   "chipped"
+  ]
  },
  "right_elbow": {
-  "material": "copper"
+  "material": "copper",
+  "finish": [
+   "rivets"
+  ]
  },
  "right_forearm": {
-  "material": "iron",
+  "material": "steel",
   "finish": [
-   "heat"
+   "heat",
+   "seams"
   ]
  },
  "right_cuff": {
-  "material": "copper"
+  "material": "copper",
+  "finish": []
  },
  "right_tongs": {
   "material": "iron",
   "finish": [
-   "heat"
+   "heat",
+   "rivets"
   ]
  },
  "right_jaw_in": {
-  "material": "iron",
+  "material": "blackened_iron",
+  "finish": [
+   "heat",
+   "chipped"
+  ]
+ },
+ "right_jaw_out": {
+  "material": "blackened_iron",
+  "finish": [
+   "heat",
+   "chipped"
+  ]
+ },
+ "right_thigh_flash": {
+  "material": "steel",
   "finish": [
    "heat"
   ]
  },
- "right_jaw_out": {
+ "right_knee_patina": {
+  "material": "verdigris",
+  "finish": []
+ },
+ "right_boot_collar": {
   "material": "iron",
   "finish": [
+   "heat",
+   "rivets"
+  ]
+ },
+ "right_forearm_flash": {
+  "material": "steel",
+  "finish": [
    "heat"
+  ]
+ },
+ "right_cuff_rivets": {
+  "material": "iron",
+  "finish": []
+ },
+ "right_cuff_patina": {
+  "material": "verdigris",
+  "finish": []
+ },
+ "right_nozzle": {
+  "material": "steel",
+  "finish": [
+   "heat",
+   "soot"
+  ]
+ },
+ "right_pilot": {
+  "material": "ember",
+  "finish": [
+   "glow"
   ]
  }
 }

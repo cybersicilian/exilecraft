@@ -5,7 +5,8 @@
 
 Writes ``foundry_keeper.geo.json``, ``foundry_keeper.materials.json``, an empty ``foundry_keeper.animation.json``
 (every clip is choreographed) and ``foundry_keeper.choreo.json`` beside this file, which ``bosses.py`` paints and
-bakes into the mod. Safe to run again. In model pixels, y up from the soles, the front at -z, its left at +x.
+bakes into the mod. Safe to run again. In model pixels, y up from the soles, the front at -z, its left at +x. The body's boxes are
+ChatGPT's draft (``drafted``, 2026-12-09); this file keeps the bones' contract and the clips.
 
 The Keeper is the caster, not a furnace (06 § Not the Regent: the Regent is the fire, the Keeper the hand): a tall,
 upright, lean figure of grey sand-cast iron with copper fittings, carrying an open fireclay crucible at its chest. It
@@ -40,7 +41,6 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from geo_build import cube, rod  # noqa: E402
 from kneel import apply as kneeling  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,118 +48,35 @@ SIDES = {"left": 1, "right": -1}
 SUMMON_BPM = 140.0  # its reveal scene's clock (B06), 16 beats
 
 
-def bone(name: str, parent: str | None, pivot, cubes: list[dict], rotation=None) -> dict:
-    out = {"name": name, "pivot": [round(float(v), 3) for v in pivot]}
-    if parent:
-        out["parent"] = parent
-    if rotation is not None:
-        out["rotation"] = [round(float(v), 3) for v in rotation]
-    if cubes:
-        out["cubes"] = cubes
-    return out
+DRAFT = "foundry_keeper_chatgpt"  # ChatGPT's body (foundry_keeper_chatgpt_build.py, briefed by the _model prompts)
 
 
-def leg(name: str, s: int) -> list[dict]:
-    x = 5.0 * s
-    return [
-        bone(f"{name}_leg", "root", (x, 30, 0), [cube((x, 24.5, 0), (7, 11, 7))]),
-        bone(f"{name}_knee", f"{name}_leg", (x, 18.5, 0), [cube((x, 18.5, 0.25), (7.5, 2.5, 7.5))]),
-        # The shin bends at the knee and breaks there (#2093): the Keeper kneels on the stump (kneel.py).
-        bone(f"{name}_shin", f"{name}_leg", (x, 18.5, 0), [
-            cube((x, 12.5, 0.5), (6, 11, 6)), cube((x, 12.5, -2.75), (2, 9, 0.75))]),  # the cast greave ridge
-        bone(f"{name}_boot", f"{name}_shin", (x, 7, 0), [
-            cube((x, 3.5, -1), (8, 7, 11)), cube((x, 0.5, -1.5), (8.5, 1, 12)), cube((x, 2.5, -6.75), (7, 4, 1.5))]),
-    ]
+def drafted() -> tuple[list[dict], dict]:
+    """ChatGPT's draft of the Keeper from its concept sheet (``foundry_keeper_raw.png``, 2026-12-09; Ian: "needs a lot
+    of love and visual distinction from the slag regent"): a gaunt, rod-limbed caster in cool sand-cast iron, the round
+    fireclay crucible under its chin, long tongs to its shins, a pale canvas apron, the ladle and a chained ledger.
+    ``foundry_keeper_chatgpt_build.py`` writes it and its checks hold every bone, parent and pivot the game code and the
+    clips key, the heat rule (``body``, ``torso`` and ``head`` hold no cubes) and the torch's channel."""
+    with open(os.path.join(HERE, f"{DRAFT}.geo.json")) as f:
+        bones = json.load(f)["minecraft:geometry"][0]["bones"]
+    for b in bones:
+        for c in b.get("cubes", []):
+            snap_half(c)
+    with open(os.path.join(HERE, f"{DRAFT}.materials.json")) as f:
+        return bones, json.load(f)
 
 
-def arm(name: str, s: int) -> list[dict]:
-    x = 12.5 * s
-    jaw_in, jaw_out = x - 2.0 * s, x + 2.0 * s
-    return [
-        bone(f"{name}_arm", "torso", (11.0 * s, 52, 1.5), [
-            cube((13.0 * s, 52, 1.5), (8, 5, 8)), cube((x, 45, 1.5), (5, 13, 5))]),
-        bone(f"{name}_pauldron", f"{name}_arm", (11.0 * s, 52, 1.5), [
-            cube((13.5 * s, 49.75, 1.5), (9, 1.5, 9)),                  # a copper rim flaring under the cap
-            cube((13.0 * s, 54.85, 1.5), (2, 0.7, 8.5))]),              # and a ridge along its top
-        bone(f"{name}_elbow", f"{name}_arm", (x, 38.5, 1.5), [cube((x, 38.5, 1.5), (6, 2, 6))]),
-        bone(f"{name}_forearm", f"{name}_arm", (x, 38.5, 1.5), [cube((x, 31.5, 1.5), (5, 13, 5))]),
-        bone(f"{name}_cuff", f"{name}_forearm", (x, 26, 1.5), [cube((x, 26, 1.5), (6, 2.5, 6))]),
-        bone(f"{name}_tongs", f"{name}_forearm", (x, 24.5, 1.5), [
-            cube((x, 23, 1.5), (6, 3, 6)), cube((x, 21, 1.5), (7, 1, 2))]),
-        bone(f"{name}_jaw_in", f"{name}_tongs", (jaw_in, 21, 1.5), [
-            cube((jaw_in, 15.5, 1.5), (2.5, 11, 2.5)), cube((jaw_in + 0.75 * s, 10.75, 1.5), (2, 1.5, 2.5))]),
-        bone(f"{name}_jaw_out", f"{name}_tongs", (jaw_out, 21, 1.5), [
-            cube((jaw_out, 15.5, 1.5), (2.5, 11, 2.5)), cube((jaw_out - 0.75 * s, 10.75, 1.5), (2, 1.5, 2.5))]),
-    ]
-
-
-def nozzle() -> list[dict]:
-    """The Mould Torch, sheathed inside the right forearm (5x13x5, y 25 to 38) at rest, so it shows only when a clip
-    slides it out."""
-    x = -12.5
-    return [
-        bone("right_nozzle", "right_forearm", (x, 31, 1.5), [
-            cube((x, 31.5, 1.5), (3, 8, 3)), cube((x, 27, 1.5), (4, 1.5, 4))]),
-        bone("right_pilot", "right_nozzle", (x, 26.1, 1.5), [cube((x, 26.1, 1.5), (2, 0.3, 2))]),
-    ]
+def snap_half(c: dict) -> None:
+    """Round a draft cube's size to the half pixel the 2x skin paints (geo_paint: whole texels at 2 a pixel), about its
+    centre: the draft's quarter-pixel trims (rivets, patina, the molten film) come out half a pixel, a hair prouder."""
+    for k, v in enumerate(c["size"]):
+        snapped = max(0.5, round(v * 2) / 2)
+        c["origin"][k] = round(c["origin"][k] + (v - snapped) / 2, 4)
+        c["size"][k] = snapped
 
 
 def keeper_model() -> dict:
-    bones = [bone("root", None, (0, 0, 0), [])]
-    for name, s in SIDES.items():
-        bones += leg(name, s)
-    bones.append(bone("body", "root", (0, 30, 0), []))
-    bones.append(bone("hips", "body", (0, 30, 0), [
-        cube((0, 32.5, 0.5), (14, 5, 9)), cube((0, 31, -4.25), (8, 4, 1))]))
-    bones.append(bone("belt", "body", (0, 35, 0), [
-        cube((0, 35.5, 0.5), (15, 1.5, 10)), cube((0, 35.5, -4.85), (4, 3, 0.75))]))
-    bones.append(bone("torso", "body", (0, 35, 0.5), []))
-    bones.append(bone("shell", "torso", (0, 35, 0.5), [
-        cube((0, 38.5, 1), (12, 6, 8)),                                  # waist
-        cube((0, 47, 1.5), (20, 12, 10)),                                # chest
-        cube((0, 51, 1.5), (23, 4, 10.5)),                               # the upper chest, broader: a V to the waist
-        cube((0, 53.5, 1.5), (26, 3, 9)),                                # shoulder yoke
-        cube((0, 55.5, 1.5), (6, 2, 6))]                                 # neck
-        + [cube((s * 8.25, y, -3.75), (3.5, 1, 0.5)) for s in (1, -1) for y in (42.5, 45, 47.5)]))  # cast ribs
-    # The ladle slung on its back, the caster's tool: a bowl at the small of the back, its handle up over the left
-    # shoulder blade, clear of the head and arms (06 § Model, the silhouette's one diagonal).
-    bones.append(bone("ladle", "shell", (0, 47, 6.5), [
-        cube((-4, 41.5, 9), (6, 5, 5)),                                  # the bowl
-        cube((-4, 44.25, 9), (7, 0.75, 6)),                              # its rim
-        rod((-2, 44, 9), (9, 58, 8.75), 1.5),                            # the handle
-        cube((9.25, 58.5, 8.75), (2, 1.5, 1.5))]))                       # its hooked end
-    bones.append(bone("maker_plate", "shell", (0, 47, 6.75), [cube((0, 47, 6.75), (4, 3, 0.5))]))
-    bones.append(bone("crucible", "torso", (0, 41, -2), [
-        cube((0, 46.5, -6), (12, 11, 8)),                                # the fireclay pot
-        cube((0, 40.5, -6), (9, 1.5, 6)),                                # its foot
-        cube((0, 52.25, -6), (13, 1.5, 9)),                              # the rim
-        cube((0, 52.25, -11), (3, 1.5, 3))]))                            # the pouring lip
-    bones.append(bone("crucible_molten", "crucible", (0, 53.05, -6), [cube((0, 53.05, -6), (11, 0.3, 7))]))
-    bones.append(bone("spout_glow", "crucible", (0, 53.05, -11), [
-        cube((0, 53.05, -11), (1.5, 0.3, 2.5)), cube((0, 51.25, -12.65), (1, 2, 0.3))]))
-    bones.append(bone("crucible_seam", "crucible", (3, 46.5, -10.15), [cube((3, 46.5, -10.15), (1.5, 8, 0.5))]))
-    bones.append(bone("cradle", "crucible", (0, 47, -6), [
-        cube((0, 44, -6), (13.5, 1.5, 9.5)), cube((0, 49.5, -6), (13.5, 1.5, 9.5)),   # hoops
-        cube((3.5, 46.75, -10.6), (1.5, 7, 0.8)), cube((-3.5, 46.75, -10.6), (1.5, 7, 0.8)),  # front straps
-        cube((6.25, 53.75, -4.75), (1.2, 1.5, 5)), cube((-6.25, 53.75, -4.75), (1.2, 1.5, 5))]))  # to the yoke
-    bones.append(bone("head", "torso", (0, 55, 1.5), []))
-    bones.append(bone("mask", "head", (0, 55, 1.5), [
-        cube((0, 60, 1.5), (11, 10, 10)),                                # the cast skull
-        cube((0, 56.5, -3), (8, 3, 2)),                                  # chin
-        cube((0, 65.5, 1.5), (4, 1, 4)),                                 # the sprue's gate
-        cube((0, 67.25, 1.5), (2.5, 2.5, 2.5)),                          # the snapped sprue, standing up
-        cube((0, 65.3, 1.5), (11.4, 0.6, 0.8))]))                        # the parting fin over the crown
-    # The cast visor: a dark face plate wider than the skull, a heavy brow over the eyes and flanges at the cheeks,
-    # so from across the hall it is a face, two burning eyes under a brow.
-    bones.append(bone("visor", "mask", (0, 60, -4), [
-        cube((0, 59.75, -4), (12, 10.5, 1)),                             # the face plate
-        cube((0, 63.25, -4.85), (12.5, 1.5, 1.5)),                       # the brow
-        cube((6.25, 58.5, -2), (0.5, 7, 4)), cube((-6.25, 58.5, -2), (0.5, 7, 4))]))  # cheek flanges
-    bones.append(bone("eyes", "head", (0, 61, -4.6), [
-        cube((2.5, 61, -4.6), (2, 2, 0.5)), cube((-2.5, 61, -4.6), (2, 2, 0.5))]))
-    for name, s in SIDES.items():
-        bones += arm(name, s)
-    bones += nozzle()
+    bones, _ = drafted()
     return {"format_version": "1.12.0", "minecraft:geometry": [{
         "description": {"identifier": "geometry.exile_frontier.foundry_keeper", "texture_width": 128,
                         "texture_height": 128, "visible_bounds_width": 5, "visible_bounds_height": 5,
@@ -167,35 +84,14 @@ def keeper_model() -> dict:
         "bones": bones}]}
 
 
-IRON = {"material": "iron", "finish": ["seams", "heat"]}
-COPPER = {"material": "copper"}
-# The darker, warmer cast iron where the body recedes (the pelvis, the face frame): the contrast the grey shell needs.
-DARK = {"material": "cast_iron", "finish": ["seams", "heat"]}
+# The sheet's sand-cast iron is cool blue-grey; the draft's ``cast_iron`` ramp paints warm near-black, too near the
+# Slag Regent's blackened and rusted iron, so the Keeper's body wears ``steel`` (its jaws keep ``blackened_iron``).
+RAMP_SWAP = {"cast_iron": "steel"}
 
 
 def materials() -> dict:
-    out = {"hips": DARK, "belt": COPPER,
-           "ladle": {"material": "iron", "finish": ["heat", "soot"]},
-           "visor": {"material": "cast_iron", "finish": ["soot"]},
-           "shell": {"material": "iron", "finish": ["seams", "heat", "soot"]},
-           "maker_plate": {"material": "cobalt"},
-           "crucible": {"material": "raw_clay", "finish": ["soot"]},
-           "crucible_molten": {"material": "ember"}, "spout_glow": {"material": "ember"},
-           "crucible_seam": {"material": "ember"},
-           "cradle": COPPER,
-           "mask": {"material": "iron", "finish": ["seams"]},
-           "eyes": {"material": "ember"},
-           "right_nozzle": {"material": "iron", "finish": ["heat", "soot"]}, "right_pilot": {"material": "ember"}}
-    for name in SIDES:
-        out.update({
-            f"{name}_leg": IRON, f"{name}_knee": COPPER,
-            f"{name}_boot": {"material": "iron", "finish": ["heat", "soot"]},
-            f"{name}_arm": IRON, f"{name}_pauldron": COPPER, f"{name}_elbow": COPPER,
-            f"{name}_forearm": {"material": "iron", "finish": ["heat"]}, f"{name}_cuff": COPPER,
-            f"{name}_tongs": {"material": "iron", "finish": ["heat"]},
-            f"{name}_jaw_in": {"material": "iron", "finish": ["heat"]},
-            f"{name}_jaw_out": {"material": "iron", "finish": ["heat"]}})
-    return out
+    return {bone: {**entry, "material": RAMP_SWAP.get(entry["material"], entry["material"])}
+            for bone, entry in drafted()[1].items()}
 
 
 # Pose helpers, in GeckoLib's degrees (tools/textures/geo_preview.rot): +X swings a hanging limb back, -X forward and
