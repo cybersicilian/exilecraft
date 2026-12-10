@@ -1,6 +1,8 @@
 //! U8's check (#3173): a 3,000-year soak of every standard pack together stays in band, century by century, and
 //! every row it writes is of a kind its schema declares. U9's (#3174): in the same soak a default causes a war: some
-//! war's first cause is a defaulted loan.
+//! war's first cause is a defaulted loan. U10's (#3175): wars are fought as campaigns, conquests caused by battles;
+//! story patterns are sifted incrementally a year at a time in under a millisecond a year on average; standing
+//! aggregates kept a year at a time equal their recomputation; Lorelog finds the debt wars; era metrics stay in band.
 
 use annal_slice::{Config, World};
 use std::collections::BTreeSet;
@@ -36,8 +38,20 @@ fn a_three_thousand_year_soak_stays_in_band() {
     let mut w = World::new(cfg).unwrap();
     let started = std::time::Instant::now();
     let mut marks = Vec::new();
+    let mut sifter = annal_std_sifting::Sifter::new(annal_std_sifting::patterns(&w.schema, annal_std_sifting::STANDARD).unwrap());
+    let mut standing = annal_lorelog::standing::Standing::new(100 * annal_slice::YEAR_DAYS);
+    let (mut sifting, mut slowest, mut digests) = (std::time::Duration::ZERO, std::time::Duration::ZERO, Vec::new());
     for year in 0..cfg.years {
+        let from = w.log.next_seq();
         w.year(year).unwrap();
+        let mut fresh = Vec::new();
+        w.log.rows_in(from, w.log.next_seq(), |rows| fresh.extend_from_slice(rows)).unwrap();
+        let t = std::time::Instant::now();
+        digests.extend(sifter.feed_all(&fresh));
+        let took = t.elapsed();
+        sifting += took;
+        slowest = slowest.max(took);
+        standing.apply(&fresh);
         if year % 100 == 99 {
             marks.push(mark(&w, year));
         }
@@ -70,4 +84,41 @@ fn a_three_thousand_year_soak_stays_in_band() {
     for k in [annal_std_ecology::LAND, annal_std_culture::SPLIT, annal_std_demography::MIGRATED, annal_std_demography::EPIDEMIC, annal_std_artifacts::RUINED] {
         assert!(kinds.contains(&k), "kind {k} happens in three thousand years");
     }
+
+    // U10: campaigns.
+    let battles: BTreeSet<u64> = rows.iter().filter(|r| r.kind == annal_std_conflict::BATTLE).map(|r| r.seq).collect();
+    let by_battle = rows.iter().filter(|r| r.kind == annal_std_kin_polity::CONQUERED && r.causes.iter().any(|c| battles.contains(c))).count();
+    println!("campaigns: {} mustered, {} marches, {} battles, {} ended; {by_battle} conquests won in battle", count(annal_std_conflict::MUSTERED), count(annal_std_conflict::MARCHED), battles.len(), count(annal_std_conflict::ENDED));
+    assert!(by_battle > 0 && by_battle == count(annal_std_kin_polity::CONQUERED), "every conquest is won in a battle");
+    assert!(count(annal_std_conflict::MARCHED) > 0, "armies march");
+
+    // U10: sifting, a year at a time.
+    let mean = sifting / cfg.years;
+    let names: Vec<&str> = sifter.patterns.iter().map(|p| p.name.as_str()).collect();
+    let per: Vec<(&str, usize)> = names.iter().enumerate().map(|(i, n)| (*n, digests.iter().filter(|d| d.pattern == i).count())).collect();
+    println!("sifting: {per:?}; {mean:?} a year on average, {slowest:?} at most; {} partial matches held", sifter.partial_count());
+    assert!(mean < std::time::Duration::from_millis(1), "sifting costs under a millisecond a year");
+    assert!(per.iter().find(|(n, _)| *n == "debt_war").is_some_and(|(_, k)| *k > 0), "the sifter finds debt wars");
+    let again = annal_std_sifting::Sifter::new(sifter.patterns.clone()).feed_all(&rows);
+    assert_eq!(again, digests, "sifting all at once finds what a year at a time found");
+    for t in annal_std_sifting::presets() {
+        let up = t.surface(&sifter.patterns, &digests);
+        assert!(!up.is_empty() && up.len() <= t.per_era, "the {} temperament surfaces something", t.name);
+    }
+
+    // U10: standing aggregates and era metrics.
+    assert_eq!(standing, annal_lorelog::standing::Standing::recompute(100 * annal_slice::YEAR_DAYS, &rows), "standing aggregates equal recomputation");
+    let eras: Vec<(u64, u64, u64)> = (3..30).map(|e| (standing.in_era(e, annal_std_kin_polity::WAR), standing.in_era(e, annal_std_conflict::BATTLE), standing.in_era(e, annal_std_demography::EPIDEMIC))).collect();
+    println!("eras from 300 (wars, battles, epidemics): {eras:?}");
+    let politics: Vec<[u64; 5]> = (0..30).map(|e| [annal_std_kin_polity::FORMED, annal_std_kin_polity::FELL, annal_std_economy::LENT, annal_std_economy::DEFAULTED, annal_std_economy::REPAID].map(|k| standing.in_era(e, k))).collect();
+    println!("eras (formed, fell, lent, defaulted, repaid): {politics:?}");
+    assert!(eras.iter().all(|&(wars, battles, _)| (1..=40).contains(&wars) && battles <= 120), "wars in every century, wars and battles in band");
+
+    // U10: Lorelog over the whole record finds the debt wars the counts found.
+    let t = std::time::Instant::now();
+    let facts = annal_lorelog::Facts { rows: &rows, schema: &w.schema, claims: &[], as_of: w.log.next_seq() };
+    let db = annal_lorelog::Db::from_text(r#"debt_war(W) :- event(W, "polity.war", _), cause(W, D), event(D, "economy.defaulted", _)."#, &facts).unwrap();
+    let found = db.query_text("?- debt_war(W).").unwrap().rows.len();
+    println!("lorelog: {found} debt wars over {} rows in {:?}", rows.len(), t.elapsed());
+    assert_eq!(found, for_default);
 }

@@ -108,7 +108,7 @@ libs/annal/
   crates/annal-det           T1  fixed point, counter RNG, canonical encoding, BLAKE3
   crates/annal-store         T1  segments, hash chain, WAL tail, manifest, prolly snapshots, branches, retention
   crates/annal-model         T2  entities, events, claims, LOD, indexes, handles
-  crates/annal-lorelog       T2  the Datalog dialect (text surface lands in U10)
+  crates/annal-lorelog       T2  the Datalog dialect: text, as-of, why, three-valued answers; standing aggregates
   crates/annal-sim           T3  Genesis, Chronicle, proposals and merge, spread kernel, pacing, schedule
   crates/annal-std-*         T4  geo, ecology, demography, culture, faith-tales, kin-polity, economy, conflict, artifacts, sifting
   crates/manifold-core       T5  MIT; depends on annal-det only
@@ -279,10 +279,29 @@ priced in towns; a default causes a war in a soak.
 - [x] `manifold-annal` (T5): a line's output to its sinks over a span (F3 or F2), handed to a world's markets through the slice's supply hook. The slice gains markets (grain from the harvest's surplus, tools), a supply hook, and a polity phase (taxes, relief, rebuilding, loans, wars).
 - [ ] The game side of the coupling (the hand-over sending a line's sinks and its town, Market Hall Post routing) is Java with the U7 adapter: [#3194](https://github.com/cybersicilian/exilecraft/issues/3194). Porting the rest of `econ/` (caravans, links, price level) and `realm/` (courts, roads, tolls) into the packs is not needed for the check and is left to U10's campaigns, where it is used.
 
-### U10 Lorelog, sifter, aggregates; campaigns ([#3175](https://github.com/cybersicilian/exilecraft/issues/3175), W, 7 weeks)
+### U10 Lorelog, sifter, aggregates; campaigns ([#3175](https://github.com/cybersicilian/exilecraft/issues/3175), W, 7 weeks) — **check passed 2026-12-10 (Rust)**
 Lorelog text; Winnow-style incremental sifting; standing aggregates by delta; `conflict` campaigns on the crossing
 graph, intrigue, temperament presets. Quest conditions use the three-valued mode. **Done when:** incremental
 patterns in 1 ms per slice; era metrics in band.
+
+- [x] `annal-lorelog` (T2): rules and queries as text over `event`, `role`, `cause` and `believes`; recursion,
+      negation by strata, kind names resolved by the schema; "as of" a sequence number; "why" as the rows an answer
+      rests on; three-valued `ask` (unknown past the recorded horizon or for a holder with no view). Tests: answers
+      independent of body order; an "as of" answer never reverses as the record grows; bad programs refused.
+- [x] Standing aggregates (`annal_lorelog::standing`): counts by kind, era and entity kept by deltas; the soak checks
+      they equal recomputation.
+- [x] `annal-std-sifting` (T4): patterns as text (`STANDARD`: debt war, debt war won, betrayal, ruin and return,
+      plague after war), matched incrementally; a finished partial match is spent, so each story is told once.
+      Temperament presets (martial, elegiac, intrigue). Vectors native and in the JVM.
+- [x] `annal-std-conflict` (T4): an army musters for a war, marches along the region graph toward the enemy's
+      nearest place, fights its garrison, tires and runs out of supply away from home. The slice's coin-flip conquest
+      is gone: every conquest is won in a battle and cites it. Secession (`Realm::secede`, `polity.seceded`) and
+      border wars (`FOR_BORDER`) keep politics alive after the first centuries.
+- [x] The check, in the 3,000-year soak: sifting 8-17 µs a year on average (worst year about 5 ms under machine
+      load); every century from 300 has 3 to 22 wars; 345 wars, 536 battles, 337 conquests all won in battle;
+      Lorelog over the whole record finds the same 84 debt wars the counts find.
+- [ ] Intrigue as a mechanic (it is a pattern and a preset only), quest conditions on Lorelog in Java, and the
+      Lorelog laws as drafts: [#3208](https://github.com/cybersicilian/exilecraft/issues/3208).
 
 ### U11 Full generation, compaction, archive ([#3176](https://github.com/cybersicilian/exilecraft/issues/3176), W, 4 weeks)
 Generation tiers (Standard default, Full by choice, Archive on dedicated servers; decision 25), compaction, archive
@@ -318,7 +337,7 @@ campaign runs with no Exilecraft content.
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: the Create belt adapter, fluid and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), small-medium; the belt itself landed), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
 - Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): loopback TCP, sidecar start and stop, identity. Small-medium each. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
-- Agents: [#3175](https://github.com/cybersicilian/exilecraft/issues/3175) U10 (Lorelog, sifter, aggregates, campaigns), then U11 and U12. [#3196](https://github.com/cybersicilian/exilecraft/issues/3196) (steady the soak, small).
+- Agents: [#3176](https://github.com/cybersicilian/exilecraft/issues/3176) U11 (generation tiers, compaction, archive), then [#3177](https://github.com/cybersicilian/exilecraft/issues/3177) U12. [#3208](https://github.com/cybersicilian/exilecraft/issues/3208) (U10's leftovers: intrigue, quest conditions, draft laws). [#3196](https://github.com/cybersicilian/exilecraft/issues/3196) (steady the soak, small).
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
 - Blocked: U4's cut-over on U2's dual-run (Ian); U5 onward on U4, by the plan's order.
@@ -327,6 +346,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: U10 (#3175) in Rust: `annal-lorelog`, `annal-std-sifting`, `annal-std-conflict`; campaigns, secession and border wars in the slice. Whole-workspace `cargo test`: all passed; `jvm/packs.sh`: 10 packs; `deps_check.py`: 23 crates, 0 findings. Soak: sifting 8-17 µs a year; wars in every century. Leftovers #3208.
 - 2026-12-10: U9 (#3174) in Rust: economy and kin-polity packs, F3 by exact rationals, `manifold-annal`, markets and the polity phase in the slice. Whole-workspace `cargo test`: all passed; `jvm/packs.sh`: 8 packs; `deps_check.py`: 20 crates, 0 findings. Decision 20 measured: F3 misses 50 ms past about 25 stages.
 - 2026-12-10: #3197's Annal half: `annal-history` (seats, fates and roads from the pre-history over the plan's graph; `annal-seats 1` text). The slice runs on any graph (`World::on`); tales now travel at most four places (`TALE_HOPS`) and each tale keeps the places that heard it. Overworld, seed 2027, 1,000 years: 401 regions, 1,422,260 rows, 352 living, 49 ruins, 919 roads; 29 s of CPU (477 s wall at load 70). `cargo test -p annal-slice -p annal-history` passed.
 - 2026-12-10: U8 (#3173): ecology, culture, migration and epidemics, pack vectors, `annal-std-wasm`, the 3,000-year soak. Whole-workspace `cargo test`: all passed (slice 4, soak 1 in 16 s debug); `jvm/packs.sh`: 6 packs, same digests in the JVM as natively. `deps_check.py`: 16 crates, 0 findings. Soak drift filed as #3196.

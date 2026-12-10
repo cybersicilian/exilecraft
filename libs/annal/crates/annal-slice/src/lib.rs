@@ -59,6 +59,7 @@ pub const NAMED: u64 = 8;
 pub const WORKS: u64 = 9;
 pub const CULTURES: u64 = 10;
 pub const POLITIES: u64 = 11;
+pub const ARMIES: u64 = 12;
 
 /// The goods the slice's markets trade.
 pub const GRAIN: u32 = 1;
@@ -369,6 +370,10 @@ pub struct World {
     pub realm: Realm,
     /// Loans not yet due.
     pub loans: Vec<econ::Loan>,
+    /// Armies on campaign, one for each attacking polity at war.
+    pub campaigns: Vec<annal_std_conflict::Campaign>,
+    /// Armies mustered so far, for their entities.
+    pub armies: u64,
     pub supply: Option<Box<SupplyHook>>,
 }
 
@@ -381,6 +386,7 @@ pub fn schema() -> Schema {
     kinds.extend(annal_std_artifacts::kinds());
     kinds.extend(econ::kinds());
     kinds.extend(annal_std_kin_polity::kinds());
+    kinds.extend(annal_std_conflict::kinds());
     Schema::new(kinds).expect("the packs' kinds do not collide")
 }
 
@@ -393,7 +399,7 @@ impl World {
     /// A world over a given graph (a planet plan's regions, say); `cfg.regions` is taken from it.
     pub fn on(mut cfg: Config, graph: Graph) -> Res<World> {
         cfg.regions = graph.len() as u32;
-        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None, realm: Realm::default(), loans: Vec::new(), supply: None })
+        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None, realm: Realm::default(), loans: Vec::new(), campaigns: Vec::new(), armies: 0, supply: None })
     }
 
     /// Runs every year of the configuration over a given graph.

@@ -21,6 +21,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-lorelog"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-model"
 version = "0.0.1"
 dependencies = [
@@ -48,20 +57,33 @@ name = "annal-slice"
 version = "0.0.1"
 dependencies = [
  "annal-det",
+ "annal-lorelog",
  "annal-model",
  "annal-sim",
  "annal-std-artifacts",
+ "annal-std-conflict",
  "annal-std-culture",
  "annal-std-demography",
  "annal-std-ecology",
  "annal-std-economy",
  "annal-std-faith-tales",
  "annal-std-kin-polity",
+ "annal-std-sifting",
  "annal-store",
 ]
 
 [[package]]
 name = "annal-std-artifacts"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
+name = "annal-std-conflict"
 version = "0.0.1"
 dependencies = [
  "annal-det",
@@ -141,11 +163,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-std-sifting"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-std-wasm"
 version = "0.0.1"
 dependencies = [
  "annal-det",
  "annal-std-artifacts",
+ "annal-std-conflict",
  "annal-std-culture",
  "annal-std-demography",
  "annal-std-ecology",
@@ -153,6 +186,7 @@ dependencies = [
  "annal-std-faith-tales",
  "annal-std-geo",
  "annal-std-kin-polity",
+ "annal-std-sifting",
 ]
 
 [[package]]

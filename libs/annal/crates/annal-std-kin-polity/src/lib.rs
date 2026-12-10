@@ -18,6 +18,7 @@ pub const WAR: u32 = 2101;
 pub const PEACE: u32 = 2102;
 pub const CONQUERED: u32 = 2103;
 pub const FELL: u32 = 2104;
+pub const SECEDED: u32 = 2105;
 
 pub const POLITY: u32 = 1;
 pub const PLACE: u32 = 2;
@@ -36,6 +37,7 @@ pub fn kinds() -> Vec<Kind> {
         Kind::new(PEACE, "polity.peace", &[(ATTACKER, "attacker"), (DEFENDER, "defender")]),
         Kind::new(CONQUERED, "polity.conquered", &[(POLITY, "taker"), (PLACE, "place"), (LOSER, "loser")]),
         Kind::new(FELL, "polity.fell", &[(POLITY, "polity")]),
+        Kind::new(SECEDED, "polity.seceded", &[(POLITY, "polity"), (PLACE, "place"), (LOSER, "from")]),
     ]
 }
 
@@ -111,11 +113,13 @@ impl Realm {
         Ok(Some(made))
     }
 
-    /// `taker` takes `place` from its holder in their war; a polity left with nothing falls.
-    pub fn conquer(&mut self, schema: &Schema, lane: &mut Lane, time: u32, taker: u64, place: u32, place_entity: u64) -> Result<Option<Cause>, SchemaError> {
+    /// `taker` takes `place` from its holder in their war, the war and `also` (the battle, say) its causes; a polity
+    /// left with nothing falls.
+    #[allow(clippy::too_many_arguments)]
+    pub fn conquer(&mut self, schema: &Schema, lane: &mut Lane, time: u32, taker: u64, place: u32, place_entity: u64, also: Vec<Cause>) -> Result<Option<Cause>, SchemaError> {
         let Some(&loser) = self.holder.get(&place) else { return Ok(None) };
         let Some(war) = self.polities.get(&taker).and_then(|p| p.war).filter(|w| w.enemy == loser) else { return Ok(None) };
-        let made = lane.propose(Proposal::new(CONQUERED, time, vec![(POLITY, taker), (PLACE, place_entity), (LOSER, loser)], vec![war.declared], schema.write(CONQUERED, Value::List(vec![]))?));
+        let made = lane.propose(Proposal::new(CONQUERED, time, vec![(POLITY, taker), (PLACE, place_entity), (LOSER, loser)], std::iter::once(war.declared).chain(also).collect(), schema.write(CONQUERED, Value::List(vec![]))?));
         self.holder.insert(place, taker);
         self.polities.get_mut(&taker).expect("at war").places.insert(place);
         let l = self.polities.get_mut(&loser).expect("the holder");
@@ -131,6 +135,21 @@ impl Realm {
                 p.war = None;
             }
         }
+        Ok(Some(made))
+    }
+
+    /// `place` breaks from its holder and becomes the seat of a new polity `id`, `causes` the seceding's causes. Refused
+    /// (`None`) for a place nobody holds, a holder's seat or its last place, or a holder at war.
+    #[allow(clippy::too_many_arguments)]
+    pub fn secede(&mut self, schema: &Schema, lane: &mut Lane, time: u32, place: u32, place_entity: u64, id: u64, causes: Vec<Cause>) -> Result<Option<Cause>, SchemaError> {
+        let Some(&from) = self.holder.get(&place) else { return Ok(None) };
+        let old = &self.polities[&from];
+        if old.seat == place || old.places.len() < 2 || old.war.is_some() || self.polities.contains_key(&id) {
+            return Ok(None);
+        }
+        let made = lane.propose(Proposal::new(SECEDED, time, vec![(POLITY, id), (PLACE, place_entity), (LOSER, from)], causes, schema.write(SECEDED, Value::List(vec![]))?));
+        self.polities.get_mut(&from).expect("the holder").places.remove(&place);
+        self.add(Polity::form(schema, lane, time, id, place, place_entity, vec![made])?);
         Ok(Some(made))
     }
 
@@ -185,7 +204,7 @@ pub fn vectors() -> String {
                 }
                 let (take, peace) = war_year(&realm, a, |id| realm.polities.get(&id).map_or(0, |p| p.places.len() as u64 * 10 + id % 7), year, 3, s.child(100 + a), y);
                 if let Some((taker, place)) = take {
-                    realm.conquer(&schema, &mut lane, year, taker, place, u64::from(place)).expect("known");
+                    realm.conquer(&schema, &mut lane, year, taker, place, u64::from(place), vec![]).expect("known");
                 }
                 if peace && realm.polities.contains_key(&a) {
                     realm.peace(&schema, &mut lane, year, a).expect("known");
@@ -218,14 +237,14 @@ mod tests {
         let cause = a.formed;
         realm.add(a);
         realm.add(b);
-        assert_eq!(realm.conquer(&schema, &mut lane, 1, 1, 5, 105).unwrap(), None, "no conquest without a war");
+        assert_eq!(realm.conquer(&schema, &mut lane, 1, 1, 5, 105, vec![]).unwrap(), None, "no conquest without a war");
         let war = realm.declare(&schema, &mut lane, 1, 1, 1, 2, FOR_DEFAULT, cause).unwrap().unwrap();
         assert_eq!(realm.declare(&schema, &mut lane, 1, 1, 2, 1, FOR_BORDER, cause).unwrap(), None, "one war at a time");
         assert_eq!(lane.proposals.last().unwrap().causes, vec![cause], "the war's cause is the event given");
-        realm.conquer(&schema, &mut lane, 2, 1, 5, 105).unwrap().unwrap();
+        realm.conquer(&schema, &mut lane, 2, 1, 5, 105, vec![]).unwrap().unwrap();
         assert_eq!(realm.holder[&5], 1);
         assert!(realm.sound());
-        realm.conquer(&schema, &mut lane, 3, 1, 6, 106).unwrap().unwrap();
+        realm.conquer(&schema, &mut lane, 3, 1, 6, 106, vec![]).unwrap().unwrap();
         assert!(!realm.polities.contains_key(&2), "a polity with nothing left falls");
         assert!(realm.polities[&1].war.is_none() && realm.sound());
         let _ = war;

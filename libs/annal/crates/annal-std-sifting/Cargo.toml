@@ -1,0 +1,17 @@
+[package]
+name = "annal-std-sifting"
+description = "Standard pack: story sifting. Patterns over event kinds (Winnow-style), matched incrementally as rows arrive; temperament presets that say which patterns surface and how often; digests as events whose causes are the matched rows. No setting."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 4
+may = ["annal-det", "annal-store", "annal-model", "annal-sim"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }
+annal-model = { path = "../annal-model" }
+annal-sim = { path = "../annal-sim" }
