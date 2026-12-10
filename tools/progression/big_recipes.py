@@ -10,6 +10,8 @@ Specs live in tools/progression/big_recipes/<mod>.json:
          "pattern": ["...."], "key": {"A": "create:andesite_alloy", "B": "#c:plates/brass", "C": ["a:x", "#b:y"]},
          "count": 1, "category": "misc", "why": "one line", "remove": ["other:recipe/still_making_it"]}]}
 A key value is an item id, a `#tag`, or a list of those (any of them). `count` defaults to 1, `category` to misc.
+`"fork": true` marks an item only our fork of its mod registers (mods/oritech, #1104): both written recipes then also
+carry a `neoforge:item_exists` condition on it, so they load quietly while the pack ships the upstream jar (#1414).
 
 For each recipe the generator writes
   - datapacks/exile-progression/data/<ns>/recipe/<path>.json: the mod's own recipe id, now `exile_core:shaped`, so the
@@ -110,8 +112,12 @@ def mods_needed(r):
     return sorted(need - always)
 
 
-def conditions(mods):
-    return [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
+def conditions(mods, r=None):
+    """mod_loaded for each mod, and item_exists on the result when the spec marks it fork-only (#1414)."""
+    out = [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
+    if r is not None and r.get("fork"):
+        out.append({"type": "neoforge:item_exists", "item": r["item"]})
+    return out
 
 
 def build_override(r):
@@ -120,7 +126,7 @@ def build_override(r):
            "pattern": r["pattern"], "result": {"count": r.get("count", 1), "id": r["item"]}}
     mods = mods_needed(r)
     if mods:
-        out["neoforge:conditions"] = conditions(mods)
+        out["neoforge:conditions"] = conditions(mods, r)
     return out
 
 
@@ -129,7 +135,7 @@ def build_mechanical(r):
             "key": {k: ingredient(v) for k, v in sorted(r["key"].items())},
             "pattern": r["pattern"], "result": {"count": r.get("count", 1), "id": r["item"]},
             "show_notification": False,
-            "neoforge:conditions": conditions(sorted({"create"} | set(mods_needed(r))))}
+            "neoforge:conditions": conditions(sorted({"create"} | set(mods_needed(r))), r)}
 
 
 def build_rules(specs):

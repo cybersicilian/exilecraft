@@ -68,6 +68,7 @@
     "weathering.ThinIceRainMixin",
     "weathering.SandstormRainMixin",
     "weathering.LeafPileTwinMixin",
+    "moonlight.DynamicLeavesTypeMixin",
     "cif.FishingNetTrapMixin",
     "ie.FurnaceHandlerUpgradesMixin",
     "ie.SampleDrillUpgradesMixin",

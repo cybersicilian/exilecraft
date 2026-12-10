@@ -305,6 +305,7 @@
   },
   {
    "item": "oritech:laser_mirror",
+   "fork": true,
    "id": "oritech:crafting/laser_mirror",
    "pattern": [
     "sLLLs",
@@ -321,6 +322,7 @@
   },
   {
    "item": "oritech:laser_receiver",
+   "fork": true,
    "id": "oritech:crafting/laser_receiver",
    "pattern": [
     "wwwwww",

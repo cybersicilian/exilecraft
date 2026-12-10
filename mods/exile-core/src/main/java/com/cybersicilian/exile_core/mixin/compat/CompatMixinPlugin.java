@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * ({@code pack} is Sophisticated Backpacks, {@code firstaid} First Aid New, {@code ae2} Applied
  * Energistics 2, {@code extendedae} ExtendedAE, {@code computercraft} CC: Tweaked, {@code goety} Goety, {@code jumpoverfences} Jump Over Fences,
  * {@code vitae} Neo Vitae, {@code botania} Botania, {@code celestech} CelesTech,
- * {@code weathering} Immersive Weathering, {@code paraglider} Paragliders, {@code ars} Ars Nouveau,
+ * {@code weathering} Immersive Weathering, {@code moonlight} Moonlight (block sets: Every Compat, IW), {@code paraglider} Paragliders, {@code ars} Ars Nouveau,
  * {@code cif} Create: Integrated Farming, {@code create} Create, {@code irons} Iron's Spells 'n Spellbooks, {@code oritech} Oritech,
  * {@code sodium} Sodium, {@code flywheel} Flywheel: paint's draw paths, #1554; {@code iris} Iris: the globe's sky in
  * shader packs, docs/sky.md; {@code perception} Perception and {@code monsterexpansion} Monster Expansion: Bravery; {@code quark} Quark: its Extract keeps out of locked rows; {@code sereneseasons} Serene Seasons and {@code dynamictrees} Dynamic
@@ -32,6 +32,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String VITAE = "com.cybersicilian.exile_core.mixin.compat.vitae.";
     private static final String BOTANIA = "com.cybersicilian.exile_core.mixin.compat.botania.";
     private static final String WEATHERING = "com.cybersicilian.exile_core.mixin.compat.weathering.";
+    private static final String MOONLIGHT = "com.cybersicilian.exile_core.mixin.compat.moonlight.";
     private static final String CELESTECH = "com.cybersicilian.exile_core.mixin.compat.celestech.";
     private static final String ARS = "com.cybersicilian.exile_core.mixin.compat.ars.";
     private static final String PARAGLIDER = "com.cybersicilian.exile_core.mixin.compat.paraglider.";
@@ -70,6 +71,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(VITAE)) return loaded("neovitae");
         if (mixinClassName.startsWith(BOTANIA)) return loaded("botania");
         if (mixinClassName.startsWith(WEATHERING)) return loaded("immersive_weathering");
+        if (mixinClassName.startsWith(MOONLIGHT)) return loaded("moonlight");
         if (mixinClassName.startsWith(CELESTECH)) return loaded("celestech");
         if (mixinClassName.startsWith(ARS)) return loaded("ars_nouveau");
         if (mixinClassName.startsWith(PARAGLIDER)) return loaded("paraglider");
