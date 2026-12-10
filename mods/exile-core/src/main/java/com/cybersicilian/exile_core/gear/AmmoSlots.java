@@ -106,6 +106,13 @@ public final class AmmoSlots {
         return moved;
     }
 
+    /** Sizes every kind's row to the player's perks now, not at the next second's check (a trial loadout's perks, #2076). */
+    public static void refresh(ServerPlayer player) {
+        if (store == null) return;
+        int slots = slotsFor(player);
+        for (Ammo.Kind kind : Ammo.Kind.values()) store.resize(player, kind, slots);
+    }
+
     /** Slots of each kind this player should have, from their perks. */
     public static int slotsFor(ServerPlayer player) {
         return Ammo.slots(perk -> ExileSkills.has(player, perk));
@@ -128,9 +135,7 @@ public final class AmmoSlots {
 
         @SubscribeEvent
         public void onTick(PlayerTickEvent.Post event) {
-            if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
-            int slots = slotsFor(p);
-            for (Ammo.Kind kind : Ammo.Kind.values()) store.resize(p, kind, slots);
+            if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) refresh(p);
         }
     }
 }
