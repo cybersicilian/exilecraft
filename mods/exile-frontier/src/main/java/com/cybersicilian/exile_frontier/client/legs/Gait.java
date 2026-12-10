@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.client.legs;
 
 import com.cybersicilian.exile_frontier.boss.parts.BodyTurn;
+import com.cybersicilian.exile_frontier.boss.parts.Parted;
+import com.cybersicilian.exile_frontier.boss.parts.Sag;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -29,7 +31,8 @@ import software.bernie.geckolib.model.GeoModel;
  *
  * <p>The body's frame is rebuilt as GeckoLib's entity renderer draws it: position, the entity's scale, its
  * {@link BodyTurn}, the body yaw (180 - yaw about Y), GeckoLib's 0.01 lift, then the bones from the root down to the
- * legs' parent. Client only. Call {@link #pose} from the model's {@code setCustomAnimations}, after the clips; its
+ * legs' parent, with a parted body's sag on its lost legs ({@link Sag}) after the yaw, so the feet it has left stay
+ * planted while the body sinks and lists over them. Client only. Call {@link #pose} from the model's {@code setCustomAnimations}, after the clips; its
  * weight blends the planted legs over the clips' pose (0 leaves the clips alone: a leap, a fall, a gesture).
  */
 public final class Gait {
@@ -177,7 +180,13 @@ public final class Gait {
             m.translate((float) f.x / scale, (float) f.y / scale, (float) f.z / scale).rotate(turn.bodyTurn(partial));
         }
         float yaw = Mth.rotLerp(partial, mob.yBodyRotO, mob.yBodyRot);
-        return m.rotateY((180.0F - yaw) * Mth.DEG_TO_RAD).translate(0.0F, 0.01F, 0.0F).scale(1.0F / 16.0F);
+        m.rotateY((180.0F - yaw) * Mth.DEG_TO_RAD);
+        if (mob instanceof Parted parted) { // its lost legs hang its body as the renderer draws it (#2737)
+            Sag.Pose hang = Sag.pose(parted, partial);
+            if (!hang.none()) m.translate(0.0F, -hang.drop() / 16.0F, 0.0F).rotateZ(hang.roll() * Mth.DEG_TO_RAD)
+                    .rotateX(-hang.pitch() * Mth.DEG_TO_RAD);
+        }
+        return m.translate(0.0F, 0.01F, 0.0F).scale(1.0F / 16.0F);
     }
 
     /** The bones from the root down to {@code body}, root first; empty if the model has no such bone. */

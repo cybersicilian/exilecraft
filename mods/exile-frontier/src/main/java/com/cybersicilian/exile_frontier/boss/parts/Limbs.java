@@ -22,9 +22,11 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li>it reels for {@link Loss#reel} ticks, starting nothing (a boss holds as through a wind-up), and the drawn body
  *   rocks back ({@code Cracks.flinch});</li>
- *   <li>a leg slows it by its {@link Loss#slow} (all lost limbs summed, at most {@link #MOST_SLOW}), and the drawn body
- *   leans toward the side it lost legs on, {@link #LEAN} degrees a leg up to {@link #MOST_LEAN} (a biped on a knee
- *   doesn't lean: it is propped on its crutch arm). The slow is the pace of a mob that walks as it always has; where a
+ *   <li>a leg slows it by its {@link Loss#slow} (all lost limbs summed, at most {@link #MOST_SLOW}), and its body
+ *   hangs on the legs it has left ({@link Sag}, drawn and hitboxes alike): a body of many legs lists toward the side it
+ *   lost them on, sinks, and with too many gone lies on its belly or rolls onto that side (#2737); one of few legs leans
+ *   {@link #LEAN} degrees a leg up to {@link #MOST_LEAN}; a biped that kneels doesn't lean (it is propped on its crutch
+ *   arm). The slow is the pace of a mob that walks as it always has; where a
  *   stride is worked out for how it is now (a hobble, a crawl: {@link Gait#travel}), the stride sets the pace and the
  *   slow does nothing (#2738);</li>
  *   <li>a move is gone once every limb that makes it is lost ({@link #can}): one arm's swing ends with that arm, a slam

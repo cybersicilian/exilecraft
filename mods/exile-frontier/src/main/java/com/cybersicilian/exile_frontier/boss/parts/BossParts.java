@@ -535,10 +535,16 @@ public final class BossParts {
         return boss.position().add(off);
     }
 
-    /** A bone's place in the model (blocks, unscaled) as its fallen body lies, or as it is while it stands ({@link Gait}). */
+    /**
+     * A bone's place in the model (blocks, unscaled) as its fallen body lies ({@link Gait}), as its lost legs hang it
+     * ({@link Sag}), or as it is while it stands whole.
+     */
     private Vec3 fallen(Vec3 local) {
-        Gait gait = boss instanceof Parted p ? p.gait() : null;
-        return gait == null ? local : gait.turn(local, 1.0F);
+        if (!(boss instanceof Parted p)) return local;
+        Gait gait = p.gait();
+        if (gait != null) return gait.turn(local, 1.0F);
+        Sag.Pose hang = Sag.target(p);
+        return hang.none() ? local : hang.apply(local);
     }
 
     /**

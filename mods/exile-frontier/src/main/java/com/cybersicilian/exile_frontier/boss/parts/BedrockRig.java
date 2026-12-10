@@ -88,6 +88,27 @@ public final class BedrockRig {
         return box;
     }
 
+    /** Bone {@code name} (Bedrock pixels and degrees), or null when the model has none. */
+    public @Nullable Bone bone(String name) {
+        return bones.get(name);
+    }
+
+    /**
+     * Each bone's own cubes as one box (Bedrock pixels), for every bone not in or under the bones in {@code stop}: the
+     * body without its legs, cube by cube, so a corner is one the model really has ({@link Sag}).
+     */
+    public List<AABB> boxes(Set<String> stop) {
+        List<AABB> out = new ArrayList<>();
+        for (Map.Entry<String, AABB> e : own.entrySet()) {
+            boolean under = false;
+            for (Bone b = bones.get(e.getKey()); b != null && !under; b = b.parent() == null ? null : bones.get(b.parent())) {
+                under = stop.contains(b.name());
+            }
+            if (!under) out.add(e.getValue());
+        }
+        return out;
+    }
+
     /**
      * A fresh pose player with every clip registered under its short name ({@code maul_slam}) and a centre marker
      * ({@link #CENTRE}) under each bone in {@code centres}, at the middle of the given box (Bedrock pixels).

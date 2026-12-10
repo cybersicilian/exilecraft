@@ -25,7 +25,8 @@ import software.bernie.geckolib.animation.RawAnimation;
  * The Splinter Matriarch's body: her monster parts ({@link #PARTS}) and her clips' controllers, kept beside her
  * entity so it holds only her behaviour. Hits on her head, thorax and abdomen are plain; the Splinter Core is a weak
  * spot (×2); each of the five spires breaks at 4% of her health taken on it, and each of her eight legs at 3%, snapping
- * off at the hip: every leg lost slows her and leans her toward that side ({@link #LIMBS}).
+ * off at the hip: every leg lost slows her, lists her toward that side and sinks her; with four gone she lies on her
+ * belly, and with one side's four gone she rolls onto it, dragged by the legs she has left ({@link #LIMBS}, {@code Sag}).
  */
 final class MatriarchBody {
     /** Her own particles (boss_particles/splinter_matriarch.json). */
@@ -51,7 +52,7 @@ final class MatriarchBody {
     static final BossParts.Spec PARTS = new BossParts.Spec(
             ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "splinter_matriarch"), 1.0F, hitboxes(), zones(),
             Blocks.PURPLE_TERRACOTTA.defaultBlockState(), SoundEvents.AMETHYST_BLOCK_HIT, SoundEvents.AMETHYST_CLUSTER_BREAK);
-    /** Every leg she loses slows her by 6% of her speed, and she leans toward the side she lost it on. */
+    /** Every leg she loses slows her by 6% of her speed, and her body hangs on the rest ({@code Sag}, #2737). */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
             .legs(0.06F, "leg_l1_femur", "leg_l2_femur", "leg_l3_femur", "leg_l4_femur",
                     "leg_r1_femur", "leg_r2_femur", "leg_r3_femur", "leg_r4_femur")

@@ -35,6 +35,9 @@ import software.bernie.geckolib.animation.RawAnimation;
  *   a haul lost. It turns slowly on its arms ({@link #PRONE_TURN}), shoves no one and is shoved by no one, steps up no
  *   more than a block, and its box is as low as it lies ({@link #dimensions}). It strikes only from the floor
  *   ({@link #STRIKE}).</li>
+ *   <li><b>Sagging</b> (a many-legged body that doesn't kneel, some of its legs lost): it lists toward the side it
+ *   lost them on, sinks toward the floor and, with too many gone, lies on its belly or rolls onto that side, dragged by
+ *   the legs it has left ({@link Sag}, #2737).</li>
  * </ul>
  * The body is turned whole on every client and on the server's hitboxes alike ({@link #turn}), so a hitbox lies where
  * its part is drawn. The clips are {@code tools/textures/kneel.py}'s and {@code gait.py}'s.
@@ -62,6 +65,8 @@ public final class Gait {
     private Limbs.Stance stance = Limbs.Stance.STAND, before = Limbs.Stance.STAND;
     private int sinceMoved = RESTING;
     private boolean lay;
+    /** How its many legs' losses hang its body ({@link Sag}), eased a tick at a time; null before its first tick. */
+    private @Nullable Sag.Pose sag, sagO;
 
     /** When it fell (game time), synced; {@link #NEVER} while it hasn't (or loaded fallen: it lies propped). */
     public interface GameClock {
@@ -140,8 +145,18 @@ public final class Gait {
      */
     public Vec3 turn(Vec3 local, float partial) {
         Fall shape = shape();
-        if (shape == null || !prone() || !shape.lies()) return local;
-        return shape.apply(local, pitch(partial), drop(partial));
+        if (shape != null && prone() && shape.lies()) return shape.apply(local, pitch(partial), drop(partial));
+        Sag.Pose hang = sag(partial);
+        return hang.none() ? local : hang.apply(local); // many legs lost: it lists, sags or lies on its side (#2737)
+    }
+
+    /**
+     * How its lost legs hang its body this frame ({@link Sag}): eased toward what they leave it, so a leg snapping off
+     * drops it over a few ticks rather than at once; the same on every client and on the server's hitboxes.
+     */
+    public Sag.Pose sag(float partial) {
+        if (sag == null || sagO == null) return Sag.target(parted);
+        return sagO.toward(sag, partial);
     }
 
     /** Whether {@code target} lies within {@code half} degrees of its facing: fallen, it strikes only where it faces. */
@@ -162,8 +177,25 @@ public final class Gait {
             lay = lies;
             mob.refreshDimensions();
         }
+        Sag.Pose target = Sag.target(parted);
+        sagO = sag == null ? target : sag;
+        sag = sag == null ? target : sag.toward(target, Sag.EASE);
         sinceMoved = Mth.lengthSquared(mob.getX() - mob.xo, mob.getZ() - mob.zo) > 1.0E-5 ? 0 : Math.min(RESTING, sinceMoved + 1);
         if (mob.level() instanceof ServerLevel level && now != Limbs.Stance.STAND && moving()) scrape(level);
+        if (mob.level() instanceof ServerLevel level && now == Limbs.Stance.STAND && sag.rests() && sinceMoved == 0
+                && mob.tickCount % DRAG == 0) drag(level);
+    }
+
+    /** Ticks between the scrapes of a body dragged on its belly or side by the legs it has left. */
+    private static final int DRAG = 8;
+
+    /** Server: a many-legged body down on the floor ({@link Sag}) scrapes along it as its legs drag it: dust, low. */
+    private void drag(ServerLevel level) {
+        BossParts.Spec spec = parted.parts().spec();
+        double w = mob.getBbWidth() * 0.4;
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, spec.debris()), mob.getX(), mob.getY() + 0.1,
+                mob.getZ(), 5, w, 0.05, w, 0.03);
+        mob.playSound(spec.crack(), 0.6F, 0.45F + mob.getRandom().nextFloat() * 0.1F);
     }
 
     /** Its box: as low as its body lies, once it has hit the floor. */

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.boss.parts.Fall;
 import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.Parted;
+import com.cybersicilian.exile_frontier.boss.parts.Sag;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -13,7 +14,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -33,8 +33,8 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
  * is a {@link GlowStrength} sets each bone's glow (molten seams that breathe), and that of its heat sheet if it has
  * one ({@link HeatSheet}: iron that heats, drawn over the skin, never cut from it). A {@link BodyTurn} is drawn turned
  * (a climber on a wall or ceiling). A move cut short on its "action" controller eases into the next pose instead of
- * jumping ({@link CutBlendClient}). A parted mob that has lost legs leans toward that side, and rocks back as a part
- * breaks ({@link Limbs}); one fallen on its face is drawn lying as its hitboxes lie ({@link Gait}). A bone scaled to
+ * jumping ({@link CutBlendClient}). A parted mob that has lost legs lists, sags or rolls toward that side ({@link Sag}),
+ * and rocks back as a part breaks ({@link Limbs}); one fallen on its face is drawn lying as its hitboxes lie ({@link Gait}). A bone scaled to
  * nothing is not drawn at all ({@link #renderCubesOfBone}). Each boss brings only its {@link GeoModel} and shadow.
  */
 public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntityRenderer<T> {
@@ -175,24 +175,24 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
     private static final float FLINCH = 7.0F;
 
     /**
-     * A parted mob drawn hurt, about its feet: it leans toward the side it has lost legs on ({@link Limbs#LEAN} a leg),
-     * and rocks back as a part breaks ({@code Cracks.flinch}). A biped down on a knee leans on nothing: its crutch arm
-     * is planted where {@code kneel.py} solved it with the body upright, and its hitboxes stand upright too (#2738).
+     * A parted mob drawn hurt, about its feet: its lost legs hang it ({@link Sag}: it lists toward the side it lost them
+     * on, sinks, lies on its belly or rolls onto that side, as its hitboxes do), and it rocks back as a part breaks
+     * ({@code Cracks.flinch}). A biped that kneels doesn't sag: down on a knee its crutch arm is planted where
+     * {@code kneel.py} solved it with the body upright, and its hitboxes stand upright too (#2738); fallen it lies
+     * ({@link #fallen}).
      */
     private void applyWounds(Parted parted, PoseStack pose, float partial) {
         Gait gait = parted.gait();
-        float lean = 0.0F;
-        boolean fallen = gait != null && gait.prone();
-        if (fallen) fallen(gait, pose, partial); // lying, it leans on nothing
-        boolean crutched = parted.limbs().kneeling(parted.parts()); // on its crutch arm, or on both knees
-        for (Limbs.Loss loss : parted.limbs().losses()) {
-            if (fallen || crutched || loss.kind() != Limbs.Kind.LEG || !parted.parts().broken(loss.zone())) continue;
-            float side = getGeoModel().getBone(loss.zone()).map(GeoBone::getPivotX).orElse(0.0F);
-            lean -= Math.signum(side) * Limbs.LEAN; // a turn about +z lifts GeckoLib's +x, so the lost side drops
+        if (gait != null && gait.prone()) fallen(gait, pose, partial); // lying, it hangs on nothing
+        else {
+            Sag.Pose hang = Sag.pose(parted, partial);
+            if (!hang.none()) {
+                pose.translate(0.0F, -hang.drop() / 16.0F, 0.0F);
+                pose.mulPose(Axis.ZP.rotationDegrees(hang.roll())); // a turn about +z lifts GeckoLib's +x
+                pose.mulPose(Axis.XP.rotationDegrees(-hang.pitch())); // the front is -z: negative tips the nose down
+            }
         }
-        lean = Mth.clamp(lean, -Limbs.MOST_LEAN, Limbs.MOST_LEAN);
         float flinch = parted.cracks().flinch(partial) * FLINCH;
-        if (lean != 0) pose.mulPose(Axis.ZP.rotationDegrees(lean));
         if (flinch != 0) pose.mulPose(Axis.XP.rotationDegrees(flinch)); // the front is -z, so +x tips the top back
     }
 
