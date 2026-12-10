@@ -225,7 +225,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 08:11 MST** · local-agent-mode-eng-journal · `h-de5787` — The SpacetimeDB toy published to Maincloud on Ian's word, measured from plain Java and deleted by its identity (Ian confirmed; the other three databases untouched). **Next:** #1754 the realm rules in Rust with golden fixtures; then #1755, which reads the real charge from the dashboard and tries rewind.
 <!-- /composite:deltas -->
 
