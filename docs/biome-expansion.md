@@ -192,8 +192,18 @@ pass. The three biomes are written by `mods/exile-wilderness/tools/gen_ring_biom
 - **Summit Scree**: jagged peaks' features; loose ground of gravel, andesite, tuff and snow-block snowfields, one to
   three deep; goats; no trees.
 
-Not built: the scree run itself (a fast slide down loose scree) and snowmelt water need a mechanic of their own, and
-the alpine herbs are not yet alchemy reagents (#1668 stays open for them).
+The verbs (2026-12-10, uncompiled; rules in exile-rules `world/Heights` with `HeightsTest`, game side in
+exile-wilderness `world/heights/HeightsEvents`):
+
+- **Scree run.** Sprinting downhill over loose scree (`#exile_wilderness:scree`: gravel, andesite, tuff) in Summit
+  Scree adds 30% speed for each block the ground falls under the next step, up to 60% (two blocks; a cliff is a fall),
+  and kicks up grit. Sneaking digs the heels in and stops it. A transient speed modifier, gone the tick the run ends.
+- **Snowmelt.** In any of the three bands, an empty bucket on a snow block takes the block as a bucket of water, and a
+  glass bottle draws a water bottle from it, by day, under open sky, outside winter (the local season). Otherwise it
+  is frozen hard and says so.
+- **Alpine herbs.** Snow gentian ends on Hearthblood (cold resistance), hoarfrost grass on Surefoot (full speed through
+  snow), the Christmas rose (hellebore, an old purge) on Purging (exile-wilderness `alchemy_ingredients/alpine.json`,
+  checked with `tools/pack-audit/alchemy_walks.py`).
 
 ### 3e. Cave biomes by depth (#1669)
 

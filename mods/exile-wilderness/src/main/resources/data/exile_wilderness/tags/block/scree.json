@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:gravel",
+    "minecraft:andesite",
+    "minecraft:tuff",
+    {"id": "#c:gravels", "required": false}
+  ]
+}

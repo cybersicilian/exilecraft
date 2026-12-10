@@ -1,0 +1,9 @@
+{
+  "_comment": "The altitude bands' herbs on the Alchemy map (#1668): Alpine Whispers' flowers that grow in Alpine Tundra, each a brew of the heights. Snow gentian, a warming bitter, ends on Hearthblood (cold resistance); hoarfrost grass, the grass of the snowfields, on Surefoot (full speed through snow); the Christmas rose, hellebore, an old purge, on Purging. Checked with tools/pack-audit/alchemy_walks.py. Each needs its name in Exile Core's lang (exile_core.alchemy.ingredient.<key>).",
+  "_targets": {"snow_gentian": "tincture/hearthblood_draught", "hoarfrost_grass": "tincture/surefoot_draught", "christmas_rose": "tincture/purging_draught"},
+  "ingredients": {
+    "snow_gentian": { "items": ["alpinewhispers:snow_gentian"], "path": [[-0.9, 1.4], [0.4, 1.6]] },
+    "hoarfrost_grass": { "items": ["alpinewhispers:hoarfrost_grass", "alpinewhispers:tall_hoarfrost_grass"], "path": [[1.6, 0.3], [1.3, -2.0]] },
+    "christmas_rose": { "items": ["alpinewhispers:christmas_rose"], "path": [[0.8, 0.4], [-0.8, 0.9]] }
+  }
+}
