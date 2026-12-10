@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.WeakHashMap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -34,11 +35,18 @@ import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
  *
  * <p>Mirrors never leave that slot by any path we know of; as a backstop, one found loose (in the inventory, on the
  * cursor or as a dropped item) is deleted.
+ *
+ * <p>The check runs every tick, but the plan only when something moved: a cheap hash of the hosts' parts and the worn
+ * mirrors (item, count, components, link) is compared with the one left by the last pass, so a part used up or a host
+ * swapped is synced the same tick, and an unchanged loadout costs a hash, not a plan and a copy per mirror. A full
+ * plan still runs every {@link #SWEEP_TICKS} as a backstop against a hash collision (#2261 item 1).
  */
 final class CuriosFusedMirrors {
     private static final ResourceLocation SIZE = ResourceLocation.fromNamespaceAndPath("exile_core", "fused_parts");
     private static final int SWEEP_TICKS = 20;
     private static final Mirrors<ItemStack> MIRRORS = new Mirrors<>(CuriosFusedMirrors::hash, ItemStack::isEmpty);
+    /** Each player's loadout hash after their last pass; weak, so a respawned or departed player's entry goes. */
+    private static final Map<ServerPlayer, Long> LAST = new WeakHashMap<>();
 
     private CuriosFusedMirrors() {}
 
@@ -54,13 +62,32 @@ final class CuriosFusedMirrors {
 
     private static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (player.tickCount % SWEEP_TICKS == 0) sweep(player);
+        boolean sweepTick = player.tickCount % SWEEP_TICKS == 0;
+        if (sweepTick) sweep(player);
         ICuriosItemHandler curios = CuriosApi.getCuriosInventory(player).orElse(null);
         if (curios == null) return;
         ICurioStacksHandler pool = curios.getStacksHandler(AccessoryPool.POOL).orElse(null);
         ICurioStacksHandler fused = curios.getStacksHandler(AccessoryPool.FUSED).orElse(null);
         if (pool == null || fused == null) return;
-        sync(pool.getStacks(), fused);
+        IDynamicStackHandler hosts = pool.getStacks();
+        Long last = LAST.get(player);
+        if (!sweepTick && last != null && last == loadout(hosts, fused.getStacks())) return;
+        sync(hosts, fused);
+        LAST.put(player, loadout(hosts, fused.getStacks()));   // after the pass: its own writes are not a change
+    }
+
+    /** Hosts' parts by slot and the worn mirrors, folded into one hash; no copies, no maps. */
+    private static long loadout(IDynamicStackHandler hosts, IDynamicStackHandler worn) {
+        long h = hosts.getSlots();
+        for (int i = 0; i < hosts.getSlots(); i++) {
+            Fused f = hosts.getStackInSlot(i).get(AccessoryRegistry.FUSED.get());
+            if (f == null) continue;
+            h = h * 31 + i;
+            for (ItemStack part : f.parts()) h = h * 31 + hash(part);
+        }
+        h = h * 31 + worn.getSlots();
+        for (int j = 0; j < worn.getSlots(); j++) h = h * 31 + hash(worn.getStackInSlot(j));
+        return h;
     }
 
     /** One pass for the player, outside the tick (GameTests). */

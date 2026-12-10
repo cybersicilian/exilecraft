@@ -80,9 +80,8 @@ public final class BarbedCopingBlock extends HorizontalDirectionalBlock {
     }
 
     /** A creature whose head met something over it: if that was a coping's lip, it is thrown off and cut. */
-    static void onTick(EntityTickEvent.Post e) {
-        if (!(e.getEntity() instanceof LivingEntity v) || !v.verticalCollision || v.verticalCollisionBelow
-                || !(v.level() instanceof ServerLevel level) || v.isSpectator()) return;
+    static void onTick(LivingEntity v, ServerLevel level) {
+        if (!v.verticalCollision || v.verticalCollisionBelow || v.isSpectator()) return;
         AABB head = v.getBoundingBox();
         AABB touch = new AABB(head.minX, head.maxY - 0.01, head.minZ, head.maxX, head.maxY + 0.05, head.maxZ);
         int y = Mth.floor(head.maxY);

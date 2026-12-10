@@ -22,21 +22,20 @@ import org.jetbrains.annotations.Nullable;
  * a breaker in the line.
  *
  * <p>Capability lookups go through NeoForge's {@link BlockCapabilityCache} on the server: one per own face and one per
- * network end, kept until the wire network changes ({@link WireGrid#version}) and invalidated by NeoForge when the
- * block there changes. Before, every transfer looked each storage up twice (simulate, then real) (#2261 item 4).
+ * network end, invalidated by NeoForge when the block there changes; the network ends are dropped when this tile's
+ * walk of a colour goes stale ({@link WireGrid.Net}), which only a change on or beside that network does. Before,
+ * every transfer looked each storage up twice (simulate, then real), and any wire change anywhere re-walked every
+ * network (#2261 item 4).
  */
 final class WireEnergy {
     private final WireBundleBlockEntity be;
     private final int[] used = new int[24];
     private long usedTick = Long.MIN_VALUE;
-    private final int[] cachedAt = {-1, -1, -1, -1};
-    @SuppressWarnings("unchecked")
-    private final List<WireGrid.End>[] cached = new List[4];
+    private final WireGrid.Net[] nets = new WireGrid.Net[4];
     private final int[] turn = new int[4];
     @SuppressWarnings("unchecked")
     private final BlockCapabilityCache<IEnergyStorage, Direction>[] own = new BlockCapabilityCache[6];
     private final Map<WireGrid.End, BlockCapabilityCache<IEnergyStorage, Direction>> far = new HashMap<>();
-    private int capsAt = -1;
 
     WireEnergy(WireBundleBlockEntity be) { this.be = be; }
 
@@ -110,17 +109,17 @@ final class WireEnergy {
 
     private List<WireGrid.End> ends(Level level, WireColour c) {
         int i = c.ordinal();
-        if (cachedAt[i] != WireGrid.version() || cached[i] == null) {
-            cached[i] = WireGrid.inserts(level, be.getBlockPos(), c);
-            cachedAt[i] = WireGrid.version();
+        WireGrid.Net net = nets[i];
+        if (net == null || net.stale()) {
+            nets[i] = net = WireGrid.walk(level, be.getBlockPos(), c);
+            far.clear();   // ends may have left the network; NeoForge holds the dropped caches weakly
         }
-        return cached[i];
+        return net.inserts;
     }
 
     /** The storage on this tile's side {@code d}. */
     private @Nullable IEnergyStorage own(Level level, Direction d) {
         if (!(level instanceof ServerLevel server)) return neighbour(level, be.getBlockPos(), d);
-        freshCaps();
         BlockCapabilityCache<IEnergyStorage, Direction> cache = own[d.get3DDataValue()];
         if (cache == null) {
             cache = cacheAt(server, be.getBlockPos().relative(d), d.getOpposite());
@@ -132,21 +131,12 @@ final class WireEnergy {
     /** The storage at a network end, possibly on another tile. */
     private @Nullable IEnergyStorage far(Level level, WireGrid.End e) {
         if (!(level instanceof ServerLevel server)) return neighbour(level, e.wire(), e.side());
-        freshCaps();
         BlockCapabilityCache<IEnergyStorage, Direction> cache = far.get(e);
         if (cache == null) {
             cache = cacheAt(server, e.block(), e.side().getOpposite());
             far.put(e, cache);
         }
         return cache.getCapability();
-    }
-
-    /** Drops every kept lookup once the wire network has changed; NeoForge holds the dropped caches weakly. */
-    private void freshCaps() {
-        if (capsAt == WireGrid.version()) return;
-        capsAt = WireGrid.version();
-        Arrays.fill(own, null);
-        far.clear();
     }
 
     private BlockCapabilityCache<IEnergyStorage, Direction> cacheAt(ServerLevel level, BlockPos pos, Direction side) {

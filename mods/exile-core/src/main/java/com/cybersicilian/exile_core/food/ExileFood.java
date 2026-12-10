@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.food;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
+import net.minecraft.world.entity.projectile.FishingHook;
 import com.cybersicilian.exile.rules.FoodConfig;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.client.FoodClient;
@@ -167,7 +169,7 @@ public final class ExileFood {
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new FoodEvents());
         game.register(new KeenNose());
-        game.register(new TautLine());
+        EntityTicks.server(FishingHook.class, TautLine::onTick);
         game.register(new TableVerbs());   // the cuisine table effects (#2191)
         game.register(new Vessels());
         game.register(new Spicing());   // spice mix rubbed in at the smoking station (#1402)

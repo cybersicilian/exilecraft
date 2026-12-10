@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.chemistry;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile.rules.chemistry.Hydroactive;
 import com.cybersicilian.exile.rules.chemistry.Hydroactive.Reaction;
 import com.cybersicilian.exile.rules.chemistry.Hydroactive.Wet;
@@ -63,9 +64,8 @@ public final class HydroactiveMetals extends SimpleJsonResourceReloadListener {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(INSTANCE));
-        NeoForge.EVENT_BUS.addListener((EntityTickEvent.Post e) -> {
-            if (e.getEntity() instanceof ItemEntity item && item.tickCount % ITEM_POLL == 0
-                    && item.level() instanceof ServerLevel level) tickDropped(level, item);
+        EntityTicks.server(ItemEntity.class, (item, level) -> {
+            if (item.tickCount % ITEM_POLL == 0) tickDropped(level, item);
         });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % PLAYER_POLL == 0) soak(p);

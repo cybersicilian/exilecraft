@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.spellcraft;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
@@ -66,7 +67,7 @@ public final class FallenStars {
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(STAR.get());
         });
         NeoForge.EVENT_BUS.addListener(FallenStars::playerTick);
-        NeoForge.EVENT_BUS.addListener(FallenStars::starTick);
+        EntityTicks.server(ItemEntity.class, FallenStars::starTick);
     }
 
     /** Whether spells cast by {@code e} are weakened by a mana flask. */
@@ -117,9 +118,8 @@ public final class FallenStars {
     }
 
     /** A star on the ground fades once it is day. */
-    private static void starTick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ItemEntity item) || item.tickCount % 20 != 0) return;
-        if (!(item.level() instanceof ServerLevel level) || !item.getItem().is(STAR.get())) return;
+    private static void starTick(ItemEntity item, ServerLevel level) {
+        if (item.tickCount % 20 != 0 || !item.getItem().is(STAR.get())) return;
         if (fades(level)) {
             level.sendParticles(ParticleTypes.END_ROD, item.getX(), item.getY() + .3, item.getZ(), 6, .1, .2, .1, .01);
             item.discard();

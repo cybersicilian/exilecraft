@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
+import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile_core.stamina.Stamina;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -40,6 +42,8 @@ public final class FlaskVerbs {
     private final Map<LivingEntity, long[]> knocked = new WeakHashMap<>();
 
     public FlaskVerbs() {
+        EntityTicks.server(AbstractArrow.class, FlaskVerbs::unflatten);
+        EntityTicks.server(LivingEntity.class, this::slam);
         Stamina.freeSwings(p -> AlchemyEffects.level(p, FURY) > 0);
     }
 
@@ -73,22 +77,21 @@ public final class FlaskVerbs {
         }
     }
 
-    @SubscribeEvent
-    public void onTick(EntityTickEvent.Post e) {
-        if (e.getEntity().level().isClientSide()) return;
-        if (e.getEntity() instanceof AbstractArrow arrow) {
-            if (arrow.getTags().contains(FLAT_TAG) && arrow.tickCount >= FLAT_TICKS) {
-                arrow.setNoGravity(false);
-                arrow.removeTag(FLAT_TAG);
-            }
-        } else if (e.getEntity() instanceof LivingEntity foe && !knocked.isEmpty()) {
-            long[] slam = knocked.get(foe);
-            if (slam == null) return;
-            if (foe.level().getGameTime() > slam[0] || !foe.isAlive()) knocked.remove(foe);
-            else if (foe.horizontalCollision) {
-                knocked.remove(foe);
-                foe.hurt(foe.damageSources().flyIntoWall(), 2f * slam[1]);
-            }
+    private static void unflatten(AbstractArrow arrow, ServerLevel level) {
+        if (arrow.getTags().contains(FLAT_TAG) && arrow.tickCount >= FLAT_TICKS) {
+            arrow.setNoGravity(false);
+            arrow.removeTag(FLAT_TAG);
+        }
+    }
+
+    private void slam(LivingEntity foe, ServerLevel level) {
+        if (knocked.isEmpty()) return;
+        long[] slam = knocked.get(foe);
+        if (slam == null) return;
+        if (level.getGameTime() > slam[0] || !foe.isAlive()) knocked.remove(foe);
+        else if (foe.horizontalCollision) {
+            knocked.remove(foe);
+            foe.hurt(foe.damageSources().flyIntoWall(), 2f * slam[1]);
         }
     }
 

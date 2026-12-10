@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
+import net.minecraft.world.entity.LivingEntity;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -78,6 +80,6 @@ public final class DefenseRegistry {
             if (e.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) e.accept(BARBED_COPING_ITEM);
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(RUMBLE_SAC);
         });
-        NeoForge.EVENT_BUS.addListener(BarbedCopingBlock::onTick);
+        EntityTicks.server(LivingEntity.class, BarbedCopingBlock::onTick);
     }
 }

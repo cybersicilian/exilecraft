@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.spellcraft;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
+import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.common.NeoForge;
@@ -16,11 +18,10 @@ final class StainTicks {
     private static final int EVERY = 20;
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(StainTicks::tick);
+        EntityTicks.server(LivingEntity.class, StainTicks::tick);
     }
 
-    private static void tick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof LivingEntity e) || e.level().isClientSide) return;
+    private static void tick(LivingEntity e, ServerLevel level) {
         if ((e.tickCount + e.getId()) % EVERY != 0 || !e.isAlive()) return;
         if (e.isInWaterRainOrBubble()) Stains.apply(e, Stain.WET);
     }

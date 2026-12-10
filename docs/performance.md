@@ -244,6 +244,18 @@ Left, with reasons on their issues: Curios
 mirrors (#2261 item 1, dupe-sensitive), per-network wire versions (#2261
 item 4, second half) and the EntityTick dispatcher (#2261 item 7). Measure the pass with #1332.
 
+**9 Dec 2026, #2261 closed (not compiled, not measured).** The fifth pass's leftovers:
+
+| Change | Cost it removes | Where |
+|---|---|---|
+| Fused mirrors planned only when a cheap hash of the hosts' parts and the worn mirrors changed (checked every tick; a full plan every second as a collision backstop) | the whole mirror plan per player per tick: Curios lookups, a TreeMap, an `ItemStack.copy` per mirror (item 1) | exile-core `CuriosFusedMirrors` |
+| Wire walks kept per network (`WireGrid.Net`): a wire change stales only the walks on it or beside it; a tile back from a chunk load stales its neighbours' | one wire change anywhere re-walked every source's network (item 4, second half) | exile-core `WireGrid`, `WireEnergy`, `WireBundleBlockEntity` |
+| Exile Core's thirteen `EntityTickEvent.Post` hooks behind one listener: the client side returns at once, the server matches an entity's class once (`ClassValue`) | fourteen listeners per entity per tick on both sides, each failing an `instanceof` (item 7) | exile-core `event/EntityTicks` |
+
+Kept: item 9 (`KeyContexts.refresh` already arbitrates only on change; the rules' `when` tests read more than held
+items, screen, vehicle and ground). Item 8 is #1880. The other mods' entity tick hooks (Frontier, Tinkers, Wilderness)
+stay on the bus; they can move onto `EntityTicks` when next touched.
+
 **9 Dec 2026, #1394 closed (not compiled, not measured).** Quark's per-event wrappers: the fifth pass misread Zeta. Its
 wrapper function comes from a per-event-class map, so every handler of one Zeta event already shares it. Exile Compat
 `ZETA_SHARED_WRAPPERS` (`zeta.SharedWrappers`) puts one memo in front of each function: the handlers of one NeoForge

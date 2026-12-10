@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food;
 
+import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile_core.mixin.FishingHookAccess;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -15,9 +16,8 @@ public final class TautLine {
     /** The bite is topped back up to this many ticks before it can run out. */
     static final int HOLD = 5;
 
-    @SubscribeEvent
-    public void onTick(EntityTickEvent.Post e) {
-        if (!(e.getEntity() instanceof FishingHook hook) || hook.level().isClientSide()) return;
+    /** Every server tick of a fishing hook, routed by {@code EntityTicks}. */
+    static void onTick(FishingHook hook, ServerLevel level) {
         FishingHookAccess bite = (FishingHookAccess) hook;
         int left = bite.exile$nibble();
         if (left <= 0 || left > HOLD) return;

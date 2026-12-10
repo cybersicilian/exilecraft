@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.automata;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
+import net.minecraft.world.entity.Mob;
 import com.cybersicilian.exile.rules.automata.Automaton;
 import com.cybersicilian.exile.rules.automata.Automaton.Duty;
 import com.cybersicilian.exile_core.ExileCore;
@@ -113,7 +115,7 @@ public final class Automata {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(AutomataGameTest.class));
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new CellSlot());
-        game.register(new AutomataWork());
+        EntityTicks.server(Mob.class, AutomataWork::onTick);
         game.register(new NoVillagerGolems());
         game.register(new GolemPresses());
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.automata.client.AutomataClient.init(modBus);

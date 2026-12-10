@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile.rules.body.Sickness;
@@ -73,7 +74,7 @@ final class AlchemyInstants {
     private AlchemyInstants() {}
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(AlchemyInstants::tick);
+        EntityTicks.server(LivingEntity.class, AlchemyInstants::tick);
     }
 
     /** Runs {@code action} for a drinker (or a player caught in a splash); false when this build doesn't know it. */
@@ -260,8 +261,8 @@ final class AlchemyInstants {
     }
 
     /** Once a second: broody hens keep laying, herds close on their bellwether, mirages fade. */
-    private static void tick(EntityTickEvent.Post e) {
-        if (!(e.getEntity() instanceof LivingEntity l) || !(l.level() instanceof ServerLevel level) || l.tickCount % 20 != 0) return;
+    private static void tick(LivingEntity l, ServerLevel level) {
+        if (l.tickCount % 20 != 0) return;
         long now = level.getGameTime();
         if (l instanceof Chicken hen && BROODY.containsKey(hen)) {
             if (BROODY.get(hen) <= now) BROODY.remove(hen);

@@ -38,6 +38,8 @@ public class WireBundleBlockEntity extends BlockEntity {
     private @Nullable BlockState facade;
     private @Nullable FacadeKind kind;
     private boolean stale = true;
+    /** False until the first relink after load, which tells the wire grid the tile is back (#2261 item 4). */
+    private boolean linked;
     private final WireEnergy energy = new WireEnergy(this);
 
     public WireBundleBlockEntity(BlockPos pos, BlockState state) {
@@ -99,7 +101,7 @@ public class WireBundleBlockEntity extends BlockEntity {
 
     /** Colours or modes changed: work the links out again and tell the neighbours, which do the same. */
     private void rewired() {
-        WireGrid.bump();
+        if (level != null) WireGrid.bump(level, worldPosition);
         relink();
         changed();
         if (level != null && !level.isClientSide) level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
@@ -124,9 +126,15 @@ public class WireBundleBlockEntity extends BlockEntity {
             }
             next |= WireLook.pack(c, wires, blocks);
         }
-        if (next == links) return;
+        boolean first = !linked;
+        linked = true;
+        if (next == links) {
+            // back from a chunk load: a network walked while this tile was unloaded stopped at it
+            if (first) WireGrid.bump(level, worldPosition);
+            return;
+        }
         links = next;
-        WireGrid.bump();
+        WireGrid.bump(level, worldPosition);
         level.invalidateCapabilities(worldPosition);
         changed();
     }
@@ -144,7 +152,7 @@ public class WireBundleBlockEntity extends BlockEntity {
     @Override
     public void setRemoved() {
         super.setRemoved();
-        WireGrid.bump();
+        if (level != null) WireGrid.bump(level, worldPosition);
         WireReveal.untrack(worldPosition);
     }
 

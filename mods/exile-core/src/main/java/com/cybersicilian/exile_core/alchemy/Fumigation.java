@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.world.weather.Sky;
@@ -36,12 +37,11 @@ public final class Fumigation {
     private Fumigation() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(Fumigation::onTick);
+        EntityTicks.server(AreaEffectCloud.class, Fumigation::onTick);
     }
 
-    private static void onTick(EntityTickEvent.Post e) {
-        if (!(e.getEntity() instanceof AreaEffectCloud cloud) || cloud.tickCount % EVERY != 0 || cloud.isWaiting()
-                || !(cloud.level() instanceof ServerLevel level)) return;
+    private static void onTick(AreaEffectCloud cloud, ServerLevel level) {
+        if (cloud.tickCount % EVERY != 0 || cloud.isWaiting()) return;
         if (!(cloud.getOwner() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, FUMIGATION)) return;
         BlockPos at = cloud.blockPosition();
         if (level.canSeeSky(at)) drift(level, cloud);

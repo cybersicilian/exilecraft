@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.Comparator;
 import java.util.Map;
@@ -56,7 +57,7 @@ public final class ReagentOils {
     private ReagentOils() {}
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(ReagentOils::tick);
+        EntityTicks.server(LivingEntity.class, ReagentOils::tick);
         NeoForge.EVENT_BUS.addListener(ReagentOils::onTarget);
     }
 
@@ -118,9 +119,8 @@ public final class ReagentOils {
     }
 
     /** Once a second: corroded armour comes back, muddled creatures come to. */
-    private static void tick(EntityTickEvent.Post e) {
-        if ((CORRODED.isEmpty() && MUDDLED.isEmpty()) || !(e.getEntity() instanceof LivingEntity l)
-                || !(l.level() instanceof ServerLevel level) || l.tickCount % 20 != 0) return;
+    private static void tick(LivingEntity l, ServerLevel level) {
+        if ((CORRODED.isEmpty() && MUDDLED.isEmpty()) || l.tickCount % 20 != 0) return;
         long now = level.getGameTime();
         Long corroded = CORRODED.get(l);
         if (corroded != null && corroded <= now) {

@@ -23,10 +23,9 @@ public final class AutomataWork {
     /** Persistent data key: ticks of work not yet paid for. */
     static final String WORKED = "exile_core:automaton_worked";
 
-    @SubscribeEvent
-    public void onTick(EntityTickEvent.Post e) {
-        if (!(e.getEntity() instanceof Mob golem) || golem.tickCount % STEP != 0
-                || !(golem.level() instanceof ServerLevel level)) return;
+    /** Every server tick of a mob, routed by {@code EntityTicks}; works once every {@link #STEP}. */
+    static void onTick(Mob golem, ServerLevel level) {
+        if (golem.tickCount % STEP != 0) return;
         Optional<Duty> duty = Automata.duty(golem);
         if (duty.isEmpty() || Automata.charge(Automata.cell(golem)) <= 0) return;
         step(golem, duty.get(), level);

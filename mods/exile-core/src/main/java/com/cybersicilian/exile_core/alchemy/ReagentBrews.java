@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.NicheActs;
 import it.unimi.dsi.fastutil.ints.IntList;
@@ -78,7 +79,7 @@ public final class ReagentBrews {
     private ReagentBrews() {}
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(ReagentBrews::keepOut);
+        EntityTicks.server(PathfinderMob.class, ReagentBrews::keepOut);
     }
 
     /** For whatever sours the land (#13): the salt wash turns {@code sour} back into {@code clean}, keeping its state. */
@@ -143,9 +144,8 @@ public final class ReagentBrews {
     }
 
     /** Every two seconds, vermin standing in a fumigated room leave it. */
-    private static void keepOut(EntityTickEvent.Post e) {
-        if (!(e.getEntity() instanceof PathfinderMob m) || m.tickCount % FUME_EVERY != 0 || !(m.level() instanceof ServerLevel level)
-                || !m.getType().is(NicheActs.VERMIN)) return;
+    private static void keepOut(PathfinderMob m, ServerLevel level) {
+        if (m.tickCount % FUME_EVERY != 0 || !m.getType().is(NicheActs.VERMIN)) return;
         if (SplashMarks.in(level, SplashMarks.Kind.FUMIGATED, m.blockPosition()) && m.getNavigation().isDone()) flee(m, m.position());
     }
 

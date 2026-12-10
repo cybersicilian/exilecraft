@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile_core.adrenaline.Adrenaline;
 import com.cybersicilian.exile_core.body.SicknessSources;
@@ -111,6 +112,7 @@ public final class DraughtVerbs {
     private final Map<UUID, Float> stored = new HashMap<>();
 
     public DraughtVerbs() {
+        EntityTicks.server(LivingEntity.class, DraughtVerbs::onEntityTick);
         Adrenaline.quickFill(p -> AlchemyEffects.level(p, ADRENAL) > 0);
         Concentrating.spellguard(p -> AlchemyEffects.level(p, FOCUS) > 0);
         ExileXp.boost(p -> AlchemyEffects.level(p, SCHOLARS) > 0 ? SCHOLAR_BOOST : 1);
@@ -257,10 +259,8 @@ public final class DraughtVerbs {
     }
 
     /** Starfire relights in water; a hounded creature leaves blood its hunter sees. */
-    @SubscribeEvent
-    public void onEntityTick(EntityTickEvent.Post e) {
-        if (STARFIRE_UNTIL.isEmpty() && HOUNDED.isEmpty() || !(e.getEntity() instanceof LivingEntity l)
-                || !(l.level() instanceof ServerLevel level)) return;
+    private static void onEntityTick(LivingEntity l, ServerLevel level) {
+        if (STARFIRE_UNTIL.isEmpty() && HOUNDED.isEmpty()) return;
         long now = level.getGameTime();
         Long fire = STARFIRE_UNTIL.get(l);
         if (fire != null) {

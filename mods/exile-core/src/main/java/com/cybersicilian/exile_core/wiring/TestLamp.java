@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Test Lamp ({@code engineering.test_lamp}, #2421): a redstone lamp touched to a wire reads the line it is held to. The
- * strand aimed at (else the tile's first colour) is walked like {@link WireGrid#inserts}, and every battery or source
+ * strand aimed at (else the tile's first colour) is walked like {@link WireGrid#walk}, and every battery or source
  * feeding it in is weighed: the lamp's glow over the wire is how full they are together. A live line sparks and chimes;
  * a dead one (nothing feeding it, or a redstone signal cutting it) gives a wisp of smoke. No text (docs/feedback.md).
  * Only on wires, so placing a lamp against anything else is untouched.

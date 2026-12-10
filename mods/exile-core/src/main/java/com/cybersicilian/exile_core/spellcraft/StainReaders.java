@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.spellcraft;
 
+import com.cybersicilian.exile_core.event.EntityTicks;
+import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile.rules.spellcraft.Reactions;
 import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
@@ -53,7 +55,7 @@ public final class StainReaders {
     static void init() {
         NeoForge.EVENT_BUS.addListener(StainReaders::onHeal);
         NeoForge.EVENT_BUS.addListener(StainReaders::onWound);
-        NeoForge.EVENT_BUS.addListener(StainReaders::tick);
+        EntityTicks.server(LivingEntity.class, StainReaders::tick);
     }
 
     /** Whether words of {@code school} on {@code target} would carry {@code fx}. */
@@ -101,8 +103,7 @@ public final class StainReaders {
         return s.getDirectEntity() == s.getEntity() || s.is(DamageTypeTags.IS_PROJECTILE);
     }
 
-    private static void tick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof LivingEntity e) || e.level().isClientSide) return;
+    private static void tick(LivingEntity e, ServerLevel level) {
         if ((e.tickCount + e.getId() + EVERY / 2) % EVERY != 0 || !e.isAlive()) return;
         if (e.level().getFluidState(e.blockPosition()).is(OILY)) Stains.apply(e, Stain.OILED);
     }
