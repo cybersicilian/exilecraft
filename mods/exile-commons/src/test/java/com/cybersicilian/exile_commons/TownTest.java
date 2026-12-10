@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
+import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.town.Mood;
@@ -63,6 +64,18 @@ class TownTest {
         assertTrue(TownGround.inColumn(0, 0, r - 1, 0));
         assertTrue(TownGround.inColumn(10, 10, 10 + 60, 10 + 60));
         assertFalse(TownGround.inColumn(0, 0, r, 1));
+    }
+
+    @Test
+    void aTownsGroundGrowsWithItsTier() {
+        // #2977: a hamlet holds 96 blocks, each tier past it 32 more; a city's ground takes in what a hamlet's can't.
+        assertEquals(TownGround.RADIUS, TownGround.radius(Tier.HAMLET.ordinal()));
+        for (Tier t : Tier.values())
+            if (t.ordinal() > 0) assertTrue(TownGround.radius(t.ordinal()) > TownGround.radius(t.ordinal() - 1));
+        assertEquals(TownGround.radius(Tier.CITY.ordinal()), TownGround.MAX_RADIUS);
+        int far = TownGround.RADIUS + 20;
+        assertFalse(TownGround.inColumn(0, 0, far, 0, TownGround.radius(Tier.HAMLET.ordinal())));
+        assertTrue(TownGround.inColumn(0, 0, far, 0, TownGround.radius(Tier.VILLAGE.ordinal())));
     }
 
     @Test

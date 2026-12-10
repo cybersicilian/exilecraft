@@ -39,7 +39,7 @@ woodcutter cuts is now the player's.
 | Roads that the realm charts and merchants walk | Via Romana roads, road gangs | Commons `world/RoadWorks`, `TownLinks`, `town/RoutePlanner` |
 | Houses, stalls and workshops raised from templates | Buildings as plans (phase 7) | #1925 |
 | A building's room counted | Commons' room scanner | Commons `room/` |
-| The town's own ground | The town column, 96 blocks round the hall, growing with the town | Commons `town/TownGround`, #524, #29 |
+| The town's own ground | The town column, 96 blocks round the hall for a hamlet, 32 more a tier | Commons `town/TownGround`, #524, #2977 |
 
 ## 3. The district
 

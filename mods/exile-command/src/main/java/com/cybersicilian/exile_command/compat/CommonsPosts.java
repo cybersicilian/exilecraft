@@ -18,12 +18,12 @@ public final class CommonsPosts {
     }
 
     /**
-     * The town's land round the post: Commons' town radius round its hall. Empty outside a town, where a post
+     * The town's land round the post: the town's ground round its hall, grown with its tier (#2977). Empty outside a town, where a post
      * can't be opened ({@link #problem}) and an open view closes ({@code Sessions}).
      */
     public static Optional<Territory> territory(ServerLevel level, BlockPos post) {
         return SettlementData.get(level.getServer()).townAt(level, post)
-                .map(t -> new Territory(t.center.getX(), t.center.getZ(), SettlementData.TOWN_RADIUS));
+                .map(t -> new Territory(t.center.getX(), t.center.getZ(), t.radius()));
     }
 
     /** The id of the town the post stands in, which keys its squads (#1049). */

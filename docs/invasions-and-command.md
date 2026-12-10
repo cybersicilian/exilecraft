@@ -71,7 +71,7 @@ its README. No Reign of Nether code is carried over, so the mod can link Commons
   view draws the edge as an optional layer, a gold band on the land above the fog (T toggles it). A view closes if
   its town is gone. The ground is a column, not a sphere, in Commons and Command alike (`town/TownGround`, #524): a
   hilltop post or a mine under the hall is still the town's. Held paper maps don't draw the edge (the post's view is
-  the map the edge is for), and the circle stays a fixed 96 blocks until towns grow (#29).
+  the map the edge is for), and the circle grows with the town: 96 blocks for a hamlet and 32 more a tier, to 192 for a city (`TownGround.radius`, #2977).
 - **Several commanders**: any number of players can use one post at once, each with their own camera and selection.
   A unit follows whoever ordered it last.
 - **Everyone else plays normally**: the view belongs to the players using a post, only while they use it.

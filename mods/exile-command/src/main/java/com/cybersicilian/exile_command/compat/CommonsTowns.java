@@ -43,10 +43,18 @@ public final class CommonsTowns {
     /** The act of a town in a place with no ring (no globe layout installed, or a ringless level): growth is not capped. */
     public static final int ANY_ACT = Integer.MAX_VALUE;
 
-    /** A town as growth sees it; {@code act} is the latest act its buildings' stages may be ({@link #ANY_ACT}: any). */
-    public record View(UUID id, BlockPos hall, String culture, VillageGrowth.Needs needs, Districts districts, int act) {
+    /**
+     * A town as growth sees it; {@code act} is the latest act its buildings' stages may be ({@link #ANY_ACT}: any) and
+     * {@code radius} its ground, grown with its tier (#2977).
+     */
+    public record View(UUID id, BlockPos hall, String culture, VillageGrowth.Needs needs, Districts districts, int act,
+                       int radius) {
+        public View(UUID id, BlockPos hall, String culture, VillageGrowth.Needs needs, Districts districts, int act) {
+            this(id, hall, culture, needs, districts, act, TownGround.RADIUS);
+        }
+
         public boolean contains(int x, int z) {
-            return TownGround.inColumn(hall.getX(), hall.getZ(), x, z);
+            return TownGround.inColumn(hall.getX(), hall.getZ(), x, z, radius);
         }
     }
 
@@ -56,7 +64,8 @@ public final class CommonsTowns {
         String dim = level.dimension().location().toString();
         for (SettlementData.Town t : SettlementData.get(level.getServer()).towns()) {
             if (!t.dimension.equals(dim)) continue;
-            out.add(new View(t.settlement.id, t.center, culture.apply(t), needs(t.settlement), t.districts, act(level, t.center)));
+            out.add(new View(t.settlement.id, t.center, culture.apply(t), needs(t.settlement), t.districts, act(level, t.center),
+                    t.radius()));
         }
         return out;
     }

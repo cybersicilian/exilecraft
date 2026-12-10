@@ -110,9 +110,14 @@ public final class SettlementData extends SavedData {
             waresDay = day;
         }
 
+        /** The town's ground, grown with its tier (#2977). */
+        public int radius() {
+            return TownGround.radius(settlement.tier.ordinal());
+        }
+
         public boolean contains(ServerLevel level, BlockPos pos) {
             return level.dimension().location().toString().equals(dimension)
-                    && TownGround.inColumn(center.getX(), center.getZ(), pos.getX(), pos.getZ());
+                    && TownGround.inColumn(center.getX(), center.getZ(), pos.getX(), pos.getZ(), radius());
         }
     }
 

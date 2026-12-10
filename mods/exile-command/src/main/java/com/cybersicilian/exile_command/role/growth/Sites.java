@@ -85,7 +85,7 @@ public final class Sites {
         Optional<Placement> byNewStreet = StreetGrowth.open(level, town, first, v.orientation(), taken, kind, quarter.isPresent(), centre, ground);
         if (byNewStreet.isPresent()) return byNewStreet;
         int tries = 0;
-        for (int ring = 0; ring * STRIDE <= com.cybersicilian.exile_commons.town.TownGround.RADIUS && tries < TRIES; ring++) {
+        for (int ring = 0; ring * STRIDE <= town.radius() && tries < TRIES; ring++) {   // the town's grown ground (#2977)
             for (int[] at : ring(centre[0], centre[1], ring * STRIDE)) {
                 if (++tries > TRIES) break;
                 for (Rotation r : facing(at, hall, v.orientation())) {
