@@ -169,7 +169,7 @@ The shatter and phase two (2026-12-03, #2047):
 Refined by Ian's cards (2026-12-03):
 
 - **Stances.** Each place she fights from has its own moves, so which strands a group leaves standing decides which of
-  her moves it faces. On her web: volley, drop-bite and brood (pluck with #2048). Off it, on a wall or the floor:
+  her moves it faces. On her web: volley, pluck, restring, drop-bite and brood. Off it, on a wall or the floor:
   pounce, venom spit, web shot and brood, and on the floor her bite. She no longer volleys from the floor or spits and
   webs from a strand (`MatriarchAttacks.fromFloor`, `MatriarchStrikes.fromWeb`).
 - **Legs are her grip** (above, under Multipart): four legs gone and she falls, so melee has its own road to Dropped
@@ -182,8 +182,21 @@ Refined by Ian's cards (2026-12-03):
 - **Drops and reveal (#2050):** Splinter Core, Shardglass 5 to 7 (it fills `c:gems/shardglass`, so the Tinkers
   material works) and the Fang at 20%; the reveal scene `splinter_matriarch_reveal` on her arrive clip's 120 ticks.
   Every kill drops the repeat amounts for now (no first-kill table yet); Unbinding waits on Exile Tinkers.
-- **Not yet:** pluck, restring and ridges (#2048: ridges blocking the stream and converge lines, and a run breaking
-  ridge); arena rules, reset and Resonance modes (#2049); the peg's own model, the Dissonant gem and coins (#2050);
+- **Pluck, restring and ridges (#2048, 2026-12-09, uncompiled):** `MatriarchStrands`. *Pluck* (on her web, both
+  phases; tried before a volley 40% of the time): she hooks the standing strand whose shadow passes within 8 blocks of
+  her target; for 30 ticks it glows from her end outward, glitter falls under it and lies along its shadow, and its
+  note bends up (four rising chimes); on the clip's 1.5 s release shards rain down the shadow, 3 blocks wide: 7 (25%)
+  to anyone on the top floor under it (a terrace over you takes it instead). *Restring* (on her web, phase one, fewer
+  than four strands, two tries a fight, a failed one spent): her spinnerets aim and the wall point sparkles for 40
+  ticks, then a new strand with two fresh pegs fires across the widest gap in her web (the bearing, of 24, farthest from
+  every standing strand); 5% of her health dealt in the window snaps the line instead. *Ridges*: a snapped strand lies
+  along the floor and terraces under it as `exile_frontier:shard_ridge` (`ShardRidgeBlock`: a full block, breaks in
+  about 0.45 s by hand, drops nothing), skipping any block a player or she stands in. A converge splinter whose line
+  meets a ridge breaks on it; her shatter-run smashes through every ridge on its path. A ridge with no living Matriarch
+  within 48 blocks crumbles (it looks every 100 ticks), so the hollow clears after the fight. Drawn with vanilla
+  amethyst for now, as her pegs are. Acts add PLUCK and RESTRING (events 83 and 84). GameTest:
+  `snappedStrandLaysARidge`.
+- **Not yet:** arena rules, reset and Resonance modes (#2049); the peg's own model, the Dissonant gem and coins (#2050);
   phase three (Dissonant). Until #13 she is called by her egg or `/summon` and strings her web where she stands.
 
 ## Animations

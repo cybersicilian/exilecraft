@@ -152,6 +152,7 @@
   "exile_frontier.bestiary.slag_regent.behaviour": "Slow, and hits very hard. A ring of flame warns of each magma wave: jump it or take a gap. At half strength it sheds its crust and lobs fire.",
   "block.exile_frontier.cast_lock": "Cast Lock",
   "block.exile_frontier.keeper_seal": "Keeper's Seal",
+  "block.exile_frontier.shard_ridge": "Shardglass Ridge",
   "item.exile_frontier.cast_key": "Cast Key",
   "exile_frontier.cast_lock.locked": "A cast-iron lock. It wants a Cast Key.",
   "exile_frontier.keeper_seal.holds": "The seal holds. It answers to the Keeper, and the Keeper still works.",

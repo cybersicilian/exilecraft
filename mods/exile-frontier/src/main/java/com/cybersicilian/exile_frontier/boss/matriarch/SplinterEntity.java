@@ -128,7 +128,7 @@ public class SplinterEntity extends Mob implements GeoEntity {
     @Override
     public void tick() {
         if (level() instanceof ServerLevel level) steer(level);
-        super.tick();
+        if (!isRemoved()) super.tick(); // broken on a ridge in its flight
     }
 
     private void steer(ServerLevel level) {
@@ -157,6 +157,12 @@ public class SplinterEntity extends Mob implements GeoEntity {
             route.poll();
         } else {
             next = at.add(to.subtract(at).normalize().scale(leg.speed()));
+        }
+        if (shielded && cut > 0.0F && ShardRidgeBlock.across(level, at, next) != null) { // a ridge on its line stops it
+            level.sendParticles(FX.get("shard"), at.x, at.y + 0.3, at.z, 8, 0.15, 0.15, 0.15, 0.08);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 2.0F, 1.6F);
+            discard();
+            return;
         }
         if (cut > 0.0F) cutAlong(level, at, next);
         face(to);

@@ -91,6 +91,8 @@ final class MatriarchWeb {
 
     private final List<Strand> strands = new ArrayList<>();
     private @Nullable Vec3 centre;
+    /** Strands she has tried to restring this fight ({@link MatriarchAttacks}: twice a phase at most). */
+    private int restrung;
 
     @Nullable Vec3 centre() {
         return centre;
@@ -113,10 +115,20 @@ final class MatriarchWeb {
     }
 
     boolean anyWhole() {
+        return standing() > 0;
+    }
+
+    /** How many strands still stand. */
+    int standing() {
+        int n = 0;
         for (Strand s : strands) {
-            if (s.whole) return true;
+            if (s.whole) n++;
         }
-        return false;
+        return n;
+    }
+
+    int restrung() {
+        return restrung;
     }
 
     /** A strand still standing, other than {@code not} when another stands; -1 when none does. */
@@ -156,14 +168,66 @@ final class MatriarchWeb {
         pending.clear();
         double turn = random.nextDouble() * Math.PI * 2.0;
         for (int i = 0; i < STRANDS; i++) {
-            double a = turn + i * Math.PI * 2.0 / STRANDS;
-            Vec3 knot = centre.add(Math.cos(a + Math.PI / 2) * KNOT_RADIUS, KNOT_HEIGHT, Math.sin(a + Math.PI / 2) * KNOT_RADIUS);
-            Anchor low = anchor(level, centre, a, LOW, POST_LOW);
-            Anchor high = anchor(level, centre, a + Math.PI + SKEW, HIGH, POST_HIGH);
-            Strand s = new Strand(low.at, knot, high.at, false);
-            strands.add(s);
-            pending.add(new Anchor[]{low, high});
+            Planned p = plan(level, centre, turn + i * Math.PI * 2.0 / STRANDS);
+            strands.add(new Strand(p.low.at, p.knot, p.high.at, false));
+            pending.add(new Anchor[]{p.low, p.high});
         }
+    }
+
+    /** A strand not strung yet: its low end on bearing {@code bearing} from the centre, its knot point, its pegs' places. */
+    record Planned(double bearing, Vec3 knot, Anchor low, Anchor high) {}
+
+    private static Planned plan(ServerLevel level, Vec3 centre, double a) {
+        Vec3 knot = centre.add(Math.cos(a + Math.PI / 2) * KNOT_RADIUS, KNOT_HEIGHT, Math.sin(a + Math.PI / 2) * KNOT_RADIUS);
+        return new Planned(a, knot, anchor(level, centre, a, LOW, POST_LOW), anchor(level, centre, a + Math.PI + SKEW, HIGH, POST_HIGH));
+    }
+
+    /**
+     * Where she would restring a strand: on the bearing (of 24 round the centre) farthest from every strand still
+     * standing, either way across, so the new line crosses the gap the group cut. Null before her web is laid out.
+     */
+    @Nullable Planned gap(ServerLevel level) {
+        if (centre == null) return null;
+        double best = 0.0, widest = -1.0;
+        for (int k = 0; k < 24; k++) {
+            double a = k * Math.PI * 2.0 / 24;
+            double gap = Math.PI;
+            for (Strand s : strands) {
+                if (!s.whole) continue;
+                double b = Math.atan2(s.low.z - centre.z, s.low.x - centre.x);
+                gap = Math.min(gap, Math.min(apart(a, b), apart(a + Math.PI, b)));
+            }
+            if (gap > widest) {
+                widest = gap;
+                best = a;
+            }
+        }
+        return plan(level, centre, best);
+    }
+
+    /** The angle between two bearings, 0 to pi. */
+    private static double apart(double a, double b) {
+        return Math.abs(Mth.wrapDegrees(Math.toDegrees(a - b))) * Mth.DEG_TO_RAD;
+    }
+
+    /**
+     * Strings a new strand where {@code p} planned it, with two fresh pegs (her restring). It counts as one of her
+     * restrings; returns its index.
+     */
+    int restring(ServerLevel level, Planned p, SplinterMatriarchEntity owner) {
+        int i = strands.size();
+        Strand s = new Strand(p.low.at, p.knot, p.high.at, true);
+        strands.add(s);
+        StrandPegEntity low = drive(level, p.low, owner, i, s);
+        StrandPegEntity high = drive(level, p.high, owner, i, null);
+        s.lowPeg = low == null ? null : low.getUUID();
+        s.highPeg = high == null ? null : high.getUUID();
+        return i;
+    }
+
+    /** One restring tried (it counts whether its line holds or fails). */
+    void tried() {
+        restrung++;
     }
 
     /** Where a peg's middle goes (off the wall, or over its post), the way it faces out, and its post (0 on a wall). */
@@ -261,6 +325,7 @@ final class MatriarchWeb {
     CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         if (centre != null) tag.put("Centre", vec(centre));
+        tag.putInt("Restrung", restrung);
         ListTag list = new ListTag();
         for (Strand s : strands) {
             CompoundTag one = new CompoundTag();
@@ -279,6 +344,7 @@ final class MatriarchWeb {
     /** A web loaded with strands not yet strung (saved mid-arrival) is taken as strung: its pegs were never driven. */
     void load(CompoundTag tag) {
         centre = tag.contains("Centre") ? vec(tag.getCompound("Centre")) : null;
+        restrung = tag.getInt("Restrung");
         strands.clear();
         pending.clear();
         for (Tag t : tag.getList("Strands", Tag.TAG_COMPOUND)) {

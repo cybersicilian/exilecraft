@@ -37,6 +37,7 @@ import org.jetbrains.annotations.Nullable;
  *   stands within a block of it, the reform shoves whoever stands on the spot, and every strand a run goes along has
  *   both its pegs cracked by a tenth, so the web frays as the fight goes on.</li>
  *   <li><b>Shard volley II</b>: phase one's volley with two shards more, fired twice 15 ticks apart.</li>
+ *   <li><b>Pluck</b>: phase one's, from a strand she reformed on ({@link MatriarchStrands}).</li>
  *   <li><b>Converge</b>: she shatters whole and a dozen splinters run to points round the walls; one player gets a
  *   ring and a rising, discordant chord, and a line is drawn from every splinter to the ring. The ring follows them
  *   until {@link #LOCK} ticks before it lands; then the splinters fly their lines, cutting whoever stands on one, and
@@ -112,6 +113,7 @@ final class MatriarchSwarm {
             tell(plan(target));
             return true;
         }
+        if (mode == Mode.RIDE && roll < 0.8F && attacks.strands().pluck(target, now)) return true;
         if (mode != Mode.WALL && her.distanceTo(target) > 4.0 && admit(target, now, MatriarchAttacks.VOLLEY_TELL)) {
             volley(target);
             return true;
@@ -215,6 +217,7 @@ final class MatriarchSwarm {
         level.sendParticles(FX.get("shard"), next.x, next.y, next.z, 4, 0.15, 0.15, 0.15, 0.02);
         level.sendParticles(FX.get("glint"), next.x, next.y, next.z, 2, 0.2, 0.2, 0.2, 0.0);
         cut(level, prev, next, STREAM_REACH, STREAM_DAMAGE);
+        ShardRidgeBlock.smash(level, prev, next); // the stream crashes through her own fallen strands
         if (head < total) return;
         run = null;
         for (int i : r.along()) fray(level, i);

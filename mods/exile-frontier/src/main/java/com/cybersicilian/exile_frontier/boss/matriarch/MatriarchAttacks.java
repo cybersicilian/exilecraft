@@ -26,6 +26,7 @@ import net.minecraft.world.phys.Vec3;
  *   25 ticks while she tucks her legs; then she lets go, lands in it and bites everyone in it, and stays down on the
  *   floor {@link SplinterMatriarchEntity#FLOOR_AFTER_BITE} ticks: the melee window.</li>
  *   <li><b>Bite</b> (on the floor): a ring before her fangs for 20 ticks, then she lunges into it.</li>
+ *   <li><b>Pluck</b> and <b>restring</b> (hanging): her strands themselves, {@link MatriarchStrands}.</li>
  * </ul>
  */
 final class MatriarchAttacks {
@@ -47,7 +48,11 @@ final class MatriarchAttacks {
     /** She drops on a target this near under her, flat. */
     private static final double DROP_REACH = 6.0;
 
+    /** Of all her moves on the web, this share try a pluck before a volley. */
+    private static final float PLUCK_CHANCE = 0.4F;
+
     private final SplinterMatriarchEntity her;
+    private final MatriarchStrands strands;
     private int cooldown = 40;
     /** The drop-bite's fall: from where she let go, onto the ring, and ticks into it. */
     private Vec3 dropFrom = Vec3.ZERO, dropTo = Vec3.ZERO;
@@ -55,6 +60,12 @@ final class MatriarchAttacks {
 
     MatriarchAttacks(SplinterMatriarchEntity her) {
         this.her = her;
+        this.strands = new MatriarchStrands(her);
+    }
+
+    /** Her pluck and restring. */
+    MatriarchStrands strands() {
+        return strands;
     }
 
     /** Server, every tick she is free to act: starts an attack when one is due and the director lets it. */
@@ -87,6 +98,8 @@ final class MatriarchAttacks {
             dropBite(target);
             return true;
         }
+        if (her.getRandom().nextBoolean() && strands.restring(now)) return true; // a thinned web: she mends it
+        if (her.getRandom().nextFloat() < PLUCK_CHANCE && strands.pluck(target, now)) return true;
         if (admit(target, now, VOLLEY_TELL)) {
             volley(target);
             return true;

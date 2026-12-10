@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.matriarch;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Act;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -10,7 +11,8 @@ import net.minecraft.sounds.SoundSource;
 
 /**
  * Unstringing the Splinter Matriarch, the players' verb (docs/bosses/03-splinter-matriarch.md § Snapping): each strand
- * hangs between two {@link StrandPegEntity pegs}, and a peg snapped (or gone: killed, its chunk lost) drops its strand.
+ * hangs between two {@link StrandPegEntity pegs}, and a peg snapped (or gone: killed, its chunk lost) drops its strand,
+ * which lies on the floor under it as a {@link ShardRidgeBlock shardglass ridge}.
  * Snap the strand she rides and she is <b>Dropped</b>: she falls on her back and takes {@link #DROP_COST} of her
  * health, and until she rolls over ({@link #ROLL_AT}) takes half again from every blow. She can't be dropped again for
  * {@link #DROP_LOCK} ticks; a strand cut under her meanwhile, she clings and crawls on to another. Her grip broken on a
@@ -48,6 +50,7 @@ final class MatriarchUnstring {
     void strandSnapped(ServerLevel level, int i) {
         if (!web.snap(level, i)) return;
         MatriarchRider.dust(level, web.strand(i), FX.get("shard"), 3);
+        ShardRidgeBlock.lay(level, web.strand(i), FrontierRegistries.SHARD_RIDGE.get().defaultBlockState()); // it lies as a ridge
         her.finisher().free(); // Spun Up lets go when any strand of hers snaps (docs/bosses/finishers.md)
         boolean onIt = rider.strand() == i;
         if (her.mode() == Mode.CLIMB && onIt) {

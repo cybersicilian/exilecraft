@@ -45,7 +45,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  *
  * <p>She arrives on a silk line from the sky and strings her web ({@link MatriarchWeb}), invulnerable for its 120 ticks,
  * then climbs to it. On the web she dwells 80 to 140 ticks, then crawls by the knot to another strand; from it she
- * throws shard volleys and drops on whoever stands under her ({@link MatriarchAttacks}). Dropped, or with no strand
+ * throws shard volleys, plucks a strand to rain shards down its shadow, restrings a thinned web and drops on whoever
+ * stands under her ({@link MatriarchAttacks}). Dropped, or with no strand
  * left, she takes to the walls and ceiling ({@link MatriarchWalls}: her body turned to the surface, her legs planted by
  * the client's IK); from wall, floor or web she pounces, spits venom, shoots web and lays egg sacs
  * ({@link MatriarchStrikes}).
@@ -77,7 +78,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     enum Act {
         ARRIVE("arrive"), VOLLEY("volley"), DROP_BITE("drop_bite"), BITE("bite"), DROPPED("dropped"), LAY("lay"),
         POUNCE("pounce"), LAND("land"), SPIT("spit"), WEB_SHOT("web_shot"), SHATTER("shatter"), REFORM("reform"),
-        BURST("burst");
+        BURST("burst"), PLUCK("pluck"), RESTRING("restring");
 
         final String clip;
 

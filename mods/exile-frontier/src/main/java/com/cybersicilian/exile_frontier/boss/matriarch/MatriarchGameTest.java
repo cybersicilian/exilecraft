@@ -30,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
  * on arriving (crystal posts where the test's flat ground has no walls); a peg that takes its whole health snaps and
  * takes its strand and the strand's other peg with it, leaving the rest; and snapping the strand she hangs from drops
  * her: she takes the fall, takes half again from blows while on her back, and within the lock she clings instead of
- * dropping a second time.
+ * dropping a second time. A snapped strand lies as a shardglass ridge that skips the player's block.
  *
  * <p>Each test is a batch of its own, and waits for what it needs (the web strung, her hold on it) rather than
  * counting ticks. She, her pegs and shards, the player and the held chunks ({@link ChunkHold}) are let go when it ends ({@link TestEnd}).
@@ -93,6 +93,37 @@ public final class MatriarchGameTest {
                     SplinterMatriarchEntity her = hollow.her();
                     hollow.snapUnder(her);
                     helper.assertTrue(her.mode() == Mode.RIDE, "within the lock she should cling, but is " + her.mode());
+                })
+                .thenSucceed();
+    }
+
+    /**
+     * A snapped strand lies as a shardglass ridge on the floor under it (§ Snapping, #2048), skipping the block a
+     * player stands in; a ridge stops a converge splinter's line, and her shatter-run smashes through it.
+     */
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "splinter_matriarch_ridge")
+    public static void snappedStrandLaysARidge(GameTestHelper helper) {
+        Hollow hollow = Hollow.open(helper, "ridge");
+        helper.startSequence()
+                .thenWaitUntil(hollow::strung)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    MatriarchWeb.Strand strand = her.web().strand(0);
+                    BlockPos stand = ShardRidgeBlock.floor(hollow.level, strand.at(strand.lowLength() * 0.5));
+                    BlockPos other = ShardRidgeBlock.floor(hollow.level, strand.at(strand.lowLength() * 0.2));
+                    helper.assertTrue(stand != null && other != null && !stand.equals(other), "no floor under strand 0");
+                    hollow.player.moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5);
+                    hollow.peg(strand.lowPeg).hurt(hollow.player.damageSources().playerAttack(hollow.player), her.getMaxHealth());
+                    helper.assertFalse(her.web().whole(0), "strand 0 still stands");
+                    helper.assertTrue(ShardRidgeBlock.is(hollow.level.getBlockState(other)),
+                            "no ridge under the fallen strand at " + other);
+                    helper.assertFalse(ShardRidgeBlock.is(hollow.level.getBlockState(stand)),
+                            "a ridge was laid in the player's block at " + stand);
+                    Vec3 over = Vec3.atCenterOf(other).add(0, 2.0, 0), under = Vec3.atCenterOf(other).add(0, -0.2, 0);
+                    helper.assertTrue(other.equals(ShardRidgeBlock.across(hollow.level, over, under)),
+                            "a line down through the ridge does not meet it");
+                    helper.assertTrue(ShardRidgeBlock.smash(hollow.level, over, under) == 1
+                            && !ShardRidgeBlock.is(hollow.level.getBlockState(other)), "a run through the ridge left it standing");
                 })
                 .thenSucceed();
     }
@@ -213,6 +244,11 @@ public final class MatriarchGameTest {
             her.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
             level.addFreshEntity(her);
             TestEnd.then(helper, () -> {
+                // fallen strands' ridges lie out to her posts: clear them now rather than when they next look for her
+                for (BlockPos p : BlockPos.betweenClosed(BlockPos.containing(at).offset(-16, -2, -16),
+                        BlockPos.containing(at).offset(16, 3, 16))) {
+                    if (ShardRidgeBlock.is(level.getBlockState(p))) level.removeBlock(p, false);
+                }
                 level.getEntitiesOfClass(SplinterMatriarchEntity.class, around).forEach(Entity::discard);
                 level.getEntitiesOfClass(StrandPegEntity.class, around).forEach(Entity::discard);
                 level.getEntitiesOfClass(MatriarchShard.class, around).forEach(Entity::discard);

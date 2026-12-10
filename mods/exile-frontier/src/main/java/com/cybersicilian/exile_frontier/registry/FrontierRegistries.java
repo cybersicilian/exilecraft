@@ -207,6 +207,13 @@ public final class FrontierRegistries {
                     .noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
                     .lightLevel(s -> s.getValue(CogvineBlock.STAGE) == CogvineBlock.Stage.BURNING ? 10 : 0));
 
+    /** A snapped strand of the Splinter Matriarch's, lying on the floor (03-splinter-matriarch.md § Snapping); crumbles when her fight is over. */
+    public static final DeferredBlock<com.cybersicilian.exile_frontier.boss.matriarch.ShardRidgeBlock> SHARD_RIDGE =
+            BLOCKS.registerBlock("shard_ridge", com.cybersicilian.exile_frontier.boss.matriarch.ShardRidgeBlock::new,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.3F, 3.0F)
+                            .sound(SoundType.AMETHYST).noLootTable().noOcclusion().lightLevel(s -> 4)
+                            .pushReaction(PushReaction.DESTROY).isValidSpawn((state, getter, pos, type) -> false));
+
     public static final DeferredBlock<Block> CAST_LOCK = BLOCKS.registerBlock("cast_lock",
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.CAST_LOCK, p), gateProperties().noOcclusion());
     public static final DeferredBlock<Block> KEEPER_SEAL = BLOCKS.registerBlock("keeper_seal",
