@@ -517,8 +517,11 @@ calendar's `Gathering`s) and offers the season's events; `Checks` passes each fi
 
 `StoryEventsTest` lives 24 seasons over five seeded histories: 5.2 events a season in a busy town; 41 strikes, each
 with its sign a season before. Not yet: freeing a prisoner with leverage (R10's prisoners are not in the ledger).
-`EventBudget` (landed separately for #1698) keeps the same one-a-day, quiet-after-loud and one-plot-a-season rules
-as a per-player state; `Storyteller.day` keeps them in the `Diary`. Play should wire one of them, not both.
+The budget is `Storyteller.day`'s, kept in the `Diary` (one a day, quiet after loud, one plot a season per rival);
+the separate `EventBudget` was removed (#1698). Exile Core's `Words.letter` takes `Words.Reply`s: the body, then a
+last page of two or three underlined replies, each running its command as the reader, so picking one is the answer.
+Not yet: Legends firing events in play (a saved `Diary` per player, the day's event, an answer command landing the
+reply's deeds), which needs #1660's saved story ledger.
 
 ### Questlines from events
 

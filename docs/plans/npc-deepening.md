@@ -45,7 +45,7 @@ build (the lead's one build covers it); its pure rules were compiled and tested 
 | Looks | The character engine for every townsperson | `look/`, `FolkRenderer` | play |
 | One pace | Tension per town; raids and invasions ask it | `story/Pacing`, `pace/TownPace` | play (events don't ask yet) |
 | Player ties and epithets | Friend, rival, sworn, nemesis to realm figures; one earned epithet | `story/Bond`, `Bonds`, `Renown`, `Epithet` | compiled (#1716) |
-| Event budget | One event a day per player, a quiet day after a loud one | `story/EventBudget` | compiled (#1698) |
+| Event budget | One event a day per player, a quiet day after a loud one | `story/Storyteller.day`, kept in the `Diary` (`EventBudget` removed, #1698) | rules tested (#1698) |
 | Questlines | Director, adapt, variety | `story/Director`, `Adapt`, `Variety` | compiled (#1660, #1732) |
 | The Gossip skill | Trains on chat; 4 unlocks and 5 perks (Eavesdrop, Name Drop, Tall Tales, Snitch, Spin Doctor) | Core `skills/gossip.json`; Legends `folk/Gossip`, `Chats` | play, unbooted (#1903, #1904): Eavesdrop, Name Drop, Spin Doctor, Busybody's ties, Introductions; Busybody's wants wait on #1899 |
 | A past | Two ledger facts each | #1721 | doc |

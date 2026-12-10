@@ -9,8 +9,10 @@ import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -35,7 +37,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  *   <li>{@link #read}: a document the player is looking at (a town ledger, a board of asks, a census): a parchment
  *       page opens, as if reading the thing itself. Closing it returns to play.</li>
  *   <li>{@link #letter}: news from somewhere else (an outpost's upkeep), delivered as a sealed letter into the
- *       player's pack, to be read when they like.</li>
+ *       player's pack, to be read when they like. A letter that asks something carries its {@link Reply replies} at
+ *       the foot of the page, and picking one is the answer (#1698): no event window.</li>
  * </ul>
  * Talking to someone face to face opens {@link Talk}'s box instead: their line and buttons at the top of the screen,
  * for that player only (Ian, 2026-11-29: townsfolk talk as Terraria's NPCs do).
@@ -135,9 +138,35 @@ public final class Words {
 
     /** A sealed letter from {@code from}, into the player's pack (or at their feet), with a rustle. */
     public static void letter(ServerPlayer player, String title, String from, Component body) {
+        letter(player, title, from, body, List.of());
+    }
+
+    /**
+     * One answer at the foot of a letter: the line the reader sees (with its price beside it, where it has one) and
+     * the command clicking it runs as the reader.
+     */
+    public record Reply(Component line, String command) {
+    }
+
+    /**
+     * A sealed letter that asks something (#1698): the body, then a last page with two or three replies, each a line
+     * the reader clicks to answer. Without replies it is a plain letter.
+     */
+    public static void letter(ServerPlayer player, String title, String from, Component body, List<Reply> replies) {
+        List<Filterable<Component>> pages = new ArrayList<>();
+        pages.add(Filterable.passThrough(body));
+        if (!replies.isEmpty()) {
+            MutableComponent foot = Component.empty();
+            for (Reply r : replies) {
+                if (!foot.getSiblings().isEmpty()) foot.append("\n\n");
+                foot.append(r.line().copy().withStyle(s -> s.withUnderlined(true)
+                        .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, r.command()))));
+            }
+            pages.add(Filterable.passThrough(foot));
+        }
         ItemStack letter = new ItemStack(Items.WRITTEN_BOOK);
         letter.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(title), from, 0,
-                List.of(Filterable.passThrough(body)), true));
+                pages, true));
         if (!player.getInventory().add(letter)) player.drop(letter, false);
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 0.7f);
     }

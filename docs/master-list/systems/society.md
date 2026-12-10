@@ -70,7 +70,7 @@ findings (CI, doc drift) are in [world.md](world.md) section 0. Surveyed 2026-12
    - Rules: `libs/exile-rules` `story` (Director, `Pacing`, archetypes) and `ai` (Writer contract).
    - Code: Core `ai/` (`ExileServices.ai()`), Legends `pace/`.
    - Config: `exile_core-server.toml [ai]`.
-3. **Automated checks:** JUnit `StoryDirectorTest`, `StoryFactsTest`, `StoryVarietyTest`, `PacingTest` (including `aYearKeepsItsRests` and `aLongQuietEndsByItself`), `StoryAdaptTest`, `EventBudgetTest`, `StoryBondsTest`, `StoryIntriguesTest`, `StorySitesTest`, `JevJudgeTest`, `JevLiveCheckTest`, `BreaksTest`.
+3. **Automated checks:** JUnit `StoryDirectorTest`, `StoryFactsTest`, `StoryVarietyTest`, `PacingTest` (including `aYearKeepsItsRests` and `aLongQuietEndsByItself`), `StoryAdaptTest`, `StoryEventsTest`, `StoryBondsTest`, `StoryIntriguesTest`, `StorySitesTest`, `JevJudgeTest`, `JevLiveCheckTest`, `BreaksTest`.
 4. **Testing criteria (exile-ai.md:526-535):**
    - Same seed gives the same skeletons.
    - Every role is cast from the ledger, with at least 2 endings by different verbs.
