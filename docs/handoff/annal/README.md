@@ -214,6 +214,9 @@ name); the Rust query interface with "as of", "believed by", "why" and three-val
 archive; `annal-view` reads sealed segments by range request and follows a live tail. **Done when:** a legends page
 in 5 ms on a default world.
 
+- [x] Started 2026-12-10, ahead of the cut-over because it needs nothing from it: `libs/annal/crates/annal-model` (tier 2) `index.rs`. Entity, kind, time and causal-child (reverse reference) indexes as one snapshot whose keys end in the event's sequence number, so "as of" is the same range with later numbers left out and an index built in batches is the very snapshot built at once. `why(log, seq)` follows causes back. `prolly::range` opens only the chunks a range can hold. One entity's 15 events out of 20,000 rows: 125 µs in memory.
+- [ ] Site, interval, kinship, tale-lineage, position and name indexes (they need the T2 schema of kinds and roles); "believed by" and three-valued answers; Genesis writing the archive; `annal-view`; the 5 ms check on a default world from disk.
+
 ### U6 Vertical slice on 30 regions ([#3170](https://github.com/cybersicilian/exilecraft/issues/3170), W, 6 weeks)
 Cohorts with promotion and culling between levels of detail; claims and verification (a distortion is never a fact);
 one faith, tales, one layered site, one work, end to end. **Done when:** a ruin's strata, its shrine, a wrong ballad
@@ -284,6 +287,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: `annal-model` landed with the first derived indexes and queries (U5 begun). `cargo test -p annal-store -p annal-model`: 23 and 2 passed.
 - 2026-12-10: `annal-sim` landed with the clock and the schedule function (U4's first box). `cargo test -p annal-sim -p manifold-core`: 5 and 9 passed.
 - 2026-12-10: snapshot `apply` in time proportional to the change (#3183 closed) and ranged reads by segment landed. `cargo test -p annal-store -p annald`: 22 and 1 passed; `jvm/client.sh` passed again.
 - 2026-12-10: the plain-Java client landed and passed against the running daemon (`jvm/client.sh`).

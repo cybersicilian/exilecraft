@@ -1,0 +1,15 @@
+[package]
+name = "annal-model"
+description = "The world-record model over the log: derived indexes kept as snapshots, and the queries that read them as of any point."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 2
+may = ["annal-det", "annal-store"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }

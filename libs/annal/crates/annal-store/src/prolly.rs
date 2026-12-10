@@ -161,6 +161,38 @@ pub fn entries<D: Dir>(dir: &D, root: Hash) -> Res<Vec<Entry>> {
     }
     Ok(out)
 }
+/// The entries with `from <= key < to`, in order, opening only the chunks that can hold them.
+pub fn range<D: Dir>(dir: &D, root: Hash, from: &[u8], to: &[u8]) -> Res<Vec<Entry>> {
+    fn walk<D: Dir>(dir: &D, id: &Hash, from: &[u8], to: &[u8], out: &mut Vec<Entry>) -> Res<()> {
+        let node = load(dir, id)?;
+        let leaf = node.level == 0;
+        for (key, value) in node.entries {
+            if key.as_slice() < from {
+                continue;
+            }
+            let past = key.as_slice() >= to;
+            if leaf {
+                if past {
+                    break;
+                }
+                out.push((key, value));
+            } else {
+                // A child holds keys up to its last key: one whose last key is at or past `to` is the last to open.
+                walk(dir, &child(&value)?, from, to, out)?;
+                if past {
+                    break;
+                }
+            }
+        }
+        Ok(())
+    }
+    let mut out = Vec::new();
+    if root != Hash::ZERO && from < to {
+        walk(dir, &root, from, to, &mut out)?;
+    }
+    Ok(out)
+}
+
 type Edits = BTreeMap<Vec<u8>, Option<Vec<u8>>>;
 
 /// The node of `level` that holds `key`'s place: the first whose last key is at or past `key`, else the level's
@@ -498,6 +530,20 @@ mod apply_tests {
                 assert_eq!(root, afresh, "case {case}, round {round}, {} entries", map.len());
             }
         }
+    }
+
+    #[test]
+    fn a_range_is_the_entries_between_and_opens_little() {
+        let mut dir = Counting::default();
+        let all: Vec<Entry> = (0..50_000u64).map(|i| (key(i * 3), vec![i as u8])).collect();
+        let root = build(&mut dir, all.clone()).unwrap();
+        for (from, to) in [(0u64, 0u64), (0, 1), (5, 4), (299, 3001), (149_997, 150_000), (149_998, 900_000), (60_000, 60_300), (0, 150_000)] {
+            let want: Vec<Entry> = all.iter().filter(|(k, _)| *k >= key(from) && *k < key(to)).cloned().collect();
+            dir.reads.set(0);
+            assert_eq!(range(&dir, root, &key(from), &key(to)).unwrap(), want, "{from}..{to}");
+            assert!(want.len() > 1000 || dir.reads.get() < 40, "{from}..{to} opened {} chunks", dir.reads.get());
+        }
+        assert_eq!(range(&dir, Hash::ZERO, &key(0), &key(9)).unwrap(), vec![]);
     }
 
     #[test]
