@@ -117,6 +117,23 @@ public class HolderItem extends Item {
     }
 
     /**
+     * Swaps one item of line {@code index} of {@code holder} for {@code with}, which goes onto its own line (a flask
+     * drunk from the belt, a charge less, #2930); what doesn't fit goes to the player's inventory. False when it is no
+     * holder or there is no such line.
+     */
+    public static boolean swapOne(Player player, ItemStack holder, int index, ItemStack with) {
+        Optional<HolderType> type = is(holder) ? type(player.level(), holder) : Optional.empty();
+        if (type.isEmpty() || index < 0 || index >= lines(holder).lines().size()) return false;
+        HolderLines.Mutable m = edit(type.get(), holder);
+        m.take(index, 1);
+        ItemStack back = with.copy();
+        m.insert(back, type.get().kindOf(back), back.getCount());
+        store(holder, m);
+        if (!back.isEmpty()) player.getInventory().placeItemBackInInventory(back);
+        return true;
+    }
+
+    /**
      * Folds what fits of {@code stack} back onto the line of {@code holder} it matches (same item, same components),
      * shrinking the stack by as many; never opens a new line. Returns how many went in: none when it is no holder or
      * holds no such line. A hub's courier returns a seed to its packet this way (#2795, {@code HubStores.storeFolding}).

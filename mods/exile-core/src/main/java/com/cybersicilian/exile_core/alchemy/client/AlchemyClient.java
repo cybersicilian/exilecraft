@@ -30,6 +30,7 @@ public final class AlchemyClient {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(AlchemyRegistry.CAULDRON_BE.get(), ctx -> new CauldronMapRenderer()));
         BaseFluids.init();
+        QuickDrinkKey.init(modBus);   // Y drinks a belt flask (#2930)
         modBus.addListener(BrewBottles::register);
         MotionClient.init();
         modBus.addListener(AlchemyClient::brine);

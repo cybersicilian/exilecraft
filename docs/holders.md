@@ -51,6 +51,10 @@ its job.
   then the small of the back. They are drawn from the body after the species body has shaped it, and they sway as you
   walk. There's no slot. The server sends each player's belt (which holder items they carry, not what is in them) to
   everyone who can see them.
+- **Quick drink (#2930).** Y drinks a flask from the brew bandolier on your belt without letting go of what you
+  hold: its selected line if that flask has a charge, else its first that does (a loose flask in the hotbar or off
+  hand serves when no bandolier does). The drink is instant; the flask's drink time follows as a cooldown on every
+  flask. The flask goes back on the belt a charge less. Code: `alchemy/QuickDrink`, `alchemy/client/QuickDrinkKey`.
 
 ## Pinned packets
 

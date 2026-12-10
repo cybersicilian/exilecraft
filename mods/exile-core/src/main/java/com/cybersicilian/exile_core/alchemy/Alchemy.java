@@ -37,6 +37,7 @@ public final class Alchemy {
         BrewWares.register();
         RememberedBrews.init(modBus);
         HandTable.init(modBus);
+        QuickDrink.init(modBus);   // the quick-drink key's packet (#2930)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(AlchemyTables.MAPS_LISTENER);
             e.addListener(AlchemyTables.INGREDIENTS_LISTENER);

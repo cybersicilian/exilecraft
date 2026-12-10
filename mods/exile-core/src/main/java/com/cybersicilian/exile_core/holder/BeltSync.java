@@ -74,8 +74,8 @@ public final class BeltSync {
         return out;
     }
 
-    /** The holder items {@code inv} shows at the waist: the first {@link #MAX} kinds, hotbar first. */
-    static List<Item> belt(Inventory inv) {
+    /** The holder items {@code inv} shows at the waist: the first {@link #MAX} kinds, hotbar first. Alchemy's quick drink reads it. */
+    public static List<Item> belt(Inventory inv) {
         List<Item> out = new ArrayList<>(MAX);
         for (ItemStack s : inv.items) {
             if (out.size() == MAX) break;

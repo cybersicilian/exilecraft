@@ -134,6 +134,7 @@ key_key.exile_core.clear_search:key.keyboard.backspace:NONE
 key_key.exile_core.how_to:key.keyboard.h:NONE
 key_key.exile_core.ledger:key.keyboard.j:NONE
 key_key.exile_core.mark:key.keyboard.a:NONE
+key_key.exile_core.quick_drink:key.keyboard.y:NONE
 key_key.exile_core.recipes:key.keyboard.r:NONE
 key_key.exile_core.uses:key.keyboard.u:NONE
 key_key.exile_core.wiki:key.keyboard.i:NONE

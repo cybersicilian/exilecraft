@@ -48,6 +48,7 @@ key.exile_core.adrenaline_dodge:key.keyboard.x
 key.exile_core.ledger:key.keyboard.j
 key.exile_core.wiki:key.keyboard.i
 key.exile_core.how_to:key.keyboard.h
+key.exile_core.quick_drink:key.keyboard.y
 key.exile_core.recipes:key.keyboard.r
 key.exile_core.uses:key.keyboard.u
 key.exile_core.mark:key.keyboard.a
