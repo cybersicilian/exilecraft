@@ -20,6 +20,8 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
@@ -304,6 +306,25 @@ public final class Fellows {
             PartyTeams.sync(o);
             o.refreshTabListName();
         }
+        sendHouses(server);
+    }
+
+    /** Tells every client each online player's house (#1848): its banner on a plain cloak, its name on the nameplate. */
+    private static void sendHouses(MinecraftServer server) {
+        ListTag list = new ListTag();
+        for (ServerPlayer o : server.getPlayerList().getPlayers()) {
+            house(o).ifPresent(h -> {
+                CompoundTag t = new CompoundTag();
+                t.putUUID("id", o.getUUID());
+                t.putString("name", h.name());
+                h.banner().ifPresent(b -> t.put("banner", CompanyRegister.banner(b)));
+                list.add(t);
+            });
+        }
+        CompoundTag data = new CompoundTag();
+        data.put("houses", list);
+        CompanyNet.Houses msg = new CompanyNet.Houses(data);
+        for (ServerPlayer o : server.getPlayerList().getPlayers()) ToClient.send(o, msg);
     }
 
     /** {@link #refresh} on the next tick: after a player has left the list. */

@@ -20,7 +20,7 @@ minute to accept. No menu. A banner tells each side what happened. (Sneaking wit
 | --- | --- |
 | No friendly fire | A member's hit, shot, minion or pet does another member no harm. |
 | Kill XP nearby | A foe killed by a member pays every other member within `shareRange` (48) half the foe's health × 4 XP, in the combat skill of what they hold (a gun Gunnery, a bow Archery, a weapon its class, else Warrior). |
-| Map and compass | Members in your dimension show as small blue figures on the compass bar and the minimap, each second. |
+| Map and compass | Members in your dimension show as small blue figures on the compass bar, the minimap and the atlas screen (named on hover), each second. |
 | Progress | A criterion of the act and trade tabs (`ProgressTabs`) one member earns, every member earns; those away on their return. Joining merges: everyone gets the union. Leaving keeps what you earned. |
 | Bounties | A raid leader's bounty (Bounty Hunting) pays every member near the body. |
 | Asks (#1847) | A shared ask (a bounty, hunt, undertaking or clear) credits every member within `shareRange` of where it was met: a town hunt's head counts on each member's own promise of that hunt, as a cleared place does. Goods handed in (relief, deliveries, errands, commissions, callings) credit whoever handed them. One rule, `Ask.share` read through Core's `Asks.credited`. |
@@ -46,7 +46,9 @@ banner, ranks and members. Its climb through the realm's ranks (R8, #1441) is th
 - **Purse:** at a town's ledger, sneaking, a member pays coins into the house's account there (`CoinItem`), and an
   officer or the leader draws it with the drawer (`TownLedgerBlock`). The account is keyed by the house's id.
 - **Progress:** shared like a party's (above).
-- **Name:** the house's name follows a member's in the tab list, «in gold».
+- **Name:** the house's name follows a member's in the tab list and on their nameplate, «in gold».
+- **Banner on the cloak:** a member wearing a plain cloak (one with no pattern of its own) shows the house's banner on
+  it, colour and patterns; a cloak with its own design keeps it. You choose by the cloak you put on (#1848).
 
 ## The rubber band (server setting)
 
@@ -80,10 +82,10 @@ Character slots per player are in `exile_core-characters-server.toml` (docs/char
 - Exile Core `company/`: `Fellows` (lookups, the gesture, the Ledger's verbs, views, tab names), `FellowEvents`
   (friendly fire, kill share, shared progress, marks), `Band` (the cache, hooked in `ExileXp.award`), `CompanyRegister`
   (SavedData `exile_core_companies`; offers are not saved), `CompanyConfig`, `CompanyNet`, `CompanyView`;
-  `company/client/` (`CompanyClient`, `HouseNameScreen`); the Ledger page is `ledger/client/CompanySpread`.
+  `company/client/` (`CompanyClient`: the view, marks, every player's house for cloaks and nameplates; `HouseNameScreen`); the Ledger page is `ledger/client/CompanySpread`.
 - Hooks elsewhere: `Locks.keyHolder`, `OthersBeds.theirs`, `Sleep.sleptAtHome`, `CombatEvents.shareKill`,
   `Ledger.held` / `Gain.held`, `PartyTeams` (the party's scoreboard team, kept by `Fellows.refresh`), `LedgerClient` (the gesture), Commons `CoinItem` and `TownLedgerBlock` (purse), Legends
-  `RaidManager` (bounty), Wilderness `CompassBar` and `Minimap` (marks).
+  `RaidManager` (bounty), Wilderness `CompassBar`, `Minimap` and `AtlasScreen` (marks), `CloakLayer` (the house banner on a plain cloak).
 
 ## Limits
 
@@ -91,5 +93,4 @@ Character slots per player are in `exile_core-characters-server.toml` (docs/char
   `CompanyGameTest` covers shared asks and the party team.
 - Questlines (`Undertaking`, Exile AI #1649) don't exist in play yet; when they do, their stages credit through
   `Asks.credited` like hunts. No source makes bounty asks yet either.
-- The house banner shows on the Ledger page only; on cloaks, nameplates and the atlas screen is #1848.
 - The bridge to the realm model's `House` record (rank climb, seat) is #1849.

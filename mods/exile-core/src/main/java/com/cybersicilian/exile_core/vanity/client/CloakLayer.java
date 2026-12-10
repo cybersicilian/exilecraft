@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.vanity.client;
 
 import com.cybersicilian.exile.rules.look.Build;
 import com.cybersicilian.exile_core.character.client.SpeciesBody;
+import com.cybersicilian.exile_core.company.client.CompanyClient;
 import com.cybersicilian.exile_core.vanity.CloakItem;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.dye.client.DyedBuffers;
@@ -28,8 +29,8 @@ import net.minecraft.world.item.Items;
 
 /**
  * Draws a worn cloak: the banner's flag, scaled to the cape's size, swinging with vanilla's cape motion. The banner's
- * colour and patterns are drawn as on a banner, so any banner design is a cloak design. The cape row's dye colours it
- * ({@link DyedBuffers#cape}).
+ * colour and patterns are drawn as on a banner, so any banner design is a cloak design. A plain cloak on a house's
+ * member shows the house's banner ({@link CompanyClient#cloak}). The cape row's dye colours it ({@link DyedBuffers#cape}).
  */
 public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private static ModelPart flag;
@@ -44,6 +45,7 @@ public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         ItemStack cloak = Vanity.cape(p);
         if (cloak.isEmpty() || p.isInvisible()) return;
+        cloak = CompanyClient.cloak(p, cloak);   // a plain cloak wears the house's banner (#1848)
         ItemStack chest = Vanity.shown(p, EquipmentSlot.CHEST, p.getItemBySlot(EquipmentSlot.CHEST));
         if (chest.is(Items.ELYTRA)) return;
         MultiBufferSource dyed = DyedBuffers.cape(buffer, pose, p);

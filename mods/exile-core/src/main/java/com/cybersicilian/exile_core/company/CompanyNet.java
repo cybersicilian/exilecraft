@@ -114,7 +114,20 @@ public final class CompanyNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /**
+     * Server to every client, when anyone's house changes and at each login or wake (#1848): each online player's house
+     * by entity UUID, {@code {id, name, banner?}} in a list under {@code houses}, so cloaks and nameplates can show it.
+     */
+    public record Houses(CompoundTag data) implements CustomPacketPayload {
+        public static final Type<Houses> TYPE = payloadType("company_houses");
+        public static final StreamCodec<FriendlyByteBuf, Houses> CODEC = ByteBufCodecs.COMPOUND_TAG.<FriendlyByteBuf>cast()
+                .map(Houses::new, Houses::data);
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static volatile Consumer<View> onView = v -> {};
+    public static volatile Consumer<Houses> onHouses = h -> {};
     public static volatile Consumer<Marks> onMarks = m -> {};
     public static volatile Consumer<Note> onNote = n -> {};
 
@@ -129,7 +142,8 @@ public final class CompanyNet {
                 }))
                 .playToClient(View.TYPE, View.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onView.accept(msg)))
                 .playToClient(Marks.TYPE, Marks.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onMarks.accept(msg)))
-                .playToClient(Note.TYPE, Note.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNote.accept(msg))));
+                .playToClient(Note.TYPE, Note.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNote.accept(msg)))
+                .playToClient(Houses.TYPE, Houses.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHouses.accept(msg))));
     }
 
     static void note(ServerPlayer to, String key, String... names) { ToClient.send(to, new Note(key, List.of(names))); }

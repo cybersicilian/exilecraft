@@ -4,17 +4,24 @@ import com.cybersicilian.exile.rules.company.Company;
 import com.cybersicilian.exile.rules.company.Company.Kind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.company.CompanyNet;
+import com.cybersicilian.exile_core.company.CompanyRegister;
 import com.cybersicilian.exile_core.company.CompanyView;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskBanner;
+import com.cybersicilian.exile_core.vanity.CloakItem;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -27,13 +34,17 @@ import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RenderNameTagEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Parties and houses on the client (docs/companies.md): what the server last said of the viewer's companies, where its
- * party stands, the reach gesture (the Ledger key, sneaking, at someone), and a banner for each note.
+ * party stands, every player's house (its banner on a plain cloak, its name on the nameplate, #1848), the reach gesture
+ * (the Ledger key, sneaking, at someone), and a banner for each note.
  */
 public final class CompanyClient {
     private static final long NOTE_MS = 4500, FADE_MS = 350;
@@ -41,6 +52,7 @@ public final class CompanyClient {
 
     private static volatile CompanyView view = CompanyView.NONE;
     private static volatile List<CompanyNet.Mark> marks = List.of();
+    private static volatile Map<UUID, House> houses = Map.of();
     private static final Deque<CompanyNet.Note> NOTES = new ArrayDeque<>();
     private static long noteAt;
 
@@ -49,6 +61,9 @@ public final class CompanyClient {
     public static void init(IEventBus modBus) {
         CompanyNet.onView = v -> view = CompanyView.read(v.data());
         CompanyNet.onMarks = m -> marks = List.copyOf(m.marks());
+        CompanyNet.onHouses = h -> houses = houses(h.data());
+        NeoForge.EVENT_BUS.addListener(CompanyClient::onNameTag);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> houses = Map.of());
         CompanyNet.onNote = n -> {
             if (NOTES.size() < 6) NOTES.add(n);
         };
@@ -81,9 +96,17 @@ public final class CompanyClient {
 
     /** A house's banner as an item to draw. */
     public static ItemStack banner(Company.Banner b) {
-        ItemStack s = new ItemStack(BannerBlock.byColor(DyeColor.byName(b.base(), DyeColor.WHITE)).asItem());
+        ItemStack s = new ItemStack(BannerBlock.byColor(base(b)).asItem());
+        if (!b.layers().isEmpty()) s.set(DataComponents.BANNER_PATTERNS, patterns(b));
+        return s;
+    }
+
+    private static DyeColor base(Company.Banner b) { return DyeColor.byName(b.base(), DyeColor.WHITE); }
+
+    /** A house banner's patterns, as the world's registry knows them (none before a level is loaded). */
+    private static BannerPatternLayers patterns(Company.Banner b) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || b.layers().isEmpty()) return s;
+        if (mc.level == null || b.layers().isEmpty()) return BannerPatternLayers.EMPTY;
         var patterns = mc.level.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN);
         BannerPatternLayers.Builder layers = new BannerPatternLayers.Builder();
         for (Company.Banner.Layer l : b.layers()) {
@@ -91,8 +114,49 @@ public final class CompanyClient {
             if (id != null) patterns.get(ResourceKey.create(Registries.BANNER_PATTERN, id))
                     .ifPresent(h -> layers.add(h, DyeColor.byName(l.dye(), DyeColor.WHITE)));
         }
-        s.set(DataComponents.BANNER_PATTERNS, layers.build());
-        return s;
+        return layers.build();
+    }
+
+    // ---- Houses on members (#1848) ---------------------------------------------------------------------------------
+
+    /** A house as others see it on a member: its name, and its banner's colour and patterns (base null without one). */
+    public record House(String name, @Nullable DyeColor base, BannerPatternLayers patterns) {}
+
+    /** {@code p}'s house as the server last said, or null. */
+    public static @Nullable House house(Player p) { return houses.get(p.getUUID()); }
+
+    /**
+     * The cloak {@code p} shows: a plain cloak (no patterns of its own) wears the house's banner, colour and patterns;
+     * a cloak with a design keeps it. The wearer chooses by the cloak they put on, with no switch to find.
+     */
+    public static ItemStack cloak(Player p, ItemStack cloak) {
+        House h = houses.get(p.getUUID());
+        if (h == null || h.base() == null || !CloakItem.patterns(cloak).layers().isEmpty()) return cloak;
+        ItemStack out = cloak.copy();
+        out.set(DataComponents.BASE_COLOR, h.base());
+        out.set(DataComponents.BANNER_PATTERNS, h.patterns());
+        return out;
+    }
+
+    private static Map<UUID, House> houses(CompoundTag data) {
+        Map<UUID, House> out = new HashMap<>();
+        for (Tag x : data.getList("houses", Tag.TAG_COMPOUND)) {
+            CompoundTag t = (CompoundTag) x;
+            if (!t.hasUUID("id")) continue;
+            Company.Banner b = t.contains("banner") ? CompanyRegister.banner(t.getCompound("banner")) : null;
+            out.put(t.getUUID("id"), new House(t.getString("name"), b == null ? null : base(b),
+                    b == null ? BannerPatternLayers.EMPTY : patterns(b)));
+        }
+        return Map.copyOf(out);
+    }
+
+    /** The house's name after a member's on their nameplate, in gold as in the tab list. */
+    private static void onNameTag(RenderNameTagEvent e) {
+        if (!(e.getEntity() instanceof Player p)) return;
+        House h = houses.get(p.getUUID());
+        if (h != null && !h.name().isEmpty()) {
+            e.setContent(e.getContent().copy().append(Component.literal(" «" + h.name() + "»").withStyle(ChatFormatting.GOLD)));
+        }
     }
 
     // ---- Notes -----------------------------------------------------------------------------------------------------

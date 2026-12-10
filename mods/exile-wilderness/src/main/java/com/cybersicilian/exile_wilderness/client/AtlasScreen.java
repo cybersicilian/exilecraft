@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_wilderness.client;
 
 import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile_core.company.CompanyNet;
+import com.cybersicilian.exile_core.company.client.CompanyClient;
 import com.cybersicilian.exile_core.map.MapLayers;
 import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
@@ -200,6 +202,7 @@ public final class AtlasScreen extends Screen {
         MapLayers.Mark mark = AtlasLayers.plate(g, view(p), p, cx, cz, ppb(), mouseX, mouseY); // air, nests, tags (#2105)
         drawNames(g, p, sheets);
         drawYou(g, p, partialTick);
+        CompanyNet.Mark ally = drawParty(g, p, mouseX, mouseY);
         if (listing()) {
             landmarks.highlight(g, p, cx, cz, ppb());
         }
@@ -236,6 +239,8 @@ public final class AtlasScreen extends Screen {
         }
         if (mark != null) {
             g.renderTooltip(font, mark.label(), mouseX, mouseY);
+        } else if (ally != null) {
+            g.renderTooltip(font, Component.literal(ally.name()), mouseX, mouseY);
         }
     }
 
@@ -350,6 +355,24 @@ public final class AtlasScreen extends Screen {
         g.fill(-5, -5, 6, 6, 0x60A8322A);
         Minimap.arrow(g, 0.5f, 0.5f, player.getViewYRot(partialTick));
         pose.popPose();
+    }
+
+    /**
+     * The viewer's party members in this dimension (docs/companies.md, #1848), as the minimap draws them, a size up;
+     * the one under the mouse, if any, is returned for its name.
+     */
+    private CompanyNet.Mark drawParty(GuiGraphics g, int[] p, int mouseX, int mouseY) {
+        CompanyNet.Mark hovered = null;
+        for (CompanyNet.Mark m : CompanyClient.marks()) {
+            int x = Math.round((p[0] + p[2]) / 2f + (float) ((m.x() - cx) * ppb()));
+            int y = Math.round((p[1] + p[3]) / 2f + (float) ((m.z() - cz) * ppb()));
+            g.fill(x - 2, y - 2, x + 3, y + 3, 0xFF1A1008);
+            g.fill(x - 1, y - 1, x + 2, y + 2, CompassBar.ALLY | 0xFF000000);
+            if (Math.abs(mouseX - x) <= 3 && Math.abs(mouseY - y) <= 3) {
+                hovered = m;
+            }
+        }
+        return hovered;
     }
 
     /** The binding's shadow across the plate, as on a printed atlas spread: the map runs on across the fold. */
