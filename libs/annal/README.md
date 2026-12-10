@@ -11,7 +11,7 @@ A crate imports only tiers at or below its own. `python3 tools/deps_check.py` ch
 | --- | --- | --- |
 | `annal-det` | T1 | Q32.32 fixed point, exact share splitting, counter-based randomness, a sorted merge, the canonical encoding, BLAKE3 |
 | `annal-store` | T1 | The event row, sealed columnar segments on a hash chain, the write-ahead tail, the log, a seeded fixture |
-| `annal-wasm` | T1 | The fixture as a WebAssembly module, for the in-JVM comparison (empty on other targets) |
+| `annal-wasm` | T1 | The fixture and the bundled decoder (`annal_decode`: a sealed segment as text) as a WebAssembly module; `jvm/decode.sh` checks the decoder against native (empty on other targets) |
 
 `laws/T<n>/` holds each tier's Curve model, `LAWS.curve` (Ian's; agents add drafts only) and `PROOF.curve`.
 

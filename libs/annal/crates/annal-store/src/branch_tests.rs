@@ -112,3 +112,41 @@ fn a_range_reads_the_same_rows_as_the_whole() {
         assert!(runs <= 4);
     }
 }
+
+/// The text form of a segment loses nothing: the rows rebuilt from it seal to the very same bytes.
+#[test]
+fn a_segments_text_holds_everything_in_it() {
+    use crate::dir::Dir;
+    use crate::segment;
+    use annal_det::Hash;
+    let log = fixture::build(5, 700, 300).unwrap();
+    for seg in log.segments() {
+        let bytes = log.dir().read(&seg.file()).unwrap().unwrap();
+        let text = segment::text(&bytes).unwrap();
+        let mut lines = text.lines();
+        let head: Vec<&str> = lines.next().unwrap().split(' ').collect();
+        assert_eq!((head[0], head[3]), ("segment", "rows=300"));
+        let prev = Hash(std::array::from_fn(|i| u8::from_str_radix(&head[1][5 + 2 * i..7 + 2 * i], 16).unwrap()));
+        let rows: Vec<Row> = lines
+            .map(|line| {
+                let words: Vec<&str> = line.split(' ').collect();
+                let field = |i: usize, name: &str| words[i].strip_prefix(name).unwrap();
+                let list = |s: &str| -> Vec<String> { s.split(',').filter(|x| !x.is_empty()).map(str::to_owned).collect() };
+                let (time, precision) = field(2, "time=").split_once('/').unwrap();
+                let roles = list(field(3, "roles=")).iter().map(|r| r.split_once(':').map(|(a, b)| (a.parse().unwrap(), b.parse().unwrap())).unwrap()).collect();
+                let hex = field(5, "payload=");
+                Row {
+                    seq: words[0].parse().unwrap(),
+                    kind: field(1, "kind=").parse().unwrap(),
+                    time: time.parse().unwrap(),
+                    precision: precision.parse().unwrap(),
+                    roles,
+                    causes: list(field(4, "causes=")).iter().map(|c| c.parse().unwrap()).collect(),
+                    payload: (0..hex.len() / 2).map(|i| u8::from_str_radix(&hex[2 * i..2 * i + 2], 16).unwrap()).collect(),
+                }
+            })
+            .collect();
+        assert_eq!(segment::seal(prev, &rows).unwrap(), bytes);
+    }
+    assert!(segment::text(b"not a segment").is_err());
+}

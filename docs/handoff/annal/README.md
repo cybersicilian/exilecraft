@@ -167,7 +167,8 @@ laws it must tag. Tick boxes as you land work.
 - [x] Retention (`retain.rs`): hot tail, warm sealed, cold compacted (`Log::compact` merges a run of segments into one and keeps the chain through a `closes` id). Culling reduces a row to its place and time (kind 4294967295), never one a later row names as a cause. Other branches keep the segments they share.
 - [x] `Log::audit` walks every branch (chain, tails, snapshots, chunks; reports rows citing culled rows and loose files); `Log::sweep` removes loose files.
 - [x] Declared limits (2026-12-10): tail and segment rows and payload bytes, segments, snapshots and branches of a log, snapshot keys and values; table in `limits.rs` and `WAIST.md`.
-- [ ] Still open on [#3184](https://github.com/cybersicilian/exilecraft/issues/3184): digest rows are the higher tier's to write (T2 schema, U5) and the kernel does not check one exists before a cull; an audit of a 3,000-year soak archive (needs U5); the bundled decoder as WebAssembly; schema upcasters (they need the tier-2 decision of where a payload's schema version lives).
+- [x] The bundled decoder (2026-12-10): `segment::text` prints a sealed segment a line a row, losing nothing; `annal-wasm` exports it as `annal_decode`; `jvm/decode.sh` checks the module's text against the native decoder's on every segment of a fixture log.
+- [ ] Still open on [#3184](https://github.com/cybersicilian/exilecraft/issues/3184): digest rows are the higher tier's to write (T2 schema, U5) and the kernel does not check one exists before a cull; an audit of a 3,000-year soak archive (needs U5); schema upcasters (they need the tier-2 decision of where a payload's schema version lives).
 - [x] Draft laws K9-K14 in `laws/T1/LAWS.curve` (atomic manifest, snapshot round trip, branch isolation, cull at zero references, compaction preserves results, sweep), each tagged with the test that holds it. None proven in Curve yet; none accepted.
 - [ ] Freeze the waist (event row, segment file, canonical encoding) at the end; record the freeze on #3163.
 - **Done when:** a re-roll restores the exact state root in a second; 10,000 crash runs clean. Crash runs: **passed**. Re-roll root: **passed** for exactness; the time is printed by `a_reroll_restores_the_exact_state_root` and not yet measured at world size.
@@ -289,6 +290,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: the bundled WebAssembly decoder landed (`jvm/decode.sh`: 3 segments of 512 rows, same text from the module in the JVM and from native). The wasm was rebuilt and the in-JVM fixture digest re-checked at this commit.
 - 2026-12-10: declared limits for every kernel buffer (`annal-store/src/limits.rs`, `WAIST.md` § Limits): a write past one is refused with `StoreError::Limit` and changes nothing.
 - 2026-12-10: one daemon per world: `annald` holds an operating-system lock on `<folder>.lock` for its life and refuses a socket another daemon answers on (`crates/annald/src/guard.rs`). Tried with two real daemons; `cargo test -p annald`: 2 passed; `jvm/client.sh` passed.
 - 2026-12-10: belts landed in `manifold-core` (`belt.rs`, `vectors/belts.txt`). Whole-workspace `cargo test`: 65 passed (det 9, model 2, proto 4, sim 5, store 23, annald 1, manifold-core 21).

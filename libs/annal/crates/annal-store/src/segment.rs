@@ -110,3 +110,36 @@ pub fn open(bytes: &[u8]) -> Res<Segment> {
     r.finish()?;
     Ok(Segment { prev, rows })
 }
+/// A sealed segment as text, a line a row, for a reader with no code of ours:
+///
+/// ```text
+/// segment prev=<64 hex> first=<seq> rows=<count>
+/// <seq> kind=<kind> time=<time>/<precision> roles=<role>:<entity>,... causes=<seq>,... payload=<hex>
+/// ```
+///
+/// Nothing is left out, so the rows can be rebuilt from the text. A culled row has kind 4294967295 and nothing
+/// after its time.
+pub fn text(bytes: &[u8]) -> Res<String> {
+    use std::fmt::Write;
+    let seg = open(bytes)?;
+    let mut out = String::with_capacity(64 + bytes.len() * 3);
+    let first = seg.rows.first().map_or(0, |r| r.seq);
+    writeln!(out, "segment prev={} first={first} rows={}", seg.prev.hex(), seg.rows.len()).expect("a string takes any write");
+    for row in &seg.rows {
+        write!(out, "{} kind={} time={}/{} roles=", row.seq, row.kind, row.time, row.precision).expect("a string");
+        for (i, (role, entity)) in row.roles.iter().enumerate() {
+            write!(out, "{}{role}:{entity}", if i == 0 { "" } else { "," }).expect("a string");
+        }
+        out.push_str(" causes=");
+        for (i, cause) in row.causes.iter().enumerate() {
+            write!(out, "{}{cause}", if i == 0 { "" } else { "," }).expect("a string");
+        }
+        out.push_str(" payload=");
+        for byte in &row.payload {
+            write!(out, "{byte:02x}").expect("a string");
+        }
+        out.push('\n');
+    }
+    Ok(out)
+}
+
