@@ -9958,9 +9958,10 @@ from a schematic without their block data, as plain blocks; Create's own, Diesel
 Copycats and Aeronautics keep theirs. A mod is added to `WhiteListModList` when a player meets a schematic that prints
 wrong because of it, not ahead of time.
 
-**Ian's call, not changed:** `online.report = true` (CSC's default) uploads schematics it flags as cheating,
-unreadable or whitelist-filtered to the mod author's server (`reportEndpoint`). Cloud rule updates
-(`enableAutoUpdate`) are already off. Shipped as the default; set `report = false` here if uploads are unwanted.
+**Agent default, privacy first (#1808, 2026-12-09): `online.report = false`.** CSC's default `true` uploads
+schematics it flags as cheating, unreadable or whitelist-filtered to the mod author's server (`reportEndpoint`), so a
+player's build would leave the server without anyone being asked. Cloud rule updates (`enableAutoUpdate`) were already
+off. Set it back to `true` here if Ian wants to feed CSC's detection rules.
 
 ## Kaplan's parts: per-layer hoops, scripted sheds, a burning slab (#2067)
 

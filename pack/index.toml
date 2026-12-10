@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/CSC/config.toml"
-hash = "85b24724c2336e62ebc1d64ad03fc1715486be1ce79ad4a373f483db95d64464"
+hash = "66e3e35633ef6ad69c572876519ea8c34d0f59584bcaeafa63cd66e09b542940"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -107,6 +107,10 @@ hash = "5108926f12383eda9a1bfb05af62e0413e5531712be22187f92daf1d7e7816ba"
 [[files]]
 file = "config/appleskin-client.toml"
 hash = "74460eed2dc33a2eebad8f8ac2ffbe6996bdcffe356348a4f60cc59ef8eaef6d"
+
+[[files]]
+file = "config/ars_nouveau-client.toml"
+hash = "ce9ded026b710be62fa20cd28bd13562cf3080eeb989fa5163dbac4166439522"
 
 [[files]]
 file = "config/ars_nouveau-common.toml"
@@ -2875,6 +2879,10 @@ metafile = true
 file = "mods/zeta.pw.toml"
 hash = "4a7817ccda08202a8eeb61e696b4be8e6e9c5ea144c535940f78bade1032bb55"
 metafile = true
+
+[[files]]
+file = "observable_announce"
+hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[files]]
 file = "resourcepacks/fluid-foolish.pw.toml"

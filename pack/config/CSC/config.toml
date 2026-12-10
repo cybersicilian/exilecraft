@@ -199,7 +199,7 @@ Language = "en_us"
     UpdateInfo = true
     # #----------------------------------------------------------------------
     # Upload samples classified as CannotCheck, Problem, Cheat, or modified by mod whitelist filtering. Default is true; samples are used only to improve CSC detection rules.
-    report = true
+    report = false
     # #----------------------------------------------------------------------
     # CSC v2 report endpoint. Keep the default HTTPS address unless you operate a compatible private ingress.
     reportEndpoint = "https://api.torqueflux.com/v2/uploadfile/"
