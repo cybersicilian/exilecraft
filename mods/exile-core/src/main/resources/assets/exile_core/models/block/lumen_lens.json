@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "oritech:block/laser_receiver_side",
-    "north": "exile_core:block/sapphire_glass",
-    "south": "oritech:block/laser_receiver_top",
-    "east": "oritech:block/laser_receiver_side",
-    "west": "oritech:block/laser_receiver_side",
-    "up": "oritech:block/laser_receiver_side",
-    "down": "oritech:block/laser_receiver_side"
+    "particle": "exile_core:block/lumen_lens_side",
+    "north": "exile_core:block/lumen_lens_front",
+    "south": "exile_core:block/lumen_lens_back",
+    "east": "exile_core:block/lumen_lens_side",
+    "west": "exile_core:block/lumen_lens_side",
+    "up": "exile_core:block/lumen_lens_side",
+    "down": "exile_core:block/lumen_lens_side"
   }
 }

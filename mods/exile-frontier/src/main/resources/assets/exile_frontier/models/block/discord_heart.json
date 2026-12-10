@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "exile_frontier:block/depleted_resonance_crystal"
+    "all": "exile_frontier:block/discord_heart"
   }
 }

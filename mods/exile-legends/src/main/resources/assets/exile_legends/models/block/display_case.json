@@ -2,9 +2,9 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "minecraft:block/spruce_planks",
-    "base": "minecraft:block/spruce_planks",
-    "glass": "minecraft:block/glass"
+    "particle": "exile_legends:block/display_case_base",
+    "base": "exile_legends:block/display_case_base",
+    "glass": "exile_legends:block/display_case_glass"
   },
   "elements": [
     {

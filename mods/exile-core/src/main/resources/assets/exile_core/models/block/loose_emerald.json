@@ -1,6 +1,6 @@
 {
   "parent": "exile_core:block/ore_sample_template",
   "textures": {
-    "rock": "minecraft:block/emerald_ore"
+    "rock": "exile_core:block/loose_emerald"
   }
 }

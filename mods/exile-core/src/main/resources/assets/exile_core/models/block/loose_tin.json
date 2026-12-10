@@ -1,6 +1,6 @@
 {
   "parent": "exile_core:block/ore_sample_template",
   "textures": {
-    "rock": "exile_wilderness:block/cassiterite_ore"
+    "rock": "exile_core:block/loose_tin"
   }
 }
