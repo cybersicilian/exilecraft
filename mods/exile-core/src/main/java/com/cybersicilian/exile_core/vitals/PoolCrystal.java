@@ -7,6 +7,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -16,7 +21,7 @@ import net.minecraft.world.level.Level;
 /**
  * A Life, Stamina or Mana Crystal: used, it raises its pool for good, one raise of its {@link Attribute} kept by the
  * character, up to {@link Attribute#MOST}. At the most it rings dull and stays in hand, so it can still be set into
- * armour as a Tinkers modifier (Lifebound, Tireless, Starlit) instead.
+ * armour as a Tinkers modifier (Lifebound, Tireless, Starlit), or set down as a glowing block with an aura.
  */
 public final class PoolCrystal extends Item {
     private final Attribute pool;
@@ -27,6 +32,25 @@ public final class PoolCrystal extends Item {
     }
 
     public Attribute pool() { return pool; }
+
+    /** Sneak and use it on a face to set it there as a block that glows and gives its aura ({@link PlacedCrystal}). */
+    @Override
+    public InteractionResult useOn(UseOnContext ctx) {
+        Player player = ctx.getPlayer();
+        if (player == null || !player.isSecondaryUseActive()) return InteractionResult.PASS;
+        Crystals.Kind kind = Crystals.Kind.of(pool);
+        BlockPlaceContext place = new BlockPlaceContext(ctx);
+        if (!place.canPlace()) return InteractionResult.FAIL;
+        BlockState state = Crystals.block(kind, Crystals.Stage.CRYSTAL).getStateForPlacement(place);
+        Level level = ctx.getLevel();
+        if (state == null || !state.canSurvive(level, place.getClickedPos())) return InteractionResult.FAIL;
+        if (!level.isClientSide) {
+            level.setBlock(place.getClickedPos(), state, Block.UPDATE_ALL);
+            level.playSound(null, place.getClickedPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.BLOCKS, 1f, pitch());
+            ctx.getItemInHand().consume(1, player);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {

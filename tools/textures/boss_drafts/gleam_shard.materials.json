@@ -1,0 +1,20 @@
+{
+ "shard_crystal": {
+  "material": "shardglass",
+  "finish": [
+   "frost"
+  ]
+ },
+ "shard_collar": {
+  "material": "enamel",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "shard_core": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ }
+}

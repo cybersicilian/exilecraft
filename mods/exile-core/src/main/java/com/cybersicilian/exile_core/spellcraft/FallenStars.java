@@ -128,6 +128,7 @@ public final class FallenStars {
     /** A star on the ground fades once it is day. */
     private static void starTick(ItemEntity item, ServerLevel level) {
         if (item.tickCount % 20 != 0 || !(item.getItem().is(STAR.get()) || item.getItem().is(com.cybersicilian.exile_core.vitals.Vitals.MANA_CRYSTAL.get()))) return;
+        if (item.getItem().is(STAR.get()) && com.cybersicilian.exile_core.vitals.Crystals.drinkStar(level, item)) return;   // a Mana crystal drinks it
         if (fades(level)) {
             level.sendParticles(ParticleTypes.END_ROD, item.getX(), item.getY() + .3, item.getZ(), 6, .1, .2, .1, .01);
             item.discard();
