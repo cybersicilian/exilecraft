@@ -144,7 +144,7 @@ public final class DrainagePlan {
             }
             if (flooded) {
                 lakeCells++;
-            } else if (g.top(cell) - top > c.tunnelCover()) {
+            } else if (c.tunnels(acc[cell], g.top(cell) - top)) {
                 buried++;
             }
             int p = parent[cell];
@@ -296,7 +296,7 @@ public final class DrainagePlan {
     /**
      * What this cell holds, as {@link #solve} sorted it: SEA for still water level with the sea and open to it (and the
      * open sea past the circle), LAKE where a lake stands over the ground, BURIED where the water runs under more than
-     * {@code tunnelCover} blocks of ground, STREAM where any other wet cell runs, else DRY.
+     * {@code tunnelCover} blocks of ground and is no river ({@link DrainageConfig#tunnels}), STREAM where any other wet cell runs, else DRY.
      */
     public Water water(int cell) {
         if (sea(cell)) {
@@ -308,7 +308,7 @@ public final class DrainagePlan {
         if (lake[cell] != DRY && (grid.top(cell) < lake[cell] || grid.water(cell))) {
             return Water.LAKE;
         }
-        return grid.top(cell) - level[cell] > config.tunnelCover() ? Water.BURIED : Water.STREAM;
+        return config.tunnels(catchment[cell], grid.top(cell) - level[cell]) ? Water.BURIED : Water.STREAM;
     }
 
     /** True where a stream runs: catchment enough for one, short of the sea. */

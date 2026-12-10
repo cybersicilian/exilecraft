@@ -127,7 +127,7 @@ final class DrainageCommands {
             int cover = g.top(cell) - plan.level(cell);
             double half = p.config().halfWidth(plan.catchment(cell));
             water = String.format("a stream about %d wide at y %d, %s", (int) Math.round(half * 2), plan.level(cell),
-                    cover > p.config().tunnelCover() ? "running underground (" + cover + " blocks of ground over it)" : "open to the sky");
+                    p.config().tunnels(plan.catchment(cell), cover) ? "running underground (" + cover + " blocks of ground over it)" : "open to the sky");
         } else {
             water = "dry ground";
         }
@@ -165,12 +165,12 @@ final class DrainageCommands {
         DrainageConfig c = p.config();
         IntPredicate test = switch (kind) {
             case "lake" -> k -> plan.lake(k) != DrainagePlan.DRY && plan.level(k) == plan.lake(k) && !g.water(k);
-            case "stream" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && g.top(k) - plan.level(k) <= c.tunnelCover();
+            case "stream" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && !c.tunnels(plan.catchment(k), g.top(k) - plan.level(k));
             case "river" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && plan.catchment(k) >= c.riverArea()
-                    && g.top(k) - plan.level(k) <= c.tunnelCover();
-            case "fall" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && g.top(k) - plan.level(k) <= c.tunnelCover()
+                    && !c.tunnels(plan.catchment(k), g.top(k) - plan.level(k));
+            case "fall" -> k -> plan.wet(k) && plan.lake(k) == DrainagePlan.DRY && !c.tunnels(plan.catchment(k), g.top(k) - plan.level(k))
                     && plan.parent(k) >= 0 && !plan.sea(plan.parent(k)) && plan.level(k) - plan.level(plan.parent(k)) >= FALL;
-            case "tunnel" -> k -> plan.wet(k) && g.top(k) - plan.level(k) > c.tunnelCover();
+            case "tunnel" -> k -> plan.wet(k) && c.tunnels(plan.catchment(k), g.top(k) - plan.level(k));
             case "sealed" -> k -> g.water(k) && plan.lake(k) != DrainagePlan.DRY;
             default -> null;
         };

@@ -34,7 +34,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
  * <p>The noise shows only the sea's water: streams, rivers and lakes are the drainage plan's, painted into the ground
  * after every structure stands, so a house could start on a planned river and be left on a dirt pad over it (Ian,
  * 2026-12-10, "more river shittery"). A surface start is also refused where the plan ({@link WaterPlan}) puts a river
- * or lake at the start or near it, or a stream right under it ({@link #onPlannedWater}).
+ * or lake at the start or near it, or a stream right under it ({@link #onPlannedWater}). A bridge, which belongs on
+ * water, is refused instead when the plan puts water under one of its ends ({@link BridgeEnds}).
  */
 public final class DryLand {
     public static final TagKey<Structure> ON_WATER =
@@ -51,10 +52,11 @@ public final class DryLand {
     }
 
     /** True when this start would stand on water and the structure doesn't belong there. */
-    public static boolean refuses(Structure structure, Structure.GenerationContext ctx, BlockPos start) {
+    public static boolean refuses(Structure structure, Structure.GenerationContext ctx, Structure.GenerationStub stub) {
         if (onWater(structure, ctx)) {
-            return false;
+            return BridgeEnds.refuses(structure, ctx, stub) && count(structure, ctx, " (bridge end on planned water)");
         }
+        BlockPos start = stub.position();
         ChunkGenerator gen = ctx.chunkGenerator();
         int floor = gen.getFirstOccupiedHeight(start.getX(), start.getZ(), Heightmap.Types.OCEAN_FLOOR_WG,
                 ctx.heightAccessor(), ctx.randomState());
@@ -66,9 +68,14 @@ public final class DryLand {
         if (!sea && !planned) {
             return false;
         }
+        return count(structure, ctx, "");
+    }
+
+    /** Counts a refused start for the report, under the structure's id and why; always true. */
+    private static boolean count(Structure structure, Structure.GenerationContext ctx, String why) {
         String id = ctx.registryAccess().registryOrThrow(Registries.STRUCTURE).getResourceKey(structure)
                 .map(k -> k.location().toString()).orElse("unknown");
-        REFUSED.computeIfAbsent(id, k -> new LongAdder()).increment();
+        REFUSED.computeIfAbsent(id + why, k -> new LongAdder()).increment();
         return true;
     }
 

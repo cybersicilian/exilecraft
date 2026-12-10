@@ -37,7 +37,8 @@ import net.neoforged.neoforge.common.Tags;
  *   still, level with it, so the stream falls in), as running water
  *   (StreamWaterBlock) turned the way the plan runs; with no more than
  *   tunnel_cover blocks over that, the ground is cut open above it, deeper than that it runs in a tunnel with
- *   headroom; under standing water it only deepens the bed;</li>
+ *   headroom; a river (catchment of river_area or more) is cut open however deep, a gorge through high ground rather
+ *   than a tunnel under it (#3192); under standing water it only deepens the bed;</li>
  *   <li>water is never left against open air or another fluid off the plan: such a neighbour is sealed with the
  *   local ground (a low levee down to the ground under it), so nothing spills when the chunk wakes. Where a stream
  *   steps down to a lower reach, the upper water spills over the lower as a sloping sheet or falls as a curtain
@@ -96,7 +97,8 @@ final class Carve {
         }
     }
 
-    static int chunk(WorldGenLevel level, ChunkPos chunk, Channel.Columns cols, DrainageConfig config) {
+    static int chunk(WorldGenLevel level, ChunkPos chunk, Channel.Columns cols, DrainagePlan plan) {
+        DrainageConfig config = plan.config();
         int floorY = level.getMinBuildHeight() + 6;
         int shored = LakeShores.raise(level, chunk, cols); // first, so the rims are sloped ground rather than seals
         Work work = new Work();
@@ -110,8 +112,9 @@ final class Carve {
                 if (cols.level[k] == DrainagePlan.DRY && cols.lake[k] == DrainagePlan.DRY) {
                     continue;
                 }
-                if (column(level, x, z, cols.level[k], Math.max(1, cols.depth[k]), cols.lake[k], cols.flow[k], config,
-                        floorY, work, m)) {
+                float catchment = cols.owner[k] < 0 ? 0 : plan.catchment(cols.owner[k]);
+                if (column(level, x, z, cols.level[k], Math.max(1, cols.depth[k]), cols.lake[k], cols.flow[k], catchment,
+                        config, floorY, work, m)) {
                     columns++;
                 }
             }
@@ -162,14 +165,16 @@ final class Carve {
     }
 
     private static boolean column(WorldGenLevel level, int x, int z, int lvl, int depth, int lake, byte heading,
-                                  DrainageConfig config, int floorY, Work work, BlockPos.MutableBlockPos m) {
+                                  float catchment, DrainageConfig config, int floorY, Work work,
+                                  BlockPos.MutableBlockPos m) {
         Ground g = Ground.read(level, x, z, m);
         int top = g.top();
         boolean wet = g.wet();
         int lakeTop = lake != DrainagePlan.DRY && top < lake ? lake : Integer.MIN_VALUE;
         int waterTop = lvl == DrainagePlan.DRY ? Integer.MIN_VALUE : top >= lvl - FILL ? lvl : top;
         int bed = lvl == DrainagePlan.DRY ? top + 1 : Math.max(floorY, Math.min(top + 1, waterTop - depth + 1));
-        boolean buried = lvl != DrainagePlan.DRY && !wet && lakeTop == Integer.MIN_VALUE && top - waterTop > config.tunnelCover();
+        boolean buried = lvl != DrainagePlan.DRY && !wet && lakeTop == Integer.MIN_VALUE
+                && config.tunnels(catchment, top - waterTop);
         int ceiling = buried ? waterTop + config.headroom() : Math.max(top + 2, lakeTop);
         for (int y = bed; y <= ceiling; y++) {
             if (!natural(level.getBlockState(m.set(x, y, z)))) {

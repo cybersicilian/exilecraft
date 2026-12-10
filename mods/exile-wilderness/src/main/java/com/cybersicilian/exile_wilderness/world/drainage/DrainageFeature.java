@@ -38,7 +38,7 @@ public final class DrainageFeature extends Feature<NoneFeatureConfiguration> {
         // rise to a lake there.
         int r = Math.max(Math.max(SpillPlan.REACH, Reach.BANK + 1), LakeShores.REACH);
         Channel.Columns cols = planned.channel().paint(chunk.getMinBlockX() - r, chunk.getMinBlockZ() - r, 16 + 2 * r, 16 + 2 * r);
-        int carved = cols.any() ? Carve.chunk(ctx.level(), chunk, cols, planned.config()) : 0;
+        int carved = cols.any() ? Carve.chunk(ctx.level(), chunk, cols, planned.channel().plan()) : 0;
         carved += Rivers.chunk(ctx.level(), chunk, planned.channel(), cols);
         // Lava after the water, over the same box, so it keeps clear of every stream the water laid (LavaCarve).
         LavaChannel.Painted lava = planned.lava() == null ? null

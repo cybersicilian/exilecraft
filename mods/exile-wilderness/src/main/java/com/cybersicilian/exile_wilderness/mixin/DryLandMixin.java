@@ -18,7 +18,7 @@ public abstract class DryLandMixin {
     private void exileWilderness$dryLand(Structure.GenerationContext ctx,
                                          CallbackInfoReturnable<Optional<Structure.GenerationStub>> cir) {
         Optional<Structure.GenerationStub> stub = cir.getReturnValue();
-        if (stub.isPresent() && DryLand.refuses((Structure) (Object) this, ctx, stub.get().position())) {
+        if (stub.isPresent() && DryLand.refuses((Structure) (Object) this, ctx, stub.get())) {
             cir.setReturnValue(Optional.empty());
         }
     }

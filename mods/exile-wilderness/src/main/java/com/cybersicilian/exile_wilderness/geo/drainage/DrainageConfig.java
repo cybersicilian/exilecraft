@@ -18,8 +18,9 @@ import com.google.gson.JsonObject;
  * @param widthScale  half-width added per square root of catchment over widthArea
  * @param widthArea   the catchment (in cells of full rain) that adds one widthScale; at streamArea, a headwater's width
  * @param maxHalf     the widest half-width
- * @param tunnelCover ground deeper than this over the water makes a tunnel rather than an open cut (a gorge up to
- *                    this deep); the valley's sides are cut no deeper than this either
+ * @param tunnelCover ground deeper than this over a stream makes a tunnel rather than an open cut (a gorge up to
+ *                    this deep); a river is cut open however deep ({@link #tunnels}); the valley's sides are cut no
+ *                    deeper than this either
  * @param headroom    air over a tunnel's water
  * @param jitter      how far a cell's node wanders from its centre, as a share of the cell
  * @param bow         how much reaches wind from side to side: 0.15 the usual swing, 0 straight, at most 1.5 times
@@ -52,6 +53,15 @@ public record DrainageConfig(boolean enabled, int cell, double streamArea, doubl
     /** A stream's half-width for its catchment: widthScale more for each square root of widthArea cells drained. */
     public double halfWidth(double catchment) {
         return Math.min(maxHalf, minHalf + widthScale * Math.sqrt(Math.max(0, catchment) / widthArea));
+    }
+
+    /**
+     * True when water with this catchment, under this many blocks of ground, runs in a tunnel. A river (a stream whose
+     * catchment reaches riverArea) never does: it cuts its valley open through high ground, however deep (Ian,
+     * 2026-12-10, #3192), so only smaller streams, and water too little to be a stream, tunnel.
+     */
+    public boolean tunnels(double catchment, int cover) {
+        return cover > tunnelCover && catchment < Math.max(streamArea, riverArea);
     }
 
     /** How deep a stream of that half-width runs below its water's top, the top block counted. */
