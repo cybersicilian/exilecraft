@@ -1,0 +1,426 @@
+{
+ "root": {
+  "material": "brass",
+  "finish": []
+ },
+ "pelvis": {
+  "material": "brass",
+  "finish": [
+   "filigree",
+   "worn"
+  ]
+ },
+ "left_thigh": {
+  "material": "brass",
+  "finish": [
+   "seams",
+   "rivets"
+  ]
+ },
+ "left_thigh_train": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris"
+  ]
+ },
+ "left_shin": {
+  "material": "brass",
+  "finish": [
+   "seams",
+   "worn"
+  ]
+ },
+ "left_shin_wheel": {
+  "material": "bellbronze",
+  "finish": [
+   "ticks",
+   "rivets"
+  ]
+ },
+ "left_foot": {
+  "material": "brass",
+  "finish": [
+   "worn",
+   "seams"
+  ]
+ },
+ "trunk": {
+  "material": "bellbronze",
+  "finish": [
+   "seams",
+   "verdigris"
+  ],
+  "cracks": "split"
+ },
+ "case_frame": {
+  "material": "brass",
+  "finish": [
+   "filigree",
+   "rivets"
+  ],
+  "cracks": "split"
+ },
+ "window": {
+  "material": "glass",
+  "finish": [
+   "clear",
+   "frost"
+  ]
+ },
+ "pendulum": {
+  "material": "steel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "pendulum_bob": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hood": {
+  "material": "brass",
+  "finish": [
+   "filigree",
+   "rivets"
+  ],
+  "cracks": "split"
+ },
+ "chapter_ring": {
+  "material": "brass",
+  "finish": [
+   "ticks",
+   "filigree"
+  ]
+ },
+ "dial": {
+  "material": "enamel",
+  "finish": [
+   "worn"
+  ]
+ },
+ "numerals": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "numeral_ink": {
+  "material": "ink",
+  "finish": []
+ },
+ "hand_hour": {
+  "material": "steel",
+  "finish": []
+ },
+ "hand_minute": {
+  "material": "steel",
+  "finish": []
+ },
+ "left_upper_arm": {
+  "material": "brass",
+  "finish": [
+   "seams",
+   "rivets"
+  ]
+ },
+ "left_forearm": {
+  "material": "brass",
+  "finish": [
+   "seams",
+   "rivets"
+  ],
+  "cracks": "split"
+ },
+ "left_anchor": {
+  "material": "brass",
+  "finish": [
+   "rivets",
+   "worn"
+  ],
+  "cracks": "split"
+ },
+ "left_pallets": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split"
+ },
+ "left_pallet_tips": {
+  "material": "garnet",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split"
+ },
+ "right_thigh": {
+  "material": "brass",
+  "finish": [
+   "seams",
+   "rivets"
+  ],
+  "same": "left_thigh"
+ },
+ "right_thigh_train": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris"
+  ],
+  "same": "left_thigh_train"
+ },
+ "right_shin": {
+  "material": "brass",
+  "finish": [
+   "seams",
+   "worn"
+  ],
+  "same": "left_shin"
+ },
+ "right_shin_wheel": {
+  "material": "bellbronze",
+  "finish": [
+   "ticks",
+   "rivets"
+  ],
+  "same": "left_shin_wheel"
+ },
+ "right_foot": {
+  "material": "brass",
+  "finish": [
+   "worn",
+   "seams"
+  ],
+  "same": "left_foot"
+ },
+ "right_upper_arm": {
+  "material": "brass",
+  "finish": [
+   "seams",
+   "rivets"
+  ],
+  "same": "left_upper_arm"
+ },
+ "right_forearm": {
+  "material": "brass",
+  "finish": [
+   "seams",
+   "rivets"
+  ],
+  "cracks": "split",
+  "same": "left_forearm"
+ },
+ "right_anchor": {
+  "material": "brass",
+  "finish": [
+   "rivets",
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "left_anchor"
+ },
+ "right_pallets": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "left_pallets"
+ },
+ "right_pallet_tips": {
+  "material": "garnet",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "left_pallet_tips"
+ },
+ "escape_wheel": {
+  "material": "brass",
+  "finish": [
+   "ticks",
+   "rivets",
+   "worn"
+  ],
+  "cracks": "split"
+ },
+ "tooth_0": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split"
+ },
+ "tooth_0_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "tooth_1": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_1_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_2": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_2_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_3": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_3_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_4": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_4_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_5": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_5_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_6": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_6_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_7": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_7_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_8": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_8_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_9": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_9_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_10": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_10_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ },
+ "tooth_11": {
+  "material": "brass",
+  "finish": [
+   "worn"
+  ],
+  "cracks": "split",
+  "same": "tooth_0"
+ },
+ "tooth_11_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ],
+  "same": "tooth_0_tip"
+ }
+}

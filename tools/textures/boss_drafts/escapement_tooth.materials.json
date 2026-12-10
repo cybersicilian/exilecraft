@@ -1,0 +1,21 @@
+{
+ "tooth_body": {
+  "material": "brass",
+  "finish": [
+   "worn",
+   "rivets"
+  ]
+ },
+ "tooth_rim": {
+  "material": "bellbronze",
+  "finish": [
+   "ticks"
+  ]
+ },
+ "tooth_tip": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ }
+}
