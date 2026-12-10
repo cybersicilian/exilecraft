@@ -1,0 +1,472 @@
+{
+  "_comment": "The Dyer's stock (#1537, docs/dyes.md): the 16 paints and two coats; the effect dyes of the rare dye plants whose biome tag holds the town's centre, from their act; and the rare plants bought for coins by their act. Written by tools/progression/gen_dyes.py from docs/progression/dyes.json.",
+  "picks": 39,
+  "wares": [
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "white"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "light_gray"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "gray"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "black"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "brown"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "red"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "orange"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "yellow"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "lime"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "green"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "cyan"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "light_blue"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "blue"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "purple"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "magenta"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "pink"
+      },
+      "copper": 24,
+      "per_day": 4
+    },
+    {
+      "act": 1,
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "glow_coat"
+      },
+      "copper": 60,
+      "per_day": 2
+    },
+    {
+      "act": 0,
+      "item": "exile_core:paint",
+      "components": {
+        "exile_core:paint": "ghost_coat"
+      },
+      "copper": 60,
+      "per_day": 2
+    },
+    {
+      "act": 0,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:riverpearl"
+      },
+      "copper": 60,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/pearlrush"
+    },
+    {
+      "act": 3,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:tidewater"
+      },
+      "copper": 240,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/pearlrush"
+    },
+    {
+      "act": 1,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:gilt"
+      },
+      "copper": 120,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/gildleaf"
+    },
+    {
+      "act": 0,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:four_oclock"
+      },
+      "copper": 60,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/four_oclock"
+    },
+    {
+      "act": 1,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:firefly_glow"
+      },
+      "copper": 120,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/wispbell"
+    },
+    {
+      "act": 1,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:bogshade"
+      },
+      "copper": 120,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/nightsedge"
+    },
+    {
+      "act": 1,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:heather_dusk"
+      },
+      "copper": 120,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/prismheath"
+    },
+    {
+      "act": 1,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:duskthorn"
+      },
+      "copper": 120,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/duskthorn"
+    },
+    {
+      "act": 3,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:salt_mirage"
+      },
+      "copper": 240,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/mirage_lily"
+    },
+    {
+      "act": 3,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:dune_drift"
+      },
+      "copper": 240,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/dunebell"
+    },
+    {
+      "act": 3,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:weepwort"
+      },
+      "copper": 240,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/weepwort"
+    },
+    {
+      "act": 3,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:scarp_drift"
+      },
+      "copper": 240,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/ochrebloom"
+    },
+    {
+      "act": 5,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:rime"
+      },
+      "copper": 360,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/rimebloom"
+    },
+    {
+      "act": 5,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:aurora"
+      },
+      "copper": 360,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/rimebloom"
+    },
+    {
+      "act": 5,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:brimstone"
+      },
+      "copper": 360,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/brimstone_thistle"
+    },
+    {
+      "act": 7,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:petrified_ghost"
+      },
+      "copper": 480,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/ghostbriar"
+    },
+    {
+      "act": 7,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:night_glory"
+      },
+      "copper": 480,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/nightglory"
+    },
+    {
+      "act": 4,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:cinderweave"
+      },
+      "copper": 300,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/ashpetal"
+    },
+    {
+      "act": 4,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:magma_run"
+      },
+      "copper": 300,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/ashpetal"
+    },
+    {
+      "act": 4,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:soulflame"
+      },
+      "copper": 300,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/soulwick"
+    },
+    {
+      "act": 8,
+      "item": "exile_core:wearable_dye",
+      "components": {
+        "exile_core:dye_kind": "exile_core:starwort"
+      },
+      "copper": 540,
+      "per_day": 1,
+      "biomes": "#exile_wilderness:dye_plant/starwort"
+    }
+  ],
+  "buys": [
+    {
+      "act": 0,
+      "item": "exile_wilderness:pearlrush",
+      "copper": 20,
+      "per_day": 8
+    },
+    {
+      "act": 0,
+      "item": "exile_wilderness:gildleaf",
+      "copper": 20,
+      "per_day": 8
+    },
+    {
+      "act": 0,
+      "item": "exile_wilderness:four_oclock",
+      "copper": 20,
+      "per_day": 8
+    },
+    {
+      "act": 1,
+      "item": "exile_wilderness:wispbell",
+      "copper": 40,
+      "per_day": 8
+    },
+    {
+      "act": 1,
+      "item": "exile_wilderness:nightsedge",
+      "copper": 40,
+      "per_day": 8
+    },
+    {
+      "act": 1,
+      "item": "exile_wilderness:prismheath",
+      "copper": 40,
+      "per_day": 8
+    },
+    {
+      "act": 1,
+      "item": "exile_wilderness:duskthorn",
+      "copper": 40,
+      "per_day": 8
+    },
+    {
+      "act": 3,
+      "item": "exile_wilderness:mirage_lily",
+      "copper": 80,
+      "per_day": 8
+    },
+    {
+      "act": 3,
+      "item": "exile_wilderness:dunebell",
+      "copper": 80,
+      "per_day": 8
+    },
+    {
+      "act": 3,
+      "item": "exile_wilderness:weepwort",
+      "copper": 80,
+      "per_day": 8
+    },
+    {
+      "act": 3,
+      "item": "exile_wilderness:ochrebloom",
+      "copper": 80,
+      "per_day": 8
+    },
+    {
+      "act": 5,
+      "item": "exile_wilderness:rimebloom",
+      "copper": 120,
+      "per_day": 8
+    },
+    {
+      "act": 5,
+      "item": "exile_wilderness:brimstone_thistle",
+      "copper": 120,
+      "per_day": 8
+    },
+    {
+      "act": 7,
+      "item": "exile_wilderness:ghostbriar",
+      "copper": 160,
+      "per_day": 8
+    },
+    {
+      "act": 7,
+      "item": "exile_wilderness:nightglory",
+      "copper": 160,
+      "per_day": 8
+    },
+    {
+      "act": 4,
+      "item": "exile_wilderness:ashpetal",
+      "copper": 100,
+      "per_day": 8
+    },
+    {
+      "act": 4,
+      "item": "exile_wilderness:soulwick",
+      "copper": 100,
+      "per_day": 8
+    },
+    {
+      "act": 8,
+      "item": "exile_wilderness:starwort",
+      "copper": 180,
+      "per_day": 8
+    }
+  ]
+}

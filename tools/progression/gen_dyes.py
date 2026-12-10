@@ -14,6 +14,7 @@ Writes, and owns every file in these folders:
     mods/exile-core/src/main/resources/data/exile_core/tags/item/paint_binders.json  what binds a paint
     mods/exile-wilderness/src/main/resources/data/exile_wilderness/tags/worldgen/biome/dye_plant/  where each rare
         dye plant grows
+    mods/exile-commons/src/main/resources/data/exile_commons/exile/profession_wares/dyer.json  the Dyer's stock (#1537)
 
 Every recipe carries a neoforge:item_exists condition on the items that may not exist yet (a source from a mod, a
 new item, the wearable dye), so nothing errors before its lane lands.
@@ -32,6 +33,7 @@ ROSTER = os.path.join(ROOT, "docs/progression/dyes.json")
 DP = os.path.join(ROOT, "datapacks/exile-progression/data/exile_core")
 CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core")
 WILD = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/data/exile_wilderness")
+COMMONS = os.path.join(ROOT, "mods/exile-commons/src/main/resources/data/exile_commons")
 OWNED = {  # folder -> filename prefix the generator owns in it
     os.path.join(DP, "recipe/dyestuff"): "",
     os.path.join(DP, "recipe/milling"): "dyestuff_",
@@ -141,10 +143,45 @@ def biomes(d):
             {"values": [{"id": b, "required": False} for b in p["biomes"]]} for p in d["rare_plants"]}
 
 
+# The Dyer's prices in copper (100 to a topaz). A rare plant sells to the Dyer for a third of what an effect dye from it
+# costs; both rise with the act the plant opens at. A pot of paint costs about a dozen plain dyes and a bottle.
+PLANT_COPPER, EFFECT_COPPER, PAINT_COPPER, COAT_COPPER = 20, 60, 24, 60
+
+
+def dyer(d):
+    """The Dyer's stock, as Terraria's dye trader and painter (#1537): every paint and coat; the effect dyes of the
+    rare plants growing round the town (each ware tagged with its plant's biome tag, so a town sells the dyes of its
+    own land), each from its act; and the rare plants bought back for coins by their act."""
+    effects = {e["id"]: e for e in d["effects"]}
+    wares, seen = [], set()
+    for c in d["colours"]:
+        wares.append({"item": d["paint"]["item"], "components": {"exile_core:paint": c}, "copper": PAINT_COPPER,
+                      "per_day": 4})
+    for coat in d["paint"]["coats"]:
+        wares.append({"act": coat["act"], "item": d["paint"]["item"], "components": {"exile_core:paint": coat["id"]},
+                      "copper": COAT_COPPER, "per_day": 2})
+    for p in d["rare_plants"]:
+        for eid in p["feeds"]:
+            if (p["id"], eid) in seen:
+                continue
+            seen.add((p["id"], eid))
+            act = max(p["act"], effects[eid]["act"])
+            wares.append({"act": act, "item": ITEM, "components": {"exile_core:dye_kind": f"exile_core:{eid}"},
+                          "copper": EFFECT_COPPER * (1 + act), "per_day": 1,
+                          "biomes": f"#exile_wilderness:dye_plant/{p['id']}"})
+    buys = [{"act": p["act"], "item": f"exile_wilderness:{p['id']}", "copper": PLANT_COPPER * (1 + p["act"]),
+             "per_day": 8} for p in d["rare_plants"]]
+    return {os.path.join(COMMONS, "exile/profession_wares/dyer.json"): {
+        "_comment": "The Dyer's stock (#1537, docs/dyes.md): the 16 paints and two coats; the effect dyes of the rare "
+                    "dye plants whose biome tag holds the town's centre, from their act; and the rare plants bought "
+                    "for coins by their act. Written by tools/progression/gen_dyes.py from docs/progression/dyes.json.",
+        "picks": len(wares), "wares": wares, "buys": buys}}
+
+
 def main():
     with open(ROSTER) as f:
         d = json.load(f)
-    files = {**dyestuff(d), **kinds(d), **paint(d), **biomes(d)}
+    files = {**dyestuff(d), **kinds(d), **paint(d), **biomes(d), **dyer(d)}
     texts = {p: json.dumps(v, indent=2) + "\n" for p, v in files.items()}
     check = "--check" in sys.argv
     errs = []

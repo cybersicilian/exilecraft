@@ -67,8 +67,12 @@ public final class TownShop {
         }
     }
 
-    /** A specialist's ware on offer this visit: its key in the town's daily tally and what one sale pays. */
-    public record WareLot(String key, long copper) {
+    /**
+     * A specialist's ware on offer this visit: its key in the town's daily tally and what one sale pays; {@code bought}
+     * when the townsperson buys it from the customer (a trade's {@code buys}, #1537), so the treasury pays it out.
+     */
+    public record WareLot(String key, long copper, boolean bought) {
+        public WareLot(String key, long copper) { this(key, copper, false); }
     }
 
     /** A content mod's reason a person's shop is shut today (an envoy's, while its faction is hostile, #1281). */
@@ -269,6 +273,23 @@ public final class TownShop {
         for (ProfessionWares.Offered w : ProfessionWares.today(level, town, profession)) {
             sellWare(stall, town, w.goods(), w.key(), w.perDay(), w.copper(), price, exact);
         }
+        for (ProfessionWares.Wanted w : ProfessionWares.wanted(level, town, profession)) buyWare(stall, town, w, exact);
+    }
+
+    /**
+     * Goods the trade buys from the customer, {@code perDay} a day, paid from the town's treasury at the server's price
+     * level (no mood or grime markup: as the town's own buy lots, {@code ShopLots.buys}); none while the treasury
+     * can't pay.
+     */
+    private static void buyWare(Stall stall, SettlementData.Town town, ProfessionWares.Wanted w, boolean exact) {
+        int left = w.perDay() - town.waresSold.getOrDefault(w.key(), 0);
+        long copper = ShopLots.warePrice(w.copper(), Market.priceLevel(), 1.0);
+        if (left <= 0 || copper > town.settlement.market.treasury()) return;
+        ShopLots.Coin pay = ShopLots.payout(copper, exact);
+        MerchantOffer o = new MerchantOffer(new ItemCost(w.goods().getItem(), w.goods().getCount()), Optional.empty(),
+                new ItemStack(CommonsRegistries.coin(pay.kind()), pay.count()), 0, left, 0, 0F);
+        stall.offers().add(o);
+        stall.wares().put(o, new WareLot(w.key(), pay.value(), true));
     }
 
     private static boolean carries(ServerLevel level, Settlement s, ResidentDefinition.Ware ware) {
@@ -303,7 +324,12 @@ public final class TownShop {
         Optional<SettlementData.Town> town = townOf(level, person);
         if ((lot == null && ware == null) || town.isEmpty()) return;
         Settlement s = town.get().settlement;
-        if (ware != null) {
+        if (ware != null && ware.bought()) {
+            s.market.addTreasury(-ware.copper()); // the town pays, so no coins are made
+            town.get().rollWares(s.day);
+            town.get().waresSold.merge(ware.key(), 1, Integer::sum);
+            stockBought(level, town.get(), offer);
+        } else if (ware != null) {
             s.market.addTreasury(ware.copper()); // the coins go to the town, so none are made
             town.get().rollWares(s.day);
             town.get().waresSold.merge(ware.key(), 1, Integer::sum);
@@ -325,8 +351,16 @@ public final class TownShop {
         stall.lots().forEach((o, l) -> {
             if (l.side() == ShopLots.Side.BUYS && l.copper() > s.market.treasury()) o.setToOutOfStock();
         });
+        stall.wares().forEach((o, w) -> {
+            if (w.bought() && w.copper() > s.market.treasury()) o.setToOutOfStock();
+        });
         check(level, town.get(), stall);
         SettlementData.get(level.getServer()).setDirty();
+    }
+
+    /** What the trade bought goes into the town's storage; what doesn't fit is used up in the workshop. */
+    private static void stockBought(ServerLevel level, SettlementData.Town town, MerchantOffer offer) {
+        TownStock.put(level, town, offer.getItemCostA().itemStack().copy(), false);
     }
 
     /**

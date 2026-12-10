@@ -146,7 +146,11 @@ are in `exile_wilderness/exile/alchemy_ingredients/dye_plants.json`, written by
 the plant, ground, with the brew's own depth reagents). Rerun it when gen_alchemy.py moves a target node.
 
 The Dyer (the townsfolk trade, #1525) buys rare dye plants and sells effect dyes from them, as Terraria's dye trader
-does ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)). Every boss rung drops its own effect dye
+does ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)). A Dyer sells the effect dyes of the plants
+whose land holds the town (its centre in the plant's biome tag), each from its act, at 60 copper times one more than
+the act; it buys every rare plant the town's act has opened, eight of each a day, at a third of that, paid from the
+town's treasury. Its stock is `exile_commons/exile/profession_wares/dyer.json`, written by
+`tools/progression/gen_dyes.py`. Every boss rung drops its own effect dye
 ([#1539](https://github.com/cybersicilian/exilecraft/issues/1539)); the Warden, Wither and Ender Dragon have theirs in
 the roster.
 
@@ -181,8 +185,8 @@ drawn ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554), the spi
 - **Drawn on every path** (see below). Terrain takes no animated programs, so paint has no flowing or starry looks;
   those stay on what you wear.
 
-The Dyer ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)) sells the sixteen paints too, as
-Terraria's painter does.
+The Dyer ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)) sells the sixteen paints too (24 copper a
+pot, four of each a day) and the two coats (60 copper, two a day), as Terraria's painter does.
 
 ### How paint is drawn
 
