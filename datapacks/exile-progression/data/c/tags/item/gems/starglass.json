@@ -2,11 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "exile_core:starglass",
-      "required": false
-    },
-    {
-      "id": "minecraft:glass",
+      "id": "exile_core:starglass_shard",
       "required": false
     }
   ]

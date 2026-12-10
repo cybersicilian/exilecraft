@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "exile_core:shardglass",
-      "required": false
-    },
-    {
       "id": "exile_frontier:shardglass",
       "required": false
     }

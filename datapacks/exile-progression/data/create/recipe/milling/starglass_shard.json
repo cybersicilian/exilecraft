@@ -1,0 +1,18 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "c:gems/starglass"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "id": "exile_core:resonium_dust"
+    },
+    {
+      "chance": 0.25,
+      "id": "exile_core:resonium_dust"
+    }
+  ]
+}

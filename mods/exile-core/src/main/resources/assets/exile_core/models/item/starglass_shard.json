@@ -1,0 +1,7 @@
+{
+  "_comment": "Placeholder: vanilla echo shard until the Starglass shard is drawn (#948, needs-art).",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/echo_shard"
+  }
+}

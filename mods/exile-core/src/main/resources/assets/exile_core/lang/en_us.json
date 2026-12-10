@@ -7767,6 +7767,8 @@
   "item.exile_core.fulgurium_dust": "Fulgurium Dust",
   "item.exile_core.prismium_dust": "Prismium Dust",
   "item.exile_core.nullium_dust": "Nullium Dust",
+  "block.exile_core.starglass": "Starglass",
+  "item.exile_core.starglass_shard": "Starglass Shard",
   "block.exile_core.rain_cistern": "Rain Cistern",
   "block.exile_core.dew_cairn": "Dew Cairn",
   "block.exile_core.well": "Well",

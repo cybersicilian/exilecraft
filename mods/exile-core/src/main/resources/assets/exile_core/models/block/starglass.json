@@ -1,0 +1,7 @@
+{
+  "_comment": "Placeholder: vanilla amethyst until Starglass is drawn (#948, needs-art).",
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "minecraft:block/amethyst_block"
+  }
+}
