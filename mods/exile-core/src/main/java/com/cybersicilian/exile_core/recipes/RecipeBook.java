@@ -151,6 +151,7 @@ public final class RecipeBook {
         written = null;
         edition++;
         Catalogue.reload();
+        MakeNow.reload();
     }
 
     private static Written written() {

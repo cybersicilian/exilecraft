@@ -94,6 +94,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(DIESEL_GENERATORS)) return loaded("createdieselgenerators");
         if (mixinClassName.startsWith(OFFROAD)) return loaded("offroad");
         if (mixinClassName.startsWith(EFFORTLESS)) return loaded("effortlessbuilding");
+        if (mixinClassName.startsWith(JEI + "farmersdelight.")) return loaded("jei") && loaded("farmersdelight");
         if (mixinClassName.startsWith(JEI)) return loaded("jei");
         return true;
     }

@@ -220,6 +220,8 @@
     "vanity.CreativeVanityMixin",
     "creative.CreativeIndexMixin",
     "creative.CreativeScreenAccess",
+    "creative.CreativeResultsAccess",
+    "creative.CreativeSearchClearMixin",
     "vanity.ArmorLayerDyeMixin",
     "vanity.InventoryScreenDyeMixin",
     "vanity.CompositeRenderTypeAccessor",

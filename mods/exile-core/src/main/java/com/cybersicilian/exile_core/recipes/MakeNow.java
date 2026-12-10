@@ -3,14 +3,17 @@ package com.cybersicilian.exile_core.recipes;
 import com.cybersicilian.exile_core.recipes.page.Page;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -27,8 +30,10 @@ public final class MakeNow {
     /** Something to try: whether what is carried makes it, and what it makes. */
     private record Try(List<Things> in, Things out, Predicate<Screen> here) {}
 
-    private static List<Try> tries = List.of();
-    private static int edition = -1, at;
+    private static List<Try> tries = new ArrayList<>();
+    private static Iterator<Try> preparing;
+    private static ClientLevel level;
+    private static int at;
     private static Screen over;
     private static List<Thing> held;
     private static long heldAt;
@@ -38,12 +43,30 @@ public final class MakeNow {
 
     private MakeNow() {}
 
+    static void reload() {
+        level = null;
+        tries = new ArrayList<>();
+        preparing = null;
+        at = 0;
+        over = null;
+        asked = null;
+        crafts = false;
+        held = null;
+        carried = Map.of();
+        found = new LinkedHashMap<>();
+        shown = List.of();
+    }
+
     public static List<Thing> at(Screen screen) {
-        if (edition != RecipeBook.edition()) {
-            edition = RecipeBook.edition();
-            tries = tries();
-            over = null;
-            carried = Map.of();
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) {
+            if (level != null) reload();
+            return List.of();
+        }
+        boolean first = level != mc.level;
+        if (first) {
+            reload();
+            level = mc.level;
         }
         Map<String, Integer> now = carried(screen);
         if (screen != over || !now.equals(carried)) {
@@ -53,9 +76,23 @@ public final class MakeNow {
             found = new LinkedHashMap<>();
             at = 0;
         }
-        if (at < tries.size()) {
-            for (long until = Util.getNanos() + SLICE_NS; at < tries.size() && Util.getNanos() < until; at++) look(tries.get(at));
-            if (at == tries.size() || found.size() > shown.size()) shown = List.copyOf(found.values());
+        if (first || at < tries.size() || preparing != null) {
+            long until = Util.getNanos() + SLICE_NS;
+            if (first) preparing = candidates(level).iterator();
+            while (Util.getNanos() < until) {
+                if (at < tries.size()) {
+                    look(tries.get(at++));
+                } else if (preparing != null && preparing.hasNext()) {
+                    Try next = preparing.next();
+                    if (next != null) tries.add(next);
+                } else {
+                    preparing = null;
+                    break;
+                }
+            }
+            if ((preparing == null && at == tries.size()) || found.size() > shown.size()) {
+                shown = List.copyOf(found.values());
+            }
         }
         return shown;
     }
@@ -99,22 +136,27 @@ public final class MakeNow {
         if (!s.isEmpty()) to.merge(ItemThing.of(s).key(), s.getCount(), Integer::sum);
     }
 
-    private static List<Try> tries() {
-        List<Try> out = new ArrayList<>();
-        for (Page p : RecipeBook.pages()) {
-            if (!p.plans()) continue;
-            List<Things> in = p.inputs().stream().filter(i -> !i.isEmpty()).toList();
-            Things makes = p.outputs().stream().filter(o -> !o.isEmpty()).findFirst().orElse(null);
-            if (makes != null) out.add(new Try(in, makes, s -> p.byHand() || s instanceof AbstractContainerScreen<?> c && p.fill(c) != null));
-        }
-        Minecraft mc = Minecraft.getInstance();
-        for (RecipeHolder<?> h : mc.level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
-            Things makes = Things.of(h.value().getResultItem(mc.level.registryAccess()));
-            if (h.value().isSpecial() || makes.isEmpty() || RecipeBook.hidden(makes.first())) continue;
-            List<Things> in = h.value().getIngredients().stream().filter(i -> !i.isEmpty()).map(Things::of).toList();
-            if (!in.isEmpty() && in.stream().noneMatch(Things::isEmpty)) out.add(new Try(in, makes, MakeNow::crafts));
-        }
-        return out;
+    /** One raw recipe per iterator step, even when it cannot be offered. */
+    private static Stream<Try> candidates(ClientLevel from) {
+        return Stream.concat(RecipeBook.pages().stream().map(MakeNow::packCandidate),
+                from.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream()
+                        .map(holder -> craftingCandidate(from, holder)));
+    }
+
+    private static Try packCandidate(Page page) {
+        if (!page.plans()) return null;
+        List<Things> in = page.inputs().stream().filter(i -> !i.isEmpty()).toList();
+        Things makes = page.outputs().stream().filter(o -> !o.isEmpty()).findFirst().orElse(null);
+        return makes == null ? null : new Try(in, makes,
+                screen -> page.byHand() || screen instanceof AbstractContainerScreen<?> c && page.fill(c) != null);
+    }
+
+    private static Try craftingCandidate(ClientLevel from, RecipeHolder<?> holder) {
+        var recipe = holder.value();
+        Things makes = Things.of(recipe.getResultItem(from.registryAccess()));
+        if (recipe.isSpecial() || makes.isEmpty() || RecipeBook.hidden(makes.first())) return null;
+        List<Things> in = recipe.getIngredients().stream().filter(i -> !i.isEmpty()).map(Things::of).toList();
+        return in.isEmpty() || in.stream().anyMatch(Things::isEmpty) ? null : new Try(in, makes, MakeNow::crafts);
     }
 
     private static Screen asked;

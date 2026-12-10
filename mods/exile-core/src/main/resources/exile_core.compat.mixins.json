@@ -156,7 +156,9 @@
     "sereneseasons.client.SeasonColorHandlersMixin",
     "sereneseasons.client.ModClientMixin",
     "create.BeltDriveRenderMixin",
-    "jei.StartEventObserverHoldMixin"
+    "jei.StartEventObserverHoldMixin",
+    "jei.farmersdelight.CuttingRegistrationMixin",
+    "jei.farmersdelight.CuttingToolIngredientMixin"
   ],
   "injectors": {
     "defaultRequire": 1
