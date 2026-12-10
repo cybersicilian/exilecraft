@@ -68,7 +68,7 @@ pub fn open(bytes: &[u8]) -> Res<Segment> {
     let prev = Hash(r.bytes(32)?.try_into().map_err(|_| bad.clone())?);
     let first = r.varint()?;
     let count = r.count(4)?;
-    if count == 0 {
+    if count == 0 || count > crate::limits::MAX_SEGMENT_ROWS {
         return Err(bad);
     }
     let (mut kinds, mut times, mut precisions) = (col(&mut r)?, col(&mut r)?, col(&mut r)?);

@@ -8,6 +8,7 @@
 pub mod dir;
 pub mod fault;
 pub mod fixture;
+pub mod limits;
 pub mod log;
 pub mod prolly;
 pub mod retain;

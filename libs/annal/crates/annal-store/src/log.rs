@@ -60,8 +60,10 @@ pub struct Manifest {
 }
 
 /// A branch name: 1 to 32 of `a-z`, `0-9` and `-`.
+const TAIL_FULL: &str = "the tail is full: seal it";
+
 pub fn valid_name(name: &str) -> bool {
-    (1..=32).contains(&name.len()) && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+    (1..=crate::limits::MAX_BRANCH_NAME).contains(&name.len()) && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
 }
 
 impl Manifest {
@@ -146,6 +148,8 @@ pub struct Log<D: Dir> {
     pub(crate) dir: D,
     pub(crate) manifest: Manifest,
     pub(crate) hot: Vec<Row>,
+    /// The payload bytes of `hot`, against the tail's limit.
+    pub(crate) hot_bytes: usize,
     next_seq: u64,
     /// Set when a write failed: what is on disk is no longer known, so the log refuses writes until reopened.
     poisoned: bool,
@@ -195,7 +199,8 @@ impl<D: Dir> Log<D> {
             dir.write_atomic(&tail_name, &kept)?;
         }
         let next_seq = next_seq + hot.len() as u64;
-        Ok(Log { dir, manifest, hot, next_seq, poisoned: false })
+        let hot_bytes = crate::limits::payload_bytes(&hot);
+        Ok(Log { dir, manifest, hot, hot_bytes, next_seq, poisoned: false })
     }
 
     fn branch_now(&self) -> &Branch {
@@ -215,8 +220,10 @@ impl<D: Dir> Log<D> {
         }
         let row = Row { seq: self.next_seq, kind, time, precision, roles, causes, payload };
         row.check()?;
+        crate::limits::fits_segment(self.hot.len() + 1, self.hot_bytes + row.payload.len(), TAIL_FULL)?;
         let wrote = self.dir.append(&tail_file(&self.manifest.current), &tail::frame(&row));
         self.guard(wrote)?;
+        self.hot_bytes += row.payload.len();
         self.hot.push(row);
         self.next_seq += 1;
         Ok(self.next_seq - 1)
@@ -241,10 +248,13 @@ impl<D: Dir> Log<D> {
         if rows.is_empty() {
             return Ok(first);
         }
+        let bytes = crate::limits::payload_bytes(&rows);
+        crate::limits::fits_segment(self.hot.len() + rows.len(), self.hot_bytes + bytes, TAIL_FULL)?;
         let frames: Vec<u8> = rows.iter().flat_map(tail::frame).collect();
         let wrote = self.dir.append(&tail_file(&self.manifest.current), &frames);
         self.guard(wrote)?;
         self.next_seq += rows.len() as u64;
+        self.hot_bytes += bytes;
         self.hot.extend(rows);
         Ok(first)
     }
@@ -256,6 +266,9 @@ impl<D: Dir> Log<D> {
         if self.hot.is_empty() {
             return Ok(None);
         }
+        if self.segments().len() >= crate::limits::MAX_SEGMENTS {
+            return Err(StoreError::Limit("the branch has its most segments: compact some"));
+        }
         let bytes = segment::seal(self.head(), &self.hot)?;
         let seg = SegRef { id: Hash::of(&bytes), first_seq: self.hot[0].seq, count: self.hot.len() as u64, closes: None };
         let wrote = self.dir.write_atomic(&seg.file(), &bytes);
@@ -266,6 +279,7 @@ impl<D: Dir> Log<D> {
         let wrote = self.dir.write_atomic(&tail_file(&current), &[]);
         self.guard(wrote)?;
         self.hot.clear();
+        self.hot_bytes = 0;
         Ok(Some(seg.id))
     }
 
@@ -319,6 +333,9 @@ impl<D: Dir> Log<D> {
         if snapshots.last().is_some_and(|last| last.seq == snap.seq) {
             snapshots.pop();
         }
+        if snapshots.len() >= crate::limits::MAX_SNAPSHOTS {
+            return Err(StoreError::Limit("the branch has its most snapshots"));
+        }
         snapshots.push(snap);
         self.write_manifest()
     }
@@ -330,6 +347,9 @@ impl<D: Dir> Log<D> {
         self.usable()?;
         if !valid_name(name) || self.manifest.branches.contains_key(name) || at_seq > self.next_seq {
             return Err(StoreError::Row("not a new branch name, or a point past the end"));
+        }
+        if self.manifest.branches.len() >= crate::limits::MAX_BRANCHES {
+            return Err(StoreError::Limit("the log has its most branches"));
         }
         let from = self.branch_now();
         let shared: Vec<SegRef> = from.segments.iter().copied().take_while(|s| s.end() <= at_seq).collect();

@@ -62,6 +62,25 @@ Nesting is at most 64 deep.
 A row of kind 4294967295 is a culled row: compaction kept its place and time and dropped its roles, causes and
 payload. No event is appended with that kind.
 
+## Limits
+
+Every buffer has a declared limit. A writer refuses to pass one; a reader treats stored bytes that claim more as
+corrupt. They are part of the format: a reader may size its buffers by them.
+
+| What | Limit |
+|---|---|
+| roles of a row, causes of a row | 255 each |
+| payload of a row | 2^20 bytes |
+| rows in a sealed segment, and in a tail | 65,536 |
+| payload bytes in a sealed segment, and in a tail | 64 MiB |
+| segments of a branch | 1,048,576 |
+| snapshots of a branch | 65,536 |
+| branches of a log | 1,024 |
+| a branch's name | 1 to 32 bytes of `a-z`, `0-9`, `-` |
+| a snapshot key, a snapshot value | 1,024 bytes, 65,536 bytes |
+| entries in a snapshot chunk | 128 |
+| nesting of a canonical value | 64 |
+
 ## Snapshot
 
 A snapshot is a sorted map from key bytes to value bytes, stored as a tree of chunks and named by its root chunk's

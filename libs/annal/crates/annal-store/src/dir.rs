@@ -14,6 +14,8 @@ pub enum StoreError {
     Row(&'static str),
     /// Segment `at` does not continue the chain.
     Chain { at: usize },
+    /// A write past a declared limit (`limits`); nothing was changed. The text says what to do.
+    Limit(&'static str),
 }
 
 impl From<EncError> for StoreError {

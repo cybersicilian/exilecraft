@@ -15,6 +15,8 @@ use std::collections::{BTreeMap, BTreeSet};
 pub const FANOUT: u32 = 32;
 /// A node never holds more than this.
 pub const MAX_NODE: usize = 128;
+use crate::limits::{MAX_KEY, MAX_VALUE};
+const TOO_BIG: StoreError = StoreError::Limit("a snapshot key or value past its limit");
 
 pub type Entry = (Vec<u8>, Vec<u8>);
 /// One difference between two snapshots: the key, its value in the first and in the second.
@@ -62,6 +64,9 @@ fn load<D: Dir>(dir: &D, id: &Hash) -> Res<Node> {
     let mut entries: Vec<Entry> = Vec::with_capacity(n);
     for _ in 0..n {
         let (key, value) = (r.blob()?.to_vec(), r.blob()?.to_vec());
+        if key.len() > MAX_KEY || value.len() > MAX_VALUE {
+            return Err(BAD);
+        }
         if entries.last().is_some_and(|last| last.0 >= key) || (level > 0 && value.len() != 32) {
             return Err(BAD);
         }
@@ -111,6 +116,9 @@ fn chunk_level<D: Dir>(dir: &mut D, level: u8, entries: Vec<Entry>) -> Res<Vec<E
 pub fn build<D: Dir>(dir: &mut D, entries: Vec<Entry>) -> Res<Hash> {
     if entries.windows(2).any(|w| w[0].0 >= w[1].0) {
         return Err(StoreError::Row("snapshot keys not strictly ascending"));
+    }
+    if entries.iter().any(|(k, v)| k.len() > MAX_KEY || v.len() > MAX_VALUE) {
+        return Err(TOO_BIG);
     }
     if entries.is_empty() {
         return Ok(Hash::ZERO);
@@ -287,6 +295,9 @@ fn rewrite_level<D: Dir>(dir: &mut D, root: &Hash, level: u8, edits: Edits) -> R
 pub fn apply<D: Dir>(dir: &mut D, root: Hash, edits: BTreeMap<Vec<u8>, Option<Vec<u8>>>) -> Res<Hash> {
     if edits.is_empty() {
         return Ok(root);
+    }
+    if edits.iter().any(|(k, v)| v.as_ref().is_some_and(|v| k.len() > MAX_KEY || v.len() > MAX_VALUE)) {
+        return Err(TOO_BIG);
     }
     if root == Hash::ZERO {
         return build(dir, edits.into_iter().filter_map(|(k, v)| v.map(|v| (k, v))).collect());

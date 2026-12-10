@@ -83,6 +83,7 @@ impl<D: Dir> Log<D> {
             culled += 1;
         }
         let prev = if from == 0 { Hash::ZERO } else { segments[from - 1].chain() };
+        crate::limits::fits_segment(rows.len(), crate::limits::payload_bytes(&rows), "the run is larger than one segment: compact a shorter run")?;
         let bytes = segment::seal(prev, &rows)?;
         let cold = SegRef { id: Hash::of(&bytes), first_seq: span.start, count: rows.len() as u64, closes: Some(segments[to - 1].chain()) };
         let wrote = self.dir.write_atomic(&cold.file(), &bytes);
