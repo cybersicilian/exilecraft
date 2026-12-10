@@ -1700,6 +1700,7 @@
   "exile_core.damage_kind.ranged": "arrows and shot",
   "exile_core.damage_kind.magic": "magic",
   "exile_core.damage_kind.poison": "poison",
+  "exile_core.damage_kind.fall": "falls",
   "exile_core.ledger.bestiary.resists": "Resists: %s",
   "exile_core.ledger.bestiary.kind.monster": "Monster",
   "exile_core.ledger.bestiary.kind.boss": "Boss",
