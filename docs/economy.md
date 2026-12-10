@@ -140,7 +140,10 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
   yesterday's and the mark in plain words. A book and quill on the board copies a price slip, as at a stall.
   Icons before words.
 - **Wants in talk** (#2124): a townsperson whose need went short says so once in plain words ("No fuel in town for two
-  days."), from `TownWants.lastDay`.
+  days."), from `TownWants.lastDay`. The days each good has gone short in a row are saved with the town. A town the
+  database runs takes its last day from the database (#2862): each market hour tallies what its people asked and got
+  of each good (`econ::life::Tally`, the `asked`/`got` columns of `econ_market`), dawn turns the day into `met`, and
+  the game reads `met` back and counts the streak on the database's day.
 - **Price slips** (#2125, built, not yet seen in a world): use a book and quill on a market stall and a sheet of paper
   from your pack becomes a slip (Commons `economy/PriceSlips`): the town's name, the day, and each good the town deals
   in at today's price. A slip is plain paper with Core's `exile_core:price_slip` component (`shop/PriceSlip`), named

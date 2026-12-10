@@ -33,7 +33,7 @@ fn world(places: Vec<Place>) -> World {
 }
 
 fn place(town: Town, people: Vec<Person>) -> Place {
-    Place { town, people, spent: 0, alms: 0, wages: 0 }
+    Place { town, people, spent: 0, alms: 0, wages: 0, tally: Default::default() }
 }
 
 #[test]
@@ -113,6 +113,22 @@ fn needs_come_first_and_the_town_covers_an_empty_purse() {
     assert!(w.places[0].alms > 0, "the town covered the poor one's grain");
     assert_eq!(100 - r.purse, w.places[0].spent, "only the rich one paid");
     assert_eq!(w.places[0].town.treasury, w.places[0].spent);
+}
+
+#[test]
+fn dawn_keeps_each_goods_share_met_for_the_game() {
+    let mut buyer = person("b", "", 100);
+    buyer.appetite.insert("fuel".into(), Portion { per_day: 1.0, kind: Kind::Need });
+    buyer.appetite.insert("ale".into(), Portion { per_day: 1.0, kind: Kind::Want });
+    let mut w = world(vec![place(town(0, 0, &[("ale", 50.0)]), vec![buyer])]);
+    w.goods.push(good("fuel", 2, Kind::Need, false));
+    advance(&mut w, 9_000 + SLICE);
+    assert!(w.places[0].tally.met.is_empty(), "no full day yet");
+    assert_eq!(w.places[0].tally.today["fuel"], [1.0, 0.0], "asked a unit of fuel and got none");
+    advance(&mut w, DAY_TICKS);
+    let t = &w.places[0].tally;
+    assert_eq!(t.met.get("fuel"), Some(&0.0), "no fuel in town: none of it met (#2862)");
+    assert!(t.met["ale"] > 0.5, "plenty of ale and coin for it");
 }
 
 #[test]

@@ -204,9 +204,34 @@ class TownWantsTest {
         Townsperson p = s.people.get(0);
         assertNull(TownWants.content(s, p));
         var met = new com.cybersicilian.exile.rules.economy.Provisioning.Content(0.5, 0, false);
-        TownWants.fromSim(s, Map.of(p.id, met));
+        TownWants.fromSim(s, Map.of(p.id, met), Map.of(), 0);
         assertEquals(met, TownWants.content(s, p));
-        TownWants.fromSim(s, Map.of());
+        TownWants.fromSim(s, Map.of(), Map.of(), 0);
         assertEquals(met, TownWants.content(s, p), "an empty read leaves the last day standing");
+    }
+
+    /**
+     * A linked town's last day is the database's, good by good, and its shortage streak counts the database's days,
+     * once each however often the figures come down, and goes on after a restart (#2862).
+     */
+    @Test
+    void theDatabasesShortagesCountTheirDays() {
+        Settlement s = village(2);
+        Map<String, Double> noFuel = Map.of("fuel", 0.0, "tools", 1.0);
+        TownWants.fromSim(s, Map.of(), noFuel, 10);
+        TownWants.fromSim(s, Map.of(), noFuel, 10);
+        assertEquals(0.0, TownWants.lastDay(s).met("fuel"), 1e-9);
+        assertEquals(Map.of("fuel", 1), TownWants.shortDays(s), "read twice on one day: counted once");
+        TownWants.fromSim(s, Map.of(), noFuel, 11);
+        TownWants.fromSim(s, Map.of(), noFuel, 12);
+        assertEquals(Map.of("fuel", 3), TownWants.shortDays(s));
+        Settlement after = village(2);   // the same town loaded again from its ledger
+        TownWants.restoreShort(after, TownWants.shortDays(s), TownWants.shortOn(s));
+        TownWants.fromSim(after, Map.of(), noFuel, 12);
+        assertEquals(Map.of("fuel", 3), TownWants.shortDays(after), "the restart's first read of the same day");
+        TownWants.fromSim(after, Map.of(), noFuel, 13);
+        assertEquals(Map.of("fuel", 4), TownWants.shortDays(after));
+        TownWants.fromSim(after, Map.of(), Map.of("fuel", 0.9), 14);
+        assertEquals(Map.of(), TownWants.shortDays(after), "fuel came: the streak ends");
     }
 }

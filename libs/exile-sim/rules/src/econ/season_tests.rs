@@ -37,7 +37,7 @@ fn world(t: Town, people: Vec<Person>) -> World {
     });
     World {
         time: 0, price_level: 1.0, recipes, routes: vec![], caravans: vec![],
-        places: vec![Place { town: t, people, spent: 0, alms: 0, wages: 0 }],
+        places: vec![Place { town: t, people, spent: 0, alms: 0, wages: 0, tally: Default::default() }],
         goods: vec![good("grain", true, 0.0, &GRAIN), good("timber", false, 0.0, &[]), good("meat", true, 0.0, &[]),
             good("stores", true, 0.0, &[])],
     }

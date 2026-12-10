@@ -149,11 +149,16 @@ pub struct EconMarket {
     pub ratio: f64,
     pub price: i64,
     pub reserve: f64,
-    /// Share of the last day's use met; -1 when not known.
+    /// Share of the last day's use met, as the database's market hours met it (#2862); -1 when not known.
     pub met: f64,
     /// The least stock the town keeps back from trade (#1926, a Command Post's keep level); 0 for none.
     #[default(0.0)]
     pub keep: f64,
+    /// Units its people asked of it at their market hours today, and got (#2862): dawn turns them into `met`.
+    #[default(0.0)]
+    pub asked: f64,
+    #[default(0.0)]
+    pub got: f64,
 }
 
 /// A townsperson: their trade and level, where they are in their day and at their work, their purse and content.

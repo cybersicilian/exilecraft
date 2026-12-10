@@ -55,7 +55,7 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
         town: Town { id: i as i32, people: t.population, treasury: t.treasury, stock: BTreeMap::new(),
             makes: BTreeMap::new(), uses: BTreeMap::new(), month: Some(t.month).filter(|m| *m >= 0), swing: t.swing,
             keeps: BTreeMap::new() },
-        people: vec![], spent: t.spent, alms: t.alms, wages: t.wages,
+        people: vec![], spent: t.spent, alms: t.alms, wages: t.wages, tally: Default::default(),
     }).collect();
     for m in &markets {
         let Some(&i) = index.get(&m.town) else { continue };
@@ -63,6 +63,12 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
         places[i].town.uses.insert(m.good.clone(), m.per_day);
         if m.keep > 0.0 {
             places[i].town.keeps.insert(m.good.clone(), m.keep); // the post's keep level (#1926)
+        }
+        if m.met >= 0.0 {
+            places[i].tally.met.insert(m.good.clone(), m.met); // the last day's share met (#2862)
+        }
+        if m.asked > 0.0 {
+            places[i].tally.today.insert(m.good.clone(), [m.asked, m.got]);
         }
     }
     let mut people: Vec<Vec<EconPerson>> = vec![vec![]; towns.len()];
@@ -172,9 +178,11 @@ pub fn store(ctx: &ReducerContext, w: &EconWorld, l: Loaded, r: &Report) {
         let stock = p.town.stock(&m.good);
         let made: f64 = p.people.iter()
             .filter(|q| world.recipes.get(&q.trade).is_some_and(|rc| rc.product == m.good)).map(|q| q.made).sum();
+        let [asked, got] = p.tally.today.get(&m.good).copied().unwrap_or([0.0, 0.0]);
         let row = EconMarket {
             stock: round(stock), target: round(p.town.target(g)), makes: made,
             ratio: (price_multiplier(stock, p.town.target(g)) * 1000.0).round() / 1000.0, price: world.price(&p.town, g),
+            met: p.tally.met.get(&m.good).map_or(m.met, |s| (s * 1000.0).round() / 1000.0), asked, got,
             ..m.clone()
         };
         if row != *m {

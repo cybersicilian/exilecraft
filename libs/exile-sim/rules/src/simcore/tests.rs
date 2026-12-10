@@ -64,12 +64,12 @@ fn economy() -> World {
     let a = Place {
         town: town(0, 4_000, &[("grain", 12.0 + ODD), ("meals", 3.3)]),
         people: vec![person("a1", "farmer", 40, 61.5, 0), person("a2", "cook", 25, 58.3, 120), person("a3", "brewer", 9, 70.1, -80)],
-        spent: 0, alms: 0, wages: 0,
+        spent: 0, alms: 0, wages: 0, tally: Default::default(),
     };
     let b = Place {
         town: town(1, 900, &[("ale", 1.1), ("meals", ODD)]),
         people: vec![person("b1", "farmer", 3, 44.4, 33), person("b2", "", 70, 66.6, -12)],
-        spent: 0, alms: 0, wages: 0,
+        spent: 0, alms: 0, wages: 0, tally: Default::default(),
     };
     let road = Road { a: 0, b: 1, cargo_per_day: 6.5, loss: 0.05, open: true, toll_permille: 0 };
     World {

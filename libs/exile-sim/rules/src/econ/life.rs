@@ -217,6 +217,39 @@ pub struct Place {
     pub alms: i64,
     #[serde(default)]
     pub wages: i64,
+    /// Each good's market hours (#2862): what its people asked and got today, and the share met on the last full day.
+    #[serde(default)]
+    pub tally: Tally,
+}
+
+/// A town's market hours good by good: today's units asked and got (`[asked, got]`), and the share of each good the
+/// last full day met (0 to 1), which dawn works out from today's before clearing it. The game reads `met` back for
+/// the town's boards, talk and shortage streaks (Commons `TownWants.fromSim`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Tally {
+    #[serde(default)]
+    pub today: BTreeMap<String, [f64; 2]>,
+    #[serde(default)]
+    pub met: BTreeMap<String, f64>,
+}
+
+impl Tally {
+    /// One person's portion of a good at their market hour: the units asked and got.
+    pub fn add(&mut self, good: &str, asked: f64, got: f64) {
+        let t = self.today.entry(good.to_string()).or_insert([0.0, 0.0]);
+        t[0] += asked;
+        t[1] += got.min(asked);
+    }
+
+    /// Dawn: today's shares become the last day's, and a new day's tally starts. A day nobody asked anything keeps
+    /// the last day's shares (a town between market hours, or emptied).
+    pub fn close(&mut self) {
+        if self.today.is_empty() {
+            return;
+        }
+        self.met = self.today.iter().filter(|(_, t)| t[0] > 1e-9).map(|(g, t)| (g.clone(), (t[1] / t[0]).min(1.0))).collect();
+        self.today.clear();
+    }
 }
 
 /// A road as the clock sees it: the trade rules' road, its length in blocks and a caravan's pace in blocks a tick.
@@ -360,6 +393,7 @@ fn dawn(w: &mut World, t: i64, r: &mut Report) {
     for p in &mut w.places {
         p.town.harvest(&w.goods);
         (p.spent, p.alms, p.wages) = (0, 0, 0);
+        p.tally.close();
     }
     let at: BTreeMap<i32, usize> = w.places.iter().enumerate().map(|(i, p)| (p.town.id, i)).collect();
     let goods = priced(w);
@@ -561,6 +595,7 @@ fn shop(w: &mut World, pi: usize, i: usize) {
                 place.alms += cost - paid;
             }
             place.people[i].purse -= paid;
+            place.tally.add(good, portion.per_day, units);
             let met = (units / portion.per_day).min(1.0);
             if kind == Kind::Need { needs.push(met) } else { wants.push(met) }
         }

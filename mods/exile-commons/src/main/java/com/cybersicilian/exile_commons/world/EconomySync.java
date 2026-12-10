@@ -20,14 +20,16 @@ final class EconomySync {
     }
 
     /**
-     * A town's stores, treasury and purses, and how well the database's day met each person ({@code met}, read back
-     * only: the database alone works it out, so it never goes up as a delta).
+     * A town's stores, treasury and purses, how well the database's day met each person ({@code met}), and the share
+     * of each good its last full day met ({@code goods}, #2862). The last two are read back only: the database alone
+     * works them out, so they never go up as a delta.
      */
-    record Figures(Map<String, Double> stock, long treasury, Map<UUID, Long> purses, Map<UUID, Met> met) {
+    record Figures(Map<String, Double> stock, long treasury, Map<UUID, Long> purses, Map<UUID, Met> met,
+                   Map<String, Double> goods) {
         static Figures of(Settlement s) {
             Map<UUID, Long> purses = new HashMap<>();
             for (Townsperson p : s.people) purses.put(p.id, p.purse);
-            return new Figures(Map.copyOf(s.market.stockView()), s.market.treasury(), purses, Map.of());
+            return new Figures(Map.copyOf(s.market.stockView()), s.market.treasury(), purses, Map.of(), Map.of());
         }
     }
 
@@ -82,10 +84,13 @@ final class EconomySync {
         Map<UUID, Map<String, Double>> stock = new HashMap<>();
         Map<UUID, Map<UUID, Long>> purses = new HashMap<>();
         Map<UUID, Map<UUID, Met>> met = new HashMap<>();
+        Map<UUID, Map<String, Double>> goods = new HashMap<>();
         for (Map<String, Object> t : towns) treasury.put(id(t.get("town")), num(t.get("treasury")).longValue());
         for (Map<String, Object> m : markets) {
             stock.computeIfAbsent(id(m.get("town")), k -> new TreeMap<>())
                     .put((String) m.get("good"), num(m.get("stock")).doubleValue());
+            double share = share(m.get("met"));   // -1 before the good's first full day at market
+            if (share >= 0) goods.computeIfAbsent(id(m.get("town")), k -> new TreeMap<>()).put((String) m.get("good"), Math.min(1, share));
         }
         for (Map<String, Object> p : people) {
             purses.computeIfAbsent(id(p.get("town")), k -> new HashMap<>())
@@ -96,7 +101,7 @@ final class EconomySync {
         Map<UUID, Figures> out = new HashMap<>();
         treasury.forEach((town, coin) -> out.put(town,
                 new Figures(stock.getOrDefault(town, Map.of()), coin, purses.getOrDefault(town, Map.of()),
-                        met.getOrDefault(town, Map.of()))));
+                        met.getOrDefault(town, Map.of()), goods.getOrDefault(town, Map.of()))));
         return out;
     }
 

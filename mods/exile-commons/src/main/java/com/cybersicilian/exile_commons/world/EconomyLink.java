@@ -224,7 +224,7 @@ public final class EconomyLink {
         sim.figures().forEach((id, figures) -> data.town(id).ifPresent(t -> {
             EconomySync.Figures was = captured.get(id);
             if (was != null) EconomySync.apply(t.settlement, figures, was);
-            met(t.settlement, figures.met());
+            met(t.settlement, figures, sim.day());
             BASE.put(id, figures);
             RUN.add(id);
         }));
@@ -287,9 +287,16 @@ public final class EconomyLink {
         }
     }
 
-    /** Each person's day in the database moves their mood here, and the town's fed share is the database's (#2208). */
-    private static void met(Settlement s, Map<UUID, EconomySync.Met> met) {
-        if (met.isEmpty()) return;
+    /**
+     * Each person's day in the database moves their mood here, and the town's fed share is the database's (#2208); what
+     * its last full day met of each good is the town's last day here, with its shortage streaks (#2862).
+     */
+    private static void met(Settlement s, EconomySync.Figures figures, long day) {
+        Map<UUID, EconomySync.Met> met = figures.met();
+        if (met.isEmpty()) {
+            TownWants.fromSim(s, Map.of(), figures.goods(), day);
+            return;
+        }
         Map<UUID, Provisioning.Content> content = new HashMap<>();
         double fed = 0;
         for (var e : met.entrySet()) {
@@ -297,7 +304,7 @@ public final class EconomyLink {
             content.put(e.getKey(), new Provisioning.Content(m.needs(), Math.max(0, m.wants()), m.wants() >= 0));
             fed += m.fed();
         }
-        TownWants.fromSim(s, content);
+        TownWants.fromSim(s, content, figures.goods(), day);
         s.simFed = fed / met.size();
     }
 
@@ -310,17 +317,17 @@ public final class EconomyLink {
     }
 
     /**
-     * What a round reads back: each town's figures, the database's dead (#2321), its price level (0: none, #2323), and
-     * its links' growth (#2326).
+     * What a round reads back: each town's figures, the database's dead (#2321), its price level (0: none, #2323), its
+     * links' growth (#2326), and its day, which a town's shortage streaks count (#2862).
      */
     private record Read(Map<UUID, EconomySync.Figures> figures, List<EconomySync.Gone> gone, double level,
-                        Map<String, Grown> links) {
+                        Map<String, Grown> links, long day) {
     }
 
     /** The towns' figures, the dead, and the caravans on the move with their times on the game's clock ({@code time} sent). */
     private static Read read(SpacetimeLink l, String key, long time) throws IOException {
         Map<String, Object> world = world(l, key);
-        if (world == null) return new Read(Map.of(), List.of(), 0, Map.of());
+        if (world == null) return new Read(Map.of(), List.of(), 0, Map.of(), 0);
         Object w = world.get("id");
         String mine = " WHERE world = " + (w instanceof Number n ? n.longValue() : w);
         Caravans.read(l.rows("econ_caravan" + mine), EconomySync.num(world.get("time")).longValue() - time);
@@ -334,8 +341,9 @@ public final class EconomyLink {
         }
         // The database steps the level from the census this game pushes (#2323); a contract-3 module always does.
         Object level = world.get("price_level");
+        Object day = world.get("day");
         return new Read(figures, gone, level == null ? 0 : EconomySync.num(level).doubleValue(),
-                grown(l.rows("econ_road" + mine)));
+                grown(l.rows("econ_road" + mine)), day == null ? 0 : EconomySync.num(day).longValue());
     }
 
     /** The world's {@code econ_world} row, or null before its first push. */

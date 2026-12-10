@@ -65,6 +65,9 @@ public final class TownWants {
         long spent, alms;
         Provisioning.Day last = new Provisioning.Day(Map.of(), Map.of());
         Map<String, Integer> shortDays = Map.of();
+        /** The day {@link #shortDays} counts up to, and the streaks as they stood the day before it. */
+        long shortOn = Long.MIN_VALUE;
+        Map<String, Integer> shortBefore = Map.of();
     }
 
     private TownWants() {
@@ -155,9 +158,45 @@ public final class TownWants {
         return state(s).last;
     }
 
-    /** Days in a row each good has gone short ({@link ShortWord#BELOW}) up to the last day; not kept over a restart. */
+    /** Days in a row each good has gone short ({@link ShortWord#BELOW}) up to the last day; saved with the town. */
     public static Map<String, Integer> shortDays(Settlement s) {
         return state(s).shortDays;
+    }
+
+    /** The day {@link #shortDays} counts up to (the town's day, or the economy database's for a linked town). */
+    public static long shortOn(Settlement s) {
+        return state(s).shortOn;
+    }
+
+    /**
+     * Puts back the streaks a town's ledger saved (#2862), so "No fuel in town for N days" goes on counting after a
+     * restart. The day before is taken as one shorter for each, so a read of the same day gives the same count again.
+     */
+    public static void restoreShort(Settlement s, Map<String, Integer> days, long on) {
+        State st = state(s);
+        Map<String, Integer> before = new TreeMap<>();
+        days.forEach((good, n) -> {
+            if (n > 1) before.put(good, n - 1);
+        });
+        st.shortDays = Map.copyOf(days);
+        st.shortBefore = Map.copyOf(before);
+        st.shortOn = on;
+    }
+
+    /**
+     * Counts each good's days short in a row from one day's met shares. Read again on the same day (a linked town's
+     * figures come down every few seconds) it gives the same count, so a day is counted once.
+     */
+    private static void streak(State st, long day, Map<String, Double> met) {
+        if (day != st.shortOn) {
+            st.shortBefore = st.shortDays;
+            st.shortOn = day;
+        }
+        Map<String, Integer> streak = new TreeMap<>();
+        met.forEach((good, share) -> {
+            if (share < ShortWord.BELOW) streak.put(good, st.shortBefore.getOrDefault(good, 0) + 1);
+        });
+        st.shortDays = Map.copyOf(streak);
     }
 
     /** What this person would say their town is short of, from the last day (#2124); empty when nothing they use is. */
@@ -246,11 +285,7 @@ public final class TownWants {
         }, good -> goods.get(good).filter(c -> !c.food() && c.minTier().ordinal() <= s.tier.ordinal()).isPresent());
         buyers.forEach((id, b) -> who.get(id).purse = b.purse());
         remember(st, r.content());
-        Map<String, Integer> streak = new TreeMap<>();
-        r.day().met().forEach((good, met) -> {
-            if (met < ShortWord.BELOW) streak.put(good, st.shortDays.getOrDefault(good, 0) + 1);
-        });
-        st.shortDays = Map.copyOf(streak);
+        streak(st, s.day, r.day().met());
         st.last = r.day();
         st.spent = r.spent();
         st.alms = r.alms();
@@ -259,11 +294,17 @@ public final class TownWants {
 
     /**
      * The day of a town the economy's database runs (Commons {@code EconomyLink}, docs/economy.md § What runs where):
-     * what each person's market hour met there moves their mood here, as {@link #use} does for a town run here. The one
-     * economy is the database's; this only reads it back (#2208).
+     * what each person's market hour met there moves their mood here, as {@link #use} does for a town run here, and
+     * what its last full day met of each good ({@code met}, 0 to 1) is the town's last day here: its shortage line,
+     * errands and the days each good has gone short, counted on the database's {@code day} (#2862). The one economy is
+     * the database's; this only reads it back (#2208).
      */
-    public static void fromSim(Settlement s, Map<UUID, Provisioning.Content> content) {
-        if (!content.isEmpty()) remember(state(s), content);
+    public static void fromSim(Settlement s, Map<UUID, Provisioning.Content> content, Map<String, Double> met, long day) {
+        State st = state(s);
+        if (!content.isEmpty()) remember(st, content);
+        if (met.isEmpty()) return;   // before the database's first full day: nothing to say yet
+        streak(st, day, met);
+        st.last = new Provisioning.Day(Map.of(), met);
     }
 
     private static void remember(State st, Map<UUID, Provisioning.Content> content) {

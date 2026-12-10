@@ -135,12 +135,12 @@ fn markets(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
             let row = EconMarket {
                 id: 0, world: w, town: t.id.clone(), good: m.good.clone(), stock: m.stock, target: m.target,
                 per_day: m.per_day, makes: 0.0, need: m.need, ratio: m.ratio, price: m.price, reserve: m.reserve,
-                met: m.met.unwrap_or(-1.0), keep: m.keep,
+                met: m.met.unwrap_or(-1.0), keep: m.keep, asked: 0.0, got: 0.0,
             };
             match old.remove(&(t.id.clone(), m.good.clone())) {
                 Some(o) => {
                     ctx.db.econ_market().id().update(EconMarket {
-                        id: o.id, stock: o.stock, makes: o.makes, ratio: o.ratio, price: o.price, met: o.met, ..row
+                        id: o.id, stock: o.stock, makes: o.makes, ratio: o.ratio, price: o.price, met: o.met, asked: o.asked, got: o.got, ..row
                     });
                 }
                 None => {

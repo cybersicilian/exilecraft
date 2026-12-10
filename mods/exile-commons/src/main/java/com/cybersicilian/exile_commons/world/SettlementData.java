@@ -489,6 +489,13 @@ public final class SettlementData extends SavedData {
             s.keeps.forEach(keeps::putInt);
             tag.put("keeps", keeps);
         }
+        Map<String, Integer> shortDays = com.cybersicilian.exile_commons.economy.TownWants.shortDays(s);
+        if (!shortDays.isEmpty()) { // the days each good has gone short, so the count survives a restart (#2862)
+            CompoundTag sd = new CompoundTag();
+            shortDays.forEach(sd::putInt);
+            tag.put("shortDays", sd);
+            tag.putLong("shortOn", com.cybersicilian.exile_commons.economy.TownWants.shortOn(s));
+        }
         ListTag folk = new ListTag();
         s.folk.forEach(f -> {
             CompoundTag ft = new CompoundTag();
@@ -572,6 +579,12 @@ public final class SettlementData extends SavedData {
             s.folk.add(new com.cybersicilian.exile.rules.character.Folk.Share(ft.getString("species"), ft.getInt("percent")));
         }
         com.cybersicilian.exile_commons.town.TownDistricts.load(tag.getList("districts", Tag.TAG_COMPOUND), t.districts);
+        CompoundTag shortDays = tag.getCompound("shortDays");
+        if (!shortDays.isEmpty()) {
+            Map<String, Integer> days = new HashMap<>();
+            for (String good : shortDays.getAllKeys()) days.put(good, shortDays.getInt(good));
+            com.cybersicilian.exile_commons.economy.TownWants.restoreShort(s, days, tag.getLong("shortOn"));
+        }
         return t;
     }
 
