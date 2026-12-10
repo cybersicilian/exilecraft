@@ -21,7 +21,8 @@
     "exile_frontier:ender_dragon/apostle",
     "exile_frontier:ender_dragon/deep_drill",
     "exile_frontier:ender_dragon/battery",
-    "exile_frontier:ender_dragon/dragon_falls"
+    "exile_frontier:ender_dragon/dragon_falls",
+    "exile_frontier:ender_dragon/eclipse"
   ],
   "required": [
     "exile_frontier:ender_dragon/nether_star",

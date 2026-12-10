@@ -366,6 +366,7 @@ public final class InvasionManager {
                 boolean ashore = g.role() == RaidRole.LANDER && !shore.isEmpty();
                 Mob m = InvasionSpawner.spawn(level, ashore ? shore.get(RNG.nextInt(shore.size())) : at.get(), g, a.runId);
                 if (m == null) continue;
+                InvasionSpawner.variant(level, m, def.variant()); // the Eclipse's Starborn (#2287)
                 RaiderRoles.give(m, g.role(), ashore ? null : aims.get(g.role()), goal);
                 a.alive.put(m.getUUID(), new InvasionData.Member(g.points(), w, g.role() == RaidRole.BREACHER,
                         m.blockPosition().asLong()));
@@ -376,6 +377,7 @@ public final class InvasionManager {
         def.leader().filter(l -> l.wave() == w).ifPresent(l -> {
             Mob m = InvasionLeader.spawn(level, at.get(), l, a.runId);
             if (m == null) return;
+            InvasionSpawner.variant(level, m, def.variant());
             // The Gleaning's elder is a thief of the stores, and can't blink while it holds the stack (#1166).
             if (l.verb() == InvasionDefinition.Verb.BLINK) RaiderRoles.give(m, RaidRole.THIEF, null, goal);
             a.leader = m.getUUID();

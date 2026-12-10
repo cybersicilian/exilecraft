@@ -370,6 +370,23 @@
         "stronghold",
         "the_end"
       ]
+    },
+    "eclipse": {
+      "pillar": "fight",
+      "parent": "dragon_falls",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:end_crystal",
+      "title": "The Eclipse",
+      "description": "With the Seal broken, some days the sun goes dark at noon and the Starborn come hunting, glowing, each with its own trick. Their leader takes a new trick from every crater it walks through. Drive them off before the light comes back.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:eclipse",
+          "say": "Repel the Eclipse"
+        }
+      ]
     }
   }
 }

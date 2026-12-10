@@ -1,0 +1,79 @@
+{
+  "_comment": "The Engine Crews (Act 9's invasion, #2287; Ian, 2026-12-05, #533 call 1 kept one invasion at Acts 5, 7, 8 and 9). The Second Starfall woke the war engines; once the first of them falls (the Sapper Leviathan, boss/sapper_leviathan), their crews leave the yards and raid the towns by night. It is a roster, not a hangar muster: opening a hangar sends nobody (call 4 struck that). The crews are the engines' hands (docs/bosses/13-15): goad-hands who break through (breacher), riggers who climb (climber) and the Harrier's merlins, a flock that flies the walls (flier). Until the crews are modelled (#563), Mobs of Mythology's brass automaton stands in for goad-hands and riggers and phantoms for the merlins; swapping the entity ids is all the change needs. The Ringleader, an automaton at four times its health, leads the last wave as a barred miniboss. Left out without Mobs of Mythology.",
+  "name": "The Engine Crews",
+  "requires": [
+    "mobs_of_mythology"
+  ],
+  "unlock": "boss/sapper_leviathan",
+  "min_tier": 0,
+  "chance": 0.15,
+  "cooldown_days": 10,
+  "leader": {
+    "entity": "mobs_of_mythology:automaton",
+    "name": "The Ringleader",
+    "health": 4,
+    "points": 15
+  },
+  "waves": [
+    {
+      "groups": [
+        {
+          "entity": "mobs_of_mythology:automaton",
+          "count": 3,
+          "points": 3,
+          "role": "breacher"
+        },
+        {
+          "entity": "minecraft:phantom",
+          "count": 2,
+          "points": 2,
+          "role": "flier"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "mobs_of_mythology:automaton",
+          "count": 2,
+          "points": 3,
+          "role": "breacher"
+        },
+        {
+          "entity": "mobs_of_mythology:automaton",
+          "count": 2,
+          "points": 3,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:phantom",
+          "count": 3,
+          "points": 2,
+          "role": "flier"
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "entity": "mobs_of_mythology:automaton",
+          "count": 3,
+          "points": 3,
+          "role": "breacher"
+        },
+        {
+          "entity": "mobs_of_mythology:automaton",
+          "count": 2,
+          "points": 3,
+          "role": "climber"
+        },
+        {
+          "entity": "minecraft:phantom",
+          "count": 4,
+          "points": 2,
+          "role": "flier"
+        }
+      ]
+    }
+  ]
+}

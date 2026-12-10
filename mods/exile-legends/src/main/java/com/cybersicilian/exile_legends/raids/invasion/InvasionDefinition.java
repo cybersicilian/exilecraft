@@ -47,13 +47,15 @@ import java.util.Set;
  * @param muster       in place of {@code waves}: a budget per wave and a roster its waves are bought from at the town,
  *                     against its walls (exile-rules' {@link Muster}; docs/invasions-and-defense.md, "The muster reads
  *                     the walls"), if any
+ * @param variant      the mob variant every invader and its leader comes as (Exile Core's {@code mob_variants} rule by
+ *                     name, the Eclipse's {@code starborn}, #2287), or empty for none
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
                                  List<Wave> waves, List<String> requires, double minPollution, RaidTarget target,
                                  When when, List<String> biomes, boolean fromWater, Optional<Drop> drop,
                                  Optional<Leader> leader, Optional<TargetBlock> block, Optional<Summon> summon,
                                  Optional<Climb> climb, List<WaveDrop> drops, Optional<Eruption> eruption,
-                                 boolean darkOnly, Optional<MusterSpec> muster) {
+                                 boolean darkOnly, Optional<MusterSpec> muster, String variant) {
     /** The nights an invasion comes on. */
     public enum When {
         NIGHT,
@@ -312,9 +314,13 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
                 || muster.stream().anyMatch(m -> m.roster().stream().anyMatch(k -> k.role() == RaidRole.ERUPTER));
         if (erupters && eruption.isEmpty()) throw new IllegalArgumentException(id + ": erupter groups need an \"eruption\"");
         boolean darkOnly = o.has("dark_only") && o.get("dark_only").getAsBoolean();
+        String variant = str(o, "variant", "");
+        if (leader.map(l -> l.verb() == Verb.CRATER).orElse(false) && variant.isEmpty()) {
+            throw new IllegalArgumentException(id + ": a crater leader takes its tricks from the file's variant");
+        }
         return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
                 line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader, block, summon,
-                climb, List.copyOf(drops), eruption, darkOnly, muster);
+                climb, List.copyOf(drops), eruption, darkOnly, muster, variant);
     }
 
     /**
