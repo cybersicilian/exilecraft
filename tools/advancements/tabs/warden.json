@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 6,
   "title": "The Warden",
-  "description": "The deep city is silent, and what it kept in its stone is mine to dig.",
+  "description": "Reach the Deep Dark and its ancient cities, go up into the Aether, sink a bucket-wheel excavator, and kill the Warden.",
   "icon": "minecraft:sculk_shrieker",
   "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
   "signature": {
@@ -23,11 +23,12 @@
       "frame": "goal",
       "icon": "exile_frontier:cinderite_ingot",
       "title": "Cinderite",
-      "description": "The Regent's slag cooled into a metal that bites Foundry stone. Its ember is still lit.",
+      "description": "The Slag Regent's slag cools into cinderite. Take an ingot: cinderite tools bite Foundry stone.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:cinderite_ingot"
+          "match": "exile_frontier:cinderite_ingot",
+          "say": "A cinderite ingot"
         }
       ]
     },
@@ -36,11 +37,12 @@
       "frame": "goal",
       "icon": "exile_frontier:orrery_gimbal",
       "title": "The Orrery's gimbal",
-      "description": "Its gimbal still turns, true to a north that isn't there. With it, I could stay in the air.",
+      "description": "The Gale Orrery drops its gimbal. Pick it up where it fell: it opens the Aether's lock.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:orrery_gimbal"
+          "match": "exile_frontier:orrery_gimbal",
+          "say": "The Orrery's gimbal"
         }
       ]
     },
@@ -52,11 +54,12 @@
       ],
       "icon": "minecraft:sculk",
       "title": "The Listening Dark",
-      "description": "Far under the deepslate the stone turns soft and blue-black, and it twitches when I step. Something down there is listening for me.",
+      "description": "Go down past the deepslate to the Deep Dark, where sculk covers the stone. Tread softly: shriekers call the Warden.",
       "criteria": [
         {
           "kind": "biome",
-          "match": "minecraft:deep_dark"
+          "match": "minecraft:deep_dark",
+          "say": "Enter the Deep Dark"
         }
       ]
     },
@@ -66,11 +69,12 @@
       "frame": "goal",
       "icon": "minecraft:echo_shard",
       "title": "Echo shards",
-      "description": "There's a city down here, silent and blue-black, and its chests hold shards that ring with a sound I didn't make.",
+      "description": "Open the chests of an ancient city in the Deep Dark for echo shards.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:echo_shard"
+          "match": "minecraft:echo_shard",
+          "say": "An echo shard"
         }
       ]
     },
@@ -79,11 +83,12 @@
       "parent": "deep_dark",
       "icon": "deeperdarker:soundproof_glass",
       "title": "Building silent",
-      "description": "Sculk hears through stone. Glass fused with it hears nothing and lets nothing through: behind a wall of it I could hammer beside a shrieker.",
+      "description": "Fuse sculk into glass for Soundproof Glass. Sculk can't hear through it, so you can work behind it beside a shrieker.",
       "criteria": [
         {
           "kind": "have",
-          "match": "deeperdarker:soundproof_glass"
+          "match": "deeperdarker:soundproof_glass",
+          "say": "Soundproof glass"
         }
       ]
     },
@@ -93,11 +98,12 @@
       "frame": "goal",
       "icon": "irons_spellbooks:eldritch_manuscript",
       "title": "The forbidden school",
-      "description": "The city's libraries are rubble, but pages survive. A fragment bound with an echo shard makes a manuscript, and the manuscript teaches spells nobody wrote down twice.",
+      "description": "Ancient city chests hold manuscript fragments. Bind one with an echo shard into an Eldritch Manuscript: it teaches eldritch spells.",
       "criteria": [
         {
           "kind": "have",
-          "match": "irons_spellbooks:eldritch_manuscript"
+          "match": "irons_spellbooks:eldritch_manuscript",
+          "say": "An eldritch manuscript"
         }
       ]
     },
@@ -106,11 +112,12 @@
       "parent": "echo_shards",
       "icon": "apothic_enchanting:echoing_deepshelf",
       "title": "Shelves that listen",
-      "description": "Deepslate, sculk and echo shards make a shelf that hums back at the enchanting table. With one beside it, the table reaches further.",
+      "description": "Make an Echoing Deepshelf from deepslate, sculk and echo shards. Set by the Arcana bench, it reaches further enchantments than a bookshelf.",
       "criteria": [
         {
           "kind": "have",
-          "match": "apothic_enchanting:echoing_deepshelf"
+          "match": "apothic_enchanting:echoing_deepshelf",
+          "say": "An echoing deepshelf"
         }
       ]
     },
@@ -120,12 +127,13 @@
       "required": false,
       "icon": "create_things_and_misc:vibration_mechanism",
       "title": "Listening back",
-      "description": "The sculk hears every step. Tuned into a mechanism of my own, a piece of it could turn whatever moves into a signal.",
+      "description": "Make a Vibration Mechanism from sculk. Built into a contraption, it turns anything moving nearby into a signal.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "craft",
-          "match": "create_things_and_misc:vibration_mechanism"
+          "match": "create_things_and_misc:vibration_mechanism",
+          "say": "Make a vibration mechanism"
         }
       ]
     },
@@ -135,11 +143,12 @@
       "frame": "goal",
       "icon": "minecraft:glowstone",
       "title": "Above the clouds",
-      "description": "The Orrery fell and the storm cleared, and past where it was there's another sky. Something bright and still, framed like a door, might open onto it.",
+      "description": "With the Orrery fallen, a glowstone frame filled with water opens onto the Aether, the islands above the clouds. Go through.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "aether:the_aether"
+          "match": "aether:the_aether",
+          "say": "Enter the Aether"
         }
       ]
     },
@@ -150,11 +159,12 @@
       "required": false,
       "icon": "aether:sentry_stone",
       "title": "The Slider",
-      "description": "A bronze vault in the clouds, and in it a block of stone that moves when I'm not looking, hard and fast.",
+      "description": "Find a bronze dungeon in the Aether. The Slider in it is a block of stone that charges at you. Kill it with a pickaxe.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "aether:slider"
+          "match": "aether:slider",
+          "say": "Kill the Slider"
         }
       ]
     },
@@ -164,11 +174,12 @@
       "required": false,
       "icon": "aether:angelic_stone",
       "title": "The Valkyrie Queen",
-      "description": "Higher in the clouds there's a silver temple, and a queen with wings who won't face me until her guard has fallen.",
+      "description": "In the Aether's silver dungeon the Valkyrie Queen fights only once her valkyries have fallen. Kill them, then her.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "aether:valkyrie_queen"
+          "match": "aether:valkyrie_queen",
+          "say": "Kill the Valkyrie Queen"
         }
       ],
       "parent": "aether_dungeons"
@@ -178,12 +189,13 @@
       "parent": "aether",
       "icon": "aether:icestone",
       "title": "A cold room",
-      "description": "Icestone never melts, and whatever stands beside it freezes. Set in a wall, it keeps a larder cold in country where ice would be gone by noon.",
+      "description": "Mine icestone in the Aether and set it in a wall. It never melts and chills what stands beside it: a cold larder anywhere.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "aether:icestone"
+          "match": "aether:icestone",
+          "say": "Place icestone"
         }
       ]
     },
@@ -192,11 +204,12 @@
       "parent": "aether",
       "icon": "aether:ambrosium_torch",
       "title": "The only flame",
-      "description": "Every torch I light up here gutters and dies. The yellow shards in the pale stone burn where nothing else will.",
+      "description": "Torches go out in the Aether. Mine ambrosium shards from holystone and make Ambrosium Torches, which burn there.",
       "criteria": [
         {
           "kind": "have",
-          "match": "aether:ambrosium_torch"
+          "match": "aether:ambrosium_torch",
+          "say": "An ambrosium torch"
         }
       ]
     },
@@ -205,12 +218,13 @@
       "parent": "aether",
       "icon": "aether:skyroot_planks",
       "title": "Building in the sky",
-      "description": "The trees on these islands cut to the lightest timber I've held, and the pale stone under them dresses clean. A house up here is made of both, and has no hearth.",
+      "description": "Cut skyroot logs from the Aether's trees into planks. Gather 8.",
       "criteria": [
         {
           "kind": "have",
           "match": "aether:skyroot_planks",
-          "count": 8
+          "count": 8,
+          "say": "8 skyroot planks"
         }
       ]
     },
@@ -220,11 +234,12 @@
       "frame": "goal",
       "icon": "aether:zanite_gemstone",
       "title": "Zanite",
-      "description": "Violet gems in the island stone. A pick headed with one bites a cliff face in mid-fall, and holds.",
+      "description": "Mine a zanite gemstone from the Aether's holystone. A zanite pick bites a cliff face and holds.",
       "criteria": [
         {
           "kind": "have",
-          "match": "aether:zanite_gemstone"
+          "match": "aether:zanite_gemstone",
+          "say": "A zanite gemstone"
         }
       ]
     },
@@ -234,11 +249,12 @@
       "required": false,
       "icon": "aether:enchanted_gravitite",
       "title": "Gravitite",
-      "description": "A pink ore that drifts upward when it's cut loose. Steeped in the pool of light it holds still, and a blow from it throws a thing at the sky.",
+      "description": "Mine gravitite ore (it floats up when broken) and steep it in a mana pool. A blow from enchanted gravitite throws the target skyward.",
       "criteria": [
         {
           "kind": "have",
-          "match": "aether:enchanted_gravitite"
+          "match": "aether:enchanted_gravitite",
+          "say": "Enchanted gravitite"
         }
       ]
     },
@@ -248,7 +264,7 @@
       "required": false,
       "icon": "aether:incubator",
       "title": "A moa to ride",
-      "description": "The great birds up here lay eggs as big as my head. Kept warm in an incubator, one hatches to me, and a saddled moa jumps again in mid-air.",
+      "description": "Hatch a moa egg in an Incubator, saddle the moa and ride it. A moa can jump again in mid-air.",
       "criteria": [
         {
           "kind": "raw",
@@ -265,7 +281,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Ride a moa"
         }
       ]
     },
@@ -274,11 +291,12 @@
       "parent": "cinderite",
       "icon": "immersiveengineering:coresample",
       "title": "A core of the ground",
-      "description": "Digging blind wastes a week. A drill that pulls up a finger of stone tells me what vein runs under my feet before I sink a shaft.",
+      "description": "Use a Core Sample Drill to pull up a core sample. It says which mineral vein lies under the chunk before you dig.",
       "criteria": [
         {
           "kind": "have",
-          "match": "immersiveengineering:coresample"
+          "match": "immersiveengineering:coresample",
+          "say": "A core sample"
         }
       ]
     },
@@ -288,16 +306,18 @@
       "required": false,
       "icon": "satiscraftory:resource_scanner",
       "title": "How much is down there",
-      "description": "Until now the scanner only told me what lay under each chunk. With a miner's eye behind it, it shows how much, and where the deposit sits.",
+      "description": "At Mining 45 the Resource Scanner shows how much ore a deposit holds and where it sits, not only what lies under each chunk.",
       "criteria": [
         {
           "kind": "have",
-          "match": "satiscraftory:resource_scanner"
+          "match": "satiscraftory:resource_scanner",
+          "say": "A resource scanner"
         },
         {
           "kind": "skill",
           "skill": "mining",
-          "level": 45
+          "level": 45,
+          "say": "Mining 45"
         }
       ]
     },
@@ -307,11 +327,12 @@
       "frame": "challenge",
       "icon": "immersiveengineering:bucket_wheel",
       "title": "The bucket wheel",
-      "description": "A steel wheel of buckets as tall as a house, turning over the vein the core found. It digs until the vein runs dry.",
+      "description": "Build an Excavator with a Bucket Wheel over the vein a core sample found. It digs until the vein runs dry.",
       "criteria": [
         {
           "kind": "have",
-          "match": "immersiveengineering:bucket_wheel"
+          "match": "immersiveengineering:bucket_wheel",
+          "say": "A bucket wheel"
         }
       ],
       "after": [
@@ -324,7 +345,7 @@
       "required": false,
       "icon": "minecraft:filled_map",
       "title": "The Delver's charts",
-      "description": "The man they kept bound in the city walked out once the Warden fell. He has a room in a town now, and for coin he draws me the way to the next city.",
+      "description": "Once the Warden falls, the Delver leaves the ancient city for a room in a town. Pay him and he draws you a chart to the next city.",
       "criteria": [
         {
           "kind": "hint",
@@ -339,11 +360,12 @@
       "required": false,
       "icon": "exile_core:listening_shelf",
       "title": "A shelf that listens",
-      "description": "Echo shards remember sound. Set in a shelf, they hear which chest within thirty-two blocks holds what I ask for, and each one clicks back.",
+      "description": "Make a Listening Shelf with echo shards. Ask it for an item and every chest within 32 blocks that holds it clicks back.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:listening_shelf"
+          "match": "exile_core:listening_shelf",
+          "say": "A listening shelf"
         }
       ]
     },
@@ -353,11 +375,12 @@
       "frame": "challenge",
       "icon": "minecraft:sculk_shrieker",
       "title": "The Warden",
-      "description": "The shriekers call it, and it comes blind, smelling for the beat of my heart. It can't be outrun in its own halls. It might be outlasted.",
+      "description": "Shriekers in the Deep Dark call the Warden. It is blind and tracks you by sound and heartbeat, and can't be outrun in its halls. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "minecraft:warden"
+          "match": "minecraft:warden",
+          "say": "Kill the Warden"
         }
       ],
       "after": [

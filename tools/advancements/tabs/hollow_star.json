@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 10,
   "title": "The Hollow Star",
-  "description": "Four Reaches where the fallen stars made worlds of their own, a key from each, and past them the one star that never came down.",
+  "description": "Take the war engines' cores, kill the four Reach bosses, make the Cannon's lens, reach the Stellar Cannon and kill the Hollow Star.",
   "icon": "minecraft:end_crystal",
   "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
   "gaps": {
@@ -26,11 +26,12 @@
       ],
       "icon": "exile_frontier:leviathan_core",
       "title": "The Leviathan Core",
-      "description": "The Leviathan's heart came out of its rings still beating, a bronze-barred knot that wants to stretch.",
+      "description": "The Sapper Leviathan drops its core. Pick it up where it fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:leviathan_core"
+          "match": "exile_frontier:leviathan_core",
+          "say": "The Leviathan Core"
         }
       ]
     },
@@ -42,11 +43,12 @@
       ],
       "icon": "exile_frontier:foreman_core",
       "title": "The Foreman Core",
-      "description": "Out of the Foreman's cab, it ticks like a tally board counting down to a job nobody posted.",
+      "description": "The Crane Foreman drops its core. Pick it up where it fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:foreman_core"
+          "match": "exile_frontier:foreman_core",
+          "say": "The Foreman Core"
         }
       ]
     },
@@ -58,11 +60,12 @@
       ],
       "icon": "exile_frontier:harrier_core",
       "title": "The Harrier Core",
-      "description": "Off the Harrier's roost, it beats under its sail-ribs, still riding a draft that is gone.",
+      "description": "The Iron Harrier drops its core. Pick it up where it fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:harrier_core"
+          "match": "exile_frontier:harrier_core",
+          "say": "The Harrier Core"
         }
       ]
     },
@@ -106,11 +109,12 @@
       ],
       "icon": "minecraft:clock",
       "title": "The Escapement",
-      "description": "On the Great Dial above the Gearward a longcase clock walks. Wound, it stops the moment, and only what it lays down moves when time comes back.",
+      "description": "The Escapement walks the Great Dial above the Gearward. Wound, it stops time, and only what it lays down moves. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:escapement"
+          "match": "exile_frontier:escapement",
+          "say": "Kill the Escapement"
         }
       ]
     },
@@ -127,11 +131,12 @@
       ],
       "icon": "minecraft:magma_block",
       "title": "The Crucible Wyrm",
-      "description": "In the Kiln's drowned harbour a serpent of glass beads swims the molten sea. Nothing reaches it from the decks; it has to be ridden.",
+      "description": "The Crucible Wyrm swims the molten sea of the Kiln's drowned harbour. Nothing reaches it from the decks: ride it. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:crucible_wyrm"
+          "match": "exile_frontier:crucible_wyrm",
+          "say": "Kill the Crucible Wyrm"
         }
       ]
     },
@@ -148,11 +153,12 @@
       ],
       "icon": "minecraft:lightning_rod",
       "title": "The Arc Tyrant",
-      "description": "On the Switchhouse roof, under the Stormwire's storm that never ends, a crowned coil leaps from spire to spire. Throw the breaker first, and it lands on earth.",
+      "description": "The Arc Tyrant leaps between the spires of the Switchhouse roof, in the Stormwire's endless storm. Throw the breaker first and it lands on earth. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:arc_tyrant"
+          "match": "exile_frontier:arc_tyrant",
+          "say": "Kill the Arc Tyrant"
         }
       ]
     },
@@ -169,11 +175,12 @@
       ],
       "icon": "minecraft:amethyst_cluster",
       "title": "The Prism Choir",
-      "description": "In the Prism's belfry the Tolling Ring hangs again, turned over and grown in crystal. It sings in light, and the mirrors send the song home.",
+      "description": "In the Prism's belfry the Tolling Ring hangs again, grown in crystal, and sings in light. Its mirrors send the song back to it. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:prism_choir"
+          "match": "exile_frontier:prism_choir",
+          "say": "Kill the Prism Choir"
         }
       ]
     },
@@ -189,7 +196,7 @@
       ],
       "icon": "minecraft:amethyst_shard",
       "title": "The Cannon's Lens",
-      "description": "Prismium from the Prism, alloyed at Starfire heat in a furnace ringed with Pyrrhium coils and ground in a clean room, makes the lens the Stellar Cannon's crown is missing.",
+      "description": "Alloy Prismium from the Prism at Starfire heat, in a furnace ringed with Pyrrhium coils, and grind it in a clean room into the lens the Cannon's crown is missing.",
       "criteria": [
         {
           "kind": "have",
@@ -214,11 +221,30 @@
       ],
       "icon": "minecraft:heavy_core",
       "title": "The Hollow Star",
-      "description": "Every star the bells rang down came down but one. It drew back into the dark and kept what it took. I carried them home against its pull, and now it is empty.",
+      "description": "Set the four Reaches' keys in the Stellar Cannon's chargers. When the Cannon fires, cross the drifting rubble to the Landing and kill the Hollow Star.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:hollow_star"
+          "match": "exile_frontier:hollow_star",
+          "say": "Kill the Hollow Star"
+        }
+      ]
+    },
+    "nullium_bin": {
+      "pillar": "store",
+      "after": [
+        "hollow_star"
+      ],
+      "required": false,
+      "icon": "exile_core:nullium_bin",
+      "title": "The Nullium bin",
+      "description": "Make a Nullium bin (a lined landfill, 4 Nullium dust and 4 obsidian) at the Engineering bench. It unmakes garbage and tailings outright and never fills.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:nullium_bin",
+          "say": "Place a Nullium bin"
         }
       ]
     }

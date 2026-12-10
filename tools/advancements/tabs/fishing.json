@@ -2,24 +2,26 @@
   "tab": "fishing",
   "mod": "exile_core",
   "title": "Fishing",
-  "description": "A line in the water and a long wait. Every river has its own fish.",
+  "description": "Catch river, cave, sea and lava fish, with better hooks, lines, bait and gauges.",
   "icon": "tconstruct:fishing_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/fishing.png",
   "opens": [
     {
       "kind": "have",
-      "match": "tconstruct:fishing_rod"
+      "match": "tconstruct:fishing_rod",
+      "say": "A fishing rod"
     }
   ],
   "nodes": {
     "rod": {
       "icon": "minecraft:cod",
       "title": "A bite",
-      "description": "The float dips, twice, then goes under. Pull too hard and the line snaps; too soft and it's gone.",
+      "description": "Cast a rod and reel in when the float goes under. Pull too hard and the line snaps; too soft and it's gone.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_core:catch"
+          "trigger": "exile_core:catch",
+          "say": "Catch a fish"
         }
       ]
     },
@@ -30,11 +32,12 @@
       ],
       "icon": "tide:bait",
       "title": "Bait",
-      "description": "They nose at a bare hook and swim on. Something that smells of food might change their minds.",
+      "description": "Make bait or lucky bait for the hook. Fish bite sooner.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:bait|tide:lucky_bait"
+          "match": "tide:bait|tide:lucky_bait",
+          "say": "Bait"
         }
       ]
     },
@@ -42,11 +45,12 @@
       "parent": "rod",
       "icon": "tide:pike",
       "title": "River fish",
-      "description": "The river has more in it than I thought. Pike, bass and bluegill, and a pan to cook them in.",
+      "description": "Catch a river fish: pike, bass, bluegill, trout, walleye, carp or perch.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:pike|tide:largemouth_bass|tide:bluegill|tide:brook_trout|tide:walleye|tide:carp|tide:rainbow_trout|tide:yellow_perch"
+          "match": "tide:pike|tide:largemouth_bass|tide:bluegill|tide:brook_trout|tide:walleye|tide:carp|tide:rainbow_trout|tide:yellow_perch",
+          "say": "A river fish"
         }
       ]
     },
@@ -57,11 +61,12 @@
       ],
       "icon": "tide:fishing_hook",
       "title": "A better hook",
-      "description": "The hook is the part that does the work. A barbed one holds what bites, and a heavy one reaches what hides.",
+      "description": "Make a better hook: a fishing hook holds what bites, a permafrost hook works in ice.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:fishing_hook|tide:permafrost_hook"
+          "match": "tide:fishing_hook|tide:permafrost_hook",
+          "say": "A fishing or permafrost hook"
         }
       ]
     },
@@ -72,11 +77,12 @@
       ],
       "icon": "tide:depth_meter",
       "title": "Reading the water",
-      "description": "Depth, climate, the hour of the day. A few gauges and I stop guessing where the fish are.",
+      "description": "Make a depth meter or climate gauge. They show which fish live where.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:depth_meter|tide:climate_gauge"
+          "match": "tide:depth_meter|tide:climate_gauge",
+          "say": "A depth meter or climate gauge"
         }
       ]
     },
@@ -87,11 +93,12 @@
       ],
       "icon": "tide:glowfish",
       "title": "Cave fish",
-      "description": "The pools underground glow. Whatever lives in them has been in the dark long enough to be strange.",
+      "description": "Fish the glowing pools underground for cave fish: glowfish, cave eel, anglerfish and more.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:glowfish|tide:cave_eel|tide:anglerfish|tide:crystal_shrimp|tide:dripstone_darter|tide:echo_snapper|tide:iron_tetra"
+          "match": "tide:glowfish|tide:cave_eel|tide:anglerfish|tide:crystal_shrimp|tide:dripstone_darter|tide:echo_snapper|tide:iron_tetra",
+          "say": "A cave fish"
         }
       ]
     },
@@ -102,11 +109,12 @@
       ],
       "icon": "tide:golden_line",
       "title": "A golden line",
-      "description": "Thread frays on a heavy fish. A line of gold doesn't, and costs more than the fish is worth.",
+      "description": "Make a copper, iron or golden line. It holds a heavy fish that frays thread.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:golden_line|tide:iron_line|tide:copper_line"
+          "match": "tide:golden_line|tide:iron_line|tide:copper_line",
+          "say": "A metal line"
         }
       ]
     },
@@ -117,11 +125,12 @@
       ],
       "icon": "tide:fish_finder",
       "title": "The fish finder",
-      "description": "A screen that tells me what is under the boat. I'd feel like I was cheating if I weren't so hungry.",
+      "description": "Make a fish finder. It shows what's under the boat.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:fish_finder"
+          "match": "tide:fish_finder",
+          "say": "A fish finder"
         }
       ]
     },
@@ -132,11 +141,12 @@
       ],
       "icon": "tide:lavaproof_hook",
       "title": "A hook for lava",
-      "description": "A normal hook melts before it reaches anything. One that doesn't would let me fish where nothing is supposed to live.",
+      "description": "Make a lavaproof or fiery hook. It lets you fish in lava.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:lavaproof_hook|tide:fiery_hook"
+          "match": "tide:lavaproof_hook|tide:fiery_hook",
+          "say": "A lavaproof or fiery hook"
         }
       ]
     },
@@ -148,11 +158,12 @@
       "frame": "goal",
       "icon": "tide:tuna",
       "title": "The open sea",
-      "description": "The deep water has tuna, marlin and sharks. A rod that holds is the difference between a meal and a story.",
+      "description": "Fish the open sea for tuna, swordfish, sailfish, mahi-mahi, sharks, rays or snapper.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:tuna|tide:swordfish|tide:sailfish|tide:mahi_mahi|tide:great_white_shark|tide:manta_ray|tide:red_snapper"
+          "match": "tide:tuna|tide:swordfish|tide:sailfish|tide:mahi_mahi|tide:great_white_shark|tide:manta_ray|tide:red_snapper",
+          "say": "A sea fish"
         }
       ]
     },
@@ -164,11 +175,12 @@
       "frame": "goal",
       "icon": "tide:magma_mackerel",
       "title": "Fish from the fire",
-      "description": "Something swims in the lava, and it's good to eat. I don't ask how.",
+      "description": "Fish in lava with a lavaproof hook: magma mackerel, ember koi and more.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tide:magma_mackerel|tide:ember_koi|tide:volcano_tuna|tide:ash_perch|tide:inferno_guppy|tide:witherfin"
+          "match": "tide:magma_mackerel|tide:ember_koi|tide:volcano_tuna|tide:ash_perch|tide:inferno_guppy|tide:witherfin",
+          "say": "A lava fish"
         }
       ]
     }

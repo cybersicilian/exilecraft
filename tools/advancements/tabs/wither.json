@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 7,
   "title": "The Wither",
-  "description": "The deep city's heart still beats, certus grows in the pool, and in the Nether three skulls wait for the sand.",
+  "description": "Open the Otherside, grow certus and fluix, run machines on current, refine oil, and kill the Wither.",
   "icon": "minecraft:wither_skeleton_skull",
   "background": "exile_core:textures/gui/advancements/backgrounds/wither.png",
   "gaps": {
@@ -25,11 +25,12 @@
       "frame": "goal",
       "icon": "deeperdarker:heart_of_the_deep",
       "title": "The Heart of the Deep",
-      "description": "The Warden left something that still beats, slow and loud, the only sound in the city.",
+      "description": "The Warden drops the Heart of the Deep. Pick it up where it fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "deeperdarker:heart_of_the_deep"
+          "match": "deeperdarker:heart_of_the_deep",
+          "say": "The Heart of the Deep"
         }
       ]
     },
@@ -39,11 +40,12 @@
       "frame": "goal",
       "icon": "deeperdarker:heart_of_the_deep",
       "title": "The Otherside",
-      "description": "Set in the frame at the city's heart, the Warden's heart might open what the city was built to keep shut.",
+      "description": "Set the Heart of the Deep in the frame at the centre of an ancient city to open the Otherside. Go through.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "deeperdarker:otherside"
+          "match": "deeperdarker:otherside",
+          "say": "Enter the Otherside"
         }
       ]
     },
@@ -54,17 +56,19 @@
       ],
       "icon": "minecraft:wither_skeleton_skull",
       "title": "Three Skulls",
-      "description": "The black skeletons in the Nether fortresses sometimes drop their heads whole. The fortress walls are carved with what comes of three set on soul sand.",
+      "description": "Wither skeletons in Nether fortresses sometimes drop their skulls. Gather 3 skulls and 4 soul sand.",
       "criteria": [
         {
           "kind": "have",
           "match": "minecraft:wither_skeleton_skull",
-          "count": 3
+          "count": 3,
+          "say": "3 wither skeleton skulls"
         },
         {
           "kind": "have",
           "match": "minecraft:soul_sand",
-          "count": 4
+          "count": 4,
+          "say": "4 soul sand"
         }
       ]
     },
@@ -76,11 +80,12 @@
       "frame": "goal",
       "icon": "ae2:certus_quartz_crystal",
       "title": "Certus",
-      "description": "Certus grows in a pool of liquid Resonance like frost on glass, and what grows will hold a charge.",
+      "description": "Certus quartz grows in a pool of Liquid Resonance, like frost on glass. Grow a crystal.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ae2:certus_quartz_crystal"
+          "match": "ae2:certus_quartz_crystal",
+          "say": "A certus quartz crystal"
         }
       ]
     },
@@ -90,11 +95,12 @@
       "frame": "goal",
       "icon": "ae2:fluix_crystal",
       "title": "Fluix",
-      "description": "Certus charged under a spout of Resonance, then dropped in water with redstone and quartz, turns purple and starts to carry more than power.",
+      "description": "Charge certus under a spout of Liquid Resonance, then drop it in water with redstone and nether quartz. It turns to fluix, the network's crystal.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ae2:fluix_crystal"
+          "match": "ae2:fluix_crystal",
+          "say": "A fluix crystal"
         }
       ]
     },
@@ -104,11 +110,12 @@
       "required": false,
       "icon": "irons_spellbooks:legendary_ink",
       "title": "Legendary ink",
-      "description": "Epic ink and certus in a mixer over a blue flame. The crystal's charge goes into the ink, and the ink into spells I couldn't have written before.",
+      "description": "Mix epic ink with certus in a mixer over a superheated (blue) flame for legendary ink.",
       "criteria": [
         {
           "kind": "have",
-          "match": "irons_spellbooks:legendary_ink"
+          "match": "irons_spellbooks:legendary_ink",
+          "say": "Legendary ink"
         }
       ]
     },
@@ -117,12 +124,13 @@
       "frame": "goal",
       "icon": "oritech:powered_furnace_block",
       "title": "Current",
-      "description": "Shafts and belts reach only so far. Machines that drink current straight from a wire could stand anywhere the wire does.",
+      "description": "Place an electric machine that runs off a wire: a powered furnace, pulverizer, centrifuge, assembler or foundry.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "oritech:powered_furnace_block|oritech:pulverizer_block|oritech:centrifuge_block|oritech:assembler_block|oritech:foundry_block"
+          "match": "oritech:powered_furnace_block|oritech:pulverizer_block|oritech:centrifuge_block|oritech:assembler_block|oritech:foundry_block",
+          "say": "Place an electric machine"
         }
       ],
       "after": [
@@ -134,16 +142,18 @@
       "parent": "current",
       "icon": "oritech:refinery_block",
       "title": "Crude",
-      "description": "Black oil wells out of the ground in places. Split apart by heat, it would give fuels and more.",
+      "description": "Crude oil wells up from the ground in places. Bucket some and place a Refinery to split it into fuels.",
       "criteria": [
         {
           "kind": "have",
-          "match": "oritech:still_oil_bucket"
+          "match": "oritech:still_oil_bucket",
+          "say": "A bucket of oil"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "oritech:refinery_block"
+          "match": "oritech:refinery_block",
+          "say": "Place a refinery"
         }
       ]
     },
@@ -152,12 +162,13 @@
       "parent": "refinery",
       "icon": "createdieselgenerators:asphalt_block",
       "title": "A paved road",
-      "description": "The heavy end of the oil is good for nothing but sticking gravel together. Laid and rolled, it makes a road that doesn't rut.",
+      "description": "Bind gravel with the heavy end of the oil into asphalt. Gather 8 blocks: a road of it doesn't rut.",
       "criteria": [
         {
           "kind": "have",
           "match": "createdieselgenerators:asphalt_block",
-          "count": 8
+          "count": 8,
+          "say": "8 asphalt blocks"
         }
       ]
     },
@@ -167,12 +178,13 @@
       "frame": "goal",
       "icon": "createdieselgenerators:diesel_engine",
       "title": "Combustion",
-      "description": "The light end of the oil burns in a cylinder, not under a boiler. An engine built longer, cylinder by cylinder, turns a shaft harder than any wheel.",
+      "description": "Place a Diesel Engine and run it on the oil's light fuel. A large engine, built longer cylinder by cylinder, turns a shaft hardest.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "createdieselgenerators:diesel_engine|createdieselgenerators:large_diesel_engine"
+          "match": "createdieselgenerators:diesel_engine|createdieselgenerators:large_diesel_engine",
+          "say": "Place a diesel engine"
         }
       ]
     },
@@ -182,12 +194,13 @@
       "frame": "goal",
       "icon": "oritech:laser_arm_block",
       "title": "Power as light",
-      "description": "A wire carries current as far as the wire goes. A beam carries it across open air, and a mirror bends it round a corner.",
+      "description": "Place a Laser Arm. It carries power as a beam across open air, where no wire runs.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "oritech:laser_arm_block"
+          "match": "oritech:laser_arm_block",
+          "say": "Place a laser arm"
         }
       ]
     },
@@ -196,11 +209,12 @@
       "parent": "current",
       "icon": "ae2:silicon",
       "title": "Silicon",
-      "description": "Quartz, carbon and sand, reduced in a furnace to a grey wafer. It does nothing by itself. Printed, it remembers.",
+      "description": "Reduce quartz, carbon and sand in a furnace to silicon, the wafer processors are printed on.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ae2:silicon"
+          "match": "ae2:silicon",
+          "say": "Silicon"
         }
       ]
     },
@@ -210,11 +224,12 @@
       "frame": "challenge",
       "icon": "ae2:logic_processor",
       "title": "Printed in a clean room",
-      "description": "The inscriber presses a circuit into silicon, and a speck of dust ruins it. In a sealed room, filtered and lined, the prints come out whole.",
+      "description": "Press circuits onto silicon in an Inscriber inside a sealed, filtered clean room for a logic, calculation or engineering processor.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ae2:logic_processor|ae2:calculation_processor|ae2:engineering_processor"
+          "match": "ae2:logic_processor|ae2:calculation_processor|ae2:engineering_processor",
+          "say": "A processor"
         }
       ]
     },
@@ -226,16 +241,18 @@
       ],
       "icon": "pantographsandwires:pantograph",
       "title": "Under the wire",
-      "description": "A train that hauls its own fuel hauls less of everything else. A wire strung over the line, and an arm on the roof to touch it, would feed it as it goes.",
+      "description": "String overhead wire above the track with wire coils and put a Pantograph on the train's roof. It draws power as it runs.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "pantographsandwires:pantograph"
+          "match": "pantographsandwires:pantograph",
+          "say": "Place a pantograph"
         },
         {
           "kind": "have",
-          "match": "pantographsandwires:wire_coil"
+          "match": "pantographsandwires:wire_coil",
+          "say": "A wire coil"
         }
       ]
     },
@@ -245,7 +262,7 @@
       "required": false,
       "icon": "minecraft:iron_bars",
       "title": "The Lost Castle",
-      "description": "Far out past the settled lands there's a castle nobody here built. Its keep is shut, and something inside is waiting.",
+      "description": "Far past the settled lands stands the Lost Castle, its keep shut. Find it.",
       "criteria": [
         {
           "kind": "raw",
@@ -262,7 +279,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Find the Lost Castle"
         }
       ]
     },
@@ -275,11 +293,12 @@
       "required": false,
       "icon": "aether:hellfire_stone",
       "title": "The Sun Spirit",
-      "description": "At the top of the sky there's a gold temple too bright to look at, and the thing that keeps it does not want company.",
+      "description": "The Sun Spirit keeps the gold dungeon at the top of the Aether. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "aether:sun_spirit"
+          "match": "aether:sun_spirit",
+          "say": "Kill the Sun Spirit"
         }
       ]
     },
@@ -290,12 +309,13 @@
       ],
       "icon": "create_mechanical_extruder:mechanical_extruder",
       "title": "Stone without end",
-      "description": "Where lava meets water, stone forms. A machine that keeps them meeting and pushes the stone out is a quarry that never empties.",
+      "description": "Place a Mechanical Extruder where lava and water meet. It pushes out stone without end, a quarry that never empties.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create_mechanical_extruder:mechanical_extruder|create_mechanical_extruder:mechanical_brass_extruder"
+          "match": "create_mechanical_extruder:mechanical_extruder|create_mechanical_extruder:mechanical_brass_extruder",
+          "say": "Place a mechanical extruder"
         }
       ]
     },
@@ -307,11 +327,12 @@
       "required": false,
       "icon": "create:refined_radiance",
       "title": "Light, refined",
-      "description": "A compound that can't decide what colour it is, charged in a mixer until it chooses. What comes out glows by itself, and a wall cased in it needs no lamp.",
+      "description": "Charge chromatic compound in a mixer until it turns to refined radiance. It glows, and a wall cased in it needs no lamp.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create:refined_radiance"
+          "match": "create:refined_radiance",
+          "say": "Refined radiance"
         }
       ]
     },
@@ -321,11 +342,12 @@
       "frame": "challenge",
       "icon": "minecraft:wither_skeleton_skull",
       "title": "The Wither",
-      "description": "Three heads on a body of sand that screams. It breaks stone, it rots what it touches, and it doesn't stop.",
+      "description": "Set 4 soul sand in a T and the 3 skulls on top to call the Wither. It breaks stone and withers what it hits. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "minecraft:wither"
+          "match": "minecraft:wither",
+          "say": "Kill the Wither"
         }
       ],
       "after": [

@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 4,
   "title": "The Foundry Keeper",
-  "description": "The Keeper is scrap and the Foundry's heart is cold. Below it, the way to the heat.",
+  "description": "Make steel, box and post freight, carry power on pylons, build the enchanting apparatus and kill the Foundry Keeper. Its fall opens the Descent to the Undergarden.",
   "icon": "exile_frontier:keepers_crucible",
   "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
   "signature": {
@@ -24,25 +24,26 @@
       ],
       "icon": "exile_frontier:gearwork_heart",
       "title": "The Gearwork Heart",
-      "description": "The Engine's heart still turns over in my hand: brass wheels in a cage of moss, running on nothing I can see.",
+      "description": "The Mossback Engine drops it. Pick it up where the Engine fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:gearwork_heart"
+          "match": "exile_frontier:gearwork_heart",
+          "say": "The Gearwork Heart"
         }
       ]
     },
     "sealed_door": {
       "pillar": "explore",
-      "hidden": true,
       "icon": "exile_frontier:chiseled_foundry_stone",
       "title": "The sealed stair",
-      "description": "Under the Wake Hall the stair goes down and down, and stops at a door cast shut. The Foundry stone won't take a pick.",
+      "description": "Take the stair under the Wake Hall down into the Foundry until a door won't open: a cast lock wants a Cast Key, and the Descent gate stays shut until the Keeper falls.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_frontier:sealed",
-          "match": "descent|cast_lock|keeper_seal"
+          "match": "descent|cast_lock|keeper_seal",
+          "say": "Reach a sealed Foundry door"
         }
       ],
       "notes": [
@@ -60,11 +61,12 @@
       "frame": "goal",
       "icon": "alloyed:steel_ingot",
       "title": "Steel",
-      "description": "Iron packed with coke in a brick furnace hot enough comes out harder, and keeps an edge where iron folds.",
+      "description": "Smelt iron with coal coke in the brick blast furnace for steel. Steel holds an edge where iron bends.",
       "criteria": [
         {
           "kind": "have",
-          "match": "alloyed:steel_ingot"
+          "match": "alloyed:steel_ingot",
+          "say": "A steel ingot"
         }
       ]
     },
@@ -72,16 +74,18 @@
       "pillar": "store",
       "icon": "create:packager",
       "title": "Boxed and labelled",
-      "description": "Carrying everything loose is the slow way. A packager boxes what it's fed, with an address on the label.",
+      "description": "Place a Packager on a chest or vault. Fed items, it boxes them into a package with an address on the label.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:packager"
+          "match": "create:packager",
+          "say": "Place a packager"
         },
         {
           "kind": "have",
-          "match": "create:cardboard_package_*"
+          "match": "create:cardboard_package_*",
+          "say": "A package"
         }
       ],
       "after": [
@@ -92,12 +96,13 @@
       "pillar": "store",
       "icon": "create:package_frogport",
       "title": "Parcel post",
-      "description": "Boxed things could be sent along a chain and caught at the other end, by something that snaps them out of the air.",
+      "description": "Place a Package Frogport on a chain conveyor. Packages sent to its address ride the chain and it catches them.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:package_frogport"
+          "match": "create:package_frogport",
+          "say": "Place a frogport"
         }
       ],
       "parent": "packager",
@@ -113,17 +118,19 @@
       ],
       "icon": "light_bulb_addon_create_crafts_and__addions:pylon_top",
       "title": "High voltage",
-      "description": "Low wire loses half its power over a long run. Stepped up and strung high on steel towers, it could reach the far side of the valley.",
+      "description": "Low-voltage wire loses power over a long run. Step it up with a Transformer and string it high on pylons (a pylon foot, tops above) to reach far buildings.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "light_bulb_addon_create_crafts_and__addions:pylon_foot"
+          "match": "light_bulb_addon_create_crafts_and__addions:pylon_foot",
+          "say": "Place a pylon foot"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "immersiveengineering:transformer"
+          "match": "immersiveengineering:transformer",
+          "say": "Place a transformer"
         }
       ]
     },
@@ -132,17 +139,19 @@
       "required": false,
       "icon": "aeronautics:adjustable_burner",
       "title": "Hot air",
-      "description": "Heat rises. A big enough bag of it, with a burner underneath, would lift more than smoke.",
+      "description": "Place envelope blocks over an Adjustable Burner on a contraption. The hot air lifts it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "aeronautics:*_envelope"
+          "match": "aeronautics:*_envelope",
+          "say": "Place an envelope"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "aeronautics:adjustable_burner"
+          "match": "aeronautics:adjustable_burner",
+          "say": "Place an adjustable burner"
         }
       ],
       "after": [
@@ -155,12 +164,13 @@
       "frame": "goal",
       "icon": "minecraft:obsidian",
       "title": "Black glass",
-      "description": "Where lava meets water it sets into black glass, and my iron pick skates off it. A steel one bites.",
+      "description": "Pour lava onto water for obsidian, and mine it with a steel pickaxe: iron skates off. Gather 4.",
       "criteria": [
         {
           "kind": "have",
           "match": "minecraft:obsidian",
-          "count": 4
+          "count": 4,
+          "say": "4 obsidian"
         }
       ]
     },
@@ -169,25 +179,27 @@
       "parent": "obsidian",
       "icon": "exile_core:hardened_conduit_facade",
       "title": "Walls that stand",
-      "description": "A facade worked with obsidian dust wears any block's look and shrugs off a blast. A wall like that could face a cannon.",
+      "description": "Work obsidian dust into a conduit facade for a Hardened Conduit Facade. It wears any block's look and stands up to blasts.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:hardened_conduit_facade"
+          "match": "exile_core:hardened_conduit_facade",
+          "say": "A hardened conduit facade"
         }
       ]
     },
     "undergarden": {
       "pillar": "explore",
-      "parent": "steel",
+      "parent": "keeper",
       "frame": "goal",
       "icon": "undergarden:depthrock",
       "title": "The Undergarden",
-      "description": "Below the Foundry there is another floor to the world. Once the Keeper falls, the Descent opens onto bogs and seas under a stone sky.",
+      "description": "Once the Keeper falls, the Descent gate at the bottom of the Foundry opens. Go through to the Undergarden: bogs and seas under a stone sky.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "undergarden:undergarden"
+          "match": "undergarden:undergarden",
+          "say": "Enter the Undergarden"
         }
       ]
     },
@@ -196,12 +208,13 @@
       "parent": "undergarden",
       "icon": "undergarden:gloomgourd_pie",
       "title": "What grows below",
-      "description": "Nothing down here has seen the sun, and some of it is good roasted: beans off the bush, a gourd pie, a steak off the things that graze in the dark.",
+      "description": "Cook and eat an Undergarden dish: roasted underbeans, gloomgourd pie, dweller steak, cooked gwibling or one of its stews.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "eat",
-          "match": "undergarden:roasted_underbeans|undergarden:gloomgourd_pie|undergarden:dweller_steak|undergarden:cooked_gwibling|undergarden:bloody_stew|undergarden:inky_stew|undergarden:indigo_stew|undergarden:veiled_stew"
+          "match": "undergarden:roasted_underbeans|undergarden:gloomgourd_pie|undergarden:dweller_steak|undergarden:cooked_gwibling|undergarden:bloody_stew|undergarden:inky_stew|undergarden:indigo_stew|undergarden:veiled_stew",
+          "say": "Eat an Undergarden dish"
         }
       ]
     },
@@ -211,11 +224,12 @@
       "frame": "goal",
       "icon": "undergarden:froststeel_ingot",
       "title": "Froststeel",
-      "description": "A pale ore in the cold caverns smelts to a metal that never warms in the hand. An edge of it would shatter whatever the cold has already set.",
+      "description": "Mine froststeel ore in the Undergarden's cold caverns and smelt it. A froststeel edge shatters what the cold has already set.",
       "criteria": [
         {
           "kind": "have",
-          "match": "undergarden:froststeel_ingot"
+          "match": "undergarden:froststeel_ingot",
+          "say": "A froststeel ingot"
         }
       ]
     },
@@ -225,11 +239,12 @@
       "required": false,
       "icon": "undergarden:regalium_crystal",
       "title": "The Stoneborn",
-      "description": "A people of stone keep a market down here for travellers who keep the peace. They don't want my beads. They want the crystal that grows in their own rock.",
+      "description": "The Stoneborn keep a market in the Undergarden for travellers who keep the peace. They take regalium crystal, which grows in their rock: mine some.",
       "criteria": [
         {
           "kind": "have",
-          "match": "undergarden:regalium_crystal"
+          "match": "undergarden:regalium_crystal",
+          "say": "A regalium crystal"
         }
       ]
     },
@@ -239,12 +254,13 @@
       "required": false,
       "icon": "create:stock_ticker",
       "title": "What the base is short of",
-      "description": "A ticker on the line knows what every packager holds. Ask it for a thing, and the boxes come.",
+      "description": "Place a Stock Ticker on the package network. It knows what every packager can reach: order from it and the boxes are sent.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create:stock_ticker"
+          "match": "create:stock_ticker",
+          "say": "Place a stock ticker"
         }
       ]
     },
@@ -255,12 +271,13 @@
       ],
       "icon": "computercraft:turtle_normal",
       "title": "A program on legs",
-      "description": "The thinking box sits where I put it. In a steel body with a chest in its belly it could walk, carry, and set blocks where the program says.",
+      "description": "Make a Turtle (a computer in a steel body with a chest) and place it. Programmed, it walks, digs, carries and sets blocks.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "computercraft:turtle_normal|computercraft:turtle_advanced"
+          "match": "computercraft:turtle_normal|computercraft:turtle_advanced",
+          "say": "Place a turtle"
         }
       ]
     },
@@ -271,11 +288,12 @@
       ],
       "icon": "create_jetpack:jetpack",
       "title": "A hover pack",
-      "description": "A steel tank of pressed air and a propeller on my back. It won't carry me over a mountain, but it holds me a few blocks up while I set the next beam.",
+      "description": "Make a jetpack: a steel tank of pressed air and a propeller. It holds you a few blocks up while you build, not over a mountain.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create_jetpack:jetpack"
+          "match": "create_jetpack:jetpack",
+          "say": "A jetpack"
         }
       ]
     },
@@ -287,12 +305,13 @@
       "frame": "goal",
       "icon": "ars_nouveau:enchanting_apparatus",
       "title": "Around a core",
-      "description": "Some things can't be made on a bench. A reagent on the core, up to eight pieces on pedestals round it, and they are drawn in together.",
+      "description": "Place an Enchanting Apparatus on an Arcane Core with up to eight pedestals round it. A reagent on the apparatus and items on the pedestals are drawn into one.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ars_nouveau:enchanting_apparatus"
+          "match": "ars_nouveau:enchanting_apparatus",
+          "say": "Place an enchanting apparatus"
         }
       ]
     },
@@ -302,11 +321,12 @@
       "required": false,
       "icon": "botania:manasteel_ingot",
       "title": "Manasteel",
-      "description": "Steel left in the pool of light comes out blue. A tool of it would pay for its own wear out of the mana I carry.",
+      "description": "Drop a steel ingot into a full mana pool. Manasteel tools pay for their wear out of the mana you carry.",
       "criteria": [
         {
           "kind": "have",
-          "match": "botania:manasteel_ingot"
+          "match": "botania:manasteel_ingot",
+          "say": "A manasteel ingot"
         }
       ]
     },
@@ -317,11 +337,12 @@
       "hidden": true,
       "icon": "minecraft:chain",
       "title": "The Wroughtnaut",
-      "description": "Under the hills there's a round chamber with an iron knight standing in it, rusted to the floor. It moved when I came in.",
+      "description": "An iron knight stands rusted in a round chamber under the hills, and wakes when you come in. Strike it from behind after its axe sticks.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "mowziesmobs:ferrous_wroughtnaut"
+          "match": "mowziesmobs:ferrous_wroughtnaut",
+          "say": "Kill the Ferrous Wroughtnaut"
         }
       ]
     },
@@ -331,11 +352,12 @@
       "frame": "challenge",
       "icon": "exile_frontier:keepers_crucible",
       "title": "The Keeper",
-      "description": "It's cast iron and it still works, tending ledgers no one reads. The bound Archivist says it wakes at its bench at night. It holds him in chains, and the key to every door down here.",
+      "description": "At night, talk to the bound Archivist in the Foundry's Archive and the Keeper wakes at its bench in the Keeper's Hall. Pull a sluice chain when it glows white. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "exile_frontier:foundry_keeper"
+          "match": "exile_frontier:foundry_keeper",
+          "say": "Kill the Foundry Keeper"
         }
       ],
       "after": [
@@ -347,9 +369,6 @@
         "pylons",
         "obsidian",
         "blast_proof",
-        "undergarden",
-        "under_table",
-        "froststeel",
         "turtle",
         "hover_pack",
         "apparatus"

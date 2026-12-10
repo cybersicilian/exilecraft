@@ -30,10 +30,10 @@ public final class WayfinderGameTest {
     /** More steps than every act tab has nodes: a walk this long is going round in circles. */
     private static final int MAX_STEPS = 2000;
     /**
-     * The acts whose tabs are written (tools/advancements/labels.py LABELLED_THROUGH_ACT; later acts #1895): the walk
-     * fails on what it finds in these and stops past them, as walk.py does. Raise both together.
+     * The acts whose tabs are written (tools/advancements/labels.py LABELLED_THROUGH_ACT; every act since #1895): the
+     * walk fails on what it finds in these and stops past them, as walk.py does. The two move together.
      */
-    public static final int WRITTEN_THROUGH_ACT = 3;
+    public static final int WRITTEN_THROUGH_ACT = 10;
 
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void followingTheWayfinderFinishesEveryAct(GameTestHelper h) {

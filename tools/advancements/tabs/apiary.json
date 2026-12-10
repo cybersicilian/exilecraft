@@ -2,28 +2,31 @@
   "tab": "apiary",
   "mod": "exile_core",
   "title": "The Apiary",
-  "description": "A wild bee in a scoop. Kept, crossed and housed, a hive gives more than honey.",
+  "description": "Catch wild bees, house them in an apiary, breed new lines and read their traits under a microscope.",
   "icon": "complicated_bees:princess",
   "background": "exile_core:textures/gui/advancements/backgrounds/apiary.png",
   "opens": [
     {
       "kind": "have",
-      "match": "complicated_bees:princess|complicated_bees:drone"
+      "match": "complicated_bees:princess|complicated_bees:drone",
+      "say": "A princess or a drone"
     }
   ],
   "nodes": {
     "wild_bee": {
       "icon": "complicated_bees:drone",
       "title": "A wild bee",
-      "description": "Shaken from a nest with a scoop and not stung, much. A princess and a drone together might start a line of my own.",
+      "description": "Shake bees out of a wild nest with a scoop. A princess and a drone together start a line of your own.",
       "criteria": [
         {
           "kind": "have",
-          "match": "complicated_bees:princess"
+          "match": "complicated_bees:princess",
+          "say": "A princess"
         },
         {
           "kind": "have",
-          "match": "complicated_bees:drone"
+          "match": "complicated_bees:drone",
+          "say": "A drone"
         }
       ]
     },
@@ -35,16 +38,18 @@
       "frame": "goal",
       "icon": "complicated_bees:apiary",
       "title": "The apiary",
-      "description": "A box of frames and a dry roof. Bees housed well fill the comb faster than I can press it.",
+      "description": "Place an apiary with a princess and a drone in it, and take the comb they fill.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "complicated_bees:apiary"
+          "match": "complicated_bees:apiary",
+          "say": "Place an apiary"
         },
         {
           "kind": "have",
-          "match": "complicated_bees:comb"
+          "match": "complicated_bees:comb",
+          "say": "A comb"
         }
       ]
     },
@@ -56,12 +61,13 @@
       "frame": "goal",
       "icon": "complicated_bees:mellarium_panel",
       "title": "The mellarium",
-      "description": "One apiary hums. A mellarium, panels around a single great hive, would let a colony become something new.",
+      "description": "Build a mellarium: panels round one great hive. A colony in it can breed into a new kind.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "complicated_bees:mellarium_*"
+          "match": "complicated_bees:mellarium_*",
+          "say": "Place a mellarium part"
         }
       ]
     },
@@ -69,11 +75,12 @@
       "parent": "wild_bee",
       "icon": "complicated_bees:bee_nest",
       "title": "A wild nest",
-      "description": "Bees in a hollow tree, humming. If I could move one without losing it, I would have a colony.",
+      "description": "Take a whole wild bee nest to move a colony home.",
       "criteria": [
         {
           "kind": "have",
-          "match": "complicated_bees:bee_nest"
+          "match": "complicated_bees:bee_nest",
+          "say": "A bee nest"
         }
       ]
     },
@@ -84,11 +91,12 @@
       ],
       "icon": "complicated_bees:frame",
       "title": "Frames",
-      "description": "A hive is just a box until the frames are in it. Each one changes what the bees make, or how they live.",
+      "description": "Make a frame for the apiary: plain, cold, dry or wet. Each changes what the bees make or where they can live.",
       "criteria": [
         {
           "kind": "have",
-          "match": "complicated_bees:frame|complicated_bees:cold_frame|complicated_bees:dry_frame|complicated_bees:wet_frame"
+          "match": "complicated_bees:frame|complicated_bees:cold_frame|complicated_bees:dry_frame|complicated_bees:wet_frame",
+          "say": "A hive frame"
         }
       ]
     },
@@ -99,11 +107,12 @@
       ],
       "icon": "complicated_bees:royal_jelly",
       "title": "Royal jelly",
-      "description": "Wax and honey are the least of what a hive gives. Jelly and propolis are what the queen is fed on.",
+      "description": "A hive gives more than honey. Collect royal jelly, propolis or beeswax.",
       "criteria": [
         {
           "kind": "have",
-          "match": "complicated_bees:royal_jelly|complicated_bees:propolis|complicated_bees:beeswax"
+          "match": "complicated_bees:royal_jelly|complicated_bees:propolis|complicated_bees:beeswax",
+          "say": "Jelly, propolis or beeswax"
         }
       ]
     },
@@ -114,12 +123,13 @@
       ],
       "icon": "complicated_bees:microscope",
       "title": "The microscope",
-      "description": "I can tell a bee by its colour. A lens under the light tells me what it carries and which line to keep.",
+      "description": "Place a microscope and put a bee under it to read what it carries and which line to keep.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "complicated_bees:microscope"
+          "match": "complicated_bees:microscope",
+          "say": "Place a microscope"
         }
       ]
     },
@@ -130,11 +140,12 @@
       ],
       "icon": "complicated_bees:bee_sorter",
       "title": "The sorter",
-      "description": "Dozens of bees and a chest of drones. Something to sort them by trait would save my eyes.",
+      "description": "Make a bee sorter. It sorts bees by their traits.",
       "criteria": [
         {
           "kind": "have",
-          "match": "complicated_bees:bee_sorter"
+          "match": "complicated_bees:bee_sorter",
+          "say": "A bee sorter"
         }
       ]
     },
@@ -146,11 +157,12 @@
       "frame": "goal",
       "icon": "complicated_bees:twisted_upgrade",
       "title": "Twisted bees",
-      "description": "Down in the Nether the frames do not behave. A hot frame, a twisting one, and a hive that has stopped being quite a hive.",
+      "description": "Make a hot or twisting frame, or a twisted upgrade, for a hive in the Nether.",
       "criteria": [
         {
           "kind": "have",
-          "match": "complicated_bees:hot_frame|complicated_bees:twisting_frame|complicated_bees:twisted_upgrade"
+          "match": "complicated_bees:hot_frame|complicated_bees:twisting_frame|complicated_bees:twisted_upgrade",
+          "say": "A hot or twisting frame"
         }
       ]
     }

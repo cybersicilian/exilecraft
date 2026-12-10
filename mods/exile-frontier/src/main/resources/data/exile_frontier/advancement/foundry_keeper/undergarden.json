@@ -5,7 +5,7 @@
       "modid": "undergarden"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/steel",
+  "parent": "exile_frontier:foundry_keeper/keeper",
   "display": {
     "icon": {
       "id": "undergarden:depthrock"

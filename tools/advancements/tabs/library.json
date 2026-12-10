@@ -2,13 +2,14 @@
   "tab": "library",
   "mod": "exile_core",
   "title": "The Library",
-  "description": "Books on shelves, shelves around a table. Knowledge that settles into tools.",
+  "description": "Build an enchanting library, pour Liquid Resonance, and salvage, cut gems, reforge and augment gear.",
   "icon": "minecraft:bookshelf",
   "background": "exile_core:textures/gui/advancements/backgrounds/library.png",
   "opens": [
     {
       "kind": "have",
-      "match": "#c:bookshelves"
+      "match": "#c:bookshelves",
+      "say": "A bookshelf"
     }
   ],
   "nodes": {
@@ -24,13 +25,15 @@
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:arcana_bench"
+          "match": "exile_core:arcana_bench",
+          "say": "Place an Arcana bench"
         },
         {
           "kind": "hint",
           "trigger": "place",
           "match": "#c:bookshelves",
-          "count": 8
+          "count": 8,
+          "say": "Place 8 bookshelves"
         }
       ]
     },
@@ -38,11 +41,12 @@
       "parent": "library",
       "icon": "create_enchantment_industry:experience_bucket",
       "title": "Liquid Resonance",
-      "description": "Old gear ground down gives up what was worked into it, as a bright liquid. It could be poured back into something new.",
+      "description": "Grind old enchanted gear down for Liquid Resonance and bucket it. It can be poured into something new.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create_enchantment_industry:experience_bucket"
+          "match": "create_enchantment_industry:experience_bucket",
+          "say": "A bucket of Liquid Resonance"
         }
       ]
     },
@@ -54,12 +58,13 @@
       "frame": "goal",
       "icon": "create_enchantment_industry:blaze_enchanter",
       "title": "The Blaze Enchanter",
-      "description": "A blaze in a cage, fed Resonance, reading from a page. It enchants faster than I can.",
+      "description": "Place a Blaze Enchanter: a caged blaze fed Liquid Resonance enchants from a page, faster than you can.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create_enchantment_industry:blaze_enchanter"
+          "match": "create_enchantment_industry:blaze_enchanter",
+          "say": "Place a blaze enchanter"
         }
       ]
     },
@@ -70,12 +75,13 @@
       ],
       "icon": "apotheosis:salvaging_table",
       "title": "The salvage table",
-      "description": "A good item breaks, and I lose the part that made it good. A table to take it apart carefully gives some of it back.",
+      "description": "Place a Salvaging Table. It takes a broken item apart and gives back some of what made it good.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "apotheosis:salvaging_table"
+          "match": "apotheosis:salvaging_table",
+          "say": "Place a salvaging table"
         }
       ]
     },
@@ -86,12 +92,13 @@
       ],
       "icon": "apotheosis:gem_cutting_table",
       "title": "Gem cutting",
-      "description": "A gem is a stone until it's cut. After that it's a power, and it has a socket to go in.",
+      "description": "Place a Gem Cutting Table. A cut gem goes in a socket on your gear.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "apotheosis:gem_cutting_table"
+          "match": "apotheosis:gem_cutting_table",
+          "say": "Place a gem cutting table"
         }
       ]
     },
@@ -102,12 +109,13 @@
       ],
       "icon": "apotheosis:reforging_table",
       "title": "Reforging",
-      "description": "The same blade, rebuilt. A reforging table changes what an item is good at, at a cost.",
+      "description": "Place a Reforging Table. It rebuilds an item to change what it's good at, at a cost.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "apotheosis:reforging_table"
+          "match": "apotheosis:reforging_table",
+          "say": "Place a reforging table"
         }
       ]
     },
@@ -119,12 +127,13 @@
       "frame": "goal",
       "icon": "apotheosis:augmenting_table",
       "title": "Augmenting",
-      "description": "What the table gives, the table can change. I'd like to know what's possible before I commit.",
+      "description": "Place an Augmenting Table. It changes one thing an item does and shows the choices first.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "apotheosis:augmenting_table"
+          "match": "apotheosis:augmenting_table",
+          "say": "Place an augmenting table"
         }
       ]
     }

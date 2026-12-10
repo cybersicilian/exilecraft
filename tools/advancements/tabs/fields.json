@@ -2,27 +2,29 @@
   "tab": "fields",
   "mod": "exile_core",
   "title": "The Fields",
-  "description": "Wild plants feed me today. Fields would feed a town.",
+  "description": "Sow and replant crops, harvest in season, flood a rice paddy, water by sprinkler and grow essence seeds.",
   "icon": "minecraft:wheat_seeds",
   "background": "exile_core:textures/gui/advancements/backgrounds/fields.png",
   "opens": [
     {
       "kind": "hint",
       "trigger": "place",
-      "match": "#minecraft:crops"
+      "match": "#minecraft:crops",
+      "say": "Plant a crop"
     }
   ],
   "nodes": {
     "sow": {
       "icon": "minecraft:wheat_seeds",
       "title": "Sown",
-      "description": "One seed in turned earth is a hope. A whole row of them is a plan.",
+      "description": "Plant 8 crops in tilled soil.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "#minecraft:crops",
-          "count": 8
+          "count": 8,
+          "say": "Plant 8 crops"
         }
       ]
     },
@@ -31,12 +33,13 @@
       "frame": "goal",
       "icon": "minecraft:wheat",
       "title": "Harvest",
-      "description": "Ripe heads nod in the wind. Pick them by hand, put the seed straight back, and the row never stands empty.",
+      "description": "Use a ripe crop with your hand to harvest it: one seed goes straight back in. Replant 16 that way.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:replant",
-          "count": 16
+          "count": 16,
+          "say": "Replant 16 crops"
         }
       ]
     },
@@ -44,15 +47,17 @@
       "parent": "sow",
       "icon": "vinery:red_grape",
       "title": "The vineyard",
-      "description": "Grapes on the vine by the old ruin. Trod in a pot, they would give juice; kept, perhaps more.",
+      "description": "Pick grapes off a vine and press them into grape juice.",
       "criteria": [
         {
           "kind": "have",
-          "match": "vinery:red_grape|vinery:white_grape|vinery:savanna_grapes_red|vinery:savanna_grapes_white|vinery:taiga_grapes_red|vinery:taiga_grapes_white|vinery:jungle_grapes_red|vinery:jungle_grapes_white"
+          "match": "vinery:red_grape|vinery:white_grape|vinery:savanna_grapes_red|vinery:savanna_grapes_white|vinery:taiga_grapes_red|vinery:taiga_grapes_white|vinery:jungle_grapes_red|vinery:jungle_grapes_white",
+          "say": "Grapes"
         },
         {
           "kind": "have",
-          "match": "vinery:red_grapejuice|vinery:white_grapejuice|vinery:red_savanna_grapejuice|vinery:white_savanna_grapejuice"
+          "match": "vinery:red_grapejuice|vinery:white_grapejuice|vinery:red_savanna_grapejuice|vinery:white_savanna_grapejuice",
+          "say": "Grape juice"
         }
       ]
     },
@@ -60,12 +65,13 @@
       "parent": "harvest",
       "icon": "sereneseasons:calendar",
       "title": "In its season",
-      "description": "Some rows sulk while others swell. The year turns, and each crop has its months.",
+      "description": "Each crop has its seasons. Harvest 8 ripe crops in their season.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:in_season",
-          "count": 8
+          "count": 8,
+          "say": "8 crops harvested in season"
         }
       ]
     },
@@ -76,12 +82,13 @@
       ],
       "icon": "create_things_and_misc:sprinkler",
       "title": "Rain on demand",
-      "description": "Carrying water row by row is half my day. A spinning head on a pipe could do it while I'm elsewhere.",
+      "description": "Place a sprinkler on a water pipe. It waters the crops round it while you're elsewhere.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "create_things_and_misc:sprinkler"
+          "match": "create_things_and_misc:sprinkler",
+          "say": "Place a sprinkler"
         }
       ]
     },
@@ -93,11 +100,12 @@
       "frame": "goal",
       "icon": "mysticalagriculture:iron_essence",
       "title": "Seeds of ore",
-      "description": "A seed that grows iron grist instead of grain. Whoever bred it understood soil better than I ever will.",
+      "description": "Grow coal, iron or copper essence from essence seeds.",
       "criteria": [
         {
           "kind": "have",
-          "match": "mysticalagriculture:coal_essence|mysticalagriculture:iron_essence|mysticalagriculture:copper_essence"
+          "match": "mysticalagriculture:coal_essence|mysticalagriculture:iron_essence|mysticalagriculture:copper_essence",
+          "say": "Coal, iron or copper essence"
         }
       ]
     },
@@ -105,12 +113,13 @@
       "parent": "sow",
       "icon": "farmersdelight:rice",
       "title": "A rice paddy",
-      "description": "Wheat takes dry ground. Rice wants its feet wet, and a flooded patch gives more grain than a field twice its size.",
+      "description": "Plant rice in shallow water.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "farmersdelight:rice"
+          "match": "farmersdelight:rice",
+          "say": "Plant rice"
         }
       ]
     },
@@ -121,11 +130,12 @@
       ],
       "icon": "farmersdelight:rich_soil",
       "title": "Rich soil",
-      "description": "Compost turned into the dirt until it crumbles. Crops in it grow without waiting for rain.",
+      "description": "Make organic compost and leave it to turn into rich soil. Crops in it grow without waiting for rain.",
       "criteria": [
         {
           "kind": "have",
-          "match": "farmersdelight:organic_compost|farmersdelight:rich_soil"
+          "match": "farmersdelight:organic_compost|farmersdelight:rich_soil",
+          "say": "Compost or rich soil"
         }
       ]
     },
@@ -136,11 +146,12 @@
       ],
       "icon": "create_things_and_misc:diluted_bonemeal_bucket",
       "title": "Fertigation",
-      "description": "Bonemeal by hand is tedious. Thinned in water and run through the sprinklers, it feeds the whole field in one pass.",
+      "description": "Thin bone meal in water and run it through the sprinklers to feed the whole field in one pass.",
       "criteria": [
         {
           "kind": "have",
-          "match": "create_things_and_misc:diluted_bonemeal_bucket"
+          "match": "create_things_and_misc:diluted_bonemeal_bucket",
+          "say": "Diluted bone meal"
         }
       ]
     },
@@ -152,11 +163,12 @@
       "frame": "goal",
       "icon": "mysticalagriculture:inferium_seeds",
       "title": "Essence seeds",
-      "description": "A seed that grows its own essence. Crops from stone and water, if I can find the right farmland to put them in.",
+      "description": "Get inferium seeds or essence. Inferium is the first tier of essence.",
       "criteria": [
         {
           "kind": "have",
-          "match": "mysticalagriculture:inferium_seeds|mysticalagriculture:inferium_essence"
+          "match": "mysticalagriculture:inferium_seeds|mysticalagriculture:inferium_essence",
+          "say": "Inferium seeds or essence"
         }
       ]
     },
@@ -167,11 +179,12 @@
       ],
       "icon": "mysticalagriculture:imperium_essence",
       "title": "Higher essence",
-      "description": "Each tier of essence asks for the one below and something harder to find. The fourth is the first that smells of the stars.",
+      "description": "Combine essence up the tiers to imperium, the fourth. Each tier takes the one below.",
       "criteria": [
         {
           "kind": "have",
-          "match": "mysticalagriculture:imperium_essence"
+          "match": "mysticalagriculture:imperium_essence",
+          "say": "Imperium essence"
         }
       ]
     },
@@ -182,11 +195,12 @@
       ],
       "icon": "mysticalagriculture:harvester",
       "title": "The reaper",
-      "description": "A field this size takes a day to cut by hand. A machine to reap and replant it would leave me the evening.",
+      "description": "Make a harvester. It reaps and replants a field.",
       "criteria": [
         {
           "kind": "have",
-          "match": "mysticalagriculture:harvester"
+          "match": "mysticalagriculture:harvester",
+          "say": "A harvester"
         }
       ]
     },
@@ -197,11 +211,12 @@
       ],
       "icon": "mysticalagriculture:supremium_essence",
       "title": "Supreme essence",
-      "description": "The last tier before the strange ones. Grown, not mined, and worth more than a vein of diamond.",
+      "description": "Combine imperium up to supremium essence, the fifth tier.",
       "criteria": [
         {
           "kind": "have",
-          "match": "mysticalagriculture:supremium_essence"
+          "match": "mysticalagriculture:supremium_essence",
+          "say": "Supremium essence"
         }
       ]
     }

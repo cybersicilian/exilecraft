@@ -2,13 +2,14 @@
   "tab": "dark_arts",
   "mod": "exile_core",
   "title": "The Dark Arts",
-  "description": "Altars of bone and blood. Power paid for in the body, and servants that don't sleep.",
+  "description": "Build a dark altar and a blood altar, raise servants, carve sigils and open the Demon Realm.",
   "icon": "goety:dark_wand",
   "background": "exile_core:textures/gui/advancements/backgrounds/dark_arts.png",
   "opens": [
     {
       "kind": "have",
-      "match": "goety:dark_altar|neovitae:ara_vitae"
+      "match": "goety:dark_altar|neovitae:ara_vitae",
+      "say": "A dark altar or a blood altar"
     }
   ],
   "nodes": {
@@ -19,12 +20,13 @@
       "frame": "goal",
       "icon": "goety:dark_altar",
       "title": "The dark altar",
-      "description": "The crypt below the hill had an altar in it, still stained. One of my own would let me do what they did.",
+      "description": "Place a Dark Altar, like the stained one in the crypt under the old graves.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "goety:dark_altar"
+          "match": "goety:dark_altar",
+          "say": "Place a dark altar"
         }
       ]
     },
@@ -32,16 +34,18 @@
       "parent": "dark_altar",
       "icon": "goety:dark_wand",
       "title": "A servant",
-      "description": "A wand of dark wood and a focus at its tip. The dead get up when I tell them, and stay up.",
+      "description": "Make a Dark Wand with a focus at its tip and reach Summoning 35. The dead rise when you call and stay up.",
       "criteria": [
         {
           "kind": "have",
-          "match": "goety:dark_wand"
+          "match": "goety:dark_wand",
+          "say": "A dark wand"
         },
         {
           "kind": "skill",
           "skill": "summoning",
-          "level": 35
+          "level": 35,
+          "say": "Summoning 35"
         }
       ]
     },
@@ -52,12 +56,13 @@
       "frame": "goal",
       "icon": "neovitae:ara_vitae",
       "title": "The blood altar",
-      "description": "A basin that drinks. What it takes from me comes back as something I can spend.",
+      "description": "Place a blood altar (Ara Vitae). It drinks your blood and stores it as power to spend.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "neovitae:ara_vitae"
+          "match": "neovitae:ara_vitae",
+          "say": "Place a blood altar"
         }
       ]
     },
@@ -65,11 +70,12 @@
       "parent": "blood_altar",
       "icon": "neovitae:sigil_divination",
       "title": "A sigil",
-      "description": "A disc of bloodstone, cut with a sign. It works as long as I keep feeding it.",
+      "description": "Make a divination or frost sigil. It works as long as the altar's blood feeds it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "neovitae:sigil_divination|neovitae:sigil_frost"
+          "match": "neovitae:sigil_divination|neovitae:sigil_frost",
+          "say": "A divination or frost sigil"
         }
       ]
     },
@@ -81,11 +87,12 @@
       "frame": "goal",
       "icon": "neovitae:bloodstone",
       "title": "The Demon Realm",
-      "description": "The altar's hunger has a source somewhere. A door, a corridor of red stone, and rooms that weren't built for people.",
+      "description": "Open the way to the Demon Realm, behind the altar's hunger, and walk its corridors of red stone.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "neovitae:dungeon"
+          "match": "neovitae:dungeon",
+          "say": "Enter the Demon Realm"
         }
       ]
     },
@@ -96,11 +103,12 @@
       ],
       "icon": "goety:empty_focus",
       "title": "A focus",
-      "description": "A wand that does one thing is a stick. A focus changes what the wand does, and a bag holds them all.",
+      "description": "Make an empty focus or a focus bag. A focus sets what the dark wand does; the bag holds them all.",
       "criteria": [
         {
           "kind": "have",
-          "match": "goety:empty_focus|goety:focus_bag"
+          "match": "goety:empty_focus|goety:focus_bag",
+          "say": "A focus or a focus bag"
         }
       ]
     },
@@ -111,11 +119,12 @@
       ],
       "icon": "neovitae:bloodstone",
       "title": "Bloodstone",
-      "description": "The altar writes itself into the walls of the room. After that, it's the room that holds the blood.",
+      "description": "Make bloodstone. Built into the altar's room, it holds more blood than the altar alone.",
       "criteria": [
         {
           "kind": "have",
-          "match": "neovitae:bloodstone|neovitae:bloodstone_brick"
+          "match": "neovitae:bloodstone|neovitae:bloodstone_brick",
+          "say": "Bloodstone"
         }
       ]
     },
@@ -126,11 +135,12 @@
       ],
       "icon": "goety:bolting_focus",
       "title": "Lightning on a leash",
-      "description": "A focus for a storm that obeys. It still scares me.",
+      "description": "Make a storm focus: bolting, electrocute, blizzard or cyclone.",
       "criteria": [
         {
           "kind": "have",
-          "match": "goety:bolting_focus|goety:electrocute_focus|goety:blizzard_focus|goety:cyclone_focus"
+          "match": "goety:bolting_focus|goety:electrocute_focus|goety:blizzard_focus|goety:cyclone_focus",
+          "say": "A storm focus"
         }
       ]
     },
@@ -142,11 +152,12 @@
       "frame": "goal",
       "icon": "goety:flying_focus",
       "title": "Flight",
-      "description": "The last of the foci, and the one the books are wary of. I wasn't meant to leave the ground.",
+      "description": "Make the flying focus. With it the dark wand lifts you off the ground.",
       "criteria": [
         {
           "kind": "have",
-          "match": "goety:flying_focus"
+          "match": "goety:flying_focus",
+          "say": "A flying focus"
         }
       ]
     }

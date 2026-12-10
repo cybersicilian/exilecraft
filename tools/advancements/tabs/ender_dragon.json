@@ -3,7 +3,7 @@
   "mod": "exile_frontier",
   "act": 8,
   "title": "The Ender Dragon",
-  "description": "A star over the beacon, rockets bound for the rocks in the sky, and at the end of everything a dragon circling an island.",
+  "description": "Light a beacon, build the ME network, follow the eyes to the Sealed Gate, open the End and kill the Ender Dragon.",
   "icon": "minecraft:dragon_egg",
   "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
   "gaps": {
@@ -26,11 +26,12 @@
       "frame": "goal",
       "icon": "minecraft:nether_star",
       "title": "The Star",
-      "description": "It fell out of the Wither still burning, a star the size of my fist. Everything that runs for ever starts with one.",
+      "description": "The Wither drops the Nether Star. Pick it up where it fell.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:nether_star"
+          "match": "minecraft:nether_star",
+          "say": "The Nether Star"
         }
       ]
     },
@@ -40,12 +41,13 @@
       "frame": "goal",
       "icon": "minecraft:beacon",
       "title": "A Light Upward",
-      "description": "Glass, obsidian and the star. On a stepped base of metal it should throw light straight into the sky.",
+      "description": "Make a beacon from glass, obsidian and the Nether Star, and place it on a stepped base of metal blocks.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "minecraft:beacon"
+          "match": "minecraft:beacon",
+          "say": "Place a beacon"
         }
       ]
     },
@@ -56,11 +58,12 @@
       ],
       "icon": "exile_core:geiger_counter",
       "title": "Clicks",
-      "description": "Some ore stays warm in my hand, and a long day near it leaves me sick. A counter that clicks faster the worse it gets tells me when to walk away.",
+      "description": "Make a Geiger counter. It clicks faster near radiation: warm ore, fuel and reactors make you sick over a long day.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:geiger_counter"
+          "match": "exile_core:geiger_counter",
+          "say": "A Geiger counter"
         }
       ]
     },
@@ -69,7 +72,7 @@
       "parent": "geiger",
       "icon": "chemlib:lead_ingot",
       "title": "Lined with lead",
-      "description": "The counter chatters by the fuel ports whatever I wear. A sheet of lead worked into the lining of my armour at the worktable takes most of the dose.",
+      "description": "Work a lead sheet into your armour's lining at the worktable and wear it. It stops most of the dose.",
       "criteria": [
         {
           "kind": "hint",
@@ -85,12 +88,13 @@
       "frame": "goal",
       "icon": "mysticalagriculture:infusion_altar",
       "title": "Ore from a seed",
-      "description": "A star ground to grit wakes something in a seed. On an altar of steel and black glass a seed takes in a metal, and grows it back season after season.",
+      "description": "Place an Infusion Altar of steel and obsidian. On it a seed takes in a metal's essence, and grows it back each season.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "mysticalagriculture:infusion_altar"
+          "match": "mysticalagriculture:infusion_altar",
+          "say": "Place an infusion altar"
         }
       ]
     },
@@ -100,17 +104,19 @@
       "frame": "goal",
       "icon": "ae2:certus_quartz_crystal",
       "title": "The Network",
-      "description": "The star at its heart, a controller hums, and drives full of cells hold more than any room of chests. The network knows where everything is.",
+      "description": "Place an ME Controller (it takes the Nether Star) and an ME Drive with storage cells. The network holds items and knows where each one is.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ae2:controller"
+          "match": "ae2:controller",
+          "say": "Place an ME controller"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ae2:drive"
+          "match": "ae2:drive",
+          "say": "Place an ME drive"
         }
       ],
       "flags": [
@@ -122,11 +128,12 @@
       "parent": "network",
       "icon": "ae2:storage_bus",
       "title": "Every store, one index",
-      "description": "The drives hold what I feed them. A bus on the side of a vault or a drawer wall makes the network count that too, without my moving a thing.",
+      "description": "Make a Storage Bus and put it on a vault, chest or drawer wall. The network counts what that store holds.",
       "criteria": [
         {
           "kind": "have",
-          "match": "ae2:storage_bus"
+          "match": "ae2:storage_bus",
+          "say": "A storage bus"
         }
       ]
     },
@@ -136,7 +143,7 @@
       "frame": "challenge",
       "icon": "ae2:molecular_assembler",
       "title": "Made to order",
-      "description": "With patterns and an assembler the network makes what I don't have, when I ask. Or the factory floor does: gauges that order the parts of the parts, and a requester that sets the line going.",
+      "description": "Place a Molecular Assembler with patterns and the network crafts what you ask for; or a Factory Gauge, which orders a part's parts on the factory floor.",
       "criteria": [
         {
           "kind": "hint",
@@ -158,12 +165,13 @@
       "parent": "autocraft",
       "icon": "merequester:requester",
       "title": "Kept in stock",
-      "description": "Asking is still work. A requester watches a count, and orders more the moment it runs low.",
+      "description": "Place a Requester on the network. It watches an item's count and orders more the moment it runs low.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "merequester:requester"
+          "match": "merequester:requester",
+          "say": "Place a requester"
         }
       ]
     },
@@ -172,11 +180,12 @@
       "parent": "network",
       "icon": "megacells:bulk_item_cell",
       "title": "One thing, without end",
-      "description": "A drive of cells fills with odds and ends. One cell keyed to a single thing holds as much of it as I can dig.",
+      "description": "Make a Bulk Item Cell. Keyed to one item, it holds as much of it as you can dig.",
       "criteria": [
         {
           "kind": "have",
-          "match": "megacells:bulk_item_cell"
+          "match": "megacells:bulk_item_cell",
+          "say": "A bulk item cell"
         }
       ]
     },
@@ -185,12 +194,13 @@
       "parent": "network",
       "icon": "schematicenergistics:cannon_interface",
       "title": "Printed from the network",
-      "description": "The schematicannon builds what I've drawn, if I feed it. Wired to the network it feeds itself, and has the network make whatever is missing.",
+      "description": "Place a Cannon Interface by a schematicannon. Wired to the network, it feeds the cannon and has the network craft what's missing.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "schematicenergistics:cannon_interface"
+          "match": "schematicenergistics:cannon_interface",
+          "say": "Place a cannon interface"
         }
       ]
     },
@@ -201,12 +211,13 @@
       ],
       "icon": "minecraft:ender_eye",
       "title": "Eyes in the Frame",
-      "description": "A pearl and blaze powder make an eye that flies toward something far off and drops when it gets close. Enough of them would fill the frame it's looking for.",
+      "description": "Make eyes of ender from ender pearls and blaze powder. Thrown, one flies toward the Sealed Gate and drops near it. Gather 12.",
       "criteria": [
         {
           "kind": "have",
           "match": "minecraft:ender_eye",
-          "count": 12
+          "count": 12,
+          "say": "12 eyes of ender"
         }
       ]
     },
@@ -215,7 +226,7 @@
       "parent": "eyes",
       "icon": "minecraft:mossy_stone_bricks",
       "title": "The stronghold",
-      "description": "The eyes drop over the same patch of ground every time. Under it there are old halls, a library gone to dust, and a frame of pale stone with empty sockets.",
+      "description": "Follow thrown eyes to the Sealed Gate in the Hardlands: a gatehouse over a stair down to a vault of twelve frames round a lava well.",
       "criteria": [
         {
           "kind": "raw",
@@ -232,7 +243,8 @@
                 }
               }
             ]
-          }
+          },
+          "say": "Find the Sealed Gate"
         }
       ]
     },
@@ -242,11 +254,12 @@
       "frame": "goal",
       "icon": "minecraft:end_stone",
       "title": "The End",
-      "description": "The frame takes the eyes, and the dark between them opens. On the other side an island of pale stone hangs over nothing.",
+      "description": "Set an eye in each of the Sealed Gate's twelve frames to open the way to the End, an island of pale stone over nothing. Go through.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "minecraft:the_end"
+          "match": "minecraft:the_end",
+          "say": "Enter the End"
         }
       ]
     },
@@ -256,16 +269,18 @@
       "required": false,
       "icon": "celestech:rocket_shipyard",
       "title": "A shipyard",
-      "description": "There are rocks in the sky worth mining and no one to fly to them. A yard for small rockets, and a tablet to plan where they go, would send them up without me.",
+      "description": "Place a Rocket Shipyard and make a Mission Tablet to plan where its small rockets fly. They mine the rocks in the sky without you.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "celestech:rocket_shipyard"
+          "match": "celestech:rocket_shipyard",
+          "say": "Place a rocket shipyard"
         },
         {
           "kind": "have",
-          "match": "celestech:mission_tablet"
+          "match": "celestech:mission_tablet",
+          "say": "A mission tablet"
         }
       ],
       "after": [
@@ -281,12 +296,13 @@
       "required": false,
       "icon": "oritech:reactor_controller",
       "title": "Fission",
-      "description": "Some ore stays warm in my hand. Packed into rods behind thick walls, it would give more power than any engine, and punish carelessness.",
+      "description": "Place a Reactor Controller to build a fission reactor. Fuel rods behind thick walls give more power than any engine, and punish carelessness.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "oritech:reactor_controller"
+          "match": "oritech:reactor_controller",
+          "say": "Place a reactor controller"
         }
       ]
     },
@@ -298,12 +314,13 @@
       "required": false,
       "icon": "aeronautics:levitite",
       "title": "Airship",
-      "description": "Hot air sinks when the burner dies. A stone that floats on its own would hold a ship up with nothing burning.",
+      "description": "Place levitite in a ship. It floats on its own and holds the ship up with no burner lit.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "aeronautics:levitite|aeronautics:pearlescent_levitite"
+          "match": "aeronautics:levitite|aeronautics:pearlescent_levitite",
+          "say": "Place levitite"
         }
       ]
     },
@@ -317,11 +334,12 @@
       "hidden": true,
       "icon": "minecraft:nether_star",
       "title": "The Apostle",
-      "description": "A sabbath at a dark altar in the Nether, lit with a star, and something answers that was a priest once.",
+      "description": "Hold a sabbath at a dark altar in the Nether, lit with a Nether Star, and the Apostle answers. Kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "goety:apostle"
+          "match": "goety:apostle",
+          "say": "Kill the Apostle"
         }
       ]
     },
@@ -333,12 +351,13 @@
       "required": false,
       "icon": "oritech:deep_drill_block",
       "title": "Ore from the bedrock",
-      "description": "A vein runs dry. Some places the bedrock itself bleeds ore, and a drill set on one of those never comes up empty.",
+      "description": "Place a Deep Drill on a spot where the bedrock bleeds ore. It never comes up empty.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "oritech:deep_drill_block"
+          "match": "oritech:deep_drill_block",
+          "say": "Place a deep drill"
         }
       ]
     },
@@ -350,11 +369,12 @@
       "required": false,
       "icon": "oritech:advanced_battery",
       "title": "Power to carry",
-      "description": "A bank of cells fills a room. A lithium cell the size of a brick rides in a vehicle or on my back, and runs what I plug into it.",
+      "description": "Make an Advanced Battery: a lithium cell that rides in a vehicle or on your back and runs what you plug into it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "oritech:advanced_battery"
+          "match": "oritech:advanced_battery",
+          "say": "An advanced battery"
         }
       ]
     },
@@ -364,11 +384,12 @@
       "frame": "challenge",
       "icon": "minecraft:dragon_egg",
       "title": "The Ender Dragon",
-      "description": "Something circles the island, healed by crystals on the pillars. It has been waiting a long time for someone to come through.",
+      "description": "The Ender Dragon circles the End's island, healed by crystals on the pillars. Break the crystals, then kill it.",
       "criteria": [
         {
           "kind": "kill",
-          "match": "minecraft:ender_dragon"
+          "match": "minecraft:ender_dragon",
+          "say": "Kill the Ender Dragon"
         }
       ],
       "flags": [
@@ -398,7 +419,7 @@
       "required": false,
       "icon": "minecraft:end_crystal",
       "title": "The Eclipse",
-      "description": "With the Seal broken, some days the sun goes dark at noon and the Starborn come hunting, glowing, each with its own trick. Their leader takes a new trick from every crater it walks through. Drive them off before the light comes back.",
+      "description": "With the Seal broken, some days the sun goes dark at noon and the Starborn hunt. Their leader takes a trick from each crater it crosses. Drive them off before the light returns.",
       "criteria": [
         {
           "kind": "hint",

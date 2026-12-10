@@ -4,11 +4,11 @@ Better Advancements lists an unearned node's criteria under its description, `+ 
 (`criteriaDetail = "All"` in pack/config/betteradvancements-client.toml), when the node has two or more requirements.
 Each line is the lang key Better Advancements asks for, betteradvancements.criterion.<advancement id>.<criterion name>,
 which gen.py writes beside the node's title. A source criterion's `say` is its line; without one, a line is made from
-its kind and match (a stopgap, never as plain as a written one). Act tabs up to LABELLED_THROUGH_ACT must `say` every
-criterion; raise it as later tabs are written.
+its kind and match (a stopgap, never as plain as a written one). Every trade tab, and every act tab up to
+LABELLED_THROUGH_ACT (all of them since #1895), must `say` every criterion and keep its descriptions short.
 """
 
-LABELLED_THROUGH_ACT = 3   # Acts 0-3 written 2026-12-02; later acts and the trades still use the stopgap (#1895). Raise WayfinderGameTest.WRITTEN_THROUGH_ACT with it
+LABELLED_THROUGH_ACT = 10  # Acts 0-3 written 2026-12-02, Acts 4-10 and the trades 2026-12-10 (#1895). WayfinderGameTest.WRITTEN_THROUGH_ACT matches it
 SAY_MAX = 40               # one cell of the checklist grid
 DESCRIPTION_MAX = 220      # a written tab's descriptions: what to do and how, not a paragraph
 # An `after` naming more steps than this becomes one criterion (and one line) per step, so the player sees which are
@@ -70,10 +70,11 @@ def label(c):
 
 
 def check(tabs, problems):
-    """Written tabs say every criterion and keep descriptions short; any `say` fits one cell."""
+    """Written tabs (every trade tab, act tabs up to LABELLED_THROUGH_ACT) say every criterion and keep descriptions
+    short; any `say` fits one cell."""
     for t in tabs:
         f = t["_file"]
-        written = "act" in t and t["act"] <= LABELLED_THROUGH_ACT
+        written = "act" not in t or t["act"] <= LABELLED_THROUGH_ACT
         lists = [("opens", t.get("opens", []))] + [(nid, n.get("criteria", [])) for nid, n in t.get("nodes", {}).items()]
         for where, crits in lists:
             for i, c in enumerate(crits):

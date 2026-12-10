@@ -2,26 +2,28 @@
   "tab": "botany",
   "mod": "exile_core",
   "title": "Botany",
-  "description": "Flowers that hum. Petals, pools of light and metal grown in mana.",
+  "description": "Grow working flowers from petals, gather mana in pools, and infuse it into pearls, metals and glass.",
   "icon": "botania:white_mystical_flower",
   "background": "exile_core:textures/gui/advancements/backgrounds/botany.png",
   "opens": [
     {
       "kind": "hint",
       "trigger": "pickup",
-      "match": "botania:*_mystical_flower"
+      "match": "botania:*_mystical_flower",
+      "say": "Pick a mystical flower"
     }
   ],
   "nodes": {
     "petals": {
       "icon": "botania:red_mystical_petal",
       "title": "Petals",
-      "description": "These flowers glow at dusk and shed petals that never wilt. They want to be used for something.",
+      "description": "Mystical flowers grow wild and glow at dusk. Gather 4 of their petals.",
       "criteria": [
         {
           "kind": "have",
           "match": "botania:*_mystical_petal",
-          "count": 4
+          "count": 4,
+          "say": "4 mystical petals"
         }
       ]
     },
@@ -33,17 +35,19 @@
       "frame": "goal",
       "icon": "botania:petal_apothecary",
       "title": "The apothecary",
-      "description": "Petals in a stone basin of water, and something grows that never grew wild: a flower that works.",
+      "description": "Place a Petal Apothecary, fill it with water and drop in petals and a seed. Grow and place a working flower: a pure daisy, endoflame or hydroangeas.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "botania:petal_apothecary"
+          "match": "botania:petal_apothecary",
+          "say": "Place a petal apothecary"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "botania:pure_daisy|botania:endoflame|botania:hydroangeas"
+          "match": "botania:pure_daisy|botania:endoflame|botania:hydroangeas",
+          "say": "Place a working flower"
         }
       ]
     },
@@ -52,16 +56,18 @@
       "frame": "goal",
       "icon": "botania:mana_pool",
       "title": "A pool of light",
-      "description": "The flowers make something that isn't sap. A spreader to catch it, a pool to hold it.",
+      "description": "Make a Mana Spreader and place a Mana Pool. The spreader carries mana from the flowers to the pool.",
       "criteria": [
         {
           "kind": "have",
-          "match": "botania:mana_spreader"
+          "match": "botania:mana_spreader",
+          "say": "A mana spreader"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "botania:mana_pool"
+          "match": "botania:mana_pool",
+          "say": "Place a mana pool"
         }
       ],
       "flags": [
@@ -72,11 +78,12 @@
       "parent": "mana_pool",
       "icon": "botania:mana_pearl",
       "title": "Infusion",
-      "description": "Dropped in the pool, a pearl comes out bluer and lighter. The mana goes into things.",
+      "description": "Drop an ender pearl into a full mana pool for a mana pearl.",
       "criteria": [
         {
           "kind": "have",
-          "match": "botania:mana_pearl"
+          "match": "botania:mana_pearl",
+          "say": "A mana pearl"
         }
       ]
     },
@@ -87,15 +94,17 @@
       ],
       "icon": "botania:rune_of_water",
       "title": "Runes",
-      "description": "Iron soaked in mana comes out as manasteel. The same pull could set the elements into stone.",
+      "description": "Drop steel into a mana pool for manasteel, and make a rune on a Runic Altar.",
       "criteria": [
         {
           "kind": "have",
-          "match": "botania:manasteel_ingot"
+          "match": "botania:manasteel_ingot",
+          "say": "A manasteel ingot"
         },
         {
           "kind": "have",
-          "match": "botania:rune_of_*"
+          "match": "botania:rune_of_*",
+          "say": "A rune"
         }
       ]
     },
@@ -107,11 +116,12 @@
       "frame": "goal",
       "icon": "botania:terrasteel_ingot",
       "title": "Terrasteel",
-      "description": "Manasteel, a mana pearl and a mana diamond on a plate of living rock. Green metal that remembers growing.",
+      "description": "Lay manasteel, a mana pearl and a mana diamond on a Terrestrial Agglomeration Plate over livingrock, and feed it mana.",
       "criteria": [
         {
           "kind": "have",
-          "match": "botania:terrasteel_ingot"
+          "match": "botania:terrasteel_ingot",
+          "say": "A terrasteel ingot"
         }
       ]
     },
@@ -123,17 +133,19 @@
       "frame": "challenge",
       "icon": "botania:gaia_pylon",
       "title": "The Gaia Guardian",
-      "description": "Eight pylons around a beacon, and a terrasteel ingot laid on top. Something answers.",
+      "description": "Place 8 Gaia Pylons round a beacon and use a terrasteel ingot on the beacon to call the Gaia Guardian. Kill it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "botania:gaia_pylon",
-          "count": 8
+          "count": 8,
+          "say": "Place 8 Gaia pylons"
         },
         {
           "kind": "kill",
-          "match": "botania:gaia_guardian"
+          "match": "botania:gaia_guardian",
+          "say": "Kill the Gaia Guardian"
         }
       ]
     },
@@ -144,11 +156,12 @@
       ],
       "icon": "botania:managlass",
       "title": "Managlass",
-      "description": "Sand and mana, melted. Clear, and humming slightly. Useful for more than windows.",
+      "description": "Drop glass into a mana pool for managlass.",
       "criteria": [
         {
           "kind": "have",
-          "match": "botania:managlass"
+          "match": "botania:managlass",
+          "say": "Managlass"
         }
       ]
     },
@@ -159,11 +172,12 @@
       ],
       "icon": "botania:alfglass",
       "title": "Alfglass",
-      "description": "Glass that Alfheim would call its own. Pure, and a little warm.",
+      "description": "Throw managlass through an open Portal to Alfheim and it comes back as alfglass.",
       "criteria": [
         {
           "kind": "have",
-          "match": "botania:alfglass|botania:bifrost"
+          "match": "botania:alfglass|botania:bifrost",
+          "say": "Alfglass or bifrost"
         }
       ]
     },
@@ -175,11 +189,12 @@
       "frame": "goal",
       "icon": "botania:elementium_ingot",
       "title": "Elementium",
-      "description": "A metal made by a door that wasn't meant to open. It does something different with the mana it carries.",
+      "description": "Throw manasteel through an open Portal to Alfheim and it comes back as elementium.",
       "criteria": [
         {
           "kind": "have",
-          "match": "botania:elementium_ingot"
+          "match": "botania:elementium_ingot",
+          "say": "An elementium ingot"
         }
       ]
     }

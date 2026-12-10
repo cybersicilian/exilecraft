@@ -2,14 +2,15 @@
   "tab": "alchemy",
   "mod": "exile_core",
   "title": "Alchemy",
-  "description": "Herbs, heat and patience. A cauldron that pushes a brew where I want it.",
+  "description": "Brew draughts in a cauldron over a fire, then flasks, cures, coatings and elixirs, measured out at the alchemy bench.",
   "icon": "exile_core:draught",
   "background": "exile_core:textures/gui/advancements/backgrounds/alchemy.png",
   "opens": [
     {
       "kind": "hint",
       "trigger": "place",
-      "match": "exile_core:clay_cauldron|exile_core:cauldron"
+      "match": "exile_core:clay_cauldron|exile_core:cauldron",
+      "say": "Place a cauldron"
     }
   ],
   "nodes": {
@@ -20,12 +21,13 @@
       "frame": "goal",
       "icon": "exile_core:clay_cauldron",
       "title": "The cauldron",
-      "description": "Herbs simmered over a fire turn the water strange colours. Stirred and worked at the right moment, it might hold its effect in a vial.",
+      "description": "Set a cauldron of water over a fire, add herbs and stir at the right moment to brew a draught. Bottle it before it turns.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "craft",
-          "match": "exile_core:draught"
+          "match": "exile_core:draught",
+          "say": "Brew a draught"
         }
       ]
     },
@@ -33,12 +35,13 @@
       "parent": "cauldron",
       "icon": "exile_core:flask",
       "title": "The flask",
-      "description": "A vial is gone in one swallow. A flask, sealed and stoppered, would carry a brew through a long day.",
+      "description": "Brew into a flask instead of a vial. A sealed flask holds several drinks and lasts a long day.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "craft",
-          "match": "exile_core:flask"
+          "match": "exile_core:flask",
+          "say": "Make a flask"
         }
       ],
       "after": [
@@ -49,11 +52,12 @@
       "parent": "cauldron",
       "icon": "exile_core:draught",
       "title": "The cure",
-      "description": "Whatever bit me left something in my blood. There's a brew for this. There's a brew for most things.",
+      "description": "Some bites leave a form in your blood, like a vampire's. Brew its cure in the cauldron and drink it.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "exile_core:form_cured"
+          "trigger": "exile_core:form_cured",
+          "say": "Cure a form with a brew"
         }
       ]
     },
@@ -82,24 +86,26 @@
       "frame": "goal",
       "icon": "exile_core:brew_shelf",
       "title": "A shelf of brews",
-      "description": "One brew is a trick. A shelf of them, each for its own trouble, is a craft.",
+      "description": "Brew five effects you have never brewed before. Each new one is written into your brew ledger.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:brew",
-          "count": 5
+          "count": 5,
+          "say": "Brew 5 new effects"
         }
       ]
     },
     "bench": {
       "icon": "exile_core:alchemy_bench",
       "title": "The alchemy bench",
-      "description": "A place to measure things out instead of guessing. The flask can come later; the bench comes first.",
+      "description": "Place an Alchemy Bench. Measure ingredients out on it and plan a brew before it goes in the cauldron.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_core:alchemy_bench"
+          "match": "exile_core:alchemy_bench",
+          "say": "Place an alchemy bench"
         }
       ]
     },
@@ -107,11 +113,12 @@
       "parent": "bench",
       "icon": "exile_core:alum",
       "title": "Alum",
-      "description": "A pale salt that fixes colour and holds a mixture together. Cheap, which is why nobody mentions it.",
+      "description": "Get alum, a pale salt that fixes dye and holds a mixture together. Many brews call for it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:alum"
+          "match": "exile_core:alum",
+          "say": "Alum"
         }
       ]
     },
@@ -122,11 +129,12 @@
       ],
       "icon": "exile_core:brine_bucket",
       "title": "Brine",
-      "description": "Salt water, strong enough to float an egg. It cures, pickles and preserves, and is the base for half of what comes next.",
+      "description": "Make brine: water salted until an egg floats in it. It cures, pickles and preserves, and is the base of many brews.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:brine_bucket|exile_core:brine"
+          "match": "exile_core:brine_bucket|exile_core:brine",
+          "say": "Brine"
         }
       ]
     },
@@ -137,11 +145,12 @@
       ],
       "icon": "exile_core:coating",
       "title": "Coatings",
-      "description": "A blade dipped in the right thing does more than a clean one. I'd rather learn which than be surprised.",
+      "description": "Brew a coating and dip a blade in it. Its next hits carry the coating's effect.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:coating"
+          "match": "exile_core:coating",
+          "say": "A coating"
         }
       ]
     },
@@ -152,11 +161,12 @@
       ],
       "icon": "exile_core:brew_bandolier",
       "title": "The bandolier",
-      "description": "Flasks in a bag clink and break. In loops across the chest they're in reach, and the next one is always ready.",
+      "description": "Make a brew bandolier and wear it. Flasks in its loops are in reach, and the next one is always ready.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:brew_bandolier"
+          "match": "exile_core:brew_bandolier",
+          "say": "A brew bandolier"
         }
       ]
     },
@@ -164,11 +174,12 @@
       "parent": "bench",
       "icon": "exile_core:recipe_card",
       "title": "Recipe cards",
-      "description": "A brew that worked is a brew I'd like to make again. A card to write it on, and the bench remembers.",
+      "description": "Write a brew that worked on a recipe card. The alchemy bench remembers it.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_core:recipe_card"
+          "match": "exile_core:recipe_card",
+          "say": "A recipe card"
         }
       ]
     },
@@ -179,11 +190,12 @@
       ],
       "icon": "irons_spellbooks:lightning_bottle",
       "title": "A bottled storm",
-      "description": "Lightning in a flask. It doesn't need an explanation, but it does need a careful hand.",
+      "description": "Get a lightning bottle: a storm kept in glass. Handle it with care.",
       "criteria": [
         {
           "kind": "have",
-          "match": "irons_spellbooks:lightning_bottle"
+          "match": "irons_spellbooks:lightning_bottle",
+          "say": "A lightning bottle"
         }
       ]
     },
@@ -194,12 +206,13 @@
       ],
       "icon": "botania:alchemy_catalyst",
       "title": "The catalyst",
-      "description": "A block of mana that speeds the change in whatever I put on it. Slow things, quick.",
+      "description": "Place an Alchemy Catalyst under a mana pool. Items dropped in the pool turn into others.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "botania:alchemy_catalyst"
+          "match": "botania:alchemy_catalyst",
+          "say": "Place an alchemy catalyst"
         }
       ]
     },
@@ -210,11 +223,12 @@
       ],
       "icon": "brewinandchewin:dread_nog",
       "title": "Dread nog",
-      "description": "A drink brewed in the cellar that is, strictly speaking, also a potion. I've stopped arguing about which.",
+      "description": "Brew dread nog in a keg. It is a drink and a potion both.",
       "criteria": [
         {
           "kind": "have",
-          "match": "brewinandchewin:dread_nog"
+          "match": "brewinandchewin:dread_nog",
+          "say": "Dread nog"
         }
       ]
     }

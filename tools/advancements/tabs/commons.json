@@ -2,13 +2,14 @@
   "tab": "commons",
   "mod": "exile_commons",
   "title": "The Commons",
-  "description": "Other people, other houses. Money, trade and a name in the Chronicle.",
+  "description": "Found a town, trade for garnet beads, fill the reeve's asks, open a shop and a bank, and link towns by rail.",
   "icon": "exile_commons:garnet_bead",
   "background": "exile_core:textures/gui/advancements/backgrounds/commons.png",
   "opens": [
     {
       "kind": "have",
-      "match": "exile_commons:garnet_bead|exile_commons:charter"
+      "match": "exile_commons:garnet_bead|exile_commons:charter",
+      "say": "A garnet bead or a charter"
     }
   ],
   "nodes": {
@@ -20,12 +21,13 @@
       "frame": "goal",
       "icon": "exile_commons:charter",
       "title": "A charter",
-      "description": "A roof over my head, and room for more. Written down and signed, this place becomes a town.",
+      "description": "Place a charter under a roof to found a town.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_commons:charter"
+          "match": "exile_commons:charter",
+          "say": "Place a charter"
         }
       ]
     },
@@ -36,15 +38,17 @@
       "hidden": true,
       "icon": "exile_commons:garnet_bead",
       "title": "Beads",
-      "description": "Smoke over the hill, and people. They take garnets for what they make, and they'll take mine.",
+      "description": "Find a town and trade with its people. They pay in garnet beads.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_commons:garnet_bead"
+          "match": "exile_commons:garnet_bead",
+          "say": "A garnet bead"
         },
         {
           "kind": "hint",
-          "trigger": "exile_commons:trade"
+          "trigger": "exile_commons:trade",
+          "say": "Trade with a townsperson"
         }
       ],
       "any": true
@@ -53,12 +57,13 @@
       "parent": "town",
       "icon": "exile_legends:notice_board",
       "title": "A calling",
-      "description": "The reeve keeps a board of what the town lacks. Bring what's asked, by the day asked.",
+      "description": "The reeve keeps a board of what the town lacks. Bring what an ask names, by its day.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "trade",
-          "level": 10
+          "level": 10,
+          "say": "Trade 10"
         }
       ]
     },
@@ -70,12 +75,13 @@
       "frame": "goal",
       "icon": "numismatics:salepoint",
       "title": "A shop",
-      "description": "I make more than I need. A salepoint at the door, and the town could buy it while I'm away.",
+      "description": "Place a Salepoint at your door. The town buys from it while you're away.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "numismatics:salepoint"
+          "match": "numismatics:salepoint",
+          "say": "Place a salepoint"
         }
       ]
     },
@@ -86,11 +92,12 @@
       ],
       "icon": "exile_commons:outpost_deed",
       "title": "A deed",
-      "description": "A town that counts me a friend will keep a far place for me, if I pay the deed.",
+      "description": "A town that counts you a friend sells an outpost deed. Pay it and the town keeps a far place for you.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_commons:outpost_deed"
+          "match": "exile_commons:outpost_deed",
+          "say": "An outpost deed"
         }
       ]
     },
@@ -102,13 +109,14 @@
       "frame": "goal",
       "icon": "create:track_station",
       "title": "Towns by rail",
-      "description": "Two towns, a week's walk apart. Rails between them, and a train that runs on its own.",
+      "description": "Place train stations in two towns and run a train between them.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "create:track_station",
-          "count": 2
+          "count": 2,
+          "say": "Place 2 train stations"
         }
       ]
     },
@@ -116,12 +124,13 @@
       "parent": "founding",
       "icon": "exile_commons:market_stall",
       "title": "A market stall",
-      "description": "A table and an awning. Not much, but it's where people start to leave things for each other.",
+      "description": "Place a market stall in town, where people leave goods for each other.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_commons:market_stall"
+          "match": "exile_commons:market_stall",
+          "say": "Place a market stall"
         }
       ]
     },
@@ -129,12 +138,13 @@
       "parent": "founding",
       "icon": "exile_commons:trade_post",
       "title": "The trade post",
-      "description": "A place a stranger can stop and leave a price. It does half the work of a town.",
+      "description": "Place a trade post. A passing stranger can stop at it and trade.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "exile_commons:trade_post"
+          "match": "exile_commons:trade_post",
+          "say": "Place a trade post"
         }
       ]
     },
@@ -142,11 +152,12 @@
       "parent": "town",
       "icon": "exile_commons:town_ledger",
       "title": "The town ledger",
-      "description": "Who is here, who owes what and who has left. A town needs a record.",
+      "description": "Make a town ledger: who lives in the town, who owes what and who has left.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_commons:town_ledger"
+          "match": "exile_commons:town_ledger",
+          "say": "A town ledger"
         }
       ]
     },
@@ -157,12 +168,13 @@
       ],
       "icon": "numismatics:bank_terminal",
       "title": "A bank terminal",
-      "description": "Coins in a pocket get stolen. In an account they are safe, and a terminal is where I find out how much I have.",
+      "description": "Place a Bank Terminal. Coins in an account can't be stolen, and the terminal shows how many you have.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "numismatics:bank_terminal"
+          "match": "numismatics:bank_terminal",
+          "say": "Place a bank terminal"
         }
       ]
     },
@@ -173,12 +185,13 @@
       ],
       "icon": "numismatics:brass_depositor",
       "title": "The depositor",
-      "description": "A brass slot in the wall. Whatever falls in gets counted, and I stop carrying it.",
+      "description": "Place a Brass Depositor in a wall. Coins paid into it are counted into an account.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "numismatics:brass_depositor"
+          "match": "numismatics:brass_depositor",
+          "say": "Place a brass depositor"
         }
       ]
     },
@@ -190,12 +203,13 @@
       "frame": "goal",
       "icon": "numismatics:blaze_banker",
       "title": "The blaze banker",
-      "description": "A banker that pays interest in fire. It's honest, as far as I can tell.",
+      "description": "Place a Blaze Banker, a blaze that keeps an account.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "numismatics:blaze_banker"
+          "match": "numismatics:blaze_banker",
+          "say": "Place a blaze banker"
         }
       ]
     }
