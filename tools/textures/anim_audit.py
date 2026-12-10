@@ -88,11 +88,22 @@ FALLING = re.compile(r"fall|topple|death|die|dive|collapse|stagger|knock|tumble|
 NOT_ATTACK = re.compile(r"windup|wind_up|tell|held|hold|aim|ready|brace|summon|death|land|fallen|wake|rise|idle|stun"
                         r"|dazed|recover")
 # (model, clip): the checks it breaks on purpose, and why; reported, not scored.
+OOZE_RIND = "a face rind slides its height into the ground to open the gape (ooze_regent_rig.py); the body stays on the floor"
+"""Why the Ooze Regent's gapes read as a sink (#3138): measured without the rinds, these clips keep the body up."""
 DESIGNED: dict[tuple[str, str], tuple[set[str], str]] = {
     ("vohr_ym_terat", "walk"): ({"slide"}, "pas de bourrée couru: she glides over the boards on pointe"),
     ("vohr_ym_terat", "sweep_held"): ({"pop"}, "the held sweep whips round into second in a frame"),
     ("vohr_ym_terat", "lights_out"): ({"pop"}, "the music-box turn: her body snaps on ahead each quarter"),
     ("gale_orrery", "crackle"): ({"pop"}, "lightning: the bolts flicker frame to frame"),
+    ("ooze_regent", "gape_open"): ({"ground"}, OOZE_RIND),
+    ("ooze_regent", "gape_two"): ({"ground"}, OOZE_RIND),
+    ("ooze_regent", "clench"): ({"ground"}, OOZE_RIND),
+    ("ooze_regent", "clench_two"): ({"ground"}, OOZE_RIND),
+    ("ooze_regent", "half_clench_front"): ({"ground"}, OOZE_RIND),
+    ("ooze_regent", "half_clench_back"): ({"ground"}, OOZE_RIND),
+    ("ooze_regent", "subsume"): ({"ground"}, OOZE_RIND),
+    ("ooze_regent", "expel"): ({"ground"}, OOZE_RIND),
+    ("ooze_regent", "drink"): ({"ground"}, "the Drink: it sinks under its island on purpose"),
 }
 IK_LEGS = {"splinter_matriarch": re.compile(r"^leg_"), "splinterling": re.compile(r"^leg_")}  # client/legs/LegIk
 CHECKS = ["slide", "pop", "seam", "start", "weight", "ground", "joint", "balance"]

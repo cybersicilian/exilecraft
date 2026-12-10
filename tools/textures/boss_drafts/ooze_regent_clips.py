@@ -26,10 +26,13 @@ from __future__ import annotations
 
 import math
 
-from ooze_regent_rig import BASE_H, BEAD_FEET, POD, RIND_H
+from ooze_regent_rig import BASE_H, BEAD_FEET, LOBES, POD, RIND_H, SKIRT
 
 FPS = 20
 RIND_DOWN = -RIND_H  # a rind's full drop: its height, into the ground
+FOOT_Z = max([SKIRT[1]] + [abs(c[2]) + s[2] / 2 for c, s in LOBES])
+"""How far the puddle runs fore and aft of the gel's pivot: a lean dips that edge by ``FOOT_Z`` sin(lean), so
+``body`` lifts the gel by as much and the foot stays on the ground (#3138)."""
 SPRINGS = {"mid": {"driver": "gel", "stiffness": 60, "damping": 5.5, "gain": 0.4, "limit": 14, "axes": [1, 0, 1]},
            "top": {"driver": "mid", "stiffness": 50, "damping": 4.5, "gain": 0.5, "limit": 22, "axes": [1, 0, 1]},
            # the Sky Slam's bulb lags its pod's curl and wobbles on after it lands
@@ -68,10 +71,11 @@ def body(sy: float = 1.0, sxz: float | None = None, mid: float = 1.0, top: float
     """The gel's pose: its squash ``sy`` about its foot (``sxz`` keeps its volume when None), its lean forward (+) in
     degrees and its ``slosh`` (its length along the aim as a scale, and how far forward it has flowed, px); the mid
     and top tiers' stretch (y), width (``mid_w``, ``top_w``), sway ((x, z) px each) and lean; and the whole Regent's
-    height (``root_y``, sinking into the pool)."""
+    height (``root_y``, sinking into the pool). A lean lifts the gel so the foot's dipped edge stays on the ground."""
     sxz = 1.0 / math.sqrt(sy) if sxz is None else sxz
+    lift = FOOT_Z * sxz * slosh[0] * math.sin(math.radians(abs(lean)))  # keep the dipped edge of the foot on the ground
     pose = {"gel": {"scale": r3([sxz, sy, sxz * slosh[0]]), "rotation": r3([lean, 0, 0]),
-                    "position": r3([0, 0, -slosh[1]])},
+                    "position": r3([0, lift, -slosh[1]])},
             "mid": {"scale": r3([mid_w, mid, mid_w]), "position": r3([sway[0][0], 0, sway[0][1]]),
                     "rotation": r3([mid_lean, 0, 0])},
             "top": {"scale": r3([top_w, top, top_w]), "position": r3([sway[1][0], 0, sway[1][1]]),
