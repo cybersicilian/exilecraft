@@ -1,6 +1,8 @@
 {
   "values": [
     "exile_scp:carbuncle",
-    "exile_scp:composer"
+    "exile_scp:composer",
+    "exile_scp:pest",
+    "exile_scp:power_leech"
   ]
 }

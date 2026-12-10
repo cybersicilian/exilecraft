@@ -18,12 +18,15 @@ public final class ScpClient {
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CarbuncleModel.LAYER, CarbuncleModel::createLayer);
         event.registerLayerDefinition(ComposerModel.LAYER, ComposerModel::createLayer);
+        event.registerLayerDefinition(PestModel.LAYER, PestModel::createLayer);
     }
 
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ScpRegistry.CARBUNCLE.get(), CarbuncleRenderer::new);
         event.registerEntityRenderer(ScpRegistry.COMPOSER.get(), ComposerRenderer::new);
+        event.registerEntityRenderer(ScpRegistry.PEST.get(), PestRenderer::new);
+        event.registerEntityRenderer(ScpRegistry.POWER_LEECH.get(), PowerLeechRenderer::new);
     }
 
     @SubscribeEvent

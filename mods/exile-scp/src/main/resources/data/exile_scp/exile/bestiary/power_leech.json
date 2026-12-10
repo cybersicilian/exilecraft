@@ -1,0 +1,15 @@
+{
+  "entity": "exile_scp:power_leech",
+  "kind": "monster",
+  "act": 3,
+  "level": 300,
+  "habitat": [
+    "#minecraft:is_overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "prey": [],
+  "lore": "bestiary.exile_scp.power_leech.lore",
+  "behaviour": "bestiary.exile_scp.power_leech.behaviour"
+}

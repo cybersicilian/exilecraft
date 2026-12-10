@@ -11,6 +11,8 @@ Each one is a horror specimen in the spirit of Abiotic Factor's flora and fauna.
 |---|---|---|---|
 | EX-001 | Carbuncle | A land anemone that grips a ceiling in the dark, below y 40. It drops a sticky tentacle on whatever walks underneath and hauls it up to its mouth. It never moves, and it grabs monsters as readily as people, but it ignores `#exile_scp:carbuncle_ignores` (rats). It can't sense a crouching player, and a crouching player's blow kills it (the stomp). | `CarbuncleRules`: reach 5, grip 1.0, mouth ×2, stun 40, ranged ×2 |
 | EX-002 | Composer | A towering thing in a cracked porcelain shell that hums through the holes in its chest. It is deaf and hunts only what it sees. It can't fit through a two-high door, but its arms reach through one. Only a blast hurts it (×3); anything else only staggers it. Close in front of it, it winds up and grabs, and the grab kills. A little further off it smacks, and right behind it, it stomps. If you stay out of its sight long enough, it forgets you. | `ComposerRules`: 40 HP, sight 40, gives up after 100 ticks, grab 2.2 (12-tick wind-up), smack 3.6, stomp 2.0 |
+| EX-003 | Pest (*Muristella ruderalis*, #1056) | A rodent that runs in packs of 3 to 5 through the dark below y 50, never in a village (it is not the settlement rat). It swarms: the moment one takes prey (it sees a player, or something hurts it), every pest within 12 blocks with no prey takes the same. The volatile form (*displodens*: dripstone caves and the badlands) bursts when it dies, a blast that breaks no blocks. | `PestRules`: 6 HP, bite 1.5, sight 20, rally 12 |
+| EX-004 | Power leech (*Fulgurisuga sitiens*, #1057) | A slug that eats electricity. It smells a block that holds FE (any block offering NeoForge's energy capability: Oritech machines, Voltaic, powered Create belts) within 8 blocks, crawls to it, latches on and draws 40 FE a tick, mending 1 health per 400 FE, so the base goes dim until it is hunted down. It sparks and glows while feeding. A blow knocks it loose, and it lets go of a flat battery. It bites only what hurts it. | `LeechRules`: 8 HP, seek 8, drain 40 FE/t |
 
 **Containment by feeding (#823).** Feed a carbuncle raw meat and it settles. It stays put, never grabs a player
 again, and takes only monsters. A settled carbuncle keeps that in a Supplementaries cage. Let it go anywhere and it
@@ -22,6 +24,8 @@ A specimen carries the mutation of the place where it spawned. The mutation is s
 mutated texture, and its rules run from the specimen's tick, hurt, hit and death (`specimen/Specimen`,
 `mutation/*`). The data lives in `data/<namespace>/exile/mutations/<id>.json`:
 
+- `volatile` (*displodens*, pests only): it bursts when it dies, a small blast that breaks no blocks. Found in
+  dripstone caves and the badlands.
 - `fungal` (*fungicola*): spores slow whatever comes near, and it burns easily. Found in mushroom country, lush caves
   and the Fogwood.
 - `tainted`: fouled by the order's last works. Its grip poisons, and fire does nothing to it. Found on
@@ -37,5 +41,6 @@ have four-high ones it can. Every lot is drawn from the chunk's own random, so t
 
 ## Tests
 
-GameTests: `MutationTriggerGameTest`, `CarbuncleGameTest`, `CarbuncleWardGameTest`. JUnit: `MutationTest`,
+GameTests: `MutationTriggerGameTest`, `CarbuncleGameTest`, `CarbuncleWardGameTest`, `PestGameTest`,
+`PowerLeechGameTest`. JUnit: `MutationTest`,
 `CarbuncleRulesTest`.

@@ -3,6 +3,10 @@ package com.cybersicilian.exile_scp;
 import com.cybersicilian.exile_scp.carbuncle.CarbuncleEntity;
 import com.cybersicilian.exile_scp.composer.ComposerEntity;
 import com.cybersicilian.exile_scp.composer.ComposerRules;
+import com.cybersicilian.exile_scp.leech.LeechRules;
+import com.cybersicilian.exile_scp.leech.PowerLeechEntity;
+import com.cybersicilian.exile_scp.pest.PestEntity;
+import com.cybersicilian.exile_scp.pest.PestRules;
 import com.cybersicilian.exile_scp.quiet.BreachBlock;
 import com.cybersicilian.exile_scp.quiet.QuietTownFeature;
 import net.minecraft.world.item.BlockItem;
@@ -62,6 +66,20 @@ public final class ScpRegistry {
     /** The thing that hummed in its chest. */
     public static final DeferredItem<Item> COMPOSER_ORGAN = ITEMS.registerSimpleItem("composer_organ");
 
+    public static final DeferredHolder<EntityType<?>, EntityType<PestEntity>> PEST = ENTITIES.register("pest",
+            () -> EntityType.Builder.<PestEntity>of(PestEntity::new, MobCategory.MONSTER)
+                    .sized(PestRules.WIDTH, PestRules.HEIGHT).eyeHeight(0.3F).clientTrackingRange(8)
+                    .build(ExileScp.MOD_ID + ":pest"));
+    public static final DeferredItem<Item> PEST_SPAWN_EGG = ITEMS.register("pest_spawn_egg",
+            () -> new DeferredSpawnEggItem(PEST, 0x4A3B33, 0xC9A07A, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PowerLeechEntity>> POWER_LEECH = ENTITIES.register("power_leech",
+            () -> EntityType.Builder.<PowerLeechEntity>of(PowerLeechEntity::new, MobCategory.MONSTER)
+                    .sized(LeechRules.WIDTH, LeechRules.HEIGHT).eyeHeight(0.2F).clientTrackingRange(8)
+                    .build(ExileScp.MOD_ID + ":power_leech"));
+    public static final DeferredItem<Item> POWER_LEECH_SPAWN_EGG = ITEMS.register("power_leech_spawn_egg",
+            () -> new DeferredSpawnEggItem(POWER_LEECH, 0x1E2433, 0x7FE3F0, new Item.Properties()));
+
     /** A breach into the Quiet: found, never crafted; unbreakable like a portal frame. */
     public static final DeferredBlock<BreachBlock> BREACH = BLOCKS.registerBlock("breach", BreachBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noCollission()
@@ -79,6 +97,8 @@ public final class ScpRegistry {
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(CARBUNCLE.get(), CarbuncleEntity.createAttributes().build());
             e.put(COMPOSER.get(), ComposerEntity.createAttributes().build());
+            e.put(PEST.get(), PestEntity.createAttributes().build());
+            e.put(POWER_LEECH.get(), PowerLeechEntity.createAttributes().build());
         });
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(CARBUNCLE.get(),
                 SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CarbuncleEntity::checkSpawn,
@@ -86,10 +106,18 @@ public final class ScpRegistry {
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(COMPOSER.get(),
                 SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ComposerEntity::checkSpawn,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(PEST.get(),
+                SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PestEntity::checkSpawn,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(POWER_LEECH.get(),
+                SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PowerLeechEntity::checkSpawn,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
                 e.accept(CARBUNCLE_SPAWN_EGG.get());
                 e.accept(COMPOSER_SPAWN_EGG.get());
+                e.accept(PEST_SPAWN_EGG.get());
+                e.accept(POWER_LEECH_SPAWN_EGG.get());
             }
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(PORCELAIN_SHARD.get());
