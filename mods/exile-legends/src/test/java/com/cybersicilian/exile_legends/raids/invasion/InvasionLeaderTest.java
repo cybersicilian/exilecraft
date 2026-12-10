@@ -76,6 +76,33 @@ class InvasionLeaderTest {
         assertEquals(Optional.of(new InvasionDefinition.Drop("immersive_weathering:soot", 8)), l.drop());
     }
 
+    /** The Gleaning's elder (#1166): a thief that blinks away with the stack at the edge; its tell shows before then. */
+    @Test
+    void theGleaningIsLedByAnElderWhoBlinks() throws IOException {
+        InvasionDefinition d = shipped("gleaning");
+        InvasionDefinition.Leader l = d.leader().orElseThrow();
+        assertEquals("endermanoverhaul:end_enderman", l.entity());
+        assertEquals(InvasionDefinition.Verb.BLINK, l.verb());
+        assertEquals(com.cybersicilian.exile_legends.raids.RaidTarget.STORES, d.target(), "it marches on the stores");
+        assertTrue(InvasionPlan.BLINK_TELL > 0 && InvasionPlan.BLINK_TELL < 1, "the tell comes before the blink");
+    }
+
+    /** A crater leader's trick (#1166): one crater always gives the same trick, and craters spread over the table. */
+    @Test
+    void aCraterAlwaysGivesItsOwnTrick() {
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        for (long crater = 0; crater < 64; crater++) {
+            int t = InvasionPlan.craterTrick(4, crater * 31L + (crater << 32));
+            assertTrue(t >= 0 && t < 4);
+            assertEquals(t, InvasionPlan.craterTrick(4, crater * 31L + (crater << 32)), "the same crater, the same trick");
+            seen.add(t);
+        }
+        assertEquals(4, seen.size(), "every trick has its craters");
+        assertThrows(IllegalArgumentException.class, () -> InvasionPlan.craterTrick(0, 1));
+        assertEquals(InvasionDefinition.Verb.CRATER, InvasionDefinition.parse("a:b",
+                json("{\"leader\": {\"entity\": \"z\", \"verb\": \"crater\"}, " + WAVES + "}")).leader().orElseThrow().verb());
+    }
+
     @Test
     void theCinderHostIsLedByTheWildfire() throws IOException {
         InvasionDefinition d = shipped("cinder_host");

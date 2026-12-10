@@ -827,6 +827,11 @@ Defaults for thin spot 5 of `terraria/bosses.md` (the invasion file's `leader`, 
    already a mid-boss); cinder pitch waits on #556. It needs Friends&Foes, and the Slag Regent's fall unlocks it.
 5. **The Gleaning's elder and the Eclipse's last elite wait for their invasions**: the elder's verb needs the Thief
    role and the stores target (#555), the elite's the Starborn and the Starwake. Each becomes a `verb` of its own then.
+   **Done 2026-12-09:** `blink` makes the elder a thief of the biggest stack (the thief's rule: no blinking while it
+   holds it); no leash while it carries, portal motes from 60% of the way out, and at the thief's edge (48 blocks) it
+   blinks away with the stack. `crater` reads the Starfall crater structure under the leader: each crater (its start
+   chunk) always gives the same one of its variant's tricks; out of a crater it keeps the trick it has. Until the
+   Starwake (#2288) puts craters near towns, the Eclipse leader mostly fights with the one trick it rolled.
 
 ## Reach gates test a quantity from any source (#1131)
 Each Reach gate (#461 to #464) tests a quantity delivered into it, read through one of Exile Core's shared measures,

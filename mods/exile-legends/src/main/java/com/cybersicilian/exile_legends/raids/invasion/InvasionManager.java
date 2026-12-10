@@ -376,6 +376,8 @@ public final class InvasionManager {
         def.leader().filter(l -> l.wave() == w).ifPresent(l -> {
             Mob m = InvasionLeader.spawn(level, at.get(), l, a.runId);
             if (m == null) return;
+            // The Gleaning's elder is a thief of the stores, and can't blink while it holds the stack (#1166).
+            if (l.verb() == InvasionDefinition.Verb.BLINK) RaiderRoles.give(m, RaidRole.THIEF, null, goal);
             a.leader = m.getUUID();
             a.alive.put(m.getUUID(), new InvasionData.Member(l.points(), w, false, m.blockPosition().asLong()));
             a.lastWavePoints += l.points();

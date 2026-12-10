@@ -141,4 +141,57 @@ public final class InvasionLeaderGameTest {
             helper.succeed();
         });
     }
+
+    /**
+     * The Gleaning elder's verb: a thief that lifts a stack can't blink while it holds it, so it can be caught. An
+     * enderman stands in for Enderman Overhaul's End enderman.
+     */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void theElderCannotBlinkWhileItCarriesTheStack(GameTestHelper helper) {
+        InvasionDefinition.Leader l = leader("endermanoverhaul:end_enderman", "minecraft:enderman", 3, InvasionDefinition.Verb.BLINK, 0);
+        Mob m = spawn(helper, l, UUID.randomUUID());
+        ServerLevel level = helper.getLevel();
+        BlockPos chest = new BlockPos(2, 2, 1);
+        helper.setBlock(chest, net.minecraft.world.level.block.Blocks.CHEST);
+        if (!(helper.getBlockEntity(chest) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity box)) {
+            throw new GameTestAssertException("the chest should stand");
+        }
+        box.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 32));
+        com.cybersicilian.exile_legends.raids.roles.RaiderRoles.give(m, com.cybersicilian.exile.rules.defence.RaidRole.THIEF,
+                null, helper.absolutePos(chest));
+        helper.succeedWhen(() -> {
+            if (!com.cybersicilian.exile_legends.raids.roles.RaiderRoles.carrying(m)) helper.fail("the elder should lift the stack");
+            if (!net.neoforged.neoforge.event.EventHooks.onEnderTeleport(m, m.getX() + 8, m.getY(), m.getZ()).isCanceled()) {
+                helper.fail("holding the stack, it can't blink");
+            }
+            m.discard();
+            InvasionLeader.clear();
+        });
+    }
+
+    /** The Eclipse leader's verb: in a Starfall crater it takes that crater's trick, the same crater the same trick. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void theEclipseLeaderTakesItsCratersTrick(GameTestHelper helper) {
+        InvasionDefinition.Leader l = leader("minecraft:ravager", "minecraft:zombie", 2, InvasionDefinition.Verb.CRATER, 0);
+        Mob m = spawn(helper, l, UUID.randomUUID());
+        m.setNoAi(true);
+        ServerLevel level = helper.getLevel();
+        com.cybersicilian.exile_core.variant.VariantRules.Rule starborn = com.cybersicilian.exile_core.variant.VariantRules.INSTANCE
+                .named("starborn").orElseThrow(() -> new GameTestAssertException("the starborn rule should load from data"));
+        com.cybersicilian.exile_core.variant.MobTraits.apply(m, starborn, List.of(starborn.traits().get(0)));
+        List<com.cybersicilian.exile_core.variant.Variants.Trait> table = starborn.traits();
+        for (long crater : new long[]{11L, 4242L, 99999L}) {
+            InvasionLeader.trick(level, m, crater);
+            var want = List.of(table.get(InvasionPlan.craterTrick(table.size(), crater)));
+            if (!com.cybersicilian.exile_core.variant.MobTraits.traits(m).equals(want)) {
+                helper.fail("crater " + crater + " should give " + want + ", not " + com.cybersicilian.exile_core.variant.MobTraits.traits(m));
+            }
+        }
+        if (!com.cybersicilian.exile_core.variant.MobTraits.variant(m).equals(java.util.Optional.of("starborn"))) {
+            helper.fail("it stays Starborn through its tricks");
+        }
+        m.discard();
+        InvasionLeader.clear();
+        helper.succeed();
+    }
 }

@@ -94,6 +94,21 @@ public final class RaiderRoles {
         }
     }
 
+    /** Whether a thief carries a stolen stack (it can't blink while it does). */
+    public static boolean carrying(Mob m) {
+        return ThiefGoal.carrying(m);
+    }
+
+    /**
+     * How far a thief carrying a stolen stack is on its way out: 0 at its target, 1 where it is gone with the stack
+     * ({@link ThiefGoal#GONE} out); 0 while it carries nothing. The Gleaning elder's tell reads it (#1166).
+     */
+    public static double away(Mob m) {
+        if (!ThiefGoal.carrying(m)) return 0;
+        Vec3 from = goal(m).map(Vec3::atCenterOf).orElse(m.position());
+        return Math.min(1, Math.hypot(m.getX() - from.x, m.getZ() - from.z) / ThiefGoal.GONE);
+    }
+
     /** Whether a raider marches by its role's goals, so the managers' own march leaves it be. */
     public static boolean marching(Entity e) {
         return e.getPersistentData().contains(ROLE);

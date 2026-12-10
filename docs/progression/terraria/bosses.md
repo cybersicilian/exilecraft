@@ -231,7 +231,10 @@ no core, never a gate; drops per BRIEF rule 9).
    system; the Eclipse capstone is the Starwake's one fight. Terraria shape: Pumpking, Ice Queen, Betsy, Mothron, the
    Acid Rain minis.
    **Built (#1166):** the invasion file's `leader` (bar, grace, scaling, leash, verb, drop); the Wildfire leads the
-   Cinder Host and the Stackfed Smog Night. The elder and the Eclipse elite wait on their invasions.
+   Cinder Host and the Stackfed Smog Night. 2026-12-09: the elder's verb `blink` (a thief of the biggest stack that
+   can't blink while it holds it, portal motes as it nears the edge, gone with the stack at the edge) and the Eclipse
+   elite's `crater` (one Starborn trick at a time, the trick of the Starfall crater it stands in) are written, not
+   compiled.
 6. **Hollow pays nothing of its own.** *Every rung, first Hollow kill. Size S.* **The Hollow relic**: a cast bellbronze
    statuette of the boss, one per player present at their first Hollow kill (the BossShares pattern), placeable and
    counted as a museum exhibit (`Settlement.exhibited`, `DESIGN-CALLS.md` museum prestige). **Verb (the player's):

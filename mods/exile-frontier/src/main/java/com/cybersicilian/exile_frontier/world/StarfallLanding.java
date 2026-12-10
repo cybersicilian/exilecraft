@@ -33,7 +33,8 @@ import org.jetbrains.annotations.Nullable;
  * JSON is {@code mod_loaded}-conditioned) and nothing falls.
  */
 public final class StarfallLanding {
-    private static final ResourceKey<Structure> CRATER = ResourceKey.create(Registries.STRUCTURE,
+    /** The Starfall crater structure (the Eclipse leader reads which crater it stands in, #1166). */
+    public static final ResourceKey<Structure> CRATER = ResourceKey.create(Registries.STRUCTURE,
             ExileFrontier.id("starfall_crater"));
     /** How far from the party it comes down: within reach, clear of where they stand. */
     private static final int NEAR = 56;

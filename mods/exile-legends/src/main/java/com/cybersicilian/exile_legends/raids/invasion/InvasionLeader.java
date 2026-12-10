@@ -5,8 +5,13 @@ import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.combat.PartyScaling;
 import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.variant.MobTraits;
+import com.cybersicilian.exile_core.variant.VariantRules;
+import com.cybersicilian.exile_core.variant.Variants;
 import com.cybersicilian.exile_frontier.boss.AttackDirector;
 import com.cybersicilian.exile_frontier.boss.BossArena;
+import com.cybersicilian.exile_frontier.world.StarfallLanding;
+import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +19,7 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
@@ -29,6 +35,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -55,6 +63,11 @@ public final class InvasionLeader {
     @Nullable
     private static BossArena arena;
     private static boolean fed;
+    /** How far the blinking leader is on its way out with the stack (0 to 1). */
+    private static double away;
+    /** The crater leader's trick now, once a crater has given it one. */
+    @Nullable
+    private static Variants.Trait trick;
 
     private InvasionLeader() {
     }
@@ -100,16 +113,19 @@ public final class InvasionLeader {
             bar = new ServerBossEvent(Component.literal(l.name()), BossEvent.BossBarColor.PURPLE,
                     BossEvent.BossBarOverlay.PROGRESS);
         }
-        arena.pullHome(m);
+        // A blinking leader with the stack is fleeing, not being pulled off: no leash then (#1166).
+        if (!(l.verb() == InvasionDefinition.Verb.BLINK && RaiderRoles.carrying(m))) arena.pullHome(m);
         long now = level.getGameTime();
         if (now % 20 == 0) {
             int players = level.getEntitiesOfClass(Player.class, m.getBoundingBox().inflate(PartyScaling.RADIUS),
                     p -> p.isAlive() && !p.isSpectator()).size();
             if (players > 0) PartyScaling.scale(m, Scaling.partyHealthFactor(players, PlayerData.CFG));
             feed(level, m, l, new BlockPos(a.targetX, a.targetY, a.targetZ));
+            if (l.verb() == InvasionDefinition.Verb.BLINK) blink(level, m);
+            if (l.verb() == InvasionDefinition.Verb.CRATER) crater(level, m);
         }
         if (now % 10 == 0) {
-            bar.setName(fed ? Component.translatable("exile_legends.invasion.leader_fed", l.name()) : Component.literal(l.name()));
+            bar.setName(title(l));
             bar.setProgress(Math.max(0F, Math.min(1F, m.getHealth() / m.getMaxHealth())));
             for (ServerPlayer p : List.copyOf(bar.getPlayers())) if (!watchers.contains(p)) bar.removePlayer(p);
             for (ServerPlayer p : watchers) bar.addPlayer(p);
@@ -135,6 +151,54 @@ public final class InvasionLeader {
         fed = now;
     }
 
+    /** The leader's bar: its name, and what its verb is doing now (fed, about to blink, its trick). */
+    private static Component title(InvasionDefinition.Leader l) {
+        if (fed) return Component.translatable("exile_legends.invasion.leader_fed", l.name());
+        if (away >= InvasionPlan.BLINK_TELL) return Component.translatable("exile_legends.invasion.leader_blinking", l.name());
+        if (trick != null) {
+            return Component.translatable("exile_legends.invasion.leader_trick", l.name(),
+                    Component.translatable("exile_legends.invasion.trick." + trick.id()));
+        }
+        return Component.literal(l.name());
+    }
+
+    /**
+     * The Gleaning elder's verb, its tell: from {@link InvasionPlan#BLINK_TELL} of the way out with the stack, portal
+     * motes gather round it, thicker the nearer the edge, and it hums; at the edge it blinks away with the stack
+     * (the thief's own goal). Killed first, it drops the stack whole.
+     */
+    private static void blink(ServerLevel level, Mob m) {
+        away = RaiderRoles.away(m);
+        if (away < InvasionPlan.BLINK_TELL) return;
+        level.sendParticles(ParticleTypes.PORTAL, m.getX(), m.getY() + m.getBbHeight() / 2, m.getZ(),
+                (int) (8 + 32 * away), 0.5, m.getBbHeight() / 2, 0.5, 0.6);
+        level.playSound(null, m.blockPosition(), SoundEvents.ENDERMAN_AMBIENT, SoundSource.HOSTILE, 1.5F, 0.5F);
+    }
+
+    /**
+     * The Eclipse leader's verb: standing in a Starfall crater, it takes that crater's trick out of its variant's
+     * table. Out of a crater it keeps the trick it has.
+     */
+    private static void crater(ServerLevel level, Mob m) {
+        Structure crater = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(StarfallLanding.CRATER);
+        if (crater == null) return;
+        StructureStart start = level.structureManager().getStructureWithPieceAt(m.blockPosition(), crater);
+        if (start.isValid()) trick(level, m, start.getChunkPos().toLong());
+    }
+
+    /** Gives the crater leader the trick of the crater keyed {@code crater}, with its tell if it changed. */
+    static void trick(ServerLevel level, Mob m, long crater) {
+        List<Variants.Trait> table = MobTraits.variant(m).flatMap(VariantRules.INSTANCE::named)
+                .map(VariantRules.Rule::traits).orElse(List.of());
+        if (table.isEmpty()) return;
+        Variants.Trait t = table.get(InvasionPlan.craterTrick(table.size(), crater));
+        trick = t;
+        if (MobTraits.traits(m).equals(List.of(t))) return;
+        MobTraits.retrait(m, List.of(t));
+        level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + m.getBbHeight() / 2, m.getZ(), 30, 0.6, 0.8, 0.6, 0.08);
+        level.playSound(null, m.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2F, 0.7F);
+    }
+
     /** Whether the leader on the field is fed by its stack. */
     static boolean fed() {
         return fed;
@@ -157,6 +221,8 @@ public final class InvasionLeader {
         barFor = null;
         arena = null;
         fed = false;
+        away = 0;
+        trick = null;
         DIRECTORS.clear();
     }
 

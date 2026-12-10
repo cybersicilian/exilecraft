@@ -110,6 +110,19 @@ public final class MobTraits {
         LIVE.put(mob, new int[1]);
     }
 
+    /**
+     * Gives a variant mob {@code traits} in place of the ones it carries, its variant, level and glow kept (the
+     * Eclipse leader's crater trick, #1166). A mob that is no variant is left alone.
+     */
+    public static void retrait(Mob mob, List<Variants.Trait> traits) {
+        CompoundTag t = mob.getPersistentData().getCompound(TAG);
+        if (!t.contains("variant")) return;
+        ListTag list = new ListTag();
+        for (Variants.Trait tr : traits) list.add(StringTag.valueOf(tr.id()));
+        t.put("traits", list);
+        mob.getPersistentData().put(TAG, t);
+    }
+
     /** The variant a mob carries, if any. */
     public static Optional<String> variant(LivingEntity e) {
         CompoundTag t = e.getPersistentData().getCompound(TAG);

@@ -113,7 +113,19 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         /** Nothing more: its own mob's fight (the Wildfire's blaze shields) under the bar, grace and leash. */
         NONE,
         /** Smog Night's: takes half damage while the stack it marched on smokes over {@link Leader#feedsAbove}. */
-        STACK_FED
+        STACK_FED,
+        /**
+         * The Gleaning's elder: a thief of the biggest stack in the stores. While it holds it, it can't blink (the
+         * thief's rule) and it runs for the edge of town; portal motes gather round it as it nears the edge, and out
+         * there it blinks away with the stack. Catch it before it blinks. No leash while it carries: it is fleeing.
+         */
+        BLINK,
+        /**
+         * The Eclipse's last elite: one trick at a time out of its variant's table, the trick of the Starfall crater it
+         * stands in (each crater its own); out of a crater it keeps the trick it last had. A burst of motes and a chime
+         * as the trick changes, and the trick on its bar.
+         */
+        CRATER
     }
 
     /**

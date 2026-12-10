@@ -38,6 +38,8 @@ public final class InvasionPlan {
     public static final double LEADER_LEASH = 80;
     /** The share of a hit a stack-fed leader takes while its stack smokes over the line (#1166). */
     public static final float FED_SHARE = 0.5F;
+    /** A blinking leader (the Gleaning's elder) shows its tell from this share of the way out with the stack (#1166). */
+    public static final double BLINK_TELL = 0.6;
 
     private InvasionPlan() {
     }
@@ -162,6 +164,16 @@ public final class InvasionPlan {
      */
     public static boolean fed(InvasionDefinition.Verb verb, double pressure, double line) {
         return verb == InvasionDefinition.Verb.STACK_FED && pressure >= line;
+    }
+
+    /**
+     * Which of {@code tricks} tricks a crater leader takes in the crater keyed {@code crater} (its start chunk, packed):
+     * the same crater always gives the same trick, and neighbouring craters are spread over the table (#1166).
+     */
+    public static int craterTrick(int tricks, long crater) {
+        if (tricks <= 0) throw new IllegalArgumentException("no tricks to take");
+        long h = crater * 0x9E3779B97F4A7C15L;
+        return Math.floorMod((int) (h ^ (h >>> 32)), tricks);
     }
 
     /** How many of a group come, with {@code players} watching. */

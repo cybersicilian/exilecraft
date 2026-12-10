@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -11,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
@@ -93,6 +95,11 @@ final class ThiefGoal extends Goal {
         Vec3 from = RaiderRoles.goal(mob).map(Vec3::atCenterOf).orElse(mob.position());
         Vec3 away = new Vec3(mob.getX() - from.x, 0, mob.getZ() - from.z);
         if (away.length() > GONE) {
+            // An ender thief blinks away with the stack (the Gleaning's elder, #1166): the puff says it is gone.
+            if (mob instanceof EnderMan && mob.level() instanceof ServerLevel level) {
+                level.sendParticles(ParticleTypes.PORTAL, mob.getX(), mob.getY() + mob.getBbHeight() / 2, mob.getZ(), 40, 0.4, 0.8, 0.4, 0.4);
+                level.playSound(null, mob.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.5F, 0.8F);
+            }
             mob.discard();
             return;
         }
