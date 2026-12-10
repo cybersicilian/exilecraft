@@ -253,11 +253,18 @@ adapter applies plan deltas at chunk generation and never deletes a player's blo
 - [x] `annal-std-geo` (T4): `ball.rs` integer geometry (Q2.30 unit vectors, Taylor sine and cosine, integer square roots; the projection matches `GlobeMap.toSphere` to 5e-8), `noise.rs` value noise on the ball, `plan.rs` (regions as nearest centres of a jittered lattice near the sphere, ore bodies, caves, pages of 64 x 64 cells drawn on threads with exact pruning, the region graph, mines; pages written by hash with a manifest root, read back verified), `delta.rs` (a chunk's ore and cave edits as material handles; `apply` never touches a player's block, checked on 200 seeded chunks), `calendar.rs` (calendars as canonical values; the standard one turns its seasons where `annal_sim::schedule` does). Events `geo.planned` (the root) and `geo.calendar`.
 - [ ] The Minecraft adapter (Java, Exile Wilderness): read the plan (through the daemon or the WebAssembly module), apply `chunk_delta` at chunk generation, place mines at `Plan::mines`. Needs a Gradle build and a game run, Ian's word: [#3194](https://github.com/cybersicilian/exilecraft/issues/3194). The region graph ignores the seam over the south pole (open water in the Boundary Seas).
 
-### U8 Standard packs, three lanes ([#3173](https://github.com/cybersicilian/exilecraft/issues/3173), W, 10 weeks)
+### U8 Standard packs, three lanes ([#3173](https://github.com/cybersicilian/exilecraft/issues/3173), W, 10 weeks) — **check passed 2026-12-10**
 Lane 1 demography and ecology; lane 2 culture and language (Exile Core's Peoples and the conlang seed feed
 `exile-pack`, not the standard pack); lane 3 faith, tales and works. Each pack: schema, rules, generators,
 renderers; emits only kinds its schema declares; passes its vectors natively and as WebAssembly. **Done when:** each
 pack passes its vectors; a 3,000-year soak stays in band.
+
+- [x] **Check passed 2026-12-10** (built and run). Each of the six packs passes its blessed vectors (`vectors.txt` in each crate; re-bless with `ANNAL_BLESS=1`), and `jvm/packs.sh` prints the same six digests from the WebAssembly module inside the JVM (Chicory) as natively. The soak (`cargo test -p annal-slice --test soak -- --nocapture`: 30 regions, 3,000 years, about 179,000 rows in 4 s) stays in band from year 300 on: living places 3 to 30, 10 to 2,500 people a living place, 1 to 30 cultures, mean fertility at least 100, pollution at most 1,000, tales at most 600, and every kind occurs.
+- [x] Lane 1: `annal-std-ecology` (land shares of forest, field and waste; fertility and pollution; a year's harvest, clearing, abandoning, fallowing; land left empty recovers) and demography's migration (`demography.migrated`, proposed in the arrival lane) and epidemics (`demography.epidemic`).
+- [x] Lane 2: `annal-std-culture` (six bounded traits that drift and meet; a culture splits when it has drifted far; naming from a grammar held as data, so no free text comes from the generator).
+- [x] Lane 3: faith, tales and works were U6's; vectors added. Artifacts gained reoccupation of a ruin.
+- [x] `annal-std-wasm`: the packs' vectors digests as a WebAssembly module (`annal_pack_digest`). The slice time unit is now the day (`YEAR_DAYS = 168`), since ticks overflowed u32 over millennia.
+- [ ] Gaps carried on [#3196](https://github.com/cybersicilian/exilecraft/issues/3196): the soak drifts downward after year 1,500 (seed 2027: 28 living places at year 300, 13 at 2,000, 6 at 3,000), in band but not steady; lazily generated relations and alibi backstories, and demotion of cohorts past the fine window, still open from U6. Exile Core's Peoples and the conlang seed feeding `exile-pack` wait on Java (#3194's kind of work).
 
 ### U9 Economy, law, bodies; factory coupling; F3 ([#3174](https://github.com/cybersicilian/exilecraft/issues/3174), W + F, 6 weeks)
 Port `econ/` and `realm/` into `economy` and `kin-polity`; `manifold-annal` writes boundary flows as events
@@ -305,6 +312,7 @@ campaign runs with no Exilecraft content.
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: the Create belt adapter, fluid and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), small-medium; the belt itself landed), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
 - Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): loopback TCP, sidecar start and stop, identity. Small-medium each. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
+- Agents: [#3174](https://github.com/cybersicilian/exilecraft/issues/3174) U9, the Rust half (economy and kin-polity packs, F3 by exact-rational LP); the `manifold-annal` Java side needs Gradle. Then [#3196](https://github.com/cybersicilian/exilecraft/issues/3196) (steady the soak, small).
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
 - Blocked: U4's cut-over on U2's dual-run (Ian); U5 onward on U4, by the plan's order.
@@ -313,6 +321,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: U8 (#3173): ecology, culture, migration and epidemics, pack vectors, `annal-std-wasm`, the 3,000-year soak. Whole-workspace `cargo test`: all passed (slice 4, soak 1 in 16 s debug); `jvm/packs.sh`: 6 packs, same digests in the JVM as natively. `deps_check.py`: 16 crates, 0 findings. Soak drift filed as #3196.
 - 2026-12-10: U7's Rust half (#3171): `annal-std-geo`. `cargo test -p annal-std-geo`: 7 passed; the release timing run: 0.57 s for the overworld plan. The Java adapter is not written.
 
 - 2026-12-10: U6 (#3170) landed: provenance, proposals and merge, the spread kernel, levels of detail, three standard packs and the 30-region slice. `cargo test` on the six touched crates: model 14 passed (1 ignored), sim 10, demography 1, faith-tales 2, artifacts 1, slice 4. `deps_check.py`: 12 crates, 0 findings.

@@ -1,4 +1,4 @@
-//! The U6 vertical slice: three standard packs (demography, faith and tales, artifacts) composed over a small world
+//! The vertical slice (U6, grown in U8): the standard packs (ecology, demography, culture, faith and tales, artifacts) composed over a small world
 //! of regions and run year by year, through tier 3's proposals and sorted merge, into one log. People settle and
 //! found sites; sites burn, are rebuilt and fall to ruin, layer on layer; a faith is founded and spreads, raising
 //! shrines; each burning becomes a tale that spreads and changes as it is retold; singers make ballads of the
@@ -17,16 +17,19 @@
 use annal_det::{Fix, Stream, Value};
 use annal_model::{Index, ModelError, Schema};
 use annal_sim::proposal::{commit, run_lanes, Cause, Lane};
-use annal_sim::spread::{self, Graph};
+use annal_sim::spread::Graph;
 use annal_std_artifacts::{Site, SHRINE};
+use annal_std_culture::Culture;
 use annal_std_demography::{natural, People};
+use annal_std_ecology::Land;
 use annal_std_faith_tales::{self as tales, Distortion, BALLAD, CHRONICLE};
 use annal_store::dir::{MemDir, Res};
 use annal_store::Log;
 use std::collections::BTreeMap;
 
-/// Four seasons of 42 days.
-pub const YEAR_TICKS: u32 = 4 * 42 * 24_000;
+/// A row's time in the slice is a day: four seasons of 42 make a year. (In ticks, 32 bits hold about a thousand
+/// years; a history of millennia counts days.)
+pub const YEAR_DAYS: u32 = 4 * 42;
 /// The tale property: the year a burning happened.
 pub const BURNED_IN: u32 = 1;
 /// The year the faith is founded.
@@ -50,13 +53,17 @@ pub const ARTIFACTS: u64 = 6;
 pub const FAITHS: u64 = 7;
 pub const NAMED: u64 = 8;
 pub const WORKS: u64 = 9;
+pub const CULTURES: u64 = 10;
+
+mod spread;
+pub use spread::Outbreak;
 
 pub fn ent(space: u64, n: u64) -> u64 {
     (space << 40) | n
 }
 
 /// Region `r`'s own range within a space.
-fn own(space: u64, r: u32) -> u64 {
+pub(crate) fn own(space: u64, r: u32) -> u64 {
     ent(space, u64::from(r) << 20)
 }
 
@@ -66,6 +73,14 @@ pub struct Config {
     pub regions: u32,
     pub years: u32,
     pub threads: usize,
+    /// Years between seals of the log.
+    pub seal_every: u32,
+}
+
+impl Config {
+    pub fn new(seed: u64, regions: u32, years: u32, threads: usize) -> Config {
+        Config { seed, regions, years, threads, seal_every: 1 }
+    }
 }
 
 /// What one place has heard of one burning: the claim its people hold, and the year it says.
@@ -89,17 +104,21 @@ pub struct Region {
     pub place: u64,
     pub people: Option<People>,
     pub site: Option<Site>,
-    rebuild: Option<Cause>,
+    pub(crate) rebuild: Option<Cause>,
     pub converted: Option<Cause>,
-    shrine_due: bool,
+    pub(crate) shrine_due: bool,
     pub tales: BTreeMap<u64, Heard>,
     /// The site's facts a chronicler writes from: the founding, each stratum laid, each destruction.
-    facts: Vec<Cause>,
+    pub(crate) facts: Vec<Cause>,
     /// This site's burnings: (named, destruction, year).
     burnings: Vec<(u64, Cause, u32)>,
     elders: Vec<(u64, u32)>,
     born_tales: Vec<Tale>,
-    next: u64,
+    pub(crate) next: u64,
+    pub land: Option<Land>,
+    pub culture: Option<Culture>,
+    /// The year the site fell to ruin, while it lies in ruin.
+    pub ruined_at: Option<u32>,
 }
 
 impl Region {
@@ -118,6 +137,9 @@ impl Region {
             elders: Vec::new(),
             born_tales: Vec::new(),
             next: 0,
+            land: None,
+            culture: None,
+            ruined_at: None,
         }
     }
 
@@ -126,7 +148,7 @@ impl Region {
         self.people.is_some() && self.site.as_ref().is_some_and(|s| !s.ruined)
     }
 
-    fn settle_causes(&mut self, given: &[u64]) {
+    pub(crate) fn settle_causes(&mut self, given: &[u64]) {
         if let Some(p) = &mut self.people {
             p.settle_causes(given);
         }
@@ -149,26 +171,32 @@ struct Shared<'a> {
     faith_place: Option<u32>,
 }
 
-fn ratio(n: i64, d: i64) -> Fix {
+pub(crate) fn ratio(n: i64, d: i64) -> Fix {
     Fix::ratio(n, d).expect("a small ratio")
 }
 
-const KNOWN: &str = "the pack's kinds are in the slice's schema";
+pub(crate) const KNOWN: &str = "the pack's kinds are in the slice's schema";
 
 /// One region's year, alone.
 fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
     let mut lane = Lane::new(u64::from(r.index));
     let (schema, year) = (sh.schema, sh.year);
-    let time = year * YEAR_TICKS;
+    let time = year * YEAR_DAYS;
     let s = Stream::new(sh.cfg.seed, u64::from(r.index));
     let y = u64::from(year);
     if r.people.is_none() {
-        if year < 60 && s.child(1).chance(y, ratio(1, 4)) {
+        // The first settlers come in the first sixty years; wanderers, rarely, ever after.
+        if (year < 60 && s.child(1).chance(y, ratio(1, 4))) || s.child(17).chance(y, ratio(1, 80)) {
             let count = 40 + s.child(2).below(y, 80);
             let people = People::settle(schema, &mut lane, time, r.place, own(COHORTS, r.index), own(FIGURES, r.index), count, vec![]).expect(KNOWN);
             let site = Site::found(schema, &mut lane, time, own(SITES, r.index), r.place, own(STRATA, r.index), vec![people.last]).expect(KNOWN);
             r.facts.push(site.founded);
             r.facts.extend(site.open.map(|(_, laid)| laid));
+            r.next += 1;
+            let culture = Culture::seeded(own(CULTURES, r.index) + r.next, s.child(12), y);
+            annal_std_culture::name(schema, &mut lane, time, culture.id, site.id, 0, vec![site.founded]).expect(KNOWN);
+            r.land = Some(Land::wild(s.child(13), y));
+            r.culture = Some(culture);
             r.people = Some(people);
             r.site = Some(site);
         }
@@ -177,7 +205,35 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
     let people = r.people.as_mut().expect("settled");
     let site = r.site.as_mut().expect("a settled region has a site");
     if site.ruined {
+        // Now and then wanderers come back to a long-empty ruin with no neighbour to send them.
+        if r.ruined_at.is_some_and(|at| year >= at + 15) && s.child(16).chance(y, ratio(1, 80)) {
+            let came = people.census(schema, &mut lane, time, 30, 0, vec![]).expect(KNOWN);
+            site.reoccupy(schema, &mut lane, time, came).expect(KNOWN);
+            if let (Some(land), Some(at)) = (r.land.as_mut(), r.ruined_at) {
+                land.left(year - at);
+            }
+            r.facts.extend(site.open.map(|(_, laid)| laid));
+            r.ruined_at = None;
+        }
         return lane;
+    }
+    let land = r.land.as_mut().expect("a settled region has land");
+    let eaters = people.pool.total();
+    let harvest = land.year(eaters, people.pool.count / 50, s.child(11), y);
+    let hungry = (eaters - harvest.fed) / 2;
+    if year % 10 == 0 {
+        annal_std_ecology::record(schema, &mut lane, time, r.place, land, &harvest, vec![people.last]).expect(KNOWN);
+    }
+    if let Some(culture) = r.culture.as_mut() {
+        culture.drift(s.child(14), y, 12);
+        if culture.ripe() {
+            r.next += 1;
+            let child = culture.split(own(CULTURES, r.index) + r.next, s.child(15), y, 4);
+            annal_std_culture::split_off(schema, &mut lane, time, &child, culture.id, r.place, vec![people.last]).expect(KNOWN);
+            *culture = child;
+        } else if year % 50 == 0 {
+            annal_std_culture::snapshot(schema, &mut lane, time, culture, r.place, vec![people.last]).expect(KNOWN);
+        }
     }
     if let Some(after) = r.rebuild.take() {
         site.lay(schema, &mut lane, time, after).expect(KNOWN);
@@ -208,15 +264,16 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
         r.tales.insert(named, Heard { claim, value: i64::from(year) });
         r.born_tales.push(Tale { named, origin: r.index, year });
         let (born, died) = natural(people.pool.count, s.child(5), y);
-        people.census(schema, &mut lane, time, born, died + people.pool.count / 3, vec![destroyed]).expect(KNOWN);
-        if people.pool.count < 20 || s.child(6).chance(y, ratio(1, 4)) {
+        people.census(schema, &mut lane, time, born, died + hungry + people.pool.count / 3, vec![destroyed]).expect(KNOWN);
+        if people.pool.count < 20 || s.child(6).chance(y, ratio(1, 6)) {
             site.ruin(schema, &mut lane, time, destroyed).expect(KNOWN);
+            r.ruined_at = Some(year);
             return lane;
         }
         r.rebuild = Some(destroyed);
     } else {
         let (born, died) = natural(people.pool.count, s.child(5), y);
-        people.census(schema, &mut lane, time, born, died, vec![]).expect(KNOWN);
+        people.census(schema, &mut lane, time, born, died + hungry, vec![]).expect(KNOWN);
     }
     if !r.tales.is_empty() && s.child(7).chance(y, ratio(1, 12)) {
         let (&named, &heard) = r.tales.iter().nth(s.child(8).below(y, r.tales.len() as u64) as usize).expect("in range");
@@ -257,11 +314,14 @@ pub struct World {
     pub graph: Graph,
     pub regions: Vec<Region>,
     pub tales: Vec<Tale>,
+    pub outbreak: Option<Outbreak>,
 }
 
 /// The slice's schema: every kind of the three packs.
 pub fn schema() -> Schema {
-    let mut kinds = annal_std_demography::kinds();
+    let mut kinds = annal_std_ecology::kinds();
+    kinds.extend(annal_std_demography::kinds());
+    kinds.extend(annal_std_culture::kinds());
     kinds.extend(tales::kinds());
     kinds.extend(annal_std_artifacts::kinds());
     Schema::new(kinds).expect("the packs' kinds do not collide")
@@ -269,10 +329,10 @@ pub fn schema() -> Schema {
 
 impl World {
     pub fn new(cfg: Config) -> Res<World> {
-        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph: Graph::ring_with_chords(cfg.regions, cfg.regions / 4, Stream::new(cfg.seed, 1 << 32)), regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new() })
+        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph: Graph::ring_with_chords(cfg.regions, cfg.regions / 4, Stream::new(cfg.seed, 1 << 32)), regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None })
     }
 
-    fn write(&mut self, lanes: Vec<Lane>) -> Result<(), ModelError> {
+    pub(crate) fn write(&mut self, lanes: Vec<Lane>) -> Result<(), ModelError> {
         for lane in &lanes {
             for p in &lane.proposals {
                 self.schema.admit(p.kind, &p.roles)?;
@@ -280,6 +340,9 @@ impl World {
         }
         for (target, given) in commit(&mut self.log, lanes)? {
             self.regions[target as usize].settle_causes(&given);
+            if let Some(Some(c)) = self.outbreak.as_mut().map(|o| &mut o.at[target as usize]) {
+                c.settle(&given);
+            }
         }
         Ok(())
     }
@@ -295,36 +358,10 @@ impl World {
         }
         let lanes = self.spread(year)?;
         self.write(lanes)?;
-        self.log.seal()?;
+        if (year + 1) % self.cfg.seal_every.max(1) == 0 {
+            self.log.seal()?;
+        }
         Ok(())
-    }
-
-    fn spread(&mut self, year: u32) -> Result<Vec<Lane>, ModelError> {
-        let (schema, time, y) = (&self.schema, year * YEAR_TICKS, u64::from(year));
-        let mut lanes: Vec<Lane> = (0..self.cfg.regions).map(|r| Lane::new(u64::from(r))).collect();
-        let aware: Vec<bool> = self.regions.iter().map(|r| r.converted.is_some()).collect();
-        for (place, from) in spread::step(&self.graph, &aware, Stream::new(self.cfg.seed, 2 << 32), y, ratio(1, 6)) {
-            let (to, src) = (place as usize, from as usize);
-            let (Some(source), true) = (self.regions[src].converted, self.regions[to].living()) else { continue };
-            let r = &mut self.regions[to];
-            r.converted = Some(tales::convert(schema, &mut lanes[to], time, ent(FAITHS, 1), r.place, source)?);
-            r.shrine_due = true;
-        }
-        for tale in self.tales.iter().filter(|t| year < t.year + TALE_LIFE) {
-            let aware: Vec<bool> = self.regions.iter().map(|r| r.tales.contains_key(&tale.named)).collect();
-            let s = Stream::new(self.cfg.seed, 3 << 32).child(tale.named);
-            for (place, from) in spread::step(&self.graph, &aware, s, y, ratio(1, 3)) {
-                let (to, src) = (place as usize, from as usize);
-                let heard = self.regions[src].tales[&tale.named];
-                let r = &mut self.regions[to];
-                let (true, Some(cohort)) = (r.living(), r.people.as_ref().map(|p| p.cohort)) else { continue };
-                let value = tales::retell(&Value::Int(heard.value), &[Distortion::Shift(8)], ratio(1, 4), s.child(u64::from(place)), y);
-                let Value::Int(n) = value else { unreachable!("a year stays a number") };
-                let claim = tales::tell(schema, &mut lanes[to], time, tale.named, cohort, BURNED_IN, value, heard.claim)?;
-                r.tales.insert(tale.named, Heard { claim, value: n });
-            }
-        }
-        Ok(lanes)
     }
 
     /// Runs every year of the configuration.
@@ -333,6 +370,7 @@ impl World {
         for year in 0..cfg.years {
             world.year(year)?;
         }
+        world.log.seal()?;
         Ok(world)
     }
 

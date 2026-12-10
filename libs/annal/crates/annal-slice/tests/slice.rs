@@ -4,7 +4,7 @@
 
 use annal_det::Value;
 use annal_model::{ask, trace, why, Answer, Root, Step};
-use annal_slice::{Config, World, BURNED_IN, YEAR_TICKS};
+use annal_slice::{Config, World, BURNED_IN, YEAR_DAYS};
 use annal_std_artifacts::{self as artifacts, dig, SHRINE};
 use annal_std_demography as demography;
 use annal_std_faith_tales::{self as tales, BALLAD, CHRONICLE, TALE};
@@ -12,7 +12,7 @@ use annal_store::Row;
 use std::collections::{BTreeMap, BTreeSet};
 
 fn cfg(seed: u64, threads: usize) -> Config {
-    Config { seed, regions: 30, years: 300, threads }
+    Config::new(seed, 30, 300, threads)
 }
 
 fn role(row: &Row, r: u32) -> Option<u64> {
@@ -57,7 +57,7 @@ fn find(world: &mut World) -> Option<Found> {
             let subject = role(sung, TALE.subject).unwrap();
             let p = trace(&world.log, &world.schema, &TALE, &BTreeSet::new(), sung.seq).unwrap();
             let claim = &p.chain[0].0;
-            burnings.contains_key(&subject) && p.distorted() && claim.value != Value::Int(i64::from(burnings[&subject].time / YEAR_TICKS))
+            burnings.contains_key(&subject) && p.distorted() && claim.value != Value::Int(i64::from(burnings[&subject].time / YEAR_DAYS))
         });
         let chronicle = rows.iter().find(|r| r.kind == tales::WORK && form(world, r) == CHRONICLE && role(r, tales::PLACE) == Some(place) && r.causes.iter().any(|c| rows[*c as usize].kind == artifacts::DESTROYED));
         if let (Some(ballad), Some(chronicle)) = (ballad, chronicle) {
@@ -109,7 +109,7 @@ fn a_ruins_strata_shrine_wrong_ballad_and_chronicle_all_trace_to_events() {
     assert_eq!(p.chain.last().unwrap().1, Step::Witness);
     let subject = role(sung, TALE.subject).unwrap();
     let about = TALE.about(&world.log, &index, &world.schema, subject, u64::MAX).unwrap();
-    let truth = Value::Int(i64::from(rows[fire as usize].time / YEAR_TICKS));
+    let truth = Value::Int(i64::from(rows[fire as usize].time / YEAR_DAYS));
     let singer = role(sung, TALE.holder);
     assert_eq!(ask(&about, None, BURNED_IN, &truth), Answer::Yes);
     assert_eq!(ask(&about, None, BURNED_IN, &p.chain[0].0.value), Answer::No, "the record is not moved by the ballad");
@@ -191,6 +191,14 @@ fn people_are_conserved_and_every_row_is_of_a_declared_kind() {
                 assert!(figures.get_mut(&c).unwrap().remove(&f));
                 *counts.get_mut(&c).unwrap() += 1;
             }
+            demography::MIGRATED => {
+                let (to, from) = (role(row, demography::COHORT).unwrap(), role(row, demography::FROM).unwrap());
+                *counts.get_mut(&from).unwrap() -= int(0);
+                *counts.get_mut(&to).unwrap() += int(0);
+            }
+            demography::EPIDEMIC => {
+                *counts.get_mut(&role(row, demography::COHORT).unwrap()).unwrap() -= int(0);
+            }
             demography::DIED => {
                 let f = role(row, demography::FIGURE).unwrap();
                 assert!(figures.get_mut(&owner[&f]).unwrap().remove(&f));
@@ -213,7 +221,7 @@ fn people_are_conserved_and_every_row_is_of_a_declared_kind() {
 
 #[test]
 fn the_world_is_the_same_on_one_thread_or_many() {
-    let small = |threads| Config { seed: 7, regions: 30, years: 120, threads };
+    let small = |threads| Config::new(7, 30, 120, threads);
     let one = World::run(small(1)).unwrap();
     for threads in [3, 8, 30] {
         let many = World::run(small(threads)).unwrap();

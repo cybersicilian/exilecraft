@@ -40,7 +40,9 @@ dependencies = [
  "annal-model",
  "annal-sim",
  "annal-std-artifacts",
+ "annal-std-culture",
  "annal-std-demography",
+ "annal-std-ecology",
  "annal-std-faith-tales",
  "annal-store",
 ]
@@ -56,7 +58,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-std-culture"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-std-demography"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
+name = "annal-std-ecology"
 version = "0.0.1"
 dependencies = [
  "annal-det",
@@ -83,6 +105,19 @@ dependencies = [
  "annal-model",
  "annal-sim",
  "annal-store",
+]
+
+[[package]]
+name = "annal-std-wasm"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-std-artifacts",
+ "annal-std-culture",
+ "annal-std-demography",
+ "annal-std-ecology",
+ "annal-std-faith-tales",
+ "annal-std-geo",
 ]
 
 [[package]]

@@ -108,7 +108,10 @@ pub fn commit<D: Dir>(log: &mut Log<D>, lanes: Vec<Lane>) -> Res<Vec<(u64, Vec<u
 /// Runs `work` on each state on up to `threads` threads and returns the lanes in the states' order. `work` sees only
 /// its own state and what `shared` holds, so the lanes are the same for any number of threads.
 pub fn run_lanes<S: Send, C: Sync>(states: &mut [S], shared: &C, threads: usize, work: impl Fn(&mut S, &C) -> Lane + Sync) -> Vec<Lane> {
-    let threads = threads.max(1);
+    if threads <= 1 {
+        // In place: WebAssembly has no threads to spawn.
+        return states.iter_mut().map(|s| work(s, shared)).collect();
+    }
     let chunk = states.len().div_ceil(threads).max(1);
     std::thread::scope(|scope| {
         let handles: Vec<_> = states.chunks_mut(chunk).map(|part| scope.spawn(|| part.iter_mut().map(|s| work(s, shared)).collect::<Vec<Lane>>())).collect();

@@ -14,10 +14,14 @@ pub const CENSUS: u32 = 1001;
 pub const PROMOTED: u32 = 1002;
 pub const DIED: u32 = 1003;
 pub const CULLED_BACK: u32 = 1004;
+pub const MIGRATED: u32 = 1005;
+pub const EPIDEMIC: u32 = 1006;
 
 pub const PLACE: u32 = 1;
 pub const COHORT: u32 = 2;
 pub const FIGURE: u32 = 3;
+/// The cohort people leave, in a migration.
+pub const FROM: u32 = 4;
 
 /// The kinds this pack writes, and no others.
 pub fn kinds() -> Vec<Kind> {
@@ -27,6 +31,8 @@ pub fn kinds() -> Vec<Kind> {
         Kind::new(PROMOTED, "demography.promoted", &[(COHORT, "cohort"), (FIGURE, "figure")]),
         Kind::new(DIED, "demography.died", &[(FIGURE, "figure")]),
         Kind::new(CULLED_BACK, "demography.culled_back", &[(COHORT, "cohort"), (FIGURE, "figure")]),
+        Kind::new(MIGRATED, "demography.migrated", &[(COHORT, "cohort"), (FROM, "from")]),
+        Kind::new(EPIDEMIC, "demography.epidemic", &[(COHORT, "cohort")]),
     ]
 }
 
@@ -111,9 +117,63 @@ impl People {
     }
 }
 
-/// A year of births and deaths for `count` people: about one in twenty-five born and one in thirty dying, drawn.
+/// Up to `count` people leave `from` for `to`; returns how many went. The event is proposed in the lane of the place
+/// they arrive at (`lane`), caused by both cohorts' last counts and by `also`.
+pub fn migrate(schema: &Schema, lane: &mut Lane, time: u32, from: &mut People, to: &mut People, count: u64, also: Vec<Cause>) -> Result<(u64, Cause), SchemaError> {
+    let went = from.pool.change(0, count);
+    to.pool.change(went, 0);
+    let payload = schema.write(MIGRATED, Value::List(vec![int(went)]))?;
+    let mut causes = vec![from.last, to.last];
+    causes.extend(also);
+    Ok((went, lane.propose(Proposal::new(MIGRATED, time, vec![(COHORT, to.cohort), (FROM, from.cohort)], causes, payload))))
+}
+
+/// A sickness takes up to `deaths` of the count, caught from `source` (another place's epidemic) or breaking out
+/// here (`None`). Returns the deaths and the event.
+pub fn sicken(schema: &Schema, lane: &mut Lane, time: u32, people: &mut People, deaths: u64, source: Option<Cause>) -> Result<(u64, Cause), SchemaError> {
+    let died = people.pool.change(0, deaths);
+    let payload = schema.write(EPIDEMIC, Value::List(vec![int(died)]))?;
+    let causes = source.into_iter().chain([people.last]).collect();
+    Ok((died, lane.propose(Proposal::new(EPIDEMIC, time, vec![(COHORT, people.cohort)], causes, payload))))
+}
+
+/// A year of births and deaths for `count` people: about one in sixteen born and one in twenty-eight dying, drawn.
+/// Hunger, fire and sickness take the rest; the land's yield is what bounds a place.
 pub fn natural(count: u64, s: Stream, counter: u64) -> (u64, u64) {
-    (s.below(2 * counter, count / 12 + 1), s.below(2 * counter + 1, count / 15 + 1))
+    (s.below(2 * counter, count / 8 + 1), s.below(2 * counter + 1, count / 14 + 1))
+}
+
+/// The pack's vectors: forty seeded pools over a century of births, deaths, promotions, culls and sickness, a line
+/// each decade. Any implementation of these rules prints the same text.
+pub fn vectors() -> String {
+    let mut out = String::new();
+    for case in 0..40u64 {
+        let s = Stream::new(0xDE0, case);
+        let mut pool = Pool::new(10 + s.below(0, 200));
+        let mut next = 0u64;
+        for year in 0..100u64 {
+            let (born, died) = natural(pool.count, s.child(1), year);
+            let died = pool.change(born, died);
+            if s.below(2_000 + year, 6) == 0 && pool.promote(next) {
+                next += 1;
+            }
+            if s.below(3_000 + year, 9) == 0 {
+                let f = s.below(4_000 + year, next.max(1));
+                pool.cull(f, |f| f % 3 == 0);
+            }
+            if s.below(5_000 + year, 40) == 0 {
+                pool.change(0, pool.count / 4);
+            }
+            if year % 10 == 9 {
+                out.push_str(&format!("{case} {year} {} {:?} {born} {died}\n", pool.count, pool.figures));
+            }
+        }
+    }
+    out
+}
+
+pub fn vectors_digest() -> annal_det::Hash {
+    annal_det::Hash::of(vectors().as_bytes())
 }
 
 #[cfg(test)]
@@ -143,5 +203,16 @@ mod tests {
             schema.admit(row.kind, &row.roles).unwrap();
         }
         assert_eq!(people.last, Cause::Seq(5));
+    }
+
+    /// Rewrite after a deliberate change of rules with `ANNAL_BLESS=1 cargo test -p annal-std-demography`.
+    #[test]
+    fn the_vectors_hold() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/vectors.txt");
+        let now = vectors();
+        if std::env::var_os("ANNAL_BLESS").is_some() {
+            std::fs::write(path, &now).unwrap();
+        }
+        assert_eq!(std::fs::read_to_string(path).expect("vectors.txt (bless with ANNAL_BLESS=1)"), now);
     }
 }

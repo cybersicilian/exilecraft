@@ -31,3 +31,46 @@ pub fn planned(schema: &Schema, lane: &mut Lane, time: u32, root: Hash, cfg: &pl
 pub fn calendar(schema: &Schema, lane: &mut Lane, time: u32, cal: &calendar::Calendar) -> Result<Cause, SchemaError> {
     Ok(lane.propose(Proposal::new(CALENDAR, time, vec![], vec![], schema.write(CALENDAR, cal.to_value())?)))
 }
+
+/// The pack's vectors: sines and cosines, projected points, the dates of a calendar and the root of a small plan.
+/// Any implementation of the plan's geometry prints the same text.
+pub fn vectors() -> String {
+    use std::fmt::Write;
+    let mut out = String::new();
+    for i in 0..=100i64 {
+        let (s, c) = ball::sin_cos(ball::PI * i / 100);
+        let _ = writeln!(out, "sincos {i} {s} {c}");
+    }
+    let st = annal_det::Stream::new(0x6E0, 0);
+    for i in 0..100u64 {
+        let (x, z) = (st.below(2 * i, 20_000) as i64 - 10_000, st.below(2 * i + 1, 20_000) as i64 - 10_000);
+        let _ = writeln!(out, "ball {x} {z} {:?}", ball::to_ball(x, z, 3_189).map(|p| p.0));
+    }
+    let cal = calendar::Calendar::standard();
+    for t in [0u64, 1, 23_999, 24_000, 1_008_000, 4_032_000, 99_999_999] {
+        let _ = writeln!(out, "date {t} {:?}", cal.date(t));
+    }
+    let cfg = plan::PlanConfig { seed: 5, radius: 200, cell: 16, regions: 24, ores_per_region: 2, ore_kinds: 4, caves_per_region: 1 };
+    let p = plan::Plan::build(cfg, 1);
+    let root = p.write(&mut annal_store::dir::MemDir::default()).expect("memory takes it");
+    let _ = writeln!(out, "plan {} {} {} {:?}", root.hex(), p.centres.len(), p.mines.len(), p.graph);
+    out
+}
+
+pub fn vectors_digest() -> Hash {
+    Hash::of(vectors().as_bytes())
+}
+
+#[cfg(test)]
+mod tests {
+    /// Rewrite after a deliberate change of rules with `ANNAL_BLESS=1 cargo test -p annal-std-geo`.
+    #[test]
+    fn the_vectors_hold() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/vectors.txt");
+        let now = super::vectors();
+        if std::env::var_os("ANNAL_BLESS").is_some() {
+            std::fs::write(path, &now).unwrap();
+        }
+        assert_eq!(std::fs::read_to_string(path).expect("vectors.txt (bless with ANNAL_BLESS=1)"), now);
+    }
+}

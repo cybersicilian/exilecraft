@@ -1,0 +1,17 @@
+[package]
+name = "annal-std-culture"
+description = "Standard pack: cultures as trait vectors that drift, meet and split, language variants, and names as handles rendered from a grammar the setting supplies. No setting."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 4
+may = ["annal-det", "annal-store", "annal-model", "annal-sim"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }
+annal-model = { path = "../annal-model" }
+annal-sim = { path = "../annal-sim" }

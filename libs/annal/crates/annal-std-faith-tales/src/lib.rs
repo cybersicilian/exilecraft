@@ -111,6 +111,31 @@ pub fn retell(value: &Value, ops: &[Distortion], p: Fix, s: Stream, counter: u64
     }
 }
 
+/// The pack's vectors: a tale retold down chains of forty tellers, two hundred times, with both operators.
+pub fn vectors() -> String {
+    let ops = [Distortion::Shift(12), Distortion::Swap(vec![3, 5, 8, 13])];
+    let p = Fix::ratio(3, 10).expect("three tenths");
+    let mut out = String::new();
+    for chain in 0..200u64 {
+        let s = Stream::new(0xFA1, chain);
+        let mut v = Value::Int(s.below(0, 300) as i64);
+        let mut line = format!("{chain}");
+        for teller in 0..40u64 {
+            v = retell(&v, &ops, p, s.child(teller), teller);
+            if let Value::Int(n) = v {
+                line.push_str(&format!(" {n}"));
+            }
+        }
+        out.push_str(&line);
+        out.push('\n');
+    }
+    out
+}
+
+pub fn vectors_digest() -> annal_det::Hash {
+    annal_det::Hash::of(vectors().as_bytes())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -152,5 +177,16 @@ mod tests {
         assert!(record(&log, &schema, &mut lane, 1, 40, BURNED_IN, Value::Int(120), village.seq().unwrap()).is_ok());
         assert_eq!(record(&log, &schema, &mut lane, 1, 40, BURNED_IN, Value::Int(112), sung.seq().unwrap()), Err(ModelError::Distorted(sung.seq().unwrap())));
         assert_eq!(lane.proposals.len(), 1);
+    }
+
+    /// Rewrite after a deliberate change of rules with `ANNAL_BLESS=1 cargo test -p annal-std-faith-tales`.
+    #[test]
+    fn the_vectors_hold() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/vectors.txt");
+        let now = vectors();
+        if std::env::var_os("ANNAL_BLESS").is_some() {
+            std::fs::write(path, &now).unwrap();
+        }
+        assert_eq!(std::fs::read_to_string(path).expect("vectors.txt (bless with ANNAL_BLESS=1)"), now);
     }
 }

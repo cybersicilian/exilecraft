@@ -215,10 +215,12 @@ impl Plan {
             keys
         };
         let chunk = pages.len().div_ceil(threads.max(1)).max(1);
-        let drawn: Vec<Vec<Cell>> = std::thread::scope(|scope| {
-            let handles: Vec<_> = pages.chunks(chunk).map(|part| scope.spawn(|| part.iter().map(|k| draw_page(&cfg, &centres, &bodies, &cave_points, &cave_reach, *k)).collect::<Vec<_>>())).collect();
+        let draw = |k: &(i64, i64)| draw_page(&cfg, &centres, &bodies, &cave_points, &cave_reach, *k);
+        // One thread draws in place: WebAssembly has no threads to spawn.
+        let drawn: Vec<Vec<Cell>> = if threads <= 1 { pages.iter().map(draw).collect() } else { std::thread::scope(|scope| {
+            let handles: Vec<_> = pages.chunks(chunk).map(|part| scope.spawn(|| part.iter().map(draw).collect::<Vec<_>>())).collect();
             handles.into_iter().flat_map(|h| h.join().expect("a page panicked")).collect()
-        });
+        }) };
         let mut plan = Plan { cfg, half, centres, bodies, caves, pages: pages.into_iter().zip(drawn).collect(), graph: Vec::new(), mines: Vec::new() };
         plan.derive();
         plan

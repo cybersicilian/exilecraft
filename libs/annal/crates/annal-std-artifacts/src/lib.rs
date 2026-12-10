@@ -100,6 +100,15 @@ impl Site {
         Ok(lane.propose(Proposal::new(RUINED, time, vec![(R_SITE, self.id)], vec![because], schema.write(RUINED, Value::Nil)?)))
     }
 
+    /// People come back to a ruin, because of `because`: a new stratum is laid on the old ones.
+    pub fn reoccupy(&mut self, schema: &Schema, lane: &mut Lane, time: u32, because: Cause) -> Result<bool, SchemaError> {
+        if !self.ruined {
+            return Ok(false);
+        }
+        self.ruined = false;
+        self.lay(schema, lane, time, because)
+    }
+
     /// Makes an artifact of `form` in the open stratum, because of `because` as well as the stratum.
     pub fn make(&mut self, schema: &Schema, lane: &mut Lane, time: u32, artifact: u64, form: i64, because: Vec<Cause>) -> Result<Option<Cause>, SchemaError> {
         let Some((stratum, laid)) = self.open else { return Ok(None) };
@@ -153,7 +162,11 @@ pub fn dig<D: Dir>(log: &Log<D>, index: &Index, schema: &Schema, site: u64, as_o
         let role = |r: u32| row.roles.iter().find(|(x, _)| *x == r).map(|(_, e)| *e);
         match row.kind {
             SITE => report.founded = Some(row.seq),
-            LAID => report.strata.push(Stratum { stratum: role(R_STRATUM).unwrap_or(0), laid: row.seq, closed: None, artifacts: Vec::new() }),
+            LAID => {
+                // A stratum laid after a ruin is the place lived in again.
+                report.ruined = None;
+                report.strata.push(Stratum { stratum: role(R_STRATUM).unwrap_or(0), laid: row.seq, closed: None, artifacts: Vec::new() });
+            }
             CLOSED => {
                 if let Some(s) = report.strata.iter_mut().find(|s| Some(s.stratum) == role(R_STRATUM)) {
                     s.closed = Some(row.seq);
@@ -170,6 +183,55 @@ pub fn dig<D: Dir>(log: &Log<D>, index: &Index, schema: &Schema, site: u64, as_o
         }
     }
     Ok(report)
+}
+
+/// The pack's vectors: twenty seeded sites through two centuries of shrines, fires, rebuilding and ruin, each dug
+/// up at the end, one line per stratum.
+pub fn vectors() -> String {
+    use annal_det::Stream;
+    let schema = Schema::new(kinds()).expect("the pack's kinds");
+    let mut log = Log::open(annal_store::dir::MemDir::default()).expect("an empty log");
+    let mut out = String::new();
+    for case in 0..20u64 {
+        let s = Stream::new(0xA27, case);
+        let mut lane = Lane::new(case);
+        let mut site = Site::found(&schema, &mut lane, 0, 100 + case, case, 1_000 * (case + 1), vec![]).expect("known kinds");
+        let mut artifact = 50_000 * (case + 1);
+        for year in 1..200u32 {
+            let y = u64::from(year);
+            match s.below(y, 30) {
+                0 => {
+                    if let Some(fire) = site.destroy(&schema, &mut lane, year, 7, artifact).expect("known kinds") {
+                        if s.below(1_000 + y, 4) == 0 {
+                            site.ruin(&schema, &mut lane, year, fire).expect("known kinds");
+                            break;
+                        }
+                        site.lay(&schema, &mut lane, year, fire).expect("known kinds");
+                    }
+                }
+                1 | 2 => {
+                    artifact += 1;
+                    site.make(&schema, &mut lane, year, artifact, SHRINE, vec![]).expect("known kinds");
+                }
+                _ => {}
+            }
+        }
+        let given = annal_sim::proposal::commit(&mut log, vec![lane]).expect("a lane writes");
+        site.settle_causes(&given[0].1);
+    }
+    let rows = log.rows().expect("rows");
+    let index = Index::EMPTY.extend_with(log.dir_mut(), &schema, &rows).expect("an index");
+    for case in 0..20u64 {
+        let report = dig(&log, &index, &schema, 100 + case, u64::MAX).expect("a dig");
+        for st in &report.strata {
+            out.push_str(&format!("{case} {} {} {:?} {:?} {:?}\n", st.stratum, st.laid, st.closed, st.artifacts, report.ruined));
+        }
+    }
+    out
+}
+
+pub fn vectors_digest() -> annal_det::Hash {
+    annal_det::Hash::of(vectors().as_bytes())
 }
 
 #[cfg(test)]
@@ -203,5 +265,16 @@ mod tests {
             let why = annal_model::why(&log, s.closed.unwrap()).unwrap();
             assert_eq!(why.first().map(|r| r.kind), Some(SITE), "every stratum's end traces back to the founding");
         }
+    }
+
+    /// Rewrite after a deliberate change of rules with `ANNAL_BLESS=1 cargo test -p annal-std-artifacts`.
+    #[test]
+    fn the_vectors_hold() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/vectors.txt");
+        let now = vectors();
+        if std::env::var_os("ANNAL_BLESS").is_some() {
+            std::fs::write(path, &now).unwrap();
+        }
+        assert_eq!(std::fs::read_to_string(path).expect("vectors.txt (bless with ANNAL_BLESS=1)"), now);
     }
 }

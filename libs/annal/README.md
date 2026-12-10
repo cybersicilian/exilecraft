@@ -18,7 +18,10 @@ A crate imports only tiers at or below its own. `python3 tools/deps_check.py` ch
 | `annal-std-demography` | T4 | Cohorts and figures: settling, census, promotion, death, culling back |
 | `annal-std-faith-tales` | T4 | Faiths and conversions, tales as claims retold with distortion operators, works (ballads, chronicles) |
 | `annal-std-artifacts` | T4 | Sites, strata, artifacts, destruction and ruin; `dig` reports |
-| `annal-slice` | T4 | U6's vertical slice: the three packs over 30 regions for 300 years (`cargo test -p annal-slice -- --nocapture`) |
+| `annal-std-ecology` | T4 | Land shares, fertility and pollution; a year's harvest, clearing, abandoning and fallowing |
+| `annal-std-culture` | T4 | Cultures as bounded traits that drift, meet and split; names from a grammar held as data |
+| `annal-std-wasm` | T4 | The packs' vectors digests as a WebAssembly module; `jvm/packs.sh` checks them inside the JVM |
+| `annal-slice` | T4 | The world slice: every pack over 30 regions; `tests/slice.rs` runs 300 years, `tests/soak.rs` 3,000 (`cargo test -p annal-slice -- --nocapture`) |
 
 `laws/T<n>/` holds each tier's Curve model, `LAWS.curve` (Ian's; agents add drafts only) and `PROOF.curve`.
 

@@ -1,6 +1,6 @@
 [package]
 name = "annal-slice"
-description = "The U6 vertical slice: the standard packs composed over thirty regions and run for centuries, every ruin, shrine, ballad and chronicle traceable to events. No setting."
+description = "The vertical slice: the standard packs composed over thirty regions and run for centuries (U6) or millennia (U8 soak), every ruin, shrine, ballad and chronicle traceable to events. No setting."
 version.workspace = true
 edition.workspace = true
 license = "MIT"
@@ -8,13 +8,15 @@ publish.workspace = true
 
 [package.metadata.annal]
 tier = 4
-may = ["annal-det", "annal-store", "annal-model", "annal-sim", "annal-std-demography", "annal-std-faith-tales", "annal-std-artifacts"]
+may = ["annal-det", "annal-store", "annal-model", "annal-sim", "annal-std-ecology", "annal-std-demography", "annal-std-culture", "annal-std-faith-tales", "annal-std-artifacts"]
 
 [dependencies]
 annal-det = { path = "../annal-det" }
 annal-store = { path = "../annal-store" }
 annal-model = { path = "../annal-model" }
 annal-sim = { path = "../annal-sim" }
+annal-std-ecology = { path = "../annal-std-ecology" }
 annal-std-demography = { path = "../annal-std-demography" }
+annal-std-culture = { path = "../annal-std-culture" }
 annal-std-faith-tales = { path = "../annal-std-faith-tales" }
 annal-std-artifacts = { path = "../annal-std-artifacts" }
