@@ -17,6 +17,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 
 from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os, re, fnmatch, copy, sys
 import coin_worth  # noqa: E402  (money by worth; an emerald is 100 copper)
+import part_loot  # noqa: E402  (casts roll parts of the act's materials, #2947)
 
 REPO = _REPO
 DP = os.path.join(REPO, "datapacks/exile-progression/data")
@@ -251,6 +252,10 @@ def rewrite_entry(e, ctx):
     if is_gear(i):
         ctx.k += 1; ctx.changes.append("gear " + i)
         return sig_entry(ctx.act, w, ctx.k, (1, 2))
+    made = part_loot.with_part(e, ctx.act)  # a part cast rolls that part in one of the act's materials (#2947)
+    if made is not e and act_of(made["name"]) <= ctx.act:
+        ctx.changes.append("cast->part " + i)
+        return made
     if ns == "minecraft" and p in EMERALD:
         ctx.changes.append("emerald->coin")  # what a merchant pays, at every act (Ian, 2026-12-01)
         lo, hi = c or (1, 1)

@@ -8513,9 +8513,13 @@
    "acts": [
     0,
     1,
-    3
+    3,
+    5,
+    7
    ],
    "changes": [
+    "cast->part tconstruct:small_axe_head_cast",
+    "cast->part tconstruct:tool_binding_cast",
     "late minecraft:blade_pottery_sherd",
     "late minecraft:explorer_pottery_sherd",
     "late minecraft:iron_nugget",
@@ -8534,9 +8538,13 @@
    "acts": [
     0,
     1,
-    3
+    3,
+    5,
+    7
    ],
    "changes": [
+    "cast->part tconstruct:small_axe_head_cast",
+    "cast->part tconstruct:tool_binding_cast",
     "late minecraft:angler_pottery_sherd",
     "late minecraft:iron_nugget",
     "late minecraft:shelter_pottery_sherd",
@@ -8554,9 +8562,13 @@
    "tier": 3,
    "acts": [
     0,
-    2
+    2,
+    3,
+    5,
+    7
    ],
    "changes": [
+    "cast->part tconstruct:tool_binding_cast",
     "filler minecraft:dead_bush",
     "late minecraft:blue_stained_glass_pane",
     "late minecraft:gold_nugget",
@@ -8612,6 +8624,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:pick_head_cast",
     "late create:builders_tea",
     "late minecraft:activator_rail",
     "late minecraft:detector_rail",
@@ -8638,6 +8651,8 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:leggings_plating_cast",
+    "cast->part tconstruct:tool_binding_cast",
     "gear minecraft:diamond_horse_armor",
     "gear minecraft:silence_armor_trim_smithing_template",
     "gear minecraft:ward_armor_trim_smithing_template",
@@ -8740,6 +8755,13 @@
     5
    ],
    "changes": [
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:bow_limb_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
+    "cast->part tconstruct:small_axe_head_cast",
+    "cast->part tconstruct:small_blade_cast",
     "gear minecraft:arrow",
     "gear minecraft:netherite_upgrade_smithing_template",
     "gear minecraft:snout_armor_trim_smithing_template",
@@ -8756,6 +8778,9 @@
     5
    ],
    "changes": [
+    "cast->part tconstruct:adze_head_cast",
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_axe_head_cast",
     "gear minecraft:arrow",
     "gear minecraft:netherite_upgrade_smithing_template",
     "gear minecraft:snout_armor_trim_smithing_template"
@@ -8771,6 +8796,15 @@
     5
    ],
    "changes": [
+    "cast->part tconstruct:adze_head_cast",
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:bow_limb_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_axe_head_cast",
+    "cast->part tconstruct:small_blade_cast",
     "gear minecraft:arrow",
     "gear minecraft:netherite_upgrade_smithing_template",
     "gear minecraft:snout_armor_trim_smithing_template",
@@ -8787,6 +8821,11 @@
     5
    ],
    "changes": [
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
+    "cast->part tconstruct:small_blade_cast",
     "gear minecraft:netherite_upgrade_smithing_template",
     "gear minecraft:snout_armor_trim_smithing_template",
     "gear minecraft:spectral_arrow"
@@ -8806,6 +8845,8 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:small_blade_cast",
     "late minecraft:glow_ink_sac",
     "late minecraft:gold_ingot",
     "late minecraft:heart_of_the_sea",
@@ -8850,6 +8891,13 @@
     8
    ],
    "changes": [
+    "cast->part tconstruct:adze_head_cast",
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_blade_cast",
     "gear minecraft:diamond_horse_armor",
     "gear minecraft:golden_horse_armor",
     "gear minecraft:iron_horse_armor",
@@ -8870,6 +8918,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:small_axe_head_cast",
     "filler minecraft:rotten_flesh",
     "late minecraft:gold_nugget",
     "late minecraft:golden_apple",
@@ -9215,6 +9264,8 @@
     4
    ],
    "changes": [
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:small_blade_cast",
     "gear minecraft:golden_horse_armor",
     "gear minecraft:iron_horse_armor",
     "gear minecraft:rib_armor_trim_smithing_template"
@@ -9270,6 +9321,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:bow_limb_cast",
     "gear minecraft:arrow",
     "gear minecraft:sentry_armor_trim_smithing_template",
     "late minecraft:dark_oak_log",
@@ -9293,6 +9345,15 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:adze_head_cast",
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_axe_head_cast",
+    "cast->part tconstruct:small_blade_cast",
+    "cast->part tconstruct:tool_binding_cast",
     "gear minecraft:iron_horse_armor",
     "late minecraft:iron_block",
     "late minecraft:iron_ingot",
@@ -9343,6 +9404,10 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
     "filler minecraft:poisonous_potato",
     "filler minecraft:rotten_flesh",
     "gear minecraft:coast_armor_trim_smithing_template",
@@ -9413,6 +9478,8 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:pick_head_sand_cast",
+    "cast->part tconstruct:small_axe_head_sand_cast",
     "filler minecraft:stick",
     "late minecraft:acacia_log",
     "late minecraft:dark_oak_log",
@@ -9437,6 +9504,12 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_blade_cast",
     "gear minecraft:eye_armor_trim_smithing_template",
     "gear minecraft:golden_horse_armor",
     "gear minecraft:iron_horse_armor",
@@ -9469,6 +9542,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:pick_head_cast",
     "late minecraft:gold_ingot",
     "late minecraft:iron_ingot",
     "late minecraft:redstone",
@@ -9509,6 +9583,8 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_axe_head_cast",
     "late minecraft:bamboo_hanging_sign",
     "late minecraft:bamboo_planks",
     "late minecraft:ender_pearl",
@@ -9531,6 +9607,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:small_axe_head_cast",
     "filler minecraft:stick",
     "gear minecraft:arrow",
     "late minecraft:trial_key",
@@ -9551,6 +9628,8 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_axe_head_cast",
     "late minecraft:cake",
     "late minecraft:gold_block",
     "late minecraft:iron_block",
@@ -9573,6 +9652,8 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_axe_head_cast",
     "late minecraft:bamboo_planks",
     "late minecraft:bucket",
     "late minecraft:compass",
@@ -9668,6 +9749,9 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:bow_limb_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:small_axe_head_cast",
     "late minecraft:gold_block",
     "late minecraft:golden_apple",
     "late minecraft:iron_block",
@@ -9711,6 +9795,10 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:bow_limb_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:large_plate_cast",
+    "cast->part tconstruct:small_axe_head_cast",
     "late minecraft:golden_carrot",
     "late tconstruct:bow_limb_cast",
     "late tconstruct:chestplate_plating_cast",
@@ -9732,6 +9820,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:tool_handle_cast",
     "gear minecraft:bolt_armor_trim_smithing_template",
     "late minecraft:golden_apple",
     "late minecraft:guster_banner_pattern",
@@ -9753,6 +9842,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:pick_head_cast",
     "gear minecraft:arrow",
     "gear minecraft:tipped_arrow",
     "late minecraft:acacia_planks",
@@ -9775,6 +9865,9 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:tool_handle_cast",
     "late minecraft:iron_nugget",
     "late minecraft:map",
     "late tconstruct:chestplate_plating_cast",
@@ -9796,6 +9889,10 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:small_axe_head_cast",
+    "cast->part tconstruct:tool_handle_cast",
     "filler minecraft:rotten_flesh",
     "late minecraft:map",
     "late tconstruct:chestplate_plating_cast",
@@ -9818,6 +9915,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:helmet_plating_cast",
     "late minecraft:iron_ingot",
     "late tconstruct:helmet_plating_cast"
    ]
@@ -10008,6 +10106,7 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:small_blade_cast",
     "late tconstruct:small_blade_cast"
    ]
   },
@@ -10087,6 +10186,10 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
     "late tconstruct:boots_plating_cast",
     "late tconstruct:chestplate_plating_cast",
     "late tconstruct:helmet_plating_cast",
@@ -10126,6 +10229,8 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:adze_head_cast",
+    "cast->part tconstruct:pick_head_cast",
     "filler minecraft:stick",
     "late minecraft:iron_ingot",
     "late tconstruct:adze_head_cast",
@@ -10146,6 +10251,12 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:boots_plating_cast",
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:helmet_plating_cast",
+    "cast->part tconstruct:leggings_plating_cast",
+    "cast->part tconstruct:pick_head_cast",
+    "cast->part tconstruct:small_blade_cast",
     "gear minecraft:iron_horse_armor",
     "late minecraft:iron_ingot",
     "late tconstruct:boots_plating_cast",
@@ -10170,6 +10281,8 @@
     7
    ],
    "changes": [
+    "cast->part tconstruct:chestplate_plating_cast",
+    "cast->part tconstruct:tool_binding_cast",
     "filler minecraft:rotten_flesh",
     "gear minecraft:vex_armor_trim_smithing_template",
     "late minecraft:bucket",

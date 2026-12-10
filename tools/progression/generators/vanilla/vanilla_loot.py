@@ -14,6 +14,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import copy, json, os, re, sys
 import coin_worth  # noqa: E402  (money by worth; an emerald is 100 copper)
+import part_loot  # noqa: E402  (casts roll parts of the act's materials, #2947)
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 IDX = _IDX + "/"
@@ -246,7 +247,9 @@ def fix_entry(e, act):
         return e
     name, fs = e["name"], e.get("functions", [])
     if recast(name, act) != name:
-        return dict(e, name=recast(name, act)) if recast(name, act) else None
+        return part_loot.with_part(dict(e, name=recast(name, act)), act) if recast(name, act) else None
+    if part_loot.part_of(name):
+        return part_loot.with_part(e, act)
     if name == "minecraft:flint_and_steel":
         STATS["removed_gear"] += 1
         e = {k: v for k, v in e.items() if k != "functions"}
@@ -259,7 +262,7 @@ def fix_entry(e, act):
             return None
         e = {k: v for k, v in e.items() if k != "functions"}
         e["name"] = c
-        return e
+        return part_loot.with_part(e, act)
     if name in ("minecraft:emerald", "minecraft:emerald_block"):
         STATS["emerald"] += 1  # what a merchant pays, 100 copper an emerald, at every act (Ian, 2026-12-01)
         out = coin_worth.emerald(dict(e, functions=clean_funcs(fs)))

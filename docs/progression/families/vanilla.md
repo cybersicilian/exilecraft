@@ -157,8 +157,11 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Why: the casts standing in for vanilla gear in loot are dull; parts with act materials are better loot.
    - Where: Exile Core or Exile Tinkers; then vanilla_loot.py swaps its casts for the function (#6).
    - Done when: vanilla loot holds parts, not casts.
-   - State: function built (#127, 2026-12-09, not compiled): `exile_tinkers:random_part` (Exile Tinkers, `prefab/RandomPart`)
-     takes the table's `materials` list. Open: vanilla_loot.py still swaps casts, not this function, in 40 tables.
+   - State: done (#127, #2947, 2026-12-10, not compiled): `exile_tinkers:random_part` (Exile Tinkers, `prefab/RandomPart`)
+     takes the table's `materials` list. `tools/progression/part_loot.py` gives every part cast entry the function with
+     the act's wield-tag materials that have the part's stat type; structure_loot.py (through gen_loot) and
+     vanilla_loot.py call it, so all 40 minecraft tables that rolled casts roll parts. An entry keeps the cast's name, so
+     a part no act material makes (plating in Acts 6 and 7) stays a cast.
 8. **Mob drops by ring**
    - What: a loot condition `exile_core:act_at_least` that reads the ring act (or the mob level) where a mob died.
    - Why: a mob's static table can't follow where it died, so a zombie drops copper even in the Act 5 ring.
