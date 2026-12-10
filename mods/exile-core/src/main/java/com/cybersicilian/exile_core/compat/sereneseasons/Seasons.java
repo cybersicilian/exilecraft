@@ -41,6 +41,7 @@ public final class Seasons {
         RoomClimates.installOutdoor(Seasons::celsius);
         com.cybersicilian.exile_core.calendar.WorldCalendar.installSource(Seasons::dayOfYear);
         LocalSky.installDayOfYear(Seasons::yearClock);
+        com.cybersicilian.exile_core.calendar.WorldCalendar.installSkip(Seasons::skip);   // the sim database's catch-up (#2364)
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onHarvest);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onWildGrow);
         com.cybersicilian.exile_core.food.WildHarvest.installSeasons(Seasons::seasonTag);   // wild patches' harvest (#2390)
@@ -103,6 +104,21 @@ public final class Seasons {
     static int dayOfYear(Level level) {
         var state = SeasonHelper.getSeasonState(level);
         return state.getSeasonCycleTicks() / Math.max(1, state.getDayDuration());
+    }
+
+    /**
+     * A jump of the overworld's day time by {@code ticks} (#2364, {@code WorldCalendar.skipped}): the season clock moves
+     * as far at once, players online or not ({@code progress_season_while_offline = false} would otherwise drop the jump
+     * on an empty server), and Serene Seasons is told the jump is taken, so its own tick doesn't add it again.
+     */
+    static void skip(net.minecraft.server.level.ServerLevel overworld, long ticks) {
+        if (ticks <= 0 || !overworld.getGameRules().getBoolean(sereneseasons.api.SSGameRules.RULE_DOSEASONCYCLE)) return;
+        var saved = sereneseasons.season.SeasonHandler.getSeasonSavedData(overworld);
+        long cycle = Math.max(1, SeasonTime.ZERO.getCycleDuration());
+        saved.seasonCycleTicks = (int) Math.floorMod(saved.seasonCycleTicks + ticks, cycle);
+        saved.setDirty();
+        sereneseasons.season.SeasonHandler.lastDayTimes.put(overworld, overworld.getDayTime());
+        sereneseasons.season.SeasonHandler.sendSeasonUpdate(overworld);
     }
 
     /**

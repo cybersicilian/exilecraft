@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Transport;
+import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -189,28 +190,25 @@ public final class EconomyLink {
     /**
      * The one catch-up when a link comes up (#2364, #2196): the database ran the world's towns and clock while the
      * server was off, so the overworld's day moves forward to the database's time, never back, as one skip: the day
-     * ledger takes it as a single step, not a day at a time (the database already lived those days). Markets,
-     * treasuries and purses then come down with the round's own read ({@link #take}), before any day runs here. Off the
-     * server thread; the world is changed on it.
+     * ledger takes it as a single step, not a day at a time (the database already lived those days), and so do the
+     * season clock and the calendar ({@link WorldCalendar#skipped}), so the season outside matches the database's.
+     * Markets, treasuries and purses then come down with the round's own read ({@link #take}), before any day runs
+     * here. Off the server thread; the world is changed on it.
      */
     private static void onLink(MinecraftServer server, SpacetimeLink l, String key) throws IOException {
         Map<String, Object> w = world(l, key);
         long db = w == null ? 0 : EconomySync.num(w.get("time")).longValue();
         server.execute(() -> {
             var overworld = server.overworld();
-            long now = overworld.getDayTime(), t = catchUp(now, db);
+            long now = overworld.getDayTime(), t = CatchUp.dayTime(now, db);
             if (t > now) {
                 overworld.setDayTime(t);
                 SettlementData.get(server).setLastDay(t / 24_000L);
+                WorldCalendar.skipped(server, now, t);   // the season clock and the calendar take the same jump
                 ExileCommons.LOG.info("Economy link: the world caught up {} ticks with the economy's database", t - now);
             }
         });
         caughtUp = true;
-    }
-
-    /** The time to set on link: the database's if it is ahead, else the game's own (forward only). */
-    static long catchUp(long game, long db) {
-        return Math.max(game, db);
     }
 
     /**

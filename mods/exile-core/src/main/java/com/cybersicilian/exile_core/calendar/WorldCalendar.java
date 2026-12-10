@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.calendar.CalendarDate;
 import com.cybersicilian.exile.rules.calendar.Reckoning;
 import com.cybersicilian.exile.rules.calendar.Reckonings;
 import com.cybersicilian.exile_core.net.ToClient;
+import java.util.function.ObjLongConsumer;
 import java.util.function.ToIntFunction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +35,8 @@ public final class WorldCalendar extends SavedData {
     /** The season clock's day of the year in a level, 0 to {@code yearDays - 1}. Serene Seasons installs its own. */
     private static ToIntFunction<ServerLevel> source = level ->
             (int) Math.floorMod(level.getDayTime() / 24000L, (long) reckoning().yearDays());
+    /** Moves the season clock on by a jump of the overworld's day time; nothing without Serene Seasons (the day time is the clock). */
+    private static ObjLongConsumer<ServerLevel> skip = (level, ticks) -> {};
 
     /** Today: days since the 1st of Thaw in the Wake's year. */
     private long day;
@@ -79,6 +82,33 @@ public final class WorldCalendar extends SavedData {
     /** Called from the Serene Seasons compat: its day of the year (its sub-seasons are the months). */
     public static void installSource(ToIntFunction<ServerLevel> seasonDayOfYear) {
         source = seasonDayOfYear;
+    }
+
+    /** Called from the Serene Seasons compat: how its season clock takes a jump of the overworld's day time. */
+    public static void installSkip(ObjLongConsumer<ServerLevel> seasonSkip) {
+        skip = seasonSkip;
+    }
+
+    /**
+     * The overworld's day time was just set forward from {@code from} to {@code to} at once (#2364: a world back from
+     * being off catches up to its sim database's clock). The season clock moves as far, players online or not, and the
+     * calendar takes the jump as one step: the whole years in it are counted on at once, with no day turned for each,
+     * and the days past them turn at the next look, as any day does (at most a year's worth).
+     */
+    public static void skipped(MinecraftServer server, long from, long to) {
+        if (to <= from) return;
+        ServerLevel overworld = server.overworld();
+        skip.accept(overworld, to - from);
+        WorldCalendar c = get(server);
+        if (c.lastOfYear < 0) return;   // never looked at: the first look starts it where the clock now stands
+        int yearDays = reckoning().yearDays();
+        int crossed = Math.floorMod(source.applyAsInt(overworld) - c.lastOfYear, yearDays);
+        long days = to / 24000L - from / 24000L;
+        long years = Math.max(0L, Math.round((days - crossed) / (double) yearDays));
+        if (years > 0) {
+            c.day += years * yearDays;
+            c.setDirty();
+        }
     }
 
     public static void init(IEventBus modBus) {

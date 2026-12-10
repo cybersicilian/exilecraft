@@ -74,8 +74,10 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
   economy tick at most), and `SimClient` listens for the seasons and tells them. A clocked world never goes back: a
   save opened behind it reads its own turn's ledger (or the oldest kept) and takes in the seasons since. A game
   coming back catches up once when its link comes up (Commons `EconomyLink.onLink`, #2364): the overworld's day moves
-  forward to the database's time, never back, as one skip of the day ledger, and the round's read brings markets,
-  treasuries and purses down before any day runs here.
+  forward to the database's time, never back (`CatchUp.dayTime`, unit-tested), as one skip of the day ledger, and the
+  round's read brings markets, treasuries and purses down before any day runs here. The season clock takes the same
+  jump at once, players online or not (Core `WorldCalendar.skipped`; Serene Seasons' cycle in `compat/sereneseasons`),
+  and the calendar counts the whole years in it as one step, so the season outside matches the database's.
 - **One town economy** (2026-12-06, #2490 M1). While linked, the database is a town's only economy: Commons reads each
   person's `needs_met`, `wants_met` and `fed` back (`EconomySync.Met`, `TownWants.fromSim`, `Settlement.simFed`) and
   acts the day out. Commons' own spoilage, making and use of goods are the offline fallback and take no new rules;
