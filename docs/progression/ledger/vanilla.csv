@@ -271,9 +271,9 @@ minecraft,minecraft:turtle_egg,Turtle Egg,block,1,"Settling and Frontier rings, 
 minecraft,minecraft:mycelium,Mycelium,block,7,Foxfire Hollows (underground; the mushroom fields were retired 2026-11-30),,farming,46,keep,none,,
 minecraft,minecraft:wither_rose,Wither Rose,block,7,A mob slain by the Wither (Act 7),,farming,46,keep,none,,
 minecraft,minecraft:potted_wither_rose,Potted Wither Rose,block,7,technical block,,,,keep,none,,
-minecraft,minecraft:ochre_froglight,Ochre Froglight,block,4,"A frog eats a magma cube (Nether, Act 4)",,,,keep,none,,
-minecraft,minecraft:pearlescent_froglight,Pearlescent Froglight,block,4,"A frog eats a magma cube (Nether, Act 4)",,,,keep,none,,
-minecraft,minecraft:verdant_froglight,Verdant Froglight,block,4,"A frog eats a magma cube (Nether, Act 4)",,,,keep,none,,
+minecraft,minecraft:ochre_froglight,Ochre Froglight,block,1,"A temperate frog (vanilla or tree frog) eats a small slime (swamps) or magma cube",,,,keep,datapack,,"Act 1 light: exile_wilderness loot modifiers froglight_from_slime and froglight_from_magma_cube, frog_variant tag #exile_wilderness:temperate (#1481)"
+minecraft,minecraft:pearlescent_froglight,Pearlescent Froglight,block,1,"A warm frog (vanilla or tree frog) eats a small slime (swamps) or magma cube",,,,keep,datapack,,"Act 1 light: exile_wilderness loot modifiers froglight_from_slime and froglight_from_magma_cube, frog_variant tag #exile_wilderness:warm (#1481)"
+minecraft,minecraft:verdant_froglight,Verdant Froglight,block,1,"A cold frog (vanilla or tree frog) eats a small slime (swamps) or magma cube",,,,keep,datapack,,"Act 1 light: exile_wilderness loot modifiers froglight_from_slime and froglight_from_magma_cube, frog_variant tag #exile_wilderness:cold (#1481)"
 minecraft,minecraft:coal_ore,Coal Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_coal_ore,Deepslate Coal Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:coal,Coal,item,0,Coal ore (Act 0),,smithing,1,keep,none,,
@@ -479,7 +479,7 @@ minecraft,minecraft:heart_of_the_sea,Heart of the Sea,item,2,Buried treasure (Ac
 minecraft,minecraft:nautilus_shell,Nautilus Shell,item,1,Fishing treasure and drowned,,fishing,5,keep,none,,
 minecraft,minecraft:turtle_scute,Turtle Scute,item,1,"Baby turtles growing up, on beaches",,farming,5,keep,none,,
 minecraft,minecraft:scute,Scute,item,1,Legacy id of the turtle scute,,,,keep,none,,
-minecraft,minecraft:armadillo_scute,Armadillo Scute,item,1,"Armadillos, savanna and badlands",,farming,5,keep,none,,Wolf armor is the gear family's row
+minecraft,minecraft:armadillo_scute,Armadillo Scute,item,1,"Brushed off a grown armadillo (savanna and badlands); the brushing trains Husbandry and Farming (exile_core:brush, #1481)",,farming,5,keep,none,,"Role: the wolf armor's plates, armour for a pet (wolf armor is the gear family's row, rule 6)"
 minecraft,minecraft:goat_horn,Goat Horn,item,3,Goats on the peaks,,,,keep,none,,Goety's soul brazier takes one for an echo shard (#1666)
 minecraft,minecraft:breeze_rod,Breeze Rod,item,3,Breezes in trial chambers,,,,keep,none,,
 minecraft,minecraft:wind_charge,Wind Charge,item,3,Breeze rods,exile:alchemy_bench,alchemy,15,keep,none,,
@@ -683,11 +683,11 @@ minecraft,mob:minecraft:pufferfish,Pufferfish,mob,1,Spawns: warm oceans,,,,keep,
 minecraft,mob:minecraft:dolphin,Dolphin,mob,1,Spawns: oceans,,,,keep,none,,
 minecraft,mob:minecraft:turtle,Turtle,mob,1,Spawns: beaches,,,,keep,none,,Scutes
 minecraft,mob:minecraft:axolotl,Axolotl,mob,1,Spawns: lush caves,,,,keep,none,,
-minecraft,mob:minecraft:frog,Frog,mob,1,Spawns: swamps (Settling ring),,,,keep,none,,"verb: eats a small magma cube and leaves a froglight. Scavenged with a knife for a frog leg (Crabber's Delight), and jarred; Froglights from magma cubes"
+minecraft,mob:minecraft:frog,Frog,mob,1,Spawns: swamps (Settling ring),,,,keep,none,,"verb: raised by climate for light: eats a small slime or magma cube and leaves the froglight of its climate (warm pearlescent, cold verdant, temperate ochre; #1481). Scavenged with a knife for a frog leg (Crabber's Delight), and jarred"
 minecraft,mob:minecraft:tadpole,Tadpole,mob,1,Spawns: frogspawn,,,,keep,none,,
 minecraft,mob:minecraft:llama,Llama,mob,1,"Spawns: savanna, windswept hills",,,,keep,none,,Pack animal
 minecraft,mob:minecraft:sniffer,Sniffer,mob,1,Spawns: hatched from a sniffer egg (ocean ruins),,,,keep,none,,Digs ancient seeds
-minecraft,mob:minecraft:armadillo,Armadillo,mob,1,Spawns: savanna and badlands,,,,keep,none,,"verb: brushed for armadillo scutes, the wolf armor's plates. Caged too (#supplementaries:cage_catchable); Scutes"
+minecraft,mob:minecraft:armadillo,Armadillo,mob,1,Spawns: savanna and badlands,,,,keep,none,,"verb: brushed for armadillo scutes, the wolf armor's plates; brushing trains Husbandry and Farming (#1481). Caged too (#supplementaries:cage_catchable); Scutes"
 minecraft,mob:minecraft:allay,Allay,mob,1,Spawns: pillager outposts and mansions (caged),,,,keep,none,,"verb: fetcher: handed an item, it gathers matching drops and brings them to its note block. Jarred too (#supplementaries:jar_catchable); Item fetcher"
 minecraft,mob:minecraft:skeleton_horse,Skeleton Horse,mob,1,Spawns: lightning traps,,,,keep,none,,
 minecraft,mob:minecraft:zombie_horse,Zombie Horse,mob,1,Spawns: unused in survival,,,,keep,none,,

@@ -4,6 +4,7 @@
   "exile_core:breed": { "skill": "husbandry", "xp": 8 },
   "exile_core:shear": { "skill": "husbandry", "xp": 3 },
   "exile_core:milk": { "skill": "husbandry", "xp": 2 },
+  "exile_core:brush": { "skill": ["husbandry", "farming"], "xp": 3, "_why": "a brush drawn over a grown armadillo for a scute, at most every 10 s (event/SkillActs.onBrush, #1481). Husbandry with shearing and milking; Farming too, by Ian's card (design-calls-vanilla-systems.md item 4)" },
   "exile_core:tend_parlour": { "skill": "husbandry", "xp": 0, "per_level": 1, "_why": "a player within 6 blocks of a milking parlour's post as a round takes something: 1 per pail, fleece or egg, up to 8 (food/husbandry/Tending, #2605)" },
   "exile_core:tend_abattoir": { "skill": "husbandry", "xp": 0, "per_level": 2, "_why": "a player within 6 blocks of an abattoir's post as it kills: 2 per carcass (food/husbandry/Tending, #2605)" },
   "exile_core:mount_trophy": { "skill": "hunting", "xp": 15 },

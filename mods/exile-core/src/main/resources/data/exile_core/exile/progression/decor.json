@@ -1975,26 +1975,26 @@
     },
     {
       "id": "chipped:ad_astra_ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:ad_astra_pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:ad_astra_verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -2211,26 +2211,26 @@
     },
     {
       "id": "chipped:ancient_ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:ancient_pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:ancient_verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -3573,18 +3573,18 @@
     },
     {
       "id": "chipped:barred_ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:barred_pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -3605,10 +3605,10 @@
     },
     {
       "id": "chipped:barred_verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -17773,26 +17773,26 @@
     },
     {
       "id": "chipped:elemental_ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:elemental_pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:elemental_verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -19252,26 +19252,26 @@
     },
     {
       "id": "chipped:exposed_ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:exposed_pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:exposed_verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -21940,18 +21940,18 @@
     },
     {
       "id": "chipped:glass_ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:glass_pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -21964,10 +21964,10 @@
     },
     {
       "id": "chipped:glass_verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -36832,10 +36832,10 @@
     },
     {
       "id": "chipped:reinforced_ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -36848,10 +36848,10 @@
     },
     {
       "id": "chipped:reinforced_pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -37000,10 +37000,10 @@
     },
     {
       "id": "chipped:reinforced_verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
@@ -37840,26 +37840,26 @@
     },
     {
       "id": "chipped:round_ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:round_pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {
       "id": "chipped:round_verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "chipped:botanist_workbench"
     },
     {

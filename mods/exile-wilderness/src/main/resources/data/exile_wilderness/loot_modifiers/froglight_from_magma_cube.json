@@ -1,0 +1,21 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:entities/magma_cube"
+    },
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:damage_source_properties",
+        "predicate": {
+          "source_entity": {
+            "type": "minecraft:frog"
+          }
+        }
+      }
+    }
+  ],
+  "table": "exile_wilderness:gameplay/froglight"
+}

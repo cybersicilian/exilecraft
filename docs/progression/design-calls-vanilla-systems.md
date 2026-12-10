@@ -25,7 +25,10 @@ Each call names its owning family (`families/<family>.md`), its verb and its iss
 4. **Frogs make froglights; armadillos are brushed** (fauna). Verbs: *raise frogs by climate* (the frog's
    temperature variant sets the froglight colour, as an Act 1 light) and *brush an armadillo for scutes* (Farming
    XP). Scutes keep one role, picked in the fauna notes; wolf armor stays with the gear family under rule 6.
-   Issue [#1481](https://github.com/cybersicilian/exilecraft/issues/1481).
+   Issue [#1481](https://github.com/cybersicilian/exilecraft/issues/1481). Done (2026-12-09): a frog that eats a
+   small slime leaves the froglight of its climate, which makes it an Act 1 light (slimes share the frogs' swamps;
+   magma cubes stay a second road). Tree frogs follow the same `#exile_wilderness:frogs` list and climate tags.
+   Brushing pays Husbandry, as shearing and milking do, and Farming, as the card said.
 
 ## Bosses and arenas
 

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.Shearable;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.armadillo.Armadillo;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.Enemy;
@@ -54,6 +55,8 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
  *   <li>{@code exile_core:enchant}: enchanting at a table (Enchanting); level is the levels spent. Fired from
  *       {@code mixin.EnchantActMixin}.</li>
  *   <li>{@code exile_core:milk}: milking a cow or goat with a bucket, at most every 10 s (Husbandry, #915).</li>
+ *   <li>{@code exile_core:brush}: brushing a grown armadillo for a scute, at most every 10 s (Husbandry and Farming,
+ *       #1481).</li>
  *   <li>{@code exile_core:mount_trophy}: mounting a hunt trophy, the first of each species (Hunting, #915).</li>
  *   <li>{@code exile_core:field_dress}: a wild animal killed by your own blow with a knife in hand ({@code c:tools/knife}),
  *       dressed where it fell: Hunting, and it leaves you grimy (#910, #915).</li>
@@ -77,7 +80,7 @@ public final class SkillActs {
             MINION_KILL = act("minion_kill"), MILK = act("milk"), MOUNT_TROPHY = act("mount_trophy"),
             FIELD_DRESS = act("field_dress"), NET_CRITTER = act("net_critter"), SCOOP_BEE = act("scoop_bee"), TREAT = act("treat"),
             FIGHT_SONG = act("fight_song"), ENCHANT_BRIDGE = act("enchant_bridge"), FIRE_CANNON = act("fire_cannon"),
-            LOAD_CANNON = act("load_cannon");
+            LOAD_CANNON = act("load_cannon"), BRUSH = act("brush");
     /** A cannon pays its crew at most this often (ticks): an autocannon fires many rounds a second. */
     static final long CANNON_GAP = 20;
     /** How far from a round its cannon's seat may be: the round leaves at the muzzle, a long barrel away. */
@@ -85,6 +88,8 @@ public final class SkillActs {
     static final String CBC = "createbigcannons";
     /** Milking pays at most this often (ticks): a cow gives milk without end. */
     static final long MILK_GAP = 200;
+    /** Brushing pays at most this often (ticks): an armadillo gives scutes for as long as the brush lasts. */
+    static final long BRUSH_GAP = 200;
     public static final TagKey<EntityType<?>> MINIONS = TagKey.create(Registries.ENTITY_TYPE, act("minions"));
     static final double HORN_RANGE = 16;
     static final int HORN_MAX_FOES = 4;
@@ -199,6 +204,17 @@ public final class SkillActs {
         if (e.isCanceled() || e.getLevel().isClientSide() || !real(e.getEntity())) return;
         if (!e.getItemStack().is(Items.SHEARS) || !(e.getTarget() instanceof Shearable s) || !s.readyForShearing()) return;
         ActXpTable.award((ServerPlayer) e.getEntity(), SHEAR, type(e.getTarget()), 0);
+    }
+
+    /**
+     * A brush on a grown armadillo (#1481): checked before the brushing happens, paid for it. A gilded one is brushed
+     * for gilt instead ({@code critters.GiltBrushing} cancels the interact), so it never reaches here.
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onBrush(PlayerInteractEvent.EntityInteract e) {
+        if (e.isCanceled() || e.getLevel().isClientSide() || !real(e.getEntity()) || !e.getItemStack().is(Items.BRUSH)) return;
+        if (!(e.getTarget() instanceof Armadillo armadillo) || armadillo.isBaby()) return;
+        if (NicheActs.rationed(e.getEntity(), "brush", BRUSH_GAP)) ActXpTable.award((ServerPlayer) e.getEntity(), BRUSH, type(armadillo), 0);
     }
 
     /** A bucket on a grown cow or goat: checked before the milking happens, paid for it. */

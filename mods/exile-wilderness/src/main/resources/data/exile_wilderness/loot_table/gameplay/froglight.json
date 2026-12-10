@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pearlescent_froglight",
+          "conditions": [
+            {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "source_entity": {
+                  "type": "#exile_wilderness:frogs",
+                  "type_specific": {
+                    "type": "minecraft:frog",
+                    "variant": "#exile_wilderness:warm"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:verdant_froglight",
+          "conditions": [
+            {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "source_entity": {
+                  "type": "#exile_wilderness:frogs",
+                  "type_specific": {
+                    "type": "minecraft:frog",
+                    "variant": "#exile_wilderness:cold"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ochre_froglight",
+          "conditions": [
+            {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "source_entity": {
+                  "type": "#exile_wilderness:frogs",
+                  "type_specific": {
+                    "type": "minecraft:frog",
+                    "variant": "#exile_wilderness:temperate"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "exile_wilderness:gameplay/froglight"
+}

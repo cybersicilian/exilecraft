@@ -1,6 +1,8 @@
 {
   "replace": false,
   "entries": [
-    "exile_wilderness:cochineal"
+    "exile_wilderness:cochineal",
+    "exile_wilderness:froglight_from_slime",
+    "exile_wilderness:froglight_from_magma_cube"
   ]
 }

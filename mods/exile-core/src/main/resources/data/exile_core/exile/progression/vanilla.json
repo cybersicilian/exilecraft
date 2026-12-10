@@ -6263,7 +6263,7 @@
     },
     {
       "id": "minecraft:ochre_froglight",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -6522,7 +6522,7 @@
     },
     {
       "id": "minecraft:pearlescent_froglight",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -9360,7 +9360,7 @@
     },
     {
       "id": "minecraft:verdant_froglight",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {

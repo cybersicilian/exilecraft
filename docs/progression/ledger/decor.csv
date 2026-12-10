@@ -152,7 +152,7 @@ chipped,chipped:*quartz*,,block,4,Variant of nether quartz (Act 4) at the mason 
 chipped,chipped:*crimson*,,block,4,Variant of Nether wood (Act 4) at the carpenters table,chipped:carpenters_table,construction,22,gate,none,,
 chipped,chipped:*warped*,,block,4,Variant of Nether wood (Act 4) at the carpenters table,chipped:carpenters_table,construction,22,gate,none,,
 chipped,chipped:*shroomlight*,,block,4,Variant of shroomlight (Act 4) at the botanist workbench,chipped:botanist_workbench,construction,22,gate,none,,
-chipped,chipped:*froglight*,,block,4,"Variant of froglights (magma cubes, Act 4) at the botanist workbench",chipped:botanist_workbench,construction,22,gate,none,,
+chipped,chipped:*froglight*,,block,1,"Variant of froglights (frogs, Act 1) at the botanist workbench",chipped:botanist_workbench,construction,5,gate,none,,
 chipped,chipped:*nether_wart*,,block,4,Variant of nether wart (Act 4) at the botanist workbench,chipped:botanist_workbench,construction,22,gate,none,,
 chipped,chipped:*nether_sprouts*,,block,4,Variant of Nether plants (Act 4) at the botanist workbench,chipped:botanist_workbench,construction,22,gate,none,,
 chipped,chipped:*end_stone*,,block,8,Variant of end stone (Act 8) at the mason table,chipped:mason_table,construction,55,gate,none,,

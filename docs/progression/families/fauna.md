@@ -41,6 +41,12 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
 - **Bosses** (decided 2026-11-29, Ian): the Void Worm and the Wildfire stay as mid-bosses (`MIDBOSSES` in the table:
   ledger kind `miniboss`, no core and no ladder rung). The Wildfire keeps its crown fragments, and the crown they make
   is a vanity trophy.
+- **Froglights and scutes (#1481, design-calls-vanilla-systems item 4):** any frog in `#exile_wilderness:frogs`
+  (vanilla's and the tree frog) that eats a small slime or a magma cube leaves the froglight of its climate:
+  warm pearlescent, cold verdant, temperate ochre (`exile_wilderness` frog_variant tags `warm`, `cold`,
+  `temperate`; loot modifiers `froglight_from_slime`, `froglight_from_magma_cube`). Slimes make it an Act 1 light.
+  The armadillo scute's one role is the wolf armor's plates (armour for a pet; the armour's row is the gear
+  family's). Brushing a grown armadillo trains Husbandry and Farming (`exile_core:brush`, `event/SkillActs`).
 - **Which duplicate stays:** the dedupe list above is a default; swapping one is a one-line change in the table.
 - **Hunt trophies (#299):** nothing per species. Core's `HuntBanners` makes every species' banner from its spawn
   egg's colours, so all 196 pages' mobs have one.
