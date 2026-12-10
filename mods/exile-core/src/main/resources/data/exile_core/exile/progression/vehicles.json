@@ -2738,12 +2738,12 @@
     {
       "id": "createbigcannons:molten_cast_iron",
       "act": 1,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "createbigcannons:molten_cast_iron_bucket",
       "act": 1,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "createbigcannons:molten_nethersteel",
@@ -4259,6 +4259,11 @@
       "station": "create:mechanical_crafter"
     },
     {
+      "id": "exile_commons:road_tamper",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:arrow_turret",
       "act": 1,
       "change": "keep"
@@ -4323,7 +4328,7 @@
     },
     {
       "id": "horseman:copper_horn",
-      "act": 0,
+      "act": 3,
       "change": "gate",
       "skill": "farming",
       "level": 70

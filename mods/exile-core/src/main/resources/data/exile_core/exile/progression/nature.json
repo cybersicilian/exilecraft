@@ -19922,6 +19922,27 @@
       "level": 55
     },
     {
+      "id": "mysticalagriculture:verdigris_alloy_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:verdigris_alloy_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:verdigris_alloy_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
       "id": "mysticalagriculture:vibrant_alloy_crop",
       "act": 8,
       "change": "hide"

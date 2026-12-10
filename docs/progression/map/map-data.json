@@ -238,6 +238,15 @@
    "model": "A gaunt seven-block piglin god in tar-black linen and a gold tusked mask, a balance beam across his shoulders, heart and feather in its pans"
   },
   {
+   "rung": "5 side",
+   "act": 5,
+   "side": true,
+   "boss": "The Mother",
+   "status": "new (2026-12-10, from Vampirism, kept and layered; #3061)",
+   "verb": "Bleed her roots: cut the remains her pulse is drawing through, since a dormant one takes a quarter",
+   "model": "Vampirism's buried heart in a root-filled chamber under a vampire forest, her remains knotted through the roots"
+  },
+  {
    "rung": "6",
    "act": 6,
    "side": false,
@@ -272,6 +281,15 @@
    "status": "new (vanilla rework)",
    "verb": "Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post",
    "model": "Three skulls on an obsidian yoke, star in a cage"
+  },
+  {
+   "rung": "7 side",
+   "act": 7,
+   "side": true,
+   "boss": "The Hundredcar",
+   "status": "new (2026-12-09, Ian: a Destroyer-length burrowing worm; #3078)",
+   "verb": "Cut it short: break its couplings where they bend open, near the amber tail, since a length under 12 cars burns out and a longer one becomes a second train",
+   "model": "A boring train of a hundred gunmetal cars, 150 blocks long and 2 thick, led by a six-petal cutter crown; it swims through natural ground"
   },
   {
    "rung": "8",
@@ -463,7 +481,7 @@
   {
    "act": 4,
    "label": "4 Foundry Keeper",
-   "Melee (and Sentinel)": "◇ steel: quench, temper and fold (forging step); ◇ Scorchsteel. Sentinel: ✚ Obsidian-faced shield; ◇ slimesuit",
+   "Melee (and Sentinel)": "◇ steel: quench, temper and fold (forging step); ◇ Scorchsteel. Sentinel: ✓ Obsidian-faced shield; ◇ slimesuit",
    "Ranged (and Trapper, Rogue)": "trophy ✚ Keeper's mould (Rogue); ◇ Create: Gunsmithing guns",
    "Magic (and Healer)": "◇ Cinder wand, Ember brazier",
    "Summoning (and Bard)": "◇ Ember imp; ◇ Conductor's baton; ◇ Frost spire sentry (act set here); ✚ Lute (Bard)"
@@ -488,7 +506,7 @@
    "act": 7,
    "label": "7 The Wither",
    "Melee (and Sentinel)": "◇ Starsteel spends Resonance; ✚ Flail",
-   "Ranged (and Trapper, Rogue)": "✚ Repeater; ✚ Wireless resupply",
+   "Ranged (and Trapper, Rogue)": "✚ Repeater; ✓ Wireless resupply",
    "Magic (and Healer)": "◇ legendary ink, Starcharm; trophy ✚ Starheart focus (Healer)",
    "Summoning (and Bard)": "◇ Stone warden (it taunts: Summoning's guard); ◇ Storm coil sentry (act set here)"
   },
@@ -916,7 +934,7 @@
    "material": "Verdigris alloy",
    "act": 3,
    "acts": "3",
-   "role": "Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934",
+   "role": "Sunfed: stronger in clear daylight, on blades and plating (the Mossback Engine's drop; built in #934)",
    "where": "gear",
    "status": "ok (C3 applied)"
   },
@@ -1476,9 +1494,9 @@
    "material": "Osmium",
    "act": 8,
    "acts": "8",
-   "role": "Open (#1507). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium",
-   "where": "-",
-   "status": "open: needs its verb"
+   "role": "Contacts and pivots that never wear: the Bedrock Extractor's drill string turns on an osmium pivot, and the laser receiver's beam contacts are osmium. The opposite of graphite's contacts, which wear (C13). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium",
+   "where": "machine",
+   "status": "ok (#1507; default from the Mekanism audit, docs/multiblocks.md)"
   },
   {
    "material": "Uranium",
@@ -1487,6 +1505,14 @@
    "role": "Fission fuel",
    "where": "world",
    "status": "ok"
+  },
+  {
+   "material": "Radon",
+   "act": 8,
+   "acts": "8",
+   "role": "Light from decay: the gas that glows in radon lamps and the siren light. Its world form is Alex's Caves' bottle of radon, filled over the Toxic Caves' geothermal vents; that bottle is radon's pack item, ChemLib's radon its square on the chart (element-name rule)",
+   "where": "world",
+   "status": "ok (#1371)"
   },
   {
    "material": "Fluorite",
@@ -4985,6 +5011,47 @@
    ]
   },
   {
+   "id": "exile_commons:road_tamper",
+   "family": "exile",
+   "mod": "exile_commons",
+   "modName": "Exile Commons",
+   "name": "The road tamper and the shared road surfaces",
+   "pillar": "move",
+   "act": 0,
+   "role": "Lays road one tile a use from the material you carry (gravel, paving, flagstone, pavers; a dirt path with none), from the same surface table town roads pave from (#1465).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Construction XP per tile tamped",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "mcwpaths:paths",
+     "via": "hook",
+     "what": "Macaw's path, paving and flagstone blocks are the surfaces laid",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "stoneworks:stone_forms",
+     "via": "hook",
+     "what": "Stoneworks pavers for stone Macaw's has no paving for",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "via_romana:roads",
+     "via": "hook",
+     "what": "tamped tiles are path blocks, so a tamped road charts at full quality when walked with the charting map (#1465)"
+    }
+   ]
+  },
+  {
    "id": "exile_core:act_staging",
    "family": "exile",
    "mod": "exile_core",
@@ -6316,6 +6383,11 @@
      "to": "exile_core:chemistry",
      "via": "gate",
      "what": "Chemistry"
+    },
+    {
+     "to": "exile_commons:road_tamper",
+     "via": "gate",
+     "what": "Construction XP per tile tamped"
     },
     {
      "to": "exile_tinkers:assembly",
@@ -10748,6 +10820,11 @@
      "to": "blockrunner:road_speeds",
      "via": "host",
      "what": "pavings and path slabs in the speed tags"
+    },
+    {
+     "to": "exile_commons:road_tamper",
+     "via": "hook",
+     "what": "Macaw's path, paving and flagstone blocks are the surfaces laid"
     }
    ]
   },
@@ -13527,6 +13604,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_commons:road_tamper",
+     "via": "hook",
+     "what": "Stoneworks pavers for stone Macaw's has no paving for"
+    },
     {
      "to": "goety:decor",
      "via": "material",
@@ -19781,6 +19863,13 @@
      "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "exile_commons:road_tamper",
+     "via": "hook",
+     "what": "tamped tiles are path blocks, so a tamped road charts at full quality when walked with the charting map (#1465)",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": []
@@ -25493,7 +25582,7 @@
    "pillar": "move",
    "act": 4,
    "role": "The digging heads of the Act 4 skid steer and excavator: work vehicles that move earth into stockpiles.",
-   "gap": "#381",
+   "gap": "",
    "takes": [
     {
      "from": "offroad:wheels",
@@ -29016,6 +29105,11 @@
      "what": "an Enderic Laser's beam: one stock laser does an item about every 2 s"
     },
     {
+     "to": "exile_core:teleporter_pads",
+     "via": "power",
+     "what": "an Enderic Laser's beam on each pad's port: twenty seconds of laser a body and a tick a block to send, five seconds to catch"
+    },
+    {
      "to": "exile_core:belt_pulleys",
      "via": "power",
      "what": "the beam pulley's laser and the Lumen Lens's superconductor (Acts 7-9)"
@@ -30467,6 +30561,27 @@
      "from": "create:logistics",
      "via": "carry",
      "what": "belts, funnels and pipes reach through the shell's ports",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "exile_core:teleporter_pads",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Teleporter pads",
+   "pillar": "move",
+   "act": 9,
+   "role": "Send a body between two built pads (#2345, after Mekanism's teleporter): matching keys in two formed pads' sockets pair them within one world; a use on a pad sends every living body on it to the other, at a high laser cost to both. Pads are fixed and there is no portable teleporter, so roads, trains and airships stay the everyday way.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "an Enderic Laser's beam on each pad's port: twenty seconds of laser a body and a tick a block to send, five seconds to catch",
      "known": true,
      "optional": false
     }
@@ -31926,7 +32041,18 @@
     "gate": "Second Starfall (Act 9): titanium alloy; Engineering 65",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Cross by pad: two formed teleporter pads keyed alike send the bodies standing on one to the other, each pad fed by its own laser at a high cost; fixed pads, so roads, trains and airships stay the everyday way.",
+      "materials": [],
+      "gate": "Two pads, each a quartz pad, glass coils and an iron ring struck with any hammer, and an Enderic Laser on each port",
+      "by": [
+       "exile_core:teleporter_pads"
+      ],
+      "status": "wired",
+      "issue": "#2345"
+     }
+    ]
    },
    "10": {
     "verb": "Ride the Gearward's machinery: turning gear blocks carry you like Create belts, and gusts throw you unless heavy armour holds you or wings ride them.",
@@ -32368,7 +32494,7 @@
      "nullium"
     ],
     "gate": "The Hollow Star's Nullium",
-    "status": "designed",
+    "status": "built",
     "issue": "#1077",
     "also": null
    }
@@ -32816,177 +32942,259 @@
     "to": "oritech",
     "how": "The one ore chain: the same five steps at three tiers (by hand, Create, Oritech), each recovering more per ore. A Create crushing line hands its crushed ore to Oritech's fragment forge or pulverizer mid-chain, worth what the raw ore is, so Create drills and crushing wheels stay the front end of an Oritech refinery (part hand-off below).",
     "issue": "#759"
+   },
+   {
+    "kind": "product",
+    "by": "create:filling",
+    "to": "ae2:charged_certus_quartz_crystal",
+    "why": "Magic seam 5 (#558): a Create spout fills certus with 100 mB of Liquid Resonance; charged certus is Resonium in certus, and no FE charger makes it."
+   },
+   {
+    "kind": "part",
+    "from": "ae2:charged_certus_quartz_crystal",
+    "to": "exile_core:resonance_coil",
+    "why": "Magic seam 2 (#558): the Resonance Coil holds its Resonance in charged certus, beside an Oritech magnetic coil."
+   },
+   {
+    "kind": "product",
+    "by": "oritech:particle_collision",
+    "to": "celestech:stardust",
+    "why": "Magic seam 6 (#558): the accelerator collides each space find with charged certus into stardust, its one route."
+   },
+   {
+    "kind": "flow",
+    "carrier": "fluid",
+    "from": "create",
+    "to": "create_enchantment_industry",
+    "how": "Create pipes, tanks and spouts carry Liquid Resonance from the Act 3 refining onward (the Resonance Bridge, magic-roots.md).",
+    "issue": "#558"
+   },
+   {
+    "kind": "flow",
+    "carrier": "fluid",
+    "from": "create_enchantment_industry",
+    "to": "ars_nouveau",
+    "how": "A pipe fills a Source jar with Liquid Resonance, and the jar feeds Ars spell turrets beside a production line (magic seam 1).",
+    "issue": "#558"
+   },
+   {
+    "kind": "flow",
+    "carrier": "fluid",
+    "from": "create_enchantment_industry",
+    "to": "botania",
+    "how": "A pipe fills a mana pool through its fluid face (the Resonance Bridge).",
+    "issue": "#558"
+   },
+   {
+    "kind": "flow",
+    "carrier": "fluid",
+    "from": "create_enchantment_industry",
+    "to": "neovitae",
+    "how": "A pipe fills the blood altar's basin through its fluid face (the Resonance Bridge).",
+    "issue": "#558"
+   },
+   {
+    "kind": "flow",
+    "carrier": "FE",
+    "from": "create_enchantment_industry",
+    "to": "oritech",
+    "how": "A Resonance Coil burns piped Liquid Resonance into FE on every face, one way only (magic seam 2, 50 FE per mB).",
+    "issue": "#558"
+   },
+   {
+    "kind": "flow",
+    "carrier": "items",
+    "from": "ae2",
+    "to": "botania",
+    "how": "AE2 pattern providers and Create funnels drop a pattern's inputs into the mana pool (magic seam 4, checked in game).",
+    "issue": "#558"
+   },
+   {
+    "kind": "flow",
+    "carrier": "items",
+    "from": "ae2",
+    "to": "ars_nouveau",
+    "how": "AE2 pattern providers fill the enchanting apparatus's pedestals (magic seam 4, checked in game).",
+    "issue": "#558"
+   },
+   {
+    "kind": "flow",
+    "carrier": "items",
+    "from": "ae2",
+    "to": "neovitae",
+    "how": "AE2 pattern providers feed the blood altar (magic seam 4, checked in game).",
+    "issue": "#558"
    }
   ]
  },
  "stats": {
   "matrix": {
-   "subsystems": 521,
-   "links": 1798,
+   "subsystems": 523,
+   "links": 1803,
    "mods": 265
   },
   "ledger": {
-   "rows": 25423,
+   "rows": 25499,
    "byChange": {
-    "keep": 12103,
-    "loot": 537,
-    "cut": 5870,
-    "hide": 2471,
-    "merge": 1218,
-    "retag": 50,
-    "recipe": 1754,
-    "config": 86,
-    "gate": 854,
-    "hook": 314,
-    "worldgen": 166
+    "keep": 12488,
+    "loot": 547,
+    "cut": 5471,
+    "hide": 2562,
+    "merge": 1227,
+    "retag": 52,
+    "recipe": 1709,
+    "config": 95,
+    "gate": 873,
+    "hook": 304,
+    "worldgen": 171
    },
    "byActChange": {
     "1": {
-     "keep": 2392,
-     "merge": 247,
-     "hook": 42,
-     "hide": 453,
-     "recipe": 420,
-     "loot": 61,
+     "keep": 2484,
+     "merge": 236,
+     "recipe": 435,
+     "hook": 37,
+     "hide": 462,
+     "loot": 62,
      "worldgen": 27,
      "retag": 13,
-     "gate": 73,
+     "gate": 74,
      "config": 4,
      "cut": 8
     },
     "2": {
-     "loot": 68,
-     "merge": 100,
-     "keep": 1206,
-     "recipe": 123,
-     "hide": 63,
-     "worldgen": 19,
-     "config": 13,
-     "hook": 34,
-     "gate": 66,
-     "cut": 4,
-     "retag": 1
+     "loot": 71,
+     "merge": 108,
+     "keep": 1238,
+     "hook": 35,
+     "worldgen": 21,
+     "recipe": 127,
+     "retag": 2,
+     "config": 14,
+     "gate": 67,
+     "hide": 74,
+     "cut": 4
     },
     "4": {
      "loot": 140,
      "merge": 100,
-     "recipe": 212,
-     "keep": 1023,
+     "recipe": 203,
+     "keep": 1041,
      "worldgen": 17,
      "cut": 5,
-     "hide": 94,
-     "gate": 115,
-     "hook": 25,
+     "hide": 104,
+     "gate": 122,
+     "hook": 27,
      "config": 14,
      "retag": 1
     },
     "5": {
-     "loot": 81,
-     "keep": 734,
-     "hide": 172,
+     "loot": 85,
+     "keep": 783,
+     "hide": 178,
      "retag": 3,
-     "recipe": 88,
-     "config": 13,
-     "merge": 47,
-     "gate": 66,
-     "hook": 35,
-     "worldgen": 21
+     "recipe": 93,
+     "config": 14,
+     "merge": 48,
+     "gate": 78,
+     "hook": 31,
+     "worldgen": 24
     },
     "8": {
      "loot": 26,
-     "keep": 577,
-     "recipe": 54,
+     "keep": 592,
+     "recipe": 53,
      "gate": 155,
-     "hide": 149,
+     "hide": 153,
      "worldgen": 23,
-     "hook": 24,
+     "hook": 23,
      "config": 6,
      "merge": 87,
      "cut": 10,
      "retag": 2
     },
     "cut": {
-     "cut": 5815
+     "cut": 5415
     },
     "0": {
-     "hide": 1108,
-     "keep": 3946,
-     "merge": 464,
-     "loot": 52,
-     "hook": 27,
-     "config": 24,
-     "recipe": 486,
-     "cut": 18,
-     "gate": 9,
-     "retag": 14,
+     "hide": 1142,
+     "keep": 4010,
+     "merge": 475,
+     "hook": 20,
+     "loot": 53,
+     "config": 31,
+     "retag": 15,
+     "recipe": 420,
+     "cut": 19,
+     "gate": 8,
      "worldgen": 28
     },
     "3": {
-     "keep": 1172,
-     "merge": 70,
-     "recipe": 165,
-     "gate": 115,
-     "hide": 240,
+     "keep": 1200,
+     "merge": 72,
+     "recipe": 170,
+     "gate": 116,
+     "hide": 252,
      "loot": 43,
      "worldgen": 20,
-     "hook": 32,
+     "hook": 31,
      "cut": 3,
      "config": 10,
      "retag": 10
     },
     "6": {
-     "keep": 328,
+     "keep": 385,
      "retag": 1,
-     "loot": 31,
+     "loot": 32,
      "recipe": 46,
      "gate": 26,
      "worldgen": 7,
-     "hook": 15,
-     "hide": 12,
+     "hook": 21,
+     "hide": 14,
      "merge": 2,
      "config": 1
     },
     "7": {
-     "keep": 432,
+     "keep": 451,
      "loot": 35,
-     "hide": 137,
-     "recipe": 97,
+     "hide": 141,
+     "recipe": 98,
      "worldgen": 4,
-     "hook": 21,
-     "gate": 48,
+     "hook": 20,
+     "gate": 46,
      "config": 1,
      "cut": 2,
-     "merge": 77,
+     "merge": 75,
      "retag": 4
     },
     "9": {
      "hook": 28,
-     "keep": 222,
-     "recipe": 45,
+     "keep": 231,
+     "recipe": 46,
      "retag": 1,
-     "hide": 42,
+     "hide": 41,
      "gate": 143,
      "merge": 23,
      "cut": 5
     },
     "10": {
      "hook": 31,
+     "keep": 73,
      "gate": 38,
      "hide": 1,
-     "keep": 71,
      "merge": 1,
      "recipe": 18
     }
    },
    "byFamilyAct": {
     "accessories": {
-     "1": 59,
-     "2": 40,
+     "1": 60,
+     "2": 42,
      "4": 8,
      "5": 3,
      "8": 4,
      "0": 8,
-     "3": 3,
+     "3": 4,
      "6": 1
     },
     "aether": {
@@ -32994,6 +33202,13 @@
      "6": 16,
      "7": 13,
      "0": 2
+    },
+    "afflictions": {
+     "5": 57,
+     "2": 39,
+     "0": 20,
+     "3": 1,
+     "1": 1
     },
     "ars": {
      "3": 137,
@@ -33012,23 +33227,23 @@
      "1": 93,
      "6": 6,
      "7": 2,
+     "5": 5,
      "2": 5,
      "4": 7,
-     "8": 4,
-     "5": 3
+     "8": 4
     },
     "bosses": {
-     "5": 113,
-     "0": 115,
-     "3": 101,
+     "5": 114,
+     "0": 113,
+     "3": 100,
      "1": 107,
      "6": 14,
      "4": 51,
      "8": 35,
-     "2": 70,
-     "7": 22,
+     "2": 71,
+     "7": 23,
      "9": 14,
-     "10": 15
+     "10": 16
     },
     "botania": {
      "3": 83,
@@ -33047,19 +33262,25 @@
      "7": 1,
      "0": 8
     },
+    "burnt": {
+     "0": 34,
+     "1": 6,
+     "3": 1
+    },
     "computers": {
      "3": 22,
      "4": 7
     },
     "create-core": {
-     "0": 160,
+     "0": 161,
      "1": 320,
-     "4": 111,
+     "4": 109,
      "2": 108,
      "5": 32,
      "3": 9,
-     "7": 14,
-     "8": 23,
+     "7": 15,
+     "8": 25,
+     "9": 1,
      "6": 6
     },
     "create-power": {
@@ -33073,10 +33294,10 @@
      "7": 17
     },
     "decor": {
-     "0": 1168,
-     "1": 924,
+     "0": 1110,
+     "1": 982,
      "2": 32,
-     "4": 259,
+     "4": 258,
      "5": 13,
      "3": 60,
      "6": 1,
@@ -33092,18 +33313,18 @@
      "8": 42
     },
     "dragons": {
-     "5": 59,
+     "5": 66,
      "0": 15,
-     "8": 20,
-     "3": 26,
-     "2": 30,
-     "4": 4,
-     "6": 8
+     "8": 24,
+     "3": 29,
+     "2": 32,
+     "6": 10,
+     "4": 5
     },
     "explosives": {
      "1": 7,
      "2": 4,
-     "3": 1,
+     "3": 2,
      "4": 1
     },
     "factory-sim": {
@@ -33119,43 +33340,43 @@
      "2": 1
     },
     "fauna": {
-     "0": 294,
+     "0": 297,
      "1": 151,
-     "4": 7,
-     "5": 31,
-     "3": 142,
+     "4": 15,
+     "5": 40,
+     "3": 155,
      "8": 13,
-     "2": 72,
+     "2": 76,
      "6": 5,
      "9": 1
     },
     "fishing": {
-     "0": 193,
+     "0": 194,
      "3": 11,
      "6": 3,
      "10": 38,
      "8": 16,
      "5": 20,
-     "2": 156,
+     "2": 155,
      "1": 18,
      "4": 5,
      "7": 2,
      "9": 1
     },
     "food": {
-     "1": 462,
+     "1": 461,
      "3": 634,
      "4": 114,
      "0": 772,
      "8": 72,
-     "2": 602,
+     "2": 604,
      "6": 38,
      "7": 1,
      "5": 90,
      "9": 1
     },
     "frameworks": {
-     "0": 21,
+     "0": 22,
      "3": 13,
      "1": 17,
      "7": 6,
@@ -33164,17 +33385,17 @@
      "5": 6
     },
     "gear": {
-     "1": 209,
-     "0": 336,
-     "4": 114,
-     "8": 57,
-     "6": 34,
-     "5": 65,
-     "2": 69,
-     "3": 63,
-     "7": 26,
-     "9": 36,
-     "10": 15
+     "1": 216,
+     "0": 321,
+     "4": 122,
+     "8": 56,
+     "6": 35,
+     "5": 63,
+     "2": 74,
+     "3": 80,
+     "10": 16,
+     "7": 34,
+     "9": 40
     },
     "goety": {
      "5": 254,
@@ -33186,19 +33407,19 @@
      "2": 1
     },
     "guns": {
+     "3": 12,
      "2": 28,
-     "4": 14,
-     "3": 11,
+     "4": 16,
      "5": 4,
      "0": 10,
      "1": 10
     },
     "hunt": {
-     "2": 33,
-     "5": 13,
-     "3": 11,
-     "4": 12,
-     "8": 12,
+     "2": 36,
+     "5": 16,
+     "3": 14,
+     "4": 15,
+     "8": 15,
      "1": 3,
      "0": 6
     },
@@ -33215,7 +33436,7 @@
      "8": 9
     },
     "late-tech": {
-     "7": 146,
+     "7": 149,
      "8": 247,
      "9": 204,
      "0": 1,
@@ -33231,7 +33452,7 @@
      "6": 1
     },
     "lockpicking": {
-     "1": 3,
+     "1": 4,
      "4": 1
     },
     "magic": {
@@ -33248,56 +33469,65 @@
     },
     "materials": {
      "0": 50,
-     "3": 41,
+     "3": 40,
      "9": 55,
-     "7": 62,
-     "8": 35,
-     "1": 137,
+     "7": 60,
+     "8": 34,
+     "1": 131,
      "5": 43,
      "2": 51,
-     "4": 42,
+     "4": 41,
      "6": 4
     },
     "nature": {
-     "0": 549,
-     "4": 55,
-     "1": 124,
-     "8": 216,
-     "2": 50,
-     "3": 37,
-     "7": 231,
-     "5": 15,
-     "6": 2,
+     "0": 585,
+     "4": 62,
+     "1": 150,
+     "8": 221,
+     "2": 55,
+     "3": 39,
+     "7": 240,
+     "5": 20,
+     "6": 5,
      "10": 21,
-     "9": 47
+     "9": 51
     },
     "nether": {
      "4": 18,
      "5": 4
     },
     "nuclear": {
-     "8": 56,
-     "0": 7
+     "8": 55,
+     "0": 8,
+     "4": 1
     },
     "pastimes": {
      "0": 18,
      "2": 7,
      "1": 10,
-     "3": 4,
+     "3": 6,
      "4": 2
     },
     "quark": {
      "0": 200,
-     "1": 134,
+     "1": 132,
      "8": 15,
-     "4": 38,
-     "3": 4,
+     "4": 39,
+     "3": 5,
      "2": 11,
      "5": 1
     },
+    "seamless-ores": {
+     "0": 18,
+     "1": 4,
+     "2": 3,
+     "3": 1,
+     "6": 1,
+     "4": 2
+    },
     "storage": {
-     "7": 110,
-     "8": 47,
+     "7": 108,
+     "8": 50,
      "1": 30,
      "9": 29,
      "0": 12,
@@ -33306,11 +33536,16 @@
      "6": 3,
      "2": 1
     },
+    "the-sift": {
+     "6": 57,
+     "0": 5,
+     "8": 1
+    },
     "twilight": {
      "4": 289,
      "0": 39,
      "1": 9,
-     "5": 82,
+     "5": 74,
      "6": 58,
      "7": 46
     },
@@ -33321,31 +33556,32 @@
     },
     "vanilla": {
      "0": 355,
-     "1": 238,
-     "4": 78,
-     "3": 39,
+     "1": 242,
+     "4": 75,
+     "3": 40,
      "8": 28,
      "2": 39,
      "7": 7,
-     "6": 20,
+     "6": 21,
      "5": 23
     },
     "vehicles": {
+     "3": 91,
      "0": 43,
-     "3": 90,
-     "4": 76,
-     "5": 35,
+     "4": 78,
+     "5": 38,
      "8": 19,
-     "1": 25,
+     "1": 28,
      "2": 3,
      "7": 6,
-     "9": 4
+     "9": 4,
+     "6": 1
     },
     "vitae": {
      "5": 19,
-     "7": 40,
+     "7": 41,
      "0": 13,
-     "8": 8,
+     "8": 9,
      "3": 6,
      "4": 4,
      "6": 4,
@@ -33361,7 +33597,8 @@
      "7": 8,
      "0": 3,
      "2": 8,
-     "10": 16
+     "10": 16,
+     "8": 1
     },
     "weathering": {
      "0": 99,

@@ -1328,42 +1328,42 @@
     {
       "id": "vampirism:holy_water_bottle",
       "act": 5,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "vampirism:holy_water_bottle_enhanced",
       "act": 5,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "vampirism:holy_water_bottle_normal",
       "act": 5,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "vampirism:holy_water_bottle_ultimate",
       "act": 5,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "vampirism:holy_water_splash_bottle",
       "act": 5,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "vampirism:holy_water_splash_bottle_enhanced",
       "act": 5,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "vampirism:holy_water_splash_bottle_normal",
       "act": 5,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "vampirism:holy_water_splash_bottle_ultimate",
       "act": 5,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "vampirism:human_heart",
@@ -2550,7 +2550,7 @@
     {
       "id": "werewolves:oil_bottle",
       "act": 2,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "werewolves:pelt",

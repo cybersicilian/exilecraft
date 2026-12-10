@@ -16362,71 +16362,7 @@
       "required": false
     },
     {
-      "id": "create_new_age:advanced_solar_heating_plate",
-      "required": false
-    },
-    {
-      "id": "create_new_age:basic_solar_heating_plate",
-      "required": false
-    },
-    {
-      "id": "create_new_age:carbon_brushes",
-      "required": false
-    },
-    {
-      "id": "create_new_age:electrical_connector",
-      "required": false
-    },
-    {
-      "id": "create_new_age:generator_coil",
-      "required": false
-    },
-    {
-      "id": "create_new_age:heat_pipe",
-      "required": false
-    },
-    {
-      "id": "create_new_age:heat_pump",
-      "required": false
-    },
-    {
-      "id": "create_new_age:heater",
-      "required": false
-    },
-    {
-      "id": "create_new_age:incomplete_enchanted_golden_apple",
-      "required": false
-    },
-    {
-      "id": "create_new_age:lamp_post",
-      "required": false
-    },
-    {
-      "id": "create_new_age:radioactive_thorium",
-      "required": false
-    },
-    {
       "id": "create_new_age:reactor_fuel_acceptor",
-      "required": false
-    },
-    {
-      "id": "create_new_age:reactor_rod",
-      "required": false
-    },
-    {
-      "id": "create_new_age:stirling_engine",
-      "required": false
-    },
-    {
-      "id": "create_new_age:street_light",
-      "required": false
-    },
-    {
-      "id": "create_new_age:thorium",
-      "required": false
-    },
-    {
-      "id": "create_new_age:thorium_ore",
       "required": false
     },
     {
@@ -28326,6 +28262,10 @@
       "required": false
     },
     {
+      "id": "exile_core:dart_trap",
+      "required": false
+    },
+    {
       "id": "exile_core:date_palm_branch",
       "required": false
     },
@@ -28919,6 +28859,14 @@
     },
     {
       "id": "exile_scp:composer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:pest_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:power_leech_spawn_egg",
       "required": false
     },
     {
@@ -46138,6 +46086,22 @@
       "required": false
     },
     {
+      "id": "monsterexpansion:ignathos_boots",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:ignathos_chestplate",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:ignathos_helmet",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:ignathos_leggings",
+      "required": false
+    },
+    {
       "id": "monsterexpansion:iron_mace",
       "required": false
     },
@@ -46146,11 +46110,75 @@
       "required": false
     },
     {
+      "id": "monsterexpansion:leivekilth_boots",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:leivekilth_chestplate",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:leivekilth_helmet",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:leivekilth_leggings",
+      "required": false
+    },
+    {
       "id": "monsterexpansion:netherite_mace",
       "required": false
     },
     {
       "id": "monsterexpansion:netherite_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rakoth_boots",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rakoth_chestplate",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rakoth_helmet",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rakoth_leggings",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rhyza_boots",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rhyza_chestplate",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rhyza_helmet",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rhyza_leggings",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:skrythe_boots",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:skrythe_chestplate",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:skrythe_helmet",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:skrythe_leggings",
       "required": false
     },
     {
@@ -52247,6 +52275,10 @@
     },
     {
       "id": "nuclearscience:heatexchanger",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:iodinesolution",
       "required": false
     },
     {
@@ -68482,6 +68514,38 @@
       "required": false
     },
     {
+      "id": "vampirism:holy_water_bottle",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_bottle_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_bottle_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_bottle_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_splash_bottle",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_splash_bottle_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_splash_bottle_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_splash_bottle_ultimate",
+      "required": false
+    },
+    {
       "id": "vampirism:hunter_axe",
       "required": false
     },
@@ -69147,6 +69211,10 @@
     },
     {
       "id": "werewolves:injection_un_werewolf",
+      "required": false
+    },
+    {
+      "id": "werewolves:oil_bottle",
       "required": false
     },
     {

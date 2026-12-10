@@ -18,10 +18,10 @@
     },
     {
       "id": "apotheosis:augmenting_table",
-      "act": 5,
+      "act": 9,
       "change": "keep",
       "skill": "arcana",
-      "level": 30,
+      "level": 65,
       "station": "exile:arcana_bench"
     },
     {
@@ -80,7 +80,7 @@
     {
       "id": "apotheosis:gem_case",
       "act": 2,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 10,
       "station": "exile:workbench"
@@ -286,7 +286,7 @@
     },
     {
       "id": "apotheosis:god_fused_pearl",
-      "act": 8,
+      "act": 9,
       "change": "keep"
     },
     {
@@ -396,10 +396,10 @@
     },
     {
       "id": "apotheosis:reforging_table",
-      "act": 4,
+      "act": 6,
       "change": "keep",
       "skill": "smithing",
-      "level": 22,
+      "level": 38,
       "station": "exile:forge"
     },
     {
@@ -412,7 +412,7 @@
     },
     {
       "id": "apotheosis:sigil_of_enhancement",
-      "act": 5,
+      "act": 9,
       "change": "keep"
     },
     {
@@ -1411,7 +1411,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/ankle_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/apron",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/archers_glove",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/arm_wraps",
       "act": 0,
       "change": "keep"
     },
@@ -1421,7 +1436,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bandana",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/bandolier",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bangles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bead_necklace",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/belt",
       "act": 0,
       "change": "keep"
     },
@@ -1431,7 +1466,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bicorne",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/blindfold",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/blouse",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bonnet",
       "act": 0,
       "change": "keep"
     },
@@ -1441,12 +1491,67 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bow_tie",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bowler",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bracers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/breeches",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/buckled_shoes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cardigan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cassock",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chain",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chain_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chaperon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chaps",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/choker",
       "act": 0,
       "change": "keep"
     },
@@ -1461,7 +1566,57 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/coif",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/coin_purse",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/coronet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/corset",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/corset_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cravat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/deerstalker",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/doublet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/dress",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/duster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/earrings",
       "act": 0,
       "change": "keep"
     },
@@ -1476,7 +1631,42 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/feathered_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fez",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fingerless_gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/flat_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/flower_crown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/foot_wraps",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fox_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/frock_coat",
       "act": 0,
       "change": "keep"
     },
@@ -1486,7 +1676,67 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/fur_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_collar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_leggings",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/fur_mantle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gambeson",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/goggles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/greatcoat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hair_bow",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/half_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hand_wraps",
       "act": 0,
       "change": "keep"
     },
@@ -1501,7 +1751,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/hip_scarf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hobnail_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/hood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hose",
       "act": 0,
       "change": "keep"
     },
@@ -1521,7 +1786,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/key_ring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/kilt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/lab_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/lace_cuffs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/laurel",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/layered_skirt",
       "act": 0,
       "change": "keep"
     },
@@ -1531,7 +1821,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/leggings",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/locket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/loincloth",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/long_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/long_gloves",
       "act": 0,
       "change": "keep"
     },
@@ -1541,7 +1851,112 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/mittens",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/moccasins",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/monocle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/neckerchief",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/nightcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/nose_ring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/obi",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/oilskin_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/overalls",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/patched_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pattens",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pendant",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/plague_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pleated_skirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pointed_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pointed_shoes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/poncho",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/porcelain_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pouch_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/powder_horn",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/riding_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/rings",
       "act": 0,
       "change": "keep"
     },
@@ -1551,7 +1966,37 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/rope_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/round_shades",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/ruff",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/sandals",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sarong",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sash",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/satchel",
       "act": 0,
       "change": "keep"
     },
@@ -1562,6 +2007,11 @@
     },
     {
       "id": "exile_core:clothes/shawl",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/shell_necklace",
       "act": 0,
       "change": "keep"
     },
@@ -1581,7 +2031,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/shorts",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/skull_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/skullcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sleeveless_tunic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/slippers",
       "act": 0,
       "change": "keep"
     },
@@ -1591,12 +2061,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/spats",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/spectacles",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/straw_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/straw_sandals",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/striped_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sweater",
       "act": 0,
       "change": "keep"
     },
@@ -1616,6 +2106,26 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/tool_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/tooth_necklace",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/toque",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/torc",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/tricorn",
       "act": 0,
       "change": "keep"
@@ -1627,6 +2137,21 @@
     },
     {
       "id": "exile_core:clothes/tunic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/turban",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/veil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wading_boots",
       "act": 0,
       "change": "keep"
     },
@@ -1646,7 +2171,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/wool_socks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/work_gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/work_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wrap_robe",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wrap_skirt",
       "act": 0,
       "change": "keep"
     },
@@ -2165,6 +2710,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:nullium_bin",
+      "act": 10,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:nut_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -2547,6 +3100,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:teleporter_pad",
+      "act": 9,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:test_wand",
       "act": 0,
       "change": "hide"
@@ -2792,9 +3350,41 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:bone_boots",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:bone_chestplate",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:bone_helmet",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:bone_horn",
       "act": 7,
       "change": "hook"
+    },
+    {
+      "id": "exile_tinkers:bone_leggings",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:brand_staff",
@@ -3247,6 +3837,38 @@
       "id": "exile_tinkers:heartbeat_hammer",
       "act": 6,
       "change": "hook"
+    },
+    {
+      "id": "exile_tinkers:heavy_boots",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:heavy_chestplate",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:heavy_helmet",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:heavy_leggings",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:hedge_witch_rod",
@@ -3707,6 +4329,38 @@
       "change": "hook"
     },
     {
+      "id": "exile_tinkers:prismarine_boots",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:prismarine_chestplate",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:prismarine_helmet",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:prismarine_leggings",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:pyrometer_wand",
       "act": 4,
       "change": "hook"
@@ -3788,6 +4442,38 @@
       "id": "exile_tinkers:ringcast_chakram",
       "act": 1,
       "change": "hook"
+    },
+    {
+      "id": "exile_tinkers:robe_boots",
+      "act": 4,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 22,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:robe_chestplate",
+      "act": 4,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 22,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:robe_helmet",
+      "act": 4,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 22,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:robe_leggings",
+      "act": 4,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 22,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:root_lash",
@@ -4143,6 +4829,38 @@
       "station": "exile_core:crafting_stump"
     },
     {
+      "id": "exile_tinkers:warrior_boots",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:warrior_chestplate",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:warrior_helmet",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:warrior_leggings",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:whip",
       "act": 1,
       "change": "keep",
@@ -4159,6 +4877,70 @@
       "id": "exile_tinkers:wisplight_lute",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "exile_tinkers:wither_boots",
+      "act": 7,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 46,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:wither_chestplate",
+      "act": 7,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 46,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:wither_helmet",
+      "act": 7,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 46,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:wither_leggings",
+      "act": 7,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 46,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:wooden_boots",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:wooden_chestplate",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:wooden_helmet",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:wooden_leggings",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:workpiece",
@@ -4251,22 +5033,22 @@
     },
     {
       "id": "immersive_armors:bone_boots",
-      "act": 0,
+      "act": 1,
       "change": "hide"
     },
     {
       "id": "immersive_armors:bone_chestplate",
-      "act": 0,
+      "act": 1,
       "change": "hide"
     },
     {
       "id": "immersive_armors:bone_helmet",
-      "act": 0,
+      "act": 1,
       "change": "hide"
     },
     {
       "id": "immersive_armors:bone_leggings",
-      "act": 0,
+      "act": 1,
       "change": "hide"
     },
     {
@@ -4296,62 +5078,62 @@
     },
     {
       "id": "immersive_armors:heavy_boots",
-      "act": 0,
+      "act": 2,
       "change": "hide"
     },
     {
       "id": "immersive_armors:heavy_chestplate",
-      "act": 0,
+      "act": 2,
       "change": "hide"
     },
     {
       "id": "immersive_armors:heavy_helmet",
-      "act": 0,
+      "act": 2,
       "change": "hide"
     },
     {
       "id": "immersive_armors:heavy_leggings",
-      "act": 0,
+      "act": 2,
       "change": "hide"
     },
     {
       "id": "immersive_armors:prismarine_boots",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
       "id": "immersive_armors:prismarine_chestplate",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
       "id": "immersive_armors:prismarine_helmet",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
       "id": "immersive_armors:prismarine_leggings",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
       "id": "immersive_armors:robe_boots",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
       "id": "immersive_armors:robe_chestplate",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
       "id": "immersive_armors:robe_helmet",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
       "id": "immersive_armors:robe_leggings",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
@@ -4396,42 +5178,42 @@
     },
     {
       "id": "immersive_armors:warrior_boots",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
       "id": "immersive_armors:warrior_chestplate",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
       "id": "immersive_armors:warrior_helmet",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
       "id": "immersive_armors:warrior_leggings",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
       "id": "immersive_armors:wither_boots",
-      "act": 0,
+      "act": 7,
       "change": "hide"
     },
     {
       "id": "immersive_armors:wither_chestplate",
-      "act": 0,
+      "act": 7,
       "change": "hide"
     },
     {
       "id": "immersive_armors:wither_helmet",
-      "act": 0,
+      "act": 7,
       "change": "hide"
     },
     {
       "id": "immersive_armors:wither_leggings",
-      "act": 0,
+      "act": 7,
       "change": "hide"
     },
     {
@@ -9879,7 +10661,7 @@
     {
       "id": "tconstruct:tinkers_chest",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
       "station": "exile:workbench"

@@ -104,14 +104,34 @@
       "change": "keep"
     },
     {
+      "id": "monsterexpansion:ignathos_boots",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "monsterexpansion:ignathos_chestplate",
+      "act": 3,
+      "change": "hide"
+    },
+    {
       "id": "monsterexpansion:ignathos_feather",
       "act": 3,
       "change": "keep"
     },
     {
+      "id": "monsterexpansion:ignathos_helmet",
+      "act": 3,
+      "change": "hide"
+    },
+    {
       "id": "monsterexpansion:ignathos_hide",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "monsterexpansion:ignathos_leggings",
+      "act": 3,
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:ignathos_tail",
@@ -144,6 +164,26 @@
       "change": "keep"
     },
     {
+      "id": "monsterexpansion:leivekilth_boots",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "monsterexpansion:leivekilth_chestplate",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "monsterexpansion:leivekilth_helmet",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "monsterexpansion:leivekilth_leggings",
+      "act": 5,
+      "change": "hide"
+    },
+    {
       "id": "monsterexpansion:leivekilth_rimepelt",
       "act": 5,
       "change": "keep"
@@ -174,14 +214,34 @@
       "change": "cut"
     },
     {
+      "id": "monsterexpansion:rakoth_boots",
+      "act": 4,
+      "change": "hide"
+    },
+    {
       "id": "monsterexpansion:rakoth_carapace",
       "act": 4,
       "change": "keep"
     },
     {
+      "id": "monsterexpansion:rakoth_chestplate",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "monsterexpansion:rakoth_helmet",
+      "act": 4,
+      "change": "hide"
+    },
+    {
       "id": "monsterexpansion:rakoth_horn",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "monsterexpansion:rakoth_leggings",
+      "act": 4,
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:rakoth_tail",
@@ -194,9 +254,19 @@
       "change": "keep"
     },
     {
+      "id": "monsterexpansion:rhyza_boots",
+      "act": 8,
+      "change": "hide"
+    },
+    {
       "id": "monsterexpansion:rhyza_carapace",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "monsterexpansion:rhyza_chestplate",
+      "act": 8,
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:rhyza_claw",
@@ -212,6 +282,16 @@
       "id": "monsterexpansion:rhyza_gleam_core",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "monsterexpansion:rhyza_helmet",
+      "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "monsterexpansion:rhyza_leggings",
+      "act": 8,
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:rhyza_scale",
@@ -246,6 +326,16 @@
       "change": "keep"
     },
     {
+      "id": "monsterexpansion:skrythe_boots",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "monsterexpansion:skrythe_chestplate",
+      "act": 2,
+      "change": "hide"
+    },
+    {
       "id": "monsterexpansion:skrythe_fang",
       "act": 2,
       "change": "keep"
@@ -254,6 +344,16 @@
       "id": "monsterexpansion:skrythe_frill",
       "act": 2,
       "change": "keep"
+    },
+    {
+      "id": "monsterexpansion:skrythe_helmet",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "monsterexpansion:skrythe_leggings",
+      "act": 2,
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:skrythe_tail",

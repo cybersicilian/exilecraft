@@ -534,6 +534,13 @@
       ]
     },
     {
+      "entity": "vampirism:vulnerable_remains_dummy",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
       "entity": "iceandfire:dread_lich",
       "levels": [
         450,

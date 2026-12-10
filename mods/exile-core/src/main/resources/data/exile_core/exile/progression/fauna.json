@@ -2237,13 +2237,118 @@
       "change": "keep"
     },
     {
+      "id": "exile_scp:pest_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_scp:porcelain_shard",
       "act": 3,
       "change": "keep"
     },
     {
+      "id": "exile_scp:power_leech_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_scp:raw_carbuncle",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_dodo",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:cooked_mammoth",
+      "act": 3,
+      "change": "merge"
+    },
+    {
+      "id": "fossilslegacy:cooked_moa",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:deepslate_fossil_ore",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:dodo_dna",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:dodo_egg",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:fossil_ore",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:incubated_dodo_egg",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:incubated_moa_egg",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:mammoth_dna",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:mammoth_embryo_syringe",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:moa_dna",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:moa_egg",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:permafrost",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_dodo",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:raw_mammoth",
+      "act": 3,
+      "change": "merge"
+    },
+    {
+      "id": "fossilslegacy:raw_moa",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:relic_scrap",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stone_tablet",
+      "act": 2,
       "change": "keep"
     },
     {

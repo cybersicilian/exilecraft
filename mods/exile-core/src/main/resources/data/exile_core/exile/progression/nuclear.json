@@ -3689,6 +3689,13 @@
       "level": 55
     },
     {
+      "id": "hbm:rbmk_crane",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55
+    },
+    {
       "id": "hbm:rbmk_debris",
       "act": 8,
       "change": "hide"
@@ -4080,17 +4087,16 @@
     },
     {
       "id": "nuclearscience:iodinesolution",
-      "act": 8,
-      "change": "keep",
-      "skill": "chemistry",
-      "level": 40
+      "act": 0,
+      "change": "cut"
     },
     {
       "id": "nuclearscience:iodinetablet",
-      "act": 8,
+      "act": 4,
       "change": "keep",
       "skill": "chemistry",
-      "level": 40
+      "level": 40,
+      "station": "exile_core:chemists_bench"
     },
     {
       "id": "nuclearscience:irradiatedblockgrass",
