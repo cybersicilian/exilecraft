@@ -226,7 +226,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-10 05:02 MST** · me · `h-cb6658` — Audited #448: pure heat rule and tests exist, but coil tags are empty and neither foundry consumes the rule. **Next:** Keep #448 open: implement the Pyrrhium block and ring integration, then build and play-test both foundries.
 - **2026-12-09 21:49 MST** · codex-mcp-client · `h-24de77` — Landed 1f95375c2e on local main. **Next:** Full client/server pack boot with current built artifacts remains under #2489.
 - **2026-12-09 20:11 MST** · local-agent-mode-eng-journal · `h-f13ff1` — Ore geodes and every ore drawn as its mineral (Ian 2026-12-09). **Next:** #3128: build exile-core and exile-wilderness, place each geode feature in a client, look at the ores in stone, deepslate, granite and netherrack, judge art at 16 px. **Issues:** opened #3128, #3129.
