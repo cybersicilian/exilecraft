@@ -117,6 +117,23 @@
       ],
       "hub": "none",
       "standalone": "Placed and works alone: no stages."
+    },
+    "celestech_structures": {
+      "act": 8,
+      "skill": "engineering",
+      "blocks": [
+        "celestech:structure_loader"
+      ],
+      "hint": "exile_core.process.celestech_structures.goal",
+      "steps": 4,
+      "icons": [
+        "celestech:structure_loader",
+        "celestech:structure_assembler",
+        "celestech:structure_assembler",
+        "celestech:structure_assembler"
+      ],
+      "hub": "none",
+      "standalone": "CelesTech's own loader and assembler; the machine it sets down is the work."
     }
   }
 }

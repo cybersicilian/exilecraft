@@ -151,6 +151,8 @@
     "create.VirtualRenderWorldPaintMixin",
     "create.WrappedGetterPaintMixin",
     "celestech.client.PlanetasMoonMixin",
+    "celestech.client.HolotabletGuideAppsMixin",
+    "celestech.client.TeclaVerOffMixin",
     "iris.CelestialUniformsSkyMixin",
     "iris.ShadowMatricesSkyMixin",
     "sereneseasons.client.SeasonColorHandlersMixin",

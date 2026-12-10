@@ -137,5 +137,11 @@
     "match": "exile_core:dynamite|exile_core:*_bomb|exile_core:bomb_fish|exile_core:beenade|exile_core:clay_grenade|exile_core:bore_charge|exile_core:confetti_popper",
     "text": "exile_core.process.explosives.goal",
     "tooltip": true
+  },
+  "process_celestech_structures": {
+    "trigger": "look",
+    "match": "celestech:structure_loader",
+    "text": "exile_core.process.celestech_structures.goal",
+    "tooltip": true
   }
 }

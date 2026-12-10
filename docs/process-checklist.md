@@ -558,3 +558,15 @@ Goal: Carries power in four colours; a breaker trips on overload.
 - [ ] 3. Cover wire with facades to hide it.
 - [ ] 4. When a breaker trips, throw it back by hand.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
+
+## (no kit: get the blocks by hand)
+
+### Space-age machines
+
+Goal: The Structure Loader packs a CelesTech machine from its materials; the Structure Assembler sets it down whole.
+
+- [ ] 1. Pick the machine in the Structure Loader's blueprint list; it shows the materials and tier.
+- [ ] 2. Set a Structure Assembler in the loader, then load the materials.
+- [ ] 3. Hold the assembler and open its library to pick the packed machine.
+- [ ] 4. Turn and raise it until it fits, then right-click to set it down.
+- [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met

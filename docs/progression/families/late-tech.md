@@ -163,9 +163,13 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     renderer as the Act 8-9 style; Oritech's Act 8 machines (reactor, particle accelerator, atomic forge, deep drill,
     large storage, flux gate) and our Act 8+ blocks draw through it. Why: rule 4 and one look per act. Done when one
     Oritech Act 8 machine works through a CelesTech-style monitor in a dev world.
-16. **Holotablet without its guide apps** (CelesTech fork, #707). What: remove the Wiki and Blueprints apps; keep
+16. **Holotablet without its guide apps** (#707). What: remove the Wiki and Blueprints apps; keep
     telemetry, missions, atlas, meteorites and report. Why: rule 4 (the Ledger is the guide). Done when the tablet
     opens with neither.
+    **Applied** without a fork, by Exile Core mixins (`celestech.client.HolotabletGuideAppsMixin`,
+    `TeclaVerOffMixin`): Wiki, Blueprints and the newer "Stuck?" recipe path (it only opens Wiki pages) are off the
+    home screen and can't be opened; the hold-to-view keys are gone. Building the machines is the Ledger's
+    "Space-age machines" process (Structure Loader and Structure Assembler).
 
 ## Requests to other families
 
