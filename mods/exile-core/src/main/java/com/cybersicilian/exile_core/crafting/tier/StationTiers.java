@@ -125,7 +125,7 @@ public final class StationTiers {
     }
 
     /**
-     * A part written {@code <kind>/<n>} (the apothecary's great cauldron, three iron cauldrons: {@code metal_cauldron/3},
+     * A part written {@code <kind>/<n>} (say {@code metal_cauldron/3}, three iron cauldrons;
      * #2134) stands when the room holds {@code n} blocks of that kind. A kind tag never holds a slash, so it can't clash.
      */
     static boolean counted(Workshop.Layout room, String part) {

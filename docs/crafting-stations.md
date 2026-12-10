@@ -193,12 +193,16 @@ Skill: Alchemy. Workroom: the **apothecary**. Already a room (#1184), hub the Al
 | 1 | Alchemy bench and a cauldron | 0 | Alchemy 0 | Plain (II) | none (a cauldron to brew in) |
 | 2 | Bench in its apothecary | 1 | Alchemy 15 | Fine (III) | a drying rack and shelves, the workroom |
 | 3 | With a brazier | 3 | Alchemy 40 | Superior (IV) | those and the iron Cauldron and a fire, the workroom |
-| 4 | The great cauldron | 6 | Alchemy 65 | Masterwork (V) | those with three iron Cauldrons, the workroom |
+| 4 | The great cauldron | 6 | Alchemy 65 | Masterwork (V) | a drying rack and shelves, and the formed great cauldron against the bench (#2302), the workroom |
 
 Built: `exile/station_ladders/apothecary.json` (#2134), every tier the same Alchemy bench, the room around it the
 machine. Parts are the tags `exile_core:workshop/apothecary/<kind>` (`rack`, `storage`, `metal_cauldron`, `fire`, the
-last the cauldron's own heat sources). The great cauldron is counted, not formed: a part written `<kind>/<n>` stands
-when the room holds `n` blocks of that kind (`StationTiers.kinds`). The tier caps the potency a cauldron bottles
+last the cauldron's own heat sources). The great cauldron is formed (#2302, `exile/multiblocks/great_cauldron.json`): an
+iron Cauldron walled in brick over a brick firebox round a campfire, under an iron-bar gantry with a chain ladle. The
+vat and the hearth are kept, so the brew map and the heat are the cauldron's own; formed, the vat bottles three times
+the vials (`alchemy/GreatCauldron`, `properties.great_cauldron.batch`), an item on the firebox goes to the hearth and an
+empty hand on the ladle ladles the vat. Three loose iron Cauldrons no longer make tier 4. No model yet. Tested by
+`alchemy/GreatCauldronGameTest` (written, not compiled). The tier caps the potency a cauldron bottles
 (`alchemy/ApothecaryTier`): the grade the brewer works the bench at (one lower per 10 Alchemy levels short, no higher
 than their act allows) is the highest grade, Plain II, Fine III, Superior IV, Masterwork V. A cauldron with no bench in
 its room bottles as tier 1. The basin's machine brews (#1082) are not capped. Tested by `alchemy/ApothecaryTierGameTest`.
@@ -216,13 +220,17 @@ the loom's own menu (rule 4, `world/TableSides`), and its picks send a courier t
 | 1 | The loom table (Chipped's; weaves the banners) | 0 | Tailoring 0 | Plain | none |
 | 2 | Loom table in its room | 2 | Tailoring 20 | Fine | a dye vat, the workroom |
 | 3 | With a sewing kit and a drying rack | 4 | Tailoring 45 | Superior | those, the workroom |
-| 4 | Power loom | 6 | Tailoring 70 | Masterwork | those and a Create drive (shaft, cogwheel, gearbox or chain drive), the workroom |
+| 4 | Power loom | 6 | Tailoring 70 | Masterwork | those and the formed power loom against the loom table (#2300), the workroom |
 
 Built: `exile/station_ladders/textile.json` (#2135), every tier the same loom table, the room around it the machine.
 A pick a player sends from the loom is graded by the tier they work it at (one grade lower per 10 Tailoring levels
 short), and that grade is its chance of one more product on the shelf (`workshop/TextileRoom.spare`): Fine 10%,
-Superior 20%, Masterwork 30%. Not built: a spinning wheel and a power loom of their own (new blocks, with art); the
-sewing kit and a Create drive stand in for them. Tested by `workshop/TextileTierGameTest`.
+Superior 20%, Masterwork 30%. The power loom (#2300) is a formed multiblock, `exile/multiblocks/power_loom.json`: a
+warp beam and a cloth beam either side of a casing frame under fence heddles, on a kept Create shaft. Yarn loads on
+the warp and is woven at 16 RPM or more (`properties.power_loom.weaves`: four string to a white wool, four straw to a
+canvas), landing on the cloth beam (`workshop/PowerLoom`). A loose shaft no longer counts. Not built: a spinning wheel
+of its own (a new block, with art), and the loom's model (it is drawn as its own blocks). Tested by
+`workshop/TextileTierGameTest` and `workshop/PowerLoomGameTest` (written, not compiled).
 
 ### Not in a ladder
 

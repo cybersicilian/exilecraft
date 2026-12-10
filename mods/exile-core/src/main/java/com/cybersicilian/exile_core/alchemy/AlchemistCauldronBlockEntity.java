@@ -260,7 +260,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         Optional<AlchemyBrew> result = c.result();
         if (result.isEmpty()) return ItemStack.EMPTY;
         AlchemyBrew brew = result.get();
-        if (!bottling()) vialsLeft = AlchemyPlayers.vialsPerBrew(player);
+        if (!bottling()) {   // a formed great cauldron's vat bottles three batches (#2302)
+            vialsLeft = AlchemyPlayers.vialsPerBrew(player) * (level == null ? 1 : GreatCauldron.batch(level, worldPosition));
+        }
         if (!xpPaid) {
             AlchemyXp.Source src = fromCard ? AlchemyXp.Source.RECIPE_CARD : AlchemyXp.Source.HAND;
             Set<String> ledger = AlchemyEffects.data(player).ledger();
