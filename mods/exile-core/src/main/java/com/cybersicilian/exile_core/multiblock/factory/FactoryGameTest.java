@@ -2,20 +2,26 @@ package com.cybersicilian.exile_core.multiblock.factory;
 
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -27,13 +33,20 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * The factory's steps (process registry: factory, #2571): the 7x7 shell built round the controller forms and opens a
  * room in the factory dimension; a port set in the wall pairs with a twin in the room's wall and passes items put in
- * through to a chest by the twin (#2147), and turning its role turns the twin's; going in through the doorway stands you in the room. A shell with a gap stays shut.
+ * through to a chest by the twin (#2147), and turning its role turns the twin's; going in through the doorway stands you in the room.
+ * The controller counts the room's chest as stored by it (RemoteStore); a controller carrying the plot's number set
+ * inside the room stays shut and, broken, leaves the room to its building; a gap in the shell unforms the building, shuts
+ * the room and unpairs its ports (#714). A shell with a gap stays shut.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class FactoryGameTest {
     /** The port's cell from the controller, at rotation 0: the middle of the back wall, at the door's height. */
     private static final BlockPos PORT_OFFSET = new BlockPos(1, 1, -6);
+    /** A plain wall cell from the controller, at rotation 0: the left wall, mid-depth. */
+    private static final BlockPos SIDE_WALL = new BlockPos(-2, 1, -3);
+    /** Where a second controller stands in the room, from its first air block: clear of the walls, ports and chests. */
+    private static final BlockPos IN_ROOM = new BlockPos(12, 1, 20);
 
     private FactoryGameTest() {}
 
@@ -46,6 +59,14 @@ public final class FactoryGameTest {
             h.setBlock(at, c.key() == 'D' ? Blocks.AIR : Blocks.STONE_BRICKS);
         }
         return controller;
+    }
+
+    /** The same shell in a level at an absolute place (the room, which the test helper cannot reach). */
+    private static void shellAt(ServerLevel level, BlockPos controller, MultiblockPattern pattern) {
+        for (MultiblockPattern.Cell c : pattern.cells(0)) {
+            Block b = c.key() == 'D' ? Blocks.AIR : Blocks.STONE_BRICKS;
+            level.setBlock(controller.offset(c.dx(), c.dy(), c.dz()), b.defaultBlockState(), Block.UPDATE_ALL);
+        }
     }
 
     private static void clear(GameTestHelper h, BlockPos controller, MultiblockPattern pattern) {
@@ -117,6 +138,14 @@ public final class FactoryGameTest {
                         + held(factory, chests) + " in the room's chest");
                 return;
             }
+            // 2b: the controller presents the room's storage as its own (RemoteStore), so a stockpile read round the
+            // building counts the room's chest: crafting from nearby, towns, a storage bus all reach it
+            long reached = ExileServices.stockpiles().contents(outside, be.getBlockPos(), be.getBlockPos())
+                    .getOrDefault(BuiltInRegistries.ITEM.getKey(Items.COBBLESTONE), 0L);
+            if (reached != 4) {
+                h.fail("a stockpile read at the controller should count the room's 4 cobblestone, not " + reached);
+                return;
+            }
             // 3: the wrench turns the port's role, and its twin follows
             if (!(h.getBlockEntity(port) instanceof FactoryPortBlockEntity shellPort)) {
                 h.fail("no port block entity in the shell");
@@ -150,6 +179,22 @@ public final class FactoryGameTest {
                 h.fail("going in should stand the player in the room, not at " + p.level().dimension().location() + " " + p.blockPosition());
                 return;
             }
+            // 5: a controller carrying this plot set inside the room stays shut, and broken leaves the room as it was
+            String shut = insideItsOwnRoom(factory, pattern, plot, outside.dimension(), be.getBlockPos(), twin, h.absolutePos(port));
+            if (shut != null) {
+                h.fail(shut);
+                return;
+            }
+            // 6: a gap in the shell unforms the building: the room shuts, the store goes and the ports are unpaired
+            h.setBlock(controller.offset(SIDE_WALL), Blocks.AIR);
+            be.recheck();
+            if (be.isFormed() || plot.open() || be.remoteStore() != null
+                    || !(factory.getBlockEntity(twin) instanceof FactoryPortBlockEntity inner)
+                    || inner.linkedTo(outside.dimension(), h.absolutePos(port))) {
+                h.fail("a gap should unform the building, shut its room and unpair its port: formed " + be.isFormed()
+                        + ", room open " + plot.open() + ", store " + (be.remoteStore() != null) + ", twin " + factory.getBlockState(twin));
+                return;
+            }
             h.succeed();
         } finally {
             MockPlayers.leave(p);
@@ -158,6 +203,42 @@ public final class FactoryGameTest {
                 factory.setBlock(c, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             }
             clear(h, controller, pattern);
+        }
+    }
+
+    /**
+     * Sets a second controller carrying the plot's number (what the controller's item carries) in a shell built inside
+     * the room. It stands inside its own room, so it stays shut: no store, the room still anchored to its building and
+     * open. Broken again, it must not shut that room or cut its port pair. Returns a failure, or null.
+     */
+    @Nullable
+    private static String insideItsOwnRoom(ServerLevel factory, MultiblockPattern pattern, FactoryPlots.Plot plot,
+                                           ResourceKey<Level> outsideDim, BlockPos building, BlockPos twin, BlockPos shellPort) {
+        BlockPos at = plot.interiorMin().offset(IN_ROOM);
+        factory.setBlock(at, FactoryRegistry.CONTROLLER.get().defaultBlockState(), Block.UPDATE_ALL);
+        try {
+            if (!(factory.getBlockEntity(at) instanceof FactoryControllerBlockEntity inner)) return "no controller block entity in the room";
+            CompoundTag carried = new CompoundTag();
+            carried.putInt("plot", plot.number);
+            inner.loadWithComponents(carried, factory.registryAccess());
+            shellAt(factory, at, pattern);
+            inner.recheck();
+            if (inner.plotNumber() != plot.number || inner.remoteStore() != null || !plot.open()
+                    || !building.equals(plot.anchor()) || !outsideDim.equals(plot.anchorDim())) {
+                return "a controller inside its own room should stay shut: plot " + inner.plotNumber() + ", store "
+                        + (inner.remoteStore() != null) + ", room open " + plot.open() + ", anchored at " + plot.anchor();
+            }
+            factory.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);   // broken
+            if (!plot.open() || !(factory.getBlockEntity(twin) instanceof FactoryPortBlockEntity port)
+                    || !port.linkedTo(outsideDim, shellPort)) {
+                return "breaking the shut controller in the room should leave its building's room open and paired: open " + plot.open();
+            }
+            return null;
+        } finally {
+            factory.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            for (MultiblockPattern.Cell c : pattern.cells(0)) {
+                factory.setBlock(at.offset(c.dx(), c.dy(), c.dz()), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            }
         }
     }
 

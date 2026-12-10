@@ -140,14 +140,23 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
             FactoryDoorway.close(outside, portals);
             portals.clear();
             doorRotation = -1;
-            if (p != null) FactoryPlots.get(outside.getServer()).setOpen(p, false);
-            if (factory != null && p != null) FactoryPorts.unpair(factory, p);
+            // Only the controller the room is anchored to shuts it: one that stayed shut inside its own room (#714)
+            // shares the plot number but must not close the doorway or cut the ports of the building that owns it.
+            if (p != null && anchoredHere(outside, p)) {
+                FactoryPlots.get(outside.getServer()).setOpen(p, false);
+                if (factory != null) FactoryPorts.unpair(factory, p);
+            }
             setChanged();
         }
         if (held && factory != null && p != null) FactoryChunks.hold(factory, p, false);
         held = false;
         store = null;
         outside.invalidateCapabilities(worldPosition);
+    }
+
+    /** Whether the plot's room is anchored to this controller (a plot never anchored counts as this one's). */
+    private boolean anchoredHere(ServerLevel outside, Plot p) {
+        return p.anchor() == null || (worldPosition.equals(p.anchor()) && outside.dimension().equals(p.anchorDim()));
     }
 
     /** Whether this controller stands in its own room, or in a room inside it, however many factories deep. */
