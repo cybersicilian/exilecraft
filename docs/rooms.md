@@ -17,10 +17,10 @@ room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms
 - **Counts as.** A room counts as its parent for a town (`TownRooms`), so a parent's trades work there today: a Sawmill
   is a Workshop to the Woodcutter, a Menagerie a Museum to the Zoologist, a Barracks a Guardhouse to the watch.
 - **Opens.** Each room names who in town gains which verb. These are design data (`unlocks`); the town code does not
-  read them yet beyond the parent counts ([#3198](https://github.com/cybersicilian/exilecraft/issues/3198)).
+  read them yet beyond the parent counts ([#ISSUE](https://github.com/cybersicilian/exilecraft/issues/ISSUE)).
 - **Act** is when its fixture first comes to hand, not a gate: the room is judged the same in any act.
 
-Fixtures with no block entity of their own (the fletching and cartography tables, note blocks, Exile Core's kilns,
+Fixtures with no block entity of their own (arrow racks, note blocks, Exile Core's kilns,
 mills, moulds and baskets, Legends' notice board, toll post and disco ball) were added to `#exile_core:work_blocks`, so
 the room scan sees them.
 
@@ -49,16 +49,16 @@ Room, Apiary, Cold Store, Dining Room, Library, Bathroom, Stable, Mine. Their ru
 | Kiln House | 0 | Workshop | a pit kiln or kiln hatch | stove, bed, crucible, blast furnace | **Char Timber** (Collier): the Collier chars timber at the kiln's hatch; **Fire Wares** (Glassblower): crocks, storage jars and bricks are fired for the town |
 | Smeltery | 1 | Workshop | a crucible, blast furnace, smeltery or mould | stove, bed | **Cast Ingots** (Smith): ore becomes ingots in town; **Pour Plate** (Armorer): the Armorer pours plate at the blast furnace |
 | Sawmill | 1 | Workshop | a sawmill, sawhorse or mechanical saw | bed | **Mill Boards** (Woodcutter): the Woodcutter sells boards and beams, not only logs |
-| Masonry | 1 | Workshop | a stonecutter or stone saw | bed | **Dress Stone** (Mason): the Mason cuts bricks, tiles and pillars to order |
+| Masonry | 1 | Workshop | a mason table or stone saw | bed | **Dress Stone** (Mason): the Mason cuts bricks, tiles and pillars to order |
 | Stamp Mill | 2 | Workshop | a stamp mill, rocker box or crushing wheels | bed | **Crush Ore** (Miner): ore is crushed and washed, so tailings give up their gold |
 | Gristmill | 2 | Farmhouse | a millstone | bed | **Grind Flour** (Farmer): grain becomes flour, and the Cook bakes bread |
-| Fletchery | 0 | Workshop | a fletching table | bed | **Fletch To Order** (Fletcher, Hunter): arrows and bows made to a player's order |
+| Fletchery | 0 | Workshop | an arrow rack | bed, armour stand, munitions rack, ammo crate | **Fletch To Order** (Fletcher, Hunter): arrows and bows made to a player's order |
 | Glassworks | 1 | Workshop | a glassblower | bed | **Blow Glass** (Glassblower): panes, bottles and lenses |
 | Brewhouse | 1 |  | a keg or fermentation barrel | bar, bed | **Lay Down Casks** (Brewer): the Brewer ages drink, so the tavern never runs dry |
-| Smokehouse | 0 | Kitchen | a smoker | stove, bed, prep table, cook's table | **Cure Meat** (Butcher): the Butcher hangs meat that keeps a season |
+| Smokehouse | 0 | Kitchen | a smoker or smoking station | stove, bed, prep table, cook's table | **Cure Meat** (Butcher): the Butcher hangs meat that keeps a season |
 | Saltery | 0 | Kitchen | a salt pan, pickling crock or brine | stove, bed | **Brine and Pickle** (Salter): the Salter puts up pickles and brined fish |
 | Darkroom | 1 |  | a lightroom | light over 7, windows | **Print Photographs** (Builder): film is developed for players; the Builder works from prints |
-| Map Room | 1 | Study | a cartography table or drawing bench | bed | **Chart Roads** (Cartographer): the Cartographer charts the land around town and draws deeds |
+| Map Room | 1 | Study | a globe | bed | **Chart Roads** (Cartographer): the Cartographer charts the land around town and draws deeds |
 | Drafting Room | 3 | Workshop | a schematic table or schematicannon | bed | **Draw Plans** (Builder): the Builder takes commissions from a schematic |
 | Observatory | 7 | Study | an Arcana bench; a ritual brazier; eight panes of glass | bed | **Read The Sky** (Arcanist): the Arcanist works the night and moon-phase workings for coin |
 | Ritual Chamber | 3 | Study | a ritual brazier, imbuement chamber or enchanting apparatus | bed, an Arcana bench | **Hold Rites** (Arcanist): the Arcanist keeps rituals going for the town |

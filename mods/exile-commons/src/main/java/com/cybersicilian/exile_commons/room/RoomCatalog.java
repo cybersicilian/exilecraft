@@ -37,7 +37,7 @@ public final class RoomCatalog {
             for (String w : work) if (room.hasAnyWork(w)) return true;
             for (Map.Entry<String, Integer> e : traits.entrySet()) if (room.trait(e.getKey()) >= e.getValue()) return true;
             for (Map.Entry<String, Integer> e : materials.entrySet()) if (room.materials().getOrDefault(e.getKey(), 0) >= e.getValue()) return true;
-            for (Map.Entry<String, Integer> e : shape.entrySet()) if (shape(room, e.getKey()) >= e.getValue()) return true;
+            for (Map.Entry<String, Integer> e : shape.entrySet()) if (RoomCatalog.figure(room, e.getKey()) >= e.getValue()) return true;
             return false;
         }
 
@@ -61,7 +61,7 @@ public final class RoomCatalog {
         public boolean admits(RoomSummary room) {
             for (Requirement r : requires) if (!r.probe().any(room)) return false;
             if (!forbids.empty() && forbids.any(room)) return false;
-            for (Map.Entry<String, Integer> e : limits.entrySet()) if (shape(room, e.getKey()) > e.getValue()) return false;
+            for (Map.Entry<String, Integer> e : limits.entrySet()) if (RoomCatalog.figure(room, e.getKey()) > e.getValue()) return false;
             return true;
         }
 
@@ -91,7 +91,7 @@ public final class RoomCatalog {
     }
 
     /** A room's shape figure by name: volume, windows, crops, light, doors. */
-    static int shape(RoomSummary room, String key) {
+    static int figure(RoomSummary room, String key) {
         return switch (key) {
             case "volume" -> room.volume();
             case "windows" -> room.windows();
@@ -153,7 +153,7 @@ public final class RoomCatalog {
         List<String> work = new ArrayList<>();
         if (o.has("work")) for (JsonElement f : o.getAsJsonArray("work")) work.add(f.getAsString());
         Map<String, Integer> shape = ints(o, "shape");
-        shape.keySet().forEach(k -> shape(new RoomSummary(0, Map.of(), Map.of(), Map.of(), Set.of(), 0, 0, 0, 0), k));
+        shape.keySet().forEach(k -> figure(new RoomSummary(0, Map.of(), Map.of(), Map.of(), Set.of(), 0, 0, 0, 0), k));
         return new Probe(ints(o, "furniture"), List.copyOf(work), ints(o, "traits"), ints(o, "materials"), shape);
     }
 

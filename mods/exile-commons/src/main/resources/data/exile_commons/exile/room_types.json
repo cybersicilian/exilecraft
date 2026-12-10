@@ -279,7 +279,7 @@
       {
         "need": "stone_saw",
         "work": [
-          "stonecutter",
+          "mason_table",
           "stone_saw"
         ]
       }
@@ -291,7 +291,7 @@
     },
     "weights": {
       "work": {
-        "stonecutter": 4.0,
+        "mason_table": 4.0,
         "stone_saw": 5.0
       }
     },
@@ -373,23 +373,25 @@
     "bonus": 3.0,
     "requires": [
       {
-        "need": "fletching_table",
+        "need": "arrow_rack",
         "work": [
-          "fletching_table"
+          "arrow_rack"
         ]
       }
     ],
     "forbids": {
       "furniture": {
-        "bed": 1
-      }
+        "bed": 1,
+        "armor_stand": 1
+      },
+      "work": [
+        "munitions_rack",
+        "ammo_crate"
+      ]
     },
     "weights": {
       "work": {
-        "fletching_table": 5.0
-      },
-      "furniture": {
-        "weapon_rack": 0.5
+        "arrow_rack": 5.0
       }
     },
     "unlocks": [
@@ -477,7 +479,8 @@
       {
         "need": "smoker",
         "work": [
-          "smoker"
+          "smoker",
+          "smoking_station"
         ]
       }
     ],
@@ -574,10 +577,9 @@
     "bonus": 3.0,
     "requires": [
       {
-        "need": "chart_table",
+        "need": "globe",
         "work": [
-          "cartography_table",
-          "drawing_bench"
+          "supplementaries:globe"
         ]
       }
     ],
@@ -588,10 +590,10 @@
     },
     "weights": {
       "work": {
-        "cartography_table": 5.0,
-        "drawing_bench": 4.0
+        "supplementaries:globe": 5.0
       },
       "furniture": {
+        "desk": 1.0,
         "shelf": 0.25
       }
     },
