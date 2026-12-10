@@ -245,7 +245,7 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    stand-ins into its own (effects file and baked clips, no re-bake), `check` lists every model still on vanilla's,
    and `preview OUT.png` draws the sheets; the geo viewer plays them in their sprites' colour. The Gale Orrery, the
    Tolling Ring, the Slag Regent, the Splinter Matriarch, the Foundry Keeper, the Mossback Engine, the Ooze Regent and
-   the Act 9 trio (the Sapper Leviathan, the Crane Foreman, the Iron Harrier) have theirs; the rest follow (#2061). `check` also reads the baked clips, since a bake from an older effects file brings vanilla's
+   the Act 9 trio (the Sapper Leviathan, the Crane Foreman, the Iron Harrier) have theirs, and since 2026-12-10 every model with an effects file does (#2061): the Siege Loom, the Cannon Walker and the Drill Abbot (with its Lay-brothers) took theirs last, and the Concord Engine keeps only what the coupling adds (arc, pulse, vent, pall), its three engines' parts throwing their own engine's set. The loose storm's rain is the Orrery's own (splash, drip). `check` also reads the baked clips, since a bake from an older effects file brings vanilla's
    back.
    **Own projectiles** (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): whatever a
    boss throws flies as its own body, a model painted from the boss's palette, never a vanilla projectile (arrow,

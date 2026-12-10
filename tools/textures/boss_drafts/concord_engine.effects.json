@@ -303,7 +303,7 @@
      0.0,
      3.5
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:drill_abbot/incense",
     "every": 0.5,
     "from": "a_censer",
     "count": 1,
@@ -324,7 +324,7 @@
    },
    {
     "t": 1.0,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:siege_loom/thread_light",
     "from": "l_lamps",
     "count": 1,
     "spread": 0.05
@@ -339,7 +339,7 @@
    },
    {
     "t": 1.0,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_foot_fl",
     "ground": 1,
     "ring": 0.8,
@@ -354,7 +354,7 @@
    },
    {
     "t": 1.0,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_foot_br",
     "ground": 1,
     "ring": 0.8,
@@ -369,7 +369,7 @@
    },
    {
     "t": 0.0,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_foot_fr",
     "ground": 1,
     "ring": 0.8,
@@ -384,7 +384,7 @@
    },
    {
     "t": 0.0,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_foot_bl",
     "ground": 1,
     "ring": 0.8,
@@ -461,7 +461,7 @@
    },
    {
     "t": 4.0,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_feet",
     "ground": 1,
     "ring": 1.5,
@@ -484,7 +484,7 @@
    },
    {
     "t": 4.25,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "collar",
     "count": 6,
     "speed": 0.15,
@@ -513,7 +513,7 @@
    },
    {
     "t": 6.45,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "clamps",
     "count": 6,
     "speed": 0.15,
@@ -536,7 +536,7 @@
    },
    {
     "t": 7.0,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/pulse",
     "from": "heart",
     "count": 16,
     "spread": 0.4,
@@ -544,19 +544,19 @@
    },
    {
     "t": 7.0,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/arc",
     "from": "collar",
     "count": 1
    },
    {
     "t": 7.0,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/arc",
     "from": "clamps",
     "count": 2
    },
    {
     "t": 7.0,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/arc",
     "from": "kingpin",
     "count": 2
    },
@@ -598,7 +598,7 @@
      0.5,
      1.5
     ],
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:drill_abbot/swarf",
     "every": 0.1,
     "from": "a_bit",
     "count": 2,
@@ -620,7 +620,7 @@
    },
    {
     "t": 2.1,
-    "particle": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+    "particle": "exile_frontier:drill_abbot/grit",
     "from": "a_tip",
     "ground": 1,
     "ring": 1.0,
@@ -652,7 +652,7 @@
    },
    {
     "t": 0.05,
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:drill_abbot/plume",
     "from": "a_tip",
     "count": 10,
     "spread": 0.5,
@@ -673,7 +673,7 @@
    },
    {
     "t": 0.3,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:drill_abbot/swarf",
     "from": "a_gearbox",
     "count": 10,
     "spread": 0.3,
@@ -688,7 +688,7 @@
    },
    {
     "t": 0.2,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "collar",
     "count": 10,
     "speed": 0.15,
@@ -704,7 +704,7 @@
    },
    {
     "t": 0.3,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/pulse",
     "from": "heart",
     "count": 8,
     "spread": 0.3,
@@ -736,7 +736,7 @@
      0.0,
      0.8
     ],
-    "particle": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+    "particle": "exile_frontier:drill_abbot/grit",
     "every": 0.05,
     "from": "a_treads",
     "count": 4,
@@ -753,7 +753,7 @@
    },
    {
     "t": 0.85,
-    "particle": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+    "particle": "exile_frontier:drill_abbot/clod",
     "from": "a_tip",
     "count": 24,
     "spread": 0.6,
@@ -776,7 +776,7 @@
    },
    {
     "t": 0.95,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/pulse",
     "from": "heart",
     "count": 6,
     "spread": 0.2,
@@ -799,7 +799,7 @@
    },
    {
     "t": 0.0,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "kingpin",
     "count": 12,
     "speed": 0.15,
@@ -815,7 +815,7 @@
    },
    {
     "t": 0.45,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "kingpin",
     "ground": 1,
     "ring": 1.0,
@@ -831,7 +831,7 @@
    },
    {
     "t": 0.1,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/pulse",
     "from": "heart",
     "count": 8,
     "spread": 0.3,
@@ -891,7 +891,7 @@
    },
    {
     "t": 1.0,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/pulse",
     "from": "heart",
     "count": 6,
     "spread": 0.2,
@@ -911,7 +911,7 @@
      0.0,
      0.6
     ],
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "every": 0.1,
     "from": "l_drum",
     "count": 3,
@@ -926,7 +926,7 @@
    },
    {
     "t": 0.4,
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "from": "l_needles",
     "count": 6,
     "spread": 0.4,
@@ -941,7 +941,7 @@
    },
    {
     "t": 0.6,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "clamps",
     "count": 10,
     "speed": 0.15,
@@ -957,7 +957,7 @@
    },
    {
     "t": 0.7,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/pulse",
     "from": "heart",
     "count": 8,
     "spread": 0.3,
@@ -981,7 +981,7 @@
    },
    {
     "t": 0.8,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "clamps",
     "count": 6,
     "speed": 0.15,
@@ -997,7 +997,7 @@
    },
    {
     "t": 0.8,
-    "particle": "minecraft:end_rod",
+    "particle": "exile_frontier:concord_engine/pulse",
     "from": "heart",
     "count": 6,
     "spread": 0.2,
@@ -1020,14 +1020,14 @@
    },
    {
     "t": 0.0,
-    "particle": "minecraft:explosion",
+    "particle": "exile_frontier:cannon_walker/blast",
     "from": "w_muzzle",
     "count": 2,
     "spread": 0.3
    },
    {
     "t": 0.0,
-    "particle": "minecraft:flame",
+    "particle": "exile_frontier:cannon_walker/flash",
     "from": "w_muzzle",
     "count": 20,
     "speed": 0.25,
@@ -1035,7 +1035,7 @@
    },
    {
     "t": 0.05,
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:cannon_walker/smoke",
     "from": "w_muzzle",
     "count": 16,
     "speed": 0.1,
@@ -1043,7 +1043,7 @@
    },
    {
     "t": 0.05,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_feet",
     "ground": 1,
     "ring": 1.5,
@@ -1055,7 +1055,7 @@
      0.2,
      1.0
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:cannon_walker/smoke",
     "every": 0.2,
     "from": "w_muzzle",
     "count": 2,
@@ -1075,7 +1075,7 @@
      0.3,
      1.0
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.35,
     "from": "l_mouth_r",
     "count": 1,
@@ -1090,7 +1090,7 @@
    },
    {
     "t": 1.2,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "l_mouth_r",
     "count": 10,
     "speed": 0.4,
@@ -1098,7 +1098,7 @@
    },
    {
     "t": 1.21,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "l_mouth_r",
     "count": 8,
     "speed": 0.3
@@ -1117,7 +1117,7 @@
      0.3,
      1.0
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:siege_loom/lint",
     "every": 0.35,
     "from": "l_mouth_l",
     "count": 1,
@@ -1132,7 +1132,7 @@
    },
    {
     "t": 1.2,
-    "particle": "minecraft:crit",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "l_mouth_l",
     "count": 10,
     "speed": 0.4,
@@ -1140,7 +1140,7 @@
    },
    {
     "t": 1.21,
-    "particle": "minecraft:electric_spark",
+    "particle": "exile_frontier:siege_loom/spark",
     "from": "l_mouth_l",
     "count": 8,
     "speed": 0.3
@@ -1178,7 +1178,7 @@
      0.0,
      1.2
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:drill_abbot/incense",
     "every": 0.1,
     "from": "a_censer",
     "count": 2,
@@ -1189,7 +1189,7 @@
      0.6,
      1.2
     ],
-    "particle": "minecraft:flame",
+    "particle": "exile_frontier:drill_abbot/ember",
     "every": 0.1,
     "from": "a_censer",
     "count": 1,
@@ -1227,7 +1227,7 @@
      0.0,
      2.0
     ],
-    "particle": "minecraft:flame",
+    "particle": "exile_frontier:drill_abbot/ember",
     "every": 0.05,
     "from": "a_censer",
     "count": 2,
@@ -1238,7 +1238,7 @@
      0.0,
      2.0
     ],
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:drill_abbot/plume",
     "every": 0.1,
     "from": "a_censer",
     "count": 1,
@@ -1249,7 +1249,7 @@
      0.0,
      2.0
     ],
-    "particle": "minecraft:block{block_state:\"minecraft:red_sand\"}",
+    "particle": "exile_frontier:drill_abbot/grit",
     "every": 0.1,
     "from": "a_censer",
     "count": 2,
@@ -1266,7 +1266,7 @@
    },
    {
     "t": 0.1,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "collar",
     "count": 16,
     "speed": 0.15,
@@ -1275,7 +1275,7 @@
    },
    {
     "t": 0.1,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "clamps",
     "count": 16,
     "speed": 0.15,
@@ -1284,7 +1284,7 @@
    },
    {
     "t": 0.1,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "kingpin",
     "count": 10,
     "speed": 0.15,
@@ -1293,7 +1293,7 @@
    },
    {
     "t": 0.1,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "heart",
     "count": 20,
     "speed": 0.15,
@@ -1336,7 +1336,7 @@
    },
    {
     "t": 3.0,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:drill_abbot/grit",
     "from": "a_treads",
     "ground": 1,
     "ring": 2.0,
@@ -1368,7 +1368,7 @@
    },
    {
     "t": 0.2,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "collar",
     "count": 10,
     "speed": 0.15,
@@ -1384,7 +1384,7 @@
    },
    {
     "t": 0.7,
-    "particle": "minecraft:cloud",
+    "particle": "exile_frontier:concord_engine/vent",
     "from": "clamps",
     "count": 10,
     "speed": 0.15,
@@ -1427,7 +1427,7 @@
    },
    {
     "t": 2.85,
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:concord_engine/pall",
     "from": "jacquard",
     "count": 20,
     "spread": 1.0,
@@ -1452,7 +1452,7 @@
      0.2,
      4.5
     ],
-    "particle": "minecraft:large_smoke",
+    "particle": "exile_frontier:concord_engine/pall",
     "every": 0.3,
     "from": "heart",
     "count": 1,
@@ -1473,7 +1473,7 @@
    },
    {
     "t": 1.7,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_foot_fl",
     "ground": 1,
     "ring": 1.0,
@@ -1495,7 +1495,7 @@
    },
    {
     "t": 2.7,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_foot_br",
     "ground": 1,
     "ring": 1.0,
@@ -1517,7 +1517,7 @@
    },
    {
     "t": 3.4,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_foot_fr",
     "ground": 1,
     "ring": 1.0,
@@ -1539,7 +1539,7 @@
    },
    {
     "t": 4.1,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_foot_bl",
     "ground": 1,
     "ring": 1.0,
@@ -1555,7 +1555,7 @@
    },
    {
     "t": 4.2,
-    "particle": "minecraft:block{block_state:\"minecraft:sand\"}",
+    "particle": "exile_frontier:cannon_walker/spoil",
     "from": "w_feet",
     "ground": 1,
     "ring": 3.0,
@@ -1574,7 +1574,7 @@
      2.0,
      4.9
     ],
-    "particle": "minecraft:smoke",
+    "particle": "exile_frontier:cannon_walker/smoke",
     "every": 0.3,
     "from": "w_louvres",
     "count": 2,

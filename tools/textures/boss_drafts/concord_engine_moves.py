@@ -566,8 +566,9 @@ def borrowed_points(engine_fx: dict, prefix: str, bones=None) -> dict:
     return out
 
 
-STEAM, SPARK, ROD = "minecraft:cloud", "minecraft:electric_spark", "minecraft:end_rod"
-SAND = 'minecraft:block{block_state:"minecraft:sand"}'
+# Its own particles (boss_particles/concord_engine.json, #2061) and the engines' own where an engine's part throws them
+C, W, A, L = (f"exile_frontier:{b}/" for b in ("concord_engine", "cannon_walker", "drill_abbot", "siege_loom"))
+STEAM, ARC, PULSE, PALL = C + "vent", C + "arc", C + "pulse", C + "pall"
 CLANK = lambda t, pitch=0.6, note=None: fx(t, sound="minecraft:block.anvil.land", volume=2.0, pitch=pitch,
                                           **({"note": note} if note else {}))
 
@@ -585,15 +586,15 @@ def effects() -> dict:
     })
     steam = lambda t, at, n=10: fx(t, STEAM, **{"from": at}, count=n, speed=0.15, spread=0.3, up=0.1)
     stagger = lambda t: [fx(t, sound="minecraft:block.beacon.deactivate", volume=2.0, pitch=0.6, note="a coupling goes dark"),
-                         fx(t, ROD, **{"from": "heart"}, count=8, spread=0.3, speed=0.05)]
+                         fx(t, PULSE, **{"from": "heart"}, count=8, spread=0.3, speed=0.05)]
     relit = lambda t: [fx(t, sound="minecraft:block.beacon.activate", volume=2.0, pitch=0.8, note="the coupling relights"),
-                       fx(t, ROD, **{"from": "heart"}, count=6, spread=0.2, speed=0.03)]
+                       fx(t, PULSE, **{"from": "heart"}, count=6, spread=0.2, speed=0.03)]
     shuttle_fx = lambda side: [
         fx(0.0, sound="minecraft:block.iron_trapdoor.open", volume=1.8, pitch=0.7, note="the lid bangs open"),
-        fx([0.3, 1.0], "minecraft:smoke", every=0.35, **{"from": f"l_mouth_{'r' if side == 'l' else 'l'}"}, count=1, spread=0.1),
+        fx([0.3, 1.0], L + "lint", every=0.35, **{"from": f"l_mouth_{'r' if side == 'l' else 'l'}"}, count=1, spread=0.1),
         fx(1.2, sound="minecraft:block.piston.extend", volume=2.0, pitch=1.4, note="the throw"),
-        fx(1.2, "minecraft:crit", **{"from": f"l_mouth_{'r' if side == 'l' else 'l'}"}, count=10, speed=0.4, spread=0.2),
-        fx(1.21, SPARK, **{"from": f"l_mouth_{'r' if side == 'l' else 'l'}"}, count=8, speed=0.3)]
+        fx(1.2, L + "spark", **{"from": f"l_mouth_{'r' if side == 'l' else 'l'}"}, count=10, speed=0.4, spread=0.2),
+        fx(1.21, L + "spark", **{"from": f"l_mouth_{'r' if side == 'l' else 'l'}"}, count=8, speed=0.3)]
     clips = {
         "idle": borrow(wfx, "w_", "idle") + borrow(afx, "a_", "idle") + borrow(lfx, "l_", "idle"),
         "walk": borrow(wfx, "w_", "walk") + [fx(0.5, sound="minecraft:block.chain.step", volume=0.8, pitch=0.6),
@@ -604,7 +605,7 @@ def effects() -> dict:
                    fx(1.6, sound="minecraft:block.chain.place", volume=2.4, pitch=0.6, note="the Abbot leaves the floor"),
                    fx(2.6, sound="minecraft:block.piston.contract", volume=1.6, pitch=0.6, note="the turret sinks"),
                    fx(4.0, sound="minecraft:block.anvil.land", volume=3.0, pitch=0.5, note="the Abbot on the deck"),
-                   fx(4.0, SAND, **{"from": "w_feet"}, ground=1, ring=1.5, count=12, speed=0.2),
+                   fx(4.0, W + "spoil", **{"from": "w_feet"}, ground=1, ring=1.5, count=12, speed=0.2),
                    fx(4.05, sound="minecraft:block.iron_door.close", volume=2.0, pitch=0.6, note="the kingpin drives home"),
                    CLANK(4.25, 0.7, "the collar closes"), steam(4.25, "collar", 6),
                    fx(4.9, sound="minecraft:block.chain.place", volume=2.4, pitch=0.5, note="the jacquard comes down"),
@@ -612,9 +613,9 @@ def effects() -> dict:
                    CLANK(6.45, 0.65, "the clamps shut"), steam(6.45, "clamps", 6),
                    fx(6.6, sound="minecraft:block.piston.extend", volume=2.0, pitch=0.5, note="it rises"),
                    fx(7.0, sound="minecraft:block.beacon.activate", volume=3.0, pitch=0.6, note="the three lights as one"),
-                   fx(7.0, ROD, **{"from": "heart"}, count=16, spread=0.4, speed=0.08),
-                   fx(7.0, ROD, **{"from": "collar"}, count=1), fx(7.0, ROD, **{"from": "clamps"}, count=2),
-                   fx(7.0, ROD, **{"from": "kingpin"}, count=2),
+                   fx(7.0, PULSE, **{"from": "heart"}, count=16, spread=0.4, speed=0.08),
+                   fx(7.0, ARC, **{"from": "collar"}, count=1), fx(7.0, ARC, **{"from": "clamps"}, count=2),
+                   fx(7.0, ARC, **{"from": "kingpin"}, count=2),
                    fx(7.3, sound="minecraft:block.note_block.didgeridoo", volume=3.0, pitch=0.5, note="the chant"),
                    fx(7.3, sound="minecraft:entity.iron_golem.step", volume=2.0, pitch=0.5)],
         "lance": borrow(afx, "a_", "spin_up") + borrow(afx, "a_", "undercut", 1.5)
@@ -624,7 +625,7 @@ def effects() -> dict:
                          + [fx(1.0, sound="minecraft:block.piston.extend", volume=1.6, pitch=0.6)],
         "kingpin_drop": [fx(0.0, sound="minecraft:block.iron_door.open", volume=2.4, pitch=0.5, note="the pin lets go"),
                          steam(0.0, "kingpin", 12), CLANK(0.45, 0.45, "it hits the floor"),
-                         fx(0.45, SAND, **{"from": "kingpin"}, ground=1, ring=1.0, count=12, speed=0.15)] + stagger(0.1),
+                         fx(0.45, W + "spoil", **{"from": "kingpin"}, ground=1, ring=1.0, count=12, speed=0.15)] + stagger(0.1),
         "relock_kingpin": [fx(0.1 + 0.15 * i, sound="minecraft:block.chain.place", volume=1.6, pitch=0.55 + 0.04 * i)
                            for i in range(6)] + [CLANK(1.0, 0.7, "the kingpin is home")] + relit(1.0),
         "misread": borrow(lfx, "l_", "misread")[:4] + [CLANK(0.6, 0.6, "the clamps are thrown"), steam(0.6, "clamps")]
@@ -641,7 +642,7 @@ def effects() -> dict:
                   fx(1.5, sound="minecraft:block.chain.place", volume=2.4, pitch=0.6, note="the jacquard goes up"),
                   fx(1.6, sound="minecraft:entity.minecart.riding", volume=1.2, pitch=0.6, note="the Abbot rolls off"),
                   CLANK(3.0, 0.5, "it lands on the floor"),
-                  fx(3.0, SAND, **{"from": "a_treads"}, ground=1, ring=2.0, count=20, speed=0.2),
+                  fx(3.0, A + "grit", **{"from": "a_treads"}, ground=1, ring=2.0, count=20, speed=0.2),
                   fx(3.3, sound="minecraft:block.piston.extend", volume=1.6, pitch=0.6, note="the turret rises"),
                   fx(4.6, sound="minecraft:block.note_block.didgeridoo", volume=2.0, pitch=1.0, note="the Walker's whistle")],
         "death": [CLANK(0.2, 0.5, "the collar springs"), steam(0.2, "collar"),
@@ -650,10 +651,10 @@ def effects() -> dict:
                   CLANK(1.6, 0.45), fx(1.4, sound="minecraft:block.wood.break", volume=2.0, pitch=0.6, note="the card lands"),
                   fx(1.6, sound="minecraft:entity.iron_golem.damage", volume=2.4, pitch=0.5, note="the mast gives"),
                   fx(2.85, sound="minecraft:entity.generic.explode", volume=2.4, pitch=0.6, note="the jacquard hits"),
-                  fx(2.85, "minecraft:large_smoke", **{"from": "jacquard"}, count=20, spread=1.0, speed=0.05),
+                  fx(2.85, PALL, **{"from": "jacquard"}, count=20, spread=1.0, speed=0.05),
                   fx(3.0, sound="minecraft:block.anvil.land", volume=3.0, pitch=0.4, note="the Abbot topples on the deck"),
                   fx(3.4, sound="minecraft:block.beacon.deactivate", volume=3.0, pitch=0.4, note="the heart goes out"),
-                  fx([0.2, 4.5], "minecraft:large_smoke", every=0.3, **{"from": "heart"}, count=1, up=0.05)]
+                  fx([0.2, 4.5], PALL, every=0.3, **{"from": "heart"}, count=1, up=0.05)]
                  + borrow(wfx, "w_", "death", 1.0),
     }
     for name, fxs in clips.items():  # what an engine's effect needed and the Concord left out goes too
