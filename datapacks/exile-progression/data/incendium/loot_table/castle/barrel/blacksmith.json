@@ -109,15 +109,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:chipped_anvil"
+          "name": "minecraft:netherite_scrap"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:damaged_anvil"
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:anvil"
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true
         }
       ]
     },

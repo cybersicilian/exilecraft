@@ -27,12 +27,12 @@
     7
    ],
    "changes": [
+    "cut minecraft:anvil",
     "enchant stripped minecraft:book",
     "filler minecraft:dead_bush",
     "filler minecraft:red_sand",
     "gear minecraft:dune_armor_trim_smithing_template",
     "gear minecraft:iron_pickaxe",
-    "late minecraft:anvil",
     "late minecraft:dark_oak_log",
     "late minecraft:lantern",
     "late minecraft:minecart",
@@ -5723,6 +5723,9 @@
     5
    ],
    "changes": [
+    "cut minecraft:anvil",
+    "cut minecraft:chipped_anvil",
+    "cut minecraft:damaged_anvil",
     "gear minecraft:netherite_upgrade_smithing_template",
     "gear minecraft:rib_armor_trim_smithing_template",
     "gear minecraft:snout_armor_trim_smithing_template",
@@ -7280,6 +7283,7 @@
    ],
    "changes": [
     "cut irons_spellbooks:blank_rune",
+    "cut irons_spellbooks:invisibility_elixir",
     "emerald->coin",
     "enchant stripped minecraft:book",
     "filler minecraft:cobweb",
@@ -7287,7 +7291,6 @@
     "filler minecraft:snowball",
     "late irons_spellbooks:arcane_essence",
     "late irons_spellbooks:frozen_bone",
-    "late irons_spellbooks:invisibility_elixir",
     "late irons_spellbooks:scroll",
     "late minecraft:diamond",
     "late minecraft:iron_ingot"

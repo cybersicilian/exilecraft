@@ -290,12 +290,13 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:anvil"
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/lead",
+          "name": "c:ingots/silver",
           "expand": true,
           "weight": 2,
           "functions": [
@@ -402,7 +403,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/silver",
+          "name": "c:ingots/rose_gold",
           "expand": true,
           "weight": 2,
           "functions": [
@@ -514,7 +515,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/rose_gold",
+          "name": "c:ingots/gold",
           "expand": true,
           "functions": [
             {
@@ -592,12 +593,13 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:anvil"
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/electrum",
+          "name": "c:gems/lapis",
           "expand": true,
           "weight": 2,
           "functions": [
@@ -814,7 +816,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/lapis",
+          "name": "c:ingots/amethyst_bronze",
           "expand": true,
           "functions": [
             {
@@ -893,11 +895,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:anvil"
+          "name": "minecraft:netherite_scrap"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
           "weight": 2,
           "functions": [
             {
@@ -1113,7 +1116,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/steel",
+          "name": "c:nuggets/cobalt",
           "expand": true,
           "functions": [
             {
@@ -1214,12 +1217,13 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:anvil"
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
+          "name": "c:gems/diamond",
           "expand": true,
           "weight": 2,
           "functions": [
@@ -1436,7 +1440,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/diamond",
+          "name": "c:ingots/hepatizon",
           "expand": true,
           "functions": [
             {

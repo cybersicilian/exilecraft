@@ -541,8 +541,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "irons_spellbooks:invisibility_elixir"
+          "type": "minecraft:tag",
+          "name": "c:gems/lapis",
+          "expand": true
         }
       ],
       "conditions": [
@@ -639,7 +640,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/lapis",
+          "name": "c:ingots/amethyst_bronze",
           "expand": true,
           "weight": 2
         }
@@ -794,8 +795,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "irons_spellbooks:invisibility_elixir"
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true
         }
       ],
       "conditions": [
@@ -892,7 +894,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/steel",
+          "name": "c:nuggets/cobalt",
           "expand": true,
           "weight": 2
         }
@@ -1071,8 +1073,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "irons_spellbooks:invisibility_elixir"
+          "type": "minecraft:tag",
+          "name": "c:gems/diamond",
+          "expand": true
         }
       ],
       "conditions": [
