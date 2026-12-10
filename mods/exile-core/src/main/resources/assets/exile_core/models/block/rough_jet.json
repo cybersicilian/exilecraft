@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/specimen",
+  "textures": {
+    "stone": "exile_core:block/specimen_rough_jet",
+    "particle": "exile_core:block/specimen_rough_jet"
+  }
+}

@@ -15,14 +15,14 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 /**
- * Rolls the specimen table when a player breaks a block by hand with a pick (#315): every row that fits the block,
- * the depth and the biome rolls its chance, and a find adds the specimen to the drops and pays its first-find XP.
+ * Rolls the specimen table when a player breaks a block by hand (#315): every row that fits the block, the depth and
+ * the biome, broken with the row's tool (a pick, or a shovel for peat, #1806), rolls its chance, and a find adds the
+ * specimen to the drops and pays its first-find XP.
  */
 final class SpecimenModifier extends LootModifier {
     static final MapCodec<SpecimenModifier> CODEC = RecordCodecBuilder.mapCodec(i -> codecStart(i).apply(i, SpecimenModifier::new));
@@ -36,11 +36,10 @@ final class SpecimenModifier extends LootModifier {
         ItemStack tool = context.getParamOrNull(LootContextParams.TOOL);
         Entity breaker = context.getParamOrNull(LootContextParams.THIS_ENTITY);
         if (state == null || origin == null || tool == null || !(breaker instanceof ServerPlayer player) || player instanceof FakePlayer) return loot;
-        if (!tool.canPerformAction(ItemAbilities.PICKAXE_DIG)) return loot;
         BlockPos pos = BlockPos.containing(origin);
         var biome = context.getLevel().getBiome(pos);
         for (SpecimenTable.Row row : SpecimenTable.rows()) {
-            if (!row.fits(state, pos, biome) || !Specimens.rolls(row, context.getRandom())) continue;
+            if (!row.fits(state, pos, biome) || !row.dugWith(tool) || !Specimens.rolls(row, context.getRandom())) continue;
             loot.add(new ItemStack(BuiltInRegistries.ITEM.get(row.result())));
             Specimens.found(player, row);
             Beats.beat(player, WorkBeat.EXAMINE, "field");   // the body's beat (#2884)

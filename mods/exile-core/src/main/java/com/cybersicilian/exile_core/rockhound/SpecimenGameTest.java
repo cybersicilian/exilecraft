@@ -27,7 +27,8 @@ public final class SpecimenGameTest {
         BlockPos rel = new BlockPos(1, 1, 1);
         BlockPos at = helper.absolutePos(rel);
         SpecimenTable.Row row = SpecimenTable.rows().stream()
-                .filter(r -> at.getY() >= r.minY() && at.getY() <= r.maxY() && r.biome() == null).findFirst().orElse(null);
+                .filter(r -> at.getY() >= r.minY() && at.getY() <= r.maxY() && r.biome() == null
+                        && r.dugWith(new ItemStack(Items.IRON_PICKAXE))).findFirst().orElse(null);
         if (row == null) { helper.fail("no specimen row without a biome covers y " + at.getY()); return; }
         Block host = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTag(row.in())
                 .flatMap(t -> t.stream().findFirst()).map(h -> h.value()).orElse(Blocks.STONE);
