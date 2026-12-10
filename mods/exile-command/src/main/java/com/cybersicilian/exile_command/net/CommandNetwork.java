@@ -12,6 +12,7 @@ import com.cybersicilian.exile_command.order.Orders;
 import com.cybersicilian.exile.rules.Turrets;
 import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.post.Alarms;
+import com.cybersicilian.exile_command.post.CommandPostBlock;
 import com.cybersicilian.exile_command.post.Posts;
 import com.cybersicilian.exile_command.post.Planning;
 import com.cybersicilian.exile_command.post.PostRules;
@@ -282,6 +283,17 @@ public final class CommandNetwork {
         }
     }
 
+    /** Client to server: a post with a spotter's glass calls fire control's cannons on the block the view looked at (#2983). */
+    public record CallFire(BlockPos at) implements CustomPacketPayload {
+        public static final Type<CallFire> TYPE = new Type<>(ExileCommand.id("call_fire"));
+        public static final StreamCodec<ByteBuf, CallFire> CODEC = BlockPos.STREAM_CODEC.map(CallFire::new, CallFire::at);
+
+        @Override
+        public Type<CallFire> type() {
+            return TYPE;
+        }
+    }
+
     /**
      * Client to server: a town's guard posts (#1923). {@link #ADD} sets a post on the block the view looked at,
      * {@link #REMOVE} takes post {@code index} up, {@link #BEAT} adds {@code at} to its beat, {@link #STILL} clears the beat.
@@ -322,6 +334,9 @@ public final class CommandNetwork {
                 }))
                 .playToServer(EditPost.TYPE, EditPost.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) post(p, msg);
+                }))
+                .playToServer(CallFire.TYPE, CallFire.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) callFire(p, msg);
                 }))
                 .playToServer(PlanWall.TYPE, PlanWall.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) plan(p, msg);
@@ -379,6 +394,21 @@ public final class CommandNetwork {
             return;
         }
         Sync.defence(level, Alarms.town(level, s.post()));
+    }
+
+    /**
+     * A spotter's call (#2983): only from a post with the glass fitted, only on a spot the post sees; every fire control
+     * in range shells it. Refused with a knock-out where no cannon took the call.
+     */
+    private static void callFire(ServerPlayer player, CallFire msg) {
+        Sessions.Session s = Sessions.get(player);
+        if (s == null) return;
+        ServerLevel level = player.serverLevel();
+        boolean seen = level.isLoaded(msg.at()) && PostRules.lookout(level, player, s.post(), s.range()).reachesBlock(level, msg.at());
+        if (!CommandPostBlock.spotter(level, s.post()) || !seen
+                || CoreTurrets.shell(level, net.minecraft.world.phys.Vec3.atBottomCenterOf(msg.at().above())) == 0) {
+            Cue.no(player, msg.at(), Why.PLACE);
+        }
     }
 
     /**

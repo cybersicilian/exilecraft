@@ -59,6 +59,7 @@ final class WatchTool {
             screen.input.armed = null;
             screen.plans.drop();
             screen.prep.placingRally = false;
+            screen.prep.placingFire = false;
         }
     }
 

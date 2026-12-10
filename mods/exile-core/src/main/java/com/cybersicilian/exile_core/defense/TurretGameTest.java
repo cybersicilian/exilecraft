@@ -189,6 +189,22 @@ public final class TurretGameTest {
         });
     }
 
+    /** A spotter's call (#2983) is refused by fire control with no cannon mount, and by the arrow turret outright. */
+    @GameTest(template = "empty", batch = "defense_called", timeoutTicks = 60)
+    public static void aCalledSpotNeedsACannonOnFireControl(GameTestHelper helper) {
+        claim(helper);
+        helper.setBlock(TURRET, DefenseRegistry.FIRE_CONTROL.get());
+        net.minecraft.world.phys.Vec3 spot = net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(TARGET));
+        if (((TurretBlockEntity) helper.getBlockEntity(TURRET)).call(spot, 100)) {
+            helper.fail("fire control with no cannon mount took a called spot");
+            return;
+        }
+        helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
+        if (((TurretBlockEntity) helper.getBlockEntity(TURRET)).call(spot, 100)) helper.fail("the arrow turret took a called spot");
+        else helper.succeed();
+        helper.setBlock(TURRET, Blocks.AIR);
+    }
+
     /**
      * A fed turret asks the haulers for rounds only when no line feeds its crate (#2373): a hopper pouring into the rack
      * stands in for a Create belt or funnel, which the dev run may lack.

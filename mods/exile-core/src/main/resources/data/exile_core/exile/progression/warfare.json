@@ -12,6 +12,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_command:spotters_glass",
+      "act": 8,
+      "change": "keep"
+    },
+    {
       "id": "superbwarfare:aa_12",
       "act": -1,
       "change": "cut"

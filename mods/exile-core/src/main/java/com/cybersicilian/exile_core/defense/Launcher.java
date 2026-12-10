@@ -23,10 +23,12 @@ public interface Launcher {
     Vec3 muzzle(ServerLevel level, BlockPos pos);
 
     /**
-     * Fires at {@code target} along {@code aim}. {@code round} is one round drawn from the stores, or empty for a
-     * launcher that loads its own ({@link #drawsRounds()} false). Returns whether it fired; a round it didn't fire goes back.
+     * Fires at {@code target} along {@code aim}; {@code target} is {@code null} when fire control shells a spot a spotter
+     * called ({@link TurretBlockEntity#call}). {@code round} is one round drawn from the stores, or empty for a launcher
+     * that loads its own ({@link #drawsRounds()} false). Returns whether it fired; a round it didn't fire goes back.
      */
-    boolean fire(ServerLevel level, BlockPos pos, Vec3 muzzle, LivingEntity target, Turrets.Aim aim, ItemStack round);
+    boolean fire(ServerLevel level, BlockPos pos, Vec3 muzzle, @javax.annotation.Nullable LivingEntity target, Turrets.Aim aim,
+                 ItemStack round);
 
     /** Called on each re-aim with no target in sight: stop firing. */
     default void idle(ServerLevel level, BlockPos pos) {}

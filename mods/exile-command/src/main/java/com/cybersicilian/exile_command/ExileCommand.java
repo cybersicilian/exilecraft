@@ -32,10 +32,12 @@ public final class ExileCommand {
                 e.accept(CommandRegistries.COMMAND_POST_ITEM.get());
                 e.accept(CommandRegistries.ALARM_BELL_ITEM.get());
             }
+            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(CommandRegistries.SPOTTERS_GLASS.get());
         });
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(CommandGameTest.class);
             e.register(com.cybersicilian.exile_command.post.AlarmGameTest.class);
+            e.register(com.cybersicilian.exile_command.post.SpotterGameTest.class);
             if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.ZoningGameTest.class);
             if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.post.TownReadoutGameTest.class);
             if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) e.register(com.cybersicilian.exile_command.delve.DelveGameTest.class);

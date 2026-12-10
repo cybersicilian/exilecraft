@@ -3,9 +3,11 @@ package com.cybersicilian.exile_command.client;
 import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile.rules.defence.Readiness;
+import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.net.CommandNetwork;
 import com.cybersicilian.exile_command.net.DefenceView;
 import com.cybersicilian.exile_command.post.Battles;
+import com.cybersicilian.exile_command.post.CommandPostBlock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -26,24 +28,27 @@ import org.lwjgl.glfw.GLFW;
 /**
  * The prep list (#1908, #1922), a table down the view's right side. Its head holds the alarm pegs: three lamps (peace,
  * alert, battle; battle rings the bell nearest the post) and the rally banner (click it, then the ground or a roof;
- * right-click takes the rally point up). Below, one row for each thing the town still lacks against what is coming,
- * ranked: the answer's icon, the icons of the roles it answers, how many lack it, and the side to look at. Rows already
+ * right-click takes the rally point up), and on a post with a spotter's glass fitted the glass (#2983: click it, then a
+ * spot the post sees, and every fire control in range shells it). Below, one row for each thing the town still lacks
+ * against what is coming, ranked: the answer's icon, the icons of the roles it answers, how many lack it, and the side to look at. Rows already
  * answered come last, ticked. Click a row to look at its spot. Under the rows stands the battle report (#1924 lane):
  * the fight under way, else the town's last, as foes felled (and by whom: players, units, the town's works), the town's
  * own lost and how long it ran. Words wait on hover.
  */
 final class PrepList {
-    private static final int WIDTH = 104, PEGS = 20, ROW = 18, PAD = 3, MAX_ROWS = 10, Y = 36, BATTLE_ROWS = 2;
+    private static final int WIDTH = 112, PEGS = 20, ROW = 18, PAD = 3, MAX_ROWS = 10, Y = 36, BATTLE_ROWS = 2;
     private static final int BATTLE_BG = 0xC0281818, LIVE = 0xFFFF4040;
     private static final int BG = 0xB0101418, HEAD_BG = 0xD0202830, TEXT = 0xFFE8E8E8, DIM = 0xFF808080, TICK = 0xFF55DD55,
             HOVER = 0x30FFFFFF;
     private static final int[] LAMPS = {0xFF55CC55, 0xFFFFB030, 0xFFFF4040};
-    /** Peg cells: the three lamps, the rally banner, the herald's horn. */
-    private static final int RALLY_PEG = 3, HERALD = 4, NONE = -1;
+    /** Peg cells: the three lamps, the rally banner, the herald's horn, the spotter's glass. */
+    private static final int RALLY_PEG = 3, HERALD = 4, SPOTTER = 5, NONE = -1;
 
     private final TacticalScreen screen;
     /** The banner is picked up: the next click on the ground plants the rally point. */
     boolean placingRally;
+    /** The spotter's glass is picked up: the next click on a spot calls fire on it. */
+    boolean placingFire;
 
     PrepList(TacticalScreen screen) {
         this.screen = screen;
@@ -74,7 +79,7 @@ final class PrepList {
     private int pegAt(double x, double y) {
         if (y < Y + 3 || y >= Y + 17 || x < x0() + PAD) return NONE;
         int i = (int) ((x - x0() - PAD) / 18);
-        return i <= HERALD ? i : NONE;
+        return i < SPOTTER || i == SPOTTER && spotter() ? i : NONE;
     }
 
     private int rowAt(double x, double y) {
@@ -83,9 +88,15 @@ final class PrepList {
         return i < lines().size() ? i : NONE;
     }
 
+    /** Whether the post looked out from has a spotter's glass fitted, as the client's world shows it. */
+    private boolean spotter() {
+        return Minecraft.getInstance().level != null && CommandPostBlock.spotter(Minecraft.getInstance().level, screen.post);
+    }
+
     boolean key(int key) {
-        if (key == GLFW.GLFW_KEY_ESCAPE && placingRally) {
+        if (key == GLFW.GLFW_KEY_ESCAPE && (placingRally || placingFire)) {
             placingRally = false;
+            placingFire = false;
             return true;
         }
         return false;
@@ -103,29 +114,45 @@ final class PrepList {
             else pickUpBanner(!placingRally);
             return true;
         }
+        if (peg == SPOTTER) {
+            pickUpGlass(button == 0 && !placingFire);
+            return true;
+        }
         int row = rowAt(x, y);
         if (row != NONE) {
             look(lines().get(row));
             return true;
         }
-        if (!placingRally) return contains(x, y);
+        if (!placingRally && !placingFire) return contains(x, y);
         if (button == 0) {
             BlockPos seen = screen.input.seenAt(x, y);
             if (seen == null) return true;
-            send(new CommandNetwork.SetRally(seen, false));
-            screen.mark(Vec3.atBottomCenterOf(seen.above()).add(0, 0.05, 0), DefenceLayer.RALLY);
+            send(placingFire ? new CommandNetwork.CallFire(seen) : new CommandNetwork.SetRally(seen, false));
+            screen.mark(Vec3.atBottomCenterOf(seen.above()).add(0, 0.05, 0), placingFire ? DefenceLayer.RED : DefenceLayer.RALLY);
         }
         placingRally = false;
+        placingFire = false;
         return true;
     }
 
     private void pickUpBanner(boolean up) {
-        if (up) screen.watch.pickUp(false);
+        putDownTools(up);
         placingRally = up;
-        if (up) {
-            screen.input.armed = null;
-            screen.plans.drop();
-        }
+        if (up) placingFire = false;
+    }
+
+    private void pickUpGlass(boolean up) {
+        putDownTools(up);
+        placingFire = up;
+        if (up) placingRally = false;
+    }
+
+    /** Picking up the banner or the glass puts down whatever else the hand held. */
+    private void putDownTools(boolean up) {
+        if (!up) return;
+        screen.watch.pickUp(false);
+        screen.input.armed = null;
+        screen.plans.drop();
     }
 
     /**
@@ -160,10 +187,16 @@ final class PrepList {
         g.renderItem(new ItemStack(Items.RED_BANNER), bx, Y + 2);
         if (v.rally().isEmpty()) g.fill(bx + 12, Y + 2, bx + 16, Y + 6, LAMPS[1]); // no rally point yet: a marker on the peg
         if (v.heralded()) g.renderItem(new ItemStack(Items.GOAT_HORN), x + PAD + HERALD * 18, Y + 2);
+        if (spotter()) {
+            int gx = x + PAD + SPOTTER * 18;
+            if (placingFire) g.fill(gx - 1, Y + 1, gx + 17, Y + 19, 0x60FFFFFF);
+            g.renderItem(new ItemStack(CommandRegistries.SPOTTERS_GLASS.get()), gx, Y + 2);
+        }
         for (int i = 0; i < lines.size(); i++) row(g, font, v, lines.get(i), x, Y + PEGS + i * ROW, rowAt(mouseX, mouseY) == i);
         v.battle().ifPresent(b -> battle(g, font, b, x, battleY()));
-        if (placingRally) {
-            g.drawCenteredString(font, Component.translatable("prep.exile_command.placing_rally"), screen.width / 2, screen.height / 2 + 24, 0xFFFFD27F);
+        if (placingRally || placingFire) {
+            g.drawCenteredString(font, Component.translatable(placingFire ? "prep.exile_command.placing_fire" : "prep.exile_command.placing_rally"),
+                    screen.width / 2, screen.height / 2 + 24, 0xFFFFD27F);
         }
         tooltip(g, font, v, lines, mouseX, mouseY);
     }
@@ -231,6 +264,8 @@ final class PrepList {
             tip.add(Component.translatable("prep.exile_command.peg." + Alarm.State.values()[peg].name().toLowerCase(Locale.ROOT)));
         } else if (peg == RALLY_PEG) {
             tip.add(Component.translatable("prep.exile_command.peg.rally"));
+        } else if (peg == SPOTTER) {
+            tip.add(Component.translatable("prep.exile_command.peg.spotter"));
         } else if (peg == HERALD && v.heralded()) {
             tip.add(Component.translatable("prep.exile_command.heralded"));
         } else if (row != NONE) {

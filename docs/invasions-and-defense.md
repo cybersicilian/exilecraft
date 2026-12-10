@@ -15,7 +15,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | --- | --- | --- |
 | Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
 | Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; four rosters, the Hollowed Muster (#421 playtest), the Cinder Host (Friends&Foes' Wildfire, #1166), Smog Night (MineTorio's biters, #1146), the Drowned Muster (Alex's Caves' Deep Ones, #1240), the Wreckers (#1172) and the Long Toll, summoned by a toll (#1171); Storm Night (#2702), the Undermining and the Gleaning (#557) written, not compiled |
-| Leaders: an invasion's leader comes with a wave as a barred miniboss (its own health bar, AttackDirector grace, party scaling, BossArena's leash, its invasion's verb, its own drop) | Legends `raids/invasion/InvasionLeader`, the file's `leader` | Built (#1166) for the Wildfire and the Stackfed; written 2026-12-09, not compiled: the Gleaning's elder (`blink`) and the Eclipse's Starfallen (`crater`); GameTests unrun |
+| Leaders: an invasion's leader comes with a wave as a barred miniboss (its own health bar, AttackDirector grace, party scaling, BossArena's leash, its invasion's verb, its own drop) | Legends `raids/invasion/InvasionLeader`, the file's `leader` | Built (#1166) for the Wildfire and the Stackfed; the Gleaning's elder and the Eclipse's elite wait on their invasions; GameTests unrun |
 | Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air, its biomes and the act of the players near it; MineTorio's biters are the polluter band, the kobolds come from swamps and caves and lay snares | Legends `raids/RaidForce`, `raids/ForceHabits`, `legends/raid_forces/*.json` | Built (#1146, #1284); in-game unverified |
 | Biters played for horror: burrowers erupt inside a smoky town (not through concrete), a biter pack thickens the fog and chitters before it's seen, nests blight and creep toward the polluter, the biter dimension is a midnight hive whose Queens and Overminds hunt | Legends `raids/Eruption(s)`, `raids/Dread`, `raids/DreadHunt`, `raids/client/Dread*`; Exile Core `pollution/NestBlight`; data pack dimension type | Built 2026-11-30 (#1327); in-game unverified; Ian's calls #1328 |
 | Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); envoys built (#1281: a member moves in as a resident with a shop, closed at hostile; GameTest unrun); recruits built (#1282: an allied faction's fighters enlist as Command units, fed its wants from the stores; GameTests unrun) |
@@ -279,9 +279,6 @@ Notes, one per row:
     motes, the war engines' old summon ingredient, were dropped (Ian, 2026-12-05, #533 call 2). Its last elite walks out of the Starwake as a barred miniboss whose
     trick changes with the crater it stands in, the Starwake's one fight (#1166; a `verb` of its own once the
     Starborn and the Eclipse exist).
-    **Written 2026-12-09, not compiled (#2287):** `legends/invasions/eclipse.json`, by day after the Dragon, on the
-    players, every invader Starborn (the file's `variant`); The Starfallen leads with `crater`. Act 9's roster is
-    `engine_crews.json` (the war engines' crews, after `boss/sapper_leviathan`; stand-in mobs until #563).
 11. **Hangar crews. Struck** (Ian, 2026-12-05, #533 call 4: hangar musters too extra). Each was to combine two earlier
     verbs (climb and breach, bombard and breach, dig and burn) for the old Act 9 trio.
 12. **Reach incursions.** Taking a key brings that Reach's force home, and it keeps coming back, with its hazard over the town
@@ -382,7 +379,7 @@ bands from that force (below).
 | Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
 | Smog Night | Soot (canon: carbon black for rubber and ink); eight from the Stackfed (built, #1166) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side (written, not compiled: `exile/townsfolk/hollowed_defector.json`, after the Wither in a town the Wallwright lives in; sells the illificers' gun fittings, #557) |
-| Starfall Muster | Spotter's glass | Fitted to the Command Post: mark a spot and every fire control in range shells it | |
+| Starfall Muster | Spotter's glass (its drop waits on this roster, #557) | Fitted to the Command Post: mark a spot and every fire control in range shells it (written, not compiled, #2983) | |
 | The Eclipse | Open: Resonant motes were dropped (Ian, 2026-12-05, #533 call 2) | | |
 | ~~Hangar crews~~ (struck, #533 call 4) | | | |
 | Reach incursions | That Reach's material, at a low rate | A second source of each key's material | |
@@ -506,8 +503,12 @@ Each of the three shows its how-to card, standing by it, the first time you look
   compiled (#2980): `defense/PitchArrowItem`, an `ArrowItem` in `#minecraft:arrows` that leaves bow, dispenser or turret
   alight as a Flame bow's arrow does, so vanilla's arrow sets what it hits burning for 5 s.
 - **Damper** (Act 6, from hush husks). Machines within 4 blocks are silent to listeners.
-- **Spotter's glass** (Act 8, Exile Command). Fitted to a post: right-click a spot in the view and every fire control
-  in range shells it.
+- **Spotter's glass** (Act 8, Exile Command). Fitted to a post: mark a spot in the view and every fire control
+  in range shells it. Written, not compiled (#2983): used on a command post, the glass fits it (`CommandPostBlock.SPOTTER`;
+  broken, the post gives it back). The prep list's pegs then hold the glass: click it, then a spot the post sees, and
+  every Core fire control within a cannon's range (48) of the spot lays its cannon on it and fires for 20 s
+  (`TurretBlockEntity.call`, `CoreTurrets.shell`); no sight line of its own is needed. It drops from the Starfall
+  Muster once that roster is written (#557).
 
 And one view (built, #1908): the Command Post gets a **weak points** layer, toggled like the town edge, that marks where the wall
 fails each role the herald named: soft blocks for breachers, faces with no lip for climbers, shallow foundations for
