@@ -98,14 +98,14 @@ public final class CapitalStructure extends Structure {
                 .map(RealmSites.Placed::name).orElseGet(() -> LandmarkNames.name(culture, rnd));
         String name = LandmarkNames.claim("capital:" + capital, String.format(title, first), culture, style.titles(), seed);
         return Optional.of(new GenerationStub(origin, builder -> {
-            for (BoundingBox tile : tiles(origin, reach)) {
+            for (BoundingBox tile : tiles(origin, reach, ABOVE + style.layout().rise())) {
                 builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile));
             }
         }));
     }
 
-    /** One box per chunk column the city and its skirt touch. */
-    static List<BoundingBox> tiles(BlockPos origin, int reach) {
+    /** One box per chunk column the city and its skirt touch, reaching {@code above} over the city's base (#2264). */
+    static List<BoundingBox> tiles(BlockPos origin, int reach, int above) {
         List<BoundingBox> out = new ArrayList<>();
         int cx0 = (origin.getX() - reach) >> 4;
         int cx1 = (origin.getX() + reach) >> 4;
@@ -118,7 +118,7 @@ public final class CapitalStructure extends Structure {
                 int nx = Math.clamp(origin.getX(), x0, x0 + 15) - origin.getX();
                 int nz = Math.clamp(origin.getZ(), z0, z0 + 15) - origin.getZ();
                 if (Math.max(Math.abs(nx), Math.abs(nz)) <= reach) {
-                    out.add(new BoundingBox(x0, origin.getY() - BELOW, z0, x0 + 15, origin.getY() + ABOVE, z0 + 15));
+                    out.add(new BoundingBox(x0, origin.getY() - BELOW, z0, x0 + 15, origin.getY() + above, z0 + 15));
                 }
             }
         }

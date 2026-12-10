@@ -1,8 +1,9 @@
 package com.cybersicilian.exile_wilderness.city;
 
 /**
- * What lies on each cell of a city's square (-r..r on both axes): open ground, a street, the wall, a building. The
- * planner writes it; the world adapter paves and builds from it.
+ * What lies on each cell of a city's square (-r..r on both axes): open ground, a street, the wall, a building, and
+ * how high its ground stands above the city's base (0 everywhere but in a terraced city). The planner writes it; the
+ * world adapter paves and builds from it.
  */
 public final class CityGrid {
     public static final byte OUTSIDE = 0;
@@ -16,10 +17,13 @@ public final class CityGrid {
     public static final byte BUILDING = 8;
     /** Kept clear round a building: its yard and the alley to the next. */
     public static final byte YARD = 9;
+    /** A terrace's edge: a retaining wall standing over lower ground beside it, with a parapet on top. */
+    public static final byte LEDGE = 10;
 
     public final int r;
     private final byte[] cells;
     private final short[] owner;
+    private final short[] height;
 
     public CityGrid(int r) {
         this.r = r;
@@ -27,6 +31,7 @@ public final class CityGrid {
         this.cells = new byte[n * n];
         this.owner = new short[n * n];
         java.util.Arrays.fill(owner, (short) -1);
+        this.height = new short[n * n];
     }
 
     public boolean in(int x, int z) {
@@ -51,6 +56,17 @@ public final class CityGrid {
     public void paint(int x, int z, byte over, byte v) {
         if (in(x, z) && cells[at(x, z)] == over) {
             cells[at(x, z)] = v;
+        }
+    }
+
+    /** How far the cell's ground stands above the city's base: its paving's top is at height - 1. */
+    public int height(int x, int z) {
+        return in(x, z) ? height[at(x, z)] : 0;
+    }
+
+    public void height(int x, int z, int h) {
+        if (in(x, z)) {
+            height[at(x, z)] = (short) h;
         }
     }
 

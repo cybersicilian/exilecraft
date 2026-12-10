@@ -12,9 +12,10 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * Lays out a city from its style: the wall and its towers and gates, the streets (a grid, square rings or round rings
- * and spokes), the seat in the middle with its plaza, then buildings packed along the streets, each kind in its zone
- * and none on water or steep ground. Every building faces a street, so every door opens on one.
+ * Lays out a city from its style: the wall and its towers and gates, the streets (a grid, square rings, round rings
+ * and spokes, or terraces climbing to the seat), the seat in the middle with its plaza, then buildings packed along
+ * the streets, each kind in its zone and none on water or steep ground. Every building faces a street at its own
+ * height, so every door opens on one.
  */
 public final class CityPlanner {
     /** Most the ground may rise across a building's footprint (the seat stands wherever the centre is). */
@@ -49,6 +50,7 @@ public final class CityPlanner {
         List<Tower> towers = towers(gates);
         List<Building> buildings = new ArrayList<>();
         seat(buildings);
+        Terraces.climb(s, g);
         fill(buildings);
         List<int[]> lamps = lamps();
         return new CityPlan(s, seed, g, List.copyOf(buildings), towers, gates, lamps);
@@ -66,13 +68,14 @@ public final class CityPlanner {
                 g.set(x, z, d <= innerR ? CityGrid.OPEN : d <= wallR ? CityGrid.WALL : CityGrid.OUTSIDE);
             }
         }
+        Terraces.raise(s, g);
     }
 
     // ---- streets -------------------------------------------------------------------------------------------------
 
     private void streets() {
         CityStyle.Layout l = s.layout();
-        int edge = innerR - 1 - l.lane() / 2;
+        int edge = s.edgeLane();
         // A lane just inside the wall, so the wall walk can be reached and no house backs onto it.
         ring(edge, l.lane(), CityGrid.LANE);
         switch (l.kind()) {
@@ -87,12 +90,18 @@ public final class CityPlanner {
                     ring((int) Math.round(innerR * l.rings().get(i)), i == 0 ? l.avenue() : l.lane(), i == 0 ? CityGrid.AVENUE : CityGrid.LANE);
                 }
                 avenues(l.avenue());
-                int spokes = Math.max(4, l.spokes());
-                double from = innerR * (l.rings().isEmpty() ? 0.3 : l.rings().get(0));
-                for (int k = 0; k < spokes; k++) {
-                    double a = Math.PI * 2 * k / spokes + Math.PI / spokes;
-                    segment((int) Math.round(Math.cos(a) * from), (int) Math.round(Math.sin(a) * from),
-                            (int) Math.round(Math.cos(a) * edge), (int) Math.round(Math.sin(a) * edge), l.lane(), CityGrid.LANE);
+                spokes(l.spokes(), innerR * (l.rings().isEmpty() ? 0.3 : l.rings().get(0)), edge, l.lane());
+            }
+            case "terraces" -> {
+                // A ring street on every terrace below the top; the avenues are the processional stairs up the main
+                // axis, and the spokes climb between the lower terraces from the innermost ring street.
+                List<Integer> rings = s.terraceStreets();
+                for (int radius : rings) {
+                    ring(radius, l.lane(), CityGrid.LANE);
+                }
+                avenues(l.avenue());
+                if (!rings.isEmpty()) {
+                    spokes(l.spokes(), rings.get(rings.size() - 1), edge, l.lane());
                 }
             }
             default -> {
@@ -106,6 +115,16 @@ public final class CityPlanner {
                     }
                 }
             }
+        }
+    }
+
+    /** Lanes running out from {@code from} to {@code to}, between the avenues. */
+    private void spokes(int n, double from, int to, int w) {
+        int spokes = Math.max(4, n);
+        for (int k = 0; k < spokes; k++) {
+            double a = Math.PI * 2 * k / spokes + Math.PI / spokes;
+            segment((int) Math.round(Math.cos(a) * from), (int) Math.round(Math.sin(a) * from),
+                    (int) Math.round(Math.cos(a) * to), (int) Math.round(Math.sin(a) * to), w, CityGrid.LANE);
         }
     }
 
@@ -269,7 +288,8 @@ public final class CityPlanner {
                 }
                 for (Side sd : Side.values()) {
                     byte n = g.get(x + sd.dx, z + sd.dz);
-                    if (n == CityGrid.LANE || n == CityGrid.AVENUE || n == CityGrid.PLAZA) {
+                    boolean level = g.height(x + sd.dx, z + sd.dz) == g.height(x, z);
+                    if (level && (n == CityGrid.LANE || n == CityGrid.AVENUE || n == CityGrid.PLAZA)) {
                         fronts.add(new Front(x, z, sd, dist(x, z) / innerR));
                         break;
                     }
@@ -361,7 +381,7 @@ public final class CityPlanner {
         return false;
     }
 
-    /** Open ground under the rect, and no other building, tower or wall right beside it (an alley between). */
+    /** Open ground under the rect, and no other building, tower, wall or terrace edge right beside it (an alley between). */
     private boolean fits(Rect rect, Side front) {
         if (!g.open(rect)) {
             return false;
@@ -370,7 +390,7 @@ public final class CityPlanner {
         for (int x = ring.x0(); x <= ring.x1(); x++) {
             for (int z = ring.z0(); z <= ring.z1(); z++) {
                 byte v = g.get(x, z);
-                if (v == CityGrid.BUILDING || v == CityGrid.WALL || v == CityGrid.TOWER || v == CityGrid.OUTSIDE) {
+                if (v == CityGrid.BUILDING || v == CityGrid.WALL || v == CityGrid.TOWER || v == CityGrid.OUTSIDE || v == CityGrid.LEDGE) {
                     return false;
                 }
             }
@@ -381,7 +401,7 @@ public final class CityPlanner {
     private void place(List<Building> out, BuildingKind k, Rect rect, Side front, int doorX, int doorZ) {
         int idx = out.size();
         int floors = between(k.floors());
-        int floorY = Terrain.floor(terrain, rect);
+        int floorY = Terrain.floor(terrain, rect) + g.height(rect.cx(), rect.cz());
         g.claim(rect, idx, 1);
         List<CityPlan.Room> rooms = BuildingPlanner.rooms(s, k, rect, front, doorX, doorZ, floors, rnd);
         out.add(new Building(idx, k, rect, front, floors, k.height(), floorY, doorX, doorZ, rooms));

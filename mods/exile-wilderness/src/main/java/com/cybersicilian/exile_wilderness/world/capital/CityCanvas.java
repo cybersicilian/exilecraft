@@ -42,6 +42,11 @@ final class CityCanvas {
         this.seed = seed;
     }
 
+    /** The same canvas with its ground {@code dy} higher: a terrace's buildings, lamps and features stand on it. */
+    CityCanvas lift(int dy) {
+        return dy == 0 ? this : new CityCanvas(level, box, origin.above(dy), seed);
+    }
+
     BlockPos world(int x, int y, int z) {
         return origin.offset(x, y, z);
     }
