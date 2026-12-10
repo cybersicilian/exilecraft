@@ -4,6 +4,9 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.gametest.Arena;
+import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
+import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.pottery.KilnGameTest;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
@@ -28,7 +31,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * The joinery's ladder (docs/crafting-stations.md, exile/station_ladders/joinery.json) from tier 1 to its multiblock:
  * general crafting keeps its grid, and the tier sets the ring the bench works to. Its workroom and carpenter's table raise the
  * workbench, a ring-4 cell waits for that tier and for the skill, and the grand assembly table stands a tier lower
- * until its press and arm touch it. A speed upgrade touching the station cuts the strokes a set takes (#2406).
+ * until it is formed with its press and arm (#2301). A speed upgrade touching the station cuts the strokes a set takes (#2406).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -117,17 +120,46 @@ public final class BenchTierGameTest {
         h.succeed();
     }
 
-    /** The grand assembly table works as tier 3 (a 5x5) until a Create press and deployer touch it in its workroom. */
+    /**
+     * The grand assembly table is a formed machine (#2301): in its workroom it works as tier 3 (a 5x5), and a loose press
+     * and deployer beside it don't change that. Formed into {@code exile_core:grand_assembly} (iron table ends either
+     * side, the press over one, the deployer over the other) it stands at tier 4: a 6x6, so a creative player inlays a
+     * ring 6 cell and a 6x6 recipe's tier is the one it stands at. Breaking a table end unforms it: tier 3 again, the ring
+     * 6 cell inlaid but idle.
+     */
     @GameTest(template = "empty", setupTicks = 1)
     public static void theGrandTableIsAMultiblock(GameTestHelper h) {
         Arena.whenLoaded(h, BlockPos.ZERO, new BlockPos(6, 6, 6), () -> {
             room(h);
             CraftingStumpBlockEntity table = station(h, StationKind.GRAND_ASSEMBLY_TABLE);
             expectRing(h, table, 5, "a grand table without its press and arm");
-            if (ModList.get().isLoaded("create")) {
-                h.setBlock(BENCH.east(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:mechanical_press")));
-                h.setBlock(BENCH.west(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:deployer")));
-                expectRing(h, table, 6, "a grand table with its press and arm");
+            if (!ModList.get().isLoaded("create") || !FormGameTest.placeable(GrandAssemblyForm.ID)) { h.succeed(); return; }
+            h.setBlock(BENCH.west(), Blocks.IRON_BLOCK);
+            h.setBlock(BENCH.east(), Blocks.IRON_BLOCK);
+            h.setBlock(BENCH.west().above(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:mechanical_press")));
+            h.setBlock(BENCH.east().above(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:deployer")));
+            expectRing(h, table, 5, "a grand table with a loose press and deployer");
+            if (FormGameTest.strikeAt(h, BENCH.west(), FormGameTest.hammer()) != FormService.Outcome.FORMED)
+                throw new GameTestAssertException("the grand table with its ends, press and arm did not form");
+            expectRing(h, table, 6, "a formed grand table");
+            int built = TierWork.standing(table).map(StationTiers.Standing::built).orElse(0);
+            if (built != 4 || TierWork.rank(table, square(h, 6)) != built) {
+                throw new GameTestAssertException("a formed grand table stands at tier " + built + "; a 6x6 needs tier "
+                        + TierWork.rank(table, square(h, 6)));
+            }
+            ServerPlayer p = MockPlayers.join(h, "assembler");
+            try {
+                p.setGameMode(GameType.CREATIVE);
+                for (int row = 2; row <= 5; row++) table.buy(p, row, 0);   // rings 3 to 6, each touching the last
+                if (!table.owns(5, 0)) throw new GameTestAssertException("a creative player inlays a ring 6 cell on the formed table");
+            } finally {
+                MockPlayers.leave(p);
+            }
+            h.getLevel().destroyBlock(h.absolutePos(BENCH.east()), true);
+            h.assertBlockNotPresent(FormRegistry.MASTER.get(), BENCH.west());
+            expectRing(h, table, 5, "the grand table unformed");
+            if (table.owns(5, 0) || !table.grid().owns(5, 0)) {
+                throw new GameTestAssertException("the ring 6 cell stays inlaid but idle on the unformed table");
             }
             h.succeed();
         });

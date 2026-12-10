@@ -99,7 +99,7 @@ and wakes again, and the room scan (`BenchTierGameTest` written, not run).
 | 1 | Workbench | 1 | Construction 0 | 3x3 | Plain | none, anywhere | The grid on its top, the card rack at its side |
 | 2 | Workbench in its joinery | 2 | Construction 20 | 4x4 | Fine | a carpenter's table touching it, the workroom | The same block: build the room, set Chipped's carpenter's table at its side (the vanilla grindstone is cut, #2415) |
 | 3 | Engineering bench | 4 | Engineering 45 | 5x5 | Superior | the workroom | Made by its recipe from the workbench |
-| 4 | Grand assembly table (multiblock) | 7 | Engineering 70 | 6x6 | Masterwork | a Create mechanical press and deployer touching it, the workroom | Made from the engineering bench. Without its press and arm it works as tier 3 (#723's "one ring lower") |
+| 4 | Grand assembly table (formed, [#2301](https://github.com/cybersicilian/exilecraft/issues/2301)) | 7 | Engineering 70 | 6x6 | Masterwork | formed as `exile_core:grand_assembly` (iron or steel table ends either side, a Create mechanical press over one, a deployer over the other), the workroom | Made from the engineering bench, then struck with the hammer. The table is a kept cell, so its grid works as before; an empty hand on the press or arm works the whole batch at once (`crafting/GrandAssemblyForm`). Unformed, or with a loose press and deployer beside it, it works as tier 3 (#723's "one ring lower") |
 
 Materials follow the station recipes that exist: wood and cordage (workbench), Create's sturdy sheet, brass and
 andesite casings, precision mechanism and electric motor (engineering bench), steel and Oritech's machine core, motor

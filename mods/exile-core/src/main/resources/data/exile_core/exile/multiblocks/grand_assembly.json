@@ -1,0 +1,43 @@
+{
+  "_comment": "The grand assembly table formed (#2301; docs/crafting-stations.md § Joinery tier 4, docs/multiblocks.md): Act 7, Engineering 70, the joinery's top tier. A long table: the grand assembly table (T, kept, so its 6x6 grid, shelf and card rack work exactly as before) between two steel table ends (C, the controller, and E), with a Create mechanical press (P) over the west end and a deployer (A, the arm) over the east end. The cell over the table is left out so the grid stays open to the hand. Formed, the table stands at tier 4 (joinery.json's \"formed\" tier: it touches the formed machine); unformed, or with a loose press and deployer beside it, it works as tier 3 (#723's one ring lower). An empty hand on the press or the arm works the grid's whole batch at once (crafting/GrandAssemblyForm). Every key's first matcher is an exact block id, so a GameTest can build it from the file; no model yet, so it is drawn as its own blocks.",
+  "controller": "C",
+  "layers": [
+    [
+      "CTE"
+    ],
+    [
+      "P A"
+    ]
+  ],
+  "keys": {
+    "C": [
+      "minecraft:iron_block",
+      "#c:storage_blocks/steel",
+      "#c:storage_blocks/iron"
+    ],
+    "E": [
+      "minecraft:iron_block",
+      "#c:storage_blocks/steel",
+      "#c:storage_blocks/iron"
+    ],
+    "T": "exile_core:grand_assembly_table",
+    "P": "create:mechanical_press",
+    "A": "create:deployer"
+  },
+  "form": {
+    "keep": [
+      "T"
+    ],
+    "parts": {
+      "C": "table",
+      "T": "table",
+      "E": "table",
+      "P": "press",
+      "A": "arm"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 7
+  }
+}

@@ -7010,7 +7010,7 @@
   "exile_core.process.joinery.step.1": "Lay a recipe on the top's cells, or use the side for its cards; use the side to craft.",
   "exile_core.process.joinery.step.2": "Give it a room of its own with a carpenter's table beside it: it works to 4x4.",
   "exile_core.process.joinery.step.3": "Make the engineering bench on it; it takes the workbench's place and works to 5x5.",
-  "exile_core.process.joinery.step.4": "Set a mechanical press and a deployer against the grand assembly table: 6x6.",
+  "exile_core.process.joinery.step.4": "Form the grand assembly table with a hammer: an iron or steel block at each end, a mechanical press over one, a deployer over the other: 6x6.",
   "exile_core.ledger.places.book": "Books",
   "exile_core.ledger.fishing.ask": "Angler wants: %s",
   "exile_core.ledger.fishing.ask.done": "Brought",
