@@ -126,6 +126,8 @@
     "create.WindshaftSpeedMixin",
     "create.WindshaftAssembleMixin",
     "offroad.BoreheadMiningMixin",
+    "chiselsandbits.EligibilitySignatureMixin",
+    "chiselsandbits.AnalysisSignatureMixin",
     "create.BeltDriveMixin",
     "create.BeltDriveDropMixin"
   ],
