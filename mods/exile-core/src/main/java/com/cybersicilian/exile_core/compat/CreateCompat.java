@@ -84,6 +84,7 @@ final class CreateCompat {
             e.register(CrafterFirstRunGameTest.class);   // #1383
             e.register(PatternGateGameTest.class);   // #2570
             e.register(BeltBodyGameTest.class);   // #2392
+            e.register(BasinCookingGameTest.class);   // #2924
         });
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.
     }
