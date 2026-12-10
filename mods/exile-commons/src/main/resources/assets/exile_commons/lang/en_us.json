@@ -154,6 +154,8 @@
   "exile_commons.trade.dyer": "Dyer",
   "exile_commons.trade.glassblower": "Glassblower",
   "exile_commons.trade.brewer": "Brewer",
+  "exile_commons.trade.collier": "Collier",
+  "exile_commons.trade.bookbinder": "Bookbinder",
   "exile_commons.arrival.with": "the %s living here",
   "exile_commons.verb.guide.step": "%s, is it? Then start here: %s",
   "exile_commons.verb.guide.none": "Nothing on your trail just now. Go and find some trouble.",

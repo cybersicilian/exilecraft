@@ -411,5 +411,31 @@
     "dislikes": [
       "#c:is_desert"
     ]
+  },
+  "collier": {
+    "poi": [
+      "exile_commons:collier"
+    ],
+    "held": "minecraft:charcoal",
+    "likes": [
+      "#minecraft:is_forest",
+      "smith"
+    ],
+    "dislikes": [
+      "#c:is_swamp"
+    ]
+  },
+  "bookbinder": {
+    "poi": [
+      "minecraft:librarian"
+    ],
+    "held": "minecraft:book",
+    "likes": [
+      "scribe",
+      "hunter"
+    ],
+    "dislikes": [
+      "collier"
+    ]
   }
 }

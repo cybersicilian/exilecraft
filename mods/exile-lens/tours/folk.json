@@ -70,6 +70,8 @@
             "summon exile_commons:townsperson 1.20 200 3.5 {NoAI:1b,Silent:1b,Rotation:[180f,0f],UUID:[I;121676,54,1467492,122],Outfit:\"dyer\"}",
             "summon exile_commons:townsperson 2.40 200 3.5 {NoAI:1b,Silent:1b,Rotation:[180f,0f],UUID:[I;129595,55,1572221,125],Outfit:\"glassblower\"}",
             "summon exile_commons:townsperson 3.60 200 3.5 {NoAI:1b,Silent:1b,Rotation:[180f,0f],UUID:[I;137514,56,1676950,128],Outfit:\"brewer\"}",
+            "summon exile_commons:townsperson -4.80 200 3.5 {NoAI:1b,Silent:1b,Rotation:[180f,0f],UUID:[I;145433,57,1781679,131],Outfit:\"collier\"}",
+            "summon exile_commons:townsperson 4.80 200 3.5 {NoAI:1b,Silent:1b,Rotation:[180f,0f],UUID:[I;153352,58,1886408,134],Outfit:\"bookbinder\"}",
             "tp @s 0.5 201.1 -4.5 0 6"
           ],
           "wait_ticks": 80

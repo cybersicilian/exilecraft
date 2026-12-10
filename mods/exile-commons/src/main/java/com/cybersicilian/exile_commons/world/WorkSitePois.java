@@ -16,7 +16,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Work sites for trades with no vanilla job block. The vanilla blast furnace, cauldron and brewing stand are gone, so
  * the armorer, tailor and cleric work at the Exile Core blocks that replaced them; the trades that make what the
  * market had nobody to make (2026-12-01) work at blocks the pack already keeps: the woodcutter at any crafting stump,
- * the salter at a salt pan, the glassblower at Chipped's glassblower and the brewer at a keg. The trades whose vanilla
+ * the salter at a salt pan, the glassblower at Chipped's glassblower, the brewer at a keg and the collier at a kiln's
+ * hatch (#1526; the bookbinder shares the scribe's lectern, a vanilla job block). The trades whose vanilla
  * job blocks leave world generation (2026-12-05) work at the stations structures place instead: the mason at Chipped's
  * mason table, the toolsmith at the steel anvil, the weaponsmith at the Tinker Station, the fletcher at an arrow rack,
  * the butcher at a smoking station, the shepherd at Chipped's loom table and the cartographer at any desk. Each is a point of
@@ -34,6 +35,7 @@ public final class WorkSitePois {
         site("preserver", "exile_core:larder"); // cures the town's stores on its hooks (#2363)
         site("glassblower", "chipped:glassblower");
         site("brewer", "brewinandchewin:keg");
+        site("collier", "exile_core:kiln_hatch"); // chars timber in the kiln: the charcoal pit is a one-off burn (#1526)
         sites("woodcutter", "exile_core", "_crafting_stump"); // every wood's stump
         // the vanilla work blocks leave world generation (Ian, 2026-12-05; docs/plans/multiblock-upgrades.md): structures
         // place these pack stations instead (exile/structure_rewrites/stations.json), so their trades work at them too

@@ -274,6 +274,25 @@ def brewer(L: Layer, s: int):
     boots(L, "leather", s + 4, height=3)
 
 
+def collier(L: Layer, s: int):
+    """Sooted from the kiln: a long leather apron, black to the elbow."""
+    trousers(L, "brown", s, knees=True)
+    shirt(L, "oat", s + 1, sleeves="rolled", collar="open")
+    apron(L, "dark_leather", s + 2, top=2, to=9, pocket=False)
+    gloves(L, "soot", s + 3, rows=4)
+    boots(L, "dark_leather", s + 4, height=4)
+    grime(L, s + 5, amount=12)
+
+
+def bookbinder(L: Layer, s: int):
+    """A plum waistcoat over a clean shirt, and a short leather apron for the paste and thread."""
+    trousers(L, "navy", s)
+    shirt(L, "cream", s + 1, sleeves="long", collar="round")
+    vest(L, "plum", s + 2, to=7, closed=True)
+    apron(L, "leather", s + 3, top=6, to=9, bib=False, pocket=True)
+    boots(L, "dark_leather", s + 4, height=2)
+
+
 # ---- the town watch
 
 def guard(L: Layer, s: int):
@@ -456,7 +475,7 @@ TOWNSFOLK = {
     **{p: [(p, BOTH)] for p in ("farmer", "herder", "fisher", "cook", "miner", "smith", "mechanic", "builder",
                                 "scribe", "shepherd", "butcher", "tailor", "cartographer", "cleric", "fletcher",
                                 "toolsmith", "armorer", "weaponsmith", "mason", "woodcutter", "gardener", "hunter",
-                                "salter", "dyer", "glassblower", "brewer")},
+                                "salter", "dyer", "glassblower", "brewer", "collier", "bookbinder")},
     "guard": [("guard", BOTH), ("guard_mail", BOTH)],
 }
 # role -> [(outfit, weights)], Legends
@@ -467,7 +486,7 @@ OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerk
                                    commoner_kirtle, farmer, herder, fisher, cook, miner, smith, mechanic, builder,
                                    scribe, shepherd, butcher, tailor, cartographer, cleric, fletcher, toolsmith, armorer,
                                    weaponsmith, mason, woodcutter, gardener, hunter, salter, dyer, glassblower,
-                                   brewer, guard, guard_mail, merchant, refugee, pilgrim)}
+                                   brewer, collier, bookbinder, guard, guard_mail, merchant, refugee, pilgrim)}
 
 # specialist id -> outfit, Frontier
 SPECIALISTS = {"mender": mender, "mechanist": mechanist, "peddler": shopkeeper, "wayfinder": wayfinder,

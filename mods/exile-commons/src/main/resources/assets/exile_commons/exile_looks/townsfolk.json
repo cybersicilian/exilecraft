@@ -1373,6 +1373,46 @@
     ]
    }
   },
+  "collier": {
+   "outfits": [
+    {
+     "part": "collier"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#565656"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "bookbinder": {
+   "outfits": [
+    {
+     "part": "bookbinder"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/spectacles",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/spectacles_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
   "guard": {
    "outfits": [
     {

@@ -50,7 +50,7 @@ loads as a butcher).
 
 ## Trades that fill the market (2026-12-01)
 
-Seven commodities had no trade to make them (only the Peddler brought them in), so a town could never grow its own.
+Seven commodities (nine with fuel and books, #1526) had no trade to make them (only the Peddler brought them in), so a town could never grow its own.
 Each has its own trade now: one product nobody else sells, a work site the pack already keeps, a skill, an outfit
 and likes. Like Commons' own trades they are not core: ordinary hands take them when they pay best and the room is
 free.
@@ -64,12 +64,20 @@ free.
 | Dyer | dyes | produce | workshop | cauldron (with the tailor) | Dyeing | tailor, gardener | butcher |
 | Glassblower | glass | stone, fuel | workshop | Chipped glassblower | Pottery | cleric, desert | mason |
 | Brewer | drink | grain, produce | tavern | keg or Vinery fermentation barrel | Fermentation | cook, farmer | cleric |
+| Collier | fuel | timber | workshop | a kiln's hatch | Firemaking | forest, smith | swamp |
+| Bookbinder | books | paper, hides | study | lectern (with the scribe) | Reading | scribe, hunter | collier |
 
 Drink is a new commodity (village tier, 8 a unit, 0.1 a head a day): Brewin' and Chewin's fermented drinks and
 Vinery's wines and ciders, beer first, so the brewer sells beer. The tavern room had no trade until now. Vinery's
 winemaker villagers become brewers (they were cooks), Kaleidoscope Cookery's chefs become cooks (its stove is a cook's
-work site), and Friends and Foes' beekeepers become gardeners. Gems and books still come only from the Peddler: gems
-wait on the gemstone work's Gemcutter (#1512), books on the library work.
+work site), and Friends and Foes' beekeepers become gardeners. Gems still come only from the Peddler, waiting on the
+gemstone work's Gemcutter (#1512).
+
+The collier and the bookbinder (#1526) close fuel and books. Exile Core's charcoal pit burns down once, so it is no
+lasting work site; the collier chars timber at a kiln's hatch instead, a charcoal kiln being the real thing. The
+bookbinder sews the scribe's paper into hide covers at the lectern, as the study's second trade: books are placeable
+now (DESIGN-CALLS § No spawn guides), and the study is the room the library work settled on. Both sell their
+commodity's tag (coal and charcoal; the plain book).
 
 ## Specialists
 

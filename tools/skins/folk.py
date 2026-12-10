@@ -142,6 +142,7 @@ WEARS: dict[str, list[W]] = {
     "fletcher": [W("cap", "moss")], "armorer": [W("goggles")], "mason": [W("cap", "slate")], "woodcutter": [W("cap", "moss")],
     "gardener": [W("kerchief", "moss")], "hunter": [W("hood", "green")], "salter": [W("kerchief", "blue")],
     "dyer": [W("kerchief", "madder")], "glassblower": [W("goggles")], "brewer": [W("cap", "brown")], "guard": [W("kettle")],
+    "collier": [W("cap", "soot")], "bookbinder": [W("spectacles")],
 }
 TRAVELLER_WEARS = {"merchant": [W("wide_brim", "dark_leather")], "refugee": [W("hood", "brown")], "pilgrim": [W("hood", "wool")],
                    "bounty_hunter": [W("kettle")]}

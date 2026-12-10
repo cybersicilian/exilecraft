@@ -505,6 +505,25 @@
       },
       "skill": "cooking",
       "surplus": true
+    },
+    "collier": {
+      "work_room": "workshop",
+      "product": "fuel",
+      "output": 2,
+      "inputs": {
+        "timber": 1
+      },
+      "skill": "firemaking"
+    },
+    "bookbinder": {
+      "work_room": "study",
+      "product": "books",
+      "output": 0.5,
+      "inputs": {
+        "paper": 1,
+        "hides": 0.25
+      },
+      "skill": "reading"
     }
   }
 }
