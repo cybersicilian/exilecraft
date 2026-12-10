@@ -2252,7 +2252,7 @@
  },
  "hunting.bounty": {
   "needs": "",
-  "how": "Works by itself: townsfolk post bounties on dangerous animals near town, and pay you for them."
+  "how": "Works by itself: the notice board shows you every bounty, not just the first; take one on to put its animal's last sighting on your compass bar."
  },
  "hunting.clean_kill": {
   "needs": "",

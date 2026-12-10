@@ -140,6 +140,8 @@
   "exile_legends.reeve.within": "within %s days",
   "exile_legends.reeve.before": "before %s",
   "exile_legends.reeve.brought": " (%s brought)",
+  "exile_legends.bounty.ask": "Bounty: a %s seen near town, %s copper, %s",
+  "exile_legends.bounty.paid": "Bounty paid: %s copper for the %s, from the treasury of %s.",
   "exile_legends.season.spring": "spring",
   "exile_legends.season.summer": "summer",
   "exile_legends.season.autumn": "autumn",

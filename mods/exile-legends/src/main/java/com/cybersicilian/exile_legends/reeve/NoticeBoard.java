@@ -31,7 +31,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The notice board as a world board (#2146, the third after the card rack and the tally): using it stands the town's
- * asks up on it as cards, relief first, then the reeve's, then the watch's wanted notices. Each card is the goods'
+ * asks up on it as cards, relief first, then the reeve's, then the reeve's bounties ({@link Bounties}), then the watch's
+ * wanted notices. Each card is the goods'
  * picture and how many are still wanted, lit while you carry some. Pick a card to take the ask on (the quest tracker
  * follows it); sneak-pick to hand in what you carry for it. Everyone within the board relay's reach sees it.
  */
@@ -61,6 +62,11 @@ public final class NoticeBoard {
                 || player.distanceToSqr(Vec3.atCenterOf(pos)) > REACH * REACH) return;
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
         if (town.isEmpty()) return;
+        if (m.id().startsWith(Bounties.PREFIX)) {
+            Bounties.pick(level, pos, player, town.get(), m.id(), m.deliver());
+            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
+            return;
+        }
         ReeveData data = ReeveData.get(level.getServer());
         Ask ask = data.open(town.get().settlement.id).stream().filter(a -> a.id.equals(m.id())).findFirst().orElse(null);
         if (ask != null && m.deliver()) {
@@ -82,7 +88,7 @@ public final class NoticeBoard {
         return any;
     }
 
-    /** The board's cards for {@code player}: relief, the reeve's asks (while the town has one), then wanted notices. */
+    /** The board's cards for {@code player}: relief, the reeve's asks and bounties (while the town has one), then wanted notices. */
     static List<Row> rows(ServerLevel level, SettlementData.Town town, ServerPlayer player) {
         MinecraftServer server = level.getServer();
         Settlement s = town.settlement;
@@ -98,6 +104,7 @@ public final class NoticeBoard {
             if (a.takers.contains(me)) line.append(Component.translatable("exile_legends.notice.taken"));
             rows.add(new Row(a.id, icon(a.commodity), a.remaining(), carried(player, a) > 0, line));
         }
+        if (ReeveRules.hasReeve(s)) rows.addAll(Bounties.rows(level, s, player, today, shift));
         List<Component> wanted = WantedNotices.lines(level, s.id);
         for (Component w : wanted.subList(Math.min(1, wanted.size()), wanted.size())) {   // the first is their heading
             rows.add(new Row("", new ItemStack(Items.PAPER), 0, true, w));
@@ -105,7 +112,7 @@ public final class NoticeBoard {
         return rows;
     }
 
-    /** The asks {@code player} took on at a board and that still stand, for the quest tracker (#2683). */
+    /** The asks {@code player} took on at a board and that still stand, for the quest tracker (#2683), bounties last. */
     static List<Asks.Held> held(ServerPlayer player) {
         MinecraftServer server = player.server;
         UUID me = Characters.id(player);
@@ -121,6 +128,7 @@ public final class NoticeBoard {
             out.add(new Asks.Held(a.asAsk(reeve), giver, where == null ? Component.empty() : Component.literal(where), icon,
                     carried(player, a) >= a.remaining()));
         }
+        out.addAll(Bounties.held(player));
         return out;
     }
 

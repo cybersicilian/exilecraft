@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The reeve's asks (Living world, idea 9): the Notice Board, its world board's messages, and the daily reeve and asks. */
+/** The reeve's asks (Living world, idea 9): the Notice Board, its world board's messages, and the daily reeve, asks and bounties. */
 public final class ReeveInit {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileLegends.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileLegends.MOD_ID);
@@ -36,6 +36,8 @@ public final class ReeveInit {
         ITEMS.register(modBus);
         modBus.addListener(ReeveInit::creativeTab);
         TownEvents.register(ReeveHooks.INSTANCE);
+        TownEvents.register(Bounties.INSTANCE);   // rare-creature bounties (#1177)
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Bounties::onDeath);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(NoticePayloads.View.TYPE, NoticePayloads.View.CODEC, (m, ctx) -> ctx.enqueueWork(
                         () -> com.cybersicilian.exile_legends.reeve.client.NoticeClient.open(m)))

@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -16,12 +17,14 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/** Each town's reeve and the asks on its notice board, and every ask ever met (as ledger objectives). */
+/** Each town's reeve, the asks and bounties on its notice board, and every ask ever met (as ledger objectives). */
 public final class ReeveData extends SavedData {
     private static final String NAME = "exile_legends_reeve";
 
     final Map<UUID, UUID> reeves = new HashMap<>();
     final List<Ask> asks = new ArrayList<>();
+    /** The rare-creature bounties standing on the boards (#1177, {@link Bounties}). */
+    final List<Bounty> bounties = new ArrayList<>();
     final Set<String> met = new HashSet<>();
     /** The day each town was last struck by each kind of disaster, keyed "town/kind" (relief/ReliefHooks). */
     final Map<String, Long> struck = new HashMap<>();
@@ -53,6 +56,15 @@ public final class ReeveData extends SavedData {
 
     public List<Ask> asks() {
         return asks;
+    }
+
+    /** The bounties standing for a town, oldest first. */
+    public List<Bounty> bounties(UUID town) {
+        return bounties.stream().filter(b -> b.town.equals(town)).toList();
+    }
+
+    public List<Bounty> bounties() {
+        return bounties;
     }
 
     public Map<String, Long> struck() {
@@ -94,6 +106,22 @@ public final class ReeveData extends SavedData {
             list.add(t);
         }
         tag.put("asks", list);
+        ListTag hunts = new ListTag();
+        for (Bounty b : bounties) {
+            CompoundTag t = new CompoundTag();
+            t.putString("id", b.id);
+            t.putUUID("town", b.town);
+            t.putString("species", b.species);
+            t.putLong("copper", b.copper);
+            t.putLong("posted", b.posted);
+            t.putLong("due", b.due);
+            if (b.seen != null) t.putLong("seen", b.seen.asLong());
+            ListTag takers = new ListTag();
+            b.takers.forEach(who -> takers.add(StringTag.valueOf(who.toString())));
+            if (!takers.isEmpty()) t.put("takers", takers);
+            hunts.add(t);
+        }
+        tag.put("bounties", hunts);
         ListTag done = new ListTag();
         met.forEach(m -> done.add(StringTag.valueOf(m)));
         tag.put("met", done);
@@ -117,6 +145,13 @@ public final class ReeveData extends SavedData {
             for (String k : g.getAllKeys()) a.givers.put(UUID.fromString(k), g.getInt(k));
             for (Tag who : t.getList("takers", Tag.TAG_STRING)) a.takers.add(UUID.fromString(who.getAsString()));
             d.asks.add(a);
+        }
+        for (Tag raw : tag.getList("bounties", Tag.TAG_COMPOUND)) {
+            CompoundTag t = (CompoundTag) raw;
+            Bounty b = new Bounty(t.getString("id"), t.getUUID("town"), t.getString("species"), t.getLong("copper"),
+                    t.getLong("posted"), t.getLong("due"), t.contains("seen") ? BlockPos.of(t.getLong("seen")) : null);
+            for (Tag who : t.getList("takers", Tag.TAG_STRING)) b.takers.add(UUID.fromString(who.getAsString()));
+            d.bounties.add(b);
         }
         for (Tag m : tag.getList("met", Tag.TAG_STRING)) d.met.add(m.getAsString());
         d.nextId = Math.max(1, tag.getLong("nextId"));

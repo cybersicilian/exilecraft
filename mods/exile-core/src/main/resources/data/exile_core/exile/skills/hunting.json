@@ -178,10 +178,10 @@
         {
           "id": "bounty",
           "name": "Bounty",
-          "text": "townsfolk post bounties on dangerous animals near town, and pay you for them",
+          "text": "the notice board shows you every bounty on dangerous animals near town, and one you take marks where its animal was last seen on your compass bar",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: townsfolk post bounties on dangerous animals near town, and pay you for them."
+          "how": "Works by itself: the notice board shows you every bounty, not just the first; take one on to put its animal's last sighting on your compass bar."
         }
       ]
     }
