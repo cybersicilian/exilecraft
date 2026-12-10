@@ -133,7 +133,7 @@ and shims, with a CI check that fails if any SpacetimeDB dependency or endpoint 
 
 ## Related
 
-[spacetime.md](spacetime.md) (replaced), [spacetime-factory-1757.md](spacetime-factory-1757.md) (its hand-over
+**Master plan and hand-off for agents: [handoff/annal/README.md](handoff/annal/README.md).** [spacetime.md](spacetime.md) (replaced), [spacetime-factory-1757.md](spacetime-factory-1757.md) (its hand-over
 carries into U3), [simulation-engine.md](simulation-engine.md) (Manifold), [lore-generation.md](lore-generation.md),
 [economy.md](economy.md). The paper cites two earlier internal papers (*Deep History for a Living World*, and the
 design records for realms, the world simulation, the economy, the factory engine, lore and the globe); their

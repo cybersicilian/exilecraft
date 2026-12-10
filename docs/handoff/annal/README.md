@@ -1,0 +1,293 @@
+# Annal: the master plan and hand-off
+
+**The goal (Ian, 2026-12-10).** He wrote the Ten Point Data white paper *Annal: A Layered Worldbuilding Engine*
+(Plan v1.0), had it filed ("Yes, file it"), ruled on its one open tension ("Keep the switch"), then: "let's make a
+master plan based on this research with its own independent handoff document so I can pass this to a different
+agent". So: build Annal, a deterministic nine-tier world-record engine, with Exilecraft as its top content pack;
+take the world simulation off SpacetimeDB; make Manifold's off-game half a standalone Rust crate.
+
+This file is the entry point and stands on its own: a cold agent needs nothing from the conversation that made it.
+Read § Pick it up cold, then the phase you take in § Work packages, then work.
+
+| File | Holds |
+| --- | --- |
+| this README | Goal, rules, Ian's calls, code map, workstreams, critical path, work packages, seams, open questions, triage, progress log |
+| [../../annal.md](../../annal.md) | The paper's index: tiers, what changes for Exilecraft, the 26-decision register, roadmap, risks |
+| [../../papers/annal-layered-worldbuilding-engine.pdf](../../papers/annal-layered-worldbuilding-engine.pdf) | The paper itself (17 pages). Where this plan and the paper differ, the paper wins unless Ian has ruled |
+| GitHub | Epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163); phases U0-U12 are #3164-#3171 and #3173-#3177 |
+
+## Pick it up cold (six steps)
+
+1. Read [AGENTS.md](../../../AGENTS.md) (machine rules: one game, a build queue, the monolith) and § Rules below.
+2. Read [../../annal.md](../../annal.md) whole, then paper §§ 3-6 for the tier you will touch.
+3. Read § Code that exists today: most of Annal starts from Rust already in `libs/exile-sim/`.
+4. Take the top unclaimed line of § Triage. Claim it: `fork_handoff` (eng-journal MCP) with `claim=#N`, or
+   `uv run --project ~/Documents/Projects/composite ej handoff fork --claim N` from the repo root, and comment on
+   the issue that you have it.
+5. Work its package in § Work packages. Write the code; **don't build without Ian's word** (Rules 2).
+6. Before you stop: tick the package's checklist, add a line to § Progress log, update the issue, re-rank § Triage,
+   and `merge_handoff` (or `pass_handoff` with a resume note if unfinished).
+
+## Rules (all binding)
+
+1. **One checkout, on `main`.** No worktrees, no worktree subagents. Stage your own paths by name; land with
+   `tools/git/land.py -m MSGFILE PATH...` (use `--compose FILE=SCRIPT` for shared files like `HANDOFF.md` and
+   `docs/progression/DESIGN-CALLS.md`, so only your lines land). Never `git add -A`.
+2. **No builds by default** (Ian, 2026-12-05): write the code, land it unbuilt, say it was not compiled. When Ian
+   asks for a build, run one per task at the end. Gradle goes through `tools/game-slot/build.py`. Cargo has no queue
+   yet: run at most one `cargo` build or test at a time on the machine, and only with his word.
+3. **Games:** one modded Minecraft plus one GameTest server per machine, launched through `tools/game-slot/`; never
+   touch `~/.cache/exile-game-slot.hold`; stop what you start before your turn ends. Heap is hard-capped at 8 GB.
+4. **Laws in Curve.** Each tier keeps a folder with its model, `LAWS.curve` and `PROOF.curve`. Ian owns every
+   `LAWS.curve`: propose laws in it as drafts, never mark one accepted. Run `curve guide` first; run
+   `curve PROOF.curve` before committing a proof. A tier ships only when every law in its block carries a tag
+   (proven, conformed by vectors, or guarded by an audit) and its receipt verifies.
+5. **The layering rule.** A crate imports only lower tiers and names nothing from a tier above (the kernel does not
+   know what a person is; standard packs do not know what a Starwatch is; nothing below the adapters knows what a
+   chunk is). Put a dependency check in CI from the first crate.
+6. **Determinism.** Fixed point only in persisted state; counter-based RNG; sorted merge of proposals; same seed,
+   snapshot and inputs give the same bits on every build, native and WebAssembly.
+7. **Report every check** as passed, failed or not run, with seeds and build hash (paper § 8).
+8. **Players never see mod names; no free text from generators** (renderers take handles only).
+9. **Hand-off policy:** keep this file and the repo's `HANDOFF.md` current (full policy at the end).
+
+## Ian's calls (binding; ask before changing)
+
+| Date | Call |
+| --- | --- |
+| 2026-12-10 | File the Annal paper; Annal replaces SpacetimeDB (DESIGN-CALLS § "Annal replaces SpacetimeDB") |
+| 2026-12-10 | **Keep the seven-day switch:** past seven real days away, towns run in aggregate and factories at steady state (F3); within it, and while anyone plays, full fidelity |
+| 2026-12-05 | Time and seasons go on while nobody plays (kept: catch-up honours it) |
+| 2026-12-04 | Off-screen simulation authoritative and high fidelity; loaded chunks show its state and write back (still true inside the fine window) |
+| 2026-12-02 | A live web view of the simulation outside the game (now Annal's viewer, `annal-view`) |
+| 2026-11-30 | 8 GB heap is a hard cap; optimise memory, never raise `-Xmx` (decision 22) |
+| standing | The pack is played multiplayer, two to eight players in one house; plots stay secret from players (decision 14) |
+
+The paper's 26 decisions ([annal.md § Decision register](../../annal.md#decision-register)) are taken; Ian can
+overturn any. Anything not listed is a default an agent may set and record in `docs/progression/DESIGN-CALLS.md`.
+
+## Code that exists today
+
+*Unverified* marks what this plan inferred from names without reading the code.
+
+| Today | What it is | Becomes |
+| --- | --- | --- |
+| `libs/exile-sim/rules/src/simcore/` (`clock`, `calendar`, `contract`, `harness`, `realm_towns`, `tests`) | The simulation core the paper names | Seed of `annal-sim` (T3) |
+| `libs/exile-sim/rules/src/codec.rs`, `dice.rs` | Encoding and dice | Candidates for `annal-det` (T1); check they are canonical and counter-based before reuse (*unverified*) |
+| `libs/exile-sim/rules/src/realm/` (world, ledger, index, event, people, relations, step/{court,succession,plots,...}, history/genesis) | Realm politics and deep history, with golden tests | Split: setting-free parts to `annal-std-kin-polity`, `conflict`, `demography`; Exilecraft nouns to `exile-pack` (T8) |
+| `libs/exile-sim/rules/src/econ/` (life, season, trade, steps, links, far, price_level) | The town economy, tested | `annal-std-economy` (T4); `far.rs` informs aggregate towns past the fine window |
+| `libs/exile-sim/rules/src/story/` (director, arcs, hooks, legacies, model, adapt, variety) | Exile AI's story director, held to Java goldens in `rules/tests/` | `faith, tales` pack for the setting-free parts; the director stays in `exile-pack` |
+| `libs/exile-sim/rules/src/factory.rs`, `factory_belt.rs` (+ tests) | Rust port of Manifold's line replay | Seed of `manifold-core` (T5) |
+| `libs/exile-sim/module/` (reducers `run_slice`, `do_deed`, `turn`, `factory_hand`, `econ_*`, ...) | The SpacetimeDB module | Replaced by `annald` + `annal-proto`; **deleted at U4** |
+| `libs/exile-sim/new-server.sh`, Exile Core `exile_core/sim/` (`SimSetup`, `SimCommand`, `SimData`, `SimEvents`), `api/ExileServices` | Publishing to Maincloud and the game's HTTP link | Replaced by `annal-jvm` and a socket client; `/exile sim` rewired to the daemon; deleted at U4 |
+| Exile Commons `economy/EconomyView`, `town/Settlement` | Game side of the economy link | Talk to the daemon through `annal-jvm` (U2) |
+| `libs/exile-sim/view/`, `libs/exile-sim/economy/web` | Web views of the simulation | Seed of `annal-view` (T6) reading sealed segments plus a live tail |
+| Manifold (`mods/manifold`, also `~/Documents/Projects/manifold`): `rules/LineReplay`, `factory/LineHandOff`; Compat `manifold/ManifoldKeeper` | Live and measured factory engine; the #1757 hand-over, compiled, not played | Java stays authoritative for loaded lines (F0); hand-over re-pointed at the daemon (U3); shared test vectors with `manifold-core` |
+| `~/Documents/Projects/curve` | The Curve language | Laws and proofs for every tier |
+
+Docs this replaces or touches: [../../spacetime.md](../../spacetime.md) (marked replaced),
+[../../spacetime-factory-1757.md](../../spacetime-factory-1757.md), [../../simulation-engine.md](../../simulation-engine.md),
+[../../lore-generation.md](../../lore-generation.md), [../../economy.md](../../economy.md),
+`libs/exile-sim/rules/README.md`.
+
+## Where Annal lives (decision 23)
+
+A separate Cargo workspace inside this repository, **`libs/annal/`** (agent default; the paper fixes only "a
+separate workspace with a dependency check"). One crate per row of paper Table 2:
+
+```
+libs/annal/
+  Cargo.toml                 workspace; members below
+  laws/T0 .. laws/T7/        model, LAWS.curve (Ian's), PROOF.curve per tier
+  crates/annal-det           T1  fixed point, counter RNG, canonical encoding, BLAKE3
+  crates/annal-store         T1  segments, hash chain, WAL tail, manifest, prolly snapshots, branches, retention
+  crates/annal-model         T2  entities, events, claims, LOD, indexes, handles
+  crates/annal-lorelog       T2  the Datalog dialect (text surface lands in U10)
+  crates/annal-sim           T3  Genesis, Chronicle, proposals and merge, spread kernel, pacing, schedule
+  crates/annal-std-*         T4  geo, ecology, demography, culture, faith-tales, kin-polity, economy, conflict, artifacts, sifting
+  crates/manifold-core       T5  MIT; depends on annal-det only
+  crates/manifold-annal      T5  the factory-to-market coupling
+  crates/annald, annal-proto, annal-view, annal-jvm   T6
+  crates/annal-gm            T7  tabletop CLI and local page
+  packs/exile-pack           T8  Exilecraft content
+  tools/deps-check           CI: imports point down; no SpacetimeDB after U4
+```
+
+Licences per decision 24: engine crates MIT or Apache-2.0; Manifold MIT; Satiscraftory GPLv3 is read as data, never
+copied in; setting text is Ian's. Moving the workspace to its own repository waits until the waist freezes (end of U1).
+
+## Workstreams and critical path
+
+Four workstreams. The fan-out cap is about four lanes; Ian prefers one agent working a list over a fan-out, so run
+them as sessions in this checkout, each owning its own folders.
+
+| Workstream | Phases | Owns |
+| --- | --- | --- |
+| **K. Kernel and waist** | U0, U1, then U5 | `libs/annal/crates/annal-det`, `annal-store`, `annal-model`, `laws/T1`, `laws/T2` |
+| **H. Host and migration** | U2, U4 | `annald`, `annal-proto`, `annal-jvm`, `annal-view`, Exile Core `exile_core/sim/`, Commons economy link, `libs/exile-sim/module` (until deletion) |
+| **F. Factory** | U3, then U9's coupling | `manifold-core`, `manifold-annal`, `mods/manifold` hand-over, Compat `manifold/` |
+| **W. World and packs** | U6, U7, U8 (three lanes), U9, U10, U11, U12 | `annal-sim`, `annal-std-*`, `annal-lorelog`, `packs/exile-pack`, `annal-gm` |
+
+```
+U0 ──► U1 ─┐
+   ├──► U2 ─┼──► U4 ──► U5 ──► U6 ─┐
+   └──► U3 ─┘                U7 ─┴──► U8 ──► U9 ──► U10 ──► U11 ──► U12
+```
+
+Critical path U0 → U1 → U4 → U5 → U6 → U8 → U9 → U10 → U11 → U12: about 52 engineer-weeks of the 69 total (paper
+estimates, one engineer). U2 and U3 run beside U1; U7 beside U6; U8 in three lanes.
+
+## Work packages
+
+Each package: the issue, what to write, what to reuse, the check that closes it (the paper's "done when"), the
+laws it must tag. Tick boxes as you land work.
+
+### U0 Determinism and the waist ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164), K, 3 weeks) — first, the riskiest unknown
+- [ ] Create `libs/annal/` workspace and `tools/deps-check` (fails if a crate imports an equal or higher tier).
+- [ ] `annal-det`: fixed-point types with exact share splitting; counter-based RNG (seed, stream, counter → value); canonical encoding (injective, length-prefixed, sorted maps); BLAKE3 hashing. Read `rules/src/codec.rs` and `dice.rs` first.
+- [ ] `annal-store` start: the event row, sealed segment format, hash chain, write-ahead tail.
+- [ ] Build the same code to WebAssembly and run it inside the JVM through Chicory; a JMH-style benchmark of the append and merge loop, native against in-JVM.
+- [ ] Draft laws in `laws/T1/LAWS.curve`: injective encoding, exact share splitting, append-only, state is the fold.
+- **Done when:** native and in-JVM builds write the same bytes for a 10,000-event fixture.
+- **Stop rule:** in-JVM more than 10x slower than native on append and merge → write the numbers on #3164 and ask Ian to revisit decision 11 (default host) before U2 starts.
+- **Also:** decision 17 retires the Java realm rules after U0. Don't delete them in this package; open an issue for it.
+
+### U1 Kernel ([#3165](https://github.com/cybersicilian/exilecraft/issues/3165), K, 4 weeks)
+- [ ] Manifest (atomic replace), prolly-tree snapshots, branches, rollback, four retention levels (hot, warm sealed, cold compacted, digests), audit.
+- [ ] Archive readable without the project: bundled decoder as WebAssembly and a short Python script, written description of the encoding.
+- [ ] Seeded fault-injection simulation (TigerBeetle style): declared limits for every buffer, crash fuzzing.
+- [ ] Freeze the waist (event row, segment file, canonical encoding) at the end; record the freeze on #3163.
+- **Done when:** a re-roll restores the exact state root in a second; 10,000 crash runs clean.
+
+### U2 Daemon, protocol, Java client; dual-run ([#3166](https://github.com/cybersicilian/exilecraft/issues/3166), H, 4 weeks)
+- [ ] `annal-proto`: length-prefixed canonical frames with a short hash tag over a Unix-domain socket, loopback TCP fallback, streaming.
+- [ ] `annald`: one process per world, runs today's rules (`libs/exile-sim/rules`) natively; sidecar mode started and stopped by the game or server.
+- [ ] `annal-jvm`: the Java client, plus the in-process engine (Chicory) as fallback.
+- [ ] Identity: a signing key per world in the save; signed deed batches; owner token sees all, players nothing by default.
+- [ ] Migration step 1: export every SpacetimeDB table to an import bundle; the import makes a branch whose first events assert the imported state, with provenance.
+- [ ] Migration step 2: dual-run. The game sends every deed to both systems and compares a digest per pack each turn; compare only turns after the import (JSON-damaged values before it).
+- **Done when:** per-turn digests agree with the hosted database for 14 days on a test world.
+- **Needs Ian:** running the dual-run touches his Maincloud databases (reading them is fine; any publish needs his word).
+
+### U3 Factory core ([#3167](https://github.com/cybersicilian/exilecraft/issues/3167), F, 4 weeks)
+- [ ] Extract `manifold-core` (depends on `annal-det` only): records of paper Table 4 (node, port and edge, store, stage, lane with gaps, fluid segment, power network, adapter); start from `rules/src/factory*.rs`.
+- [ ] F1 measured (today's every-20-ticks replay) and F2 next-event stepping, with the conservation laws.
+- [ ] The hand-over state machine of paper § 5 (GAME_OWNED → HANDING → ENGINE_OWNED → TAKING → GAME_OWNED; refuse seq ≤ last; repeats return the last ack; the game freezes a line while it hands). Re-point `LineHandOff` and `ManifoldKeeper` at the daemon instead of SpacetimeDB; [../../spacetime-factory-1757.md](../../spacetime-factory-1757.md) holds the requirements that carry over.
+- [ ] Shared test vectors: record fifty real lines from Java Manifold; Rust must reproduce them.
+- **Done when:** fifty recorded lines give the same stores in Java and Rust.
+
+### U4 Cut-over; delete SpacetimeDB ([#3168](https://github.com/cybersicilian/exilecraft/issues/3168), H, 2 weeks)
+- [ ] The schedule function: which slices are due = f(ledger at last attendance, wall clock). First seven real days: economy every in-game hour, seasons every 42 in-game days; after: seasons only, towns in aggregate, factories at F3 (Ian: "Keep the switch").
+- [ ] Catch-up on open equals a daemon that ran live; checkpoint restore equals re-running.
+- [ ] Migration step 3: the game's simulation service switches to the socket client; hosted side read-only 30 days.
+- [ ] Migration step 4: delete `libs/exile-sim/module`, `new-server.sh`, the HTTP client and contract shims; rewrite `/exile sim`; CI fails if a SpacetimeDB dependency or endpoint returns. Close #1442 with the commit.
+- [ ] Decision 17: retire Commons' offline economy once the in-process engine conforms.
+- **Done when:** catch-up equals live on three worlds; the CI check passes.
+- **Stop rule:** a seven-day absence taking more than 30 s to catch up → shorten the fine window and say so on #3168.
+- **Needs Ian:** deleting the Maincloud databases is his act.
+
+### U5 Indexes, query, Genesis archive, viewer ([#3169](https://github.com/cybersicilian/exilecraft/issues/3169), K, 5 weeks)
+Derived indexes (entity, kind, site, reverse reference, causal child, interval, kinship, tale lineage, position,
+name); the Rust query interface with "as of", "believed by", "why" and three-valued answers; Genesis writes the
+archive; `annal-view` reads sealed segments by range request and follows a live tail. **Done when:** a legends page
+in 5 ms on a default world.
+
+### U6 Vertical slice on 30 regions ([#3170](https://github.com/cybersicilian/exilecraft/issues/3170), W, 6 weeks)
+Cohorts with promotion and culling between levels of detail; claims and verification (a distortion is never a fact);
+one faith, tales, one layered site, one work, end to end. **Done when:** a ruin's strata, its shrine, a wrong ballad
+and a chronicle all trace to events.
+
+### U7 Planet plan, raster pages, deltas ([#3171](https://github.com/cybersicilian/exilecraft/issues/3171), W, 5 weeks)
+The `geo` pack: region graph, plan raster, ore bodies, caves, terrain deltas, calendars as data; the Minecraft
+adapter applies plan deltas at chunk generation and never deletes a player's block (T7 law). Reuse the globe work
+([../../globe.md](../../globe.md)). **Done when:** the plan builds in 5 minutes; mines sit on real ore.
+
+### U8 Standard packs, three lanes ([#3173](https://github.com/cybersicilian/exilecraft/issues/3173), W, 10 weeks)
+Lane 1 demography and ecology; lane 2 culture and language (Exile Core's Peoples and the conlang seed feed
+`exile-pack`, not the standard pack); lane 3 faith, tales and works. Each pack: schema, rules, generators,
+renderers; emits only kinds its schema declares; passes its vectors natively and as WebAssembly. **Done when:** each
+pack passes its vectors; a 3,000-year soak stays in band.
+
+### U9 Economy, law, bodies; factory coupling; F3 ([#3174](https://github.com/cybersicilian/exilecraft/issues/3174), W + F, 6 weeks)
+Port `econ/` and `realm/` into `economy` and `kin-polity`; `manifold-annal` writes boundary flows as events
+(goods to and from markets, energy and brownouts, worker-days and wages, pollution by cell, hand-overs), batched per
+line per in-game day while attended, per season otherwise (decision 19); F3 steady-state by exact-rational LP
+(decision 20: if 1,000 nodes can't be solved in 50 ms, next-event with a cap). **Done when:** factory goods are
+priced in towns; a default causes a war in a soak.
+
+### U10 Lorelog, sifter, aggregates; campaigns ([#3175](https://github.com/cybersicilian/exilecraft/issues/3175), W, 7 weeks)
+Lorelog text; Winnow-style incremental sifting; standing aggregates by delta; `conflict` campaigns on the crossing
+graph, intrigue, temperament presets. Quest conditions use the three-valued mode. **Done when:** incremental
+patterns in 1 ms per slice; era metrics in band.
+
+### U11 Full generation, compaction, archive ([#3176](https://github.com/cybersicilian/exilecraft/issues/3176), W, 4 weeks)
+Generation tiers (Standard default, Full by choice, Archive on dedicated servers; decision 25), compaction, archive
+packaging, soak. **Done when:** a full world within 300 MB and 1.5 GB peak; the bundled decoder reads it.
+
+### U12 Deeds to fame; import/export; tabletop ([#3177](https://github.com/cybersicilian/exilecraft/issues/3177), W, 5 weeks)
+Player deeds become tales and fame; vault import and export; `annal-gm` (advance a season, record a session's events
+as deeds, ask what a village believes, export linked notes); public release. **Done when:** a demonstration
+campaign runs with no Exilecraft content.
+
+## Seams with other work
+
+- **Town-systems plan** ([../town-systems/README.md](../town-systems/README.md)): its sim lane
+  ([lanes/sim.md](../town-systems/lanes/sim.md)) and W4 workstream target SpacetimeDB. New SpacetimeDB features stop;
+  game-side work there keeps going against the rules crate, which moves into Annal. When U2 lands, update that lane's
+  brief to point at the daemon. Settlement, economy and realm rules written meanwhile go in `libs/exile-sim/rules`
+  so U9 ports them once.
+- **Exile AI** ([../../exile-ai.md](../../exile-ai.md)): generated text must pass Tier 2 verification before it is
+  shown; the writer reads handles, never writes facts.
+- **Manifold** lives both in `mods/manifold` and `~/Documents/Projects/manifold`; check which is canonical before U3
+  (*unverified*).
+- **Satiscraftory** (GPLv3) binds to `manifold-core` as data read at run time; none of its code enters MIT crates.
+
+## Open questions for Ian
+
+1. Cargo builds: may agents run `cargo test` for `libs/annal/` without asking each time? (Rules 2 says no today.)
+2. Accepting laws: each tier's `LAWS.curve` stays draft until he accepts it; how does he want them presented?
+3. The SpacetimeDB dual-run (U2) and the deletion of his Maincloud databases (U4) need his word when they come.
+
+## Triage
+
+- Agents (needs Ian's build word for the check): [#3164](https://github.com/cybersicilian/exilecraft/issues/3164) U0, medium. Done when native and in-JVM write the same bytes for 10,000 events.
+- Agents, after U0: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2 and [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3 in parallel, one session each.
+- Human (Ian): answer § Open questions 1 and 2 before U0's check runs.
+- Blocked: U4 on U1-U3; everything after on U4.
+
+## Progress log
+
+Newest first. One line per landed piece: date, issue, what landed, whether it was built.
+
+- 2026-12-10: plan written (this file); paper filed (`e60c506c`), "Keep the switch" recorded (`9de7a903`). Nothing built.
+
+## Hand-off policy (copied whole so it survives)
+
+Any repository you work in must stay in a state where another agent (Claude, Codex, Gemini, Antigravity, or a human)
+can pick up the work cold, with no access to this conversation. Two things make that true, and you maintain both:
+
+1. **`HANDOFF.md` at the repository root.** The single entry point for whoever comes next. It holds: what the
+   project is and where its pieces live (code, data, services, deploy targets); the current state, under a dated
+   stamp; how to set up, run, test and deploy; the open work, each item linked to its GitHub issue; a **triage** list
+   ranking what to pick up next (lanes for agents, a human, and blocked; one issue per line with its size and what
+   done looks like); known issues and gotchas; recent decisions and why; and this handoff policy itself, in full, so
+   the instruction survives the handoff.
+2. **GitHub issues for every open piece of work.** Anything unfinished, deferred, newly discovered, or decided
+   against for now gets an issue with enough context to act on without this conversation: what, why, where in the
+   code, and what done looks like. Close issues when the work lands and reference them from the commit or PR. The
+   open-work list in `HANDOFF.md` points at issues; it never carries work that has no issue.
+
+**When to update:** at the end of any session or turn that changed code, state, configuration, or plans, before the
+final commit or push. Refresh the current-state stamp, add or close issues, and record decisions made.
+
+**Fork and merge:** when you start, after `orient`, call the eng-journal MCP tool `fork_handoff` with the working
+directory, what you set out to do and, when you take a triage item, `claim=#N`. When you finish, rewrite Current state
+to what is true now, then call `merge_handoff` with the fork's id, a summary, next steps, decisions and the issues you
+opened and closed. If the fork left nothing to hand on, call `discard_handoff`. Without those tools:
+`uv run --project ~/Documents/Projects/composite ej handoff check|init|fork|merge|discard` from the repository.
+
+**Triage:** take the top unclaimed item in the agents' lane unless you were given a task, and claim it. When you
+finish, re-rank: drop what you closed, add what you found, move items between lanes when that changed.
+
+**For this plan in particular:** keep § Work packages' boxes, § Triage and § Progress log true; a decision Ian makes
+goes into § Ian's calls and `docs/progression/DESIGN-CALLS.md` § "Annal replaces SpacetimeDB".
