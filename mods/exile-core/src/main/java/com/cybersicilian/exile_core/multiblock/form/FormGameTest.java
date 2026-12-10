@@ -49,8 +49,12 @@ public final class FormGameTest {
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "trip_hammer_forge"),
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "kiln_1"));
 
-    /** A built frame, in test coordinates: the controller, the replaced cells' blocks, the cell to strike, the hammer. */
-    private record Frame(ResourceLocation id, BlockPos controller, Map<BlockPos, BlockState> placed, BlockPos struck, ItemStack hammer,
+    /**
+     * A built frame, in test coordinates: the controller, the replaced cells' blocks, the cell to strike, the hammer.
+     * Public with {@link #build}, {@link #strike}, {@link #strikeAt} and {@link #clear} for the machines' own tests
+     * (KilnFormGameTest, BloomeryFormGameTest, BenchTierGameTest).
+     */
+    public record Frame(ResourceLocation id, BlockPos controller, Map<BlockPos, BlockState> placed, BlockPos struck, ItemStack hammer,
                          MultiblockPattern.Bounds bounds) {}
 
     @GameTest(template = "empty", batch = "exile_form_strike")
@@ -175,10 +179,21 @@ public final class FormGameTest {
     }
 
     /** Strikes with the hammer, or past the tool test when this runtime has no hammer item (a Core run without Tinkers). */
-    private static FormService.Outcome strike(GameTestHelper h, Frame f) {
+    public static FormService.Outcome strike(GameTestHelper h, Frame f) {
+        return strikeAt(h, f.struck(), f.hammer());
+    }
+
+    /** Strikes the cell at {@code at} (test coordinates) with {@code hammer}, or past the tool test when it is empty. */
+    public static FormService.Outcome strikeAt(GameTestHelper h, BlockPos at, ItemStack hammer) {
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
-        return f.hammer().isEmpty() ? FormService.strike(h.getLevel(), h.absolutePos(f.struck()), player, spec -> true)
-                : FormService.strike(h.getLevel(), h.absolutePos(f.struck()), player, f.hammer());
+        return hammer.isEmpty() ? FormService.strike(h.getLevel(), h.absolutePos(at), player, spec -> true)
+                : FormService.strike(h.getLevel(), h.absolutePos(at), player, hammer);
+    }
+
+    /** The first item of {@code #exile_core:forming_hammers}, or empty where none is loaded. */
+    public static ItemStack hammer() {
+        return BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
+                .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value())).orElse(ItemStack.EMPTY);
     }
 
     /**
@@ -187,8 +202,7 @@ public final class FormGameTest {
      */
     private static void forEachMachine(GameTestHelper h, Consumer<Frame> check) {
         List<ResourceLocation> ids = IDS.stream().filter(FormGameTest::placeable).toList();
-        Optional<ItemStack> hammer = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
-                .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
+        Optional<ItemStack> hammer = Optional.of(hammer()).filter(s -> !s.isEmpty());
         if (ids.isEmpty()) {
             ExileCore.LOGGER.warn("Form GameTest skipped: none of {} placeable with a form block", IDS);
             h.succeed();
@@ -205,7 +219,7 @@ public final class FormGameTest {
     }
 
     /** Builds the machine's frame at rotation 0 from each key's first matcher. */
-    private static Frame build(GameTestHelper h, ResourceLocation id, ItemStack hammer) {
+    public static Frame build(GameTestHelper h, ResourceLocation id, ItemStack hammer) {
         MultiblockPattern pattern = MultiblockTable.INSTANCE.get(id).orElseThrow().pattern();
         FormSpec spec = FormTable.INSTANCE.get(id).orElseThrow();
         MultiblockPattern.Bounds b = pattern.bounds(0);
@@ -225,7 +239,7 @@ public final class FormGameTest {
     }
 
     /** Whether the definition exists, has a form block, and every key's first matcher names a loaded block. */
-    private static boolean placeable(ResourceLocation id) {
+    public static boolean placeable(ResourceLocation id) {
         Optional<MultiblockDefinition> def = MultiblockTable.INSTANCE.get(id);
         if (def.isEmpty() || FormTable.INSTANCE.get(id).isEmpty()) return false;
         for (List<BlockMatcher> matchers : def.get().pattern().keys().values()) {
@@ -257,7 +271,8 @@ public final class FormGameTest {
         }
     }
 
-    private static void clear(GameTestHelper h, Frame f) {
+    /** Clears the frame's bounds, the master first, and the drops. */
+    public static void clear(GameTestHelper h, Frame f) {
         MultiblockPattern.Bounds b = f.bounds();
         h.setBlock(f.controller(), Blocks.AIR);   // the master first: the machine unforms before its cells are cleared
         for (int x = b.minX(); x <= b.maxX(); x++)

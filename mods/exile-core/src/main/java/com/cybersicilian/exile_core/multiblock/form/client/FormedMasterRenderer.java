@@ -57,11 +57,13 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
 
     /**
      * Each replaced cell's original block where it stood, each at {@code scale} about its own middle: 1 for a machine
-     * drawn as its frame, shrinking to nothing as a model takes its place while it forms (#2547).
+     * drawn as its frame, shrinking to nothing as a model takes its place while it forms (#2547). A frame registered in
+     * {@link com.cybersicilian.exile_core.multiblock.form.FormedGlow} is drawn glowing while the machine works or runs hot.
      */
     private void frame(FormedMasterBlockEntity be, Level level, PoseStack pose, MultiBufferSource buffers, int light, float scale) {
         if (scale <= 0.01f) return;
         BlockPos origin = be.getBlockPos();
+        boolean hot = com.cybersicilian.exile_core.multiblock.form.FormedGlow.glows(be.definition());   // a kiln's bricks (#2305)
         for (Map.Entry<BlockPos, BlockState> cell : be.originals().entrySet()) {
             BlockState state = cell.getValue();
             if (state.getRenderShape() == RenderShape.INVISIBLE) continue;
@@ -71,6 +73,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
             pose.scale(scale, scale, scale);
             pose.translate(-0.5, -0.5, -0.5);
             int lit = o.equals(BlockPos.ZERO) ? light : LevelRenderer.getLightColor(level, origin.offset(o));
+            if (hot) lit = FormedBodyRenderer.light(be.body(), lit);   // the fire inside shows through the walls
             blocks.renderSingleBlock(state, pose, buffers, lit, OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }

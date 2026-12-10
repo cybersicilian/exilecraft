@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedGlow;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.KeptUse;
@@ -33,7 +34,8 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * The formed built kiln (#2305, docs/multiblocks.md): {@code exile_core:kiln_<n>} from
  * tools/multiblocks/gen_kiln_bloomery.py. The hatch is kept, so it loads, fires and gives back pieces as it always did;
  * the other parts hand their verb to it. The firebox (the floor) takes fuel and the igniter; the flue (the roof) reads
- * the fire while it burns. The rest of the shell is frame.
+ * the fire while it burns. The rest of the shell is frame, drawn as its own bricks, which glow while the hatch fires
+ * ({@link FormedGlow}). Tested by {@code KilnFormGameTest}.
  *
  * <p>Panel (#2582): the wall over the hatch (a 1x1 kiln's firebox) carries the plate, with pieces, fuel and the
  * firing on it ({@link KilnPanel}). Hold, or the redstone rule, shuts the damper: the firing waits and funnels stop.
@@ -55,7 +57,11 @@ public final class KilnForm implements FormedBehaviour, MachinePanelSource {
         KilnForm behaviour = new KilnForm();
         for (int n = 1; n <= KilnRules.MAX_INNER; n++) {
             FormBehaviours.register(id("kiln_" + n), behaviour);
-            if (n % 2 == 0) FormBehaviours.register(id("kiln_" + n + "_mirrored"), behaviour);
+            FormedGlow.register(id("kiln_" + n));   // the bricks glow while the hatch fires
+            if (n % 2 == 0) {
+                FormBehaviours.register(id("kiln_" + n + "_mirrored"), behaviour);
+                FormedGlow.register(id("kiln_" + n + "_mirrored"));
+            }
         }
     }
 
