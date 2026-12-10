@@ -301,7 +301,9 @@ def outputs() -> dict[str, np.ndarray | str]:
             clips, turned = unclip(geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()))
             for clip, frames in turned.items():
                 print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
-            clips = hands_posed(model, geo, clips)  # fingers posed, fists closed on what they hold (boss_hands.py)
+            # Fingers posed, fists closed on what they hold, then cleared again with the fists kept (boss_hands.py).
+            clips = hands_posed(model, geo, clips, still(geo, materials, HIDDEN.get(model, [])),
+                                UNCLIP_SKIP.get(model, set()))
             out[os.path.join(ASSETS, "animations", "entity", model + ".animation.json")] = text(
                 {"format_version": anims.get("format_version", "1.8.0"), "animations": clips})
     return out
