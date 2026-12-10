@@ -51,4 +51,25 @@ class WordRulesTest {
         assertTrue(WordRules.hear(p, player, -12));
         assertEquals(28, p.relationship(player));
     }
+
+    @Test
+    void nameDropIsAFriendsThirdOfHowTheyFeelAndOnlyWhenTheyLikeYou() {
+        assertEquals(0, WordRules.nameDrop(Relationship.Level.FRIENDLY.from - 1), "someone who doesn't like you vouches for nothing");
+        assertEquals(20, WordRules.nameDrop(60));
+    }
+
+    @Test
+    void anIntroductionComesFromOneWhoLikesYouAndTheNextTownHearsAFriendsWordOfIt() throws Exception {
+        UUID me = UUID.randomUUID(), mara = UUID.randomUUID(), ell = UUID.randomUUID(), merchant = UUID.randomUUID();
+        assertTrue(WordRules.introduction(me, mara, "Mara", 10, "Saltmarsh", 5).isEmpty());
+        com.cybersicilian.exile.rules.folk.Word w = WordRules.introduction(me, mara, "Mara", 60, "Saltmarsh", 5).orElseThrow();
+        java.util.List<Grapevine.Heard> heard = Grapevine.handOver(java.util.List.of(w), java.util.Map.of(ell, java.util.List.of()), merchant, 6);
+        assertEquals(1, heard.size());
+        assertEquals(20, heard.get(0).regard(), "a friend's third of Mara's 60");
+        JsonObject lang = JsonParser.parseString(Files.readString(
+                Path.of("src/main/resources/assets/exile_legends/lang/en_us.json"))).getAsJsonObject();
+        for (boolean firstHand : new boolean[] {true, false}) assertTrue(lang.has(WordRules.key(WordRules.INTRODUCED, firstHand)));
+        assertTrue(lang.has(ChatRules.toldKey(WordRules.INTRODUCED)));
+        for (Tie.Kind k : Tie.Kind.values()) assertTrue(lang.has("exile_legends.census.tie." + k.id()), "Busybody's line for " + k);
+    }
 }

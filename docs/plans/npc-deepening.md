@@ -35,7 +35,7 @@ build (the lead's one build covers it); its pure rules were compiled and tested 
 | Ties between townsfolk | Friend, rival, couple, mentor, apprentice; 4 each; up to 8 mood; formed in the daily step by shared work, traits and warmth | `folk/Tie`, `FolkRules.maybeTie` | play (shared homes don't count, #176) |
 | Black moods and breaks | Refuse, sulk, quarrel; walk out, come to blows, drink the stores, each said a day early and headed off 9 ways | `folk/Breaks`, `BreakHooks` | play (#1720) |
 | Letters left behind | Who went, where and why, on the Census Board 8 days | `Breaks.Letter`, `FolkHooks.census` | play |
-| Talk | Chat, town, work, news, family, court, start a family, part ways; sneak-use and the talk box | `talk/`, `talk.json` | play (the box is #1810's) |
+| Talk | Chat, town, work, news, family, court, start a family, part ways, Gossip's name drop and spin; sneak-use and the talk box | `talk/`, `talk.json` | play (the box is #1810's) |
 | Family | Couples expect, children grow in 8 days with a parent's traits, come of age; a player marries with a ring | `family/` | play |
 | Death and grief | Grief by tie, burial on time eases it, headstones, shades of the unburied, the risen | `FolkRules.grieve`, `dead/` | play |
 | The Calling | A maker seized by a work; grief when it fails | `calling/` | play |
@@ -47,7 +47,7 @@ build (the lead's one build covers it); its pure rules were compiled and tested 
 | Player ties and epithets | Friend, rival, sworn, nemesis to realm figures; one earned epithet | `story/Bond`, `Bonds`, `Renown`, `Epithet` | compiled (#1716) |
 | Event budget | One event a day per player, a quiet day after a loud one | `story/EventBudget` | compiled (#1698) |
 | Questlines | Director, adapt, variety | `story/Director`, `Adapt`, `Variety` | compiled (#1660, #1732) |
-| The Gossip skill | Trains on chat; 4 unlocks and 5 perks (Eavesdrop, Name Drop, Tall Tales, Snitch, Spin Doctor) | Core `skills/gossip.json` | doc: no perk has code |
+| The Gossip skill | Trains on chat; 4 unlocks and 5 perks (Eavesdrop, Name Drop, Tall Tales, Snitch, Spin Doctor) | Core `skills/gossip.json`; Legends `folk/Gossip`, `Chats` | play, unbooted (#1903, #1904): Eavesdrop, Name Drop, Spin Doctor, Busybody's ties, Introductions; Busybody's wants wait on #1899 |
 | A past | Two ledger facts each | #1721 | doc |
 | **Word gets around** | Deeds kept per character, passed to kin and friends, said in talk | `rules/folk/Grapevine`, `Word`; Legends `folk/WordHooks` | **play, built 2026-12-02** |
 | Age | Only children's `grownOn`; adults never age; no death of age | `Townsperson.grownOn`, `FamilyTree.Member.born` (children only) | none |

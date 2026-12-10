@@ -34,6 +34,22 @@
       ]
     },
     {
+      "id": "name_drop",
+      "order": 33,
+      "when": [
+        "adult",
+        "perk:gossip.name_drop"
+      ]
+    },
+    {
+      "id": "spin",
+      "order": 36,
+      "when": [
+        "adult",
+        "perk:gossip.spin_doctor"
+      ]
+    },
+    {
       "id": "family",
       "order": 40,
       "when": []

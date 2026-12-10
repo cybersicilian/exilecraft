@@ -222,6 +222,28 @@ public final class Grapevine {
                 .max(Comparator.comparingDouble(Grapevine::weight).thenComparingLong(Word::day));
     }
 
+    /**
+     * Spin Doctor (Gossip): the worst word about this character a town holds, the one it is talked out of. The bad deed
+     * (regard under 0) that weighs most as first done, then the latest; still known. Pure.
+     *
+     * @param townsWords the words each of the town's people hold
+     */
+    public static Optional<Word> worst(Iterable<List<Word>> townsWords, UUID player, long day) {
+        Word worst = null;
+        for (List<Word> held : townsWords) {
+            for (Word w : held) {
+                if (!w.player().equals(player) || w.regard() >= 0 || !kept(w, day)) continue;
+                if (worst == null || w.regard() < worst.regard() || w.regard() == worst.regard() && w.day() > worst.day()) worst = w;
+            }
+        }
+        return Optional.ofNullable(worst);
+    }
+
+    /** The same words without {@code deed}, however it reached them: talked out of it. */
+    public static List<Word> dropped(List<Word> held, Word deed) {
+        return held.stream().filter(w -> !w.sameDeed(deed)).toList();
+    }
+
     /** The same words, with {@code said} marked as told. */
     public static List<Word> said(List<Word> held, Word said) {
         return held.stream().map(w -> w.equals(said) ? w.saidAloud() : w).toList();

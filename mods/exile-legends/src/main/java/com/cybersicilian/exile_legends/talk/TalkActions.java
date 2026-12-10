@@ -23,6 +23,7 @@ import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.FolkHooks;
 import com.cybersicilian.exile_legends.folk.FolkRules;
+import com.cybersicilian.exile_legends.folk.Gossip;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Tie;
 import com.cybersicilian.exile_legends.folk.Towns;
@@ -81,7 +82,14 @@ public final class TalkActions {
         return new TalkRules.Facts(c.person().isChild(c.town().day), me.equals(tree.spouse(c.folk().id).orElse(null)),
                 tree.married(me), taken,
                 !(c.target() instanceof LivingEntity l && l.isSleeping()) && TownShop.keeps(c.player().serverLevel(), c.person().id),
-                c.person().relationship(me));
+                c.person().relationship(me), perks(c.player()));
+    }
+
+    /** The perks the talk options name that this player has ({@code perk:<id>}). */
+    private static java.util.Set<String> perks(ServerPlayer player) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (String id : TalkRules.perksNamed(TalkBook.options())) if (ExileSkills.has(player, id)) out.add(id);
+        return out;
     }
 
     /** Runs {@code option} if it may be said now; what they answer goes to the context's voice. */
@@ -104,6 +112,8 @@ public final class TalkActions {
             case "town" -> town(c);
             case "work" -> work(c);
             case "news" -> news(c);
+            case "name_drop" -> c.voice().accept(Gossip.nameDrop(c.server(), player, target, c.town(), c.person(), c.folk()));
+            case "spin" -> c.voice().accept(Gossip.spin(c.server(), player, c.town()));
             case "court" -> court(c);
             case "family" -> family(c);
             case "start_family" -> c.say("start_family." + FamilyRules.startFamily(Characters.id(player), c.folk(), c.town(),

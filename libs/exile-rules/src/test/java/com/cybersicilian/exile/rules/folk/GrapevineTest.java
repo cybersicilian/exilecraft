@@ -211,4 +211,17 @@ class GrapevineTest {
         assertEquals(List.of(FENN), hearers(step(known, links, 12)));
         assertTrue(step(known, links, 13).isEmpty(), "and no further than word of word");
     }
+
+    @Test
+    void spinDoctorFindsTheTownsWorstWordAndTalksEveryoneOutOfIt() {
+        Word theft = Word.firstHand(PLAYER, "theft", -25, MARA, "Mara", "Saltmarsh", 10);
+        Word broken = Word.firstHand(PLAYER, "broken_order", -10, BREN, "Bren", "Saltmarsh", 11);
+        Word others = Word.firstHand(OTHER_PLAYER, "harmed", -40, CASS, "Cass", "Saltmarsh", 11);
+        List<List<Word>> town = List.of(List.of(theft, gift(MARA, 9)), List.of(theft.passedOn(MARA), broken), List.of(others));
+        assertEquals(Optional.of(theft), Grapevine.worst(town, PLAYER, 12), "the worst of this character's, never another's");
+        assertTrue(Grapevine.worst(List.of(List.of(gift(MARA, 9))), PLAYER, 12).isEmpty(), "nothing bad, nothing to spin");
+        assertTrue(Grapevine.worst(town, PLAYER, 11 + Grapevine.KEEP_DAYS + 1).isEmpty(), "forgotten already");
+        assertEquals(List.of(broken), Grapevine.dropped(List.of(theft.passedOn(MARA), broken), theft),
+                "dropped however it was heard");
+    }
 }

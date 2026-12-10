@@ -92,7 +92,10 @@ public final class WordHooks {
 
     // --- word by road (#1901) ---
 
-    /** What a merchant takes out of a town as they leave: its people's fresh words ({@link Grapevine#carried}). */
+    /**
+     * What a merchant takes out of a town as they leave: its people's fresh words ({@link Grapevine#carried}), and the
+     * introductions sent ahead for characters with Gossip's Introductions ({@link Gossip#introductions}, #1904).
+     */
     public static List<Word> gather(MinecraftServer server, Settlement s) {
         FolkData data = FolkData.get(server);
         List<List<Word>> held = new ArrayList<>();
@@ -100,7 +103,10 @@ public final class WordHooks {
             Folk f = data.folk.get(p.id);
             if (f != null && !f.words.isEmpty()) held.add(f.words);
         }
-        return Grapevine.carried(held, Towns.day(server));
+        long day = Towns.day(server);
+        List<Word> out = new ArrayList<>(Grapevine.carried(held, day));
+        out.addAll(Gossip.introductions(server, s, day));
+        return List.copyOf(out);
     }
 
     /**

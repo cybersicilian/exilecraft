@@ -39,4 +39,24 @@ class TalkRulesTest {
         assertFalse(TalkRules.holds("moonlit", new TalkRules.Facts(false, false, false, false, false, 0)));
         assertFalse(TalkRules.holds("regard:smitten", new TalkRules.Facts(false, false, false, false, false, 100)));
     }
+
+    @Test
+    void aPerkOptionShowsOnlyToThoseWhoHaveThePerk() {
+        List<TalkRules.Option> gossip = List.of(new TalkRules.Option("name_drop", 35, List.of("adult", "perk:gossip.name_drop")));
+        assertTrue(TalkRules.visible(gossip, new TalkRules.Facts(false, false, false, false, false, 0)).isEmpty());
+        assertEquals(1, TalkRules.visible(gossip, new TalkRules.Facts(false, false, false, false, false, 0,
+                java.util.Set.of("gossip.name_drop"))).size());
+        assertEquals(java.util.Set.of("gossip.name_drop"), TalkRules.perksNamed(gossip));
+    }
+
+    @Test
+    void theShippedTalkFileNamesOnlyGossipPerksThatExist() throws Exception {
+        String talk = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/talk.json"));
+        String skill = java.nio.file.Files.readString(java.nio.file.Path.of(
+                "../exile-core/src/main/resources/data/exile_core/exile/skills/gossip.json"));
+        for (String perk : new String[] {"name_drop", "spin_doctor"}) {
+            assertTrue(talk.contains("perk:gossip." + perk), perk);
+            assertTrue(skill.contains("\"id\": \"" + perk + "\""), perk);
+        }
+    }
 }

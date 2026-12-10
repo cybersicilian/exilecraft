@@ -18,6 +18,7 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +30,8 @@ import net.minecraft.world.item.Items;
  * stands the town up on it as cards. Each resident is their own face ({@link FolkFace}, drawn from the look kit), and
  * pointing at one writes their line on the board: name, work and what is on their mind. After them the letters left by
  * those who went, the dead in shade (a skull, a zombie's head for the risen), and who waits to move in, lit when they
- * would come now. Read only: a pick does nothing. Everyone near sees it. The cards go as the notice board's
+ * would come now; Gossip's Busybody (#1904) also reads each resident's ties. Read only: a pick does nothing.
+ * Everyone near sees it. The cards go as the notice board's
  * ({@link NoticePayloads.View}), where a card with no ask id is read, never taken.
  */
 public final class CensusBoard {
@@ -42,20 +44,27 @@ public final class CensusBoard {
             Cue.no(player, pos, Why.PLACE);
             return;
         }
-        List<Row> rows = rows(level, town.get());
+        List<Row> rows = rows(level, town.get(), Gossip.busybody(player));
         if (rows.isEmpty()) Cue.no(player, pos, Why.EMPTY);
         else ToClient.send(player, new NoticePayloads.View(pos, rows));
     }
 
-    /** The board's cards: residents, letters, the dead, then who waits ({@link NoticePayloads#MOST} at most go). */
-    static List<Row> rows(ServerLevel level, SettlementData.Town town) {
+    /**
+     * The board's cards: residents, letters, the dead, then who waits ({@link NoticePayloads#MOST} at most go). A
+     * Busybody ({@link Gossip#busybody}) also reads who each resident is tied to.
+     */
+    static List<Row> rows(ServerLevel level, SettlementData.Town town, boolean busybody) {
         MinecraftServer server = level.getServer();
         Settlement s = town.settlement;
         long day = Towns.day(server);
         UUID reeve = ReeveData.get(server).reeve(s.id);
         List<Row> rows = new ArrayList<>();
+        FolkData data = FolkData.get(server);
         for (Townsperson p : s.people) {
-            rows.add(new Row("", FolkFace.of(level, town, p).stack(), 0, true, FolkHooks.resident(server, s, p, reeve, day, false)));
+            MutableComponent line = FolkHooks.resident(server, s, p, reeve, day, false);
+            Folk f = data.folk.get(p.id);
+            if (busybody && f != null) Gossip.ties(data, f).ifPresent(line::append);
+            rows.add(new Row("", FolkFace.of(level, town, p).stack(), 0, true, line));
         }
         for (Breaks.Letter l : FolkData.get(server).letters) {
             if (l.town().equals(s.id) && l.posted(day)) rows.add(new Row("", new ItemStack(Items.PAPER), 0, true, FolkHooks.letter(l, false)));
