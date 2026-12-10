@@ -550,6 +550,65 @@
     "volume": 3.0,
     "pitch": 0.4
    }
+  ],
+  "finisher_mark": [
+   {
+    "t": 0.5,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:anu/feather_down",
+    "from": "hand_r",
+    "count": 4,
+    "spread": 0.2,
+    "speed": 0.02
+   }
+  ],
+  "finisher_seize": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.chain.step",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.9,
+    "particle": "exile_frontier:anu/soul_ash",
+    "from": "pans",
+    "ground": 1,
+    "ring": 1.4,
+    "count": 20,
+    "speed": 0.12,
+    "up": 0.08
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 0.0,
+    "particle": "exile_frontier:anu/soul_ash",
+    "from": "pans",
+    "ground": 1,
+    "ring": 1.4,
+    "count": 20,
+    "speed": 0.12,
+    "up": 0.08
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": [
+     0.6,
+     1.0
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:anu/resin_thread",
+    "from": "heart",
+    "count": 1,
+    "spread": 0.05
+   }
   ]
  }
 }

@@ -286,7 +286,21 @@ QUEEN_FX["clips"]["sweep_left"] = [dict(e, **({"from": "skull"} if e.get("from")
                                    for e in QUEEN_FX["clips"]["sweep"]]
 
 
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
+
+
+def finishers(clips: dict) -> tuple[dict, dict]:
+    """Knighted as its own four beats (DreadQueenFinisher: seize 12, kill 24, #3157): the sword raised (the mark), the
+    player lifted aloft on it (the seize, held), the dubbing stroke (the kill) and, broken, the sweep's recoil."""
+    return fin.chain(clips, mark=("knight", 0.0, 0.4), seize=("knight", 0.4, 1.0), kill=("knight", 1.0, 3.0),
+                     kill_impact=2.2, grip=("arm_r", "forearm_r"), release=fin.at(clips["sweep"], 0.5),
+                     broken=("sweep", 0.0, 1.0), labels=("held aloft", "knighted"))
+
+
 def main() -> None:
+    made, windows = finishers(QUEEN_CHOREO["clips"])
+    QUEEN_CHOREO["clips"].update(made)
+    QUEEN_FX["clips"] = fin.with_windows(QUEEN_FX["clips"], windows)
     for name, data in (("dread_queen.choreo.json", QUEEN_CHOREO), ("dread_rider.choreo.json", RIDER_CHOREO),
                        ("dread_queen.effects.json", QUEEN_FX), ("dread_rider.effects.json", RIDER_FX)):
         with open(os.path.join(HERE, name), "w") as f:

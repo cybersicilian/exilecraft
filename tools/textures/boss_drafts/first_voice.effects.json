@@ -214,6 +214,49 @@
     "volume": 2.0,
     "pitch": 1.5
    }
+  ],
+  "finisher_mark": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "it speaks"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:echoes/voice_ring",
+    "from": "feet",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 20,
+    "speed": 0.3
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 1.25,
+    "sound": "minecraft:block.amethyst_block.resonate",
+    "volume": 2.5,
+    "pitch": 1.0,
+    "note": "the line"
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.break",
+    "volume": 2.5,
+    "pitch": 1.4,
+    "note": "it reels"
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "hands",
+    "count": 6,
+    "speed": 0.1
+   }
   ]
  }
 }

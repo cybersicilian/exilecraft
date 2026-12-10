@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 from geo_rig import blip, ramp, sampled, settled, turn, write  # noqa: E402
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
 
 STEP = 0.05
 TAIL = 6
@@ -396,13 +397,39 @@ def effects() -> dict[str, dict]:
 ALOFT = {"remembered_fall": 48.0, "broken_chord": 24.0, "first_voice": 24.0}
 
 
+# Each Echo's finisher as its own four beats (EchoFinishers, #3148): (mark, seize, kill, kill impact, release at,
+# labels). Foreseen: seize 10, kill 10; Unison: seize 10, kill 60; Last Word: seize 8, kill 25.
+FINISHERS = {
+    "remembered_fall": (("dive_rise", 0.0, 0.5), ("dive_rise", 0.5, 1.0), ("dive", 0.0, 2.0), 0.5, 0.3,
+                        ("its ghost falls on them", "it lands where the ghost did")),
+    "broken_chord": (("call", 0.0, 0.2), ("call", 0.2, 0.7), ("hold_the_chord", 0.0, 3.5), 3.0, 0.4,
+                     ("their note joins its own", "the two notes cancel")),
+    "first_voice": (("voice", 0.0, 0.2), ("voice", 0.2, 0.6), ("sing_line", 0.0, 1.9), 1.25, 0.3,
+                    ("it speaks their name", "the word lands")),
+}
+
+
+def finishers(model: str, clip_set: dict) -> tuple[dict, dict]:
+    mark, seize, kill, impact, release, labels = FINISHERS[model]
+    stagger = clip_set["stagger"]
+    return fin.chain(clip_set, mark=mark, seize=seize, kill=kill, kill_impact=impact,
+                     release=fin.at(stagger, release), broken=("stagger", 0.0, min(1.0, stagger["length"])),
+                     labels=labels)
+
+
 def main() -> None:
     files = {}
+    windows: dict[str, dict] = {}
     for model, clip_set in clips().items():
+        if model in FINISHERS:
+            made, windows[model] = finishers(model, clip_set)
+            clip_set.update(made)
         files[f"{model}.choreo.json"] = {"_doc": f"The {model.replace('_', ' ')}'s clips as key poses (anim.py), "
                                                  "written by echoes_clips.py.", "model": model, "fps": 20,
                                          "clips": clip_set, **({"aloft": ALOFT[model]} if model in ALOFT else {})}
     for model, eff in effects().items():
+        if model in windows:
+            eff["clips"] = fin.with_windows(eff["clips"], windows[model])
         files[f"{model}.effects.json"] = {"_doc": f"What each {model.replace('_', ' ')} clip throws off, written by "
                                                   "echoes_clips.py. Its own particles, exile_frontier:echoes/<name>; "
                                                   "vanilla sounds stand in.", **eff}

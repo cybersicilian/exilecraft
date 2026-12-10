@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 from geo_rig import blip, extent, merge, ramp, sampled, settled, turn, write  # noqa: E402
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
 
 MODEL = "prism_choir"
 BELLS = 8
@@ -469,8 +470,22 @@ def effects() -> dict:
             "points": points(), "clips": clip_fx()}
 
 
+def finishers(clips: dict) -> tuple[dict, dict]:
+    """The Held Note as its own four beats (PrismChoirFinisher: seize 10, kill 30, #3148), cut from held_note: the note
+    gathering (the mark), taking hold (the seize, held), sung up to the shatter (the kill) and, broken, the Keynote
+    reel's recoil thrown over the hold."""
+    return fin.chain(clips, mark=("held_note", 0.0, 0.5), seize=("held_note", 0.5, 1.0), kill=("held_note", 1.0, 3.0),
+                     kill_impact=2.5, release=fin.at(clips["keynote_reel"], 0.3), broken=("keynote_reel", 0.0, 0.9),
+                     labels=("the note takes hold", "they shatter"))
+
+
 def main() -> None:
-    write(HERE, {f"{MODEL}.choreo.json": choreo(), f"{MODEL}.effects.json": effects(),
+    made = choreo()
+    finished, windows = finishers(made["clips"])
+    made["clips"].update(finished)
+    fx = effects()
+    fx["clips"] = fin.with_windows(fx["clips"], windows)
+    write(HERE, {f"{MODEL}.choreo.json": made, f"{MODEL}.effects.json": fx,
                  f"{MODEL}.animation.json": {"format_version": "1.8.0", "animations": {}}})
 
 

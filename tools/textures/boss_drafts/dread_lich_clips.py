@@ -281,7 +281,21 @@ EFFECTS = {
 }
 
 
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
+
+
+def finishers(clips: dict) -> tuple[dict, dict]:
+    """Entomb as its own four beats (DreadLichFinisher: seize 10, kill 6, #3157): the lid raised (the mark), dragging
+    them under (the seize, held), the lid shut on them (the kill) and, broken, the reform's recoil."""
+    return fin.chain(clips, mark=("entomb", 0.0, 0.5), seize=("entomb", 0.5, 1.0), kill=("entomb", 1.0, 1.6),
+                     kill_impact=1.3, grip=("arm_r", "forearm_r"), release=fin.at(clips["reform"], 0.3),
+                     broken=("reform", 0.0, 1.0), labels=("the lid drags them under", "the lid shuts"))
+
+
 def main() -> None:
+    made, windows = finishers(CHOREO["clips"])
+    CHOREO["clips"].update(made)
+    EFFECTS["clips"] = fin.with_windows(EFFECTS["clips"], windows)
     for name, data in (("dread_lich.choreo.json", CHOREO), ("dread_lich.effects.json", EFFECTS)):
         with open(os.path.join(HERE, name), "w") as f:
             f.write(json.dumps(data, indent=1) + "\n")

@@ -280,12 +280,13 @@ model in its own idiom (`GaleOrreryEntity` and the `Orrery*` classes beside it):
   storms over the wreck clear (`Sky.clearStorms`) and weather elsewhere is left alone. On vanilla weather, one storm
   for the whole world, the rain goes on: its death never clears the world's weather (`Sky.local`, #2167).
 
-**Plan against build (#2167).** The sections below (Animations, Attacks, the memorable moment, Difficulty, Build plan)
-are the plan this rework started from. What is built is the list above. Of the plan's moves, the **ring jet**, the
-**Conjunction** and its Great Gale, the **bearing drop** and the gusts' **wall slam** and **rim draft** were not built:
-the gale ring is not a part of the model, the Syzygy is its great strike in the Conjunction's place, and the gusts
-shove and brace (`Lee`, #1130) without slamming anyone into walls. Their rows stay as the plan's, marked *(plan, not
-built)*, for a later pass to take up or cut.
+**Plan against build (#2167, settled 2026-12-10, #3098).** The sections below (Animations, Attacks, the memorable
+moment, Difficulty, Build plan) are the plan this rework started from. What is built is the list above, and it stands
+on its own. The plan's moves that were never built are **cut**, marked *(cut, #3098)* where they appear: the **ring
+jet**, the **Conjunction** and its Great Gale (the Syzygy is its great strike instead), the **bearing drop**, the gusts'
+**wall slam** and **rim draft**, the **storm pins** (lee comes from crags, planets and the body), and Dissonant's
+**Retrograde gust**. The gale ring is not a part of the model, and the gusts shove and brace (`Lee`, #1130) without
+slamming anyone into walls. A later rework that wants one back takes it up as a new issue.
 
 ## Animations
 
@@ -297,11 +298,11 @@ ring pose are synced data that the model reads every frame, so every client sees
 | idle | synced `RING_SPIN` | loop | inner and middle rings turn opposite ways; the lens bobs 1 px; the gale ring turns its sails |
 | gust_windup | event 70 | 30 | the vane snaps to the gust bearing in 6 ticks; the cups spin up; the bob swings 25° downwind |
 | downdraft | event 71 | 25 + 10 | the bob winds up into the cage; inner rings stop, then spin backwards; slam at 25 |
-| bearing_shed *(plan, not built)* | event 72 | 30 | the gale ring tips 15° toward each marked player in turn; its sails feather |
-| ring_jet *(plan, not built)* | event 73, then synced `RING_POSE` | 30 + 20 | the vane snaps to the bearing; the gale ring tips to face down it, its sails spin to a blur and its inner edge lights; it blows for 20 |
+| bearing_shed *(cut, #3098)* | event 72 | 30 | the gale ring tips 15° toward each marked player in turn; its sails feather |
+| ring_jet *(cut, #3098)* | event 73, then synced `RING_POSE` | 30 + 20 | the vane snaps to the bearing; the gale ring tips to face down it, its sails spin to a blur and its inner edge lights; it blows for 20 |
 | low_pass | event 74 | 30 + pass | the body climbs 4 blocks, the lens flares, the arms fold back, then it dives |
 | arms_open | event 75 | 100 | phase change: all rings lock, the arms swing level, the planets let go with a recoil |
-| conjunction *(plan, not built)* | event 76 | 60 + 40 + 40 | the rings stop dead and line up flat; the stripe glows full; it sinks to the ground; the gale ring lifts off and stands on edge upwind, its sails at full speed through the Gale |
+| conjunction *(cut, #3098)* | event 76 | 60 + 40 + 40 | the rings stop dead and line up flat; the stripe glows full; it sinks to the ground; the gale ring lifts off and stands on edge upwind, its sails at full speed through the Gale |
 | retrograde | event 77 | 30 | the vane spins a full turn in 20 ticks, then points (Dissonant) |
 | lightning_call | event 78 | 10 | the lens flashes white-blue and the cups stop (Dissonant) |
 | crackle | its own controller | loop (80, faster as hurt) | bolts flick on and off in the storm glass and jump between places |
@@ -312,8 +313,8 @@ ring pose are synced data that the model reads every frame, so every client sees
 
 Damage is a share of an on-band level-42 player's health: a fixed table value, not a share of the actual player's
 health, so armour still matters. No single hit is more than 35%. Gusts themselves do no damage. They hurt through what
-they throw you into: a **wall slam** *(plan, not built)* (15%, if you are moving faster than 0.8 blocks a tick when you hit a block within
-15 ticks of a shove) and the **rim draft** *(plan, not built)* (20%).
+they throw you into: a **wall slam** *(cut, #3098)* (15%, if you are moving faster than 0.8 blocks a tick when you hit a block within
+15 ticks of a shove) and the **rim draft** *(cut, #3098)* (20%).
 
 **Shove rules (one `WindField`):** unbraced, a gust pushes you 8–10 blocks. Braced (crouching on the ground) ×0.3,
 about 2.5 blocks. In lee ×0.1. Braced in lee, nothing. **Lee** means a ray cast upwind 3 blocks from your chest (feet
@@ -339,9 +340,9 @@ ground, so the bob hangs 2.5 blocks up, in reach of a sword.
 | --- | --- | --- | --- | --- |
 | Crosswind (every 80 ticks) | 30 ticks: the vane and bob point downwind, `gust_windup` whistles up in pitch, wind ribbons stream through each player along the bearing | a shove along the bearing | crouch on the ground, or step into lee; best both | 0 (wall slam 15%, rim 20%) |
 | Downdraft (when someone has stood within 4 blocks under it for 20 ticks; at most every 240 ticks) | 25 ticks: a 4-block ring of cloud on the ground spirals inward, the bob winds up, a falling whoosh | everyone in the ring is slammed down and pushed 3 blocks out | step out of the ring | 20% |
-| Bearing drop *(plan, not built)* (every 300 ticks) | 30 ticks: a 2-block ring of sparks under each player (up to 6), ticking clicks; the brass bearings are seen falling for the last 15 | a bearing lands on each ring | leave your ring; don't stack rings | 20% each, 2-block radius |
+| Bearing drop *(cut, #3098)* (every 300 ticks) | 30 ticks: a 2-block ring of sparks under each player (up to 6), ticking clicks; the brass bearings are seen falling for the last 15 | a bearing lands on each ring | leave your ring; don't stack rings | 20% each, 2-block radius |
 | Vane lance (every 200 ticks, in the quiet after a gust lands; as built, #2043) | 25 ticks: the vane stops swinging and locks on one player, dipping its head at them; its arrowhead lights, a breeze inhales and whistles twice, rising; a dotted line of wind runs from the head to them with a mote running down it, and a ring where they stand | a narrow bolt of wind (1 block wide) shoots down the line, up to 40 blocks or the first block: whoever it passes through is hit and thrown along it | sidestep out of the ring; the line is fixed when the vane locks on. Break the vane off and there is no more lance | ¾ of its attack (6 as built), and a shove |
-| Ring jet *(plan, not built)* (from 75%, every 400 ticks) | 30 ticks: the vane snaps to a bearing, the gale ring tips to face down it with a grinding, its sails blur and its inner edge glows, a rising roar; a 4-block-wide lane of wind ribbons streams from the Orrery to the rim along the bearing | a 20-tick jet down the lane that ignores bracing: anyone in it and not in lee is thrown 14 blocks downwind | step sideways out of the lane, or get behind a crag, pin, planet or the boss inside it; crouching does not help | 0 (wall slam 15%, rim 20%) |
+| Ring jet *(cut, #3098)* (from 75%, every 400 ticks) | 30 ticks: the vane snaps to a bearing, the gale ring tips to face down it with a grinding, its sails blur and its inner edge glows, a rising roar; a 4-block-wide lane of wind ribbons streams from the Orrery to the rim along the bearing | a 20-tick jet down the lane that ignores bracing: anyone in it and not in lee is thrown 14 blocks downwind | step sideways out of the lane, or get behind a crag, pin, planet or the boss inside it; crouching does not help | 0 (wall slam 15%, rim 20%) |
 
 **Melee and range both pay.** Downdraft punishes standing under it. Bearing drops spread everyone out. Crosswinds
 throw players near the rim off it, and ranged players stand near the rim.
@@ -365,8 +366,8 @@ with full health.
 | Low pass (every 400 ticks) | 30 ticks: it climbs 4 blocks, the lens flares, a low horn; its shadow streaks a 4-block lane through the rod | it dives across the summit 2 blocks up, through the centre | leave the lane | 30% and thrown out of the lane |
 | Settle (after every Low pass) | it stops at the far rim with its bob 0.5 blocks up and its rings slowed | 60 ticks with no Downdraft: the melee window | run in and hit the bob and body | none |
 | Vane lance | as phase 1, every 150 ticks | as phase 1 | as phase 1 | as phase 1 |
-| Ring jet *(plan, not built)* | as phase 1, every 360 ticks | as phase 1; an orbiting planet crossing the lane is moving lee | as phase 1 | 0 (+15% / 20%) |
-| **The Conjunction** *(plan, not built; the Syzygy is built in its place)* (first at 600 ticks into phase 2, then every 900) | 60 ticks: the rings stop dead and line up, the stripe glows full, the planets swing into line with it on one bearing (embedded planets stay put), a rising organ drone, and it sinks to the summit's centre and sits on the ground | the **Great Gale**: 40 ticks of steady wind along the line that ignores bracing. Then it sits there for 40 more ticks, taking 150% damage | get into its lee (a 4-block-wide shadow behind it, 10 deep) or behind an embedded planet or a pin; then hit its back | 10% per 10 ticks outside lee (up to 40%), plus the rim buffet 20% |
+| Ring jet *(cut, #3098)* | as phase 1, every 360 ticks | as phase 1; an orbiting planet crossing the lane is moving lee | as phase 1 | 0 (+15% / 20%) |
+| **The Conjunction** *(cut, #3098; the Syzygy is built in its place)* (first at 600 ticks into phase 2, then every 900) | 60 ticks: the rings stop dead and line up, the stripe glows full, the planets swing into line with it on one bearing (embedded planets stay put), a rising organ drone, and it sinks to the summit's centre and sits on the ground | the **Great Gale**: 40 ticks of steady wind along the line that ignores bracing. Then it sits there for 40 more ticks, taking 150% damage | get into its lee (a 4-block-wide shadow behind it, 10 deep) or behind an embedded planet or a pin; then hit its back | 10% per 10 ticks outside lee (up to 40%), plus the rim buffet 20% |
 
 No other attack lands during a Conjunction, and planets don't swing.
 
@@ -421,7 +422,7 @@ wind is the crowd.
   - **Called lightning.** Every 45 ticks it marks one player's spot: a 1.5-block spark ring and a bright chime, 40
     ticks. A real bolt then lands there for 35%. If a storm pin stands within 3 blocks of the mark, the bolt strikes
     the pin instead and splashes 15% within 2 blocks of it, so lee posts become a risk. The mark never moves.
-  - **Retrograde gust.** A tell of its own: the vane spins a full turn and the whistle sounds twice, 30 ticks. Then
+  - **Retrograde gust** *(cut, #3098)*. A tell of its own: the vane spins a full turn and the whistle sounds twice, 30 ticks. Then
     two gusts come 20 ticks apart, the second the opposite way. Lee only covers one side; bracing covers both.
   - **No Settle.** Low pass becomes a double pass in an X, with both lanes shown at once in the 30-tick tell.
   - Crosswind every 60 ticks; Conjunction every 600.

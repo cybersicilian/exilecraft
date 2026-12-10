@@ -1824,6 +1824,134 @@
     "count": 6,
     "speed": 0.12
    }
+  ],
+  "finisher_mark": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.resonate",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "one held note"
+   },
+   {
+    "t": [
+     0.3,
+     0.5
+    ],
+    "particle": "exile_frontier:prism_choir/light_mote",
+    "from": "tip",
+    "every": 0.15,
+    "count": 2,
+    "speed": 0.03,
+    "dir": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "t": [
+     0.5,
+     0.5
+    ],
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 1.2,
+    "pitch": 1.0,
+    "every": 0.4
+   }
+  ],
+  "finisher_seize": [
+   {
+    "t": [
+     0.0,
+     0.5
+    ],
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 1.2,
+    "pitch": 1.0,
+    "every": 0.4
+   },
+   {
+    "t": [
+     0.0,
+     0.5
+    ],
+    "particle": "exile_frontier:prism_choir/light_mote",
+    "from": "tip",
+    "every": 0.15,
+    "count": 2,
+    "speed": 0.03,
+    "dir": [
+     0,
+     -1,
+     0
+    ]
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": [
+     0.0,
+     1.4
+    ],
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 1.2,
+    "pitch": 1.0,
+    "every": 0.4
+   },
+   {
+    "t": [
+     0.0,
+     1.5
+    ],
+    "particle": "exile_frontier:prism_choir/light_mote",
+    "from": "tip",
+    "every": 0.15,
+    "count": 2,
+    "speed": 0.03,
+    "dir": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:block.glass.break",
+    "volume": 3.0,
+    "pitch": 1.4,
+    "note": "they ring like glass and shatter"
+   },
+   {
+    "t": 1.5,
+    "particle": "exile_frontier:prism_choir/glass_shard",
+    "from": "tip",
+    "count": 20,
+    "speed": 0.25
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_cluster.break",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "it cracks off"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:prism_choir/glass_shard",
+    "from": "heart",
+    "count": 12,
+    "speed": 0.2
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:prism_choir/prism_glint",
+    "from": "heart",
+    "count": 6,
+    "speed": 0.12
+   }
   ]
  }
 }

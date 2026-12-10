@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 from geo_rig import blip, ramp, sampled, settled, turn, write  # noqa: E402
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
 
 MODEL = "hollow_star"
 FORCES = ("motion", "heat", "current", "light")
@@ -384,9 +385,23 @@ def star() -> tuple[dict, dict]:
     return choreo, fx_
 
 
+def finishers(clips: dict) -> tuple[dict, dict]:
+    """Drawn In as its own four beats (HollowStarFinisher: seize 10, kill 14, #3148): the cast's opening motion (the
+    mark), drawing the player in to the face (the seize, held), the heart's pulse going out through them (the kill)
+    and, broken, the turn's tell recoil thrown over the hold."""
+    return fin.chain(clips, mark=("cast_motion", 0.0, 0.5), seize=("cast_motion", 0.5, 1.0),
+                     kill=("heart_pulse", 0.0, 1.5), kill_impact=0.7, release=fin.at(clips["turn_tell"], 0.4),
+                     broken=("turn_tell", 0.0, 0.9), labels=("drawn in to the face", "the pulse goes out"))
+
+
 def main() -> None:
     star_choreo, star_fx = star()
-    write(HERE, {f"{MODEL}.choreo.json": choreo(), f"{MODEL}.effects.json": effects(),
+    made = choreo()
+    finished, windows = finishers(made["clips"])
+    made["clips"].update(finished)
+    fx = effects()
+    fx["clips"] = fin.with_windows(fx["clips"], windows)
+    write(HERE, {f"{MODEL}.choreo.json": made, f"{MODEL}.effects.json": fx,
                  f"{MODEL}.animation.json": {"format_version": "1.8.0", "animations": {}},
                  "hoard_star.choreo.json": star_choreo, "hoard_star.effects.json": star_fx})
 

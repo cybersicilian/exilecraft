@@ -308,7 +308,22 @@ EFFECTS = {
 }
 
 
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
+
+
+def finishers(clips: dict) -> tuple[dict, dict]:
+    """Weighed as its own four beats (AnuFinisher: seize 18, kill 6, #3157): the feather set on them (the mark), the pan
+    pressing them to the floor (the seize, ending where the grip's pan meets it), the weight bearing down (the kill) and,
+    broken, the regather's recoil."""
+    return fin.chain(clips, mark=("weigh", 0.0, 0.5), seize=("ground", 0.0, 0.9), kill=("ground", 0.9, 1.5),
+                     kill_impact=1.2, grip=("arm_l", "forearm_l"), release=fin.at(clips["regather"], 0.4),
+                     broken=("regather", 0.0, 1.0), labels=("the pan pins them", "the weight comes down"))
+
+
 def main() -> None:
+    made, windows = finishers(CHOREO["clips"])
+    CHOREO["clips"].update(made)
+    EFFECTS["clips"] = fin.with_windows(EFFECTS["clips"], windows)
     for name, data in (("anu.choreo.json", CHOREO), ("anu.effects.json", EFFECTS)):
         with open(os.path.join(HERE, name), "w") as f:
             f.write(json.dumps(data, indent=1) + "\n")

@@ -284,15 +284,17 @@ def sweep() -> dict:
 def downdraft() -> dict:
     """2.4 s (``OrreryBlows.DOWN_*``): it hunkers, the ring spread wide and the bob wound up into the cage, the storm
     drawn in; at 1.3 s it slams down (the server drops it two blocks) and the ring claps; it hangs low after."""
-    wound = {"bob": {"position": [0, 8, 0]}, "vane": {"rotation": [-10, 0, 0]}}
+    # The bob winds up 5, not 8: at 8 it drove the glass and cap_bottom through chain_link_0-2; the slam drops the body
+    # 4 px, not 10, since the server already drops it two blocks and the clip's drop sank it 11 px below its hang (#3098).
+    wound = {"bob": {"position": [0, 5, 0]}, "vane": {"rotation": [-10, 0, 0]}}
     return {"length": 2.4, "loop": False, "keys": [
         key(0.0, {}),
         key(0.2, merge(body((-4, 0, 0), (0, 2, 0)), flare(1.0)), "out"),
         key(1.1, merge(body((-10, 0, 0), (0, 6, 0)), flare(4.0), puffs(-0.8), wound), "in_out"),
         key(1.25, merge(body((-12, 0, 2), (0, 7, 0)), flare(4.3), puffs(-0.85), wound), "in_out"),
-        key(1.3, merge(body((4, 0, 0), (0, -10, 0)), flare(-1.6), puffs(1.2), {"bob": {"position": [0, -4, 0]}}),
+        key(1.3, merge(body((4, 0, 0), (0, -4, 0)), flare(-1.6), puffs(1.2), {"bob": {"position": [0, -3, 0]}}),
             "in_cubic"),
-        key(1.5, merge(body((-2, 0, 0), (0, -8, 0)), flare(0.6), puffs(0.4), {"bob": {"position": [0, -1, 0]}}),
+        key(1.5, merge(body((-2, 0, 0), (0, -3, 0)), flare(0.6), puffs(0.4), {"bob": {"position": [0, -1, 0]}}),
             "out_back"),
         key(2.4, {}, "in_out")]}
 

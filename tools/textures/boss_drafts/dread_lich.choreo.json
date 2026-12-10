@@ -2296,6 +2296,395 @@
      "note": "the robe drops, empty"
     }
    ]
+  },
+  "finisher_mark": {
+   "length": 0.5,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.5,
+     "ease": "in_out",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -74.64101615137756,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        0.0,
+        -7.464101615137755,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        18.66025403784439,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -7.464101615137755,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "finisher_seize": {
+   "length": 0.5,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -74.64101615137756,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        0.0,
+        -7.464101615137755,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        18.66025403784439,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -7.464101615137755,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "arm_r": [
+       -80,
+       0,
+       0
+      ],
+      "forearm_r": [
+       20,
+       0,
+       0
+      ],
+      "body": [
+       0,
+       -8,
+       0
+      ],
+      "head": [
+       -8,
+       0,
+       0
+      ]
+     },
+     "ease": "in_out"
+    },
+    {
+     "t": 0.5,
+     "ease": "in_cubic",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -24.0,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        14.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.5,
+     "label": "Seized: the lid drags them under"
+    }
+   ]
+  },
+  "finisher_kill": {
+   "length": 0.6,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -24.0,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        14.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.21,
+     "ease": "out",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -24.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        16.1,
+        1.2,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.6,
+     "ease": "in_out",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -24.0,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.3,
+     "label": "Killed: the lid shuts"
+    }
+   ]
+  },
+  "finisher_break": {
+   "length": 0.9,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -24.0,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        14.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -30.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.2,
+     "ease": "out",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -3.272527762979553,
+        0.0,
+        2.1816851753197017
+       ]
+      },
+      "body": {
+       "rotation": [
+        38.254651859744236,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -3.7088647980434932,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "arm_l": {
+       "rotation": [
+        -3.272527762979553,
+        0.0,
+        -2.1816851753197017
+       ]
+      },
+      "forearm_l": {
+       "rotation": [
+        -3.7088647980434932,
+        0.0,
+        0.0
+       ]
+      },
+      "root": {
+       "position": [
+        0.0,
+        -85.96424819352937,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.2,
+     "label": "Broken: the grip opens and the player drops"
+    }
+   ]
   }
  }
 }

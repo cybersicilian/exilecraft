@@ -177,6 +177,62 @@
     "count": 2,
     "speed": 0.05
    }
+  ],
+  "finisher_mark": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 1.2,
+    "note": "a seam flares"
+   }
+  ],
+  "finisher_seize": [
+   {
+    "t": 0.2,
+    "particle": "exile_frontier:echoes/note_spark",
+    "from": "core",
+    "count": 8,
+    "speed": 0.15
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.beacon.power_select",
+    "volume": 3.0,
+    "pitch": 0.8,
+    "note": "the chord held"
+   },
+   {
+    "t": [
+     1.0,
+     3.5
+    ],
+    "particle": "exile_frontier:echoes/echo_mote",
+    "from": "core",
+    "every": 0.5,
+    "count": 2,
+    "speed": 0.05
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_cluster.break",
+    "volume": 2.5,
+    "pitch": 0.5,
+    "note": "it drops"
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "core",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 16,
+    "speed": 0.15
+   }
   ]
  }
 }

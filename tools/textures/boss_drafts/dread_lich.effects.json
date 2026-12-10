@@ -584,6 +584,52 @@
     "speed": 0.04,
     "up": 0.05
    }
+  ],
+  "finisher_mark": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.soul_fire.ambient",
+    "volume": 2.0,
+    "pitch": 0.5
+   }
+  ],
+  "finisher_seize": [
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "from": "foot",
+    "ground": 1,
+    "ring": 0.8,
+    "count": 12,
+    "speed": 0.08
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 0.0,
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "from": "foot",
+    "ground": 1,
+    "ring": 0.8,
+    "count": 12,
+    "speed": 0.08
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": [
+     0.0,
+     1.0
+    ],
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "every": 0.1,
+    "bone": "root",
+    "ground": 1,
+    "ring": -1.6,
+    "count": 8,
+    "speed": 0.08,
+    "up": 0.06
+   }
   ]
  }
 }

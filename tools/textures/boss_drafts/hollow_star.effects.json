@@ -1429,6 +1429,79 @@
     "count": 6,
     "speed": 0.1
    }
+  ],
+  "finisher_mark": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 2.5,
+    "pitch": 0.5,
+    "note": "the gear spins up: a rising rumble"
+   },
+   {
+    "t": [
+     0.3,
+     0.5
+    ],
+    "particle": "exile_frontier:hollow_star/draw_mote",
+    "from": "emblem_motion",
+    "every": 0.1,
+    "count": 3,
+    "speed": -0.3,
+    "spread": 4.0,
+    "note": "the dust thickens toward the face"
+   }
+  ],
+  "finisher_seize": [
+   {
+    "t": [
+     0.0,
+     0.5
+    ],
+    "particle": "exile_frontier:hollow_star/draw_mote",
+    "from": "emblem_motion",
+    "every": 0.1,
+    "count": 3,
+    "speed": -0.3,
+    "spread": 4.0,
+    "note": "the dust thickens toward the face"
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 0.45,
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "volume": 2.5,
+    "pitch": 0.5,
+    "note": "the heart pulses"
+   },
+   {
+    "t": 0.7,
+    "particle": "exile_frontier:hollow_star/star_glint",
+    "from": "heart",
+    "count": 16,
+    "speed": 0.3
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 3.0,
+    "pitch": 0.4,
+    "note": "the latches let go"
+   },
+   {
+    "t": [
+     0.2,
+     0.9
+    ],
+    "particle": "exile_frontier:hollow_star/seam_spark",
+    "from": "seams",
+    "every": 0.2,
+    "count": 2,
+    "speed": 0.05
+   }
   ]
  }
 }

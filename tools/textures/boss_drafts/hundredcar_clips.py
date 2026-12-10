@@ -178,7 +178,21 @@ EFFECTS = {
 }
 
 
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
+
+
+def finishers(clips: dict) -> tuple[dict, dict]:
+    """The Overrun as its own four beats (no Java finisher yet, #3078; #3157): rearing (the mark), the cars coming over
+    them (the seize, held), the crash down (the kill) and, broken, the stagger's recoil."""
+    return fin.chain(clips, mark=("overrun", 0.0, 0.4), seize=("overrun", 0.4, 0.9), kill=("overrun", 0.9, 1.4),
+                     kill_impact=1.3, release=fin.at(clips["stagger"], 0.3), broken=("stagger", 0.0, 1.0),
+                     labels=("reared over them", "the cars come down"))
+
+
 def main() -> None:
+    made, windows = finishers(CHOREO["clips"])
+    CHOREO["clips"].update(made)
+    EFFECTS["clips"] = fin.with_windows(EFFECTS["clips"], windows)
     for name, data in (("hundredcar.choreo.json", CHOREO), ("hundredcar.effects.json", EFFECTS),
                        ("hundredcar_car.choreo.json", CAR_CHOREO)):
         with open(os.path.join(HERE, name), "w") as f:

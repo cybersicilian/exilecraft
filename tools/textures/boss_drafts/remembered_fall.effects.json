@@ -299,6 +299,50 @@
     "speed": 0.3,
     "up": 0.15
    }
+  ],
+  "finisher_mark": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.phantom.flap",
+    "volume": 2.5,
+    "pitch": 0.5,
+    "note": "it rears up"
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 0.5,
+    "sound": "minecraft:entity.generic.explode",
+    "volume": 2.5,
+    "pitch": 0.8,
+    "note": "it lands"
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:echoes/shell_shard",
+    "from": "core",
+    "ground": 1,
+    "ring": 2.0,
+    "count": 24,
+    "speed": 0.25,
+    "up": 0.15
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_cluster.break",
+    "volume": 2.5,
+    "pitch": 0.6,
+    "note": "it reels"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "core",
+    "count": 8,
+    "speed": 0.12
+   }
   ]
  }
 }
