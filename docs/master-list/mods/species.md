@@ -38,9 +38,9 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:species:birted_birch` Birted birch trees | mechanic | 0 | Birch and flower forests: a birch with a birt dwelling |  | none; A vanilla-shaped birch beside Dynamic Trees' birches (nature family check) | Obtainable from Act 0; made of pack materials, no vanilla gear. |
+| `mechanic:species:birted_birch` Birted birch trees | mechanic | 0 | Birch and flower forests: a birt dwelling with two birts at a wild birch's foot |  | none; Placed by exile_core:trunk_nest at Dynamic Trees birches (#1312); Species' static birted birch is cancelled with the static trees (#812) | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `species:birt_*` | item | 0 | Birt dwellings in birch woods |  | none | Obtainable from Act 0; made of pack materials, no vanilla gear. |
-| `species:birt_dwelling` Birt Dwelling | block | 0 | Birt eggs around a birch log; also in birted birches |  | none; Furniture: decor | Obtainable from Act 0; made of pack materials, no vanilla gear. |
+| `species:birt_dwelling` Birt Dwelling | block | 0 | Birt eggs around a birch log; also at the foot of wild birches |  | none; Furniture: decor | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `species:birtday_*` | item | 0 | Birt eggs, milk and iron |  | none; Cake; a slice stuns (birt'd) | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `species:bone_*` Bone blocks (bark, spike, vertebra) | block | 0 | Bone blocks and bones |  | none; Building blocks; each crafts back to bone | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `mob:species:birt` Birt | mob | 0 | Found in birch and flower forests (birted birch trees); level band 1 |  | none; verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs | Obtainable from Act 0; made of pack materials, no vanilla gear. |

@@ -533,7 +533,7 @@ species,species:potted_trooper,Potted Trooper,block,1,A trooper in a flower pot,
 species,species:cruncher_pellet,Cruncher Pellet,block,2,Coughed up by a fed cruncher,,,,keep,none,,"Broken, it gives its kills' drops"
 species,species:deepfish_bucket,Bucket of Deepfish,item,1,A water bucket on a deepfish,,,,keep,none,,
 species,species:birt_egg,Birt Egg,item,0,Laid in birt dwellings,,,,keep,none,,"Thrown, it roots a mob in place; in #c:eggs, so it bakes like an egg"
-species,species:birt_dwelling,Birt Dwelling,block,0,Birt eggs around a birch log; also in birted birches,,,,keep,none,,Furniture: decor
+species,species:birt_dwelling,Birt Dwelling,block,0,Birt eggs around a birch log; also at the foot of wild birches,,,,keep,none,,Furniture: decor
 species,species:birtday_cake,Birtday Cake,block,1,"Milk, birt eggs, iron (#c:ingots/iron) and redstone (#c:dusts/redstone)",exile:kitchen,cooking,5,recipe,datapack,,Placed and sliced
 species,species:birtday_cake_slice,Birtday Cake Slice,item,1,A slice of the placed cake,exile:kitchen,cooking,5,keep,none,,Food row in foods/species.json (220 kcal); roots you in place briefly
 species,species:wraptor_egg,Wraptor Egg,block,5,"Laid by wraptors on soul soil, magma or warped nylium",,,,keep,none,,Hatches under an anvil
@@ -631,7 +631,7 @@ species,structure:species:paleontology_dig_site,Paleontology Dig Site,structure,
 species,structure:species:wraptor_coop,Wraptor Coop,structure,5,Warped forest (the Nether),,,,keep,none,,"Chest: gold, netherite scrap and a wither skull, all Act 4-5"
 species,loot:species:chests/libra_chest,Libra chest,loot,1,Libra,,,,loot,datapack,,XP bottles out; book plain
 species,loot:species:archaeology/paleontology_dig_site/rare,Dig site rare finds,loot,1,Paleontology dig site brushing,,,,loot,datapack,,Raw gold out
-species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and flower forests: a birch with a birt dwelling,,,,keep,none,,A vanilla-shaped birch beside Dynamic Trees' birches (nature family check)
+species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and flower forests: a birt dwelling with two birts at a wild birch's foot,,,,keep,none,,Placed by exile_core:trunk_nest at Dynamic Trees birches (#1312); Species' static birted birch is cancelled with the static trees (#812)
 species,mechanic:species:mammutilation_remnant,Mammutilation remnant,mechanic,2,Frozen biomes: frozen meat and hair under the ice,,,,keep,none,,Lightning wakes the Mammutilation
 species,structure:species:spectralibur_chamber,Spectralibur Chamber,structure,2,Forests; waves of spectres guard Spectralibur on its pedestal,,,,keep,core-hook,,"verb: guards Spectralibur behind waves of spectres; its prize is set into a Tinkers sword (Exile Tinkers modifier/Spectralibur, #2503), so the prize is gear by rule 6."
 species,structure:species:libra,Libra,structure,1,"Taiga, mountains, dark forest",,,,loot,datapack,,Chest loses XP bottles (rule 8) and the Scattershot book

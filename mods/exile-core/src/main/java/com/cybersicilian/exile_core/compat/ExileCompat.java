@@ -48,6 +48,7 @@ public final class ExileCompat {
     public static void init(IEventBus modBus) {
         CompatAttachments.TYPES.register(modBus);
         SpeciesFeature.register(modBus);   // exile_core:species, a named Dynamic Trees species as a feature (#1305)
+        TrunkNestFeature.register(modBus);   // exile_core:trunk_nest, a nest at a living tree's foot (#1312)
         com.cybersicilian.exile_core.vehicle.WaysideVehicleFeature.register(modBus);   // exile_core:wayside_vehicle, a real cart in the wild
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new MachineBuilding());

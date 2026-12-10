@@ -1,0 +1,19 @@
+{
+  "_comment": "Species' birt dwellings on Dynamic Trees birches (#1312). Species' birted birch (a static birch with dwellings in its trunk) is cancelled with every static tree (#812), so this sets a dwelling, with two birts in it, at the foot of a wild Dynamic Trees birch: in the trunk it would cut the tree in two. Placed by placed_feature/birt_dwelling_birch.json in Species' own birch-wood biomes.",
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "species" },
+    { "type": "neoforge:mod_loaded", "modid": "dynamictrees" }
+  ],
+  "type": "exile_core:trunk_nest",
+  "config": {
+    "trunk": "dynamictrees:birch_branch",
+    "nest": { "Name": "species:birt_dwelling", "Properties": { "facing": "north" } },
+    "radius": 6,
+    "block_entity": {
+      "Birts": [
+        { "EntityData": { "id": "species:birt" }, "TicksInDwelling": 0, "MinOccupationTicks": 200 },
+        { "EntityData": { "id": "species:birt" }, "TicksInDwelling": 0, "MinOccupationTicks": 450 }
+      ]
+    }
+  }
+}

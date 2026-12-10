@@ -65,7 +65,7 @@ species,species:whenEaten,,item,0,Not an item: a model or icon file only (never 
 species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,loot:species:chests/libra_chest,Libra chest,loot,1,Libra,,,,loot,datapack,,XP bottles out; book plain
 species,loot:species:archaeology/paleontology_dig_site/rare,Dig site rare finds,loot,1,Paleontology dig site brushing,,,,loot,datapack,,Raw gold out
-species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and flower forests: a birch with a birt dwelling,,,,keep,none,,A vanilla-shaped birch beside Dynamic Trees' birches (nature family check)
+species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and flower forests: a birt dwelling with two birts at a wild birch's foot,,,,keep,none,,Placed by exile_core:trunk_nest at Dynamic Trees birches (#1312); Species' static birted birch is cancelled with the static trees (#812)
 species,mechanic:species:mammutilation_remnant,Mammutilation remnant,mechanic,2,Frozen biomes: frozen meat and hair under the ice,,,,keep,none,,Lightning wakes the Mammutilation
 species,mechanic:species:cruncher_pellets,Cruncher pellets,mechanic,2,A fed cruncher coughs up a pellet holding the drops of the mobs it ate,,,,keep,none,,The drops are those mobs' own; mob heads come this way
 species,mechanic:species:goober_goo,Goober goo,mechanic,1,"A tickled goober sneezes goo that turns grass, moss and mushrooms alphacene",,,,keep,none,,
@@ -114,7 +114,7 @@ species,species:youth_potion,Youth Potion,item,2,"Ichor, an egg (#c:eggs) and ph
 species,species:frozen_hair,Frozen Hair,block,2,Mammutilation remnants,,,,keep,none,,Two brown wool
 species,species:frozen_meat,Frozen Meat,block,2,Mammutilation remnants,,,,keep,none,,Its leather shortcut is cut
 species,species:birt_egg,Birt Egg,item,0,Laid in birt dwellings,,,,keep,none,,"Thrown, it roots a mob in place; in #c:eggs, so it bakes like an egg"
-species,species:birt_dwelling,Birt Dwelling,block,0,Birt eggs around a birch log; also in birted birches,,,,keep,none,,Furniture: decor
+species,species:birt_dwelling,Birt Dwelling,block,0,Birt eggs around a birch log; also at the foot of wild birches,,,,keep,none,,Furniture: decor
 species,species:birtday_cake,Birtday Cake,block,1,"Milk, birt eggs, iron (#c:ingots/iron) and redstone (#c:dusts/redstone)",exile:kitchen,cooking,5,recipe,datapack,,Placed and sliced
 species,species:birtday_cake_slice,Birtday Cake Slice,item,1,A slice of the placed cake,exile:kitchen,cooking,5,keep,none,,Food row in foods/species.json (220 kcal); roots you in place briefly
 species,species:wraptor_egg,Wraptor Egg,block,5,"Laid by wraptors on soul soil, magma or warped nylium",,,,keep,none,,Hatches under an anvil

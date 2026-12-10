@@ -1,0 +1,14 @@
+{
+  "_comment": "One try in twelve chunks of Species' birch woods (#species:birt_tree_spawns_in) for a birt dwelling at a Dynamic Trees birch's foot (#1312). Species placed one birted birch in fifty chunks with two or three dwellings; this places one dwelling a tree, about as many in all.",
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "species" },
+    { "type": "neoforge:mod_loaded", "modid": "dynamictrees" }
+  ],
+  "feature": "exile_core:birt_dwelling_birch",
+  "placement": [
+    { "type": "minecraft:rarity_filter", "chance": 12 },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING_NO_LEAVES" },
+    { "type": "minecraft:biome" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "Birt dwellings at the foot of Dynamic Trees birches in Species' birch woods (#1312), after the trees grow (top layer).",
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "species" },
+    { "type": "neoforge:mod_loaded", "modid": "dynamictrees" }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#species:birt_tree_spawns_in",
+  "features": "exile_core:birt_dwelling_birch",
+  "step": "top_layer_modification"
+}

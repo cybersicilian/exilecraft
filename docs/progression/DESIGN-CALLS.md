@@ -3890,8 +3890,8 @@ populators in `trees/exile_core/world_gen/default.json`):
    coconut (from Beachparty's palm), Fish of Thieves' coconut, Spawn's dates. Each stays its tree's fruit.
 4. **What stays out, with why.** Alex's Caves' pewen, ancient, thornwood and licoroot trees stay static: they grow on
    cave floors, which no Dynamic Trees populator reaches. Goety's haunted tree (leafless, sapling only) and its chorus
-   woods (the End) get no species. Species' birted birch becomes Dynamic Trees' birch, so wild birches no longer carry
-   birt dwellings (follow-up). Fish of Thieves' banana and mango are fruit plants, the orchard's. Blooming Nature's
+   woods (the End) get no species. Species' birted birch becomes Dynamic Trees' birch; its birt dwellings stand at the foot
+   of wild birches instead (exile_core:trunk_nest, #1312: in the trunk a dwelling would cut the tree in two). Fish of Thieves' banana and mango are fruit plants, the orchard's. Blooming Nature's
    river trees are not replaced: Dynamic Trees leaves rivers bare.
 5. **One chestnut tree** (rule 1). Blooming Nature's chestnut and Garnished's chestnut nut tree were two chestnut
    trees; Blooming Nature's is the one. Its leaves bear Garnished's chestnuts (one leaf in four, as Garnished's own
