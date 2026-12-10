@@ -1,0 +1,177 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "name": "core_first",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/crane_foreman"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:foreman_core"
+        }
+      ]
+    },
+    {
+      "name": "core_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/crane_foreman"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:foreman_core"
+        }
+      ]
+    },
+    {
+      "name": "plate_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/crane_foreman"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createbigcannons:nethersteel_ingot",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 14,
+                "max": 18
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "plate_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/crane_foreman"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "createbigcannons:nethersteel_ingot",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 6,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gem_first",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/crane_foreman"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/crane_foreman_gems"
+        }
+      ]
+    },
+    {
+      "name": "gem_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/crane_foreman"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/crane_foreman_gems"
+        }
+      ]
+    },
+    {
+      "name": "exile_coins",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/crane_foreman"
+        }
+      ],
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:constant",
+            "value": 2000000
+          }
+        }
+      ]
+    },
+    {
+      "name": "exile_coins_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/crane_foreman"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:constant",
+            "value": 1000000
+          }
+        }
+      ]
+    }
+  ]
+}

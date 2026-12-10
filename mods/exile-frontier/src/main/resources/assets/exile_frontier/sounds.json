@@ -952,5 +952,73 @@
   "boss.iron_harrier.death": {
     "_doc": "Vanilla stand-in until the Harrier's own sound (docs/bosses/15-iron-harrier.md § Sound, #3001).",
     "sounds": [{"name": "minecraft:entity.iron_golem.death", "type": "event", "pitch": 0.4, "volume": 1.0}]
+  },
+  "boss.crane_foreman.idle": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.piston.extend", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.crane_foreman.crawl": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.sand.place", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.crane_foreman.stride": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.piston.contract", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.crane_foreman.lamp": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.iron_trapdoor.open", "type": "event", "pitch": 0.8, "volume": 1.0}]
+  },
+  "boss.crane_foreman.chalk": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:ui.cartography_table.take_result", "type": "event", "pitch": 1.2, "volume": 1.0}]
+  },
+  "boss.crane_foreman.whistle": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.note_block.didgeridoo", "type": "event", "pitch": 1.6, "volume": 1.0}]
+  },
+  "boss.crane_foreman.bucket": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.gravel.break", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.crane_foreman.torch": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:item.firecharge.use", "type": "event", "pitch": 0.7, "volume": 1.0}]
+  },
+  "boss.crane_foreman.hook": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.chain.fall", "type": "event", "pitch": 0.7, "volume": 1.0}]
+  },
+  "boss.crane_foreman.ball": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.crane_foreman.knot": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.anvil.place", "type": "event", "pitch": 0.4, "volume": 1.0}]
+  },
+  "boss.crane_foreman.hose_cut": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event", "pitch": 0.8, "volume": 1.0}]
+  },
+  "boss.crane_foreman.wrench": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.anvil.destroy", "type": "event", "pitch": 0.8, "volume": 1.0}]
+  },
+  "boss.crane_foreman.stand": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.piston.extend", "type": "event", "pitch": 0.4, "volume": 1.0}]
+  },
+  "boss.crane_foreman.ram": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.4, "volume": 1.0}]
+  },
+  "boss.crane_foreman.slew": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.4, "volume": 1.0}]
+  },
+  "boss.crane_foreman.death": {
+    "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
+    "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event", "pitch": 0.5, "volume": 1.0}]
   }
 }

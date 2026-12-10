@@ -1,0 +1,66 @@
+package com.cybersicilian.exile_frontier.boss.foreman;
+
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import com.cybersicilian.exile_frontier.registry.LoreItem;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * The Crane Foreman's own registers (docs/bosses/14-crane-foreman.md, #3000): the crane, its girder, the work order that
+ * calls it, the core it drops and its spawn egg. {@code ExileFrontier} calls {@link #register}; {@code
+ * client/ForemanClient} draws them.
+ */
+public final class ForemanRegistry {
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileFrontier.MOD_ID);
+    static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ExileFrontier.MOD_ID);
+
+    /** The crane: its box is its chassis; its booms, hoses, heads and furnace are its part hitboxes ({@link ForemanRig#PARTS}). */
+    public static final DeferredHolder<EntityType<?>, EntityType<CraneForemanEntity>> CRANE_FOREMAN =
+            ENTITIES.register("crane_foreman", () -> EntityType.Builder.<CraneForemanEntity>of(
+                    CraneForemanEntity::new, MobCategory.MONSTER)
+                    .sized(7.0F, 6.5F).fireImmune().clientTrackingRange(20).build(ExileFrontier.MOD_ID + ":crane_foreman"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GirderShot>> GIRDER =
+            ENTITIES.register("girder", () -> EntityType.Builder.<GirderShot>of(GirderShot::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F).fireImmune().clientTrackingRange(10).updateInterval(2)
+                    .build(ExileFrontier.MOD_ID + ":girder"));
+
+    /** A titanium-alloy sheet stamped in a Create press: hung up, it calls the Foreman out. Used up. */
+    public static final DeferredItem<WorkOrderItem> WORK_ORDER = ITEMS.registerItem("work_order",
+            WorkOrderItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    /** Its core, one per player on the first kill (the Stellar Cannon's frame, Ian's card 2026-12-05 on #563). */
+    public static final DeferredItem<Item> FOREMAN_CORE = ITEMS.registerItem("foreman_core", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<Item> CRANE_FOREMAN_SPAWN_EGG = ITEMS.registerItem("crane_foreman_spawn_egg",
+            p -> new DeferredSpawnEggItem(CRANE_FOREMAN, 0x1f2a3a, 0xf2b01e, p), new Item.Properties());
+
+    private ForemanRegistry() {
+    }
+
+    public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
+        ENTITIES.register(modBus);
+        modBus.addListener((EntityAttributeCreationEvent e) ->
+                e.put(CRANE_FOREMAN.get(), CraneForemanEntity.createAttributes().build()));
+        modBus.addListener(ForemanRegistry::tab);
+    }
+
+    private static void tab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTab() != FrontierRegistries.TAB.get()) return;
+        event.accept(WORK_ORDER.get());
+        event.accept(FOREMAN_CORE.get());
+        event.accept(CRANE_FOREMAN_SPAWN_EGG.get());
+        event.accept(BossOmenBlock.stack(CRANE_FOREMAN.get()));
+    }
+}

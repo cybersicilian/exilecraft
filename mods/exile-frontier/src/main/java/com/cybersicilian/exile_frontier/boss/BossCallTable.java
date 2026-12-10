@@ -128,6 +128,11 @@ public final class BossCallTable {
                 "the Sapper Leviathan", Set.of(), null,
                 com.cybersicilian.exile_frontier.boss.leviathan.SapperLeviathanEntity.class,
                 (level, p) -> found(com.cybersicilian.exile_frontier.boss.leviathan.GorgingCaskItem.call(level, p)));
+        // The Crane Foreman crawls out ahead of the caller, its yard centred there, until the Raising Yard lands (#3000).
+        add(com.cybersicilian.exile_frontier.boss.foreman.ForemanRegistry.CRANE_FOREMAN, "crane_foreman",
+                "the Crane Foreman", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.foreman.CraneForemanEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.foreman.WorkOrderItem.call(level, p)));
         // The Iron Harrier drops from its roost over the caller, the floor under them its deck, as a swung lure calls it (#3001).
         add(com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.IRON_HARRIER, "iron_harrier",
                 "the Iron Harrier", Set.of(), null,

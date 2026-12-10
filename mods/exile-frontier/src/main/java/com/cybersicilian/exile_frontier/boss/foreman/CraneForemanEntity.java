@@ -1,0 +1,538 @@
+package com.cybersicilian.exile_frontier.boss.foreman;
+
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.BossLoot;
+import com.cybersicilian.exile_frontier.boss.FightBlocks;
+import com.cybersicilian.exile_frontier.boss.GroundTell;
+import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.foreman.ForemanRig.Act;
+import com.cybersicilian.exile_frontier.boss.foreman.ForemanRig.Head;
+import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+/**
+ * The Crane Foreman, Grasping Taskmaster (docs/bosses/14-crane-foreman.md, #3000): a squat crane on four outriggers
+ * with four booms, each ending in its own tool, and one amber lamp for an eye. Its verb is <b>knot its booms</b>: each
+ * head hunts whatever it last struck (its chalk, {@link ForemanBooms}), so two chalked players who swap sides make two
+ * strikes cross; the booms foul and lock ({@link #knot}), baring their hoses ×3 for {@link ForemanRig#KNOT_TICKS}. Cut
+ * a knotted head's hoses and it goes limp for the fight (6% of its health), never the last two working heads.
+ *
+ * <p>Phase one: the heads' lone strikes and Two-Hand ({@link ForemanMoves}). At half health, <b>Standing Order</b>
+ * ({@link #standingOrder}, 160 ticks, unhurt): it rises on its telescoped legs, the furnace opens under its belly (×2)
+ * and the lamp chalks every player amber. Phase two adds Three-Hand, the Ram, Strides and the Girder Drop
+ * ({@link GirderShot}); Dissonant's overtime at a quarter adds Four-Hand and the Slew, and a knot spits burning oil.
+ *
+ * <p>Left for later slices (#3000 comment): the Raising Yard and tally board (the work order calls it ahead of the
+ * caller until then), girder stacks and tower frames as {@code FightBlocks}, riggers, the rim's chalk, the Rail Grab,
+ * the Clamshelled finisher, a synced slew and reach for the client, the trophy ball, Pincer, real art and sounds.
+ */
+public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoot.Fight {
+    public static final String FLAG = "boss/crane_foreman";
+    static final float STAND_AT = 0.5F, OVERTIME_AT = 0.25F, LIMP_TOLL = 0.06F;
+    /** Who counts as in the yard: players this near where it was called. The Hollow seal's radius. */
+    static final double PRESENT = 36.0, SEAL = 32.0;
+    static final int RESET = 200, OIL_TICKS = 20;
+    static final float RESET_HEAL = 0.02F;
+    static final double OIL_R = 3.0;
+
+    /** Which heads are knotted now, a bit a head; which are limp (both synced, for its hose glow and limp clips). */
+    private static final EntityDataAccessor<Integer> KNOT = SynchedEntityData.defineId(CraneForemanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> LIMP = SynchedEntityData.defineId(CraneForemanEntity.class, EntityDataSerializers.INT);
+
+    /** Its blows, each its own damage type ({@code exile_frontier:crane_foreman_<name>}), for the death message. */
+    enum Blow {
+        SCOOP, TORCH, HOOK, BALL, RAM, STRIDE, GIRDER, SLEW, OIL;
+
+        final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
+                ExileFrontier.id("crane_foreman_" + name().toLowerCase(Locale.ROOT)));
+    }
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private final ForemanBooms booms = new ForemanBooms();
+    private final ForemanMoves moves = new ForemanMoves(this);
+    private final FightBlocks.Laid laid = new FightBlocks.Laid((level, pos, early) -> {
+        if (level.getBlockState(pos).is(Blocks.SAND)) level.removeBlock(pos, false);
+    });
+    private @Nullable Vec3 centre;
+    private @Nullable Vec3 knotAt;
+    private int knotFor, scene, empty, helmLow;
+    private final List<Scorch> scorches = new ArrayList<>();
+
+    private record Scorch(Vec3 at, long until) {}
+
+    public CraneForemanEntity(EntityType<? extends CraneForemanEntity> type, Level level) {
+        super(type, level, BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_20, SEAL);
+    }
+
+    /** Act 9, level 82, flat numbers until a playtest. Its attack damage is the Ram's (40%), the unit its blows weigh in. */
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 4400.0)
+                .add(Attributes.ARMOR, 20.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 10.0)
+                .add(Attributes.FOLLOW_RANGE, 56.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.18)
+                .add(Attributes.ATTACK_DAMAGE, 27.0);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(KNOT, 0);
+        builder.define(LIMP, 0);
+    }
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return ForemanRig.PARTS;
+    }
+
+    @Override
+    protected void registerGoals() {
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    }
+
+    // ---- what its moves and parts ask ----
+
+    ForemanBooms booms() {
+        return booms;
+    }
+
+    FightBlocks.Laid laid() {
+        return laid;
+    }
+
+    public void setCentre(Vec3 at) {
+        centre = at;
+    }
+
+    Vec3 centre() {
+        return centre != null ? centre : position();
+    }
+
+    /** The heads knotted now, a bit a head (both sides). */
+    public int knotted() {
+        return entityData.get(KNOT);
+    }
+
+    /** The heads gone limp, a bit a head (both sides). */
+    public int limpHeads() {
+        return entityData.get(LIMP);
+    }
+
+    /** True while a set piece holds it: unhurt, starting nothing. */
+    boolean inScene() {
+        return scene > 0;
+    }
+
+    /** Whether its furnace is open: standing, phase two on. */
+    public boolean furnaceOpen() {
+        return phase() >= 2 && scene <= ForemanRig.STAND_TICKS / 2;
+    }
+
+    void face(Vec3 at) {
+        double dx = at.x - getX(), dz = at.z - getZ();
+        if (dx * dx + dz * dz < 1.0E-4) return;
+        float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+    }
+
+    void place(Vec3 at) {
+        setPos(at.x, getY(), at.z);
+        setDeltaMovement(Vec3.ZERO);
+    }
+
+    void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
+        windup(ticks, mark, land);
+    }
+
+    void act(Act act) {
+        level().broadcastEntityEvent(this, act.event);
+        parts().play(act.clip);
+    }
+
+    void act(Head head) {
+        level().broadcastEntityEvent(this, head.event);
+        parts().play(head.strike);
+    }
+
+    /** Players in the fight: within {@link #PRESENT} of where it was called. */
+    List<Player> players() {
+        Vec3 c = centre();
+        return level().getEntitiesOfClass(Player.class, new AABB(c, c).inflate(PRESENT, 20.0, PRESENT),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+    }
+
+    int crowd() {
+        return players().size();
+    }
+
+    /** How fast the heads' lone timers run: twice with eight players or more. */
+    int crowdRate() {
+        return crowd() >= 8 ? 2 : 1;
+    }
+
+    @Override
+    public int fighters() {
+        return Math.max(1, crowd());
+    }
+
+    boolean strike(LivingEntity victim, Blow blow, float weight, double up, @Nullable Vec3 from) {
+        DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(blow.type), this);
+        if (!victim.hurt(source, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight)) return false;
+        Vec3 push = Vec3.ZERO;
+        if (from != null) {
+            Vec3 d = victim.position().subtract(from).multiply(1, 0, 1);
+            if (d.lengthSqr() > 1.0E-4) push = d.normalize().scale(0.8);
+        }
+        if (up > 0.0 || push.lengthSqr() > 0.0) {
+            victim.setDeltaMovement(victim.getDeltaMovement().multiply(0.3, 0.0, 0.3).add(push.x, up > 0.0 ? 0.25 + up * 0.2 : 0.0, push.z));
+            victim.hurtMarked = true;
+        }
+        return true;
+    }
+
+    /** {@code head} chalks {@code target}: its glyph over them, the lamp's scratch beside them. */
+    void chalk(Head head, Entity target) {
+        booms.chalk(head, target);
+        if (level() instanceof ServerLevel level) ForemanRig.sound(level, target.position(), ForemanRig.S_CHALK, 1.0F, 1.2F);
+    }
+
+    void scorch(Vec3 at, int ticks) {
+        if (scorches.size() < 32) scorches.add(new Scorch(at, level().getGameTime() + ticks));
+    }
+
+    /** A plain white tally on the sand where a blow landed. */
+    void tally(Vec3 at) {
+        if (level() instanceof ServerLevel level) level.sendParticles(ForemanRig.TALLY, at.x, at.y + 0.05, at.z, 6, 0.3, 0.0, 0.3, 0.0);
+    }
+
+    /** After a Ram the helm hangs low {@code ticks}: its zone takes ×2. */
+    void helmLow(int ticks) {
+        helmLow = ticks;
+    }
+
+    // ---- the lever: the knot ----
+
+    /**
+     * Heads {@code a} and {@code b} foul at {@code at}: locked, silent and their hoses bared ×3 for 70 ticks (50
+     * standing, 40 in overtime, where the knot spits burning oil for its first 20).
+     */
+    void knot(Head a, Head b, Vec3 at) {
+        if (!(level() instanceof ServerLevel level)) return;
+        entityData.set(KNOT, a.bit() | b.bit());
+        knotAt = at;
+        knotFor = knotTicks();
+        booms.knotted(a, b, Resonance.hollow(level.getServer()));
+        act(Act.KNOT);
+        ForemanRig.sound(level, at, ForemanRig.S_KNOT, 5.0F, 0.8F);
+        level.sendParticles(ForemanRig.fx(ForemanRig.P_SPARK), at.x, at.y + 3.0, at.z, 40, 1.0, 1.0, 1.0, 0.3);
+    }
+
+    int knotTicks() {
+        return phase() >= 3 ? ForemanRig.KNOT_OVERTIME : phase() == 2 ? ForemanRig.KNOT_TALL : ForemanRig.KNOT_TICKS;
+    }
+
+    private void tickKnot(ServerLevel level) {
+        if (knotFor <= 0) return;
+        Vec3 at = knotAt != null ? knotAt : position();
+        int held = knotTicks() - knotFor;
+        if (phase() >= 3 && held < OIL_TICKS && held % 5 == 0) {
+            level.sendParticles(ForemanRig.fx(ForemanRig.P_OIL), at.x, at.y + 0.2, at.z, 12, OIL_R / 2, 0.1, OIL_R / 2, 0.02);
+            for (Player p : players()) {
+                if (ForemanMoves.flat(p.position(), at) <= OIL_R) {
+                    strike(p, Blow.OIL, 0.1F, 0.0, null);
+                    p.igniteForSeconds(3.0F);
+                }
+            }
+        }
+        if (--knotFor == 0) wrench(level);
+    }
+
+    /** The knot tears apart: the booms whip back and both heads may strike again. */
+    void wrench(ServerLevel level) {
+        knotFor = 0;
+        entityData.set(KNOT, 0);
+        act(Act.WRENCH);
+        ForemanRig.sound(level, knotAt != null ? knotAt : position(), ForemanRig.S_WRENCH, 5.0F, 1.0F);
+        knotAt = null;
+    }
+
+    /** Hoses take nothing unless knotted (hidden behind the rams); the furnace nothing while shut. */
+    @Override
+    public boolean hurtPart(MonsterPartEntity<?> part, DamageSource source, float amount) {
+        if (part instanceof BossPartEntity<?> box) {
+            String bone = box.bone();
+            for (Head h : Head.values()) {
+                if (bone.equals(h.hose()) && ((knotted() & h.bit()) == 0 || booms.limp(h))) return false;
+            }
+            if (bone.equals(ForemanRig.FURNACE) && !furnaceOpen()) return false;
+            if (bone.equals(ForemanRig.HELM) && helmLow > 0) amount *= 2.0F;
+        }
+        return super.hurtPart(part, source, amount);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (scene > 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        return super.hurt(source, amount);
+    }
+
+    /** A head's hoses (or the head itself) cut through: it goes limp, unless it is one of the last two working. */
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (!(level() instanceof ServerLevel level)) return;
+        for (Head h : Head.values()) {
+            if (!zone.equals(h.hose()) && !zone.equals(h.bone())) continue;
+            level.sendParticles(ForemanRig.fx(ForemanRig.P_HOSE), at.x, at.y, at.z, 30, 0.6, 0.6, 0.6, 0.2);
+            if (!booms.mayLame(h)) {
+                parts().mend(zone); // the last two spit and reseal: the verb always has a pair
+                ForemanRig.sound(level, at, ForemanRig.S_HOSE_CUT, 3.0F, 1.6F);
+                return;
+            }
+            lame(level, h);
+            return;
+        }
+    }
+
+    void lame(ServerLevel level, Head h) {
+        booms.lame(h);
+        entityData.set(LIMP, booms.limpMask());
+        if ((knotted() & h.bit()) != 0) wrench(level);
+        level.broadcastEntityEvent(this, h.limpEvent);
+        parts().hold(h.limp);
+        ForemanRig.sound(level, position(), ForemanRig.S_HOSE_CUT, 5.0F, 0.8F);
+        setHealth(Math.max(1.0F, getHealth() - getMaxHealth() * LIMP_TOLL));
+        reel(ForemanRig.LIMP_TICKS);
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    // ---- its fight ----
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!(level() instanceof ServerLevel level) || revealing()) return;
+        laid.tick(level);
+        tickKnot(level);
+        tickScorch(level);
+        if (helmLow > 0) helmLow--;
+        if (tickCount % 10 == 0) showChalk(level);
+        if (furnaceOpen() && tickCount % 4 == 0) {
+            level.sendParticles(ForemanRig.fx(ForemanRig.P_EMBER), getX(), getY() + 6.0, getZ(), 3, 1.2, 0.2, 1.2, 0.02);
+        }
+        if (scene > 0) {
+            scene--;
+            return;
+        }
+        if (resetIfEmpty(level)) return;
+        if (!windingUp()) phases(level);
+        follow();
+        moves.tick(level);
+    }
+
+    /** It crawls after its farthest-chalked work: toward the nearest player while none is in its reach. */
+    private void follow() {
+        if (windingUp() || knotted() != 0) return;
+        Player near = null;
+        for (Player p : players()) if (near == null || p.distanceToSqr(this) < near.distanceToSqr(this)) near = p;
+        if (near == null || near.distanceTo(this) < 10.0) {
+            getNavigation().stop();
+            return;
+        }
+        getNavigation().moveTo(near, 1.0);
+    }
+
+    private void showChalk(ServerLevel level) {
+        for (Map.Entry<Head, UUID> e : booms.chalks().entrySet()) {
+            Entity t = level.getEntity(e.getValue());
+            if (t != null) level.sendParticles(e.getKey().colour, t.getX(), t.getY() + t.getBbHeight() + 0.6, t.getZ(), 4, 0.1, 0.1, 0.1, 0.0);
+        }
+    }
+
+    private void tickScorch(ServerLevel level) {
+        long t = level.getGameTime();
+        scorches.removeIf(s -> s.until < t);
+        if (t % 10 != 0) return;
+        for (Scorch s : scorches) {
+            level.sendParticles(ForemanRig.fx(ForemanRig.P_SCORCH), s.at.x, s.at.y + 0.1, s.at.z, 3, 1.0, 0.02, 1.0, 0.0);
+            for (Player p : players()) if (ForemanMoves.flat(p.position(), s.at) <= 1.5 && Math.abs(p.getY() - s.at.y) < 1.5) p.igniteForSeconds(2.0F);
+        }
+    }
+
+    private void phases(ServerLevel level) {
+        float share = getHealth() / getMaxHealth();
+        if (phase() == 1 && share <= STAND_AT) setPhase(2);
+        else if (phase() == 2 && share <= OVERTIME_AT && Resonance.dissonant(level.getServer())) setPhase(3);
+    }
+
+    @Override
+    protected void phaseBeat(int from, int to) {
+        if (!(level() instanceof ServerLevel level)) return;
+        dropBlows();
+        moves.cancel();
+        if (knotted() != 0) wrench(level);
+        if (to == 2) standingOrder(level);
+        else if (to == 3) ForemanRig.sound(level, position(), ForemanRig.S_WHISTLE, 6.0F, 1.4F);
+    }
+
+    /**
+     * Standing Order (§ The memorable moment): the lamp flares, the whistle holds, every head swings back to the mast;
+     * the chassis rises in three heaves, limp booms driven in as legs; the furnace bangs open and the lamp chalks every
+     * player amber in turn. {@link ForemanRig#STAND_TICKS} ticks, unhurt, nothing else lands.
+     */
+    void standingOrder(ServerLevel level) {
+        scene = ForemanRig.STAND_TICKS;
+        act(Act.STAND);
+        ForemanRig.sound(level, position(), ForemanRig.S_STAND, 6.0F, 0.8F);
+        for (int heave = 0; heave < 3; heave++) {
+            windup(30 + heave * 30, null, () -> {
+                level.sendParticles(ForemanRig.fx(ForemanRig.P_SAND), getX(), getY() + 4.0, getZ(), 60, 3.0, 1.0, 3.0, 0.2);
+                BossImpact.shake(level, position(), 40.0, 0.6F, 12);
+            });
+        }
+        List<Player> ps = players();
+        for (int i = 0; i < ps.size(); i++) {
+            Player p = ps.get(i);
+            windup(110 + i, null, () -> {
+                level.sendParticles(ForemanRig.AMBER, p.getX(), p.getY() + p.getBbHeight() + 0.6, p.getZ(), 12, 0.2, 0.2, 0.2, 0.0);
+                ForemanRig.sound(level, p.position(), ForemanRig.S_CHALK, 1.0F, 0.8F);
+            });
+        }
+    }
+
+    /** Nobody in the yard for {@link #RESET} ticks: it crawls home and heals to the top of its phase. */
+    private boolean resetIfEmpty(ServerLevel level) {
+        empty = players().isEmpty() ? empty + 1 : 0;
+        if (empty < RESET) return false;
+        if (empty == RESET) {
+            dropBlows();
+            moves.cancel();
+            if (knotted() != 0) wrench(level);
+            laid.undoAll(level);
+            getNavigation().moveTo(centre().x, centre().y, centre().z, 1.0);
+        }
+        float top = getMaxHealth() * (phase() == 1 ? 1.0F : phase() == 2 ? STAND_AT : OVERTIME_AT);
+        if (tickCount % 20 == 0 && getHealth() < top) setHealth(Math.min(top, getHealth() + getMaxHealth() * RESET_HEAL));
+        return true;
+    }
+
+    @Override
+    protected void onReveal(int ticks) {
+        act(Act.SUMMON);
+        if (ticks < ForemanRig.SUMMON_TICKS) windup(ForemanRig.SUMMON_TICKS, null, () -> {});
+    }
+
+    @Override
+    public boolean playSummon() {
+        handleEntityEvent(Act.SUMMON.event);
+        return true;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof ServerLevel server) {
+            laid.undoAll(server);
+            ForemanRig.sound(server, position(), ForemanRig.S_DEATH, 5.0F, 1.0F);
+            FoundryData.get(server.getServer()).setFlag(FLAG);
+            Resonance.bossFell(server.getServer(), FLAG);
+            server.getServer().getPlayerList().broadcastSystemMessage(
+                    Component.translatable("exile_frontier.boss.crane_foreman.defeated"), false);
+        }
+    }
+
+    @Override
+    protected int deathTicks() {
+        return ForemanRig.DEATH_TICKS;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!ForemanRig.play(this, id)) super.handleEntityEvent(id);
+    }
+
+    /** Its booms reach 14 from their shoulders; standing, its lamp is 20 up. */
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(18.0, 16.0, 18.0);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        booms.save(tag);
+        laid.save(tag, "ForemanLaid");
+        if (centre != null) {
+            tag.putDouble("CentreX", centre.x);
+            tag.putDouble("CentreY", centre.y);
+            tag.putDouble("CentreZ", centre.z);
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        booms.load(tag);
+        entityData.set(LIMP, booms.limpMask());
+        laid.load(tag, "ForemanLaid");
+        if (tag.contains("CentreX")) centre = new Vec3(tag.getDouble("CentreX"), tag.getDouble("CentreY"), tag.getDouble("CentreZ"));
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        ForemanRig.register(this, controllers);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+}
