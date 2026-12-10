@@ -47,17 +47,19 @@ def at(rotation=None, position=None) -> dict:
 SEATED = dict(body=at([-6, 0, 0], [0, -12, 8]), staff=[66, 0, 0], gown_mid=[-70, 0, 0], gown_hem=[40, 0, 0], train=[20, 0, 0],
               arm_l=[-30, 0, -6], forearm_l=[-30, 0, 0], arm_r=[-20, 0, 6], forearm_r=[-40, 0, 0])
 STANDING = dict(body=at([0, 0, 0], [0, 0, 0]))
+# Walking, she carries the sword point up and the staff off the floor, so neither drags.
+CARRY = dict(arm_l=[-16, 0, 0], forearm_l=[-12, 0, 0], staff=[-18, 0, 0], arm_r=[-16, 0, 6], forearm_r=[-30, 0, 0])
 
 QUEEN: dict[str, dict] = {
     "idle": {"length": 3.0, "loop": True, "keys": [
-        key(0.0, None, SEATED), key(1.5, "in_out", SEATED, head=[-3, 6, 0], body=at([-7.5, 0, 0], [0, -12, 8])),
+        key(0.0, None, SEATED), key(1.5, "in_out", SEATED, head=[-4, 6, 0], body=at([-10, 0, 0], [0, -11.2, 8]), arm_l=[-33, 0, -7], arm_r=[-23, 0, 7]),
         key(3.0, "in_out", SEATED)]},
     "walk": {"length": 2.0, "loop": True, "keys": [
-        key(0.0, body=[0, 4, 0], arm_l=[-10, 0, 0], root=at(position=[0, 0, 0])),
-        key(0.5, "in_out", body=[0, 0, 2], root=at(position=[0, 0.8, 0])),
-        key(1.0, "in_out", body=[0, -4, 0], arm_l=[4, 0, 0], root=at(position=[0, 0, 0])),
-        key(1.5, "in_out", body=[0, 0, -2], root=at(position=[0, 0.8, 0])),
-        key(2.0, "in_out", body=[0, 4, 0], arm_l=[-10, 0, 0], root=at(position=[0, 0, 0]))]},
+        key(0.0, body=[0, 4, 0], **{**CARRY, "arm_l": [-24, 0, 0]}, root=at(position=[0, 0, 0])),
+        key(0.5, "in_out", body=[0, 0, 2], **CARRY, root=at(position=[0, 0.8, 0])),
+        key(1.0, "in_out", body=[0, -4, 0], **{**CARRY, "arm_l": [-10, 0, 0]}, root=at(position=[0, 0, 0])),
+        key(1.5, "in_out", body=[0, 0, -2], **CARRY, root=at(position=[0, 0.8, 0])),
+        key(2.0, "in_out", body=[0, 4, 0], **{**CARRY, "arm_l": [-24, 0, 0]}, root=at(position=[0, 0, 0]))]},
     "rise": {"length": 4.5, "loop": False, "keys": [
         key(0.0, None, SEATED, head=[30, 0, 0], neck=[10, 0, 0]),
         key(2.5, "in_out", SEATED, head=[20, 0, 0], neck=[6, 0, 0]),
@@ -98,8 +100,8 @@ def blows(base: dict) -> dict[str, dict]:
     return {
         "sweep": {"length": 1.8, "loop": False, "keys": [
             key(0.0, None, base),
-            key(0.8, "in_out", base, arm_r=[-70, 0, -40], forearm_r=[-25, 0, 0], body=twist(base, -22, -4)),
-            key(0.9, "in_out", base, arm_r=[-72, 0, -46], forearm_r=[-28, 0, 0], body=twist(base, -24, -4)),
+            key(0.8, "in_out", base, arm_r=[-84, 0, -40], forearm_r=[-48, 0, 0], body=twist(base, -22, -4)),
+            key(0.9, "in_out", base, arm_r=[-86, 0, -46], forearm_r=[-52, 0, 0], body=twist(base, -24, -4)),
             key(1.1, "in_cubic", base, arm_r=[-70, 0, 70], forearm_r=[0, 0, 0], body=twist(base, 28, 4)),
             key(1.3, "out", base, arm_r=[-60, 0, 84], forearm_r=[-6, 0, 0], body=twist(base, 34, 5)),
             key(1.8, "in_out", None, base)],
@@ -169,11 +171,10 @@ QUEEN["sweep_left"] = {"length": 1.8, "loop": False, "keys": [
 GALLOP = 0.6
 RIDER: dict[str, dict] = {
     "idle": {"length": 2.0, "loop": True, "keys": [
-        key(0.0, rider_leg_fl=[-14, 0, 0], rider_leg_br=[-14, 0, 0], rider_leg_fr=[12, 0, 0], rider_leg_bl=[12, 0, 0]),
-        key(1.0, "in_out", rider_leg_fl=[12, 0, 0], rider_leg_br=[12, 0, 0], rider_leg_fr=[-14, 0, 0],
-            rider_leg_bl=[-14, 0, 0], rider_horse=at(position=[0, 0.5, 0])),
-        key(2.0, "in_out", rider_leg_fl=[-14, 0, 0], rider_leg_br=[-14, 0, 0], rider_leg_fr=[12, 0, 0],
-            rider_leg_bl=[12, 0, 0])],
+        key(0.0),
+        key(1.0, "in_out", rider_horse=at([0, 0, 1.5], [0, 0.6, 0]), rider_neck=[-5, 0, 0], rider_head=[4, 0, 0],
+            rider_knight=[0, 0, -1.5]),
+        key(2.0, "in_out")],
         "waves": {"rider_neck": {"rotation": [4, 0, 0], "period": 1.0}}},
     "charge": {"length": GALLOP * 3, "loop": True, "keys": [
         k for i in range(3) for k in (
@@ -195,11 +196,11 @@ RIDER: dict[str, dict] = {
     "unseat": {"length": 1.6, "loop": "hold", "keys": [
         key(0.0),
         key(0.5, "out", rider_knight=at([0, 0, 30], [-4, 4, 0]), rider_pole=[0, 0, 40]),
-        key(1.0, "in_cubic", rider_knight=at([0, 0, 85], [-18, -22, 0]), rider_pole=at([0, 0, 85], [0, 0, 0])),
-        key(1.6, "out", rider_knight=at([0, 0, 90], [-20, -24, 0]), rider_pole=at([0, 0, 88], [0, 0, 0]))],
+        key(1.0, "in_cubic", rider_knight=at([0, 0, 85], [-18, -22, 0]), rider_pole=[0, 0, 4]),
+        key(1.6, "out", rider_knight=at([0, 0, 90], [-20, -24, 0]), rider_pole=[0, 0, 0])],
         "marks": [{"t": 1.0, "note": "the knight is on the ground"}]},
     "reraise": {"length": 2.0, "loop": False, "keys": [
-        key(0.0, rider_knight=at([0, 0, 90], [-20, -24, 0]), rider_pole=at([0, 0, 88], [0, 0, 0])),
+        key(0.0, rider_knight=at([0, 0, 90], [-20, -24, 0]), rider_pole=[0, 0, 0]),
         key(1.2, "in_out", rider_knight=at([0, 0, 20], [-6, 0, 0]), rider_pole=[0, 0, 30]),
         key(2.0, "out")],
         "marks": [{"t": 2.0, "note": "the standard is up"}]},
