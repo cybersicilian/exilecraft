@@ -99,7 +99,8 @@ Taxonomic names (`taxon`) come from the hostile-mobs session's table when it lan
 These move from Act 0 to Act 1, gated by an Act 1 machine and not by a number:
 
 - **Concrete powder**: mixed in Create's mechanical mixer (its whisk is iron), no longer crafted.
-- **Stained glass**: glass dyed in the mixer.
+- **Stained glass**: glass dyed in the mixer. Five colours come from a metal in a heated mixer instead of a dye
+  (#984): cobalt blue, copper green, iron oxide amber, gold ruby, tin oxide opal white.
 - **Glazed terracotta**: fired only in a built kiln (iron hinges).
 - **Banners**: woven at the loom from cloth, not crafted from raw wool (the hook on `exile:loom`, #20). Until the loom
   lands, the banner recipe also needs an iron nugget for the crossbar's fitting.

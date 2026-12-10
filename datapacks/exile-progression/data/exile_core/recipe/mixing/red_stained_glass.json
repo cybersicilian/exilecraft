@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 0 thinning (docs/progression/vanilla-rework.md section 6, #415): replaces the crafting recipe.",
+  "_comment": "Glass chemistry (#984): a little gold turns the melt ruby; replaces the dyed recipe.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -7,9 +7,10 @@
     }
   ],
   "type": "create:mixing",
+  "heat_requirement": "heated",
   "ingredients": [
     {
-      "tag": "c:dyes/red"
+      "tag": "c:nuggets/gold"
     },
     {
       "item": "minecraft:glass"

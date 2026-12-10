@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 0 thinning (docs/progression/vanilla-rework.md section 6, #415): replaces the crafting recipe.",
+  "_comment": "Glass chemistry (#984): cobalt turns the melt blue; replaces the dyed recipe.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -7,9 +7,10 @@
     }
   ],
   "type": "create:mixing",
+  "heat_requirement": "heated",
   "ingredients": [
     {
-      "tag": "c:dyes/blue"
+      "tag": "c:nuggets/cobalt"
     },
     {
       "item": "minecraft:glass"
