@@ -127,4 +127,19 @@ class RoomClimateTest {
         assertTrue(inside.cropsGrow(), "a heated glass room in the snow grows them: " + inside.tempC());
         assertTrue(RoomClimate.read(Effects.NONE, PLAINS, 0.0).cropsGrow(), "plains at night are not frost");
     }
+
+    @Test
+    void heavySmogWarmsTheOutdoorsByThreeDegrees() {
+        double plains = PLAINS.tempC();
+        assertEquals(plains, RoomClimate.polluted(plains, 0.0), 1e-9, "clean air adds nothing");
+        assertEquals(plains + 1.5, RoomClimate.polluted(plains, 0.5), 1e-9);
+        assertEquals(plains + RoomClimate.POLLUTION_C, RoomClimate.polluted(plains, 1.0), 1e-9);
+        assertEquals(plains + RoomClimate.POLLUTION_C, RoomClimate.polluted(plains, 4.0), 1e-9, "pressure caps at 1");
+        assertEquals(40.0, RoomClimate.polluted(DESERT.tempC(), 1.0), 1e-9, "never past the cap");
+        // A town at the edge of cool (11 °C) reads warm under heavy smog, and a room there is warmer for it.
+        Outdoor clean = new Outdoor(11.0, 0.4), smog = new Outdoor(RoomClimate.polluted(11.0, 1.0), 0.4);
+        assertEquals(Warmth.COOL, RoomClimate.read(Effects.NONE, clean, 0.5).warmth());
+        assertEquals(Warmth.WARM, RoomClimate.read(Effects.NONE, smog, 0.5).warmth());
+        assertTrue(RoomClimate.read(house(0, 0), smog, 0.5).tempC() > RoomClimate.read(house(0, 0), clean, 0.5).tempC());
+    }
 }

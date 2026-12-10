@@ -21,6 +21,8 @@ public final class RoomClimate {
     static final double REF_VOLUME = 64.0;
     /** °C a fully glass roof adds in full sun. */
     static final double SUN_C = 8.0;
+    /** °C heavy air pollution (pressure 1) adds outdoors: smog and soot keep a works district warm (#3007). */
+    public static final double POLLUTION_C = 3.0;
 
     private RoomClimate() {}
 
@@ -133,8 +135,8 @@ public final class RoomClimate {
 
     /**
      * The outdoor temperature from a vanilla biome temperature (already cooled by altitude): 0.15, where snow starts
-     * to fall, is 0 °C; plains (0.8) are about 16 °C; deserts (2.0) are 40 °C (the cap). A stand-in until Exile Core's
-     * climate (#21) adds seasons and pollution; only the caller changes then.
+     * to fall, is 0 °C; plains (0.8) are about 16 °C; deserts (2.0) are 40 °C (the cap). Seasons come from the caller's
+     * thermometer and pollution from {@link #polluted}.
      */
     public static double celsiusOfBiome(float biomeTemperature) {
         return clamp(25.0 * (biomeTemperature - 0.15), -30, 40);
@@ -155,6 +157,16 @@ public final class RoomClimate {
     public static double celsiusAt(float biomeTemperature, int y) {
         float cooled = y > 80 ? biomeTemperature - (y - 80) * 0.05f / 40f : biomeTemperature;
         return celsiusOfBiome(cooled);
+    }
+
+    /**
+     * The outdoor temperature with local air pollution (#3007): {@code celsius} plus {@link #POLLUTION_C} times the air's
+     * pressure (0 clean to 1 heavy, {@code AirEffects.pressure}), so heavy smog warms a spot by 3 °C, enough to move it a
+     * band near an edge but never past the 40 °C cap.
+     */
+    public static double polluted(double celsius, double pressure) {
+        if (!(pressure > 0)) return celsius;
+        return Math.max(celsius, Math.min(40.0, celsius + POLLUTION_C * Math.min(1.0, pressure)));
     }
 
     private static double clamp(double v, double lo, double hi) { return Math.max(lo, Math.min(hi, v)); }

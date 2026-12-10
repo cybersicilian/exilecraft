@@ -11725,3 +11725,12 @@ Read from the jars (Goety 3.2.3, Goety Delight, Alex's Mobs 2.3.0) and our confi
 
 Options were: (a) remove the unfillable pages; (b) keep them with a "rare" habitat. Default applied: (a). Ian can
 overrule either.
+
+## Local pollution warms the outdoors (2026-12-09, agent default, #3007)
+
+Heavy air pollution warms the outdoor reading by **3 °C** (`RoomClimate.POLLUTION_C`), scaled by the air's pressure
+(0 clean, 1 heavy, the same `AirEffects` curve Commons and crops read), averaged over the spot's chunk and the eight
+beside it (`RoomClimates.SMOG_CHUNKS`), and never past the 40 °C cap. It is added to the biome and season reading
+before the warm-spring floor, so rooms, racks, crops and bees inherit it through `RoomClimates.outdoor`. 3 °C is a
+town heat island: enough to tip a spot near a band edge (cool 11 °C reads warm), never enough to make a works
+district a greenhouse. Draft number under rule 10; tune in playtest.

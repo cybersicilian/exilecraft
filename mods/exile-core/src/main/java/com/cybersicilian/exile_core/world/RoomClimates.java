@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -25,8 +26,8 @@ import java.util.Map;
 /**
  * A real room's climate (#436): the scanner's tally of what warms, chills, dampens and shelters a room, and the
  * outdoor climate where it stands. The model itself is {@link RoomClimate}, pure and tested. Outdoors reads the
- * vanilla biome, the season ({@link #installOutdoor}), altitude and warm springs nearby; when Core's climate (#21)
- * lands, only {@link #outdoor} changes.
+ * vanilla biome, the season ({@link #installOutdoor}), altitude, the local air's pollution and warm springs nearby;
+ * when Core's climate (#21) lands, only {@link #outdoor} changes.
  */
 public final class RoomClimates {
     /** Lit blocks that warm a room: the alchemy heat sources, furnaces, blaze burners. */
@@ -112,14 +113,20 @@ public final class RoomClimates {
     /** Called by the seasons compat (Serene Seasons) when its mod is loaded. */
     public static void installOutdoor(Thermometer t) { thermometer = t; }
 
+    /** Chunks round a spot whose air is averaged for its pollution warming: the spot's chunk and the eight beside it. */
+    public static final int SMOG_CHUNKS = 1;
+
     /**
      * The climate outside at {@code pos}: the biome's temperature (with the season, when a seasons mod is loaded, and
-     * cooled by altitude, and warmed beside a warm spring, {@link WarmSprings}) and its rainfall, wetter in rain.
+     * cooled by altitude, warmed by the local air's pollution, {@link RoomClimate#polluted} (#3007), and beside a warm
+     * spring, {@link WarmSprings}) and its rainfall, wetter in rain.
      */
     public static RoomClimate.Outdoor outdoor(Level level, BlockPos pos) {
         double humidity = level.getBiome(pos).value().getModifiedClimateSettings().downfall();
         if (Sky.precipitating(level, pos)) humidity += 0.2;
-        return new RoomClimate.Outdoor(WarmSprings.warm(level, pos, thermometer.celsius(level, pos)), Math.min(1.0, humidity));
+        double smog = ExileServices.pollution().pressure(level, pos, SMOG_CHUNKS);
+        double celsius = RoomClimate.polluted(thermometer.celsius(level, pos), smog);
+        return new RoomClimate.Outdoor(WarmSprings.warm(level, pos, celsius), Math.min(1.0, humidity));
     }
 
     /** Sun on a glass roof now: 1 by day, 0 by night. */
