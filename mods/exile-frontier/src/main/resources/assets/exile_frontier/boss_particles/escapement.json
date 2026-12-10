@@ -1,0 +1,100 @@
+{
+ "_doc": "The Escapement's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): brass dust off its case and feet, sparks off its garnet pallets, the amber trace a frozen hazard draws of where it will go, and the ring of its lock's clunk. Each is exile_frontier:escapement/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/escapement/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/escapement.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "escapement",
+  "escapement_tooth"
+ ],
+ "particles": {
+  "brass_dust": {
+   "_doc": "Dust and filings off its case: a stride, a slam into the floor, its climb out of the shaft.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    0.06,
+    0.1
+   ],
+   "alpha": [
+    1,
+    0.8,
+    0
+   ],
+   "gravity": 0.02,
+   "friction": 0.9,
+   "collide": true
+  },
+  "pallet_spark": {
+   "_doc": "A spark struck off a garnet pallet or a tooth: the Pallet Strike's impact, the wheel's whir, the teeth leaving.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    6,
+    12
+   ],
+   "size": [
+    0.05,
+    0.09
+   ],
+   "alpha": [
+    1,
+    1,
+    0
+   ],
+   "gravity": 0.04,
+   "friction": 0.94,
+   "glow": true,
+   "collide": true
+  },
+  "amber_trace": {
+   "_doc": "The amber trace a frozen hazard draws of its next 20 ticks of travel, and the tells of the lock and the Set Strike.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    18,
+    30
+   ],
+   "size": [
+    0.05,
+    0.08
+   ],
+   "alpha": [
+    1,
+    0.9,
+    0
+   ],
+   "gravity": 0.0,
+   "friction": 0.8,
+   "glow": true,
+   "far": true
+  },
+  "stopped_ring": {
+   "_doc": "The ring of its lock's clunk, spreading out from its hood: time stopping. Also each toll of the Striking Hour.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    10,
+    10
+   ],
+   "size": [
+    0.6,
+    0.6
+   ],
+   "alpha": [
+    1,
+    0.8,
+    0
+   ],
+   "gravity": 0.0,
+   "friction": 1.0,
+   "glow": true,
+   "far": true,
+   "scale": [
+    0.6,
+    2.4
+   ]
+  }
+ }
+}
