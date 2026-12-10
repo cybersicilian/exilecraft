@@ -41,7 +41,7 @@ public final class EnvoyGameTest {
         ServerLevel level = h.getLevel();
         MinecraftServer server = level.getServer();
         Optional<Faction> sending = Factions.INSTANCE.all().stream().filter(f -> f.envoy().isPresent()).findFirst();
-        if (sending.isEmpty()) { h.fail("no faction with an envoy is loaded"); return; }
+        if (sending.isEmpty()) { FactionGameTest.skipWithout(h, "an envoy"); return; }
         Faction f = sending.get();
         Faction.Envoy envoy = f.envoy().get();
         SettlementData.Town town = SettlementData.get(server).found(level, h.absolutePos(new BlockPos(1, 2, 1)), "Envoyhithe");

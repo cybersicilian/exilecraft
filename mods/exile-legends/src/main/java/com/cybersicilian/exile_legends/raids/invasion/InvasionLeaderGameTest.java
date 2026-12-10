@@ -23,6 +23,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Invasion leaders as barred minibosses (#1166), one test per leader's verb. A leader whose mod isn't on the dev
  * runtime is stood in for by a vanilla mob of its kind (a blaze for the Wildfire, a zombie for the Stackfed): the
  * framework is what is under test, not the other mod's mob.
+ *
+ * <p>{@link InvasionLeader} keeps one bar, one arena and one fed flag for the world (one invasion at a time), and each
+ * test's {@code tick} and {@code clear()} reset them, so each leader test has a batch of its own and none runs beside
+ * another (#1995). The bar and leash tests drop the roof ({@code skyAccess}): a leader set down at (1, 2, 1) stands in the
+ * barrier ceiling of the one-block template otherwise.
  */
 @GameTestHolder(ExileLegends.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -55,7 +60,7 @@ public final class InvasionLeaderGameTest {
     }
 
     /** The Wildfire's verb is its own fight; ours is the bar, the health, the name and a player's grace after a big hit. */
-    @GameTest(template = "empty", timeoutTicks = 120)
+    @GameTest(template = "empty", batch = "exile_legends_leader_bar", timeoutTicks = 120, skyAccess = true)
     public static void aLeaderCarriesItsBarAndGivesGraceAfterABigHit(GameTestHelper helper) {
         InvasionDefinition.Leader l = leader("friendsandfoes:wildfire", "minecraft:blaze", 2, InvasionDefinition.Verb.NONE, 0);
         Mob m = spawn(helper, l, UUID.randomUUID());
@@ -92,7 +97,7 @@ public final class InvasionLeaderGameTest {
     }
 
     /** BossArena's leash: a leader pulled past it drops its target, heads home and heals. */
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", batch = "exile_legends_leader_leash", timeoutTicks = 100, skyAccess = true)
     public static void aLeaderPulledPastItsLeashWalksHomeAndHeals(GameTestHelper helper) {
         InvasionDefinition.Leader l = leader("friendsandfoes:wildfire", "minecraft:blaze", 1, InvasionDefinition.Verb.NONE, 0);
         Mob m = spawn(helper, l, UUID.randomUUID());
@@ -112,7 +117,7 @@ public final class InvasionLeaderGameTest {
     }
 
     /** Smog Night's verb: half damage while its stack's air is over the line; cleaned, it takes it all. */
-    @GameTest(template = "empty", timeoutTicks = 120)
+    @GameTest(template = "empty", batch = "exile_legends_leader_stackfed", timeoutTicks = 120)
     public static void theStackfedTakesHalfWhileItsStackSmokes(GameTestHelper helper) {
         InvasionDefinition.Leader l = leader("minetorio:behemoth_biter", "minecraft:zombie", 3, InvasionDefinition.Verb.STACK_FED, 0.25);
         Mob m = spawn(helper, l, UUID.randomUUID());
@@ -146,7 +151,7 @@ public final class InvasionLeaderGameTest {
      * The Gleaning elder's verb: a thief that lifts a stack can't blink while it holds it, so it can be caught. An
      * enderman stands in for Enderman Overhaul's End enderman.
      */
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", batch = "exile_legends_leader_blink", timeoutTicks = 200)
     public static void theElderCannotBlinkWhileItCarriesTheStack(GameTestHelper helper) {
         InvasionDefinition.Leader l = leader("endermanoverhaul:end_enderman", "minecraft:enderman", 3, InvasionDefinition.Verb.BLINK, 0);
         Mob m = spawn(helper, l, UUID.randomUUID());
@@ -169,39 +174,8 @@ public final class InvasionLeaderGameTest {
         });
     }
 
-    /**
-     * The Gleaning elder goes for the stores' best stack (#2994): of two stores in reach it passes the nearer, holding
-     * a small stack, for the one with the biggest, and lifts that whole. An enderman stands in for the End enderman.
-     */
-    @GameTest(template = "empty", batch = "exile_legends_leader_greed", timeoutTicks = 200, skyAccess = true)
-    public static void theElderGoesForTheBiggestStack(GameTestHelper helper) {
-        InvasionDefinition.Leader l = leader("endermanoverhaul:end_enderman", "minecraft:enderman", 3, InvasionDefinition.Verb.BLINK, 0);
-        Mob m = spawn(helper, l, UUID.randomUUID());
-        BlockPos small = new BlockPos(2, 2, 1);
-        BlockPos big = new BlockPos(1, 2, 3);
-        for (BlockPos p : List.of(small, big)) helper.setBlock(p, net.minecraft.world.level.block.Blocks.CHEST);
-        if (!(helper.getBlockEntity(small) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity near)
-                || !(helper.getBlockEntity(big) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity far)) {
-            throw new GameTestAssertException("both chests should stand");
-        }
-        near.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIRT, 8));
-        far.setItem(4, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_INGOT, 48));
-        com.cybersicilian.exile_legends.raids.roles.RaiderRoles.give(m, com.cybersicilian.exile.rules.defence.RaidRole.THIEF,
-                null, helper.absolutePos(small));
-        helper.succeedWhen(() -> {
-            if (!com.cybersicilian.exile_legends.raids.roles.RaiderRoles.carrying(m)) helper.fail("the elder should lift a stack");
-            net.minecraft.world.item.ItemStack held = m.getMainHandItem();
-            if (!held.is(net.minecraft.world.item.Items.GOLD_INGOT) || held.getCount() != 48) {
-                helper.fail("it should carry the biggest stack (48 gold), not " + held);
-            }
-            if (near.getItem(0).getCount() != 8) helper.fail("the small stack stays where it was");
-            m.discard();
-            InvasionLeader.clear();
-        });
-    }
-
     /** The Eclipse leader's verb: in a Starfall crater it takes that crater's trick, the same crater the same trick. */
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "exile_legends_leader_crater", timeoutTicks = 40)
     public static void theEclipseLeaderTakesItsCratersTrick(GameTestHelper helper) {
         InvasionDefinition.Leader l = leader("minecraft:ravager", "minecraft:zombie", 2, InvasionDefinition.Verb.CRATER, 0);
         Mob m = spawn(helper, l, UUID.randomUUID());

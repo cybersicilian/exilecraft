@@ -40,7 +40,7 @@ public final class DelverGameTest {
         MinecraftServer server = level.getServer();
         Optional<Faction> kobolds = Factions.INSTANCE.all().stream()
                 .filter(f -> f.envoy().map(Faction.Envoy::delves).orElse(false)).findFirst();
-        if (kobolds.isEmpty()) { h.fail("no faction with a delver is loaded (Mobs of Mythology?)"); return; }
+        if (kobolds.isEmpty()) { FactionGameTest.skipWithout(h, "a delver (Mobs of Mythology)"); return; }
         Faction f = kobolds.get();
         Faction.Envoy envoy = f.envoy().get();
         h.setBlock(NODE, Blocks.IRON_ORE);

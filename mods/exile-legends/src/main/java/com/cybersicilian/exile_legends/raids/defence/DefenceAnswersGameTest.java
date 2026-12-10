@@ -79,10 +79,13 @@ public final class DefenceAnswersGameTest {
                 .thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 400, skyAccess = true)
     public static void aThiefPassesABoundChestBy(GameTestHelper h) {
         for (int x = 0; x <= 8; x++) {
-            for (int z = 0; z <= 4; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            for (int z = 0; z <= 4; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                h.setBlock(new BlockPos(x, 2, z), Blocks.AIR); // the template's barrier walls (x 2, z 2) stand in the way (#1995)
+            }
         }
         BlockPos bound = new BlockPos(3, 2, 2), crate = new BlockPos(7, 2, 2);
         h.setBlock(bound, StorageRegistry.BOUND_CHEST.get());

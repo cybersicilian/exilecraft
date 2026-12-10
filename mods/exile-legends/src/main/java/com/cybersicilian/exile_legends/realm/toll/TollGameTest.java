@@ -45,6 +45,8 @@ public final class TollGameTest {
     /** A post facing south, its boom across a road running east-west, the law fixed at {@code permille} or shut. */
     private static TollPostEntity post(GameTestHelper h, int permille, boolean shut) {
         for (int z = 0; z <= 2 * TollPost.HALF_BOOM + 1; z++) h.setBlock(new BlockPos(0, 0, z), Blocks.STONE);
+        // The template's barrier wall crosses the boom at z 2; a bar is laid only on a free cell (#1995).
+        for (BlockPos p : TollPostEntity.boom(POST, Direction.SOUTH)) h.setBlock(p, Blocks.AIR);
         h.setBlock(POST, TollInit.POST.get().defaultBlockState().setValue(TollPostBlock.FACING, Direction.SOUTH));
         TollPostEntity post = (TollPostEntity) h.getBlockEntity(POST);
         post.settle(h.getLevel());

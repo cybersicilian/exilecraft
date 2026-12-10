@@ -125,7 +125,8 @@ public final class InvasionGameTest {
     }
 
     /** #1240: from the water, a wave musters on the side with open water out there; by land, on the side it was sent. */
-    @GameTest(template = "empty")
+    // Roofless: a roofed test's barrier ceiling is the top of every column it covers (#1985, #1995).
+    @GameTest(template = "empty", skyAccess = true)
     public static void aMusterFromTheWaterRisesOnTheSeaSide(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
@@ -146,7 +147,8 @@ public final class InvasionGameTest {
     }
 
     /** #1172: the Wreckers' landers come ashore at many points along the shore, each on dry ground at the water's edge. */
-    @GameTest(template = "empty")
+    // Roofless: a roofed test's barrier ceiling is the top of every column it covers (#1985, #1995).
+    @GameTest(template = "empty", skyAccess = true)
     public static void wreckersComeAshoreAlongTheWholeShore(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));

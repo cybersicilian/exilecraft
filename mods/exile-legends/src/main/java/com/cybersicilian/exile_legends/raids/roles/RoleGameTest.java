@@ -106,10 +106,13 @@ public final class RoleGameTest {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 400, skyAccess = true)
     public static void aThiefDropsWhatItTookWhenKilled(GameTestHelper h) {
         for (int x = 0; x <= 6; x++) {
-            for (int z = 0; z <= 4; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            for (int z = 0; z <= 4; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                h.setBlock(new BlockPos(x, 2, z), Blocks.AIR); // the template's barrier walls (x 2, z 2) stand in the way (#1995)
+            }
         }
         BlockPos chest = new BlockPos(4, 2, 2);
         h.setBlock(chest, Blocks.CHEST);

@@ -127,7 +127,7 @@ public final class RecruitGameTest {
         ServerLevel level = h.getLevel();
         MinecraftServer server = level.getServer();
         Optional<Faction> recruiting = Factions.INSTANCE.all().stream().filter(f -> f.recruits().isPresent()).findFirst();
-        if (recruiting.isEmpty()) { h.fail("no faction with recruits is loaded"); return null; }
+        if (recruiting.isEmpty()) { FactionGameTest.skipWithout(h, "recruits"); return null; }
         Faction f = recruiting.get();
         Optional<ItemStack> want = BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(st -> FactionHooks.wanted(f, st)).findFirst();
         if (want.isEmpty()) { h.fail(f.id() + " wants nothing registered"); return null; }
