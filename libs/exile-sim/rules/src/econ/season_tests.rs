@@ -22,7 +22,7 @@ fn person(id: &str, trade: &str) -> Person {
 fn town(month: Option<i32>, swing: f64, stock: &[(&str, f64)]) -> Town {
     Town {
         id: 0, people: 1, treasury: 0, stock: stock.iter().map(|(g, u)| (g.to_string(), *u)).collect(),
-        makes: BTreeMap::new(), uses: BTreeMap::new(), month, swing,
+        makes: BTreeMap::new(), uses: BTreeMap::new(), month, swing, keeps: BTreeMap::new(),
     }
 }
 

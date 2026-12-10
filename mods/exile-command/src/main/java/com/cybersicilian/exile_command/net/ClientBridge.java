@@ -40,6 +40,10 @@ final class ClientBridge {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.defence(msg);
     }
 
+    static void trade(TradeNetwork.Book msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TradeBridge.received(msg);
+    }
+
     static void townView(TownView msg) {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TownLayer.received(msg);
     }

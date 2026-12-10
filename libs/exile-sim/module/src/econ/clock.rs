@@ -53,13 +53,17 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
     }).collect();
     let mut places: Vec<Place> = towns.iter().enumerate().map(|(i, t)| Place {
         town: Town { id: i as i32, people: t.population, treasury: t.treasury, stock: BTreeMap::new(),
-            makes: BTreeMap::new(), uses: BTreeMap::new(), month: Some(t.month).filter(|m| *m >= 0), swing: t.swing },
+            makes: BTreeMap::new(), uses: BTreeMap::new(), month: Some(t.month).filter(|m| *m >= 0), swing: t.swing,
+            keeps: BTreeMap::new() },
         people: vec![], spent: t.spent, alms: t.alms, wages: t.wages,
     }).collect();
     for m in &markets {
         let Some(&i) = index.get(&m.town) else { continue };
         places[i].town.stock.insert(m.good.clone(), m.stock);
         places[i].town.uses.insert(m.good.clone(), m.per_day);
+        if m.keep > 0.0 {
+            places[i].town.keeps.insert(m.good.clone(), m.keep); // the post's keep level (#1926)
+        }
     }
     let mut people: Vec<Vec<EconPerson>> = vec![vec![]; towns.len()];
     for p in ctx.db.econ_person().world().filter(w.id) {

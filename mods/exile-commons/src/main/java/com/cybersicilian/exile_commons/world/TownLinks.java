@@ -61,6 +61,26 @@ public final class TownLinks {
         return lastHaul;
     }
 
+    /**
+     * The read side of a town's trade (#1926, for the Command Post's trade orders): its links, either end. Today's flows
+     * are {@link #flowsOf}, its keep levels {@code Settlement.keeps} and their setter {@code Settlement.setKeep}.
+     */
+    public static List<Transport.Link> linksOf(SettlementData data, UUID town) {
+        List<Transport.Link> out = new ArrayList<>();
+        for (Transport.Link l : data.links()) if (l.a.equals(town) || l.b.equals(town)) out.add(l);
+        return out;
+    }
+
+    /**
+     * What went to or from {@code town} along its links on the last daily step. A town the economy's database runs
+     * trades by its caravans there, which this doesn't list.
+     */
+    public static List<TownTrade.Shipment> flowsOf(UUID town) {
+        List<TownTrade.Shipment> out = new ArrayList<>();
+        for (TownTrade.Shipment s : lastHaul) if (s.from().equals(town) || s.to().equals(town)) out.add(s);
+        return out;
+    }
+
     /** The daily step: open new links, drop those whose towns are gone, plan and build the rest. */
     static void step(SettlementData data, Map<String, Transport.Link> links) {
         List<TownTrade.Shipment> hauled = new ArrayList<>();
@@ -148,7 +168,7 @@ public final class TownLinks {
     }
 
     private static TownTrade.Stall stall(SettlementData.Town t) {
-        return new TownTrade.Stall(t.settlement.id, t.settlement.market, t.settlement::target);
+        return TownTrade.stall(t.settlement); // with its keep levels (#1926)
     }
 
     /**

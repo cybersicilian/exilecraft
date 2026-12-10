@@ -168,9 +168,11 @@ each plan's cell, so a far plan can still wait, and the town line says so.
 
 - **Trade (the CK3 lane).** `economy/trade/TownTrade` moves each day's surplus along links, with tolls from
   `rules/realm/trade/TradeLaw` and a credit tab. The post may later show its town's trade and set its standing
-  orders: what to keep and what to send, by good. That would be one more page next to the chain readout. The
-  seam is a read API in the CK3 lane (the town's links, today's flows, the keep levels) and one setter for keep
-  levels. This lane builds the page once that API exists. Nothing in `economy/**` is touched here.
+  orders: what to keep and what to send, by good. Built (#1926): the read API is `TownLinks.linksOf` and
+  `TownLinks.flowsOf` (the last day's hauls) with `Settlement.keeps`, and the setter is `Settlement.setKeep`.
+  `TownTrade.Stall` carries the keep level, so a town sells only what it holds above its target and its keep level.
+  The database's trade (`econ::trade`) honours it too: the level rides the snapshot's market rows to `econ_market.keep`.
+  The post's page is `client/TradePage` (M, or the strategy bar's barrel) over `net/TradeNetwork` and `compat/CommonsTrade`.
 - **Townsfolk as people (the NPC lane).** Wants, ageing, word of mouth and relationships are theirs. The post
   shows a person's needs and mood (read only) and gives orders and roles. If call 3 picks Anno-style classes, the
   advancement rule lives in the NPC lane's `Townsperson`, and the post only shows it.
@@ -194,7 +196,7 @@ in the world.
 | 5 | **Prep list and weak points** | After a herald, the post tells the town what to do before night, and shows it on the map | rules `defence/Readiness` (pure: fronts and counts in, ranked lines out); `client/WeakPointsLayer`; one packet | JUnit: a town with a dry turret and an open east wall ranks those first. GameTest: the packet carries eight fronts | M |
 | 6 | **The town page and the chain readout** (#753) | Everything about the town on one drawn page, from the post | Commons `town/ChainReadout` (pure); `client/TownPage`; one packet from `Sync` | JUnit: a town with bread made and none eaten shows a surplus, and a town lacking cloth shows the open trade. A GameTest checks the packet lists the town's stations and who works them | M |
 | 7 | **Buildings as plans** | Stamp a house, a storehouse or a guardhouse from the post. Rooms that hold a mill or a smithy open the Town tier | Templates in `data/<ns>/command_blueprints/*.json` with a structure file; `PlanBook` takes a template; Commons reports features (wiring) | GameTest: a 5×5 storehouse template is raised from barrels and Commons types the room; a smithy room reports the feature and the town passes Village at 15 people | L |
-| 8 | **Trade orders from the post** | Set what the town keeps and sends without riding to the hall | A page reading the CK3 lane's API | Blocked on that API. Done when a keep level set in the post changes the next day's flow | S |
+| 8 | **Trade orders from the post** (built, #1926) | Set what the town keeps and sends without riding to the hall | `client/TradePage` over Commons' read API and `Settlement.setKeep` | JUnit `TownTradeTest`, the rules crate's `a_keep_level_holds_back_what_the_road_would_take`, and GameTest `TradeKeepGameTest`: a keep level set changes the next day's flow | S |
 
 Order: phase 1 is the biggest unknown (block states, two-part blocks, connected shapes, block entities placed by a
 mob). Phases 4 and 7 build on it. Phase 2 touches every role, so it goes before the pieces that lean on it (3 and 5).
@@ -305,7 +307,7 @@ Decided by sensible default and recorded here, not asked:
   (wiring, the crime session's file).
 - Done when: the GameTests in §8 phase 7 pass. Call 1 is answered.
 
-**C8. Trade orders from the post** [#1926](https://github.com/cybersicilian/exilecraft/issues/1926) (blocked on the CK3 lane's read API)
+**C8. Trade orders from the post** [#1926](https://github.com/cybersicilian/exilecraft/issues/1926) (built)
 - Done when: a keep level set in the post changes the next day's `TownTrade` flow.
 
 ## 11. Wiring left in other sessions' files
@@ -315,7 +317,7 @@ Nothing this round needs another session's file. For later phases:
 - **Commons `world/SettlementData`** (crime session): report `Settlement.features` from scanned rooms (C7). No code
   reports them today.
 - **Commons `economy/trade/`** (the CK3 lane): a read API for a town's links, flows and keep levels, and a setter for
-  keep levels (C8).
+  keep levels (C8): done 2026-12-09 (#1926), as above in §7.
 - **Legends `raids/invasion/InvasionManager`**: done 2026-12-03 (the herald sets alert, each wave battle, the end and a
   lapsed herald peace). The nightly bands (`RaidManager`) don't move the alarm yet.
 
@@ -359,7 +361,7 @@ this round and compiled through `tools/game-slot/build.py`; the GameTests named 
 | Results | **Battle report**: foes felled (by players, units, the town's works), the town's own lost, how long; live in battle, kept after | new this round | **Landed**: `post/Battles`, `PrepList` strip; `CommandingGameTest` checks it | #2307 |
 | Results | Aftermath: standard-bearer, war banner, sack into relief, bigger repeats | tower-defence P4 | Doc | #1909 |
 | Results | Town page and chain readout | C6 | Doc | #753 |
-| Upkeep | Buildings as plans; trade orders from the post | C7, C8 | Doc; C8 blocked on the CK3 lane's API | #1925, #1926 |
+| Upkeep | Buildings as plans; trade orders from the post | C7, C8 | Doc; C8 built | #1925, #1926 |
 
 **How the landed pieces play.**
 

@@ -87,6 +87,15 @@ public final class Settlement {
      * nothing, and taking an exhibit down does not take the donation back.
      */
     public final Set<String> exhibited = new HashSet<>();
+    /**
+     * Keep levels by good id (#1926): the least stock of a good the town keeps back from trade along its links, set from
+     * a Command Post. Trade still sends what it holds above its target when that is more; a good not named keeps its
+     * target alone. Saved with the town.
+     */
+    public final Map<String, Integer> keeps = new java.util.TreeMap<>();
+    /** The most a keep level can be: enough to hold every unit a town has, so nothing of the good is sent. */
+    public static final int KEEP_ALL = 1_000_000;
+
     /** Who lives here, by species, largest share first; newcomers fill it ({@code Folk.next}). Empty until given one. */
     public final List<com.cybersicilian.exile.rules.character.Folk.Share> folk = new ArrayList<>();
 
@@ -127,6 +136,18 @@ public final class Settlement {
     public double daysOfStock(Commodity c) {
         double use = com.cybersicilian.exile_commons.economy.TownWants.perDay(this, c);
         return use <= 0 ? Double.POSITIVE_INFINITY : market.stock(c.id()) / use;
+    }
+
+    /** The keep level of a good ({@link #keeps}): 0 when none is set. */
+    public int keep(Commodity c) {
+        return keeps.getOrDefault(c.id(), 0);
+    }
+
+    /** Sets a good's keep level, within 0 and {@link #KEEP_ALL}; 0 clears it, so trade sends what is above target. */
+    public void setKeep(String good, int units) {
+        int k = Math.max(0, Math.min(KEEP_ALL, units));
+        if (k == 0) keeps.remove(good);
+        else keeps.put(good, k);
     }
 
     /**

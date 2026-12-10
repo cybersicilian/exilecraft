@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.economy.CommodityKind;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.Treasury;
+import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Transport;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -36,13 +37,27 @@ import java.util.function.ToDoubleFunction;
  * player has spent in would never feed each other. Other goods are for coin only.
  */
 public final class TownTrade {
-    /** One town at a link's end: its id, its market and the stock it wants of each good (0 = not wanted). */
-    public record Stall(UUID id, Market market, ToDoubleFunction<Commodity> target) {
+    /**
+     * One town at a link's end: its id, its market, the stock it wants of each good (0 = not wanted) and the stock it
+     * keeps back from trade (its keep level, #1926; 0 = none): it sells only what it holds above both.
+     */
+    public record Stall(UUID id, Market market, ToDoubleFunction<Commodity> target, ToDoubleFunction<Commodity> keep) {
         public Stall {
             Objects.requireNonNull(id);
             Objects.requireNonNull(market);
             Objects.requireNonNull(target);
+            Objects.requireNonNull(keep);
         }
+
+        /** A town that keeps back nothing beyond its target. */
+        public Stall(UUID id, Market market, ToDoubleFunction<Commodity> target) {
+            this(id, market, target, c -> 0);
+        }
+    }
+
+    /** A settlement as a stall: its target, and the keep levels set from its Command Post ({@link Settlement#keeps}). */
+    public static Stall stall(Settlement s) {
+        return new Stall(s.id, s.market, s::target, s::keep);
     }
 
     /**
@@ -214,8 +229,8 @@ public final class TownTrade {
         double sellerTarget = seller.target.applyAsDouble(c);
         double buyerTarget = buyer.target.applyAsDouble(c);
         double sellerStock = seller.market.stock(c.id());
-        if (sellerStock < 1 || sellerStock - 1 < sellerTarget) {
-            return null; // nothing above its own target to spare
+        if (sellerStock < 1 || sellerStock - 1 < Math.max(sellerTarget, seller.keep.applyAsDouble(c))) {
+            return null; // nothing above its own target, or its keep level, to spare
         }
         if (buyerTarget <= 0 || buyer.market.stock(c.id()) >= buyerTarget) {
             return null; // not short

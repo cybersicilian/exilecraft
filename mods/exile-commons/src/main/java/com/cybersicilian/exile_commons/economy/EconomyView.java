@@ -137,6 +137,7 @@ public final class EconomyView {
             m.addProperty("ratio", round(PriceCurve.multiplier(stock, target), 3));
             m.addProperty("price", s.market.price(c, target));
             m.addProperty("reserve", round(TownWants.reserve(s, c), 2));
+            if (s.keep(c) > 0) m.addProperty("keep", s.keep(c)); // its keep level from the post (#1926)
             if (last.met().containsKey(c.id())) m.addProperty("met", round(last.met(c.id()), 3));
             market.add(m);
         }

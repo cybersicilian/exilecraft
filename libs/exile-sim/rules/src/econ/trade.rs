@@ -60,6 +60,10 @@ pub struct Town {
     /// How much of the seasonal swing reaches it (`LocalSeason.swing`).
     #[serde(default = "full_swing")]
     pub swing: f64,
+    /// Keep levels by good (#1926): the least stock the town keeps back from trade, set from a Command Post. It sends
+    /// only what it holds above both this and its target; goods not named keep their target alone.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub keeps: BTreeMap<String, f64>,
 }
 
 fn full_swing() -> f64 {
@@ -114,6 +118,11 @@ impl Town {
     /// The town's target stock of a good.
     pub fn target(&self, g: &Good) -> f64 {
         target(self.uses.get(&g.id).copied().unwrap_or(g.per_head * f64::from(self.people.max(1))))
+    }
+
+    /// The stock of a good the town keeps back from trade: its target, or its keep level when that is more.
+    pub fn kept(&self, g: &Good) -> f64 {
+        self.target(g).max(self.keeps.get(&g.id).copied().unwrap_or(0.0))
     }
 
     /// Today's unit price of a good in copper, never below one.
@@ -238,8 +247,8 @@ fn haul(towns: &mut [Town], a: usize, b: usize, road: &Road, goods: &[Good],
 fn offer(towns: &[Town], gi: usize, g: &Good, s: usize, b: usize, keep: f64, toll_permille: i64) -> Option<Offer> {
     let (seller, buyer) = (&towns[s], &towns[b]);
     let spare = seller.stock(&g.id) - 1.0;
-    if spare < 0.0 || spare < seller.target(g) || buyer.stock(&g.id) >= buyer.target(g) {
-        return None; // nothing to spare, or not short
+    if spare < 0.0 || spare < seller.kept(g) || buyer.stock(&g.id) >= buyer.target(g) {
+        return None; // nothing to spare above its target and keep level, or not short
     }
     let ask = seller.price(g);
     let worth = (buyer.price(g) as f64 * keep).floor() as i64;
@@ -269,6 +278,7 @@ mod tests {
             uses: BTreeMap::new(),
             month: None,
             swing: 1.0,
+            keeps: BTreeMap::new(),
         }
     }
 
@@ -311,6 +321,17 @@ mod tests {
     }
 
     #[test]
+    fn a_keep_level_holds_back_what_the_road_would_take() {
+        let (_, free) = run(true, 0);
+        let mut towns = vec![town(1, 15.0), town(2, 0.0)];
+        towns[0].keeps.insert("grain".into(), 1_000_000.0);
+        let kept = season(&mut towns, &[road(true, 0)], &grain(), 30);
+        let sent = |s: &Season| s.shipments.iter().filter(|x| x.from == 1).map(|x| x.units).sum::<i32>();
+        assert!(sent(&free) > 0, "with no keep level the surplus goes");
+        assert_eq!(sent(&kept), 0, "a town keeping every unit sends none");
+    }
+
+    #[test]
     fn the_same_rows_give_the_same_season() {
         assert_eq!(run(true, 50), run(true, 50));
     }
@@ -318,7 +339,7 @@ mod tests {
     #[test]
     fn a_dear_want_is_used_sparingly() {
         let wine = Good { id: "drink".into(), base: 8, per_head: 0.1, kind: Kind::Want, spoil: 0.0, food: false, season_yield: vec![] };
-        let mut short = Town { id: 1, people: 10, treasury: 0, stock: BTreeMap::from([("drink".into(), 1.0)]), makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0 };
+        let mut short = Town { id: 1, people: 10, treasury: 0, stock: BTreeMap::from([("drink".into(), 1.0)]), makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0, keeps: BTreeMap::new() };
         short.live(std::slice::from_ref(&wine));
         assert!(short.stock("drink") > 0.5, "four times the price: they drink a quarter of a day's worth");
     }

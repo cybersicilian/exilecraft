@@ -164,7 +164,7 @@ public final class Coaches {
     }
 
     private static TownTrade.Stall stall(SettlementData.Town t) {
-        return new TownTrade.Stall(t.settlement.id, t.settlement.market, t.settlement::target);
+        return TownTrade.stall(t.settlement); // with its keep levels (#1926)
     }
 
     /** Using a town's road signpost stands its coach board up. */

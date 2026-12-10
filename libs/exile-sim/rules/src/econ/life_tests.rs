@@ -15,7 +15,7 @@ fn person(id: &str, trade: &str, purse: i64) -> Person {
 fn town(id: i32, treasury: i64, stock: &[(&str, f64)]) -> Town {
     Town {
         id, people: 1, treasury, stock: stock.iter().map(|(g, u)| (g.to_string(), *u)).collect(),
-        makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0,
+        makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0, keeps: BTreeMap::new(),
     }
 }
 

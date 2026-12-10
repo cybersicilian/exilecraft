@@ -155,6 +155,29 @@ class TownTradeTest {
     }
 
     @Test
+    void aKeepLevelHoldsBackWhatTheRoadWouldTake() {
+        // #1926: a keep level set from the post changes what the next day's haul sends
+        Stall free = stall(new Market(5_000), 2);
+        Stall hungry = stall(new Market(5_000), 50);
+        free.market().setStock("grain", 100);
+        int sentFree = sent(TownTrade.haul(link(free, hungry, Kind.ROAD), free, hungry, GOODS, Terms.FREE), free, "grain");
+        assertTrue(sentFree > 0, "with no keep level the surplus goes");
+
+        Market held = new Market(5_000);
+        held.setStock("grain", 100);
+        Stall keeper = new Stall(UUID.randomUUID(), held, c -> Market.target(c, 2, 0), c -> c.id().equals("grain") ? 95 : 0);
+        Stall hungryToo = stall(new Market(5_000), 50);
+        List<Shipment> moved = TownTrade.haul(link(keeper, hungryToo, Kind.ROAD), keeper, hungryToo, GOODS, Terms.FREE);
+        int sentKept = sent(moved, keeper, "grain");
+        assertTrue(sentKept < sentFree, "keeping 95 sends less: " + sentKept + " against " + sentFree);
+        assertTrue(held.stock("grain") >= 95, "the keep level stays home");
+    }
+
+    private static int sent(List<Shipment> moved, Stall from, String good) {
+        return moved.stream().filter(s -> s.from().equals(from.id()) && s.commodity().equals(good)).mapToInt(Shipment::units).sum();
+    }
+
+    @Test
     void tollsGoToTheKeeperAndAHighTollStopsTrade() {
         Stall a = stall(new Market(5_000), 2);
         Stall b = stall(new Market(5_000), 50);

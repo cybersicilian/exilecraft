@@ -484,6 +484,11 @@ public final class SettlementData extends SavedData {
         ListTag exhibited = new ListTag();
         s.exhibited.forEach(sp -> exhibited.add(StringTag.valueOf(sp)));
         tag.put("exhibited", exhibited);
+        if (!s.keeps.isEmpty()) { // keep levels set from a Command Post (#1926)
+            CompoundTag keeps = new CompoundTag();
+            s.keeps.forEach(keeps::putInt);
+            tag.put("keeps", keeps);
+        }
         ListTag folk = new ListTag();
         s.folk.forEach(f -> {
             CompoundTag ft = new CompoundTag();
@@ -560,6 +565,8 @@ public final class SettlementData extends SavedData {
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
         for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
+        CompoundTag keeps = tag.getCompound("keeps");
+        for (String good : keeps.getAllKeys()) s.setKeep(good, keeps.getInt(good));
         for (Tag f : tag.getList("folk", Tag.TAG_COMPOUND)) {
             CompoundTag ft = (CompoundTag) f;
             s.folk.add(new com.cybersicilian.exile.rules.character.Folk.Share(ft.getString("species"), ft.getInt("percent")));

@@ -94,6 +94,8 @@ pub struct Market {
     pub price: i64,
     pub reserve: f64,
     pub met: Option<f64>,
+    /// Its keep level from a Command Post (#1926); 0 (none) from a game that doesn't send it.
+    pub keep: f64,
 }
 
 #[derive(Deserialize, Default)]
