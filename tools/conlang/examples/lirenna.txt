@@ -81,3 +81,4 @@ Who built the hall? => Kel facit sa sal?
 The king, who built the hall, slept. => Lo rev ki facit sa sal dormit.
 The queen who was old slept. => Sa reine ki era vella dormit.
 The king who built the hall saw the queen who slept. => Lo rev ki facit sa sal vidit sa reine ki dormit.
+The king who said that the queen slept built the hall. => Lo rev ki dicit ke sa reine dormit facit sa sal.

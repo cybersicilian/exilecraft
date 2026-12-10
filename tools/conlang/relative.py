@@ -19,9 +19,19 @@ it on its edge word (spec.relative_mark, spelled by words.inflect); the relative
      comes before the host noun's; after: those up to and including the host phrase. Another relative clause of the
      same host clause counts when its noun is placed earlier (x_sib), whatever the English order.
 
+  K  a complement clause inside a relative one (#3028): "the king who said that the queen slept built the hall".
+     The chain: the relative's verb group, then a complement opener right after it (rcopen, block C), then that
+     clause's own first verb group (fvg), then the host resumes at the next verb group. Block D reads, for each
+     word, its clause opener (is it an rcopen?) and its latest event (the opener or its first verb group: rcomp;
+     anything later: rresume). An rcomp word keeps its complement clause and takes the relative's host clause and
+     noun (rel_r, rel_h, so it ranks with the relative); an rresume word goes back to the host clause (clause_r,
+     incomp), read off the nearest relative verb group. root_r is left alone: the complement shares its relative's
+     root, so a nesting complement (complement: S/X/O/V) waits inside the relative as it would in a main clause.
+     With the complement at the end, a mark on the relative's last word goes on the complement's last word.
+
 Commas around the clause (", who built the hall,") are dropped as the sentence is read (tokens.comma_relatives).
-Not yet: a complement clause inside a relative one (#2964). Read back into English by
-back/clauses.py (relatives, gap) and back/reverse.py (#2957)."""
+Read back into English by back/clauses.py (relatives, gap) and back/reverse.py (#2957); a complement inside a
+relative is not read back yet."""
 from __future__ import annotations
 
 import numpy as np
@@ -33,14 +43,15 @@ from tokens import P
 
 B = 2000.0
 FLAGS = """p_noun p_aux pp_be adjv rv_adj rcand rcw vgs rev0 pv_rc pv_rcw ropen ropo relverb rev sp_ro sp_rv inrel
-    h_pl x_hb x_rl x_sib o_rfirst o_rlast""".split()
+    h_pl x_hb x_rl x_sib o_rfirst o_rlast pv_relv rcopen fvg cl_rc lr_open lr_fvg rcomp rresume rv_incomp
+    r_hascomp""".split()
 A_PREV = "can_noun>p_noun have>p_aux do>p_aux fut>p_aux can>p_aux must>p_aux neg>p_aux"
 
 
 def add_layout(L: Layout, genders: int) -> None:
     for f in FLAGS:
         L.add(f)
-    for name in ("pv_pos", "relo", "relo_c", "rel_r", "rel_h"):
+    for name in ("pv_pos", "relo", "relo_c", "rel_r", "rel_h", "rv_relr", "rv_relh"):
         L.add(name, P)
     L.add("hgnd", genders)
 
@@ -94,8 +105,15 @@ def c_head(L: Layout, nearest) -> HeadBuilder:
         .route("relo", "relo_c")
 
 
+def c_prev_head(L: Layout, nearest) -> HeadBuilder:
+    """K: the event before this one; a complement opener right after a relative's verb group is inside it."""
+    return nearest(L, "rel_event_before", "rev", "before").route("relverb", "pv_relv")
+
+
 def c_terms(s1: Logic) -> None:
     """clause_r: the relative pronoun's position in its span, the clause head's otherwise; rel_r and rel_h in it."""
+    s1.term([("copen",), ("pv_relv",)], ("rcopen", 0, 1))  # K: "who said that ...", "who said the queen ..."
+    s1.term([("vgs",), ("!", "postv")], ("fvg", 0, 1))      # a clause's first verb group: no verb since its opener
     spans = ([("sp_ro",), ("!", "close")], [("!", "sp_ro"), ("sp_rv",), ("!", "close")])  # the end mark: the host's
     for sp in spans:
         s1.term(sp, ("inrel", 0, 1))
@@ -126,6 +144,34 @@ def d_terms(s1: Logic, genders: int) -> None:
     for k in range(1, genders):
         s1.term([("ropen",), ("gnd", k)], ("gnd", k, -1))
         s1.term([("ropen",), ("hgnd", k)], ("gnd", k, 1))
+
+
+def d_resume_heads(L: Layout, nearest) -> list[HeadBuilder]:
+    """K: each word's clause opener (an rcopen?), its latest event (an opener or a first verb group?) and the
+    nearest relative verb group before it (its host clause, host noun and whether the host is a complement)."""
+    opener = HeadBuilder(L, "rel_clause_opener").bilinear("clause_oh", "pos_oh", np.eye(P, dtype=DT) * B) \
+        .const("bos", 0.5 * B).route("rcopen", "cl_rc")
+    latest = nearest(L, "rel_latest_event", "rev", "upto").route("open", "lr_open").route("fvg", "lr_fvg")
+    link = nearest(L, "rel_verb_link", "relverb", "before").route("rel_r", "rv_relr").route("rel_h", "rv_relh") \
+        .route("incomp", "rv_incomp")
+    return [opener, latest, link]
+
+
+def d_resume(L: Layout) -> list[Logic]:
+    """K: rcomp words join the relative (rel_r, rel_h); rresume words (the end mark too) return to the host clause."""
+    s1, s2 = Logic(L), Logic(L)
+    at = [("cl_rc",), ("!", "bos")]
+    s1.term(at + [("lr_open",), ("!", "close")], ("rcomp", 0, 1))
+    s1.term(at + [("!", "lr_open"), ("lr_fvg",), ("!", "close")], ("rcomp", 0, 1))
+    s1.term(at + [("!", "lr_open"), ("!", "lr_fvg")], ("rresume", 0, 1))
+    for a in range(P):
+        s2.term([("rresume",), ("clause_r", a)], ("clause_r", a, -1))
+        s2.term([("rresume",), ("rv_relr", a)], ("clause_r", a, 1))
+        s2.term([("rcomp",), ("rv_relr", a)], ("rel_r", a, 1))
+        s2.term([("rcomp",), ("rv_relh", a)], ("rel_h", a, 1))
+    s2.term([("rresume",), ("incomp",)], ("incomp", 0, -1))
+    s2.term([("rresume",), ("rv_incomp",)], ("incomp", 0, 1))
+    return [s1, s2]
 
 
 def block_r(L: Layout) -> Block:
@@ -160,9 +206,22 @@ def f_heads(L: Layout, s: Spec) -> list[HeadBuilder]:
     less_k = np.tril(np.full((len(M), len(M)), B, DT), -1)  # host key b < host key a
     sib = HeadBuilder(L, "rank_sibling_relative").bilinear("rel_r", "rel_r", eye).bilinear("hkey", "hkey", less_k) \
         .const("emitted", B).const("bos", 3 * B).route("bos", "x_sib")
-    return [hb, rl, sib]
+    heads = [hb, rl, sib]
+    if s.g["complement"]["at"] == "end":  # K: does a complement close this relative clause (its last word)?
+        heads.append(HeadBuilder(L, "relative_complement").bilinear("rel_r", "rel_r", eye)
+                     .bilinear("hkey", "hkey", np.eye(len(M), dtype=DT) * B).const("rcomp", B).const("bos", 2.5 * B)
+                     .route("rcomp", "r_hascomp"))
+    return heads
 
 
-def f_marks(s3: Logic) -> None:
+def prev_same_relative(prev: HeadBuilder, K: int) -> None:
+    """K: block F's x_prev skips another relative of the same host (rel_r), but a complement inside a relative
+    counts the relative's own words (same host noun: hkey), like any complement counts the clause it is in."""
+    prev.bilinear("hkey", "hkey", np.eye(K, dtype=DT) * B)
+
+
+def f_marks(s3: Logic, at_end: bool) -> None:
     s3.term([("cfirst",), ("inrel",), ("emitted",), ("!", "close")], ("o_rfirst", 0, 1))
-    s3.term([("clast",), ("inrel",), ("emitted",), ("!", "close")], ("o_rlast", 0, 1))
+    s3.term([("clast",), ("inrel",), ("emitted",), ("!", "close"), ("!", "r_hascomp")], ("o_rlast", 0, 1))
+    if at_end:  # K: the complement ends the relative clause, so its last word carries the mark
+        s3.term([("clast",), ("rcomp",), ("emitted",), ("!", "close")], ("o_rlast", 0, 1))

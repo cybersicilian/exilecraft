@@ -241,6 +241,7 @@ def block_f(L: Layout, s: Spec) -> Block:
     if rel:  # a relative clause's words skip its host clause, then count the host's words before the clause
         prev.bilinear("rel_r", "clause_r", -np.eye(P, dtype=DT) * B)
         prev.bilinear("rel_r", "rel_r", -np.eye(P, dtype=DT) * B)  # nor another relative of that host: x_sib
+        relative.prev_same_relative(prev, K)
         heads += relative.f_heads(L, s)
     dual = bool(s.g["affixes"].get("dual"))
     if dual:  # "two kings slept": the finite word reads its subject's "two" (known only once E gathered it)
@@ -285,7 +286,7 @@ def block_f(L: Layout, s: Spec) -> Block:
         s3.term([("cfirst",), ("incomp",), ("emitted",), ("!", "close")] + not_rel, ("o_cfirst", 0, 1))
         s3.term([("clast",), ("incomp",), ("emitted",), ("!", "close")] + not_rel, ("o_clast", 0, 1))
         if rel:
-            relative.f_marks(s3)
+            relative.f_marks(s3, s.g["complement"]["at"] == "end")
     mlps = [s1.build(), s2.build(), s3.build()]
     if dual:
         s4 = Logic(L)

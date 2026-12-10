@@ -47,6 +47,7 @@ sleep = nen
 carry = bor
 leave = lis
 find = fel
+say = fot
 [adjectives]
 old = gel
 great = hav
@@ -112,3 +113,5 @@ The queen saw the king who slept. => Sav nentane toro hulta.
 The king, who built the hall, slept. => Mesko maktane tor nenta.
 The queen who was old slept. => Gel henne sav nenta.
 The king who built the hall saw the queen who slept. => Mesko maktane tor nentane savo hulta.
+The king who said that the queen slept built the hall. => Fotta sav nentane tor mesko makta.
+The queen saw the king who said that the hall was old. => Sav fotta mesk gel henne toro hulta.

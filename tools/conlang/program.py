@@ -323,7 +323,8 @@ def block_c(L: Layout) -> Block:
     for a in range(P):
         s1.term([("root_oh", a), ("!", "bos")], ("root_r", a, 1))
     rel.c_terms(s1)
-    heads = (clause, postv, outer, inner, ofh, after_n, nxt, root, hosts, rel.c_head(L, nearest))
+    heads = (clause, postv, outer, inner, ofh, after_n, nxt, root, hosts, rel.c_head(L, nearest),
+             rel.c_prev_head(L, nearest))
     return Block("C", [h.build() for h in heads], [s1.build()])
 
 
@@ -353,7 +354,8 @@ def block_d(L: Layout, V: Vocab) -> Block:
                                                                          ("pn", PERSONS.index(du), 1)])
     conj = nearest(L, "conjunct", "R_n", "after").route("pn", "cpn")  # the noun or pronoun after "and"
     rel.d_terms(s1, len(V.spec.gender_classes()))
-    return Block("D", [head.build(), inof.build(), conj.build(), rel.d_head(L).build()], [s0.build(), s1.build()])
+    heads = [head, inof, conj, rel.d_head(L)] + rel.d_resume_heads(L, nearest)
+    return Block("D", [h.build() for h in heads], [s0.build(), s1.build()] + [m.build() for m in rel.d_resume(L)])
 
 
 def object_complement(L: Layout, V: Vocab) -> Logic:
