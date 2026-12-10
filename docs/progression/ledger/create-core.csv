@@ -291,8 +291,8 @@ create,create:repackager,,block,4,Engineering 22; from a packager,exile:workbenc
 create,create:package_frogport,Package Frogport,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:stock_link,Stock Link,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,
 create,create:stock_ticker,Stock Ticker,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
-create,create:factory_gauge,Factory Gauge,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,
-create,create:redstone_requester,Redstone Requester,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,
+create,create:factory_gauge,Factory Gauge,block,8,"Engineering 55; needs packagers (steel, Act 4); Create's road to recursion beside AE2's autocrafting (Act 8 signature)",exile:workbench,engineering,55,keep,none,,"Act 8 by Ian's card, 2026-12-05: request-driven chains that make the parts of parts, Create's second road to recursion (rule 13; #2368). Was Act 4"
+create,create:redstone_requester,Redstone Requester,block,8,"Engineering 55; needs packagers (steel, Act 4); Create's road to recursion beside AE2's autocrafting (Act 8 signature)",exile:workbench,engineering,55,keep,none,,"Act 8 by Ian's card, 2026-12-05: request-driven chains that make the parts of parts, Create's second road to recursion (rule 13; #2368). Was Act 4"
 create,create:shopping_list,,item,4,From a stock ticker shop,exile:workbench,engineering,22,keep,none,,verb: carries: a Create package or order (code); Create shops sit beside Commons' shop counters: design call
 create,create:package,,item,4,Made by a packager,,,,keep,none,,verb: carries: a Create package or order (code)
 create,create:package/*,,item,4,Package models,,,,keep,none,,

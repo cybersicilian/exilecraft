@@ -1602,10 +1602,10 @@
     },
     {
       "id": "ae2:molecular_assembler",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {
@@ -1766,10 +1766,10 @@
     },
     {
       "id": "ae2:pattern_provider",
-      "act": 7,
+      "act": 8,
       "change": "keep",
       "skill": "engineering",
-      "level": 46,
+      "level": 55,
       "station": "exile:engineering_bench"
     },
     {

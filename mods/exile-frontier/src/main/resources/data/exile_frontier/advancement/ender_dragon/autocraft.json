@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
     }
   ],
   "parent": "exile_frontier:ender_dragon/network",
@@ -34,16 +38,14 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "ae2:pattern_provider",
+        "match": "create:factory_gauge",
         "count": 1
       }
     }
   },
   "requirements": [
     [
-      "c0"
-    ],
-    [
+      "c0",
       "c1"
     ]
   ]

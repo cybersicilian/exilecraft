@@ -13,10 +13,12 @@
   "signature": {
     "node": "autocraft",
     "type": "recursion",
-    "challenge": "Teach, don't make: give the network a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked.",
+    "challenge": "Teach, don't make: give the system a pattern once and it crafts the thing, and the parts of the thing, whenever it is asked. Two roads: AE2's assembler and pattern provider, or Create's factory gauges and redstone requester.",
     "keystones": [
       "ae2:molecular_assembler",
-      "ae2:pattern_provider"
+      "ae2:pattern_provider",
+      "create:factory_gauge",
+      "create:redstone_requester"
     ]
   },
   "nodes": {
@@ -120,19 +122,22 @@
       "frame": "challenge",
       "icon": "ae2:molecular_assembler",
       "title": "Made to order",
-      "description": "The network knows what I have. With patterns and an assembler it knows how to make what I don't, and makes it when I ask.",
+      "description": "With patterns and an assembler the network makes what I don't have, when I ask. Or the factory floor does: gauges that order the parts of the parts, and a requester that sets the line going.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ae2:molecular_assembler"
+          "match": "ae2:molecular_assembler",
+          "say": "Place a molecular assembler"
         },
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "ae2:pattern_provider"
+          "match": "create:factory_gauge",
+          "say": "Place a factory gauge"
         }
-      ]
+      ],
+      "any": true
     },
     "requester": {
       "pillar": "store",
