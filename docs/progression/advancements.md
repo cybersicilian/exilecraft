@@ -133,6 +133,7 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_core:grave_recovered` | a player breaks open their own grave (GraveStone) | `own` |
 | `exile_core:brew` | a cauldron brew holds an effect this player never brewed before | the effect id |
 | `exile_core:catch` | a fish comes off the hook | the item |
+| `exile_core:formed` | a player forms a multiblock with a hammer (`FormService`, #2700) | the machine's id (`exile_core:windmill`) |
 | `exile_tinkers:socket` | a gem is set in a tool at the lapidary | the gem |
 | `exile_commons:trade` | a town stall trade settles | the ware key or commodity |
 | `exile_frontier:fork_struck` | the Cracked Tuning Fork calls the Tolling Ring down | `tolling_ring` |

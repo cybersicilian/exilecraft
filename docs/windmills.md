@@ -29,6 +29,11 @@ by shafts, to a millstone at its foot or a shaft under the floor.
 - **Cloth** (panel setting): reefed 4 rpm (the default), full 8 rpm, furled stops it. Rain blows 1.5 times as hard and
   a thunderstorm twice as hard (16 rpm at most). **A storm in full cloth tears it back to reefed.**
 - **Brake.** The panel's Run/Hold and redstone rule.
+- **Upgrades.** Like every multiblock (docs/plans/multiblock-upgrades.md), the tower takes upgrades against its
+  outside. Speed upgrades turn the sails faster, the 16 rpm ceiling with them: +100% speed doubles both. The other
+  stats have nothing to act on in a mill (no fuel, no store, one windshaft).
+- **Progression.** Forming fires the hint trigger `exile_core:formed` with the machine's id (any formed machine
+  does); Landfall's Windmill node counts `exile_core:windmill`.
 - **Power.** The bearing turns at the mill's speed, and Create counts its stress capacity as it does for any windmill
   bearing (its stress config times the speed). A bearing outside a formed mill gives 0. A windmill bearing never
   assembles glued blocks as sails.
@@ -43,6 +48,7 @@ by shafts, to a millstone at its foot or a shaft under the floor.
 
 ## Open
 
-Tracked in [#2700](https://github.com/cybersicilian/exilecraft/issues/2700): GameTest that forms the mill from the file and checks the bearing's speed; a forming
-advancement (the Landfall node still fires on placing the bearing); the mill's own working sound; whether a mill takes
-upgrades; worldgen mills in towns.
+Tracked in [#2700](https://github.com/cybersicilian/exilecraft/issues/2700): the mill's own working sound
+(`exile_core:machine.windmill`, never a vanilla stand-in); worldgen mills in towns (Millenaire/LTAB `big_windmill`).
+Done: `power/wind/WindMillGameTest` forms the mill from the file and checks the windshaft's speed and the sweep; the
+Landfall node fires on forming; speed upgrades.

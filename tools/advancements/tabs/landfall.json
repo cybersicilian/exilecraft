@@ -810,13 +810,13 @@
       "required": false,
       "icon": "create:windmill_bearing",
       "title": "Windmill",
-      "description": "A Windmill Bearing is a slab, stone and a shaft, stacked. Attach sails to it and use it: it turns shafts wherever there is wind, no river needed.",
+      "description": "Build a tower mill: a 3x3 tower five high with a door, a timber cap with a Windmill Bearing facing out of its front, and strike it with a hammer. Its sails turn shafts wherever there is wind, no river needed.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "create:windmill_bearing",
-          "say": "Place a windmill bearing"
+          "trigger": "exile_core:formed",
+          "match": "exile_core:windmill",
+          "say": "Form a windmill"
         }
       ]
     },

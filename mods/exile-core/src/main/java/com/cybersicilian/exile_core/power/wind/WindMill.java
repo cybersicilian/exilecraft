@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.power.wind;
 
 import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -8,6 +9,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
@@ -42,7 +44,10 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * {@link #REEFED_RPM}, full {@link #FULL_RPM}, furled stops it; rain blows {@link #RAIN} times as hard, a thunderstorm
  * {@link #STORM} times, and a storm in full cloth tears it back to reefed. The sails need open sky over the windshaft
  * and a clear disc {@link #SWEEP} blocks round it in front of the cap; Run/Hold on the panel is the brake. The speed
- * reaches Create through {@link WindShafts}: Create's own stress figure for the bearing times this speed.
+ * reaches Create through {@link WindShafts}: Create's own stress figure for the bearing times this speed. Speed
+ * upgrades against the tower (the rule every multiblock follows, docs/plans/multiblock-upgrades.md) turn the sails
+ * faster, ceiling and all, by the same reciprocal a job's time shrinks by; the other upgrade stats have nothing to act
+ * on in a mill (no fuel, no store, one windshaft).
  */
 public final class WindMill implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "windmill");
@@ -124,9 +129,13 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
         if (blocked != null) return new Reading(0, wind, Halt.SWEEP, blocked);
         int cloth = MachineSettings.get(m, CLOTH);
         if (cloth == FURLED) return new Reading(0, wind, Halt.FURLED, null);
-        float rpm = Math.min(TOP_RPM, (cloth == FULL ? FULL_RPM : REEFED_RPM) * wind);
+        float faster = (float) (1 / upgrades(m).workTime());   // speed upgrades: 1 bare, 2 at +100% speed
+        float rpm = Math.min(TOP_RPM * faster, (cloth == FULL ? FULL_RPM : REEFED_RPM) * wind * faster);
         return new Reading(rpm, wind, null, null);
     }
+
+    /** The upgrades on the tower; none off the server (the panel reads them there). */
+    static UpgradeStats upgrades(FormedMachine m) { return MachinePanels.upgrades(m).stats(); }
 
     @Override
     public boolean ticks() { return true; }

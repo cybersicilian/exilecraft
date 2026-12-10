@@ -25,8 +25,8 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "create:windmill_bearing",
+        "trigger": "exile_core:formed",
+        "match": "exile_core:windmill",
         "count": 1
       }
     },

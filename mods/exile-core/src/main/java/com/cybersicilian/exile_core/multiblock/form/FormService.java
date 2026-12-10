@@ -54,6 +54,11 @@ public final class FormService {
     /** Block flags while forming: tell clients, but wake no neighbour (nothing pops off, nothing drops). */
     static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final int MAX_GHOSTS = 12;
+    /**
+     * The hint trigger a forming fires for its maker, the machine's definition id as subject: progression nodes and
+     * hints that ask for a formed machine (Landfall's windmill, #2700) match it, as a placed block matches {@code place}.
+     */
+    public static final String FORMED_HINT = "exile_core:formed";
 
     private record Candidate(ResourceLocation id, MultiblockDefinition def, FormSpec spec) {
         int size() { return def.pattern().cells(0).size(); }
@@ -173,7 +178,12 @@ public final class FormService {
         master.form(c.id(), p.rotation(), c.spec().model(), originals, saved.get(BlockPos.ZERO));
         if (behaviour != null) behaviour.formed(master);
         master.changed();
-        if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.multiblock.works.Works.claim(sp, controller);   // on its maker's Works page (#2553)
+        if (player instanceof ServerPlayer sp) {
+            com.cybersicilian.exile_core.multiblock.works.Works.claim(sp, controller);   // on its maker's Works page (#2553)
+            com.cybersicilian.exile_core.hints.ExileHints.fire(sp, FORMED_HINT, c.id().toString(),
+                    new com.cybersicilian.exile_core.hints.HintTip.Where(com.cybersicilian.exile_core.multiblock.panel.MachinePanels.name(master),
+                            com.cybersicilian.exile_core.hints.HintTip.Anchor.block(controller)));
+        }
         Cue.burst(level, Vec3.atCenterOf(controller), SoundEvents.ANVIL_USE, 0.8f, 0.8f, ParticleTypes.CLOUD, 16);
         FormedBody.dust(level, controller, originals);   // the frame's blocks draw in; the client plays the rest (#2547)
         return true;
