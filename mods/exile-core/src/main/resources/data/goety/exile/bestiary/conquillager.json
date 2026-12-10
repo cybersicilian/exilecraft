@@ -4,7 +4,7 @@
   "act": 5,
   "level": 420,
   "habitat": [
-    "minecraft:overworld"
+    "exile_frontier:scintillant_sands"
   ],
   "drops": "goety:entities/conquillager",
   "lore": "exile_bestiary.account.goety.conquillager",

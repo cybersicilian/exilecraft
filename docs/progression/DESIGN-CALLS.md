@@ -11704,3 +11704,24 @@ counterplay or arena contradicts. Default applied: (b). Ian can overrule any row
    `merge`, which hid its bucket though nothing replaces it; it is `keep` now.
    Options were: (a) as above; (b) give tin and zinc materials with a verb each. Default applied: (a).
 
+## Bestiary pages for creatures nothing spawns (2026-12-09, agent defaults, #1766)
+
+Read from the jars (Goety 3.2.3, Goety Delight, Alex's Mobs 2.3.0) and our configs and data:
+
+1. **Removed: six pages nobody can fill.** Goety's preacher, ripper and trampler come only from Goety raids and
+   illager assaults, and `goety-mobs.toml` turns both off (a conquillager mounts a trampler only on an event spawn).
+   The hostile `goety:mossy_necromancer` and `goety:skeleton_villager_servant` have no spawn rule and no spawn egg,
+   and Goety's rituals make the `_servant` types, not these. `goetydelight:soul_lich` is registered and nothing
+   summons it. Under never-leave-a-hole a page that can't be filled is a hole, so their page JSON, behaviour lines,
+   accounts and anatomy notes are gone. Their Systema names stay. If a later change spawns one, it gets its page
+   back from git.
+2. **Kept, habitat corrected.** The envioker, inquillager and conquillager are on the sand cult's ziggurat floors
+   (exile_frontier `ziggurat_themes/sand_cult.json`, floor 7 and up). The envioker summons the tormentor. All four
+   pages now name `exile_frontier:scintillant_sands` in place of the whole overworld, and the inquillager and
+   conquillager lines no longer say they ride with raids. The cryologer is placed by the secluded igloo's jigsaw pool
+   (`mobs/cryologer`), and our structure set keeps that igloo, so its page stands.
+3. **Kept as an easter egg.** Alex's sea bear spawns only on April Fools' Day, near a player in water wearing a
+   sombrero (ServerEvents). The page stays.
+
+Options were: (a) remove the unfillable pages; (b) keep them with a "rare" habitat. Default applied: (a). Ian can
+overrule either.

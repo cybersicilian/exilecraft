@@ -4,7 +4,7 @@
   "act": 5,
   "level": 420,
   "habitat": [
-    "minecraft:overworld"
+    "exile_frontier:scintillant_sands"
   ],
   "lore": "exile_bestiary.account.goety.tormentor",
   "behaviour": "exile_core.bestiary.goety.tormentor.behaviour"

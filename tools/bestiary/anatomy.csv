@@ -969,9 +969,6 @@ Exsulus praedator,arm,Arched arm,bent to the crossbow since childhood
 Exsulus praedator pacificatus,head,Eyebrow,the one eyebrow now acts alone
 Exsulus praedator pacificatus,arm,Arm,"obeys, after a short delay"
 Exsulus praedator pacificatus,foot,Foot,"on time, for once"
-Exsulus praedicator,mouth,Mouth,on the ninth head of four
-Exsulus praedicator,arm,Hand,mends one raider to the paragraph
-Exsulus praedicator,foot,Foot,follows the groaning
 Exsulus sortilegus,head,Brain,"holds six schools, and no diploma"
 Exsulus sortilegus,mouth,Mouth,mispronounces only what it means to
 Exsulus sortilegus,arm,Hand,"starts one spell, finishes another"
@@ -1664,10 +1661,6 @@ Morpho menelaus,back,Ribs,"fitted with shelving, by a fine carpenter"
 Mortimagus aeolius,arm,Hand,"conducts the breeze, without a score"
 Mortimagus aeolius,back,Inflated mantle,"billows indoors, with the windows shut"
 Mortimagus aeolius,foot,Foot,"retired from the ground, with thanks"
-Mortimagus animarum,head,Empty hood,"a hood, with two lights left on"
-Mortimagus animarum,arm,Burning sleeve,"a sleeve, emphatic, in blue"
-Mortimagus animarum,belly,Flame,"pilot light, and all that it lights"
-Mortimagus animarum,foot,Hanging hem,"hem, an inch short of anything"
 Mortimagus apostolus,head,Fiery halo,"a halo, worn straight, out of vanity"
 Mortimagus apostolus,mouth,Mouth,"the sermon is short, and at range"
 Mortimagus apostolus,arm,Arrow,"heals the archer, never the target"
@@ -1698,9 +1691,6 @@ Mortimagus suscitator,back,Cape,"worn to every funeral, its own first"
 Mortimagus suscitator frigidus,head,Frozen mitre,the office has outlasted the officer
 Mortimagus suscitator frigidus,eye,Eye,"counts the dead, and looks up one short"
 Mortimagus suscitator frigidus,arm,Icy hand,"files intruders, under ice"
-Mortimagus suscitator muscosus,head,Crown,"crowned, by spores, unopposed"
-Mortimagus suscitator muscosus,arm,Rod,a staff that came into leaf
-Mortimagus suscitator muscosus,belly,Ribs,"ribs, dewy, with one nest in"
 Mortimagus suscitator submersus,head,Tiara,"grew there, and was not refused"
 Mortimagus suscitator submersus,arm,Trident,"one trident, several at once"
 Mortimagus suscitator submersus,back,Cloak,streams against any current
@@ -2008,9 +1998,6 @@ Ossarius sagittarius submersus,leg,Leg,assembled twice daily by the sea
 Ossarius securifer,arm,Shoulder,"swings from the heel, and ends there"
 Ossarius securifer,back,Huge shoulder blade,widens doors by leaving through them
 Ossarius securifer,leg,Thigh,"holds up the rest, and once a ceiling"
-Ossarius vicanorum,head,Bony nose,the nose was bone all along
-Ossarius vicanorum,arm,Folded forearms,"folded, until there is a quarrel"
-Ossarius vicanorum,back,Robe,robe of a post since filled
 Ossipiscis gladius,head,Snout,the longest opinion on the reef
 Ossipiscis gladius,back,Fin,"a fin, with the fin taken out"
 Ossipiscis gladius,belly,Empty keel,"draws no water, being mostly gaps"
@@ -2785,9 +2772,6 @@ Vanessa atalanta,leg,Four legs,"walks on four, the front two being brushes"
 Varanus komodoensis,mouth,Spit,begins the meal some days early
 Varanus komodoensis,belly,Belly,"fits most of a deer, then reclines"
 Varanus komodoensis,tail,Tail,answers questions put from behind
-Vastator calcator,head,Drooping brow,lowered since the sentence was read
-Vastator calcator,eye,Eye,remembers having had hands
-Vastator calcator,foot,Foot,goes over things on principle
 Vastator ferox,head,Brow,"used on gates, and on those behind them"
 Vastator ferox,mouth,Gape,"roars after a stun, to regain the floor"
 Vastator ferox,leg,Leg,has been through many a wheat field
@@ -3012,9 +2996,6 @@ goety:mini_ghast,eye,Eye,"cries smaller, at the same length"
 goety:mini_ghast,mouth,Sparking mouth,"coughs sparks, apologises for none"
 goety:mini_ghast,arm,Tentacles,"nine legs, and no floor wanted"
 goety:mini_ghast,belly,Bladder,buoyed by self-pity
-goety:ripper,head,Skull,"little room, and that let to the jaw"
-goety:ripper,mouth,Tooth,"opens parcels, fences, acquaintances"
-goety:ripper,neck,Collar,the collar is to reassure the handler
 hybrid_birds:rooster,head,Crest,reddens with rank
 hybrid_birds:rooster,mouth,Syrinx,"set early, cannot be reset"
 hybrid_birds:rooster,leg,Spur,"spur, for settling who crows second"
