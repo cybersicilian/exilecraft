@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.ars;
 
+import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.hollingsworth.arsnouveau.api.registry.RitualRegistry;
 import com.hollingsworth.arsnouveau.api.source.AbstractSourceMachine;
 import com.hollingsworth.arsnouveau.common.block.ScribesBlock;
@@ -12,12 +13,14 @@ import com.hollingsworth.arsnouveau.common.crafting.recipes.EnchantingApparatusR
 import com.hollingsworth.arsnouveau.common.crafting.recipes.GlyphRecipe;
 import com.hollingsworth.arsnouveau.setup.registry.RecipeRegistry;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -73,7 +76,38 @@ public final class ArsStationChecks {
         if (!(helper.getBlockEntity(AT) instanceof ScribesTile table)) throw new GameTestAssertException("No scribe's table");
         RecipeHolder<GlyphRecipe> glyph = helper.getLevel().getRecipeManager().getAllRecipesFor(RecipeRegistry.GLYPH_TYPE.get()).getFirst();
         GlyphRecipe free = new GlyphRecipe(glyph.value().output, glyph.value().inputs, 0);
-        table.setRecipe(new RecipeHolder<>(glyph.id(), free), p);
+        // The glyph's price is paid in Resonance (#2499), whose bar is Iron's mana; the magic run has no Iron's, so the
+        // scribe holds the price in a purse of the test's own for the set, and the pool is put back (#2922).
+        ResonancePool.Body before = ResonancePool.installed();
+        ResonancePool.install(new Purse(p.getUUID(), before, GlyphPrices.price(free)));
+        try {
+            table.setRecipe(new RecipeHolder<>(glyph.id(), free), p);
+        } finally {
+            ResonancePool.install(before);
+        }
+    }
+
+    /** One player's Resonance held here (the rest go to the pool it stands in for). */
+    private static final class Purse implements ResonancePool.Body {
+        private final UUID who;
+        private final ResonancePool.Body others;
+        private float r;
+
+        Purse(UUID who, ResonancePool.Body others, float r) {
+            this.who = who;
+            this.others = others;
+            this.r = r;
+        }
+
+        @Override public float amount(Player player) { return mine(player) ? r : others.amount(player); }
+
+        @Override public float capacity(Player player) { return mine(player) ? Math.max(r, 1f) : others.capacity(player); }
+
+        @Override public void set(Player player, float amount) {
+            if (mine(player)) r = amount; else others.set(player, amount);
+        }
+
+        private boolean mine(Player player) { return player.getUUID().equals(who); }
     }
 
     public static void placeBrazier(GameTestHelper helper) { helper.setBlock(AT, block("ritual_brazier")); }

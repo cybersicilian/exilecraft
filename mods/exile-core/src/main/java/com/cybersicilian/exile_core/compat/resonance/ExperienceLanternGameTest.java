@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -38,7 +39,11 @@ public final class ExperienceLanternGameTest {
             Vec3 at = helper.absoluteVec(new Vec3(3.5, 2, 3.5));
             ExperienceOrb.award(helper.getLevel(), at, 12);
             helper.runAfterDelay(1, () -> {
-                IFluidHandler tank = ResonanceTestKit.faceOrFail(helper, LANTERN, "The Experience Lantern");
+                // CEI's lantern opens its tank only on the side facing its mount (FACING) or to a sideless ask, so it
+                // is read sideless, as ExperienceLanterns.harvest falls back to (#2922).
+                IFluidHandler tank = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,
+                        helper.absolutePos(LANTERN), null);
+                ResonanceTestKit.expectTrue(tank != null, "The Experience Lantern has no fluid face");
                 ResonanceTestKit.expectTrue(LiquidResonance.is(tank.getFluidInTank(0)), "the lantern holds Liquid Resonance");
                 ResonanceTestKit.expect(12, tank.getFluidInTank(0).getAmount(), "mB from 12 XP");
                 ResonanceTestKit.expectTrue(helper.getEntities(EntityType.EXPERIENCE_ORB).isEmpty(), "no XP orbs in the level");

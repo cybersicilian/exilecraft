@@ -186,6 +186,9 @@ public final class ExplosivesGameTest {
     @GameTest(template = "empty")
     public static void snuffGivesTheChargeBack(GameTestHelper h) {
         ServerPlayer p = MockPlayers.join(h, "ex_snuff");
+        // An empty hand snuffs; a held item passes. Mods may hand a joining player something (a guide book with the
+        // magic mods loaded), so the hand is emptied first (#2922).
+        p.getInventory().clearContent();
         Skill squad = Skill.require("bomb_squad");
         long before = ExileXp.of(p).xp(squad);
         ThrownCharge c = charge(h, ChargeKind.CONFETTI_POPPER, Casing.STICKY, new BlockPos(0, 1, 0));

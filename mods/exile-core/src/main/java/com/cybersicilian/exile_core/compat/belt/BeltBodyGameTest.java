@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat.belt;
 import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.belt.BeltBody;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
+import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
@@ -34,6 +35,9 @@ public final class BeltBodyGameTest {
         BlockPos start = h.absolutePos(new BlockPos(1, 1, 2)), end = start.east(4);
         try {
             BeltConnectorItem.createBelts(level, start, end);
+            // createBelts only lays the blocks; the controller, length and index come from the belt's first tick
+            // (BeltBlock.initBelt), and until then a segment has no item handler (#2922). Join it now.
+            BeltBlock.initBelt(level, start);
             BeltBlockEntity seg = BeltHelper.getSegmentBE(level, start.east(2));
             if (seg == null) throw new AssertionError("no belt was made");
             h.assertTrue(BeltBodies.of(seg) == BeltBody.KELP, "a new belt is kelp");
