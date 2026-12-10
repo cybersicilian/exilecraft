@@ -56,7 +56,11 @@ final class FolkDay {
             accustomed = true;
         }
         if ((person.tickCount + offset) % CHECK_TICKS != 0 || person.home() == null) return;
-        DayPlan.Phase now = DayPlan.at(TownClock.dayTime(level, person.home()), offset); // the town's clock (#2758)
+        // Their own town's clock (#2758), not whichever town's ground their home is on, which may be an older town on
+        // the same spot (#2917); a post keeper's is the post's, away from town.
+        SettlementData.Town own = person.keepsPost() ? null : person.town(level).orElse(null);
+        long time = own != null ? TownClock.dayTime(level, own) : TownClock.dayTime(level, person.home());
+        DayPlan.Phase now = DayPlan.at(time, offset);
         boolean called = TownClock.CALLED_OUT.test(level, person);
         if ((now != DayPlan.Phase.SLEEP || called) && person.isSleeping()) wake();
         if (busy()) return;
