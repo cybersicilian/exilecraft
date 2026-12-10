@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.globe;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.Seeded;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
@@ -60,6 +61,16 @@ public final class GlobeThinned {
     public static boolean keep(StructurePlacement placement, int salt, int cx, int cz, long seed) {
         Set<StructurePlacement> thinned = placements;
         return thinned.isEmpty() || !thinned.contains(placement)
-                || GlobeDensity.keep(seed, salt, cx, cz, Globes.radius(Level.OVERWORLD));
+                || GlobeDensity.keep(seed, salt, cx, cz, Globes.radius(Level.OVERWORLD))
+                && Seeded.unit(Seeded.mix(Seeded.hash(seed, cx, cz, salt), HALF)) < SHARE;
     }
+
+    /**
+     * Ian, 2026-12-10: "There are too many structures." A tagged set keeps this share of the candidates the ball keeps,
+     * as structure_spread.py's SPARSER widens a globe_spread set's spacing: other mods' overworld sets stand at about
+     * half their density.
+     */
+    static final double SHARE = 0.5;
+    /** Mixed into the share's roll, so it never lines up with the ball's keep. */
+    private static final int HALF = 0x5BA12E;
 }

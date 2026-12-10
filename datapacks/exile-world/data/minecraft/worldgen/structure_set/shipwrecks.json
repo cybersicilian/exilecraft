@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 855.6 attempts on the ball at spacing 24: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 855.6 attempts on the ball at spacing 24: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
   "structures": [
     {
       "structure": "minecraft:shipwreck",
@@ -13,8 +13,8 @@
   "placement": {
     "type": "exile_wilderness:globe_spread",
     "salt": 165745295,
-    "spacing": 24,
-    "separation": 4,
+    "spacing": 34,
+    "separation": 6,
     "globe": "minecraft:overworld"
   },
   "_original": {

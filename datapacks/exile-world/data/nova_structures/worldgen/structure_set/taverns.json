@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 308.0 attempts on the ball at spacing 40: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 308.0 attempts on the ball at spacing 40: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -55,8 +55,8 @@
   "placement": {
     "type": "exile_wilderness:globe_spread",
     "salt": 783,
-    "spacing": 40,
-    "separation": 15,
+    "spacing": 56,
+    "separation": 21,
     "exclusion_zone": {
       "other_set": "minecraft:villages",
       "chunk_count": 10

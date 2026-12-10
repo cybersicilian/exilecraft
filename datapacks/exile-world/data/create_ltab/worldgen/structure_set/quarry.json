@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 76.8 attempts on the ball at spacing 67: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 76.8 attempts on the ball at spacing 67: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -15,7 +15,7 @@
   "placement": {
     "type": "exile_wilderness:globe_spread",
     "salt": 3426734,
-    "spacing": 67,
+    "spacing": 94,
     "separation": 0,
     "frequency": 0.7,
     "exclusion_zone": {

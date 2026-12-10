@@ -63,6 +63,11 @@ SPACING_SHARE = 0.6     # min_spacing as a share of the even spread's own spacin
 STEER_MAX = 320         # blocks a copy may move toward its biomes at most: the search costs (radius / 16)^2 samples
 EDGE_MARGIN = 128       # blocks kept between a copy and the disc's edge: a structure's reach past its start
 DENSE_ATTEMPTS = 2000   # sets expecting this many attempts or more are listed as worth thinning later
+# Ian, 2026-12-10: "There are too many structures." Every other mod's overworld set thinned on the ball stands at
+# about half its density: a globe_spread set's spacing and separation grow by SPARSER (1.4^2, about 2x the area per
+# copy), and a tagged set keeps half its candidates (GlobeThinned.SHARE, the Java side). Ours, landmarks and settlements
+# are untouched.
+SPARSER = 1.4
 DEFAULT_STEER_Y = 64
 GOLDEN = math.pi * (3 - math.sqrt(5))
 LANDMARK = "exile_wilderness:landmark"
@@ -665,12 +670,16 @@ def thin_on_ball(row, eff, entry, world):
     p = eff["placement"]
     placement = {"type": GLOBE_SPREAD}
     placement.update((k, p[k]) for k in ("salt", "spacing", "separation", "spread_type", *KEPT_FIELDS) if k in p)
+    if isinstance(placement.get("spacing"), int) and isinstance(placement.get("separation"), int):
+        spacing = min(4096, round(placement["spacing"] * SPARSER))
+        placement["spacing"] = spacing  # half as thick (SPARSER), its gap scaled with it and kept under the spacing
+        placement["separation"] = min(spacing - 1, round(placement["separation"] * SPARSER))
     if placement.get("exclusion_zone", {}).get("other_set") in REMOVED_SETS:
         del placement["exclusion_zone"]  # nothing of that set generates any more
     placement["globe"] = row["dimension"]
     dropped = sorted(set(p) - SPREAD_FIELDS)
     reason = (f"{row['attempts']:,.1f} attempts on the ball at spacing {row['spacing']}: thinned to stand evenly on it "
-              f"(globe_spread keeps a candidate with probability k)")
+              f"(globe_spread keeps a candidate with probability k), spacing x{SPARSER} (half as thick)")
     if dropped:
         reason += " (dropped " + ", ".join(dropped) + ")"
     row.update(decision="thin", reason=reason)
