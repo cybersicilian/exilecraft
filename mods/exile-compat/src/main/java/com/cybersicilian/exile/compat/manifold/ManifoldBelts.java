@@ -51,8 +51,9 @@ import java.util.function.Predicate;
  * lost or doubled. Its id names its controller and its direction, so a take-back after a restart still finds it. A
  * belt run by a drive pulley (#2383) goes as the engine's {@code wire} drive (#2680): its setpoint, the pulley's draw at
  * full speed, and the line's energy store at the pulley (a wire's network touching it), from which it draws unattended;
- * with no energy store there it stays here, held as it stood. The beam pulley (#2386) and the Lumen add theirs here
- * when their blocks land.
+ * with no energy store there it stays here, held as it stood. A belt run by the beam pulley (#2386) goes as its
+ * {@code beam} drive, drawing from the line's energy store at the emitter its last shot came from; with none there (or
+ * no shot seen) it stays here as it stood. The Lumen adds its own here when its block lands.
  *
  * <p>#2626: every belt seen (loaded or frozen) is a {@link LineBelts.Link} between the places at its two ends, so the
  * lines a belt joins are one line and it goes with them; an empty belt goes with its head store's good; a handed belt
@@ -67,8 +68,12 @@ public final class ManifoldBelts implements LineBelts.Gauge {
     record Frozen(GlobalPos controller, int length, BeltBody body, double rpm, boolean forward, BlockPos head, BlockPos tail,
                   @Nullable Item good, boolean mixed, List<FactoryBelt.Parcel> carried, @Nullable Wire wire) {}
 
-    /** A drive pulley as its belt froze: its cell and its setpoint (0-15 of 256 RPM, the engine's {@code Drive::Wire}). */
-    record Wire(BlockPos pulley, int setpoint) {}
+    /**
+     * A drive pulley as its belt froze: its cell and its setpoint (0-15 of 256 RPM, the engine's {@code Drive::Wire}); with
+     * a beam face ({@code beam}, #2386), the emitter its last shot came from ({@code from}, null when none was seen), and
+     * the engine's {@code Drive::Beam}.
+     */
+    record Wire(BlockPos pulley, int setpoint, boolean beam, @Nullable BlockPos from) {}
 
     private static final String PREFIX = "belt:";
     private static boolean installed;
@@ -136,7 +141,7 @@ public final class ManifoldBelts implements LineBelts.Gauge {
             double at = forward ? t.beltPosition : length - t.beltPosition;
             carried.add(new FactoryBelt.Parcel(t.stack.getCount(), Math.clamp(at, 0, length)));
         }
-        Wire wire = BeltDrives.unattended(b).map(u -> new Wire(u.pulley(), u.setpoint())).orElse(null);
+        Wire wire = BeltDrives.unattended(b).map(u -> new Wire(u.pulley(), u.setpoint(), u.beam(), u.from())).orElse(null);
         d.frozen.put(controller, new Frozen(controller, length, BeltBodies.of(b), Math.abs(b.getSpeed()), forward, head, tail, good, mixed,
                 spaced(carried, length), wire));
         d.ends.put(controller, new ManifoldBeltsData.Ends(head, tail));
@@ -237,11 +242,17 @@ public final class ManifoldBelts implements LineBelts.Gauge {
 
     /**
      * A frozen belt's drive for the engine: its shaft's RPM, or its drive pulley's setpoint and full-speed draw on the
-     * line's energy store at the pulley (#2680). Null for a pulley no store of the line powers.
+     * line's energy store at the pulley (#2680), or for a beam pulley on the store at its emitter (#2386). Null for a
+     * pulley no store of the line powers.
      */
     @Nullable
     private static FactoryBelt.Drive drive(Frozen f, ResourceKey<Level> dim, LineBelts.Stores stores) {
         if (f.wire() == null) return FactoryBelt.Drive.shaft(f.rpm());
+        if (f.wire().beam()) {
+            if (f.wire().from() == null) return null;
+            Integer light = stores.energy(GlobalPos.of(dim, f.wire().from()));
+            return light == null ? null : FactoryBelt.Drive.pulley(true, light, BeltDrive.beamFullDraw(), f.wire().setpoint());
+        }
         Integer power = stores.energy(GlobalPos.of(dim, f.wire().pulley()));
         if (power == null) power = touching(dim, f.wire().pulley(), stores::energy);
         return power == null ? null : FactoryBelt.Drive.pulley(false, power, BeltDrive.fullDraw(), f.wire().setpoint());

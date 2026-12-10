@@ -14334,6 +14334,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:beam_face",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:drive_pulley",
       "act": 3,
       "change": "recipe",

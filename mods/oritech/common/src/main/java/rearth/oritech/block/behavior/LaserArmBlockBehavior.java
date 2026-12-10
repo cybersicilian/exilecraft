@@ -41,7 +41,7 @@ public class LaserArmBlockBehavior {
             if (storageCandidate != null)
                 return transferPowerBehavior.fireAtBlock(world, laserEntity, block, blockPos, blockState, blockEntity);
             // another mod's laser block with no store of its own (AE2's quantum link, the Stellar Cannon)
-            return BeamSinks.deliver(blockEntity, laserEntity.energyRequiredToFire()) > 0;
+            return BeamSinks.deliver(blockEntity, laserEntity.energyRequiredToFire(), laserEntity.getBlockPos()) > 0;
         }
         
         // an unregistered budding block, attempt to energize it

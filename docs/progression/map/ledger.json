@@ -3114,6 +3114,7 @@
 ["create-core","mechanic:belt_body:steel_mesh","Steel mesh belt body","mechanic",4,"A steel sheet a segment, fitted with a wrench (lacing in the off hand)","keep","","","",""],
 ["create-core","mechanic:belt_body:sealed","Sealed belt body","mechanic",7,"A plastic sheet a segment, fitted with a wrench (lacing in the off hand)","keep","","","",""],
 ["create-core","exile_core:drive_pulley","Drive Pulley","item",3,"Engineering 15; two brass sheets, two copper spools and an andesite casing","recipe","engineering","15","exile:workbench",""],
+["create-core","exile_core:beam_face","Beam Face","item",7,"Engineering 46; two silver plates, two silicon and a glass pane","recipe","engineering","46","exile:engineering_bench",""],
 ["create-core","create:belt","","block",0,"Engineering 1; Placed belt","keep","engineering","1","exile:workbench",""],
 ["create-core","create:basin","Basin","block",0,"Engineering 1; Andesite alloy","keep","engineering","1","exile:workbench",""],
 ["create-core","create:depot","Depot","block",0,"Engineering 1; Andesite alloy and casing","keep","engineering","1","exile:workbench",""],

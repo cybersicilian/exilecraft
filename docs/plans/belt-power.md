@@ -65,6 +65,7 @@ The plain belt keeps working at every act. Re-powering it by the electric motor 
 - **Cost:** about 100 FE/t of beam (200 kW) at full speed, scaled by its set speed. That is inside one 256 kW emitter, and no light is stored.
 - **Parts:** silver (optics, per material roles) and silicon (the photovoltaic face), on a drive pulley.
 - **Not its job:** it doesn't split or pass the beam on (one beam, one target), and the beam doesn't carry items.
+- **Built (#2386, unplayed):** the Beam Face item (`exile_core:beam_face`; two silver plates, two silicon, a glass pane; Engineering 46 at the engineering bench) is wrenched onto a fitted drive pulley with the face in the off hand. Create's belt is in `#oritech:laser_powered` and its beam goes to `BeltDrives.beam` through the fork's `BeamSinks`; the face covers the wire terminals, so the pulley then runs only on the shot landing now (`BeltDrive.beamRuns`: 100 FE/t at 256 RPM, scaled by the set speed). The panel becomes the Beam Pulley (Act 7 era), its power gauge the shot against the need. The fork's `BeamSinks.source()` names the emitter, which the pulley remembers, and `ManifoldBelts` hands the belt as the engine's `beam` drive on the line's store at that emitter. The face has no model on the pulley yet and borrows the optic lens sprite (needs art).
 
 ## Mk3: the Lumen (Act 9)
 

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "SGS",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "tag": "c:plates/silver"
+    },
+    "S": {
+      "item": "ae2:silicon"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_core:beam_face"
+  }
+}

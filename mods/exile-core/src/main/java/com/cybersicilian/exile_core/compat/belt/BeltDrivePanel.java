@@ -28,15 +28,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * signal setting it; an empty hand on the plate opens the Dusk panel. Its controls come with the readout: Run/Hold
  * (a held belt stops, items kept, and draws nothing) and the direction, the same setting the wrench flips. The state
  * names what stops it: the panel's hold, a signal of 0, or no power on the wire (the why-mark points at the pulley).
- * Hosted over the belt segment the pulley is fitted to, found by {@link #at} ({@code MachinePanels.addHost}).
+ * Hosted over the belt segment the pulley is fitted to, found by {@link #at} ({@code MachinePanels.addHost}). With a
+ * beam face fitted (#2386) it is the Beam Pulley, of the Act 7 era: its power gauge reads the shot landing on the face
+ * against what the set speed needs, and its why names a missing beam.
  */
 public final class BeltDrivePanel extends BlockEntityHost<BeltBlockEntity> {
     static final String KEY = "exile_core.belt_drive.";
     /** Forward (0) or reversed (1): which way the pulley runs its belt; the wrench flips it too. */
     public static final MachineSettings.Def DIRECTION = new MachineSettings.Def("direction", Items.REPEATER, KEY + "setting.direction", 2);
     static final List<MachineSettings.Def> SETTINGS = List.of(MachineSettings.RUN, DIRECTION);
-    /** The pulley belongs to Act 3, the Mill era. */
-    static final int ACT = 3;
+    /** The pulley belongs to Act 3, the Mill era; with a beam face, to Act 7. */
+    static final int ACT = 3, BEAM_ACT = 7;
     /** A small plate on the motor drum's end, centred on the axle. */
     static final MachinePlates.Mount DRUM = new MachinePlates.Mount(0.5f, 0f, 0f);
 
@@ -84,10 +86,10 @@ public final class BeltDrivePanel extends BlockEntityHost<BeltBlockEntity> {
     }
 
     @Override
-    public Component name() { return Component.translatable("item.exile_core.drive_pulley"); }
+    public Component name() { return Component.translatable(pulley.beam() ? KEY + "beam_pulley" : "item.exile_core.drive_pulley"); }
 
     @Override
-    public MachinePanel.Era era() { return MachinePanel.Era.ofAct(ACT); }
+    public MachinePanel.Era era() { return MachinePanel.Era.ofAct(pulley.beam() ? BEAM_ACT : ACT); }
 
     @Override
     protected Optional<BlockPlates.Placing> plateAt() { return Optional.of(new BlockPlates.Placing(BlockPos.ZERO, drumSide(be.getBlockState()), DRUM)); }
@@ -96,15 +98,30 @@ public final class BeltDrivePanel extends BlockEntityHost<BeltBlockEntity> {
     public List<MachinePanel.Gauge> gauges() {
         int cap = BeltBodies.of(be).capRpm();
         int rpm = Math.round(Math.abs(pulley.running()));
-        int stored = pulley.stored();
         boolean controlled = pulley.controlled();
         return List.of(
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, AllItems.BELT_CONNECTOR.get(), cap <= 0 ? 0f : Math.min(1f, rpm / (float) cap),
                         String.valueOf(rpm), KEY + "unit.rpm", KEY + "gauge.speed"),
-                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.LIGHTNING_ROD, stored / (float) BeltDrive.BUFFER_FE, String.valueOf(stored),
-                        KEY + "unit.fe", KEY + "gauge.buffer"),
+                power(),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.COMPARATOR, controlled ? pulley.signal() / (float) BeltDrive.SIGNAL_MAX : 1f,
                         controlled ? String.valueOf(pulley.signal()) : "-", "", KEY + (controlled ? "gauge.signal" : "gauge.unsignalled")));
+    }
+
+    /** The power gauge: the wire's FE held, or the beam's shot against the need at the set speed. */
+    private MachinePanel.Gauge power() {
+        if (!pulley.beam()) {
+            int stored = pulley.stored();
+            return new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.LIGHTNING_ROD, stored / (float) BeltDrive.BUFFER_FE, String.valueOf(stored),
+                    KEY + "unit.fe", KEY + "gauge.buffer");
+        }
+        long shot = lit() ? pulley.shot() : 0;
+        double need = Math.max(1, BeltDrive.beamDrawPerTick(wanted()));
+        return new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.END_ROD, (float) Math.min(1, shot / need), String.valueOf(shot),
+                KEY + "unit.fe", KEY + "gauge.beam");
+    }
+
+    private boolean lit() {
+        return be.getLevel() != null && pulley.lit(be.getLevel().getGameTime());
     }
 
     @Override
@@ -114,7 +131,8 @@ public final class BeltDrivePanel extends BlockEntityHost<BeltBlockEntity> {
         if (wanted() == 0)
             return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.signal")).pointing(at, ItemStack.EMPTY);
         if (pulley.running() == 0f)
-            return MachinePanel.State.of(MachinePanel.Kind.STARVED, Component.translatable(KEY + "why.power")).pointing(at, ItemStack.EMPTY);
+            return MachinePanel.State.of(MachinePanel.Kind.STARVED, Component.translatable(KEY + (pulley.beam() ? "why.beam" : "why.power")))
+                    .pointing(at, ItemStack.EMPTY);
         return MachinePanel.State.of(MachinePanel.Kind.WORKING,
                 Component.translatable(KEY + (reversed(be) ? "why.running_back" : "why.running"), Math.round(Math.abs(pulley.running()))));
     }

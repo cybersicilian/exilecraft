@@ -108,6 +108,8 @@ final class ManifoldBeltsData extends SavedData {
             CompoundTag w = new CompoundTag();
             w.put("pulley", NbtUtils.writeBlockPos(f.wire().pulley()));
             w.putInt("setpoint", f.wire().setpoint());
+            if (f.wire().beam()) w.putBoolean("beam", true);
+            if (f.wire().from() != null) w.put("from", NbtUtils.writeBlockPos(f.wire().from()));
             c.put("wire", w);
         }
         return c;
@@ -128,8 +130,9 @@ final class ManifoldBeltsData extends SavedData {
             CompoundTag pc = (CompoundTag) t;
             carried.add(new FactoryBelt.Parcel(pc.getInt("count"), pc.getDouble("at")));
         }
-        ManifoldBelts.Wire wire = c.contains("wire", Tag.TAG_COMPOUND)
-                ? new ManifoldBelts.Wire(pos(c.getCompound("wire"), "pulley"), c.getCompound("wire").getInt("setpoint")) : null;
+        CompoundTag w = c.getCompound("wire");
+        ManifoldBelts.Wire wire = c.contains("wire", Tag.TAG_COMPOUND) ? new ManifoldBelts.Wire(pos(w, "pulley"), w.getInt("setpoint"),
+                w.getBoolean("beam"), w.contains("from") ? pos(w, "from") : null) : null;
         return new ManifoldBelts.Frozen(at, c.getInt("length"), body, c.getDouble("rpm"), c.getBoolean("forward"),
                 pos(c, "head"), pos(c, "tail"), good, c.getBoolean("mixed"), carried, wire);
     }

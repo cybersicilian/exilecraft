@@ -4,12 +4,15 @@ import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.CompatAttachments;
 import com.mojang.serialization.Codec;
+import java.lang.reflect.Method;
 import java.util.function.Supplier;
 import java.util.function.ToLongBiFunction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A beam charge (laser power, #1104): FE an Enderic Laser put into a block that keeps no energy store of its own, held
@@ -23,6 +26,10 @@ public final class BeamCharge {
     /** The charge in FE; 0 until a beam lands. */
     public static final Supplier<AttachmentType<Long>> CHARGE = CompatAttachments.TYPES.register("beam_charge",
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build());
+
+    /** The fork's {@code BeamSinks.source()}, looked up on first use; null when Oritech is absent or has none. */
+    private static @Nullable Method source;
+    private static boolean sourceLooked;
 
     private BeamCharge() {}
 
@@ -73,6 +80,29 @@ public final class BeamCharge {
         } catch (ReflectiveOperationException | LinkageError e) {
             ExileCore.LOGGER.warn("Beam charge: no Oritech laser sink for {} ({})", block, e.toString());
             return false;
+        }
+    }
+
+    /**
+     * The emitter whose beam a sink is taking now (the fork's {@code BeamSinks.source()}, #2386), or null: called
+     * outside a sink, or Oritech absent. Server thread only.
+     */
+    public static @Nullable BlockPos source() {
+        if (!sourceLooked) {
+            sourceLooked = true;
+            if (ModList.get().isLoaded("oritech")) {
+                try {
+                    source = Class.forName(SINKS).getMethod("source");
+                } catch (ReflectiveOperationException | LinkageError e) {
+                    ExileCore.LOGGER.warn("Beam charge: no beam source in Oritech's laser sinks ({})", e.toString());
+                }
+            }
+        }
+        if (source == null) return null;
+        try {
+            return source.invoke(null) instanceof BlockPos at ? at.immutable() : null;
+        } catch (ReflectiveOperationException e) {
+            return null;
         }
     }
 

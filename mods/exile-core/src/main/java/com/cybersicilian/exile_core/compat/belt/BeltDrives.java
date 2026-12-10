@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat.belt;
 
 import com.cybersicilian.exile.rules.belt.BeltDrive;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
@@ -9,6 +10,7 @@ import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.simibubi.create.AllBlockEntityTypes;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
@@ -28,6 +30,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
@@ -36,6 +39,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -63,35 +67,54 @@ import org.jetbrains.annotations.Nullable;
  *       {@code getSpeed}) and puts nothing into the shaft network, so it never turns a shaft out of the belt.</li>
  * </ul>
  *
+ * <p><b>Belt Mk2, the beam face (#2386, § Mk2, Act 7):</b> the wrench in the main hand and a beam face in the off hand,
+ * used on a fitted drive pulley, fits the face to it. Create's belt is in {@code #oritech:laser_powered}, and the beam
+ * on it goes to {@link #beam}: an Enderic Laser (or a Laser Mirror's bounce) aimed at the pulley's segment runs the belt
+ * with no wire, at the speed its signal and panel set, while the shot covers its need ({@code BeltDrive.beamRuns}). A
+ * beam on a belt with no face is held, not cut, as on a formed machine's controller. Sneak-wrenching takes the pulley and
+ * its face off together.
+ *
  * <p>Loaded only with Create ({@code CreateCompat}). A driven belt handed to the factory engine goes as the engine's
  * {@code wire} drive ({@link #unattended}, Exile Compat's {@code ManifoldBelts}, #2680): its setpoint, and the draw at
- * full speed from the line's energy store at the pulley.
+ * full speed from the line's energy store at the pulley. A beam-fed one goes as its {@code beam} drive, drawing from the
+ * line's store at the emitter its last shot came from.
  */
 public final class BeltDrives {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
     public static final DeferredItem<Item> DRIVE_PULLEY = ITEMS.registerSimpleItem("drive_pulley");
+    /** Belt Mk2 (#2386): fitted to a drive pulley, it runs the belt from a laser beam. */
+    public static final DeferredItem<Item> BEAM_FACE = ITEMS.registerSimpleItem("beam_face");
     /** The hint a fitted pulley fires, as {@code place} of the item (Act 3 tab node). */
     public static final String FITTED = "exile_core:drive_pulley";
+    /** The hint a fitted beam face fires, as {@code place} of the item (Act 7 tab node). */
+    public static final String FITTED_BEAM = "exile_core:beam_face";
     /** How often, in ticks, every segment's drive is checked against the pulley's (a lengthened belt's new segments). */
     private static final int RESYNC = 40;
 
-    /** A driven belt as the factory engine runs it unattended: where its pulley is, and its setpoint (0-15 of 256 RPM). */
-    public record Unattended(BlockPos pulley, int setpoint) {}
+    /**
+     * A driven belt as the factory engine runs it unattended: where its pulley is, its setpoint (0-15 of 256 RPM), whether
+     * a beam face runs it, and then the emitter its last shot came from (null: none seen yet).
+     */
+    public record Unattended(BlockPos pulley, int setpoint, boolean beam, @Nullable BlockPos from) {}
 
     private BeltDrives() {}
 
     public static void init(IEventBus modBus, IEventBus game) {
         ITEMS.register(modBus);
+        BeamCharge.register();
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, AllBlockEntityTypes.BELT.get(), BeltDrives::face));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(DRIVE_PULLEY);
+            if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+            e.accept(DRIVE_PULLEY);
+            e.accept(BEAM_FACE);
         });
+        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> BeamCharge.registerSink(AllBlocks.BELT.get(), BeltDrives::beam)));
         game.addListener(BeltDrives::onUse);
         MachinePanels.addHost(BeltDrivePanel::at);
     }
 
-    /** The pulley's wire face, on the segment it is fitted to; never on the null side (a beam is not a wire). */
+    /** The pulley's wire face, on the segment it is fitted to; never on the null side (a beam is not a wire), nor with a beam face. */
     private static @Nullable IEnergyStorage face(BeltBlockEntity be, @Nullable Direction side) {
         if (side == null || !(be instanceof BeltDriveHolder h)) return null;
         DrivePulley p = h.exile$pulley();
@@ -107,9 +130,14 @@ public final class BeltDrives {
         BeltBlockEntity controller = be.getControllerBE();
         boolean still = BeltDrivePanel.held(be) || controller != null && BeltHolds.held(controller);
         int want = still ? 0 : BeltDrive.rpm(BeltBodies.of(be), pulley.controlled, pulley.signal);
-        int draw = BeltDrive.drawAt(want, now);
-        int run = want > 0 && pulley.stored >= draw ? want : 0;
-        if (run > 0) pulley.stored -= draw;
+        int run;
+        if (pulley.beam) {
+            run = BeltDrive.beamRuns(want, now, pulley.landed, pulley.shot) ? want : 0;
+        } else {
+            int draw = BeltDrive.drawAt(want, now);
+            run = want > 0 && pulley.stored >= draw ? want : 0;
+            if (run > 0) pulley.stored -= draw;
+        }
         float signed = BeltDrivePanel.reversed(be) ? -run : run;
         if (signed != pulley.running || now % RESYNC == 0) set(be, true, signed);
         pulley.running = signed;
@@ -128,7 +156,7 @@ public final class BeltDrives {
             if (!(seg instanceof BeltDriveHolder h) || h.exile$pulley() == null) continue;
             DrivePulley p = h.exile$pulley();
             int rpm = BeltDrivePanel.held(seg) ? 0 : BeltDrive.rpm(BeltBodies.of(seg), p.controlled, p.signal);
-            return Optional.of(new Unattended(seg.getBlockPos().immutable(), BeltDrive.setpoint(rpm)));
+            return Optional.of(new Unattended(seg.getBlockPos().immutable(), BeltDrive.setpoint(rpm), p.beam, p.from));
         }
         return Optional.empty();
     }
@@ -164,9 +192,22 @@ public final class BeltDrives {
         return part == BeltPart.START || part == BeltPart.END || part == BeltPart.PULLEY;
     }
 
-    /** Takes the pulley off {@code seg}, stops the belt it drove, and hands back the item (dropped when {@code to} is null). */
+    /**
+     * The beam on a Create belt (#2386), from the fork's {@code BeamSinks}: a segment holding a pulley with a beam face
+     * takes the whole shot and notes it; any other segment takes none, so the beam is held there, not cut.
+     */
+    private static long beam(BlockEntity be, long fe) {
+        if (!(be instanceof BeltDriveHolder h) || h.exile$pulley() == null || be.getLevel() == null) return 0;
+        return h.exile$pulley().take(fe, be.getLevel().getGameTime(), BeamCharge.source());
+    }
+
+    /**
+     * Takes the pulley off {@code seg}, stops the belt it drove, and hands back the item, and its beam face if one was
+     * fitted (dropped when {@code to} is null).
+     */
     public static void remove(ServerLevel level, BeltBlockEntity seg, @Nullable ServerPlayer to) {
         if (!(seg instanceof BeltDriveHolder h) || h.exile$pulley() == null) return;
+        boolean beam = h.exile$pulley().beam;
         h.exile$setPulley(null);
         set(seg, false, 0f);
         h.exile$setDrive(false, 0f);
@@ -174,25 +215,35 @@ public final class BeltDrives {
         seg.setChanged();
         seg.sendData();
         level.invalidateCapabilities(seg.getBlockPos());
-        ItemStack back = new ItemStack(DRIVE_PULLEY.get());
-        if (to == null || !to.getInventory().add(back)) Block.popResource(level, seg.getBlockPos(), back);
+        give(level, seg.getBlockPos(), to, new ItemStack(DRIVE_PULLEY.get()));
+        if (beam) give(level, seg.getBlockPos(), to, new ItemStack(BEAM_FACE.get()));
     }
 
-    /** A wrench on a belt pulley: fit (drive pulley in the off hand), flip, or sneak to take it off. */
+    private static void give(ServerLevel level, BlockPos pos, @Nullable ServerPlayer to, ItemStack back) {
+        if (to == null || !to.getInventory().add(back)) Block.popResource(level, pos, back);
+    }
+
+    /** A wrench on a belt pulley: fit (drive pulley or beam face in the off hand), flip, or sneak to take it off. */
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
         if (!(e.getLevel() instanceof ServerLevel level) || !e.getItemStack().is(Tags.Items.TOOLS_WRENCH)) return;
         BlockPos pos = e.getPos();
         ItemStack off = p.getOffhandItem();
+        boolean facing = off.is(BEAM_FACE.get());
         boolean fitting = off.is(DRIVE_PULLEY.get());
-        if (!fitting && !off.isEmpty()) return;
+        if (!fitting && !facing && !off.isEmpty()) return;
         BeltBlockEntity seg = BeltHelper.getSegmentBE(level, pos);
         if (!(seg instanceof BeltDriveHolder h)) return;
         DrivePulley fitted = h.exile$pulley();
-        if (!fitting && fitted == null) return; // Create's own wrench
+        if (!fitting && !facing && fitted == null) return; // Create's own wrench
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         p.swing(InteractionHand.MAIN_HAND, true);
+        if (facing) {
+            if (fitted == null) Cue.no(p, pos, Why.PLACE); // a beam face fits only a fitted drive pulley
+            else fitBeam(level, seg, fitted, p, off);
+            return;
+        }
         if (!fitting) {
             if (p.isShiftKeyDown()) {
                 remove(level, seg, p);
@@ -222,5 +273,22 @@ public final class BeltDrives {
         if (!p.getAbilities().instabuild) off.shrink(1);
         level.playSound(null, pos, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1.0f, 1.1f);
         ExileHints.fire(p, "place", FITTED);
+    }
+
+    /** Fits the beam face in {@code off} to the pulley {@code fitted} on {@code seg}; one a pulley. */
+    private static void fitBeam(ServerLevel level, BeltBlockEntity seg, DrivePulley fitted, ServerPlayer p, ItemStack off) {
+        BlockPos pos = seg.getBlockPos();
+        if (fitted.beam) {
+            Cue.no(p, pos, Why.DONE);
+            return;
+        }
+        fitted.fitBeam();
+        BeltDrivePanel.of(seg).ifPresent(BeltDrivePanel::refreshPlate);
+        seg.setChanged();
+        seg.sendData();
+        level.invalidateCapabilities(pos);
+        if (!p.getAbilities().instabuild) off.shrink(1);
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 1.2f);
+        ExileHints.fire(p, "place", FITTED_BEAM);
     }
 }

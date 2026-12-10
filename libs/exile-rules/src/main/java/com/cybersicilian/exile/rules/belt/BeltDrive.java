@@ -13,6 +13,10 @@ package com.cybersicilian.exile.rules.belt;
  *       it runs: the motor takes {@value #MOTOR_FE_AT_MAX_RPM} FE/t at {@value #MOTOR_MAX_RPM} RPM
  *       ({@code createaddition-common.toml fe_at_max_rpm}), so the pulley takes 81.6 FE/t (163 kW) at 256 RPM and
  *       20.4 FE/t at a kelp belt's 64.</li>
+ *   <li><b>The beam face (#2386, § Mk2, Act 7):</b> fitted to a drive pulley it takes a laser beam in place of the wire,
+ *       keeping the same speed control. It needs about {@value #BEAM_FE_AT_MAX_RPM} FE/t of beam (200 kW) at full speed,
+ *       scaled by the speed it is set to, from the shot landing now: no light is stored, so it runs only while a beam
+ *       lands on it ({@link #beamRuns}).</li>
  * </ul>
  */
 public final class BeltDrive {
@@ -27,6 +31,13 @@ public final class BeltDrive {
     public static final int BUFFER_FE = 200;
     /** How often, in ticks, the pulley reads its signal. */
     public static final int LOOK_EVERY = 4;
+    /** The beam face's need at full speed (256 RPM), FE/t of beam: about 200 kW, inside one emitter (#2386). */
+    public static final double BEAM_FE_AT_MAX_RPM = 100;
+    /**
+     * Ticks a shot keeps the beam face lit: the laser and the belt tick in either order within a tick, so a shot counts
+     * on its own tick and the next; a beam that stops leaves the belt stopped on the tick after.
+     */
+    public static final int BEAM_LIT_TICKS = 2;
 
     private BeltDrive() {}
 
@@ -52,6 +63,26 @@ public final class BeltDrive {
     public static int drawAt(int rpm, long tick) {
         double d = drawPerTick(rpm);
         return (int) (Math.floor(d * (tick + 1)) - Math.floor(d * tick));
+    }
+
+    /** The beam face's need at {@code rpm}, FE/t of beam: {@value #BEAM_FE_AT_MAX_RPM} at 256 RPM, linear in speed. */
+    public static double beamDrawPerTick(int rpm) {
+        return BEAM_FE_AT_MAX_RPM * Math.abs(rpm) / MOTOR_MAX_RPM;
+    }
+
+    /**
+     * Whether a beam face runs its belt at {@code rpm} on tick {@code now}, its last shot of {@code shot} FE having
+     * landed on tick {@code landed} (negative: never): the shot is fresh ({@link #BEAM_LIT_TICKS}) and covers the need.
+     * A belt set to 0 never runs.
+     */
+    public static boolean beamRuns(int rpm, long now, long landed, long shot) {
+        if (rpm == 0 || landed < 0 || now < landed || now - landed >= BEAM_LIT_TICKS) return false;
+        return shot >= Math.ceil(beamDrawPerTick(rpm));
+    }
+
+    /** The beam face's need at full speed (256 RPM), FE/t: what the engine's {@code Drive::Beam} scales by its setpoint. */
+    public static double beamFullDraw() {
+        return BEAM_FE_AT_MAX_RPM;
     }
 
     /**
