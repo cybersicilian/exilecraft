@@ -95,7 +95,9 @@ public final class EchoesRig {
     private static BossParts.Spec parts(String model, String core, List<String> plates, List<String> struck) {
         List<BossParts.Hitbox> boxes = new ArrayList<>();
         List<BossParts.Zone> zones = new ArrayList<>();
-        for (String bone : struck) boxes.add(BossParts.Hitbox.of(bone));
+        // A struck bone has no zone of its own: its blows land on the core's (Hitbox.of(bone) alone names a zone after
+        // the bone, which the Spec refuses at load: "unknown zone in Hitbox[bone=fall_tail_0]").
+        for (String bone : struck) boxes.add(BossParts.Hitbox.of(bone, core));
         for (String plate : plates) {
             boxes.add(BossParts.Hitbox.of(plate));
             zones.add(BossParts.Zone.breaks(plate, PLATE_HIT, PLATE_SHARE, 0.0F));

@@ -77,9 +77,11 @@ public final class ArchonRig {
             List.of(BossParts.Hitbox.of(BODY), BossParts.Hitbox.of(HEAD), BossParts.Hitbox.of(SHELL),
                     BossParts.Hitbox.of(LEFT_WING), BossParts.Hitbox.of(RIGHT_WING), BossParts.Hitbox.of(LEFT_FOREARM),
                     BossParts.Hitbox.of(FORK), BossParts.Hitbox.of(LEFT_SHIN), BossParts.Hitbox.of(RIGHT_SHIN),
-                    BossParts.Hitbox.of("coat_tail")), // the coat's tail takes blows for his legs, and never breaks
-            List.of(BossParts.Zone.breaks(SHELL, 0.8F, 0.0F, 0.0F), BossParts.Zone.breaks(LEFT_WING, 1.0F, 0.08F, 0.0F)
-                            .chips(Blocks.GLASS.defaultBlockState()),
+                    BossParts.Hitbox.of("coat_tail", BODY)), // the coat's tail takes blows for his body, never breaks
+            // The body zone takes plain blows and never breaks; without it the body and coat-tail boxes named a zone
+            // the Spec refuses at load ("unknown zone").
+            List.of(BossParts.Zone.breaks(BODY, 1.0F, 0.0F, 1.0F), BossParts.Zone.breaks(SHELL, 0.8F, 0.0F, 0.0F),
+                    BossParts.Zone.breaks(LEFT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),
                     BossParts.Zone.breaks(RIGHT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),
                     BossParts.Zone.weak(HEAD, 1.3F),
                     BossParts.Zone.breaks(LEFT_FOREARM, 1.0F, 0.07F, 0.0F),
