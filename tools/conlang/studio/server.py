@@ -103,7 +103,7 @@ def api_structure(q: dict) -> dict:
 
 
 def api_structure_suggest(q: dict) -> dict:
-    return views.structure_suggest(_doc(q), q.get("text", ""))
+    return views.structure_suggest(_doc(q), q.get("text", ""), q.get("mock", ""))
 
 
 def api_structure_find(q: dict) -> dict:

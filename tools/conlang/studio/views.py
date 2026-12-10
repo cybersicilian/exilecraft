@@ -196,13 +196,16 @@ def switches(doc: Doc) -> list[dict]:
     return rows
 
 
-def structure_suggest(doc: Doc, text: str) -> dict:
+def structure_suggest(doc: Doc, text: str, mock: str = "") -> dict:
     """A mock-up to start from: the network's own gloss of the line (lemmas with their tags, PAST, PL, NEG, ...),
-    in the order the language says it now. Reordering its tokens is all a mock-up then needs."""
+    in the order the language says it now, its unknown words (<rule>) tagged by the decision list (suggest.py).
+    With a mock typed in plain words: the tags each word should carry, as changes to accept one by one."""
+    import suggest
     from translator import translate
     s, fwd, FV, _, _ = doc.nets()
-    gloss = " ".join(translate(fwd, FV, x, True) for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x.strip())
-    return {"mock": re.sub(r"[.,;:!?<>]+", "", gloss).strip()}  # <word>: one the language lacks, still a word
+    lines = [x for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x.strip()]
+    gloss = " ".join(translate(fwd, FV, x, True) for x in lines)
+    return suggest.suggest(s, " ".join(lines), gloss, mock)
 
 
 def structure_find(doc: Doc) -> dict:
@@ -222,10 +225,15 @@ def structure_rows(doc: Doc) -> list[dict]:
     mocks = [structure.Mock(m["en"], m["mock"]) for m in s.structure]
     if not mocks:
         return []
+    import suggest
     res = structure.evaluate(s, mocks)
     lines = structure.report(res)
-    return [{"en": m.en, "mock": m.mock, "ok": not any(x.startswith(("ODD", "DIFF")) and m.en in x for x in lines)}
-            for m in mocks]
+    cands = structure.moves(s, mocks)
+    rows = []
+    for m in mocks:
+        ok = not any(x.startswith(("ODD", "DIFF")) and m.en in x for x in lines)
+        rows.append({"en": m.en, "mock": m.mock, "ok": ok, "likely": "" if ok else suggest.likely(s, m, cands)})
+    return rows
 
 
 def parts(doc: Doc) -> list[dict]:

@@ -153,8 +153,9 @@ const TAGS = /** @type {[string, string][]} */ ([["PL", "plural"], ["PAST", "pas
 /**
  * The mock-up's tokens as chips to drag into the language's order; the text box stays the source of truth.
  * @param {HTMLInputElement} mock
+ * @param {() => void} changed called after a drag, a dropped tag or a removed word
  */
-function mockChips(mock) {
+function mockChips(mock, changed) {
   const row = el("div", {class: "chips", title: "Drag the words into the order the language says them"});
   /** @type {number} */
   let from = -1;
@@ -181,6 +182,7 @@ function mockChips(mock) {
           mock.value = toks.join(" ");
           mock.dataset.auto = "0";
           draw();
+          changed();
           return;
         }
         if (from < 0 || from === i) return;
@@ -189,13 +191,48 @@ function mockChips(mock) {
         mock.value = toks.join(" ");
         mock.dataset.auto = "0";
         draw();
+        changed();
       });
-      c.addEventListener("dblclick", () => { toks.splice(i, 1); mock.value = toks.join(" "); mock.dataset.auto = "0"; draw(); });
+      c.addEventListener("dblclick", () => {
+        toks.splice(i, 1); mock.value = toks.join(" "); mock.dataset.auto = "0"; draw(); changed();
+      });
       return c;
     }));
   };
-  mock.addEventListener("input", () => { mock.dataset.auto = "0"; draw(); });
+  mock.addEventListener("input", () => { mock.dataset.auto = "0"; draw(); changed(); });
   return {row: el("div", {}, [row, palette]), draw};
+}
+
+/**
+ * The tags a hand-typed mock-up's words should carry (suggest.py), each a chip that applies it in one click.
+ * @param {HTMLInputElement} en
+ * @param {HTMLInputElement} mock
+ * @param {() => void} redraw the word chips, after a change is taken
+ */
+function tagHints(en, mock, redraw) {
+  const box = el("div", {class: "chips", title: "Tags the English line says each word carries"});
+  /** @type {() => void} */
+  let fetchHints = () => {};
+  fetchHints = debounce(async () => {
+    if (!en.value.trim() || !mock.value.trim() || mock.dataset.auto !== "0") { box.replaceChildren(); return; }
+    const asked = mock.value;
+    /** @type {import("./api.js").MockSuggestion|null} */
+    const s = await ask("structure/suggest", {text: en.value, mock: asked});
+    if (!s || mock.value !== asked) return;
+    const take = (/** @type {string} */ v) => { mock.value = v; redraw(); fetchHints(); };
+    const one = (/** @type {import("./api.js").MockChange} */ c) => {
+      const toks = asked.split(/\s+/).filter(Boolean);
+      toks.splice(c.at, 1, ...(c.to ? [c.to] : []));
+      take(toks.join(" "));
+    };
+    box.replaceChildren(...(s.changes.length ? [el("span", {class: "dim"}, ["Suggested:"]),
+      ...s.changes.map((c) => el("span", {class: "tok tag", title: "Take it", onclick: () => one(c)},
+        [c.to ? `${c.from} → ${c.to}` : `drop ${c.from}`])),
+      el("button", {onclick: () => take(s.mock), title: s.mock}, ["✓ Take all"])] : []),
+    ...(s.unmarked.length ? [el("span", {class: "dim", title: "Add the ending under Switches, then its tag"},
+      [`No ending yet for ${s.unmarked.join(", ")}`])] : []));
+  }, 350);
+  return {box, fetchHints};
 }
 
 /** @type {Tab} */
@@ -209,14 +246,18 @@ const structure = {
     const en = /** @type {HTMLInputElement} */ (el("input", {placeholder: "English sentence", style: "width:300px"}));
     const mock = /** @type {HTMLInputElement} */ (el("input", {placeholder: "its words, tagged, in the language's order",
       style: "width:340px", spellcheck: false}));
-    const chips = mockChips(mock);
+    /** @type {() => void} */
+    let hint = () => {};
+    const chips = mockChips(mock, () => hint());
+    const hints = tagHints(en, mock, () => chips.draw());
+    hint = hints.fetchHints;
     const suggest = debounce(async () => {
       if (!en.value.trim() || mock.dataset.auto === "0") return;
-      /** @type {{mock: string}|null} */
+      /** @type {import("./api.js").MockSuggestion|null} */
       const s = await ask("structure/suggest", {text: en.value});
       if (s && mock.dataset.auto !== "0") { mock.value = s.mock; mock.dataset.auto = "1"; chips.draw(); }
     }, 350);
-    en.addEventListener("input", () => { if (!mock.value.trim()) mock.dataset.auto = "1"; suggest(); });
+    en.addEventListener("input", () => { if (!mock.value.trim()) mock.dataset.auto = "1"; suggest(); hint(); });
     const add = async () => {
       if (!en.value.trim() || !mock.value.trim()) return false;
       return edit([`${en.value.trim()} => ${mock.value.trim()}`], [], "structure");
@@ -235,13 +276,14 @@ const structure = {
       el("div", {class: "gloss"}, f.report.filter((x) => !x.startsWith("ok")).map((x) => el("div", {}, [x]))));
     };
     pane.replaceChildren(el("p", {class: "caption"}, ["Write an English line: its words come back tagged (PAST, PL, " +
-      "NEG…) in the order the language says them now. Drag them into the order you want, then Find searches the " +
-      "switches that say it that way."]),
+      "NEG…) in the order the language says them now. Drag them into the order you want, or type the words " +
+      "yourself and take the suggested tags; Find tries the likely switch first."]),
     el("div", {class: "tools"}, [en, mock, iconButton("＋", "Add", add, ""), el("span", {class: "grow"}),
       el("button", {onclick: find, title: "Search the switches that say every mock-up in its order"}, ["🔍 Find switches"])]),
-    chips.row, found,
-    table(["English", "In the language's order", "", {text: "", cls: "act"}], r.rows.map((m) => [m.en,
+    chips.row, hints.box, found,
+    table(["English", "In the language's order", "", "Likely switch", {text: "", cls: "act"}], r.rows.map((m) => [m.en,
       editCell(m.mock, (v) => edit([`${m.en} => ${v}`], [], "structure")), td(m.ok ? "✓" : "✗", m.ok ? "ok" : "bad"),
+      el("span", {class: "mono dim"}, [m.likely]),
       td(iconButton("✕", "Remove", () => edit([], [`${m.en} =>`], "structure"), ""), "act")]),
     "No mock-ups yet."));
   },

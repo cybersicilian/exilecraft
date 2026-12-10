@@ -155,6 +155,13 @@ candidates over the switches (order, np, adposition, case_on, verb_group, questi
 particle for each ending a mock shows) until every gloss matches its mock; what no switch can say is listed, word
 by word, as an oddity a new rule would have to cover.
 
+A mock may be typed in plain words: `suggest.py` reads the English line (a small decision list over its parse:
+tense, negation, number, person, case; a word after "did" or "will" is the verb even when the lexicon lacks it)
+and suggests each word's tags, spelled as the gloss spells them, with "did", "not" and unsaid articles dropped; a
+tag the language has no ending for yet is named, not written. The same parse scores every candidate switch by how
+many word pairs of the mocks it puts in order (subject before object, adjective after noun, prefix or suffix), so
+the search compiles the likely switches first and stops at the first that matches every mock.
+
 ```bash
 python3 tools/conlang/conlang.py structure examples/kesh.txt            # the switches found, and the oddities
 python3 tools/conlang/conlang.py structure examples/kesh.txt --apply    # and write them into the list

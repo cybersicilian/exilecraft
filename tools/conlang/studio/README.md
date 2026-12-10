@@ -34,7 +34,9 @@ Open **Tazhri** (the default: it has every section), then:
 - **Examples**: each sentence, what it should say and what the network says; take the network's line in a click.
 - **Structure**: grammar by example. Type an English line: its words come back tagged (PAST, PL, NEG…) from the
   language's own gloss, as chips; drag them into the order the language should say them, drop a tag on a word,
-  then Find searches the switches (`structure.py`) and Apply writes them.
+  then Find searches the switches (`structure.py`) and Apply writes them. A mock typed in plain words gets its
+  tags suggested as chips (`suggest.py`: "Rule well did not the king" -> rule-NEG PAST, drop did, not, the), one
+  click each or Take all; each mock that doesn't match yet shows its likely switch, which Find tries first.
 - **Dialects**: make a dialect of the open language; edit its sound changes and see what they do.
 - **Script**: the Scripts lane's section: its options and the examples written in it.
 - **Culture**: any section beyond the spec (the Culture lane's, and whatever is added to `sections/`), edited as

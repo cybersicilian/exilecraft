@@ -256,14 +256,18 @@ def patched(s: Spec, patch: dict) -> Spec:
 def search(s: Spec, mocks: list[Mock], sweeps: int = 30) -> tuple[Spec, Result, list[str]]:
     """Coordinate descent over the switches: each sweep tries every one-switch change and keeps the best, until
     nothing helps or every mock matches. Stuck short of every mock, a sweep tries two endings changed at once
-    (pair_moves), the local optimum one switch at a time can't leave."""
+    (pair_moves), the local optimum one switch at a time can't leave. The switches the mock-ups point at are tried
+    first (suggest.rank), and a sweep stops at the first that makes every mock match."""
+    from suggest import rank
     best, res, said = s, evaluate(s, mocks), []
     for _ in range(sweeps):
         if res.exact == len(mocks):
             break
-        top = _sweep(best, res, mocks, [([label], patch) for label, patch in moves(best, mocks)], len(said) + 1)
+        cands = rank(best, mocks, [([label], patch) for label, patch in moves(best, mocks)])
+        top = _sweep(best, res, mocks, cands, len(said) + 1)
         if not top:
-            top = _sweep(best, res, mocks, pair_moves(best, res), f"{len(said) + 1} (two endings at once)")
+            top = _sweep(best, res, mocks, rank(best, mocks, pair_moves(best, res)),
+                         f"{len(said) + 1} (two endings at once)")
         if not top:
             break
         best, res = top[0], top[1]
@@ -287,6 +291,8 @@ def _sweep(best: Spec, res: Result, mocks: list[Mock], cands: list[tuple[list[st
             if r.key() > (top[1].key() if top else res.key()):
                 top = (trial, r, labels)
             bar.step(", ".join(labels))
+            if r.exact == len(mocks):
+                break
     return top
 
 

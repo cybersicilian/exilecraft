@@ -11,7 +11,9 @@
  * @typedef {{key: string, label: string, group: string, kind: "text"|"choice", value: string,
  *   options: string[], sample: string, said: string}} SwitchRow
  * @typedef {{en: string, want: string, got: string, ok: boolean, trip: boolean, gloss: string}} ExampleRow
- * @typedef {{en: string, mock: string, ok: boolean}} MockRow
+ * @typedef {{en: string, mock: string, ok: boolean, likely: string}} MockRow
+ * @typedef {{at: number, from: string, to: string}} MockChange
+ * @typedef {{mock: string, changes: MockChange[], unmarked: string[]}} MockSuggestion
  * @typedef {{kind: string, derived: boolean, heads: string[], keys: string[], has: boolean, describe: string,
  *   problems: string[], text: string, editable: boolean}} PartRow
  * @typedef {{kind: string, derived: boolean, version: number, files: number, bytes: number, requires: string[]}} SectionRow
