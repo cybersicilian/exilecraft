@@ -8,6 +8,7 @@ import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrShadow.Lane;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.Act;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -37,7 +38,10 @@ import org.joml.Vector3f;
  *   <li><b>Shadow Reap</b>: she turns her back to the key light and stretches tall; her shadow darkens; its line is set
  *   {@link #REAP_LOCK} ticks before the scythe comes down along it. Everyone in it is reaped and she heals
  *   {@link #FARE} of her health a head (fare taken); a reap that takes no one leaves her <b>Unpaid</b>. In the second
- *   act it is the <b>Twin Reap</b>: the two brightest lights each cast a shadow, Unpaid only if both come down empty.</li>
+ *   act it is the <b>Twin Reap</b>: the two brightest lights each cast a shadow, Unpaid only if both come down empty.
+ *   In the Dissonant encore her shadow <b>walks</b>: a lane that took someone stays on the floor {@link #WALK_TICKS}
+ *   ticks, cutting whoever stands in it each second. In Hollow, once she has been Unpaid, each reap's tell begins by
+ *   snuffing the key light ({@link VohrShadow#snuffKey}).</li>
  *   <li><b>Scythe Sweep</b>: a 200° arc ahead, {@link #SWEEP_INNER} to {@link #SWEEP_OUTER} blocks (the bare haft's
  *   {@link #HAFT_OUTER} once the blade is broken); in the second act a return pass follows.</li>
  *   <li><b>The Turning</b>: her head turns to whoever stands behind her, and the scythe hooks a 140° arc there.</li>
@@ -69,6 +73,9 @@ final class VohrAttacks {
     /** Weights of her attack damage: the reap is the unit. */
     static final float REAP = 1.0F, SWEEP = 0.83F, TURN = 0.83F, STEP = 0.67F, PIERCE = 0.73F, PIROUETTE = 0.77F,
             GREAT = 1.5F;
+    /** The encore's walking shadow: how long a lane stays, how often it cuts, and its weight (about 10% a second). */
+    static final int WALK_TICKS = 100, WALK_EVERY = 20;
+    static final float WALK = 0.33F;
     /** The share of her health she heals for each player a reap takes. */
     static final float FARE = 0.02F;
     static final double SWEEP_INNER = 2.0, SWEEP_OUTER = 5.5, HAFT_OUTER = 3.5, SWEEP_HALF = 100.0;
@@ -89,6 +96,9 @@ final class VohrAttacks {
     /** A reap winding up, its line not yet set: how many shadows it reaps along, and whose it aims at in the dark. */
     private int reapTelling, reapLanes;
     private @Nullable LivingEntity reapAim;
+    /** The encore: lanes her shadow left on the floor, and the game time each fades. */
+    private final List<Lane> walking = new ArrayList<>();
+    private final List<Long> walkingUntil = new ArrayList<>();
 
     VohrAttacks(VohrYmTeratEntity her) {
         this.her = her;
@@ -105,6 +115,7 @@ final class VohrAttacks {
      */
     void tick(ServerLevel level) {
         flySpike(level);
+        walk(level);
         if (reapTelling > 0) {
             reapTelling--;
             if (reapTelling % 3 == 0) VohrShadow.draw(level, her.shadow().lanes(level, reapLanes, reapAim), VohrShadow.TELL, 0.7);
@@ -212,6 +223,7 @@ final class VohrAttacks {
 
     private boolean reap(ServerLevel level, LivingEntity target, long now, boolean twin) {
         if (!her.director().admit(null, now, REAP_TELL)) return false;
+        if (her.learnsLight()) her.shadow().snuffKey(level); // Hollow: she has learned the group's light
         int lanes = twin ? 2 : 1;
         her.face(her.shadow().lanes(level, lanes, target).get(0).to()); // her back to the light, down her shadow
         her.act(Act.REAP);
@@ -228,10 +240,19 @@ final class VohrAttacks {
 
     private void reaped(ServerLevel level, List<Lane> lanes) {
         int taken = 0;
+        Set<Lane> took = new HashSet<>();
         for (Player p : players(level, VohrShadow.LENGTH + 2)) {
-            if (lanes.stream().anyMatch(l -> l.contains(p.position()))) {
+            List<Lane> in = lanes.stream().filter(l -> l.contains(p.position())).toList();
+            if (!in.isEmpty()) {
                 strike(p, REAP);
+                took.addAll(in);
                 taken++;
+            }
+        }
+        if (her.phase() >= 3) { // the encore: a lane that took someone stays, walking
+            for (Lane lane : took) {
+                walking.add(lane);
+                walkingUntil.add(level.getGameTime() + WALK_TICKS);
             }
         }
         for (Lane lane : lanes) VohrShadow.draw(level, List.of(lane), VohrShadow.FX.get("reap"), 1.5);
@@ -240,6 +261,25 @@ final class VohrAttacks {
             BossSound.play(level, her.position(), "entity.vohr_ym_terat.fare", 2.0F, 1.8F);
         } else {
             her.unpaid();
+        }
+    }
+
+    /** The encore's walking lanes: drawn in ink, cutting whoever stands in one each second, until they fade. */
+    private void walk(ServerLevel level) {
+        if (walking.isEmpty()) return;
+        long now = level.getGameTime();
+        for (int i = walking.size() - 1; i >= 0; i--) {
+            if (now >= walkingUntil.get(i)) {
+                walking.remove(i);
+                walkingUntil.remove(i);
+            }
+        }
+        if (now % 5 == 0) VohrShadow.draw(level, walking, VohrShadow.FX.get("ink"), 1.0);
+        if (now % WALK_EVERY != 0) return;
+        for (Player p : players(level, VohrShadow.LENGTH + 2)) {
+            if (walking.stream().anyMatch(l -> l.contains(p.position()))) {
+                p.hurt(her.damageSources().mobAttack(her), damage(WALK)); // a hazard, not a link: the string never counts it
+            }
         }
     }
 
@@ -414,6 +454,8 @@ final class VohrAttacks {
     /** Nothing of hers in flight: the spike comes home if she is cut off mid-throw, and her string ends. */
     void clear() {
         spikeFrom = null;
+        walking.clear();
+        walkingUntil.clear();
         reapTelling = 0;
         reapAim = null;
         combos.stop();

@@ -48,9 +48,14 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * monster parts ({@link VohrBody}): the mask a weak spot, the spike and the blade breakable. Her death sets
  * {@code boss/vohr_ym_terat}.
  *
- * <p>Built so far: phases one and two (slice 1). Until the Masque Stage at the Vigil's shore is built she is called by
- * Charon's Obol at night ({@link CharonsObolItem}), her egg or {@code /summon}, and plays wherever she stands. The
- * Dissonant encore (her third act) is planned, not built.
+ * <p>In Dissonant and Hollow, at {@link #ENCORE} of her health, comes the <b>encore</b>, her third act: she tears the
+ * mask off its spike, and the spike stays in her shadow (no more Pierce, {@link VohrBody#canPierce}); her shadow
+ * walks, so a reap that takes someone leaves its lane on the floor as a hazard ({@link VohrAttacks}). In Hollow she
+ * <b>learns your light</b>: after her first Unpaid, at the start of every reap's tell she snuffs the key light if it
+ * stands placed ({@link VohrShadow#snuffKey}), so the group needs a second light ready, or carries one.
+ *
+ * <p>Until the Masque Stage at the Vigil's shore is built she is called by Charon's Obol at night
+ * ({@link CharonsObolItem}), her egg or {@code /summon}, and plays wherever she stands.
  */
 public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/vohr_ym_terat";
@@ -59,6 +64,8 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
     /** Unpaid: how long she hangs from her cut strings, and how much more every blow takes from her meanwhile. */
     static final int UNPAID_TICKS = 60;
     static final float UNPAID_HURT = 1.5F;
+    /** The health share where the Dissonant encore begins. */
+    static final float ENCORE = 0.25F;
     /** The summon clip's length (12 beats at 90 bpm): a reveal this long plays it whole; a shorter one, the stamp. */
     static final int SUMMON_TICKS = 160;
     /** She keeps about this far from her target: inside her sweep, outside her own skirts. */
@@ -93,6 +100,8 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
     private final VohrAttacks attacks = new VohrAttacks(this);
     private boolean lightsDone;
     private int unpaid;
+    /** She has hung Unpaid once: in Hollow she has learned the group's light. */
+    private boolean learned;
     /** A long step in the air: where from and to, how many ticks it takes, and how far through. */
     private @Nullable Vec3 strideFrom, strideTo;
     private int strideTicks, strideAt;
@@ -144,6 +153,16 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         return attacks;
     }
 
+    /** Ticks left of her Unpaid hang (0 when she stands). */
+    int unpaidTicks() {
+        return unpaid;
+    }
+
+    /** Hollow, after her first Unpaid: she snuffs the key light at the start of every reap's tell. */
+    boolean learnsLight() {
+        return learned && level() instanceof ServerLevel level && Resonance.hollow(level.getServer());
+    }
+
     /** Busy: winding a blow, mid-stride, or hanging Unpaid. */
     boolean busy() {
         return windingUp() || strideFrom != null || unpaid > 0;
@@ -179,6 +198,7 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
     /** A reap took no one: she hangs from cut strings, and every blow takes half again. Her dance stops there. */
     void unpaid() {
         attacks.cut();
+        learned = true;
         unpaid = UNPAID_TICKS;
         act(Act.UNPAID);
         windup(UNPAID_TICKS, null, () -> {});
@@ -206,6 +226,11 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
             lightsOut(level);
             return;
         }
+        if (lightsDone && phase() < 3 && getHealth() <= getMaxHealth() * ENCORE && !busy()
+                && Resonance.dissonant(level.getServer())) {
+            encore(level);
+            return;
+        }
         if (target != null && target.isAlive() && !busy()) {
             if (distanceTo(target) > KEEP + 1.0) getNavigation().moveTo(target, 1.0);
             else getNavigation().stop();
@@ -225,6 +250,16 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         windup(GREAT_REAP, new GroundMark(position(), VohrAttacks.GREAT_RADIUS, COUNT), () -> attacks.greatReap(level));
         windup(LIGHTS_TICKS, null, () -> {});
         BossSound.play(level, position(), "entity.vohr_ym_terat.lights_out", 4.0F, 0.6F);
+    }
+
+    /** Dissonant's encore, at a quarter health: the mask torn off its spike, her shadow walking. */
+    private void encore(ServerLevel level) {
+        attacks.cut();
+        getNavigation().stop();
+        setPhase(3);
+        Vec3 mask = position().add(0.0, getBbHeight() * 0.85, 0.0);
+        level.sendParticles(VohrShadow.FX.get("gilt"), mask.x, mask.y, mask.z, 30, 0.4, 0.4, 0.4, 0.08);
+        BossSound.play(level, mask, "entity.vohr_ym_terat.mask", 3.0F, 0.7F);
     }
 
     @Override
@@ -283,12 +318,14 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("LightsOut", lightsDone);
+        tag.putBoolean("LearnedLight", learned);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         lightsDone = tag.getBoolean("LightsOut");
+        learned = tag.getBoolean("LearnedLight");
     }
 
     // ---- what the model reads ----

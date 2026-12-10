@@ -296,12 +296,15 @@ None. Her shadow is the pressure; the stage and its lights are the group's tool.
 
 ## Resonance modes
 
-- **Dissonant: the encore (25% to 0%, plan).** She tears the mask off its spike for the last act; the spike stays in
-  the shadow. Her shadow walks: once a reap lands, the lane stays on the floor for 100 ticks as a hazard (10% a
-  second). Dissonant-only modifier: *Encore* (Exile Tinkers): a hit that would kill you is taken by your shadow
-  instead, once a minute.
-- **Hollow: she learns your light (plan).** After her first Unpaid, she snuffs the key light (breaks it) at the
-  start of every reap's tell, so the group must have a second light ready, or carry one. The arena seals (#183).
+- **Dissonant: the encore (25% to 0%, built 2026-12-09).** She tears the mask off its spike for the last act (phase
+  3; the model drops the mask); the spike stays in the shadow, so Pierce is gone (`VohrBody.canPierce`). Her shadow
+  walks: once a reap lands, each lane that took someone stays on the floor for 100 ticks as a hazard, inked, cutting
+  whoever stands in it each second for a third of the reap's weight (about 10% of an on-band player's health;
+  `VohrAttacks.walk`). Dissonant-only modifier: *Encore* (Exile Tinkers): a hit that would kill you is taken by your
+  shadow instead, once a minute (not built).
+- **Hollow: she learns your light (built 2026-12-09).** After her first Unpaid, she snuffs the key light (breaks it, as
+  lights out does) at the start of every reap's tell, so the group must have a second light ready, or carry one: a
+  light held in hand is beyond her (`VohrShadow.snuffKey`). The arena seals (#183).
 
 ## Drops
 
@@ -362,9 +365,13 @@ breaking), `hit` and `part_break` (porcelain struck and breaking). `lights_out` 
   (`scenes/vohr_ym_terat_reveal.json`, 12 beats at 90 bpm, her name card on beat 8); `tools/textures/geo_collide.py`
   for the limbs.
 
-**To build:** the Masque Stage and the obol's place at the Vigil (#2068); the Dissonant encore and the Hollow counter
-(#2069); her own sounds and theme B23 (#2070); the obol's sprite (#2071); the clips' last limb crossings (#2161); GameTests: `vohr_shadow_falls_from_the_light`,
-`vohr_unpaid_staggers`, `vohr_great_reap_spares_the_lit` (#2069).
+**Slice 2 (written 2026-12-09, #2069, not yet compiled or run):** the Dissonant encore and the Hollow counter (above);
+GameTests `vohrShadowFallsFromTheLight`, `vohrUnpaidStaggers`, `vohrGreatReapSparesTheLit` in `VohrGameTest`
+(batches `vohr_shadow`, `vohr_unpaid`, `vohr_great_reap`).
+
+**To build:** the Masque Stage and the obol's place at the Vigil (#2068); her own sounds and theme B23 (#2070); the
+obol's sprite (#2071); the clips' last limb crossings (#2161); the Curtain Call finisher, her relic, the kneel strike's
+effects and a client check of the whole fight (#2069).
 
 **Shared:** `VohrShadow`'s key-light search is general ("where does the brightest light near X come from"); if a
 second boss reads light, move it to `boss/`.

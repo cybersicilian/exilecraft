@@ -54,8 +54,8 @@ final class VohrShadow {
     /** A reap's tell draws its lane in {@link #TELL}; at rest her shadow sheds her own motes ({@code mote}). */
     static final ParticleOptions TELL = new DustParticleOptions(new Vector3f(0.03F, 0.0F, 0.06F), 2.2F);
 
-    /** A light that casts her shadow: where it is and how bright. */
-    record Light(Vec3 at, int level) {
+    /** A light that casts her shadow: where it is, how bright, and its block if it is placed (null held). */
+    record Light(Vec3 at, int level, @Nullable BlockPos block) {
     }
 
     /** One shadow lane, from her feet to its tip, on the ground. */
@@ -129,12 +129,12 @@ final class VohrShadow {
         List<Light> out = new ArrayList<>();
         for (BlockPos pos : placed) {
             int light = level.getBlockState(pos).getLightEmission(level, pos);
-            if (light >= KEY_MIN) out.add(new Light(Vec3.atCenterOf(pos), light)); // broken since the scan: gone
+            if (light >= KEY_MIN) out.add(new Light(Vec3.atCenterOf(pos), light, pos)); // broken since the scan: gone
         }
         for (Player p : level.getEntitiesOfClass(Player.class, her.getBoundingBox().inflate(REACH),
                 p -> p.isAlive() && !p.isSpectator())) {
             int light = heldBy(p);
-            if (light >= HELD_MIN) out.add(new Light(p.getEyePosition().subtract(0, 0.6, 0), light));
+            if (light >= HELD_MIN) out.add(new Light(p.getEyePosition().subtract(0, 0.6, 0), light, null));
         }
         Vec3 centre = her.position().add(0, HEIGHT / 2, 0);
         out.removeIf(l -> l.at.distanceToSqr(centre) > REACH * REACH);
@@ -213,22 +213,40 @@ final class VohrShadow {
         BlockPos feet = her.blockPosition();
         int r = (int) SNUFF_RADIUS;
         for (BlockPos pos : BlockPos.betweenClosed(feet.offset(-r, -r, -r), feet.offset(r, r, r))) {
-            if (pos.distSqr(feet) > SNUFF_RADIUS * SNUFF_RADIUS) continue;
-            BlockState state = level.getBlockState(pos);
-            if (state.getLightEmission(level, pos) < SNUFF_MIN || !state.getFluidState().isEmpty()) continue;
-            if (state.hasProperty(BlockStateProperties.LIT)) {
-                level.setBlock(pos, state.setValue(BlockStateProperties.LIT, false), 3);
-            } else if (level.getBlockEntity(pos) == null && state.getDestroySpeed(level, pos) >= 0.0F) {
-                level.destroyBlock(pos, true);
-            } else {
-                continue;
-            }
-            dead++;
-            level.sendParticles(FX.get("snuff"), pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 4, 0.15, 0.15, 0.15, 0.01);
+            if (pos.distSqr(feet) <= SNUFF_RADIUS * SNUFF_RADIUS && kill(level, pos)) dead++;
         }
         BossSound.play(level, her.position(), "entity.vohr_ym_terat.gutter", 4.0F, 0.5F);
         placed.clear();
         scanIn = SCAN_EVERY;
         return dead;
+    }
+
+    /**
+     * Hollow's counter: the key light dies, as lights out kills one, if it stands placed; a light carried in hand is
+     * beyond her (the group's answer is a second light, or one carried). Her shadow then falls from the next light.
+     * True if one died.
+     */
+    boolean snuffKey(ServerLevel level) {
+        List<Light> lights = lights(level);
+        BlockPos key = lights.isEmpty() ? null : lights.get(0).block();
+        if (key == null || !kill(level, key)) return false;
+        BossSound.play(level, Vec3.atCenterOf(key), "entity.vohr_ym_terat.snuff", 2.0F, 0.8F);
+        placed.remove(key);
+        return true;
+    }
+
+    /** One light dies: put out if it can be, else dropped as its item; a fluid or a block entity's light is left. */
+    private static boolean kill(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getLightEmission(level, pos) < SNUFF_MIN || !state.getFluidState().isEmpty()) return false;
+        if (state.hasProperty(BlockStateProperties.LIT)) {
+            level.setBlock(pos, state.setValue(BlockStateProperties.LIT, false), 3);
+        } else if (level.getBlockEntity(pos) == null && state.getDestroySpeed(level, pos) >= 0.0F) {
+            level.destroyBlock(pos, true);
+        } else {
+            return false;
+        }
+        level.sendParticles(FX.get("snuff"), pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 4, 0.15, 0.15, 0.15, 0.01);
+        return true;
     }
 }

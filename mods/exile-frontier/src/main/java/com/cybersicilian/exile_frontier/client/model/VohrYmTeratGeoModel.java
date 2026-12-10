@@ -15,7 +15,8 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  * she hangs Unpaid it gutters like a candle in a draught, and over her death clip it goes out. Broken parts show
  * through {@link BossWear}: the mask cracked through and gone, the spire snapped to its stump (the mask then hangs
  * crooked off its empty clasp), the blade sheared off the haft. Through Pierce the spike leaves her shadow for her
- * left hand (0.6 s), flies (1.3 s to 2.6 s, the server's particles), and is driven home (3.0 s).
+ * left hand (0.6 s), flies (1.3 s to 2.6 s, the server's particles), and is driven home (3.0 s). In the Dissonant
+ * encore (phase 3) the mask is gone, torn off its spike.
  */
 public class VohrYmTeratGeoModel extends DefaultedEntityGeoModel<VohrYmTeratEntity> implements BossGeoRenderer.GlowStrength {
     private static final String[] ZONES = {"mask", "spike", "blade"};
@@ -43,7 +44,8 @@ public class VohrYmTeratGeoModel extends DefaultedEntityGeoModel<VohrYmTeratEnti
         boolean out = t >= DRAWN && t < HOME;
         getBone("held_spike").ifPresent(b -> b.setHidden(!inHand || spikeGone));
         if (out && !spikeGone) getBone("spike").ifPresent(b -> b.setHidden(true));
-        if (spikeGone) getBone("mask").ifPresent(b -> {
+        if (her.phase() >= 3) getBone("mask").ifPresent(b -> b.setHidden(true)); // the encore: torn off its spike
+        else if (spikeGone) getBone("mask").ifPresent(b -> {
             b.setRotZ(b.getRotZ() - CROOKED);
             b.setPosY(b.getPosY() - 1.5F);
         });

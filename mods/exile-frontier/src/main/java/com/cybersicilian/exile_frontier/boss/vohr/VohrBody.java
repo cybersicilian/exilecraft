@@ -55,7 +55,8 @@ final class VohrBody {
             BossSound.event("entity.vohr_ym_terat.part_break"));
     /**
      * Losing the blade, the spike or her left forearm makes her reel (Limbs); the blade takes only its reach. Pierce
-     * needs both the spike and the hand that throws it, so either loss ends it ({@link #canPierce}); Limbs' moves list
+     * needs both the spike and the hand that throws it, so either loss ends it, and in the Dissonant encore the spike
+     * stays in her shadow ({@link #canPierce}); Limbs' moves list
      * a move as gone only once every limb that makes it is, so neither names it here. A shin broken at the knee brings
      * her to her knees (Kneel, #2093): the long step, the pirouette, the fouettés, the arabesque and the Turning, all
      * danced on pointe, are gone, and up close she chops the scythe down before her ({@link #KNEEL_STRIKE}).
@@ -72,7 +73,7 @@ final class VohrBody {
 
     /** Whether she can still throw the spike: it is whole and so is the hand that throws and catches it. */
     static boolean canPierce(VohrYmTeratEntity her) {
-        return !her.parts().broken("spike") && !her.parts().broken("left_forearm");
+        return her.phase() < 3 && !her.parts().broken("spike") && !her.parts().broken("left_forearm");
     }
 
     /** A part gone: the mask rings as it cracks through, the spire snaps, the blade shears off its haft. */
