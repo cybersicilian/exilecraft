@@ -6,12 +6,17 @@
 //! k <kind> <seq>             the events of a kind
 //! t <time> <seq>             the events at a time (rows with a time; a row's own precision is in the row)
 //! c <cause> <seq>            the events that name an event as a cause
+//! x <tag> <key> 00 00 <seq>  the events a pack's schema says are found by this key (`Kind::indexed`): a name, a
+//!                            parent, a site, a cell; a zero byte inside the key is written 00 FF, so keys of any
+//!                            bytes sort as they are and none is another's prefix
 //! ```
 //!
 //! Every key ends in the event's sequence number, so "as of" any point is the same range with later numbers left
 //! out: nothing is rewritten when the log grows, and an index built a batch at a time is the very same snapshot as
 //! one built at once.
 
+use crate::claims::ModelError;
+use crate::schema::{Read, Schema, SchemaError};
 use annal_det::Hash;
 use annal_store::dir::{Dir, Res, StoreError};
 use annal_store::{prolly, Log, Row};
@@ -33,6 +38,39 @@ fn key(letter: u8, first: &[u8], seq: u64, last: &[u8]) -> Vec<u8> {
     k
 }
 
+/// `x`, the tag, and the key with each zero byte written 00 FF; with `whole`, the 00 00 that ends a key, so no key
+/// is the start of another and a shorter key sorts before any longer one it begins.
+fn keyed_prefix(tag: u32, key: &[u8], whole: bool) -> Vec<u8> {
+    let mut k = Vec::with_capacity(7 + key.len());
+    k.push(b'x');
+    k.extend_from_slice(&tag.to_be_bytes());
+    for &byte in key {
+        k.push(byte);
+        if byte == 0 {
+            k.push(0xFF);
+        }
+    }
+    if whole {
+        k.extend_from_slice(&[0, 0]);
+    }
+    k
+}
+
+/// The key bytes back out of their escaped form, ending 00 00.
+fn unescape(escaped: &[u8]) -> Res<Vec<u8>> {
+    const BAD: StoreError = StoreError::Corrupt("a keyed index entry");
+    let (body, end) = escaped.split_at(escaped.len().checked_sub(2).ok_or(BAD)?);
+    let mut key = Vec::with_capacity(body.len());
+    let mut bytes = body.iter();
+    while let Some(&byte) = bytes.next() {
+        key.push(byte);
+        if byte == 0 && bytes.next() != Some(&0xFF) {
+            return Err(BAD);
+        }
+    }
+    if end == [0, 0] { Ok(key) } else { Err(BAD) }
+}
+
 /// The sequence number a key holds, `at` bytes in.
 fn seq_at(key: &[u8], at: usize) -> Res<u64> {
     let bytes = key.get(at..at + 8).ok_or(StoreError::Corrupt("an index key cut short"))?;
@@ -44,10 +82,34 @@ impl Index {
 
     /// The indexes with `rows` added. They must be the next rows of the log, in order.
     pub fn extend<D: Dir>(&self, dir: &mut D, rows: &[Row]) -> Res<Index> {
+        self.grow(dir, rows, BTreeMap::new())
+    }
+
+    /// As [`Index::extend`], and each row of a kind that declares keys is also found by them. A kind the schema
+    /// does not know, and a culled row, get the kernel's keys alone; a row the schema knows and cannot read is an
+    /// error, since an index that passed over it would answer wrongly without saying so.
+    pub fn extend_with<D: Dir>(&self, dir: &mut D, schema: &Schema, rows: &[Row]) -> Result<Index, ModelError> {
+        let mut edits = BTreeMap::new();
+        for row in rows {
+            let body = match schema.read(row) {
+                Ok(Read::Event { body, .. }) => body,
+                Ok(Read::Culled) | Err(SchemaError::UnknownKind(_)) => continue,
+                Err(e) => return Err(e.into()),
+            };
+            let Some(keys) = schema.kind(row.kind)?.keys else { continue };
+            for (tag, found_by) in keys(row, &body) {
+                let mut k = keyed_prefix(tag, &found_by, true);
+                k.extend_from_slice(&row.seq.to_be_bytes());
+                edits.insert(k, Some(Vec::new()));
+            }
+        }
+        Ok(self.grow(dir, rows, edits)?)
+    }
+
+    fn grow<D: Dir>(&self, dir: &mut D, rows: &[Row], mut edits: BTreeMap<Vec<u8>, Option<Vec<u8>>>) -> Res<Index> {
         if rows.iter().enumerate().any(|(i, row)| row.seq != self.upto + i as u64) {
             return Err(StoreError::Row("not the next rows of the log"));
         }
-        let mut edits: BTreeMap<Vec<u8>, Option<Vec<u8>>> = BTreeMap::new();
         for row in rows {
             let mut put = |k: Vec<u8>| drop(edits.insert(k, Some(Vec::new())));
             for (role, entity) in &row.roles {
@@ -74,6 +136,31 @@ impl Index {
             }
         }
         Ok(keys)
+    }
+
+    /// The events before `as_of` found by exactly `key` under `tag`, oldest first.
+    pub fn keyed<D: Dir>(&self, dir: &D, tag: u32, key: &[u8], as_of: u64) -> Res<Vec<u64>> {
+        let lo = keyed_prefix(tag, key, true);
+        let hi = [lo.as_slice(), &[0xFF; 9]].concat();
+        Ok(self.keyed_scan(dir, &lo, &hi, as_of)?.into_iter().map(|(_, seq)| seq).collect())
+    }
+
+    /// The events before `as_of` found under `tag` by a key from `from` up to but not including `to`, in the
+    /// order of their keys and then of writing, each with its key. A prefix search is the range from the prefix to
+    /// the prefix with its last byte one higher.
+    pub fn keyed_range<D: Dir>(&self, dir: &D, tag: u32, from: &[u8], to: &[u8], as_of: u64) -> Res<Vec<(Vec<u8>, u64)>> {
+        self.keyed_scan(dir, &keyed_prefix(tag, from, false), &keyed_prefix(tag, to, false), as_of)
+    }
+
+    fn keyed_scan<D: Dir>(&self, dir: &D, lo: &[u8], hi: &[u8], as_of: u64) -> Res<Vec<(Vec<u8>, u64)>> {
+        let mut found = Vec::new();
+        for (k, _) in prolly::range(dir, self.root, lo, hi)? {
+            let seq = seq_at(&k, k.len().saturating_sub(8))?;
+            if seq < as_of {
+                found.push((unescape(&k[5..k.len() - 8])?, seq));
+            }
+        }
+        Ok(found)
     }
 
     /// The events `entity` took part in before `as_of`, oldest first, each with the role it had.
@@ -187,5 +274,138 @@ mod tests {
         assert_eq!(chain.last(), Some(last));
         assert!(chain.windows(2).all(|w| w[0].seq < w[1].seq));
         assert!(why(&log, 3_000).is_err());
+    }
+
+    mod keyed {
+        use super::super::*;
+        use crate::schema::Kind;
+        use annal_det::{Stream, Value};
+        use annal_store::dir::MemDir;
+
+        const NAME: u32 = 1;
+        const CHILD_OF: u32 = 2;
+        const CELL: u32 = 3;
+        const NAMED: u32 = 10;
+        const BORN: u32 = 11;
+        const MOVED: u32 = 12;
+
+        /// A naming is found by the name; version 1 stored it in capitals, version 2 as it is said.
+        fn name_keys(_: &Row, body: &Value) -> Vec<(u32, Vec<u8>)> {
+            match body {
+                Value::Bytes(name) => vec![(NAME, name.clone())],
+                _ => vec![],
+            }
+        }
+
+        fn lower(body: Value) -> Value {
+            match body {
+                Value::Bytes(name) => Value::Bytes(name.to_ascii_lowercase()),
+                other => other,
+            }
+        }
+
+        /// A birth is found by each parent (roles 2 and 3).
+        fn parent_keys(row: &Row, _: &Value) -> Vec<(u32, Vec<u8>)> {
+            row.roles.iter().filter(|(role, _)| *role != 1).map(|(_, parent)| (CHILD_OF, parent.to_be_bytes().to_vec())).collect()
+        }
+
+        /// A move is found by the cell moved to: `[x, y]`.
+        fn cell_keys(_: &Row, body: &Value) -> Vec<(u32, Vec<u8>)> {
+            match body {
+                Value::List(at) => match at.as_slice() {
+                    [Value::Int(x), Value::Int(y)] => vec![(CELL, [(*x as u32).to_be_bytes(), (*y as u32).to_be_bytes()].concat())],
+                    _ => vec![],
+                },
+                _ => vec![],
+            }
+        }
+
+        fn schema() -> Schema {
+            Schema::new(vec![
+                Kind::new(NAMED, "named", &[(1, "bearer")]).then(lower).indexed(name_keys),
+                Kind::new(BORN, "born", &[(1, "child"), (2, "mother"), (3, "father")]).indexed(parent_keys),
+                Kind::new(MOVED, "moved", &[(1, "mover")]).indexed(cell_keys),
+                Kind::new(13, "plain", &[]),
+            ])
+            .unwrap()
+        }
+
+        #[test]
+        fn declared_keys_find_what_a_scan_of_the_log_finds() {
+            let schema = schema();
+            let s = Stream::new(0x4E75, 1);
+            let names: [&[u8]; 8] = [b"an", b"ana", b"anab", b"ana\0b", b"ana\0", b"bo", b"", b"\0\0"];
+            let mut log = Log::open(MemDir::default()).unwrap();
+            // What each row should be found by, worked out as the rows are made.
+            let mut want: Vec<(u32, Vec<u8>, u64)> = Vec::new();
+            for i in 0..3_000u64 {
+                let seq = match s.below(i, 5) {
+                    0 => {
+                        let name = names[s.below(10_000 + i, 8) as usize];
+                        // Half are old rows, stored at version 1 in capitals.
+                        let old = s.below(20_000 + i, 2) == 0;
+                        let payload = if old { Value::List(vec![Value::Int(1), Value::Bytes(name.to_ascii_uppercase())]).encode() } else { schema.write(NAMED, Value::Bytes(name.to_vec())).unwrap() };
+                        let seq = log.append(NAMED, 0, 0, vec![(1, i)], vec![], payload).unwrap();
+                        want.push((NAME, name.to_vec(), seq));
+                        seq
+                    }
+                    1 => {
+                        let (mother, father) = (s.below(30_000 + i, 40), 100 + s.below(40_000 + i, 40));
+                        let seq = log.append(BORN, 0, 0, vec![(1, 1_000 + i), (2, mother), (3, father)], vec![], schema.write(BORN, Value::Nil).unwrap()).unwrap();
+                        want.push((CHILD_OF, mother.to_be_bytes().to_vec(), seq));
+                        want.push((CHILD_OF, father.to_be_bytes().to_vec(), seq));
+                        seq
+                    }
+                    2 => {
+                        let (x, y) = (s.below(50_000 + i, 6) as u32, s.below(60_000 + i, 300) as u32);
+                        let seq = log.append(MOVED, 0, 0, vec![(1, i)], vec![], schema.write(MOVED, Value::List(vec![Value::Int(i64::from(x)), Value::Int(i64::from(y))])).unwrap()).unwrap();
+                        want.push((CELL, [x.to_be_bytes(), y.to_be_bytes()].concat(), seq));
+                        seq
+                    }
+                    // A kind with no keys, and a kind the schema has never heard of.
+                    3 => log.append(13, 0, 0, vec![], vec![], schema.write(13, Value::Nil).unwrap()).unwrap(),
+                    _ => log.append(999, 0, 0, vec![], vec![], vec![1, 2, 3]).unwrap(),
+                };
+                if seq % 700 == 699 {
+                    log.seal().unwrap();
+                }
+            }
+            let rows = log.rows().unwrap();
+            let mut index = Index::EMPTY;
+            for batch in rows.chunks(431) {
+                index = index.extend_with(log.dir_mut(), &schema, batch).unwrap();
+            }
+            assert_eq!(index, Index::EMPTY.extend_with(log.dir_mut(), &schema, &rows).unwrap(), "in batches or at once: one snapshot");
+            // The kernel's own keys are all still there.
+            assert_eq!(index.of_kind(log.dir(), BORN, u64::MAX).unwrap().len(), rows.iter().filter(|r| r.kind == BORN).count());
+
+            let dir = log.dir();
+            for as_of in [0u64, 900, 3_000] {
+                let scan = |tag: u32, pick: &dyn Fn(&[u8]) -> bool| -> Vec<(Vec<u8>, u64)> {
+                    let mut found: Vec<(Vec<u8>, u64)> = want.iter().filter(|(t, k, seq)| *t == tag && *seq < as_of && pick(k)).map(|(_, k, seq)| (k.clone(), *seq)).collect();
+                    found.sort();
+                    found
+                };
+                for name in names {
+                    let exact: Vec<u64> = scan(NAME, &|k| k == name).into_iter().map(|(_, seq)| seq).collect();
+                    assert_eq!(index.keyed(dir, NAME, name, as_of).unwrap(), exact, "name {name:?} as of {as_of}");
+                }
+                // Every name beginning "an": the range from "an" to "ao".
+                assert_eq!(index.keyed_range(dir, NAME, b"an", b"ao", as_of).unwrap(), scan(NAME, &|k| k.starts_with(b"an")));
+                assert_eq!(index.keyed_range(dir, NAME, b"", b"\xFF", as_of).unwrap(), scan(NAME, &|_| true));
+                for parent in [0u64, 7, 39, 100, 139, 500] {
+                    let children: Vec<u64> = scan(CHILD_OF, &|k| k == parent.to_be_bytes()).into_iter().map(|(_, seq)| seq).collect();
+                    assert_eq!(index.keyed(dir, CHILD_OF, &parent.to_be_bytes(), as_of).unwrap(), children, "children of {parent} as of {as_of}");
+                }
+                // Column 3, rows 100 to 199: a box of cells is a range of keys.
+                let (lo, hi) = ([3u32.to_be_bytes(), 100u32.to_be_bytes()].concat(), [3u32.to_be_bytes(), 200u32.to_be_bytes()].concat());
+                assert_eq!(index.keyed_range(dir, CELL, &lo, &hi, as_of).unwrap(), scan(CELL, &|k| k >= lo.as_slice() && k < hi.as_slice()));
+            }
+
+            // A row the schema knows and cannot read stops the index, and says which way it is wrong.
+            let seq = log.append(NAMED, 0, 0, vec![], vec![], Value::List(vec![Value::Int(9), Value::Nil]).encode()).unwrap();
+            let newer = log.rows().unwrap()[seq as usize..].to_vec();
+            assert!(matches!(index.extend_with(log.dir_mut(), &schema, &newer), Err(ModelError::Schema(SchemaError::Newer { .. }))));
+        }
     }
 }
