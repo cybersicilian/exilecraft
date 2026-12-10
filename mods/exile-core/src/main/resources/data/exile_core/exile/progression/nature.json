@@ -6206,7 +6206,7 @@
       "id": "complicated_bees:bee_nest",
       "act": 0,
       "change": "worldgen",
-      "skill": "farming",
+      "skill": "husbandry",
       "level": 1
     },
     {
@@ -8502,6 +8502,20 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:acacia_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:aether_skyroot_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:almond_leaves",
       "act": 0,
       "change": "keep"
@@ -8539,6 +8553,28 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:ancient_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:apricot_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:apricot_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:apricot_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:arolla_pine_branch",
       "act": 0,
       "change": "hide"
@@ -8560,6 +8596,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:arolla_pine_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:aspen_branch",
       "act": 0,
       "change": "hide"
@@ -8579,6 +8622,13 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:aspen_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:avocado_branch",
@@ -8607,6 +8657,20 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:azalea_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:bamboo_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:baobab_branch",
       "act": 0,
       "change": "hide"
@@ -8626,6 +8690,13 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:baobab_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:bayberry_branch",
@@ -8648,10 +8719,24 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:bayberry_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:beryl_crystal",
       "act": 0,
       "change": "keep",
       "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:birch_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
       "level": 1
     },
     {
@@ -8702,6 +8787,20 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:bloodshroom_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:blossom_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:blue_archwood_branch",
       "act": 0,
       "change": "hide"
@@ -8721,6 +8820,43 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:breadfruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:breadfruit_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:breadfruit_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cactus_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:candlenut_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:candlenut_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:candlenut_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:canopy_branch",
@@ -8775,6 +8911,20 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:charred_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cherry_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:chestnut_branch",
       "act": 0,
       "change": "hide"
@@ -8794,6 +8944,20 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:chestnut_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:chorus_specimen_case",
+      "act": 8,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:cinderbloom",
@@ -8831,6 +8995,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:cinnamon_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:coconut_palm_branch",
       "act": 0,
       "change": "hide"
@@ -8850,6 +9021,34 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:coconut_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:corrupt_chorus_specimen_case",
+      "act": 8,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cottonwood_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:crimson_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:critter_jar",
@@ -8883,6 +9082,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:crystal_wood_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:cypress_branch",
       "act": 0,
       "change": "hide"
@@ -8902,6 +9108,20 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:cypress_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:dark_oak_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:darkwood_branch",
@@ -8951,9 +9171,33 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:date_specimen_case",
+      "act": 2,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:dead_canopy_sapling",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:dragonfruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dragonfruit_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dreamwood_specimen_case",
+      "act": 6,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:durian_branch",
@@ -8974,6 +9218,13 @@
       "id": "exile_core:durian_sapling",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:durian_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:earth_slime_leaves",
@@ -9007,6 +9258,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:ebony_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:echo_branch",
       "act": 0,
       "change": "hide"
@@ -9026,6 +9284,13 @@
       "act": 6,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:echo_specimen_case",
+      "act": 6,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:ender_slime_leaves",
@@ -9049,6 +9314,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:enderbark_specimen_case",
+      "act": 8,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:fan_palm_branch",
       "act": 0,
       "change": "hide"
@@ -9068,6 +9340,13 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:fan_palm_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:fig_branch",
@@ -9090,6 +9369,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:fig_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:fir_branch",
       "act": 0,
       "change": "hide"
@@ -9109,6 +9395,13 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:fir_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:flickerroot",
@@ -9190,6 +9483,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:goety_rotten_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:golden_larch_leaves",
       "act": 0,
       "change": "keep"
@@ -9225,6 +9525,36 @@
       "act": 5,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:gooseberry_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:gooseberry_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:gooseberry_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:grapefruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:grapefruit_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:grapefruit_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:gravebell",
@@ -9278,6 +9608,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:greenheart_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:grongle_branch",
       "act": 0,
       "change": "hide"
@@ -9315,6 +9652,47 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:grongle_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:guava_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:guava_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:guava_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:guava_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:guava_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:haunted_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:hawberry_fruit",
       "act": 0,
       "change": "keep"
@@ -9333,6 +9711,13 @@
       "id": "exile_core:hawthorn_branch",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_core:hawthorn_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:hazelnut_leaves",
@@ -9419,6 +9804,28 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:jackfruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:jackfruit_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:jackfruit_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:jungle_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:kiwi_fruit",
       "act": 0,
       "change": "keep"
@@ -9453,6 +9860,13 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:larch_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:large_twilight_oak_sapling",
@@ -9495,6 +9909,28 @@
       "act": 1,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:lime_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:lime_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:lime_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:livingwood_specimen_case",
+      "act": 3,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:loose_coal",
@@ -9547,6 +9983,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:lychee_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:macadamia_leaves",
       "act": 0,
       "change": "keep"
@@ -9590,6 +10033,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:mango_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:mangosteen_branch",
       "act": 0,
       "change": "hide"
@@ -9608,6 +10058,20 @@
       "id": "exile_core:mangosteen_sapling",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:mangosteen_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:mangrove_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:maple_branch",
@@ -9636,6 +10100,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:maple_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:marsh_branch",
       "act": 0,
       "change": "hide"
@@ -9655,6 +10126,13 @@
       "act": 3,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:marsh_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:mature_redwood_sapling",
@@ -9681,6 +10159,13 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:meadow_pine_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:mushgloom_branch",
@@ -9751,6 +10236,55 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:nut_specimen_case",
+      "act": 3,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:nutmeg_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:nutmeg_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:nutmeg_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:olive_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:olive_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:olive_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:olive_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:olive_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:orange_fruit",
       "act": 0,
       "change": "keep"
@@ -9803,6 +10337,55 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:palm_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:papaya_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:papaya_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:papaya_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:pawpaw_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:peach_branch",
       "act": 0,
       "change": "hide"
@@ -9821,6 +10404,13 @@
       "id": "exile_core:peach_sapling",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:peach_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:peanut_leaves",
@@ -9859,6 +10449,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:pear_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:pecan_leaves",
       "act": 0,
       "change": "keep"
@@ -9890,6 +10487,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:pewen_specimen_case",
+      "act": 2,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:pistachio_leaves",
       "act": 0,
       "change": "keep"
@@ -9904,6 +10508,21 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:plum_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:plum_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:plum_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:puff_mushroom_branch",
@@ -9997,6 +10616,21 @@
       "level": 1
     },
     {
+      "id": "exile_core:rambutan_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rambutan_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rambutan_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:red_archwood_branch",
       "act": 0,
       "change": "hide"
@@ -10052,6 +10686,13 @@
       "id": "exile_core:redwood_sapling",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:redwood_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:rooty_aether_dirt",
@@ -10315,6 +10956,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:sepia_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:sepia_wart",
       "act": 0,
       "change": "keep"
@@ -10394,445 +11042,26 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:spruce_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:birch_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:jungle_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:acacia_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:dark_oak_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:mangrove_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:cherry_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:bamboo_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:crimson_specimen_case",
+      "id": "exile_core:smogstem_specimen_case",
       "act": 4,
       "change": "keep",
       "skill": "curating",
       "level": 1
     },
     {
-      "id": "exile_core:warped_specimen_case",
-      "act": 4,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:redwood_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:pear_specimen_case",
+      "id": "exile_core:soursop_fruit",
       "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
+      "change": "keep"
     },
     {
-      "id": "exile_core:peach_specimen_case",
+      "id": "exile_core:soursop_leaves",
       "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
+      "change": "keep"
     },
     {
-      "id": "exile_core:hawthorn_specimen_case",
+      "id": "exile_core:soursop_sapling",
       "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:lychee_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:mango_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:mangosteen_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:durian_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:bayberry_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:fig_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:olive_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:pawpaw_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:guava_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:starfruit_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:aether_skyroot_specimen_case",
-      "act": 5,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:pewen_specimen_case",
-      "act": 2,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:thornwood_specimen_case",
-      "act": 6,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:arolla_pine_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:maple_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:palm_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:aspen_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:baobab_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:cactus_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:chestnut_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:cypress_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:ebony_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:fan_palm_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:fir_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:larch_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:swamp_cypress_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:swamp_oak_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:dreamwood_specimen_case",
-      "act": 6,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:livingwood_specimen_case",
-      "act": 3,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:echo_specimen_case",
-      "act": 6,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:cinnamon_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:coconut_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:nut_specimen_case",
-      "act": 3,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:sepia_specimen_case",
-      "act": 4,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:chorus_specimen_case",
-      "act": 8,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:corrupt_chorus_specimen_case",
-      "act": 8,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:haunted_specimen_case",
-      "act": 5,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:marsh_specimen_case",
-      "act": 5,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:goety_rotten_specimen_case",
-      "act": 5,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:windswept_specimen_case",
-      "act": 5,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:cottonwood_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:willow_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:charred_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:meadow_pine_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:ancient_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:azalea_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:blossom_specimen_case",
-      "act": 0,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:date_specimen_case",
-      "act": 2,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
+      "change": "keep"
     },
     {
       "id": "exile_core:spawn_rotten_specimen_case",
@@ -10842,57 +11071,8 @@
       "level": 1
     },
     {
-      "id": "exile_core:bloodshroom_specimen_case",
-      "act": 4,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:enderbark_specimen_case",
-      "act": 8,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:greenheart_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:tconstruct_skyroot_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:crystal_wood_specimen_case",
-      "act": 1,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:grongle_specimen_case",
-      "act": 4,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:smogstem_specimen_case",
-      "act": 4,
-      "change": "keep",
-      "skill": "curating",
-      "level": 1
-    },
-    {
-      "id": "exile_core:wigglewood_specimen_case",
-      "act": 4,
+      "id": "exile_core:specimen_case",
+      "act": 0,
       "change": "keep",
       "skill": "curating",
       "level": 1
@@ -10902,6 +11082,40 @@
       "act": 0,
       "change": "keep",
       "skill": "mining"
+    },
+    {
+      "id": "exile_core:spruce_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:starfruit_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:starfruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:starfruit_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:starfruit_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:starfruit_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:stripped_arolla_pine_branch",
@@ -11034,6 +11248,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_guava_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_hawthorn_branch",
       "act": 0,
       "change": "hide"
@@ -11079,7 +11298,17 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_olive_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_palm_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_pawpaw_branch",
       "act": 0,
       "change": "hide"
     },
@@ -11130,6 +11359,11 @@
     },
     {
       "id": "exile_core:stripped_smogstem_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_starfruit_branch",
       "act": 0,
       "change": "hide"
     },
@@ -11199,6 +11433,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:swamp_cypress_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:swamp_oak_branch",
       "act": 0,
       "change": "hide"
@@ -11220,6 +11461,35 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:swamp_oak_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:tamarind_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:tamarind_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:tamarind_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:tconstruct_skyroot_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:thieves_mango_leaves",
       "act": 0,
       "change": "keep"
@@ -11234,6 +11504,13 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:thornwood_specimen_case",
+      "act": 6,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:twilight_mangrove_branch",
@@ -11336,6 +11613,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:warped_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:wigglewood_branch",
       "act": 0,
       "change": "hide"
@@ -11355,6 +11639,13 @@
       "act": 4,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wigglewood_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:wild_bayberry_sapling",
@@ -11388,6 +11679,11 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_guava_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:wild_guava_seed",
@@ -11440,10 +11736,20 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_olive_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_olive_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_pawpaw_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:wild_pawpaw_seed",
@@ -11474,10 +11780,22 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_starfruit_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_starfruit_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:willow_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:windswept_branch",
@@ -11499,6 +11817,13 @@
       "act": 5,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:windswept_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:yellow_maple_leaves",
@@ -11672,6 +11997,20 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:cassiterite_cluster",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 5
+    },
+    {
+      "id": "exile_wilderness:cassiterite_druse",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 5
+    },
+    {
       "id": "exile_wilderness:cassiterite_ore",
       "act": 1,
       "change": "keep"
@@ -11743,6 +12082,46 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:chiseled_petrified_wood",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_petrified_wood",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_petrified_wood_slab",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_petrified_wood_stairs",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_petrified_wood_wall",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
       "id": "exile_wilderness:coppice_stool",
       "act": 0,
       "change": "keep"
@@ -11751,6 +12130,22 @@
       "id": "exile_wilderness:core_seam",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:cracked_petrified_wood_bricks",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cut_petrified_wood",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
     },
     {
       "id": "exile_wilderness:death_cap",
@@ -12003,6 +12398,13 @@
       "change": "hide"
     },
     {
+      "id": "exile_wilderness:gold_quartz_druse",
+      "act": 2,
+      "change": "keep",
+      "skill": "mining",
+      "level": 10
+    },
+    {
       "id": "exile_wilderness:guava_boat",
       "act": 0,
       "change": "keep"
@@ -12173,6 +12575,20 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:hematite_druse",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 5
+    },
+    {
+      "id": "exile_wilderness:hematite_rose",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 5
+    },
+    {
       "id": "exile_wilderness:ink_cap",
       "act": 0,
       "change": "keep"
@@ -12271,6 +12687,13 @@
       "id": "exile_wilderness:lychee_wood",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:malachite_druse",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
     },
     {
       "id": "exile_wilderness:mango_boat",
@@ -12451,6 +12874,21 @@
       "id": "exile_wilderness:mirage_lily",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mossy_petrified_wood_bricks",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:native_copper",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
     },
     {
       "id": "exile_wilderness:nightglory",
@@ -12833,6 +13271,86 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:petrified_wood_brick_slab",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_brick_stairs",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_brick_wall",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_bricks",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_pillar",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_shingles",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_tile_slab",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_tile_stairs",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_tile_wall",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_tiles",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
       "id": "exile_wilderness:polished_chalk",
       "act": 0,
       "change": "keep",
@@ -12862,6 +13380,38 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_petrified_wood",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_petrified_wood_slab",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_petrified_wood_stairs",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_petrified_wood_wall",
+      "act": 7,
+      "change": "hook",
+      "skill": "construction",
+      "level": 46,
       "station": "exile:masonry_table"
     },
     {
@@ -13015,9 +13565,23 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:smithsonite_druse",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 5
+    },
+    {
       "id": "exile_wilderness:soulwick",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:sphalerite_cluster",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 5
     },
     {
       "id": "exile_wilderness:spore_paper",
@@ -13316,6 +13880,13 @@
       "change": "keep",
       "skill": "farming",
       "level": 1
+    },
+    {
+      "id": "exile_wilderness:wire_gold",
+      "act": 2,
+      "change": "keep",
+      "skill": "mining",
+      "level": 10
     },
     {
       "id": "exile_wilderness:wispbell",

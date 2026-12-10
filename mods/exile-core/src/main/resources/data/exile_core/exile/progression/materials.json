@@ -1886,8 +1886,11 @@
     },
     {
       "id": "chemlib:copper_i_oxide_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "oritech:refinery_block"
     },
     {
       "id": "chemlib:copper_i_sulfide",
@@ -3202,8 +3205,11 @@
     },
     {
       "id": "chemlib:nickel_oxide_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "oritech:refinery_block"
     },
     {
       "id": "chemlib:nickel_plate",
@@ -4344,8 +4350,9 @@
     },
     {
       "id": "chemlib:sulfuric_acid",
-      "act": 3,
-      "change": "hide"
+      "act": 1,
+      "change": "keep",
+      "station": "exile_core:scrubber"
     },
     {
       "id": "chemlib:sulfuric_acid_bucket",
@@ -4625,7 +4632,8 @@
     {
       "id": "chemlib:tungsten_dust",
       "act": 9,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:crushing_wheel"
     },
     {
       "id": "chemlib:tungsten_ingot",
@@ -6613,6 +6621,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:starglass",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:starglass_shard",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ultramarine",
       "act": 7,
       "change": "recipe",
@@ -8226,7 +8244,7 @@
     {
       "id": "tfmg:factory_floor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5
     },

@@ -4,6 +4,14 @@
     {
       "id": "garnished:nut_sapling",
       "required": false
+    },
+    {
+      "id": "iceandfire:dreadwood_sapling",
+      "required": false
+    },
+    {
+      "id": "vampirism:cursed_spruce_sapling",
+      "required": false
     }
   ]
 }

@@ -438,7 +438,7 @@
     {
       "id": "superbwarfare:defuser",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering"
     },
     {

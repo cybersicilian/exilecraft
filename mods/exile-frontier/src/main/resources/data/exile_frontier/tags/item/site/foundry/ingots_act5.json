@@ -37,6 +37,10 @@
       "required": false
     },
     {
+      "id": "iceandfire:ghost_ingot",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:pyrium_ingot",
       "required": false
     },

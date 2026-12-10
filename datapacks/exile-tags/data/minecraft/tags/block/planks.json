@@ -2,6 +2,18 @@
   "replace": false,
   "values": [
     {
+      "id": "burnt:burnt_bamboo_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_planks",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dreadwood_planks",
+      "required": false
+    },
+    {
       "id": "immersive_weathering:charred_planks",
       "required": false
     }

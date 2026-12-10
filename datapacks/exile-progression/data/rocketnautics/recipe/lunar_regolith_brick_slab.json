@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rocketnautics"
+    }
+  ],
   "category": "building",
   "group": "lunar_regolith_brick_slab",
   "key": {

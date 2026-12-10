@@ -12,6 +12,15 @@
 	blacklist = [
 		# unload.py begin (generated from the ledger, #1105)
 		# Wood types whose planks the ledger cuts, merges, or hides for a named replacement
+		"burnt:sooty_acacia",
+		"burnt:sooty_birch",
+		"burnt:sooty_cherry",
+		"burnt:sooty_dark_oak",
+		"burnt:sooty_jungle",
+		"burnt:sooty_mangrove",
+		"burnt:sooty_oak",
+		"burnt:sooty_pale_oak",
+		"burnt:sooty_spruce",
 		"crabbersdelight:palm",
 		"goety:compacted_pine",
 		"goety:pine",
@@ -104,6 +113,17 @@
 		"mcwwindows:pane_window",
 		# unload.py begin (generated from the ledger, #1105)
 		# Entry sets whose vanilla-wood originals the ledger cuts, or hides for a named replacement
+		"burnt:smoldering_leaves",
+		"burnt:sooty_fence",
+		"burnt:sooty_fence_gate",
+		"burnt:sooty_log",
+		"burnt:sooty_planks",
+		"burnt:sooty_slab",
+		"burnt:sooty_stairs",
+		"burnt:sooty_stripped_log",
+		"burnt:sooty_stripped_wood",
+		"burnt:sooty_wood",
+		"create_things_and_misc:sail",
 		"fishofthieves:copper_frame_fish_plaque",
 		"fishofthieves:fish_plaque",
 		"fishofthieves:gilded_fish_plaque",

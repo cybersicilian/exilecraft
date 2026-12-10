@@ -82,7 +82,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:pineapple",
+          "name": "fruitsdelight:pineapple",
           "weight": 3
         },
         {
@@ -294,7 +294,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:pineapple",
+          "name": "fruitsdelight:pineapple",
           "weight": 3
         },
         {
@@ -530,7 +530,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:pineapple",
+          "name": "fruitsdelight:pineapple",
           "weight": 3
         },
         {
@@ -793,7 +793,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:pineapple",
+          "name": "fruitsdelight:pineapple",
           "weight": 3
         },
         {
@@ -1079,7 +1079,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:pineapple",
+          "name": "fruitsdelight:pineapple",
           "weight": 3
         },
         {

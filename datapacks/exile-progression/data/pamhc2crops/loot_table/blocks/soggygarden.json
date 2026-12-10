@@ -1,0 +1,98 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "function": "minecraft:explosion_decay"
+    },
+    {
+      "enchantment": "minecraft:fortune",
+      "formula": "minecraft:uniform_bonus_count",
+      "function": "minecraft:apply_bonus",
+      "parameters": {
+        "bonusMultiplier": 2
+      }
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "expandeddelight:asparagus"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fruitsdelight:blueberry"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:brusselsproutitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:candleberryitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bloomingnature:cattail"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:flax"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expandeddelight:cranberries"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vinery:white_grape"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:jicamaitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:kaleitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hexalia:lotus_flower"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:milletitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:mulberryitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:okraitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:rice"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:spiceleafitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:tomatilloitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:waterchestnutitem"
+        }
+      ],
+      "name": "soggygarden0",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "pamhc2crops:blocks/soggygarden"
+}

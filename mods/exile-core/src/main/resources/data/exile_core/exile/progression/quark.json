@@ -3018,10 +3018,10 @@
     },
     {
       "id": "quark:ender_watcher",
-      "act": 1,
+      "act": 4,
       "change": "hook",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -6260,10 +6260,10 @@
     },
     {
       "id": "quark:redstone_randomizer",
-      "act": 1,
+      "act": 3,
       "change": "hook",
       "skill": "engineering",
-      "level": 5,
+      "level": 15,
       "station": "exile:workbench"
     },
     {

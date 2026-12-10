@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:blueberry_bush",
+      "required": false
+    }
+  ]
+}

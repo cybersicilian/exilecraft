@@ -1,8 +1,0 @@
-{
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
-    }
-  ],
-  "_comment": "Cut (#2505): the Demon Realm opens from Ars ritual tablets (exile_core:ritual_edge_breach, exile_core:ritual_hell_highway)."
-}

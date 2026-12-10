@@ -1,0 +1,82 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "function": "minecraft:explosion_decay"
+    },
+    {
+      "enchantment": "minecraft:fortune",
+      "formula": "minecraft:uniform_bonus_count",
+      "function": "minecraft:apply_bonus",
+      "parameters": {
+        "bonusMultiplier": 2
+      }
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "culturaldelights:agave"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "garnished:prickly_pear"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "garnished:prickly_pear"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "createcafe:cassava_root"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:chiaitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:chickpeaitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expandeddelight:chili_pepper"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:corn"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:lentilitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "garnished:prickly_pear"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sugar_cane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:flax"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:yuccaitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:wolfberryitem"
+        }
+      ],
+      "name": "aridgarden0",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "pamhc2crops:blocks/aridgarden"
+}

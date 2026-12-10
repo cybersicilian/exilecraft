@@ -5,6 +5,14 @@
       "required": false
     },
     {
+      "id": "exile_tinkers:gun_barrel_cast",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:gun_barrel_sand_cast",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:gun_lock",
       "required": false
     },

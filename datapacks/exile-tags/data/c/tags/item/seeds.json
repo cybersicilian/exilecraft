@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:seeds/bokchoy",
+      "required": false
+    },
+    {
+      "id": "#c:seeds/oat",
+      "required": false
+    },
+    {
+      "id": "#c:seeds/papyrus",
+      "required": false
+    },
+    {
+      "id": "#c:seeds/pea",
+      "required": false
+    }
+  ]
+}

@@ -14,6 +14,10 @@
       "required": false
     },
     {
+      "id": "#c:dusts/ash",
+      "required": false
+    },
+    {
       "id": "#c:dusts/calcium_hydroxide",
       "required": false
     },
@@ -34,7 +38,15 @@
       "required": false
     },
     {
+      "id": "#c:dusts/copper_i_oxide",
+      "required": false
+    },
+    {
       "id": "#c:dusts/ender_pearl",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/fulgurium",
       "required": false
     },
     {
@@ -58,7 +70,15 @@
       "required": false
     },
     {
+      "id": "#c:dusts/nickel_oxide",
+      "required": false
+    },
+    {
       "id": "#c:dusts/niter",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/nullium",
       "required": false
     },
     {
@@ -86,6 +106,14 @@
       "required": false
     },
     {
+      "id": "#c:dusts/prismium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/pyrrhium",
+      "required": false
+    },
+    {
       "id": "#c:dusts/resonium",
       "required": false
     },
@@ -94,7 +122,19 @@
       "required": false
     },
     {
+      "id": "#c:dusts/sodium_hydroxide",
+      "required": false
+    },
+    {
       "id": "#c:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/tensium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/thorium",
       "required": false
     },
     {

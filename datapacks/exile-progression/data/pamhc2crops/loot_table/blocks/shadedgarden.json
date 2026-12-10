@@ -1,0 +1,94 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "function": "minecraft:explosion_decay"
+    },
+    {
+      "enchantment": "minecraft:fortune",
+      "formula": "minecraft:uniform_bonus_count",
+      "function": "minecraft:apply_bonus",
+      "parameters": {
+        "bonusMultiplier": 2
+      }
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "culturaldelights:beans"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:blackberryitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ubesdelight:garlic"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:flax"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:leekitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farm_and_charm:wild_nettle"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:radishitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:rhubarbitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:scallionitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:spiceleafitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expandeddelight:sweet_potato"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "herbalbrews:green_tea_leaf"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "farmersdelight:tomato"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_wilderness:truffle"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:turnipitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:whitemushroomitem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pamhc2crops:zucchiniitem"
+        }
+      ],
+      "name": "shadedgarden0",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "pamhc2crops:blocks/shadedgarden"
+}

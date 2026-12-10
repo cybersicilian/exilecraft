@@ -1395,6 +1395,83 @@
       ]
     },
     {
+      "entity": "the_sift:singer",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:echo_golem",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:dark_sniffer",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:blub",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:seedling",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:nester",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:pollinator",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:slabber",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:nuzzle",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:stalker",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "the_sift:scavenger",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
       "entity": "undergarden:rotling",
       "levels": [
         280,
