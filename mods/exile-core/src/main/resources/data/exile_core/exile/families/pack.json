@@ -8969,7 +8969,7 @@
               "item": "tconstruct:molten_tin_bucket"
             },
             "tinkers_material": {
-              "open": "#1827"
+              "cut": "a machine metal, not a Tinkers material (docs/progression/material-roles.md: solder and plating, bronze's other half; DESIGN-CALLS Remaining mod metals #934, Tinkers metal members #1827)"
             },
             "casts": {
               "recipe": "tconstruct:smeltery/casting/metal/tin/ingot_gold_cast"
@@ -9072,7 +9072,7 @@
               "item": "tconstruct:molten_zinc_bucket"
             },
             "tinkers_material": {
-              "open": "#1827"
+              "cut": "a machine metal, not a Tinkers material (docs/progression/material-roles.md: brass's other half; DESIGN-CALLS Remaining mod metals #934, Tinkers metal members #1827)"
             },
             "casts": {
               "recipe": "tconstruct:smeltery/casting/metal/zinc/ingot_gold_cast"
@@ -9687,7 +9687,7 @@
               "item": "tconstruct:molten_brass_bucket"
             },
             "tinkers_material": {
-              "open": "#1827"
+              "cut": "a machine metal, not a Tinkers material (docs/progression/material-roles.md: Create's precision tier; DESIGN-CALLS Remaining mod metals #934, Tinkers metal members #1827)"
             },
             "casts": {
               "recipe": "tconstruct:smeltery/casting/metal/brass/ingot_gold_cast"
@@ -9875,13 +9875,13 @@
               "open": "#1826"
             },
             "molten": {
-              "open": "#1827"
+              "item": "createbigcannons:molten_cast_iron_bucket"
             },
             "tinkers_material": {
-              "open": "#1827"
+              "data": "tinkering/tconstruct:materials/definition/pig_iron"
             },
             "casts": {
-              "open": "#1827"
+              "recipe": "tconstruct:smeltery/casting/metal/pig_iron/ingot_gold_cast"
             },
             "cut": {
               "open": "#1826"

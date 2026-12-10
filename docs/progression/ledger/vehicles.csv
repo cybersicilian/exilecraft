@@ -209,7 +209,7 @@ createbigcannons,createbigcannons:molten_bronze*,Molten Bronze,fluid,3,Merged,,,
 createbigcannons,createbigcannons:cast_iron_ingot,Cast Iron Ingot,item,1,Merged,,,,merge,datapack,"#c:ingots/cast_iron (one cast iron, materials family)",Almost Unified picks the one item; CBC's own alloy recipe for it removed
 createbigcannons,createbigcannons:cast_iron_block,Block of Cast Iron,block,1,Merged,,,,merge,datapack,#c:storage_blocks/cast_iron,
 createbigcannons,createbigcannons:cast_iron_nugget,Cast Iron nugget or scrap,item,1,Merged,,,,merge,datapack,#c:nuggets/cast_iron,Boring scrap loot drops this item; Almost Unified should swap it
-createbigcannons,createbigcannons:molten_cast_iron*,Molten Cast Iron,fluid,1,Merged,,,,merge,datapack,"#c:molten_cast_iron (one molten cast iron, materials family)",Same fluid tag as Tinkers' molten metal
+createbigcannons,createbigcannons:molten_cast_iron*,Molten Cast Iron,fluid,1,"Cast iron melted in the smeltery (90 mB an ingot) or Create's heated mixer",,,,keep,datapack,,"The pack's one molten cast iron (frameworks fluid:c:molten_cast_iron): Tinkers' cast iron material (pig iron renamed), smeltery melting and casting and Create's pour all use it, so its bucket shows; the metal family's molten cast iron (#1827)"
 createbigcannons,createbigcannons:steel_ingot,Steel Ingot,item,4,Merged,,,,merge,datapack,"#c:ingots/steel (one steel, materials family)",Almost Unified picks the one item; CBC's own alloy recipe for it removed
 createbigcannons,createbigcannons:steel_block,Block of Steel,block,4,Merged,,,,merge,datapack,#c:storage_blocks/steel,
 createbigcannons,createbigcannons:steel_scrap,Steel nugget or scrap,item,4,Merged,,,,merge,datapack,#c:nuggets/steel,Boring scrap loot drops this item; Almost Unified should swap it

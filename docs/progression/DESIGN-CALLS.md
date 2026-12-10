@@ -11691,3 +11691,16 @@ are spared). The roster in wreck-and-passives.md matches the plans. Rows changed
 
 Options were: (a) copy each roster row into its plan as written; (b) fold each in and change the rows a plan's
 counterplay or arena contradicts. Default applied: (b). Ian can overrule any row.
+
+## Tinkers metal members: tin, zinc, brass, cast iron (2026-12-09, agent defaults, #1827)
+
+1. **Tin, zinc and brass get no Tinkers material.** Their roles are machine roles (material-roles.md: tin is solder,
+   plating and bronze's other half; zinc is brass's other half; brass is Create's precision tier), and #934 already
+   settled brass as a machine metal. A Tinkers head with only stats would be a stat-only tier, a collision. Their
+   `tinkers_material` members are cut with that reason; their molten metal and casts stay.
+2. **Cast iron is Tinkers' pig iron** (#934), so its members are filled from what is built: the material
+   `tconstruct:pig_iron` (named Cast Iron), Big Cannons' `molten_cast_iron` (the one cast iron fluid every melt,
+   cast and pour already uses) and the smeltery's ingot cast to `tfmg:cast_iron_ingot`. The fluid's ledger row was
+   `merge`, which hid its bucket though nothing replaces it; it is `keep` now.
+   Options were: (a) as above; (b) give tin and zinc materials with a verb each. Default applied: (a).
+

@@ -15758,14 +15758,6 @@
       "required": false
     },
     {
-      "id": "createbigcannons:molten_cast_iron",
-      "required": false
-    },
-    {
-      "id": "createbigcannons:molten_cast_iron_bucket",
-      "required": false
-    },
-    {
       "id": "createbigcannons:molten_steel",
       "required": false
     },
