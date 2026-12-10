@@ -23,5 +23,6 @@
     "exile_core:apiary/twisted"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

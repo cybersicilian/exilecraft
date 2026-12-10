@@ -23,5 +23,6 @@
     "exile_core:glyphcraft/archmage"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

@@ -27,5 +27,6 @@
   "notes": {},
   "flags": {
     "resonance": "exile_core:botany/mana_pool"
-  }
+  },
+  "shared": {}
 }

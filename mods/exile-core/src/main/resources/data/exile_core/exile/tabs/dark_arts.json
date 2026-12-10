@@ -23,5 +23,6 @@
     "exile_core:dark_arts/flight"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

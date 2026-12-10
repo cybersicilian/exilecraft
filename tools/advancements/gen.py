@@ -283,6 +283,9 @@ def build_criteria(sources, after, any_of, titles):
     return crit, reqs, says
 
 
+SHARED_NOTE = {"town": " (Shared: the whole town closes this together.)"}
+
+
 def required(t):
     return [qual(t, nid) for nid, n in t.get("nodes", {}).items() if n.get("required", True)]
 
@@ -334,7 +337,7 @@ def generate(tabs, problems):
         side = {"root": root_id}
         if is_act:
             side["act"] = act
-        side.update({"nodes": [], "required": required(t), "notes": {}, "flags": {}})
+        side.update({"nodes": [], "required": required(t), "notes": {}, "flags": {}, "shared": {}})
         for nid, n in t.get("nodes", {}).items():
             node_id, key = qual(t, nid), f"{mod}.adv.{tab}.{nid}"
             frame = n.get("frame", "task")
@@ -354,7 +357,10 @@ def generate(tabs, problems):
                 namespaces(t, n["icon"], n.get("criteria", []), gives), parent, disp, crit, reqs, reward,
                 n.get("exists", [])))
             lang[mod][key] = n.get("title", "")
-            lang[mod][key + ".desc"] = n.get("description", "")
+            kind = n.get("shared", t.get("shared"))   # a group closes it for all its members (#262)
+            lang[mod][key + ".desc"] = n.get("description", "") + (SHARED_NOTE.get(kind, "") if kind else "")
+            if kind:
+                side["shared"][node_id] = kind
             lang[mod].update({labels.key(node_id, name): say for name, say in says.items()})
             side["nodes"].append(node_id)
             if n.get("notes"):

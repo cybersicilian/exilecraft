@@ -38,6 +38,8 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.town.MoodModifiers.register(com.cybersicilian.exile_commons.town.Affinities::offset);
         com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.TownLessons()); // paid lessons (docs/station-work.md)
         com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.HireTalk()); // hire for a day (#2508)
+        com.cybersicilian.exile_core.progress.ProgressGroups.register("town", p -> com.cybersicilian.exile_commons.world.SettlementData
+                .get(p.getServer()).townAt(p.serverLevel(), p.blockPosition()).map(t -> t.settlement.id.toString())); // shared nodes (#262)
         com.cybersicilian.exile_commons.world.RefusalNotes.init(); // refusals as Ledger objectives (#26)
         com.cybersicilian.exile_commons.world.HiredHands.init();   // hired hands follow, fight and report their death (#2508)
         com.cybersicilian.exile_commons.world.Escorts.init();   // townsfolk hired to lead you somewhere and walk home (#2764)

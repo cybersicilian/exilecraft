@@ -29,5 +29,6 @@
     "exile_core:critters/wraptor"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

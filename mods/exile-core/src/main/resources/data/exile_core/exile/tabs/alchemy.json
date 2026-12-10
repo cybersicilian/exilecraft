@@ -33,5 +33,6 @@
     "exile_core:alchemy/nog"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

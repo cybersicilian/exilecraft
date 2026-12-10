@@ -43,5 +43,6 @@
   "flags": {
     "me_network": "exile_frontier:ender_dragon/network",
     "hardmode": "exile_frontier:ender_dragon/dragon_falls"
-  }
+  },
+  "shared": {}
 }

@@ -31,5 +31,6 @@
     "exile_core:fields/supremium"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

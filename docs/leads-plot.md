@@ -62,6 +62,13 @@ A party is two to eight players who share one Leads book. It is ours, built on t
 Code: a party store (SavedData keyed by party id) beside `LeadsSaved`; `LeadProgress` reads the party's record when
 the player is in one. Tracked in [#262](https://github.com/cybersicilian/exilecraft/issues/262).
 
+**Town-shared nodes (#262, 2026-12-09):** `"shared": "town"` on a node (or a tab) in `tools/advancements/tabs/` makes the
+town close it for everyone: `ProgressGroups` (exile-core, a SavedData) keeps each group's members and earned nodes;
+Exile Commons names the `town` kind (the settlement a player stands in, so whoever has stood in town is a member).
+Earning one awards it to online members at once and to the others on login; joining merges both sides. The page
+marks it "(Shared: the whole town closes this together.)". Only `commons/founding` is marked so far; party-shared
+boss chapters would register another kind. Not compiled or booted yet.
+
 ---
 
 # Act chapters

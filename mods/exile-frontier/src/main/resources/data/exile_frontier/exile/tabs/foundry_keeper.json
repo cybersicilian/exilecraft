@@ -45,5 +45,6 @@
       "exile_frontier:descent_sealed"
     ]
   },
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }

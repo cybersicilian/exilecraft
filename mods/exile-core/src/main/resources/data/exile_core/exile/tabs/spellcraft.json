@@ -27,5 +27,6 @@
     "exile_core:spellcraft/netherite_book"
   ],
   "notes": {},
-  "flags": {}
+  "flags": {},
+  "shared": {}
 }
