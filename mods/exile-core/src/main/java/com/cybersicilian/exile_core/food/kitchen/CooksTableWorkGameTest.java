@@ -130,4 +130,48 @@ public final class CooksTableWorkGameTest {
             helper.assertTrue(took <= cookTicks + walk + 5, "both in one dish's time plus the walk: " + took);
         });
     }
+
+    /** A prep appliance touching the table (a crafting table is in {@code exile_core:kitchen/prep}). */
+    private static final BlockPos BOARD = new BlockPos(1, 1, 2);
+
+    /**
+     * Prep then pot (#2856): a dish that needs both is prepared at the board, carried on to the pot and cooked there,
+     * one Jobs row showing both work stages; the two share the dish's whole time (never less), and it is served in that
+     * time plus the courier's three legs.
+     */
+    @GameTest(template = "empty", timeoutTicks = 800)
+    public static void aPrepThenPotDishRunsBothStagesInItsWholeTime(GameTestHelper helper) {
+        WorkshopRecipes.Recipe r = new WorkshopRecipes.Recipe("kitchen",
+                ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "test/prepped_kelp"), Items.DRIED_KELP, 1, List.of(),
+                List.of(new WorkshopRecipes.Ingredient("kelp", s -> s.is(Items.KELP), 2, Items.KELP, null)),
+                List.of(Dish.PREP, "pot"), 0, POT_SECONDS, 0, 0.0, List.of(), 0, 0, Map.of());
+        KitchenRecipes.INSTANCE.putForTest(r);
+        helper.setBlock(TABLE, ExileFood.COOKS_TABLE.get().defaultBlockState());
+        helper.setBlock(BOARD, Blocks.CRAFTING_TABLE.defaultBlockState());
+        helper.setBlock(POT_A, Blocks.CAULDRON.defaultBlockState());
+        helper.setBlock(IN, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.IN));
+        ((WorkCrateBlockEntity) helper.getBlockEntity(IN)).setItem(0, new ItemStack(Items.KELP, 2));
+        CooksTableBlockEntity be = (CooksTableBlockEntity) helper.getBlockEntity(TABLE);
+        Worker cook = Worker.mob(helper.spawn(EntityType.ARMOR_STAND, new BlockPos(3, 1, 3)),
+                skill -> skill == Skill.COOKING ? COOK_LEVEL : 1, stack -> stack);
+        helper.assertTrue(be.start(cook, r), "the dish starts");
+        Dish d = be.dishes().getFirst();
+        BlockPos table = helper.absolutePos(TABLE), board = helper.absolutePos(BOARD), pot = helper.absolutePos(POT_A);
+        helper.assertTrue(d.route.size() == 2 && d.route.get(0).at().equals(board) && d.station.equals(pot),
+                "prepared at the board, cooked in the pot: " + d.route);
+        List<com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Job> jobs = new KitchenPanel(be).jobs();
+        long works = jobs.isEmpty() ? 0 : jobs.getFirst().chips().stream().filter(c -> c.kind() == ProcessJob.Kind.WORK).count();
+        helper.assertTrue(jobs.size() == 1 && works == 2, "one row with both stages, got " + jobs.size() + " rows, " + works + " work chips");
+        int cookTicks = (int) Math.ceil(Kitchen.cookSeconds(POT_SECONDS, KitchenScanner.scan(helper.getLevel(), be.getBlockPos()),
+                ExileFood.CFG) * 20);
+        helper.assertTrue(d.cookTotal() == cookTicks, "the two stages share the whole time " + cookTicks + ", got " + d.cookTotal());
+        int walk = Courier.ticks(table, board) + Courier.ticks(board, pot) + Courier.ticks(pot, table);
+        long start = helper.getTick();
+        helper.succeedWhen(() -> {
+            helper.assertTrue(!be.ready().isEmpty() && be.dishes().isEmpty(), "the dish is served onto the table");
+            long took = helper.getTick() - start;
+            helper.assertTrue(took >= cookTicks, "never faster than by hand: " + took + " < " + cookTicks);
+            helper.assertTrue(took <= cookTicks + walk + 5, "its time plus the three legs: " + took);
+        });
+    }
 }

@@ -89,14 +89,17 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
         return be.dishes().stream().map(d -> new StageBoard.Entry<>(d, d.job)).toList();
     }
 
-    /** The Jobs band: a row per dish, its stages carry out, cook at its appliance, carry back, serve; a click ghosts the appliance. */
+    /**
+     * The Jobs band: a row per dish, its stages carry out, prep (when it has a prep appliance), carry on, cook at its
+     * appliance, carry back, serve (#2856); a click ghosts the appliance it is at or going to.
+     */
     @Override
     public List<MachinePanel.Job> jobs() {
         return HubBoard.jobs(entries(), new HubBoard.Lookups<Dish>(
                 d -> result(d),
-                d -> d.station,
+                Dish::at,
                 (d, chip) -> switch (chip.kind()) {
-                    case WORK -> new ItemStack(be.getLevel() == null ? Blocks.AIR : be.getLevel().getBlockState(d.station).getBlock());
+                    case WORK -> new ItemStack(be.getLevel() == null ? Blocks.AIR : be.getLevel().getBlockState(d.workedAt(chip.what())).getBlock());
                     case CARRY -> KitchenRecipes.INSTANCE.get(d.recipe) == null ? ItemStack.EMPTY
                             : CooksTableBlockEntity.icons(KitchenRecipes.INSTANCE.get(d.recipe)).stream().findFirst().orElse(ItemStack.EMPTY);
                     case COLLECT -> result(d);

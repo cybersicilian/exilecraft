@@ -74,7 +74,7 @@ moving items with `Courier`. Batches saved before the core load at their work st
 | Hub | Host | Act | Processes | Short of the bar | Issue |
 | --- | --- | --- | --- | --- | --- |
 | Lab | Chemist's bench | 0 | lab, flame test | Meets it (GameTests pass; client look on #2489) | [#2670](https://github.com/cybersicilian/exilecraft/issues/2670) (proof of the core) |
-| Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Built (#2671): each dish cooks at a free appliance of its kind in its whole time, the courier carrying out and back, a row per dish; prep-then-pot stages and FD's own pot are [#2856](https://github.com/cybersicilian/exilecraft/issues/2856) | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
+| Kitchen | Cook's Table | 1 | prep table, cooking pot, stove, tea kettle, cook's table | Built (#2671, #2856): each dish cooks at a free appliance of its kind in its whole time, prep then pot as two stages, the courier carrying out, on and back, a row per dish (not compiled; see below); FD's own pot recipes are [#3132](https://github.com/cybersicilian/exilecraft/issues/3132) | [#2671](https://github.com/cybersicilian/exilecraft/issues/2671) |
 | Cellar | Larder | 1 | keg, fermentation barrel, pickling, larder | Hooks, crocks, kegs and barrels meet it in code (not compiled; see below; kegs and barrels #2731) | [#2672](https://github.com/cybersicilian/exilecraft/issues/2672) |
 | Kiln yard | Built kiln, formed | 1 | clay forming, pit kiln, charcoal pit, kiln | Meets it in code (not compiled; see below) | [#2673](https://github.com/cybersicilian/exilecraft/issues/2673) |
 | Smithy | Trip-hammer forge, formed | 7 | crucible, blast furnace, forge, assembly, salvage, vise | Meets it in code (not compiled; see below) | [#2674](https://github.com/cybersicilian/exilecraft/issues/2674) |
@@ -87,6 +87,24 @@ moving items with `Courier`. Batches saved before the core load at their work st
 
 Where a hub is a formed machine (kiln, trip-hammer forge, greenhouse), the hand road is the act before it: the pit
 kiln and Act 0 crucible stay finite early (rule 5), and the hub is the multiblock version the same process grows into.
+
+### The kitchen, as built (#2671, #2856)
+
+Written 2026-12-07 (#2671) and 2026-12-09 (#2856), **not compiled or played**. `food/kitchen/Dish` is one dish as a
+`ProcessJob` along a route of stations. The Cook's Table picks a free appliance of the dish's last need (the pot after
+the board); a dish that also needs `prep` gets a free prep appliance before it. Its stages: carry out, prep, carry on,
+cook, carry back, serve. The Jobs band shows both work stages in one row, a click ghosts the station the dish is at or
+going to. GameTest `CooksTableWorkGameTest.aPrepThenPotDishRunsBothStagesInItsWholeTime`.
+
+Calls made by default (Ian may overrule):
+
+- **The time is shared, never added to.** The dish's whole time (`Kitchen.cookSeconds`, as the table kept it alone) is
+  split: a third at the prep appliance, the rest where it cooks. Only the courier's walks add time.
+- **With no prep appliance free, the dish cooks its whole time where it cooks**, as before, rather than waiting.
+- **A prep appliance is free again once its stage is done**; where the dish cooks stays held until it is served.
+- **Farmer's Delight's cooking pot: the hub loads it as a hand would** and runs FD's own pot recipes in the pot's own
+  time ([#3132](https://github.com/cybersicilian/exilecraft/issues/3132)). Until then the courier holds the pot for a
+  kitchen dish only and FD's recipes run by hand.
 
 ### The kiln yard, as built (#2673)
 

@@ -267,8 +267,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
             who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // a station the dish needs is missing, or the grid is too big
             return false;
         }
-        Dish.Station station = Dish.pick(r, kitchen, worldPosition, dishes);
-        if (station == null) {   // every appliance it could use is busy: the oldest dish's dial, as before
+        List<Dish.Station> route = Dish.pick(r, kitchen, worldPosition, dishes);
+        if (route == null) {   // every appliance it could use is busy: the oldest dish's dial, as before
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, 1.0 - ticksLeft() / (double) Math.max(1, ticksTotal()),
                     board()));
             return false;
@@ -288,7 +288,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         player.ifPresent(p -> SkillPassives.spareOne(p, used, "cooking.waste"));   // Cooking: less waste
         // the whole cooking time, as the table kept it alone: the hub adds the courier's walk and takes nothing off
         int cookTicks = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG) * 20);
-        dishes.add(new Dish(r.id(), station.at(), Dish.job(worldPosition, station.at(), station.kind(), cookTicks),
+        dishes.add(new Dish(r.id(), route, Dish.job(worldPosition, route, cookTicks),   // prep, then the pot (#2856)
                 Cooking.withFlavor(player.map(Cooking::rollGrade).orElseGet(() -> Cooking.gradeAt(cookingLevel, level.getRandom())), used),   // savoury crops (#1014)
                 cookingLevel,
                 com.cybersicilian.exile_core.food.GrownWhere.total(used),
@@ -439,7 +439,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         int total = Math.max(1, Math.max(tag.getInt("ticks"), tag.getInt("total")));
         com.cybersicilian.exile.rules.ProcessJob job = com.cybersicilian.exile.rules.ProcessJob.restore(
                 Dish.job(worldPosition, worldPosition, Dish.TABLE, total).stages(), 1, tag.getInt("ticks"), null);
-        return new Dish(ResourceLocation.parse(tag.getString("cooking")), worldPosition, job, tag.getInt("grade"),
+        return new Dish(ResourceLocation.parse(tag.getString("cooking")), List.of(new Dish.Station(worldPosition, Dish.TABLE)), job, tag.getInt("grade"),
                 tag.getInt("cookLevel"), new com.cybersicilian.exile.rules.Toxins.Load(tag.getInt("hg"), tag.getInt("as")),
                 tag.getDouble("load"), tag.hasUUID("cook") ? tag.getUUID("cook") : null, tag.getBoolean("forTake"));
     }
@@ -465,7 +465,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         shown = tag.contains("shown") ? ResourceLocation.tryParse(tag.getString("shown")) : null;
         dishes.clear();
         for (net.minecraft.nbt.Tag t : tag.getList("dishes", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
-            Dish d = Dish.load((CompoundTag) t);
+            Dish d = Dish.load((CompoundTag) t, worldPosition);
             if (d != null) dishes.add(d);
         }
         if (tag.contains("cooking")) dishes.add(oldDish(tag));   // a save from before the hub: the dish on the table itself
