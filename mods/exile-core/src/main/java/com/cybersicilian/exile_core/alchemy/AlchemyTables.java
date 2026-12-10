@@ -62,6 +62,8 @@ public final class AlchemyTables {
 
     private static final Map<String, MapEntry> MAPS = new LinkedHashMap<>();
     private static final Map<String, Ingredient> INGREDIENTS = new LinkedHashMap<>();
+    /** Bumped on each roster reload, so the ingredients derived from makeup (#976) are rebuilt after it. */
+    private static int rosterStamp;
     private static final Map<String, Salt> SALTS = new LinkedHashMap<>();
     private static final Map<String, EffectSpec> EFFECTS = new HashMap<>();
     /** The effects that keep mob effects off their drinker while they last ({@code wards}, #1473). */
@@ -98,18 +100,25 @@ public final class AlchemyTables {
     public static Collection<MapEntry> maps() { return MAPS.values(); }
 
     public static AlchemyIngredient ingredient(String id) {
-        Ingredient i = INGREDIENTS.get(id);
+        Ingredient i = ingredientEntry(id);
         return i == null ? null : i.rules();
     }
 
-    public static Ingredient ingredientEntry(String id) { return INGREDIENTS.get(id); }
+    /** The roster's ingredient {@code id}, or the one derived from the makeup of the item with that id (#976). */
+    public static Ingredient ingredientEntry(String id) {
+        Ingredient i = INGREDIENTS.get(id);
+        return i != null ? i : derived().get(id);
+    }
 
-    /** Every ingredient's rules by id, for the solver that re-solves old recipes (#1219). */
+    /** Every ingredient's rules by id, roster and derived, for the solver that re-solves old recipes (#1219). */
     public static Map<String, AlchemyIngredient> ingredientRules() {
         Map<String, AlchemyIngredient> out = new LinkedHashMap<>();
         INGREDIENTS.forEach((id, i) -> out.put(id, i.rules()));
+        derived().forEach((id, i) -> out.putIfAbsent(id, i.rules()));
         return out;
     }
+
+    private static Map<String, Ingredient> derived() { return DerivedIngredients.all(INGREDIENTS.values(), rosterStamp); }
 
     public static EffectSpec effect(String id) { return EFFECTS.get(id); }
 
@@ -122,14 +131,18 @@ public final class AlchemyTables {
 
     /** Every salt, and every finish with the items that add it (for the recipe viewer). */
     public static Collection<Salt> salts() { return List.copyOf(SALTS.values()); }
-    public static Collection<Ingredient> ingredients() { return List.copyOf(INGREDIENTS.values()); }
+    public static Collection<Ingredient> ingredients() {
+        List<Ingredient> out = new ArrayList<>(INGREDIENTS.values());
+        out.addAll(derived().values());
+        return List.copyOf(out);
+    }
     public static Map<AlchemyFinish, List<String>> finishes() { return Map.copyOf(FINISHES); }
 
-    /** The ingredient this stack counts as, or null. */
+    /** The ingredient this stack counts as: the roster's (by id or tag), else one derived from its makeup, or null. */
     public static Ingredient ingredientFor(ItemStack stack) {
         if (stack.isEmpty()) return null;
         for (Ingredient i : INGREDIENTS.values()) if (matchesAny(stack, i.items())) return i;
-        return null;
+        return DerivedIngredients.of(stack, INGREDIENTS.values(), rosterStamp);
     }
 
     public static Salt saltFor(ItemStack stack) {
@@ -211,6 +224,7 @@ public final class AlchemyTables {
     }
 
     private static void loadIngredients(Map<ResourceLocation, JsonElement> files) {
+        rosterStamp++;
         INGREDIENTS.clear();
         SALTS.clear();
         files.forEach((file, json) -> {
