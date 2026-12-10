@@ -83,7 +83,9 @@ public final class BeastSync {
     public static void forget() { HEARD.clear(); }
 
     /** What this player's body shows now, as {@link Look#shows} bits. */
-    static int shows(ServerPlayer p) { return (Werewolf.beast(p) ? BEAST : 0) | (Forms.has(p, Vampire.FORM) ? PALE : 0); }
+    static int shows(ServerPlayer p) {   // a bridged werewolf is drawn by Werewolves itself, so BeastLook stands down (#3056)
+        return (!Forms.bridged(Werewolf.FORM) && Werewolf.beast(p) ? BEAST : 0) | (Forms.has(p, Vampire.FORM) ? PALE : 0);
+    }
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || p.tickCount % EVERY != 0) return;

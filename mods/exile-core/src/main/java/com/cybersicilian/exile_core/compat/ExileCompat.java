@@ -108,6 +108,9 @@ public final class ExileCompat {
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.celestials.LunarOrdeals.MODID)) com.cybersicilian.exile_core.compat.celestials.LunarOrdeals.init();   // lived-through lunar events (#907)
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.cif.FishTraps.MODID)) com.cybersicilian.exile_core.compat.cif.FishTraps.init(modBus);   // Fish Traps (#1062)
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // the lich form: no bodily needs (#669) and its tree (forms/)
+        if (mods.isLoaded("vampirism")) {   // the vampire and werewolf forms kept by the mods, levelled by our skills (#3056)
+            com.cybersicilian.exile_core.compat.vampirism.VampirismForms.init(mods.isLoaded("werewolves"));
+        }
         if (mods.isLoaded(PARCOOL)) {
             com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);
             com.cybersicilian.exile_core.compat.movement.ParCoolGate.init(game);   // actions by Agility (#933)

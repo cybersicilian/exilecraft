@@ -31,6 +31,9 @@ import net.minecraft.world.entity.EntityType;
  *   <li>{@code brew} / {@code cure}: alchemy instants (the roster's {@code instant}) that give or lift the form.</li>
  *   <li>{@code carriers}: an entity type tag whose hits may pass the form on, at {@code carrier_chance} a hit, and only
  *   at night when {@code carrier_at_night}.</li>
+ *   <li>{@code mod_skills}: when another mod keeps the form ({@link Forms#bridge}: Vampirism, Werewolves), that mod's
+ *   skills our form skill grants, each at a level of ours, e.g. {@code {"werewolves:beast_form": 45}}: its own skill
+ *   points are off by config, so these are its only way in (#3056).</li>
  * </ul>
  * What a player reads on taking or losing a form is hint data ({@code exile/hints/forms.json}, triggers
  * {@code exile_core:form_gained} and {@code form_cured}). A form another mod owns (Goety's lich) leaves {@code brew} and {@code cure} out and registers its own test with
@@ -41,7 +44,8 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
 
     /** One form. {@code carriers} is null when no creature passes it on. */
     public record Def(String id, Skill skill, int discoverXp, boolean needsOff, boolean silverBane, String brew,
-                      String cure, TagKey<EntityType<?>> carriers, float carrierChance, boolean carrierAtNight) {}
+                      String cure, TagKey<EntityType<?>> carriers, float carrierChance, boolean carrierAtNight,
+                      Map<ResourceLocation, Integer> modSkills) {}
 
     private volatile Map<String, Def> forms = Map.of();
     private volatile Map<Skill, Def> bySkill = Map.of();
@@ -75,10 +79,14 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
 
     static Def parse(String id, JsonObject o) {
         String carriers = GsonHelper.getAsString(o, "carriers", "");
+        Map<ResourceLocation, Integer> modSkills = new LinkedHashMap<>();
+        GsonHelper.getAsJsonObject(o, "mod_skills", new JsonObject()).entrySet()
+                .forEach(e -> modSkills.put(ResourceLocation.parse(e.getKey()), e.getValue().getAsInt()));
         return new Def(id, Skill.named(GsonHelper.getAsString(o, "skill")), GsonHelper.getAsInt(o, "discover_xp", 20),
                 GsonHelper.getAsBoolean(o, "needs_off", false), GsonHelper.getAsBoolean(o, "silver_bane", false),
                 GsonHelper.getAsString(o, "brew", ""), GsonHelper.getAsString(o, "cure", ""),
                 carriers.isEmpty() ? null : TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(carriers)),
-                GsonHelper.getAsFloat(o, "carrier_chance", 0f), GsonHelper.getAsBoolean(o, "carrier_at_night", false));
+                GsonHelper.getAsFloat(o, "carrier_chance", 0f), GsonHelper.getAsBoolean(o, "carrier_at_night", false),
+                Map.copyOf(modSkills));
     }
 }

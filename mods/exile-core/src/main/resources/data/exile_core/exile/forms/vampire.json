@@ -1,9 +1,14 @@
 {
   "_comment": "A form (forms/Forms.java, FormTable.java). Taken by drinking the Sanguine draught; lifted by the Dawn draught.",
+  "_bridge": "With Vampirism loaded it keeps the vampire (compat/vampirism/VampirismForms, #3056); mod_skills grants its skills at our Vampire levels: Dark Sight 20, Daywalker 99. Bat form is Vampirism's own action, by faction level.",
   "skill": "vampire",
   "discover_xp": 20,
   "needs_off": true,
   "silver_bane": true,
   "brew": "turn_vampire",
-  "cure": "cure_vampirism"
+  "cure": "cure_vampirism",
+  "mod_skills": {
+    "vampirism:night_vision": 20,
+    "vampirism:less_sundamage": 99
+  }
 }

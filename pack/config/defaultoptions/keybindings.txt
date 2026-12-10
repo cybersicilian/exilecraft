@@ -455,6 +455,9 @@ key_keybinds.bettercombat.toggle_mine_with_weapons:key.keyboard.unknown:NONE
 key_keybinds.give_up:key.keyboard.g:CONTROL
 key_keybinds.show_wounds:key.keyboard.unknown:NONE
 key_keyinfo.copycats.fill_copycat:key.keyboard.left.alt:NONE
+key_keys.vampirism.minion_task:key.keyboard.unknown:NONE
+key_keys.vampirism.select_skills:key.keyboard.unknown:NONE
+key_keys.vampirism.skill_screen:key.keyboard.unknown:NONE
 key_mod.chiselsandbits.keys.key.measuring-tape.reset:key.keyboard.r:CONTROL
 key_mod.chiselsandbits.keys.key.modded-tool.cycle.left:key.keyboard.unknown:NONE
 key_mod.chiselsandbits.keys.key.modded-tool.cycle.right:key.keyboard.unknown:NONE

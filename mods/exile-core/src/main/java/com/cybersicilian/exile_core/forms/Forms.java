@@ -13,9 +13,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -35,7 +38,10 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * answers "is this player a vampire?" for all of them.
  *
  * <p>Two kinds of form, one test. Exile Core's own (werewolf, vampire) are kept in {@link FormState}, given and lifted by
- * alchemy instants and carrier bites. Another mod's (Goety's lich) registers its test with {@link #source}.
+ * alchemy instants and carrier bites. Another mod's (Goety's lich) registers its test with {@link #source}. A native
+ * form another mod also keeps (Vampirism's vampire, Werewolves' werewolf) is {@linkplain #bridge bridged}: while that
+ * mod is loaded it holds the state, our brews, bites and cures go through it, and our own state for that form stands
+ * down, so there is never a second vampire (#3056).
  *
  * <p>A form's skill tree appears with the form: the Ledger and the level-up draft skip a form skill while the player
  * lacks its form ({@link #visible}), and the first time the form is taken its skill is discovered. Lifting a form keeps
@@ -49,6 +55,26 @@ public final class Forms {
 
     /** Forms another mod owns: form id to its test. */
     private static final Map<String, Predicate<ServerPlayer>> SOURCES = new LinkedHashMap<>();
+    /** Native forms another mod keeps while it is loaded: form id to that mod's side (#3056). */
+    private static final Map<String, Bridge> BRIDGES = new LinkedHashMap<>();
+    /** Creatures (not players) silver oil bites as it bites the undead: other mods' werewolves and vampires. */
+    public static final TagKey<EntityType<?>> SILVER_BANE =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "forms/silver_bane"));
+
+    /**
+     * Another mod's side of a native form (compat/vampirism/VampirismForms): whether the player is in it, and how it is
+     * chosen (a form's {@code brew}), caught (a carrier's bite) and lifted (its {@code cure}, which also clears a
+     * catching that has not yet turned).
+     */
+    public interface Bridge {
+        boolean has(ServerPlayer p);
+
+        void give(ServerPlayer p);
+
+        void infect(ServerPlayer p);
+
+        void lift(ServerPlayer p);
+    }
 
     private Forms() {}
 
@@ -68,10 +94,18 @@ public final class Forms {
     /** Registers the test for a form another mod owns, e.g. {@code source("lich", LichdomHelper::isLich)}. */
     public static void source(String form, Predicate<ServerPlayer> test) { SOURCES.merge(form, test, Predicate::or); }
 
+    /** Hands a native form to another mod that keeps it (#3056). */
+    public static void bridge(String form, Bridge side) { BRIDGES.put(form, side); }
+
+    /** Whether another mod keeps this form now, so the native ticks for it stand down. */
+    public static boolean bridged(String form) { return BRIDGES.containsKey(form); }
+
     public static FormState state(ServerPlayer p) { return p.getData(STATE); }
 
     /** Whether the player is in {@code form} now. */
     public static boolean has(ServerPlayer p, String form) {
+        Bridge b = BRIDGES.get(form);
+        if (b != null) return b.has(p);
         if (state(p).afflicted.contains(form)) return true;
         Predicate<ServerPlayer> test = SOURCES.get(form);
         return test != null && test.test(p);
@@ -94,15 +128,26 @@ public final class Forms {
         return false;
     }
 
-    /** Whether silver oil bites this creature as it bites the undead: a player in a silver-bane form. */
+    /**
+     * Whether silver oil bites this creature as it bites the undead: a player in a silver-bane form (a bridged mod's
+     * included), or another mod's werewolf or vampire ({@link #SILVER_BANE}).
+     */
     public static boolean silverBane(LivingEntity e) {
-        if (!(e instanceof ServerPlayer p) || com.cybersicilian.exile_core.skills.WerewolfHunt.scarred(p)) return false;   // Silverscar (#2421)
+        if (!(e instanceof ServerPlayer p)) return e.getType().is(SILVER_BANE);
+        if (com.cybersicilian.exile_core.skills.WerewolfHunt.scarred(p)) return false;   // Silverscar (#2421)
         for (FormTable.Def d : held(p)) if (d.silverBane()) return true;
         return false;
     }
 
     /** Gives a native form. False when the table has no such form or the player already has it. */
     public static boolean afflict(ServerPlayer p, String form) {
+        Bridge b = BRIDGES.get(form);
+        if (b != null) {
+            if (FormTable.get(form).isEmpty() || b.has(p)) return false;
+            b.give(p);
+            check(p);
+            return b.has(p);
+        }
         if (FormTable.get(form).isEmpty() || !state(p).afflicted.add(form)) return false;
         if (form.equals(Vampire.FORM)) state(p).lastFed = p.level().getGameTime();
         check(p);
@@ -111,6 +156,13 @@ public final class Forms {
 
     /** Lifts a native form. False when the player didn't have it. */
     public static boolean cure(ServerPlayer p, String form) {
+        Bridge b = BRIDGES.get(form);
+        if (b != null) {
+            boolean had = b.has(p);
+            b.lift(p);
+            check(p);
+            return had;
+        }
         if (!state(p).afflicted.remove(form)) return false;
         check(p);
         return true;
@@ -147,6 +199,9 @@ public final class Forms {
     /** Notices forms gained and lost since the last check: a new form discovers its skill and notes it in the Ledger. */
     static void check(ServerPlayer p) {
         FormState s = state(p);
+        for (Map.Entry<String, Bridge> b : BRIDGES.entrySet()) {   // a native form taken before the mod came moves to it
+            if (s.afflicted.remove(b.getKey())) b.getValue().give(p);
+        }
         Set<String> now = new LinkedHashSet<>();
         for (FormTable.Def d : held(p)) {
             now.add(d.id());
@@ -182,7 +237,10 @@ public final class Forms {
         for (FormTable.Def d : FormTable.all()) {
             if (d.carriers() == null || !by.getType().is(d.carriers())) continue;
             if (d.carrierAtNight() && !LocalSky.isNightAt(p.level(), p.blockPosition())) continue;
-            if (p.getRandom().nextFloat() < d.carrierChance()) afflict(p, d.id());
+            if (p.getRandom().nextFloat() >= d.carrierChance() || has(p, d.id())) continue;
+            Bridge b = BRIDGES.get(d.id());
+            if (b != null) b.infect(p);   // the mod's own catching, which turns in its time
+            else afflict(p, d.id());
         }
     }
 

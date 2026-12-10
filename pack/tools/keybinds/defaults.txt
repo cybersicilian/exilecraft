@@ -527,3 +527,7 @@ key.dragon_change_view:key.keyboard.f7
 key.dragon_down:key.keyboard.x
 key.dragon_fireAttack:key.keyboard.r
 key.dragon_strike:key.keyboard.g
+# Vampirism (2026-12-10), from scan_jars.py --missing (#3056): the menu and skill keys, unbound by REMAP. skill_screen and minion_task have no constant default; read them from a game report.
+keys.vampirism.select_skills:key.keyboard.p
+keys.vampirism.skill_screen:key.keyboard.unknown
+keys.vampirism.minion_task:key.keyboard.unknown

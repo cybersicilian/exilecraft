@@ -1,5 +1,6 @@
 {
   "_comment": "A form (forms/Forms.java, FormTable.java). Caught from a carrier's bite at night; lifted by the Wolfsbane draught.",
+  "_bridge": "With Werewolves loaded it keeps the werewolf (#3056); mod_skills grants its skills at our Werewolf levels: Keen Nose 20, Call the Change 45, Pack Howl 70, Master of the Moon 99.",
   "skill": "werewolf",
   "discover_xp": 20,
   "needs_off": false,
@@ -7,5 +8,11 @@
   "cure": "cure_lycanthropy",
   "carriers": "exile_core:forms/werewolf_carriers",
   "carrier_chance": 0.25,
-  "carrier_at_night": true
+  "carrier_at_night": true,
+  "mod_skills": {
+    "werewolves:sense": 20,
+    "werewolves:beast_form": 45,
+    "werewolves:howling": 70,
+    "werewolves:free_will": 99
+  }
 }

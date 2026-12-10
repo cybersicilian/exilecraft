@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.forms;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.EntityTypeTags;
@@ -25,6 +26,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * feed: crouch and use an empty hand on a living creature (not a player, not the undead) to drink from it, which hurts
  * the creature and heals the vampire by {@code vampire.feed_heal} more. A day without feeding leaves it weak and slow
  * until it feeds. And the sun burns it: bareheaded under an open daytime sky, it catches fire.
+ *
+ * <p>With Vampirism loaded the form is bridged ({@link Forms#bridge}, compat/vampirism/VampirismForms, #3056): Vampirism
+ * keeps the sun, the blood and the bite, so the sun and thirst here stand down, the crouching feed becomes Vampirism's
+ * bite, and each of its drinks trains the Vampire skill and answers the feeding perks as a drink here would.
  */
 public final class Vampire {
     public static final String FORM = "vampire";
@@ -34,6 +39,8 @@ public final class Vampire {
     static final long FEED_GAP = 20L;
     static final float FEED_DAMAGE = 4f, FEED_HEAL = 4f;
     static final int SUN_FIRE_SECONDS = 3, THIRST_HOLD_TICKS = 60;
+    /** Vampirism's bite, when it keeps the vampire; true when the bite began. */
+    private static BiPredicate<ServerPlayer, LivingEntity> modBite;
 
     private Vampire() {}
 
@@ -41,6 +48,9 @@ public final class Vampire {
         NeoForge.EVENT_BUS.addListener(Vampire::onTick);
         NeoForge.EVENT_BUS.addListener(Vampire::onFeed);
     }
+
+    /** Hands the crouching feed to another mod's bite (#3056). */
+    public static void biteWith(BiPredicate<ServerPlayer, LivingEntity> bite) { modBite = bite; }
 
     /** Whether the sun reaches this player: daytime, clear, an open sky above their head, nothing on it. */
     static boolean inSun(ServerPlayer p) {
@@ -62,12 +72,12 @@ public final class Vampire {
 
     /** Whether the vampire has gone a day without feeding. */
     public static boolean thirsty(ServerPlayer p) {
-        return Forms.has(p, FORM) && p.level().getGameTime() - Forms.state(p).lastFed > THIRST_TICKS;
+        return !Forms.bridged(FORM) && Forms.has(p, FORM) && p.level().getGameTime() - Forms.state(p).lastFed > THIRST_TICKS;
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || p.tickCount % 20 != 0) return;
-        if (!Forms.has(p, FORM) || p.isCreative() || p.isSpectator()) return;
+        if (Forms.bridged(FORM) || !Forms.has(p, FORM) || p.isCreative() || p.isSpectator()) return;
         if (inSun(p)) p.igniteForSeconds(SUN_FIRE_SECONDS);
         if (thirsty(p)) {
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, THIRST_HOLD_TICKS, 0, true, true));
@@ -84,9 +94,27 @@ public final class Vampire {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || e.getHand() != InteractionHand.MAIN_HAND) return;
         if (!p.isShiftKeyDown() || !p.getMainHandItem().isEmpty() || !Forms.has(p, FORM)) return;
         if (!(e.getTarget() instanceof LivingEntity target) || !drinkable(target)) return;
+        if (Forms.bridged(FORM) && (modBite == null || !modBite.test(p, target))) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
+        if (Forms.bridged(FORM)) return;   // Vampirism's bite has begun; its drinks come back through drankByBite
         feed(p, target);
+    }
+
+    /**
+     * Another mod's vampire drank from {@code target} (Vampirism's bite, #3056): the Vampire skill trains and the feeding
+     * perks answer, at most once a second, and the skill's {@code vampire.feed_heal} heals on top of the mod's blood.
+     */
+    public static void drankByBite(ServerPlayer p, LivingEntity target) {
+        if (!Forms.has(p, FORM)) return;
+        FormState s = Forms.state(p);
+        long now = p.level().getGameTime();
+        if (now - s.lastFed < FEED_GAP) return;
+        s.lastFed = now;
+        float heal = FEED_HEAL * (float) ExileSkills.bonus(p, "vampire.feed_heal");
+        if (heal > 0) p.heal(heal);
+        com.cybersicilian.exile_core.skills.VampirePerks.fed(p, target, FEED_DAMAGE, FEED_HEAL, Vampire::drinkable);
+        ActXpTable.award(p, Forms.act("feed"), null, 0);
     }
 
     /**

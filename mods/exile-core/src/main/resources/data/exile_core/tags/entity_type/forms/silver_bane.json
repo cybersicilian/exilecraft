@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#werewolves:werewolf",
+      "required": false
+    },
+    {
+      "id": "#vampirism:vampire",
+      "required": false
+    }
+  ]
+}
