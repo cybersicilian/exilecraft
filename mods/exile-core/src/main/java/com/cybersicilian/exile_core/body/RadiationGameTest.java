@@ -42,14 +42,17 @@ public final class RadiationGameTest {
     private RadiationGameTest() {}
 
     /**
-     * The pack's one radiating source (exile/exposure/core.json: Oritech's fuel ports) as its data has it, with
-     * shulker boxes radiating in the fuel port's place: the activity, radius and shielding are the data's own.
+     * The fuel ports' radiating source (exile/exposure/core.json, tag {@code exposure/radioactive}) as its data has it,
+     * with shulker boxes radiating in the fuel port's place: the activity, radius and shielding are the data's own.
+     * Other radiating sources (fuel_cycle.json's waste drums and RTGs, #2914) are left out: the tests' numbers are the
+     * fuel port's.
      */
     public static Source standIn(GameTestHelper helper) {
-        List<Source> sources = ExposureTable.INSTANCE.sources(Trigger.RADIATING);
-        helper.assertTrue(sources.size() == 1, "one radiating source in the data, got " + sources.size());
-        Source s = sources.get(0);
-        helper.assertTrue(s.blocks().location().getPath().equals("exposure/radioactive"), "the fuel ports' tag");
+        List<Source> ports = ExposureTable.INSTANCE.sources(Trigger.RADIATING).stream()
+                .filter(src -> src.blocks().location().getPath().equals("exposure/radioactive"))
+                .toList();
+        helper.assertTrue(ports.size() == 1, "one radiating source on the fuel ports' tag, got " + ports.size());
+        Source s = ports.get(0);
         return new Source(s.sickness(), s.trigger(), BlockTags.SHULKER_BOXES, s.radius(), s.amount(), s.underground(),
                 s.protectedBy(), s.protection(), s.where(), s.items());
     }
