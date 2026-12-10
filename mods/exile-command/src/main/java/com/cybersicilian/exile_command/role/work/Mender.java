@@ -77,6 +77,10 @@ public final class Mender extends Work {
                 continue;
             }
             if (upperWaitingOnLower(from, d)) continue;
+            if (orphanedUpper(level, from, d)) { // its lower half was struck off: a door's top is never set alone
+                from.clear(d.pos());
+                continue;
+            }
             if (DamageLedger.stillBurning(now)) continue; // Burnt's fire is still at it (#3068)
             if (CoreRepairs.claimed(level, d.pos())) continue; // the robots have it (#1911)
             if (duty == Alarm.Duty.SAFE_GAPS && !hostiles(level, new net.minecraft.world.phys.AABB(d.pos()).inflate(Alarm.GAP_CLEAR)).isEmpty()) {
@@ -112,6 +116,13 @@ public final class Mender extends Work {
 
     private static boolean upperWaitingOnLower(GapBook from, GapBook.Gap d) {
         return !d.state().isAir() && d.cost() == Items.AIR && from.at(d.pos().below()).isPresent();
+    }
+
+    /** A two-part block's upper half with neither its lower half planned below it nor standing there. */
+    private static boolean orphanedUpper(ServerLevel level, GapBook from, GapBook.Gap d) {
+        return d.state().hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                && d.state().getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER
+                && from.at(d.pos().below()).isEmpty() && !level.getBlockState(d.pos().below()).is(d.state().getBlock());
     }
 
     @Override
@@ -152,14 +163,25 @@ public final class Mender extends Work {
     private void place(ServerLevel level, GapBook.Gap d) {
         BlockState now = level.getBlockState(d.pos());
         if (now.canBeReplaced() || DamageLedger.burnt(now) && !DamageLedger.stillBurning(now)) { // char is cleared away (#3068)
-            BlockState set = d.mended();
-            level.setBlock(d.pos(), set, 3);
+            BlockState set = joined(level, d.pos(), d.mended());
+            level.setBlock(d.pos(), set, 3); // and its neighbours join it in turn
             SoundType sound = set.getSoundType(level, d.pos(), mob);
             level.playSound(null, d.pos(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
             mob.swing(InteractionHand.MAIN_HAND);
             if (book instanceof PlanBook plans) plans.drawer(d.pos()).ifPresent(by -> Commanding.planRaised(level, by));
         }
         book.clear(d.pos());
+    }
+
+    /**
+     * {@code s} joined to what stands round {@code pos} (a fence or pane to its neighbours, a stair's corner), as a
+     * player's placing would. A two-part block is set as written, half by half, and a state that would not stand there
+     * on its own (a bell with no wall yet) is set as written too rather than lost.
+     */
+    private static BlockState joined(ServerLevel level, BlockPos pos, BlockState s) {
+        if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) || s.hasProperty(BlockStateProperties.BED_PART)) return s;
+        BlockState j = net.minecraft.world.level.block.Block.updateFromNeighbourShapes(s, level, pos);
+        return j.isAir() ? s : j;
     }
 
     /**

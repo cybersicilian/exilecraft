@@ -185,14 +185,16 @@ public final class CommandNetwork {
 
     /**
      * Client to server: plan a wall of {@code item}'s block, {@code height} high, along the ground from {@code from} to
-     * {@code to}; or, with {@code erase}, strike off the plans along it.
+     * {@code to}, each piece turned {@code turns} quarter turns on from across the line (the turn peg); or, with
+     * {@code erase}, strike off the plans along it.
      */
-    public record PlanWall(BlockPos from, BlockPos to, int height, ResourceLocation item, boolean erase)
+    public record PlanWall(BlockPos from, BlockPos to, int height, int turns, ResourceLocation item, boolean erase)
             implements CustomPacketPayload {
         public static final Type<PlanWall> TYPE = new Type<>(ExileCommand.id("plan_wall"));
         public static final StreamCodec<ByteBuf, PlanWall> CODEC = StreamCodec.composite(
                 BlockPos.STREAM_CODEC, PlanWall::from, BlockPos.STREAM_CODEC, PlanWall::to, ByteBufCodecs.VAR_INT, PlanWall::height,
-                ResourceLocation.STREAM_CODEC, PlanWall::item, ByteBufCodecs.BOOL, PlanWall::erase, PlanWall::new);
+                ByteBufCodecs.VAR_INT, PlanWall::turns, ResourceLocation.STREAM_CODEC, PlanWall::item, ByteBufCodecs.BOOL, PlanWall::erase,
+                PlanWall::new);
 
         @Override
         public Type<PlanWall> type() {
@@ -440,7 +442,7 @@ public final class CommandNetwork {
     private static void plan(ServerPlayer player, PlanWall msg) {
         Sessions.Session s = Sessions.get(player);
         if (s == null) return;
-        if (Planning.wall(player, s, msg.from(), msg.to(), msg.height(), msg.item(), msg.erase()) == 0) {
+        if (Planning.wall(player, s, msg.from(), msg.to(), msg.height(), msg.turns(), msg.item(), msg.erase()) == 0) {
             Cue.no(player, msg.to(), Why.PLACE);
             return;
         }

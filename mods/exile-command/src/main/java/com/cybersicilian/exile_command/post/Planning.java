@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.post;
 
+import com.cybersicilian.exile.rules.command.Facing;
 import com.cybersicilian.exile.rules.command.WallPlan;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.order.Lookout;
@@ -16,7 +17,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
@@ -39,17 +42,19 @@ public final class Planning {
 
     /**
      * Plans a wall of {@code item}'s block, {@code height} high, standing on the ground along the line from
-     * {@code from} to {@code to}; or, with {@code erase}, strikes off every plan along it. Returns how many spots it
-     * planned or struck off: 0 when nothing could be (out of sight, off the town's land, not a block to plan).
+     * {@code from} to {@code to}, each piece turned to sit across the line and then {@code turns} quarter turns on
+     * ({@link Facing}); or, with {@code erase}, strikes off every plan along it. A two-part block (a door) is one piece
+     * a column, whatever the height. Returns how many spots it planned or struck off: 0 when nothing could be (out of
+     * sight, off the town's land, not a block to plan).
      */
-    public static int wall(ServerPlayer player, Sessions.Session s, BlockPos from, BlockPos to, int height,
+    public static int wall(ServerPlayer player, Sessions.Session s, BlockPos from, BlockPos to, int height, int turns,
                            ResourceLocation item, boolean erase) {
         ServerLevel level = player.serverLevel();
         if (level.dimension() != s.dimension()) return 0;
-        Optional<BlockState> block = block(item);
+        Optional<BlockState> block = block(item, Facing.along(to.getX() - from.getX(), to.getZ() - from.getZ(), turns));
         if (!erase && block.isEmpty()) return 0;
         Lookout look = PostRules.lookout(level, player, s.post(), s.range());
-        int h = WallPlan.height(height);
+        int h = block.isPresent() && PlanBook.upperHalf(block.get()) != null ? 1 : WallPlan.height(height);
         List<BlockPos> spots = new ArrayList<>();
         for (WallPlan.Column c : WallPlan.line(from.getX(), from.getZ(), to.getX(), to.getZ())) {
             BlockPos ground = new BlockPos(c.x(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.x(), c.z()), c.z());
@@ -68,9 +73,30 @@ public final class Planning {
 
     /** The block an item builds, if it is one the plan table takes ({@link PlanBook#plannable}). */
     public static Optional<BlockState> block(ResourceLocation item) {
+        return block(item, 0);
+    }
+
+    /** {@link #block(ResourceLocation)} turned {@code turns} quarter turns clockwise from its default (north) facing. */
+    public static Optional<BlockState> block(ResourceLocation item, int turns) {
         if (!(BuiltInRegistries.ITEM.get(item) instanceof BlockItem b)) return Optional.empty();
-        BlockState s = b.getBlock().defaultBlockState();
+        BlockState s = turned(b.getBlock().defaultBlockState(), turns);
         return PlanBook.plannable(s) ? Optional.of(s) : Optional.empty();
+    }
+
+    private static final Rotation[] CLOCKWISE = {Rotation.NONE, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180, Rotation.COUNTERCLOCKWISE_90};
+
+    /**
+     * {@code s} turned {@code turns} quarter turns clockwise, as the block itself turns in a structure (stairs, doors,
+     * gates, logs on their side); a block that doesn't say how but has a horizontal facing is turned by that.
+     */
+    public static BlockState turned(BlockState s, int turns) {
+        Rotation r = CLOCKWISE[Facing.turns(turns)];
+        if (r == Rotation.NONE) return s;
+        BlockState t = s.rotate(r);
+        if (t == s && s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+            t = s.setValue(BlockStateProperties.HORIZONTAL_FACING, r.rotate(s.getValue(BlockStateProperties.HORIZONTAL_FACING)));
+        }
+        return t;
     }
 
     /** The planned spots within the post's {@code range}, nearest first, at most {@link #MAX_SPOTS}, packed. */

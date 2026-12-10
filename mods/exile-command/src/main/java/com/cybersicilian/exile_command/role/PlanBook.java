@@ -8,15 +8,20 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /**
@@ -40,14 +45,30 @@ public final class PlanBook extends GapBook {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(PlanBook::new, PlanBook::load, null), NAME);
     }
 
+    /** Pieces with a block entity that are safe to plan and set whole (turrets, the alarm bell): placed as any block is. */
+    public static final TagKey<Block> PIECES = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath("exile_command", "plannable_pieces"));
+
     /**
-     * Whether a block can be planned: a plain block a walker bumps into, with an item to build it from. Not a block
-     * entity (a chest or a turret is placed by hand), not two halves (a door), not what menders leave alone.
+     * Whether a block can be planned (phase 1 of the plan table): a block a walker bumps into or stands on (a slab, a
+     * trapdoor, coping), with an item to build it from, set in any of its states (a stair's facing, a fence's joins, a
+     * door's hinge). A two-part block is planned by its lower half, and its upper half comes with it from the one
+     * item. A block entity (a chest) is placed by hand unless {@link #PIECES} names it, and a piece the tag names need
+     * not block a walker (the bell hangs on a wall). Never what menders leave alone.
      */
     public static boolean plannable(BlockState s) {
-        return !s.isAir() && s.getFluidState().isEmpty() && !s.hasBlockEntity() && s.blocksMotion()
-                && !s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getBlock().asItem() != Items.AIR
-                && !s.is(DamageLedger.NOT_MENDED);
+        if (s.isAir() || !s.getFluidState().isEmpty() || s.getBlock().asItem() == Items.AIR || s.is(DamageLedger.NOT_MENDED)) return false;
+        if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) != DoubleBlockHalf.LOWER) return false;
+        if (s.hasProperty(BlockStateProperties.BED_PART)) return false; // a bed's head lies beside it, not above: placed by hand
+        return s.is(PIECES) || !s.hasBlockEntity() && (s.blocksMotion()
+                || !s.getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty());
+    }
+
+    /** The upper half planned with a two-part block's lower one (a door's top), or null for a block of one part. */
+    @Nullable
+    public static BlockState upperHalf(BlockState s) {
+        return s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER
+                ? s.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER) : null;
     }
 
     /**
@@ -63,16 +84,25 @@ public final class PlanBook extends GapBook {
     public int plan(ServerLevel level, Collection<BlockPos> spots, BlockState state, @Nullable UUID by) {
         if (!plannable(state)) return 0;
         DamageLedger repairs = DamageLedger.get(level);
+        BlockState upper = upperHalf(state);
         int n = 0;
         for (BlockPos p : spots) {
-            if (size() >= CAP) break;
-            if (!level.isLoaded(p) || !level.getBlockState(p).canBeReplaced() || repairs.at(p).isPresent()) continue;
+            if (size() + (upper != null ? 2 : 1) > CAP) break;
+            if (!open(level, p, repairs)) continue;
+            // A two-part block takes the spot above too, so a door is planned whole or not at all.
+            if (upper != null && (!open(level, p.above(), repairs) || at(p.above()).isPresent())) continue;
             if (put(new Gap(p.immutable(), state, level.getGameTime()))) {
                 n++;
                 if (by != null) drawers.put(p.asLong(), by);
+                if (upper != null) put(new Gap(p.above().immutable(), upper, level.getGameTime()));
             }
         }
         return n;
+    }
+
+    /** Whether {@code p} can take a plan: loaded, open now (air, grass, snow), and not waiting on a repair. */
+    private static boolean open(ServerLevel level, BlockPos p, DamageLedger repairs) {
+        return level.isLoaded(p) && level.getBlockState(p).canBeReplaced() && repairs.at(p).isEmpty();
     }
 
     /**
@@ -119,11 +149,13 @@ public final class PlanBook extends GapBook {
         return at(pos).filter(g -> g.state().isAir()).isPresent();
     }
 
-    /** Strikes off the plans at {@code spots}; returns how many there were. */
+    /** Strikes off the plans at {@code spots}, a two-part block's upper half with its lower; returns how many there were. */
     public int unplan(Collection<BlockPos> spots) {
         int n = 0;
         for (BlockPos p : spots) {
-            if (at(p).isPresent()) {
+            Optional<Gap> g = at(p);
+            if (g.isPresent()) {
+                if (upperHalf(g.get().state()) != null) clear(p.above());
                 clear(p);
                 n++;
             }

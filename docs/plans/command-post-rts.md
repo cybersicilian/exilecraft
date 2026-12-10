@@ -115,8 +115,13 @@ Phase 0 makes "stay in the post and build up the town" true end to end for one t
   no corner gaps; 48 columns at most). It plans each column from the ground up. Only ground the commander can see,
   inside the town's land, takes a plan. That is the same check every order passes.
 - **The plan book** (`PlanBook`) is saved with the dimension and shared by every commander, so a plan outlasts the
-  view. It refuses new plans when full (2048) and never drops old ones. Only plain, solid blocks with an item can be
-  planned, with no block entity and no second half.
+  view. It refuses new plans when full (2048) and never drops old ones. Since phase 1 (#1921) any block a walker
+  bumps into or stands on can be planned in its states (stairs, slabs, fences, panes, gates, coping). A door is planned
+  by its lower half and its top comes with it from one item. A block entity is planned only when
+  `#exile_command:plannable_pieces` names it (Core's turrets, the listening drum, the alarm bell).
+- **Turning** (phase 1): the tray's turn peg, or R while a block is picked, turns pieces a quarter at a time. A piece
+  starts across the line it is dragged along (`rules/command/Facing`), so a gate in a north-south wall opens through
+  it. A door is one piece a column, whatever the height peg says.
 - **The builders** (the mender role) raise plans after repairs. A builder fetches the block from the store nearest
   the plan's cell, carries it in hand and sets it. The roster shows **Building**. A plan whose block the stores lack
   waits. The builder shows **Waiting for materials**, and the town line lists the block under what the stores lack,
@@ -124,8 +129,7 @@ Phase 0 makes "stay in the post and build up the town" true end to end for one t
 - `GapBook` holds what the damage ledger and the plan book share: the gap record, the stores box, the lacking count
   and saving. `DamageLedger` keeps its name, tags and behaviour.
 
-Known limits, each picked up by a later phase: no stairs, doors or block entities (phase 1). No turning (phase 1).
-The preview finds the ground with the client's heightmap, which counts leaves, so under a canopy it can sit higher
+Known limits: the preview finds the ground with the client's heightmap, which counts leaves, so under a canopy it can sit higher
 than the server's plan. The tray counts stores within 64 blocks of the post, but a builder looks within 32 blocks of
 each plan's cell, so a far plan can still wait, and the town line says so.
 
@@ -183,7 +187,7 @@ in the world.
 | # | Phase | Value to players (mostly multiplayer) | Where | Done when | Size |
 | --- | --- | --- | --- | --- | --- |
 | 0 | **The plan table** (built) | Plan a wall from the post and the town raises it from its stores | §5 | `WallPlanTest` passes (it does); `PlanGameTest` passes: three planned blocks are raised from a barrel, and a plan with no stock waits and shows as lacking | M |
-| 1 | **Pieces with states** | Doors, gates, stairs, slabs, fences, panes and coping can be planned, turned to face the right way. Turrets and bells come from a tag | `PlanBook.plannable` widened; the tray gets a turn peg (R); `Mender.place` sets two-part blocks and lets connected blocks update; a pure `rules/command/Facing` | GameTests: a planned oak door is raised as both halves from one door item; stairs keep their facing; a fence joins its neighbours; a planned turret from the tag is set with its block entity | M |
+| 1 | **Pieces with states** (built, #1921; GameTests in `role/PiecesGameTest`, not yet run) | Doors, gates, stairs, slabs, fences, panes and coping can be planned, turned to face the right way. Turrets and bells come from a tag | `PlanBook.plannable` widened; the tray gets a turn peg (R); `Mender.place` sets two-part blocks and lets connected blocks update; a pure `rules/command/Facing` | GameTests: a planned oak door is raised as both halves from one door item; stairs keep their facing; a fence joins its neighbours; a planned turret from the tag is set with its block entity | M |
 | 2 | **Alarm and rally** | One click puts every role in a fight footing; the herald does it for you | `post/Alarm` (saved per town); `RoleGoal` reads it; Legends herald and wave hooks; a peg in the view; the bell block from #556 | GameTests: alert sends a guard to a post; battle sends a civilian to the rally room; victory returns them to work. JUnit for the state table | M |
 | 3 | **Guard posts and patrols** | The walls are walked without the commander's attention | Posts and routes saved with the town (`role/Watch`); `Guard` walks them; `Duties.guardsWanted` drafts the bodies | GameTests: a posted guard returns to its post after a fight; a fallen guard's post is taken by the next drafted | M |
 | 4 | **Turret cards and ammo** | Turrets are aimed and kept fed with no trips to them | `client/TurretCard`; Core `defense/` priority field; `Hauler` treats a turret's crate as an in crate | GameTests: a hauler stocks a turret's crate from a barrel; "fliers first" shoots a phantom before a zombie; a dry turret isn't counted by `WallSurvey` | M |

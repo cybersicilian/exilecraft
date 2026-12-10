@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "exile_command:alarm_bell",
+    {"id": "exile_core:arrow_turret", "required": false},
+    {"id": "exile_core:fire_control", "required": false},
+    {"id": "exile_core:coin_turret", "required": false},
+    {"id": "exile_core:musket_turret", "required": false},
+    {"id": "exile_core:listening_drum", "required": false}
+  ]
+}
