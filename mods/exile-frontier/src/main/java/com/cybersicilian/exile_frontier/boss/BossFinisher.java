@@ -13,6 +13,7 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -37,6 +38,8 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 
 /**
  * A boss's finisher ({@code docs/bosses/finishers.md}): a seize-and-kill it may use only on a spent player, with one
@@ -462,7 +465,27 @@ public final class BossFinisher {
         if (id < MARK || id > BREAK) return false;
         Spec s = boss.finisher().spec();
         String clip = s == null ? null : s.clips().of(id);
-        if (clip != null && boss instanceof GeoEntity geo) geo.triggerAnim("action", clip);
+        if (clip != null && boss instanceof GeoEntity geo) {
+            if (clip.startsWith(OWN)) own(boss, geo, clip, id);
+            geo.triggerAnim("action", clip);
+        }
         return true;
+    }
+
+    /** A finisher's own clips are named {@code finisher_mark} to {@code finisher_break} (tools/textures/boss_drafts/boss_finishers.py). */
+    static final String OWN = "finisher_";
+
+    /**
+     * Client: puts a finisher's own clip on the boss's "action" controller, so a boss's class needn't list them: from
+     * {@code animation.<its entity type's path>.<clip>}, the mark and the seize held on their last frame (the seize's
+     * is the grip, kept through the hold), the kill and the break played once.
+     */
+    private static void own(FrontierBoss boss, GeoEntity geo, String clip, byte beat) {
+        AnimationController<?> action = geo.getAnimatableInstanceCache().getManagerForId(boss.getId())
+                .getAnimationControllers().get("action");
+        if (action == null) return;
+        String name = "animation." + BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType()).getPath() + "." + clip;
+        action.triggerableAnim(clip, beat == MARK || beat == SEIZE
+                ? RawAnimation.begin().thenPlayAndHold(name) : RawAnimation.begin().thenPlay(name));
     }
 }

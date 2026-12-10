@@ -425,7 +425,7 @@ wind is the crowd.
     two gusts come 20 ticks apart, the second the opposite way. Lee only covers one side; bracing covers both.
   - **No Settle.** Low pass becomes a double pass in an X, with both lanes shown at once in the 30-tick tell.
   - Crosswind every 60 ticks; Conjunction every 600.
-  - **Drop:** the Dissonant-only Tinkers modifier **Updraft** (boots or wings). Crouch-jump launches you 5 blocks
+  - **Drop:** the Dissonant-only Tinkers modifier **Gale Step** (`exile_tinkers:gale_step`; the design name Updraft is taken by the Leeward Bow's verb) (boots or wings). Crouch-jump launches you 5 blocks
     straight up, once per 200 ticks, with no fall damage from that launch.
 - **Hollow:** the rim draft seals, and the Orrery learns **"brace too long and it aims at you"**. A player who stays
   still on the ground for 60 ticks gets an aimed gust: a 25-tick wind line from the Orrery to them, with its own low

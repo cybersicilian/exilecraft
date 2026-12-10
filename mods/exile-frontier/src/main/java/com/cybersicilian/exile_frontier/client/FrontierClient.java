@@ -99,6 +99,14 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.KILN_GLOB.get(), c -> new BossShotRenderer<>(c, "kiln_glob"));
         event.registerEntityRenderer(FrontierRegistries.ARC_TYRANT.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.ArcTyrantGeoModel(), 1.6F));
+        event.registerEntityRenderer(FrontierRegistries.ANU.get(), c -> new BossGeoRenderer<>(c, new AnuGeoModel(), 1.5F));
+        event.registerEntityRenderer(FrontierRegistries.DREAD_LICH.get(), c -> new BossGeoRenderer<>(c, new DreadLichGeoModel(), 1.2F));
+        event.registerEntityRenderer(FrontierRegistries.COLD_SKULL.get(), c -> new BossShotRenderer<>(c, "cold_skull"));
+        event.registerEntityRenderer(FrontierRegistries.DREAD_QUEEN.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.DreadQueenGeoModel(), 1.6F));
+        event.registerEntityRenderer(FrontierRegistries.DREAD_RIDER.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.DreadRiderGeoModel(), 1.0F));
+        event.registerEntityRenderer(FrontierRegistries.CROWN_BOLT.get(), c -> new BossShotRenderer<>(c, "crown_bolt"));
         event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.MOSSBACK_COG.get(),
                 c -> new BossShotRenderer<>(c, "mossback_cog"));
         event.registerEntityRenderer(FrontierRegistries.MATRIARCH_SHARD.get(), c -> new BossShotRenderer<>(c, "matriarch_shard"));

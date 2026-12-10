@@ -42,6 +42,7 @@ from geo_rig import bone  # noqa: E402
 import kaplan_clamp  # noqa: E402
 from geo_grip import Rig  # noqa: E402
 from kaplan_clips import AXE_X, LOW, clips  # noqa: E402
+from kaplan_moves import CLAMP_CLIPS, HAND_CLIPS, effects as move_effects  # noqa: E402
 
 MODEL = "kaplan"
 STOOP = 15.0  # degrees the torso leans forward at rest
@@ -133,7 +134,9 @@ def choreo() -> dict:
                     "kaplan_clips.py. Impact frames match the server's (KaplanAxe, KaplanEntity, KaplanStride); a clip's "
                     "marks are those timings for tools/textures/geo_viewer.",
             "model": MODEL, "fps": 20, "springs": springs,
-            "hangs": {"cage": {"damping": 0.8, "limit": 35}},
+            # The cage swings on the axe's and the move's clips only: a hand or clamp clip that baked it would pin it
+            # over theirs (each actor keys only its own bones, KaplanBody).
+            "hangs": {"cage": {"damping": 0.8, "limit": 35, "except": HAND_CLIPS + CLAMP_CLIPS}},
             "clips": clips(Rig(model()["minecraft:geometry"][0]))}
 
 
@@ -173,7 +176,8 @@ def effects() -> dict:
                 "death": [{"t": [0.0, 3.5], "every": 0.25, "particle": fx("cinder"), "from": "vents", "count": 3,
                            "spread": 0.6, "up": 0.1},
                           {"t": [0.0, 3.5], "every": 0.3, "particle": fx("smoke_white"), "from": "vents", "count": 2,
-                           "spread": 0.5, "up": 0.08}]}}
+                           "spread": 0.5, "up": 0.08}],
+                **move_effects(fx, smoke, spit, ash)}}
 
 
 def main() -> None:

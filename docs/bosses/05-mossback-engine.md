@@ -34,8 +34,8 @@ for eyes over a stepped drill, copper pipes for antennae, two steam whistles on 
 gears in its belly. It curls into a drill wheel and screws itself into the ground, and it travels under the floor with
 only its whistles showing (Ian, 2026-12-03: "a steampunk / create design aesthetic and be a burrowing enemy"). The
 animal shows where the casing parts: living chitin between the bands, its pale underside when it curls, its own legs in
-the piston sleeves, and shell under every crack (the model doesn't show it yet,
-[#2062](https://github.com/cybersicilian/exilecraft/issues/2062)). Its grudge is not with you; you are one more thing
+the piston sleeves, and shell under every crack ([#2062](https://github.com/cybersicilian/exilecraft/issues/2062),
+§ Model). Its grudge is not with you; you are one more thing
 growing where it was told nothing should.
 
 ## Summon and arena
@@ -114,6 +114,19 @@ iron plough, the antennae are copper pipes, and the tail carries two copper flui
 whistles. The moss stays: mats and tufts over every plate until the Burn-off. HD skin (2× texels) painted from
 `palette.json`'s ramps; the casing finish draws Create's planked casing faces.
 
+**The animal under the casing** (the First Heresy, #2062, 2026-12-09). The woodlouse shows wherever the casing parts:
+- **Joints:** `chitin_N`, grey living chitin (`hide`), fills the groove between each pair of brass shells. It opens
+  wide as the body curls, and from phase 2 it lies under the heat seam. A chitin collar stands behind every cogwheel.
+- **Back:** `<seg>_carapace` is its own living back, whole inside each brass shell. It is bared when a shell sheds
+  (Dissonant).
+- **Belly:** `<seg>_belly` is the soft, pale underside (`tallow`) under every keel, in two strips either side of the
+  heart on the middle plate. Curled, it is the inside of the wheel.
+- **Legs:** `leg_{l,r}N_limb` and `_tarsus` are its own jointed legs, gripped in the piston sleeves. They show under
+  each cylinder to a knee knob, then down the inside of each pole to a claw by the foot.
+- **Wounds:** the keel, bands and shells crack `breach` (`geo_cracks.py`). The casing splits with a lit metal lip, but
+  what it gouges open is living shell (the shells' and bands' `under`, `hide`; the keel's, the pale belly), and the
+  crack itself bleeds, as the boss-parts rule asks of organic parts. The chitin wounds, never cracks.
+
 **Silhouette:** a segmented brass pill bug with a mossy back, a drill for a nose and two whistles on its tail. Standing
 it is 98 px long (6.1 blocks; 7.6 with the antennae), 56 wide (3.5) and 35 tall at its mossy back (2.2; 50, 3.1 blocks,
 to the whistles). Curled it is a drill wheel 59 px across (3.7 blocks) with its moss, 53 (3.3) once the moss is gone:
@@ -128,10 +141,13 @@ root
   └ body                 the middle; rises 24 px as it curls so the wheel stands on the ground
     └ plate3             andesite keel 40×7×13.5, the middle segment
       ├ plate3_shell     brass upper band 44×6 + lip 52×1; carries plate3_band (lower band 56×8) and moss3
+      ├ plate3_carapace  living chitin back inside the shell; plate3_belly (pale underside, two strips)
       ├ heart            brass gear 18×2×18 under the keel, teeth; heart_core [glow: Resonance]
-      ├ leg_l3 / leg_r3  hip, cylinder, knee (andesite) > _shin (wooden pole, rod) > _foot (pad, toes)
+      ├ leg_l3 / leg_r3  hip, cylinder, knee (andesite) > _limb (its chitin leg), _shin (wooden pole, rod)
+      │                  > _tarsus (chitin, claw) and _foot (pad, toes)
       ├ plate2 ─ plate1 ─ head        each jointed at its keel's front edge (y 20)
-      │   plate2: with leg_l2/r2;  every joint: seam_N [glow: P2], cog_{l,r}N + _hub
+      │   every segment: _carapace, _belly;  plate2: with leg_l2/r2
+      │   every joint: seam_N [glow: P2], chitin_N (groove and cog collars), cog_{l,r}N + _hub
       │   head: drill_mount > drill (5 stepped tiers, spins about z); gauges > lamps [glow], lamps_lit,
       │         needle_l/r; scoop (plough); cog_a/cog_b (inside, raised for a toss); antenna_{l,r} > _tip
       └ plate4 ─ plate5 ─ tail        each jointed at its keel's back edge

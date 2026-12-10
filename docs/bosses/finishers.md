@@ -126,7 +126,11 @@ Fall uses no hold at all, because its verb is being elsewhere in time.
 - `BossFinisherGameTest`: a spent player in the ring is gripped and killed; a healthy one is never marked;
   stepping out, healing, a hard hit, the gripping part and the verb each free them. `MatriarchGameTest`: from her
   web she grips a spent player under her, and a peg of another strand snapping lets go.
-- The built five use their existing clips (the Ring's toll; the Keeper's tong clap and pour; the Regent's stoke call
-  and maul slam; the Orrery's gust windup and lightning call; the Matriarch's web shot and bite), and each lands in
-  its own particles (`boss_particles/<boss>.json`). Bespoke finisher clips, choreographed and with effects
-  like every other move, are the next step for each (#2056).
+- The built four have their own clips (#2056, 2026-12-09): `finisher_mark`, `finisher_seize`, `finisher_kill` and
+  `finisher_break`, composed from each boss's own key poses in `tools/textures/boss_drafts/boss_finishers.py` (run
+  with `--write`, then `bosses.py`; the rig scripts that rewrite a choreography whole call it too). The mark is the
+  move's wind-up, held; the seize ends on the grip and holds it through the hold; the kill pins the gripping bones
+  where the seize left them (the Keeper's tongs stay shut while it pours); the break throws the grip open. Their
+  effects are copied from the source clips, so each still lands in its own particles (`boss_particles/<boss>.json`).
+  `BossFinisher` registers a `finisher_*` clip on the boss's "action" controller as it first plays it, so the boss
+  classes list none. The Matriarch still borrows her web shot and bite; the Selenarch has its own.

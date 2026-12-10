@@ -513,7 +513,10 @@ def clips(rig: Rig, report: Callable[[str], None] = print) -> dict:
            "low_left": brought_low("left"), "low_right": brought_low("right"),
            "haul_left": haul_out("left"), "haul_right": haul_out("right"),
            "fall": fall(), "climb": climb(), "death": death()}
-    out = {}
+    import kaplan_moves  # the Axe's other blows, the Hand's and the Clamp's (#2202); it builds on this file
+    axe, plain = kaplan_moves.raw(rig)
+    raw.update(axe)
+    out = dict(plain)  # the Hand's and the Clamp's clips hold nothing: their keys are their own
     for name, clip in raw.items():
         done = held(clip, rig, {"axe": AXE}, GRIPS, ARMS)
         frames = done.pop("_grip_misses")

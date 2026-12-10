@@ -39,7 +39,7 @@ public final class DissonantDropsGameTest {
             new Drop("tolling_ring", TollingRingEntity.FLAG, "exile_tinkers:afterring", false),
             new Drop("foundry_keeper", FoundryKeeperEntity.FLAG, "exile_tinkers:brittle_cast", false),
             new Drop("slag_regent", SlagRegentEntity.FLAG, "exile_tinkers:smother", true),
-            new Drop("gale_orrery", GaleOrreryEntity.FLAG, "exile_tinkers:updraft", false));
+            new Drop("gale_orrery", GaleOrreryEntity.FLAG, "exile_tinkers:gale_step", false));
     /** Repeat kills rolled to see a one-in-five drop at least once (all miss about once in 70,000). */
     private static final int REPEATS = 50;
 

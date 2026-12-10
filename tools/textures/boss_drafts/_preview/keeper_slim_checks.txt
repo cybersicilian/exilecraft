@@ -1,0 +1,11 @@
+PASS 1: 43 required bone hooks, pivots and empty carrier bones
+PASS 2: 317 cubes; mirror-adjusted sheet cost 8267.12 < 30000
+  Nonmirrors: right_nozzle, right_pilot, right_forearm
+PASS 3: every cube has a legal material; protected parts never heat
+PASS 4: bounds [-15.25, 0, -12.5] .. [15.25, 68.0, 7.5]; both soles at y=0
+PASS 5: thighs stop above breakable knees; jaws stay below clap pivots
+PASS extra: quarter-grid boxes, tree, bilateral materials and swept torch channel
+PASS silhouette: rod dimensions and boots; arm/body gap >= 4.25 px
+PASS details: 8x10x7 helmet, 12 px mouth, 11 px pot, raised molten surface
+  Two hoops; tong gaps 1.5/3 px, tips y=9; thin linen apron; book and 3-link chain
+Wrote shape geometry and materials; animation hooks preserved; no game/build run.

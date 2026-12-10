@@ -31,7 +31,9 @@ furnace's metal splits this way); ``resonant`` the same fissure lit Resonance bl
 chitin, set by its bones' ``"cracks"``); ``glass`` a pale fracture; ``wound`` for living tissue (``ORGANIC``: hide,
 fur, chitin, flesh; Ian, 2026-12-03: "For organic parts of enemies; show damage as well"): a dark gash with a raw lip,
 bruising round it and blood running down from it (a bone's ``"blood"`` names another ramp: an insect's green ichor);
-``none`` for light, cloud and cloth.
+``breach`` for plating over something alive (the Mossback Engine's casing over its woodlouse, #2062): the plate splits
+with a lit lip as ``split`` does, but what it gouges open is the living shell beneath (a bone's ``"under"`` names its
+ramp, ``hide`` by default) and the crack itself is a wound that bleeds; ``none`` for light, cloud and cloth.
 """
 from __future__ import annotations
 
@@ -66,7 +68,7 @@ DRIP, DRIP_ON, DRIP_LONG = 0.22, 0.72, 4  # a wound's texels that bleed, each dr
 
 GLOW, WET, QUIET = 1, 2, 4  # a texel's flags: blue's, green's and red's lowest bit
 # How each style draws each kind of damage texel: (ramp, tone, flags). Ramp "" is the texel's own material, "blood"
-# its bone's blood. A later kind wins a texel: fringe, lip, drip, spall, core.
+# its bone's blood, "under" what its bone's plating covers. A later kind wins a texel: fringe, lip, drip, spall, core.
 LOOKS: dict[str, dict[str, tuple[str, float, int]]] = {
     "split": {"fringe": ("", 0.18, QUIET), "lip": ("", 1.0, 0), "spall": ("", 0.08, 0), "core": ("", 0.0, 0)},
     "glass": {"fringe": ("", 0.35, QUIET), "spall": ("", 0.15, 0), "core": ("", 1.0, 0)},
@@ -76,6 +78,8 @@ LOOKS: dict[str, dict[str, tuple[str, float, int]]] = {
                  "core": ("resonance", 0.75, GLOW)},
     "wound": {"fringe": ("", 0.05, QUIET), "lip": ("blood", 0.75, WET), "drip": ("blood", 0.45, WET),
               "spall": ("blood", 0.35, WET), "core": ("blood", 0.2, WET)},
+    "breach": {"fringe": ("", 0.15, QUIET), "lip": ("", 1.0, 0), "drip": ("blood", 0.45, WET),
+               "spall": ("under", 0.4, 0), "core": ("blood", 0.25, WET)},
 }
 KINDS = ("fringe", "lip", "drip", "spall", "core")
 NEAR = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
@@ -338,6 +342,7 @@ def cracks(geo: dict, materials: dict, k: int, zones: list[str], origins: list[s
     skin = Skin(desc["texture_width"], desc["texture_height"], k)
     mat_of = np.array([s["material"] for s in specs] + ["slag"])[bone_of]
     blood_of = np.array([s.get("blood", "blood") for s in specs] + ["blood"])[bone_of]
+    under_of = np.array([s.get("under", "hide") for s in specs] + ["hide"])[bone_of]
     out = np.zeros((height, width, 4), dtype=np.uint8)
     for kind in KINDS:  # later kinds win the texel
         at = shows[kind]
@@ -348,7 +353,8 @@ def cracks(geo: dict, materials: dict, k: int, zones: list[str], origins: list[s
             if not m.any():
                 continue
             ramp, tone, flags = kinds[kind]
-            ramps = mat_of if ramp == "" else blood_of if ramp == "blood" else np.full(mat_of.shape, ramp)
+            ramps = (mat_of if ramp == "" else blood_of if ramp == "blood" else under_of if ramp == "under"
+                     else np.full(mat_of.shape, ramp))
             for r in set(ramps[m]):
                 mm = m & (ramps == r)
                 out[mm, :3] = skin.colour(r, np.full(int(mm.sum()), tone)).astype(np.uint8)

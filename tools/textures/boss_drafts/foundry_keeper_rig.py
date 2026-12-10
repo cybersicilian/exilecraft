@@ -43,6 +43,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from kneel import apply as kneeling  # noqa: E402
+import boss_finishers  # noqa: E402  (beside this file: the finisher clips, #2056)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIDES = {"left": 1, "right": -1}
@@ -367,7 +368,7 @@ def choreo() -> dict:
                     "foundry_keeper_rig.py. Impact frames match the server's tells (FoundryKeeperEntity); a clip's "
                     "marks are those timings for tools/textures/geo_viewer.",
             "model": "foundry_keeper", "fps": 20, "springs": springs,
-            "clips": clips()}
+            "clips": boss_finishers.add("foundry_keeper", clips())}  # Cast in Place's own clips (#2056)
     return kneeling(out, "foundry_keeper")  # its kneel, drag and kneel strike for broken legs (#2093)
 
 

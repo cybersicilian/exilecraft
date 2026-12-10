@@ -549,7 +549,15 @@ phase 4 and ×2 after, the mask over a ×2 face, the beard breaking, the axe hea
 on each action cue. His legs on his feet are one solve for the model and the server (`KaplanLegs`, #2836): the
 thigh and shin hitboxes stand on the legs as drawn to the stride's feet, and the rest of him is lowered with the
 root when a wide straddle lowers it (the clip's own small move of his hips is left out on the server).
-Still to come: the hand and clamp clips (events 75 to 96, #2202) and Flared's brown-black smoke; the Hand's hold, the
+His other clips (2026-12-09, #2202, `kaplan_moves.py`, baked not yet): the Axe's Swath, Hook, Stamp, Felling Run and
+Cleave, and from phase 2 the one-handed `fell_one` and `swath_one` (his right fist alone near the haft's foot); the
+Hand's shed, Grab (reach, hold, throw), Palm, Rake, Swat, cage wrench and throw and Ember Fan, and `hand_rest`, his
+left fist at his hip whenever the hand is idle on his feet from phase 2; the Clamp's Vent, Coal Lob, Belch and Charcoal
+Rain. `KaplanBody` plays them on three action controllers (axe, hand, clamp, in that order over "move"); each actor's
+clips key only its own bones, and the Hand's and Clamp's play on the hitboxes' own tracks. The shed is cued at the
+first Climb. Flared (`KaplanSmoke`, entity event 97, 300 ticks) turns the smoke brown-black at any phase; the stokers
+that call it and the doubled Clamp throws come with their slice (#1942), as do the cues for events 75 to 92. Still to
+come: the state clips (summons, last_stand, last_hang, let_go), whose modes the fight hasn't yet; the Hand's hold, the
 Bearded Hook and the Last Fall's hands with their slices (#1942). His parts' drops (#2835, `KaplanDrops`): a hoop
 broken by blows drops a Bellwood billet and the beard Kaplan's Beard, laid on the deck of the standing bay nearest
 under the break (else the landing), never into the Pit; a hoop shed with its layer drops nothing. Both are plain

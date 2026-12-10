@@ -382,7 +382,8 @@ def ring_choreo() -> dict:
             {"t": 1.0, "ease": "in_quad", "pose": snap([70, 0, 25], [0, -14, 0], 0)}]}
     hangs = {f"bell_{i}_clapper": CLAPPER for i in range(BELLS)}
     hangs["tenor_clapper"] = {**CLAPPER, "limit": 24}
-    return {"model": "tolling_ring", "fps": 20, "hangs": hangs, "clips": clips}
+    import boss_finishers  # Rung Out's own clips (#2056), kept through a rerun
+    return {"model": "tolling_ring", "fps": 20, "hangs": hangs, "clips": boss_finishers.add("tolling_ring", clips)}
 
 
 def bell_choreo() -> dict:

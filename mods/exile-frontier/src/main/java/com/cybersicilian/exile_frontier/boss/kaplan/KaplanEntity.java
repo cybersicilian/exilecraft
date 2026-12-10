@@ -55,8 +55,6 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     public static final float WIDTH = 10.0F;
     public static final float HEIGHT = 38.0F;
     static final BossParticles.Set FX = BossParticles.of("kaplan");
-    /** The smoke his clips puff from the clamp's vents, recoloured by phase as it is thrown ({@link #fxSwap}). */
-    private static final String SMOKE = "exile_frontier:kaplan/smoke_white";
 
     public enum Mode { KNEEL, STAND, LOW, HAUL, FALLEN, CLIMB }
 
@@ -96,6 +94,10 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     private final SpanBays bays = new SpanBays(this);
     private final KaplanStride stride = new KaplanStride();
     private final KaplanAxe axe = new KaplanAxe(this);
+    /** His smoke's colour, and Flared: a stoker's {@code smoke.flare(this)} (#1942), Clamp attacks' {@code flared}. */
+    final KaplanSmoke smoke = new KaplanSmoke();
+    /** Set as the first Fall ends phase 1: at that Climb he tears his left hand off the haft (KaplanBody.Cue.SHED). */
+    private boolean shedAtClimb;
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int timer;
     /** The foot plunged through a fallen bay while he is brought low, else -1. */
@@ -417,6 +419,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
             }
             setPhase(phase() + 1);
             KaplanParts.shed(parts(), phase());
+            shedAtClimb = phase() == 2;
         } else {
             cost(FALL_COST);
         }
@@ -433,6 +436,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         fellThrough = -1;
         setMode(Mode.STAND);
         strideIn = strideEvery();
+        if (shedAtClimb) KaplanBody.cue(this, KaplanBody.Cue.SHED);
+        shedAtClimb = false;
     }
 
     /** A share of his whole health, never past his line. */
@@ -563,7 +568,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (!KaplanBody.play(this, id)) super.handleEntityEvent(id);
+        if (!KaplanBody.play(this, id) && !smoke.play(this, id)) super.handleEntityEvent(id);
     }
 
     @Override
@@ -572,19 +577,10 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         if (MODE.equals(key) && level().isClientSide) KaplanBody.moded(this, mode());
     }
 
-    /**
-     * Smoke is the phase (docs/bosses/23-kaplan.md): white while the stack still steams, yellow as the burn draws hot,
-     * thin blue when it is nearly done, none once the clamp is gone and the fire open.
-     */
+    /** Smoke is the phase, or Flared's brown-black ({@link KaplanSmoke}). */
     @Override
     public @Nullable String fxSwap(String effect) {
-        if (!effect.equals(SMOKE)) return effect;
-        return switch (phase()) {
-            case 1 -> effect;
-            case 2 -> "exile_frontier:kaplan/smoke_yellow";
-            case 3 -> "exile_frontier:kaplan/smoke_blue";
-            default -> null;
-        };
+        return smoke.swap(this, effect);
     }
 
     @Override

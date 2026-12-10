@@ -22,6 +22,14 @@ enemy"): a brass pill bug of seven segments, 14 long each (98 in all, 6.1 blocks
   heat seam at joint N counting from the head, shown from phase 2.
 - At every joint, on each side, a Create cogwheel on its axle: ``cog_{l,r}N`` (wooden teeth) and ``cog_{l,r}N_hub``
   (andesite). Curled, the twelve ring the wheel's hub like a planet gear set. They turn in ``whirr``.
+- The animal under the casing (the First Heresy, #2062): a woodlouse the order cased in brass, shown where the casing
+  parts. ``chitin_N`` at joint N is grey living chitin in the groove between the bands (under the heat seam, which
+  covers it from phase 2) and a collar round both cogs' axles; ``<seg>_carapace`` is the living back inside each brass
+  shell, bared when a shell sheds (Dissonant); ``<seg>_belly`` is the soft, pale underside under each keel (two strips
+  either side of the heart on the middle plate), the inside of the wheel when it curls; ``leg_{l,r}N_limb`` and
+  ``_tarsus`` are its own jointed legs gripped in the piston sleeves, showing under each cylinder and down each pole to
+  a claw by the foot. The casing cracks ``breach`` (``geo_cracks``): it splits open onto living shell, and the crack
+  bleeds.
 - ``heart``, a brass gear under the middle keel round its glowing ``heart_core``: hidden standing, inside the wheel
   curled, to the sky when it is flipped.
 - Three pairs of piston legs on plates 2 to 4: ``leg_{l,r}{2,3,4}`` (andesite casing: hip, cylinder, knee),
@@ -128,6 +136,10 @@ def segment_bones() -> list[dict]:
         bones.append(bone(f"{name}_band", f"{name}_shell", (0, LOWER[1], zc),
                           [cube((0, (LOWER[0] + LOWER[1]) / 2, zc), (w, LOWER[1] - LOWER[0], L))]))
         bones.append(bone(moss_name(name), f"{name}_shell", (0, MOSS[0], zc), moss_cubes(name, zc, w)))
+        # The living back inside the shell (whole inside the band and shell while cased) and the pale belly under the keel.
+        bones.append(bone(f"{name}_carapace", name, (0, UPPER[0], zc),
+                          [cube((0, (KEEL[1] + UPPER[1] - 2) / 2, zc), (w - 14, UPPER[1] - 2 - KEEL[1], L - 2))]))
+        bones.append(bone(f"{name}_belly", name, (0, KEEL[0], zc), belly_cubes(name, zc, keel_w)))
     for i in range(6):
         front, back = ORDER[i], ORDER[i + 1]
         zj = SEGMENTS[front][0] + L / 2
@@ -135,6 +147,12 @@ def segment_bones() -> list[dict]:
         bones.append(bone(f"seam_{i + 1}", joint_owner(i), (0, J, zj),
                           [cube((0, 25.0, zj), (w - 3, 12, 1.5)), cube((0, UPPER[1] - 0.75, zj), (w - 13, 1, 1.5))]))
         x = max(SEGMENTS[front][1], SEGMENTS[back][1]) / 2 + 1.25
+        # The joint's living chitin: a band in the groove under the seam, and a collar behind each cogwheel.
+        arthro = [cube((0, (KEEL[1] + UPPER[1] - 1.5) / 2, zj), (w - 8, UPPER[1] - 1.5 - KEEL[1], 3))]
+        for sx in SIDES.values():
+            c = (sx * (x - 1.0), J, zj)
+            arthro += [cube(c, (0.5, 11, 11)), cube(c, (0.5, 11, 11), (45, 0, 0))]
+        bones.append(bone(f"chitin_{i + 1}", joint_owner(i), (0, J, zj), arthro))
         for side, sx in SIDES.items():
             c = (sx * x, J, zj)
             teeth = ring(c, COG_R - 0.75, 1.5, 1.5, "yz", 8, 22.5, 382.5, 0.45)
@@ -143,6 +161,15 @@ def segment_bones() -> list[dict]:
             bones.append(bone(f"cog_{side}{i + 1}_hub", f"cog_{side}{i + 1}", c,
                               [cube((c[0] + sx * 0.75, J, zj), (2, 3.5, 3.5)), cube((c[0] - sx * 1.5, J, zj), (2, 2, 2))]))
     return bones
+
+
+def belly_cubes(name: str, zc: float, keel_w: float) -> list[dict]:
+    """The pale underside under a keel, a pixel deep; on the middle plate two strips clear of the heart's gear."""
+    y, half = KEEL[0] - 0.5, keel_w / 2 - 3
+    if name != "plate3":
+        return [cube((0, y, zc), (keel_w - 6, 1, L - 2))]
+    clear = 12.0  # the heart gear's rim
+    return [cube((sx * (clear + half) / 2, y, zc), (half - clear, 1, L - 2)) for sx in (-1, 1)]
 
 
 def heart_bones() -> list[dict]:
@@ -181,7 +208,15 @@ def leg_bones(side: str, n: int) -> list[dict]:
             bar((knee[0] + sx * 2.5, knee[1], knee[2] - 1.5), (ankle[0] + sx * 1, ankle[1] + 3, ankle[2] - 1.5), 1.5)]
     foot = [cube((ankle[0], 1.0, ankle[2]), (8, 2, 10)), cube((ankle[0], 3.0, ankle[2]), (5, 2, 5))]
     foot += [cube((ankle[0] + dx, 0.75, ankle[2] - 6), (2, 1.5, 3)) for dx in (-2.5, 0, 2.5)]  # toes
-    return [bone(name, f"plate{n}", hip, thigh), bone(name + "_shin", name, knee, shin),
+    # Its own leg, gripped in the sleeve: under the cylinder to a knee knob, then down the pole's inside to a claw.
+    low = (hip[0], hip[1] - 3, hip[2])
+    knob = (knee[0] - sx * 1.5, knee[1] - 3.5, knee[2])
+    limb = [bar(low, knob, 2.5, 1), cube(knob, (3, 3, 3))]
+    heel = (ankle[0] - sx * 3, ankle[1] + 3, ankle[2] - 1)
+    tarsus = [bar((knee[0] - sx * 2.5, knee[1] - 2, knee[2] + 1.5), heel, 1.5, 0.5),
+              cube((heel[0], 1.75, heel[2] - 2), (1.5, 2, 4), (20, 0, 0))]  # the claw, hooked forward, clear of the floor
+    return [bone(name, f"plate{n}", hip, thigh), bone(name + "_limb", name, hip, limb),
+            bone(name + "_shin", name, knee, shin), bone(name + "_tarsus", name + "_shin", knee, tarsus),
             bone(name + "_foot", name + "_shin", ankle, foot)]
 
 
@@ -276,16 +311,23 @@ def materials() -> dict:
         for i in range(1, 7):
             out[f"cog_{side}{i}"] = {"material": "wood"}
             out[f"cog_{side}{i}_hub"] = {"material": "andesite"}
+    # The woodlouse: grey living chitin (wounds, not cracks) and its pale belly; the casing over it breaches onto it.
+    chitin = {"material": "hide", "cracks": "wound"}
     for name in ORDER:
-        out[name] = casing
-        out[f"{name}_shell"] = brass
-        out[f"{name}_band"] = {"material": "brass", "finish": ["dark_casing", "verdigris"]}
+        out[name] = {**casing, "cracks": "breach", "under": "tallow"}
+        out[f"{name}_shell"] = {**brass, "cracks": "breach", "under": "hide"}
+        out[f"{name}_band"] = {"material": "brass", "finish": ["dark_casing", "verdigris"], "cracks": "breach", "under": "hide"}
         out[moss_name(name)] = {"material": "foliage", "cracks": "none"}
+        out[f"{name}_carapace"] = chitin
+        out[f"{name}_belly"] = {"material": "tallow"}
     for i in range(1, 7):
         out[f"seam_{i}"] = ember
+        out[f"chitin_{i}"] = chitin
     for leg in legs():
         out[f"leg_{leg}"] = casing
+        out[f"leg_{leg}_limb"] = chitin
         out[f"leg_{leg}_shin"] = {"material": "wood"}
+        out[f"leg_{leg}_tarsus"] = chitin
         out[f"leg_{leg}_foot"] = {"material": "andesite", "finish": ["rivets"]}
     return out
 

@@ -6,7 +6,7 @@
         "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 4, "max": 9 } } ] } ] },
     { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:phantom_membrane",
         "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 2, "max": 5 } } ] } ] },
-    { "rolls": 1, "conditions": [{"condition": "exile_frontier:dissonant"}, {"condition": "exile_frontier:first_kill", "flag": "boss/gale_orrery/dissonant"}], "entries": [{"type": "minecraft:item", "name": "tconstruct:modifier_crystal", "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:updraft\"}"}]}]},
-    { "rolls": 1, "conditions": [{"condition": "exile_frontier:dissonant"}, {"condition": "minecraft:inverted", "term": {"condition": "exile_frontier:first_kill", "flag": "boss/gale_orrery/dissonant"}}, {"condition": "minecraft:random_chance", "chance": 0.2}], "entries": [{"type": "minecraft:item", "name": "tconstruct:modifier_crystal", "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:updraft\"}"}]}]}
+    { "rolls": 1, "conditions": [{"condition": "exile_frontier:dissonant"}, {"condition": "exile_frontier:first_kill", "flag": "boss/gale_orrery/dissonant"}], "entries": [{"type": "minecraft:item", "name": "tconstruct:modifier_crystal", "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:gale_step\"}"}]}]},
+    { "rolls": 1, "conditions": [{"condition": "exile_frontier:dissonant"}, {"condition": "minecraft:inverted", "term": {"condition": "exile_frontier:first_kill", "flag": "boss/gale_orrery/dissonant"}}, {"condition": "minecraft:random_chance", "chance": 0.2}], "entries": [{"type": "minecraft:item", "name": "tconstruct:modifier_crystal", "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:gale_step\"}"}]}]}
   ]
 }

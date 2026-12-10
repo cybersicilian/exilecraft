@@ -23,8 +23,10 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Every built boss's finisher ({@code docs/bosses/finishers.md}), by its entity type's path. A boss whose fight lands
- * gets its row here and a {@code finisher().free()} where its verb lands. Each uses its fight's own clips until it has
- * bespoke finisher clips; the clip names are its "action" controller's.
+ * gets its row here and a {@code finisher().free()} where its verb lands. The clip names are its "action" controller's:
+ * the built four have their own ({@code finisher_mark}, {@code _seize}, {@code _kill}, {@code _break}, composed in
+ * {@code tools/textures/boss_drafts/boss_finishers.py}, whose IMPACTS match the ticks here; #2056), the rest borrow
+ * their fight's clips until they have theirs.
  */
 final class BossFinishers {
     private BossFinishers() {
@@ -33,7 +35,7 @@ final class BossFinishers {
     private static final Map<String, Spec> BY_TYPE = Map.of(
             // Rung Out: it sinks over them and they hang in its hoop under the bells; any bell knocked off lets go.
             "tolling_ring", new Spec("tolling_ring", Rung.EARLY, 3.5, 0.0, Grip.at(0.0, -1.5),
-                    new Clips(null, "toll", 20, "toll", 20, null),
+                    new Clips("finisher_mark", "finisher_seize", 20, "finisher_kill", 20, "finisher_break"),
                     IntStream.range(0, 8).mapToObj(TollingRingEntity::bell).toList(),
                     (level, at) -> {
                         level.sendParticles(fx("tolling_ring", "peal"), at.x, at.y + 0.5, at.z, 6, 0.3, 0.3, 0.3, 0.2);
@@ -43,8 +45,8 @@ final class BossFinishers {
                     }),
             // Cast in Place: the tongs clap shut on them and it pours; a quench or the left tongs broken lets go.
             "foundry_keeper", new Spec("foundry_keeper", Rung.EARLY, 1.6, 2.7,
-                    Grip.bone("left_tongs", "tong_clap", FoundryKeeperEntity.CLAP_IMPACT, 2.2, 2.0),
-                    new Clips(null, "tong_clap", FoundryKeeperEntity.CLAP_IMPACT, "pour", 24, "quenched"),
+                    Grip.bone("left_tongs", "finisher_seize", 5, 2.2, 2.0),
+                    new Clips("finisher_mark", "finisher_seize", 5, "finisher_kill", 24, "finisher_break"),
                     List.of("left_tongs"),
                     (level, at) -> {
                         level.sendParticles(fx("foundry_keeper", "spatter"), at.x, at.y, at.z, 14, 0.4, 0.6, 0.4, 0.15);
@@ -53,7 +55,8 @@ final class BossFinishers {
                     }),
             // Hammered: pinned before its roaring chest door, then the maul; choking a flue or the maul broken lets go.
             "slag_regent", new Spec("slag_regent", Rung.MID, 1.8, 2.2, Grip.at(1.7, 1.4),
-                    new Clips("stoke_call", null, 0, "maul_slam", SlagRegentEntity.SLAM_IMPACT, null),
+                    new Clips("finisher_mark", "finisher_seize", 10, "finisher_kill", SlagRegentEntity.SLAM_IMPACT,
+                            "finisher_break"),
                     List.of("maul"),
                     (level, at) -> {
                         level.sendParticles(fx("slag_regent", "clinker"), at.x, at.y, at.z, 40, 0.8, 0.4, 0.8, 0.15);
@@ -63,8 +66,8 @@ final class BossFinishers {
             // Apogee: a gust lifts them into the eye over its rings and the storm glass calls the bolt; shatter
             // the glass.
             "gale_orrery", new Spec("gale_orrery", Rung.MID, 4.0, 0.0, Grip.at(0.0, 4.5),
-                    new Clips("gust_windup", "gust", 3, "lightning_call", GaleOrreryEntity.STRIKE_TELEGRAPH_TICKS,
-                            null),
+                    new Clips("finisher_mark", "finisher_seize", 3, "finisher_kill",
+                            GaleOrreryEntity.STRIKE_TELEGRAPH_TICKS, "finisher_break"),
                     List.of("glass"),
                     (level, at) -> {
                         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);

@@ -426,7 +426,10 @@ def planet() -> dict:
 
 
 def main() -> None:
+    import boss_finishers  # Apogee's own clips (#2056), kept through a rerun
     for name, data in (("gale_orrery", orrery()), ("orrery_planet", planet()), ("loose_storm", loose_storm.choreo())):
+        if name in boss_finishers.RECIPES:
+            data["clips"] = boss_finishers.add(name, data["clips"])
         path = os.path.join(HERE, name + ".choreo.json")
         with open(path, "w") as f:
             f.write(json.dumps(data, indent=1) + "\n")
