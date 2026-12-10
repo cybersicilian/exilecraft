@@ -68,6 +68,14 @@ name them as `celestisynth:cs_*`. Three uses:
    name animations by id. Tinkers weapons get a celestial last hit: sledge `cs_poltergeist_smash`, broad axe
    `cs_solaris_spin`, scythe `cs_frostbound_triple_slash`, dagger the Aquaflora pierces, sword the Breezebreaker
    slashes. Data only; look and feel, no new verb. Ones that read badly at Better Combat's speed get dropped.
+   **Mapped (2026-12-09):** `FINISHERS` in `tools/progression/generators/gear/gen_gear.py` writes the five
+   `datapacks/exile-progression/data/tconstruct/weapon_attributes/` files. Each keeps its preset's hitboxes, angles
+   and damage: the sledge's combo is slam, slam, `cs_poltergeist_smash`; the broad axe's spin is `cs_solaris_spin`;
+   the scythe's right and left slashes end in `cs_frostbound_triple_slash`; the dagger's two slashes are the
+   Aquaflora pierces (right, left), its dual-wield stab unchanged; the sword's two slashes are the Breezebreaker
+   single and double, its stab unchanged. Not yet seen in a client: the Solaris spin (60 ticks) and the Frostbound
+   triple slash (50) are the long ones most likely to look rushed; drop a row from `FINISHERS` to revert it.
+   `tools/progression/check_weapon_animations.py` fails when a swing names an animation no mod of ours ships.
 2. **Techniques in Exile Core** (#1457). A general primitive, not tied to Celestisynth: a technique file names any
    player animation, its layer and speed, and timing marks; `Techniques.play(player, id)` plays it for every viewer
    and fires the marks on the server, so a throw leaves the hand on the right frame. It gives the use-key actions

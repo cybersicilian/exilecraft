@@ -205,8 +205,47 @@ BC = {"sword": "sword", "dagger": "dagger", "cleaver": "claymore", "broad_axe": 
       "mattock": "axe", "minotaur_axe": "double_axe", "sledge_hammer": "hammer", "kama": "sickle", "scythe": "scythe",
       "javelin": "spear", "war_pick": "mace", "battlesign": "mace", "swasher": "sword", "throwing_axe": "axe",
       "melting_pan": "mace", "sky_staff": "wand", "earth_staff": "wand", "ichor_staff": "wand", "ender_staff": "wand"}
+
+
+def _swing(hitbox, angle, dmg, anim, sound, **extra):
+    """One Better Combat attack, the preset's own figures with only the animation chosen (#1456: look, not verb)."""
+    return {"hitbox": hitbox, "damage_multiplier": dmg, "angle": angle, "upswing": 0.5, "animation": anim,
+            "swing_sound": {"id": sound}, **extra}
+
+
+# Celestisynth's animations as the swings of some Tinkers weapons (#1456; docs/progression/families/celestial.md).
+# Each list is the parent preset's attacks with the same hitbox, angle and damage; only the animation changes, and
+# a finisher added as a last hit repeats the preset's hit. Drop a row whose swing reads badly at Better Combat's speed.
+CS = "celestisynth:"
+FINISHERS = {
+    "sledge_hammer": [_swing("FORWARD_BOX", 0, 1, "bettercombat:two_handed_slam", "bettercombat:hammer_slam"),
+                      _swing("FORWARD_BOX", 0, 1, "bettercombat:two_handed_slam", "bettercombat:hammer_slam"),
+                      _swing("FORWARD_BOX", 0, 1, CS + "cs_poltergeist_smash", "bettercombat:hammer_slam")],
+    "broad_axe": [_swing("HORIZONTAL_PLANE", 180, 1, "bettercombat:two_handed_slash_horizontal_right", "bettercombat:double_axe_swing"),
+                  _swing("HORIZONTAL_PLANE", 360, 1, CS + "cs_solaris_spin", "bettercombat:double_axe_swing")],
+    "scythe": [_swing("HORIZONTAL_PLANE", 150, 1, "bettercombat:two_handed_slash_horizontal_right", "bettercombat:scythe_slash"),
+               _swing("HORIZONTAL_PLANE", 150, 1, "bettercombat:two_handed_slash_horizontal_left", "bettercombat:scythe_slash"),
+               _swing("HORIZONTAL_PLANE", 150, 1, CS + "cs_frostbound_triple_slash", "bettercombat:scythe_slash")],
+    "dagger": [_swing("HORIZONTAL_PLANE", 150, 0.9, CS + "cs_aquaflora_pierce_right", "bettercombat:dagger_slash"),
+               _swing("HORIZONTAL_PLANE", 150, 0.9, CS + "cs_aquaflora_pierce_left", "bettercombat:dagger_slash"),
+               _swing("FORWARD_BOX", 150, 1.4, "bettercombat:dual_handed_stab", "bettercombat:dagger_slash",
+                      conditions=["DUAL_WIELDING_SAME_CATEGORY", "MAIN_HAND_ONLY"])],
+    "sword": [_swing("HORIZONTAL_PLANE", 120, 1, CS + "cs_breezebreaker_normal_single", "bettercombat:sword_slash"),
+              _swing("HORIZONTAL_PLANE", 120, 1, CS + "cs_breezebreaker_normal_double", "bettercombat:sword_slash"),
+              {**_swing("FORWARD_BOX", 0, 1, "bettercombat:one_handed_stab", "bettercombat:sword_slash"),
+               "swing_sound": {"id": "bettercombat:sword_slash", "pitch": 1.2}}],
+}
+
+
+def weapon_attributes(item, preset):
+    body = {"parent": f"bettercombat:{preset}"}
+    if item in FINISHERS:
+        body["attributes"] = {"attacks": FINISHERS[item]}
+    return body
+
+
 for item, preset in BC.items():
-    wjson(f"tconstruct/weapon_attributes/{item}.json", {"parent": f"bettercombat:{preset}"}, "weapon_attributes")
+    wjson(f"tconstruct/weapon_attributes/{item}.json", weapon_attributes(item, preset), "weapon_attributes")
 
 # ---------------------------------------------------------------- vanilla gear recipes
 VAN_CUT = []

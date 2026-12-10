@@ -8,7 +8,8 @@ theirs on the stack, so each one needs a weapon_attributes file or it swings as 
 Reads the Tinkers modifiable tags of the content index and of the repo (so prefabs added since the index was built
 count) and the repo's weapon_attributes. A tool that mines, tills or shoots is not a melee weapon: it is listed in
 NOT_WEAPONS with its reason, or is tagged ranged or harvest and not melee/primary or melee/sword. Exits 1 when a weapon
-has no swing, or a swing names a preset Better Combat does not ship.
+has no swing, a swing names a preset Better Combat does not ship, or an attack names an animation of ours (not
+bettercombat:) that no assets/<ns>/player_animations/ file in the repo provides (#1456, Celestisynth's cs_*).
 """
 import argparse, glob, json, os, sys
 
@@ -57,6 +58,12 @@ def weapons(index):
     return of("melee/weapon") - NOT_WEAPONS - other_use
 
 
+def animations():
+    """The player animations the repo's mods ship, as ns:name (Better Combat reads them by id from player_animations/)."""
+    return {f"{p.split(os.sep)[-3]}:{os.path.basename(p)[:-5]}"
+            for p in glob.glob(os.path.join(REPO, "mods/*/src/main/resources/assets/*/player_animations/*.json"))}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", default=CONTENT_INDEX)
@@ -67,16 +74,21 @@ def main():
             swings[f"{os.path.basename(os.path.dirname(os.path.dirname(f)))}:{os.path.basename(f)[:-5]}"] = f
     missing = sorted(weapons(a.index) - set(swings))
     bad = []
+    ours = animations()
     for w, f in sorted(swings.items()):
         d = json.load(open(f))
         parent = d.get("parent", "bettercombat:sword")
         if parent.startswith("bettercombat:") and parent[13:] not in PRESETS:
             bad.append(f"{w}: no Better Combat preset {parent}")
+        for atk in (d.get("attributes") or {}).get("attacks") or []:
+            anim = atk.get("animation", "")
+            if anim and not anim.startswith("bettercombat:") and anim not in ours:
+                bad.append(f"{w}: no player animation {anim}")
     for m in missing:
         print(f"no swing: {m} (add data/{m.split(':')[0]}/weapon_attributes/{m.split(':')[1]}.json)")
     for b in bad:
         print(b)
-    print(f"{len(weapons(a.index))} Tinkers melee weapons, {len(missing)} without a swing, {len(bad)} bad parents")
+    print(f"{len(weapons(a.index))} Tinkers melee weapons, {len(missing)} without a swing, {len(bad)} bad parents or animations")
     return 1 if missing or bad else 0
 
 
