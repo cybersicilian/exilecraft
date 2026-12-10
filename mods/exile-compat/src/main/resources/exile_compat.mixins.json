@@ -107,7 +107,8 @@
     "minetorio.HiddenTabsMixin",
     "minetorio.KitTabsMixin",
     "minetorio.CircuitWireAnchorMixin",
-    "curios.PredicateKeyCacheMixin"
+    "curios.PredicateKeyCacheMixin",
+    "alexsmobs.NoPupfishSearchMixin"
   ],
   "injectors": {
     "defaultRequire": 1

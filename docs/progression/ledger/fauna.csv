@@ -80,8 +80,8 @@ alexsmobs,alexsmobs:straddleboard,Straddleboard,item,5,Straddlite from straddler
 alexsmobs,alexsmobs:straddle_*,,item,5,Straddlite from straddlers in the basalt deltas,,,,keep,none,,Strider tack
 alexsmobs,alexsmobs:echolocator,Echolocator,item,3,Cachalot echo from the deep ocean,,,,keep,none,,Design call: locator; finds caves
 alexsmobs,alexsmobs:endolocator,Endolocator,item,8,Ender residue in the End,,,,keep,none,,Design call: locator; finds End cities
-alexsmobs,alexsmobs:pupfish_locator*,,item,1,A desert pupfish,,,,keep,none,,Design call: locator
-alexsmobs,alexsmobs:pupfish_locator,Strange Fish Finder,item,3,A desert pupfish,,,,keep,none,,Split from alexsmobs:pupfish_locator*: its materials open at Act 3 (#2512)
+alexsmobs,alexsmobs:pupfish_locator*,,item,-,Cut with the pupfish,,,,cut,datapack,,"Ian, 2026-12-07 (#1727): the Devils Hole pupfish is cut, so its locator has nothing to find"
+alexsmobs,alexsmobs:pupfish_locator,Strange Fish Finder,item,-,Cut with the pupfish,,,,cut,datapack,,"Ian, 2026-12-07 (#1727): the Devils Hole pupfish is cut, so its locator has nothing to find"
 alexsmobs,alexsmobs:void_worm_*,,item,8,Void Worm drops (an End mid-boss),,,,keep,none,,Decor and the Void Worm Effigy
 naturalist,naturalist:capture_net,Capture Net,item,-,One catching verb,,,,cut,datapack,supplementaries:jar and supplementaries:cage,Critters go in jars and cages (Bug Collector's Bible)
 naturalist,naturalist:knapsack*,,item,-,One bag,,,,cut,datapack,Sophisticated Backpacks,
@@ -136,7 +136,7 @@ alexsmobs,mob:alexsmobs:cosmic_cod,Cosmic Cod,mob,8,Found in the end; level band
 alexsmobs,mob:alexsmobs:crimson_mosquito,Crimson Mosquito,mob,5,Found in crimson forest; level band 500,,,,keep,none,,Scientific name Culex infernalis
 alexsmobs,mob:alexsmobs:crocodile,Crocodile,mob,1,"Found in swamp, desert; level band 100",,,,keep,none,,Scientific name Crocodylus niloticus
 alexsmobs,mob:alexsmobs:crow,Crow,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Corvus corone
-alexsmobs,mob:alexsmobs:devils_hole_pupfish,Devil's Hole Pupfish,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Cyprinodon diabolis
+alexsmobs,mob:alexsmobs:devils_hole_pupfish,Devil's Hole Pupfish,mob,-,Never spawns,,,,cut,datapack,,"Ian, 2026-12-07 (#1727): alexsmobs/neoforge/biome_modifier/no_pupfish.json removes its spawns and Exile Compat's NoPupfishSearchMixin stops its spawn-chunk search on the server thread. Tide's pupfish, the legendary catch, stays"
 alexsmobs,mob:alexsmobs:dropbear,Dropbear,mob,5,Found in nether wastes; level band 500,,,,keep,none,,Scientific name Thylarctos plummetus
 alexsmobs,mob:alexsmobs:elephant,Elephant,mob,1,Found in savanna; level band 100,,,,keep,none,,"verb: mount: tamed and ridden, carries a chest; Scientific name Loxodonta africana"
 alexsmobs,mob:alexsmobs:emu,Emu,mob,3,Found in badlands; level band 300,,,,keep,none,,Scientific name Dromaius novaehollandiae

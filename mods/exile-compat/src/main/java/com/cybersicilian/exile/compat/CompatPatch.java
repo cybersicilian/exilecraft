@@ -208,6 +208,11 @@ public enum CompatPatch {
      */
     CURIOS_PREDICATE_KEY_CACHE("PredicateKeyCacheMixin", null, Mods.CURIOS),
     /**
+     * Alex's Mobs' Devils Hole pupfish is cut (Ian, 2026-12-07, #1727), so its spawn-chunk search, which samples whole
+     * noise columns on the server thread, no longer runs ({@code alexsmobs.NoPupfishSearchMixin}).
+     */
+    ALEXSMOBS_NO_PUPFISH_SEARCH("NoPupfishSearchMixin", null, Mods.ALEXS_MOBS),
+    /**
      * Steam 'n' Rails' and Brewin' and Chewin' data fixers skip structure templates, which never carry their version
      * stamps and took two extra full fixer passes each on load during worldgen ({@code datafix.*TemplateFixSkipMixin},
      * FPS pass of 1 Dec, #1333).
@@ -440,6 +445,7 @@ public enum CompatPatch {
         public static final String ENHANCED_CELESTIALS = "enhancedcelestials2core";
         public static final String WITHER_REINCARNATED = "witherreincarnated";
         public static final String CURIOS = "curios";
+        public static final String ALEXS_MOBS = "alexsmobs";
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";
         public static final String BREWIN_AND_CHEWIN = "brewinandchewin";
