@@ -8,9 +8,11 @@
 //! [`adapt`] reads open questlines against the world as it changes (the Java's `Adapt`), held to the Java's
 //! adaptations at the same cuts (`tests/adapt.rs`).
 //!
-//! Not ported yet: events and letters (`Storyteller`,
-//! `Happenings`, `Circle`), ties and renown (`Bonds`, `Rivalries`, `Passings`), delves and the facts' wording. The Java
-//! is still the truth for those.
+//! [`ties`] is a player's ties and renown after an ending (the Java's `Bonds`, `Renown`, `Epithet`), held to the Java's
+//! ties at the same cuts (`tests/ties.rs`).
+//!
+//! Not ported yet: events and letters (`Storyteller`, `Happenings`, `Circle`, and the event finders that read ties:
+//! `Rivalries`, `Passings`, `Echoes`), delves and the facts' wording. The Java is still the truth for those.
 
 pub mod adapt;
 mod arcs;
@@ -25,6 +27,7 @@ pub mod model;
 mod places;
 pub mod refs;
 mod tellings;
+pub mod ties;
 pub mod variety;
 pub mod world;
 
