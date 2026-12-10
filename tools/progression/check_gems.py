@@ -36,6 +36,9 @@ from collections import Counter, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROSTER = os.path.join(ROOT, "docs/progression/gems.json")
 REPORT = os.path.join(ROOT, "docs/progression/gems.md")
+# Apotheosis's own gems wear their mineral's name and formula (#1510): Exile Tinkers' lang override, makeup minerals.
+GEM_LANG = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/assets/apotheosis/lang/en_us.json")
+MAKEUP = os.path.join(ROOT, "tools/wiki/makeup.json")
 
 FAMILIES = {
     "corundum": "Al2O3, coloured by traces: Quark's nine corundum colours, one per climate",
@@ -113,6 +116,22 @@ def check(gems):
     return errs
 
 
+def renamed_errors(gems):
+    """Each of Apotheosis's own gems is named for its mineral and shows its formula (#1510)."""
+    lang = json.load(open(GEM_LANG, encoding="utf-8")) if os.path.exists(GEM_LANG) else {}
+    minerals = json.load(open(MAKEUP, encoding="utf-8")).get("minerals", {})
+    errs = []
+    for g in gems:
+        gem = g.get("gem", "")
+        if gem not in MAPPED:
+            continue
+        if lang.get(f"item.apotheosis.gem.{gem}") != g["name"]:
+            errs.append(f"{g['id']}: {GEM_LANG[len(ROOT) + 1:]} must name {gem} {g['name']!r}")
+        if not str(minerals.get(gem, "")).startswith(g["name"] + " "):
+            errs.append(f"{g['id']}: tools/wiki/makeup.json minerals needs {gem} as {g['name']!r} and its formula")
+    return errs
+
+
 def grown_errors(gid, g):
     """A gem with a job besides its socket can be made, by a real process, once the pack allows renewables."""
     r = g.get("grown")
@@ -178,6 +197,7 @@ def render(gems):
 def main(argv):
     gems = json.load(open(ROSTER, encoding="utf-8"))["gems"]
     errs = check(gems)
+    errs += renamed_errors(gems) if not errs else []
     text = render(gems) if not errs else ""
     if not errs and "--check" in argv:
         old = open(REPORT, encoding="utf-8").read() if os.path.exists(REPORT) else ""
