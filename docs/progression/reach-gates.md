@@ -79,6 +79,37 @@ Only the test is decided here.
      crown delivers 1,024,000 FE, so sixteen strikes fill it. Storms are Weather2's (`weather2:storms`). The forecast
      radar finds one, and Exile Core already hears its bolts (`compat/weather2`).
 
+### The Tower's shell, layers and pulse (#463)
+
+Designed, not built (frozen with #2286 until the Reaches are redrafted).
+
+- **Shape (shell rule #447):** a round tower about 15 blocks across and 21 tall: a base ring of power ports, four
+  capacitor layers stacked above it, a crown of rod sockets on top. Each layer is a 13-block ring-and-core made of
+  stellar-alloy capacitor blocks (CelesTech's alloy, so Act 9 has a purpose). Ports have a role (#449): *power in*
+  at the base, *rod in* on the crown, *pulse out* on the side that faces the Stormwire's doorway. Coils (#448) are
+  not used; the tower stores, it does not heat.
+- **Layers:** each full layer holds 4,096,000 FE and charges one at a time from the bottom, so a half-built tower
+  stores only what its finished layers hold. Layer count is the pulse size: four layers is the smallest tower that
+  opens the Stormwire. More layers store more but add nothing to the gate.
+- **Charge:** from any FE source on the power ports (the three roads above). A star generator fed to the ports is
+  the CelesTech frame: star-generator FE counts like any FE. The tower leaks nothing but holds nothing steadily
+  either: it never feeds the FE network, and its only output is the pulse.
+- **The pulse:** a control block on the crown fires it. All stored FE leaves at once as a lightning strike on the
+  *pulse out* port. A discharge of at least 16,384,000 FE opens the Stormwire (the doorway is #434's entry, reusing
+  the Descent's see-through doorway, #48). Most of the pulse is lost to the air, so the strike, not a cable, is the
+  delivery: this is the verb the hard way. Fulgurium later carries power without that loss.
+- **Lasting job:** the pulse stays useful after the Reach opens. A discharge aimed at a charge-hungry machine
+  (a lightning-fed recipe, such as striking a Grounding band's target) delivers a whole stack of work in one
+  strike. One tower per world is enough.
+- **The Cannon does not draw from the tower.** The issue's first design had the Stellar Cannon's shot draw from the
+  tower. #2490 M14 cut that: the Cannon is charged only by its four chargers (`docs/stellar-cannon.md`).
+- **Check against Oritech:** Oritech's large storage and flux gate hold FE and feed the network steadily. The tower
+  is the only store that releases its charge as one pulse and never feeds the network.
+- **Budget:** about 15 x 15 x 21 with hollow layers is under 1,500 block entities if only the ports and one control
+  block tick; check against #443 and #324 before building.
+- **Tests when built:** layer count read from the shell; a half-built tower stores only its finished layers; a
+  discharge below 16,384,000 FE does not open the Stormwire; the tower never outputs to a cable.
+
 ## The Prism Array (the Prism, #464)
 
 - **Quantity:** light delivered to the focus, measured as power in FE/t-equivalent, the same scale as laser beams
