@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
- * Create's mixer cooks (#2924): a mixing recipe that makes food, run in a basin a player loaded, puts the food into the
+ * Create's mixer cooks (#2924): a mixing recipe that makes food, run in a basin a player at hand loaded, puts the food into the
  * output stamped with today's batch day ({@link BasinCooking}), and a dish trains that player's Cooking. The recipe is
  * the first (by id) with item ingredients only, no heat and a food result, a dish if there is one; the test passes
  * (skips) when the pack has none. Registered by {@link CreateCompat} only when Create is loaded.
@@ -56,6 +56,8 @@ public final class BasinCookingGameTest {
         }
         ServerPlayer cook = MockPlayers.join(h, "exile_basin_cook");
         try {
+            BlockPos at = h.absolutePos(AT);
+            cook.teleportTo(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 1.5, 0, 0);   // a cook at hand (BasinCooking.NEAR)
             BasinCooking.loaded(basin, cook);
             for (Ingredient in : recipe.getIngredients()) {
                 if (in.isEmpty() || in.getItems().length == 0) continue;

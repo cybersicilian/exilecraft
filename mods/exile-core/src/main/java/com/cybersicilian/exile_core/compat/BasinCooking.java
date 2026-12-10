@@ -18,12 +18,15 @@ import net.neoforged.neoforge.items.IItemHandler;
  * Create's mixer and press cook (#2924): food a basin recipe makes is a dish like any kitchen's, stamped with today's
  * batch day as it goes into the basin's output and credited to the player who last loaded the basin, by hand or by an
  * item thrown in ({@code create.BasinLoadMixin}), if they are online. That cook gets the grade and Cooking XP through
- * {@link Cooking#dishCooked}, the grade flavoured by what the recipe used up ({@link Cooking#withFlavor}, #3032). With no
- * cook (never loaded by a player, or the loader logged off) the food is stamped at grade 0 and trains nothing. The
+ * {@link Cooking#dishCooked}, the grade flavoured by what the recipe used up ({@link Cooking#withFlavor}, #3032). The
+ * loader must be at hand ({@link #NEAR} blocks, same dimension): a basin left running on funnels while its loader is
+ * away is a machine on its own, so its food is stamped at grade 0 and trains nothing, as with no loader at all. The
  * loader is kept in the basin's persistent data, so it outlasts a reload. Server thread only.
  */
 public final class BasinCooking {
     private static final String COOK = "exile_core:cook";
+    /** How near the loader must stand for the basin's food to count as their cooking. */
+    public static final int NEAR = 32;
     /** The basin a recipe is being applied to now and its input stacks before it began ({@code BasinRecipeCookMixin}). */
     @Nullable
     private static BasinBlockEntity applying;
@@ -40,12 +43,13 @@ public final class BasinCooking {
         basin.setChanged();
     }
 
-    /** The player who last loaded the basin, if online. */
+    /** The player who last loaded the basin, if online and at hand. */
     @Nullable
     public static ServerPlayer cook(BasinBlockEntity basin) {
         CompoundTag data = basin.getPersistentData();
         if (!data.hasUUID(COOK) || !(basin.getLevel() instanceof ServerLevel level)) return null;
-        return level.getServer().getPlayerList().getPlayer(data.getUUID(COOK));
+        ServerPlayer p = level.getServer().getPlayerList().getPlayer(data.getUUID(COOK));
+        return p != null && p.level() == level && p.blockPosition().closerThan(basin.getBlockPos(), NEAR) ? p : null;
     }
 
     /** A recipe starts using up the basin's inputs (not a test run). */
