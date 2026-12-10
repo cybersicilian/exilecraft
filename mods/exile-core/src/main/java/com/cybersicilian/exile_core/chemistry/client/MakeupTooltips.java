@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.chemistry.client;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -110,10 +111,14 @@ public final class MakeupTooltips {
         return out;
     }
 
-    /** The chemistry line under the name: the ore's mineral, else the chemical's formula; {@code null} for neither. */
+    /**
+     * The chemistry line under the name: the ore's mineral, else the chemical's formula, else a cut gem's mineral
+     * (keyed by its Apotheosis gem id, as every gem is one item, #1510); {@code null} for none.
+     */
     static @Nullable Component subtitle(ItemStack stack) {
         String id = id(stack);
         String text = minerals.getOrDefault(id, formulas.get(id));
+        if (text == null) text = GemStacks.gem(stack).map(minerals::get).orElse(null);
         return text == null ? null : Component.literal(text).withStyle(ChatFormatting.GRAY);
     }
 
