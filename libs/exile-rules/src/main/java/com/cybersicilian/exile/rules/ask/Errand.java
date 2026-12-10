@@ -81,10 +81,22 @@ public record Errand(Ask ask, UUID from, UUID to, long pay, int regard, int pena
      * @param forbids   player tags the player must not hold
      * @param hunt      HUNT and CLEAR: how many heads and the bounty on each (a clear has one: the place's holder);
      *                  null for goods
+     * @param months    calendar month ids ({@code calendar.Month#id}) in which the form is posted, as the town's own
+     *                  season has them (docs/seasons.md N6, #2241: seed grain in Thaw, salt in Leaffall); empty: all year
+     * @param goods     goods forms only: the goods it may ask for; empty: any the town is short of
      */
     public record Template(String id, Ask.Kind kind, Binding to, int days, double daysOfUse, double below, int minRegard,
                            double payShare, int regard, int penalty, List<String> requires, List<String> forbids,
-                           List<String> onDone, List<String> onFailed, Hunt hunt) {
+                           List<String> onDone, List<String> onFailed, Hunt hunt, List<String> months,
+                           List<String> goods) {
+        /** A form posted all year for any good. */
+        public Template(String id, Ask.Kind kind, Binding to, int days, double daysOfUse, double below, int minRegard,
+                        double payShare, int regard, int penalty, List<String> requires, List<String> forbids,
+                        List<String> onDone, List<String> onFailed, Hunt hunt) {
+            this(id, kind, to, days, daysOfUse, below, minRegard, payShare, regard, penalty, requires, forbids, onDone,
+                    onFailed, hunt, List.of(), List.of());
+        }
+
         public Template {
             if (kind != Ask.Kind.DELIVERY && kind != Ask.Kind.ERRAND && kind != Ask.Kind.HUNT && kind != Ask.Kind.CLEAR) {
                 throw new IllegalArgumentException("errand kind " + kind);
@@ -99,6 +111,23 @@ public record Errand(Ask ask, UUID from, UUID to, long pay, int regard, int pena
             forbids = List.copyOf(forbids);
             onDone = List.copyOf(onDone);
             onFailed = List.copyOf(onFailed);
+            months = List.copyOf(months);
+            goods = List.copyOf(goods);
+            if (!goods.isEmpty() && (kind == Ask.Kind.HUNT || kind == Ask.Kind.CLEAR)) {
+                throw new IllegalArgumentException("only goods forms name goods");
+            }
+        }
+
+        /** Whether the form is posted in this month ({@code null}: the month is unknown, so only all-year forms). */
+        public boolean inMonth(String month) {
+            return months.isEmpty() || (month != null && months.contains(month));
+        }
+
+        /** The shortages this form may ask for, worst first: below its share, and among its goods when it names any. */
+        public List<Shortage> lacking(List<Shortage> all) {
+            List<Shortage> out = worst(all, below);
+            if (!goods.isEmpty()) out.removeIf(s -> !goods.contains(s.good()));
+            return out;
         }
 
         /** Whether a player with these tags and this regard from the giver may be offered it. */

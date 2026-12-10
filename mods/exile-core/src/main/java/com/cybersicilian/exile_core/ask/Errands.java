@@ -163,7 +163,8 @@ public final class Errands extends SavedData {
                 j.get("days").getAsInt(), num(j, "days_of_use", 1), num(j, "below", 0.6), (int) num(j, "min_regard", 0),
                 num(reward, "pay", 1.2), (int) num(reward, "regard", 3), (int) num(j, "penalty", 0),
                 strings(j, "requires"), strings(j, "forbids"), strings(tagsOf, "done"), strings(tagsOf, "failed"),
-                hunt == null ? null : new Errand.Hunt((int) num(hunt, "heads", 1), (long) num(hunt, "per_head", 0)));
+                hunt == null ? null : new Errand.Hunt((int) num(hunt, "heads", 1), (long) num(hunt, "per_head", 0)),
+                strings(j, "months"), strings(j, "goods"));
     }
 
     private static double num(JsonObject j, String key, double fallback) {

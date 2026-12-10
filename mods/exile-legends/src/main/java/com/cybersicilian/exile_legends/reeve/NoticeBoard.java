@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.reeve;
 
 import com.cybersicilian.exile_commons.law.watch.WantedNotices;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.world.ErrandBoard;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
@@ -31,8 +32,9 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The notice board as a world board (#2146, the third after the card rack and the tally): using it stands the town's
- * asks up on it as cards, relief first, then the reeve's, then the reeve's bounties ({@link Bounties}) and the camps of
- * raid leaders who got away ({@link LairAsks}), then the watch's wanted notices. Each card is the goods'
+ * asks up on it as cards, relief first, then the reeve's, then townsfolk's own errands ({@link ErrandBoard}, #2279), then
+ * the reeve's bounties ({@link Bounties}) and the camps of raid leaders who got away ({@link LairAsks}), then the
+ * watch's wanted notices. Each card is the goods'
  * picture and how many are still wanted, lit while you carry some. Pick a card to take the ask on (the quest tracker
  * follows it); sneak-pick to hand in what you carry for it. Everyone within the board relay's reach sees it.
  */
@@ -64,6 +66,12 @@ public final class NoticeBoard {
         if (town.isEmpty()) return;
         if (m.id().startsWith(Bounties.PREFIX)) {
             Bounties.pick(level, pos, player, town.get(), m.id(), m.deliver());
+            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
+            return;
+        }
+        if (m.id().startsWith(ErrandBoard.PREFIX)) {   // promised here, handed in to the giver, who pays
+            if (ErrandBoard.take(player, town.get(), m.id())) Cue.took(level, pos);
+            else Cue.no(player, pos, Why.EMPTY);
             ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
             return;
         }
@@ -108,6 +116,9 @@ public final class NoticeBoard {
             MutableComponent line = ReeveHooks.line(a, today, shift);
             if (a.takers.contains(me)) line.append(Component.translatable("exile_legends.notice.taken"));
             rows.add(new Row(a.id, icon(a.commodity), a.remaining(), carried(player, a) > 0, line));
+        }
+        for (ErrandBoard.Posting p : ErrandBoard.postings(player, town)) {
+            rows.add(new Row(p.id(), p.icon(), p.remaining(), p.ready(), p.line()));
         }
         if (ReeveRules.hasReeve(s)) rows.addAll(Bounties.rows(level, s, player, today, shift));
         rows.addAll(LairAsks.rows(level, town, player));   // escaped raid leaders' camps (#2939); empty without a reeve

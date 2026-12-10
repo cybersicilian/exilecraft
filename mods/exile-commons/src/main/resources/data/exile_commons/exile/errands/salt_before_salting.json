@@ -1,0 +1,11 @@
+{
+  "kind": "delivery",
+  "with": "giver",
+  "months": ["leaffall"],
+  "goods": ["salt"],
+  "days": 7,
+  "days_of_use": 10,
+  "below": 1.01,
+  "reward": { "pay": 1.3, "regard": 3 },
+  "penalty": 1
+}
