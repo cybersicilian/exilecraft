@@ -11580,6 +11580,14 @@ level up too." This supersedes the 2026-12-04 draft rule (one stat raise every l
    smaller ones splayed out) in place of the tumbled cube over a cradle, with a new ChatGPT-drafted prism face mapped
    one texel to a unit, so the facets keep their width. Each kind's outline is now as tall as its model, and the
    whole crystals' block names and lore lines were fixed (Jade showed the raw key; lore still named chests and stars).
+12. **All three cut as crystal, still apart by shape** (Ian, 2026-12-10: "let's update all the crystals, though they
+   should have distinct profiles etc."). Every kind is now a cluster of stepped prism points on one prism-face layout
+   (four vertical facet bands, lit edge to shadowed edge, mapped one texel to a unit), drawn by ChatGPT per kind;
+   the profiles stay distinct by how the points stand: **Life** squat and wide, two fat blunt points leaning apart in a
+   V over stubs (the heart side-on, about 7 texels tall); **Stamina** tall and thin, six needle points all leaning one
+   way (about 13); **Mana** tall and upright, one point turned to an edge with three splayed out (about 13). The icons
+   were redrawn to match (no more cradle under Mana, no plain red heart for Life). The older facet-noise faces
+   (`crystal_drafts/faces.png`) are retired.
 
 Options were: (a) Paraglider's existing vessels plus one new Mana Crystal, and affixes for gear; (b) three new crystal
 items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystals'
