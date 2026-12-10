@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -29,6 +30,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -108,6 +110,18 @@ public final class BlackPowder {
     static void init(IEventBus modBus) {
         COMPONENTS.register(modBus);
         NeoForge.EVENT_BUS.addListener(BlackPowder::onTooltip);
+        NeoForge.EVENT_BUS.addListener(BlackPowder::onCrafted);
+    }
+
+    /** Rounds made from powder at a crafting grid keep its grade (#986): {@code #exile_core:graded_rounds}. */
+    public static final TagKey<Item> GRADED_ROUNDS = tag("exile_core:graded_rounds");
+
+    private static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
+        ItemStack out = e.getCrafting();
+        if (!out.is(GRADED_ROUNDS)) return;
+        List<ItemStack> consumed = new ArrayList<>();
+        for (int i = 0; i < e.getInventory().getContainerSize(); i++) consumed.add(e.getInventory().getItem(i));
+        carry(out, consumed);
     }
 
     private static TagKey<Item> tag(String id) { return TagKey.create(Registries.ITEM, ResourceLocation.parse(id)); }
@@ -168,20 +182,39 @@ public final class BlackPowder {
 
     /**
      * Gives {@code out} the grade of the gunpowder among {@code consumed} (averaged by count; ungraded powder counts as
-     * a plain grade), when it is a charge and some of that powder was graded. Called where the bench makes things.
+     * a plain grade), when it is a charge or a round ({@link #GRADED_ROUNDS}) and some of that powder was graded.
+     * Called where the bench makes things, and at a crafting grid for rounds.
      */
     public static void carry(ItemStack out, List<ItemStack> consumed) {
-        if (!(out.getItem() instanceof ChargeItem)) return;
+        if (!(out.getItem() instanceof ChargeItem) && !out.is(GRADED_ROUNDS)) return;
         int sum = 0, n = 0;
         boolean graded = false;
         for (ItemStack s : consumed) {
-            if (!s.is(Items.GUNPOWDER)) continue;
+            if (s.isEmpty() || !s.is(Items.GUNPOWDER)) continue;
             Integer g = s.get(GRADE.get());
             graded |= g != null;
             sum += (g == null ? plainGrade() : g) * s.getCount();
             n += s.getCount();
         }
         if (graded && n > 0) out.set(GRADE.get(), Math.round(sum / (float) n));
+    }
+
+    /**
+     * The grade a load of {@code rounds} carries: their grades averaged by count, ungraded ones as plain; null when
+     * none was graded (#986, a gun's magazine).
+     */
+    @Nullable
+    public static Integer blend(Iterable<ItemStack> rounds) {
+        int sum = 0, n = 0;
+        boolean graded = false;
+        for (ItemStack s : rounds) {
+            if (s.isEmpty()) continue;
+            Integer g = s.get(GRADE.get());
+            graded |= g != null;
+            sum += (g == null ? plainGrade() : g) * s.getCount();
+            n += s.getCount();
+        }
+        return graded && n > 0 ? Math.round(sum / (float) n) : null;
     }
 
     /** The grade whose power is {@link #PLAIN_POWER}. */

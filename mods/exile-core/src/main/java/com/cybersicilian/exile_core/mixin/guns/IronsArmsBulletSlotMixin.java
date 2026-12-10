@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Iron's Arms reloads from the bullet slots first, and a cell-fed gun from charge cells only ({@link IronsArmsAmmo}). Pseudo: skipped without Iron's Arms, and
+ * Iron's Arms reloads from the bullet slots first, and a cell-fed gun from charge cells only ({@link IronsArmsAmmo}).
+ * A reload loads the bullets' powder grade into the gun ({@link IronsArmsAmmo#loadGrade}, #986). Pseudo: skipped without Iron's Arms, and
  * {@code require = 0} so a renamed method in a later version only loses the slots.
  */
 @Pseudo
@@ -24,6 +25,7 @@ abstract class IronsArmsBulletSlotMixin {
 
     @ModifyVariable(method = "consumeBullets", at = @At("HEAD"), argsOnly = true, require = 0)
     private static int exile$spendSlotsFirst(int amount, @Local(argsOnly = true) Player player) {
+        IronsArmsAmmo.loadGrade(player);
         return amount - IronsArmsAmmo.take(player, amount);
     }
 }

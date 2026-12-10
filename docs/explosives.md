@@ -44,8 +44,10 @@ no saltpeter or no charcoal the bowl will not burn and is lost. Grinding trains 
 
 A charge made at the bench with graded powder keeps its grade, and its blast is 0.6 times as big at grade 0 and 1.2
 times at 100 (on top of Siegecraft's strength; the beenade and the popper stay the same). Gunpowder with no grade (a
-creeper's, a chest's) counts as 1.0, about grade 67. Left for later: gun cartridges reading the grade (Iron's Arms
-bullets), and the Pyrochemist node.
+creeper's, a chest's) counts as 1.0, about grade 67. Bullets made at a crafting grid from graded powder keep its grade
+(`#exile_core:graded_rounds`, Iron's Arms bullets). A reload gives the gun the grade of the loose bullets carried,
+averaged by count (a box's count as plain), and each shot's damage scales by it, 0.6 to 1.2 times
+(`compat/guns/IronsArmsAmmo`, on Iron's `ComposeShotEvent`). Left for later: the Pyrochemist node.
 
 ## Casings
 

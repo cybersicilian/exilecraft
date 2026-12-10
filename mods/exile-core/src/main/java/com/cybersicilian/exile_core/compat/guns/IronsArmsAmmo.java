@@ -3,10 +3,18 @@ package com.cybersicilian.exile_core.compat.guns;
 import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.gear.AmmoSlots;
 import com.cybersicilian.exile_core.gear.ChargeCells;
+import com.cybersicilian.exile_core.explosive.BlackPowder;
+import io.redspace.irons_artifice.api.ComposeShotEvent;
+import io.redspace.irons_artifice.data.ShotComponents;
+import io.redspace.irons_artifice.data.ValueModifier;
+import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.BulletContainerItem;
+import java.util.ArrayList;
+import java.util.List;
 import io.redspace.irons_artifice.utils.IronsArtificeTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Iron's Arms 'n Artifice reloads from the bullet slots before the bag. Its reload counts bullets with
@@ -14,7 +22,10 @@ import net.minecraft.world.item.ItemStack;
  * {@code mixin/guns/IronsArmsBulletSlotMixin} adds the slots to the count and spends from them first. A bullet slot may
  * hold loose bullets ({@code #irons_artifice:ammo}) or a bullet box, which counts and drains its contents. A gun that
  * {@linkplain ChargeCells#firesCells fires cells} (a Coil barrel, #1173) counts and spends only the charge of the cells
- * carried, never bullets. Loaded only from that mixin, which applies only with Iron's Arms present.
+ * carried, never bullets. Powder grade (#986): a reload gives the gun the grade of the bullets it draws on
+ * ({@link #loadGrade}, averaged over the loose bullets carried, a box's as plain), and each shot's damage scales by
+ * that grade's power ({@link #shot}, on Iron's {@code ComposeShotEvent}). The reload side loads only from that mixin,
+ * which applies only with Iron's Arms present; {@link #init} is called only with Iron's Arms.
  */
 public final class IronsArmsAmmo {
     private IronsArmsAmmo() {}
@@ -32,6 +43,33 @@ public final class IronsArmsAmmo {
     /** Spends {@code wanted} rounds for the gun in hand before the bag is asked; returns how many it gave. */
     public static int take(Player player, int wanted) {
         return ChargeCells.firesCells(player.getMainHandItem()) ? ChargeCells.spend(player, wanted) : spend(player, wanted);
+    }
+
+    /**
+     * Before a reload spends bullets: the gun in hand takes the blended grade of the loose bullets carried (slots and
+     * bag), or loses its grade when none is graded. Cell-fed guns are left alone.
+     */
+    public static void loadGrade(Player player) {
+        ItemStack gun = player.getMainHandItem();
+        if (gun.isEmpty() || ChargeCells.firesCells(gun)) return;
+        List<ItemStack> loose = new ArrayList<>();
+        for (ItemStack s : AmmoSlots.stacks(player, Ammo.Kind.BULLETS)) if (s.is(IronsArtificeTags.AMMO)) loose.add(s);
+        for (ItemStack s : player.getInventory().items) if (s.is(IronsArtificeTags.AMMO)) loose.add(s);
+        Integer g = BlackPowder.blend(loose);
+        if (g == null) gun.remove(BlackPowder.GRADE.get());
+        else gun.set(BlackPowder.GRADE.get(), g);
+    }
+
+    /** Listens for each shot Iron's Arms composes. Call only with Iron's Arms loaded. */
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener((ComposeShotEvent e) -> shot(e.getShotProfile(), e.getShotProfile().itemStack()));
+    }
+
+    /** A shot from {@code gun} hits as hard as its loaded powder: damage times {@link BlackPowder#power}. */
+    public static void shot(ShotProfile profile, ItemStack gun) {
+        if (!gun.has(BlackPowder.GRADE.get())) return;
+        profile.modifyValue(ShotComponents.DAMAGE,
+                new ValueModifier(BlackPowder.power(gun) - 1.0, ValueModifier.Operation.MULTIPLY_TOTAL));
     }
 
     /** Bullets in the bullet slots. */

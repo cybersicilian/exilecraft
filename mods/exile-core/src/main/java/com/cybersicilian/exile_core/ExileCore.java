@@ -294,7 +294,10 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.reading.client.Bookmarks.init();   // Reading's Bookmark (#2421)
         if (net.neoforged.fml.ModList.get().isLoaded("ntgl")) com.cybersicilian.exile_core.compat.guns.NtglPerks.init();   // Gunnery: Snap Shot, Fan the Hammer, Last Round, Backblast (#2421)
         if (net.neoforged.fml.ModList.get().isLoaded("ntgl")) com.cybersicilian.exile_core.compat.guns.NtglGunsmithing.init();   // Gunsmithing: Suppressor, Percussion Lock (#2421)
-        if (net.neoforged.fml.ModList.get().isLoaded("irons_artifice")) com.cybersicilian.exile_core.compat.guns.IronsArmsTurret.init();   // the musket turret's shot (#478)
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_artifice")) {
+            com.cybersicilian.exile_core.compat.guns.IronsArmsTurret.init();   // the musket turret's shot (#478)
+            com.cybersicilian.exile_core.compat.guns.IronsArmsAmmo.init();   // shots follow the powder grade (#986)
+        }
         com.cybersicilian.exile_core.skills.SapperPerks.init();      // Siegecraft: Breaching Charge, Defuse, Undermine (#2421)
         com.cybersicilian.exile_core.skills.SiegePerks.init();       // Siegecraft: Priority, Ammo Chain (#2421)
         com.cybersicilian.exile_core.skills.ConstructPerks.init();   // Summoning: Formation, Rewind, Spotter (#2421)
