@@ -44,6 +44,12 @@ public enum CompatPatch {
      */
     AETHER_VALKYRIE_QUEEN("ValkyrieQueenMixin", null, Mods.AETHER, Mods.EXILE_CORE),
     /**
+     * The Aether's Slider is mined on the move (#732; {@code aether.SliderFight}): the seam rule owns its damage check,
+     * every slide is a lane drawn on a tell, and at a quarter health the Compactor closes the hall (Exile Core's
+     * {@code Compactor} schedule).
+     */
+    AETHER_SLIDER("AetherSliderMixin", null, Mods.AETHER, Mods.EXILE_CORE),
+    /**
      * More Mob Variants: Renewed registers its payloads with handlers in its client class, which can't load on a
      * dedicated server; there they're registered with server-side handlers instead (#631).
      */

@@ -90,7 +90,14 @@ sits close to the Escapement's clock (Q under the Keepers), and the four Keepers
 ## The Slider
 
 **Side boss beside rung 5 / Act 5 / level band 36-45 (the Slider is level 40).** **Fight:** 3 to 4 minutes, 2 phases
-(a third in Dissonant). **Status:** the Aether's fight; this plan reworks it.
+(a third in Dissonant). **Status:** first slice built, uncompiled and not booted (#732): the seam rule owning the
+damage check (pick on the trailing seam bites and cracks; anything else, from above or from outside the room clangs,
+no chat line), the arrival, every slide on a 20-tick lane tell with the jar's pauses lengthened, cracks and the flinch,
+and the Compactor (`exile-compat` `aether.SliderFight` / `SliderWalls` / `SliderCues`, a mixin on the jar's `Slider`;
+the schedule is Exile Core's `Compactor` rule, with its test). Not yet built: Double-back, Grind, Tremor, the ceiling
+phase (transition, Drop, Settle, Ceiling run, Cross-slide), the ceiling coming down 3 with the walls and the tracker's
+interior shrinking, damage as shares of health (the jar's collide hit still runs), the model layer and animations, our
+own sounds (vanilla stand-ins now), Dissonant, Hollow, drops, scaling and the GameTests.
 **Signature verb:** mine it on the move. It is a living block: only picks bite, and only on the seam that trails its
 slide, so you hit it from behind while it goes.
 
