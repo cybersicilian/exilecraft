@@ -44,7 +44,10 @@ class CrownLayoutTest {
         assertEquals(CrownLayout.spineY(H), CrownLayout.bandY(H, CrownLayout.BAND_THIN) + CrownLayout.BAND_H);
         assertEquals(CrownLayout.spineY(H), CrownLayout.pieceY(H) + CrownLayout.PIECE_H);
         assertTrue(CrownLayout.spineY(H) + CrownLayout.SPINE_H < H - 22, "the spine stops short of the hotbar");
-        assertTrue(CrownLayout.spineHalf(0) <= CrownLayout.HOTBAR_HALF);
+        for (int k = 0; k < CrownLayout.SPINE_H; k++) {   // border to border: the spine fills the plate's width
+            int y = CrownLayout.spineY(H) + k;
+            assertEquals(CrownLayout.plateHalf(H, y) - CrownLayout.PAD - CrownLayout.FRAME, CrownLayout.spineHalf(k));
+        }
     }
 
     /** Pieces that meet run parallel with a one-pixel seam; where they don't, they never touch. */

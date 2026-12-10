@@ -45,8 +45,11 @@ final class CrownLayout {
 
     static int spineY(int guiH) { return guiH - SPINE_UP; }
 
-    /** The spine's row {@code k} (0 the top) reaches this far from the middle: its ends lean out as they rise. */
-    static int spineHalf(int k) { return SPINE_HALF - k; }
+    /**
+     * The spine's row {@code k} (0 the top) reaches this far from the middle: border to border across the plate, its
+     * ends on the plate's slant, so no corner of the plate is left empty.
+     */
+    static int spineHalf(int k) { return OUTER - k; }
 
     /** The centre pieces' top row, standing on the spine. */
     static int pieceY(int guiH) { return spineY(guiH) - PIECE_H; }
@@ -96,13 +99,25 @@ final class CrownLayout {
      */
     static final int FRAME = 2, PAD = 1;
     /** The drawn ornaments' sizes ({@code textures/gui/sprites/hud/crown/}, fitted from a ChatGPT draft). */
-    static final int CREST_W = 45, CREST_H = 9, FINIAL_W = 14, FINIAL_H = 15, CAP_W = 9, CAP_H = 7, STRIP_W = 32;
+    static final int CREST_W = 45, CREST_H = 9, FINIAL_W = 14, FINIAL_H = 15, STRIP_W = 32;
 
     /** The plate's top row: the border above the tall vitals' band. */
     static int plateTop(int guiH) { return bandY(guiH, BAND_BIG) - PAD - FRAME; }
 
     /** The plate's foot: the row on the hotbar's top edge, the border's last. */
     static int plateFoot(int guiH) { return guiH - HOTBAR_UP - 1; }
+
+    /**
+     * A wing's raised block for its {@code rows} secondary bands (0: none): the plate rises behind them on the wing's
+     * slant, ROW_W wide plus its padding and border, so they stand in the frame too. Its top row.
+     */
+    static int blockTop(int guiH, int rows) { return rows == 0 ? plateTop(guiH) : rowY(guiH, rows - 1) - PAD - FRAME; }
+
+    /** The block's inner edge from the middle on row {@code y}: the secondary bands' inner end, less padding and border. */
+    static int blockInner(int guiH, int y) { return outer(guiH, y) - ROW_W - PAD - FRAME; }
+
+    /** A finial's left x from the middle when its top is {@code y}: its 45-degree edge laid on the frame's slanted end. */
+    static int finialAt(int guiH, int y) { return plateHalf(guiH, y) - FRAME - FINIAL_W + 1; }
 
     /** The hotbar's top, up from the bottom of the window. */
     static final int HOTBAR_UP = 22;

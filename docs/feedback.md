@@ -78,7 +78,8 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
   stand the level hex, the meals and home multiplier triangles right of it (green above 1, red below) and the drafts
   diamond left of it, two bands tall. Each bar's name shows beside it the first time it appears and while Alt is held. One dark plate fills the whole crown, so
   no gap between pieces is dead space, in an ornate gilt frame resting on the hotbar: a filigree strip along its top,
-  finials at the wing ends, caps on the spine, a jewelled crest on the hex, drawn with ChatGPT and fitted to the grid
+  finials laid on the wings' slanted ends, a jewelled crest on the hex, the level spine border to border, and a raised
+  framed block on each wing for its secondary bands, drawn with ChatGPT and fitted to the grid
   (`tools/gui/crown_frame/`, `tools/gui/crown_frame_fit.py`; a plain gilt frame stands in for missing art).
   Anything else (body figure, armour, air, adrenaline, continence) shows only while it matters, and
   a reading at its rest is off the screen. A boss has one long thin bar under its spaced name (`BossBars`).

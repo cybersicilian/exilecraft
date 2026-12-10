@@ -21,8 +21,9 @@ from sprite_fit import cells, keyed  # noqa: E402
 
 DRAFT = ROOT / "tools/gui/crown_frame/frame_raw.png"
 OUT = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/textures/gui/sprites/hud/crown"
-# Reading order of the sheet's 2 x 3 cells; None: drawn for later, not shipped (panel tile, corner).
-PIECES = [("crest", 45, 9), ("finial", 14, 15), ("cap", 9, 7), ("strip", 32, 4), (None, 32, 16), (None, 8, 8)]
+# Reading order of the sheet's 2 x 3 cells; None: not shipped (the spine cap, cut when the spine ran border to border;
+# the panel tile and the corner, for later).
+PIECES = [("crest", 45, 9), ("finial", 14, 15), (None, 9, 7), ("strip", 32, 4), (None, 32, 16), (None, 8, 8)]
 PALETTE = np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in (
     "080504", "1B1510", "2A2118", "7D6334", "C9A45A", "F0D58E", "B8352B", "4F86D8")], dtype=float)
 

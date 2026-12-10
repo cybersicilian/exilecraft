@@ -126,7 +126,7 @@ final class HudWing {
     }
 
     static final net.minecraft.resources.ResourceLocation CREST = sprite("crest"), FINIAL = sprite("finial"),
-            CAP = sprite("cap"), STRIP = sprite("strip");
+            STRIP = sprite("strip");
 
     static net.minecraft.resources.ResourceLocation sprite(String name) {
         return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "hud/crown/" + name);
@@ -137,7 +137,7 @@ final class HudWing {
      * dead space, a gilt border along its top and slanted ends (the outermost pixel in shade, the inner lit) and a gilt
      * foot on the hotbar's edge. The top border is the drawn filigree strip, tiled, when the pack has it.
      */
-    static void frame(GuiGraphics g, int w, int h) {
+    static void frame(GuiGraphics g, int w, int h, int leftRows, int rightRows) {
         int cx = w / 2, top = CrownLayout.plateTop(h), foot = CrownLayout.plateFoot(h), b = CrownLayout.FRAME;
         int panel = DuskArt.argb(Dusk.PANEL, 225), lit = DuskArt.opaque(Dusk.GILT), hi = DuskArt.opaque(Dusk.GILT_HI);
         int shade = DuskArt.opaque(Dusk.GILT_DIM);
@@ -157,13 +157,38 @@ final class HudWing {
             int half = CrownLayout.plateHalf(h, top + b - 1) - b;
             g.blitSprite(STRIP, cx - half, top - 1, 2 * half, CrownLayout.FRAME + 2);   // one row proud of the plate, clear of the band
         }
+        block(g, w, h, true, leftRows);
+        block(g, w, h, false, rightRows);
+    }
+
+    /**
+     * A wing's raised block behind its secondary bands ({@link CrownLayout#blockTop}): panel inside, the gilt border
+     * on its top and both slanted sides, running down into the plate's top border so the two read as one frame.
+     */
+    static void block(GuiGraphics g, int w, int h, boolean left, int rows) {
+        if (rows == 0) return;
+        int top = CrownLayout.blockTop(h, rows), join = CrownLayout.plateTop(h) + CrownLayout.FRAME, b = CrownLayout.FRAME;
+        int panel = DuskArt.argb(Dusk.PANEL, 225), lit = DuskArt.opaque(Dusk.GILT), hi = DuskArt.opaque(Dusk.GILT_HI);
+        int shade = DuskArt.opaque(Dusk.GILT_DIM);
+        for (int y = top; y < join; y++) {
+            int in = CrownLayout.blockInner(h, y), out = CrownLayout.plateHalf(h, y);
+            if (y < top + b) {
+                row(g, w, left, y, in, out, 0, y == top ? shade : lit);
+                continue;
+            }
+            row(g, w, left, y, in + b, out - b, 0, panel);
+            row(g, w, left, y, in, in + 1, 0, shade);
+            row(g, w, left, y, in + 1, in + b, 0, hi);
+            row(g, w, left, y, out - b, out - 1, 0, hi);
+            row(g, w, left, y, out - 1, out, 0, shade);
+        }
     }
 
     /**
      * The drawn ornaments, over everything: the crest on the hex, a finial at each wing's end, a cap at each end of
      * the spine; the left ones mirrored. Missing art leaves the plain frame, and the crest falls back to a gilt gem.
      */
-    static void ornaments(GuiGraphics g, int w, int h) {
+    static void ornaments(GuiGraphics g, int w, int h, int leftRows, int rightRows) {
         int cx = w / 2, top = CrownLayout.plateTop(h);
         if (Bezel.hasSprite(CREST)) {
             g.blitSprite(CREST, cx - CrownLayout.CREST_W / 2, top - CrownLayout.CREST_H + CrownLayout.FRAME + 1,
@@ -172,18 +197,18 @@ final class HudWing {
             DuskArt.diamond(g, cx, top, 3, DuskArt.opaque(Dusk.EDGE));
             DuskArt.diamond(g, cx, top, 2, DuskArt.opaque(Dusk.GILT_HI));
         }
-        int tip = CrownLayout.plateHalf(h, top);
-        if (Bezel.hasSprite(FINIAL)) mirrored(g, w, FINIAL, tip - CrownLayout.FINIAL_W + 3, top - 1, CrownLayout.FINIAL_W, CrownLayout.FINIAL_H);
-        int spine = CrownLayout.spineY(h);
-        if (Bezel.hasSprite(CAP)) mirrored(g, w, CAP, CrownLayout.spineHalf(0), spine - 2, CrownLayout.CAP_W, CrownLayout.CAP_H);
+        if (!Bezel.hasSprite(FINIAL)) return;
+        for (boolean left : new boolean[]{true, false}) {   // on each wing's highest corner, laid along its slanted end
+            int y = CrownLayout.blockTop(h, left ? leftRows : rightRows) - 1, at = CrownLayout.finialAt(h, y);
+            if (left) mirroredOnly(g, w, FINIAL, at, y, CrownLayout.FINIAL_W, CrownLayout.FINIAL_H);
+            else g.blitSprite(FINIAL, w / 2 + at, y, CrownLayout.FINIAL_W, CrownLayout.FINIAL_H);
+        }
     }
 
-    /** {@code sprite} at {@code from} columns right of the middle, and its mirror image as far left. */
-    static void mirrored(GuiGraphics g, int w, net.minecraft.resources.ResourceLocation sprite, int from, int y, int sw, int sh) {
-        int cx = w / 2;
-        g.blitSprite(sprite, cx + from, y, sw, sh);
+    /** {@code sprite}'s mirror image, its far edge {@code from} columns left of the middle. */
+    static void mirroredOnly(GuiGraphics g, int w, net.minecraft.resources.ResourceLocation sprite, int from, int y, int sw, int sh) {
         g.pose().pushPose();
-        g.pose().translate(cx - from, y, 0);
+        g.pose().translate(w / 2 - from, y, 0);
         g.pose().scale(-1f, 1f, 1f);
         g.blitSprite(sprite, 0, 0, sw, sh);
         g.pose().popPose();
