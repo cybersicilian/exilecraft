@@ -6,11 +6,15 @@
       "required": false
     },
     {
+      "id": "candlelight:oak_drawer",
+      "required": false
+    },
+    {
       "id": "furniture:oak_cabinet",
       "required": false
     },
     {
-      "id": "handcrafted:oak_cupboard",
+      "id": "furniture:oak_dresser",
       "required": false
     }
   ]

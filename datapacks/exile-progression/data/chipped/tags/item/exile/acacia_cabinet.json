@@ -6,11 +6,15 @@
       "required": false
     },
     {
+      "id": "candlelight:acacia_drawer",
+      "required": false
+    },
+    {
       "id": "furniture:acacia_cabinet",
       "required": false
     },
     {
-      "id": "handcrafted:acacia_cupboard",
+      "id": "furniture:acacia_dresser",
       "required": false
     }
   ]

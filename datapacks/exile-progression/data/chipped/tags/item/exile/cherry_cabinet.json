@@ -2,15 +2,19 @@
   "replace": true,
   "values": [
     {
+      "id": "candlelight:cherry_cabinet",
+      "required": false
+    },
+    {
       "id": "candlelight:cherry_drawer",
       "required": false
     },
     {
-      "id": "furniture:cherry_dresser",
+      "id": "furniture:cherry_cabinet",
       "required": false
     },
     {
-      "id": "handcrafted:cherry_drawer",
+      "id": "furniture:cherry_dresser",
       "required": false
     }
   ]

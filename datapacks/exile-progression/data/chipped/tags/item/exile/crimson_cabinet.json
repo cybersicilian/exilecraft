@@ -2,11 +2,11 @@
   "replace": true,
   "values": [
     {
-      "id": "furniture:spruce_desk",
+      "id": "candlelight:crimson_cabinet",
       "required": false
     },
     {
-      "id": "handcrafted:spruce_desk",
+      "id": "candlelight:crimson_drawer",
       "required": false
     }
   ]

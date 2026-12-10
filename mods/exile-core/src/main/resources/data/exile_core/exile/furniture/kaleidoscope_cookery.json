@@ -1,0 +1,68 @@
+{
+  "kaleidoscope_cookery:table_acacia": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "kaleidoscope_cookery:table_bamboo": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "kaleidoscope_cookery:table_birch": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_cherry": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "kaleidoscope_cookery:table_crimson": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "kaleidoscope_cookery:table_dark_oak": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "kaleidoscope_cookery:table_jungle": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "kaleidoscope_cookery:table_mangrove": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "kaleidoscope_cookery:table_oak": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_spruce": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "kaleidoscope_cookery:table_warped": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  }
+}

@@ -6,11 +6,15 @@
       "required": false
     },
     {
+      "id": "candlelight:birch_drawer",
+      "required": false
+    },
+    {
       "id": "furniture:birch_cabinet",
       "required": false
     },
     {
-      "id": "handcrafted:birch_cupboard",
+      "id": "furniture:birch_dresser",
       "required": false
     }
   ]

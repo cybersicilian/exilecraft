@@ -2,11 +2,11 @@
   "replace": true,
   "values": [
     {
-      "id": "furniture:birch_desk",
+      "id": "candlelight:warped_cabinet",
       "required": false
     },
     {
-      "id": "handcrafted:birch_desk",
+      "id": "candlelight:warped_drawer",
       "required": false
     }
   ]

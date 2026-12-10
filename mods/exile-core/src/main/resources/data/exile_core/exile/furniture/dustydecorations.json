@@ -3,13 +3,13 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:bamboo_large_shelf": {
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:beet_o_lantern": {
     "category": "lamp",
@@ -45,7 +45,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:burlap_carpet": {
     "category": "rug",
@@ -93,7 +93,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:chicken_jockey_paper_lantern": {
     "category": "lamp",
@@ -105,7 +105,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:cold_nautilus_wind_chime": {
     "category": "decor",
@@ -147,7 +147,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:displayed_oars": {
     "category": "decor",
@@ -165,7 +165,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:fairy_lights": {
     "category": "lamp",
@@ -285,7 +285,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "crabbersdelight:life_preserver": {
     "category": "decor",
@@ -309,7 +309,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:megalodon_tooth": {
     "category": "trophy",
@@ -357,7 +357,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:orchid_paper_lantern": {
     "category": "lamp",
@@ -477,7 +477,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:small_glass_buoys": {
     "category": "decor",
@@ -501,7 +501,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:taiga_paper_lantern": {
     "category": "lamp",

@@ -284,154 +284,40 @@
       "tag": "chipped:exile/cherry_bench"
     },
     {
-      "tag": "chipped:exile/oak_desk"
+      "tag": "chipped:exile/oak_cabinet"
     },
     {
-      "tag": "chipped:exile/spruce_desk"
+      "tag": "chipped:exile/spruce_cabinet"
     },
     {
-      "tag": "chipped:exile/birch_desk"
+      "tag": "chipped:exile/birch_cabinet"
     },
     {
-      "tag": "chipped:exile/jungle_desk"
+      "tag": "chipped:exile/jungle_cabinet"
     },
     {
-      "tag": "chipped:exile/acacia_desk"
+      "tag": "chipped:exile/acacia_cabinet"
     },
     {
-      "tag": "chipped:exile/dark_oak_desk"
+      "tag": "chipped:exile/dark_oak_cabinet"
     },
     {
-      "tag": "chipped:exile/mangrove_desk"
+      "tag": "chipped:exile/mangrove_cabinet"
     },
     {
-      "tag": "chipped:exile/cherry_desk"
+      "tag": "chipped:exile/cherry_cabinet"
     },
     {
-      "tag": "chipped:exile/oak_drawer"
+      "tag": "chipped:exile/bamboo_cabinet"
     },
     {
-      "tag": "chipped:exile/spruce_drawer"
+      "tag": "chipped:exile/crimson_cabinet"
     },
     {
-      "tag": "chipped:exile/birch_drawer"
+      "tag": "chipped:exile/warped_cabinet"
     },
     {
-      "tag": "chipped:exile/jungle_drawer"
-    },
-    {
-      "tag": "chipped:exile/acacia_drawer"
-    },
-    {
-      "tag": "chipped:exile/dark_oak_drawer"
-    },
-    {
-      "tag": "chipped:exile/mangrove_drawer"
-    },
-    {
-      "tag": "chipped:exile/cherry_drawer"
-    },
-    {
-      "tag": "chipped:exile/bamboo_drawer"
-    },
-    {
-      "tag": "chipped:exile/crimson_drawer"
-    },
-    {
-      "tag": "chipped:exile/warped_drawer"
-    },
-    {
-      "tag": "chipped:exile/bamboo_counter"
-    },
-    {
-      "tag": "chipped:exile/oak_shelf"
-    },
-    {
-      "tag": "chipped:exile/spruce_shelf"
-    },
-    {
-      "tag": "chipped:exile/birch_shelf"
-    },
-    {
-      "tag": "chipped:exile/jungle_shelf"
-    },
-    {
-      "tag": "chipped:exile/acacia_shelf"
-    },
-    {
-      "tag": "chipped:exile/dark_oak_shelf"
-    },
-    {
-      "tag": "chipped:exile/mangrove_shelf"
-    },
-    {
-      "tag": "chipped:exile/cherry_shelf"
-    },
-    {
-      "tag": "chipped:exile/bamboo_shelf"
-    },
-    {
-      "tag": "chipped:exile/crimson_shelf"
-    },
-    {
-      "tag": "chipped:exile/warped_shelf"
-    },
-    {
-      "tag": "chipped:exile/oak_cupboard"
-    },
-    {
-      "tag": "chipped:exile/spruce_cupboard"
-    },
-    {
-      "tag": "chipped:exile/birch_cupboard"
-    },
-    {
-      "tag": "chipped:exile/jungle_cupboard"
-    },
-    {
-      "tag": "chipped:exile/acacia_cupboard"
-    },
-    {
-      "tag": "chipped:exile/dark_oak_cupboard"
-    },
-    {
-      "tag": "chipped:exile/mangrove_cupboard"
-    },
-    {
-      "tag": "chipped:exile/cherry_cupboard"
-    },
-    {
-      "tag": "chipped:exile/bamboo_cupboard"
-    },
-    {
-      "tag": "chipped:exile/crimson_cupboard"
-    },
-    {
-      "tag": "chipped:exile/warped_cupboard"
-    },
-    {
-      "tag": "chipped:exile/oak_wardrobe"
-    },
-    {
-      "tag": "chipped:exile/spruce_wardrobe"
-    },
-    {
-      "tag": "chipped:exile/birch_wardrobe"
-    },
-    {
-      "tag": "chipped:exile/jungle_wardrobe"
-    },
-    {
-      "tag": "chipped:exile/acacia_wardrobe"
-    },
-    {
-      "tag": "chipped:exile/dark_oak_wardrobe"
-    },
-    {
-      "tag": "chipped:exile/mangrove_wardrobe"
-    },
-    {
-      "tag": "chipped:exile/cherry_wardrobe"
+      "tag": "chipped:exile/small_shelf"
     },
     {
       "tag": "chipped:exile/white_curtain"

@@ -1,8 +1,32 @@
 {
+  "candlelight:acacia_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "candlelight:bamboo_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "candlelight:bamboo_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
   "candlelight:bamboo_kitchen_sink": {
     "category": "sink",
     "value": 5,
     "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:bamboo_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
     "act": 1
   },
   "candlelight:bamboo_stove": {
@@ -29,6 +53,12 @@
     "room": "kitchen",
     "act": 4
   },
+  "candlelight:birch_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
   "candlelight:cabinet": {
     "category": "storage",
     "value": 4,
@@ -40,6 +70,12 @@
     "value": 3,
     "room": "any",
     "act": 0
+  },
+  "candlelight:cherry_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
   },
   "candlelight:cobblestone_counter": {
     "category": "counter",
@@ -57,6 +93,24 @@
     "category": "stove",
     "value": 2,
     "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:crimson_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:crimson_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "candlelight:dark_oak_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
     "act": 1
   },
   "candlelight:deepslate_counter": {
@@ -119,11 +173,23 @@
     "room": "kitchen",
     "act": 1
   },
+  "candlelight:jungle_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
   "candlelight:lamp": {
     "category": "lamp",
     "value": 2,
     "room": "any",
     "act": 0
+  },
+  "candlelight:mangrove_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
   },
   "candlelight:mud_counter": {
     "category": "counter",
@@ -141,6 +207,12 @@
     "category": "stove",
     "value": 2,
     "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:oak_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
     "act": 1
   },
   "candlelight:potted_rose": {
@@ -221,6 +293,12 @@
     "room": "any",
     "act": 0
   },
+  "candlelight:spruce_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
   "candlelight:stone_bricks_counter": {
     "category": "counter",
     "value": 3,
@@ -262,5 +340,17 @@
     "value": 2,
     "room": "any",
     "act": 0
+  },
+  "candlelight:warped_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:warped_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
   }
 }

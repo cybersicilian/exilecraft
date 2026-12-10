@@ -6,11 +6,15 @@
       "required": false
     },
     {
+      "id": "candlelight:dark_oak_drawer",
+      "required": false
+    },
+    {
       "id": "furniture:dark_oak_cabinet",
       "required": false
     },
     {
-      "id": "handcrafted:dark_oak_cupboard",
+      "id": "furniture:dark_oak_dresser",
       "required": false
     }
   ]

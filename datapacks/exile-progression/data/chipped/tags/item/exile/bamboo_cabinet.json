@@ -2,11 +2,11 @@
   "replace": true,
   "values": [
     {
-      "id": "furniture:dark_oak_desk",
+      "id": "candlelight:bamboo_cabinet",
       "required": false
     },
     {
-      "id": "handcrafted:dark_oak_desk",
+      "id": "candlelight:bamboo_drawer",
       "required": false
     }
   ]

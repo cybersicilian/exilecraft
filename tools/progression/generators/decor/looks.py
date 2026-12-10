@@ -10,10 +10,18 @@ same job with the same look as one the pack offers is a duplicate and is hidden.
 The groups are data (`looks.json`). This module only resolves them against a set of ids, so every decor generator
 reads the same answer: gen_looks.py writes the Chipped tags, the bench recipe and the rows for the mods no other
 generator owns; gen_macaws.py turns its own members into looks.
+
+A look holds what its base holds (#2855): the table's "storage" lines say what each placed piece keeps (a 27-slot
+chest, a 36-slot cabinet, a worn set of armour, items on show), and
+
+    python3 tools/progression/generators/decor/looks.py --check [--index DIR]
+
+fails on any offered look whose storage differs from its base's, over a content index (index_pack.sh).
 """
 import json
 import os
 import re
+import sys
 from dataclasses import dataclass, field
 
 TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "looks.json")
@@ -93,3 +101,40 @@ def resolve(present, live, table=None):
             pats = [re.compile(rx) for rx in rxs]
             speeds[sp] = sorted(i for i in ids if i in live and any(p.match(i) for p in pats))
     return Looks(out, dupes, speeds)
+
+
+def holds(i, table=None):
+    """What placed piece `i` keeps, by the table's "storage" lines (first match wins); "" when it keeps nothing."""
+    table = table or load_table()
+    return next((ln["holds"] for ln in table.get("storage", ()) if "ids" in ln and re.match(ln["ids"], i)), "")
+
+
+def storage_mismatches(lk, table=None):
+    """(group key, base, look, what the base holds, what the look holds) for each look that holds other than its base."""
+    table = table or load_table()
+    return [(g.key, g.base, m, holds(g.base, table), holds(m, table))
+            for g in lk.groups for m in g.members if holds(m, table) != holds(g.base, table)]
+
+
+def main(argv):
+    if "--check" not in argv:
+        sys.exit(__doc__)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    import build  # noqa: E402  (tools/progression)
+    idx = build.load_index(argv[argv.index("--index") + 1] if "--index" in argv else build._IDX)
+    if idx is None:
+        sys.exit("no content index: pass --index DIR (tools/progression/index_pack.sh)")
+    present = {i for ids in idx["ids"].values() for i in ids}
+    rows, _ = build.read_rows()
+    per = {i: r for r in rows for i in build.expand(r["item"], idx)}
+    live = {i for i in present if i not in per or per[i]["change"] not in build.HIDDEN}
+    table = load_table()
+    bad = storage_mismatches(resolve(present, live, table), table)
+    for key, base, look, b, m in bad:
+        print(f"{key}: {look} holds {m or 'nothing'}, its base {base} holds {b or 'nothing'}")
+    print(f"{len(bad)} looks whose storage differs from their base's")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1120,10 +1120,10 @@
     },
     {
       "id": "candlelight:acacia_cabinet",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -1136,19 +1136,19 @@
     },
     {
       "id": "candlelight:acacia_drawer",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "candlelight:acacia_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:acacia_table",
@@ -1168,11 +1168,11 @@
     },
     {
       "id": "candlelight:bamboo_cabinet",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:bamboo_chair",
@@ -1184,27 +1184,27 @@
     },
     {
       "id": "candlelight:bamboo_counter",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:bamboo_drawer",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "candlelight:bamboo_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:bamboo_table",
@@ -1248,11 +1248,11 @@
     },
     {
       "id": "candlelight:birch_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:birch_table",
@@ -1272,10 +1272,10 @@
     },
     {
       "id": "candlelight:cherry_cabinet",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -1288,19 +1288,19 @@
     },
     {
       "id": "candlelight:cherry_drawer",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "candlelight:cherry_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:cherry_table",
@@ -1321,10 +1321,10 @@
     {
       "id": "candlelight:crimson_cabinet",
       "act": 4,
-      "change": "recipe",
-      "skill": "construction",
+      "change": "gate",
+      "skill": "cooking",
       "level": 22,
-      "station": "chipped:carpenters_table"
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:crimson_chair",
@@ -1345,10 +1345,10 @@
     {
       "id": "candlelight:crimson_shelf",
       "act": 4,
-      "change": "recipe",
-      "skill": "construction",
+      "change": "gate",
+      "skill": "cooking",
       "level": 22,
-      "station": "chipped:carpenters_table"
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:crimson_table",
@@ -1368,10 +1368,10 @@
     },
     {
       "id": "candlelight:dark_oak_cabinet",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -1384,19 +1384,19 @@
     },
     {
       "id": "candlelight:dark_oak_drawer",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "candlelight:dark_oak_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:dark_oak_table",
@@ -1416,10 +1416,10 @@
     },
     {
       "id": "candlelight:jungle_cabinet",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -1432,19 +1432,19 @@
     },
     {
       "id": "candlelight:jungle_drawer",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "candlelight:jungle_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:jungle_table",
@@ -1464,10 +1464,10 @@
     },
     {
       "id": "candlelight:mangrove_cabinet",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -1480,19 +1480,19 @@
     },
     {
       "id": "candlelight:mangrove_drawer",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "candlelight:mangrove_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:mangrove_table",
@@ -1536,11 +1536,11 @@
     },
     {
       "id": "candlelight:oak_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:oak_table",
@@ -1560,10 +1560,10 @@
     },
     {
       "id": "candlelight:spruce_cabinet",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -1576,19 +1576,19 @@
     },
     {
       "id": "candlelight:spruce_drawer",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
       "id": "candlelight:spruce_shelf",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:spruce_table",
@@ -1609,10 +1609,10 @@
     {
       "id": "candlelight:warped_cabinet",
       "act": 4,
-      "change": "recipe",
-      "skill": "construction",
+      "change": "gate",
+      "skill": "cooking",
       "level": 22,
-      "station": "chipped:carpenters_table"
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:warped_chair",
@@ -1633,10 +1633,10 @@
     {
       "id": "candlelight:warped_shelf",
       "act": 4,
-      "change": "recipe",
-      "skill": "construction",
+      "change": "gate",
+      "skill": "cooking",
       "level": 22,
-      "station": "chipped:carpenters_table"
+      "station": "exile:kitchen"
     },
     {
       "id": "candlelight:warped_table",
@@ -100508,11 +100508,11 @@
     },
     {
       "id": "dustydecorations:acacia_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:andesite_mural",
@@ -100548,11 +100548,11 @@
     },
     {
       "id": "dustydecorations:bamboo_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:beet_o_lantern",
@@ -100622,11 +100622,11 @@
     },
     {
       "id": "dustydecorations:birch_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:black_cushion",
@@ -100900,11 +100900,11 @@
     },
     {
       "id": "dustydecorations:cherry_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:chicken_jockey_paper_lantern",
@@ -100921,10 +100921,10 @@
     },
     {
       "id": "dustydecorations:cluttered_small_shelf",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -101170,10 +101170,10 @@
     {
       "id": "dustydecorations:crimson_large_shelf",
       "act": 4,
-      "change": "recipe",
+      "change": "gate",
       "skill": "construction",
       "level": 22,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:cutting_board",
@@ -101222,11 +101222,11 @@
     },
     {
       "id": "dustydecorations:dark_oak_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:decorative_bowl",
@@ -101277,11 +101277,11 @@
     },
     {
       "id": "dustydecorations:empty_small_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:equine_skull",
@@ -101645,11 +101645,11 @@
     },
     {
       "id": "dustydecorations:jungle_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:knife_and_cutting_board",
@@ -101852,11 +101852,11 @@
     },
     {
       "id": "dustydecorations:mangrove_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:megalodon_tooth",
@@ -102008,11 +102008,11 @@
     },
     {
       "id": "dustydecorations:oak_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:orange_cushion",
@@ -102615,10 +102615,10 @@
     },
     {
       "id": "dustydecorations:small_bookshelf",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -102784,11 +102784,11 @@
     },
     {
       "id": "dustydecorations:spruce_large_shelf",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:stellar_wallpaper",
@@ -102992,10 +102992,10 @@
     {
       "id": "dustydecorations:warped_large_shelf",
       "act": 4,
-      "change": "recipe",
+      "change": "gate",
       "skill": "construction",
       "level": 22,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "dustydecorations:waxed_copper_light",
@@ -105611,19 +105611,19 @@
     },
     {
       "id": "furniture:acacia_cabinet",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:acacia_desk",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:acacia_desk_chair",
@@ -105635,10 +105635,10 @@
     },
     {
       "id": "furniture:acacia_dresser",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -105652,10 +105652,10 @@
     {
       "id": "furniture:acacia_wardrobe",
       "act": 1,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:birch_bench",
@@ -105668,18 +105668,18 @@
     {
       "id": "furniture:birch_cabinet",
       "act": 0,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:birch_desk",
       "act": 0,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:birch_desk_chair",
@@ -105707,11 +105707,11 @@
     },
     {
       "id": "furniture:birch_wardrobe",
-      "act": 1,
-      "change": "recipe",
+      "act": 0,
+      "change": "keep",
       "skill": "construction",
-      "level": 5,
-      "station": "chipped:carpenters_table"
+      "level": 1,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:boat_in_a_jar",
@@ -105728,19 +105728,19 @@
     },
     {
       "id": "furniture:cherry_cabinet",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:cherry_desk",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:cherry_desk_chair",
@@ -105752,10 +105752,10 @@
     },
     {
       "id": "furniture:cherry_dresser",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -105769,10 +105769,10 @@
     {
       "id": "furniture:cherry_wardrobe",
       "act": 1,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:curtain_black",
@@ -105968,19 +105968,19 @@
     },
     {
       "id": "furniture:dark_oak_cabinet",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_oak_desk",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_oak_desk_chair",
@@ -105992,10 +105992,10 @@
     },
     {
       "id": "furniture:dark_oak_dresser",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -106009,10 +106009,10 @@
     {
       "id": "furniture:dark_oak_wardrobe",
       "act": 1,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:jungle_bench",
@@ -106024,19 +106024,19 @@
     },
     {
       "id": "furniture:jungle_cabinet",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:jungle_desk",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:jungle_desk_chair",
@@ -106048,10 +106048,10 @@
     },
     {
       "id": "furniture:jungle_dresser",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -106065,10 +106065,10 @@
     {
       "id": "furniture:jungle_wardrobe",
       "act": 1,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:lamp_black",
@@ -106264,19 +106264,19 @@
     },
     {
       "id": "furniture:mangrove_cabinet",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:mangrove_desk",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:mangrove_desk_chair",
@@ -106288,10 +106288,10 @@
     },
     {
       "id": "furniture:mangrove_dresser",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -106305,10 +106305,10 @@
     {
       "id": "furniture:mangrove_wardrobe",
       "act": 1,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:oak_bench",
@@ -106321,18 +106321,18 @@
     {
       "id": "furniture:oak_cabinet",
       "act": 0,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:oak_desk",
       "act": 0,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:oak_desk_chair",
@@ -106360,11 +106360,11 @@
     },
     {
       "id": "furniture:oak_wardrobe",
-      "act": 1,
-      "change": "recipe",
+      "act": 0,
+      "change": "keep",
       "skill": "construction",
-      "level": 5,
-      "station": "chipped:carpenters_table"
+      "level": 1,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:spruce_bench",
@@ -106376,19 +106376,19 @@
     },
     {
       "id": "furniture:spruce_cabinet",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:spruce_desk",
-      "act": 0,
-      "change": "recipe",
+      "act": 1,
+      "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:spruce_desk_chair",
@@ -106400,10 +106400,10 @@
     },
     {
       "id": "furniture:spruce_dresser",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -106417,10 +106417,10 @@
     {
       "id": "furniture:spruce_wardrobe",
       "act": 1,
-      "change": "recipe",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:carpenters_table"
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "handcrafted:acacia_bench",
@@ -110011,91 +110011,91 @@
     },
     {
       "id": "kaleidoscope_cookery:table_acacia",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_bamboo",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_birch",
       "act": 0,
-      "change": "recipe",
-      "skill": "construction",
+      "change": "keep",
+      "skill": "cooking",
       "level": 1,
-      "station": "chipped:carpenters_table"
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_cherry",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_crimson",
       "act": 4,
-      "change": "recipe",
-      "skill": "construction",
+      "change": "gate",
+      "skill": "cooking",
       "level": 22,
-      "station": "chipped:carpenters_table"
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_dark_oak",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_jungle",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_mangrove",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_oak",
       "act": 0,
-      "change": "recipe",
-      "skill": "construction",
+      "change": "keep",
+      "skill": "cooking",
       "level": 1,
-      "station": "chipped:carpenters_table"
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_spruce",
-      "act": 0,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "kaleidoscope_cookery:table_warped",
       "act": 4,
-      "change": "recipe",
-      "skill": "construction",
+      "change": "gate",
+      "skill": "cooking",
       "level": 22,
-      "station": "chipped:carpenters_table"
+      "station": "exile:kitchen"
     },
     {
       "id": "mannequins:mannequin",
