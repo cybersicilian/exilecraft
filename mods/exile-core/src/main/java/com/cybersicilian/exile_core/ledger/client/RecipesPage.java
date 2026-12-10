@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import com.cybersicilian.exile_core.recipes.Thing;
 import com.cybersicilian.exile_core.recipes.Things;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -43,8 +44,8 @@ final class RecipesPage extends ThingPage {
     private static RecipeView view;
     private static final Deque<RecipeView> BACK = new ArrayDeque<>();
 
-    /** A recipe's slip: where it is pasted, on which page, and how much smaller it is drawn to fit. */
-    private record Slip(Leaf leaf, int page, int x, int y, int w, int h, float scale) {
+    /** A recipe's slip: where it is pasted and how much smaller it is drawn to fit ({@link #pageStarts} says the page). */
+    private record Slip(Leaf leaf, int x, int y, int w, int h, float scale) {
         boolean in(double mx, double my) { return mx >= x && mx < x + w && my >= y && my < y + h; }
 
         double lx(double mx) { return (mx - x - PAD) / scale; }
@@ -53,8 +54,14 @@ final class RecipesPage extends ThingPage {
     }
 
     private List<Slip> slips = new ArrayList<>();
+    /** Where each page's slips start in {@link #slips}: pages fill in order, so a page's slips are one run. */
+    private final IntArrayList pageStarts = new IntArrayList();
     private List<Leaf> laid;
     private int laidN, pages, kindsFrom;
+    /** The packing cursor, kept so newly read leaves are pasted after the last without laying the rest again. */
+    private int curPage, curCol, curX, curY, curRow;
+    /** The page geometry the slips were laid for; a change (a resize) lays them all again. */
+    private int laidTop, laidHigh, laidWide, laidLx, laidRx;
     private LedgerCtx at;
     private final Map<Leaf, Leaf.Fill> fills = new HashMap<>();
     private long fillsRead;
@@ -101,7 +108,7 @@ final class RecipesPage extends ThingPage {
             fillsRead = Util.getMillis();
         }
         view.page = Math.min(view.page, Math.max(0, pages - 1));
-        for (Slip s : slips) if (s.page == view.page) slip(c, s);
+        for (int i = pageStart(view.page), end = pageStart(view.page + 1); i < end; i++) slip(c, slips.get(i));
         if (pages > 1) foot(c);
     }
 
@@ -174,39 +181,55 @@ final class RecipesPage extends ThingPage {
         }
     }
 
-    /** Pastes the slips in rows down each column in turn; only what has been read since is added. */
+    /**
+     * Pastes the slips in rows down each column in turn. Only what has been read since is added, from the kept cursor
+     * (#3087); a new list of leaves, a shorter one, or a change of page geometry lays them all from the start.
+     */
     private void lay(LedgerCtx c) {
         List<Leaf> leaves = view.leaves();
-        if (laid != leaves) {
+        int top = c.top() + HEAD + KINDS, high = c.bottom() - 12 - top, wide = LedgerCtx.w(), lx = c.lx(), rx = c.rx();
+        if (laid != leaves || leaves.size() < laidN || top != laidTop || high != laidHigh || wide != laidWide
+                || lx != laidLx || rx != laidRx) {
             laid = leaves;
             laidN = 0;
             slips = new ArrayList<>();
-            pages = 0;
+            pageStarts.clear();
+            pageStarts.add(0);
+            pages = 1;
+            curPage = curCol = curX = curY = curRow = 0;
+            laidTop = top;
+            laidHigh = high;
+            laidWide = wide;
+            laidLx = lx;
+            laidRx = rx;
         }
-        if (laidN == leaves.size()) return;
-        slips = new ArrayList<>();
-        int top = c.top() + HEAD + KINDS, high = c.bottom() - 12 - top, wide = LedgerCtx.w();
-        int page = 0, col = 0, x = 0, y = 0, row = 0;
-        for (Leaf leaf : leaves) {
+        for (int i = laidN; i < leaves.size(); i++) {
+            Leaf leaf = leaves.get(i);
             float scale = Math.min(1f, Math.min((wide - 2 * PAD - MARGIN) / (float) leaf.width(), (high - 2 * PAD) / (float) leaf.height()));
             int w = (int) Math.ceil(leaf.width() * scale) + 2 * PAD + MARGIN, h = Math.max(LEAST, (int) Math.ceil(leaf.height() * scale) + 2 * PAD);
-            if (x > 0 && x + w > wide) {
-                y += row + GAP;
-                x = row = 0;
+            if (curX > 0 && curX + w > wide) {
+                curY += curRow + GAP;
+                curX = curRow = 0;
             }
-            if (y > 0 && y + h > high) {
-                x = y = row = 0;
-                if (++col > 1) {
-                    col = 0;
-                    page++;
+            if (curY > 0 && curY + h > high) {
+                curX = curY = curRow = 0;
+                if (++curCol > 1) {
+                    curCol = 0;
+                    curPage++;
+                    pageStarts.add(slips.size());
                 }
             }
-            slips.add(new Slip(leaf, page, (col == 0 ? c.lx() : c.rx()) + x, top + y, w, h, scale));
-            x += w + GAP;
-            row = Math.max(row, h);
+            slips.add(new Slip(leaf, (curCol == 0 ? lx : rx) + curX, top + curY, w, h, scale));
+            curX += w + GAP;
+            curRow = Math.max(curRow, h);
         }
-        pages = page + 1;
+        pages = curPage + 1;
         laidN = leaves.size();
+    }
+
+    /** The index of page {@code page}'s first slip; past the last page, the end of the slips. */
+    private int pageStart(int page) {
+        return page < 0 ? 0 : page < pageStarts.size() ? pageStarts.getInt(page) : slips.size();
     }
 
     private void slip(LedgerCtx c, Slip s) {
@@ -293,7 +316,12 @@ final class RecipesPage extends ThingPage {
 
     @Nullable
     private Slip slipAt(double mx, double my) {
-        return view == null ? null : slips.stream().filter(s -> s.page == view.page && s.in(mx, my) && mx < s.x + s.w - MARGIN).findFirst().orElse(null);
+        if (view == null) return null;
+        for (int i = pageStart(view.page), end = pageStart(view.page + 1); i < end; i++) {
+            Slip s = slips.get(i);
+            if (s.in(mx, my) && mx < s.x + s.w - MARGIN) return s;
+        }
+        return null;
     }
 
     @Override
