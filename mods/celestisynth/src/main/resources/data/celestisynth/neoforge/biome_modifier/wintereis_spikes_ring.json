@@ -1,0 +1,13 @@
+{
+  "_comment": "Ring-held wintereis_spikes (#1455): Act 5: wintereis for Frostbound, cold caves below y 60 in the Hardlands ring and beyond.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_cold/overworld",
+  "features": "celestisynth:wintereis_spikes_ring",
+  "step": "underground_structures"
+}

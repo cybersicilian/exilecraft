@@ -1,0 +1,35 @@
+{
+  "_comment": "Act 6: zephyr for Breezebreaker, high peaks (y 100 up) of the Hardlands ring and beyond (#1455; docs/progression/families/celestial.md). Upstream's zephyr_deposit with the pack's ring hold; placed instead of it when Exile Wilderness lays out the rings.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "feature": "celestisynth:zephyr_deposit",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 7
+    },
+    {
+      "type": "exile_wilderness:ring",
+      "from": "hardlands"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 320
+        },
+        "min_inclusive": {
+          "absolute": 100
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

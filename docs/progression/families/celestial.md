@@ -88,6 +88,23 @@ name them as `celestisynth:cs_*`. Three uses:
 Not a use: mobs and bosses. playerAnimator moves player models only; boss animation stays GeckoLib or
 HierarchicalModel.
 
+## Where the materials generate (#1455)
+
+Each crater material sits in its act's ring as a soft gate (rule 9), placed by ring-held copies of upstream's placed
+features (`data/celestisynth/worldgen/placed_feature/*_ring.json`, the `exile_wilderness:ring` filter). Upstream's
+own biome modifiers stand only when Exile Wilderness is absent.
+
+| Material | Where | Ring (act) |
+| --- | --- | --- |
+| Wintereis | Spikes in cold-biome caves, 60 blocks above the floor and down | Hardlands and out (5) |
+| Lunar scrap | Lunar craters in deep caves, y 30 and down | Hardlands and out (6) |
+| Zephyr | Zephyr deposits on peaks (`#c:is_mountain`), y 100 and up | Hardlands and out (6) |
+| Solar crystal | Solar craters on every Nether layer | The Nether (4 to 5); no rings there, and supernal netherite (Act 5) gates the blade |
+| Crimson piece | The Traverser, spawned by Star Monoliths in Nether fortresses | The Nether; the Traverser fights at Act 7 (bestiary level 580), Systema *Sanguiviator cautus* |
+
+Upstream's chest loot (lunar stone in dungeons, solar crystal in Nether structures) is cut: the port carries no
+`chests/` tables and injects nothing into other chests, so the craters and the Traverser are the only sources.
+
 ## Design calls
 
 1. **Licence courtesy (Ian's).** MIT allows the port of 1.3.4. Upstream now says ports need permission. Options:

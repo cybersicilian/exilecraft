@@ -1,0 +1,13 @@
+{
+  "_comment": "Ring-held lunar_crater (#1455): Act 6: lunar scrap for Crescentia, deep caves (y 30 and down) of the Hardlands ring and beyond.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "celestisynth:lunar_crater_ring",
+  "step": "underground_structures"
+}

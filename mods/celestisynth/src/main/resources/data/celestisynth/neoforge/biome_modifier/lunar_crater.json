@@ -1,4 +1,14 @@
 {
+  "_comment": "Upstream placement, used only without Exile Wilderness; with it, lunar_crater_ring.json places the ring-held copy (#1455).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "exile_wilderness"
+      }
+    }
+  ],
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
   "features": "celestisynth:lunar_crater",
