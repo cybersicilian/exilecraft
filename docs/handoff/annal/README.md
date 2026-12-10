@@ -224,6 +224,8 @@ in 5 ms on a default world.
 - [x] Claims (`annal-model/src/claims.rs`, 2026-12-10): a claim is an event with a subject and, unless it is the record's own, a holder; ranks preferred, normal, deprecated; `believed` ("believed by" a holder or the record), `ask` with three answers (yes, no, unknown), all "as of" any point. A holder's claim never changes the record's answer. 200 seeded worlds match a plain replay at every point.
 - [x] Pack-declared indexes (2026-12-10, `schema.rs` `Kind::indexed`, `index.rs` `extend_with`, `keyed`, `keyed_range`): a kind declares the keys its events are found by (a tag and bytes), stored in the same snapshot; exact and range lookups, as of any point. One mechanism covers name, kinship (child of), site, position (a box of cells is a key range) and tale lineage; a 3,000-row log matches a scan at three points.
 - [x] The interval index (2026-12-10, `Kind::spanned`, `Index::spanning`): a span is entered at the lowest level where it touches at most two buckets of 2^level ticks; what overlaps a stretch of time is one key range a level. 300 seeded questions over 4,000 rows match a brute-force overlap scan.
+- [x] The legends-page query (2026-12-10, `annal-model/src/legend.rs`, `Log::rows_at`): an entity's events with its roles, and the claims about it, as of any point; each segment the rows fall in is read once. Equal to a scan of every row.
+- [ ] **The 5 ms check is not met yet.** Release build, from files, 60,003 rows in segments of 2,000: the busiest entity's 36 events lie in 21 segments and the page took 5.8 ms (machine under load, best of five). The cost is opening and checking whole segments to take one or two rows from each; a row-offset table at the end of a segment, so a reader takes only the rows it wants, is the fix. It changes the segment format, so it goes in before the waist freeze. Not measured on a default world, which does not exist until Genesis writes one.
 - [ ] The pack's own declarations for Exilecraft's kinds; Lorelog (the Datalog over index and claims); Genesis writing the archive; `annal-view`; the 5 ms check on a default world from disk.
 
 ### U6 Vertical slice on 30 regions ([#3170](https://github.com/cybersicilian/exilecraft/issues/3170), W, 6 weeks)
@@ -296,6 +298,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: the legend query and `Log::rows_at` landed. Whole-workspace `cargo test`: 83 passed, 1 ignored (the release timing run). Legend from disk 5.8 ms against the 5 ms mark.
 - 2026-12-10: the interval index landed. `cargo test -p annal-model`: 11 passed (the other crates unchanged since the 80-test run).
 - 2026-12-10: pack-declared index keys landed in `annal-model`. Whole-workspace `cargo test`: 80 passed (model 10).
 - 2026-12-10: claims landed in `annal-model` (ranks, believed by, three-valued answers). Whole-workspace `cargo test`: 79 passed (det 9, model 9, proto 4, sim 5, store 27, annald 4, manifold-core 21; commit b85be784's message says 76, a miscount).

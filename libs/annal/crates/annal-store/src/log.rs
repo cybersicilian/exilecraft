@@ -398,6 +398,37 @@ impl<D: Dir> Log<D> {
         Ok(out)
     }
 
+    /// The rows with these sequence numbers, which must ascend: each segment they fall in is read once, however
+    /// many of its rows are wanted.
+    pub fn rows_at(&self, seqs: &[u64]) -> Res<Vec<Row>> {
+        const ORDER: StoreError = StoreError::Row("sequence numbers not ascending, or past the end");
+        if seqs.windows(2).any(|pair| pair[0] >= pair[1]) {
+            return Err(ORDER);
+        }
+        let mut out = Vec::with_capacity(seqs.len());
+        let mut next = 0;
+        for (at, seg) in self.segments().iter().enumerate() {
+            if next == seqs.len() {
+                break;
+            }
+            if seqs[next] >= seg.end() {
+                continue;
+            }
+            let bytes = self.dir.read(&seg.file())?.ok_or(StoreError::Chain { at })?;
+            let rows = segment::open(&bytes)?.rows;
+            while next < seqs.len() && seqs[next] < seg.end() {
+                let offset = seqs[next].checked_sub(seg.first_seq).ok_or(ORDER)?;
+                out.push(rows.get(offset as usize).ok_or(ORDER)?.clone());
+                next += 1;
+            }
+        }
+        let first_hot = self.hot.first().map_or(self.next_seq, |row| row.seq);
+        for &seq in &seqs[next..] {
+            out.push(seq.checked_sub(first_hot).and_then(|offset| self.hot.get(offset as usize)).ok_or(ORDER)?.clone());
+        }
+        Ok(out)
+    }
+
     /// State is a fold of the log: the same rows through the same step give the same state.
     /// Rows `from..to` of the current branch, handed to `each` a run at a time in order: one run per sealed
     /// segment the range touches, then the tail. Segments outside the range are not read. Returns the row count.

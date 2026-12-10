@@ -100,21 +100,19 @@ impl ClaimKind {
         Ok(Some(Claim { seq: row.seq, holder: role(self.holder), subject, property, value: value.clone(), rank }))
     }
 
-    /// Every claim about `subject` made before `as_of`, oldest first. Claims whose detail was culled are gone.
-    pub fn about<D: Dir>(&self, log: &Log<D>, index: &Index, schema: &Schema, subject: u64, as_of: u64) -> Result<Vec<Claim>, ModelError> {
+    /// The claims among `rows`, in their order; rows of other kinds are passed over.
+    pub fn among(&self, schema: &Schema, rows: &[Row]) -> Result<Vec<Claim>, ModelError> {
         let mut claims = Vec::new();
-        for (seq, role) in index.of_entity(log.dir(), subject, as_of)? {
-            if role != self.subject {
-                continue;
-            }
-            let mut row = None;
-            log.rows_in(seq, seq + 1, |rows| row = rows.first().cloned())?;
-            let row = row.ok_or(StoreError::Row("an indexed event is not in the log"))?;
-            if row.kind == self.kind {
-                claims.extend(self.claim(schema, &row)?);
-            }
+        for row in rows.iter().filter(|row| row.kind == self.kind) {
+            claims.extend(self.claim(schema, row)?);
         }
         Ok(claims)
+    }
+
+    /// Every claim about `subject` made before `as_of`, oldest first. Claims whose detail was culled are gone.
+    pub fn about<D: Dir>(&self, log: &Log<D>, index: &Index, schema: &Schema, subject: u64, as_of: u64) -> Result<Vec<Claim>, ModelError> {
+        let seqs: Vec<u64> = index.of_entity(log.dir(), subject, as_of)?.into_iter().filter(|(_, role)| *role == self.subject).map(|(seq, _)| seq).collect();
+        self.among(schema, &log.rows_at(&seqs)?)
     }
 }
 
