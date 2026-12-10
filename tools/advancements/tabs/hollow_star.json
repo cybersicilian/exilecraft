@@ -7,7 +7,7 @@
   "icon": "minecraft:end_crystal",
   "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
   "gaps": {
-    "required": "10: the Reach nodes (entered, hazard, exotic, resident, focus, per Reach) wait on ids the ledger does not have yet (#1408)."
+    "required": "10: the Reach nodes (entered, hazard, exotic, resident, focus, per Reach) wait on ids the ledger does not have yet: the Reaches are frozen until their redraft (#2286), then #1408 adds them."
   },
   "signature": {
     "node": "lens",

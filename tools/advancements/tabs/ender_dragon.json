@@ -7,8 +7,7 @@
   "icon": "minecraft:dragon_egg",
   "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
   "gaps": {
-    "magic": "The ender school, the Ender Source Jar and the archmage's book all need the End, so the step is Act 9's: above_the_sky/ender_jar.",
-    "required": "14: the shipyard takes titanium, an Act 9 metal in today's ledger, and lead lining (#938) has no item to key a node on."
+    "magic": "The ender school, the Ender Source Jar and the archmage's book all need the End, so the step is Act 9's: above_the_sky/ender_jar."
   },
   "signature": {
     "node": "autocraft",
@@ -62,6 +61,21 @@
         {
           "kind": "have",
           "match": "exile_core:geiger_counter"
+        }
+      ]
+    },
+    "lead_lining": {
+      "pillar": "survive",
+      "parent": "geiger",
+      "icon": "chemlib:lead_ingot",
+      "title": "Lined with lead",
+      "description": "The counter chatters by the fuel ports whatever I wear. A sheet of lead worked into the lining of my armour at the worktable takes most of the dose.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_tinkers:lined",
+          "match": "exile_tinkers:lead_lined",
+          "say": "Wear lead-lined armour"
         }
       ]
     },
@@ -364,6 +378,7 @@
         "nether_star",
         "beacon",
         "geiger",
+        "lead_lining",
         "essence_seeds",
         "network",
         "storage_bus",

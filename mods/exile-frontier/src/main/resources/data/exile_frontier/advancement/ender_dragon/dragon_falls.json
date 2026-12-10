@@ -50,6 +50,15 @@
         "any": false
       }
     },
+    "after:exile_frontier:ender_dragon/lead_lining": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/lead_lining"
+        ],
+        "any": false
+      }
+    },
     "after:exile_frontier:ender_dragon/essence_seeds": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -153,6 +162,9 @@
     ],
     [
       "after:exile_frontier:ender_dragon/geiger"
+    ],
+    [
+      "after:exile_frontier:ender_dragon/lead_lining"
     ],
     [
       "after:exile_frontier:ender_dragon/essence_seeds"
