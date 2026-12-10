@@ -12,6 +12,8 @@ it by, not by colour alone:
 - beryl_crystal: green hexagonal prism faces striated lengthwise, the faces' edges bright.
 - rough_opal: wood opal from a petrified heart (#2063): grey-brown wood grain gone to stone, threaded with milky opal
   seams along the grain, and in the seams the opal's play of colour, a green, a blue and a fire fleck.
+- rough_jet: jet in the peat face (#1806): a black lump with a glassy lustre, its conchoidal ripples spreading from a
+  strike at the top left, lit along its top and left rim and with one glint, sitting in brown peat laid in beds.
 
     python3 tools/textures/specimens.py                  # write the textures
     python3 tools/textures/specimens.py --sheet <png>    # also a sheet: each at 8x, tiled 3x3, and on its lump
@@ -137,10 +139,25 @@ def rough_opal() -> Canvas:
     return c
 
 
+def rough_jet() -> Canvas:
+    c = Canvas("peat", 3)
+    c.set(np.ones((N, N), bool), streaks(9001, 1, [2, 3, 4], [2, 5, 2], run=(3, 9)))  # peat laid down in beds
+    c.shift((YY % 4) == 3, -1, 1)  # partings between the beds
+    lump = rings(8.0, 8.5, p=2.0) + clumps(9002, [0, 1], [3, 2], grain=2) * 0.6 < 5.0
+    c.set(lump, 1, "carbon")
+    ripple = lump & ((np.floor(rings(5.5, 6.0, p=2.0) / 1.6).astype(int) % 2) == 1)  # conchoidal fracture
+    c.set(ripple, 2, "carbon")
+    rim = lump & (~np.roll(lump, 1, 0) | ~np.roll(lump, 1, 1))  # the lump's top and left edge catch the light
+    c.set(rim, 5, "carbon")
+    c.set(lump & (rings(6.5, 6.5, p=2.0) < 1.2), 6, "carbon")  # the glassy glint that tells jet from coal
+    c.set(np.roll(np.roll(lump, 1, 0), 1, 1) & ~lump, 0, "peat")  # it stands proud of the peat
+    return c
+
+
 DESIGNS: dict[str, Callable[[], Canvas]] = {
     "specimen_pyrite_cube": pyrite_cube, "specimen_quartz_point": quartz_point, "specimen_malachite": malachite,
     "specimen_geode_nodule": geode_nodule, "specimen_fossil": fossil, "specimen_beryl_crystal": beryl_crystal,
-    "specimen_rough_opal": rough_opal,
+    "specimen_rough_opal": rough_opal, "specimen_rough_jet": rough_jet,
 }
 
 

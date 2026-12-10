@@ -166,7 +166,7 @@ _gems grown by living things._
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Ammolite** `aragonite, CaCO3` | 0 | Chalk Downs and sandstone fossils | `exile_core:fossil` | cabochon | Scavenger | slain mobs may drop their loot twice (Scavenger, weapons) | data: `exile_tinkers:organic/ammolite` |
 | **Pearl** `CaCO3 (nacre)` | 0 | Sedgemere river mussels; the Abyssal Chasm (Act 4) | `alexscaves:pearl` | whole | Deep Breath | hold your breath longer and dig at full speed underwater | data: `exile_tinkers:organic/pearl` |
-| **Jet** `lignite, C` | 1 | Blackmoss Fen peat; coal's heart (Heartstone) | uncut gem | cabochon | Mourning | hits wither the target | data: `exile_tinkers:organic/jet` |
+| **Jet** `lignite, C` | 1 | Blackmoss Fen peat; coal's heart (Heartstone) | `exile_core:rough_jet` | cabochon | Mourning | hits wither the target | data: `exile_tinkers:organic/jet` |
 | **Amber** `fossil resin, C10H16O` | 2 | Alex's Caves' Primordial Caves; the Aether's golden amber (Act 5) | `alexscaves:amber`, `aether:golden_amber` | cabochon | Entomb | hits fix the target in place for a moment (Slowness at its strongest, cooldown) | data: `exile_tinkers:organic/amber` |
 
 ## Single

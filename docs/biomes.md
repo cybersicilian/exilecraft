@@ -108,8 +108,10 @@ As built, the blocks the designs below name are settled this way (docs/progressi
   Alchemy reagent, that creeps along dead wood, so a shelf set on a log colonises the logs beside it
   (`SulphurShelfBlock`; art `tools/textures/designs_fogwood.py`).
 - **Peat** is built (#1708): Exile Wilderness's `peat`, 2-4 blocks deep under the fen's moss, dug with a shovel, a
-  slow fuel (2400 ticks, coal 1600). Its drying rack, cold-smoking (#169) and the brushed relics wait on those
-  mechanisms (#1806). **Salt crust** is built too (#1710).
+  slow fuel (2400 ticks, coal 1600). In a smoking station's wood slot it cold-smokes: slowest of every smoking
+  material, and the food comes out the most nourishing (a `smoker:smoker_modifier` recipe, #1806). A peat face dug by
+  hand with a shovel gives a rough jet now and then (Exile Core rockhounding, 1%), jet's rough stone. The drying rack
+  and the brushed relics are cut as too much (#1806). **Salt crust** is built too (#1710).
 - **Petrified wood** is built (#1711): Exile Wilderness's full stone family with a wood grain (the log is the raw
   member, a pillar; cobbled, polished, bricks, cracked and mossy bricks, tiles, shakes for shingles, pillar, a chiseled
   fern, Create-style cut, and stairs, slab and wall of four), from the log by 2x2, the stonecutter and the Chipped group

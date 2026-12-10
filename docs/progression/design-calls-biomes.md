@@ -76,6 +76,14 @@ still preserving expansiveness and immersiveness".
     1.4%, the Erg 0.45%, the Scarps 0.32%. The export after a boot decides; if the Scarps or the Erg still read as
     ghosts, the next lever is more arid land in the Frontier ring, not another `like` row.
 
+18. **Peat's follow-ups (#1806, 2026-12-09).** Cold-smoking is peat as a smoking material in Let's Do Smoker's own
+    modifier table (`exile_wilderness:smoking/peat`, the table its woods are in, so no second fuel table): the longest
+    smoke (2400 ticks) and the most saturation and nutrition of any material, its one verb at the smoker. Jet is a
+    rockhounding specimen, `exile_core:rough_jet`, found by digging the fen's peat by hand with a shovel (1%, 40
+    Mining XP the first time); the specimen table gained a `dig` field for it (default the pick). Placed peat rolls
+    again, as placed stone does for every specimen. Cut as too much (lean): the drying-rack step and the brushed
+    Settler relic in a peat face.
+
 ## The natural world, eleven additions (Ian, 2026-12-02)
 
 Ian asked what flora, fauna and minerals could still "beautify and expand the natural world nicely", was shown eleven

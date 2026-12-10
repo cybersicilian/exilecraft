@@ -1,0 +1,15 @@
+{
+  "type": "smoker:smoker_modifier",
+  "material": "exile_wilderness:peat",
+  "modifiers": {
+    "saturation": 0.1,
+    "nutrition": 0.08
+  },
+  "crafting_time": 2400,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "smoker"
+    }
+  ]
+}

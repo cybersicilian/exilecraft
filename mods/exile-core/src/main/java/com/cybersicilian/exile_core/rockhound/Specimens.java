@@ -27,16 +27,17 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Rockhounding (#315; Ian, 2026-11-29): mineral specimens turn up now and then when stone or ore is broken by hand
- * with a pick, by depth band and biome ({@link SpecimenTable}). Each is a small display block that counts as decor in
- * the room scanner (furniture/specimens.json), shows its mineral and formula like an ore, and pays Mining XP the
- * first time a player finds one. The gem itself (an emerald) stays its own item: a specimen is the rock you keep.
+ * with a pick (or peat with a shovel), by depth band and biome ({@link SpecimenTable}). Each is a small display block
+ * that counts as decor in the room scanner (furniture/specimens.json), shows its mineral and formula like an ore, and
+ * pays Mining XP the first time a player finds one. The gem itself (an emerald) stays its own item: a specimen is the rock you keep.
  */
 public final class Specimens {
     private Specimens() {}
 
     /** The first specimens, a handful (not a catalogue). */
     public static final List<String> IDS = List.of("pyrite_cube", "quartz_point", "malachite", "geode_nodule", "fossil", "beryl_crystal",
-            "rough_opal");   // wood opal from a petrified heart (#2063)
+            "rough_opal",    // wood opal from a petrified heart (#2063)
+            "rough_jet");    // jet from a peat face, dug with a shovel (#1806)
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
