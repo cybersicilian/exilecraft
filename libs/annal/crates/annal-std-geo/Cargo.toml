@@ -1,0 +1,17 @@
+[package]
+name = "annal-std-geo"
+description = "Standard pack: the planet plan on a ball (regions, their graph, a raster of plan cells in pages, ore bodies, caves), terrain deltas that never touch a player's block, and calendars as data. Integer geometry only, so every build draws the same plan. No setting."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 4
+may = ["annal-det", "annal-store", "annal-model", "annal-sim"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }
+annal-model = { path = "../annal-model" }
+annal-sim = { path = "../annal-sim" }

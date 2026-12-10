@@ -14,6 +14,7 @@ A crate imports only tiers at or below its own. `python3 tools/deps_check.py` ch
 | `annal-wasm` | T1 | The fixture and the bundled decoder (`annal_decode`: a sealed segment as text) as a WebAssembly module; `jvm/decode.sh` checks the decoder against native (empty on other targets) |
 | `annal-model` | T2 | Derived indexes, the schema and upcasters, claims with ranks and three-valued answers, provenance (witness, copy, distortion), the legends query |
 | `annal-sim` | T3 | Clock and schedule; proposals with a sorted merge independent of threads; the spread kernel; levels of detail for people |
+| `annal-std-geo` | T4 | The planet plan on a ball in integers: regions, raster pages, ore bodies, caves, the region graph, mines; terrain deltas that keep players' blocks; calendars as data (`cargo test --release -p annal-std-geo -- --ignored --nocapture` times the overworld) |
 | `annal-std-demography` | T4 | Cohorts and figures: settling, census, promotion, death, culling back |
 | `annal-std-faith-tales` | T4 | Faiths and conversions, tales as claims retold with distortion operators, works (ballads, chronicles) |
 | `annal-std-artifacts` | T4 | Sites, strata, artifacts, destruction and ruin; `dig` reports |

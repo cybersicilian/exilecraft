@@ -249,6 +249,10 @@ The `geo` pack: region graph, plan raster, ore bodies, caves, terrain deltas, ca
 adapter applies plan deltas at chunk generation and never deletes a player's block (T7 law). Reuse the globe work
 ([../../globe.md](../../globe.md)). **Done when:** the plan builds in 5 minutes; mines sit on real ore.
 
+- [x] **Rust half of the check passed 2026-12-10** (`cargo test --release -p annal-std-geo -- --ignored --nocapture`): the overworld plan (ball of 3,189, cells of 16, 401 regions, 1,604 ore bodies, 332 pages, 1,231,788 cells on the disc) built in 0.57 s on 18 threads at load 77, against the 5-minute mark; every one of 1,604 mines sits on a raster cell of its own body, inside the body's reach. Built and run.
+- [x] `annal-std-geo` (T4): `ball.rs` integer geometry (Q2.30 unit vectors, Taylor sine and cosine, integer square roots; the projection matches `GlobeMap.toSphere` to 5e-8), `noise.rs` value noise on the ball, `plan.rs` (regions as nearest centres of a jittered lattice near the sphere, ore bodies, caves, pages of 64 x 64 cells drawn on threads with exact pruning, the region graph, mines; pages written by hash with a manifest root, read back verified), `delta.rs` (a chunk's ore and cave edits as material handles; `apply` never touches a player's block, checked on 200 seeded chunks), `calendar.rs` (calendars as canonical values; the standard one turns its seasons where `annal_sim::schedule` does). Events `geo.planned` (the root) and `geo.calendar`.
+- [ ] The Minecraft adapter (Java, Exile Wilderness): read the plan (through the daemon or the WebAssembly module), apply `chunk_delta` at chunk generation, place mines at `Plan::mines`. Needs a Gradle build and a game run, Ian's word: [#3194](https://github.com/cybersicilian/exilecraft/issues/3194). The region graph ignores the seam over the south pole (open water in the Boundary Seas).
+
 ### U8 Standard packs, three lanes ([#3173](https://github.com/cybersicilian/exilecraft/issues/3173), W, 10 weeks)
 Lane 1 demography and ecology; lane 2 culture and language (Exile Core's Peoples and the conlang seed feed
 `exile-pack`, not the standard pack); lane 3 faith, tales and works. Each pack: schema, rules, generators,
@@ -308,6 +312,8 @@ campaign runs with no Exilecraft content.
 ## Progress log
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
+
+- 2026-12-10: U7's Rust half (#3171): `annal-std-geo`. `cargo test -p annal-std-geo`: 7 passed; the release timing run: 0.57 s for the overworld plan. The Java adapter is not written.
 
 - 2026-12-10: U6 (#3170) landed: provenance, proposals and merge, the spread kernel, levels of detail, three standard packs and the 30-region slice. `cargo test` on the six touched crates: model 14 passed (1 ignored), sim 10, demography 1, faith-tales 2, artifacts 1, slice 4. `deps_check.py`: 12 crates, 0 findings.
 

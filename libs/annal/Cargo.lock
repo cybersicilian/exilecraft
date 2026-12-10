@@ -76,6 +76,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-std-geo"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-store"
 version = "0.0.1"
 dependencies = [
