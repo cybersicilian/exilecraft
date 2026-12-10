@@ -1,4 +1,21 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "supplementaries:rope_knot",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:rope_knot",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:giant_anchor",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:rusted_anchor",
+      "required": false
+    }
+  ]
 }

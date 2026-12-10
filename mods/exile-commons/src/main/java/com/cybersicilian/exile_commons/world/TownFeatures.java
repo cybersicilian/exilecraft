@@ -5,9 +5,13 @@ import com.cybersicilian.exile_commons.town.Transport;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -15,7 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * The building features a tier or a link asks for ({@link Tier#features}: mill, smithy, train station, powered workshop;
  * {@link Transport.Kind#feature}: a river's dock), each read from a block tag {@code exile_commons:town_features/<feature>}.
  * A town has a feature when one of its blocks stands anywhere on its ground, in a room or not: a station sits on its
- * track and a millstone under its sails (#29).
+ * track and a millstone under its sails (#29). A dock is a mooring at the water (#2936): a rope knot tied on a post or
+ * an anchor, standing in the water, beside it, or on a pier deck with water beside the deck ({@link #sited}).
  */
 public final class TownFeatures {
     private TownFeatures() {}
@@ -38,6 +43,22 @@ public final class TownFeatures {
     public static String of(BlockState state) {
         for (Map.Entry<String, TagKey<Block>> e : TAGS.entrySet()) if (state.is(e.getValue())) return e.getKey();
         return null;
+    }
+
+    /**
+     * Does this feature's block stand where the feature works? Every feature does anywhere on the ground but a dock,
+     * whose block must be at the water: in it, beside or under it, or one block down beside a pier deck (#2936).
+     */
+    public static boolean sited(Level level, BlockPos pos, String feature) {
+        if (!feature.equals(Transport.Kind.RIVER.feature)) return true;
+        if (water(level, pos) || water(level, pos.below())) return true;
+        for (Direction side : Direction.Plane.HORIZONTAL)
+            if (water(level, pos.relative(side)) || water(level, pos.below().relative(side))) return true;
+        return false;
+    }
+
+    private static boolean water(Level level, BlockPos pos) {
+        return level.getFluidState(pos).is(FluidTags.WATER);
     }
 
     /**

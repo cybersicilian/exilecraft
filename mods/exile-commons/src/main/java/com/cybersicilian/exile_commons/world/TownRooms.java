@@ -51,7 +51,7 @@ public final class TownRooms {
                                 if (state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER
                                         && town.contains(level, at)) doors.add(at.immutable());
                                 String feature = TownFeatures.of(state);
-                                if (feature != null && town.contains(level, at)) features.add(feature);
+                                if (feature != null && town.contains(level, at) && TownFeatures.sited(level, at, feature)) features.add(feature);
                             }
                 }
             }
