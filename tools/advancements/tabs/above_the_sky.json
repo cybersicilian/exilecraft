@@ -154,6 +154,28 @@
       ],
       "parent": "titanium_alloy"
     },
+    "lumen": {
+      "pillar": "move",
+      "parent": "titanium_alloy",
+      "after": [
+        "exile_frontier:wither/beam_pulley"
+      ],
+      "required": false,
+      "exists": [
+        "exile_core:lumen_lens"
+      ],
+      "icon": "exile_core:lumen_lens",
+      "title": "A road of light",
+      "description": "Make a Lumen Lens and aim a laser into its back. Its face casts solid light that carries items, creatures, fluids and gases up to 32 blocks, through glass. Lose the beam and it flickers 2 seconds, then goes out.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:lumen_lens",
+          "say": "Place a Lumen Lens"
+        }
+      ]
+    },
     "orbit": {
       "pillar": "explore",
       "after": [

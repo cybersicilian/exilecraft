@@ -40,6 +40,7 @@ public final class ExilePower {
         GeothermalVents.init(modBus);
         LaserOptics.init(modBus);   // ruby rod and sapphire glass, the laser grid's gems (#1516)
         com.cybersicilian.exile_core.power.beam.BeamWork.init(modBus);   // beam processing (#1345)
+        com.cybersicilian.exile_core.power.lumen.LumenLens.init(modBus);   // the Lumen, Belt Mk3 (#2419)
         NeoForge.EVENT_BUS.addListener(ExilePower::sickness);
         NeoForge.EVENT_BUS.addListener(ExilePower::tooltip);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> audit());

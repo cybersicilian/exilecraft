@@ -134,6 +134,8 @@ The game side of the hand-over (#2400) works like this:
 
 Satiscraftory's `belt_mk1`-`belt_mk3` (Acts 7-9) are cut and replaced by the drive pulley (Act 3), the beam pulley (Act 7) and the Lumen Lens (Act 9). The belt-spike session writes that ledger plan in #2369. The rows move when the blocks land.
 
+The Lumen Lens landed on 2026-12-10 (#2419): Exile Core's `power/lumen` (block, block entity, path tracer, cargo, renderer) with its rules in exile-rules `belt/Lumen`; ledger row `exile_core:lumen_lens` in create-core, and the Act 9 Above the Sky node "A road of light". Its calls are in [design-calls-belt-power.md](../progression/design-calls-belt-power.md). Not yet: the engine's `lens` drive in `ManifoldBelts` (unloaded spans) and the lens's own art.
+
 ## Issues
 
 | Piece | Issue |

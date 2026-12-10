@@ -14350,6 +14350,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:lumen_lens",
+      "act": 9,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "extendedwrenches:extended_wrench",
       "act": -1,
       "change": "cut"
