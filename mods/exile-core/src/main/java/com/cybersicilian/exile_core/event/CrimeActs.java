@@ -97,4 +97,7 @@ public final class CrimeActs {
 
     /** Whether a No Escape hunter has a named foe pinned in the fight: Legends keeps such a leader from slipping away. */
     public static boolean pinned(Entity foe) { return Bounty.pinned(foe); }
+
+    /** Legends' leader escaped toward {@code camp}: a hunter's Trail shows it (Bounty Hunting 70). */
+    public static void escaped(Entity foe, BlockPos camp) { Bounty.escaped(foe, camp); }
 }
