@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.dye.Dyes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import javax.annotation.Nullable;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -74,6 +75,17 @@ public final class DyedBuffers implements MultiBufferSource {
     /** The buffer the cloak draws through: dyed by the cape row's dye. */
     public static MultiBufferSource cape(MultiBufferSource buffer, PoseStack pose, Player wearer) {
         return wrap(buffer, pose, wearer, Place.CAPE, CAPE_BOTTOM, CAPE_TOP);
+    }
+
+    /**
+     * The buffer a whole thing draws through in {@code dye} (#1538): a companion or mount ({@code wearer}, its height
+     * {@code bottom} to {@code top} in the pose given, y up), or a dyed piece drawn by the item renderer (no wearer).
+     * Empty or no dye: {@code buffer} as it is.
+     */
+    public static MultiBufferSource whole(MultiBufferSource buffer, PoseStack pose, ItemStack dye, @Nullable LivingEntity wearer,
+                                          float bottom, float top) {
+        RowDye d = dye.isEmpty() ? null : RowDye.of(dye, wearer);
+        return d == null ? buffer : new DyedBuffers(buffer, d, pose, bottom, top);
     }
 
     private static MultiBufferSource wrap(MultiBufferSource buffer, PoseStack pose, LivingEntity wearer, Place row, float bottom, float top) {

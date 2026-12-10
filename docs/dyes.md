@@ -65,9 +65,25 @@ vanity item if there is one, else the armour; the cape row colours the cloak. A 
 (drawn as a tint) or a wearable dye. Dyes are not used up. Everyone who can see the wearer sees the dyes (they travel
 with the vanity payload). Shift-clicking a dye from the bag puts one in the first empty dye slot. The dyes are kept in
 the vanity attachment after the nine places (saves from before either change load into today's layout), and their slots follow the vanity
-slots in each inventory menu, after the menu's own, so none of its indices move. Dye slots for other gear (the
-paraglider, Accessories slots, mounts and pets) come later
-([#1538](https://github.com/cybersicilian/exilecraft/issues/1538)).
+slots in each inventory menu, after the menu's own, so none of its indices move.
+
+### Dyes on gear, companions and mounts
+
+Since 10 Dec 2026 ([#1538](https://github.com/cybersicilian/exilecraft/issues/1538)) the dye goes on the thing itself
+rather than a slot of its own, as Terraria dyes the pet and the mount:
+
+- **Paraglider and Accessories pieces** (item tag `exile_core:takes_dye`: the paraglider, the Deku leaf, our own
+  accessories and the visible Accessories and Curios slot tags). Right-click a dye (plain or a vial) onto the piece in
+  the inventory to put it on; right-click the piece with an empty cursor to take it back, as a bundle gives up its
+  items. One dye a piece, a new one swaps the old out, and the tooltip names it. The dye is the
+  `exile_core:carried_dye` component (`vanity/dye/CarriedDye`), and the item renderer draws the piece in it wherever it
+  shows (`mixin/vanity/ItemDyeMixin`): held, open overhead while gliding, dropped, in slots, and on the body when an
+  accessory renderer draws the item. Accessories drawn with a model of their own are not dyed yet.
+- **Companions and mounts**: use a vial on your own tamed animal or on a saddled mount and the whole creature is drawn
+  in it, collar, saddle and armour too. A plain dye goes on the same way while sneaking, so a plain dye used normally
+  still colours a collar or a sheep. Sneak-use with an empty hand takes it back; the dye drops when the creature dies.
+  Kept in the `exile_core:companion_dye` attachment and sent to everyone who sees the creature
+  (`vanity/dye/CompanionDye`, drawn by `mixin/vanity/CompanionDyeMixin`); a status dye reads the creature itself.
 
 ### Outfits
 

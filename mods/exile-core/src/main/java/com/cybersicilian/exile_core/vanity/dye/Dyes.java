@@ -63,6 +63,8 @@ public final class Dyes {
         modBus.addListener(Dyes::creativeTab);
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(DyeGameTest.class));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Mordanting::onUseBlock);   // mordants on placed blocks (#985)
+        CarriedDye.init(modBus);     // a dye on the paraglider and Accessories pieces (#1538)
+        CompanionDye.init(modBus);   // a dye on tamed companions and saddled mounts (#1538)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.vanity.dye.client.DyeClient.init(modBus);
     }
 

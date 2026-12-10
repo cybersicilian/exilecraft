@@ -1,0 +1,23 @@
+{
+  "values": [
+    {"id": "paraglider:paraglider", "required": false},
+    {"id": "paraglider:deku_leaf", "required": false},
+    {"id": "#exile_core:accessories", "required": false},
+    {"id": "#accessories:hat", "required": false},
+    {"id": "#accessories:face", "required": false},
+    {"id": "#accessories:back", "required": false},
+    {"id": "#accessories:cape", "required": false},
+    {"id": "#accessories:necklace", "required": false},
+    {"id": "#accessories:belt", "required": false},
+    {"id": "#accessories:hand", "required": false},
+    {"id": "#accessories:wrist", "required": false},
+    {"id": "#accessories:shoes", "required": false},
+    {"id": "#curios:head", "required": false},
+    {"id": "#curios:back", "required": false},
+    {"id": "#curios:body", "required": false},
+    {"id": "#curios:necklace", "required": false},
+    {"id": "#curios:belt", "required": false},
+    {"id": "#curios:hands", "required": false},
+    {"id": "#curios:bracelet", "required": false}
+  ]
+}

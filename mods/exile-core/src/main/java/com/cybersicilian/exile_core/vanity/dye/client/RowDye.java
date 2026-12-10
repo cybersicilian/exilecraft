@@ -19,16 +19,16 @@ record RowDye(DyeLook look, int colour, @Nullable DyeBlend blend) {
     /** The colour at height {@code t} (0 bottom, 1 top of the row's range). */
     int at(float t) { return blend != null ? blend.at(t) : colour; }
 
-    /** {@code dye} as worn by {@code wearer}, or null when it is no dye (an empty vial). */
+    /** {@code dye} as worn by {@code wearer} (none: an item on its own, whose status dye shows its first colour), or null when it is no dye (an empty vial). */
     @Nullable
-    static RowDye of(ItemStack dye, LivingEntity wearer) {
+    static RowDye of(ItemStack dye, @Nullable LivingEntity wearer) {
         DyeColor plain = Dyes.plainColour(dye);
         if (plain != null) return new RowDye(DyeLook.VERTEX, plain.getTextureDiffuseColor() & 0xFFFFFF, null);
         DyeBlend blend = WearableDyeItem.blendOf(dye);
         Holder<DyeKind> kind = WearableDyeItem.kind(dye);
         if (kind != null) {
             DyeKind k = kind.value();
-            int c = k.reads().isPresent() ? StatusReadings.colour(k, wearer) : k.colour(0);
+            int c = k.reads().isPresent() && wearer != null ? StatusReadings.colour(k, wearer) : k.colour(0);
             return new RowDye(DyeLook.of(k), c, null);
         }
         return blend != null ? new RowDye(DyeLook.VERTEX, blend.colours().get(0), blend) : null;
