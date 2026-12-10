@@ -108,6 +108,19 @@ terrain differs, and splines read some noises only on some ground, so a cost per
 from the terrain's (#1637). `/exile_wilderness sphere survey [points]` gives the share of sea by ring and land
 heights, by ball area, flat against ball.
 
+**Still laid on the map, on purpose** (#1638). After #1614 every noise is read on the ball, but a few pieces of
+generation still lay themselves out on the flat map. Each stays that way deliberately:
+
+| What | On the map because | What it does near the rim |
+|---|---|---|
+| The aquifer cell grid (vanilla's `NoiseBasedAquifer`, cells of 16×12×16) | Its noises (barrier, floodedness, spread, lava) are on the ball; only the grid that picks each cell's water level is square on the map. It is underground detail the player walks among, like per-block decoration (rule 4), and moving it means replacing vanilla's aquifer | Pockets of water are cut finer along the rim, up to 5× at r 9,000 |
+| Carvers (canyons and old-style caves) | Per-chunk random walks: underground detail the player walks among, measured in the blocks walked, so they stay per chunk like per-block decoration | About 1/k more carver starts per area of ball along the rim |
+| Ore veins' per-block randomness | Nothing to move: the per-block draw (ore or filler, raw-ore blocks) has no scale, so reading it at the map's block or the ball's gives the same spread. The vein noises themselves are on the ball | None |
+| `old_blended_noise`'s vertical smear | `SphereBlended` drops it: the smear quantizes the lattice's y, which points along the radius only at the Foundry | The base terrain's texture differs slightly from vanilla's everywhere |
+| Shells | A 3D noise reads `(R·xzScale + y·yScale)·n`, so each height is its own concentric shell, as on a real ball: about 6% finer at build height than at bedrock in the overworld, about 20% in the Undergarden and Nether, more in the Core | None by radius: the difference is by height, the same at every r |
+| Other mods' density function types | Left as they are and named in the boot's warning ("keeps … as they are"). The only known one is `lithostitched:fast_noise`, in Tectonic's off-by-default jungle pillars. The BC2027 boot (pack-run/server-bc2027) warned of none, and no climate field was left on the map | Whatever such a type reads stays on the map |
+| The End | Not a layer of the globe: it keeps its own origin (§ Coordinates) and stays flat | None |
+
 **Reference.** `tools/globe/` draws a real world-map export (`/exile_wilderness worldmap`, docs/worldmap.md) on a
 3D cutaway globe. The world forms as a reveal, from noise to the finished map. It simulates nothing: what the export
 lacks, it doesn't show. `js/sphere.js` holds the primitives that #1613 ported to `GlobeMap`. The old generator in

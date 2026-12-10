@@ -40,7 +40,9 @@ import org.jetbrains.annotations.Nullable;
  * vanilla's, Tectonic's, the Undergarden's and the Nether mods' routers all move the same way, and so does a function
  * reached through a spline's coordinate. What is wrapped round a field stays outside it, reading the map: the
  * Boundary Seas' coast (SeaContinents) and the Welkin's lift, both functions of the distance from the Foundry, which
- * the ball keeps. A density function type from another mod is left as it is and named in the log.
+ * the ball keeps. A density function type from another mod is left as it is and named in the log. What still lays
+ * itself out on the map on purpose (the aquifer's cell grid, carvers, the blended noise's smear, the End) is listed in
+ * docs/globe.md § Generated on the sphere (#1638).
  *
  * <p>The overworld moves in SeaWiring's pass, on the sphere of {@code boundary_sea.sphere_radius}. The layers below
  * (#1618) move as they load, each on its own sphere: the Undergarden 1:4 (797), the Nether 1:8 (399), the Core 1:16
