@@ -68,6 +68,8 @@ jobs:
         run: python3 tools/progression/check_retired_spawns.py
       - name: Every dye colour comes from plants and animals, and dyes.md is current (dye roster, #1532)
         run: python3 tools/progression/check_dyes.py --check
+      - name: Every Chemist's Chart compound has a source and two consumer systems, or an open issue (chemistry weave, #975)
+        run: python3 tools/progression/check_chemistry_weave.py --check
       - name: The dye roster's recipes, kinds and biome tags match their generator (#1532)
         run: python3 tools/progression/gen_dyes.py --check
       - name: Every kept Tinkers head material asks a wield level (#2946)

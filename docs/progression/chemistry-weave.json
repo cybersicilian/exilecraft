@@ -1,0 +1,403 @@
+{
+  "_note": "The chemistry weave's declarations (#975; tools/progression/check_chemistry_weave.py, report in chemistry-weave.md). systems: path rules, first match wins; a null system is no use (tags, generated tables, removals, station lists, display). compounds: per Chart compound, its formula (matched against tools/wiki/makeup.json formulas), extra carriers (item ids) and names (pollution's keys), and declared sources and consumers for flows the data doesn't name (each cites a file and a string that must be in it). known_gaps: a failing compound and the issue that owns it.",
+  "systems": [
+    {
+      "paths": [
+        "/tags/",
+        "/advancement/",
+        "exile/progression/",
+        "exile/recipe_rules/",
+        "exile/stations/",
+        "exile/recipe_skills/",
+        "exile/element_chart/",
+        "exile/hints/",
+        "exile/families/",
+        "exile/act_uses/",
+        "exile/act_xp/",
+        "exile/skill_xp/",
+        "exile/machine_xp/",
+        "exile/ingredient_swaps/",
+        "exile/tabs/",
+        "exile/finite_world/",
+        "exile/naming/",
+        "exile/taxonomy/",
+        "exile/books/",
+        "exile/library/"
+      ],
+      "system": null
+    },
+    {
+      "paths": [
+        "exile/foods/"
+      ],
+      "system": "diet",
+      "role": "source"
+    },
+    {
+      "paths": [
+        "exile/pollution/air_mixes.json",
+        "exile/pollution/emitters_"
+      ],
+      "system": "pollution",
+      "role": "source"
+    },
+    {
+      "paths": [
+        "exile/alchemy_"
+      ],
+      "system": "alchemy"
+    },
+    {
+      "paths": [
+        "exile/pollution/"
+      ],
+      "system": "pollution"
+    },
+    {
+      "paths": [
+        "exile/soil/"
+      ],
+      "system": "soil"
+    },
+    {
+      "paths": [
+        "exile/kitchen_recipes/",
+        "exile/foods/",
+        "exile/beverages/",
+        "exile/tastes/",
+        "exile/food_effect_strip/"
+      ],
+      "system": "kitchen"
+    },
+    {
+      "paths": [
+        "exile/workshop_recipes/lab/"
+      ],
+      "system": "lab"
+    },
+    {
+      "paths": [
+        "exile/exposure/",
+        "exile/hydroactive/",
+        "exile/implants/"
+      ],
+      "system": "body"
+    },
+    {
+      "paths": [
+        "exile/explosives/",
+        "exile_core/recipe/explosive/"
+      ],
+      "system": "powder"
+    },
+    {
+      "paths": [
+        "exile/fuel/"
+      ],
+      "system": "fuel"
+    },
+    {
+      "paths": [
+        "exile/crucible_melting/",
+        "exile/mould_casting/",
+        "molten_metals/recipe/"
+      ],
+      "system": "metallurgy"
+    },
+    {
+      "paths": [
+        "exile/kiln",
+        "exile/clay_forming/"
+      ],
+      "system": "ceramics"
+    },
+    {
+      "paths": [
+        "exile_core/recipe/wearable_dye/"
+      ],
+      "system": "dye"
+    },
+    {
+      "paths": [
+        "film_developing",
+        "exposure/recipe/"
+      ],
+      "system": "film"
+    },
+    {
+      "paths": [
+        "/loot_table/"
+      ],
+      "system": "loot"
+    }
+  ],
+  "recipe_namespaces": {
+    "kitchen": [
+      "*delight",
+      "bakery",
+      "beachparty",
+      "brewery",
+      "brewinandchewin",
+      "camping",
+      "candlelight",
+      "create_confectionery",
+      "createcafe",
+      "culturaldelights",
+      "delightfulcreators",
+      "farm_and_charm",
+      "farmersdelight",
+      "herbalbrews",
+      "kaleidoscope_cookery",
+      "pamhc2*",
+      "vinery",
+      "wok_and_bowl",
+      "meadow",
+      "garnished",
+      "dropthemeat"
+    ],
+    "magic": [
+      "ars_*",
+      "arsomega",
+      "botania",
+      "goety",
+      "irons_*",
+      "hexalia",
+      "mysticalag*",
+      "toomanyglyphs",
+      "not_enough_glyphs",
+      "farmers_spell",
+      "apotheosis",
+      "apothic_enchanting",
+      "terramity",
+      "celestisynth",
+      "createarscompact",
+      "createchromaticreturn"
+    ],
+    "industry": [
+      "create",
+      "create_*",
+      "createaddition",
+      "createbigcannons",
+      "createdieselgenerators",
+      "createhorsepower",
+      "createpropulsion",
+      "oritech",
+      "tfmg",
+      "immersiveengineering",
+      "celestech",
+      "minetorio",
+      "hbm",
+      "ae2",
+      "extendedae",
+      "megacells",
+      "satiscraftory",
+      "alloyed",
+      "chemlib",
+      "light_bulb_addon_create_crafts_and__addions",
+      "petrolsparts",
+      "superbwarfare"
+    ]
+  },
+  "compounds": {
+    "water": {
+      "formula": "H2O"
+    },
+    "sodium_chloride": {
+      "formula": "NaCl"
+    },
+    "calcium_carbonate": {
+      "formula": "CaCO3",
+      "minerals": [
+        "Calcite"
+      ],
+      "carriers": [
+        "minecraft:calcite",
+        "create:limestone",
+        "#exile_core:chemistry/limestone"
+      ]
+    },
+    "silicon_dioxide": {
+      "formula": "SiO2",
+      "minerals": [
+        "Quartz",
+        "Agate"
+      ],
+      "carriers": [
+        "minecraft:sand",
+        "minecraft:quartz"
+      ]
+    },
+    "kaolinite": {},
+    "cellulose": {
+      "carriers": [
+        "minecraft:paper"
+      ]
+    },
+    "starch": {
+      "names": [
+        "carbs"
+      ],
+      "consumers": [
+        {
+          "system": "body",
+          "what": "the food table's nutrients feed the body's diet",
+          "file": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/data/FoodTable.java",
+          "needle": "Nutrients n = new Nutrients"
+        }
+      ]
+    },
+    "protein": {
+      "names": [
+        "protein"
+      ],
+      "consumers": [
+        {
+          "system": "body",
+          "what": "the food table's nutrients feed the body's diet",
+          "file": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/data/FoodTable.java",
+          "needle": "Nutrients n = new Nutrients"
+        }
+      ]
+    },
+    "triglyceride": {
+      "names": [
+        "fat"
+      ],
+      "consumers": [
+        {
+          "system": "body",
+          "what": "the food table's nutrients feed the body's diet",
+          "file": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/data/FoodTable.java",
+          "needle": "Nutrients n = new Nutrients"
+        }
+      ]
+    },
+    "beta_carotene": {
+      "names": [
+        "vitamins"
+      ],
+      "consumers": [
+        {
+          "system": "body",
+          "what": "the food table's nutrients feed the body's diet",
+          "file": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/data/FoodTable.java",
+          "needle": "Nutrients n = new Nutrients"
+        }
+      ]
+    },
+    "carbon_dioxide": {
+      "names": [
+        "carbon_dioxide"
+      ]
+    },
+    "carbon_monoxide": {},
+    "sulfur_dioxide": {
+      "names": [
+        "sulphur_dioxide"
+      ],
+      "consumers": [
+        {
+          "system": "soil",
+          "what": "acid rain leaches soil under sulphur dioxide",
+          "file": "mods/exile-core/src/main/resources/data/exile_core/exile/soil/default.json",
+          "needle": "\"acid_rain\""
+        },
+        {
+          "system": "pollution",
+          "what": "the scrubber catches it as fluid",
+          "file": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/pollution/ScrubberBlockEntity.java",
+          "needle": "SULPHUR_DIOXIDE"
+        }
+      ]
+    },
+    "mercury_sulfide": {
+      "minerals": [
+        "Cinnabar"
+      ]
+    },
+    "iron_oxide": {
+      "minerals": [
+        "Hematite",
+        "Magnetite"
+      ]
+    },
+    "iron_disulfide": {
+      "formula": "FeS2",
+      "minerals": [
+        "Pyrite"
+      ]
+    },
+    "zinc_sulfide": {
+      "minerals": [
+        "Sphalerite"
+      ]
+    },
+    "tin_oxide": {
+      "minerals": [
+        "Cassiterite"
+      ]
+    },
+    "lead_sulfide": {
+      "minerals": [
+        "Galena"
+      ]
+    },
+    "arsenic_sulfide": {
+      "minerals": [
+        "Cobaltite"
+      ]
+    },
+    "nickel_sulfide": {
+      "minerals": [
+        "Pentlandite"
+      ]
+    },
+    "ethanol": {
+      "carriers": [
+        "#c:ethanol",
+        "createdieselgenerators:ethanol"
+      ],
+      "consumers": [
+        {
+          "system": "fuel",
+          "what": "burnt as a fluid fuel",
+          "file": "mods/exile-core/src/main/resources/data/exile_core/exile/fuel/fluids.json",
+          "needle": "ethanol"
+        }
+      ],
+      "sources": [
+        {
+          "file": "docs/progression/ledger/create-power.csv",
+          "needle": "createdieselgenerators,createdieselgenerators:ethanol*",
+          "what": "Diesel Generators' fermentation (ledger, Act 2)"
+        }
+      ]
+    },
+    "potassium_hydroxide": {
+      "carriers": [
+        "#c:dusts/potassium_hydroxide"
+      ]
+    },
+    "sodium_hydroxide": {
+      "carriers": [
+        "#c:dusts/sodium_hydroxide"
+      ]
+    }
+  },
+  "known_gaps": {
+    "starch": "#3120",
+    "protein": "#3120",
+    "triglyceride": "#3120",
+    "beta_carotene": "#3120",
+    "carbon_dioxide": "#3120",
+    "carbon_monoxide": "#3120",
+    "zinc_sulfide": "#3120",
+    "lead_sulfide": "#3120",
+    "sodium_hydroxide": "#3120",
+    "arsenic_sulfide": "#3120",
+    "nickel_sulfide": "#3120",
+    "hydrochloric_acid": "#3120",
+    "ammonia": "#3120",
+    "ethylene": "#3120"
+  }
+}
