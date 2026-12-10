@@ -1,0 +1,42 @@
+{
+  "parent": "exile_core:hunting/trophy",
+  "display": {
+    "icon": {
+      "id": "minecraft:rabbit_foot"
+    },
+    "title": {
+      "translate": "exile_core.adv.hunting.sign"
+    },
+    "description": {
+      "translate": "exile_core.adv.hunting.sign.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "hunting",
+        "level": 45
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "#exile_core:pelted",
+        "count": 100
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_core:geode_nodule"
+    },
+    "title": {
+      "translate": "exile_core.adv.gemcutting.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.gemcutting.root.desc"
+    },
+    "frame": "task",
+    "background": "exile_core:textures/gui/advancements/backgrounds/gemcutting.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:geode_nodule|exile_core:quartz_point|exile_core:malachite|exile_core:pyrite_cube|exile_core:beryl_crystal|exile_core:fossil",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

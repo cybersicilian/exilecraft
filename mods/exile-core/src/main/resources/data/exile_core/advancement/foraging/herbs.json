@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hexalia"
+    }
+  ],
+  "parent": "exile_core:foraging/root",
+  "display": {
+    "icon": {
+      "id": "hexalia:mandrake"
+    },
+    "title": {
+      "translate": "exile_core.adv.foraging.herbs"
+    },
+    "description": {
+      "translate": "exile_core.adv.foraging.herbs.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "hexalia:mandrake|hexalia:witchweed|hexalia:ghost_fern|hexalia:spirit_bloom|hexalia:celestial_bloom",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

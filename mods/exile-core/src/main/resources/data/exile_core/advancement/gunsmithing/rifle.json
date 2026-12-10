@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cgs"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_artifice"
+    }
+  ],
+  "parent": "exile_core:gunsmithing/gatling",
+  "display": {
+    "icon": {
+      "id": "irons_artifice:clockwork_rifle"
+    },
+    "title": {
+      "translate": "exile_core.adv.gunsmithing.rifle"
+    },
+    "description": {
+      "translate": "exile_core.adv.gunsmithing.rifle.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "irons_artifice:clockwork_rifle|cgs:launcher",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "gunsmithing",
+        "level": 45
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

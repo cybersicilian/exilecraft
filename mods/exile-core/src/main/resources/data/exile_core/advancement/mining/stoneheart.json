@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_core:mining/prospect",
+  "display": {
+    "icon": {
+      "id": "tconstruct:pickaxe"
+    },
+    "title": {
+      "translate": "exile_core.adv.mining.stoneheart"
+    },
+    "description": {
+      "translate": "exile_core.adv.mining.stoneheart.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "mining",
+        "level": 99
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

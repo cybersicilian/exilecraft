@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:construction/hall",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sign"
+    },
+    "title": {
+      "translate": "exile_core.adv.construction.signed"
+    },
+    "description": {
+      "translate": "exile_core.adv.construction.signed.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "construction",
+        "level": 99
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

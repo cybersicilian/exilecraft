@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:husbandry/abattoir",
+  "display": {
+    "icon": {
+      "id": "exile_core:cloning_vat"
+    },
+    "title": {
+      "translate": "exile_core.adv.husbandry.cloning_vat"
+    },
+    "description": {
+      "translate": "exile_core.adv.husbandry.cloning_vat.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:formed",
+        "match": "exile_core:cloning_vat",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

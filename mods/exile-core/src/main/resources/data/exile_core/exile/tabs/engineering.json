@@ -1,0 +1,42 @@
+{
+  "root": "exile_core:engineering/root",
+  "nodes": [
+    "exile_core:engineering/crank",
+    "exile_core:engineering/wrench",
+    "exile_core:engineering/shear_pin",
+    "exile_core:engineering/upgrade",
+    "exile_core:engineering/goggles",
+    "exile_core:engineering/freewheel",
+    "exile_core:engineering/crafter",
+    "exile_core:engineering/bronze_upgrade",
+    "exile_core:engineering/breaker",
+    "exile_core:engineering/logic",
+    "exile_core:engineering/transformer",
+    "exile_core:engineering/bench",
+    "exile_core:engineering/cobalt_upgrade",
+    "exile_core:engineering/blueprint",
+    "exile_core:engineering/grand_assembly",
+    "exile_core:engineering/factory_mind"
+  ],
+  "required": [
+    "exile_core:engineering/crank",
+    "exile_core:engineering/wrench",
+    "exile_core:engineering/shear_pin",
+    "exile_core:engineering/upgrade",
+    "exile_core:engineering/goggles",
+    "exile_core:engineering/freewheel",
+    "exile_core:engineering/crafter",
+    "exile_core:engineering/bronze_upgrade",
+    "exile_core:engineering/breaker",
+    "exile_core:engineering/logic",
+    "exile_core:engineering/transformer",
+    "exile_core:engineering/bench",
+    "exile_core:engineering/cobalt_upgrade",
+    "exile_core:engineering/blueprint",
+    "exile_core:engineering/grand_assembly",
+    "exile_core:engineering/factory_mind"
+  ],
+  "notes": {},
+  "flags": {},
+  "shared": {}
+}

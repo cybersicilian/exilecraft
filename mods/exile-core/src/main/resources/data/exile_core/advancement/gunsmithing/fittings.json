@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_artifice"
+    }
+  ],
+  "parent": "exile_core:gunsmithing/vise",
+  "display": {
+    "icon": {
+      "id": "irons_artifice:scope_attachment_modifier"
+    },
+    "title": {
+      "translate": "exile_core.adv.gunsmithing.fittings"
+    },
+    "description": {
+      "translate": "exile_core.adv.gunsmithing.fittings.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "irons_artifice:scope_attachment_modifier|irons_artifice:bayonet_attachment_modifier|irons_artifice:hair_trigger_modifier|irons_artifice:gun_oil_modifier",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

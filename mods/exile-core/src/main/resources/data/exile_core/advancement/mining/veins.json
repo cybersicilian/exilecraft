@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:mining/copper",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ore"
+    },
+    "title": {
+      "translate": "exile_core.adv.mining.veins"
+    },
+    "description": {
+      "translate": "exile_core.adv.mining.veins.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "mining",
+        "level": 20
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
+    }
+  ],
+  "parent": "exile_core:construction/masonry",
+  "display": {
+    "icon": {
+      "id": "superbwarfare:sandbag"
+    },
+    "title": {
+      "translate": "exile_core.adv.construction.earthworks"
+    },
+    "description": {
+      "translate": "exile_core.adv.construction.earthworks.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "superbwarfare:sandbag|superbwarfare:dragon_teeth",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

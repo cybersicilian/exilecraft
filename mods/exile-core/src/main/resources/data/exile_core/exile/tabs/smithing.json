@@ -1,0 +1,42 @@
+{
+  "root": "exile_core:smithing/root",
+  "nodes": [
+    "exile_core:smithing/cast",
+    "exile_core:smithing/anvil",
+    "exile_core:smithing/quench",
+    "exile_core:smithing/bloomery",
+    "exile_core:smithing/repair",
+    "exile_core:smithing/alloys",
+    "exile_core:smithing/bronze",
+    "exile_core:smithing/foundry",
+    "exile_core:smithing/steel",
+    "exile_core:smithing/cobalt",
+    "exile_core:smithing/nether_alloys",
+    "exile_core:smithing/netherite",
+    "exile_core:smithing/trip_hammer",
+    "exile_core:smithing/starsteel",
+    "exile_core:smithing/enderite",
+    "exile_core:smithing/masterwork"
+  ],
+  "required": [
+    "exile_core:smithing/cast",
+    "exile_core:smithing/anvil",
+    "exile_core:smithing/quench",
+    "exile_core:smithing/bloomery",
+    "exile_core:smithing/repair",
+    "exile_core:smithing/alloys",
+    "exile_core:smithing/bronze",
+    "exile_core:smithing/foundry",
+    "exile_core:smithing/steel",
+    "exile_core:smithing/cobalt",
+    "exile_core:smithing/nether_alloys",
+    "exile_core:smithing/netherite",
+    "exile_core:smithing/trip_hammer",
+    "exile_core:smithing/starsteel",
+    "exile_core:smithing/enderite",
+    "exile_core:smithing/masterwork"
+  ],
+  "notes": {},
+  "flags": {},
+  "shared": {}
+}

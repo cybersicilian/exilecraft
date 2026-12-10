@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_artifice"
+    }
+  ],
+  "display": {
+    "icon": {
+      "id": "irons_artifice:flintlock"
+    },
+    "title": {
+      "translate": "exile_core.adv.gunsmithing.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.gunsmithing.root.desc"
+    },
+    "frame": "task",
+    "background": "exile_core:textures/gui/advancements/backgrounds/gunsmithing.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_tinkers:gun_barrel|exile_tinkers:gun_lock|exile_tinkers:gun_stock",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_tinkers:gunsmith_vise",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0",
+      "c1"
+    ]
+  ]
+}

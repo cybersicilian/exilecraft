@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_core:crucible"
+    },
+    "title": {
+      "translate": "exile_core.adv.smithing.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.smithing.root.desc"
+    },
+    "frame": "task",
+    "background": "exile_core:textures/gui/advancements/backgrounds/smithing.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:crucible",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

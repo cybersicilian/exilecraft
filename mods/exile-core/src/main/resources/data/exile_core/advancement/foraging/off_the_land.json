@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hexalia"
+    }
+  ],
+  "parent": "exile_core:foraging/potency",
+  "display": {
+    "icon": {
+      "id": "hexalia:celestial_bloom"
+    },
+    "title": {
+      "translate": "exile_core.adv.foraging.off_the_land"
+    },
+    "description": {
+      "translate": "exile_core.adv.foraging.off_the_land.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "foraging",
+        "level": 99
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

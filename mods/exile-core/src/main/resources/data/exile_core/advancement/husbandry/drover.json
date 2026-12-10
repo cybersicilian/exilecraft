@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:husbandry/loupe",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_carrot"
+    },
+    "title": {
+      "translate": "exile_core.adv.husbandry.drover"
+    },
+    "description": {
+      "translate": "exile_core.adv.husbandry.drover.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "husbandry",
+        "level": 90
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "root": "exile_core:hunting/root",
+  "nodes": [
+    "exile_core:hunting/pelt",
+    "exile_core:hunting/rug",
+    "exile_core:hunting/trophy",
+    "exile_core:hunting/predators",
+    "exile_core:hunting/skrythe",
+    "exile_core:hunting/sign",
+    "exile_core:hunting/ignathos",
+    "exile_core:hunting/rakoth",
+    "exile_core:hunting/leivekilth",
+    "exile_core:hunting/rhyza",
+    "exile_core:hunting/apex"
+  ],
+  "required": [
+    "exile_core:hunting/pelt",
+    "exile_core:hunting/rug",
+    "exile_core:hunting/trophy",
+    "exile_core:hunting/predators",
+    "exile_core:hunting/skrythe",
+    "exile_core:hunting/sign",
+    "exile_core:hunting/ignathos",
+    "exile_core:hunting/rakoth",
+    "exile_core:hunting/leivekilth",
+    "exile_core:hunting/rhyza",
+    "exile_core:hunting/apex"
+  ],
+  "notes": {},
+  "flags": {},
+  "shared": {}
+}

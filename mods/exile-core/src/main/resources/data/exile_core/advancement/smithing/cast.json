@@ -1,0 +1,42 @@
+{
+  "parent": "exile_core:smithing/root",
+  "display": {
+    "icon": {
+      "id": "exile_core:ingot_mould"
+    },
+    "title": {
+      "translate": "exile_core.adv.smithing.cast"
+    },
+    "description": {
+      "translate": "exile_core.adv.smithing.cast.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:ingot_mould|exile_core:pick_head_mould",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:copper_ingot",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

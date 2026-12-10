@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:gemcutting/diamond",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "exile_core.adv.gemcutting.twinned"
+    },
+    "description": {
+      "translate": "exile_core.adv.gemcutting.twinned.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "gemcutting",
+        "level": 99
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:husbandry/parlour",
+  "display": {
+    "icon": {
+      "id": "exile_core:abattoir"
+    },
+    "title": {
+      "translate": "exile_core.adv.husbandry.abattoir"
+    },
+    "description": {
+      "translate": "exile_core.adv.husbandry.abattoir.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:formed",
+        "match": "exile_core:abattoir",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

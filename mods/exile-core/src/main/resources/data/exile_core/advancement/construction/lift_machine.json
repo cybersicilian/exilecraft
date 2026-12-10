@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_core:construction/lift",
+  "display": {
+    "icon": {
+      "id": "create:andesite_casing"
+    },
+    "title": {
+      "translate": "exile_core.adv.construction.lift_machine"
+    },
+    "description": {
+      "translate": "exile_core.adv.construction.lift_machine.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "construction",
+        "level": 40
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

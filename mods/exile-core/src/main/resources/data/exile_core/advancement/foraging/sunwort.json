@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:foraging/herbs",
+  "display": {
+    "icon": {
+      "id": "exile_core:sunwort_bloom"
+    },
+    "title": {
+      "translate": "exile_core.adv.foraging.sunwort"
+    },
+    "description": {
+      "translate": "exile_core.adv.foraging.sunwort.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:sunwort_bloom",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "root": "exile_core:husbandry/root",
+  "nodes": [
+    "exile_core:husbandry/pen",
+    "exile_core:husbandry/wool",
+    "exile_core:husbandry/eggs",
+    "exile_core:husbandry/stable",
+    "exile_core:husbandry/milk",
+    "exile_core:husbandry/trough",
+    "exile_core:husbandry/pens",
+    "exile_core:husbandry/loupe",
+    "exile_core:husbandry/parlour",
+    "exile_core:husbandry/abattoir",
+    "exile_core:husbandry/nether_stock",
+    "exile_core:husbandry/sky_stock",
+    "exile_core:husbandry/drover",
+    "exile_core:husbandry/cloning_vat"
+  ],
+  "required": [
+    "exile_core:husbandry/pen",
+    "exile_core:husbandry/wool",
+    "exile_core:husbandry/eggs",
+    "exile_core:husbandry/stable",
+    "exile_core:husbandry/milk",
+    "exile_core:husbandry/trough",
+    "exile_core:husbandry/pens",
+    "exile_core:husbandry/loupe",
+    "exile_core:husbandry/parlour",
+    "exile_core:husbandry/abattoir",
+    "exile_core:husbandry/nether_stock",
+    "exile_core:husbandry/sky_stock",
+    "exile_core:husbandry/drover",
+    "exile_core:husbandry/cloning_vat"
+  ],
+  "notes": {},
+  "flags": {},
+  "shared": {}
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:hunting/sign",
+  "display": {
+    "icon": {
+      "id": "minecraft:wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "exile_core.adv.hunting.apex"
+    },
+    "description": {
+      "translate": "exile_core.adv.hunting.apex.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "hunting",
+        "level": 99
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

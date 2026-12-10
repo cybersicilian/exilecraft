@@ -1,0 +1,40 @@
+{
+  "root": "exile_core:gemcutting/root",
+  "nodes": [
+    "exile_core:gemcutting/geode",
+    "exile_core:gemcutting/malachite",
+    "exile_core:gemcutting/beryl",
+    "exile_core:gemcutting/fossil",
+    "exile_core:gemcutting/tray",
+    "exile_core:gemcutting/jet",
+    "exile_core:gemcutting/rough",
+    "exile_core:gemcutting/socket",
+    "exile_core:gemcutting/corundum",
+    "exile_core:gemcutting/cutting",
+    "exile_core:gemcutting/sigil",
+    "exile_core:gemcutting/withdrawal",
+    "exile_core:gemcutting/diamond",
+    "exile_core:gemcutting/opal",
+    "exile_core:gemcutting/twinned"
+  ],
+  "required": [
+    "exile_core:gemcutting/geode",
+    "exile_core:gemcutting/malachite",
+    "exile_core:gemcutting/beryl",
+    "exile_core:gemcutting/fossil",
+    "exile_core:gemcutting/tray",
+    "exile_core:gemcutting/jet",
+    "exile_core:gemcutting/rough",
+    "exile_core:gemcutting/socket",
+    "exile_core:gemcutting/corundum",
+    "exile_core:gemcutting/cutting",
+    "exile_core:gemcutting/sigil",
+    "exile_core:gemcutting/withdrawal",
+    "exile_core:gemcutting/diamond",
+    "exile_core:gemcutting/opal",
+    "exile_core:gemcutting/twinned"
+  ],
+  "notes": {},
+  "flags": {},
+  "shared": {}
+}

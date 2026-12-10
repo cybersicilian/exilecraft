@@ -1,0 +1,44 @@
+{
+  "parent": "exile_core:engineering/upgrade",
+  "display": {
+    "icon": {
+      "id": "exile_core:bronze_speed_upgrade"
+    },
+    "title": {
+      "translate": "exile_core.adv.engineering.bronze_upgrade"
+    },
+    "description": {
+      "translate": "exile_core.adv.engineering.bronze_upgrade.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:bronze_speed_upgrade|exile_core:bronze_capacity_upgrade|exile_core:bronze_efficiency_upgrade|exile_core:bronze_processing_upgrade|exile_core:bronze_yield_upgrade",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:husbandry/pen",
+  "display": {
+    "icon": {
+      "id": "minecraft:egg"
+    },
+    "title": {
+      "translate": "exile_core.adv.husbandry.eggs"
+    },
+    "description": {
+      "translate": "exile_core.adv.husbandry.eggs.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:egg",
+        "count": 4
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

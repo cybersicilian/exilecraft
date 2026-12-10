@@ -1,0 +1,33 @@
+{
+  "parent": "exile_core:hunting/pelt",
+  "display": {
+    "icon": {
+      "id": "exile_core:pelt_rug"
+    },
+    "title": {
+      "translate": "exile_core.adv.hunting.rug"
+    },
+    "description": {
+      "translate": "exile_core.adv.hunting.rug.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:pelt_rug",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

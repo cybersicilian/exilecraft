@@ -1,0 +1,33 @@
+{
+  "parent": "exile_core:construction/furnished",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_bed"
+    },
+    "title": {
+      "translate": "exile_core.adv.construction.bedroom"
+    },
+    "description": {
+      "translate": "exile_core.adv.construction.bedroom.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:room",
+        "match": "bedroom",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

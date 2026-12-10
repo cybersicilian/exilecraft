@@ -1,0 +1,36 @@
+{
+  "root": "exile_core:gunsmithing/root",
+  "nodes": [
+    "exile_core:gunsmithing/parts",
+    "exile_core:gunsmithing/flintlock",
+    "exile_core:gunsmithing/vise",
+    "exile_core:gunsmithing/rounds",
+    "exile_core:gunsmithing/box",
+    "exile_core:gunsmithing/revolver",
+    "exile_core:gunsmithing/fittings",
+    "exile_core:gunsmithing/six_shooter",
+    "exile_core:gunsmithing/gatling",
+    "exile_core:gunsmithing/suppressor",
+    "exile_core:gunsmithing/rifle",
+    "exile_core:gunsmithing/singularity",
+    "exile_core:gunsmithing/masterwork"
+  ],
+  "required": [
+    "exile_core:gunsmithing/parts",
+    "exile_core:gunsmithing/flintlock",
+    "exile_core:gunsmithing/vise",
+    "exile_core:gunsmithing/rounds",
+    "exile_core:gunsmithing/box",
+    "exile_core:gunsmithing/revolver",
+    "exile_core:gunsmithing/fittings",
+    "exile_core:gunsmithing/six_shooter",
+    "exile_core:gunsmithing/gatling",
+    "exile_core:gunsmithing/suppressor",
+    "exile_core:gunsmithing/rifle",
+    "exile_core:gunsmithing/singularity",
+    "exile_core:gunsmithing/masterwork"
+  ],
+  "notes": {},
+  "flags": {},
+  "shared": {}
+}

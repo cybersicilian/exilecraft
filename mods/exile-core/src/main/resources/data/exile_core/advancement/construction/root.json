@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_core:workbench"
+    },
+    "title": {
+      "translate": "exile_core.adv.construction.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.construction.root.desc"
+    },
+    "frame": "task",
+    "background": "exile_core:textures/gui/advancements/backgrounds/construction.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:workbench",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:room",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0",
+      "c1"
+    ]
+  ]
+}

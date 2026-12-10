@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:raw_copper"
+    },
+    "title": {
+      "translate": "exile_core.adv.mining.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.mining.root.desc"
+    },
+    "frame": "task",
+    "background": "exile_core:textures/gui/advancements/backgrounds/mining.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:raw_copper|minecraft:coal",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "root": "exile_core:construction/root",
+  "nodes": [
+    "exile_core:construction/carpentry",
+    "exile_core:construction/masonry",
+    "exile_core:construction/furnished",
+    "exile_core:construction/bedroom",
+    "exile_core:construction/trade_room",
+    "exile_core:construction/glass",
+    "exile_core:construction/lift",
+    "exile_core:construction/earthworks",
+    "exile_core:construction/dining",
+    "exile_core:construction/stoneworks",
+    "exile_core:construction/museum",
+    "exile_core:construction/hall",
+    "exile_core:construction/lift_machine",
+    "exile_core:construction/signed"
+  ],
+  "required": [
+    "exile_core:construction/carpentry",
+    "exile_core:construction/masonry",
+    "exile_core:construction/furnished",
+    "exile_core:construction/bedroom",
+    "exile_core:construction/trade_room",
+    "exile_core:construction/glass",
+    "exile_core:construction/lift",
+    "exile_core:construction/earthworks",
+    "exile_core:construction/dining",
+    "exile_core:construction/stoneworks",
+    "exile_core:construction/museum",
+    "exile_core:construction/hall",
+    "exile_core:construction/lift_machine",
+    "exile_core:construction/signed"
+  ],
+  "notes": {},
+  "flags": {},
+  "shared": {}
+}

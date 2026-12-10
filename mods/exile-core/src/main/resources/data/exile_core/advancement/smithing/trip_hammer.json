@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_core:smithing/steel",
+  "display": {
+    "icon": {
+      "id": "tconstruct:sledge_hammer"
+    },
+    "title": {
+      "translate": "exile_core.adv.smithing.trip_hammer"
+    },
+    "description": {
+      "translate": "exile_core.adv.smithing.trip_hammer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:formed",
+        "match": "exile_core:trip_hammer_forge",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "smithing",
+        "level": 70
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

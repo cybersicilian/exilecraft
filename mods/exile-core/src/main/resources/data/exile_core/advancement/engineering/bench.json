@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:engineering/crafter",
+  "display": {
+    "icon": {
+      "id": "exile_core:engineering_bench"
+    },
+    "title": {
+      "translate": "exile_core.adv.engineering.bench"
+    },
+    "description": {
+      "translate": "exile_core.adv.engineering.bench.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:engineering_bench",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

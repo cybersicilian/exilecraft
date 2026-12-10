@@ -1,0 +1,33 @@
+{
+  "parent": "exile_core:husbandry/pen",
+  "display": {
+    "icon": {
+      "id": "minecraft:hay_block"
+    },
+    "title": {
+      "translate": "exile_core.adv.husbandry.stable"
+    },
+    "description": {
+      "translate": "exile_core.adv.husbandry.stable.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:room",
+        "match": "stable",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

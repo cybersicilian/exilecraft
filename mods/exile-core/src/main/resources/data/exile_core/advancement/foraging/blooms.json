@@ -1,0 +1,44 @@
+{
+  "parent": "exile_core:foraging/sunwort",
+  "display": {
+    "icon": {
+      "id": "exile_core:rainleaf_bloom"
+    },
+    "title": {
+      "translate": "exile_core.adv.foraging.blooms"
+    },
+    "description": {
+      "translate": "exile_core.adv.foraging.blooms.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:rainleaf_bloom|exile_core:frostspine_bloom|exile_core:flickerroot_bloom",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

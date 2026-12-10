@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:hunting/pelt",
+  "display": {
+    "icon": {
+      "id": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "translate": "exile_core.adv.hunting.trophy"
+    },
+    "description": {
+      "translate": "exile_core.adv.hunting.trophy.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "#exile_core:pelted",
+        "count": 50
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

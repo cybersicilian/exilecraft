@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:gemcutting/geode",
+  "display": {
+    "icon": {
+      "id": "exile_core:specimen_tray"
+    },
+    "title": {
+      "translate": "exile_core.adv.gemcutting.tray"
+    },
+    "description": {
+      "translate": "exile_core.adv.gemcutting.tray.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:specimen_tray",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

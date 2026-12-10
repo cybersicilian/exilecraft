@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    }
+  ],
+  "parent": "exile_core:smithing/bronze",
+  "display": {
+    "icon": {
+      "id": "alloyed:steel_ingot"
+    },
+    "title": {
+      "translate": "exile_core.adv.smithing.steel"
+    },
+    "description": {
+      "translate": "exile_core.adv.smithing.steel.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "alloyed:steel_ingot",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "smithing",
+        "level": 20
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_artifice"
+    }
+  ],
+  "parent": "exile_core:gunsmithing/rifle",
+  "display": {
+    "icon": {
+      "id": "irons_artifice:musket"
+    },
+    "title": {
+      "translate": "exile_core.adv.gunsmithing.masterwork"
+    },
+    "description": {
+      "translate": "exile_core.adv.gunsmithing.masterwork.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "gunsmithing",
+        "level": 99
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

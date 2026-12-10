@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:husbandry/milk",
+  "display": {
+    "icon": {
+      "id": "exile_core:milking_parlour"
+    },
+    "title": {
+      "translate": "exile_core.adv.husbandry.parlour"
+    },
+    "description": {
+      "translate": "exile_core.adv.husbandry.parlour.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:formed",
+        "match": "exile_core:milking_parlour",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

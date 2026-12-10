@@ -1,0 +1,55 @@
+{
+  "parent": "exile_core:engineering/bench",
+  "display": {
+    "icon": {
+      "id": "exile_core:grand_assembly_table"
+    },
+    "title": {
+      "translate": "exile_core.adv.engineering.grand_assembly"
+    },
+    "description": {
+      "translate": "exile_core.adv.engineering.grand_assembly.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:formed",
+        "match": "exile_core:grand_assembly",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "engineering",
+        "level": 70
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

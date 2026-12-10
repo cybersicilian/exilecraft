@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hexalia"
+    }
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:brown_mushroom"
+    },
+    "title": {
+      "translate": "exile_core.adv.foraging.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.foraging.root.desc"
+    },
+    "frame": "task",
+    "background": "exile_core:textures/gui/advancements/backgrounds/foraging.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "hexalia:mandrake|hexalia:witchweed|hexalia:ghost_fern|hexalia:spirit_bloom|hexalia:celestial_bloom|minecraft:brown_mushroom|minecraft:red_mushroom|hexalia:dreamshroom|exile_core:sunwort_bloom",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

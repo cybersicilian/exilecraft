@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "exile_core:husbandry/pens",
+  "display": {
+    "icon": {
+      "id": "aether:blue_berry"
+    },
+    "title": {
+      "translate": "exile_core.adv.husbandry.sky_stock"
+    },
+    "description": {
+      "translate": "exile_core.adv.husbandry.sky_stock.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "child": {
+          "type": [
+            "aether:flying_cow",
+            "aether:sheepuff",
+            "aether:phyg"
+          ]
+        }
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

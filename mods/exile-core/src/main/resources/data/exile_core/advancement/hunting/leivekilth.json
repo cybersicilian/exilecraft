@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "monsterexpansion"
+    }
+  ],
+  "parent": "exile_core:hunting/rakoth",
+  "display": {
+    "icon": {
+      "id": "monsterexpansion:leivekilth_rimepelt"
+    },
+    "title": {
+      "translate": "exile_core.adv.hunting.leivekilth"
+    },
+    "description": {
+      "translate": "exile_core.adv.hunting.leivekilth.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "monsterexpansion:leivekilth",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "monsterexpansion:leivekilth_rimepelt",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

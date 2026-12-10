@@ -1,0 +1,288 @@
+{
+  "tab": "smithing",
+  "mod": "exile_core",
+  "title": "Smithing",
+  "description": "Casting metal in clay, forging parts at the anvil, and every metal the forge learns to work.",
+  "icon": "exile_core:crucible",
+  "background": "exile_core:textures/gui/advancements/backgrounds/smithing.png",
+  "opens": [
+    {
+      "kind": "have",
+      "match": "exile_core:crucible",
+      "say": "Hold a crucible"
+    }
+  ],
+  "nodes": {
+    "cast": {
+      "icon": "exile_core:ingot_mould",
+      "title": "Cast in clay",
+      "description": "Fire a clay mould in the pit kiln, melt copper in the crucible over a fire, and pour it into the mould.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:ingot_mould|exile_core:pick_head_mould",
+          "say": "Hold a clay mould"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:copper_ingot",
+          "say": "A copper ingot"
+        }
+      ]
+    },
+    "anvil": {
+      "parent": "cast",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "tconstruct:tinkers_anvil",
+      "title": "The anvil",
+      "description": "Set an anvil beside your forge. Parts are heated in the forge and shaped on the anvil.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:tinkers_anvil",
+          "say": "Place an anvil"
+        }
+      ]
+    },
+    "quench": {
+      "parent": "anvil",
+      "icon": "minecraft:water_bucket",
+      "title": "Heat, shape, quench",
+      "description": "Heat the metal in the forge, strike it to the part's shape on the anvil, then quench it in water. How true you struck it is the part's grade.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_tinkers:quench",
+          "say": "Quench a forged part"
+        }
+      ]
+    },
+    "bloomery": {
+      "parent": "cast",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "exile_core:blast_furnace",
+      "title": "The bloomery",
+      "description": "Build the bloomery's shaft over a blast furnace hearth, bellows low and charge on top, and strike it with a hammer to form it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:bloomery_*",
+          "say": "Form a bloomery"
+        }
+      ]
+    },
+    "repair": {
+      "parent": "quench",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "tconstruct:repair_kit",
+      "title": "Mended",
+      "description": "Cast or forge a repair kit of a tool's head metal and use it on the tool at the anvil.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:repair_kit",
+          "say": "Hold a repair kit"
+        }
+      ]
+    },
+    "alloys": {
+      "parent": "bloomery",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "tconstruct:rose_gold_ingot",
+      "title": "Alloys",
+      "description": "Melt two metals together in the smeltery: copper and gold make rose gold.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:rose_gold_ingot|tconstruct:slimesteel_ingot",
+          "say": "Rose gold or slimesteel"
+        }
+      ]
+    },
+    "bronze": {
+      "parent": "alloys",
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "icon": "alloyed:bronze_ingot",
+      "title": "Bronze",
+      "description": "Mix copper and tin into bronze in a mixer, or amethyst into molten copper at the smeltery.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alloyed:bronze_ingot|tconstruct:amethyst_bronze_ingot",
+          "say": "A bronze ingot"
+        }
+      ]
+    },
+    "foundry": {
+      "parent": "alloys",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "frame": "goal",
+      "icon": "tconstruct:foundry_controller",
+      "title": "The foundry",
+      "description": "Build a foundry of scorched brick: it melts ore with a byproduct and runs hotter than the smeltery.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:foundry_controller",
+          "say": "Place a foundry controller"
+        }
+      ]
+    },
+    "steel": {
+      "parent": "bronze",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "icon": "alloyed:steel_ingot",
+      "title": "Steel",
+      "description": "Steel comes from the blast furnace. At Smithing 20 the anvil works ring 4 parts, and steel is their metal.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alloyed:steel_ingot",
+          "say": "A steel ingot"
+        },
+        {
+          "kind": "skill",
+          "skill": "smithing",
+          "level": 20,
+          "say": "Smithing 20"
+        }
+      ]
+    },
+    "cobalt": {
+      "parent": "foundry",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "icon": "tconstruct:cobalt_ingot",
+      "title": "Cobalt",
+      "description": "Cobalt ore lies in the Nether. Melt it in the foundry.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:cobalt_ingot",
+          "say": "A cobalt ingot"
+        }
+      ]
+    },
+    "nether_alloys": {
+      "parent": "cobalt",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "icon": "tconstruct:manyullyn_ingot",
+      "title": "Nether alloys",
+      "description": "Cobalt with ancient debris makes manyullyn; hepatizon and queen's slime are the foundry's other high alloys.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:manyullyn_ingot|tconstruct:hepatizon_ingot|tconstruct:queens_slime_ingot",
+          "say": "A Nether alloy"
+        }
+      ]
+    },
+    "netherite": {
+      "parent": "cobalt",
+      "after": [
+        "exile_frontier:slag_regent/root"
+      ],
+      "icon": "minecraft:netherite_ingot",
+      "title": "Netherite",
+      "description": "Ancient debris lies deep in the Nether. Melt its scrap with gold for netherite.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:netherite_ingot",
+          "say": "A netherite ingot"
+        }
+      ]
+    },
+    "trip_hammer": {
+      "parent": "steel",
+      "after": [
+        "exile_frontier:wither/root"
+      ],
+      "frame": "goal",
+      "icon": "tconstruct:sledge_hammer",
+      "title": "The trip hammer",
+      "description": "At Smithing 70, build the trip-hammer forge beside the anvil and turn its shaft: rotation strikes for you.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:trip_hammer_forge",
+          "say": "Form a trip-hammer forge"
+        },
+        {
+          "kind": "skill",
+          "skill": "smithing",
+          "level": 70,
+          "say": "Smithing 70"
+        }
+      ]
+    },
+    "starsteel": {
+      "parent": "nether_alloys",
+      "after": [
+        "exile_frontier:ender_dragon/root"
+      ],
+      "icon": "exile_tinkers:starsteel_ingot",
+      "title": "Starsteel",
+      "description": "Pour 720 mB of molten steel over a Nether Star in a casting basin: eight starsteel ingots, and the star is spent.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_tinkers:starsteel_ingot",
+          "say": "A starsteel ingot"
+        }
+      ]
+    },
+    "enderite": {
+      "parent": "starsteel",
+      "after": [
+        "exile_frontier:ender_dragon/root"
+      ],
+      "icon": "exile_wilderness:enderite_ingot",
+      "title": "Enderite",
+      "description": "Smelt raw enderite, then forge it very hot (1500 degrees) into heads, grips and limbs.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_wilderness:enderite_ingot",
+          "say": "An enderite ingot"
+        }
+      ]
+    },
+    "masterwork": {
+      "parent": "trip_hammer",
+      "frame": "challenge",
+      "icon": "minecraft:netherite_upgrade_smithing_template",
+      "title": "Maker's mark",
+      "description": "Smithing 99: a part you forge has a chance to come out a masterwork.",
+      "criteria": [
+        {
+          "kind": "skill",
+          "skill": "smithing",
+          "level": 99,
+          "say": "Smithing 99"
+        }
+      ]
+    }
+  }
+}

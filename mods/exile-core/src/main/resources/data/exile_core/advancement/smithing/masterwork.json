@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:smithing/trip_hammer",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_upgrade_smithing_template"
+    },
+    "title": {
+      "translate": "exile_core.adv.smithing.masterwork"
+    },
+    "description": {
+      "translate": "exile_core.adv.smithing.masterwork.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "smithing",
+        "level": 99
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

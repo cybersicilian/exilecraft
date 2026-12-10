@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_core:pelt"
+    },
+    "title": {
+      "translate": "exile_core.adv.hunting.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.hunting.root.desc"
+    },
+    "frame": "task",
+    "background": "exile_core:textures/gui/advancements/backgrounds/hunting.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "#exile_core:pelted",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:pelt",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0",
+      "c1"
+    ]
+  ]
+}

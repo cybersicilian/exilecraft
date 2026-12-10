@@ -1,0 +1,44 @@
+{
+  "parent": "exile_core:gemcutting/jet",
+  "display": {
+    "icon": {
+      "id": "exile_core:rough_opal"
+    },
+    "title": {
+      "translate": "exile_core.adv.gemcutting.opal"
+    },
+    "description": {
+      "translate": "exile_core.adv.gemcutting.opal.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:rough_opal",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

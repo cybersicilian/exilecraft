@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "monsterexpansion"
+    }
+  ],
+  "parent": "exile_core:hunting/ignathos",
+  "display": {
+    "icon": {
+      "id": "monsterexpansion:rakoth_horn"
+    },
+    "title": {
+      "translate": "exile_core.adv.hunting.rakoth"
+    },
+    "description": {
+      "translate": "exile_core.adv.hunting.rakoth.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "monsterexpansion:rakoth",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "monsterexpansion:rakoth_horn|monsterexpansion:rakoth_carapace",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

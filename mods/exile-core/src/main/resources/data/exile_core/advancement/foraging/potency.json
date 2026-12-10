@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hexalia"
+    }
+  ],
+  "parent": "exile_core:foraging/censer",
+  "display": {
+    "icon": {
+      "id": "hexalia:spirit_bloom"
+    },
+    "title": {
+      "translate": "exile_core.adv.foraging.potency"
+    },
+    "description": {
+      "translate": "exile_core.adv.foraging.potency.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "foraging",
+        "level": 30
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "hexalia:mandrake|hexalia:witchweed|hexalia:ghost_fern|hexalia:spirit_bloom|hexalia:celestial_bloom",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

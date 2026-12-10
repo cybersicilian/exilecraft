@@ -1,0 +1,44 @@
+{
+  "parent": "exile_core:engineering/crank",
+  "display": {
+    "icon": {
+      "id": "exile_core:brass_speed_upgrade"
+    },
+    "title": {
+      "translate": "exile_core.adv.engineering.upgrade"
+    },
+    "description": {
+      "translate": "exile_core.adv.engineering.upgrade.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:brass_speed_upgrade|exile_core:brass_capacity_upgrade|exile_core:brass_efficiency_upgrade|exile_core:brass_processing_upgrade|exile_core:brass_yield_upgrade",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

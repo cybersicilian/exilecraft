@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "monsterexpansion"
+    }
+  ],
+  "parent": "exile_core:hunting/leivekilth",
+  "display": {
+    "icon": {
+      "id": "monsterexpansion:rhyza_claw"
+    },
+    "title": {
+      "translate": "exile_core.adv.hunting.rhyza"
+    },
+    "description": {
+      "translate": "exile_core.adv.hunting.rhyza.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "monsterexpansion:rhyza",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "monsterexpansion:rhyza_fur|monsterexpansion:rhyza_claw",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}
