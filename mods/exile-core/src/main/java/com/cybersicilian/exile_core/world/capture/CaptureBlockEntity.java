@@ -55,6 +55,12 @@ public final class CaptureBlockEntity extends BlockEntity {
 
     public int stored() { return tank.getFluidAmount(); }
 
+    /** Takes up to {@code mb} out for a field (a ditch or olla draw, #475 step 3); returns what was taken. */
+    public int take(int mb) {
+        FluidStack out = tank.drain(Math.max(0, mb), IFluidHandler.FluidAction.EXECUTE);
+        return out.getAmount();
+    }
+
     private void add(int mb) {
         if (mb <= 0) return;
         int room = tank.getCapacity() - tank.getFluidAmount();
