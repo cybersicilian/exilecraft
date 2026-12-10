@@ -41,6 +41,15 @@ public final class CommonsRegistries {
                     com.cybersicilian.exile_commons.world.CoinShot::new, MobCategory.MISC).sized(0.25F, 0.25F)
                     .clientTrackingRange(4).updateInterval(10).build(ExileCommons.MOD_ID + ":coin_shot"));
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCommons.MOD_ID);
+    public static final DeferredRegister.DataComponents COMPONENTS =
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileCommons.MOD_ID);
+    /** Whose face a face item shows (#2146). */
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>,
+            net.minecraft.core.component.DataComponentType<com.cybersicilian.exile_commons.look.FolkFace>> FOLK_FACE =
+            COMPONENTS.registerComponentType("folk_face", b -> b.persistent(com.cybersicilian.exile_commons.look.FolkFace.CODEC)
+                    .networkSynchronized(com.cybersicilian.exile_commons.look.FolkFace.STREAM_CODEC));
+    /** A person's face, for the pictures on world boards (the census board's rows); shown, never had. */
+    public static final DeferredItem<Item> FOLK_FACE_ITEM = ITEMS.register("folk_face", () -> new Item(new Item.Properties().stacksTo(1)));
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCommons.MOD_ID);
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCommons.MOD_ID);
@@ -124,6 +133,7 @@ public final class CommonsRegistries {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
+        COMPONENTS.register(modBus);
         ENTITIES.register(modBus);
         LOOT_ENTRIES.register(modBus);
     }

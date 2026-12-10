@@ -13,6 +13,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * The town's asks pinned on its notice board (#2146): a card per ask, the goods' picture and how many are still wanted,
  * lit while you carry some; the watch's wanted notices after them. Pointing at a card writes the ask on the board. Use
  * a card to take the ask on, sneak-use it to hand in what you carry for it; the board is rewritten from the server.
+ * The census board hangs on the same rack (folk/CensusBoard): its cards carry no ask id, so they are read, not taken.
  */
 final class NoticeRack extends WorldBoard {
     private List<Row> rows;

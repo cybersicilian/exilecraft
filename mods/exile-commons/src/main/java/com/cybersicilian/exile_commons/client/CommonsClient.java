@@ -52,6 +52,20 @@ public final class CommonsClient {
         for (List<Moving> parts : List.of(TOWN_LEDGER, MARKET_STALL, TRADE_POST)) for (Moving m : parts) event.register(m.model());
     }
 
+    /** Face items draw the person's head (#2146). */
+    @SubscribeEvent
+    public static void registerClientExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            private FolkFaceRenderer renderer;
+
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) renderer = new FolkFaceRenderer();
+                return renderer;
+            }
+        }, CommonsRegistries.FOLK_FACE_ITEM.get());
+    }
+
     @SubscribeEvent
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(LooksLoader.INSTANCE);

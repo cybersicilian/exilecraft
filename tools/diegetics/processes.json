@@ -631,7 +631,7 @@
       {"at": [0, 0, 0], "block": "exile_legends:census_board"}
     ],
     "commands": ["commons found Demo Town", "exile demo_state townsfolk"],
-    "note": "use the board bare-handed to list the town's people"
+    "note": "use the board bare-handed to pin up the town's faces; point at one to read its line"
   },
   "exile_legends:burial": {
     "blocks": [

@@ -374,7 +374,7 @@ public final class FolkHooks implements TownEvents.Listener {
 
     // --- the census ---
 
-    /** The lines a Census Board shows for a town: residents, their work, what's on their mind; then the dead. */
+    /** The census of a town as lines to read (the census command): residents, their work, what's on their mind; then the dead. */
     public static List<Component> census(MinecraftServer server, SettlementData.Town town) {
         Settlement s = town.settlement;
         long day = Towns.day(server);
@@ -389,36 +389,57 @@ public final class FolkHooks implements TownEvents.Listener {
                         .withStyle(ChatFormatting.GRAY));
                 break;
             }
-            Folk f = ensure(server, s, p);
-            String job = p.isSpecialist() ? p.specialist.substring(p.specialist.indexOf(':') + 1)
-                    : p.profession != null ? p.profession : "idle";
-            MutableComponent line = Component.literal(f.name).withStyle(ChatFormatting.WHITE);
-            if (p.id.equals(reeve)) line.append(Component.translatable("exile_legends.census.reeve")
-                    .withStyle(ChatFormatting.YELLOW));
-            line.append(Component.literal(", ").withStyle(ChatFormatting.GRAY))
-                    .append(Component.translatableWithFallback("exile_legends.job." + job, job).withStyle(ChatFormatting.GRAY))
-                    .append(Component.literal(": ").withStyle(ChatFormatting.GRAY))
-                    .append(thought(FolkRules.onMind(f, p.needs, day)).withStyle(ChatFormatting.ITALIC));
-            out.add(line);
+            out.add(resident(server, s, p, reeve, day, true));
         }
         for (Breaks.Letter l : FolkData.get(server).letters) {
-            if (l.town().equals(s.id) && l.posted(day)) out.add(Component.translatable("exile_legends.census.letter", l.name(),
-                    l.toName(), thought(l.why()).withStyle(ChatFormatting.ITALIC)).withStyle(ChatFormatting.GRAY));
+            if (l.town().equals(s.id) && l.posted(day)) out.add(letter(l, true));
         }
         for (Departed d : DeadData.get(server).ofTown(s.id)) {
-            if (d.buried()) {
-                if (day - d.buriedDay <= 24) out.add(Component.translatable("exile_legends.census.resting", d.name)
-                        .withStyle(ChatFormatting.DARK_GRAY));
-            } else if (d.risen) {
-                out.add(Component.translatable("exile_legends.census.risen", d.name).withStyle(ChatFormatting.DARK_AQUA));
-            } else {
-                out.add(Component.translatable(DeadRules.restless(d, day) ? "exile_legends.census.restless"
-                        : "exile_legends.census.unburied", d.name, day - d.diedDay).withStyle(ChatFormatting.DARK_AQUA));
-            }
+            Component line = departed(d, day, true);
+            if (line != null) out.add(line);
         }
         return out;
     }
 
+    /**
+     * One resident's census line: their name (and the reeve's mark), their work and what is on their mind. {@code chat}
+     * colours it for chat; a board writes it in its own ink (#2146).
+     */
+    static MutableComponent resident(MinecraftServer server, Settlement s, Townsperson p, @Nullable UUID reeve, long day, boolean chat) {
+        Folk f = ensure(server, s, p);
+        String job = p.isSpecialist() ? p.specialist.substring(p.specialist.indexOf(':') + 1)
+                : p.profession != null ? p.profession : "idle";
+        MutableComponent line = tint(Component.literal(f.name), ChatFormatting.WHITE, chat);
+        if (p.id.equals(reeve)) line.append(tint(Component.translatable("exile_legends.census.reeve"), ChatFormatting.YELLOW, chat));
+        return line.append(tint(Component.literal(", "), ChatFormatting.GRAY, chat))
+                .append(tint(Component.translatableWithFallback("exile_legends.job." + job, job), ChatFormatting.GRAY, chat))
+                .append(tint(Component.literal(": "), ChatFormatting.GRAY, chat))
+                .append(thought(FolkRules.onMind(f, p.needs, day)).withStyle(ChatFormatting.ITALIC));
+    }
+
+    /** The census line for a letter left by someone who went: who, to whom, and why. */
+    static MutableComponent letter(Breaks.Letter l, boolean chat) {
+        return tint(Component.translatable("exile_legends.census.letter", l.name(), l.toName(),
+                thought(l.why()).withStyle(ChatFormatting.ITALIC)), ChatFormatting.GRAY, chat);
+    }
+
+    /** The census line for one of the town's dead, or null once they have rested long enough to drop off it. */
+    @Nullable
+    static MutableComponent departed(Departed d, long day, boolean chat) {
+        if (d.buried()) {
+            return day - d.buriedDay <= 24
+                    ? tint(Component.translatable("exile_legends.census.resting", d.name), ChatFormatting.DARK_GRAY, chat) : null;
+        }
+        if (d.risen) return tint(Component.translatable("exile_legends.census.risen", d.name), ChatFormatting.DARK_AQUA, chat);
+        return tint(Component.translatable(DeadRules.restless(d, day) ? "exile_legends.census.restless"
+                : "exile_legends.census.unburied", d.name, day - d.diedDay), ChatFormatting.DARK_AQUA, chat);
+    }
+
+    private static MutableComponent tint(MutableComponent c, ChatFormatting colour, boolean chat) {
+        return chat ? c.withStyle(colour) : c;
+    }
+
+    /** The census read out as text (the census command); the Census Board stands it up as a world board ({@link CensusBoard}). */
     public static void showCensus(Player player, ServerLevel level, BlockPos pos) {
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
         if (town.isEmpty()) {

@@ -135,7 +135,7 @@ Act is where the system first appears; skill is what its verbs train (`exile/ski
 | Market stall | Points at a tray to hear its price; beads on the counter buy with change; holds goods to it to sell; stolen goods knocked back | `market_stall` | 0 · Trade (unpaid) | beads ↔ goods | Built; haggle call #2126 | Commons `world/MarketStallBlock` |
 | Trade post | Pipes or holds goods in; the beam tips; takes proceeds from the dish | `trade_post` | 3+ · Trade (unpaid) | factory output → beads | Built | Commons `world/TradePostBlock` |
 | Townsfolk shops | Right-click opens the shop window | — | 0 · Trade | — | **Menu** (`ShopScreen`); counters #26 | townsfolk-and-merchants.md:89 |
-| Notice and census boards | Right-click to read or deliver | `exile_legends:notice_board`, census board | 0 | jobs, census | Built as plain reads; one board #1365 | `mods/exile-legends` |
+| Notice and census boards | Use stands a WorldBoard: notice cards picked to take an ask, sneak-picked to deliver; census cards are residents' faces, pointed at to read their line | `exile_legends:notice_board`, `exile_legends:census_board` | 0 | jobs, census | Built as WorldBoards (#2146); one board #1365 | Legends `reeve/NoticeBoard`, `folk/CensusBoard` |
 | Houses and beds | Claims a house by bed; house answers with a bell and warm trace; Realtor walks the rooms | beds, furniture | 0 · Property | → home multiplier | Built | houses.md |
 | Lockpicking, pickpocketing, locks | Lifts from behind; works a lock-pin minigame; fits a lock | lockpick, locks, padlocks | 1+ · Lockpicking, Criminal | — | Built; pick is a **Menu** (`LockPickScreen`, paper by choice) | docs/crime/ |
 | Toll posts | Pays or smuggles past | `TollPost` | 2+ · Smuggling | — | Built; counts packs #1940 | crime/realm.md |
@@ -292,7 +292,6 @@ These systems feed nothing or are fed by nothing, which is where new links pay m
 | Genomics | No block of its own; reads only through the loupe | Breeding page (#1012), husbandry (#316) |
 | Wires, factory buildings | Pay no skill though Engineering says they train it | Skill hooks (new, § 5) |
 | Market stall, trade post, Town Ledger | Pay no skill though Trade says buying and selling train it | Skill hooks (new, § 5) |
-| Notice and census boards | Plain right-click reads beside a built WorldBoard | WorldBoard notice board (new, § 5) |
 | Shops | The one trade surface that is still a screen | Counters (#26), market board (#2123) |
 | Wearable dyes | Dye slots live in the inventory screen | A mirror or dresser (#240), the vat |
 

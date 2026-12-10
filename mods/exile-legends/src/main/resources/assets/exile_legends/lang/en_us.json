@@ -386,7 +386,7 @@
   "commands.exile_legends.delve.info": "Site %s: %s in the %s style, %s (%s years), acts %s to %s, at %s %s; plot at %s",
   "commands.exile_legends.delve.room": "  Room %s: %s, depth %s, %s, %s things",
   "commands.exile_legends.delve.grave": "    Grave of %s (%s)",
-  "exile_legends.hint.process.census_board": "Use it in a town to read who lives there, their work, and what is on their mind.",
+  "exile_legends.hint.process.census_board": "Use it in a town to pin up a face for everyone who lives there. Point at one to read their work and what is on their mind.",
   "exile_legends.hint.process.burial": "Set a filled coffin down in town within 2 blocks of a headstone. Use the headstone to carve the name and lay them to rest.",
   "exile_legends.hint.process.display_case": "Use an item on the empty case to set it inside. Use it with an empty hand to take it back out.",
   "exile_legends.hint.process.notice_board": "Use it to pin the town's asks on it. Pick an ask to take it on; sneak-pick it to hand in what you carry for it.",

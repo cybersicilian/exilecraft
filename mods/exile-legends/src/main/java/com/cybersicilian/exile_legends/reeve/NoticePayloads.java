@@ -12,7 +12,10 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-/** The notice board's messages (#2146): what hangs on it, for its world board, and a pick from it. */
+/**
+ * The town boards' messages (#2146): what hangs on the notice board, or the census board (folk/CensusBoard, all of its
+ * cards read only), for its world board, and a pick from the notice board.
+ */
 public final class NoticePayloads {
     private NoticePayloads() {}
 
@@ -20,8 +23,9 @@ public final class NoticePayloads {
     public static final int MOST = 60;
 
     /**
-     * One row on the board: the ask's id (empty for a wanted notice, which can't be taken), the goods as a picture, how
-     * many are still wanted (0: none to count), whether the reader carries some now, and its one line of words.
+     * One row on the board: the ask's id (empty for a card that is read, not taken: a wanted notice, a census card), its
+     * picture (the goods, a person's face), how many are still wanted (0: none to count), whether it is lit (the reader
+     * carries some now; on the census, the living), and its one line of words.
      */
     public record Row(String id, ItemStack icon, int remaining, boolean ready, Component line) {}
 
