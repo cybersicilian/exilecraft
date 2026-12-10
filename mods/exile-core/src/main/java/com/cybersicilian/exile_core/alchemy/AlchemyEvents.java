@@ -46,6 +46,12 @@ public final class AlchemyEvents {
         if (e.getEntity() instanceof ServerPlayer p) AlchemyEffects.tick(p);
     }
 
+    /** A chunk reached a player: each Alchemist's Cauldron in it sends them their own fogged view (#2931). */
+    @SubscribeEvent
+    public void onChunkSent(net.neoforged.neoforge.event.level.ChunkWatchEvent.Sent e) {
+        CauldronFog.onChunkSent(e);
+    }
+
     @SubscribeEvent
     public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) AlchemyEffects.restoreModifiers(p);

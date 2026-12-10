@@ -5,7 +5,6 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
 import com.cybersicilian.exile.rules.alchemy.AlchemyCauldron;
-import com.cybersicilian.exile.rules.alchemy.AlchemyFog;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.AlchemyRecipeCard;
 import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
@@ -13,28 +12,22 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyStep;
 import com.cybersicilian.exile.rules.alchemy.AlchemyXp;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile.rules.alchemy.AlchemySolver;
-import com.cybersicilian.exile.rules.alchemy.Vec2;
-import com.cybersicilian.exile.rules.alchemy.Vec3;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -42,7 +35,8 @@ import net.neoforged.neoforge.items.IItemHandler;
 /**
  * The Alchemist's Cauldron's state (Alchemy tab, the cauldron map): which base fills it, the steps taken (the brew
  * is rebuilt from them by the rules' replay, so saving them is saving the brew), who steers (their level and perks
- * are fixed for the brew), and bottling. The client gets only a view of the map, already fogged for the steersman.
+ * are fixed for the brew), and bottling. Each player near it gets their own view of the map, fogged by their own
+ * Alchemy level and elements ({@link CauldronFog}, #2931); nothing is broadcast to everyone.
  */
 public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState, com.cybersicilian.exile_core.cue.Tell {
     private String mapId;
@@ -55,10 +49,6 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     private int vialsLeft = -1;
     private boolean xpPaid;
     private long seed;
-    private int viewerLevel = 1;
-    private final Set<String> viewerElements = new LinkedHashSet<>();
-    /** Brew-map patches the steersman's isolated elements clear (#1122: where each element's salt lands). */
-    private final List<Vec2> viewerPatches = new ArrayList<>();
     private long lastDropTick;
     /** Thirds of plain water left for the vanilla uses (bottles, washing); a full fill is three. */
     private int waterLevels;
@@ -75,6 +65,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     public boolean hasLiquid() { return mapId != null; }
 
     public boolean bottling() { return vialsLeft >= 0; }
+
+    /** Doses still to bottle once bottling has begun, else -1. */
+    int vialsLeft() { return vialsLeft; }
 
     public String mapId() { return mapId; }
 
@@ -96,13 +89,13 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
 
     // --- actions (server) ------------------------------------------------------------------------------------
 
+    /** {@code player} is unused since each viewer's fog is their own (#2931); kept for the callers' shape. */
     public boolean fill(AlchemyTables.MapEntry entry, ServerPlayer player) {
         if (hasLiquid()) return false;
         reset();
         mapId = entry.map().id();
         waterLevels = WATER_FULL;
         seed = level == null ? 0 : level.getRandom().nextLong();
-        if (player != null) see(player);   // none for the apothecary's courier (#2675)
         changed();
         return true;
     }
@@ -170,17 +163,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             steersman = player.getUUID();
             cauldron = null;
         }
-        see(player);
         return cauldron();
-    }
-
-    /** The fog view follows whoever last worked the cauldron. */
-    private void see(ServerPlayer player) {
-        viewerLevel = ExileXp.of(player).level(Skill.ALCHEMY);
-        viewerElements.clear();
-        viewerElements.addAll(AlchemyEffects.data(player).elements());
-        viewerPatches.clear();
-        viewerPatches.addAll(com.cybersicilian.exile_core.chemistry.ChemistsChart.fogPatches(player));
     }
 
     private Component blocked() {
@@ -196,10 +179,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         AlchemyCauldron c = steer(player);
         if (c == null) return Component.translatable("exile_core.alchemy.no_base");
         c.add(ing.rules(), grind);
-        if (ing.rules().element() != null) {
-            AlchemyEffects.data(player).elements().add(ing.rules().element());
-            viewerElements.add(ing.rules().element());
-        }
+        if (ing.rules().element() != null) AlchemyEffects.data(player).elements().add(ing.rules().element());
         changed();
         return null;
     }
@@ -411,7 +391,6 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         brewer = AlchemyPlayers.brewer(player);
         brewerLocked = true;
         steersman = player.getUUID();
-        see(player);
         AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
         cauldron = rc.repeat(map(entry), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
         fromCard = true;
@@ -437,11 +416,10 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         return true;
     }
 
+    /** Saves, and sends each nearby player their own view (never one view to all: #2931). */
     private void changed() {
         setChanged();
-        if (level != null && !level.isClientSide()) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-        }
+        if (level != null && !level.isClientSide()) CauldronFog.sync(this);
     }
 
     // --- saving ----------------------------------------------------------------------------------------------
@@ -470,11 +448,6 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         tag.putBoolean("paid", xpPaid);
         tag.putLong("seed", seed);
         tag.putInt("water", waterLevels);
-        tag.putInt("viewLevel", viewerLevel);
-        ListTag els = new ListTag();
-        for (String e : viewerElements) els.add(StringTag.valueOf(e));
-        tag.put("viewElements", els);
-        tag.put("viewPatches", plan(viewerPatches));
     }
 
     @Override
@@ -504,122 +477,17 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         vialsLeft = tag.contains("vials") ? tag.getInt("vials") : -1;
         xpPaid = tag.getBoolean("paid");
         seed = tag.getLong("seed");
-        waterLevels = tag.contains("water") ? tag.getInt("water") : WATER_FULL;
-        viewerLevel = tag.contains("viewLevel") ? tag.getInt("viewLevel") : 1;
-        viewerElements.clear();
-        ListTag els = tag.getList("viewElements", Tag.TAG_STRING);
-        for (int i = 0; i < els.size(); i++) viewerElements.add(els.getString(i));
-        viewerPatches.clear();
-        int[] patches = tag.getIntArray("viewPatches");
-        for (int i = 0; i + 1 < patches.length; i += 2) viewerPatches.add(new Vec2(patches[i] / 100.0, patches[i + 1] / 100.0));
+        waterLevels = tag.contains("water") ? tag.getInt("water") : WATER_FULL;   // old saves' view* keys are ignored (#2931)
         cauldron = null;
     }
 
+    /** The chunk's own copy, sent before any player is known: a stranger's view; each player's own follows. */
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        tag.put("view", buildView());
-        return tag;
+        return CauldronFog.wrap(this, CauldronFog.Viewer.STRANGER);
     }
 
+    /** None: a block update must not broadcast one player's view to all ({@link CauldronFog#sync} sends each their own). */
     @Override
-    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-
-    /** The map as the steersman sees it: fogged nodes and patches are left out. */
-    private CompoundTag buildView() {
-        CompoundTag v = new CompoundTag();
-        AlchemyCauldron c = cauldron();
-        if (c == null) return v;
-        AlchemyMap map = c.map();
-        double patchRadius = com.cybersicilian.exile_core.chemistry.ElementChartData.patchRadius();
-        v.putString("base", map.base());
-        v.putString("map", map.id());
-        v.putBoolean("fresh", c.isEmpty() && !bottling());
-        v.putFloat("inner", (float) map.innerRadius());
-        v.putFloat("outer", (float) map.outerRadius());
-        v.putFloat("depth", (float) map.depth());
-        v.putFloat("clear", (float) AlchemyFog.clearRadius(map, viewerLevel));
-        v.putFloat("mx", (float) c.marker().x());
-        v.putFloat("my", (float) c.marker().y());
-        v.putFloat("mz", (float) c.marker().z());
-        v.putBoolean("sludge", c.isSludge());
-        v.putBoolean("bottling", bottling());
-        BrewKind ready = c.result().map(AlchemyBrew::kind).orElse(null);   // the scheme's strip asks for its vessel
-        v.putString("ready", ready == null ? "" : ready.id());
-        v.putInt("vials", vialsLeft);
-        v.putInt("heat", c.heatProgress());
-        v.putInt("pumps", AlchemyEffects.CFG.heatPumps());
-        boolean preview = AlchemySkill.previewsPath(viewerLevel);
-        v.putBoolean("preview", preview);
-        v.putFloat("stir", (float) c.brewer().stirStep(AlchemyEffects.CFG));
-        if (preview) v.put("path", points(c.pendingPath()));
-        List<Integer> nodes = new ArrayList<>();
-        ListTag nodeIds = new ListTag();
-        for (AlchemyMap.Node n : map.nodes()) {
-            // Every node of the inner map is on the scheme, as in Potion Craft; fog only hides what it is, until your
-            // level clears its ring, the marker comes within reach of it, or it has been brewed here. Far regions
-            // stay blank until you've used their reagent.
-            boolean brewed = c.brewed(n.id());
-            Vec2 plan = n.pos().flat();   // fog clears by plan position; depth shows once the node is known
-            boolean known = brewed || AlchemyFog.visible(map, plan, viewerLevel, viewerElements, viewerPatches, patchRadius)
-                    || n.pos().distance(c.marker()) <= REVEAL_RADIUS;
-            if (!known && AlchemyFog.ringOf(map, plan) == 0) continue;
-            nodeIds.add(StringTag.valueOf(known ? n.id() : ""));
-            nodes.add(c100(n.pos().x()));
-            nodes.add(c100(n.pos().y()));
-            nodes.add(known ? c100(n.pos().z()) : 0);
-            nodes.add(c100(n.catchRadius() * c.brewer().catchMultiplier()));
-            nodes.add(known ? n.kind().ordinal() : UNKNOWN_KIND);
-            nodes.add(c.brewed(n.id()) ? 1 : n.id().equals(c.heatingNode()) ? 2 : 0);
-        }
-        v.put("nodes", new IntArrayTag(nodes));
-        v.put("node_ids", nodeIds);
-        List<Integer> curdles = new ArrayList<>();
-        for (AlchemyMap.Curdle k : map.curdles()) {
-            if (!AlchemyFog.visible(map, k.centre().flat(), viewerLevel, viewerElements, viewerPatches, patchRadius)) continue;
-            curdles.add(c100(k.centre().x()));
-            curdles.add(c100(k.centre().y()));
-            curdles.add(c100(k.centre().z()));
-            curdles.add(c100(k.radius()));
-            curdles.add(1);   // every patch spoils every brew now (no reagent keys); the client still reads a flag
-        }
-        v.put("curdles", new IntArrayTag(curdles));
-        List<Integer> far = new ArrayList<>();
-        for (AlchemyMap.FarRegion r : map.farRegions()) {
-            if (!viewerElements.contains(r.element())) continue;
-            far.add((int) Math.round(r.fromBearing()));
-            far.add((int) Math.round(r.toBearing()));
-        }
-        v.put("far", new IntArrayTag(far));
-        v.putInt("effects", c.landings().size());
-        v.putInt("water", plainWater() ? Math.max(1, waterLevels) : WATER_FULL);
-        return v;
-    }
-
-    private static IntArrayTag points(List<Vec3> pts) {
-        List<Integer> out = new ArrayList<>();
-        for (Vec3 p : pts) {
-            out.add(c100(p.x()));
-            out.add(c100(p.y()));
-            out.add(c100(p.z()));
-        }
-        return new IntArrayTag(out);
-    }
-
-    /** Fog patches, on the plan: x, y per patch. */
-    private static IntArrayTag plan(List<Vec2> pts) {
-        List<Integer> out = new ArrayList<>();
-        for (Vec2 p : pts) {
-            out.add(c100(p.x()));
-            out.add(c100(p.y()));
-        }
-        return new IntArrayTag(out);
-    }
-
-    private static int c100(double v) { return (int) Math.round(v * 100); }
-
-    /** Map units around the marker within which a fogged node shows what it is. */
-    private static final double REVEAL_RADIUS = 2.5;
-    /** The kind sent for a node still in fog: the scheme draws a blank, unlabelled mark. */
-    public static final int UNKNOWN_KIND = 3;
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return null; }
 }
