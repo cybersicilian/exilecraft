@@ -1,0 +1,706 @@
+{
+ "_doc": "Written by gleam_consort_moves.py; edit that, not this.",
+ "points": {
+  "core": {
+   "core": [
+    0,
+    0,
+    0
+   ]
+  },
+  "crown": {
+   "spike_c": [
+    0,
+    12,
+    0
+   ]
+  },
+  "corners": {
+   "spike_ne": [
+    0,
+    6,
+    0
+   ],
+   "spike_nw": [
+    0,
+    6,
+    0
+   ],
+   "spike_se": [
+    0,
+    6,
+    0
+   ],
+   "spike_sw": [
+    0,
+    6,
+    0
+   ]
+  },
+  "doors": {
+   "door_l": [
+    -13,
+    -20,
+    -3
+   ],
+   "door_r": [
+    13,
+    -20,
+    -3
+   ]
+  },
+  "mouth": {
+   "mouth": [
+    0,
+    0,
+    -2
+   ]
+  },
+  "underside": {
+   "body": [
+    0,
+    0,
+    0
+   ]
+  },
+  "plates": {
+   "plate_ne": [
+    16,
+    3,
+    -16
+   ],
+   "plate_sw": [
+    -16,
+    3,
+    16
+   ],
+   "plate_l": [
+    3,
+    -18,
+    0
+   ],
+   "plate_r": [
+    -3,
+    -18,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": [
+     0,
+     2.5
+    ],
+    "particle": "exile_frontier:gleam_consort/gleam_mote",
+    "from": "underside",
+    "every": 0.5,
+    "count": 1,
+    "spread": 1.5,
+    "up": 0.01
+   }
+  ],
+  "glide": [
+   {
+    "t": [
+     0,
+     2.5
+    ],
+    "particle": "exile_frontier:gleam_consort/gleam_mote",
+    "from": "underside",
+    "every": 0.5,
+    "count": 1,
+    "spread": 1.5
+   },
+   {
+    "t": [
+     0,
+     2.5
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "every": 1.25,
+    "count": 1,
+    "spread": 1.2
+   }
+  ],
+  "summon": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.honey_block.slide",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0,
+     1.5
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "every": 0.2,
+    "ground": 1,
+    "ring": 2.4,
+    "count": 5,
+    "speed": 0.05
+   },
+   {
+    "t": [
+     0.4,
+     2.0
+    ],
+    "particle": "exile_frontier:gleam_consort/gleam_mote",
+    "from": "underside",
+    "every": 0.2,
+    "count": 4,
+    "spread": 2.0,
+    "up": 0.06
+   },
+   {
+    "t": 1.5,
+    "sound": "minecraft:block.amethyst_block.resonate",
+    "volume": 2.5,
+    "pitch": 0.7
+   },
+   {
+    "t": 2.1,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 3.0,
+    "pitch": 0.8
+   },
+   {
+    "t": 2.1,
+    "particle": "exile_frontier:gleam_consort/chime_ring",
+    "from": "crown",
+    "count": 1
+   },
+   {
+    "t": 2.1,
+    "particle": "exile_frontier:gleam_consort/shard_glint",
+    "from": "corners",
+    "count": 3,
+    "spread": 0.3
+   },
+   {
+    "t": 2.1,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "ground": 1,
+    "ring": 2.6,
+    "count": 24,
+    "speed": 0.2,
+    "up": 0.08
+   }
+  ],
+  "fan_charge": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 1.2
+   },
+   {
+    "t": [
+     0,
+     0.75
+    ],
+    "particle": "exile_frontier:gleam_consort/shard_glint",
+    "from": "corners",
+    "every": 0.15,
+    "count": 1,
+    "spread": 0.2
+   },
+   {
+    "t": 0.75,
+    "particle": "exile_frontier:gleam_consort/chime_ring",
+    "from": "crown",
+    "count": 1
+   }
+  ],
+  "fan_release": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_cluster.break",
+    "volume": 2.0,
+    "pitch": 1.3
+   },
+   {
+    "t": 0,
+    "particle": "exile_frontier:gleam_consort/shard_glint",
+    "from": "doors",
+    "count": 4,
+    "spread": 0.3,
+    "speed": 0.15
+   }
+  ],
+  "rise": [
+   {
+    "t": [
+     0,
+     0.9
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "every": 0.15,
+    "count": 3,
+    "spread": 1.5
+   },
+   {
+    "t": [
+     0,
+     0.9
+    ],
+    "particle": "exile_frontier:gleam_consort/star_trail",
+    "from": "underside",
+    "every": 0.1,
+    "count": 2,
+    "spread": 1.8
+   }
+  ],
+  "plunge_drop": [
+   {
+    "t": [
+     0,
+     0.25
+    ],
+    "particle": "exile_frontier:gleam_consort/star_trail",
+    "from": "crown",
+    "every": 0.05,
+    "count": 3,
+    "spread": 1.5,
+    "up": 0.2
+   }
+  ],
+  "land": [
+   {
+    "t": 0,
+    "sound": "minecraft:entity.slime.squish",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 0,
+    "sound": "minecraft:block.glass.break",
+    "volume": 1.5,
+    "pitch": 0.6
+   },
+   {
+    "t": 0,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "ground": 1,
+    "ring": 3.5,
+    "count": 40,
+    "speed": 0.3,
+    "up": 0.1
+   },
+   {
+    "t": 0,
+    "particle": "exile_frontier:gleam_consort/enamel_chip",
+    "from": "plates",
+    "count": 2,
+    "spread": 0.4,
+    "speed": 0.15
+   }
+  ],
+  "swallow_tell": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 0.9
+   },
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.iron_door.open",
+    "volume": 1.5,
+    "pitch": 0.6
+   },
+   {
+    "t": [
+     0.3,
+     1.4
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "mouth",
+    "every": 0.2,
+    "count": 2,
+    "spread": 0.6
+   },
+   {
+    "t": 1.1,
+    "particle": "exile_frontier:gleam_consort/chime_ring",
+    "from": "crown",
+    "count": 1
+   }
+  ],
+  "gulp": [
+   {
+    "t": 0.15,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.2,
+    "sound": "minecraft:entity.slime.squish",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.15,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "doors",
+    "count": 8,
+    "spread": 0.4,
+    "speed": 0.1
+   }
+  ],
+  "burdened": [
+   {
+    "t": [
+     0,
+     1.8
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "doors",
+    "every": 0.4,
+    "count": 1,
+    "spread": 0.4
+   }
+  ],
+  "shatter": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.glass.break",
+    "volume": 3.0,
+    "pitch": 0.7
+   },
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.amethyst_block.break",
+    "volume": 3.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.2,
+    "particle": "exile_frontier:gleam_consort/enamel_chip",
+    "from": "plates",
+    "count": 6,
+    "spread": 0.6,
+    "speed": 0.25,
+    "up": 0.1
+   },
+   {
+    "t": 0.2,
+    "particle": "exile_frontier:gleam_consort/shard_glint",
+    "from": "corners",
+    "count": 4,
+    "spread": 0.4,
+    "speed": 0.2
+   },
+   {
+    "t": [
+     0.6,
+     2.8
+    ],
+    "particle": "exile_frontier:gleam_consort/gleam_mote",
+    "from": "core",
+    "every": 0.3,
+    "count": 2,
+    "spread": 0.8
+   }
+  ],
+  "spit": [
+   {
+    "t": 0.35,
+    "sound": "minecraft:block.iron_door.open",
+    "volume": 2.0,
+    "pitch": 0.8
+   },
+   {
+    "t": 0.4,
+    "sound": "minecraft:entity.slime.jump",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.4,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "mouth",
+    "count": 20,
+    "spread": 0.4,
+    "speed": 0.35
+   }
+  ],
+  "blink_out": [
+   {
+    "t": 0,
+    "sound": "minecraft:entity.enderman.teleport",
+    "volume": 1.5,
+    "pitch": 1.4
+   },
+   {
+    "t": [
+     0,
+     0.7
+    ],
+    "particle": "exile_frontier:gleam_consort/gleam_mote",
+    "from": "core",
+    "every": 0.1,
+    "count": 3,
+    "spread": 1.2,
+    "speed": 0.05
+   }
+  ],
+  "blink_in": [
+   {
+    "t": 0,
+    "sound": "minecraft:entity.enderman.teleport",
+    "volume": 1.5,
+    "pitch": 1.6
+   },
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 1.5
+   },
+   {
+    "t": 0,
+    "particle": "exile_frontier:gleam_consort/gleam_mote",
+    "from": "core",
+    "count": 20,
+    "spread": 1.6,
+    "speed": 0.2
+   },
+   {
+    "t": 0,
+    "particle": "exile_frontier:gleam_consort/chime_ring",
+    "from": "crown",
+    "count": 1
+   }
+  ],
+  "lance_charge": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_block.resonate",
+    "volume": 2.5,
+    "pitch": 0.8
+   },
+   {
+    "t": [
+     0,
+     1.5
+    ],
+    "particle": "exile_frontier:gleam_consort/star_trail",
+    "from": "core",
+    "every": 0.15,
+    "count": 2,
+    "spread": 0.5,
+    "up": 0.1
+   },
+   {
+    "t": [
+     0.5,
+     1.7
+    ],
+    "particle": "exile_frontier:gleam_consort/shard_glint",
+    "from": "corners",
+    "every": 0.2,
+    "count": 1,
+    "spread": 0.2
+   },
+   {
+    "t": 1.5,
+    "particle": "exile_frontier:gleam_consort/chime_ring",
+    "from": "crown",
+    "count": 1
+   }
+  ],
+  "lance": [
+   {
+    "t": [
+     0,
+     1.9
+    ],
+    "particle": "exile_frontier:gleam_consort/star_trail",
+    "from": "crown",
+    "every": 0.1,
+    "count": 2,
+    "spread": 0.3,
+    "up": 0.3
+   }
+  ],
+  "veil": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_block.resonate",
+    "volume": 3.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.3,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 3.0,
+    "pitch": 0.7
+   },
+   {
+    "t": [
+     1.4,
+     7.5
+    ],
+    "particle": "exile_frontier:gleam_consort/gleam_mote",
+    "from": "plates",
+    "every": 0.25,
+    "count": 1,
+    "spread": 0.6,
+    "up": 0.02
+   },
+   {
+    "t": [
+     1.4,
+     7.5
+    ],
+    "particle": "exile_frontier:gleam_consort/star_trail",
+    "from": "crown",
+    "every": 0.5,
+    "count": 1,
+    "spread": 0.4,
+    "up": 0.1
+   }
+  ],
+  "split": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.glass.break",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0,
+     4.2
+    ],
+    "particle": "exile_frontier:gleam_consort/shard_glint",
+    "from": "core",
+    "every": 0.25,
+    "count": 2,
+    "spread": 1.0,
+    "speed": 0.05
+   },
+   {
+    "t": 4.25,
+    "sound": "minecraft:block.amethyst_block.break",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 4.25,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "ground": 1,
+    "ring": 2.4,
+    "count": 30,
+    "speed": 0.25
+   }
+  ],
+  "digest": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 0.7
+   },
+   {
+    "t": 0.7,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 2.5,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.7,
+    "sound": "minecraft:entity.slime.squish",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.7,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "doors",
+    "count": 16,
+    "spread": 0.4,
+    "speed": 0.2
+   },
+   {
+    "t": [
+     1.0,
+     1.9
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "every": 0.3,
+    "count": 2,
+    "spread": 1.2
+   }
+  ],
+  "death": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_block.break",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.5,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.4,
+     2.4
+    ],
+    "particle": "exile_frontier:gleam_consort/enamel_chip",
+    "from": "plates",
+    "every": 0.2,
+    "count": 2,
+    "spread": 0.6,
+    "speed": 0.1
+   },
+   {
+    "t": [
+     0.4,
+     2.8
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "every": 0.25,
+    "ground": 1,
+    "ring": 2.0,
+    "count": 4,
+    "speed": 0.1
+   },
+   {
+    "t": [
+     2.0,
+     2.9
+    ],
+    "particle": "exile_frontier:gleam_consort/gleam_mote",
+    "from": "core",
+    "every": 0.15,
+    "count": 2,
+    "spread": 0.3,
+    "up": 0.05
+   },
+   {
+    "t": 2.9,
+    "sound": "minecraft:block.amethyst_cluster.break",
+    "volume": 2.0,
+    "pitch": 0.4
+   }
+  ]
+ }
+}

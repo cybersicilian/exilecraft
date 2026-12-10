@@ -1,0 +1,408 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.exile_frontier.gleamlet",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gleamlet_body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "gleamlet_gel",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "parent": "gleamlet_body",
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                0,
+                -7
+              ],
+              "size": [
+                14,
+                16,
+                14
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -8,
+                2,
+                -8
+              ],
+              "size": [
+                16,
+                12,
+                16
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -7.5,
+                1,
+                -7.5
+              ],
+              "size": [
+                15,
+                14,
+                15
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gleamlet_rind",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "parent": "gleamlet_gel",
+          "cubes": [
+            {
+              "origin": [
+                -6,
+                9,
+                -6
+              ],
+              "size": [
+                12,
+                5,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -6,
+                9,
+                5
+              ],
+              "size": [
+                12,
+                5,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gleamlet_prism",
+          "pivot": [
+            0,
+            7,
+            0
+          ],
+          "parent": "gleamlet_body",
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                4,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                10,
+                -2
+              ],
+              "size": [
+                4,
+                0.5,
+                4
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                3.5,
+                -2
+              ],
+              "size": [
+                4,
+                0.5,
+                4
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ],
+          "rotation": [
+            45,
+            0,
+            45
+          ]
+        },
+        {
+          "name": "gleamlet_cap",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "parent": "gleamlet_body",
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                16,
+                -5
+              ],
+              "size": [
+                10,
+                2,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                18,
+                -4
+              ],
+              "size": [
+                8,
+                0.5,
+                8
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gleamlet_rim",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "parent": "gleamlet_cap",
+          "cubes": [
+            {
+              "origin": [
+                -6,
+                16,
+                -6
+              ],
+              "size": [
+                12,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -6,
+                16,
+                5
+              ],
+              "size": [
+                12,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -6,
+                16,
+                -5
+              ],
+              "size": [
+                1,
+                1,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                5,
+                16,
+                -5
+              ],
+              "size": [
+                1,
+                1,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gleamlet_eyes",
+          "pivot": [
+            0,
+            11,
+            -7
+          ],
+          "parent": "gleamlet_body",
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                10,
+                -7.5
+              ],
+              "size": [
+                2,
+                3,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2,
+                10,
+                -7.5
+              ],
+              "size": [
+                2,
+                3,
+                1
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gleamlet_glints",
+          "pivot": [
+            0,
+            11,
+            -7
+          ],
+          "parent": "gleamlet_eyes",
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                11.5,
+                -8
+              ],
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2.5,
+                11.5,
+                -8
+              ],
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

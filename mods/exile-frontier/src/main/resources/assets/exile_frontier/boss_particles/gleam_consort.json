@@ -1,0 +1,137 @@
+{
+ "_doc": "The Gleam Consort's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): motes of the starlight it ate, drops of its violet ender gel, glints off its crown crystal, the trails of the Second Starfall, chips off its enamel veil, and the ring of its glass chime (every tell's lock cue). Each is exile_frontier:gleam_consort/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/gleam_consort/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/gleam_consort.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "gleam_consort",
+  "gleamlet",
+  "gleam_shard"
+ ],
+ "particles": {
+  "gleam_mote": {
+   "_doc": "A mote of the starlight it ate: a blue-white star that drifts up, twinkles and goes out. The core's flare, the Hollow mark's circling motes, the Veil.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    16,
+    28
+   ],
+   "size": [
+    0.06,
+    0.12
+   ],
+   "alpha": [
+    1,
+    0.9,
+    0
+   ],
+   "gravity": -0.002,
+   "friction": 0.92,
+   "jitter": 0.004,
+   "glow": true,
+   "far": true
+  },
+  "glaze_drop": {
+   "_doc": "A drop of its violet ender gel: it falls from a drip or a plunge, lands and spreads flat a moment.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    20,
+    34
+   ],
+   "size": [
+    0.08,
+    0.14
+   ],
+   "alpha": [
+    0.85,
+    0.85,
+    0
+   ],
+   "gravity": 0.03,
+   "friction": 0.98,
+   "collide": true
+  },
+  "shard_glint": {
+   "_doc": "A glint off its crown crystal: a pale violet star that flares and closes, off a shard in flight, a spike lit for a fan, a refraction.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    8,
+    14
+   ],
+   "size": [
+    0.08,
+    0.16
+   ],
+   "friction": 0.9,
+   "pop": [
+    0.03,
+    0.05
+   ],
+   "glow": true
+  },
+  "star_trail": {
+   "_doc": "The trail of a star of the Second Starfall: a streak of starlight that burns down to a point, seen from far off.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    10,
+    18
+   ],
+   "size": [
+    0.25,
+    0.4
+   ],
+   "alpha": [
+    1,
+    0.8,
+    0
+   ],
+   "friction": 0.8,
+   "glow": true,
+   "far": true
+  },
+  "enamel_chip": {
+   "_doc": "A chip of its enamel veil, struck off by a blow on a plate or thrown as the plates burst open in a shatter: it spins down and lies.",
+   "frames": 3,
+   "pick": "random",
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.06,
+    0.11
+   ],
+   "gravity": 0.03,
+   "friction": 0.98,
+   "spin": 0.3,
+   "collide": true
+  },
+  "chime_ring": {
+   "_doc": "The glass chime made visible: a thin blue-white ring that opens and breaks. It rises off the core through every tell and opens once when the chime cuts off, the lock cue.",
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    12,
+    18
+   ],
+   "size": [
+    0.4,
+    0.6
+   ],
+   "scale": [
+    0.5,
+    1.4,
+    2.2
+   ],
+   "alpha": [
+    1,
+    0.8,
+    0
+   ],
+   "friction": 0.85,
+   "glow": true,
+   "far": true
+  }
+ }
+}
