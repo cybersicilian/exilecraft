@@ -134,7 +134,7 @@ crowning, falling), `PERCH` (0-5 outer, 6 throne), `LEADER` (target spire bitmas
 
 | Name | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
-| idle_perch | STATE perched | 40 loop | Tail segments sway ±6°, out of phase; crown turns 2° a tick; claws open and close 4° |
+| idle (perched) | STATE perched | 40 loop | Tail segments sway ±6°, out of phase; crown turns 2° a tick; claws open and close 4° |
 | leader | event 70 | 40 / 35 / 30 | Torso leans 15° toward the target; both arms reach toward it, claws spread 20°; crown spins ×3 |
 | ride | STATE riding | 6 | Model hidden; the arc line carries it (synced seed, so every client draws the same path) |
 | landfall | event 71 | 20 | Lands crouched, arms slam onto the cap, tail lashes 30° |

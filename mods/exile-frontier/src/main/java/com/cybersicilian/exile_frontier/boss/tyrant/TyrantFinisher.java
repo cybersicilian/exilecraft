@@ -24,8 +24,8 @@ public final class TyrantFinisher {
     public static final BossFinisher.Spec SPEC = new BossFinisher.Spec("arc_tyrant", BossFinisher.Rung.LATE, RING,
             RING_FORWARD,
             BossFinisher.Grip.at(RING_FORWARD, 3.0),
-            new BossFinisher.Clips(TyrantRig.CHARGED_AIR, TyrantRig.LIFT, TyrantRig.LIFT_IMPACT, TyrantRig.ROD_STROKE,
-                    TyrantRig.STROKE_IMPACT, TyrantRig.STAGGER),
+            // its own clips (arc_tyrant_moves.finishers), from the charged air, the lift and the rod stroke
+            new BossFinisher.Clips("finisher_mark", "finisher_seize", 12, "finisher_kill", 20, "finisher_break"),
             List.of(TyrantRig.LEFT_FOREARM, TyrantRig.RIGHT_FOREARM),
             (level, at) -> {
                 level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), at.x, at.y + 1.0, at.z, 60, 0.4, 2.0, 0.4, 0.3);

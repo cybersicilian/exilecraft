@@ -43,7 +43,7 @@ final class TyrantRig {
 
     // ---- bones ----
     static final String CHEST = "chest", HEAD = "head", CROWN = "crown", COIL = "coil", LEFT_FOREARM = "left_forearm",
-            RIGHT_FOREARM = "right_forearm";
+            RIGHT_FOREARM = "right_forearm", TAIL = "tail_1";
     static final int SEGMENTS = 8;
 
     static String segment(int i) {
@@ -52,6 +52,8 @@ final class TyrantRig {
 
     // ---- clips (animation.arc_tyrant.<clip>) ----
     static final String IDLE = "idle", EARTHED_IDLE = "earthed_idle", SUMMON = "summon", DEATH = "death";
+    /** Riding the arc: hidden by the GeoModel while the line carries it; the leap's last pose landfall picks up. */
+    static final String RIDE = "ride";
     static final String LEADER = "leader", LANDFALL = "landfall", EARTHED_FALL = "earthed_fall", SWAT = "swat",
             RECOIL = "recoil", LASH = "lash", TRIP = "trip", CHARGED_AIR = "charged_air", CROWN_CHARGE = "crown_charge",
             GRAND_FALL = "grand_fall", GROUND_FAULT = "ground_fault", STAGGER = "stagger";
@@ -78,7 +80,7 @@ final class TyrantRig {
     private static BossParts.Spec parts() {
         List<BossParts.Hitbox> boxes = new ArrayList<>(List.of(BossParts.Hitbox.of(CHEST, BODY_ZONE),
                 BossParts.Hitbox.of(HEAD, BODY_ZONE), BossParts.Hitbox.of(COIL), BossParts.Hitbox.of(LEFT_FOREARM),
-                BossParts.Hitbox.of(RIGHT_FOREARM)));
+                BossParts.Hitbox.of(RIGHT_FOREARM), BossParts.Hitbox.of(TAIL, BODY_ZONE)));
         List<BossParts.Zone> zones = new ArrayList<>(List.of(BossParts.Zone.breaks(BODY_ZONE, 1.0F, 0.0F, 1.0F),
                 BossParts.Zone.breaks(COIL, COIL_HIT, COIL_SHARE, COIL_HIT).chips(Blocks.COPPER_BLOCK.defaultBlockState()),
                 BossParts.Zone.breaks(LEFT_FOREARM, ARM_HIT, ARM_SHARE, 0.0F).chips(Blocks.COPPER_BLOCK.defaultBlockState()),
@@ -100,12 +102,12 @@ final class TyrantRig {
             .arm("left_forearm", SWAT, LASH, TRIP)
             .build());
 
-    /** What the clients play by entity event: the plan's events 70 to 80, its stagger 81, its summon 82. */
+    /** What the clients play by entity event: the plan's events 70 to 79, its ride 80, its stagger 81, its summon 82. */
     enum Act {
         LEADER(TyrantRig.LEADER, 70), LANDFALL(TyrantRig.LANDFALL, 71), EARTHED_FALL(TyrantRig.EARTHED_FALL, 72),
         SWAT(TyrantRig.SWAT, 73), RECOIL(TyrantRig.RECOIL, 74), LASH(TyrantRig.LASH, 75), TRIP(TyrantRig.TRIP, 76),
         CHARGED_AIR(TyrantRig.CHARGED_AIR, 77), GRAND_FALL(TyrantRig.GRAND_FALL, 78),
-        GROUND_FAULT(TyrantRig.GROUND_FAULT, 79), STAGGER(TyrantRig.STAGGER, 81), SUMMON(TyrantRig.SUMMON, 82);
+        GROUND_FAULT(TyrantRig.GROUND_FAULT, 79), RIDE(TyrantRig.RIDE, 80), STAGGER(TyrantRig.STAGGER, 81), SUMMON(TyrantRig.SUMMON, 82);
 
         final String clip;
         final byte event;

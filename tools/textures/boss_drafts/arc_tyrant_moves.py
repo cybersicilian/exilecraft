@@ -15,6 +15,7 @@ the crown turns with ``y``. A claw's prongs spread with ``z`` (``a`` out with ``
 from __future__ import annotations
 
 import json
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
 import math
 import os
 
@@ -108,6 +109,13 @@ def leader() -> dict:
     reach = merge(chest(lean=15), arms(lift=70, out=10, elbow=10, spread=20), tail(bend=-12))
     return {"length": s(40), "loop": "hold", "keys": [
         key(0, {}), key(s(30), merge(reach, crown(720)), "in_out_cubic"), key(s(40), merge(reach, crown(1080)), "out")]}
+
+
+def ride() -> dict:
+    """Riding the arc (6, the plan's STATE riding): the GeoModel hides it while the line carries it, so this is the
+    leap's last pose the line takes over and landfall's first: crouched in, arms up and out, tail drawn back."""
+    pose = merge(chest(lean=14), arms(lift=60, out=40), tail(bend=-20))
+    return {"length": s(6), "loop": "hold", "keys": [key(0, {}), key(s(3), pose, "in_cubic"), key(s(6), pose, "linear")]}
 
 
 def landfall() -> dict:
@@ -225,12 +233,12 @@ def stagger() -> dict:
 
 
 def lift() -> dict:
-    """Earthed (the finisher), the seize (24, impact 12): both claws reach down, close on the player and raise them
+    """Earthed (the finisher), the seize (24, impact 12): both claws reach down open, clamp shut on the player and raise them
     overhead as its lightning rod; the crown leans back."""
     held = merge(arms(lift=165, out=-12, elbow=25, spread=0), chest(lean=-8), crown(0, tilt=-8), {"head": r(-15)})
     return {"length": s(24), "loop": "hold", "keys": [
-        key(0, {}), key(s(8), merge(arms(lift=40, out=6, elbow=40, spread=22), chest(lean=20), tail(bend=-10)), "in_out"),
-        key(s(12), merge(arms(lift=45, out=4, elbow=42, spread=0), chest(lean=22)), "in_cubic"),
+        key(0, {}), key(s(8), merge(arms(lift=40, out=6, elbow=12, spread=26), chest(lean=20), tail(bend=-10)), "in_out"),
+        key(s(12), merge(arms(lift=45, out=4, elbow=50, spread=0), chest(lean=22)), "in_cubic"),
         key(s(20), merge(held, chest(lean=-12)), "out_cubic"), key(s(24), held, "in_out")]}
 
 
@@ -244,7 +252,7 @@ def rod_stroke() -> dict:
         key(s(26), merge(held, crown(840), chest(lean=-2), tail(bend=-6)), "out"), key(s(40), merge(held, crown(1080)), "in_out")]}
 
 
-CLIPS = {"idle": idle_perch, "earthed_idle": earthed_idle, "summon": summon, "leader": leader,
+CLIPS = {"idle": idle_perch, "earthed_idle": earthed_idle, "summon": summon, "leader": leader, "ride": ride,
          "landfall": landfall, "earthed_fall": earthed_fall, "swat": swat, "recoil": recoil, "lash": lash, "trip": trip,
          "charged_air": charged_air, "crown_charge": crown_charge, "grand_fall": grand_fall,
          "ground_fault": ground_fault, "death": death, "stagger": stagger,
@@ -282,11 +290,19 @@ def effects() -> dict:
         "idle": [fx([0, 1.5], "arc_spark", "claws", every=0.5, count=1, spread=0.1),
                        fx([0, 1.5], "static_mote", "tail", every=0.5, count=1, spread=0.3)],
         "earthed_idle": [fx([0, 1.2], "arc_spark", "tail", every=0.3, ground=1, count=3, spread=0.4)],
+        "stagger": [snd(0, ZAP, 2.0, 0.7), fx(t(2), "arc_spark", "coil", count=12, spread=0.5, speed=0.25)],
+        "lift": [fx([0, t(12)], "arc_spark", "claws", every=0.1, count=2, spread=0.15), snd(t(12), ZAP, 2.5, 1.6),
+                 fx(t(12), "arc_spark", "claws", count=16, spread=0.3, speed=0.25)],
+        "rod_stroke": [snd(t(6), "minecraft:block.respawn_anchor.charge", 2.5, 1.2),
+                       fx([t(6), t(20)], "static_mote", "crown", every=0.15, count=2, spread=0.6),
+                       snd(t(20), "minecraft:entity.lightning_bolt.thunder", 3.0, 1.2), fx(t(20), "crown_flare", "crown", count=1),
+                       fx(t(20), "arc_spark", "tail", ground=1, ring=2.0, count=40, speed=0.35)],
         "summon": [snd(0, "minecraft:entity.lightning_bolt.thunder", 4.0, 0.8), fx(t(10), "arc_spark", "tail", ground=1, ring=2.5, count=30, speed=0.3),
                    snd(t(52), ZAP, 3.0, 1.2), fx(t(52), "crown_flare", "crown", count=1)],
         "leader": [snd(0, "minecraft:block.beacon.power_select", 2.0, 1.6),
                    fx([0, t(38)], "arc_spark", "claws", every=0.1, count=2, spread=0.15),
                    fx([t(20), t(38)], "static_mote", "crown", every=0.2, count=2, spread=0.6)],
+        "ride": [snd(0, ZAP, 2.5, 1.8), fx([0, t(6)], "arc_spark", "claws", every=0.05, count=3, spread=0.2)],
         "landfall": [snd(0, ZAP, 3.0, 0.8), fx(t(4), "arc_spark", "claws", ground=1, ring=2.0, count=24, speed=0.25)],
         "earthed_fall": [snd(0, "minecraft:block.beacon.deactivate", 3.0, 0.7), fx([t(6), t(20)], "arc_spark", "tail", every=0.1, ground=1, count=4, spread=0.5)],
         "swat": [fx([0, t(15)], "arc_spark", "right_claw", every=0.1, count=2, spread=0.1), snd(t(15), ZAP, 2.0, 1.4),
@@ -310,14 +326,34 @@ def effects() -> dict:
                   snd(t(76), "minecraft:block.fire.extinguish", 3.0, 0.6)]}}
 
 
+def finishers(clips: dict) -> tuple[dict, dict]:
+    """Earthed, its finisher (TyrantFinisher: seize 12, kill 20): the air charges round it (the mark), its claws lift
+    the player (the seize), and the rod stroke earths through them with the claws held shut (the kill); broken, it
+    reels as in the stagger."""
+    claws = ("left_prong_a", "left_prong_b", "right_prong_a", "right_prong_b")
+    made, windows = fin.chain(clips, mark=("charged_air", 0.0, s(12)), seize=("lift", 0.0, s(12)),
+                              kill=("rod_stroke", 0.0, s(40)), kill_impact=s(20), grip=claws,
+                              release=fin.at(clips["stagger"], s(3)), broken=("stagger", 0.0, s(16)),
+                              labels=("the claws lift them", "the stroke earths through them"))
+    keys = made["finisher_seize"]["keys"]  # the arms flung back wider first, then swept in at the player
+    keys.insert(1, {"t": s(3), "ease": "out", "pose": fin.merge(keys[0]["pose"], arms(lift=22, out=100, spread=32),
+                                                                  chest(lean=-10))})
+    keys[2]["ease"] = "in_cubic"
+    return made, windows
+
+
 def main() -> None:
     choreo = {"_doc": "Written by arc_tyrant_moves.py; edit that, not this.", "model": MODEL, "fps": 20,
               "springs": springs(), "clips": {name: fn() for name, fn in CLIPS.items()}}
-    for data, path in ((choreo, MODEL + ".choreo.json"), (effects(), MODEL + ".effects.json")):
+    made, windows = finishers(choreo["clips"])
+    choreo["clips"].update(made)
+    fx = effects()
+    fx["clips"] = fin.with_windows(fx["clips"], windows)
+    for data, path in ((choreo, MODEL + ".choreo.json"), (fx, MODEL + ".effects.json")):
         with open(os.path.join(HERE, path), "w") as f:
             json.dump(data, f, indent=1)
             f.write("\n")
-    print(f"{MODEL}: {len(choreo['clips'])} clips, effects for {len(effects()['clips'])}")
+    print(f"{MODEL}: {len(choreo['clips'])} clips, effects for {len(fx['clips'])}")
 
 
 if __name__ == "__main__":

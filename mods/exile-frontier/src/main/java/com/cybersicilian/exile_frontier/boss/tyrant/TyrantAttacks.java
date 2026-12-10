@@ -95,6 +95,7 @@ final class TyrantAttacks {
         tyrant.windUp(TyrantRig.LEADER_TICKS, leader, () -> {});
         tyrant.windUp(TyrantRig.LEADER_TICKS, new GroundMark(foot, LANDFALL_RADIUS, TyrantRig.ARC), () -> {
             tyrant.setState(1); // gone into the arc: hidden for the stroke's blinding ticks
+            tyrant.act(Act.RIDE);
             tyrant.windUp(TyrantRig.STROKE, null, () -> {
                 tyrant.setState(0);
                 stroke(level, to);
