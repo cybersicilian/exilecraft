@@ -65,6 +65,7 @@
       ]
     },
     "dressing_chance": 0.4,
-    "site": "spring_head"
+    "site": "spring_head",
+    "anchored": true
   }
 }

@@ -253,8 +253,12 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   15,557 wet cells, 1,038 of them under ground.
 - **Water life.** Streams and lakes lie in land biomes, so open water there borrows a river biome's fish
   (`WaterLife`, `SurfaceWater`, `SurfaceWaterFishMixin`; docs/progression/families/fishing.md, "Planned water").
-- **Not yet.** Streams have no river biome of their own for land spawns by water (ducks, frogs); our microbiome pools (kettle
-  ponds, spring heads, warm springs, crater lakes) are placed by chance and stand apart from the plan (#1580); the
+- **Pools from the plan** (#1580, #1582). The microbiome pools stand on the plan's water, not by chance:
+  `exile_wilderness:plan_water` (`PlanWaterPlacement`) puts a spring head a few blocks up the slope from each
+  headwater, so a named stream rises at its foot (a warm spring on it in one cold source in six past the Settling),
+  and a kettle pond or crater lake at the middle of each small named lake, as its bed and rim. With no plan they don't
+  place. Check one with `/exile_wilderness drainage here`.
+- **Not yet.** Streams have no river biome of their own for land spawns by water (ducks, frogs); the
   first read is slow (#1619); a planned lake that would carve fewer than two ground-lattice nodes (8 x 8 columns each)
   under its top gets no name (`Watercourses.CARVED_NODES`, #1620), and a planned body is only announced where there
   is water at hand.

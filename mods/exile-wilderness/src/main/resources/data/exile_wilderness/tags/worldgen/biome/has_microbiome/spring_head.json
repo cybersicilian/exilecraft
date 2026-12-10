@@ -1,15 +1,7 @@
 {
   "values": [
     {
-      "id": "#c:is_hill",
-      "required": false
-    },
-    {
-      "id": "#c:is_windswept",
-      "required": false
-    },
-    {
-      "id": "#c:is_mountain_slope",
+      "id": "#minecraft:is_overworld",
       "required": false
     }
   ]

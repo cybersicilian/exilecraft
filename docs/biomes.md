@@ -225,11 +225,11 @@ counts as a place the Lens can tour.
 | Microbiome | Where (biome kind, ring) | Shape | The one thing it gives | Plugs into |
 |---|---|---|---|---|
 | **Cinder cone** | Dry hills and mountains, Settling outward | A cone of basalt, tuff and blackstone, 20 to 40 blocks high, a cold lava throat sealed in magma | Basalt, tuff and magma blocks above ground; heat from the throat for a forge or kiln built on it | Stations' heat, masonry |
-| **Crater lake** | Mountains and highlands, Frontier outward | A round crater rim of tuff around a still, deep lake | Clear deep water with its own fish table | Fishing (#351) |
-| **Kettle pond** | Plains, forests and the Wake | A round hollow, a pond in it, rush and clay at the edge | Clay and still water where there is no river | Act 0 pottery, fishing |
+| **Crater lake** | Small plan lakes in mountains and highlands, Frontier outward | A round crater rim of tuff around a still, deep lake | Clear deep water with its own fish table | Fishing (#351) |
+| **Kettle pond** | Small plan lakes in plains, forests and the Wake | A round hollow, a pond in it, rush and clay at the edge | Clay and still water where there is no river | Act 0 pottery, fishing |
 | **Dry basin** | Deserts, savanna, badlands | A shallow bowl with a cracked mud floor, a dried spring at the low point | Dig the low point for water in dry country | Wells and water (#16) |
-| **Warm spring** | Any cold biome, Settling outward | A small steaming pool in a calcite rim, green grass round it in snow | A warm spot: Core's climate reads it warm, so a camp or a crop survives the winter there | Climate (#21), seasons |
-| **Spring head** | Hills above a named river | A spring pouring out of a rock face into the river's first stream | The source of a river, named with it | Named geography (#485), Leads |
+| **Warm spring** | One in six stream sources in cold biomes, Settling outward (on the spring head) | A small steaming pool in a calcite rim, green grass round it in snow | A warm spot: Core's climate reads it warm, so a camp or a crop survives the winter there | Climate (#21), seasons |
+| **Spring head** | Every named stream's source | A spring pouring out of a rock face into the river's first stream | The source of a river, named with it | Named geography (#485), Leads |
 | **Sinkhole** | Limestone ground (Terralith karst, jungles), Frontier outward | A round shaft open to a cave below, water at the bottom | A way down into the caves without digging | Caves, archaeology |
 | **Tor** | Moors, highlands, the Downs | A stack of granite or andesite boulders on a crest | A lookout and a quarry; rockhounding specimens in the cracks | Rockhounding (#315) |
 | **Erratic** | Plains and tundra, anywhere | One huge boulder of a stone that doesn't belong there | A specimen of a stone from far off | Rockhounding (#315) |
@@ -247,7 +247,11 @@ counts as a place the Lens can tour.
 `exile_wilderness:has_microbiome/<name>` (biome kinds by `c:` tag, plus our own biomes by id), a biome modifier, and
 the Lens tour `mods/exile-lens/tours/microbiomes.json` (one stop each). The ring hold is the placement filter
 `exile_wilderness:ring` (`world/rings/RingFilter`), which any placed feature may use. Rarity runs from one in 30
-chunks (the redwood grove's deadfall) to one in 200 (crater lake). The fumarole is the one new block. Shapes stay
+chunks (the redwood grove's deadfall) to one in 170 (travertine terraces). The pools join the drainage plan instead
+(#1580, #1582): `exile_wilderness:plan_water` (`world/drainage/PlanWaterPlacement`) stands a spring head a few blocks
+up the slope from every headwater (`Watercourses.springs`), so the stream rises at its foot, and a kettle pond or a
+crater lake at the middle of each small named lake (`Watercourses.smallLakes`, four and nine plan cells at most), whose
+bed and rim they become; their landforms are `anchored` there rather than at the chunk's centre. The fumarole is the one new block. Shapes stay
 within 19 blocks of their chunk's centre, the most a feature may write. Design calls: `docs/progression/DESIGN-CALLS.md`,
 "microbiomes". Boot check (`place feature` and counts in force-loaded chunks) deferred to #632.
 
