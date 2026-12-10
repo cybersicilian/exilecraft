@@ -29,6 +29,10 @@ public final class BeeGenes {
     private static final MethodHandle GENES = ByName.method(CB + "bees.Chromosome", "getGenes", false, Map.class);
     private static final MethodHandle VALUE = ByName.method(CB + "bees.gene.IGene", "get", false, Object.class);
     private static final MethodHandle NAME = ByName.method(CB + "bees.gene.IGene", "getTranslationKey", false, MutableComponent.class);
+    private static final MethodHandle TRACKER = ByName.method(CB + "bees.tracking.BreedingTracker", "getTracker", true,
+            CB + "bees.tracking.BreedingTracker", net.minecraft.world.entity.player.Player.class);
+    private static final MethodHandle DISCOVER = ByName.method(CB + "bees.tracking.BreedingTracker", "discoverIndividual", false,
+            void.class, ItemStack.class);
     private static final Class<?> BEE_ITEM = beeItem();
 
     private BeeGenes() {}
@@ -44,6 +48,21 @@ public final class BeeGenes {
      */
     public static void registerKindKey() {
         com.cybersicilian.exile_core.holder.KindKeys.register("bee_species", BeeGenes::species);
+    }
+
+    /**
+     * Discovers {@code bee}'s species for {@code player} in Complicated Bees' breeding tracker, as a loose bee carried
+     * is ({@code BeeItem.inventoryTick}); a bee kept in a bee box is never ticked itself, so the box tells us (#2715,
+     * {@link com.cybersicilian.exile_core.holder.HolderItem#CARRIED}). Does nothing for anything else.
+     */
+    public static void discover(ItemStack bee, net.minecraft.world.entity.player.Player player) {
+        if (!isBee(bee) || TRACKER == null || DISCOVER == null) return;
+        try {
+            Object tracker = TRACKER.invoke(player);
+            if (tracker != null) DISCOVER.invoke(tracker, bee);
+        } catch (Throwable t) {
+            ExileGenomics.LOGGER.debug("Could not discover a boxed bee: {}", t.toString());
+        }
     }
 
     /** The species the bee shows, as text; empty when it is no bee or has none. */

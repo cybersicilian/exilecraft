@@ -78,6 +78,7 @@ public final class ExileGenomics {
         CropPerks.init();   // Farming's Backcross and Hand Pollination, Foraging's Wild Seed (#2421)
         HolderItem.LINE_NOTES.add(com.cybersicilian.exile_genomics.SeedLines::note);   // a holder's lines name their genes
         BeeGenes.registerKindKey();   // the bee box holds one species
+        HolderItem.CARRIED.add(BeeGenes::discover);   // a boxed bee carried is discovered, as a loose one is (#2715)
         PinnedPackets.init();   // a packet pinned by a crop replants it
         com.cybersicilian.exile_core.greenhouse.GreenhouseHub.install(new GreenhouseBreeding());   // the greenhouse breeds crosses (#2678)
         if (net.neoforged.fml.ModList.get().isLoaded("complicated_bees")) {   // the loupe reads bees (#804)

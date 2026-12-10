@@ -47,6 +47,12 @@ public class HolderItem extends Item {
      * with a loupe carried). The first that answers wins.
      */
     public static final List<Function<ItemStack, Component>> LINE_NOTES = new java.util.concurrent.CopyOnWriteArrayList<>();
+    /**
+     * Hears each item a holder in a player's own slots carries, every {@link Holders#PERIOD} ticks on the server, as a
+     * loose item would be ticked there; other mods add theirs ({@code Genomics}: a boxed bee's species is discovered,
+     * #2715). The stack given is the line's own: read it, never change it.
+     */
+    public static final List<java.util.function.BiConsumer<ItemStack, Player>> CARRIED = new java.util.concurrent.CopyOnWriteArrayList<>();
     /** Opens a written book (a letter) on the client; set by {@code HolderClient}. A no-op on a server. */
     public static volatile java.util.function.Consumer<ItemStack> READ = s -> {};
 
@@ -327,6 +333,14 @@ public class HolderItem extends Item {
         store(holder, m);
         player.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 1.0F);
         return true;
+    }
+
+    /** A holder carried in a player's slots tells {@link #CARRIED} what it holds, as each item would be ticked loose. */
+    @Override
+    public void inventoryTick(ItemStack holder, Level level, net.minecraft.world.entity.Entity entity, int slot, boolean selected) {
+        if (level.isClientSide || CARRIED.isEmpty() || !(entity instanceof Player player) || player.tickCount % Holders.PERIOD != 0) return;
+        for (HolderLines.Line l : lines(holder).lines())
+            for (java.util.function.BiConsumer<ItemStack, Player> hear : CARRIED) hear.accept(l.item(), player);
     }
 
     /** "Packet of Wheat Seeds": {@code <description id>.of} with the selected item's name, and which line of how many. */

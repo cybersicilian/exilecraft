@@ -107,16 +107,18 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
   - the seed packet and bee box items (`ExileGenomics`);
   - `SeedLines`: the loupe's line notes;
   - `BeeGenes.species`: the bee box's key;
+  - `BeeGenes.discover`: a boxed bee carried is discovered in Complicated Bees' breeding tracker, through
+    `HolderItem.CARRIED` (#2715);
   - `PinnedPackets`: the block, block entity and replant rule;
   - `client/PinRenderer`;
   - `gametest/SeedPacketGameTest`.
 - **Tags:** `#exile_core:holder/<name>` for Core's holders; `#exile_genomics:packetable` and `#exile_genomics:bee_box`.
 - **A new holder:** register a `HolderItem` in any mod, add its data file, its tag, a lang name and a `.of` name
-  ("Creel of %s"), and its sprite. If no built-in key fits, register a key with `KindKeys.register`.
+  ("Creel of %s"), and its sprite. If no built-in key fits, register a key with `KindKeys.register`. Its lines'
+  items are not ticked; a mod that needs to hear what a carried holder holds adds to `HolderItem.CARRIED`.
 
 ## Limits and what's next
 
 - Sprites are vanilla stand-ins (#2685).
-- Bees in a box are not discovered by their inventory tick (#2715).
 - Nothing is compiled or booted yet; the check is #2712.
 - A seed library, storage made for seeds beyond the packet, is #2684.
