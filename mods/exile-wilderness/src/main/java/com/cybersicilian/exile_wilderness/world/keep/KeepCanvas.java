@@ -4,11 +4,14 @@ import com.cybersicilian.exile_wilderness.world.noise.HollowShape.Rect;
 import java.util.function.IntPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CrossCollisionBlock;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -116,6 +119,15 @@ public final class KeepCanvas {
     public void brazier(int x, int y, int z) {
         set(x, y, z, Blocks.NETHERRACK.defaultBlockState());
         set(x, y + 1, z, Blocks.FIRE.defaultBlockState());
+    }
+
+    /** A lectern facing {@code facing} with {@code book} open on it (a structure's lore book is read where it stands). */
+    public void lectern(int x, int y, int z, Direction facing, ItemStack book) {
+        set(x, y, z, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, facing).setValue(LecternBlock.HAS_BOOK, true));
+        BlockPos p = origin.offset(x, y, z);
+        if (box.isInside(p) && level.getBlockEntity(p) instanceof LecternBlockEntity lectern) {
+            lectern.setBook(book);
+        }
     }
 
     /** A lava source that falls from (x, y, z); its flow is scheduled so it runs once the chunk is live. */

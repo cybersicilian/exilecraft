@@ -1290,6 +1290,13 @@
         "%s Stone Circle"
       ],
       "label": "Stone Circle"
+    },
+    "exile_wilderness:kaplans_keep": {
+      "culture": "artificer",
+      "titles": [
+        "Kaplan's Keep"
+      ],
+      "label": "Keep"
     }
   }
 }

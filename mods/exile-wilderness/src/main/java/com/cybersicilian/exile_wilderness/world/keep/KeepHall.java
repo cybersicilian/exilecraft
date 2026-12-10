@@ -3,13 +3,20 @@ package com.cybersicilian.exile_wilderness.world.keep;
 import static com.cybersicilian.exile_wilderness.world.keep.KeepPlan.*;
 import static com.cybersicilian.exile_wilderness.world.keep.KeepPalette.*;
 
+import com.cybersicilian.exile_core.lore.LoreBooks;
 import com.cybersicilian.exile_wilderness.world.noise.HollowShape.Rect;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 
 /**
  * The inner ward: the Pit Hall, open to the cavern, its sheer walls running from the lava to the battlements; the
  * Great Span of five oak bays on four stone piers across the Pit; the throne dais and the throne of bell-frame oak; the
- * donjon behind it with its banners; lava falling from the hall walls and fire cages hung on chains from the roof.
+ * donjon behind it with its banners, its postern onto the dais and Einhar's tally inside; lava falling from the hall
+ * walls and fire cages hung on chains from the roof.
  */
 final class KeepHall {
     private KeepHall() {
@@ -168,8 +175,33 @@ final class KeepHall {
                     KeepWards.tower(c, xs, zs, TURRET_R, TURRET_TOP);
                 }
             }
+            postern(c, d);
         }
         banners(c, d.maxZ() + 1);
+    }
+
+    /**
+     * The postern: a round-headed door through the south face onto the dais, east of the throne's steps, and inside it
+     * the lectern with Einhar's tally, continued past year 59 in his own hand, between two braziers. Nothing says what
+     * it means; the keep shows it (docs/bosses/23-kaplan.md, "Who it is").
+     */
+    private static void postern(KeepCanvas c, Rect d) {
+        c.fill(POSTERN_X - 1, 0, d.maxZ() - DONJON_WALL + 1, POSTERN_X + 1, POSTERN_TOP, d.maxZ(),
+                (x, y, z) -> y == POSTERN_TOP && x != POSTERN_X ? null : KeepCanvas.AIR);
+        c.lectern(POSTERN_X, 0, TALLY_Z, Direction.SOUTH, tally());
+        for (int s : new int[] {-2, 2}) {
+            c.brazier(POSTERN_X + s, 0, TALLY_Z);
+        }
+    }
+
+    /** Einhar's tally, continued: a lore book (exile_core/exile/books/einhar_tally_continued.json). */
+    private static ItemStack tally() {
+        ItemStack book = new ItemStack(LoreBooks.BOOK.get());
+        CompoundTag tag = new CompoundTag();
+        tag.putString("book", TALLY_BOOK);
+        book.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        book.set(DataComponents.ITEM_NAME, Component.literal("Einhar's Tally, Continued"));
+        return book;
     }
 
     /** Two great hangings on the donjon's face: black cloth, an ember border, his axe in red. */

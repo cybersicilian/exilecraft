@@ -491,8 +491,15 @@ ambience is the lavafalls and the cages' fire, and it thins as the cages go.
 (`world/keep/`: `KaplansKeep` structure and piece, `KeepPlan` positions, `KeepWards` approach and walls, `KeepHall`
 Span, throne and donjon, `KeepColossus`), the structure set at the Core's centre, and `KeepPlanTest` (the terrain's
 plinth is the keep's). Not yet seen in a client ([#1943](https://github.com/cybersicilian/exilecraft/issues/1943)).
-The garrison, the donjon's postern onto the dais, the Causeway's spits, the donjon's lore and the keep's name:
-[#1944](https://github.com/cybersicilian/exilecraft/issues/1944).
+**Built, the keep's life (2026-12-09, [#1944](https://github.com/cybersicilian/exilecraft/issues/1944)):** the
+garrison (Exile Frontier `boss/kaplan/CollierEntity`, drawn by the look kit, and `KeepGarrison`: two colliers at
+each Bailey clamp, back from the sheds only while no player is within 24 blocks, turning on anyone inside the
+gate); the postern (`KeepHall`, `KeepPlan.POSTERN_X`: 3 wide and 4 high through the donjon's south face at x 20,
+east of the throne's steps); Einhar's tally, continued (`exile_core:einhar_tally_continued`, on a lectern inside
+the postern between two braziers); the Causeway's spits (`CausewaySpits`, `KeepPlan.SPITS`: four vents 3 blocks
+out from the parapets, 20 ticks of bubbling, then 30 of jet to 6 above the deck, spattering 4 blocks across it,
+rippling along every 120 ticks); and the keep's name (`landmarks/adopted.json`: "Kaplan's Keep" on the location
+tag and in the Ledger's Places).
 
 **Built, the fight's slice 1 (Exile Frontier `boss/kaplan/`, 2026-12-03, #1942):** the floor and the verb.
 - `KaplanEntity` (`exile_frontier:kaplan`): he kneels on the King's Bay until a player steps onto the Span or strikes

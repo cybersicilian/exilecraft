@@ -36,6 +36,11 @@ public final class KeepPlan {
     public static final int ARCH = 18;
     /** The mouth carved into the cavern wall at its far end. */
     public static final int MOUTH = 130;
+    /**
+     * The Causeway's spits (#1944): vents in the lava sea beside it, each {x, z}, three blocks out from the parapets
+     * and alternating sides, between the Forecourt and the mouth. Never on the fight floor.
+     */
+    public static final int[][] SPITS = {{8, 80}, {-8, 96}, {8, 112}, {-8, 128}};
 
     /** The Forecourt between the curtain and the Causeway, and the two colossi on it (their pedestal centres). */
     public static final Rect FORECOURT = new Rect(-40, 40, 51, 70);
@@ -125,6 +130,15 @@ public final class KeepPlan {
     public static final int DONJON_TOP = 84;
     public static final int TURRET_R = 4;
     public static final int TURRET_TOP = 94;
+    /**
+     * The postern through the donjon's south face onto the dais, east of the throne and its steps: 3 wide, 4 high, at
+     * x {@code POSTERN_X} +-1. Peggers come through it from phase 3 (#1942, #1944).
+     */
+    public static final int POSTERN_X = 20;
+    public static final int POSTERN_TOP = 3;
+    /** The lectern inside the postern holding Einhar's tally, continued (#1944), and the book's id. */
+    public static final int TALLY_Z = -99;
+    public static final String TALLY_BOOK = "exile_core:einhar_tally_continued";
 
     /** Lava falls from niches in the hall walls into the Pit's side gaps, clear of the timber. */
     public static final int[] LAVAFALL_Z = {-26, -50};

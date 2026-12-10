@@ -93,6 +93,7 @@ public final class ExileWilderness {
         // The Welkin draws the overworld's sun, moon and stars, so its sun is local too (docs/sky.md).
         com.cybersicilian.exile_core.sky.LocalSky.shareOverworldSky(com.cybersicilian.exile_wilderness.world.sky.Welkin.LEVEL.location());
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.keep.CausewaySpits::onLevelTick); // Kaplan's Keep (#1944)
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickBlock);
         com.cybersicilian.exile_core.skills.SocialUnlocks.onWelcome(LandmarkDiscovery::share);   // Social's Warm Welcome (#2104)
