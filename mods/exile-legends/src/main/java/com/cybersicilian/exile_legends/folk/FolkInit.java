@@ -61,6 +61,7 @@ public final class FolkInit {
         game.addListener(FolkHooks::onJoin);
         game.addListener(FolkHooks::onDeath);
         BreakHooks.init(game);
+        game.addListener(Chats::onServerTick);   // tied townsfolk stop to talk at market and evening (#1903)
         game.addListener(FolkInit::commands);
     }
 

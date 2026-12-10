@@ -134,6 +134,11 @@ public final class Cue {
         Words.say(speaker, line, voice);
     }
 
+    /** A speaker's line that only {@code listener} hears: overheard, not said to everyone near. */
+    public static void overheard(ServerPlayer listener, Entity speaker, net.minecraft.network.chat.Component line) {
+        Words.overheard(listener, speaker, line);
+    }
+
     /** The player reads a document: a parchment opens with these lines. */
     public static void read(ServerPlayer player, List<? extends net.minecraft.network.chat.Component> lines) {
         Words.read(player, lines);

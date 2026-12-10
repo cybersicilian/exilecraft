@@ -90,6 +90,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     private boolean keepsPost;
     private final FolkDay day = new FolkDay(this);
     private Showing showing;
+    /** Stopped to talk to another townsperson (#1903); made in {@link #registerGoals}. */
+    private Chatting chatting;
     /** The watch's eye when they are a guard (law/watch); made in {@link #registerGoals}, which runs before field init. */
     private com.cybersicilian.exile_commons.law.watch.GuardWatch watch;
     @Nullable private Player customer;
@@ -143,6 +145,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         targetSelector.addGoal(2, watch.hunt());
         goalSelector.addGoal(2, new OpenDoorGoal(this, true));
         goalSelector.addGoal(2, new MigrationGoal());
+        chatting = new Chatting(this);
+        goalSelector.addGoal(2, chatting);
         goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.6));
         goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.5));
         goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
@@ -178,6 +182,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     /** Their showing of a player's home, {@link Showing#on} or not. */
     public Showing showing() { return showing; }
+
+    /** Their talk with another townsperson ({@link Chatting#on} or not, #1903). */
+    public Chatting chatting() { return chatting; }
 
     /** Makes {@code post} their home for good: the day keeps them within {@link FolkDay#POST_REACH} of it. */
     public void keepPost(BlockPos post) {

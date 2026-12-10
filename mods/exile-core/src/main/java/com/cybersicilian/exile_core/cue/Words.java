@@ -93,6 +93,14 @@ public final class Words {
     /** {@link #say(Entity, Component)} in the speaker's own voice, at the pitch it was recorded. */
     public static void say(Entity speaker, Component line, SoundEvent voice) { say(speaker, line, voice, 0.6f, 0.9f); }
 
+    /**
+     * {@code speaker}'s line as only {@code listener} hears it: a bubble over their head for that one player, no murmur
+     * for anyone else (a word overheard, #1903). Understood as far as the listener knows the tongue, as any line.
+     */
+    public static void overheard(ServerPlayer listener, Entity speaker, Component line) {
+        ToClient.send(listener, new Say(speaker.getId(), line, Hearing.speech(listener, speaker)));
+    }
+
     private static void say(Entity speaker, Component line, SoundEvent voice, float volume, float pitch) {
         if (!(speaker.level() instanceof ServerLevel level)) return;
         for (ServerPlayer p : level.players()) {
