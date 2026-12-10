@@ -70,13 +70,13 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
   only looks grey, `force` one it misses, `dark` one already dark). Look at the whole pack offline with
   `tools/gui/DuskSheet.java`. A screen drawn in code uses `DuskArt` (panel, slot, bar, rule, diamond, spaced heading).
 - **What is paper stays paper**: the Ledger, letters, registers, toasts. So do world boards and the lockpick.
-- **The crown** (`hud/client/HudPlate`, shapes in `HudWing`): angular wings off the hotbar (Ian, 2026-12-10). Each bar
-  is a feather whose rows lean outward as they rise, ending in a socket that holds its glyph in its own colour, its
-  empty track its own colour in shadow, so every bar says which it is. Health and mana are the tall feathers, stamina
-  and calories thin ones under them. Across the hotbar's top runs the level's spine, filling toward the next character
-  level, with the level in a pointed plaque on its middle. Right of it two interlocked triangles give the meals and home XP
-  multipliers (green above 1, red below); left of it a diamond gives the level-up drafts waiting (red while one does).
-  Each bar's name shows beside its socket the first time it appears and while Alt is held.
+- **The crown** (`hud/client/HudPlate`, grid `CrownLayout`, shapes `HudWing`): angular wings off the hotbar, flush,
+  geometric and sleek (Ian, 2026-12-10). One 45-degree slant for every edge, one band height (5 rows, 1 apart), 1 px
+  seams where pieces meet, a 1 px rim and a faint shadow instead of hard outlines. Each bar is a band whose tip is a
+  cell solid in its colour with its glyph cut in dark; its empty track is its own colour in shadow. Health and mana are
+  the upper bands, stamina and calories the lower, secondary readings above. On the level's spine across the hotbar
+  stand the level hex, the meals and home multiplier triangles right of it (green above 1, red below) and the drafts
+  diamond left of it, two bands tall. Each bar's name shows beside it the first time it appears and while Alt is held.
   Anything else (body figure, armour, air, adrenaline, continence) shows only while it matters, and
   a reading at its rest is off the screen. A boss has one long thin bar under its spaced name (`BossBars`).
 - **A card** (`DuskCard`, every tooltip): the frame in the colour of the item's rank, a rule under the name, the rank as

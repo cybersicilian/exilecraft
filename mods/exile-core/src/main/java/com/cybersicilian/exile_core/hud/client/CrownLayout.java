@@ -4,44 +4,37 @@ package com.cybersicilian.exile_core.hud.client;
  * Where the crown over the hotbar stands ({@link HudPlate}), free of Minecraft types so plain JUnit covers it. The
  * hotbar is vanilla's: 182 wide, centred, its top 22 from the bottom of the window.
  *
- * <p>Ian, 2026-12-10: "angular wings off of the hotbar that also clearly indicate which bar is which", with the XP bar
- * showing the character level. So the crown is a spine and two wings:
+ * <p>Ian, 2026-12-10: angular wings off the hotbar that say which bar is which, a level bar, the level in a centre hex
+ * with the meals and home multipliers in two triangles right of it and a diamond left of it; then "this needs to be
+ * flush, geometric, and sleek". So everything sits on one grid:
  * <ul>
- *   <li><b>The spine</b>: the level's bar across the hotbar's top, its ends cut at a slant, the level in a pointed
- *       plaque standing on its middle.</li>
- *   <li><b>The wings</b>: every bar above it is a feather, a slanted band whose rows lean outward as they rise, one
- *       pixel per row ({@link #sweep}), so each half rises from the spine and flares out past the hotbar's end. A
- *       feather ends at its outer tip in a socket holding its glyph, which names it.</li>
+ *   <li><b>One angle.</b> Every slanted edge moves one pixel per row (45 degrees): the wings' ends, the hex's and
+ *       the triangles' sides, the diamond, the spine's ends.</li>
+ *   <li><b>One height.</b> Every bar is a band {@link #BAND_H} rows tall, bands {@link #BAND_STEP} apart; the centre
+ *       pieces are two bands and the row between tall, so their tops and bottoms line up with the wings'.</li>
+ *   <li><b>Flush seams.</b> Pieces that meet are parallel and one pixel apart: the hex's lower sides and the up
+ *       triangle's, the two triangles, and the down triangle's outer side and the right wing's inner end
+ *       ({@link #INNER}).</li>
+ *   <li><b>Glyph in the tip.</b> A band's last {@link #CELL_W} columns are its cell, solid in its colour with its
+ *       glyph cut in dark, inside the band's height: nothing sticks out.</li>
  * </ul>
- * Distances along a wing are measured from the middle of the window ({@code cx}); heights as {@code u}, the rows above
- * the spine's top. {@link #span} turns one row of a feather into its pixels on either side.
+ * Distances along a wing are from the middle of the window; heights are {@code u}, rows above the spine's top.
  */
 final class CrownLayout {
     /** The spine: its top, up from the bottom of the window, its height, and its top row's reach from the middle. */
     static final int SPINE_UP = 26, SPINE_H = 3, SPINE_HALF = 90;
-    /** The level's plaque on the spine: a hexagon pointed at both sides, standing on the spine's top. */
-    static final int PLAQUE_W = 29, PLAQUE_H = 11, PLAQUE_HALF = PLAQUE_W / 2;
-    /**
-     * The level's companions on the spine, in the plaque's rows (Ian, 2026-12-10): right of it two flat triangles, one
-     * pointing up and one down, interlocked, holding the meals and home XP multipliers; left of it a diamond holding
-     * how many level-up drafts wait. {@link #triHalf} gives a triangle's reach on its row; the centres are from the middle.
-     */
-    static final int TRI_H = PLAQUE_H, TRI_UP_AT = 27, TRI_DOWN_AT = 45, GEM_R = 5, GEM_AT = 22;
-
-    /** A triangle's reach from its centre on row {@code j} (0 the top): flat, half again as wide as tall. */
-    static int triHalf(int j, boolean up) { return 3 * (up ? j : TRI_H - 1 - j) / 2; }
-
-    /** A vital feather: its inner end at the spine's top (it moves out with {@link #sweep}), and its length. */
-    static final int INNER = 12, BAR_W = 80, OUTER = INNER + BAR_W;
-    static final int BIG_H = 5, THIN_H = 2;
-    /** The tall bar's and the thin line's tops, up from the bottom of the window. */
-    static final int BIG_UP = 51, THIN_UP = 42;
-    /** A feather's glyph socket: past its outer tip by {@link #SOCKET_GAP}, this wide and tall, centred on the bar. */
-    static final int SOCKET_GAP = 1, SOCKET_W = 11, SOCKET_H = 7;
-    /** A secondary feather: a short line, the rows stacked upward from {@link #ROWS_UP}. */
-    static final int ROW_H = 8, ROW_W = 38, ROW_LINE = 2, ROWS_UP = 59;
-    /** The sweep stops here, so a tall stack of secondary rows climbs straight instead of running off the window. */
+    static final int BAND_H = 5, BAND_STEP = BAND_H + 1;
+    /** The centre pieces: two bands and the row between tall, standing on the spine. */
+    static final int PIECE_H = 2 * BAND_H + 1, MID_ROW = PIECE_H / 2;
+    /** The hex's reach at its middle row; the diamond's radius and centre, the triangles' centres (all from the middle). */
+    static final int PLAQUE_HALF = 14, GEM_R = MID_ROW, GEM_AT = PLAQUE_HALF + 2 + GEM_R;
+    static final int TRI_UP_AT = PLAQUE_HALF + MID_ROW + 2, TRI_DOWN_AT = TRI_UP_AT + PIECE_H + 1;
+    /** A wing band's inner end at the spine's top, one pixel clear of the down triangle's side; its length; its cell. */
+    static final int INNER = TRI_DOWN_AT + 1, BAR_W = 80, OUTER = INNER + BAR_W, CELL_W = 9, ROW_W = 40;
+    /** The sweep stops here, so a tall stack of secondary bands climbs straight instead of running off the window. */
     static final int SWEEP_CAP = 40;
+    /** Bands: the thin vitals' (stamina, calories), the tall vitals' (health, mana), then the secondary rows'. */
+    static final int BAND_THIN = 0, BAND_BIG = 1, BAND_ROWS = 2;
     /** The off-hand slot and the attack indicator reach this far out from the hotbar's middle. */
     static final int HOTBAR_HALF = 91, HAND = 29, GAP = 4;
     static final int FIG_W = 16, FIG_H = 27, DROP_W = 6;
@@ -55,11 +48,17 @@ final class CrownLayout {
     /** The spine's row {@code k} (0 the top) reaches this far from the middle: its ends lean out as they rise. */
     static int spineHalf(int k) { return SPINE_HALF - k; }
 
-    /** The plaque's top, standing on the spine. */
-    static int plaqueY(int guiH) { return spineY(guiH) - PLAQUE_H; }
+    /** The centre pieces' top row, standing on the spine. */
+    static int pieceY(int guiH) { return spineY(guiH) - PIECE_H; }
 
-    /** The plaque's row {@code j} (0 the top) reaches this far from the middle: pointed at both sides. */
-    static int plaqueHalf(int j) { return PLAQUE_HALF - Math.abs(j - PLAQUE_H / 2); }
+    /** The hex's reach on its row {@code j} (0 the top): pointed at both sides. */
+    static int plaqueHalf(int j) { return PLAQUE_HALF - Math.abs(j - MID_ROW); }
+
+    /** The diamond's reach on row {@code j}. */
+    static int gemHalf(int j) { return GEM_R - Math.abs(j - MID_ROW); }
+
+    /** A triangle's reach from its centre on row {@code j}: an up one widens going down, a down one going up. */
+    static int triHalf(int j, boolean up) { return up ? j : PIECE_H - 1 - j; }
 
     /** Rows above the spine's top for screen row {@code y}. */
     static int u(int guiH, int y) { return spineY(guiH) - y; }
@@ -67,27 +66,14 @@ final class CrownLayout {
     /** How far the wing has swept out at {@code u} rows above the spine. */
     static int sweep(int u) { return Math.max(0, Math.min(u, SWEEP_CAP)); }
 
-    static int bigY(int guiH) { return guiH - BIG_UP; }
+    /** Band {@code k}'s top row; band 0 stands on the spine. */
+    static int bandY(int guiH, int k) { return spineY(guiH) - k * BAND_STEP - BAND_H; }
 
-    static int thinY(int guiH) { return guiH - THIN_UP; }
+    /** A secondary row's band. */
+    static int rowY(int guiH, int i) { return bandY(guiH, BAND_ROWS + i); }
 
-    /** The top of secondary row {@code i}, 0 nearest the vitals. */
-    static int rowY(int guiH, int i) { return guiH - ROWS_UP - i * ROW_H; }
-
-    /** A secondary row's line: its top, inside its row. */
-    static int rowLineY(int guiH, int i) { return rowY(guiH, i) + (SOCKET_H - ROW_LINE) / 2; }
-
-    /** A vital feather's outer tip, from the middle, on screen row {@code y}. */
-    static int vitalOuter(int guiH, int y) { return OUTER + sweep(u(guiH, y)); }
-
-    /** A secondary feather's outer tip: as a vital's, so the sockets climb in one slanted column. */
-    static int rowOuter(int guiH, int y) { return vitalOuter(guiH, y); }
-
-    /** A feather's socket centre row: the middle of its bar ({@code top}, {@code tall}). */
-    static int socketMid(int top, int tall) { return top + tall / 2; }
-
-    /** The socket's top. */
-    static int socketY(int top, int tall) { return socketMid(top, tall) - SOCKET_H / 2; }
+    /** Every band's tip (exclusive) on screen row {@code y}: tips stand on one slanted line. */
+    static int outer(int guiH, int y) { return OUTER + sweep(u(guiH, y)); }
 
     /**
      * The left x and the end x (exclusive) of the pixels {@code from} to {@code to} out from the middle on one side;
@@ -98,10 +84,9 @@ final class CrownLayout {
         return left ? new int[]{cx - to, cx - from} : new int[]{cx + from, cx + to};
     }
 
-    /** The left x of a socket's glyph, centred on the socket at row {@code mid}. */
-    static int glyphX(int guiW, boolean left, int outerAtMid) {
-        int[] s = span(guiW, left, outerAtMid + SOCKET_GAP, outerAtMid + SOCKET_GAP + SOCKET_W);
-        return s[0] + (SOCKET_W - HudGlyph.SIZE) / 2;
+    /** A glyph's left x in the cell of a band whose middle row's tip is {@code tip}: upright within the slant. */
+    static int glyphX(int guiW, boolean left, int tip) {
+        return span(guiW, left, tip - CELL_W, tip)[0] + (CELL_W - HudGlyph.SIZE) / 2;
     }
 
     /** The limb figure's left x: outside the off-hand slot. */
@@ -110,20 +95,20 @@ final class CrownLayout {
     /** The first worn badge's left x: outside the attack indicator. */
     static int badgesX(int guiW) { return guiW / 2 + HOTBAR_HALF + HAND + GAP; }
 
-    /** Where the Ledger's quill stands: over the right wing's highest row ({@code rows} of them shown), near its tip. */
+    /** Where the Ledger's quill stands: over the right wing's highest band ({@code rows} secondary ones shown). */
     static int[] quill(int guiW, int guiH, int rows) {
-        int top = rows == 0 ? socketY(bigY(guiH), BIG_H) : rowY(guiH, rows - 1);
-        return new int[]{guiW / 2 + rowOuter(guiH, top) - 12, top};
+        int top = bandY(guiH, BAND_ROWS + rows - 1);
+        return new int[]{guiW / 2 + outer(guiH, top) - 12, top};
     }
 
     /**
      * Where another mod's piece may stand ({@code x, y, w}; its bottom on y): left of the figure, or over the left
-     * wing's first row when the window is too narrow for that.
+     * wing's second secondary band when the window is too narrow for that.
      */
     static int[] standing(int guiW, int guiH) {
         int x = figureX(guiW) - DROP_W - GAP - SPELLS_W;
         if (x >= MARGIN) return new int[]{x, guiH, SPELLS_W};
         int y = rowY(guiH, 1);
-        return new int[]{guiW / 2 - rowOuter(guiH, y), y, BAR_W};
+        return new int[]{guiW / 2 - outer(guiH, y), y, BAR_W};
     }
 }
