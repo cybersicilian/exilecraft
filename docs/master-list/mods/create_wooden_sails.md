@@ -30,4 +30,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `create_wooden_sails:*` Wooden sails | block | - | Cut: a second set of wooden windmill sails (ruling R5) |  | datapack; → create_things_and_misc:*_sail; Create: Things and Misc's sails (fixed by create-core) are the one set; recipes removed | Nothing yields it (recipe, loot, worldgen, trade); create_things_and_misc:*_sail fills its role. |
+| `create_wooden_sails:*` Wooden sails | block | - | Cut: a second set of wooden windmill sails (ruling R5) |  | datapack; → create:white_sail; Create's dyeable sail is the one windmill sail (Create: Things and Misc's wood sails are cut too: #2933); recipes removed | Nothing yields it (recipe, loot, worldgen, trade); create:white_sail fills its role. |

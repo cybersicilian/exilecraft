@@ -40,18 +40,18 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | `mowziesmobs:painted_acacia` Painted Acacia Wood | item | 0 | acacia planks and dyes at the Carpentry bench | exile:carpentry_bench, construction 1 | none | Obtainable from Act 0 at exile:carpentry_bench with Construction 1; made of pack materials, no vanilla gear. |
 | `mowziesmobs:glowing_jelly` Luminous Jelly | item | 1 | Lantern (dark forest) |  | none; food: food family row | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `mowziesmobs:captured_grottol` Captured Grottol | item | 1 | a Grottol caught in a minecart |  | none; Mixed with sculk in a heated basin for a diamond at Act 6 (sculk is the Deep Dark's, #1134); Mowzie's smelt and blast stay off | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mob:mowziesmobs:lantern` Lantern | mob | 1 | dark forest; level band 5-12 |  | datapack; drops: Luminous Jelly | Obtainable from Act 1; made of pack materials, no vanilla gear. |
+| `mob:mowziesmobs:lantern` Lantern | mob | 1 | dark forest; level band 50-120 |  | datapack; drops: Luminous Jelly | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `mowziesmobs:elokosa_paw_crescent` Paw of the Crescent Moon, `mowziesmobs:elokosa_paw_half` Paw of the Half Moon, `mowziesmobs:elokosa_paw_gibbous` Paw of the Gibbous Moon, `mowziesmobs:elokosa_paw_full` Paw of the Full Moon | item | 3 | Elokosa |  | none; accessory | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `mowziesmobs:elokosa_paw_new` Paw of the New Moon | item | 3 | Elokosa (jungle) |  | none; accessory charm, moon phases | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `mowziesmobs:foliaath_seed` Foliaath Seed | item | 3 | Foliaath (jungle) |  | none; plants a Foliaath guard | Obtainable from Act 3; made of pack materials, no vanilla gear. |
-| `mowziesmobs:naga_fang` Naga Fang | item | 3 | Naga (coastal cliffs) |  | datapack; Role: venom. One fang at the tinker station gives a melee or ranged tool Tinkers' own Venom modifier (tconstruct:venom, its venombone home cut): hits poison with venom (exile_tinkers recipe/modifiers/venom.jso… | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mowziesmobs:naga_fang` Naga Fang | item | 3 | Naga (coastal cliffs) |  | datapack; Role: venom. One fang at the gunsmith's vise gives a melee or ranged tool Tinkers' own Venom modifier (tconstruct:venom, its venombone home cut): hits poison with venom (exile_tinkers recipe/modifiers/venom.js… | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `mowziesmobs:clawed_log` Clawed Log | item | 3 | Umvuthana groves |  | none; jungle planks, charcoal | Obtainable from Act 3; made of pack materials, no vanilla gear. |
-| `mob:mowziesmobs:foliaath` Foliaath, `mob:mowziesmobs:elokosa_follower_howler` Elokosa (pack follower), `mob:mowziesmobs:elokosa_howler` Elokosa Howler | mob | 3 | jungle; level band 20-28 |  | datapack | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:mowziesmobs:foliaath` Foliaath, `mob:mowziesmobs:elokosa_follower_howler` Elokosa (pack follower), `mob:mowziesmobs:elokosa_howler` Elokosa Howler | mob | 3 | jungle; level band 200-280 |  | datapack | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `mowziesmobs:*` Mowzie's Mobs (anything not listed) | item | 5 | Act 5 boss structures |  | none; catch-all | Obtainable from Act 5; made of pack materials, no vanilla gear. |
 | `mowziesmobs:bluff_rod` Bluff Rod | item | 5 | Bluff (around the Monastery) |  | none; verb: traded: to the Sculptor (code); the Sculptor's trade | Obtainable from Act 5; made of pack materials, no vanilla gear. |
 | `mowziesmobs:music_disc_petiole` Music Disc (Petiole) | item | 5 | Frostmaw drop |  | none | Obtainable from Act 5; made of pack materials, no vanilla gear. |
-| `mob:mowziesmobs:bluff` Bluff | mob | 5 | Monastery; level band 36-45 |  | datapack; drops: Bluff Rod | Obtainable from Act 5; made of pack materials, no vanilla gear. |
-| `mob:mowziesmobs:umvuthana_raptor` Umvuthana Raptor, `mob:mowziesmobs:umvuthana_crane` Umvuthana Crane | mob | 5 | grove; level band 36-45 |  | datapack; drops: | Obtainable from Act 5; made of pack materials, no vanilla gear. |
+| `mob:mowziesmobs:bluff` Bluff | mob | 5 | Monastery; level band 360-450 |  | datapack; drops: Bluff Rod | Obtainable from Act 5; made of pack materials, no vanilla gear. |
+| `mob:mowziesmobs:umvuthana_raptor` Umvuthana Raptor, `mob:mowziesmobs:umvuthana_crane` Umvuthana Crane | mob | 5 | grove; level band 360-450 |  | datapack; drops: | Obtainable from Act 5; made of pack materials, no vanilla gear. |
 
 ### recipe (1)
 
@@ -69,14 +69,14 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mob:mowziesmobs:grottol` Grottol | mob | 1 | caves; level band 5-12 |  | datapack; drops: raw iron (was a diamond) | Drops only as stated (datapack), not before Act 1. |
-| `mob:mowziesmobs:naga` Naga | miniboss | 3 | coastal cliffs (ring-agnostic); level band 20-28 |  | datapack; drops: Naga Fang | Drops only as stated (datapack), not before Act 3. |
-| `mob:mowziesmobs:ferrous_wroughtnaut` Ferrous Wroughtnaut | miniboss | 4 | wakes when its chamber is entered; Wrought Chamber, under the Frontier and Hardlands rings; level band 28-36 |  | datapack; drops: steel and iron, silver coins (core: hook) | Drops only as stated (datapack), not before Act 4. |
-| `mob:mowziesmobs:umvuthana` Umvuthana | mob | 5 | Umvuthana Grove; level band 36-45 |  | datapack; drops: feathers, gold coins (masks cut) | Drops only as stated (datapack), not before Act 5. |
-| `mob:mowziesmobs:umvuthi` Umvuthi, the Sunbird | boss | 5 | enter the grove; or trade 7 gold coins for the Sun's Blessing; Umvuthana Grove, Hardlands savannas; level band 36-45 |  | datapack; drops: gold, cobalt, gold coins (core: hook) | Drops only as stated (datapack), not before Act 5. |
+| `mob:mowziesmobs:grottol` Grottol | mob | 1 | caves; level band 50-120 |  | datapack; drops: raw iron (was a diamond) | Drops only as stated (datapack), not before Act 1. |
+| `mob:mowziesmobs:naga` Naga | miniboss | 3 | coastal cliffs (ring-agnostic); level band 200-280 |  | datapack; drops: Naga Fang | Drops only as stated (datapack), not before Act 3. |
+| `mob:mowziesmobs:ferrous_wroughtnaut` Ferrous Wroughtnaut | miniboss | 4 | wakes when its chamber is entered; Wrought Chamber, under the Frontier and Hardlands rings; level band 280-360 |  | datapack; drops: steel and iron, silver coins (core: share file, Frontier item) | Drops only as stated (datapack), not before Act 4. |
+| `mob:mowziesmobs:umvuthana` Umvuthana | mob | 5 | Umvuthana Grove; level band 360-450 |  | datapack; drops: feathers, gold coins (masks cut) | Drops only as stated (datapack), not before Act 5. |
+| `mob:mowziesmobs:umvuthi` Umvuthi, the Sunbird | boss | 5 | enter the grove; or trade 7 gold coins for the Sun's Blessing; Umvuthana Grove, Hardlands savannas; level band 360-450 |  | datapack; drops: gold, cobalt, gold coins (core: share file, Frontier item) | Drops only as stated (datapack), not before Act 5. |
 | `loot:mowziesmobs:*` Mowzie's chests and drops | loot | 5 | per boss and mob |  | datapack; gear and masks removed; bosses drop act materials and coins | Drops only as stated (datapack), not before Act 5. |
-| `mob:mowziesmobs:frostmaw` Frostmaw | boss | 5 | wake it; sleeps in the Hardlands ring's open snow; level band 36-45 |  | datapack; drops: cobalt, blue ice, gold coins, disc (core: hook) | Drops only as stated (datapack), not before Act 5. |
-| `mob:mowziesmobs:sculptor` Tongbi, the Sculptor | boss | 6 | bring a Bluff Rod and climb his trial; Monastery on the Hardlands peaks; level band 45-55 |  | datapack; drops: cobalt, amethyst, gold coins (core: hook); paced: sculptor | Drops only as stated (datapack), not before Act 6. |
+| `mob:mowziesmobs:frostmaw` Frostmaw | boss | 5 | wake it; sleeps in the Hardlands ring's open snow; level band 360-450 |  | datapack; drops: cobalt, blue ice, gold coins, disc (core: share file, Frontier item) | Drops only as stated (datapack), not before Act 5. |
+| `mob:mowziesmobs:sculptor` Tongbi, the Sculptor | boss | 6 | bring a Bluff Rod and climb his trial; Monastery on the Hardlands peaks; level band 450-550 |  | datapack; drops: cobalt, amethyst, gold coins (core: share file, Frontier item); paced: sculptor | Drops only as stated (datapack), not before Act 6. |
 
 ### worldgen (4)
 

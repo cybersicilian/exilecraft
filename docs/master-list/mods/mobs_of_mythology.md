@@ -33,17 +33,17 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
 | `mobs_of_mythology:*` | item | 1 | Dropped by its mob |  | none; Catch-all; rows below override | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mob:mobs_of_mythology:sporeling` Sporeling | mob | 1 | Found in swamp; level band 10 |  | none; Scientific name Amanita ambulans | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mob:mobs_of_mythology:chupacabra` Chupacabra | mob | 1 | Found in temperate/overworld, hot/overworld; level band 10 |  | none; Scientific name Caprisuga nocturna | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mob:mobs_of_mythology:kobold` Kobold | mob | 1 | Found in wet/overworld, swamp; level band 10 |  | none; Scientific name Koboldus palustris | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mob:mobs_of_mythology:pegasus` Pegasus | mob | 2 | Found in mountain and on the Welkin's Sky Isles; level band 20 |  | none; verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus | Obtainable from Act 2; made of pack materials, no vanilla gear. |
-| `mob:mobs_of_mythology:kobold_warrior` Kobold Warrior | mob | 2 | Found in wet/overworld, swamp; level band 20 |  | none; Scientific name Koboldus palustris bellator | Obtainable from Act 2; made of pack materials, no vanilla gear. |
+| `mob:mobs_of_mythology:chupacabra` Chupacabra | mob | 1 | Found in temperate/overworld, hot/overworld; level band 100 |  | none; Scientific name Caprisuga nocturna | Obtainable from Act 1; made of pack materials, no vanilla gear. |
+| `mob:mobs_of_mythology:kobold` Kobold | mob | 1 | Found in wet/overworld, swamp; level band 100 |  | none; Scientific name Koboldus palustris | Obtainable from Act 1; made of pack materials, no vanilla gear. |
+| `mob:mobs_of_mythology:pegasus` Pegasus | mob | 2 | Found in mountain and on the Welkin's Sky Isles; level band 200 |  | none; verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus | Obtainable from Act 2; made of pack materials, no vanilla gear. |
+| `mob:mobs_of_mythology:sporeling` Sporeling | mob | 2 | Found in the upper Foxfire Hollows (#c:is_mushroom from y -24 up); level band 200 |  | none; Scientific name Amanita ambulans | Obtainable from Act 2; made of pack materials, no vanilla gear. |
+| `mob:mobs_of_mythology:kobold_warrior` Kobold Warrior | mob | 2 | Found in wet/overworld, swamp; level band 200 |  | none; Scientific name Koboldus palustris bellator | Obtainable from Act 2; made of pack materials, no vanilla gear. |
 | `mobs_of_mythology:automaton_head` Automaton Head | item | 3 | Automatons, as a head |  | none; Trophy | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `mobs_of_mythology:basilisk_head` Basilisk Head | item | 3 | Basilisks, as a head |  | none; Trophy | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `mobs_of_mythology:drake_egg` | item | 3 | Drakes in the badlands and deserts |  | none; Hatches a tameable drake | Obtainable from Act 3; made of pack materials, no vanilla gear. |
-| `mob:mobs_of_mythology:automaton` Automaton | mob | 3 | Found in automaton structure; level band 30 |  | none; Scientific name Golemus aeneus | Obtainable from Act 3; made of pack materials, no vanilla gear. |
-| `mob:mobs_of_mythology:drake` Drake | mob | 3 | Found in badlands, desert; level band 30 |  | none; Scientific name Drakon minor | Obtainable from Act 3; made of pack materials, no vanilla gear. |
-| `mob:mobs_of_mythology:basilisk` Basilisk | mob | 3 | Found in badlands; level band 30 |  | none; verb: mount: a chested horse in Mobs of Mythology's code (BasiliskEntity extends AbstractChestedHorse): tamed by riding, saddled, carries a chest (#1237); Scientific name Petrophthalmus rex | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:mobs_of_mythology:automaton` Automaton | mob | 3 | Found in automaton structure; level band 300 |  | none; Scientific name Golemus aeneus | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:mobs_of_mythology:drake` Drake | mob | 3 | Found in badlands, desert; level band 300 |  | none; Scientific name Drakon minor | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:mobs_of_mythology:basilisk` Basilisk | mob | 3 | Found in badlands; level band 300 |  | none; verb: mount: a chested horse in Mobs of Mythology's code (BasiliskEntity extends AbstractChestedHorse): tamed by riding, saddled, carries a chest (#1237); Scientific name Petrophthalmus rex | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `structure:mobs_of_mythology:automaton_structure` | structure | 3 | Mountains (rare: spacing 50, frequency 0.1) |  | none; An automaton's ruin; its guardian drops bronze and gears | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 
 ### recipe (1)

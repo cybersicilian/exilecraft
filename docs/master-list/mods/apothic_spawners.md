@@ -30,6 +30,6 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:apothic_spawners:modifiers` Spawner modifiers | mechanic | - | All 32 spawner modifier recipes removed |  | datapack; → fixed world spawners | Nothing yields it (recipe, loot, worldgen, trade); fixed world spawners fills its role. |
-| `enchantment:apothic_spawners:capturing` Capturing | enchantment | - | Spawn-egg drops feed spawner farms |  | → none (no mob farms in a box before Act 7); bridge maps it to nothing | Nothing yields it (recipe, loot, worldgen, trade); none (no mob farms in a box before Act 7) fills its role. |
-| `apothic_spawners:spawner` Spawner (Apothic) | block | - | Spawners can't be harvested (silk level -1) or modified |  | config; → fixed world spawners; spawner module cut (decision); ask the pack manifest owner to drop the jar | Nothing yields it (recipe, loot, worldgen, trade); fixed world spawners fills its role. |
+| `mechanic:apothic_spawners:modifiers` Spawner modifiers | mechanic | - | All 32 spawner modifier recipes removed |  | none; → none (jar dropped, 2026-12-08) | Nothing yields it (recipe, loot, worldgen, trade); none (jar dropped, 2026-12-08) fills its role. |
+| `enchantment:apothic_spawners:capturing` Capturing | enchantment | - | Spawn-egg drops feed spawner farms |  | none; → none (jar dropped, 2026-12-08); bridge maps it to nothing | Nothing yields it (recipe, loot, worldgen, trade); none (jar dropped, 2026-12-08) fills its role. |
+| `apothic_spawners:spawner` Spawner (Apothic) | block | - | Spawners can't be harvested (silk level -1) or modified |  | none; → none (jar dropped, 2026-12-08); Ian 2026-12-08: structures place no spawners; the jar is out of the pack | Nothing yields it (recipe, loot, worldgen, trade); none (jar dropped, 2026-12-08) fills its role. |

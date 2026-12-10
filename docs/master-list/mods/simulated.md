@@ -61,7 +61,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `simulated:redstone_accumulator` Redstone Accumulator, `simulated:redstone_inductor` Redstone Inductor | block | 4 | Engineering 30 (logic gates) | exile:workbench, engineering 30 | core-hook; → Exile Core wiring logic gates (design: Wiring instead of redstone); Redstone logic parts: cut when Core wiring lands; playable until then; #128 | The hook (core-hook) does what the row says at exile:workbench with Engineering 30. |
+| `simulated:redstone_accumulator` Redstone Accumulator, `simulated:redstone_inductor` Redstone Inductor | block | 4 | Engineering 30 (logic gates) | exile:workbench, engineering 30 | core-hook; → Exile Core wiring logic gates (design: Wiring instead of redstone); Redstone logic parts: cut when the signal wiring lands; playable until then. Tracked: #2498 (#128) | The hook (core-hook) does what the row says at exile:workbench with Engineering 30. |
 
 ### cut (1)
 

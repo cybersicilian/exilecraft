@@ -45,11 +45,11 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 |---|---|---|---|---|---|---|
 | `mob:eternalnether:piglin_prisoner` Piglin Prisoner | mob | 4 | Catacomb cells: free one |  | datapack; verb: rescued: offer gold through its catacomb cell and it follows its rescuer and fights beside them (PiglinPrisoner.rescue); drops: no gear | Drops only as stated (datapack), not before Act 4. |
 | `mob:eternalnether:corpor` Corpor | mob | 4 | Catacombs |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
-| `mob:eternalnether:wex` Wex | mob | 4 | Catacombs and YUNG's fortresses |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
+| `mob:eternalnether:wex` Wex | mob | 4 | Catacombs and YUNG's fortresses; the ziggurat: the Ember Court from floor 10 (Act 6) |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
 | `mob:eternalnether:piglin_hunter` Piglin Hunter | mob | 4 | Piglin Manors, crimson forests |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
-| `mob:eternalnether:wither_skeleton_knight` Wither Skeleton Knight | mob | 4 | Soul sand valley Catacombs and YUNG's fortresses |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
+| `mob:eternalnether:wither_skeleton_knight` Wither Skeleton Knight | mob | 4 | Soul sand valley Catacombs and YUNG's fortresses; the ziggurat: the Restless Dead from floor 4 (Act 4), the Ember Court… |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
 | `mob:eternalnether:wither_skeleton_horse` Withered Skeleton Horse | mob | 4 | ridden by the Wither Skeleton Knights |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
-| `mob:eternalnether:wraither` Wraither | mob | 4 | soul sand valleys |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
+| `mob:eternalnether:wraither` Wraither | mob | 4 | soul sand valleys; the ziggurat: the Restless Dead from floor 4 (Act 4) |  | datapack; drops: no gear | Drops only as stated (datapack), not before Act 4. |
 | `mob:eternalnether:warped_enderman` Warped Enderman | mob | 5 | the Citadel only, warped forests; Enderman Overhaul owns the biome's endermen (#647) |  | datapack; verb: drops ender pearls (#1237; its warped pearl is merged into the pearl); drops: no gear | Drops only as stated (datapack), not before Act 5. |
 
 ### worldgen (4)

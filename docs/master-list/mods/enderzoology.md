@@ -34,11 +34,14 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 |---|---|---|---|---|---|---|
 | `mob:enderzoology:owl` Owl | mob | 0 | Found in forest; level band 1 |  | none; Scientific name Bubo bubo | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `enderzoology:*` | item | 1 | Dropped by its mob, or crafted from those drops |  | none; Catch-all; rows below override | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mob:enderzoology:concussion_creeper` Concussion Creeper, `mob:enderzoology:enderminy` Enderminy, `mob:enderzoology:infested_zombie` Infested Zombie | mob | 1 | Found in overworld; level band 10 |  | none | Obtainable from Act 1; made of pack materials, no vanilla gear. |
+| `mob:enderzoology:concussion_creeper` Concussion Creeper, `mob:enderzoology:enderminy` Enderminy | mob | 1 | Found in overworld; level band 100; the ziggurat: the Hissing Dark from floor 7 (Act 5) |  | none | Obtainable from Act 1; made of pack materials, no vanilla gear. |
+| `mob:enderzoology:infested_zombie` Infested Zombie | mob | 1 | Found in overworld; level band 100; the ziggurat: the Restless Dead from floor 1 (Act 3) |  | none; Scientific name Necrosus infestus | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `enderzoology:withering_dust` Withering Dust | item | 1 | Wither cat, wither witch |  | none; Role: wither, thrown. Core alchemy's Withering dust: keys the Wither curse on gravewater (#1133) | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `mob:enderzoology:fallen_knight` Fallen Knight, `mob:enderzoology:fallen_mount` Fallen Mount | mob | 3 | Found in overworld; level band 30 |  | none | Obtainable from Act 3; made of pack materials, no vanilla gear. |
-| `mob:enderzoology:dire_wolf` Dire Wolf | mob | 3 | Found in snowy; level band 30 |  | none; Scientific name Aenocyon dirus | Obtainable from Act 3; made of pack materials, no vanilla gear. |
-| `mob:enderzoology:wither_cat` Wither Cat, `mob:enderzoology:wither_witch` Wither Witch | mob | 4 | Found in swamp; level band 40 |  | none | Obtainable from Act 4; made of pack materials, no vanilla gear. |
+| `mob:enderzoology:fallen_mount` Fallen Mount | mob | 3 | Found in overworld; level band 300 |  | none; Scientific name Necrosus equinus bellator | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:enderzoology:fallen_knight` Fallen Knight | mob | 3 | Found in overworld; level band 300; the ziggurat: the Restless Dead from floor 1 (Act 3) |  | none; Scientific name Ossarius eques | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:enderzoology:dire_wolf` Dire Wolf | mob | 3 | Found in snowy; level band 300 |  | none; Scientific name Aenocyon dirus | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:enderzoology:wither_cat` Wither Cat | mob | 4 | Found in swamp; level band 400 |  | none; Scientific name Felis marcescens | Obtainable from Act 4; made of pack materials, no vanilla gear. |
+| `mob:enderzoology:wither_witch` Wither Witch | mob | 4 | Found in swamp; level band 400; the ziggurat: the Sand Cult from floor 4 (Act 4) |  | none; Scientific name Venefica marcescens | Obtainable from Act 4; made of pack materials, no vanilla gear. |
 
 ### hide (1)
 

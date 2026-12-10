@@ -32,9 +32,9 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mob:variantsandventures:gelid` Gelid | mob | 2 | Found in snowy; level band 20 |  | none; Scientific name Necrosus vulgaris glacialis | Obtainable from Act 2; made of pack materials, no vanilla gear. |
-| `mob:variantsandventures:thicket` Thicket, `mob:variantsandventures:verdant` Verdant | mob | 3 | Found in jungle; level band 30 |  | none | Obtainable from Act 3; made of pack materials, no vanilla gear. |
-| `mob:variantsandventures:murk` Murk | mob | 3 | Found in ocean; level band 30 |  | none; Scientific name Ossarius sagittarius submersus | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:variantsandventures:gelid` Gelid | mob | 2 | Found in snowy; level band 200 |  | none; Scientific name Necrosus vulgaris glacialis | Obtainable from Act 2; made of pack materials, no vanilla gear. |
+| `mob:variantsandventures:thicket` Thicket, `mob:variantsandventures:verdant` Verdant | mob | 3 | Found in jungle; level band 300 |  | none | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `mob:variantsandventures:murk` Murk | mob | 3 | Found in ocean; level band 300 |  | none; Scientific name Ossarius sagittarius submersus | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 
 ### hide (1)
 
