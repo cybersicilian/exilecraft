@@ -167,6 +167,7 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
             ResourceLocation id = ResourceLocation.tryParse(kind.substring(StationTiers.FORMED.length()));
             if (id != null) return Component.translatable(id.getNamespace() + ".multiblock." + id.getPath());
         }
+        if (kind.equals(StationTiers.OPEN_SKY)) return Component.translatableWithFallback(KEY + "part.open_sky", "open sky above it");
         Optional<Block> block = block(ladder, kind);
         return block.isPresent() ? block.get().getName() : Component.literal(kind.replace('_', ' '));
     }

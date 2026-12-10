@@ -1,5 +1,5 @@
 {
-  "_note": "The Arcana ladder (docs/crafting-stations.md § Arcana, #2130). The Arcana bench is a parts tray: the makings lie a stack per place along its back edge, a recipe is read as a bill of materials and worked with strokes from the side. Every tier is the same block (no new desk block: the scribe's desk is a part, by tag). Tier 2 (Arcana 15, the novice spell book's level: its five kinds need six places) wants a lectern and candles touching it in its own study; tier 3 a writing desk (Iron's inscription table or scroll forge, Ars' scribe's table: exile_core:workshop/arcana/desk); tier 4 the observatory's ritual circle, Ars' ritual brazier (exile_core:workshop/arcana/ritual, the pack's one ritual system). The open sky and the night or moon-phase workings of the observatory are not read yet. Parts are kinds of the arcana workshop domain (the study, exile/workshops/arcana.json); the workroom is exile_core:workroom/arcana.",
+  "_note": "The Arcana ladder (docs/crafting-stations.md § Arcana, #2130). The Arcana bench is a parts tray: the makings lie a stack per place along its back edge, a recipe is read as a bill of materials and worked with strokes from the side. Every tier is the same block (no new desk block: the scribe's desk is a part, by tag). Tier 2 (Arcana 15, the novice spell book's level: its five kinds need six places) wants a lectern and candles touching it in its own study; tier 3 a writing desk (Iron's inscription table or scroll forge, Ars' scribe's table: exile_core:workshop/arcana/desk); tier 4 the observatory's ritual circle, Ars' ritual brazier (exile_core:workshop/arcana/ritual, the pack's one ritual system). Tier 4 also wants the open sky over the bench (open_sky: full sky light just above it, so a glass roof counts; StationTiers.OPEN_SKY), and the observatory's night and moon workings are exile/sky_workings (#2904). Parts are kinds of the arcana workshop domain (the study, exile/workshops/arcana.json); the workroom is exile_core:workroom/arcana.",
   "domain": "arcana",
   "tiers": [
     {
@@ -49,7 +49,8 @@
       "grade": "masterwork",
       "units_per_stroke": 12,
       "parts": [
-        "ritual"
+        "ritual",
+        "open_sky"
       ],
       "workroom": true
     }

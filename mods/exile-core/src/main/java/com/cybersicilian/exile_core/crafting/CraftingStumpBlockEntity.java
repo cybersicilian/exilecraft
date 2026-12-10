@@ -407,6 +407,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         return h == null ? null : new Match(h, layout, null);
     }
 
+    /** Whether the sky over the station lets {@code h} come off now ({@link SkyWorkings}: night and moon workings). */
+    boolean underItsSky(RecipeHolder<CraftingRecipe> h) {
+        return !(level instanceof net.minecraft.server.level.ServerLevel sl) || SkyWorkings.INSTANCE.allows(sl, worldPosition, h.id());
+    }
+
     @Nullable
     Layout layout() {
         int top = size, left = size, bottom = -1, right = -1;
@@ -459,6 +464,10 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 Cue.no(player, worldPosition, Why.MISSING);
                 return;
             }
+            if (!underItsSky(first.holder())) {   // a night or moon working, by day (#2904): no stroke is wasted
+                Cue.no(player, worldPosition, Why.TIME);
+                return;
+            }
             if (!TrayWork.stroke(player, this, first.fit())) return;
         }
         int made = 0, botched = 0;
@@ -477,6 +486,10 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());   // a skill's recipe (grafting): its level, its XP
             if (rule != null && !rule.allows(player)) {
                 if (made == 0) RecipeSkills.refuse(player, worldPosition, rule);
+                break;
+            }
+            if (!underItsSky(h)) {   // the observatory's night and moon workings (#2904)
+                if (made == 0) Cue.no(player, worldPosition, Why.TIME);
                 break;
             }
             last = h.id();
