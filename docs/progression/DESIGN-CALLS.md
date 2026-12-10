@@ -35,6 +35,16 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 5. **Constructs take no Resonance cell.** The worker golems run on a cell (docs/automata.md); constructs cost their
    metal and their repairs instead, so the two kinds stay apart. Option: make every golem, constructs too, need a cell.
    Applied: no cell.
+6. **Golem Magicka: constructs cast Iron's spells (#1475, Ian asked for it 2026-12-01).** A humanoid or large golem
+   holding a spell book, scroll or casting item casts from its own mana; dog golems feed theirs to a rider. Mana comes
+   only from parts, so the metals are the gate. Applied (rule 11, one verb each): copper keeps its lightning
+   resistance (grounding), netherite is the fire-proof caster's pool (Act 5, so casting opens with it), sculk the
+   eldritch caster (Act 6), pyrium the caster's metal (most mana, spell power and cooldown) at its ingot's act, Act 5,
+   loot-only from the Tyros vault, never farmed. Gold's mana pool is dropped (an Act 1-2 metal would make casters
+   early; gold keeps its Modular Golems role) and mithril with Iron's mithril, which the pack cuts. Spells: the pack
+   disables no Iron's spell, so a golem casts what its book holds, less Golem Magicka's own blacklist tag. Options:
+   (a) open pyrium parts later than Act 5 with a recipe rule on the golem bench; (b) give gold back a small pool as
+   the Act 2 apprentice caster.
 
 ## bosses
 

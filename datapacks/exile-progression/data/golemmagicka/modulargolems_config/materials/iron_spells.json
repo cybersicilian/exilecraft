@@ -1,0 +1,34 @@
+{
+  "ingredients": {
+    "golemmagicka:pyrium": {
+      "item": "irons_spellbooks:pyrium_ingot"
+    }
+  },
+  "modifiers": {
+    "golemmagicka:pyrium": {
+      "golemmagicka:mana_mending": 1,
+      "golemmagicka:pyrium_attack": 1,
+      "golemmagicka:pyrium_jump": 1,
+      "modulargolems:damage_cap": 1,
+      "modulargolems:fire_immune": 1
+    }
+  },
+  "repairIngredients": {
+    "golemmagicka:pyrium": {
+      "item": "irons_spellbooks:pyrium_ingot"
+    }
+  },
+  "stats": {
+    "golemmagicka:pyrium": {
+      "golemmagicka:fire_resist": 1.0,
+      "golemmagicka:fire_spell_power": 0.5,
+      "golemmagicka:mana_regen": 1.0,
+      "golemmagicka:max_mana": 800.0,
+      "golemmagicka:spell_cooldown": 0.4,
+      "golemmagicka:spell_power": 1.0,
+      "modulargolems:attack": 30.0,
+      "modulargolems:max_health": 400.0,
+      "modulargolems:sweep": 1.0
+    }
+  }
+}

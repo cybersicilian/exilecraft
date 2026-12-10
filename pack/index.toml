@@ -1807,6 +1807,11 @@ hash = "7d97b0212702fbbe3c50394e4ec3b364328e80bfe536b6778b3957f8c783d95c"
 metafile = true
 
 [[files]]
+file = "mods/golem-magicka.pw.toml"
+hash = "a920cd266bdec252e53d479e78dbc767f2d2df067bd7fa203fe2a1098c9fef76"
+metafile = true
+
+[[files]]
 file = "mods/gravelminer.pw.toml"
 hash = "d5f214f1b0e43a03eee71f4800e1a38b80efc36b38f9e2e40de7177d9e87f054"
 metafile = true
