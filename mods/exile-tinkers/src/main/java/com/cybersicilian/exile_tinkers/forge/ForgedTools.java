@@ -43,7 +43,7 @@ public final class ForgedTools {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
-    static void onCrafted(PlayerEvent.ItemCraftedEvent event) {
+    public static void onCrafted(PlayerEvent.ItemCraftedEvent event) {
         ItemStack result = event.getCrafting();
         if (!(result.getItem() instanceof IModifiable) || !ToolStack.isInitialized(result)) {
             return;

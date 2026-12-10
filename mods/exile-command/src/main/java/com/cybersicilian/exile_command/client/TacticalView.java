@@ -145,7 +145,7 @@ public final class TacticalView {
     }
 
     @SubscribeEvent
-    static void onAngles(ViewportEvent.ComputeCameraAngles e) {
+    public static void onAngles(ViewportEvent.ComputeCameraAngles e) {
         if (!active) return;
         e.setYaw(yaw);
         e.setPitch(pitch);
@@ -153,7 +153,7 @@ public final class TacticalView {
     }
 
     @SubscribeEvent
-    static void onStage(RenderLevelStageEvent e) {
+    public static void onStage(RenderLevelStageEvent e) {
         if (!active || e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
         VIEW_PROJ.set(e.getProjectionMatrix()).mul(e.getModelViewMatrix());
         camera = e.getCamera().getPosition();
@@ -161,17 +161,17 @@ public final class TacticalView {
     }
 
     @SubscribeEvent
-    static void onHand(RenderHandEvent e) {
+    public static void onHand(RenderHandEvent e) {
         if (active) e.setCanceled(true);
     }
 
     @SubscribeEvent
-    static void onHud(RenderGuiEvent.Pre e) {
+    public static void onHud(RenderGuiEvent.Pre e) {
         if (active) e.setCanceled(true);
     }
 
     @SubscribeEvent
-    static void onHighlight(RenderHighlightEvent.Block e) {
+    public static void onHighlight(RenderHighlightEvent.Block e) {
         if (active) e.setCanceled(true);
     }
 }

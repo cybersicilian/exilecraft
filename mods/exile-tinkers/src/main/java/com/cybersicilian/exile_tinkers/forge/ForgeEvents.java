@@ -54,7 +54,7 @@ public final class ForgeEvents {
     }
 
     @SubscribeEvent
-    static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
@@ -79,7 +79,7 @@ public final class ForgeEvents {
     }
 
     @SubscribeEvent
-    static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+    public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         if (event.getEntity() instanceof ServerPlayer player && act(player, event.getHand())) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
@@ -88,7 +88,7 @@ public final class ForgeEvents {
 
     /** Lets cooled metal in a player's inventory shed its heat data, so it stacks again. */
     @SubscribeEvent
-    static void onPlayerTick(PlayerTickEvent.Post event) {
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 40 == 0) {
             long now = player.level().getGameTime();
             for (ItemStack stack : player.getInventory().items) {
@@ -153,14 +153,17 @@ public final class ForgeEvents {
         double was = Heat.of(piece, now);
         double temp = heat(piece, fire.celsius(), ticks, now, Smith.heatRetention(player));
         ServerLevel level = player.serverLevel();
-        if (player.getRandom().nextInt(4) == 0) {
-            level.sendParticles(ParticleTypes.FLAME, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 2,
-                    0.15, 0.05, 0.15, 0.01);
-        }
-        if (player.getRandom().nextInt(6) == 0) {
+        // Every use shows it: a lick of flame over the fire, and the heat dial filling towards working heat.
+        level.sendParticles(ParticleTypes.FLAME, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 2,
+                0.15, 0.05, 0.15, 0.01);
+        if (player.getRandom().nextInt(3) == 0) {
             level.playSound(null, at, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6F, 1.2F);
         }
         Cue.glance(player, at, Cue.Gauge.HEAT, temp / Math.max(1.0, metal.workTemp()), piece);
+        if (was < metal.workTemp() && temp >= metal.workTemp()) {
+            // Working heat reached: the metal flares, and a bright ring says it is ready for the anvil.
+            Cue.burst(level, Cue.hands(player), SoundEvents.BLAZE_SHOOT, 0.35F, 1.6F, ParticleTypes.LAVA, 3);
+        }
     }
 
     /** Heats a stack for {@code ticks} in a fire of {@code fire} °C; returns its temperature after. */
