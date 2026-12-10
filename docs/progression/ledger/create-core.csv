@@ -38,8 +38,8 @@ create,create:*industrial_iron_window*,Industrial iron windows,block,1,Construct
 create,create:*weathered_iron_window*,Weathered iron windows,block,1,"Construction 5; iron, washed",exile:masonry_table,construction,5,keep,none,,
 create,create:*framed_glass*,"Framed glass, panes, doors, trapdoors",block,0,Construction 1; glass,exile:masonry_table,construction,1,keep,none,,
 create,create:*tiled_glass*,Tiled glass,block,0,Construction 1; glass,exile:masonry_table,construction,1,keep,none,,
-create,create:*copper_shingle*,"Copper shingles, every weathering and wax",block,0,Construction 1; copper (stonecut),exile:masonry_table,construction,1,keep,none,,
-create,create:*copper_tile*,"Copper tiles, every weathering and wax",block,0,Construction 1; copper (stonecut),exile:masonry_table,construction,1,keep,none,,
+create,create:*copper_shingle*,"Copper shingles, every weathering and wax",block,0,Construction 1; copper (stonecut),exile:masonry_table,construction,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
+create,create:*copper_tile*,"Copper tiles, every weathering and wax",block,0,Construction 1; copper (stonecut),exile:masonry_table,construction,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
 create,create:*_seat,"Seats, every dye",block,0,Construction 1 at the carpentry bench; wool and a slab,exile:carpentry_bench,construction,1,keep,none,,Furniture (seat) in exile/furniture/create.json; 16 dyes complete
 create,create:*_toolbox,"Toolboxes, every dye",block,2,Engineering 10; gold sheet,exile:workbench,engineering,10,keep,none,,Furniture (storage); dyed in the grid
 create,create:*_postbox,"Postboxes, every dye",block,4,Engineering 22; package logistics,exile:workbench,engineering,22,gate,core-hook,,"Inputs are Act 0 (alloy, barrel, dye); useful only with packages, so the level gates it"

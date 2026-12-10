@@ -53,6 +53,64 @@ Data: `datapacks/exile-progression/data/immersive_weathering/`. Core files: `exi
 - **Brick fragments.** IW cut one stone block into sixteen fragments, and four fragments make a brick block: four
   brick blocks from one. Now one block cuts into four.
 
+## Copper patina (#1490)
+
+Verb: **age copper, or wax and scrape it** (design call 14, `design-calls-vanilla-systems.md`, Ian's card 2026-12-01).
+Copper decor is the weathering family's ageing verb for copper, as moss and cracks are for stone and rust for iron.
+Every piece below runs on vanilla's `WeatheringCopper`, so the four acts work the same on all of them (checked in the
+jars, 2026-12-09):
+
+- **Age.** A placed piece turns exposed, weathered, oxidized on random ticks (vanilla's rate; nothing in the pack
+  changes it). Woven rust and moss are separate.
+- **Wax.** Honeycomb or IW's tallow (`#immersive_weathering:wax`; IW's waxing falls back to vanilla's waxables) holds a
+  piece at its stage.
+- **Scrape.** An axe takes one stage or the wax off. Tinkers' `stripping` modifier carries `axe_scrape` and
+  `axe_wax_off`, which NeoForge answers for any `WeatheringCopper` block, so the hand axe, broad axe and Exile Tinkers'
+  felling axe and hews scrape copper (IW's rust verbs still need the hook in Open issues 2). Steel wool (Act 4) scrapes a
+  stage too.
+- **Clear by lightning.** A bolt on a lightning rod walks the copper around it back to bright. Vanilla's bolt does it,
+  and so does Weather, Storms and Tornadoes' own bolt (`LightningBoltWeatherNew.clearCopperOnLightningStrike`, a copy of
+  vanilla's), and WS&T's storms aim at rods (`ServerLevel.findLightningRod`), so storms clear copper under the pack's
+  sky. Friends and Foes' rods age and wax like the rest; a struck aged rod turns bright itself and the walk starts from
+  it.
+
+**Ages and waxes** (the verb is whole):
+
+| Family | Pieces |
+| --- | --- |
+| Vanilla copper | block, cut copper with slabs and stairs, chiseled, grate, door, trapdoor (the bulb is cut) |
+| Friends and Foes | lightning rod stages, copper buttons |
+| Create | copper shingles and tiles, with slabs and stairs (`CopperBlockSet`) |
+| Create: Design n' Decor | copper floor (Create's `CopperBlockSet`) |
+| Quark | cut copper vertical slabs |
+| Supplementaries | copper sconces, floor and wall |
+| Tinkers' Construct | copper platforms |
+| Dusty Decorations | copper light (two stages, bright and shoddy, each waxable) |
+
+Dusty Decorations' corrugated metal is iron but rusts through the same `WeatheringCopper` code, so a struck rod clears
+its rust too, and an axe scrapes it.
+
+**Not copper decor** (settled by default, 2026-12-09): raw copper looks (Chipped's raw copper set, Quark's raw copper
+bricks), which are ore, not worked copper, as vanilla's raw copper block; Chipped's waxed copper looks, cut from waxed
+copper and kept at their stage; machines and their housings (Create's copper casing and valve handle, Create Encased,
+the casing trapdoor, Tinkers' gauge, kettles, stills and silos); and copper in name only (Dusty's copper wallpaper,
+Ice and Fire's copper dragonscales, the framed lightning rod, which wears its camouflage).
+
+**Copper decor that does not age yet** (Ian's call on #1490, below): these pieces have no weathered twin, so the
+consistency rule asks for drawn stages or a cut.
+
+| Family | Pieces |
+| --- | --- |
+| Create Deco | bars overlay, catwalk with railing and stairs, hull, mesh fence, sheet metal, support and wedge, window and pane, locked door, four cage lamps |
+| Create: Design n' Decor | boiler, four bolts, frontlight, lamp, large chain |
+| Macaw's Lights | five candle holders, two chandeliers, chain (and Exile Compat's snuffed copies) |
+| Create | copper bars, ladder, scaffolding, door, table cloth |
+| Immersive Engineering | copper sheetmetal and its slab |
+| TFMG | copper frame and truss |
+| Let's Do Furniture | copper chimney, copper fish tank |
+| Decocraft | copper ingot and coin piles |
+| Rolling stock | Steam 'n' Rails copper-wrapped locometal and boilers (17 each), Bells and Whistles' copper bogie steps, grab rails and pilot, Create Train Parts' copper window, slide and step |
+
 ## Cuts (rule 1, 5, 6)
 
 | Cut | Replaced by | Why |
@@ -119,6 +177,7 @@ IW's blocks are the pack's one of each where another mod had the same block:
   without a `randomTicks` flag.
 - Tool verbs check vanilla classes (`AxeItem`, `ShearsItem`, `PickaxeItem`). Tinkers tools are not those, so shearing
   moss, cracking with a pickaxe and scraping rust with an axe do nothing until the hook; steel wool still scrapes.
+  Copper is the exception: Tinkers' `stripping` carries the axe scrape and wax-off actions (Copper patina above).
 - Moonlight skips Dynamic Trees' namespaces, so DT leaves borrow their primitive leaves' pile through Core's
   `LeafPileTwinMixin` (#651; pairs in `exile/leaf_piles/dynamictrees.json`, from `gen_dt_leaf_piles.py`: rerun it after
   adding a Dynamic Trees addon).
@@ -135,6 +194,7 @@ IW's blocks are the pack's one of each where another mod had the same block:
 6. Frost on the windows of heated rooms (optional).
 7. Hide IW's runtime bark and leaf ids from EMI once the index sees them.
 8. One bark item: Farmer's Delight tree bark or the bark strip.
+9. Copper decor with no weathered twin: draw stages, cut, or exempt as fittings (#1490, Ian's call; Copper patina above).
 
 ## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
 

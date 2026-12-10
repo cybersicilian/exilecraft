@@ -144,8 +144,8 @@ quark,quark:gold_bars,Gold bars,block,2,Gold at the forge,exile:forge,smithing,1
 quark,quark:raw_copper_bricks*,Raw copper bricks,block,0,Raw copper blocks at the masonry table,exile:masonry_table,construction,1,keep,none,,Smelting the bricks straight to metal is off (Utility Recipes off): the ore chain stays the one way
 quark,quark:raw_iron_bricks*,Raw iron bricks,block,1,Raw iron blocks at the masonry table,exile:masonry_table,construction,5,keep,none,,
 quark,quark:raw_gold_bricks*,Raw gold bricks,block,2,Raw gold blocks at the masonry table,exile:masonry_table,construction,10,keep,none,,
-quark,quark:cut_copper_vertical_slab,Copper vertical slabs,block,0,Cut copper,exile:masonry_table,construction,1,keep,none,,
-quark,quark:*cut_copper_vertical_slab,Copper vertical slabs,block,0,Cut copper (weathering and waxed siblings),exile:masonry_table,construction,1,keep,none,,
+quark,quark:cut_copper_vertical_slab,Copper vertical slabs,block,0,Cut copper,exile:masonry_table,construction,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
+quark,quark:*cut_copper_vertical_slab,Copper vertical slabs,block,0,Cut copper (weathering and waxed siblings),exile:masonry_table,construction,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
 quark,quark:*_crate,Crop crates,block,0,Nine of the crop at the workbench,exile:workbench,construction,1,keep,none,,Compressed Blocks: crops stored as placeable blocks in stockpiles. Food family asked whether crates age like their crop (#84)
 quark,quark:golden_*_crate,Golden crop crates,block,2,Golden apples or carrots (gold),exile:workbench,construction,10,keep,none,,
 quark,quark:*_sack,Crop sacks,block,1,Nine of the item at the workbench,exile:workbench,construction,5,keep,none,,raised: its materials open at Act 1 (#2512)
@@ -333,7 +333,7 @@ supplementaries,supplementaries:sconce_green,Cupric Sconce,block,1,An iron nugge
 supplementaries,supplementaries:*soul*,Soul sconces and lights,block,4,Soul torches (Nether),exile:forge,smithing,22,keep,none,,
 supplementaries,supplementaries:*ender*,Ender sconces and lights,block,8,Ender (End),exile:forge,smithing,55,keep,none,,
 supplementaries,supplementaries:*nether_brass*,Nether brass sconces,block,4,Nether,exile:forge,smithing,22,keep,none,,
-supplementaries,supplementaries:*copper*,Copper sconces (weathering and waxed),block,0,Copper at the forge,exile:forge,smithing,1,keep,none,,
+supplementaries,supplementaries:*copper*,Copper sconces (weathering and waxed),block,0,Copper at the forge,exile:forge,smithing,1,keep,none,,"verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
 supplementaries,supplementaries:candle_holder*,Candle holders,block,1,Not offered: Macaw's candle holders do this job,,,,hide,datapack,mcwlights:iron_candle_holder,"#594: Ian, 2026-11-29, picked Macaw's candle holders (iron, copper, gold; single to triple and wall); recipes off. After the soul and ender rows so it wins"
 supplementaries,supplementaries:rope_*chandelier,Rope chandeliers,block,1,Not offered: Macaw's chandeliers do this job,,,,hide,datapack,mcwlights:iron_chandelier,"#594: Ian, 2026-11-29, picked Macaw's candle holders and chandeliers; recipes off"
 supplementaries,supplementaries:iron_gate,Iron gate,block,1,Iron at the forge,exile:forge,smithing,5,keep,none,,
