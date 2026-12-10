@@ -89,8 +89,9 @@ public final class SoilJade implements IWailaPlugin {
         }
 
         /**
-         * "pH 6.5", or "pH 5.2 (own 6.5)" when lime or acid rain has moved it: green from 6 (every crop at full pace
-         * on the default table), gold from 5 (the fussier crops slow), red below (most crops slow hard).
+         * "pH 6.5", or "pH 6.9 (own 6.5)" when lime has moved it, or "pH 5.2, soured (own 6.5)" when acid rain has
+         * lowered it a quarter or more (#978): green from 6 (every crop at full pace on the default table), gold from 5
+         * (the fussier crops slow), red below (most crops slow hard).
          */
         private static Component ph(Ph ph) {
             ChatFormatting tone = ph.now() >= 6 ? ChatFormatting.GREEN : ph.now() >= 5 ? ChatFormatting.GOLD : ChatFormatting.RED;
@@ -99,6 +100,9 @@ public final class SoilJade implements IWailaPlugin {
                 return Component.translatableWithFallback("exile_core.jade.soil.ph", "pH %s", now).withStyle(tone);
             }
             String own = String.format(Locale.ROOT, "%.1f", ph.own());
+            if (ph.now() <= ph.own() - 0.25) {
+                return Component.translatableWithFallback("exile_core.jade.soil.ph_soured", "pH %s, soured (own %s)", now, own).withStyle(tone);
+            }
             return Component.translatableWithFallback("exile_core.jade.soil.ph_moved", "pH %s (own %s)", now, own).withStyle(tone);
         }
 

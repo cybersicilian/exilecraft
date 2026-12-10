@@ -38,7 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *   "default_ph_min": 5.5,
  *   "amendments": [ { "items": "exile_core:night_soil", "add": [0.3, 0.15, 0.05], "ph": 0, "radius": 0,
  *                     "replaces_bonemeal": false } ],
- *   "acid_rain":  { "clean": 20, "heavy": 400, "leach": [0.0, 0.01, 0.03] }
+ *   "acid_rain":  { "clean": 20, "heavy": 400, "leach": [0.0, 0.01, 0.03], "sour": 0.05 }
  * }</pre>
  * Nutrients are nitrogen, phosphorus, potassium, each 0 to 1 ({@link SoilNutrients}). A soil's {@code base} is what it
  * holds untouched and recovers toward, {@code recovery} a day (24,000 ticks) fallow. A crop grows at full pace while
@@ -52,7 +52,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * standing on one) adds {@code add} to every soil within {@code radius}; one that {@code replaces_bonemeal} does only
  * that, its own bone-meal growth refused. {@code acid_rain} (#2639): a crop that grows in the rain under air holding
  * sulphur dioxide loses up to {@code leach} more from its soil that stage, none at or below {@code clean} of sulphur
- * dioxide and all of it at {@code heavy} ({@link AcidRain}).
+ * dioxide and all of it at {@code heavy} ({@link AcidRain}), and its pH falls by up to {@code sour} (#978), so a field
+ * downwind of a roaster sours until it is limed.
  * <p>pH (#979): a soil holds its own {@code ph} (default 6.5) untouched and drifts back to it by {@code ph_recovery} a
  * day (default 0.05), from below or above. An amendment's {@code ph} (default 0) moves it: lime raises it, ammonia
  * lowers it a little. A crop grows at full pace at or above its {@code ph_min} ({@code default_ph_min} when unnamed),
@@ -77,12 +78,18 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
         public SoilNutrients comfortLevel() { return base.scaled(comfort); }
     }
 
-    /** Acid rain's leach: what a rained-on growth stage loses beyond its demand, scaled by the sulphur dioxide's pressure. */
-    public record AcidRain(AirEffects curve, SoilNutrients leach) {
-        static final AcidRain DEFAULT = new AcidRain(new AirEffects(20, 400, 1), new SoilNutrients(0, 0.01, 0.03));
+    /**
+     * Acid rain's leach: what a rained-on growth stage loses beyond its demand, and how far its pH falls (#978), each
+     * scaled by the sulphur dioxide's pressure.
+     */
+    public record AcidRain(AirEffects curve, SoilNutrients leach, double sour) {
+        static final AcidRain DEFAULT = new AcidRain(new AirEffects(20, 400, 1), new SoilNutrients(0, 0.01, 0.03), 0.05);
 
         /** The extra drawn under {@code sulphurDioxide} air units. */
         public SoilNutrients at(double sulphurDioxide) { return leach.scaled(curve.pressure(sulphurDioxide)); }
+
+        /** How far the pH falls under {@code sulphurDioxide} air units. */
+        public double souring(double sulphurDioxide) { return sour * curve.pressure(sulphurDioxide); }
     }
 
     /**
@@ -176,7 +183,7 @@ public final class SoilTable extends SimpleJsonResourceReloadListener {
                 if (o.has("acid_rain")) {
                     JsonObject a = o.getAsJsonObject("acid_rain");
                     acid[0] = new AcidRain(new AirEffects(GsonHelper.getAsDouble(a, "clean", 20), GsonHelper.getAsDouble(a, "heavy", 400), 1),
-                            npk(a.getAsJsonArray("leach")));
+                            npk(a.getAsJsonArray("leach")), Math.max(0, GsonHelper.getAsDouble(a, "sour", 0.05)));
                 }
                 if (o.has("soils")) for (JsonElement e : o.getAsJsonArray("soils")) {
                     JsonObject s = e.getAsJsonObject();

@@ -19,8 +19,9 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 /**
  * Acid rain on soil (#2639, from #977's compounds): rain falling through air that holds sulphur dioxide leaches the
  * soil. Each growth stage a crop takes in the rain under such air draws {@link SoilTable#acidRain}'s leach from its
- * soil on top of its own demand, scaled by the sulphur dioxide alone (soot and carbon dioxide do not acidify), so a
- * field downwind of a roaster wears out faster in wet weather and wants amending sooner. Soil with no crop stage to
+ * soil on top of its own demand, scaled by the sulphur dioxide alone (soot and carbon dioxide do not acidify), and
+ * lowers its pH by the table's {@code sour} (#978), so a field downwind of a roaster wears out faster in wet weather,
+ * sours until crops that mind acid slow, and wants amending and liming sooner. Soil with no crop stage to
  * ride on takes the same leach on its own random tick in the rain (#2641): fallow farmland, with nothing standing on it
  * (open sky above, {@code mixin/FallowAcidRainMixin}), and Dynamic Trees' rooty soil, whose rain comes through the
  * canopy ({@code RootySoilNutrientsMixin}). The same rain greens weathering copper sooner (#1172, {@link #weather}).
@@ -67,13 +68,21 @@ public final class SoilAcidRain {
         copper.getNext(state).ifPresent(next -> level.setBlockAndUpdate(pos, next));
     }
 
-    /** Rain on the soil at {@code soil} now: what its air's sulphur dioxide leaches from it. Returns what it took. */
+    /**
+     * Rain on the soil at {@code soil} now: what its air's sulphur dioxide leaches from it, and the pH it sours by
+     * (#978). Returns the nutrients it took.
+     */
     public static SoilNutrients leach(ServerLevel level, BlockPos soil) {
         Optional<SoilTable.Soil> s = SoilTable.INSTANCE.soil(level.getBlockState(soil));
         if (s.isEmpty()) return SoilNutrients.EMPTY;
-        SoilNutrients take = SoilTable.INSTANCE.acidRain().at(PollutionService.INSTANCE.compoundAt(level, soil, Compound.SULPHUR_DIOXIDE));
-        if (take.equals(SoilNutrients.EMPTY)) return take;
-        SoilFertility.set(level, soil, s.get(), SoilFertility.nutrients(level, soil, s.get()).depletedBy(take));
+        SoilTable.AcidRain acid = SoilTable.INSTANCE.acidRain();
+        double so2 = PollutionService.INSTANCE.compoundAt(level, soil, Compound.SULPHUR_DIOXIDE);
+        SoilNutrients take = acid.at(so2);
+        double sour = acid.souring(so2);
+        if (!take.equals(SoilNutrients.EMPTY)) {
+            SoilFertility.set(level, soil, s.get(), SoilFertility.nutrients(level, soil, s.get()).depletedBy(take));
+        }
+        if (sour > 0) SoilFertility.setPh(level, soil, s.get(), SoilFertility.ph(level, soil, s.get()) - sour);
         return take;
     }
 }

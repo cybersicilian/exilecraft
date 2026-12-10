@@ -76,6 +76,7 @@ public final class SoilGameTest {
         SoilFertility.set(level, soilAt, soil, SoilNutrients.EMPTY);
         int spent = grows(h, wheat);
         SoilData.get(level).forget(soilAt);
+        SoilData.get(level).forgetPh(soilAt);
         if (fresh == 0) h.fail("Wheat on fresh farmland never grew in " + TRIES + " tries");
         else if (spent > 0) h.fail("Wheat on spent farmland grew " + spent + " of " + TRIES + " times");
         else h.succeed();
@@ -93,6 +94,7 @@ public final class SoilGameTest {
         SoilFertility.set(level, soilAt, soil, soil.base().scaled(soil.comfort() / 2));
         int worn = grows(h, wheat);
         SoilData.get(level).forget(soilAt);
+        SoilData.get(level).forgetPh(soilAt);
         if (worn == 0) h.fail("Wheat on worn farmland never grew: a cliff, not a slope");
         else if (worn > fresh * 0.8) h.fail("Wheat on worn farmland grew " + worn + " times, fresh " + fresh + ": no slower");
         else h.succeed();
@@ -110,6 +112,7 @@ public final class SoilGameTest {
         SoilNutrients expected = soil.base().depletedBy(SoilTable.INSTANCE.demand(wheat));
         Optional<SoilNutrients> after = SoilFertility.nutrients(level, soilAt);
         SoilData.get(level).forget(soilAt);
+        SoilData.get(level).forgetPh(soilAt);
         if (after.isEmpty()) h.fail("Farmland read as no soil");
         else if (!near(after.get(), expected)) h.fail("After one stage the soil held " + after.get() + ", not " + expected);
         else h.succeed();
@@ -131,7 +134,9 @@ public final class SoilGameTest {
         SoilNutrients here = SoilFertility.nutrients(level, soilAt).orElse(SoilNutrients.FULL);
         SoilNutrients beside = SoilFertility.nutrients(level, nextAt).orElse(SoilNutrients.FULL);
         SoilData.get(level).forget(soilAt);
+        SoilData.get(level).forgetPh(soilAt);
         SoilData.get(level).forget(nextAt);
+        SoilData.get(level).forgetPh(nextAt);
         if (amended != 1) h.fail("A radius-0 amendment reached " + amended + " soils, not 1");
         else if (!near(here, add)) h.fail("Amended soil held " + here + ", not " + add);
         else if (!near(beside, SoilNutrients.EMPTY)) h.fail("The soil beside was amended too: " + beside);
@@ -229,6 +234,7 @@ public final class SoilGameTest {
         SoilFertility.set(level, at, soil, SoilNutrients.EMPTY);
         double spent = SoilFertility.odds(level, at, demand);
         SoilData.get(level).forget(at);
+        SoilData.get(level).forgetPh(at);
         if (fresh < 1) h.fail("Fresh rooty soil slowed its tree: odds " + fresh);
         else if (!(worn < 1 && more < worn && more > 0)) h.fail("Rooty soil did not ease off gradually: " + worn + ", then " + more);
         else if (spent > 0) h.fail("Spent rooty soil still let its tree grow: odds " + spent);
@@ -269,10 +275,55 @@ public final class SoilGameTest {
         air.set(saved);
         air.setMix(savedMix);
         SoilData.get(level).forget(soilAt);
+        SoilData.get(level).forgetPh(soilAt);
         SoilNutrients leach = SoilTable.INSTANCE.acidRain().leach();
         if (!sooty.equals(SoilNutrients.EMPTY)) h.fail("Sooty rain leached the soil: " + sooty);
         else if (!near(after, soil.base().depletedBy(leach))) h.fail("Sulphurous rain left " + after + ", not the base less " + leach);
         else if (after.potassium() >= soil.base().potassium()) h.fail("Sulphurous rain took no potassium");
+        else h.succeed();
+    }
+
+    /**
+     * Acid rain sours soil (#978): rain under heavy sulphur dioxide lowers farmland's pH by the table's sour, the same
+     * air as soot leaves it alone, and lime brings the soured field back to its own pH. The chunk's air is put back.
+     */
+    @GameTest(template = "empty")
+    public static void sulphurousRainSoursSoilAndLimeSweetensIt(GameTestHelper h) {
+        plot(h);
+        ServerLevel level = h.getLevel();
+        BlockPos soilAt = h.absolutePos(SOIL);
+        SoilTable.Soil soil = soil(h);
+        PollutionData air = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(air.air());
+        Map<Compound, Map<Long, Double>> savedMix = new HashMap<>();
+        air.mix().forEach((c, m) -> savedMix.put(c, new HashMap<>(m)));
+        long chunk = ChunkPos.asLong(soilAt.getX() >> 4, soilAt.getZ() >> 4);
+        double heavy = SoilTable.INSTANCE.acidRain().curve().heavy(), sooty, soured, limed;
+        try {
+            air.set(Map.of());
+            air.setMix(Map.of());
+            air.add(chunk, heavy, Mix.of(Map.of(Compound.SOOT, 1.0)));
+            SoilFertility.setPh(level, soilAt, soil, soil.ph());
+            SoilAcidRain.leach(level, soilAt);
+            sooty = SoilFertility.ph(level, soilAt, soil);
+
+            air.set(Map.of());
+            air.setMix(Map.of());
+            air.add(chunk, heavy, Mix.of(Map.of(Compound.SULPHUR_DIOXIDE, 1.0)));
+            SoilAcidRain.leach(level, soilAt);
+            soured = SoilFertility.ph(level, soilAt, soil);
+            SoilFertility.amend(level, h.absolutePos(CROP), 0, SoilNutrients.EMPTY, soil.ph() - soured);
+            limed = SoilFertility.ph(level, soilAt, soil);
+        } finally {
+            air.set(saved);
+            air.setMix(savedMix);
+            SoilData.get(level).forget(soilAt);
+            SoilData.get(level).forgetPh(soilAt);
+        }
+        double sour = SoilTable.INSTANCE.acidRain().sour();
+        if (Math.abs(sooty - soil.ph()) > 0.01) h.fail("Sooty rain moved the pH to " + sooty);
+        else if (Math.abs(soured - (soil.ph() - sour)) > 0.01) h.fail("Sulphurous rain left pH " + soured + ", not " + (soil.ph() - sour));
+        else if (Math.abs(limed - soil.ph()) > 0.01) h.fail("Lime left the soured soil at pH " + limed + ", not " + soil.ph());
         else h.succeed();
     }
 
@@ -309,6 +360,7 @@ public final class SoilGameTest {
             return new SoilNutrients[] {dry, SoilFertility.nutrients(level, at).orElse(soil.base())};
         });
         SoilData.get(level).forget(at);
+        SoilData.get(level).forgetPh(at);
         SoilNutrients leach = SoilTable.INSTANCE.acidRain().leach();
         if (!near(read[0], soil.base())) h.fail("Dry weather leached rooty soil: " + read[0]);
         else if (!near(read[1], soil.base().depletedBy(leach))) h.fail("Rain under the canopy left " + read[1] + ", not the base less " + leach);
@@ -343,6 +395,7 @@ public final class SoilGameTest {
             return new SoilNutrients[] {dry, SoilFertility.nutrients(level, soilAt).orElse(soil.base())};
         });
         SoilData.get(level).forget(soilAt);
+        SoilData.get(level).forgetPh(soilAt);
         SoilNutrients leach = SoilTable.INSTANCE.acidRain().leach(), expect = soil.base();
         for (int i = 0; i < spell; i++) expect = expect.depletedBy(leach);
         if (!near(read[0], soil.base())) h.fail("Dry weather leached fallow farmland: " + read[0]);
