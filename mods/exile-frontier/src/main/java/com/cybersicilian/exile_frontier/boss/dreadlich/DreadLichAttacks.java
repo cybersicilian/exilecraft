@@ -33,10 +33,11 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>Wail of Names</b> (phase two on, 18%): his head goes back (28 ticks) and a ring runs out from him along the
  *   ground; a player in the air as it passes is missed.</li>
  * </ul>
- * Raise the Shallow is the next slice's (#3106): its clip plays, nothing climbs out yet.
+ * <b>Raise the Shallow</b> (no blow of its own): the staff and lantern rise (26 ticks) and the dead of two open graves
+ * climb out ({@link ShallowDead}); not once the staff is broken.
  */
 final class DreadLichAttacks {
-    enum Move { SKULL, CHILL, OSSUARY, WAIL }
+    enum Move { SKULL, CHILL, OSSUARY, WAIL, RAISE }
 
     static final int REST = 36, REST_LATE = 26;
     static final float SKULL = 0.67F, CHILL = 0.89F, OSSUARY = 0.78F, WAIL = 1.0F;
@@ -75,6 +76,8 @@ final class DreadLichAttacks {
         add(deck, Move.CHILL, d <= CHILL_REACH ? 3 : 1);
         add(deck, Move.OSSUARY, phase >= 2 ? 2 : 0);
         add(deck, Move.WAIL, phase >= 2 && wail < 0.0 ? 2 : 0);
+        add(deck, Move.RAISE, !lich.parts().broken(DreadLichRig.STAFF) && lich.level() instanceof ServerLevel s
+                && lich.shallow().can(s, lich.graves()) ? 2 : 0);
         return deck.isEmpty() ? null : deck.get(lich.getRandom().nextInt(deck.size()));
     }
 
@@ -88,6 +91,7 @@ final class DreadLichAttacks {
             case CHILL -> chill(level, target);
             case OSSUARY -> ossuaryRain(level, target);
             case WAIL -> wailOfNames(level);
+            case RAISE -> raiseTheShallow(level);
         };
     }
 
@@ -154,6 +158,19 @@ final class DreadLichAttacks {
                     }
                 }
             }
+        });
+        return true;
+    }
+
+    // ---- Raise the Shallow ----
+
+    private boolean raiseTheShallow(ServerLevel level) {
+        if (!lich.director().admit(null, now(), DreadLichRig.RAISE_TELL)) return false;
+        lich.act(Act.RAISE);
+        level.playSound(null, lich.getX(), lich.getY() + 4.0, lich.getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE,
+                2.0F, 0.6F);
+        lich.windUp(DreadLichRig.RAISE_TELL, null, () -> {
+            if (!lich.parts().broken(DreadLichRig.STAFF)) lich.shallow().raise(level, lich.graves());
         });
         return true;
     }

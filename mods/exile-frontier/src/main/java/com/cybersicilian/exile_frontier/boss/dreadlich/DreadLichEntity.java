@@ -62,6 +62,8 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     static final float ROLL = 0.65F, LAST_PAGE = 0.30F, ROLL_CALL = 0.20F, SECOND_DISSOLVE = 0.12F, DISSONANT = 0.10F;
     static final float OPEN_HIT = 0.5F, UNMADE_HIT = 2.5F, REFORM_HEAL = 0.08F, WRAITH_HEAL = 0.01F;
     static final int UNMADE_CLOSED = 6;
+    /** From this many players a second grave lights at a dissolve's end (plan § Difficulty: eight). */
+    static final int CROWD = 8;
     static final double LEASH = 22.0, SEAL = 20.0, PRESENT = 30.0;
     static final int RESET = 300;
     /** The dissolve's clock: all nine lit, three lit at {@link #THREE_LIT} (solo {@link #THREE_LIT_SOLO}), one at {@link #ONE_LIT}. */
@@ -80,11 +82,16 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     private final BossArena arena = new BossArena(LEASH);
     private final GraveSet graves = new GraveSet();
     private final DreadLichAttacks attacks = new DreadLichAttacks(this);
+    private final ShallowDead shallow = new ShallowDead(this);
+    /** The grave whose lid was shut last (Dissonant's Borrowed Lids), or -1. */
+    private int lastShut = -1;
     private int empty;
     private int unmade;
     /** A dissolve running: ticks into it, or -1; the graves lit at its three-second mark, and the last lit. */
     private int dissolve = -1;
     private final List<Integer> lit = new ArrayList<>();
+    /** Dissonant: the grave whose lid opened itself this dissolve, which he settles on; or -1. */
+    private int borrowed = -1;
     private boolean secondDissolveDone;
     /** The Roll Call running: ticks into it, or -1. */
     private int rollCall = -1;
@@ -145,6 +152,14 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
                 .getType() == HitResult.Type.MISS;
     }
 
+    GraveSet graves() {
+        return graves;
+    }
+
+    ShallowDead shallow() {
+        return shallow;
+    }
+
     void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
         windup(ticks, mark, land);
     }
@@ -185,6 +200,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     public boolean hurt(DamageSource source, float amount) {
         if (level().isClientSide) return super.hurt(source, amount);
         if (dissolve >= 0) return false; // ash: nothing to strike
+        if (ShallowDead.ours(source.getEntity())) return false; // the dead he raised do him no harm
         if (phase() == 1 && graves.anyOpen()) amount *= OPEN_HIT;
         if (unmade > 0) amount *= UNMADE_HIT;
         return super.hurt(source, amount);
@@ -267,6 +283,13 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         dropBlows();
         dissolve = 0;
         lit.clear();
+        borrowed = -1;
+        if (phase() >= 4 && lastShut >= 0 && !graves.open(lastShut)) { // Borrowed Lids: the last lid shut opens itself
+            borrowed = lastShut;
+            graves.unseal(level, borrowed);
+            Vec3 at = graves.at(borrowed);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.HOSTILE, 2.5F, 0.4F);
+        }
         act(Act.DISSOLVE);
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
     }
@@ -285,9 +308,10 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
             lit.clear();
             lit.addAll(first);
         } else if (dissolve == ONE_LIT) {
-            List<Integer> last = pick(1, second);
+            List<Integer> last = borrowed >= 0 ? List.of(borrowed) : pick(1, second);
             if (!second) lit.clear();
             lit.addAll(last);
+            if (players(PRESENT).size() >= CROWD) lit.addAll(pick(1, true)); // eight or more: a second grave lights
         }
         if (dissolve % 4 == 0) {
             for (int g = 0; g < graves.size(); g++) {
@@ -316,7 +340,8 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
 
     private void reform(ServerLevel level) {
         dissolve = -1;
-        int at = lit.isEmpty() ? graves.nearest(position()) : lit.get(lit.size() - 1);
+        int at = borrowed >= 0 ? borrowed : lit.isEmpty() ? graves.nearest(position()) : lit.get(lit.size() - 1);
+        borrowed = -1;
         if (at >= 0) {
             Vec3 to = graves.at(at);
             teleportTo(to.x, to.y, to.z);
@@ -383,6 +408,8 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     /** A lid shut: whoever Entomb holds is thrown out of their grave (any lid will do but the one they are under). */
     private void lidShut(ServerLevel level, int grave) {
         finisher().free();
+        lastShut = grave;
+        shallow.lidShut(level, grave);
         Vec3 at = graves.at(grave);
         level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), at.x, at.y + 0.1, at.z, 10, 0.4, 0.1, 0.4, 0.03);
     }
@@ -392,6 +419,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         if (empty < RESET) return false;
         graves.fill(level);
         attacks.reset();
+        shallow.clear(level);
         discard();
         return true;
     }
@@ -405,6 +433,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
             act(Act.STAGGER);
             reel(DreadLichRig.STAGGER_TICKS);
         }
+        if (DreadLichRig.STAFF.equals(zone)) shallow.clear(level); // the staff broken, Raise the Shallow is gone
         switch (zone) {
             case DreadLichRig.RIBS, DreadLichRig.STAFF -> level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK,
                     SoundSource.HOSTILE, 2.5F, 0.6F);
@@ -433,6 +462,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
+            shallow.clear(server);
             graves.fill(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -463,6 +493,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         graves.save(tag);
         tag.putBoolean("LichRollCalled", rollCallDone);
         tag.putBoolean("LichSecondDissolve", secondDissolveDone);
+        tag.putInt("LichLastShut", lastShut);
     }
 
     @Override
@@ -472,6 +503,27 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         if (level() instanceof ServerLevel level) graves.load(level, tag);
         rollCallDone = tag.getBoolean("LichRollCalled");
         secondDissolveDone = tag.getBoolean("LichSecondDissolve");
+        lastShut = tag.contains("LichLastShut") ? tag.getInt("LichLastShut") : -1;
+    }
+
+    // ---- GameTests ----
+
+    /** GameTests: a dissolve now, whatever his health. */
+    void dissolveForTest() {
+        if (level() instanceof ServerLevel level) beginDissolve(level);
+    }
+
+    /** GameTests: the graves lit now (empty before the three-second mark). */
+    List<Integer> litForTest() {
+        return List.copyOf(lit);
+    }
+
+    boolean dissolving() {
+        return dissolve >= 0;
+    }
+
+    boolean unmade() {
+        return unmade > 0;
     }
 
     @Override

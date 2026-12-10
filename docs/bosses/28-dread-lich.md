@@ -193,6 +193,13 @@ Entity `exile_frontier:dread_lich` (replacing `iceandfire:dread_lich` in the Sep
 `boss_ladder` (no row: side boss), `boss_particles/dread_lich.json`, `boss_shares`, a bestiary page, the loot rows.
 Build issue: [#2536](https://github.com/cybersicilian/exilecraft/issues/2536). Planning only until Ian schedules it.
 
+**Built, slice 2 (2026-12-10, #3106, not yet compiled).** Raise the Shallow: `ShallowDead` raises the mod's
+skeletons from the two open graves nearest the players (cap six, tagged with their grave, no drops). Shutting a lid
+draws its dead back in. Their blows on him count for nothing, and all of them go when the staff breaks, he falls or the
+court resets. Dissonant's Borrowed Lids: the lid shut last opens itself as a dissolve begins, and that grave is the one
+he settles on. With eight or more players a second grave lights at the dissolve's end. `DreadLichGameTest` covers both
+dissolve outcomes. Left, with the Hollow counter's open reading: [#3201](https://github.com/cybersicilian/exilecraft/issues/3201).
+
 ## Open questions
 
 1. **Replace the mod's Lich, or keep it as a wandering mini-boss beside this one?** Default: replace (as Anu).
