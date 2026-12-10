@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.vohr;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.GroundArc;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
@@ -217,8 +218,9 @@ final class VohrAttacks {
                 p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
     }
 
-    private void strike(LivingEntity victim, float weight) {
-        if (victim.hurt(her.damageSources().mobAttack(her), damage(weight))) combos.drewBlood(victim);
+    /** A blow of {@code weight} on {@code victim}, as the named blow {@code blow} (its damage type, #1483). */
+    private void strike(LivingEntity victim, float weight, String blow) {
+        if (victim.hurt(BossDamage.blow(her, blow), damage(weight))) combos.drewBlood(victim);
     }
 
     // ---- the Shadow Reap and the Twin Reap ----
@@ -246,7 +248,7 @@ final class VohrAttacks {
         for (Player p : players(level, VohrShadow.LENGTH + 2)) {
             List<Lane> in = lanes.stream().filter(l -> l.contains(p.position())).toList();
             if (!in.isEmpty()) {
-                strike(p, REAP);
+                strike(p, REAP, "vohr_ym_terat_reap");
                 took.addAll(in);
                 taken++;
             }
@@ -280,7 +282,7 @@ final class VohrAttacks {
         if (now % WALK_EVERY != 0) return;
         for (Player p : players(level, VohrShadow.LENGTH + 2)) {
             if (walking.stream().anyMatch(l -> l.contains(p.position()))) {
-                p.hurt(her.damageSources().mobAttack(her), damage(WALK)); // a hazard, not a link: the string never counts it
+                p.hurt(BossDamage.blow(her, "vohr_ym_terat_shadow"), damage(WALK)); // a hazard, not a link: the string never counts it
             }
         }
     }
@@ -372,7 +374,7 @@ final class VohrAttacks {
         if (!(her.level() instanceof ServerLevel level)) return;
         for (Player p : players(level, arc.outer() + 1)) {
             if (arc.contains(p.position()) && Math.abs(p.getY() - her.getY()) < 4.0
-                    && (once == null || once.add(p.getUUID()))) strike(p, weight);
+                    && (once == null || once.add(p.getUUID()))) strike(p, weight, "vohr_ym_terat_scythe");
         }
     }
 
@@ -390,7 +392,7 @@ final class VohrAttacks {
         her.windUp(STEP_MOVE, null, () -> her.stride(land, STEP_TELL - STEP_MOVE));
         her.windUp(STEP_TELL, new GroundMark(land, STEP_RING, TELL), () -> {
             for (Player p : players(level, STEP_REACH + 6)) {
-                if (p.position().distanceToSqr(land) <= STEP_RING * STEP_RING + 0.25) strike(p, STEP);
+                if (p.position().distanceToSqr(land) <= STEP_RING * STEP_RING + 0.25) strike(p, STEP, "vohr_ym_terat_step");
             }
             level.sendParticles(VohrShadow.FX.get("pall"), land.x, land.y + 0.1, land.z, 30, 1.2, 0.05, 1.2, 0.04);
         });
@@ -440,7 +442,7 @@ final class VohrAttacks {
         level.sendParticles(VohrShadow.FX.get("glint"), at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         for (Player p : players(level, PIERCE_REACH + 2)) {
             Vec3 c = p.position().add(0, p.getBbHeight() / 2, 0);
-            if (c.distanceToSqr(at) < 1.6 * 1.6 && spikeHit.add(p.getUUID())) strike(p, PIERCE);
+            if (c.distanceToSqr(at) < 1.6 * 1.6 && spikeHit.add(p.getUUID())) strike(p, PIERCE, "vohr_ym_terat_spike");
         }
         if (++spikeFor > 2 * half) {
             spikeFrom = null;
@@ -458,7 +460,9 @@ final class VohrAttacks {
     /** The Great Reap: everyone near who holds no light and stands in none. */
     void greatReap(ServerLevel level) {
         for (Player p : players(level, GREAT_RADIUS)) {
-            if (p.distanceToSqr(her) <= GREAT_RADIUS * GREAT_RADIUS && !VohrShadow.lit(level, p)) strike(p, GREAT);
+            if (p.distanceToSqr(her) <= GREAT_RADIUS * GREAT_RADIUS && !VohrShadow.lit(level, p)) {
+                strike(p, GREAT, "vohr_ym_terat_great_reap");
+            }
         }
         level.sendParticles(VohrShadow.FX.get("reap"), her.getX(), her.getY() + 2.0, her.getZ(), 24, 5.0, 0.4, 5.0, 0.0);
     }

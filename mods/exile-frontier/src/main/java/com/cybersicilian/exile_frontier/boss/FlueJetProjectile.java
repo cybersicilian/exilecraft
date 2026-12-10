@@ -173,7 +173,7 @@ public class FlueJetProjectile extends BossShot {
                 && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
                 && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= RADIUS * RADIUS
                 && e.getY() <= at.y + 1.5 && e.getY() >= at.y - 2.5)) {
-            if (e.hurt(damageSources().thrown(this, owner), damage)) e.igniteForSeconds(BURN_SECONDS);
+            if (e.hurt(BossDamage.shot(this, owner, "slag_regent_flue_jet"), damage)) e.igniteForSeconds(BURN_SECONDS);
         }
         if (fire != null && owner instanceof SlagRegentEntity regent) {
             Vec3 way = getDeltaMovement();

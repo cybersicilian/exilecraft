@@ -57,6 +57,10 @@ planning pass (one agent per boss); `README.md` is the index and the cross-boss 
      range unless that is the boss's verb.
    - For each attack: the tell, what it does, and the counterplay. Combinations must still leave a way out; say what
      it is.
+   - Each signature attack deals its own named damage type with a death line (#1483), so the death screen says
+     what hit: `data/exile_frontier/damage_type/<boss>_<blow>.json`, `death.attack.exile_frontier.<boss>_<blow>`
+     in the lang, tags for its kind (`minecraft:is_projectile`, `exile_core:resists/<element>`), dealt through
+     `boss/BossDamage` (`blow` for its own body, `shot` for what it throws). A boss's attack slice lands them.
    - The boss may do things the player never sees (the Hollow counter, quiet tuning for group size, an arena that
      steers it), as long as nothing reads as cheating from the player's side.
 5. **Arenas can't be cheesed.** Each fight has an arena rule: a leash (as the built bosses do), an answer to

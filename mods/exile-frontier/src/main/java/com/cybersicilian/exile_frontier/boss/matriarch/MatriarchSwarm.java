@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundPath;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
@@ -364,7 +365,7 @@ final class MatriarchSwarm {
             if (hit.contains(p.getUUID())) continue;
             if (SplinterEntity.distance(p.getBoundingBox().getCenter(), a, b) > reach + p.getBbWidth() / 2) continue;
             hit.add(p.getUUID());
-            p.hurt(her.damageSources().mobAttack(her), damage);
+            p.hurt(BossDamage.blow(her, "splinter_matriarch_run"), damage);
         }
     }
 
@@ -374,7 +375,7 @@ final class MatriarchSwarm {
             Vec3 off = p.position().subtract(at);
             double flat = Math.sqrt(off.x * off.x + off.z * off.z);
             if (flat > radius + p.getBbWidth() / 2 || Math.abs(p.getY() - at.y) > 2.5) continue;
-            if (p.hurt(her.damageSources().mobAttack(her), damage)) {
+            if (p.hurt(BossDamage.blow(her, "splinter_matriarch_reform"), damage)) {
                 Vec3 out = flat < 1.0E-3 ? new Vec3(1, 0, 0) : new Vec3(off.x / flat, 0, off.z / flat);
                 p.push(out.x * shove * 0.5, 0.3, out.z * shove * 0.5);
                 p.hurtMarked = true;

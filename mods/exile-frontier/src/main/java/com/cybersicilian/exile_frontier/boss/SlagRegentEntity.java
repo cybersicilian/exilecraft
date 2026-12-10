@@ -656,7 +656,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != this && e.isAlive()
                 && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
                 && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= radius * radius)) {
-            if (e.hurt(damageSources().mobAttack(this), damage)) {
+            if (e.hurt(BossDamage.blow(this, "slag_regent_slam"), damage)) {
                 Vec3 push = new Vec3(e.getX() - getX(), 0.0, e.getZ() - getZ()).normalize().scale(0.9);
                 e.push(push.x, 0.35, push.z);
                 e.hurtMarked = true;
@@ -868,7 +868,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             if (w.inGap(Math.toDegrees(Math.atan2(dz, dx)))) {
                 continue; // stepped through a gap
             }
-            p.hurt(damageSources().mobAttack(this), damage);
+            p.hurt(BossDamage.blow(this, "slag_regent_wave"), damage);
             p.igniteForSeconds(1.0F); // burning timed to the hit, not a constant (#2086)
         }
     }
@@ -960,7 +960,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             }
             AABB column = new AABB(e.x - 1.0, getY() - 1.0, e.z - 1.0, e.x + 1.0, e.top + 3.0, e.z + 1.0);
             for (Player p : level.getEntitiesOfClass(Player.class, column, pl -> !pl.isCreative() && !pl.isSpectator())) {
-                p.hurt(damageSources().mobAttack(this), 12.0F);
+                p.hurt(BossDamage.blow(this, "slag_regent_eruption"), 12.0F);
                 p.igniteForSeconds(1.0F);
                 p.setDeltaMovement(p.getDeltaMovement().add(0, 0.7, 0));
                 p.hurtMarked = true;

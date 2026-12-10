@@ -217,7 +217,7 @@ final class RegentLeap {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != regent && e.isAlive()
                 && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
                 && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= radius * radius)) {
-            if (e.hurt(regent.damageSources().mobAttack(regent), damage)) {
+            if (e.hurt(BossDamage.blow(regent, "slag_regent_leap"), damage)) {
                 Vec3 out = new Vec3(e.getX() - at.x, 0.0, e.getZ() - at.z);
                 Vec3 push = (out.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, regent.getYRot()) : out.normalize())
                         .scale(SHOVE);

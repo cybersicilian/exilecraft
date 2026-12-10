@@ -15,7 +15,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
@@ -336,10 +335,10 @@ public final class TollingRingGameTest {
                 .thenSucceed();
     }
 
-    /** Blows of the crown itself (a drop or a swoop): a mob attack dealt by the Ring, not a toll or a bell's strike. */
+    /** Blows of the crown itself (a drop or a swoop): its own named blows (#1483), not a toll or a bell's strike. */
     private static int crown(TestPlayer player) {
         return (int) player.hits.stream()
-                .filter(s -> s.is(DamageTypes.MOB_ATTACK) && s.getDirectEntity() instanceof TollingRingEntity).count();
+                .filter(s -> s.is(BossDamage.key("tolling_ring_drop")) || s.is(BossDamage.key("tolling_ring_swoop"))).count();
     }
 
     private static int tolls(TestPlayer player) {

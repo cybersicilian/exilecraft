@@ -115,7 +115,7 @@ final class OrreryLance {
                 e -> e != orrery && e.isAlive() && !(e instanceof BossPartEntity) && !(e instanceof OrreryPlanetEntity)
                         && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
             if (e.getBoundingBox().inflate(HALF_WIDTH).clip(from, to).isEmpty()) continue;
-            if (e.hurt(orrery.damageSources().mobAttack(orrery), damage)) {
+            if (e.hurt(BossDamage.blow(orrery, "gale_orrery_lance"), damage)) {
                 e.push(shove.x, 0.4, shove.z);
                 e.hurtMarked = true;
             }

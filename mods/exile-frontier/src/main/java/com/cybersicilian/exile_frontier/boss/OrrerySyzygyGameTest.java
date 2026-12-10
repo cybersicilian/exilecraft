@@ -9,7 +9,6 @@ import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -85,9 +84,9 @@ public final class OrrerySyzygyGameTest {
         player.setHealth(player.getMaxHealth());
     }
 
-    /** Blows of the Orrery itself: a mob attack it dealt (its planets' are projectiles). */
+    /** Blows of the Orrery itself: any it dealt directly (its planets' come from the planets). */
     private static int crown(GaleOrreryEntity orrery, TestPlayer player) {
         return (int) player.hits.stream()
-                .filter(s -> s.is(DamageTypes.MOB_ATTACK) && s.getDirectEntity() == orrery).count();
+                .filter(s -> s.getDirectEntity() == orrery).count();
     }
 }

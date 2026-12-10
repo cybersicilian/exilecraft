@@ -1,0 +1,15 @@
+{
+  "_doc": "Bosses' thrown and shot blows: projectile protection answers them (#1483).",
+  "replace": false,
+  "values": [
+    "exile_frontier:ooze_regent_glob",
+    "exile_frontier:splinter_matriarch_venom",
+    "exile_frontier:splinter_matriarch_shard",
+    "exile_frontier:mossback_engine_cog",
+    "exile_frontier:foundry_keeper_cast",
+    "exile_frontier:slag_regent_glob",
+    "exile_frontier:slag_regent_flue_jet",
+    "exile_frontier:gale_orrery_planet",
+    "exile_frontier:vohr_ym_terat_spike"
+  ]
+}

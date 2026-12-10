@@ -180,7 +180,7 @@ final class KeeperVault {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != keeper && e.isAlive()
                 && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
                 && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= RADIUS * RADIUS)) {
-            if (e.hurt(keeper.damageSources().mobAttack(keeper), DAMAGE)) {
+            if (e.hurt(BossDamage.blow(keeper, "foundry_keeper_vault"), DAMAGE)) {
                 Vec3 out = new Vec3(e.getX() - at.x, 0.0, e.getZ() - at.z);
                 Vec3 push = (out.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, keeper.getYRot()) : out.normalize())
                         .scale(SHOVE);

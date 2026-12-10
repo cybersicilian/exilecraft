@@ -123,7 +123,7 @@ final class TollingRingDrop {
         AABB circle = new AABB(mark, mark).inflate(RADIUS, 1.0, RADIUS).expandTowards(0.0, 2.5, 0.0);
         for (Player p : level.getEntitiesOfClass(Player.class, circle, p -> p.isAlive() && !p.isCreative()
                 && !p.isSpectator() && Mth.square(p.getX() - mark.x) + Mth.square(p.getZ() - mark.z) <= RADIUS * RADIUS)) {
-            if (!p.hurt(ring.damageSources().mobAttack(ring), p.getMaxHealth() * SHARE)) continue;
+            if (!p.hurt(TollingRingNotes.damage(ring, "tolling_ring_drop"), p.getMaxHealth() * SHARE)) continue;
             Vec3 out = new Vec3(p.getX() - mark.x, 0.0, p.getZ() - mark.z);
             Vec3 push = (out.lengthSqr() < 1.0E-4 ? new Vec3(1.0, 0.0, 0.0) : out.normalize()).scale(1.1);
             p.push(push.x, 0.45, push.z);

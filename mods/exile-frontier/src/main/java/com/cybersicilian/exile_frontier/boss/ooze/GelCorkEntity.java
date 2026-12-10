@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.ooze;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.ooze.OozeInside.Face;
 import java.util.Comparator;
 import java.util.UUID;
@@ -178,7 +179,7 @@ public class GelCorkEntity extends Monster implements GeoEntity {
         if (touching == null) return;
         biteIn = BITE_COOLDOWN;
         level.broadcastEntityEvent(this, EV_BITE);
-        touching.hurt(damageSources().mobAttack(this), regent.blow(BITE));
+        touching.hurt(BossDamage.shot(this, regent, "ooze_regent_cork"), regent.blow(BITE));
     }
 
     /** It melts back into gel (its Regent is gone). */

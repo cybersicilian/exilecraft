@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.Leap;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
@@ -148,7 +149,7 @@ final class MatriarchStrikes {
             Vec3 off = p.position().subtract(ring);
             double flat = Math.sqrt(off.x * off.x + off.z * off.z);
             if (flat > POUNCE_RING + p.getBbWidth() / 2 || Math.abs(off.y) > 2.0) continue;
-            if (p.hurt(her.damageSources().mobAttack(her), POUNCE_DAMAGE)) {
+            if (p.hurt(BossDamage.blow(her, "splinter_matriarch_pounce"), POUNCE_DAMAGE)) {
                 Vec3 out = flat < 1.0E-3 ? Vec3.directionFromRotation(0.0F, her.getYRot()) : new Vec3(off.x / flat, 0, off.z / flat);
                 p.push(out.x * POUNCE_SHOVE * 0.5, 0.3, out.z * POUNCE_SHOVE * 0.5);
                 p.hurtMarked = true;

@@ -83,7 +83,7 @@ final class OrreryStorm {
                 new AABB(at, at).inflate(RADIUS, 0.0, RADIUS).expandTowards(0.0, 3.0, 0.0).move(0.0, -1.0, 0.0),
                 orrery::canStrike)) {
             if (Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) > RADIUS * RADIUS) continue;
-            if (e.hurt(orrery.damageSources().mobAttack(orrery), damage)) {
+            if (e.hurt(BossDamage.blow(orrery, "gale_orrery_bolt"), damage)) {
                 orrery.drewBlood(e);
                 level.sendParticles(FX.get("static"), e.getX(), e.getY() + 1.0, e.getZ(), 12, 0.3, 0.5, 0.3, 0.2);
             }

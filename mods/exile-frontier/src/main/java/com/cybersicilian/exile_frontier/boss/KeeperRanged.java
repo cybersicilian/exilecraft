@@ -145,7 +145,7 @@ final class KeeperRanged {
         AABB box = keeper.getBoundingBox().inflate(TORCH_LENGTH + 1.0, 3.0, TORCH_LENGTH + 1.0);
         for (Player player : level.getEntitiesOfClass(Player.class, box,
                 pl -> !pl.isCreative() && !pl.isSpectator() && torch.covers(floor, reach, pl.position()))) {
-            if (player.hurt(keeper.damageSources().mobAttack(keeper), TORCH_DAMAGE)) {
+            if (player.hurt(BossDamage.blow(keeper, "foundry_keeper_torch"), TORCH_DAMAGE)) {
                 player.igniteForSeconds(3.0F);
             }
         }
@@ -202,7 +202,7 @@ final class KeeperRanged {
             AABB box = new AABB(ground, ground).inflate(WHIRL_RADIUS, 4.0, WHIRL_RADIUS);
             for (Player player : level.getEntitiesOfClass(Player.class, box,
                     pl -> !pl.isCreative() && !pl.isSpectator() && whirligigs.covers(ground, pl.position()))) {
-                if (player.hurt(keeper.damageSources().mobAttack(keeper), WHIRL_DAMAGE)) {
+                if (player.hurt(BossDamage.blow(keeper, "foundry_keeper_whirligig"), WHIRL_DAMAGE)) {
                     player.igniteForSeconds(2.0F);
                 }
             }

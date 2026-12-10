@@ -102,7 +102,7 @@ final class KeeperChannel {
         for (Player p : level.getEntitiesOfClass(Player.class, around, p -> !p.isCreative() && !p.isSpectator())) {
             for (Vec3 s : spots) {
                 if (Math.abs(p.getX() - s.x) <= HIT && Math.abs(p.getZ() - s.z) <= HIT && Math.abs(p.getY() - s.y) < 2.0) {
-                    if (p.hurt(keeper.damageSources().mobAttack(keeper), DAMAGE)) p.igniteForSeconds(3.0F);
+                    if (p.hurt(BossDamage.blow(keeper, "foundry_keeper_channel"), DAMAGE)) p.igniteForSeconds(3.0F);
                     break;
                 }
             }

@@ -45,7 +45,7 @@ public class MoltenGlobProjectile extends BossShot {
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
         if (hit.getEntity() != getOwner()) {
-            hit.getEntity().hurt(damageSources().thrown(this, getOwner()), DAMAGE);
+            hit.getEntity().hurt(BossDamage.shot(this, getOwner(), "slag_regent_glob"), DAMAGE);
             hit.getEntity().igniteForSeconds(1.0F); // timed to the hit, not a constant (#2086)
         }
     }

@@ -49,7 +49,7 @@ final class KeeperClap {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != keeper && e.isAlive()
                 && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
                 && arc.contains(e.position()))) {
-            if (e.hurt(keeper.damageSources().mobAttack(keeper), damage)) {
+            if (e.hurt(BossDamage.blow(keeper, "foundry_keeper_clap"), damage)) {
                 Vec3 push = new Vec3(e.getX() - keeper.getX(), 0.0, e.getZ() - keeper.getZ()).normalize().scale(1.2);
                 e.push(push.x, 0.4, push.z);
                 e.hurtMarked = true;

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
@@ -207,7 +208,7 @@ final class MatriarchAttacks {
             Vec3 off = p.position().subtract(ring);
             double flat = Math.sqrt(off.x * off.x + off.z * off.z);
             if (flat > radius + p.getBbWidth() / 2 || Math.abs(off.y) > 2.0) continue;
-            if (p.hurt(her.damageSources().mobAttack(her), damage)) {
+            if (p.hurt(BossDamage.blow(her, "splinter_matriarch_bite"), damage)) {
                 Vec3 out = flat < 1.0E-3 ? Vec3.directionFromRotation(0.0F, her.getYRot()) : new Vec3(off.x / flat, 0, off.z / flat);
                 p.push(out.x * shove * 0.5, 0.3, out.z * shove * 0.5);
                 p.hurtMarked = true;

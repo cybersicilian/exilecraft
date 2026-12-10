@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.ooze;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.HitLocator;
 import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import java.util.HashSet;
@@ -138,7 +139,7 @@ public class GelGlobProjectile extends BossShot {
             sp.setLastHurtByMob(regent);
             return;
         }
-        p.hurt(damageSources().thrown(this, regent), blow);
+        p.hurt(BossDamage.shot(this, regent, "ooze_regent_glob"), blow);
     }
 
     /** The floor under {@code at}, up to 12 blocks down, or null over a drop. */

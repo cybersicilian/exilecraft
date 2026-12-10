@@ -301,7 +301,7 @@ public class OrreryPlanetEntity extends Monster implements GeoEntity {
                 e -> orrery.canStrike(e) && !struck.contains(e.getUUID())
                         && Mth.square(e.getX() - getX()) + Mth.square(e.getZ() - getZ()) <= reach * reach)) {
             struck.add(e.getUUID());
-            if (!e.hurt(damageSources().mobProjectile(this, orrery), damage)) continue;
+            if (!e.hurt(BossDamage.shot(this, orrery, "gale_orrery_planet"), damage)) continue;
             Vec3 out = new Vec3(e.getX() - getX(), 0.0, e.getZ() - getZ());
             Vec3 push = along.lengthSqr() > 0.0 ? along.scale(0.8).add(out.normalize().scale(0.5)) : out.normalize();
             e.push(push.x, 0.35, push.z);

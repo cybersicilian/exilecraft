@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.ooze;
 
 import com.cybersicilian.exile_frontier.boss.ArenaSeal;
 import com.cybersicilian.exile_frontier.boss.BossArena;
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.BossLoot;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
@@ -313,7 +314,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
 
     /** A blow on {@code victim}: its share of the Settle's damage, and a throw along {@code away}. True when it landed. */
     boolean strike(LivingEntity victim, float weight, Vec3 away, double strength) {
-        if (!victim.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight)) return false;
+        if (!victim.hurt(BossDamage.blow(this, "ooze_regent"), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight)) return false;
         Vec3 flat = new Vec3(away.x, 0.0, away.z);
         if (strength > 0.0 && flat.lengthSqr() > 1.0E-4) {
             victim.knockback(strength, -flat.x, -flat.z);

@@ -136,7 +136,7 @@ final class RegentPummel {
                         && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
             AABB body = e.getBoundingBox().inflate(HALF_WIDTH);
             if (!body.contains(from) && body.clip(from, to).isEmpty()) continue;
-            if (e.hurt(regent.damageSources().mobAttack(regent), damage)) {
+            if (e.hurt(BossDamage.blow(regent, "slag_regent_pummel"), damage)) {
                 e.push(shove.x, lift, shove.z);
                 e.hurtMarked = true;
                 BossImpact.hitStop(regent, e, bonk ? 4 : 2); // the jabs catch, the bonk lands heavy

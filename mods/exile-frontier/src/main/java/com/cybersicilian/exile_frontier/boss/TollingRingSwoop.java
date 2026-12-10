@@ -144,7 +144,7 @@ final class TollingRingSwoop {
                         && Mth.square(p.getX() - at.x) + Mth.square(p.getZ() - at.z) <= HALF * HALF
                         && p.getY() < at.y + 2.0)) {
             struck.add(p.getUUID());
-            if (!p.hurt(ring.damageSources().mobAttack(ring), p.getMaxHealth() * SHARE)) continue;
+            if (!p.hurt(TollingRingNotes.damage(ring, "tolling_ring_swoop"), p.getMaxHealth() * SHARE)) continue;
             // thrown off the lane, to whichever side they stood, and on along it
             Vec3 side = new Vec3(-dir.z, 0.0, dir.x);
             double s = Math.signum((p.getX() - at.x) * side.x + (p.getZ() - at.z) * side.z);

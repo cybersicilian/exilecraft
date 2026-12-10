@@ -129,7 +129,7 @@ final class MossbackGyre {
             double r = Math.hypot(p.getX() - c.x, p.getZ() - c.z);
             if (hit.contains(p.getUUID()) || Math.abs(r - RADIUS) > HALF_WIDTH || off.x * off.x + off.z * off.z > 2.25 * 2.25
                     || Math.abs(off.y) > 2.0) continue;
-            if (engine.strike(p, MossbackBurrow.HIT, c.subtract(p.position()), MossbackBurrow.THROW)) hit.add(p.getUUID());
+            if (engine.strike(p, "mossback_engine_burrow", MossbackBurrow.HIT, c.subtract(p.position()), MossbackBurrow.THROW)) hit.add(p.getUUID());
         }
     }
 

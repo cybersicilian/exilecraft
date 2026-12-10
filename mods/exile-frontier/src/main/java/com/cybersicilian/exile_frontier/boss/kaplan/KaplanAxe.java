@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.kaplan;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import net.minecraft.server.level.ServerLevel;
@@ -94,7 +95,7 @@ final class KaplanAxe {
         KaplanBody.cue(him, KaplanBody.Cue.STUCK);
         float damage = (float) (KaplanEntity.BAND * STROKE);
         for (Player p : level.getEntitiesOfClass(Player.class, him.arena().floor(), p -> p.isAlive() && !p.isSpectator())) {
-            if (inLane(p.position(), from, dir)) p.hurt(him.damageSources().mobAttack(him), damage);
+            if (inLane(p.position(), from, dir)) p.hurt(BossDamage.blow(him, "kaplan_felling_stroke"), damage);
         }
         for (SpanKey k : level.getEntitiesOfClass(SpanKey.class, him.arena().overSpan().inflate(2.0), k -> k.heldBy(him))) {
             if (inLane(k.position(), from, dir)) k.strike(KEY_CUT);

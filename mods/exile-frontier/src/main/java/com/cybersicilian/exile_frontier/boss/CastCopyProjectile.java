@@ -42,7 +42,7 @@ public class CastCopyProjectile extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
         if (hit.getEntity() != getOwner()) {
-            hit.getEntity().hurt(damageSources().thrown(this, getOwner()), DAMAGE);
+            hit.getEntity().hurt(BossDamage.shot(this, getOwner(), "foundry_keeper_cast"), DAMAGE);
             hit.getEntity().igniteForSeconds(3.0F);
         }
     }

@@ -228,7 +228,7 @@ final class ThrumDance {
             landedTick = level.getGameTime();
             for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
                 if (inside(p.position(), land) && !calm(p) && !queen.director().inGrace(p.getUUID(), level.getGameTime())) {
-                    queen.strike(p, LAND, Vec3.ZERO, 0.0);
+                    queen.strike(p, "thrummother_swarm", LAND, Vec3.ZERO, 0.0);
                 }
             }
             ThrumRig.sound(level, land, "land", 2.0F, 0.9F);
@@ -237,7 +237,7 @@ final class ThrumDance {
             swarm(level, land.add(0, 0.6, 0), 24);
             if ((t - lands()) % 20 == 0) {
                 for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
-                    if (inside(p.position(), land) && !calm(p)) queen.strike(p, STAY, Vec3.ZERO, 0.0);
+                    if (inside(p.position(), land) && !calm(p)) queen.strike(p, "thrummother_swarm", STAY, Vec3.ZERO, 0.0);
                 }
             }
         }
@@ -282,7 +282,7 @@ final class ThrumDance {
     private void sting(ServerLevel level, Vec3 at) {
         for (Player p : queen.players(ThrummotherEntity.PRESENT)) {
             if (p.getBoundingBox().inflate(SWARM_HALF).contains(at) && !calm(p) && stung.add(p.getUUID())) {
-                queen.strike(p, FLIGHT, Vec3.ZERO, 0.0);
+                queen.strike(p, "thrummother_swarm", FLIGHT, Vec3.ZERO, 0.0);
             }
         }
     }

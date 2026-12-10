@@ -174,7 +174,7 @@ final class ThrumCharge {
             if (Math.abs(along) > 1.6 || Math.abs(side) > HALF + 0.3 || Math.abs(off.y) > 2.5 || !hit.add(p.getUUID())) continue;
             if (queen.director().inGrace(p.getUUID(), level.getGameTime())) continue;
             Vec3 out = new Vec3(dir.z, 0.0, -dir.x).scale(side >= 0.0 ? 1.0 : -1.0);
-            queen.strike(p, HIT, out, THROW);
+            queen.strike(p, "thrummother_charge", HIT, out, THROW);
         }
     }
 }

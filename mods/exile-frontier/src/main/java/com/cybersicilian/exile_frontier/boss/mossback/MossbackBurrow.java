@@ -275,7 +275,7 @@ final class MossbackBurrow {
             double along = off.x * dir.x + off.z * dir.z, side = off.x * dir.z - off.z * dir.x;
             if (hit.contains(p.getUUID()) || Math.abs(along) > 1.5 || Math.abs(side) > HALF_WIDTH || Math.abs(off.y) > 2.0) continue;
             Vec3 away = new Vec3(dir.z, 0.0, -dir.x).scale(side >= 0 ? -1.0 : 1.0);
-            if (engine.strike(p, HIT, away, THROW)) hit.add(p.getUUID());
+            if (engine.strike(p, "mossback_engine_burrow", HIT, away, THROW)) hit.add(p.getUUID());
         }
         if (travelled >= length) surface(level);
     }

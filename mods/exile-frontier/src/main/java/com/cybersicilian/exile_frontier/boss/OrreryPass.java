@@ -119,7 +119,7 @@ final class OrreryPass {
                         && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= HALF * HALF * 2.0
                         && e.getY() < at.y + 3.5)) {
             struck.add(e.getUUID());
-            if (!e.hurt(orrery.damageSources().mobAttack(orrery), damage)) continue;
+            if (!e.hurt(BossDamage.blow(orrery, "gale_orrery_pass"), damage)) continue;
             Vec3 side = new Vec3(-dir.z, 0.0, dir.x);
             double s = Math.signum((e.getX() - at.x) * side.x + (e.getZ() - at.z) * side.z);
             Vec3 push = side.scale(s == 0.0 ? 1.0 : s).add(dir.scale(0.5)).normalize().scale(1.1);

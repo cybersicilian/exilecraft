@@ -1,0 +1,18 @@
+{
+  "_doc": "Bosses' molten and burning blows: fire resistance pips answer them (#1483).",
+  "replace": false,
+  "values": [
+    "exile_frontier:foundry_keeper_torch",
+    "exile_frontier:foundry_keeper_whirligig",
+    "exile_frontier:foundry_keeper_pour",
+    "exile_frontier:foundry_keeper_slop",
+    "exile_frontier:foundry_keeper_blowout",
+    "exile_frontier:foundry_keeper_channel",
+    "exile_frontier:foundry_keeper_cast",
+    "exile_frontier:slag_regent_glob",
+    "exile_frontier:slag_regent_flue",
+    "exile_frontier:slag_regent_wave",
+    "exile_frontier:slag_regent_eruption",
+    "exile_frontier:slag_regent_flue_jet"
+  ]
+}

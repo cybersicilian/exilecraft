@@ -132,7 +132,7 @@ final class KeeperHeat {
         for (Player player : level.getEntitiesOfClass(Player.class,
                 keeper.getBoundingBox().inflate(BLOWOUT_LENGTH, 2.0, BLOWOUT_LENGTH),
                 pl -> !pl.isCreative() && !pl.isSpectator() && onBlowoutLine(pl.position()))) {
-            player.hurt(keeper.damageSources().mobAttack(keeper), 14.0F);
+            player.hurt(BossDamage.blow(keeper, "foundry_keeper_blowout"), 14.0F);
             player.igniteForSeconds(3.0F);
         }
     }

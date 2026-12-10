@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.ooze;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossFinisher;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -142,7 +143,7 @@ final class OozeInside {
             if (inside.contains(id)) {
                 if (!in) leave(p);
                 else if (since.merge(id, 1, Integer::sum) % 20 == 0) {
-                    p.hurt(regent.damageSources().mobAttack(regent), p.getMaxHealth() * PRESSURE);
+                    p.hurt(BossDamage.blow(regent, "ooze_regent_press"), p.getMaxHealth() * PRESSURE);
                 }
                 continue;
             }

@@ -121,7 +121,7 @@ final class OrrerySyzygy {
             // Only inside the lane it drew, from its ground to the far end, between its edges (#2165: the hit once
             // reached HALF past both ends of the marked lane).
             if (along < 0.0 || along > LONG || Math.abs(off.dot(side)) > HALF) continue;
-            if (!e.hurt(orrery.damageSources().mobAttack(orrery), damage)) continue;
+            if (!e.hurt(BossDamage.blow(orrery, "gale_orrery_syzygy"), damage)) continue;
             double s = Math.signum(off.dot(side));
             Vec3 push = side.scale(s == 0.0 ? 1.0 : s).scale(1.2);
             e.push(push.x, 0.5, push.z);

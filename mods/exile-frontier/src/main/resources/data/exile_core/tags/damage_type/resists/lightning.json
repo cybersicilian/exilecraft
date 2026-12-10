@@ -1,0 +1,7 @@
+{
+  "_doc": "The Gale Orrery's storm bolts: lightning resistance pips answer them (#1483).",
+  "replace": false,
+  "values": [
+    "exile_frontier:gale_orrery_bolt"
+  ]
+}

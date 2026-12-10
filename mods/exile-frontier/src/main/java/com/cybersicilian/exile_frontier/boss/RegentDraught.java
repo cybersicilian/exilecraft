@@ -125,7 +125,7 @@ final class RegentDraught {
         AABB box = new AABB(at, at).inflate(radius, 3.0, radius);
         for (Player p : level.getEntitiesOfClass(Player.class, box,
                 pl -> !pl.isCreative() && !pl.isSpectator() && pl.position().distanceToSqr(at) <= radius * radius)) {
-            p.hurt(regent.damageSources().mobAttack(regent), damage);
+            p.hurt(BossDamage.blow(regent, "slag_regent_flue"), damage);
             p.igniteForSeconds(3.0F);
             Vec3 away = p.position().subtract(at);
             Vec3 push = away.lengthSqr() < 1.0E-4 ? Vec3.ZERO : new Vec3(away.x, 0, away.z).normalize().scale(0.9);

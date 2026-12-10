@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.thrummother;
 
 import com.cybersicilian.exile_frontier.boss.BossArena;
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.Leap;
 import com.cybersicilian.exile_frontier.boss.Resonance;
@@ -275,11 +276,16 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
      * 20% or more within {@link #BIG_GRACE} ticks of the last one on them is held back (§ Attacks: grace).
      */
     boolean strike(LivingEntity victim, float weight, Vec3 away, double strength) {
+        return strike(victim, "thrummother", weight, away, strength);
+    }
+
+    /** As {@link #strike(LivingEntity, float, Vec3, double)}, as the named blow {@code blow} (its damage type, #1483). */
+    boolean strike(LivingEntity victim, String blow, float weight, Vec3 away, double strength) {
         float amount = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight;
         boolean big = amount >= victim.getMaxHealth() * BIG_HIT;
         long now = level().getGameTime();
         if (big && bigHits.getOrDefault(victim.getUUID(), Long.MIN_VALUE) + BIG_GRACE > now) return false;
-        if (!victim.hurt(damageSources().mobAttack(this), amount)) return false;
+        if (!victim.hurt(BossDamage.blow(this, blow), amount)) return false;
         if (big) bigHits.put(victim.getUUID(), now);
         Vec3 flat = new Vec3(away.x, 0.0, away.z);
         if (strength > 0.0 && flat.lengthSqr() > 1.0E-4) {

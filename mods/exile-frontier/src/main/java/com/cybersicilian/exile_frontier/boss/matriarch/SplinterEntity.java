@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.SplitPool;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
@@ -204,7 +205,7 @@ public class SplinterEntity extends Mob implements GeoEntity {
             Vec3 body = p.getBoundingBox().getCenter();
             if (distance(body, from, to) > LINE_REACH + p.getBbWidth() / 2) continue;
             cutAlready.add(p.getUUID());
-            DamageSource source = her != null ? damageSources().mobAttack(her) : damageSources().magic();
+            DamageSource source = her != null ? BossDamage.shot(this, her, "splinter_matriarch_splinter") : damageSources().magic();
             p.hurt(source, cut);
         }
     }

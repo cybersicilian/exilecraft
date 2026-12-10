@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.thrummother;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -135,7 +136,7 @@ public class GuardDroneEntity extends Monster implements GeoEntity {
             if (!landed) {
                 for (Player p : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(0.3))) {
                     if (p.isCreative() || p.isSpectator()) continue;
-                    p.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
+                    p.hurt(BossDamage.blow(this, "thrummother_drone"), (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
                     landed = true;
                 }
             }

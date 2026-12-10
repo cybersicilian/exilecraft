@@ -1,0 +1,7 @@
+{
+  "_doc": "The Splinter Matriarch's venom: poison resistance pips answer it (#1483).",
+  "replace": false,
+  "values": [
+    "exile_frontier:splinter_matriarch_venom"
+  ]
+}

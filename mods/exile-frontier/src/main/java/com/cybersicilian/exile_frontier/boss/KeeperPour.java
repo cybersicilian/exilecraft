@@ -133,7 +133,7 @@ final class KeeperPour {
             for (Player player : level.getEntitiesOfClass(Player.class, new AABB(p, p).inflate(0.9, 1.0, 0.9),
                     pl -> !pl.isCreative() && !pl.isSpectator())) {
                 if (player.invulnerableTime == 0) {
-                    player.hurt(keeper.damageSources().mobAttack(keeper), damage);
+                    player.hurt(BossDamage.blow(keeper, "foundry_keeper_pour"), damage);
                     player.igniteForSeconds(4.0F);
                 }
             }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
@@ -96,7 +97,7 @@ public class MatriarchGlob extends BossShot {
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
         if (web() || !(hit.getEntity() instanceof LivingEntity living)) return;
-        if (living.hurt(damageSources().thrown(this, getOwner()), VENOM_DAMAGE)) {
+        if (living.hurt(BossDamage.shot(this, getOwner(), "splinter_matriarch_venom"), VENOM_DAMAGE)) {
             living.addEffect(new MobEffectInstance(MobEffects.POISON, VENOM_POISON), getOwner());
         }
     }

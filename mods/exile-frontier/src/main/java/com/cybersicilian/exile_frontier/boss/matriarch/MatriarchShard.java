@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
@@ -55,7 +56,7 @@ public class MatriarchShard extends BossShot {
     @Override
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
-        hit.getEntity().hurt(damageSources().thrown(this, getOwner()), DAMAGE);
+        hit.getEntity().hurt(BossDamage.shot(this, getOwner(), "splinter_matriarch_shard"), DAMAGE);
     }
 
     @Override

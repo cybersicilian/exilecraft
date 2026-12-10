@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Act;
@@ -101,7 +102,7 @@ final class MatriarchStrands {
             if (p.getY() > over.y) continue;
             BlockPos floor = ShardRidgeBlock.floor(level, new Vec3(p.getX(), over.y, p.getZ()));
             if (floor != null && p.getY() < floor.getY() - 0.5) continue; // something over them takes the rain
-            p.hurt(her.damageSources().mobAttack(her), PLUCK_DAMAGE);
+            p.hurt(BossDamage.blow(her, "splinter_matriarch_pluck"), PLUCK_DAMAGE);
         }
         for (Vec3 p : shadow) {
             level.sendParticles(FX.get("shard"), p.x, p.y + 2.5, p.z, 3, PLUCK_HALF * 0.5, 1.0, PLUCK_HALF * 0.5, 0.05);

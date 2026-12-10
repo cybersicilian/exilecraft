@@ -89,7 +89,7 @@ final class OrreryBlows {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class,
                 new AABB(c, c).inflate(SWEEP_OUTER, 4.0, SWEEP_OUTER).move(0.0, 1.5, 0.0), orrery::canStrike)) {
             if (!arc.contains(e.position()) || Math.abs(e.getY() - c.y) > 3.5) continue;
-            if (!e.hurt(orrery.damageSources().mobAttack(orrery), damage)) continue;
+            if (!e.hurt(BossDamage.blow(orrery, "gale_orrery_sweep"), damage)) continue;
             Vec3 out = new Vec3(e.getX() - c.x, 0.0, e.getZ() - c.z);
             out = out.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, yaw) : out.normalize();
             Vec3 round = new Vec3(-out.z, 0.0, out.x); // the ring swings from its coiled side, round to the other
@@ -147,7 +147,7 @@ final class OrreryBlows {
                 new AABB(ground, ground).inflate(DOWN_RADIUS, 0.0, DOWN_RADIUS).expandTowards(0.0, 4.0, 0.0)
                         .move(0.0, -1.0, 0.0), orrery::canStrike)) {
             if (Mth.square(e.getX() - ground.x) + Mth.square(e.getZ() - ground.z) > DOWN_RADIUS * DOWN_RADIUS) continue;
-            if (!e.hurt(orrery.damageSources().mobAttack(orrery), damage)) continue;
+            if (!e.hurt(BossDamage.blow(orrery, "gale_orrery_slam"), damage)) continue;
             Vec3 out = new Vec3(e.getX() - ground.x, 0.0, e.getZ() - ground.z);
             out = out.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, orrery.getYRot()) : out.normalize();
             e.push(out.x * 1.3, 0.45, out.z * 1.3);

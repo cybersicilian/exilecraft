@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.mossback;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import java.util.HashSet;
 import java.util.Set;
@@ -95,9 +96,9 @@ public class MossbackCog extends BossShot {
         if (!(level() instanceof ServerLevel level) || !(result.getEntity() instanceof Player p)) return;
         hit.add(p.getUUID());
         if (getOwner() instanceof MossbackEngineEntity engine) {
-            engine.strike(p, MossbackCogToss.COG, heading, 0.4);
+            engine.strike(p, "mossback_engine_cog", MossbackCogToss.COG, heading, 0.4);
         } else {
-            p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
+            p.hurt(BossDamage.shot(this, getOwner(), "mossback_engine_cog"), ORPHAN_DAMAGE);
         }
         level.sendParticles(MossbackRig.fx(MossbackRig.P_SPARK), p.getX(), p.getY() + 0.5, p.getZ(), 8, 0.3, 0.3, 0.3, 0.1);
         MossbackRig.sound(level, p.position(), "cog_hit", 1.0F, 1.0F);
