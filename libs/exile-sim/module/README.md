@@ -16,10 +16,16 @@ tables, reducers and views over [rules](../rules/README.md). Not part of the Gra
 | `do_deed(world, id, act)` | What a player did, for the next season. An id counts once |
 | `turn(world, turn, report)` | Turns the next season, on the towns reported or on the rules' own. A report `{"economy": name, "lands": {town: land}, "near": [town]}` turns it on the economy's own towns in those lands (#1845, `towns.rs`). A turn already taken counts once |
 | `look(world, from, to)` | Puts up to 400 past seasons in the caller's `my_seasons` |
+| `story_plan(world, player)` | Plans questlines over the world's own history (`story::plan_for`, seeded): the world's plan when `player` is empty, else that character's, with their ties and memory. Replaces that plan's row ([#2437](https://github.com/cybersicilian/exilecraft/issues/2437), `story.rs`) |
+| `story_told(world, player, questline)` | A questline of the character's plan (or the world's) was told to them: it joins their memory and the world's, so later plans vary |
+| `story_end(world, player, questline, ending)` | The character ended a planned questline by that ending's key: ties after it (`story::ties`) and its deeds, with any oath broken, in their renown and epithet |
+| `story_reply(world, player, story, chosen, deeds, rewards)` | An event's reply (still the Java's, #2434) lands as an ending does: its deeds and rewards as JSON lists |
+| `story_pace(world, steps)` | What the game heard at its places, in order: `[{"place", "heard": {"@type": "Seen", "day"} / "Blow" (blow, id) / "Hurt" (amount) / "Relieved"}]`, at most 512 |
 | `speak(contract)` | Refused, with what to update, when this module does not serve the game's contract. The public `sim_contract` row holds the contract and every system (`contract.rs`, the rules crate's `simcore::contract`) |
 
 Tables are private. The views `my_worlds`, `my_ledgers` and `my_seasons` show an identity its own worlds and nothing of
-anyone else's. A season is one row, its events as JSON. Every refusal is a reducer error (HTTP 530 and the reason).
+anyone else's; `my_story_plans`, `my_story_ties` (ties, renown and memory per character) and `my_story_tensions` (each
+place's tension, whether its rest is over, and its hurt) do the same for the story. A season is one row, its events as JSON. Every refusal is a reducer error (HTTP 530 and the reason).
 
 The game's half is `rules.sim` in `libs/exile-rules` (`SimClient`, `SpacetimeLink`) and Exile Core's `sim` package
 (`ExileServices.sim()`, `SimEvents`). An identity is made for each world and its token kept in the world's save

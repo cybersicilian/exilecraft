@@ -9,6 +9,7 @@ use exile_sim_rules::realm::model::RealmState;
 use exile_sim_rules::realm::turn;
 use exile_sim_rules::realm::world::{CompanyView, Land, PlayerOrder, Shock, SiegeOutcome, TieView, TownView, WorldView};
 use exile_sim_rules::simcore::realm_towns::{self, Held, Loss};
+use exile_sim_rules::story::StoryWorld;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::sync::Arc;
@@ -123,6 +124,11 @@ impl Sim {
         let events = history::season(&mut self.state, &mut self.view, &self.config, &self.geo);
         let losses = realm_towns::losses(&seats, &events, &shocks, &fought);
         Ok((to(&events), losses))
+    }
+
+    /// The story's view of this world (#2437): its records as they stand, and `history`, every season's events so far.
+    pub fn story<R>(&self, history: &[RealmEvent], f: impl FnOnce(&StoryWorld) -> R) -> R {
+        f(&StoryWorld::new(&self.state, &self.view, &self.geo, &self.config, history))
     }
 
     /// The world's seed, for the season's dice in the economy's rows.

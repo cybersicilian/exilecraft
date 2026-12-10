@@ -1,6 +1,7 @@
 """Holds a running module (./local.sh) to what #1755 asks of it: a world's history and sites, a season turned, a deed
 that counts once, a rewind, and worlds no one else can see. The history must be the golden one, event by event. Then
-the sim core's promises (#2327): the contract it publishes and speaks, and a season turned on the economy's towns."""
+the sim core's promises (#2327): the contract it publishes and speaks, and a season turned on the economy's towns. Then
+the story's (#2437): plans, ties and the pace over the world's own history."""
 import gzip, json, os, time, urllib.error, urllib.request
 
 URL, DB = os.environ["EXILE_SIM_URL"], os.environ["EXILE_SIM_DB"]
@@ -60,7 +61,7 @@ contract = a.rows("sim_contract")
 assert len(contract) == 1, contract
 newest, oldest = contract[0]["contract"], contract[0]["oldest"]
 systems = {s["name"]: s for s in json.loads(contract[0]["systems"])}
-assert {"history", "realm", "seasons", "economy", "factory"} <= systems.keys(), sorted(systems)
+assert {"history", "realm", "seasons", "economy", "factory", "story"} <= systems.keys(), sorted(systems)
 assert "turn" in systems["realm"]["calls"] and "econ_push" in systems["economy"]["calls"], systems
 a.ok("speak", newest)
 a.ok("speak", oldest)
@@ -155,12 +156,32 @@ assert town is not None, f"land {land}'s seat {seat} is not in the view after th
 assert abs(town["population"] - held) <= 3 + held // 10, (town, held)
 print(f"a season on the economy: land {land}'s seat {seat} holds {town['population']} (the economy's towns: {held})")
 
+# The story (#2437): the world's plan and a character's, a questline told and ended, and a place's pace.
+me = "00000000-0000-0000-0000-000000001756"
+a.ok("story_plan", wid, "")
+a.ok("story_plan", wid, me)
+plans = {p["player"]: json.loads(p["plan"]) for p in a.rows("my_story_plans")}
+assert set(plans) == {"", me} and plans[""]["questlines"], sorted(plans)
+q = next(q for q in plans[me]["questlines"] if q["endings"])
+a.ok("story_told", wid, me, q["id"])
+a.ok("story_end", wid, me, q["id"], q["endings"][0]["key"])
+print("an ending the questline lacks:", a.refused("story_end", wid, me, q["id"], "story.no.such.end"))
+print("ties without a character:", a.refused("story_end", wid, "", q["id"], q["endings"][0]["key"]))
+told = {t["player"]: json.loads(t["told"]) for t in a.rows("my_story_ties")}
+assert told[me][0]["questline"] == q["id"] and told[""][0]["questline"] == q["id"], told
+a.ok("story_pace", wid, json.dumps([{"place": "town:1", "heard": {"@type": "Seen", "day": 1}},
+                                    {"place": "town:1", "heard": {"@type": "Blow", "blow": "RAID", "id": "r1"}}]))
+tension = a.rows("my_story_tensions")
+assert len(tension) == 1 and not tension[0]["rested"], tension
+print(f"the story: {len(plans['']['questlines'])} questlines for the world, {len(plans[me]['questlines'])} for one")
+
 # Someone else sees nothing and changes nothing.
 assert b.rows("my_worlds") == b.rows("my_ledgers") == b.rows("my_seasons") == []
+assert b.rows("my_story_plans") == b.rows("my_story_ties") == b.rows("my_story_tensions") == []
 for reducer, *args in [("turn", wid, n + 6, ""), ("open", wid, n), ("look", wid, 1, 2), ("do_deed", wid, "x", order)]:
     assert "no such world" in b.refused(reducer, *args)
 print("a slice from outside:", b.refused("run_slice", {"id": 0, "scheduled_at": {"Time": 0}, "world": wid})[:90])
-for table in ["world", "ground", "ledger", "season", "deed", "slice"]:
+for table in ["world", "ground", "ledger", "season", "deed", "slice", "story_plans", "story_ties", "story_tensions"]:
     status, body = b.send(f"/v1/database/{DB}/sql", f"SELECT * FROM {table}")
     assert status != 200, f"{table} is readable"
 b.ok("create_world", "wake", json.dumps(spec))  # the same name is another world

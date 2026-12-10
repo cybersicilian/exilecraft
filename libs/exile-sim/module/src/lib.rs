@@ -1,13 +1,15 @@
 //! A server's world database (docs/spacetime.md): one per game server, named `exile-<uuid>`, holding its worlds'
 //! history and politics (here) and their economy (`econ`). Each world is owned by the identity that made it, and only
 //! that identity can read or change its history: those tables are private and the views show a caller its own rows.
-//! The rules are `exile-sim-rules`; here are only rows, who may write them, and when.
+//! The rules are `exile-sim-rules`; here are only rows, who may write them, and when. The story director, ties and pace
+//! over a world's history are `story` (#2437).
 
 mod contract;
 mod econ;
 mod rows;
 mod seasons;
 mod sim;
+mod story;
 mod towns;
 
 use rows::{Admitted, Deed, Gate, Ground, Ledger, Season, Slice, World};
@@ -174,6 +176,7 @@ pub fn open(ctx: &ReducerContext, world: u64, turn: i32) -> Result<(), String> {
     for d in ctx.db.deed().by_turn().filter((w.id, turn..)).collect::<Vec<_>>() {
         ctx.db.deed().id().delete(d.id);
     }
+    story::rewound(ctx, w.id, turn);
     w.turn = turn;
     w.opened = rows::OWN_TURN;
     w.show(1, 0);

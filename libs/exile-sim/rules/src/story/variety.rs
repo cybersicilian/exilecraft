@@ -8,12 +8,13 @@ use super::refs::Ref;
 use super::tellings;
 use super::world::StoryWorld;
 use crate::realm::model::SiteKind;
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// What makes a questline feel like one already told: its kind (an order line's is its crisis's), shape, tenor,
 /// mood, the verbs its roads end in, what started it, the kind of storied place it goes to and the part its reversal
 /// turns on.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Signature {
     pub kind: Archetype,
     pub shape: ArcShape,
@@ -92,8 +93,8 @@ fn shared(a: &BTreeSet<Verb>, b: &BTreeSet<Verb>) -> f64 {
     if any == 0 { 1.0 } else { a.intersection(b).count() as f64 / any as f64 }
 }
 
-/// A questline told: to a character, or in the world.
-#[derive(Debug, Clone, PartialEq)]
+/// A questline told: to a character, or in the world. Kept as rows by the SpacetimeDB module (#2437).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Told {
     pub questline: String,
     pub signature: Signature,
@@ -101,7 +102,7 @@ pub struct Told {
 }
 
 /// What has been told, oldest first: the character's last [`Memory::CHARACTER`], the world's last [`Memory::WORLD`].
-#[derive(Debug, Clone, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Memory {
     pub character: Vec<Told>,
     pub world: Vec<Told>,

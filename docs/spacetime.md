@@ -232,10 +232,13 @@ fixtures the Java prints, before any Java is deleted.
    (`tests/story.rs`, `StoryGoldenTest`). **The pace too** (`story::pace`, 2026-12-06), held to 24 seeded years of
    calls the Java's `Pacing` printed (`tests/pace.rs`, `PaceGoldenTest`), and adapting open questlines (`story::adapt`,
    #2432), held to the Java's adaptations at the same cuts. **Ties and renown too** (`story::ties`, #2433,
-   2026-12-09: `Bonds`, `Renown`, `Epithet`), held to the Java's ties at the same cuts (`tests/ties.rs`). Left, each
+   2026-12-09: `Bonds`, `Renown`, `Epithet`), held to the Java's ties at the same cuts (`tests/ties.rs`). **And they
+   run in the module** (#2437, 2026-12-09): `story_plan` plans over a world's own seasons, `story_told`, `story_end`
+   and `story_reply` keep each character's memory, ties and renown, `story_pace` keeps each place's tension, read
+   back through `my_story_plans`, `my_story_ties`, `my_story_tensions` (the `story` system in the contract). Left, each
    its own issue: events and letters with the finders that read ties, `Rivalries`, `Passings`, `Echoes` (#2434, after
-   #1698), delves and the facts' wording (#2435), Skald's IR interpreter (#2436), the module's reducer and view
-   (#2437), moving Legends, Wilderness and Core off the Java (#2438) and deleting it (#2439).
+   #1698), delves and the facts' wording (#2435), Skald's IR interpreter (#2436), moving Legends, Wilderness and Core
+   off the Java, which is where the game first calls these (#2438), and deleting it (#2439).
 5. **Automation** (M): line hand-over, rates and stocks as rows, trade reading them. [#1757](https://github.com/cybersicilian/exilecraft/issues/1757)
    The database half is done (2026-12-04): the rules crate's `factory` (Manifold's `LineReplay` over a whole line) and
    `factory_hand` / `factory_take` in the economy module, run with each world's clock and shown on the economy page.

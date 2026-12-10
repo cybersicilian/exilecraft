@@ -67,6 +67,11 @@ pub const SYSTEMS: &[System] = &[
         name: "factory", driver: Driver::Clock, every: 100, calls: &["factory_hand", "factory_take"],
         reads: &["factory_line", "factory_store", "factory_stage", "factory_belt"], rules: "factory",
     },
+    System {
+        name: "story", driver: Driver::Game, every: 0,
+        calls: &["story_plan", "story_told", "story_end", "story_reply", "story_pace"],
+        reads: &["my_story_plans", "my_story_ties", "my_story_tensions"], rules: "story",
+    },
 ];
 
 /// The contract as the module publishes it.
