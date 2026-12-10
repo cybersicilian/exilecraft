@@ -1,0 +1,18 @@
+[package]
+name = "annal-wasm"
+description = "The tier 1 fixture as a WebAssembly module, for the in-JVM (Chicory) byte comparison and benchmark of U0."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 1
+may = ["annal-det", "annal-store"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }

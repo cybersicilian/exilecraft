@@ -1,0 +1,24 @@
+import Base
+import ./model.curve as M
+
+# TIER 1 (KERNEL) LAWS. DRAFT FOR IAN'S REVIEW: none is accepted until he says so.
+# Strength of each, per the paper: proven over this model, conformed by vectors every build must match, or
+# guarded by an audit of real archives.
+#
+# K1 Append-only: opening a log after any append yields the earlier rows unchanged as a prefix.   [conformed: annal-store tests]
+# K2 State is the fold: the state after appending an event is one step from the state before.    [proven below: fold_snoc]
+# K3 Hash chain: a segment that is altered, missing or out of order does not open.                [conformed: an_altered_history_does_not_open]
+# K4 Injective encoding: two values share a byte form only if they are equal, and every accepted
+#    byte string is the one the encoder writes.                                                   [conformed: encoding_is_injective_both_ways]
+# K5 Exact share splitting: the shares of a split sum to the whole; a zero weight gets zero.     [conformed: shares_return_the_whole]
+# K6 A torn tail keeps every whole row and loses only the torn one.                               [conformed: a_torn_tail_keeps_every_whole_row]
+# K7 References point backward: no row names a cause at or after itself.                          [conformed: Row::check]
+# K8 Same seed, same bytes, native and WebAssembly.                                               [conformed: U0 fixture digest]
+# Still to state (U1): atomic manifest, snapshot round trip, cull only at zero references,
+# compaction preserves results, branch isolation.
+
+law fold_snoc:
+  for xs: List<Nat>
+  for s: Nat
+  for e: Nat
+  {M.fold(M.snoc(xs, e), s) == M.step(M.fold(xs, s), e) : Nat}
