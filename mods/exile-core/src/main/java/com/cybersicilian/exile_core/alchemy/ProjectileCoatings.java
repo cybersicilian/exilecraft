@@ -1,13 +1,16 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Function;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
@@ -39,10 +42,14 @@ import org.jetbrains.annotations.Nullable;
  *   <li>A thrown weapon (a trident) spends the charge from itself and keeps the rest.</li>
  *   <li>Rounds that are not vanilla projectiles (NTGL's, Create: Gunsmithing's runtime) are read by a {@link #reader}
  *       the gun compat registers; Iron's Arms' bullets are vanilla projectiles.</li>
+ *   <li>Poisoner (Throwing, #2929): a Poisoner's coating on a blade that already carries a different one goes on as its
+ *       second coating ({@link AlchemyRegistry#COATING_SECOND}). A throw carries a charge of each and its hit applies
+ *       both; a melee blow bites with the first only. When the first runs dry the second takes its place.</li>
  * </ul>
  */
 public final class ProjectileCoatings {
-    static final String KEY = "exile_coating";
+    static final String KEY = "exile_coating", KEY_SECOND = "exile_coating_second";
+    public static final String POISONER = "throwing.poisoner";
     /** Iron's Arms' guns, by its own tag; Create: Gunsmithing's are {@code exile_core:weapons/guns}. */
     static final TagKey<Item> GUNS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "weapons/guns")),
             IRONS_GUNS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("irons_artifice", "guns"));
@@ -70,18 +77,44 @@ public final class ProjectileCoatings {
 
     /** The coating a shot carries, or null. */
     @Nullable
-    public static AlchemyComponents.Coating carried(@Nullable Entity shot) {
-        if (shot == null || !shot.getPersistentData().contains(KEY)) return null;
-        return AlchemyComponents.Coating.CODEC.parse(NbtOps.INSTANCE, shot.getPersistentData().get(KEY)).result().orElse(null);
+    public static AlchemyComponents.Coating carried(@Nullable Entity shot) { return read(shot, KEY); }
+
+    /** The second coating a Poisoner's thrown blade carries, or null. */
+    @Nullable
+    public static AlchemyComponents.Coating carriedSecond(@Nullable Entity shot) { return read(shot, KEY_SECOND); }
+
+    @Nullable
+    private static AlchemyComponents.Coating read(@Nullable Entity shot, String key) {
+        if (shot == null || !shot.getPersistentData().contains(key)) return null;
+        return AlchemyComponents.Coating.CODEC.parse(NbtOps.INSTANCE, shot.getPersistentData().get(key)).result().orElse(null);
     }
 
-    static void put(Entity shot, @Nullable AlchemyComponents.Coating c) {
+    static void put(Entity shot, @Nullable AlchemyComponents.Coating c) { put(shot, KEY, c); }
+
+    private static void put(Entity shot, String key, @Nullable AlchemyComponents.Coating c) {
         if (c == null || c.hits() <= 0) {
-            shot.getPersistentData().remove(KEY);
+            shot.getPersistentData().remove(key);
             return;
         }
         Tag t = AlchemyComponents.Coating.CODEC.encodeStart(NbtOps.INSTANCE, c).result().orElse(null);
-        if (t != null) shot.getPersistentData().put(KEY, t);
+        if (t != null) shot.getPersistentData().put(key, t);
+    }
+
+    /**
+     * Rubs a coating on {@code weapon}. A Poisoner's coating on a blade (not ammo, not a launcher) that already carries
+     * a different one goes on as its second, replacing any second it had; otherwise it is the weapon's one coating.
+     */
+    static void coat(Player p, ItemStack weapon, AlchemyComponents.Coating c) {
+        AlchemyComponents.Coating first = weapon.get(AlchemyRegistry.COATING.get());
+        boolean blade = !weapon.is(ItemTags.ARROWS) && !launcher(weapon);
+        if (first != null && !first.effect().equals(c.effect()) && blade
+                && p instanceof ServerPlayer sp && ExileSkills.has(sp, POISONER)) {
+            weapon.set(AlchemyRegistry.COATING_SECOND.get(), c);
+            return;
+        }
+        weapon.set(AlchemyRegistry.COATING.get(), c);
+        AlchemyComponents.Coating second = weapon.get(AlchemyRegistry.COATING_SECOND.get());
+        if (second != null && second.effect().equals(c.effect())) weapon.remove(AlchemyRegistry.COATING_SECOND.get());
     }
 
     /** The coating that bites in {@code source}: the weapon's on a melee blow, the shot's on a ranged one. */
@@ -99,6 +132,7 @@ public final class ProjectileCoatings {
         for (Function<Entity, Shot> r : READERS) {
             Shot s = r.apply(shot);
             if (s == null) continue;
+            put(shot, KEY_SECOND, takeSecond(shot));   // before the first, which would promote the second if it ran dry
             put(shot, take(shot, s));
             return;
         }
@@ -131,12 +165,32 @@ public final class ProjectileCoatings {
         return null;
     }
 
-    /** Takes one charge off a coated stack; returns the coating as it was. */
+    /** A thrown blade's second coating: one charge off it for the shot, or null (ammo and launchers carry none). */
+    @Nullable
+    private static AlchemyComponents.Coating takeSecond(Entity shot) {
+        if (!(shot instanceof AbstractArrow a)) return null;
+        ItemStack pickup = a.getPickupItemStackOrigin();
+        if (pickup.is(ItemTags.ARROWS) || !pickup.has(AlchemyRegistry.COATING_SECOND.get())) return null;
+        return one(spend(pickup, AlchemyRegistry.COATING_SECOND.get()));
+    }
+
+    /** Takes one charge off a coated stack; returns the coating as it was. A spent first coating gives way to the second. */
     static AlchemyComponents.Coating spend(ItemStack s) {
-        AlchemyComponents.Coating c = s.get(AlchemyRegistry.COATING.get());
+        AlchemyComponents.Coating c = spend(s, AlchemyRegistry.COATING.get());
+        AlchemyComponents.Coating second = s.get(AlchemyRegistry.COATING_SECOND.get());
+        if (c != null && !s.has(AlchemyRegistry.COATING.get()) && second != null) {
+            s.set(AlchemyRegistry.COATING.get(), second);
+            s.remove(AlchemyRegistry.COATING_SECOND.get());
+        }
+        return c;
+    }
+
+    @Nullable
+    private static AlchemyComponents.Coating spend(ItemStack s, DataComponentType<AlchemyComponents.Coating> slot) {
+        AlchemyComponents.Coating c = s.get(slot);
         if (c == null) return null;
-        if (c.hits() <= 1) s.remove(AlchemyRegistry.COATING.get());
-        else s.set(AlchemyRegistry.COATING.get(), new AlchemyComponents.Coating(c.effect(), c.grade(), c.hits() - 1, c.maxHits()));
+        if (c.hits() <= 1) s.remove(slot);
+        else s.set(slot, new AlchemyComponents.Coating(c.effect(), c.grade(), c.hits() - 1, c.maxHits()));
         return c;
     }
 
@@ -144,15 +198,23 @@ public final class ProjectileCoatings {
         return c == null ? null : new AlchemyComponents.Coating(c.effect(), c.grade(), 1, c.maxHits());
     }
 
-    /** A coated shot's hit: the oil smears on and does its work, as a coated blade's does, and the charge is spent. */
+    /**
+     * A coated shot's hit: the oil smears on and does its work, as a coated blade's does, and the charge is spent. A
+     * Poisoner's blade carries two, and both bite.
+     */
     private static void onDamage(LivingDamageEvent.Post e) {
         LivingEntity victim = e.getEntity();
         Entity shot = e.getSource().getDirectEntity();
         if (victim.level().isClientSide() || shot == null || shot == e.getSource().getEntity()) return;
-        AlchemyComponents.Coating c = carried(shot);
+        bite(e, victim, shot, KEY);
+        bite(e, victim, shot, KEY_SECOND);
+    }
+
+    private static void bite(LivingDamageEvent.Post e, LivingEntity victim, Entity shot, String key) {
+        AlchemyComponents.Coating c = read(shot, key);
         if (c == null) return;
         AlchemyEffects.coatingHit(victim, c);
         if (e.getSource().getEntity() instanceof LivingEntity shooter) OilVerbs.hit(shooter, victim, c);
-        put(shot, new AlchemyComponents.Coating(c.effect(), c.grade(), c.hits() - 1, c.maxHits()));
+        put(shot, key, new AlchemyComponents.Coating(c.effect(), c.grade(), c.hits() - 1, c.maxHits()));
     }
 }

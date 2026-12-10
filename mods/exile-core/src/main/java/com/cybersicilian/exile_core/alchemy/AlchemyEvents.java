@@ -83,9 +83,7 @@ public final class AlchemyEvents {
             if (coating != null) {
                 AlchemyEffects.coatingHit(victim, coating);
                 OilVerbs.hit(attacker, victim, coating);
-                if (coating.hits() <= 1) weapon.remove(AlchemyRegistry.COATING.get());
-                else weapon.set(AlchemyRegistry.COATING.get(), new AlchemyComponents.Coating(coating.effect(), coating.grade(),
-                        coating.hits() - 1, coating.maxHits()));
+                ProjectileCoatings.spend(weapon);   // a spent coating gives way to a Poisoner's second (#2929)
             }
             if (victim instanceof ServerPlayer p && !e.getSource().is(DamageTypeTags.IS_EXPLOSION)) {
                 int bramble = AlchemyEffects.level(p, "bramble");

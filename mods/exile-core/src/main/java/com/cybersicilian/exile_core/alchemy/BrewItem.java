@@ -101,7 +101,7 @@ public class BrewItem extends Item {
                     AlchemyComponents.BrewEffect e = brew.effects().get(0);
                     AlchemyTables.EffectSpec spec = AlchemyTables.effect(e.id());
                     int hits = AlchemyPotency.hits(spec == null ? 20 : spec.hits(), e.grade(), stats.hitsMult(), AlchemyEffects.CFG);
-                    weapon.set(AlchemyRegistry.COATING.get(), new AlchemyComponents.Coating(e.id(), e.grade(), hits, hits));
+                    ProjectileCoatings.coat(player, weapon, new AlchemyComponents.Coating(e.id(), e.grade(), hits, hits));   // Poisoner: a second (#2929)
                     level.playSound(null, player.blockPosition(), SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.PLAYERS, 0.8f, 1.2f);
                 }
                 consume(player, stack);

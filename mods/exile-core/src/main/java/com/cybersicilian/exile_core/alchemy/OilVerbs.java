@@ -65,10 +65,13 @@ public final class OilVerbs {
         target.level().broadcastEntityEvent(target, (byte) 30);   // the shield-break sound
     }
 
+    private static boolean silver(AlchemyComponents.Coating c) { return c != null && c.effect().equals("silver_oil"); }
+
     @SubscribeEvent
     public void onIncoming(LivingIncomingDamageEvent e) {
         AlchemyComponents.Coating c = ProjectileCoatings.biting(e.getSource());   // a blade's, or a coated shot's
-        if (c != null && c.effect().equals("silver_oil")
+        AlchemyComponents.Coating second = ProjectileCoatings.carriedSecond(e.getSource().getDirectEntity());   // Poisoner (#2929)
+        if ((silver(c) || silver(second))
                 && (e.getEntity().getType().is(EntityTypeTags.UNDEAD) || com.cybersicilian.exile_core.forms.Forms.silverBane(e.getEntity()))) {
             e.setAmount(e.getAmount() * SILVER);
             e.getEntity().getPersistentData().putLong(com.cybersicilian.exile_core.skills.WerewolfHunt.SILVER_STRUCK, e.getEntity().level().getGameTime());   // Silverscar (#2421)

@@ -45,13 +45,16 @@ public final class AlchemyClient {
                 AlchemyRegistry.FLASK.get(), AlchemyRegistry.DRAUGHT.get(), AlchemyRegistry.COATING_VIAL.get()));
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
             MortarItem.groundTooltip(e.getItemStack(), e.getToolTip());
-            AlchemyComponents.Coating c = e.getItemStack().get(AlchemyRegistry.COATING.get());
-            if (c != null) {
-                e.getToolTip().add(Component.translatable("exile_core.alchemy.coated",
-                        Component.translatable("exile_core.alchemy.effect." + c.effect()), c.hits(), c.maxHits())
-                        .withStyle(ChatFormatting.GOLD));
-            }
+            coated(e, e.getItemStack().get(AlchemyRegistry.COATING.get()));
+            coated(e, e.getItemStack().get(AlchemyRegistry.COATING_SECOND.get()));   // a Poisoner's second (#2929)
         });
+    }
+
+    private static void coated(ItemTooltipEvent e, AlchemyComponents.Coating c) {
+        if (c == null) return;
+        e.getToolTip().add(Component.translatable("exile_core.alchemy.coated",
+                Component.translatable("exile_core.alchemy.effect." + c.effect()), c.hits(), c.maxHits())
+                .withStyle(ChatFormatting.GOLD));
     }
 
     private static final ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still"),

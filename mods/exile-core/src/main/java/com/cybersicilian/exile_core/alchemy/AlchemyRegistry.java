@@ -45,6 +45,10 @@ public final class AlchemyRegistry {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<AlchemyComponents.Coating>> COATING =
             COMPONENTS.registerComponentType("alchemy_coating",
                     b -> b.persistent(AlchemyComponents.Coating.CODEC).networkSynchronized(AlchemyComponents.Coating.STREAM));
+    /** A blade's second coating, which only a Poisoner (Throwing) puts on and only a throw carries (#2929). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<AlchemyComponents.Coating>> COATING_SECOND =
+            COMPONENTS.registerComponentType("alchemy_coating_second",
+                    b -> b.persistent(AlchemyComponents.Coating.CODEC).networkSynchronized(AlchemyComponents.Coating.STREAM));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<AlchemyComponents.Card>> CARD =
             COMPONENTS.registerComponentType("alchemy_card",
                     b -> b.persistent(AlchemyComponents.Card.CODEC).networkSynchronized(AlchemyComponents.Card.STREAM));
