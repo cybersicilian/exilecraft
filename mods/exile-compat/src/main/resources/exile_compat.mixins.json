@@ -69,6 +69,7 @@
     "viaromana.SignWarpOffMixin",
     "viaromana.ServerWarpOffMixin",
     "trmt.ChartedRoadHoldsMixin",
+    "werewolves.LocalNightMixin",
     "zeta.SharedWrapperMixin"
   ],
   "client": [

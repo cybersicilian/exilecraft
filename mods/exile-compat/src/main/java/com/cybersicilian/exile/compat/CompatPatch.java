@@ -317,6 +317,12 @@ public enum CompatPatch {
      */
     TRMT_CHARTED_ROADS("ChartedRoadHoldsMixin", null, Mods.TRMT, Mods.EXILE_COMMONS, Mods.VIA_ROMANA),
     /**
+     * Werewolves' night and full moon read the sun over the ticked place, not the world clock (#3057;
+     * {@code werewolves.LocalNightMixin}, {@code afflictions.LocalNight}). Vampirism's sun already does: its
+     * {@code Helper.isDay} reads {@code getTimeOfDay}, which Exile Core localizes. The GameTest needs Exile Core too.
+     */
+    WEREWOLVES_LOCAL_NIGHT("LocalNightMixin", null, Mods.WEREWOLVES, Mods.EXILE_CORE),
+    /**
      * Every Compat builds its dedicated tab's default stacks only for that tab's own contents event, not for every tab's
      * ({@code everycomp.DedicatedTabOnlyMixin}; slow Creative opens, #3076, #3082).
      */
@@ -408,6 +414,7 @@ public enum CompatPatch {
         public static final String GRAVESTONE = "gravestone";
         public static final String MINETORIO = "minetorio";
         public static final String DUSTY_DECORATIONS = "dustydecorations";
+        public static final String WEREWOLVES = "werewolves";
 
         public static final String EVERY_COMPAT = "everycomp";
         public static final String MOONLIGHT = "moonlight";

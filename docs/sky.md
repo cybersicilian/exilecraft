@@ -86,6 +86,10 @@ Ian's card: "Local sun drives the game".
   night to come, as in vanilla.
 - **Phantoms** skip vanilla's world-wide darkness gate and come only where it is dark over the player (vanilla's
   darkness 5).
+- **Afflictions.** Vampirism's sun burn reads the time of day, so it is local already. Werewolves' night and full
+  moon read the world clock; Exile Compat's `werewolves.LocalNightMixin` (`afflictions/LocalNight`, #3057) puts them
+  on the time of day too (the sun below the horizon), with the moon's phase the world's, as for our own werewolf
+  form. `LocalNightGameTest` checks both at a night column and a day column at one clock.
 - **Client.** The camera's sky is worked out once per tick and chunk (`sky/client/ClientSky`); every colour and light
   level reads it, and the sky renderer turns the sun, moon and stars by its frame.
 
