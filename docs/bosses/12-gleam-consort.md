@@ -111,7 +111,7 @@ Server-driven: entity events from 70 (this entity's own id space, as the Keeper 
 
 | Name | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
-| drift | STATE DRIFT (loop) | 60 | Body bobs 1 px, core spins 6°/tick, top plates breathe 0.5 px |
+| glide (drift) | STATE DRIFT (loop) | 60 | Body bobs 1 px, core spins 6°/tick, top plates breathe 0.5 px |
 | fan_charge | event 70 | 25 | Doors and the front of the top plates lift 4 px and tilt 15° toward the target. Spikes brighten |
 | fan_release | event 71 | 6 | Body recoils 2 px back |
 | rise | event 72 | 20 | Drips swing down, side plates fold 20° in |

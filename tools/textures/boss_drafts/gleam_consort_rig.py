@@ -45,6 +45,8 @@ def fit_materials(materials: dict) -> dict:
     for bone, spec in materials.items():
         if isinstance(spec, dict) and "same" in spec and "material" not in spec:
             src = materials[spec["same"]]
+            while "material" not in src and "same" in src:  # a twin of a twin: follow the chain to a look
+                src = materials[src["same"]]
             spec = {**{k: v for k, v in src.items() if k != "same"}, "same": spec["same"]}
         out[bone] = spec
     return out

@@ -25,8 +25,8 @@ public final class ConsortFinisher {
     public static final BossFinisher.Spec SPEC = new BossFinisher.Spec("gleam_consort", BossFinisher.Rung.LATE, RING,
             RING_FORWARD,
             BossFinisher.Grip.at(HOLD_FORWARD, HOLD_UP),
-            new BossFinisher.Clips(ConsortRig.SWALLOW_TELL, ConsortRig.DIGEST, ConsortRig.DIGEST_IMPACT, null, 0,
-                    ConsortRig.SPIT),
+            // its own clips (gleam_consort_moves.finishers): the doors slam at 8, the gel heaves at 6
+            new BossFinisher.Clips("finisher_mark", "finisher_seize", 8, "finisher_kill", 6, "finisher_break"),
             List.of(ConsortRig.DOOR_L, ConsortRig.DOOR_R),
             (level, at) -> {
                 level.sendParticles(ConsortRig.fx(ConsortRig.P_DROP), at.x, at.y + 0.5, at.z, 40, 0.8, 0.6, 0.8, 0.12);

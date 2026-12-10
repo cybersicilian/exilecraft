@@ -606,6 +606,28 @@
     "speed": 0.25
    }
   ],
+  "stagger": [
+   {
+    "t": 0,
+    "sound": "minecraft:entity.slime.squish",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 1.5,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:gleam_consort/enamel_chip",
+    "from": "plates",
+    "count": 6,
+    "spread": 0.6,
+    "speed": 0.2
+   }
+  ],
   "digest": [
    {
     "t": 0,
@@ -700,6 +722,114 @@
     "sound": "minecraft:block.amethyst_cluster.break",
     "volume": 2.0,
     "pitch": 0.4
+   }
+  ],
+  "finisher_mark": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 2.0,
+    "pitch": 0.9
+   },
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.iron_door.open",
+    "volume": 1.5,
+    "pitch": 0.6
+   },
+   {
+    "t": [
+     0.3,
+     1.1
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "mouth",
+    "every": 0.2,
+    "count": 2,
+    "spread": 0.6
+   },
+   {
+    "t": 1.1,
+    "particle": "exile_frontier:gleam_consort/chime_ring",
+    "from": "crown",
+    "count": 1
+   }
+  ],
+  "finisher_seize": [
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 2.5,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.4,
+    "sound": "minecraft:entity.slime.squish",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.4,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "doors",
+    "count": 16,
+    "spread": 0.4,
+    "speed": 0.2
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 2.5,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.slime.squish",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.0,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "doors",
+    "count": 16,
+    "spread": 0.4,
+    "speed": 0.2
+   },
+   {
+    "t": [
+     0.3,
+     1.2
+    ],
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "underside",
+    "every": 0.3,
+    "count": 2,
+    "spread": 1.2
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": 0.05,
+    "sound": "minecraft:block.iron_door.open",
+    "volume": 2.0,
+    "pitch": 0.8
+   },
+   {
+    "t": 0.1,
+    "sound": "minecraft:entity.slime.jump",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:gleam_consort/glaze_drop",
+    "from": "mouth",
+    "count": 20,
+    "spread": 0.4,
+    "speed": 0.35
    }
   ]
  }

@@ -16,6 +16,7 @@ leans out with ``(+x, +z)`` for ``spike_ne``, likewise. Moves are the file's axe
 from __future__ import annotations
 
 import json
+import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -452,6 +453,8 @@ def effects() -> dict:
                   fx([0, t(84)], "shard_glint", "core", every=0.25, count=2, spread=1.0, speed=0.05),
                   snd(t(85), "minecraft:block.amethyst_block.break", 3.0, 0.5),
                   fx(t(85), "glaze_drop", "underside", ground=1, ring=2.4, count=30, speed=0.25)],
+        "stagger": [snd(0, "minecraft:entity.slime.squish", 2.0, 0.6), snd(0, CHIME, 1.5, 0.6),
+                    fx(t(2), "enamel_chip", "plates", count=6, spread=0.6, speed=0.2)],
         "digest": [snd(0, CHIME, 2.0, 0.7), snd(t(14), "minecraft:block.iron_door.close", 2.5, 0.4),
                    snd(t(14), "minecraft:entity.slime.squish", 3.0, 0.4),
                    fx(t(14), "glaze_drop", "doors", count=16, spread=0.4, speed=0.2),
@@ -463,14 +466,32 @@ def effects() -> dict:
                   snd(t(58), "minecraft:block.amethyst_cluster.break", 2.0, 0.4)]}}
 
 
+def finishers(clips: dict) -> tuple[dict, dict]:
+    """Digested, its finisher (ConsortFinisher: seize 8, kill 6): the doors swing open (the mark), slam shut on the
+    player (the seize), and the gel heaves round its catch with the doors pinned shut (the kill); broken, the doors burst
+    open as in the spit and the body jolts back."""
+    release = fin.merge(fin.at(clips["spit"], s(9), ["door_l", "door_r", "mouth"]), body(dz=2, pitch=-6))
+    made, windows = fin.chain(clips, mark=("swallow_tell", 0.0, s(22)), seize=("digest", s(6), s(14)),
+                              kill=("digest", s(14), s(40)), kill_impact=s(20), grip=("door_l", "door_r"),
+                              release=release, broken=("spit", s(6), s(16)),
+                              labels=("the doors slam on them", "the gel heaves round them"))
+    drawn = made["finisher_seize"]["keys"][1]  # the doors flung wide before they slam, a draw the slam can read
+    drawn["pose"] = fin.merge(drawn["pose"], doors(92))
+    return made, windows
+
+
 def main() -> None:
     choreo = {"_doc": "Written by gleam_consort_moves.py; edit that, not this.", "model": MODEL, "fps": 20,
               "springs": springs(), "clips": {name: fn() for name, fn in CLIPS.items()}}
-    for name, path in ((choreo, MODEL + ".choreo.json"), (effects(), MODEL + ".effects.json")):
+    made, windows = finishers(choreo["clips"])
+    choreo["clips"].update(made)
+    fx = effects()
+    fx["clips"] = fin.with_windows(fx["clips"], windows)
+    for name, path in ((choreo, MODEL + ".choreo.json"), (fx, MODEL + ".effects.json")):
         with open(os.path.join(HERE, path), "w") as f:
             json.dump(name, f, indent=1)
             f.write("\n")
-    print(f"{MODEL}: {len(choreo['clips'])} clips, effects for {len(effects()['clips'])}")
+    print(f"{MODEL}: {len(choreo['clips'])} clips, effects for {len(fx['clips'])}")
 
 
 if __name__ == "__main__":
