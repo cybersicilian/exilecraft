@@ -36,6 +36,7 @@ public final class FossilRevivals {
 
     public static void init(IEventBus game) {
         game.addListener(EventPriority.HIGH, FossilRevivals::onJoin);
+        TroughFeeding.init();   // revived animals eat at the pack's troughs
     }
 
     private static void onJoin(EntityJoinLevelEvent e) {

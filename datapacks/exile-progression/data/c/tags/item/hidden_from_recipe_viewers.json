@@ -30638,14 +30638,6 @@
       "required": false
     },
     {
-      "id": "fossilslegacy:mammoth_dna",
-      "required": false
-    },
-    {
-      "id": "fossilslegacy:mammoth_embryo_syringe",
-      "required": false
-    },
-    {
       "id": "fossilslegacy:mammoth_spawn_egg",
       "required": false
     },

@@ -2303,13 +2303,13 @@
     },
     {
       "id": "fossilslegacy:mammoth_dna",
-      "act": 3,
-      "change": "hide"
+      "act": 5,
+      "change": "keep"
     },
     {
       "id": "fossilslegacy:mammoth_embryo_syringe",
-      "act": 3,
-      "change": "hide"
+      "act": 5,
+      "change": "keep"
     },
     {
       "id": "fossilslegacy:moa_dna",

@@ -830,8 +830,8 @@ fossilslegacy,fossilslegacy:raw_moa,,item,-,Never made: the Aether's moa owns th
 fossilslegacy,fossilslegacy:cooked_moa,,item,-,Never made: the Aether's moa owns the egg-hatched giant bird,,,,cut,datapack,mob:aether:moa,Rule 1: one mod per job
 fossilslegacy,fossilslegacy:raw_mammoth,,item,3,Never dropped: Legacy's mammoth is cut,,,,merge,datapack,naturalist:mammoth_meat,One mammoth (Naturalist)
 fossilslegacy,fossilslegacy:cooked_mammoth,,item,3,Never dropped: Legacy's mammoth is cut,,,,merge,datapack,naturalist:cooked_mammoth_meat,One mammoth (Naturalist)
-fossilslegacy,fossilslegacy:mammoth_dna,,item,3,Held back until frozen remains revive Naturalist's mammoth,,,,hide,datapack,mob:naturalist:mammoth,#2532 rewires the mammoth chain to naturalist:mammoth
-fossilslegacy,fossilslegacy:mammoth_embryo_syringe,,item,3,Held back until frozen remains revive Naturalist's mammoth,,,,hide,datapack,mob:naturalist:mammoth,#2532 rewires the mammoth chain to naturalist:mammoth
+fossilslegacy,fossilslegacy:mammoth_dna,,item,5,Frozen remains from the Tusk Steppe permafrost (Act 5) analysed; cultured into a host it is born a Naturalist mammoth calf,,,,keep,none,,The mammoth chain revives naturalist:mammoth (compat/fossils/FossilRevivals; #2532)
+fossilslegacy,fossilslegacy:mammoth_embryo_syringe,,item,5,Frozen remains from the Tusk Steppe permafrost (Act 5) analysed; cultured into a host it is born a Naturalist mammoth calf,,,,keep,none,,The mammoth chain revives naturalist:mammoth (compat/fossils/FossilRevivals; #2532)
 fossilslegacy,fossilslegacy:ancient_*,,item,-,Never made,,,,cut,datapack,Tinkers tools and armor of the same material,Rule 6: no non-Tinkers gear; an ancient prefab set is the gear family's call
 fossilslegacy,fossilslegacy:*_javelin,,item,-,Never made,,,,cut,datapack,tconstruct:javelin,Rule 6: no non-Tinkers gear; an ancient prefab set is the gear family's call
 fossilslegacy,fossilslegacy:broken_*_javelin,,item,-,Never made,,,,cut,datapack,tconstruct:javelin,Rule 6: no non-Tinkers gear; an ancient prefab set is the gear family's call
