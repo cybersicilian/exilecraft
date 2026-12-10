@@ -408,6 +408,10 @@ dependencies {
     // sit in a jar-in-jar, so sodiumApi unpacks it. Soft: only client/perf/SodiumBridge and SodiumPerfPage name Sodium,
     // client/perf/IrisBridge names Iris, each behind ModList.isLoaded.
     compileOnly 'maven.modrinth:YL57xq9U:KduFYu4t'
+    // Distant Horizons 3.4.1 (project uCdwusMi, version BoqqUsRP; LGPL-3.0), as pinned in pack/mods/: its public api
+    // (config overrides), so the act fog hides DH's far terrain while the fog is in. Soft: only
+    // progress/client/ActFogDh names it, behind ModList.isLoaded.
+    compileOnly 'maven.modrinth:uCdwusMi:BoqqUsRP'
     sodiumOuter 'maven.modrinth:AANobbMI:uMOpc5uV'
     compileOnly files(sodiumApiJar).builtBy('sodiumApi')
     compileOnly files(sodiumFrapiJar).builtBy('sodiumFrapi')

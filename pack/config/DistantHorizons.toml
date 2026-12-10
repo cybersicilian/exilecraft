@@ -8,6 +8,8 @@
 # Quality cap: the LOD radius is half DH's default (128 of 256 chunks, about 2 km) and the two quality keys DH says
 # cost memory sit at its LOW preset (DH's default is MEDIUM). Measuring its heap share with the smooth tour is the
 # open check (see docs/memory-budget.md).
+# Act fog (2026-12-10): while the act fog is in (overworld, Acts 0-4), Exile Core switches DH's drawing off through
+# its API, since everything DH draws lies past that fog; from Act 5 this file's settings apply unchanged.
 # Login chat (Ian, 2026-12-10: "so many messages on login!"): the mod-compatibility notice (Alex's Caves) and the
 # G1 notice are off. The pack picks G1 on purpose under the 8 GB cap, and Alex's Caves only changes fog inside its
 # cave biomes, where DH has nothing to draw. Both still go to the log. Generic rendering (DH's own clouds and
