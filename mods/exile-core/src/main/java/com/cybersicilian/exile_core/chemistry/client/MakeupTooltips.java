@@ -112,9 +112,14 @@ public final class MakeupTooltips {
 
     /** The chemistry line under the name: the ore's mineral, else the chemical's formula; {@code null} for neither. */
     static @Nullable Component subtitle(ItemStack stack) {
-        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        String id = id(stack);
         String text = minerals.getOrDefault(id, formulas.get(id));
         return text == null ? null : Component.literal(text).withStyle(ChatFormatting.GRAY);
+    }
+
+    /** The id whose row an item reads: its own, or a Seamless Ores variant's base ore (#3066). */
+    private static String id(ItemStack stack) {
+        return BuiltInRegistries.ITEM.getKey(com.cybersicilian.exile_core.compat.SeamlessOres.base(stack.getItem())).toString();
     }
 
     static int parseColor(String hex) {
@@ -127,7 +132,7 @@ public final class MakeupTooltips {
 
     static void append(ItemStack stack, List<Component> tooltip) {
         if (stack.isEmpty() || items.isEmpty()) return;
-        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        String id = id(stack);
         String[] makeup = items.get(id);
         if (makeup == null) return;
         boolean names = Screen.hasShiftDown();

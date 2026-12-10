@@ -121,7 +121,9 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
 
     /** The award for harvesting this block in place (a berry bush picked at any ripe stage), or null. */
     public Award forHarvest(BlockState state) {
-        Award a = byBlock.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+        // a Seamless Ores variant pays as its base ore (#3066)
+        Block block = com.cybersicilian.exile_core.compat.SeamlessOres.base(state.getBlock());
+        Award a = byBlock.get(BuiltInRegistries.BLOCK.getKey(block));
         if (a != null) return a;
         for (Map.Entry<TagKey<Block>, Award> t : byTag) if (state.is(t.getKey())) return t.getValue();
         for (Map.Entry<TagKey<Block>, Award> t : fallbackTags) if (state.is(t.getKey())) return t.getValue();
