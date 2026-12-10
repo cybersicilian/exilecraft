@@ -1,0 +1,143 @@
+{
+  "_note": "Gem finds (#1512, docs/gemstones.md § Finds; rockhound/SpecimenTable and GemFinds): Apotheosis's own gems whose rough is the uncut gem itself (docs/progression/gems.json rough []), found by breaking their home's rock by hand, at a purity rolled by depth, ring and the finder's Mining and Gemcutting. min_purity is the gem's own floor in Apotheosis 8.9. Rows with heart are Heartstone (Gemcutting 90): a vein's heart (an ore block touching its ore on at least heart faces, set by the vein size in datapacks/tools/gen_ores.py) of each ore gives its own gem one purity up (coal gives jet's rough stone). Gems with a bulk or specimen rough (diamond, emerald, malachite, beryl, opal, jet...) are found as that rough by its own row. The new kinds join with #1509; lapis's heart waits for its gem there.",
+  "exile_core:gem/hematite": {
+    "in": "#c:ores/iron",
+    "gem": "apotheosis:core/ballast",
+    "chance": 0.02,
+    "xp": 25
+  },
+  "exile_core:gem/tourmaline": {
+    "in": "#exile_core:rockhound/granite",
+    "biome": "exile_wilderness:heathmoor",
+    "gem": "apotheosis:core/lightning",
+    "chance": 0.01,
+    "xp": 30
+  },
+  "exile_core:gem/moonstone": {
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:fogwood",
+    "gem": "apotheosis:core/lunar",
+    "chance": 0.004,
+    "xp": 30
+  },
+  "exile_core:gem/sunstone": {
+    "in": "#minecraft:base_stone_nether",
+    "biome": "#exile_wilderness:has_microbiome/cinder_cone",
+    "min_y": 40,
+    "gem": "apotheosis:core/solar",
+    "chance": 0.01,
+    "xp": 35
+  },
+  "exile_core:gem/carnelian": {
+    "in": "#c:gravels",
+    "biome": "exile_wilderness:sedgemere",
+    "dig": "shovel_dig",
+    "gem": "apotheosis:core/brawlers",
+    "chance": 0.01,
+    "xp": 20
+  },
+  "exile_core:gem/tigers_eye": {
+    "in": "#exile_core:rockhound/banded_stone",
+    "biome": "exile_wilderness:banded_scarps",
+    "gem": "apotheosis:core/combatant",
+    "chance": 0.006,
+    "xp": 35
+  },
+  "exile_core:gem/topaz": {
+    "in": "#minecraft:base_stone_overworld",
+    "ring": "hardlands",
+    "biome": "#c:is_mountain",
+    "gem": "apotheosis:overworld/royalty",
+    "min_purity": "flawed",
+    "chance": 0.002,
+    "xp": 50
+  },
+  "exile_core:gem/labradorite": {
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "twilightforest:glacier",
+    "gem": "apotheosis:twilight/queen",
+    "min_purity": "flawed",
+    "chance": 0.004,
+    "xp": 50
+  },
+  "exile_core:gem/moss_agate": {
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#twilightforest:in_twilight_forest",
+    "gem": "apotheosis:twilight/forest",
+    "min_purity": "flawed",
+    "chance": 0.002,
+    "xp": 50
+  },
+  "exile_core:gem/garnet": {
+    "in": "#c:netherracks",
+    "biome": "minecraft:crimson_forest",
+    "gem": "apotheosis:the_nether/blood_lord",
+    "min_purity": "flawed",
+    "chance": 0.004,
+    "xp": 45
+  },
+  "exile_core:gem/fire_opal": {
+    "in": "#minecraft:base_stone_nether",
+    "biome": "minecraft:basalt_deltas",
+    "gem": "apotheosis:the_nether/inferno",
+    "min_purity": "flawed",
+    "chance": 0.004,
+    "xp": 45
+  },
+  "exile_core:gem/zircon": {
+    "in": "#minecraft:soul_fire_base_blocks",
+    "biome": "minecraft:soul_sand_valley",
+    "dig": "shovel_dig",
+    "gem": "apotheosis:the_nether/molten_breach",
+    "min_purity": "flawed",
+    "chance": 0.004,
+    "xp": 45
+  },
+  "exile_core:gem/purpurite": {
+    "in": "#c:end_stones",
+    "biome": "#c:is_outer_end_island",
+    "gem": "apotheosis:the_end/endersurge",
+    "min_purity": "flawless",
+    "chance": 0.002,
+    "xp": 70
+  },
+  "exile_core:gem/moldavite": {
+    "in": "#c:end_stones",
+    "biome": "#c:is_outer_end_island",
+    "gem": "apotheosis:the_end/mageslayer",
+    "min_purity": "normal",
+    "chance": 0.002,
+    "xp": 70
+  },
+  "exile_core:heart/hematite": {
+    "in": "#c:ores/iron",
+    "heart": 3,
+    "gem": "apotheosis:core/ballast",
+    "xp": 40
+  },
+  "exile_core:heart/malachite": {
+    "in": "#c:ores/copper",
+    "heart": 3,
+    "gem": "apotheosis:overworld/verdant_ruin",
+    "min_purity": "flawed",
+    "xp": 40
+  },
+  "exile_core:rough_jet": {
+    "in": "#c:ores/coal",
+    "heart": 4,
+    "xp": 40
+  },
+  "exile_core:heart/emerald": {
+    "in": "#c:ores/emerald",
+    "heart": 2,
+    "gem": "apotheosis:overworld/earth",
+    "min_purity": "flawed",
+    "xp": 60
+  },
+  "exile_core:heart/diamond": {
+    "in": "#c:ores/diamond",
+    "heart": 2,
+    "gem": "apotheosis:core/breach",
+    "xp": 60
+  }
+}

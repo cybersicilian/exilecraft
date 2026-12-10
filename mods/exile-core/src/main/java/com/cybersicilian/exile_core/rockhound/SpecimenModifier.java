@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -20,9 +21,10 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 /**
- * Rolls the specimen table when a player breaks a block by hand (#315): every row that fits the block, the depth and
- * the biome, broken with the row's tool (a pick, or a shovel for peat, #1806), rolls its chance, and a find adds the
- * specimen to the drops and pays its first-find XP.
+ * Rolls the specimen table when a player breaks a block by hand (#315): every row that fits the block, the depth, the
+ * biome and the ring, broken with the row's tool (a pick, or a shovel for peat, #1806), rolls its chance, and a find
+ * adds the specimen to the drops and pays its first-find XP. A gem row finds its gem uncut at a rolled purity, and a
+ * Heartstone row rolls only on a vein's heart broken by the perk's holder ({@link GemFinds}, #1512).
  */
 final class SpecimenModifier extends LootModifier {
     static final MapCodec<SpecimenModifier> CODEC = RecordCodecBuilder.mapCodec(i -> codecStart(i).apply(i, SpecimenModifier::new));
@@ -37,10 +39,16 @@ final class SpecimenModifier extends LootModifier {
         Entity breaker = context.getParamOrNull(LootContextParams.THIS_ENTITY);
         if (state == null || origin == null || tool == null || !(breaker instanceof ServerPlayer player) || player instanceof FakePlayer) return loot;
         BlockPos pos = BlockPos.containing(origin);
-        var biome = context.getLevel().getBiome(pos);
+        ServerLevel level = context.getLevel();
+        var biome = level.getBiome(pos);
         for (SpecimenTable.Row row : SpecimenTable.rows()) {
-            if (!row.fits(state, pos, biome) || !row.dugWith(tool) || !Specimens.rolls(row, context.getRandom())) continue;
-            loot.add(new ItemStack(BuiltInRegistries.ITEM.get(row.result())));
+            if (!row.fits(state, pos, biome) || !row.dugWith(tool) || !row.inRing(level, pos)) continue;
+            if (row.heart() > 0 && !GemFinds.heart(player, level, pos, row)) continue;
+            if (!Specimens.rolls(row, context.getRandom())) continue;
+            ItemStack find = row.gem() != null ? GemFinds.cut(player, level, pos, row, context.getRandom())
+                    : new ItemStack(BuiltInRegistries.ITEM.get(row.result()));
+            if (find.isEmpty()) continue;   // a gem this game hasn't got
+            loot.add(find);
             Specimens.found(player, row);
             Beats.beat(player, WorkBeat.EXAMINE, "field");   // the body's beat (#2884)
         }

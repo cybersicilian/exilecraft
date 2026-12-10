@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.rockhound;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -12,7 +14,9 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.TagKey;
@@ -30,18 +34,34 @@ import net.neoforged.neoforge.common.ItemAbility;
  * <pre>{ "exile_core:pyrite_cube": { "in": "#minecraft:base_stone_overworld", "min_y": -32, "max_y": 64,
  *     "biome": "#c:is_mountain", "chance": 0.004, "xp": 20 } }</pre>
  * {@code in} is the block tag it is found in, {@code min_y}..{@code max_y} its depth band, {@code biome} an optional
- * biome tag, {@code chance} the roll per block broken there, {@code xp} the Mining XP its first find pays, and
- * {@code dig} the item ability the breaking tool needs (default {@code pickaxe_dig}; {@code shovel_dig} for a find in
- * soft ground, as jet in a peat face, #1806).
+ * biome tag ({@code #c:is_mountain}) or one biome ({@code exile_wilderness:heathmoor}), {@code ring} an optional globe
+ * ring ({@code hardlands}, Exile Core's {@code ExileServices.ring}), {@code chance} the roll per block broken there,
+ * {@code xp} the Mining XP its first find pays, and {@code dig} the item ability the breaking tool needs (default
+ * {@code pickaxe_dig}; {@code shovel_dig} for a find in soft ground, as jet in a peat face, #1806).
+ *
+ * <p>Gem finds (#1512, docs/gemstones.md § Finds): a row with {@code gem} (an Apotheosis gem id) finds that gem uncut,
+ * at a purity rolled where it was found ({@link GemFinds}), never below {@code min_purity} (the gem's own floor in
+ * Apotheosis). Its key then only names the find, for the first-find XP. A row with {@code "heart": n} is a Heartstone
+ * find (Gemcutting 90): it rolls only for a holder of the perk breaking a vein's heart, an ore block with at least
+ * {@code n} faces on the same ore (the vein's size sets it: 2 for emerald's small veins, 4 for coal's big ones), one
+ * purity up.
  */
 public final class SpecimenTable extends SimpleJsonResourceReloadListener {
     public static final SpecimenTable INSTANCE = new SpecimenTable();
 
     public record Row(ResourceLocation result, TagKey<Block> in, int minY, int maxY, @Nullable TagKey<Biome> biome,
-                      double chance, double xp, ItemAbility dig) {
+                      @Nullable ResourceKey<Biome> biomeKey, @Nullable String ring, double chance, double xp, ItemAbility dig,
+                      @Nullable String gem, int minPurity, int heart) {
         boolean fits(BlockState state, BlockPos pos, Holder<Biome> at) {
-            return state.is(in) && pos.getY() >= minY && pos.getY() <= maxY && (biome == null || at.is(biome));
+            return state.is(in) && pos.getY() >= minY && pos.getY() <= maxY && (biome == null || at.is(biome))
+                    && (biomeKey == null || at.is(biomeKey));
         }
+
+        /** Whether the place stands in the row's ring (always, for a row without one). */
+        boolean inRing(ServerLevel level, BlockPos pos) { return ring == null || ring.equals(ExileServices.ring(level, pos)); }
+
+        /** Whether the row is found anywhere its block is: no biome, biome tag or ring narrows it. */
+        public boolean everywhere() { return biome == null && biomeKey == null && ring == null; }
 
         /** Whether this tool is the one the find is dug with (a pick for rock, a shovel for peat). */
         boolean dugWith(ItemStack tool) { return tool.canPerformAction(dig); }
@@ -60,11 +80,19 @@ public final class SpecimenTable extends SimpleJsonResourceReloadListener {
                 try {
                     JsonObject o = e.getValue().getAsJsonObject();
                     String biome = GsonHelper.getAsString(o, "biome", null);
+                    boolean biomeTag = biome != null && biome.startsWith("#");
+                    String gem = GsonHelper.getAsString(o, "gem", null);
+                    int floor = GemStacks.PURITIES.indexOf(GsonHelper.getAsString(o, "min_purity", GemStacks.PURITIES.get(0)));
+                    if (floor < 0) throw new IllegalArgumentException("unknown min_purity, not one of " + GemStacks.PURITIES);
                     out.add(new Row(ResourceLocation.parse(e.getKey()), TagKey.create(Registries.BLOCK, tag(GsonHelper.getAsString(o, "in"))),
                             GsonHelper.getAsInt(o, "min_y", -64), GsonHelper.getAsInt(o, "max_y", 320),
-                            biome == null ? null : TagKey.create(Registries.BIOME, tag(biome)),
-                            GsonHelper.getAsDouble(o, "chance", 0), GsonHelper.getAsDouble(o, "xp", 0),
-                            ItemAbility.get(GsonHelper.getAsString(o, "dig", ItemAbilities.PICKAXE_DIG.name()))));
+                            biomeTag ? TagKey.create(Registries.BIOME, tag(biome)) : null,
+                            biome != null && !biomeTag ? ResourceKey.create(Registries.BIOME, ResourceLocation.parse(biome)) : null,
+                            GsonHelper.getAsString(o, "ring", null),
+                            GsonHelper.getAsDouble(o, "chance", o.has("heart") ? 1 : 0),
+                            GsonHelper.getAsDouble(o, "xp", 0),
+                            ItemAbility.get(GsonHelper.getAsString(o, "dig", ItemAbilities.PICKAXE_DIG.name())),
+                            gem, floor, GsonHelper.getAsInt(o, "heart", 0)));
                 } catch (RuntimeException ex) {
                     ExileCore.LOGGER.error("Bad specimen {} in {}: {}", e.getKey(), file, ex.getMessage());
                 }

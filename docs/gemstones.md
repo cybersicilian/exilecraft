@@ -71,7 +71,7 @@ Several roads, each a different thing to do (the many-roads principle):
 | Road | What the player does | Gives | Issue |
 | --- | --- | --- | --- |
 | Rockhounding | Breaks the home's rock by hand with a pick, at its depth and biome | The gem's rough; purer deeper and farther out, and with Mining and Gemcutting | #1512 |
-| Heartstone (Rockhound 90) | Finds an ore vein's heart | That ore's own gem, one purity up: iron hematite, copper malachite, coal jet, lapis, emerald, diamond | #1512 |
+| Heartstone (Gemcutting 90) | Breaks into an ore vein's heart (an ore block still touching its ore on several faces) | That ore's own gem, one purity up: iron hematite, copper malachite, coal jet, lapis, emerald, diamond | #1512 |
 | Gem pockets | Finds a small lit vug in the home's rock and mines its crystal nests | Rough of that home's gem, the best odds anywhere | #1513 |
 | Gem critters | Catches or hunts a cave critter that grows its home's gem | Rough (hunted) or a living display (caught) | #1514 |
 | Fighting | Kills mobs and bosses | Apotheosis's drops, unchanged, now minerals; the new kinds join by act | #1509 |
