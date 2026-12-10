@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_core.accessory;
 
 import com.cybersicilian.exile.rules.Accessories;
+import java.util.List;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.registries.Registries;
@@ -38,6 +40,7 @@ public final class AccessoryPool {
     private static volatile BiPredicate<Player, ItemStack> wearer = (player, stack) -> false;
     private static volatile Predicate<ItemStack> more = stack -> false;
     private static volatile BiConsumer<ServerPlayer, Boolean> opener = (player, all) -> {};
+    private static volatile Function<Player, List<ItemStack>> wornIn = player -> List.of();
 
     private AccessoryPool() {}
 
@@ -61,6 +64,15 @@ public final class AccessoryPool {
 
     /** Set once at setup by the accessory mod's compat: opens every slot the pool can grow to, or closes them again. */
     public static void provideOpen(BiConsumer<ServerPlayer, Boolean> open) { opener = open; }
+
+    /**
+     * Set once at setup by the accessory mod's compat: the stacks worn in the player's pool slots, the live stacks (a
+     * change made to one stays in its slot), empty slots left out.
+     */
+    public static void provideWorn(Function<Player, List<ItemStack>> worn) { wornIn = worn; }
+
+    /** What the player wears in the pool now, for systems that act on worn things (a worn flask: {@code WornFlask}). */
+    public static List<ItemStack> worn(Player player) { return player == null ? List.of() : wornIn.apply(player); }
 
     /** Opens the pool to {@link Accessories#POOL_MAX} for this player, or puts it back; no change when it is so already. */
     public static void open(ServerPlayer player, boolean all) { opener.accept(player, all); }

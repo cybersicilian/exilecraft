@@ -90,8 +90,11 @@ public record QuickDrink() implements CustomPacketPayload {
         return brew != null && brew.charges() > 0;
     }
 
-    /** One draught of {@code flask}, in place: its effects, its share, a charge off, and its drink time as a cooldown. */
-    private static void quaff(ServerPlayer p, ItemStack flask) {
+    /**
+     * One draught of {@code flask}, in place: its effects, its share, a charge off, and its drink time as a cooldown.
+     * The worn flask drinks through here too ({@link WornFlask}).
+     */
+    static void quaff(ServerPlayer p, ItemStack flask) {
         AlchemyComponents.Brew brew = BrewItem.brew(flask);
         int ticks = flask.getUseDuration(p);
         AlchemyEffects.apply(p, brew, false);

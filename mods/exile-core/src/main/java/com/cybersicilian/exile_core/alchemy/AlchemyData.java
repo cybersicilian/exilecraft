@@ -95,6 +95,12 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
 
     public void addMana(double m) { mana += m; }
 
+    /** Whether a life flask's heal is still flowing (a worn flask waits for it: {@link WornFlask}). */
+    public boolean healing() { return healTicks > 0; }
+
+    /** Whether a flask's mana still waits for the spell system to take it. */
+    public boolean manaWaiting() { return mana > 0; }
+
     /** Mana a flask restored that the spell system has not taken yet; taking it empties the store. */
     public double takeMana() {
         double m = mana;

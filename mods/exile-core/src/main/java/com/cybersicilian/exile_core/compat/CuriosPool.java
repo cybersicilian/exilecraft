@@ -5,7 +5,9 @@ import com.cybersicilian.exile_core.accessory.AccessoryRegistry;
 import com.cybersicilian.exile_core.gear.WornShield;
 import com.cybersicilian.exile.rules.Accessories;
 import com.google.common.collect.Multimap;
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
@@ -60,6 +62,7 @@ public final class CuriosPool {
         AccessoryPool.provide(CuriosPool::fits);
         AccessoryPool.provideWear(CuriosPool::wear);
         AccessoryPool.provideOpen(CuriosPool::open);
+        AccessoryPool.provideWorn(CuriosPool::worn);
         CuriosApi.registerCurioPredicate(POOL_VALIDATOR, result -> fits(result.stack()));
         CuriosApi.registerCurioPredicate(MIRROR_VALIDATOR, result -> result.stack().has(AccessoryRegistry.MIRROR.get()));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CuriosPool::nativeStats);
@@ -87,6 +90,19 @@ public final class CuriosPool {
             }
             return false;
         }).orElse(false);
+    }
+
+    /** The live stacks in the player's pool slots, empty ones left out. */
+    private static List<ItemStack> worn(Player player) {
+        List<ItemStack> out = new ArrayList<>();
+        CuriosApi.getCuriosInventory(player).flatMap(h -> h.getStacksHandler(AccessoryPool.POOL)).ifPresent(pool -> {
+            IDynamicStackHandler stacks = pool.getStacks();
+            for (int i = 0; i < stacks.getSlots(); i++) {
+                ItemStack s = stacks.getStackInSlot(i);
+                if (!s.isEmpty()) out.add(s);
+            }
+        });
+        return out;
     }
 
     /** A body with arms for every slot (docs/characters.md, Mantlefolk): the pool opens to its most. */
