@@ -45,10 +45,10 @@ Each feast does one thing, through a system the pack already has.
 
 | Feast | Date | Verb | What happens | Plugs into | Status |
 | --- | --- | --- | --- | --- | --- |
-| **Bellmorn** | 1st of Thaw | ring | The year turns. The Chronicle opens it with a line naming the towns whose bells rang it in | Legends' Chronicle (`calendar/CalendarHooks`) | **Built**; the bells sounding aloud in towns is [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) |
-| **Starfall Night** | 7th of Reaping | watch | The night the stars came down, in year 1. From Act 1, shards streak over the sky and some come down | Starfall nights (story Act 1; the O19 track, [music.md](music.md)) | Date fixed; the sky [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) |
+| **Bellmorn** | 1st of Thaw | ring | The year turns. The Chronicle opens it with a line naming the towns whose bells rang it in | Legends' Chronicle and each town's hall (`calendar/CalendarHooks`) | **Built**: three peals at every town hall with a player in earshot, by day ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)) |
+| **Starfall Night** | 7th of Reaping | watch | The night the stars came down, in year 1. From Act 1, shards streak over the sky and some come down | Starfall nights (story Act 1; the O19 track, [music.md](music.md)); `calendar/StarfallNight` | **Built** once the Tolling Ring has fallen: the Ring's star streaks over every overworld player under the sky, a few fallen stars come down near them, and O19 takes the ground layer till dawn ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)). Random Starfall nights are not built |
 | **Harvest Home** | 7th of Leaffall | feast | The autumn feast: folk gather in the town square, Community rises, a merchant detours there, gifts can be given | The festival town event ([#1181](https://github.com/cybersicilian/exilecraft/issues/1181) item 2) | Date fixed; the festival is #1181's |
-| **Hearthwatch** | 7th of Longnight | keep | The longest night. Hearths stay lit till dawn. The Hollowed keep it as **the Taking**, and a town at odds with them is heralded a muster | Legends' invasions (herald, waves) | Date fixed; the muster [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) |
+| **Hearthwatch** | 7th of Longnight | keep | The longest night. Hearths stay lit till dawn. The Hollowed keep it as **the Taking**, and a town at odds with them is heralded a muster | Legends' invasions (herald, waves); `calendar/Hearthwatch` | **Built**: at dusk on the 6th of Longnight a watched town hostile to the Hollowed is heralded the Hollowed Muster (no chance, pace or rest; unlock and one-at-a-time still hold), so it comes on Hearthwatch night ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)) |
 
 The Starfall was in the spring in the Founding Record's first draft. It now falls on Starfall Night, late in the
 summer, and the order's first survey posts go up in the autumn and winter after it.
@@ -125,7 +125,8 @@ before the first anniversary.
 - Exile Core: `calendar/WorldCalendar` (clock, saved data, sync), `CalendarEvents`, `CalendarSync`,
   `client/CalendarTooltip`; `compat/sereneseasons/Seasons.dayOfYear` feeds the clock.
 - Exile Legends: `Chronicle.Entry.dated`, `ChronicleText` (dates in the Reckoning), `calendar/CalendarHooks`
-  (Bellmorn), `record/FoundingRecord` (the sixty years on the calendar), `RecordJob` (the Wake's line);
+  (Bellmorn's line and peals), `calendar/StarfallNight`, `calendar/Hearthwatch` (with
+  `InvasionManager.heraldNow`), `record/FoundingRecord` (the sixty years on the calendar), `RecordJob` (the Wake's line);
   `legends/chronicle/calendar.json` and `record.json` (`record_ring_fell`).
 - The lore book: `exile_core/exile/books/reckoning_of_the_year.json`, in `exile_wilderness` observatory chests.
 
@@ -140,4 +141,5 @@ cd libs/exile-rules && ../../gradlew test --tests '*ReckoningTest'
 ```
 
 Not yet seen in game: the Calendar's tooltip in a client, a Bellmorn line after a year turns (`/time add` across the
-1st of Thaw), and the Wake line in a fresh world's Chronicle.
+1st of Thaw), the Wake line in a fresh world's Chronicle, and the three feast verbs (#1641): Bellmorn's peals, Starfall
+Night's streaks, stars and O19, and Hearthwatch's muster heralded at dusk on the 6th of Longnight.

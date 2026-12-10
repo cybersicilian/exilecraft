@@ -197,6 +197,22 @@ public final class InvasionManager {
     }
 
     /**
+     * A feast's muster (docs/calendar.md, Hearthwatch, #1641): heralds invasion {@code id} now against a watched town it
+     * fits and {@code also} accepts, with no chance, pace or rest to wait on. Nothing when an invasion is already
+     * heralded or under way, a raid band is out, it is still locked, or no town fits. Returns whether it was heralded.
+     */
+    public static boolean heraldNow(MinecraftServer server, String id, java.util.function.Predicate<SettlementData.Town> also) {
+        InvasionData data = InvasionData.get(server);
+        if (data.herald != null || data.active != null || RaidData.get(server).active != null) return false;
+        Optional<InvasionDefinition> def = InvasionDefinitions.INSTANCE.get(id);
+        if (def.isEmpty() || !unlocked(server, def.get())) return false;
+        List<SettlementData.Town> fit = watched(server).stream().filter(t -> fits(server, t, def.get())).filter(also).toList();
+        if (fit.isEmpty()) return false;
+        herald(server, data, def.get(), fit.get(RNG.nextInt(fit.size())), ChronicleData.day(server));
+        return true;
+    }
+
+    /**
      * Announces {@code def} against {@code town} for the next night, from the side it will come (the water's, if from
      * it), naming the roles that march with it (docs/invasions-and-defense.md, "The muster reads the walls").
      */
