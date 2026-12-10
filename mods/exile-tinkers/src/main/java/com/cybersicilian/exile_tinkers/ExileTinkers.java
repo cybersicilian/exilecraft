@@ -68,6 +68,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.BrittleCastModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.SunfedModifier.register();   // verdigris alloy plating in daylight (#934)
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
         com.cybersicilian.exile_tinkers.modifier.RagingPlate.register();   // the Warrior prefab's Raging on armour (#3018)

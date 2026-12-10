@@ -49,7 +49,7 @@ final class TownCarries {
         if (to.isEmpty()) return Optional.empty();
         SettlementData.Town other = to.get();
         List<Errand.Shortage> wanted = new ArrayList<>();
-        for (Errand.Shortage s : Errand.worst(TownWants.shortages(other.settlement, DailyTick.goods, 1.0), t.below())) {
+        for (Errand.Shortage s : t.lacking(TownWants.shortages(other.settlement, DailyTick.goods, TownErrands.ANY_SHARE))) {
             Optional<Commodity> c = DailyTick.goods.get(s.good());
             if (c.isPresent() && home.settlement.market.stock(s.good()) > home.settlement.target(c.get())) wanted.add(s);
         }

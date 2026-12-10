@@ -15,6 +15,10 @@
     },
     "tconstruct:amethyst_bronze",
     {
+      "id": "exile_tinkers:verdigris_alloy",
+      "required": false
+    },
+    {
       "id": "tconstruct:silver",
       "required": false
     },

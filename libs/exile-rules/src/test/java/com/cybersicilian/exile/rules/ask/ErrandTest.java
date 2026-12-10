@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.ask;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -119,6 +120,22 @@ class ErrandTest {
     @Test
     void onlyDeliveriesErrandsAndHunts() {
         assertThrows(IllegalArgumentException.class, () -> template(Ask.Kind.BOUNTY, Errand.Binding.GIVER, 0, List.of()));
+    }
+
+    @Test
+    void seasonalFormsAskTheirGoodsInTheirMonths() {
+        Errand.Template seed = new Errand.Template("seed", Ask.Kind.DELIVERY, Errand.Binding.GIVER, 7, 4, 1.01, 0, 1.2, 3,
+                1, List.of(), List.of(), List.of(), List.of(), null, List.of("thaw"), List.of("grain"));
+        assertTrue(seed.inMonth("thaw"));
+        assertFalse(seed.inMonth("sowing"));
+        assertFalse(seed.inMonth(null), "a seasonal form waits while the month is unknown");
+        assertTrue(template(Ask.Kind.DELIVERY, Errand.Binding.GIVER, 0, List.of()).inMonth(null), "all-year forms always");
+        List<Errand.Shortage> all = List.of(new Errand.Shortage("tools", 0.1, 1, 40), new Errand.Shortage("grain", 1.0, 2, 5));
+        assertEquals(List.of("grain"), seed.lacking(all).stream().map(Errand.Shortage::good).toList(),
+                "stocks up on its own good even when the last day was met");
+        assertThrows(IllegalArgumentException.class, () -> new Errand.Template("x", Ask.Kind.HUNT, Errand.Binding.GIVER, 4,
+                0, 1, 0, 1.0, 4, 2, List.of(), List.of(), List.of(), List.of(), new Errand.Hunt(3, 5), List.of(),
+                List.of("grain")));
     }
 
     @Test

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "c:ingots/verdigris_alloy"
+  },
+  "material": "exile_tinkers:verdigris_alloy",
+  "needed": 1,
+  "value": 1
+}

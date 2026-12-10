@@ -1,0 +1,12 @@
+{
+  "kind": "errand",
+  "with": "nearby_town",
+  "months": ["hunger"],
+  "goods": ["grain"],
+  "days": 7,
+  "days_of_use": 3,
+  "below": 0.9,
+  "reward": { "pay": 1.6, "regard": 6 },
+  "penalty": 3,
+  "tags": { "done": ["errands:carried_for_town"], "failed": ["errands:let_town_down"] }
+}

@@ -40,7 +40,10 @@ import net.minecraft.world.item.ItemStack;
  * has it to spare (ERRAND), or a pest that comes up where the town stands to clear (HUNT, {@link TownPests}). Each is
  * rated one to five stars from what it asks ({@code Stars}, data {@code exile_core:exile/stars.json}), and its stars
  * pick the reward ({@link ErrandRewards}): pay, regard, and from three stars a gift of the giver's own goods. A promised
- * errand that lapses costs regard. Shown through Exile Core's {@link Asks}, like every other ask.
+ * errand that lapses costs regard. A form may name its months and goods ({@link Errand.Template#months}), so a town
+ * asks what its own season needs (docs/seasons.md N6): seed grain in Thaw, salt in Leaffall, fuel in Salting, grain
+ * fetched in Hunger. Shown through Exile Core's {@link Asks}, like every other ask, and on the town's notice board
+ * ({@link ErrandBoard}).
  */
 final class TownErrands {
     /** How many of the worst shortages neighbours spread their asks over. */
@@ -122,22 +125,36 @@ final class TownErrands {
                 town == null ? "" : town);
     }
 
+    /** Every share a good's last day can have met: {@link Errand.Template#lacking} picks each form's own. */
+    static final double ANY_SHARE = 2.0;
+
     /** The errand {@code giver} asks of {@code player} now; lapsed promises are charged first. */
     static Optional<Errand> errand(ServerPlayer player, Entity giver) {
         ServerLevel level = player.serverLevel();
         if (!(giver instanceof TownspersonEntity e) || e.isSleeping() || e.refusesTalk(level, player)) return Optional.empty();
         Optional<SettlementData.Town> town = e.talkTown(level);
         Optional<Townsperson> person = town.flatMap(t -> t.settlement.person(e.getUUID()));
-        if (person.isEmpty()) return Optional.empty();
+        return person.isEmpty() ? Optional.empty() : errand(player, town.get(), person.get());
+    }
+
+    /** The month where a town stands: its own season's (docs/sky.md), else the calendar's. */
+    static String month(net.minecraft.server.MinecraftServer server, Settlement s) {
+        var r = WorldCalendar.reckoning();
+        return s.season != null ? r.months().get(s.season.month()).id() : r.month(WorldCalendar.today(server)).id();
+    }
+
+    /** The errand townsperson {@code p} of {@code home} asks of {@code player} now, whether or not they stand loaded. */
+    static Optional<Errand> errand(ServerPlayer player, SettlementData.Town home, Townsperson p) {
+        ServerLevel level = player.serverLevel();
         UUID who = Characters.id(player);
         long today = WorldCalendar.today(player.server);
         Errands book = Errands.get(player.server);
         lapse(level, book, who, today);
         List<Errand.Template> forms = Errands.templates(player.server);
         if (forms.isEmpty()) return Optional.empty();
-        Settlement s = town.get().settlement;
-        Townsperson p = person.get();
-        List<Errand.Shortage> lacking = TownWants.shortages(s, DailyTick.goods, 1.0);
+        Settlement s = home.settlement;
+        String month = month(player.server, s);
+        List<Errand.Shortage> lacking = TownWants.shortages(s, DailyTick.goods, ANY_SHARE);
         Set<String> tags = book.tags(who);
         int regard = p.relationship(who);
         Stars.Table stars = AskStars.table(player.server);
@@ -146,35 +163,36 @@ final class TownErrands {
         int start = Math.floorMod(p.id.hashCode(), forms.size());
         for (int i = 0; i < forms.size(); i++) {
             Errand.Template t = forms.get((start + i) % forms.size());
+            if (!t.inMonth(month)) continue;
             long posted = Errand.posted(today, t.days());
             Optional<Errand> out;
             if (t.kind() == Ask.Kind.HUNT) {
-                if (pests == null) pests = TownPests.of(level, town.get());
+                if (pests == null) pests = TownPests.of(level, home);
                 Optional<String> pest = Errand.pick(pests, p.id, posted, SPREAD);
                 if (pest.isEmpty()) continue;
                 out = Errand.compileHunt(t, pest.get(), p.id, s.id, p.purse, today, tags, regard, stars);
             } else if (t.to() == Errand.Binding.PERSON) {
-                out = TownCarries.compile(level, town.get(), p, t, today, tags, regard, stars);
+                out = TownCarries.compile(level, home, p, t, today, tags, regard, stars);
             } else if (t.kind() == Ask.Kind.CLEAR) {
-                if (places == null) places = Places.near(player.server, town.get().dimension, town.get().center, PLACE_REACH);
+                if (places == null) places = Places.near(player.server, home.dimension, home.center, PLACE_REACH);
                 Optional<Errand.Place> place = Errand.pick(places, p.id, posted, SPREAD);
                 if (place.isEmpty()) continue;
-                out = Errand.compilePlace(t, place.get(), p.id, s.id, Places.distance(place.get(), town.get().center),
+                out = Errand.compilePlace(t, place.get(), p.id, s.id, Places.distance(place.get(), home.center),
                         p.purse, today, tags, regard, stars);
             } else {
-                Optional<Errand.Shortage> sh = Errand.pick(Errand.worst(lacking, t.below()), p.id, posted, SPREAD);
+                Optional<Errand.Shortage> sh = Errand.pick(t.lacking(lacking), p.id, posted, SPREAD);
                 if (sh.isEmpty()) continue;
                 Optional<SettlementData.Town> from = t.to() == Errand.Binding.NEARBY_TOWN
-                        ? spare(level, town.get(), sh.get().good()) : Optional.empty();
+                        ? spare(level, home, sh.get().good()) : Optional.empty();
                 if (t.to() == Errand.Binding.NEARBY_TOWN && from.isEmpty()) continue;
-                double travel = from.map(f -> Math.sqrt(f.center.distSqr(town.get().center))).orElse(0.0);
+                double travel = from.map(f -> Math.sqrt(f.center.distSqr(home.center))).orElse(0.0);
                 out = Errand.compile(t, sh.get(), p.id, s.id, from.map(f -> f.settlement.id).orElse(null), travel,
                         p.purse, today, tags, regard, stars);
             }
             if (out.isEmpty() || book.met(who, out.get().ask().id())) continue;
             Errand job = out.get();
             if (job.stars() >= Errand.LEAD_STARS) {
-                job = job.withLead(Places.lead(player.server, s.id, town.get().dimension, town.get().center).orElse(null));
+                job = job.withLead(Places.lead(player.server, s.id, home.dimension, home.center).orElse(null));
             }
             int done = book.progress(who, job.ask().id());   // a hunt's heads or a clear so far
             return Optional.of(done == 0 ? job : job.withDone(done));
@@ -266,7 +284,7 @@ final class TownErrands {
     }
 
     /** Whether the player can meet an errand now: holds the goods, or has taken the hunt's heads. */
-    private static boolean ready(ServerPlayer player, Ask a) {
+    static boolean ready(ServerPlayer player, Ask a) {
         return a.kind() == Ask.Kind.HUNT || a.kind() == Ask.Kind.CLEAR ? a.done() >= a.amount()
                 : held(player, a.want()) >= a.remaining();
     }

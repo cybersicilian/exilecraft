@@ -37,6 +37,10 @@
       "required": false
     },
     {
+      "id": "exile_tinkers:verdigris_alloy",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:bellbronze",
       "required": false
     },

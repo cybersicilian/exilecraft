@@ -3701,6 +3701,7 @@
   "exile_core.landfill.status": "Landfill: %s of %s used (%s garbage, %s tailings)",
   "exile_core.pollution.air_here": "Air here: %s (pressure %s%%)",
   "item.exile_core.fallen_star": "Fallen Star",
+  "item.exile_core.verdigris_alloy_ingot": "Verdigris Alloy Ingot",
   "block.exile_core.mana_crystal": "Mana Crystal",
   "item.exile_core.mana_crystal": "Mana Crystal",
   "block.exile_core.life_crystal": "Life Crystal",
