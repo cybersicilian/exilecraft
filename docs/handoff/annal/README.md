@@ -168,7 +168,8 @@ laws it must tag. Tick boxes as you land work.
 - [x] `Log::audit` walks every branch (chain, tails, snapshots, chunks; reports rows citing culled rows and loose files); `Log::sweep` removes loose files.
 - [x] Declared limits (2026-12-10): tail and segment rows and payload bytes, segments, snapshots and branches of a log, snapshot keys and values; table in `limits.rs` and `WAIST.md`.
 - [x] The bundled decoder (2026-12-10): `segment::text` prints a sealed segment a line a row, losing nothing; `annal-wasm` exports it as `annal_decode`; `jvm/decode.sh` checks the module's text against the native decoder's on every segment of a fixture log.
-- [ ] Still open on [#3184](https://github.com/cybersicilian/exilecraft/issues/3184): digest rows are the higher tier's to write (T2 schema, U5) and the kernel does not check one exists before a cull; an audit of a 3,000-year soak archive (needs U5); schema upcasters (they need the tier-2 decision of where a payload's schema version lives).
+- [x] Schema upcasters (2026-12-10, `annal-model/src/schema.rs`): a payload is `[version, body]`; a kind's upcasters are total functions run at read, oldest step first; reading changes no stored byte. The version lives in the payload by the model's convention (my default; Ian may still choose a row field before the waist is frozen, which would replace the convention).
+- [ ] Still open on [#3184](https://github.com/cybersicilian/exilecraft/issues/3184): digest rows are the higher tier's to write (T2 schema, U5) and the kernel does not check one exists before a cull; an audit of a 3,000-year soak archive (needs U5).
 - [x] Draft laws K9-K14 in `laws/T1/LAWS.curve` (atomic manifest, snapshot round trip, branch isolation, cull at zero references, compaction preserves results, sweep), each tagged with the test that holds it. None proven in Curve yet; none accepted.
 - [ ] Freeze the waist (event row, segment file, canonical encoding) at the end; record the freeze on #3163.
 - **Done when:** a re-roll restores the exact state root in a second; 10,000 crash runs clean. Crash runs: **passed**. Re-roll root: **passed** for exactness; the time is printed by `a_reroll_restores_the_exact_state_root` and not yet measured at world size.
@@ -219,7 +220,8 @@ archive; `annal-view` reads sealed segments by range request and follows a live 
 in 5 ms on a default world.
 
 - [x] Started 2026-12-10, ahead of the cut-over because it needs nothing from it: `libs/annal/crates/annal-model` (tier 2) `index.rs`. Entity, kind, time and causal-child (reverse reference) indexes as one snapshot whose keys end in the event's sequence number, so "as of" is the same range with later numbers left out and an index built in batches is the very snapshot built at once. `why(log, seq)` follows causes back. `prolly::range` opens only the chunks a range can hold. One entity's 15 events out of 20,000 rows: 125 µs in memory.
-- [ ] Site, interval, kinship, tale-lineage, position and name indexes (they need the T2 schema of kinds and roles); "believed by" and three-valued answers; Genesis writing the archive; `annal-view`; the 5 ms check on a default world from disk.
+- [x] The schema registry (`annal-model/src/schema.rs`): kinds with names and roles, `admit` for appends, `read` bringing any stored version to the current shape, culled rows read as culled.
+- [ ] Site, interval, kinship, tale-lineage, position and name indexes (each needs the pack's own kinds declared in a `Schema`: which kinds found a site, which roles are parent and child, and so on); "believed by" and three-valued answers; Genesis writing the archive; `annal-view`; the 5 ms check on a default world from disk.
 
 ### U6 Vertical slice on 30 regions ([#3170](https://github.com/cybersicilian/exilecraft/issues/3170), W, 6 weeks)
 Cohorts with promotion and culling between levels of detail; claims and verification (a distortion is never a fact);
@@ -291,6 +293,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: the tier-2 schema and upcasters landed (`annal-model/src/schema.rs`). `cargo test -p annal-model`: 5 passed.
 - 2026-12-10: the daemon's identity landed (world key, owner's token, `hello`). `cargo test -p annald`: 4 passed; `jvm/client.sh` passed with the handshake.
 - 2026-12-10: the bundled WebAssembly decoder landed (`jvm/decode.sh`: 3 segments of 512 rows, same text from the module in the JVM and from native). The wasm was rebuilt and the in-JVM fixture digest re-checked at this commit.
 - 2026-12-10: declared limits for every kernel buffer (`annal-store/src/limits.rs`, `WAIST.md` § Limits): a write past one is refused with `StoreError::Limit` and changes nothing.
