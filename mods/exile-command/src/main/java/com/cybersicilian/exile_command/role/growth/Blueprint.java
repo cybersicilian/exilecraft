@@ -18,9 +18,11 @@ import net.minecraft.resources.ResourceLocation;
  * of the building; each stage holds only what it changes (a structure file under {@code structure/}), so stage 1
  * upgrades a finished stage 0 in place. Points are the spots the building's people use (work, stall, store, door).
  * The district says where a town puts it ({@code DistrictKind} ids); trades are Exile Commons trade ids it houses.
+ * The icon is an item id the post's template tray draws it by ({@code ""}: none); those under {@code stamp/} are the
+ * pack's catalogue a commander stamps from the post ({@link Stamps}, #1925).
  */
 public record Blueprint(ResourceLocation id, String style, String district, int maxCount, List<String> trades,
-                        Set<String> tags, List<Variant> variants) {
+                        Set<String> tags, List<Variant> variants, String icon) {
 
     /** One shape of the building: its facing in the plan (Millénaire's 0-3) and its stages in order. */
     public record Variant(String name, int orientation, Set<String> tags, List<Stage> stages) {
@@ -71,7 +73,7 @@ public record Blueprint(ResourceLocation id, String style, String district, int 
         }
         if (variants.isEmpty()) throw new IllegalArgumentException("no variants");
         return new Blueprint(id, str(o, "style", id.getNamespace()), str(o, "district", "residential"), intOr(o, "max_count", 0),
-                List.copyOf(strings(o, "trades")), strings(o, "tags"), List.copyOf(variants));
+                List.copyOf(strings(o, "trades")), strings(o, "tags"), List.copyOf(variants), str(o, "icon", ""));
     }
 
     private static Stage stage(JsonObject s) {

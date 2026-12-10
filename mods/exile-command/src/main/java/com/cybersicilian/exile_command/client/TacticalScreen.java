@@ -60,6 +60,8 @@ public final class TacticalScreen extends Screen {
     final LayerBar layers = new LayerBar(this);
     /** Trade orders (M): the town's goods and the keep levels it holds back from trade (#1926). */
     final TradePage trade = new TradePage(this);
+    /** Buildings as plans (N): the town's templates, stamped on the ground for its builders (#1925). */
+    final StampTray stamps = new StampTray(this);
     private boolean fromServer;
     /** The press went to the roster, so its release isn't a click in the world. */
     private boolean panelPress;
@@ -111,6 +113,7 @@ public final class TacticalScreen extends Screen {
         TerritoryLayer.end();
         TownLayer.end();
         TradePage.end();
+        StampTray.end();
         if (!fromServer && Minecraft.getInstance().getConnection() != null) {
             PacketDistributor.sendToServer(CommandNetwork.LeaveView.INSTANCE);
         }
@@ -190,13 +193,14 @@ public final class TacticalScreen extends Screen {
         }
         if (toast != null && Util.getMillis() - toastAt < 2000) g.drawCenteredString(font, toast, width / 2, 22, 0xFFFFFFFF);
         plans.render(g, font, mouseX, mouseY);
+        stamps.render(g, font, mouseX, mouseY);
         districts.render(g, font, mouseX, mouseY);
         roster.render(g, font, mouseX, mouseY);
         prep.render(g, font, mouseX, mouseY);
         card.render(g, font, mouseX, mouseY);
         layers.render(g, font, mouseX, mouseY);
         trade.render(g, font, mouseX, mouseY);
-        if (!trade.contains(mouseX, mouseY) && !roster.contains(mouseX, mouseY) && !plans.contains(mouseX, mouseY) && !districts.contains(mouseX, mouseY) && !prep.contains(mouseX, mouseY)
+        if (!trade.contains(mouseX, mouseY) && !roster.contains(mouseX, mouseY) && !plans.contains(mouseX, mouseY) && !stamps.contains(mouseX, mouseY) && !districts.contains(mouseX, mouseY) && !prep.contains(mouseX, mouseY)
                 && !card.contains(mouseX, mouseY) && !layers.contains(mouseX, mouseY) && !watch.claimsHover(mouseX, mouseY)) {
             hover(g, mouseX, mouseY);
         }
@@ -282,7 +286,7 @@ public final class TacticalScreen extends Screen {
     @Override
     public boolean mouseClicked(double x, double y, int button) {
         panelPress = trade.click(x, y, button) || roster.click(x, y, button) || prep.click(x, y, button) || layers.click(x, y, button) || watch.click(x, y, button)
-                || plans.click(x, y, button) || districts.click(x, y, button) || card.click(x, y, button);
+                || plans.click(x, y, button) || stamps.click(x, y, button) || districts.click(x, y, button) || card.click(x, y, button);
         if (!panelPress) input.clicked(x, y, button);
         return true;
     }
@@ -295,7 +299,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double x, double y, int button) {
-        if (!plans.released(x, y, button) && !districts.released(x, y, button) && !panelPress) input.released(x, y, button);
+        if (!plans.released(x, y, button) && !stamps.released(x, y, button) && !districts.released(x, y, button) && !panelPress) input.released(x, y, button);
         panelPress = false;
         return true;
     }
@@ -308,7 +312,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        return roster.key(key) || trade.key(key) || prep.key(key) || watch.key(key) || card.key(key) || plans.key(key) || districts.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
+        return roster.key(key) || trade.key(key) || prep.key(key) || watch.key(key) || card.key(key) || plans.key(key) || stamps.key(key) || districts.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
     }
 
     @Override

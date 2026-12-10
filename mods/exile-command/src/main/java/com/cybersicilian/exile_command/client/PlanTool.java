@@ -87,6 +87,7 @@ final class PlanTool {
                 picked = blocks.get(cell).equals(picked) ? null : blocks.get(cell);
                 screen.input.armed = null;
                 screen.districts.drop();
+                screen.stamps.drop();
             }
             return true;
         }

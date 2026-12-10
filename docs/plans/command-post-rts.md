@@ -41,6 +41,7 @@ on 2026-12-02.
 | **Prep list and weak points** (phase 5, #1908): what the raiders read, shown as arcs and icons over the town, and the ranked list of what the town lacks | rules `defence/Readiness`; `post/Defences` (the hook Legends fills), `post/Readout`, `net/DefenceView`; `client/DefenceLayer`, `PrepList`, `DefenceIcons` | Compiled. Reachable after the next build | JUnit `ReadinessTest` passes outside Gradle. Legends `PostSurveyGameTest` hasn't been run |
 | **Turret cards and feeding** (phase 4, #1924): click a turret for its card (priority, hold fire, fed); haulers keep fed turrets' crates in rounds; a dry turret is no gun to the survey | rules `Turrets.Priority`; Core `defense/TurretBlockEntity.Settings`; `client/TurretCard`, `compat/CoreTurrets`, `role/work/Hauler`; Legends `WallSurvey.armed` | Compiled 2026-12-05 | `TurretsTest` passes; `TurretFeedGameTest` written, not run |
 | **Battle report** (#2307): foes felled by players, units and the town's works, the town's lost, how long; live in battle, kept after | `post/Battles`, `AlarmBook`, `client/PrepList` | Compiled 2026-12-05 | `CommandingGameTest` checks it, not run |
+| **Buildings as plans** (phase 7, #1925): N opens the template tray; a picked template's footprint follows the cursor (R turns it, its door side gold) and a click stamps it; the town's builders level, clear and raise it from the stores like a grown building | `role/growth/Stamps`, `net/StampNetwork`, `client/StampTray`; catalogue `data/exile_command/command_blueprints/stamp/` from `tools/command/stamp_blueprints.py` (storehouse, cottage, smithy, mill) | Written 2026-12-10, not compiled | `StampGameTest` unrun. Copying a surveyed player build into a template (call 1, second half) is open |
 | **Guard posts and the strategy bar** (#1923): posts and beats set from the view, saved with the town, stood by the town's guards, drafted by its books and raising its safety; a bar of layer toggles with the town's watch figures | `post/Posts`, rules `command/GuardPosts`, `client/WatchTool`, `client/LayerBar`; Commons `Duties`, `Settlement` | Written 2026-12-06, not compiled | GameTests `GuardPostGameTest` unrun |
 
 ## 2. What Commons offers the post
@@ -208,7 +209,7 @@ Only choices that are his. Each has a default.
 
 | # | Call | Options | Default (recommended) |
 | --- | --- | --- | --- |
-| 1 | Where do building templates come from? | (a) a pack catalogue, drawn in vanilla style; (b) copy a building the players built, by surveying it; (c) both | **(c)**, catalogue first. Copying makes good builders' work reusable |
+| 1 | Where do building templates come from? | (a) a pack catalogue, drawn in vanilla style; (b) copy a building the players built, by surveying it; (c) both | **(c)**, catalogue first. Copying makes good builders' work reusable. Default kept 2026-12-10: the catalogue is built (#1925) |
 | 2 | Does a room the townsfolk raised from the post pay a builder's commission? | (a) no, commissions reward the player's own building; (b) yes, the town is paid | **(a)**. Commissions stay a player's craft |
 | 3 | Anno-style classes for residents (labourer, freeholder, burgher) whose met needs advance them? | (a) no, the town tier and each worker's trade level are the advancement; (b) yes, in the NPC lane's `Townsperson` | **(a)**. It is lean and already built. (b) would be a second economy of needs |
 | 4 | Alarm states: does the herald set them? | (a) the herald sets alert, the first wave sets battle, victory or dawn sets peace, and a commander can override; (b) commanders only | **(a)**. Fewer clicks, and players still get the last word |
@@ -361,7 +362,7 @@ this round and compiled through `tools/game-slot/build.py`; the GameTests named 
 | Results | **Battle report**: foes felled (by players, units, the town's works), the town's own lost, how long; live in battle, kept after | new this round | **Landed**: `post/Battles`, `PrepList` strip; `CommandingGameTest` checks it | #2307 |
 | Results | Aftermath: standard-bearer, war banner, sack into relief, bigger repeats | tower-defence P4 | Doc | #1909 |
 | Results | Town page and chain readout | C6 | Doc | #753 |
-| Upkeep | Buildings as plans; trade orders from the post | C7, C8 | Doc; C8 built | #1925, #1926 |
+| Upkeep | Buildings as plans; trade orders from the post | C7, C8 | C7 written 2026-12-10 (catalogue templates stamped from the post, unbuilt); C8 built | #1925, #1926 |
 
 **How the landed pieces play.**
 

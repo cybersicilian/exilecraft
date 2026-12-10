@@ -316,6 +316,7 @@ public final class CommandNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
         DistrictNetwork.register(event.registrar("9"));   // the district tray (#2442)
         TradeNetwork.register(event.registrar("9"));      // trade orders from the post (#1926)
+        StampNetwork.register(event.registrar("9"));      // buildings stamped from the post (#1925)
         event.registrar("9")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
