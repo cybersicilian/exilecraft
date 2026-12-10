@@ -114,7 +114,26 @@ public final class HeatEvents {
             apply(level, n, s, HeatRules.react(m, source, t, warm), d.getOpposite(), source);
         }
         // Thawing is for heated rooms: a hearth or a lava channel indoors, not a forest fire or a lava lake.
-        if (budgetUsed <= THAW_BUDGET && (warmRoom != null ? warmRoom : warmRoom(level, at))) thawAround(level, at, source, t);
+        // The room scan is the dear part (a cave beside flowing lava is a new spot every event), so look for ice or snow
+        // in the box first: lava with nothing frozen near it costs block reads only.
+        if (budgetUsed <= THAW_BUDGET && frozenNear(level, at) && (warmRoom != null ? warmRoom : warmRoom(level, at))) {
+            thawAround(level, at, source, t);
+        }
+    }
+
+    /** Whether any ice or snow lies within {@link #THAW_RADIUS} of {@code at}. */
+    private static boolean frozenNear(ServerLevel level, BlockPos at) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        int r = THAW_RADIUS;
+        for (int x = -r; x <= r; x++) {
+            for (int y = -r; y <= r; y++) {
+                for (int z = -r; z <= r; z++) {
+                    BlockState s = level.getBlockState(m.setWithOffset(at, x, y, z));
+                    if (s.is(BlockTags.ICE) || s.is(BlockTags.SNOW)) return true;
+                }
+            }
+        }
+        return false;
     }
 
     /** A campfire or furnace that is lit: the change that fires the event is it lighting. */

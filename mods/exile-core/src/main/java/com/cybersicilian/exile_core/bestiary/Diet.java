@@ -13,7 +13,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -26,19 +25,27 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class Diet {
     private Diet() {}
 
-    /** Every item a creature breeds on or comes to. */
-    static List<String> of(LivingEntity body) {
+    /** One stack of every item but air, made once and shared by every creature a reading tests (the tests only read it). */
+    static List<ItemStack> everyItem() {
+        return BuiltInRegistries.ITEM.stream().filter(i -> i != Items.AIR).map(ItemStack::new).toList();
+    }
+
+    /** Every item a creature breeds on or comes to, out of {@code items} ({@link #everyItem}). */
+    static List<String> of(LivingEntity body, List<ItemStack> items) {
         List<Predicate<ItemStack>> likes = new ArrayList<>();
         if (body instanceof Animal a) likes.add(a::isFood);
         BodyTrait.goals(body).filter(TemptGoal.class::isInstance).forEach(g -> likes.add(((TemptGoalAccess) g).exile$items()));
         if (likes.isEmpty()) return List.of();
-        return BuiltInRegistries.ITEM.stream().filter(i -> i != Items.AIR && liked(likes, i))
-                .map(i -> BuiltInRegistries.ITEM.getKey(i).toString()).toList();
-    }
-
-    private static boolean liked(List<Predicate<ItemStack>> likes, Item item) {
-        ItemStack stack = new ItemStack(item);
-        return likes.stream().anyMatch(l -> l.test(stack));
+        List<String> liked = new ArrayList<>();
+        for (ItemStack stack : items) {
+            for (Predicate<ItemStack> l : likes) {
+                if (l.test(stack)) {
+                    liked.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+                    break;
+                }
+            }
+        }
+        return List.copyOf(liked);
     }
 
     /** The foods a player's page names: all of them once it is full, else those it has been seen to like. */

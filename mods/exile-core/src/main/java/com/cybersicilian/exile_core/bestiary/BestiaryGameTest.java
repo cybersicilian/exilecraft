@@ -133,7 +133,7 @@ public final class BestiaryGameTest {
     @GameTest(template = "empty")
     public static void dietReadsWhatACreatureEats(GameTestHelper helper) {
         Cow cow = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
-        List<String> foods = Diet.of(cow);
+        List<String> foods = Diet.of(cow, Diet.everyItem());
         cow.discard();
         if (!foods.contains(WHEAT) || foods.contains(BuiltInRegistries.ITEM.getKey(Items.STONE).toString())) {
             helper.fail("A cow eats wheat and not stone, got " + foods);

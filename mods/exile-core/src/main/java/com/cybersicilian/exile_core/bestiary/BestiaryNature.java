@@ -28,6 +28,7 @@ import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -42,6 +43,11 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  */
 public final class BestiaryNature {
     private static final int EACH_TICK = 6;
+    /**
+     * How long a tick's share of the reading may run. A creature's diet tests every item (about 56,000), so six a tick
+     * cost the server whole ticks after every start (14% of its samples in the 4 Dec profile, "can't keep up").
+     */
+    private static final long TICK_BUDGET_NS = 4_000_000L;
     private static Map<String, List<String>> traits = Map.of();
     private static Map<String, Ecology> ecology = Map.of();
     private static Map<String, List<String>> foods = Map.of();
@@ -89,12 +95,14 @@ public final class BestiaryNature {
         private final Map<String, LivingEntity> bodies = new LinkedHashMap<>();
         private final Map<String, List<String>> traitsOf = new HashMap<>(), foodsOf = new HashMap<>();
         private final Map<String, Set<String>> hunts = new HashMap<>(), flees = new HashMap<>();
+        private List<ItemStack> items;
 
         Reading(MinecraftServer server) { level = server.overworld(); }
 
         /** Takes the next few creatures; false once everything is read. */
         boolean step() {
-            for (int i = 0; i < EACH_TICK && toMake.hasNext(); i++) make(toMake.next());
+            long until = System.nanoTime() + TICK_BUDGET_NS;
+            for (int i = 0; i < EACH_TICK && toMake.hasNext() && (i == 0 || System.nanoTime() < until); i++) make(toMake.next());
             if (toMake.hasNext()) return true;
             if (toRead == null) toRead = bodies.entrySet().iterator();
             for (int i = 0; i < EACH_TICK && toRead.hasNext(); i++) {
@@ -120,7 +128,8 @@ public final class BestiaryNature {
                     bodies.put(id.toString(), body);
                     List<String> found = BodyTrait.of(body);
                     if (!found.isEmpty()) traitsOf.put(id.toString(), found);
-                    List<String> eats = Diet.of(body);
+                    if (items == null) items = Diet.everyItem();
+                    List<String> eats = Diet.of(body, items);
                     if (!eats.isEmpty()) foodsOf.put(id.toString(), eats);
                 }
             } catch (RuntimeException | LinkageError x) {
