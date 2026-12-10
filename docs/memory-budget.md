@@ -134,6 +134,15 @@ the thread's whole history and which first made Curios, Lithium's fluid spread a
 top sites) is spread out: vanilla world generation and lighting about half, CelesTech's sky sprites 4% (#1362),
 `CallbackInfoReturnable` 9% over many injects. No single site is worth a patch the way Gears n' Kinetics was.
 
+**Status of #1358 (9 Dec 2026), what is left.** Landed: EMI out, string dedup, soft-reference flag, block-state cuts,
+`TemplateExpiry`, DFU trim, lazy cull shapes. Not done, and why: (1) the played-save histogram (`jcmd <pid>
+GC.class_histogram` in "Iacta", at the end of Ian's session) needs his game and save, so the 6.5 GB is still unattributed
+and the "under 5 GB after a full GC" target is unmeasured; (2) Netty: vanilla's local-channel packet buffers come from
+`FriendlyByteBuf`s built on `Unpooled` heap buffers and `ResourceLocation.toString` allocations; whether a mixin that
+uses `PooledByteBufAllocator.DEFAULT.directBuffer` is worth it depends on the JFR split between those two, which the
+live JFR's `byte[]` 57% does not give. Next: take the histogram and a `jfr view allocation-by-site` filtered to `byte[]`
+by stack, then cut by holder. This is a record, not a code change; nothing was compiled or booted.
+
 What else holds memory, and where it is tracked:
 - Block states, about 1 GB for 2.28 M states. Ian's cuts of 1 Dec (#1360, DESIGN-CALLS item 19) take out about
   555,000 of them, a quarter: Diagonal Fences (225,280), Quark's wooden posts (about 122,000) and Every Compat's
