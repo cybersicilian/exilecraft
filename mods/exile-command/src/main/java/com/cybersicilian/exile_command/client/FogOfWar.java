@@ -203,7 +203,7 @@ public final class FogOfWar {
     }
 
     @SubscribeEvent
-    static void onStage(RenderLevelStageEvent e) {
+    public static void onStage(RenderLevelStageEvent e) {
         SightGrid g = grid;
         if (g == null || mesh == null || e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         Vec3 cam = e.getCamera().getPosition();
