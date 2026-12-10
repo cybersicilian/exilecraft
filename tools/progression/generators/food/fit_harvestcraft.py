@@ -44,7 +44,9 @@ REPORT = os.path.join(HERE, "fit_harvestcraft.json")
 DT_SPECIES = os.path.join(os.path.dirname(os.path.dirname(DT_GEN)), "species")
 WILD_RES = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources")
 ORCHARD_JAVA = os.path.join(ROOT, "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/orchard/OrchardBlocks.java")
-IDS = json.load(open(os.path.join(HERE, "harvestcraft_ids.json"), encoding="utf-8"))["mods"]
+_IDS = json.load(open(os.path.join(HERE, "harvestcraft_ids.json"), encoding="utf-8"))
+IDS = _IDS["mods"]
+UNREGISTERED = set(_IDS["_unregistered"])   # ids the jars' models or lang name but nothing registers (#2522)
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15}
 WRITTEN = []
@@ -191,7 +193,7 @@ def ledger_rows(pack, dishes):
                         notes="One wild garden (#2494): its world generation is off (exile_wilderness/neoforge/"
                               "biome_modifier/harvestcraft_off.json); the pack's wild garden forages the same crops"))
     for stem, kept in sorted(TREE_MERGE.items()):
-        for path, kind, to in ((f"{stem}item", "item", kept), (f"{stem}_sapling", "block", kept), (f"pam{stem}", "block", kept)):
+        for path, kind, to in ((tree_fruit(stem), "item", kept), (f"{stem}_sapling", "block", kept), (f"pam{stem}", "block", kept)):
             if path in T["items"] or path in T["blocks"]:
                 rows.append(row(TREES, hc2(TREES, path), (T["items"] | T["blocks"])[path], kind, 0, f"Merged into {to}",
                                 change="merge", mech="datapack", rb=to,
@@ -383,7 +385,7 @@ def write_foods(pack, dishes):
 def write_swaps(dishes):
     swaps = {hc2(CROPS, f"{s}item"): k for s, (k, _) in CROP_MERGE.items()}
     swaps |= {hc2(CROPS, f"{s}seeditem"): sd for s, (_, sd) in CROP_MERGE.items() if sd}
-    swaps |= {hc2(TREES, f"{s}item"): k for s, k in TREE_MERGE.items()}
+    swaps |= {hc2(TREES, tree_fruit(s)): k for s, k in TREE_MERGE.items()}
     swaps |= dishes
     write(os.path.join(CORE_DATA, "ingredient_swaps/harvestcraft.json"), {
         "_comment": "HarvestCraft 2, deduplicated (#2494, fit_harvestcraft.py): every HC2 crop, fruit, seed or dish the "
@@ -526,7 +528,7 @@ def check_index(pack, dishes):
         print("note: the index holds no HarvestCraft 2 jar; ids are harvestcraft_ids.json's (run again with one)")
         return
     for mod in MODS:
-        jar = pack.idx["ids"].get(mod, set())
+        jar = pack.idx["ids"].get(mod, set()) - UNREGISTERED
         ours = {hc2(mod, p) for p in (*IDS[mod]["items"], *IDS[mod]["blocks"])}
         if jar - ours:
             print(f"{mod}: {len(jar - ours)} ids in the jar, not in harvestcraft_ids.json (fallback rows cover them): "

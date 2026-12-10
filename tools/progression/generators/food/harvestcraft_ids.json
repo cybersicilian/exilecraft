@@ -1,4 +1,6 @@
 {
+ "_unregistered": ["pamhc2trees:mapleitem", "pamhc2foodcore:caramelcupcakeitem", "pamhc2foodcore:carrotcupcakeitem", "pamhc2foodcore:chocolatecupcakeitem", "pamhc2foodcore:chocolatepuddingitem", "pamhc2foodcore:jellydonutitem", "pamhc2foodcore:marshmellowchicksitem", "pamhc2foodcore:pumpkincupcakeitem"],
+ "_unregistered_why": "Ids the jars' models or lang name but no class registers (checked against pamhc2foodcore 1.0.4's Registration and FoodBuilderRegistry and pamhc2trees 1.0.9's ItemRegistration, #2522; maple syrup is registered as maplesyrupitem): the content index reads them as ids, so the jar check skips them.",
  "_source": "Pam's HarvestCraft 2 registry ids and English names, read from the mods' public source (github.com/MatrexsVigil: phc2crops and phc2trees branch 1.18.2, phc2foodcore and phc2foodextended master) and checked against AllTheMods 10's 1.21.1 scripts (pamhc2crops:cornitem, pamhc2foodcore:sunflowerseedsitem). Checked against the pinned 1.21.1 jars (pamhc2crops 1.0.9, pamhc2trees 1.0.9, pamhc2foodcore 1.0.4, pamhc2foodextended 1.0.0; their en_us lang and classes) on 2026-12-07, #2522: the jars' ids added, ten Food Core ids the jars dropped removed, and fit_harvestcraft.py --index DIR checks them again. Names only; no art or text of Pam's is shipped.",
  "mods": {
   "pamhc2crops": {
@@ -373,7 +375,7 @@
     "passionfruititem": "Passionfruit",
     "rambutanitem": "Rambutan",
     "tamarinditem": "Tamarind",
-    "mapleitem": "Maple Syrup",
+    "maplesyrupitem": "Maple Syrup",
     "pinenutitem": "Pinenuts",
     "roastedchestnutitem": "Roasted Chestnut",
     "roastedhazelnutitem": "Roasted Hazelnut",

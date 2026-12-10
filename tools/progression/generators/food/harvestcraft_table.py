@@ -115,6 +115,16 @@ GARDEN_CROPS = {
 GARDEN_RING_RICH = "frontier"   # rich gardens (later crops) from the Frontier out (exile_wilderness:ring)
 
 # ---- trees -----------------------------------------------------------------------------------------------------
+# The one tree whose fruit is not `<stem>item`: the 1.21.1 jar registers `pamhc2trees:maplesyrupitem` (its lang file
+# still names a `mapleitem` nothing registers; checked against pamhc2trees 1.0.9's ItemRegistration, #2522).
+TREE_FRUIT = {"maple": "maplesyrupitem"}
+
+
+def tree_fruit(stem):
+    """The path of an HC2 tree's fruit item."""
+    return TREE_FRUIT.get(stem, f"{stem}item")
+
+
 # Rule 1, settled per fruit (Ian, 2026-12-07, reopening "fruit trees and grafting"): stem -> the one item kept.
 TREE_MERGE = {
     "apple": "minecraft:apple", "avocado": "culturaldelights:avocado", "banana": "alexsmobs:banana",
