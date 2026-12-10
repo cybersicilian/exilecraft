@@ -123,30 +123,35 @@ final class Figure {
 
     /** Draws the part of a look a slot is seen on in a cell at ({@code x}, {@code y}). */
     static void cell(GuiGraphics g, Appearance look, Build build, String slotView, int x, int y, int w, int h) {
-        cell(g, look, build, View.of(slotView), x, y, w, h);
+        cell(g, look, build, View.of(slotView), Map.of(), x, y, w, h);
     }
 
     /** A species' picture in a list, 16 pixels square: the head of its {@link LookKit#portrait}. */
     static void portrait(GuiGraphics g, String species, int x, int y) {
-        cell(g, PORTRAITS.computeIfAbsent(species, Draft.kit()::portrait), Draft.kit().form(species).build(), View.PORTRAIT, x, y, 16, 16);
+        cell(g, PORTRAITS.computeIfAbsent(species, Draft.kit()::portrait), Draft.kit().form(species).build(), View.PORTRAIT, Map.of(),
+                x, y, 16, 16);
     }
 
-    /** A character standing whole in a cell {@code h} pixels tall: the world and server lists' cards ({@link SlotStrip}). */
-    static void standing(GuiGraphics g, Appearance look, String species, int x, int y, int w, int h) {
-        cell(g, look, Draft.kit().build(species, look), View.BODY, x, y, w, h);
+    /**
+     * A character standing whole in its clothes in a cell {@code h} pixels tall: the world and server lists' cards
+     * ({@link SlotStrip}).
+     */
+    static void standing(GuiGraphics g, Appearance look, String species, Map<Place, ItemStack> clothes, int x, int y, int w, int h) {
+        cell(g, look, Draft.kit().build(species, look), View.BODY, clothes, x, y, w, h);
     }
 
     /** The portraits are the kit's: forgotten when it reloads. */
     static void forgetPortraits() { PORTRAITS.clear(); }
 
-    private static void cell(GuiGraphics g, Appearance look, Build build, View v, int x, int y, int w, int h) {
+    private static void cell(GuiGraphics g, Appearance look, Build build, View v, Map<Place, ItemStack> clothes, int x, int y,
+                             int w, int h) {
         if (!SleeperSkins.ready(look)) {   // baked in a later frame: the dotted slot until then
             Icon.SLOT.draw(g, x + (w - Icon.SIZE) / 2, y + (h - Icon.SIZE) / 2);
             return;
         }
         float px = h * v.zoom;
         g.enableScissor(x, y, x + w, y + h);
-        draw(g, body(look, null), build, Map.of(), x + w / 2f, y + h / 2f + (v == View.BODY ? v.middle : v.middle - build.neck() / 17) * px, px,
+        draw(g, body(look, null), build, clothes, x + w / 2f, y + h / 2f + (v == View.BODY ? v.middle : v.middle - build.neck() / 17) * px, px,
                 v.yaw, 0, 0, 0);
         g.disableScissor();
     }

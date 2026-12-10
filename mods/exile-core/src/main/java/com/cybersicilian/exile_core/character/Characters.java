@@ -273,9 +273,13 @@ public final class Characters {
                 || p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) > 20 * 60;
     }
 
-    /** The roster line for the body as it stands now. */
+    /**
+     * The roster line for the body as it stands now. Every line refresh comes through here (login, logout, create, wake,
+     * arrival), so the register notes the clothes the body wears with it, for the door cards (#1969).
+     */
     static Roster.Sleeper summary(ServerPlayer p, long lastAwake) {
         CharacterData d = p.getData(DATA);
+        SleeperRegister.get(p.server).dress(id(p), SleeperClothes.of(p));
         String bg = ExileXp.of(p).progress().background();
         return new Roster.Sleeper(id(p), name(p), d.species, bg == null ? "" : bg, ExileXp.of(p).progress().characterLevel(),
                 p.level().dimension().location().toString(), p.getBlockX(), p.getBlockY(), p.getBlockZ(), lastAwake, d.created, d.look);

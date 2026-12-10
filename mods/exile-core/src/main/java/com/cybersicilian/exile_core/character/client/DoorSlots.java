@@ -4,7 +4,9 @@ import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.SleeperArrival;
+import com.cybersicilian.exile_core.character.SleeperClothes;
 import com.cybersicilian.exile_core.character.SleeperRegister;
+import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -24,6 +26,7 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.LevelSummary;
 import org.jetbrains.annotations.Nullable;
@@ -39,8 +42,8 @@ import org.jetbrains.annotations.Nullable;
  * wait in {@code exile_core/sleeper_retiring.dat}, by account and place, and the lists leave them out.
  */
 public final class DoorSlots {
-    /** A sleeper as a list shows it: the register's line and the names of its species and background. */
-    public record Card(Roster.Sleeper line, String speciesName, String backgroundName) {}
+    /** A sleeper as a list shows it: the register's line, the names of its species and background, and its clothes. */
+    public record Card(Roster.Sleeper line, String speciesName, String backgroundName, Map<Place, ItemStack> clothes) {}
 
     /**
      * An account's characters in one place ({@code save:<folder>} or {@code server:<address>}): how many it may keep,
@@ -211,7 +214,8 @@ public final class DoorSlots {
         for (Tag t : r.getList("sleepers", Tag.TAG_COMPOUND)) {
             CompoundTag s = (CompoundTag) t;
             Roster.Sleeper line = SleeperRegister.read(s);
-            if (!gone.contains(line.id())) cards.add(new Card(line, s.getString("species_name"), s.getString("background_name")));
+            if (!gone.contains(line.id())) cards.add(new Card(line, s.getString("species_name"), s.getString("background_name"),
+                    SleeperClothes.stacks(s.getCompound("clothes"))));
         }
         UUID awake = r.hasUUID("awake") && !gone.contains(r.getUUID("awake")) ? r.getUUID("awake") : null;
         return new View(place, Math.max(Math.max(1, slots), cards.size()), awake, cards, true);

@@ -115,7 +115,7 @@ public final class SlotStrip {
     /** A kept character: standing at the left, its name in up to two lines beside it and its level under. */
     private void card(GuiGraphics g, Font font, DoorSlots.Card c, int x, int w) {
         Roster.Sleeper s = c.line();
-        Figure.standing(g, s.look(), s.species(), x + 1, top + 1, FIG, H - 2);
+        Figure.standing(g, s.look(), s.species(), c.clothes(), x + 1, top + 1, FIG, H - 2);
         int tx = x + FIG + 3, tw = w - FIG - 3 - CROSS;
         String name = s.created() ? s.name() : Component.translatable("exile_core.door.unmade").getString();
         int color = s.created() ? WHITE : GREY, y = top + 4;
