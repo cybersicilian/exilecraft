@@ -153,7 +153,7 @@ alexsmobs,mob:alexsmobs:gelada_monkey,Gelada Monkey,mob,2,Found in mountain; lev
 alexsmobs,mob:alexsmobs:giant_squid,Giant Squid,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Architeuthis dux
 alexsmobs,mob:alexsmobs:gorilla,Gorilla,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Gorilla gorilla
 alexsmobs,mob:alexsmobs:grizzly_bear,Grizzly Bear,mob,1,Found in taiga; level band 100,,,,keep,none,,Scientific name Ursus arctos horribilis
-alexsmobs,mob:alexsmobs:guster,Guster,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Ventulus arenarius
+alexsmobs,mob:alexsmobs:guster,Guster,mob,3,Found in desert; level band 300; the ziggurat: the Storm Court from floor 13 (Act 7),,,,keep,none,,Scientific name Ventulus arenarius
 alexsmobs,mob:alexsmobs:hammerhead_shark,Hammerhead Shark,mob,3,Found in ocean; level band 300,,,,keep,none,,"verb: sheds shark teeth as it bites (Alex's Mobs code), which make a melee tool Serrated at the gunsmith's vise (#exile_tinkers:shark_teeth, #1237); Scientific name Sphyrna mokarran"
 alexsmobs,mob:alexsmobs:hummingbird,Hummingbird,mob,0,"Found in flower forest, forest; level band 1",,,,keep,none,,"verb: pollinator: pollinates flowers and crops; caught in a jar, gildable (#exile_core:gildable); Scientific name Archilochus colubris"
 alexsmobs,mob:alexsmobs:jerboa,Jerboa,mob,3,Found in desert; level band 300,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Jaculus jaculus"
@@ -207,9 +207,9 @@ creeperoverhaul,mob:creeperoverhaul:badlands_creeper,Badlands Creeper,mob,3,Foun
 creeperoverhaul,mob:creeperoverhaul:bamboo_creeper,Bamboo Creeper,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Displodia sibilans bambusae
 creeperoverhaul,mob:creeperoverhaul:beach_creeper,Beach Creeper,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Displodia sibilans litoralis
 creeperoverhaul,mob:creeperoverhaul:birch_creeper,Birch Creeper,mob,0,Found in birch forest; level band 1,,,,keep,none,,Scientific name Displodia sibilans betulae
-creeperoverhaul,mob:creeperoverhaul:cave_creeper,Cave Creeper,mob,3,Found in where creepers spawn; level band 300,,,,keep,none,,Scientific name Displodia sibilans cavernicola
+creeperoverhaul,mob:creeperoverhaul:cave_creeper,Cave Creeper,mob,3,Found in where creepers spawn; level band 300; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Displodia sibilans cavernicola
 creeperoverhaul,mob:creeperoverhaul:dark_oak_creeper,Dark Oak Creeper,mob,1,Found in dark forest; level band 100,,,,keep,none,,Scientific name Displodia sibilans umbrosa
-creeperoverhaul,mob:creeperoverhaul:desert_creeper,Desert Creeper,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Displodia sibilans deserti
+creeperoverhaul,mob:creeperoverhaul:desert_creeper,Desert Creeper,mob,3,Found in desert; level band 300; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Displodia sibilans deserti
 creeperoverhaul,mob:creeperoverhaul:dripstone_creeper,Dripstone Creeper,mob,3,Found in cave; level band 300,,,,keep,none,,Scientific name Displodia sibilans stalactitica
 creeperoverhaul,mob:creeperoverhaul:hills_creeper,Hills Creeper,mob,2,Found in hill; level band 200,,,,keep,none,,Scientific name Displodia sibilans collina
 creeperoverhaul,mob:creeperoverhaul:jungle_creeper,Jungle Creeper,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Displodia sibilans silvestris
@@ -220,40 +220,40 @@ creeperoverhaul,mob:creeperoverhaul:snowy_creeper,Snowy Creeper,mob,2,Found in s
 creeperoverhaul,mob:creeperoverhaul:spruce_creeper,Spruce Creeper,mob,2,Found in taiga; level band 200,,,,keep,none,,Scientific name Displodia sibilans piceae
 creeperoverhaul,mob:creeperoverhaul:swamp_creeper,Swamp Creeper,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Displodia sibilans paludosa
 endermanoverhaul,mob:endermanoverhaul:badlands_enderman,Badlands Enderman,mob,3,Found in badlands spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes rubescens
-endermanoverhaul,mob:endermanoverhaul:cave_enderman,Cave Enderman,mob,3,Found in cave spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes cavernicola
+endermanoverhaul,mob:endermanoverhaul:cave_enderman,Cave Enderman,mob,3,Found in cave spawns; level band 300; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Transitor longipes cavernicola
 endermanoverhaul,mob:endermanoverhaul:coral_enderman,Coral Enderman,mob,3,Found in coral spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes corallinus
 endermanoverhaul,mob:endermanoverhaul:crimson_forest_enderman,Crimson Forest Enderman,mob,5,Found in crimson forest spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes coccineus
 endermanoverhaul,mob:endermanoverhaul:dark_oak_enderman,Dark Oak Enderman,mob,4,Found in dark oak spawns; level band 400,,,,keep,none,,Scientific name Transitor longipes umbrosus
-endermanoverhaul,mob:endermanoverhaul:desert_enderman,Desert Enderman,mob,3,Found in desert spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes deserti
-endermanoverhaul,mob:endermanoverhaul:end_enderman,End Enderman,mob,8,Found in end spawns; level band 800,,,,keep,none,,Scientific name Transitor longipes abyssalis
+endermanoverhaul,mob:endermanoverhaul:desert_enderman,Desert Enderman,mob,3,Found in desert spawns; level band 300; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Transitor longipes deserti
+endermanoverhaul,mob:endermanoverhaul:end_enderman,End Enderman,mob,8,Found in end spawns; level band 800; the ziggurat: the Hissing Dark from floor 16 (Act 8),,,,keep,none,,Scientific name Transitor longipes abyssalis
 endermanoverhaul,mob:endermanoverhaul:end_islands_enderman,End Islands Enderman,mob,8,Found in end islands spawns; level band 800,,,,keep,none,,Scientific name Transitor longipes insularis
 endermanoverhaul,mob:endermanoverhaul:flower_fields_enderman,Flower Fields Enderman,mob,0,Found in flower fields spawns; level band 1,,,,keep,none,,Scientific name Transitor longipes floralis
 endermanoverhaul,mob:endermanoverhaul:ice_spikes_enderman,Ice Spikes Enderman,mob,5,Found in ice spikes spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes glacialis
 endermanoverhaul,mob:endermanoverhaul:mushroom_fields_enderman,Mushroom Fields Enderman,mob,2,Found in the upper Foxfire Hollows (#c:is_mushroom from y -24 up); level band 200,,,,keep,none,,Scientific name Transitor longipes fungicola
 endermanoverhaul,mob:endermanoverhaul:nether_wastes_enderman,Nether Wastes Enderman,mob,5,Found in nether wastes spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes infernalis
 endermanoverhaul,mob:endermanoverhaul:savanna_enderman,Savanna Enderman,mob,1,Found in savanna spawns; level band 100,,,,keep,none,,Scientific name Transitor longipes savannae
-endermanoverhaul,mob:endermanoverhaul:scarab,Scarab,mob,3,Found in desert; level band 300,,,,keep,none,,Scientific name Scarabaeus transitorius
+endermanoverhaul,mob:endermanoverhaul:scarab,Scarab,mob,3,Found in desert; level band 300; the ziggurat: the Crawling Things from floor 1 (Act 3),,,,keep,none,,Scientific name Scarabaeus transitorius
 endermanoverhaul,mob:endermanoverhaul:snowy_enderman,Snowy Enderman,mob,2,Found in snowy spawns; level band 200,,,,keep,none,,Scientific name Transitor longipes nivalis
-endermanoverhaul,mob:endermanoverhaul:soulsand_valley_enderman,Soulsand Valley Enderman,mob,5,Found in soulsand valley spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes animarum
+endermanoverhaul,mob:endermanoverhaul:soulsand_valley_enderman,Soulsand Valley Enderman,mob,5,Found in soulsand valley spawns; level band 500; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Transitor longipes animarum
 endermanoverhaul,mob:endermanoverhaul:spirit,Spirit,mob,5,Found in soul sand valley; level band 500,,,,keep,none,,Scientific name Phantasma vallis
 endermanoverhaul,mob:endermanoverhaul:swamp_enderman,Swamp Enderman,mob,1,Found in swamp spawns; level band 100,,,,keep,none,,Scientific name Transitor longipes paludosus
 endermanoverhaul,mob:endermanoverhaul:warped_forest_enderman,Warped Forest Enderman,mob,5,Found in warped forest spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes distortus
 endermanoverhaul,mob:endermanoverhaul:windswept_hills_enderman,Windswept Hills Enderman,mob,2,Found in windswept hills spawns; level band 200,,,,keep,none,,Scientific name Transitor longipes ventosus
-enderzoology,mob:enderzoology:concussion_creeper,Concussion Creeper,mob,1,Found in overworld; level band 100,,,,keep,none,,Scientific name Displodia translatrix
+enderzoology,mob:enderzoology:concussion_creeper,Concussion Creeper,mob,1,Found in overworld; level band 100; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Displodia translatrix
 enderzoology,mob:enderzoology:dire_wolf,Dire Wolf,mob,3,Found in snowy; level band 300,,,,keep,none,,Scientific name Aenocyon dirus
-enderzoology,mob:enderzoology:enderminy,Enderminy,mob,1,Found in overworld; level band 100,,,,keep,none,,Scientific name Transitor minimus
-enderzoology,mob:enderzoology:fallen_knight,Fallen Knight,mob,3,Found in overworld; level band 300,,,,keep,none,,Scientific name Ossarius eques
+enderzoology,mob:enderzoology:enderminy,Enderminy,mob,1,Found in overworld; level band 100; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Transitor minimus
+enderzoology,mob:enderzoology:fallen_knight,Fallen Knight,mob,3,Found in overworld; level band 300; the ziggurat: the Restless Dead from floor 1 (Act 3),,,,keep,none,,Scientific name Ossarius eques
 enderzoology,mob:enderzoology:fallen_mount,Fallen Mount,mob,3,Found in overworld; level band 300,,,,keep,none,,Scientific name Necrosus equinus bellator
-enderzoology,mob:enderzoology:infested_zombie,Infested Zombie,mob,1,Found in overworld; level band 100,,,,keep,none,,Scientific name Necrosus infestus
+enderzoology,mob:enderzoology:infested_zombie,Infested Zombie,mob,1,Found in overworld; level band 100; the ziggurat: the Restless Dead from floor 1 (Act 3),,,,keep,none,,Scientific name Necrosus infestus
 enderzoology,mob:enderzoology:owl,Owl,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Bubo bubo
 enderzoology,mob:enderzoology:wither_cat,Wither Cat,mob,4,Found in swamp; level band 400,,,,keep,none,,Scientific name Felis marcescens
-enderzoology,mob:enderzoology:wither_witch,Wither Witch,mob,4,Found in swamp; level band 400,,,,keep,none,,Scientific name Venefica marcescens
+enderzoology,mob:enderzoology:wither_witch,Wither Witch,mob,4,Found in swamp; level band 400; the ziggurat: the Sand Cult from floor 4 (Act 4),,,,keep,none,,Scientific name Venefica marcescens
 friendsandfoes,mob:friendsandfoes:barnacle,Barnacle,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Balanus vorax
 friendsandfoes,mob:friendsandfoes:copper_golem,Copper Golem,mob,1,Found in overworld; level band 100,,,,keep,none,,Scientific name Golemus cupreus
 friendsandfoes,mob:friendsandfoes:crab,Crab,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Minuca pugnax
 friendsandfoes,mob:friendsandfoes:glare,Glare,mob,3,Found in lush caves; level band 300,,,,keep,none,,Scientific name Muscolux lucifuga
-friendsandfoes,mob:friendsandfoes:iceologer,Iceologer,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Exsulus glaciator
-friendsandfoes,mob:friendsandfoes:illusioner,Illusioner,mob,2,Found in taiga; level band 200,,,,keep,none,,Scientific name Exsulus illusor
+friendsandfoes,mob:friendsandfoes:iceologer,Iceologer,mob,2,Found in snowy; level band 200; the ziggurat: the Sand Cult from floor 4 (Act 4),,,,keep,none,,Scientific name Exsulus glaciator
+friendsandfoes,mob:friendsandfoes:illusioner,Illusioner,mob,2,Found in taiga; level band 200; the ziggurat: the Sand Cult from floor 4 (Act 4),,,,keep,none,,Scientific name Exsulus illusor
 friendsandfoes,mob:friendsandfoes:mauler,Mauler,mob,1,"Found in savanna, badlands; level band 100",,,,keep,none,,Scientific name Gulocrocus avidus
 friendsandfoes,mob:friendsandfoes:moobloom,Moobloom,mob,0,Found in flower forest; level band 1,,,,keep,none,,Scientific name Bos taurus floriferus
 friendsandfoes,mob:friendsandfoes:penguin,Penguin,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Spheniscus humboldti
@@ -806,6 +806,6 @@ exile_wilderness,mob:exile_wilderness:tree_frog,Tree Frog,mob,0,Spawns: #exile_w
 exile_wilderness,mob:exile_wilderness:skyjelly,Skyjelly,mob,4,Spawns: #exile_wilderness:sky_isles by day,,,,keep,none,,"Verb: catch; drifts round Welkin islands and rides their updrafts (#2703). Scientific name Nephelomedusa diurna. A jar holds it"
 exile_wilderness,mob:exile_wilderness:sky_moth,Sky Moth,mob,1,Spawns: minor sky islands by night (spawn_overrides),,,,keep,none,,"Verb: catch; drawn to the brightest lamp near it (#2703). Scientific name Aerobiston lucipeta. A jar holds it"
 exile_legends,exile_legends:rhev_boul,Rhev Boul,mob,1,Behind his counter in the Emporium,,,,keep,none,,"verb: keeps the Emporium; can't be hurt in his shop, a blow gets you banned for a season; placeholder look until his own model"
-exile_frontier,mob:exile_frontier:gale_rider,Gale-rider,mob,5,"Thunderstorms near floating ground (over minor islands or from y 150 in the overworld, under Welkin thunderheads); Storm Night, the Act 5 invasion after the Gale Orrery; level band 360-450",,,,keep,none,,"Verb: dive (you take cover): every stoop is told by a stall and a shriek, then comes straight at the marked spot; roofs, turrets set to fliers first and archers answer it, a missed dive leaves it floundering (#2702). Wings break: it flies low. Scientific name Procellavis praeceps. Drops 1-3 feathers (fletching) and coins"
+exile_frontier,mob:exile_frontier:gale_rider,Gale-rider,mob,5,"Thunderstorms near floating ground (over minor islands or from y 150 in the overworld, under Welkin thunderheads); Storm Night, the Act 5 invasion after the Gale Orrery; level band 360-450; the ziggurat: the Storm Court from floor 13 (Act 7)",,,,keep,none,,"Verb: dive (you take cover): every stoop is told by a stall and a shriek, then comes straight at the marked spot; roofs, turrets set to fliers first and archers answer it, a missed dive leaves it floundering (#2702). Wings break: it flies low. Scientific name Procellavis praeceps. Drops 1-3 feathers (fletching) and coins"
 exile_frontier,mob:exile_frontier:sand_swimmer,Sand-swimmer,mob,3,"Loose sand in deserts, the Scintillant Sands and the Stormglass Erg; a sandstorm lets every spawn roll through (clear air one in three); level band 200-280",,,,keep,none,,"Verb: make it surface (#2183). Swims under loose sand to footfall and bursts up through a trembling ring; stone underfoot, a thumper (piston) or a struck drum (bass-drum note block) makes it breach where it can't follow and lie stranded, maw open. One model with the sand boss (bosses.md thin spot 7); stand-in: the Mare Lurker's model and skin at 0.6"
 exile_frontier,mob:exile_frontier:shardling,Shardling,mob,2,"The Dissonance (#exile_core:is_dissonance, empty until #13); a Dissonant splitter dies into two",,,,keep,none,,"Verb: climb (#2182). The Dissonance's one native mob, a PartedMob crystal climber; pop the back crystal and it falls apart. Stand-in: the splinterling's model and skin"

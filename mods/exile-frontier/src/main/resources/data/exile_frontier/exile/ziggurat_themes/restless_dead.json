@@ -5,20 +5,73 @@
   "monsters": [
     {
       "entity": "minecraft:husk",
-      "weight": 4
-    },
-    {
-      "entity": "minecraft:zombie",
-      "weight": 2
+      "weight": 3
     },
     {
       "entity": "minecraft:skeleton",
-      "weight": 3
+      "weight": 2
     },
     {
       "entity": "minecraft:stray",
       "weight": 1
+    },
+    {
+      "entity": "enderzoology:infested_zombie",
+      "weight": 2
+    },
+    {
+      "entity": "iceandfire:ghost",
+      "weight": 2
+    },
+    {
+      "entity": "enderzoology:fallen_knight",
+      "weight": 2
+    },
+    {
+      "entity": "eternalnether:wraither",
+      "weight": 2,
+      "min_floor": 4
+    },
+    {
+      "entity": "eternalnether:wither_skeleton_knight",
+      "weight": 1,
+      "min_floor": 4
+    },
+    {
+      "entity": "irons_spellbooks:catacombs_zombie",
+      "weight": 2,
+      "min_floor": 7
+    },
+    {
+      "entity": "iceandfire:dread_thrall",
+      "weight": 2,
+      "min_floor": 10
+    },
+    {
+      "entity": "iceandfire:dread_knight",
+      "weight": 1,
+      "min_floor": 10
+    },
+    {
+      "entity": "legendary_monsters:fractured",
+      "weight": 2,
+      "min_floor": 13
     }
   ],
-  "champion": "minecraft:wither_skeleton"
+  "champions": [
+    {
+      "entity": "minecraft:wither_skeleton"
+    },
+    {
+      "entity": "enderzoology:fallen_knight"
+    },
+    {
+      "entity": "iceandfire:dread_knight",
+      "min_floor": 18
+    },
+    {
+      "entity": "legendary_monsters:fractured_apostle",
+      "min_floor": 27
+    }
+  ]
 }

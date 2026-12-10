@@ -131,10 +131,10 @@ deeperdarker,enchantment:deeperdarker:sculk_smite,Sculk Smite,enchantment,-,not 
 deeperdarker,enchantment:deeperdarker:volume,Volume,enchantment,-,not in the enchanting tags (they are replace:true lists),,,,cut,datapack,Tinkers modifier (gear family),
 deeperdarker,mob:deeperdarker:sculk_snapper,Sculk Snapper,mob,6,Otherside; tames with a bone; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
 deeperdarker,mob:deeperdarker:sculk_leech,Sculk Leech,mob,6,Otherside sculk; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:sculk_centipede,Sculk Centipede,mob,6,Otherside; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:sculk_centipede,Sculk Centipede,mob,6,Otherside; level band 450-550; the ziggurat: the Crawling Things from floor 10 (Act 6),,,,keep,none,,bestiary page in Exile Frontier
 deeperdarker,mob:deeperdarker:shattered,Shattered,mob,6,"Otherside; blind, hunts by sound; level band 450-550",,,,keep,none,,bestiary page in Exile Frontier
 deeperdarker,mob:deeperdarker:shriek_worm,Shriek Worm,mob,6,Otherside floors; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
-deeperdarker,mob:deeperdarker:sludge,Sludge,mob,6,Otherside; level band 450-550,,,,keep,none,,drops resonarium; bestiary page in Exile Frontier
+deeperdarker,mob:deeperdarker:sludge,Sludge,mob,6,Otherside; level band 450-550; the ziggurat: the Slime Pits from floor 10 (Act 6),,,,keep,none,,drops resonarium; bestiary page in Exile Frontier
 deeperdarker,mob:deeperdarker:angler_fish,Angler Fish,mob,6,Otherside water; level band 450-550,,,,keep,none,,bestiary page in Exile Frontier
 deeperdarker,mob:deeperdarker:anger_pot,Anger Pot,mob,6,ancient temples; level band 450-550,,,,keep,none,,drops gloomsherds; bestiary page in Exile Frontier
 deeperdarker,mob:deeperdarker:fear_pot,Fear Pot,mob,6,ancient temples; level band 450-550,,,,keep,none,,drops gloomsherds; bestiary page in Exile Frontier
@@ -357,7 +357,7 @@ alexscaves,loot:alexscaves:*,"Alex's Caves chests, drops and barters",loot,2,per
 alexscaves,biome:alexscaves:forlorn_hollows,Forlorn Hollows,biome,6,Under any ring: cave biomes follow the terrain,,,,loot,datapack,,"Pays pure darkness, shadow silk; its chests and mobs drop Act 6 materials (gen_loot rules)"
 alexscaves,mob:alexscaves:luxtructosaurus,Luxtructosaurus,mob,2,Primordial Caves' volcano,,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
 alexscaves,mob:alexscaves:teletor,Teletor,mob,3,the Magnetic Caves: magnetic caves; level band 200-280,,,,keep,none,,drops neodymium and telecores; Systema Teletor magneticus (bestiary request)
-alexscaves,mob:alexscaves:ferrouslime,Ferrouslime,mob,3,the Magnetic Caves: magnetic caves; level band 200-280,,,,keep,none,,ferrouslime balls; Systema Ferrogelus magneticus (bestiary request)
+alexscaves,mob:alexscaves:ferrouslime,Ferrouslime,mob,3,the Magnetic Caves: magnetic caves; level band 200-280; the ziggurat: the Slime Pits from floor 1 (Act 3),,,,keep,none,,ferrouslime balls; Systema Ferrogelus magneticus (bestiary request)
 alexscaves,mob:alexscaves:notor,Notor,mob,3,the Magnetic Caves: magnetic caves; level band 200-280,,,,keep,none,,Notor gizmos; Systema Notor volitans (bestiary request)
 alexscaves,mob:alexscaves:boundroid,Boundroid,mob,3,the Magnetic Caves: magnetic caves; level band 200-280,,,,keep,none,,heavyweights; Systema Ferrobotus catenatus (bestiary request)
 alexscaves,mob:alexscaves:magnetron,Magnetron,miniboss,3,the Magnetic Caves: builds a body from nearby metal; level band 200-280,,,,loot,datapack,,30-100 HP; drops the heart of iron; Systema Magnetronus ferrivorus (bestiary request); for the bosses family (docs/bosses/): epic and fair plan wanted

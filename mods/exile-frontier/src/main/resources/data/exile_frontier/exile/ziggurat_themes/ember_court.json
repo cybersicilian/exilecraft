@@ -5,16 +5,63 @@
   "monsters": [
     {
       "entity": "minecraft:blaze",
-      "weight": 3
+      "weight": 2
     },
     {
       "entity": "minecraft:magma_cube",
-      "weight": 2
+      "weight": 1
     },
     {
       "entity": "minecraft:wither_skeleton",
       "weight": 2
+    },
+    {
+      "entity": "eternalnether:wither_skeleton_knight",
+      "weight": 2
+    },
+    {
+      "entity": "eternalnether:wex",
+      "weight": 2
+    },
+    {
+      "entity": "irons_spellbooks:pyromancer",
+      "weight": 1
+    },
+    {
+      "entity": "goety:inferno",
+      "weight": 1
+    },
+    {
+      "entity": "aether:fire_minion",
+      "weight": 1,
+      "min_floor": 13
+    },
+    {
+      "entity": "legendary_monsters:flameborn_guard",
+      "weight": 1,
+      "min_floor": 16
+    },
+    {
+      "entity": "legendary_monsters:flameborn_warrior",
+      "weight": 1,
+      "min_floor": 16
+    },
+    {
+      "entity": "legendary_monsters:flame_drifter",
+      "weight": 1,
+      "min_floor": 16
     }
   ],
-  "champion": "minecraft:blaze"
+  "champions": [
+    {
+      "entity": "minecraft:blaze"
+    },
+    {
+      "entity": "eternalnether:wither_skeleton_knight"
+    },
+    {
+      "entity": "legendary_monsters:flameborn_guard",
+      "min_floor": 27
+    }
+  ]
 }

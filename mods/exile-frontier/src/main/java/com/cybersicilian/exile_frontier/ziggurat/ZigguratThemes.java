@@ -8,6 +8,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -23,44 +24,66 @@ import net.minecraft.world.entity.EntityType;
 /**
  * The ziggurat's floor themes, DCSS-style: each floor wakes one theme's monsters. Data in
  * {@code data/<namespace>/exile/ziggurat_themes/<name>.json}: {@code min_floor}, {@code max_floor}, {@code weight},
- * {@code monsters} (weighted entity ids) and an optional {@code champion} for floors 9, 18 and 27. Ids a pack
- * lacks are skipped, so a theme may name optional mods' monsters; a theme left with none is dropped. The theme's
+ * {@code monsters} (weighted entity ids, each with an optional {@code min_floor} of its own, so a roster deepens as
+ * the climb passes the acts its monsters belong to) and an optional {@code champion} for floors 9, 18 and 27, or
+ * {@code champions} (entity ids with a {@code min_floor}: the deepest one the floor has reached is crowned). Ids a
+ * pack lacks are skipped, so a theme may name optional mods' monsters; a theme left with none is dropped. The theme's
  * name is the lang key {@code ziggurat_theme.<namespace>.<name>}.
  */
 public final class ZigguratThemes extends SimpleJsonResourceReloadListener {
     public static final ZigguratThemes INSTANCE = new ZigguratThemes();
 
-    record Entry(ResourceLocation entity, int weight) {
+    record Entry(ResourceLocation entity, int weight, int minFloor) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("entity").forGetter(Entry::entity),
-                ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 1).forGetter(Entry::weight)
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 1).forGetter(Entry::weight),
+                Codec.intRange(1, 27).optionalFieldOf("min_floor", 1).forGetter(Entry::minFloor)
         ).apply(i, Entry::new));
     }
 
-    record File(int minFloor, int maxFloor, int weight, List<Entry> monsters, Optional<ResourceLocation> champion) {
+    record File(int minFloor, int maxFloor, int weight, List<Entry> monsters, Optional<ResourceLocation> champion,
+                List<Entry> champions) {
         static final Codec<File> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(1, 27).optionalFieldOf("min_floor", 1).forGetter(File::minFloor),
                 Codec.intRange(1, 27).optionalFieldOf("max_floor", 27).forGetter(File::maxFloor),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 10).forGetter(File::weight),
                 Entry.CODEC.listOf().fieldOf("monsters").forGetter(File::monsters),
-                ResourceLocation.CODEC.optionalFieldOf("champion").forGetter(File::champion)
+                ResourceLocation.CODEC.optionalFieldOf("champion").forGetter(File::champion),
+                Entry.CODEC.listOf().optionalFieldOf("champions", List.of()).forGetter(File::champions)
         ).apply(i, File::new));
     }
 
-    /** A loaded theme: its id (for its name), floors, weight, roster and champion (null for none). */
-    public record Theme(ResourceLocation id, int minFloor, int maxFloor, int weight, List<EntityType<?>> monsters,
-                        List<Integer> weights, EntityType<?> champion) {
-        /** A weighted pick from the roster. */
-        EntityType<?> pick(RandomSource random) {
-            int total = weights.stream().mapToInt(Integer::intValue).sum();
+    /** One loaded roster line: a monster, its weight and the first floor it rises on. */
+    public record Pick(EntityType<?> type, int weight, int from) {
+    }
+
+    /** A loaded theme: its id (for its name), floors, weight, roster and champions (by first floor, ascending). */
+    public record Theme(ResourceLocation id, int minFloor, int maxFloor, int weight, List<Pick> monsters,
+                        List<Pick> champions) {
+        /** A weighted pick from the roster lines the floor has reached (the whole roster if it has reached none). */
+        EntityType<?> pick(RandomSource random, int floor) {
+            List<Pick> fit = monsters.stream().filter(m -> m.from() <= floor).toList();
+            List<Pick> from = fit.isEmpty() ? monsters : fit;
+            int total = from.stream().mapToInt(Pick::weight).sum();
             int roll = random.nextInt(total);
-            for (int i = 0; i < monsters.size(); i++) {
-                roll -= weights.get(i);
+            for (Pick m : from) {
+                roll -= m.weight();
                 if (roll < 0) {
-                    return monsters.get(i);
+                    return m.type();
                 }
             }
-            return monsters.get(0);
+            return from.get(0).type();
+        }
+
+        /** The champion crowned on this floor: the deepest one it has reached, or null for none. */
+        EntityType<?> champion(int floor) {
+            EntityType<?> best = null;
+            for (Pick c : champions) {
+                if (c.from() <= floor) {
+                    best = c.type();
+                }
+            }
+            return best;
         }
 
         String langKey() {
@@ -70,7 +93,8 @@ public final class ZigguratThemes extends SimpleJsonResourceReloadListener {
 
     /** Used when no theme loads at all: the restless dead. */
     private static final Theme FALLBACK = new Theme(ExileFrontier.id("restless_dead"), 1, 27, 1,
-            List.of(EntityType.HUSK, EntityType.SKELETON), List.of(1, 1), EntityType.WITHER_SKELETON);
+            List.of(new Pick(EntityType.HUSK, 1, 1), new Pick(EntityType.SKELETON, 1, 1)),
+            List.of(new Pick(EntityType.WITHER_SKELETON, 1, 1)));
 
     private volatile List<Theme> themes = List.of();
 
@@ -84,24 +108,30 @@ public final class ZigguratThemes extends SimpleJsonResourceReloadListener {
         files.forEach((id, json) -> File.CODEC.parse(JsonOps.INSTANCE, json)
                 .resultOrPartial(e -> ExileFrontier.LOG.error("Ziggurat theme {} is invalid: {}", id, e))
                 .ifPresent(f -> {
-                    List<EntityType<?>> types = new ArrayList<>();
-                    List<Integer> weights = new ArrayList<>();
-                    for (Entry e : f.monsters()) {
-                        if (BuiltInRegistries.ENTITY_TYPE.containsKey(e.entity())) {
-                            types.add(BuiltInRegistries.ENTITY_TYPE.get(e.entity()));
-                            weights.add(e.weight());
-                        }
-                    }
-                    EntityType<?> champ = f.champion().filter(BuiltInRegistries.ENTITY_TYPE::containsKey)
-                            .<EntityType<?>>map(BuiltInRegistries.ENTITY_TYPE::get).orElse(null);
-                    if (!types.isEmpty()) {
-                        loaded.add(new Theme(id, f.minFloor(), f.maxFloor(), f.weight(), List.copyOf(types),
-                                List.copyOf(weights), champ));
+                    List<Pick> monsters = known(f.monsters());
+                    List<Entry> crowns = new ArrayList<>(f.champions());
+                    f.champion().ifPresent(c -> crowns.add(new Entry(c, 1, 1)));
+                    List<Pick> champions = new ArrayList<>(known(crowns));
+                    champions.sort(Comparator.comparingInt(Pick::from));
+                    if (!monsters.isEmpty()) {
+                        loaded.add(new Theme(id, f.minFloor(), f.maxFloor(), f.weight(), monsters,
+                                List.copyOf(champions)));
                     }
                 }));
         loaded.sort((a, b) -> a.id().compareTo(b.id()));
         themes = List.copyOf(loaded);
         ExileFrontier.LOG.info("Loaded {} ziggurat themes", loaded.size());
+    }
+
+    /** The entries whose entity this pack has, resolved; the rest are skipped. */
+    private static List<Pick> known(List<Entry> entries) {
+        List<Pick> out = new ArrayList<>();
+        for (Entry e : entries) {
+            if (BuiltInRegistries.ENTITY_TYPE.containsKey(e.entity())) {
+                out.add(new Pick(BuiltInRegistries.ENTITY_TYPE.get(e.entity()), e.weight(), e.minFloor()));
+            }
+        }
+        return List.copyOf(out);
     }
 
     /** The theme a floor wakes with: a weighted draw from the ziggurat's seed among those allowed on the floor. */

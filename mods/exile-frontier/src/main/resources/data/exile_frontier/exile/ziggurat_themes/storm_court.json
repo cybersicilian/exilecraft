@@ -5,16 +5,43 @@
   "monsters": [
     {
       "entity": "minecraft:breeze",
-      "weight": 3
-    },
-    {
-      "entity": "minecraft:stray",
       "weight": 2
     },
     {
-      "entity": "minecraft:zoglin",
+      "entity": "minecraft:stray",
+      "weight": 1
+    },
+    {
+      "entity": "exile_frontier:gale_rider",
+      "weight": 3
+    },
+    {
+      "entity": "alexsmobs:guster",
+      "weight": 2
+    },
+    {
+      "entity": "legendary_monsters:hovering_hurricane",
+      "weight": 2
+    },
+    {
+      "entity": "legendary_monsters:stratling",
+      "weight": 1
+    },
+    {
+      "entity": "aether:zephyr",
+      "weight": 1
+    },
+    {
+      "entity": "aether:evil_whirlwind",
       "weight": 1
     }
   ],
-  "champion": "minecraft:zoglin"
+  "champions": [
+    {
+      "entity": "minecraft:breeze"
+    },
+    {
+      "entity": "exile_frontier:gale_rider"
+    }
+  ]
 }

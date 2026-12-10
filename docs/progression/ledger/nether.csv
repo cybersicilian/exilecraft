@@ -15,10 +15,10 @@ eternalnether,mob:eternalnether:corpor,Corpor,mob,4,Catacombs,,,,loot,datapack,,
 eternalnether,mob:eternalnether:piglin_hunter,Piglin Hunter,mob,4,"Piglin Manors, crimson forests",,,,loot,datapack,,drops: no gear
 eternalnether,mob:eternalnether:piglin_prisoner,Piglin Prisoner,mob,4,Catacomb cells: free one,,,,loot,datapack,,verb: rescued: offer gold through its catacomb cell and it follows its rescuer and fights beside them (PiglinPrisoner.rescue); drops: no gear
 eternalnether,mob:eternalnether:warped_enderman,Warped Enderman,mob,5,"the Citadel only, warped forests; Enderman Overhaul owns the biome's endermen (#647)",,,,loot,datapack,,verb: drops ender pearls (#1237; its warped pearl is merged into the pearl); drops: no gear
-eternalnether,mob:eternalnether:wex,Wex,mob,4,Catacombs and YUNG's fortresses,,,,loot,datapack,,drops: no gear
+eternalnether,mob:eternalnether:wex,Wex,mob,4,Catacombs and YUNG's fortresses; the ziggurat: the Ember Court from floor 10 (Act 6),,,,loot,datapack,,drops: no gear
 eternalnether,mob:eternalnether:wither_skeleton_horse,Withered Skeleton Horse,mob,4,ridden by the Wither Skeleton Knights,,,,loot,datapack,,drops: no gear
-eternalnether,mob:eternalnether:wither_skeleton_knight,Wither Skeleton Knight,mob,4,Soul sand valley Catacombs and YUNG's fortresses,,,,loot,datapack,,drops: no gear
-eternalnether,mob:eternalnether:wraither,Wraither,mob,4,soul sand valleys,,,,loot,datapack,,drops: no gear
+eternalnether,mob:eternalnether:wither_skeleton_knight,Wither Skeleton Knight,mob,4,"Soul sand valley Catacombs and YUNG's fortresses; the ziggurat: the Restless Dead from floor 4 (Act 4), the Ember Court from floor 10 (Act 6)",,,,loot,datapack,,drops: no gear
+eternalnether,mob:eternalnether:wraither,Wraither,mob,4,soul sand valleys; the ziggurat: the Restless Dead from floor 4 (Act 4),,,,loot,datapack,,drops: no gear
 eternalnether,structure:eternalnether:catacomb,Catacomb,structure,4,The Nether (Act 4: the Foundry Keeper's portal),,,,worldgen,datapack,,"spacing 28, separation 10 (was 12, 4): room for Incendium, Amplified Nether and YUNG's fortresses"
 eternalnether,structure:eternalnether:citadel,Citadel,structure,5,The Nether (Act 4: the Foundry Keeper's portal),,,,worldgen,datapack,,"spacing 32, separation 12 (was 12, 4): room for Incendium, Amplified Nether and YUNG's fortresses"
 eternalnether,structure:eternalnether:piglin_manor,Piglin Manor,structure,4,The Nether (Act 4: the Foundry Keeper's portal),,,,worldgen,datapack,,"spacing 28, separation 10 (was 12, 4): room for Incendium, Amplified Nether and YUNG's fortresses"

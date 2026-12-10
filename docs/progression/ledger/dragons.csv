@@ -82,14 +82,14 @@ iceandfire,structure:iceandfire:hydra_cave,Hydra cave,structure,5,Swamps,,,,keep
 iceandfire,iceandfire:hydra_*,Hydra drops,item,5,Dropped by hydras,,,,keep,none,,
 iceandfire,mob:iceandfire:troll,Troll,mob,3,"Forest, mountain and frost trolls from Act 3; level band 200-280",,,,keep,none,,"Verb: slow, heavy, hit with weapons of stone and wood"
 iceandfire,iceandfire:troll_*,Troll drops,item,3,Dropped by trolls,,,,keep,none,,
-iceandfire,mob:iceandfire:ghost,Ghost,mob,3,Graveyards and mausoleums from Act 3; level band 200-280,,,,keep,none,,Verb: a haunt that is hurt only by silver or fire
+iceandfire,mob:iceandfire:ghost,Ghost,mob,3,Graveyards and mausoleums from Act 3; level band 200-280; the ziggurat: the Restless Dead from floor 1 (Act 3),,,,keep,none,,Verb: a haunt that is hurt only by silver or fire
 iceandfire,iceandfire:ghost_*,Ghost items,item,3,Dropped by ghosts,,,,keep,none,,
 iceandfire,iceandfire:ectoplasm,Ectoplasm,item,3,Dropped by ghosts,,,,keep,none,,
 iceandfire,structure:iceandfire:graveyard,Graveyard,structure,3,Plains and forest,,,,keep,datapack,,
 iceandfire,structure:iceandfire:mausoleum,Mausoleum,structure,3,Graveyards,,,,keep,datapack,,
 iceandfire,iceandfire:graveyard_soil,Graveyard soil,block,3,A graveyard,,,,keep,none,,
 iceandfire,iceandfire:ghost_chest,Ghost chest,block,3,A mausoleum,,,,keep,none,,
-iceandfire,mob:iceandfire:dread_*,Dread undead,mob,6,The Dread Land: dread structures and their undead from the Echo Age; level band 450-550,,,,keep,config,,"Dread ghoul, thrall, scuttler, beast, horse, knight. The Dread Lich and Queen join the bosses family at Act 6 as optional fronts"
+iceandfire,mob:iceandfire:dread_*,Dread undead,mob,6,The Dread Land: dread structures and their undead from the Echo Age; level band 450-550; the ziggurat: dread thrall in the Restless Dead from floor 10 (Act 6); dread knight in the Restless Dead from floor 10 (Act 6),,,,keep,config,,"Dread ghoul, thrall, scuttler, beast, horse, knight. The Dread Lich and Queen join the bosses family at Act 6 as optional fronts"
 iceandfire,iceandfire:dread_*,Dread blocks and keys,block,6,The Dread Land,,,,keep,none,,
 iceandfire,iceandfire:dreadwood_*,Dreadwood,block,6,Dreadwood trees of the Dread Land,,,,keep,none,,"Every dreadwood piece or none (consistency): planks, log, leaves, sapling"
 iceandfire,iceandfire:silver_ore,Silver ore,block,2,The pack's silver ore; this one is not generated,,,,merge,datapack,chemlib:silver_ingot,"Silver is the pack's, one canonical silver (Almost Unified). Worldgen off"

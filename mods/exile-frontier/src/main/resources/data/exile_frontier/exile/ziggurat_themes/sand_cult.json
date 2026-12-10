@@ -5,11 +5,11 @@
   "monsters": [
     {
       "entity": "minecraft:vindicator",
-      "weight": 3
+      "weight": 2
     },
     {
       "entity": "minecraft:pillager",
-      "weight": 3
+      "weight": 2
     },
     {
       "entity": "minecraft:witch",
@@ -18,7 +18,69 @@
     {
       "entity": "minecraft:evoker",
       "weight": 1
+    },
+    {
+      "entity": "friendsandfoes:illusioner",
+      "weight": 2
+    },
+    {
+      "entity": "friendsandfoes:iceologer",
+      "weight": 1
+    },
+    {
+      "entity": "irons_spellbooks:magehunter_vindicator",
+      "weight": 2
+    },
+    {
+      "entity": "irons_spellbooks:archevoker",
+      "weight": 1
+    },
+    {
+      "entity": "irons_spellbooks:pyromancer",
+      "weight": 1,
+      "min_floor": 4
+    },
+    {
+      "entity": "enderzoology:wither_witch",
+      "weight": 1,
+      "min_floor": 4
+    },
+    {
+      "entity": "irons_spellbooks:cultist",
+      "weight": 2,
+      "min_floor": 7
+    },
+    {
+      "entity": "goety:conquillager",
+      "weight": 1,
+      "min_floor": 7
+    },
+    {
+      "entity": "goety:inquillager",
+      "weight": 1,
+      "min_floor": 7
+    },
+    {
+      "entity": "goety:envioker",
+      "weight": 1,
+      "min_floor": 7
+    },
+    {
+      "entity": "goety:minister",
+      "weight": 1,
+      "min_floor": 10
     }
   ],
-  "champion": "minecraft:evoker"
+  "champions": [
+    {
+      "entity": "minecraft:evoker"
+    },
+    {
+      "entity": "irons_spellbooks:archevoker"
+    },
+    {
+      "entity": "goety:minister",
+      "min_floor": 18
+    }
+  ]
 }

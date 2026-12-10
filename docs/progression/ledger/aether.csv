@@ -490,16 +490,16 @@ aether,mob:aether:phyg,Phyg,mob,5,The Aether; level band 360-450,,,,loot,datapac
 aether,mob:aether:sheepuff,Sheepuff,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
 aether,mob:aether:moa,Moa,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
 aether,mob:aether:aechor_plant,Aechor Plant,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
-aether,mob:aether:blue_swet,Blue Swet,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:blue_swet,Blue Swet,mob,5,The Aether; level band 360-450; the ziggurat: the Slime Pits from floor 7 (Act 5),,,,loot,datapack,,drops: no gear
 aether,mob:aether:golden_swet,Golden Swet,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
 aether,mob:aether:cockatrice,Cockatrice,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
 aether,mob:aether:whirlwind,Whirlwind,mob,5,The Aether; level band 360-450,,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds from aether:selectors/whirlwind_junk (PassiveWhirlwind); drops: no gear"
-aether,mob:aether:evil_whirlwind,Evil Whirlwind,mob,5,The Aether; level band 360-450,,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds and creepers from aether:selectors/evil_whirlwind_junk (EvilWhirlwind); drops: no gear"
-aether,mob:aether:zephyr,Zephyr,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
+aether,mob:aether:evil_whirlwind,Evil Whirlwind,mob,5,The Aether; level band 360-450; the ziggurat: the Storm Court from floor 13 (Act 7),,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds and creepers from aether:selectors/evil_whirlwind_junk (EvilWhirlwind); drops: no gear"
+aether,mob:aether:zephyr,Zephyr,mob,5,The Aether; level band 360-450; the ziggurat: the Storm Court from floor 13 (Act 7),,,,loot,datapack,,drops: no gear
 aether,mob:aether:sentry,Sentry,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
 aether,mob:aether:mimic,Mimic,mob,5,The Aether; level band 360-450,,,,loot,datapack,,drops: no gear
 aether,mob:aether:valkyrie,Valkyrie,mob,6,The Aether; level band 450-550,,,,loot,datapack,,drops: no gear
-aether,mob:aether:fire_minion,Fire Minion,mob,7,The Aether; level band 550-650,,,,loot,datapack,,drops: no gear
+aether,mob:aether:fire_minion,Fire Minion,mob,7,The Aether; level band 550-650; the ziggurat: the Ember Court from floor 13 (Act 7),,,,loot,datapack,,drops: no gear
 aether,structure:aether:bronze_dungeon,Bronze Dungeon,structure,5,The Aether; reshaped by Integrated Aether,,,,loot,datapack,,gear out of every chest
 aether,structure:aether:silver_dungeon,Silver Dungeon,structure,6,The Aether; reshaped by Integrated Aether,,,,loot,datapack,,gear out of every chest
 aether,structure:aether:gold_dungeon,Gold Dungeon,structure,7,The Aether; reshaped by Integrated Aether,,,,loot,datapack,,gear out of every chest

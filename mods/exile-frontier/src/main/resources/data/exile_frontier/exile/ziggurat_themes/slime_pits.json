@@ -10,7 +10,39 @@
     {
       "entity": "minecraft:magma_cube",
       "weight": 1
+    },
+    {
+      "entity": "alexscaves:ferrouslime",
+      "weight": 2
+    },
+    {
+      "entity": "twilightforest:maze_slime",
+      "weight": 2,
+      "min_floor": 7
+    },
+    {
+      "entity": "aether:blue_swet",
+      "weight": 1,
+      "min_floor": 7
+    },
+    {
+      "entity": "twilightforest:slime_beetle",
+      "weight": 1,
+      "min_floor": 7
+    },
+    {
+      "entity": "deeperdarker:sludge",
+      "weight": 2,
+      "min_floor": 10
     }
   ],
-  "champion": "minecraft:magma_cube"
+  "champions": [
+    {
+      "entity": "minecraft:magma_cube"
+    },
+    {
+      "entity": "deeperdarker:sludge",
+      "min_floor": 18
+    }
+  ]
 }

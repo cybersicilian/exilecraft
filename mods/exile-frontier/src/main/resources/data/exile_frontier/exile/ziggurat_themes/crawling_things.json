@@ -5,16 +5,53 @@
   "monsters": [
     {
       "entity": "minecraft:spider",
-      "weight": 4
+      "weight": 2
     },
     {
       "entity": "minecraft:cave_spider",
+      "weight": 2
+    },
+    {
+      "entity": "endermanoverhaul:scarab",
       "weight": 3
     },
     {
-      "entity": "minecraft:silverfish",
+      "entity": "legendary_monsters:spiky_bug",
       "weight": 2
+    },
+    {
+      "entity": "twilightforest:swarm_spider",
+      "weight": 2,
+      "min_floor": 4
+    },
+    {
+      "entity": "twilightforest:hedge_spider",
+      "weight": 2,
+      "min_floor": 4
+    },
+    {
+      "entity": "twilightforest:pinch_beetle",
+      "weight": 1,
+      "min_floor": 7
+    },
+    {
+      "entity": "twilightforest:fire_beetle",
+      "weight": 1,
+      "min_floor": 7
+    },
+    {
+      "entity": "deeperdarker:sculk_centipede",
+      "weight": 1,
+      "min_floor": 10
     }
   ],
-  "champion": "minecraft:spider"
+  "champions": [
+    {
+      "entity": "minecraft:spider"
+    },
+    {
+      "entity": "twilightforest:king_spider",
+      "min_floor": 4
+    }
+  ]
 }

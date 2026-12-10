@@ -427,7 +427,7 @@ goety,mob:goety:skull_lord,Skull Lord,boss,6,"the Crypt's boss wing, Hardlands r
 goety,mob:goety:vizier,Vizier,boss,5,Illager raids and the Sorcerous Keep (Hardlands ring); level band 360-450,,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:wither_necromancer,Wither Necromancer,mob,7,"Nether fortresses, after the Wither (elite)",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:*_servant,Servants,mob,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,retag,datapack,,"#exile_command:commandable, so the Command Post orders them too"
-goety,mob:goety:*,Goety's hostile mobs,mob,5,In their structures only: natural spawns off,,,,worldgen,datapack,,neoforge:none on goety:mob_spawns (the Necromancer precedent)
+goety,mob:goety:*,Goety's hostile mobs,mob,5,In their structures only: natural spawns off; the ziggurat: conquillager in the Sand Cult from floor 7 (Act 5); inquillager in the Sand Cult from floor 7 (Act 5); envioker in the Sand Cult from floor 7 (Act 5); minister in the Sand Cult from floor 10 (Act 6),,,,worldgen,datapack,,neoforge:none on goety:mob_spawns (the Necromancer precedent)
 goety,structure:goety:black_assembly,Black Assembly,structure,6,"Hardlands, away from the snow line",,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
 goety,structure:goety:blighted_shack,Blighted Shack,structure,3,Frontier taigas and swamps,,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
 goety,structure:goety:buried_ritual,Buried Ritual,structure,5,Hardlands deserts and badlands,,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
@@ -482,7 +482,7 @@ goety,mob:goety:quick_growing_kelp,Quick Growing Kelp,mob,5,Summoned: Goety's ne
 goety,mob:goety:cerberus,Cerberus,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a mount from the wolf totem
 goety,mob:goety:warg,Warg,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a mount from the wolf totem
 goety,mob:goety:skeletal_warg,Skeletal Warg,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a Warg's skeletal howl
-goety,mob:goety:inferno,Inferno,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,"verb: summon: the Apostle's fire minion, and the Blaze spell's"
+goety,mob:goety:inferno,Inferno,mob,5,Summoned by Goety's hostile casters in their structures; the ziggurat: the Ember Court from floor 10 (Act 6),,,,keep,none,,"verb: summon: the Apostle's fire minion, and the Blaze spell's"
 goety,mob:goety:tormentor,Tormentor,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Envioker's minion
 goety,mob:goety:irk,Irk,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Vizier's minion
 goety,mob:goety:haunted_armor,Haunted Armor,mob,5,Goety's crypts: their NBT pieces and spawners (natural spawns off),,,,loot,datapack,,"verb: drops Goety's ectoplasm (#1237): the spirit in the armour; a hostile crypt guard, not a summon"

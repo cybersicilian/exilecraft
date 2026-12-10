@@ -59,12 +59,13 @@ public final class ZigguratMonsters {
         for (int i = 0; i < n; i++) {
             BlockPos spot = spot(level, zg, floor, landing, 6);
             if (spot != null) {
-                spawn(level, zg, floor, theme.pick(level.random), spot);
+                spawn(level, zg, floor, theme.pick(level.random, floor), spot);
             }
         }
-        if (ZigguratPlan.championFloor(floor) && theme.champion() != null) {
+        EntityType<?> crowned = ZigguratPlan.championFloor(floor) ? theme.champion(floor) : null;
+        if (crowned != null) {
             BlockPos spot = spot(level, zg, floor, landing, 8);
-            Mob champ = spot == null ? null : spawn(level, zg, floor, theme.champion(), spot);
+            Mob champ = spot == null ? null : spawn(level, zg, floor, crowned, spot);
             if (champ != null) {
                 crown(champ, zg, party);
             }
@@ -77,7 +78,7 @@ public final class ZigguratMonsters {
         for (int tries = 0; tries < 12; tries++) {
             BlockPos p = near.offset(level.random.nextInt(7) - 3, 0, level.random.nextInt(7) - 3);
             if (zg.roomFloor(p) == floor && standable(level, p)) {
-                spawn(level, zg, floor, theme.pick(level.random), p);
+                spawn(level, zg, floor, theme.pick(level.random, floor), p);
                 return;
             }
         }

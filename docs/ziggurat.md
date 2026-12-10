@@ -139,8 +139,11 @@ nearest one's state.
 - Multiplayer: the gate's ten seconds make the party; the Egress takes the whole party out; one death collapses it
   for all (the others are put out alive with their things).
 - Hazards are blocks and wards, not redstone: nothing to loot or wire, nothing to break while it stands.
-- Vanilla mobs as the first rosters, like the Foundry's (#56): themes are data and skip ids a pack lacks, so the
-  pack's own monsters slot in by adding files.
+- Rosters are the pack's monsters with the vanilla ones kept as a base (#1557): each roster line may carry its own
+  `min_floor`, so a theme deepens as the climb passes the acts its monsters belong to (three floors an act: floors
+  1-3 Act 3, 4-6 Act 4 ... 19-22 Act 9, 23-27 Act 10), and `champions` lists crowns by first floor (the deepest one
+  reached is crowned on 9, 18 and 27; a tie goes to the later line). Ids a pack lacks are skipped, so the vanilla
+  lines stand in when a mod is out. Each pack monster's ledger row names the theme and floor it rises from.
 - Trials: combat, parkour and a glyph puzzle, all built from the seed into the room and judged in place, with no
   new item or mechanic outside the ziggurat. Parkour falls are a floor down, not death, since death costs everything;
   the panel is Lights Out because it is always solvable from a scramble of presses and reads at a glance.

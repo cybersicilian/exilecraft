@@ -5,16 +5,61 @@
   "monsters": [
     {
       "entity": "minecraft:creeper",
-      "weight": 3
+      "weight": 2
     },
     {
       "entity": "minecraft:enderman",
-      "weight": 2
+      "weight": 1
     },
     {
       "entity": "minecraft:endermite",
+      "weight": 1
+    },
+    {
+      "entity": "creeperoverhaul:desert_creeper",
+      "weight": 3
+    },
+    {
+      "entity": "creeperoverhaul:cave_creeper",
       "weight": 2
+    },
+    {
+      "entity": "enderzoology:concussion_creeper",
+      "weight": 2
+    },
+    {
+      "entity": "endermanoverhaul:desert_enderman",
+      "weight": 2
+    },
+    {
+      "entity": "endermanoverhaul:cave_enderman",
+      "weight": 1
+    },
+    {
+      "entity": "enderzoology:enderminy",
+      "weight": 1
+    },
+    {
+      "entity": "endermanoverhaul:soulsand_valley_enderman",
+      "weight": 1,
+      "min_floor": 7
+    },
+    {
+      "entity": "endermanoverhaul:end_enderman",
+      "weight": 1,
+      "min_floor": 16
     }
   ],
-  "champion": "minecraft:enderman"
+  "champions": [
+    {
+      "entity": "minecraft:enderman"
+    },
+    {
+      "entity": "endermanoverhaul:desert_enderman"
+    },
+    {
+      "entity": "endermanoverhaul:end_enderman",
+      "min_floor": 18
+    }
+  ]
 }
