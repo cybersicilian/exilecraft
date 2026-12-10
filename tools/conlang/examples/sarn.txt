@@ -57,3 +57,4 @@ The queen said that the king can see the hall. => Kisa ou yakao mi yoru ke iita.
 The king told the queen that he built the hall in the spring. => Ou kisao kare harude yakao tateta ke tsugeta.
 The king said that the queen knew that he slept. => Ou kisa kare neta ke shirta ke iita.
 The king said that the hall was old, and the queen slept. => Ou yaka furu deshi ke iita to kisa neta.
+The king who slept said that the queen built the hall. => Ou neta kisa yakao tateta ke iita.

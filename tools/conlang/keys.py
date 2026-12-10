@@ -185,7 +185,8 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     at = g["complement"]["at"]
     if at != "end":  # a clause a complement follows: its words from the complement's place on go after it
         for z in g["order"][g["order"].index(at):]:
-            s4.term([("hosts",), (f"z_{z}",), ("!", "close")], ("late", 0, 1))
+            s4.term([("hosts",), ("!", "inrel"), (f"z_{z}",), ("!", "close")], ("late", 0, 1))
+            s4.term([("hosts2",), ("inrel",), (f"z_{z}",), ("!", "close")], ("late", 0, 1))
 
     def sub(name: str) -> tuple:
         return ("sub", S(name), 1)

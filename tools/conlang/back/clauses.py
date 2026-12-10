@@ -76,7 +76,30 @@ def spans(spec, toks: list[Src]) -> list[tuple[int, int]]:
             if at != "end" and v_last and seen and not (j + 1 < len(toks) and _verbish(toks[j + 1])):
                 break
         found.append((s, e))
+    if not cm.get("mark") and at == "end" and v_last:
+        found += _unmarked(spec, toks, post)
     return sorted(found)
+
+
+def _unmarked(spec, toks: list[Src], post: bool) -> list[tuple[int, int]]:
+    """A complement with no complementizer (#3139: Hesk) in a verb-last language that puts it at the end: a verb group
+    followed, in the same clause, by a bare subject and a verb group of its own. The main clause's verb can't stand
+    before a subject of its own there, so what follows it is the clause it says."""
+    out: list[tuple[int, int]] = []
+    bounds = [j for j, t in enumerate(toks) if t.kind & HARD] + [len(toks)]
+    for lo, hi in zip(bounds, bounds[1:]):
+        a, b = lo + 1, hi - 1
+        if b <= a:
+            continue
+        vg = groups(toks, a, b, spec.g["verb_group"])
+        if len(vg) < 2:
+            continue
+        start, end = vg[0][1] + 1, vg[-1][1]
+        if any("conj" in toks[j].lemmas for j in range(start, end + 1)):
+            continue
+        if any(_bare_head(toks, j, post) for j in range(start, vg[1][0])):
+            out.append((start, b))
+    return out
 
 
 def top(found: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -131,7 +154,11 @@ def relatives(spec, toks: list[Src]) -> list[tuple[int, int, int]]:
         stop = next((j for j in range(s + 1, len(toks)) if toks[j].kind & HARD or
                      ("conj" in toks[j].lemmas and groups(toks, s, j))), len(toks)) - 1
         vg = groups(toks, s, stop, spec.g["verb_group"])
-        e = vg[1][0] - 1 if len(vg) > 1 else stop
+        k = 1  # a complement the clause opens ("ki dicit ke sa reine dormit") keeps its own verb group (#3139)
+        while k < len(vg) and any(toks[j].cfirst for j in range(vg[0][1] + 1, vg[k][0])) and \
+                sum(toks[j].cfirst for j in range(vg[0][1] + 1, vg[k][0])) >= k:
+            k += 1
+        e = vg[k][0] - 1 if len(vg) > k else stop
         if not after and vg:  # a clause before its noun ends with its verb group
             e = vg[0][1]
         found.append((s, e, _host(toks, s, e, after)))
@@ -157,6 +184,10 @@ def relatives(spec, toks: list[Src]) -> list[tuple[int, int, int]]:
                 break
             has_obj |= obj != "none" and toks[j].case == obj
             s = j
+        cm = spec.g.get("complement", {})
+        if not after and not cm.get("mark") and cm.get("at", "end") == "end" and spec.g["order"][-1] == "V":
+            while s - 1 >= lo and _verbish(toks[s - 1]):  # "[fotta [sav nenta]]-ne tor": who said (that) ...
+                s -= 1
         found.append((s, e, host))
     return sorted(found)
 
@@ -174,7 +205,8 @@ def gap(spec, toks: list[Src], s: int, e: int) -> str:
     whichever role the spec's order puts on its side of the verb (the subject when that can't tell)."""
     obj = spec.role("object")
     post = spec.g["adposition"] == "post"
-    idx = range(s, e + 1)
+    inner = {j for a, b in spans(spec, [Src("", kind={"bos"})] + toks[s:e + 1]) for j in range(a + s - 1, b + s)}
+    idx = [j for j in range(s, e + 1) if j not in inner]
     if obj != "none" and any(toks[j].case == obj and _nounish(toks[j]) for j in idx):
         return "S"
     bare = [j for j in idx if _bare_head(toks, j, post)]

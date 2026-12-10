@@ -69,7 +69,7 @@ def layout(V: Vocab) -> Layout:
         passive imp bemark copneg timehead bearer modh
         z_conj z_S z_X z_O z_V z_end plain ofb_word emitted o_neg o_pl x_same x_prev rank_sc o_end
         subjc c_bpast c_bpres c_bbase cBPAST cBPRES cBBASE cBM fin
-        p_that p_conj p_comma n_pron n_aux n_verb n_past n_3s n_fin npish npst lrep nn_isn nn_fin copen cmpw iopen incomp hosts
+        p_that p_conj p_comma n_pron n_aux n_verb n_past n_3s n_fin npish npst lrep nn_isn nn_fin copen cmpw iopen incomp hosts ovb hosts2
         late early x_next x_after cfirst clast o_cfirst o_clast
         p_be pp_pron n_two hm_two cadj hmTWO vprog c_prog cPROG c_evd c_evi c_evr cEVD cEVI cEVR o_du sdu
         n_np2 nn_np whobj whadv whf""".split()
@@ -354,6 +354,7 @@ def block_d(L: Layout, V: Vocab) -> Block:
                                                                          ("pn", PERSONS.index(du), 1)])
     conj = nearest(L, "conjunct", "R_n", "after").route("pn", "cpn")  # the noun or pronoun after "and"
     rel.d_terms(s1, len(V.spec.gender_classes()))
+    s1.term([("vgs",), ("!", "inrel")], ("ovb", 0, 1))  # a verb group of a clause the relative isn't (#3139)
     heads = [head, inof, conj, rel.d_head(L)] + rel.d_resume_heads(L, nearest)
     return Block("D", [h.build() for h in heads], [s0.build(), s1.build()] + [m.build() for m in rel.d_resume(L)])
 
@@ -418,6 +419,10 @@ def block_e(L: Layout, V: Vocab) -> Block:
     heads.append(HeadBuilder(L, "subject").bilinear("clause_r", "clause_r", np.eye(P) * B)
                  .const("subjc", B).const("bos", 1.5 * B).slope(-SLOPE)
                  .route("gnd", "sgnd").route("pn", "spn").build())  # the clause's earliest possible subject
+    # A relative clause's words see a complement after them only before the host clause's verb comes back (#3139:
+    # Sarn "king [who slept] said that ...": "that" is the main clause's, so "slept" stays in its own clause).
+    heads.append(nearest(L, "next_clause_in_rel", "open", "after").const("ropen", -B).const("ovb", B)
+                 .route("copen", "hosts2").build())
     heads.append(HeadBuilder(L, "question").const("q", B).const("bos", 0.5 * B).route("q", "c_q").build())
     heads.append(HeadBuilder(L, "complement_gender").bilinear("ofh_oh", "pos_oh", np.eye(P) * B)
                  .const("bos", 0.5 * B).route("gnd", "cgnd").build())  # an object complement reads its noun's

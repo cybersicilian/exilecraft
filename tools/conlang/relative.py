@@ -88,7 +88,9 @@ def b_open(s1: Logic) -> None:
 
 
 def b_terms(s2: Logic, s3: Logic) -> None:
-    s2.term([("ropen",), ("n_npstart",)], ("ropo", 0, 1))  # "that the king built": the pronoun is the object
+    # "that the king built": the pronoun is the object; not before a word that can be a verb ("who said", where the
+    # language has no word for "say" yet and the coined one could be a noun too: #3139)
+    s2.term([("ropen",), ("n_npstart",), ("!", "n_verb")], ("ropo", 0, 1))
     s2.term([("ropen",), ("!", "n_npstart"), ("n_pron",)], ("ropo", 0, 1))
     s2.term([("vgs",), ("pv_rc",), ("pv_rcw",)], ("relverb", 0, 1))
     s2.term([("vgs",), ("pv_rc",), ("!", "pv_rcw"), ("!", "lrep")], ("relverb", 0, 1))
