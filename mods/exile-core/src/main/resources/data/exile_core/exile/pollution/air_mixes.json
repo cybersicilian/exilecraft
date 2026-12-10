@@ -29,5 +29,25 @@
     "minecraft:coal": { "soot": 0.45, "carbon_dioxide": 0.3, "sulphur_dioxide": 0.15, "mercury": 0.05, "arsenic": 0.05 },
     "minecraft:charcoal": { "carbon_dioxide": 0.5, "soot": 0.5 },
     "#c:coal_coke": { "carbon_dioxide": 0.75, "soot": 0.1, "sulphur_dioxide": 0.1, "mercury": 0.025, "arsenic": 0.025 }
+  },
+  "gases": {
+    "_comment": "Gas let into the open and burnt off (#954; GasAir). A gas is any fluid lighter than air or one with a row. Venting a bucket raw (out of an open pipe's end: GasVentPipes) puts vent_per_bucket air of vented_mix in the region at once; burning it in a flare stack (FlareStackSmoke's meter) puts flare_per_bucket air in, of the stack's own smoke mix, by the flow it burns. Flaring is the milder road, a quarter of the air: keep flare under vent. Rows (fluid id or #tag) override per gas: vent, vented, flare, flared. Methane and carbon monoxide vented warm the air (carbon dioxide stands in) and burn clean; hydrogen sulphide vents and burns to sulphur dioxide (acid rain, the scrubber's acid); hydrogen and the air's own gases vent and burn clean. At the stack's full 100 mB a tick a flare adds 3 air a minute, the old flat row's figure. All figures are drafts.",
+    "vent_per_bucket": 0.1,
+    "flare_per_bucket": 0.025,
+    "vented_mix": { "carbon_dioxide": 1 },
+    "rows": {
+      "#c:methane": { "vent": 0.3, "vented": { "carbon_dioxide": 1 }, "flared": { "carbon_dioxide": 1 } },
+      "chemlib:carbon_monoxide_fluid": { "vent": 0.2, "vented": { "carbon_dioxide": 1 }, "flared": { "carbon_dioxide": 1 } },
+      "chemlib:hydrogen_sulfide_fluid": { "vent": 0.3, "vented": { "sulphur_dioxide": 1 }, "flared": { "sulphur_dioxide": 0.8, "carbon_dioxide": 0.2 } },
+      "#c:sulfur_dioxide": { "vent": 0.3, "vented": { "sulphur_dioxide": 1 } },
+      "chemlib:hydrogen_fluid": { "vent": 0, "flare": 0 },
+      "chemlib:helium_fluid": { "vent": 0, "flare": 0 },
+      "chemlib:nitrogen_fluid": { "vent": 0, "flare": 0 },
+      "chemlib:oxygen_fluid": { "vent": 0, "flare": 0 },
+      "chemlib:neon_fluid": { "vent": 0, "flare": 0 },
+      "chemlib:argon_fluid": { "vent": 0, "flare": 0 },
+      "chemlib:krypton_fluid": { "vent": 0, "flare": 0 },
+      "chemlib:xenon_fluid": { "vent": 0, "flare": 0 }
+    }
   }
 }

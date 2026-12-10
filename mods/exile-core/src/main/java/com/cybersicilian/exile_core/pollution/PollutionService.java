@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * The live air pollution: finds emitters, steps the model and answers {@link PollutionAccess}. Emitters are block
@@ -41,6 +42,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * <p>Compounds (#977): each emitter's air is split by its block's mix ({@link AirMixes}) and every compound is stepped
  * beside the total ({@link AirMix}); scrubbers and the land take from each compound by its share, and a scrubber turns
  * the sulphur dioxide it takes into acid ({@link ScrubberBlockEntity#caught}).</p>
+ *
+ * <p>Gases (#954): a gas let into the open adds its air at once ({@link #vent}); a metered flare adds air each step by
+ * what it burns and how fast ({@link GasAir#flaring}), less than venting the same gas.</p>
  */
 public final class PollutionService implements PollutionAccess {
     public static final PollutionService INSTANCE = new PollutionService();
@@ -125,18 +129,28 @@ public final class PollutionService implements PollutionAccess {
                     double a = p.perStep(table.emitted(row, upgrades.draw()));
                     out.merge(c.getKey(), a, Double::sum);
                     if (a > 0) {
-                        long k = c.getKey();
-                        AirMix.split(a, AirMixes.INSTANCE.smoke(be))
-                                .forEach((cmp, v) -> emitted.computeIfAbsent(cmp, x -> new HashMap<>()).merge(k, v, Double::sum));
+                        emit(emitted, c.getKey(), a, AirMixes.INSTANCE.smoke(be));
                     } else if (a < 0) {
                         scrubbed.merge(c.getKey(), -a, Double::sum);
                         if (be instanceof ScrubberBlockEntity s) scrubbers.add(new Catch(s, -a));
                     }
                 }
+                // A flare's smoke follows what it burns and how fast, milder than venting it (#954).
+                GasAir.Release flare = GasAir.INSTANCE.flaring(be);
+                if (flare != null && flare.air() > 0) {
+                    double a = p.perStep(flare.air());
+                    out.merge(c.getKey(), a, Double::sum);
+                    emit(emitted, c.getKey(), a, flare.mix());
+                }
                 if (findNests && table.nest(be.getBlockState()) != null) nests.add(be.getBlockPos());
             }
         }
         return scan;
+    }
+
+    /** Adds {@code a} of air in chunk {@code k} to each compound's emission by the mix's shares. */
+    private static void emit(Map<Compound, Map<Long, Double>> emitted, long k, double a, Mix mix) {
+        AirMix.split(a, mix).forEach((cmp, v) -> emitted.computeIfAbsent(cmp, x -> new HashMap<>()).merge(k, v, Double::sum));
     }
 
     /**
@@ -265,6 +279,19 @@ public final class PollutionService implements PollutionAccess {
         PollutionData data = PollutionData.get(sl);
         data.add(chunk(pos), amount, makeup);
         data.addCumulative(amount);
+    }
+
+    /**
+     * A gas let into the open at {@code pos} (#954: an open pipe's end, a dumped tank): its air per bucket, of its
+     * vented makeup ({@link GasAir#vented}), joins the region's air now and the cumulative total. A fluid that isn't a
+     * gas, or a clean one (hydrogen, the noble gases), adds nothing. Returns the air added.
+     */
+    public double vent(Level level, BlockPos pos, FluidStack gas) {
+        if (!(level instanceof ServerLevel) || gas.isEmpty() || !GasAir.INSTANCE.gas(gas.getFluid())) return 0;
+        GasAir.Release r = GasAir.INSTANCE.vented(gas);
+        if (r.air() <= 0) return 0;
+        addAir(level, pos, r.air(), r.mix());
+        return r.air();
     }
 
     /**

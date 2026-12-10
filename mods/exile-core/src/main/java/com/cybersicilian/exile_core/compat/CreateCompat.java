@@ -57,6 +57,7 @@ final class CreateCompat {
         // diesel engines' rows in tools/pollution/emitters.csv); a stopped or dry engine stands clean.
         PollutionTable.workProbe(be -> be instanceof GeneratingKineticBlockEntity,
                 be -> ((GeneratingKineticBlockEntity) be).getGeneratedSpeed() != 0);
+        GasVentPipes.init();   // a gas out of an open pipe goes into the region's air (#954)
         Thump.init(game);
         // A contraption's chests and vaults are mobile storage, read wherever it stands (#73).
         ContraptionStores.init();

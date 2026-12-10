@@ -64,6 +64,7 @@ public final class PollutionRegistry {
         if (net.neoforged.fml.ModList.get().isLoaded(NestRadar.MODID)) NeoForge.EVENT_BUS.register(new NestRadar());
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PollutionTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(AirMixes.INSTANCE));   // smoke's makeup (#977)
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(GasAir.INSTANCE));   // vented and flared gas (#954)
         modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) -> {
             e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, SCRUBBER_BE.get(), (be, side) -> be.output());
             // a roast's sulphur dioxide piped in becomes acid (#795)

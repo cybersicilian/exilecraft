@@ -239,6 +239,43 @@ public final class PollutionGameTest {
         helper.succeed();
     }
 
+    /**
+     * Vented gas enters the region's air and a flare burns it milder (#954): a bucket of methane let out raw raises the
+     * chunk's air by its vent figure, burning the same bucket in a flare adds less, and hydrogen vents clean. The air
+     * is put back after. Skipped without ChemLib's methane.
+     */
+    @GameTest(template = "empty")
+    public static void ventedGasRaisesAirAndFlaringLess(GameTestHelper helper) {
+        var methane = BuiltInRegistries.FLUID.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID,
+                ResourceLocation.parse("c:methane"))).flatMap(t -> t.stream().findFirst()).map(net.minecraft.core.Holder::value);
+        if (methane.isEmpty()) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        long k = ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4);
+        PollutionService svc = PollutionService.INSTANCE;
+        PollutionData data = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        data.add(k, -1e9);
+        FluidStack bucket = new FluidStack(methane.get(), 1000);
+        double added = svc.vent(level, at, bucket);
+        double air = data.at(k), co2 = data.shares(k).getOrDefault(Compound.CARBON_DIOXIDE, 0.0);
+        double flared = GasAir.INSTANCE.flared(bucket, 1000, AirMixes.INSTANCE.fallback()).air();
+        var hydrogen = BuiltInRegistries.FLUID.getOptional(ResourceLocation.parse("chemlib:hydrogen_fluid"));
+        double clean = hydrogen.map(h -> svc.vent(level, at, new FluidStack(h, 1000))).orElse(0.0);
+        data.set(saved);
+        data.setMix(savedMix);
+        helper.assertTrue(GasAir.INSTANCE.gas(methane.get()), "methane counts as a gas");
+        helper.assertTrue(added > 0 && Math.abs(air - added) < 1e-9, "venting a bucket raised the air by what it added (" + added + ", air " + air + ")");
+        helper.assertTrue(co2 > 0.99, "vented methane reads as carbon dioxide (" + co2 + ")");
+        helper.assertTrue(flared > 0 && flared < added, "flaring a bucket adds less than venting it (" + flared + " vs " + added + ")");
+        helper.assertTrue(clean == 0, "hydrogen vents clean (" + clean + ")");
+        helper.succeed();
+    }
+
     private static Map<Compound, Map<Long, Double>> copy(Map<Compound, Map<Long, Double>> mix) {
         Map<Compound, Map<Long, Double>> out = new EnumMap<>(Compound.class);
         mix.forEach((c, m) -> out.put(c, new HashMap<>(m)));
