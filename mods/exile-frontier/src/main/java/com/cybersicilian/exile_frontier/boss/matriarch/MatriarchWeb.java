@@ -313,6 +313,34 @@ final class MatriarchWeb {
         if (e instanceof StrandPegEntity p && p.isAlive()) p.pull();
     }
 
+    /**
+     * Her reset ({@link MatriarchHollow}): every peg still standing comes out and six fresh strands are strung round the
+     * same centre at once, her restrings counted from nothing again. Nothing before her web is laid out.
+     */
+    void restringAll(ServerLevel level, SplinterMatriarchEntity owner, RandomSource random) {
+        if (centre == null) return;
+        clear(level);
+        layOut(level, centre, random);
+        for (int i = 0; i < STRANDS; i++) string(level, i, owner);
+        restrung = 0;
+    }
+
+    /** The standing strand other than {@code not} whose line passes nearest {@code p}; -1 when none does. */
+    int nearestOther(Vec3 p, int not) {
+        int best = -1;
+        double bestD = Double.MAX_VALUE;
+        for (int i = 0; i < strands.size(); i++) {
+            Strand s = strands.get(i);
+            if (!s.whole || i == not) continue;
+            double d = s.at(s.nearest(p)).distanceToSqr(p);
+            if (d < bestD) {
+                bestD = d;
+                best = i;
+            }
+        }
+        return best;
+    }
+
     /** Takes the whole web down (she is dead or gone): every peg still standing. */
     void clear(ServerLevel level) {
         for (Strand s : strands) {

@@ -164,6 +164,8 @@ public class StrandPegEntity extends Entity {
                 || isInvulnerableTo(source)) {
             return false;
         }
+        SplinterMatriarchEntity her = owner(level);
+        if (her != null && her.hollow().clinks(level, source, eye())) return false; // from too far out: it clinks off
         take(level, amount);
         return true;
     }

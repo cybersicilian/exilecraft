@@ -213,8 +213,20 @@ Refined by Ian's cards (2026-12-03):
   within 48 blocks crumbles (it looks every 100 ticks), so the hollow clears after the fight. Drawn with vanilla
   amethyst for now, as her pegs are. Acts add PLUCK and RESTRING (events 83 and 84). GameTest:
   `snappedStrandLaysARidge`.
-- **Not yet:** arena rules, reset and Resonance modes (#2049); the peg's own model and the rest of Unbinding (#2050);
-  phase three (Dissonant). Until #13 she is called by her egg or `/summon` and strings her web where she stands.
+- **Arena rules, reset and the straddle (#2049, 2026-12-10, uncompiled):** `MatriarchHollow` keeps her hollow's rules
+  round her web's centre (synced as `HOLLOW`, so a client digs as slowly as the server allows): 16 blocks out flat, 4
+  under the floor to 20 over it. A player's blow or shot from more than 20 blocks out clinks off her and her pegs (her
+  slivers and a dull amethyst note). Digging there goes at ×0.05 with her glitter off the block (ridges and placed
+  blocks spared). A block a player sets there cracks from 40 ticks and shatters at 100, its item given back. Nobody
+  living within 24 blocks for 200 ticks: she heals to full, regrows her legs, goes back to phase one, restrings all six
+  strands (`MatriarchWeb.restringAll`) and climbs to the knot; after 2400 alone she leaves and the heart count drops to
+  two (`HeartCall.left`). Hollow's seal is anchored at the web's centre. **Hollow straddle** (`MatriarchUnstring`):
+  after her first Dropped, a strand snapped under her is caught by her second line (the standing strand nearest her)
+  and she crawls onto it; a second snap within 40 ticks drops her. GameTests: `farDamageClinksOff`,
+  `placedBlockSours`, `resetsWhenAlone`.
+- **Not yet:** phase three (Dissonant: the 60-tick scene and two new strands, harp run, reform burst, brood trail),
+  the straddle's split-leg pose on the model, and her spinning at rest; the peg's own model and the rest of Unbinding
+  (#2050). Until the hollows land (#3003) she is called by her egg or `/summon` and strings her web where she stands.
 
 ## Animations
 

@@ -7,6 +7,7 @@ import com.cybersicilian.exile_frontier.boss.parts.BodyTurn;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -96,6 +97,9 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     /** Her pose for the model: bit 1 hanging, bit 2 moving, bits 3 to 5 the surface she clings to (0 none). */
     static final EntityDataAccessor<Byte> POSE_BITS = SynchedEntityData.defineId(SplinterMatriarchEntity.class,
             EntityDataSerializers.BYTE);
+    /** Her hollow's floor centre ({@link MatriarchHollow}), synced so a client digs there as slowly as the server lets it. */
+    static final EntityDataAccessor<BlockPos> HOLLOW = SynchedEntityData.defineId(SplinterMatriarchEntity.class,
+            EntityDataSerializers.BLOCK_POS);
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
@@ -107,6 +111,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     private final MatriarchUnstring unstring = new MatriarchUnstring(this, web, rider);
     private final MatriarchShatter shatter = new MatriarchShatter(this, web);
     private final MatriarchSwarm swarm = new MatriarchSwarm(this, web, attacks);
+    private final MatriarchHollow hollow = new MatriarchHollow(this);
     private Mode mode = Mode.ARRIVE;
     private boolean started;
     /** Ticks in the current mode; for the arrival, ticks since its clip began (-1 before the reveal starts it). */
@@ -142,6 +147,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(POSE_BITS, (byte) 0);
+        builder.define(HOLLOW, BlockPos.ZERO);
     }
 
     @Override
@@ -197,6 +203,22 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     }
 
     // ---- what her attacks and pegs ask ----
+
+    MatriarchHollow hollow() {
+        return hollow;
+    }
+
+    /** Her hollow's floor centre, or null before her web is laid out. */
+    @Nullable BlockPos hollowCentre() {
+        BlockPos c = entityData.get(HOLLOW);
+        return c.equals(BlockPos.ZERO) ? null : c;
+    }
+
+    /** Her hollow is round {@code centre}: its rules and Hollow's seal stand there. */
+    private void settle(Vec3 centre) {
+        entityData.set(HOLLOW, BlockPos.containing(centre));
+        seal.anchorAt(centre);
+    }
 
     MatriarchWeb web() {
         return web;
@@ -302,8 +324,11 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         if (!started) {
             started = true;
             web.layOut(level, position(), random);
+            settle(position());
             reveal();
         }
+        hollow.tick(level);
+        if (isRemoved()) return; // she left
         if (mode == Mode.ARRIVE && timer >= 0) arrive(level); // runs through the reveal's hold, as her clip does
     }
 
@@ -466,6 +491,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     /** Bared on her back until she rolls over, she takes half again from every blow. */
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (level() instanceof ServerLevel server && hollow.clinks(server, source, getBoundingBox().getCenter())) return false;
         if (mode == Mode.DROPPED && timer < MatriarchUnstring.ROLL_AT && !level().isClientSide && source.getEntity() != null) {
             amount *= MatriarchUnstring.DROPPED_HURT;
         }
@@ -498,6 +524,38 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         if (level() instanceof ServerLevel level) MatriarchBody.broken(level, zone, at);
     }
 
+    // ---- alone in her hollow (MatriarchHollow) ----
+
+    /** Nobody came: she climbs to the knot, heals to full and restrings every peg, and the fight starts over. */
+    void rest(ServerLevel level) {
+        Vec3 centre = web.centre();
+        if (centre == null) return;
+        walls.letGo();
+        shatter.clear();
+        swarm.clear();
+        rider.off();
+        director.clear();
+        setInvisible(false);
+        setTarget(null);
+        setPhase(1);
+        MatriarchBody.LIMBS.regrow(this, parts());
+        setHealth(getMaxHealth());
+        web.restringAll(level, this, random);
+        level.playSound(null, getX(), getY(), getZ(), net.minecraft.sounds.SoundEvents.TRIPWIRE_ATTACH,
+                net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.6F);
+        climb(level, centre.add(0, MatriarchWeb.KNOT_HEIGHT, 0));
+    }
+
+    /** Alone too long: she goes, her web with her, and one more heart broken calls her back. */
+    void leave(ServerLevel level) {
+        Vec3 at = getBoundingBox().getCenter();
+        level.sendParticles(FX.get("silk"), at.x, at.y, at.z, 24, 0.8, 1.2, 0.8, 0.05);
+        level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.TRIPWIRE_DETACH,
+                net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.6F);
+        com.cybersicilian.exile_frontier.dissonance.HeartCall.left(level.getServer());
+        discard();
+    }
+
     // ---- death and the rest ----
 
     @Override
@@ -510,6 +568,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         onWeb(false);
         if (level() instanceof ServerLevel server) {
             web.clear(server);
+            hollow.end(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             com.cybersicilian.exile_frontier.dissonance.HeartCall.fell(server.getServer()); // the hearts count again
             Resonance.bossFell(server.getServer());
@@ -528,6 +587,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     public void remove(RemovalReason reason) {
         if (reason.shouldDestroy() && level() instanceof ServerLevel server) {
             web.clear(server);
+            hollow.end(server);
             shatter.clear();
             swarm.clear();
         }
@@ -567,6 +627,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         rider.save(tag);
         unstring.save(tag);
         tag.putInt("FloorFor", floorFor);
+        hollow.save(tag);
     }
 
     /** Loaded mid-arrival, she skips the rest of it: the strands strung so far stand, and she climbs to them. */
@@ -586,6 +647,8 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         unstring.load(tag);
         floorFor = tag.getInt("FloorFor");
         rider.load(tag, mode == Mode.RIDE);
+        hollow.load(tag);
+        if (web.centre() != null) settle(web.centre());
     }
 
     @Override

@@ -122,7 +122,11 @@ final class MatriarchRider {
 
     /** Her strand is gone: she clings and crawls to another's knot point. False with none standing. */
     boolean cling() {
-        int other = web.pick(her.getRandom(), strand);
+        return cling(web.pick(her.getRandom(), strand));
+    }
+
+    /** She clings to strand {@code other} (her second line, straddling in Hollow) and crawls onto it by the knot. */
+    boolean cling(int other) {
         if (other < 0 || other == strand) return false;
         MatriarchWeb.Strand to = web.strand(other);
         path.clear();

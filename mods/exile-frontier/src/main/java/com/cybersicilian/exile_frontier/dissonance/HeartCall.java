@@ -75,6 +75,17 @@ public final class HeartCall extends SavedData {
         data.setDirty();
     }
 
+    /**
+     * She left her hollow alone and unfought ({@code SplinterMatriarchEntity.leave}, #2049): the count drops to one short
+     * of her call, so the next heart broken calls her again.
+     */
+    public static void left(MinecraftServer server) {
+        HeartCall data = get(server);
+        data.broken = CALLS_AT - 1;
+        data.pending = null;
+        data.setDirty();
+    }
+
     /** Server, twice a second: a call whose time has come brings her down, once its hollow's chunk is loaded. */
     static void tick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();

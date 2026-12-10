@@ -230,6 +230,80 @@ public final class MatriarchGameTest {
                 .thenSucceed();
     }
 
+    /** Her hollow's rule (#2049): a player's blow from more than 20 blocks out clinks off her and her pegs; nearer, it lands. */
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "splinter_matriarch_far")
+    public static void farDamageClinksOff(GameTestHelper helper) {
+        Hollow hollow = Hollow.open(helper, "far");
+        helper.startSequence()
+                .thenWaitUntil(hollow::riding)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    Vec3 near = hollow.player.position();
+                    hollow.player.moveTo(near.x + 16, near.y, near.z);
+                    helper.assertTrue(hollow.blow() == 0.0F, "a blow from " + (int) hollow.player.position()
+                            .distanceTo(Vec3.atBottomCenterOf(her.hollowCentre())) + " blocks out landed");
+                    StrandPegEntity peg = hollow.peg(her.web().strand(0).lowPeg);
+                    peg.hurt(hollow.player.damageSources().playerAttack(hollow.player), her.getMaxHealth());
+                    helper.assertTrue(her.web().whole(0) && peg.crack() == 0, "a far blow cracked a peg");
+                    hollow.player.moveTo(near.x, near.y, near.z);
+                })
+                .thenIdle(12)
+                .thenExecute(() -> helper.assertTrue(hollow.blow() > 0.0F, "a blow from inside the hollow did nothing"))
+                .thenSucceed();
+    }
+
+    /** A block a player sets in her hollow sours: it shatters at 100 ticks and gives its item back (#2049). */
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "splinter_matriarch_sour")
+    public static void placedBlockSours(GameTestHelper helper) {
+        Hollow hollow = Hollow.open(helper, "sour");
+        BlockPos[] pillar = new BlockPos[1];
+        helper.startSequence()
+                .thenWaitUntil(hollow::strung)
+                .thenExecute(() -> {
+                    BlockPos c = hollow.her().hollowCentre();
+                    helper.assertTrue(c != null, "her hollow has no centre");
+                    pillar[0] = c.offset(4, 0, 4);
+                    hollow.level.setBlockAndUpdate(pillar[0], net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState());
+                    hollow.her().hollow().placed(pillar[0], hollow.level.getGameTime());
+                })
+                .thenIdle(MatriarchHollow.SHATTER_AT - 10)
+                .thenExecute(() -> helper.assertFalse(hollow.level.getBlockState(pillar[0]).isAir(), "it shattered early"))
+                .thenIdle(12)
+                .thenExecute(() -> {
+                    helper.assertTrue(hollow.level.getBlockState(pillar[0]).isAir(), "the placed block still stands");
+                    List<net.minecraft.world.entity.item.ItemEntity> back = hollow.level.getEntitiesOfClass(
+                            net.minecraft.world.entity.item.ItemEntity.class, new AABB(pillar[0]).inflate(2.0),
+                            e -> e.getItem().is(net.minecraft.world.item.Items.COBBLESTONE));
+                    helper.assertFalse(back.isEmpty(), "the shattered block gave no item back");
+                    back.forEach(Entity::discard);
+                })
+                .thenSucceed();
+    }
+
+    /** Alone 200 ticks (nobody within 24 blocks), she heals to full and restrings every peg (#2049). */
+    @GameTest(template = "empty", timeoutTicks = 900, batch = "splinter_matriarch_reset")
+    public static void resetsWhenAlone(GameTestHelper helper) {
+        Hollow hollow = Hollow.open(helper, "reset");
+        helper.startSequence()
+                .thenWaitUntil(hollow::riding)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    hollow.peg(her.web().strand(0).lowPeg).hurt(hollow.player.damageSources().playerAttack(hollow.player),
+                            her.getMaxHealth());
+                    hollow.blow();
+                    helper.assertTrue(her.getHealth() < her.getMaxHealth() && !her.web().whole(0), "the setup did nothing");
+                    Vec3 at = hollow.player.position();
+                    hollow.player.moveTo(at.x + 30, at.y, at.z + 30);
+                })
+                .thenIdle(MatriarchHollow.RESET_AFTER + 20)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    helper.assertTrue(her.getHealth() >= her.getMaxHealth(), "alone, she healed only to " + her.getHealth());
+                    hollow.strung();
+                })
+                .thenSucceed();
+    }
+
     private record Hollow(GameTestHelper helper, ServerLevel level, TestPlayer player, AABB around) {
         static Hollow open(GameTestHelper helper, String name) {
             ServerLevel level = helper.getLevel();
