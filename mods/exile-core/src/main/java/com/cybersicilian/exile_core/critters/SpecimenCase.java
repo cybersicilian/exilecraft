@@ -10,8 +10,11 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.storage.StorageRegistry;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -30,6 +33,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -49,7 +53,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * {@code exile_core:curate}) and is one bestiary study. A case holding every species of a family (six of a family
  * bigger than a case) is a collection: it pays {@link #COLLECTION} once per player and family, by the family's size,
  * and Curating's XP lifts Collector, its superskill. The case is museum furniture ({@code furniture/specimens.json})
- * and keeps its pins on its item when broken ({@link com.cybersicilian.exile_core.keep.KeepsState}). Pins are for good:
+ * and keeps its pins on its item when broken ({@link com.cybersicilian.exile_core.keep.KeepsState}). Every crate wood has
+ * its case ({@link #CASES}). Pins are for good:
  * a pinned insect is dead, so it never comes back out.
  */
 public final class SpecimenCase {
@@ -66,11 +71,39 @@ public final class SpecimenCase {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
     static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
 
-    public static final DeferredBlock<SpecimenCaseBlock> BLOCK = BLOCKS.registerBlock("specimen_case", SpecimenCaseBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
-    public static final DeferredItem<BlockItem> ITEM = ITEMS.registerSimpleBlockItem(BLOCK);
+    /** Woods that do not burn, as their crates. */
+    private static final Set<String> FIREPROOF = Set.of("crimson", "warped");
+
+    /**
+     * One case per crate wood ({@link StorageRegistry#CRATES}, logical completion): oak's is {@code specimen_case}, the
+     * id it was first registered with; the rest {@code <wood>_specimen_case} (tools/gen_specimen_cases.py writes their
+     * assets, recipes and the {@code exile_core:specimen_cases} tags).
+     */
+    public static final Map<String, DeferredBlock<SpecimenCaseBlock>> CASES;
+    public static final Map<String, DeferredItem<BlockItem>> CASE_ITEMS;
+
+    static {
+        Map<String, DeferredBlock<SpecimenCaseBlock>> cases = new LinkedHashMap<>();
+        Map<String, DeferredItem<BlockItem>> items = new LinkedHashMap<>();
+        for (String wood : StorageRegistry.CRATES.keySet()) {
+            BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f)
+                    .sound(SoundType.WOOD).noOcclusion();
+            if (!FIREPROOF.contains(wood)) props = props.ignitedByLava();
+            String id = "oak".equals(wood) ? "specimen_case" : wood + "_specimen_case";
+            DeferredBlock<SpecimenCaseBlock> block = BLOCKS.registerBlock(id, SpecimenCaseBlock::new, props);
+            cases.put(wood, block);
+            items.put(wood, ITEMS.registerSimpleBlockItem(block));
+        }
+        CASES = Collections.unmodifiableMap(cases);
+        CASE_ITEMS = Collections.unmodifiableMap(items);
+    }
+
+    /** The oak case, the family's first. */
+    public static final DeferredBlock<SpecimenCaseBlock> BLOCK = CASES.get("oak");
+    public static final DeferredItem<BlockItem> ITEM = CASE_ITEMS.get("oak");
     public static final Supplier<BlockEntityType<SpecimenCaseBlockEntity>> BE = BLOCK_ENTITIES.register("specimen_case",
-            () -> BlockEntityType.Builder.of(SpecimenCaseBlockEntity::new, BLOCK.get()).build(null));
+            () -> BlockEntityType.Builder.of(SpecimenCaseBlockEntity::new,
+                    CASES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
 
     /** Family to its species count, rebuilt when the bestiary reloads. */
     private static volatile Map<ResourceLocation, BestiaryEntry> familiesOf = Map.of();
@@ -83,7 +116,7 @@ public final class SpecimenCase {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(ITEM);
+            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) for (DeferredItem<BlockItem> item : CASE_ITEMS.values()) e.accept(item);
         });
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(SpecimenCaseGameTest.class));
     }

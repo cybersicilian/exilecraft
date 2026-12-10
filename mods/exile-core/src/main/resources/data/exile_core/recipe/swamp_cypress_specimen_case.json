@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "bloomingnature:swamp_cypress_planks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "exile_core:specimen_case",
+  "pattern": [
+    "GGG",
+    "PWP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "P": {
+      "item": "bloomingnature:swamp_cypress_planks"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "id": "exile_core:swamp_cypress_specimen_case",
+    "count": 1
+  }
+}

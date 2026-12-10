@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/specimen_case",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/birch_planks",
+    "frame": "minecraft:block/birch_planks"
+  }
+}

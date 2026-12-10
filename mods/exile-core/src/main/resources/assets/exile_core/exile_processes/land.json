@@ -54,7 +54,7 @@
       "act": 0,
       "skill": "curating",
       "blocks": [
-        "exile_core:specimen_case"
+        "#exile_core:specimen_cases"
       ],
       "hint": "exile_core.process.specimen_case.goal",
       "kit": "critters",

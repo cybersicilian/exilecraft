@@ -10401,6 +10401,503 @@
       "level": 1
     },
     {
+      "id": "exile_core:spruce_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:birch_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:jungle_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:acacia_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:dark_oak_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:mangrove_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cherry_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:bamboo_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:crimson_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:warped_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:redwood_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:pear_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:peach_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:hawthorn_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:lychee_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:mango_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:mangosteen_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:durian_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:bayberry_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:fig_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:olive_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:pawpaw_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:guava_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:starfruit_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:aether_skyroot_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:pewen_specimen_case",
+      "act": 2,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:thornwood_specimen_case",
+      "act": 6,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:arolla_pine_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:maple_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:palm_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:aspen_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:baobab_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cactus_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:chestnut_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cypress_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:ebony_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:fan_palm_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:fir_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:larch_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:swamp_cypress_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:swamp_oak_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:dreamwood_specimen_case",
+      "act": 6,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:livingwood_specimen_case",
+      "act": 3,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:echo_specimen_case",
+      "act": 6,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cinnamon_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:coconut_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:nut_specimen_case",
+      "act": 3,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:sepia_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:chorus_specimen_case",
+      "act": 8,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:corrupt_chorus_specimen_case",
+      "act": 8,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:haunted_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:marsh_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:goety_rotten_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:windswept_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cottonwood_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:willow_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:charred_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:meadow_pine_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:ancient_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:azalea_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:blossom_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:date_specimen_case",
+      "act": 2,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:spawn_rotten_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:bloodshroom_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:enderbark_specimen_case",
+      "act": 8,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:greenheart_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:tconstruct_skyroot_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:crystal_wood_specimen_case",
+      "act": 1,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:grongle_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:smogstem_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:wigglewood_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:specimen_tray",
       "act": 0,
       "change": "keep",

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.critters;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.storage.StorageRegistry;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The specimen case ({@link SpecimenCase}): a netted bee pins and the net comes back; the same species is refused, and
- * so is a netted frog (no insect). A string stands in for the net, as in the bait test.
+ * so is a netted frog (no insect). A string stands in for the net, as in the bait test. Every crate wood has its case.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -57,6 +58,15 @@ public final class SpecimenCaseGameTest {
         p.setItemInHand(InteractionHand.MAIN_HAND, netted("minecraft:frog"));
         SpecimenCase.pin(p, InteractionHand.MAIN_HAND, pos, be);
         helper.assertTrue(be.pinned().size() == 1, "a frog is no insect");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void everyCrateWoodHasACaseThatHoldsPins(GameTestHelper helper) {
+        helper.assertTrue(SpecimenCase.CASES.keySet().equals(StorageRegistry.CRATES.keySet()), "one case per crate wood");
+        BlockPos at = new BlockPos(1, 2, 1);
+        helper.setBlock(at, SpecimenCase.CASES.get("spruce").get());
+        helper.assertTrue(helper.getBlockEntity(at) instanceof SpecimenCaseBlockEntity, "the spruce case has the case's block entity");
         helper.succeed();
     }
 }

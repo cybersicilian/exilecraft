@@ -116,7 +116,7 @@
   },
   "process_specimen_case": {
     "trigger": "look",
-    "match": "exile_core:specimen_case",
+    "match": "#exile_core:specimen_cases",
     "text": "exile_core.process.specimen_case.goal",
     "tooltip": true
   },
