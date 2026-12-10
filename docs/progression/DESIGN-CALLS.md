@@ -694,7 +694,7 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     teeth are tungsten's form, the Foreman's booms nethersteel, and the Harrier gives Resonant motes, no metal.
     Plans `docs/bosses/13` to `15`; fights #563.
 17. **Verbs still missing (C9).** Defaults applied: ironwood keeps Deciduous (Rooted would repeat the Heavy prefab's
-    Immovable, gear 10); diamond precise cuts; mercury the quick finish (needs a source, #1083); ender slime
+    Immovable, gear 10); diamond precise cuts; mercury the quick finish (source resolved, #1083: cinnabar from crushed redstone ore roasts to mercury in the retort); ender slime
     Enderdodging; titanium rocket exhaust, iridium alloy stellar containment, helium star cores. Options for each:
     the proposal in `material-roles.md` C9, or another single verb.
 18. **Ingredient moves (C10 a-j).** Options per move: the recommendation, or leave the metal as the gate. Default
