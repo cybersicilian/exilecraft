@@ -111,7 +111,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
+          "name": "exile_commons:garnet_bead",
           "functions": [
             {
               "function": "minecraft:set_count",
