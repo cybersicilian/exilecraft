@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.capabilities;
 
+import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -20,6 +21,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.saksolm.monsterexpansion.api.ElementSources;
 import net.saksolm.monsterexpansion.data.ArmorDataManager;
 import net.saksolm.monsterexpansion.data.WeaponDataManager;
 import net.saksolm.monsterexpansion.entity.util.DamageTypes;
@@ -94,8 +96,24 @@ public class ModCapabilities {
       event.registerItem(ARMOR_DATA, (stack, ctx) -> armorData(stack), items);
    }
 
-   /** Upstream's attachWeaponCapabilities: datapack weapon data first, then maces as blunt and spears as piercing. */
+   /**
+    * Upstream's attachWeaponCapabilities: datapack weapon data first, then maces as blunt and spears as piercing. An
+    * element read off the stack ({@link ElementSources#addWeaponElement}, #1471) fills in where the entry has none.
+    */
    private static IMonsterWeapon weaponData(ItemStack stack) {
+      IMonsterWeapon base = baseWeaponData(stack);
+      if (base != null && base.getElementType(stack) != DamageTypes.ElementType.NONE) {
+         return base;
+      }
+      ElementSources.Element element = ElementSources.weaponElement(stack);
+      if (!element.present()) {
+         return base;
+      }
+      DamageTypes.WeaponType type = base == null ? DamageTypes.WeaponType.SLASHING : base.getWeaponType(stack);
+      return new MonsterWeaponImpl(type, element.type(), element.damage());
+   }
+
+   private static IMonsterWeapon baseWeaponData(ItemStack stack) {
       Item item = stack.getItem();
       WeaponDataManager.WeaponEntry entry = WeaponDataManager.INSTANCE.getWeaponData(item).orElse(null);
       if (entry != null) {
@@ -107,14 +125,21 @@ public class ModCapabilities {
       }
    }
 
-   /** Upstream's attachArmorCapabilities: resistances from the armour datapack entry. */
+   /**
+    * Upstream's attachArmorCapabilities: resistances from the armour datapack entry, plus what a source reads off the
+    * piece ({@link ElementSources#addArmorResistance}, #1471).
+    */
    private static IMonsterArmor armorData(ItemStack stack) {
       ArmorDataManager.ArmorEntry entry = ArmorDataManager.INSTANCE.getArmorData(stack.getItem()).orElse(null);
-      if (entry == null) {
+      Map<DamageTypes.ElementType, Integer> added = ElementSources.armorResistances(stack);
+      if (entry == null && added.isEmpty()) {
          return null;
       }
       MonsterArmorImpl armor = new MonsterArmorImpl();
-      entry.resistances().forEach(armor::setResistance);
+      if (entry != null) {
+         entry.resistances().forEach(armor::setResistance);
+      }
+      added.forEach((type, value) -> armor.setResistance(type, armor.getResistance(type) + value));
       return armor;
    }
 

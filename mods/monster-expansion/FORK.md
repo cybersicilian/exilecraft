@@ -191,3 +191,19 @@ the narrower parent type, so upstream's callers still read `part.parent` as an `
 the parent is synced by entity id instead of a UUID (upstream looked the UUID up among players only, so a client
 never found it), and `resize(width, height)` sizes a hitbox outright. Exile Frontier's `boss/parts` package is the
 other consumer: its `BossPartEntity` and `BedrockRig`, which feeds the server `AnimationPlayer` from a GeckoLib model.
+
+## Added for the pack: elements and resistances from other mods (#1471)
+
+Upstream reads a weapon's element and an armour piece's resistances only from `weapon_data` and `armor_data` by item
+id. `api/ElementSources` lets other mods add what they read off a stack or a wearer: `addWeaponElement` (a stack's
+element; a `weapon_data` entry with its own element wins, otherwise the strongest source, and the entry's weapon type
+stays, SLASHING when there is none), `addArmorResistance` (a piece's resistances, added to its entry and shown on its
+tooltip) and `addWornResistance` (what a wearer resists as a whole, in percent, added in
+`MonsterElementalAttackEvents`). `ModCapabilities.weaponData`/`armorData` consult them. Both hit paths that read the
+held weapon (`AbstractLargeMonster`'s part and body hits, `MonsterElementalAttackEvents.onLivingAttack`) now go through
+`ElementSources.resolve`, which adds one rule: a projectile hit (`#minecraft:is_projectile`) is PIERCING, and takes
+the held weapon's element only when that weapon is itself PIERCING (the bow or spear), so a sword swapped in while the
+arrow flies lends nothing. Upstream read whatever was in hand as the arrow landed. Consumers: Exile Tinkers'
+`compat/MonsterElements` (Fiery is FIRE and Freezing ICE, 4 a level; Fire Protection resists FIRE 12% a level a
+piece, a fur-lined piece ICE 10%) and Exile Compat's `monsterexpansion/PackResistances` (Exile Core's fire and cold
+pips, at the share Core lets land).

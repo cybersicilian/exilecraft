@@ -156,6 +156,9 @@ dependencies {
     localRuntime project(':exile-frontier')
     // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
     localRuntime project(':monster-expansion')
+    // Compiled against for its element sources (#1471): only compat/MonsterElementsCompat and its GameTest name the
+    // port's classes, behind ModList.isLoaded("monsterexpansion").
+    compileOnly project(':monster-expansion')
     // And Exile Ramps (its Wake Road's cart ramps), or the GameTest server stops at mod loading.
     localRuntime project(':exile-ramps')
     // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive. Compiled

@@ -69,7 +69,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
 import net.neoforged.neoforge.common.NeoForge;
-import net.saksolm.monsterexpansion.capabilities.IMonsterWeapon;
+import net.saksolm.monsterexpansion.api.ElementSources;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 import net.saksolm.monsterexpansion.entity.ai.HealPunishGoal;
@@ -523,11 +523,10 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
                   weaponStack = attacker.getMainHandItem();
                }
 
-               Optional<IMonsterWeapon> weaponCap = Optional.ofNullable(weaponStack.getCapability(ModCapabilities.WEAPON_DATA));
-               weaponType = weaponCap.map(c -> c.getWeaponType(weaponStack)).orElse(DamageTypes.WeaponType.SLASHING);
-               elementType = weaponCap.map(c -> c.getElementType(weaponStack)).orElse(DamageTypes.ElementType.NONE);
-               weaponElementDamage = weaponCap.map(c -> c.getElementalDamage(weaponStack)).orElse(0.0F);
-               combatData.setCombatData(weaponType, elementType, weaponElementDamage);
+               ElementSources.resolve(combatData, pSource, weaponStack);
+               weaponType = combatData.getWeaponType();
+               elementType = combatData.getElementType();
+               weaponElementDamage = combatData.getElementalDamage();
             }
 
             float attackStrengthScale = attacker instanceof Player player ? player.getAttackStrengthScale(0.5F) : 1.0F;
@@ -971,11 +970,10 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
                weaponElementDamage = combatData.getElementalDamage();
             } else {
                ItemStack weaponStack = attacker.getMainHandItem();
-               Optional<IMonsterWeapon> weaponCap = Optional.ofNullable(weaponStack.getCapability(ModCapabilities.WEAPON_DATA));
-               weaponType = weaponCap.map(c -> c.getWeaponType(weaponStack)).orElse(DamageTypes.WeaponType.SLASHING);
-               elementType = weaponCap.map(c -> c.getElementType(weaponStack)).orElse(DamageTypes.ElementType.NONE);
-               weaponElementDamage = weaponCap.map(c -> c.getElementalDamage(weaponStack)).orElse(0.0F);
-               combatData.setCombatData(weaponType, elementType, weaponElementDamage);
+               ElementSources.resolve(combatData, pSource, weaponStack);
+               weaponType = combatData.getWeaponType();
+               elementType = combatData.getElementType();
+               weaponElementDamage = combatData.getElementalDamage();
             }
 
             float attackStrengthScale = attacker instanceof Player player ? player.getAttackStrengthScale(0.5F) : 1.0F;

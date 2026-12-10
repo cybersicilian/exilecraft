@@ -11,6 +11,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
+import net.saksolm.monsterexpansion.api.ElementSources;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 import net.saksolm.monsterexpansion.entity.util.DamageTypes;
@@ -29,9 +30,7 @@ public class MonsterElementalAttackEvents {
       ICombatData combatData = (ICombatData)source;
       if (!combatData.hasCombatData()) {
          if (source.getEntity() instanceof LivingEntity attacker) {
-            ItemStack weapon = attacker.getMainHandItem();
-            Optional.ofNullable(weapon.getCapability(ModCapabilities.WEAPON_DATA))
-               .ifPresent(cap -> combatData.setCombatData(cap.getWeaponType(weapon), cap.getElementType(weapon), cap.getElementalDamage(weapon)));
+            ElementSources.resolve(combatData, source, attacker.getMainHandItem());
          }
       }
    }
@@ -47,6 +46,8 @@ public class MonsterElementalAttackEvents {
          for (ItemStack stack : defender.getArmorSlots()) {
             totalResistance += Optional.ofNullable(stack.getCapability(ModCapabilities.ARMOR_DATA)).map(cap -> cap.getResistance(incomingElement)).orElse(0);
          }
+
+         totalResistance += ElementSources.wornResistance(defender, event.getSource(), incomingElement);
 
          if (totalResistance != 0) {
             float originalDamage = event.getAmount();

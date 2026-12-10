@@ -44,6 +44,7 @@ public final class ExileCompat {
         }
         if (net.neoforged.fml.ModList.get().isLoaded("monsterexpansion") && net.neoforged.fml.ModList.get().isLoaded("exile_core")) {
             com.cybersicilian.exile.compat.monsterexpansion.HuntAsks.install();   // the hunt on the quest tracker (#2711)
+            com.cybersicilian.exile.compat.monsterexpansion.PackResistances.install();   // Core's fire/cold pips resist its elements (#1471)
         }
         if (com.cybersicilian.exile.compat.plan.Plans.active()) com.cybersicilian.exile.compat.plan.Plans.install(modBus);  // #2376
         // Robots and menders share one repair list (#1911); checked here, as the crew names Core's and MineTorio's types.

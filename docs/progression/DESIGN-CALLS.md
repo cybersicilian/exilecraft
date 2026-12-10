@@ -11741,3 +11741,16 @@ beside it (`RoomClimates.SMOG_CHUNKS`), and never past the 40 °C cap. It is add
 before the warm-spring floor, so rooms, racks, crops and bees inherit it through `RoomClimates.outdoor`. 3 °C is a
 town heat island: enough to tip a spot near a band edge (cool 11 °C reads warm), never enough to make a works
 district a greenhouse. Draft number under rule 10; tune in playtest.
+
+## Monster Expansion elements from Tinkers and the pack (2026-12-10, agent defaults, #1471)
+
+1. **Fiery is FIRE and Freezing is ICE**, 4 elemental damage a level on a Tinkers weapon (the port's boss weapons
+   carry 12 to 15), the higher level winning and fire on a tie. Armour lends no element. A `weapon_data` entry with an
+   element of its own wins over the modifiers.
+2. **Armour:** Tinkers' Fire Protection resists FIRE 12% a level a piece (Tinkers' own protection rate); a fur-lined
+   piece resists ICE 10%, since keeping warm is its verb. Exile Core's fire and cold pips also count, at the share Core
+   lets land (+1 pip 50%, +3 80%, -1 -50%), except on a hit Core already cut by its damage type, so nothing is cut
+   twice.
+3. **Projectiles count as PIERCING** (arrows, bolts, thrown weapons and gun rounds alike), and take the held weapon's
+   element only when that weapon is itself PIERCING (the launcher). Options were: (a) projectiles PIERCING; (b) keep
+   upstream's read of whatever is in hand when the shot lands. Default applied: (a).
