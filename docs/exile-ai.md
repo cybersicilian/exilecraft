@@ -307,6 +307,14 @@ rules read deeds as they read orders: a slain heir is a `PersonDied`, a returned
 claim gains strength. So players' choices become history, the Chronicle tells it with them in it, and next season's
 hooks read it.
 
+**Built ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662); rules, not compiled or booted).**
+`realm.world.PlayerDeed` (`SLAIN`, `RETURNED`, `KEPT`, `LAID`, `BACKED`) is `WorldView.deeds`, sparse, so old
+records read as before. `realm.step.PlayerDeeds` reads them first thing in `VITALS`: a slain figure dies by the sword
+(`Death.WAR`) and their titles pass in `SUCCESSION`, so a slain heir is passed over; an heirloom moves; a backed claim
+gains a degree, up to 3. `story.WorldDeeds` turns an ending's or a reply's `Deed`s into them. Tests: `RealmDeedsTest`,
+`StorySeasonTest`. Still to do: the Rust sim core reads them too (the live turn runs there, #1442), and Legends sends
+the deeds players land with the season's report.
+
 ## Fleshing out the world
 
 After the history, before the first player arrives, and then ahead of the players:
@@ -359,6 +367,12 @@ After each world turn (R4), the director reads the season's events and the open 
    gate (an exiled heir asking shelter), a rival's move against something a player holds, a beat of a figure's arc.
    Each one acts only through systems that already exist (talk, the board, raids and invasions, R4's events).
 4. **Write** the season's rumours, letters and journal lines.
+
+**Built ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662); rules, not compiled or booted).** `story`
+`SeasonPass.run` closes through `Director.adapt`, then opens from the director's ranked plan: at most two a realm a
+season and one for each party near it (a realm no party is near opens none), and a realm whose last season opened a
+loud one (vengeance, war, unrest, succession, a beast's bounty; an order line by its crisis) opens only quiet ones.
+Pure: the same snapshot gives the same pass. Writing (step 4) is Legends' when it runs the pass in play.
 
 ## Emergent stories: relationships, events, questlines
 

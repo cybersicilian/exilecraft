@@ -29,14 +29,17 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-/** Step 1: deaths (age, plague, flood, the Starfall), births, novices for landless orders, and folding the long dead. */
+/**
+ * Step 1: players' deeds ({@link PlayerDeeds}), deaths (age, plague, flood, the Starfall), births, novices for landless
+ * orders, and folding the long dead.
+ */
 final class Vitals {
     private Vitals() {
     }
 
     static void run(Ctx x) {
         Index ix = x.ix;
-        Set<Integer> dying = new HashSet<>();
+        Set<Integer> dying = new HashSet<>(PlayerDeeds.run(x));
         for (Holding h : ix.s.holdings()) {
             if (h.holder().isEmpty() || h.lands().isEmpty()) continue;
             LandId seat = ix.seat(h);
