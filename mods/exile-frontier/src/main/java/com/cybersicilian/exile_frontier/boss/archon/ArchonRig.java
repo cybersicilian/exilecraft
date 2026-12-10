@@ -76,7 +76,8 @@ public final class ArchonRig {
     static final BossParts.Spec PARTS = new BossParts.Spec(ExileFrontier.id(MODEL), 1.0F,
             List.of(BossParts.Hitbox.of(BODY), BossParts.Hitbox.of(HEAD), BossParts.Hitbox.of(SHELL),
                     BossParts.Hitbox.of(LEFT_WING), BossParts.Hitbox.of(RIGHT_WING), BossParts.Hitbox.of(LEFT_FOREARM),
-                    BossParts.Hitbox.of(FORK), BossParts.Hitbox.of(LEFT_SHIN), BossParts.Hitbox.of(RIGHT_SHIN)),
+                    BossParts.Hitbox.of(FORK), BossParts.Hitbox.of(LEFT_SHIN), BossParts.Hitbox.of(RIGHT_SHIN),
+                    BossParts.Hitbox.of("coat_tail")), // the coat's tail takes blows for his legs, and never breaks
             List.of(BossParts.Zone.breaks(SHELL, 0.8F, 0.0F, 0.0F), BossParts.Zone.breaks(LEFT_WING, 1.0F, 0.08F, 0.0F)
                             .chips(Blocks.GLASS.defaultBlockState()),
                     BossParts.Zone.breaks(RIGHT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),

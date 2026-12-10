@@ -67,10 +67,12 @@ def kneel(k: float) -> dict:
 
 
 IDLE_LEN = 6.0
-# The walk: legs 20 px (1.25 blocks) from hip to floor; a 32 degree swing over a 0.9 s cycle covers
-# 4 * 1.25 * sin(32) / 0.9 = 2.94 blocks a second, his ground speed at a MOVEMENT_SPEED of 0.26 (a mob's walk input
-# is its speed, so it goes about 44 * speed^2 blocks a second: 2.98), so the planted foot doesn't slide.
-WALK_LEN, SWING = 0.9, 32.0
+# The walk, solved rather than swung (2026-12-10, the animation audit: the swung walk left its planted feet still while
+# the body went on at 47.6 px/s, his MOVEMENT_SPEED 0.26). Two-bone IK, as the Foundry Keeper's stride: the thigh 10 px
+# (hip 20 to knee 10), the shin 6 (to the ankle, 4 px over the sole). Each planted ankle travels STEP px back in half
+# the cycle, 37.5 px/s, as far as legs of 16 px can stride; the swinging one lifts at once into a LIFT px arc. The hips
+# ride as high as the planted leg reaches (the clip is grounded on its legs); the boots stay level.
+THIGH, SHIN, ANKLE, STEP_LEN, LIFT, WALK_LEN = 10.0, 6.0, 4.0, 15.0, 3.0, 0.8
 
 
 def idle(t: float) -> dict:
@@ -80,15 +82,44 @@ def idle(t: float) -> dict:
             "body": turn(x=1.0 * wave(t, 3.0))}
 
 
+def leg_ik(z: float, y: float, hip: float) -> tuple[float, float]:
+    """Thigh and shin pitch (GeckoLib degrees, +X back) that put the ankle ``z`` back of the hip and ``y`` up."""
+    d = min(THIGH + SHIN - 1e-3, math.hypot(z, hip - y))
+    line = math.atan2(z, hip - y)
+    at_hip = math.acos((THIGH ** 2 + d ** 2 - SHIN ** 2) / (2 * THIGH * d))
+    at_knee = math.acos((THIGH ** 2 + SHIN ** 2 - d ** 2) / (2 * THIGH * SHIN))
+    return math.degrees(line - at_hip), math.degrees(math.pi - at_knee)
+
+
+def ankle(u: float) -> tuple[float, float]:
+    """A foot ``u`` of the way round its cycle: planted for the first half, travelling back; swinging for the second."""
+    if u < 0.5:
+        return -STEP_LEN / 2 + STEP_LEN * u * 2, ANKLE
+    v = (u - 0.5) * 2
+    eased = v * v * (3 - 2 * v)
+    return STEP_LEN / 2 - STEP_LEN * eased, ANKLE + LIFT * math.sin(math.pi * v) ** 0.6
+
+
 def walk(t: float) -> dict:
-    sw = SWING * wave(t, WALK_LEN)
-    # The knee bends (the shin folds back) as each leg swings through, forward (its x falling), never while it bears
-    # weight; the free arm swings against the leg on its side.
-    lk = 35 * max(0.0, -math.cos(2 * math.pi * t / WALK_LEN)) ** 2
-    rk = 35 * max(0.0, math.cos(2 * math.pi * t / WALK_LEN)) ** 2
-    return {"left_leg": turn(x=sw), "right_leg": turn(x=-sw), "left_shin": turn(x=lk), "right_shin": turn(x=rk),
-            **hold(4 + 4 * wave(t, WALK_LEN), -8, 0, sw * 0.6), "coat_tail": turn(x=10 + 4 * wave(t, WALK_LEN / 2, -1.0)),
-            "body": turn(x=3, y=4 * wave(t, WALK_LEN)), **wings(0, 1.5 * wave(t, WALK_LEN / 2, -1.0))}
+    u = (t / WALK_LEN) % 1.0
+    feet = {"left": ankle(u), "right": ankle((u + 0.5) % 1.0)}
+    reach = (THIGH + SHIN) * 0.995
+    planted = min(feet.values(), key=lambda f: f[1])
+    hip = ANKLE + math.sqrt(max(0.0, reach ** 2 - planted[0] ** 2))
+    pose: dict = {}
+    for side, (z, y) in feet.items():
+        thigh, knee = leg_ik(z, y, hip)
+        pose[f"{side}_leg"], pose[f"{side}_shin"] = turn(x=thigh), turn(x=knee)
+        pose[f"{side}_boot"] = turn(x=-thigh - knee)
+    swing = math.cos(2 * math.pi * u)  # +1 with the left foot forward at heel strike
+    # The free left arm swings back as the left foot comes forward; the right carries the Long Fork lifted off the
+    # floor (slid 4 px up in his fist), the elbow a little bent, the fork kept upright against the arm's swing.
+    rx, fx = 8 + 4 * swing, 20.0
+    # The fork arm is held a little out from the hip (z +6) so the pommel clears the striding shin, and the coat's
+    # tail flares back off the calves.
+    return {**pose, **hold(rx, 6, fx, -14 * swing), "fork": turn(x=rx + fx, move=[0, 4, 0]),
+            "coat_tail": turn(x=20 + 4 * math.sin(4 * math.pi * u)), "body": turn(x=3, y=4 * swing),
+            **wings(0, 1.5 * math.sin(4 * math.pi * u))}
 
 
 def stroke(direction: float):
@@ -228,7 +259,7 @@ def counted_out(t: float) -> dict:
 
 def clips() -> dict:
     return {
-        "idle": s(IDLE_LEN, idle, True), "walk": s(WALK_LEN, walk, True, ground=True),
+        "idle": s(IDLE_LEN, idle, True), "walk": s(WALK_LEN, walk, True, ground={"on": ["left_leg", "right_leg"]}),
         "wake": s(4.0, wake, into=0.0, marks=[{"t": 4.0, "note": "the reveal ends (WAKE_TICKS 80)"}]),
         "tuning_stroke": s(1.8, stroke(1.0), ground=True, marks=[{"t": 0.9, "note": "the sweep: 210 degrees at the waist"}]),
         "stroke_return": s(1.8, stroke(-1.0), ground=True, marks=[{"t": 0.9, "note": "the sweep back"}]),
