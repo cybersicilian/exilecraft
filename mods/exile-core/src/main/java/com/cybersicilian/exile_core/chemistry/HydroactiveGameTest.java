@@ -50,8 +50,12 @@ public final class HydroactiveGameTest {
         }
     }
 
+    /**
+     * Sodium, or a stand-in that stacks as an ingot does: the debug stick it once was stacks to one, so eight in a pocket
+     * were eight stacks of one, each spent whole in the water (#2917).
+     */
     private static Stock sodium(GameTestHelper helper) {
-        return metal(helper, "chemlib:sodium_ingot", 2, "Na", Items.DEBUG_STICK);
+        return metal(helper, "chemlib:sodium_ingot", 2, "Na", Items.STRUCTURE_VOID);
     }
 
     /**

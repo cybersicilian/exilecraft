@@ -55,7 +55,7 @@ public final class CharcoalPitGameTest {
             helper.assertBlockNotPresent(PotteryRegistry.CHARCOAL_PIT.get(), FIRE);
             helper.assertBlockPresent(PotteryRegistry.CHARCOAL_PILE.get(), LOW);
             helper.assertBlockPresent(PotteryRegistry.CHARCOAL_PILE.get(), TOP);
-            helper.destroyBlock(TOP);
+            level.destroyBlock(helper.absolutePos(TOP), true);   // helper.destroyBlock drops nothing (#2917)
             helper.assertItemEntityPresent(Items.CHARCOAL, TOP, 2.0);
             helper.succeed();
         } finally {

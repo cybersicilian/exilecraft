@@ -200,6 +200,9 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             say(who, "exile_core.pottery.kiln.no_pieces");
             return false;
         }
+        // The walls' upgrades as they stand now: one set since the pieces went in changes the fuel the firing takes,
+        // and lighting reads them afresh, so packing to a stale need left the kiln short (#2917).
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) ups.read(sl, this);
         int need = need(), min = FuelTable.kilnMinKindling();
         int took = 0;
         // One use packs as much of the held stack as the firing still takes (a big kiln wants a lot of fuel).

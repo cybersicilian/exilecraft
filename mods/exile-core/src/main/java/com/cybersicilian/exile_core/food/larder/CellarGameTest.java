@@ -66,8 +66,11 @@ public final class CellarGameTest {
         helper.assertTrue(crock.crock().sealed() && crock.food().getCount() == Pickling.COVER, "the crock is filled and its lid shut");
         List<MachinePanel.Job> rows = new CellarPanel(larder).jobs();
         helper.assertTrue(rows.size() == 3, "the crock and two hooks are three rows, got " + rows.size());
-        helper.assertTrue(rows.stream().allMatch(j -> j.chips().get(1).status() == ProcessJob.Status.RUNNING
-                && j.chips().get(1).figure().endsWith("d")), "each vessel shows its days left");
+        // The plot is open air, not a cool room, so the hooks' cures stand stopped (warm); every row still shows its days
+        // left, and the sealed crock runs (#2917).
+        helper.assertTrue(rows.stream().allMatch(j -> j.chips().get(1).figure().endsWith("d")
+                && j.chips().get(1).status() != ProcessJob.Status.DONE), "each vessel shows its days left");
+        helper.assertTrue(rows.stream().anyMatch(j -> j.chips().get(1).status() == ProcessJob.Status.RUNNING), "the sealed crock runs");
 
         run(level, larder, data, () -> false, 200);
         helper.assertTrue(count(chest, s -> s.has(ExileFood.CURED.get()) || s.has(PickleRegistry.PICKLED.get())) == 0,

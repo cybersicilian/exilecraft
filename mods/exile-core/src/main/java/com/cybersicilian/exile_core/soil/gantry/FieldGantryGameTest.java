@@ -148,6 +148,10 @@ public final class FieldGantryGameTest {
         h.assertTrue(level.getBlockState(pumpkin).isAir() && count(bin, Items.PUMPKIN) == 1, "the pumpkin is in the bin");
         h.assertFalse(level.getBlockState(stem).isAir(), "the stem stays to fruit again");
 
+        // The 1x1 template leaves the cells round it to the grid, where the batch's other gantry test builds its field:
+        // the bare cell and its sides are cleared here, just before the sowing (#2917).
+        level.setBlockAndUpdate(bare.below(), Blocks.SOUL_SAND.defaultBlockState());
+        for (BlockPos q : List.of(bare, bare.north(), bare.south(), bare.east(), bare.west())) level.setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
         h.assertTrue(GantryCrops.sow(level, bare, bin) && level.getBlockState(bare).is(Blocks.NETHER_WART), "bare soul sand is sown with wart from the bin");
         h.assertFalse(GantryCrops.sow(level, besideStem, bin), "a cell beside a stem is left bare for its fruit");
         h.killAllEntitiesOfClass(ItemEntity.class);

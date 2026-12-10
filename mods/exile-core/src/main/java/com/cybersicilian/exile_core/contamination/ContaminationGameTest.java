@@ -353,7 +353,9 @@ public final class ContaminationGameTest {
         GrazeDose.set(ma, 1, now);
         GrazeDose.set(pa, 1, now);
         ma.spawnChildFromBreeding(level, pa);
-        Cow calf = helper.getEntities(EntityType.COW).stream().filter(Cow::isBaby).findFirst().orElse(null);
+        // Looked for round the mother: helper.getEntities sees only the 1x1 template's box, which the calf stands
+        // outside of (#2917).
+        Cow calf = level.getEntitiesOfClass(Cow.class, ma.getBoundingBox().inflate(3), Cow::isBaby).stream().findFirst().orElse(null);
         helper.assertTrue(calf != null, "the pair bred");
         close(helper, GrazeDose.of(calf, now), Contamination.inherited(1, 1), "the calf carries half its parents' load");
         helper.succeed();
