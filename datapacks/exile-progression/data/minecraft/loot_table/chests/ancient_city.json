@@ -466,7 +466,22 @@
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver",
+                "exile_tinkers:shardglass"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -521,7 +536,22 @@
         {
           "name": "tconstruct:leggings_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver",
+                "exile_tinkers:shardglass"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -620,7 +650,22 @@
         {
           "name": "tconstruct:leggings_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver",
+                "exile_tinkers:shardglass"
+              ]
+            }
+          ]
         },
         {
           "type": "minecraft:tag",
@@ -896,7 +941,22 @@
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "exile_tinkers:scorchsteel",
+                "exile_tinkers:manasteel",
+                "exile_tinkers:froststeel",
+                "exile_tinkers:utherium"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -951,7 +1011,19 @@
         {
           "name": "tconstruct:leggings_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "tconstruct:obsidian"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -1049,7 +1121,19 @@
         {
           "name": "tconstruct:leggings_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "tconstruct:obsidian"
+              ]
+            }
+          ]
         },
         {
           "type": "minecraft:tag",
@@ -1325,7 +1409,20 @@
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "exile_tinkers:gravitite",
+                "exile_tinkers:terrasteel",
+                "exile_tinkers:elementium"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -1778,7 +1875,19 @@
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         },
         {
           "functions": [

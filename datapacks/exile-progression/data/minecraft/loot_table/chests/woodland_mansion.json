@@ -387,17 +387,62 @@
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 10
+          "weight": 10,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver",
+                "exile_tinkers:shardglass"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 15
+          "weight": 15,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver",
+                "exile_tinkers:shardglass"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 5
+          "weight": 5,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver",
+                "exile_tinkers:shardglass"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -759,17 +804,56 @@
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 10
+          "weight": 10,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 15
+          "weight": 15,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 5
+          "weight": 5,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -1131,17 +1215,76 @@
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 10
+          "weight": 10,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 15
+          "weight": 15,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 5
+          "weight": 5,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -1530,7 +1673,19 @@
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 15
+          "weight": 15,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",

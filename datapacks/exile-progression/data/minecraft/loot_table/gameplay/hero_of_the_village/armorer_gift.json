@@ -6,19 +6,71 @@
       "entries": [
         {
           "name": "tconstruct:helmet_plating_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:helmet_plating"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimesteel"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimesteel"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:leggings_plating_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimesteel"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:boots_plating_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:boots_plating"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimesteel"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0

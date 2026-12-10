@@ -12,7 +12,25 @@
         {
           "name": "tconstruct:boots_plating_cast",
           "type": "minecraft:item",
-          "weight": 8
+          "weight": 8,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:boots_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "functions": [

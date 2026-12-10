@@ -240,17 +240,56 @@
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:boots_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:boots_plating"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:helmet_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:helmet_plating"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -271,7 +310,20 @@
         {
           "name": "tconstruct:leggings_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:saddle",
@@ -372,17 +424,71 @@
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:boots_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:boots_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:helmet_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:helmet_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -403,7 +509,25 @@
         {
           "name": "tconstruct:leggings_plating_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:saddle",

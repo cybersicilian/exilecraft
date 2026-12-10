@@ -286,12 +286,42 @@
       "entries": [
         {
           "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_axe_head_sand_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -310,12 +340,42 @@
       "entries": [
         {
           "name": "tconstruct:pick_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:pick_head_sand_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -563,12 +623,38 @@
       "entries": [
         {
           "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_axe_head_sand_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -587,12 +673,38 @@
       "entries": [
         {
           "name": "tconstruct:pick_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:pick_head_sand_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -867,12 +979,58 @@
       "entries": [
         {
           "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_axe_head_sand_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -891,12 +1049,58 @@
       "entries": [
         {
           "name": "tconstruct:pick_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:pick_head_sand_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -1194,12 +1398,36 @@
       "entries": [
         {
           "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_axe_head_sand_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -1218,12 +1446,36 @@
       "entries": [
         {
           "name": "tconstruct:pick_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:pick_head_sand_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,

@@ -6,19 +6,79 @@
       "entries": [
         {
           "name": "tconstruct:pick_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:tool_binding_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:adze_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:adze_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0

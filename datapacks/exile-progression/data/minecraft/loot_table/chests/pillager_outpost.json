@@ -613,7 +613,19 @@
       "entries": [
         {
           "name": "tconstruct:bow_limb_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze"
+              ]
+            }
+          ]
         }
       ],
       "rolls": {
@@ -942,7 +954,29 @@
       "entries": [
         {
           "name": "tconstruct:bow_limb_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         }
       ],
       "rolls": {
@@ -1293,7 +1327,18 @@
       "entries": [
         {
           "name": "tconstruct:bow_limb_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel"
+              ]
+            }
+          ]
         }
       ],
       "rolls": {

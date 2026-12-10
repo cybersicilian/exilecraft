@@ -116,7 +116,21 @@
         },
         {
           "name": "tconstruct:tool_handle_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_handle"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -216,7 +230,20 @@
         },
         {
           "name": "tconstruct:tool_handle_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_handle"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -315,7 +342,30 @@
         },
         {
           "name": "tconstruct:tool_handle_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_handle"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,
@@ -438,7 +488,19 @@
         },
         {
           "name": "tconstruct:tool_handle_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_handle"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0,

@@ -9,17 +9,85 @@
         {
           "name": "tconstruct:pick_head_cast",
           "type": "minecraft:item",
-          "weight": 6
+          "weight": 6,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:adze_head_cast",
           "type": "minecraft:item",
-          "weight": 6
+          "weight": 6,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:adze_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:bow_limb_cast",
           "type": "minecraft:item",
-          "weight": 6
+          "weight": 6,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -126,7 +194,30 @@
         {
           "name": "tconstruct:small_blade_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_blade"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -142,11 +233,52 @@
         },
         {
           "name": "tconstruct:boots_plating_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:boots_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_axe_head_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -162,7 +294,29 @@
         },
         {
           "name": "tconstruct:bow_limb_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "functions": [
@@ -198,23 +352,118 @@
         },
         {
           "name": "tconstruct:small_blade_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_blade"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:helmet_plating_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:helmet_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:leggings_plating_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:boots_plating_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:boots_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "functions": [

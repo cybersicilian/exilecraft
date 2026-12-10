@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling/frontier/hardlands/outlands Act 2).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 2, frontier Act 3, hardlands Act 5, outlands Act 7).",
   "random_sequence": "minecraft:archaeology/trail_ruins_common",
   "type": "minecraft:archaeology",
   "pools": [
@@ -174,7 +174,22 @@
         {
           "name": "tconstruct:tool_binding_cast",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver",
+                "exile_tinkers:shardglass"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:clay",
@@ -301,9 +316,501 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
-            "settling",
-            "frontier",
-            "hardlands",
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
+        },
+        {
+          "name": "minecraft:wheat",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "tconstruct:tool_binding_cast",
+          "type": "minecraft:item",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:bronze",
+                "tconstruct:amethyst_bronze",
+                "exile_tinkers:verdigris_alloy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:clay",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:brick",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:yellow_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:blue_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:light_blue_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:white_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:orange_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:red_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:green_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:purple_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:brown_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:magenta_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:pink_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:blue_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:light_blue_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:red_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:yellow_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:purple_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:spruce_hanging_sign",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:oak_hanging_sign",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:gold_nugget",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:coal",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:wheat_seeds",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:beetroot_seeds",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:flower_pot",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:string",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:lead",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
+        },
+        {
+          "name": "minecraft:wheat",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "tconstruct:tool_binding_cast",
+          "type": "minecraft:item",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:clay",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:brick",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:yellow_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:blue_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:light_blue_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:white_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:orange_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:red_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:green_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:purple_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:brown_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:magenta_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:pink_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:blue_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:light_blue_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:red_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:yellow_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:purple_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:spruce_hanging_sign",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:oak_hanging_sign",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:gold_nugget",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:coal",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:wheat_seeds",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:beetroot_seeds",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:flower_pot",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:string",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:lead",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "hardlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
+        },
+        {
+          "name": "minecraft:wheat",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "tconstruct:tool_binding_cast",
+          "type": "minecraft:item",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_binding"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minecraft:clay",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:brick",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:yellow_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:blue_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:light_blue_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:white_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:orange_dye",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:red_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:green_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:purple_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:brown_candle",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:magenta_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:pink_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:blue_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:light_blue_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:red_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:yellow_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:purple_stained_glass_pane",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:spruce_hanging_sign",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:oak_hanging_sign",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:gold_nugget",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:coal",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:wheat_seeds",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:beetroot_seeds",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:flower_pot",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:string",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:lead",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
             "outlands"
           ],
           "default": false

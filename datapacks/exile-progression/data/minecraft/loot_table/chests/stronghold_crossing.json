@@ -249,7 +249,21 @@
         },
         {
           "name": "tconstruct:pick_head_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -422,7 +436,22 @@
         },
         {
           "name": "tconstruct:pick_head_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "exile_tinkers:scorchsteel",
+                "exile_tinkers:manasteel",
+                "exile_tinkers:froststeel",
+                "exile_tinkers:utherium"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -595,7 +624,30 @@
         },
         {
           "name": "tconstruct:pick_head_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -791,7 +843,19 @@
         },
         {
           "name": "tconstruct:pick_head_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",

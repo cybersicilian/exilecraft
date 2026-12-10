@@ -17,12 +17,42 @@
         {
           "name": "tconstruct:bow_limb_sand_cast",
           "quality": 1,
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:tool_handle_sand_cast",
           "quality": 1,
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:tool_handle"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",

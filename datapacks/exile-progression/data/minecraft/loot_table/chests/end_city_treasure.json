@@ -129,72 +129,232 @@
         {
           "name": "tconstruct:small_blade_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_blade"
+              ],
+              "materials": [
+                "exile_tinkers:enderite",
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:boots_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:boots_plating"
+              ],
+              "materials": [
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:leggings_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:helmet_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:helmet_plating"
+              ],
+              "materials": [
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:pick_head_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "exile_tinkers:enderite",
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:adze_head_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:adze_head"
+              ],
+              "materials": [
+                "exile_tinkers:enderite",
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_blade_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_blade"
+              ],
+              "materials": [
+                "exile_tinkers:enderite",
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:boots_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:boots_plating"
+              ],
+              "materials": [
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:leggings_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:leggings_plating"
+              ],
+              "materials": [
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:helmet_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:helmet_plating"
+              ],
+              "materials": [
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:pick_head_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:pick_head"
+              ],
+              "materials": [
+                "exile_tinkers:enderite",
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:adze_head_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:adze_head"
+              ],
+              "materials": [
+                "exile_tinkers:enderite",
+                "exile_tinkers:moonhorn"
+              ]
+            }
+          ]
         }
       ],
       "rolls": {

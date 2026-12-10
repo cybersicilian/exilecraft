@@ -57,12 +57,39 @@
         {
           "name": "tconstruct:small_blade_cast",
           "type": "minecraft:item",
-          "weight": 5
+          "weight": 5,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_blade"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "exile_tinkers:scorchsteel",
+                "exile_tinkers:manasteel",
+                "exile_tinkers:froststeel",
+                "exile_tinkers:utherium"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 5
+          "weight": 5,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "tconstruct:obsidian"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:flint",

@@ -110,7 +110,21 @@
         {
           "name": "tconstruct:bow_limb_cast",
           "type": "minecraft:item",
-          "weight": 4
+          "weight": 4,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:golden_apple",
@@ -120,12 +134,41 @@
         {
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:rose_gold",
+                "tconstruct:electrum",
+                "tconstruct:lead",
+                "tconstruct:silver",
+                "exile_tinkers:shardglass"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -224,7 +267,22 @@
         {
           "name": "tconstruct:bow_limb_cast",
           "type": "minecraft:item",
-          "weight": 4
+          "weight": 4,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "exile_tinkers:scorchsteel",
+                "exile_tinkers:manasteel",
+                "exile_tinkers:froststeel",
+                "exile_tinkers:utherium"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:golden_apple",
@@ -234,12 +292,39 @@
         {
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "exile_tinkers:scorchsteel",
+                "exile_tinkers:manasteel",
+                "exile_tinkers:froststeel",
+                "exile_tinkers:utherium"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:steel",
+                "tconstruct:obsidian"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -338,7 +423,29 @@
         {
           "name": "tconstruct:bow_limb_cast",
           "type": "minecraft:item",
-          "weight": 4
+          "weight": 4,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:golden_apple",
@@ -348,12 +455,53 @@
         {
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:ironwood",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery",
+                "exile_tinkers:zanite",
+                "exile_tinkers:forgotten",
+                "exile_tinkers:cinderite",
+                "exile_tinkers:dragonbone"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:chestplate_plating"
+              ],
+              "materials": [
+                "tconstruct:cobalt",
+                "tconstruct:manyullyn",
+                "tconstruct:hepatizon",
+                "tconstruct:queens_slime",
+                "tconstruct:cinderslime",
+                "tconstruct:steeleaf",
+                "tconstruct:knightmetal",
+                "tconstruct:fiery"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:book",
@@ -475,7 +623,18 @@
         {
           "name": "tconstruct:bow_limb_cast",
           "type": "minecraft:item",
-          "weight": 4
+          "weight": 4,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:bow_limb"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel"
+              ]
+            }
+          ]
         },
         {
           "name": "minecraft:golden_apple",
@@ -485,7 +644,19 @@
         {
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
-          "weight": 3
+          "weight": 3,
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "exile_tinkers:starsteel",
+                "exile_tinkers:adamant"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:chestplate_plating_cast",

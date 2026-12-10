@@ -6,15 +6,60 @@
       "entries": [
         {
           "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         },
         {
           "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "parts": [
+                "tconstruct:small_axe_head"
+              ],
+              "materials": [
+                "tconstruct:iron",
+                "tconstruct:pig_iron",
+                "tconstruct:slimewood",
+                "tconstruct:slimesteel",
+                "exile_tinkers:bellbronze"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0
