@@ -151,6 +151,27 @@ of #2346, laying the dead to rest without the fight, is still open. Our trial-ch
 `datapacks/exile-progression` (harmless with nothing placing them, and other structures' trial spawners may roll the
 spawner and equipment tables).
 
+## Skyrim-style halls
+
+Ian, 2026-12-10: "make sure these dungeons are skyrimesque and randomly generated". The plan stays the history's (which
+rooms, what they hold); the architecture between them is seeded by the world seed and the site, so every world lays
+and dresses every delve its own way (`StoryLayoutTest` and `StoryHallsTest`: all 469 test delves differ in another
+world). `story/delve/Halls` (pure) gives `DelveLayout.halls()`; Exile Legends `DelveHalls` builds it.
+
+| Skyrim tomb | In the delve |
+|---|---|
+| Long catacomb passages | The passage between depths runs up to 8 blocks longer, by the seed (`Layouts.PASSAGE`, eased off when a delve is tight) |
+| Draugr lying in wall niches | Burial niches line the passages, alternating sides, a skull in each (about 3 a delve). A rising's nameless dead burst out of the niches of the passages into their room before any come out of the earth |
+| Pressure-plate traps | About one passage in two has a dart trap: a stone plate on the floor beside a dispenser in the wall with six arrows. Both are in plain sight |
+| The overlord at the end | The delve's lord (`Rising.lord`): the fiercest named dead of the deepest risen room rises 30% bigger, with triple health, armour, a harder hit and their name shown (`DelveLord`, draft numbers) |
+| The shortcut back | From a corner of the deepest room a ladder climbs through the ceiling to a tunnel over the whole delve, which drops to an iron hatch in the threshold's ceiling. Only the lever on the tunnel side opens it |
+| A puzzle door before the treasure | Not yet: [#3158](https://github.com/cybersicilian/exilecraft/issues/3158), Ian's call first |
+
+Niches hold the nameless, never a ledger person, and traps and tunnels are masonry, so rule 4 (text states only what
+happened) holds. `DelveRisingGameTest` builds a made-up crypt in the delves dimension and checks the halls, the
+strongbox, the named dead and the lord rising, and a Grave Key for each who fought. It has not run yet (2026-12-10:
+the GameTest server stopped at an Exile Frontier boss rig, #3155).
+
 ## The story in Skald
 
 Ian, 2026-12-05: "we can use our quest writing dialect as well to help flesh out a story, narrative, characters, etc. in
@@ -205,6 +226,7 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
   Portals windows, laid quasi-procedurally from the plan.
 - [#3155](https://github.com/cybersicilian/exilecraft/issues/3155) The rising (trial chambers folded in): build it and
   see it in game.
+- [#3158](https://github.com/cybersicilian/exilecraft/issues/3158) A Skyrim-style puzzle gate before the hoard.
 - [#2346](https://github.com/cybersicilian/exilecraft/issues/2346) A delve with no beast is held by its own dead: the rising
   is written (§ The rising); laying them to rest and a GameTest remain.
 - [#2328](https://github.com/cybersicilian/exilecraft/issues/2328) A place that falls in play becomes its delve in

@@ -45,6 +45,8 @@ public final class Layouts {
     /** The fewest blocks between one depth's rooms and the next: a wall, the corridor band and a wall. */
     public static final int MIN_GAP = 4;
     private static final int MAX_SHRINK = 16;
+    /** The most extra length a passage between depths takes, before shrinking: room for niches and traps. */
+    private static final int PASSAGE = 8;
     private static final int SALT = 0x0DE1;
     private static final int W = 1, H = 2, L = 3, Y = 4, Z = 5, X = 6, GAP = 7, LEFT = 8, SIB = 9, W2 = 10, L2 = 11;
 
@@ -173,7 +175,8 @@ public final class Layouts {
             reserved.get(threshold).add(entrance);
             List<Thing> things = new ArrayList<>();
             for (int i = 0; i < n; i++) things.addAll(things(i, boxes.get(i), reserved.get(i)));
-            return Optional.of(new DelveLayout(d.site(), entrance, boxes, corridors, things));
+            Halls.Dress halls = Halls.dress(d, seed, boxes, corridors, things, entrance);
+            return Optional.of(new DelveLayout(d.site(), entrance, boxes, corridors, things, halls));
         }
 
         int threshold() {
@@ -209,7 +212,9 @@ public final class Layouts {
                 if (dp < maxDepth) {
                     // the last run of a corridor (the band's far half) holds its stair: one block of z a block of y
                     int climb = Math.abs(levelY[dp + 1] - levelY[dp]);
-                    start = end + Math.max(MIN_GAP, climb + 3) + jit(-1 - dp, GAP, 0, 1);
+                    // a catacomb passage between depths, longer in some places than others (Halls lines it)
+                    int reach = Math.max(1, PASSAGE - shrink);
+                    start = end + Math.max(MIN_GAP, climb + 3) + jit(-1 - dp, GAP, 0, reach);
                 }
             }
             return true;

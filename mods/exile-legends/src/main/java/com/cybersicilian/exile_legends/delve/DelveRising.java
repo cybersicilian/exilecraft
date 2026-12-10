@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.delve;
 
 import com.cybersicilian.exile.rules.story.delve.Delve;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
+import com.cybersicilian.exile.rules.story.delve.Halls;
 import com.cybersicilian.exile.rules.story.delve.Restless;
 import com.cybersicilian.exile.rules.story.delve.Rising;
 import com.cybersicilian.exile_legends.ExileLegends;
@@ -102,30 +103,56 @@ public final class DelveRising {
     private static void wake(ServerLevel level, DelveRisings state, DelveRisings.At at, List<ServerPlayer> party) {
         MinecraftServer server = level.getServer();
         Optional<DelvePlanned> planned = DelveData.get(server).delve(at.site());
-        Optional<Rising.Wave> wave = planned.flatMap(p -> Rising.wave(p.risen(), at.room()));
         Optional<DelveLayout> layout = DelvePlots.layout(server, at.site());
         Optional<BlockPos> origin = DelvePlots.origin(server, at.site());
-        if (wave.isEmpty() || layout.isEmpty() || origin.isEmpty()) return;
-        List<Restless.Risen> named = wave.get().named();
-        int walking = 0;
-        for (Restless.Risen r : named) {
-            if (rise(level, origin.get(), planned.get(), layout.get(), at, r, true)) walking++;
-        }
-        int nameless = Rising.nameless(named.size(), party.size());
-        for (int i = 0; i < nameless; i++) {
-            if (rise(level, origin.get(), planned.get(), layout.get(), at, named.get(i % named.size()), false)) walking++;
-        }
+        if (planned.isEmpty() || layout.isEmpty() || origin.isEmpty()) return;
+        if (Rising.wave(planned.get().risen(), at.room()).isEmpty()) return;
+        int walking = raise(level, origin.get(), planned.get(), layout.get(), at, party.size());
         state.rose(at, walking, party.stream().map(ServerPlayer::getUUID).toList());
     }
 
-    /** One dead out of their grave (or, nameless, out of the earth beside it); false when there was no room to stand. */
-    private static boolean rise(ServerLevel level, BlockPos origin, DelvePlanned planned, DelveLayout layout,
-                                DelveRisings.At at, Restless.Risen r, boolean named) {
-        Optional<BlockPos> stand = graveOf(planned, layout, r).flatMap(g -> beside(level, origin, layout, g, named ? 0 : 1));
-        if (stand.isEmpty()) return false;
+    /**
+     * Raises a room's dead in the plot at {@code origin} before a party of {@code party}: each named dead beside their
+     * grave (the lord crowned), the nameless out of the passages' niches, then out of the earth. How many walk.
+     */
+    static int raise(ServerLevel level, BlockPos origin, DelvePlanned planned, DelveLayout layout, DelveRisings.At at,
+                     int party) {
+        Optional<Rising.Wave> wave = Rising.wave(planned.risen(), at.room());
+        if (wave.isEmpty()) return 0;
+        List<Restless.Risen> named = wave.get().named();
+        Optional<Restless.Risen> lord = Rising.lord(planned.delve(), planned.risen());
+        int walking = 0;
+        for (Restless.Risen r : named) {
+            Optional<BlockPos> stand = graveOf(planned, layout, r).flatMap(g -> beside(level, origin, layout, g, 0));
+            if (stand.isPresent() && rise(level, stand.get(), planned, at, r, true, lord.equals(Optional.of(r)))) {
+                walking++;
+            }
+        }
+        // the nameless burst from the niches of the passages into the room, then from the earth by the graves
+        List<Halls.Niche> niches = layout.halls().niches().stream()
+                .filter(n -> touches(layout.corridors().get(n.corridor()), at.room())).toList();
+        int nameless = Rising.nameless(named.size(), party);
+        for (int i = 0; i < nameless; i++) {
+            Restless.Risen like = named.get(i % named.size());
+            int skip = 1 + i;
+            Optional<BlockPos> stand;
+            if (i < niches.size()) {
+                Halls.Niche n = niches.get(i);
+                level.destroyBlock(origin.offset(n.at().x(), n.at().y(), n.at().z()), false);
+                stand = Optional.of(origin.offset(n.before().x(), n.before().y(), n.before().z()));
+            } else {
+                stand = graveOf(planned, layout, like).flatMap(g -> beside(level, origin, layout, g, skip));
+            }
+            if (stand.isPresent() && rise(level, stand.get(), planned, at, like, false, false)) walking++;
+        }
+        return walking;
+    }
+
+    /** One dead up at {@code p}; false when there was no room to stand. */
+    private static boolean rise(ServerLevel level, BlockPos p, DelvePlanned planned, DelveRisings.At at,
+                                Restless.Risen r, boolean named, boolean lord) {
         Mob mob = body(Rising.body(r.death(), planned.delve().decay())).create(level);
         if (mob == null) return false;
-        BlockPos p = stand.get();
         mob.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, level.getRandom().nextFloat() * 360F, 0F);
         if (!level.noCollision(mob)) return false;
         EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(p), MobSpawnType.TRIAL_SPAWNER, null);
@@ -135,12 +162,18 @@ public final class DelveRising {
             if (name != null && !name.isBlank()) mob.setCustomName(Component.literal(name.strip()));
             wrath(mob, r.wrath());
         }
+        if (lord) DelveLord.crown(mob);
         mob.getPersistentData().putIntArray(TAG, new int[] {at.site(), at.room()});
         level.addFreshEntity(mob);
         BlockPos earth = p.below();
         level.levelEvent(2001, earth, Block.getId(level.getBlockState(earth)));   // the earth breaks open
         level.playSound(null, p, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 1.0F, 0.7F);
         return true;
+    }
+
+    /** True when a passage leads into or out of the room. */
+    private static boolean touches(DelveLayout.Corridor c, int room) {
+        return c.from() == room || c.to() == room;
     }
 
     private static EntityType<? extends Mob> body(Rising.Body b) {

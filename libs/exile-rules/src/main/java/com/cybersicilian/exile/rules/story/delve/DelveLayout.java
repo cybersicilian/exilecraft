@@ -16,9 +16,10 @@ import java.util.Optional;
  * @param corridors one per passage of the delve, in its order
  * @param things    one cell per content of the delve, each inside its room's box
  * @param entrance  where a player arrives: a floor cell inside the threshold room, facing +z
+ * @param halls     the architecture around the history's rooms ({@link Halls}): burial niches, traps, the way back
  */
 public record DelveLayout(Ref.SiteRef site, Cell entrance, List<Box> rooms, List<Corridor> corridors,
-                          List<Thing> things) {
+                          List<Thing> things, Halls.Dress halls) {
     /** The side of a plot, in blocks; every cell of a layout lies within it, y within {@link #HEIGHT}. */
     public static final int PLOT = 128, HEIGHT = 48;
 

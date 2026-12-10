@@ -11840,3 +11840,21 @@ Act 0: two sticks over three cobblestone) turns the ground block it is used on i
    surprise; plank paths stay crafted and placed by hand.
 7. **No per-surface skill gate** (agent default): the material is the gate (end stone needs the End), as rule 2
    (verbs, not numbers) asks. One durability (250) and 1 Construction XP a tile.
+
+## Delves made Skyrim-style (2026-12-10, Ian's ask, agent defaults, #3155, #3158)
+
+Ian: "make sure these dungeons are skyrimesque and randomly generated". Defaults applied (docs/emergent-dungeons.md
+§ Skyrim-style halls), Ian can overrule any:
+
+1. **History plans, the seed builds.** The plan's rooms stay the history's; passages, niches, traps and the way back
+   are seeded by world seed and site, so each world lays each delve differently. No new plan rooms: a hall with no event
+   behind it would break rule 4 if it held anything, so the halls hold only masonry and the nameless.
+2. **Catacombs:** passages up to 8 blocks longer, lined with skull niches. A rising's nameless dead burst out of them.
+3. **Traps:** dart traps only (plate and dispenser, six arrows, both visible). Swinging blades, flame jets and falling
+   rocks were left out as more machinery than they add.
+4. **A lord:** the fiercest named dead of the deepest risen room, 30% bigger, triple health, +6 armour, +3 damage,
+   knockback-resistant, name shown. Draft numbers (rule 10). No boss bar: a lord is a tough named dead, not one of the
+   pack's bosses (memory: epic bosses are a set with their own material and silhouette).
+5. **The way back:** a ladder from the deepest room, a tunnel over the delve and an iron hatch into the threshold that
+   only its lever (tunnel side) opens. Every deep test delve gets one.
+6. **Puzzle gate:** not built; filed as #3158 for Ian's call.

@@ -101,6 +101,30 @@ public final class Rising {
         return deepest == null ? OptionalInt.empty() : OptionalInt.of(deepest.id());
     }
 
+    /**
+     * The delve's lord, as a Skyrim tomb's overlord: the fiercest named dead of the deepest room whose dead rise (then
+     * the most violent death, then the first in grave order). They rise with their room, bigger and stronger, and the
+     * strongbox is behind them. None where nothing rises.
+     */
+    public static Optional<Risen> lord(Delve d, List<Risen> risen) {
+        Risen best = null;
+        int bestDepth = -1;
+        for (Risen r : risen) {
+            int depth = d.room(r.room()).map(Room::depth).orElse(0);
+            if (best == null || depth > bestDepth
+                    || depth == bestDepth && fiercer(r, best)) {
+                best = r;
+                bestDepth = depth;
+            }
+        }
+        return Optional.ofNullable(best);
+    }
+
+    private static boolean fiercer(Risen a, Risen b) {
+        if (a.wrath() != b.wrath()) return a.wrath().ordinal() > b.wrath().ordinal();
+        return Restless.violence(a.death()) > Restless.violence(b.death());
+    }
+
     /** The act the strongbox's share is graded at: one up from the band's first, within the band (a title-holder's). */
     public static int strongboxGrade(Delve d) {
         return Math.min(Goods.highest(d.band()), Goods.lowest(d.band()) + 1);
