@@ -18,6 +18,22 @@ sourceSets.main.resources {
     exclude('src/generated/**/.cache')
 }
 
+// The converted Millénaire towns (#2508) are pack data in datapacks/exile-world, which the pack loads as a global data
+// pack, so a dev run of this mod alone had no blueprint and every growth GameTest found none (#2915). This source set
+// hands their blueprints, layouts and stage structures to the mod in dev runs (client, server, GameTests) only: it joins
+// the mod below but not its jar, so the jar ships no second copy.
+sourceSets {
+    packData {
+        java.srcDirs = []
+        resources {
+            srcDirs = ['../../datapacks/exile-world']
+            include('data/exile_command/command_blueprints/**')
+            include('data/exile_command/command_town_layouts/**')
+            include('data/exile_command/structure/blueprints/**')
+        }
+    }
+}
+
 neoForge {
     version = project.neo_version
 
@@ -52,8 +68,14 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.packData)
         }
     }
+}
+
+// The runs read packData's processed resources, so they are copied before any run starts.
+tasks.matching { it.name.startsWith('run') || it.name.startsWith('prepare') }.configureEach {
+    dependsOn tasks.named('processPackDataResources')
 }
 
 repositories {
