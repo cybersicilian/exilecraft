@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "exile_frontier:verdigris_scrapings",
+      "required": false
+    },
+    {
+      "id": "chemlib:copper_carbonate_dust",
+      "required": false
+    }
+  ]
+}

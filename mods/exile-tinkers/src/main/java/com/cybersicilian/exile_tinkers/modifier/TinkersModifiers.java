@@ -37,6 +37,8 @@ public final class TinkersModifiers {
     public static final ModifierId DISPLACE = new ModifierId(ExileTinkers.id("displace"));
     /** Starsteel's trait, the Act 7 fight verb (#934): a full swing spends the mana bar to strike through armour. */
     public static final ModifierId RESONANT = new ModifierId(ExileTinkers.id("resonant"));
+    /** Verdigris alloy's trait, the Act 3 fight verb (#934): stronger in clear daylight, on blades and plating. */
+    public static final ModifierId SUNFED = new ModifierId(ExileTinkers.id("sunfed"));
     /** The depth drops' verbs (#347): heavyweight's Wrecking, corrodent teeth's Burrowing, abyssal amethyst's Abyssal
      * Sight and sculk bone's Echolocation are code; shadow silk's Shrouded and resonarium's Sonic Ward are data read by
      * {@link Shrouded} and {@link SonicWard}. */
@@ -99,6 +101,7 @@ public final class TinkersModifiers {
         event.registerStatic(BROADHEAD, new BroadheadModifier());
         event.registerStatic(DISPLACE, new DisplaceModifier());
         event.registerStatic(RESONANT, new ResonantModifier());
+        event.registerStatic(SUNFED, new SunfedModifier());
         event.registerStatic(WRECKING, new WreckingModifier());
         event.registerStatic(BURROWING, new BurrowingModifier());
         event.registerStatic(ABYSSAL_SIGHT, new AbyssalSightModifier());

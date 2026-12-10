@@ -36,6 +36,10 @@ METALS = {
                    treatment="work_harden"),
     "amethyst_bronze": dict(tag="c:ingots/amethyst_bronze", material="tconstruct:amethyst_bronze", work_temp=600,
                             cold_work=True, anvil=1, treatment="work_harden"),
+    # Verdigris alloy (#934), Act 3: copper with verdigris, soft (Materials tab "On the anvil"), so worked cold like
+    # bronze and work-hardened.
+    "verdigris_alloy": dict(tag="c:ingots/verdigris_alloy", material="exile_tinkers:verdigris_alloy", work_temp=600,
+                            cold_work=True, anvil=1, treatment="work_harden"),
     # Bell metal is brittle: struck cold it cracks, so it is worked hot.
     "bellbronze": dict(tag="c:ingots/bellbronze", material="exile_tinkers:bellbronze", work_temp=700, anvil=1,
                        treatment="hot_work"),
@@ -74,7 +78,6 @@ NO_ROW = {
     "brass": "casts cleanly; not a Tinkers material in the pack",
     "platinum": "Tinkers' platinum has no tool stats (catalysts and coins, not gear)",
     "netherite": "no Tinkers material in this Tinkers build; add a hot-worked row (1500 °C, steel anvil) with one",
-    "verdigris alloy": "no ingot in the pack yet (#934); its row comes with it",
     "duratium, engine bronze, gunmetal, drill carbide": "machine metals, not gear (material roles, #404)",
     "nickel, energite, biosteel, prometheum": "machine metals, not gear",
 }

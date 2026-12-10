@@ -2637,6 +2637,12 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:verdigris_alloy_ingot",
+      "act": 3,
+      "change": "keep",
+      "station": "create:mechanical_mixer"
+    },
+    {
       "id": "exile_core:warped_crafting_stump",
       "act": 4,
       "change": "keep"

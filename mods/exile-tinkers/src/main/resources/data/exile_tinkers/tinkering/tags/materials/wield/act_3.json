@@ -7,6 +7,10 @@
     {
       "id": "tconstruct:amethyst_bronze",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:verdigris_alloy",
+      "required": false
     }
   ]
 }

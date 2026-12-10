@@ -79,7 +79,7 @@ have a row here.
 | Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); AE2's growth accelerator already speeds budding amethyst (Act 7) | machine, gear | ok |
 | Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
 | Bronze | 3 | The Electric Age's core material ([ages.md](ages.md)). Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can) | gear, machine | ok (C2, C16 applied) |
-| Verdigris alloy | 3 | Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934 | gear | ok (C3 applied) |
+| Verdigris alloy | 3 | Sunfed: stronger in clear daylight, on blades and plating (the Mossback Engine's drop; built in #934) | gear | ok (C3 applied) |
 | Verdigris (copper carbonate) | 3 | The blue-green pigment (cyan dye, #1288) and verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
@@ -293,7 +293,7 @@ applied the same day; the four calls it left to Ian are listed after them.
 - Recommend (a).
 - **Applied (default, 2026-11-30):** (a). The slimes keep Tinkers' own, already distinct overslime traits (earth
   Overgrowth, sky Skyfall, slimesteel Overcast, queen's Overlord, cinder Overburn, ichor Godspeed, ender
-  Enderdodging). Verdigris alloy's verb is Sunfed, stronger in daylight; it is written with the material (#934).
+  Enderdodging). Verdigris alloy's verb is Sunfed, stronger in daylight: a quarter more on a sunlit hit, a twentieth off hits taken per sunlit plate (#934).
 
 **C4. Two ways to get more drops: rose gold, steeleaf, and Tinkers' lapis Luck modifier.**
 - Options:

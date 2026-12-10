@@ -1,0 +1,8 @@
+{
+  "tag": "c:ingots/verdigris_alloy",
+  "material": "exile_tinkers:verdigris_alloy",
+  "work_temp": 600,
+  "cold_work": true,
+  "anvil": 1,
+  "treatment": "work_harden"
+}

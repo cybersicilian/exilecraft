@@ -1,5 +1,5 @@
 """Part textures for our own Tinkers metals (#144, #766, #991, #1073): Bellbronze, Scorchsteel, Botania's three, the
-Undergarden's three, adamant, starsteel and Enderite on the pack's ramps.
+Undergarden's three, adamant, starsteel, verdigris alloy and Enderite on the pack's ramps.
 
 Run from the repo root: python3 mods/exile-tinkers/tools/gen_material_parts.py [jar] [--check]
 
@@ -48,6 +48,9 @@ PALETTES = {
     # Starsteel (#934), Act 7: steel cast over a Nether Star, Resonant on heads, grips and bow limbs; no armour
     # sprites (the trait is a melee verb). Steel's cool greys running up to a star-white highlight.
     "starsteel": R["starsteel"],
+    # Verdigris alloy (#934), Act 3: copper with verdigris, Sunfed on heads and armour plating; the Verdigris Wilds'
+    # patina green run down to a deep copper-green shadow
+    "verdigris_alloy": R["verdigris_alloy"],
     # Enderite (#1073), Act 8: Displace on heads, grips and bow limbs, so no armour sprites
     "enderite": R["enderite"],
     # Cinderite (#1337), Act 5: Slagcutter, a cutting head for Foundry stone, so no armour sprites
