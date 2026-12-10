@@ -72,6 +72,9 @@ public final class RoomTypeNeeds {
         NEEDS.put(RoomType.LIBRARY, List.of(count("shelf", RoomTypeRules.LIBRARY_MIN_SHELVES), count("seat", 1)));
         NEEDS.put(RoomType.BATHROOM, List.of(count("sink", 1), count("toilet", 1)));
         NEEDS.put(RoomType.STABLE, List.of(n("animals_2", r -> r.trait(RoomTraits.ANIMAL) >= 2), count("trough", 1)));
+        for (RoomType t : RoomCatalog.types()) {
+            NEEDS.put(t, RoomCatalog.get(t).needs().stream().map(e -> new Need(e.getKey(), e.getValue(), false)).toList());
+        }
     }
 
     private RoomTypeNeeds() {}

@@ -1,0 +1,106 @@
+package com.cybersicilian.exile_commons;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.cybersicilian.exile.rules.RoomSummary;
+import com.cybersicilian.exile.rules.RoomTraits;
+import com.cybersicilian.exile_commons.room.RoomCatalog;
+import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.room.RoomTypeNeeds;
+import com.cybersicilian.exile_commons.room.RoomTypeRules;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import org.junit.jupiter.api.Test;
+
+/** The long list of rooms written as data (2026-12-10): each needs its fixture and wins over the type it grows from. */
+class RoomCatalogTest {
+    private static RoomSummary room(Map<String, Integer> furniture, Set<String> work) {
+        return room(furniture, work, Map.of("oak_planks", 60), 2, Map.of());
+    }
+
+    private static RoomSummary room(Map<String, Integer> furniture, Set<String> work, Map<String, Integer> walls, int windows,
+                                    Map<String, Integer> traits) {
+        return new RoomSummary(60, furniture, Map.of(), walls, work, 12, windows, 1, 0).withTraits(traits);
+    }
+
+    private static RoomType best(RoomSummary room) {
+        return RoomTypeRules.classify(room).best();
+    }
+
+    @Test
+    void everyRoomLoadsWithNameAndChecklist() throws Exception {
+        JsonObject lang;
+        try (var in = RoomCatalogTest.class.getResourceAsStream("/assets/exile_commons/lang/en_us.json")) {
+            lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        assertEquals(44, RoomCatalog.types().size());
+        RoomSummary empty = room(Map.of(), Set.of());
+        Set<String> names = new HashSet<>();
+        for (RoomType t : RoomCatalog.types()) {
+            RoomCatalog.Entry e = RoomCatalog.get(t);
+            String name = lang.get("exile_commons.room." + t.id()).getAsString();
+            assertTrue(names.add(name), "two rooms named " + name);
+            assertEquals(name, name.substring(0, 1).toUpperCase() + name.substring(1), "Title Case: " + name);
+            assertFalse(e.requires().isEmpty(), t + " needs a fixture");
+            assertFalse(e.unlocks().isEmpty(), t + " opens a verb");
+            for (RoomCatalog.Requirement r : e.requires()) assertTrue(lang.has("exile_commons.room_need." + r.need()), r.need());
+            assertEquals(0, e.score(empty), t + " scores an empty room");
+            assertTrue(RoomTypeRules.NEEDS_FIXTURE.contains(t));
+            assertEquals(e.requires().size(), RoomTypeNeeds.checks(t, empty).size());
+        }
+    }
+
+    @Test
+    void homesGrowFromTheirParents() {
+        assertEquals(RoomType.BEDROOM, best(room(Map.of("bed", 1), Set.of())));
+        assertEquals(RoomType.BUNKROOM, best(room(Map.of("bed", 3), Set.of())));
+        assertEquals(RoomType.BARRACKS, best(room(Map.of("bed", 3, "weapon_rack", 1), Set.of())));
+        assertEquals(RoomType.GUARDHOUSE, RoomType.BARRACKS.parent());
+        assertEquals(RoomType.PANTRY, best(room(Map.of("food_storage", 3), Set.of())));
+        assertEquals(RoomType.KITCHEN, best(room(Map.of("food_storage", 3, "stove", 1, "counter", 1), Set.of())));
+        assertEquals(RoomType.DRESSING_ROOM, best(room(Map.of("wardrobe", 2), Set.of())));
+    }
+
+    @Test
+    void stationsNameTheirRooms() {
+        assertEquals(RoomType.SMOKEHOUSE, best(room(Map.of(), Set.of("minecraft:smoker"))));
+        assertEquals(RoomType.KILN_HOUSE, best(room(Map.of(), Set.of("exile_core:kiln_hatch", "exile_core:clay_forming"))));
+        assertEquals(RoomType.SMELTERY, best(room(Map.of(), Set.of("exile_core:crucible", "exile_core:ingot_mould"))));
+        assertEquals(RoomType.BREWHOUSE, best(room(Map.of("barrel", 2), Set.of("brewinandchewin:keg"))));
+        assertNotEquals(RoomType.BREWHOUSE, best(room(Map.of("barrel", 2, "bar", 1), Set.of("brewinandchewin:keg"))));
+        assertEquals(RoomType.OBSERVATORY, best(room(Map.of(), Set.of("ars_nouveau:ritual_brazier"), Map.of("glass", 10), 10,
+                Map.of(RoomTraits.workroom("arcana"), 1))));
+        assertEquals(RoomType.RITUAL_CHAMBER, best(room(Map.of(), Set.of("ars_nouveau:ritual_brazier"))));
+    }
+
+    @Test
+    void conditionsRuleRoomsOut() {
+        RoomSummary lit = new RoomSummary(40, Map.of(), Map.of(), Map.of(), Set.of("exposure:lightroom"), 12, 0, 1, 0);
+        RoomSummary dark = new RoomSummary(40, Map.of(), Map.of(), Map.of(), Set.of("exposure:lightroom"), 3, 0, 1, 0);
+        assertEquals(0, RoomCatalog.get(RoomType.DARKROOM).score(lit));
+        assertEquals(RoomType.DARKROOM, best(dark));
+        Map<String, Integer> vault = new HashMap<>(Map.of("stone_bricks", 60, "iron_door", 2));
+        assertEquals(RoomType.STRONGROOM, best(room(Map.of("storage", 3), Set.of(), vault, 0, Map.of())));
+        assertEquals(0, RoomCatalog.get(RoomType.STRONGROOM).score(room(Map.of("storage", 3), Set.of(), vault, 2, Map.of())));
+        assertEquals(RoomType.HAYLOFT, best(room(Map.of("trough", 4), Set.of())));
+        assertEquals(0, RoomCatalog.get(RoomType.HAYLOFT).score(room(Map.of("trough", 4), Set.of(), Map.of(), 2,
+                Map.of(RoomTraits.ANIMAL, 2))));
+    }
+
+    @Test
+    void faithRooms() {
+        assertEquals(RoomType.SHRINE, best(room(Map.of("altar", 1, "candle", 2), Set.of())));
+        assertEquals(RoomType.CHAPEL, best(room(Map.of("altar", 1, "seat", 6), Set.of())));
+        assertEquals(RoomType.MORTUARY, best(room(Map.of("coffin", 1, "table", 1), Set.of())));
+        assertEquals(0, RoomCatalog.get(RoomType.MORTUARY).score(room(Map.of("coffin", 1, "table", 1, "headstone", 1), Set.of())));
+    }
+}

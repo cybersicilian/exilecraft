@@ -1,0 +1,1584 @@
+{
+  "_comment": "Exile Commons room types written as data (Ian, 2026-12-10). Each room: its act and group; requires (every group met; a group is met by any one of its furniture counts, work-block id fragments, traits, wall materials or shape minimums: volume, windows, crops, light, doors); forbids (any one rules the room out); limits (shape maximums); bonus (added once the room is admitted, so it outranks the parent its furniture also fits); weights (per furniture piece, per distinct work block holding the fragment, per trait count up to 4); unlocks (who in town gains which verb). Read from the jar by RoomCatalog; names are exile_commons.room.<id>, checklist lines exile_commons.room_need.<need>.",
+  "bunkroom": {
+    "act": 0,
+    "group": "home",
+    "bonus": 5.0,
+    "requires": [
+      {
+        "need": "bed_3",
+        "furniture": {
+          "bed": 3
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "weapon_rack": 1,
+        "armor_stand": 1,
+        "basin": 1,
+        "flask_shelf": 1
+      },
+      "materials": {
+        "iron_bars": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "bed": 4.0,
+        "storage": 0.5,
+        "lamp": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "hands",
+        "verb": "Take In Hands"
+      }
+    ]
+  },
+  "parlour": {
+    "act": 0,
+    "group": "home",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "seat_2",
+        "furniture": {
+          "seat": 2
+        }
+      },
+      {
+        "need": "parlour_decor",
+        "furniture": {
+          "rug": 1,
+          "picture": 1,
+          "plant": 1
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "bar": 1,
+        "stove": 1,
+        "desk": 1,
+        "altar": 1,
+        "tableware": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "seat": 1.0,
+        "rug": 1.0,
+        "picture": 1.0,
+        "plant": 0.5,
+        "lamp": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Pay Calls"
+      }
+    ]
+  },
+  "dressing_room": {
+    "act": 1,
+    "group": "home",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "wardrobe_2",
+        "furniture": {
+          "wardrobe": 2
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "wardrobe": 2.5,
+        "seat": 0.25,
+        "rug": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "tailor",
+        "verb": "Fit Festival Dress"
+      }
+    ]
+  },
+  "pantry": {
+    "act": 0,
+    "group": "home",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "food_storage_2",
+        "furniture": {
+          "food_storage": 2
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "stove": 1,
+        "bed": 1
+      },
+      "work": [
+        "prep_table",
+        "cooks_table"
+      ],
+      "traits": {
+        "cold_store": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "food_storage": 2.0,
+        "shelf": 0.5,
+        "storage": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "cook",
+        "verb": "Pack Meals"
+      }
+    ]
+  },
+  "kiln_house": {
+    "act": 0,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "kiln",
+        "work": [
+          "kiln"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "stove": 1,
+        "bed": 1
+      },
+      "work": [
+        "crucible",
+        "blast_furnace"
+      ]
+    },
+    "weights": {
+      "work": {
+        "kiln": 5.0,
+        "clay_forming": 1.5
+      },
+      "furniture": {
+        "shelf": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "collier",
+        "verb": "Char Timber"
+      },
+      {
+        "who": "glassblower",
+        "verb": "Fire Wares"
+      }
+    ]
+  },
+  "smeltery": {
+    "act": 1,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "smelter",
+        "work": [
+          "crucible",
+          "blast_furnace",
+          "smeltery",
+          "_mould"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "stove": 1,
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "crucible": 4.0,
+        "blast_furnace": 5.0,
+        "smeltery": 5.0,
+        "_mould": 1.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "smith",
+        "verb": "Cast Ingots"
+      },
+      {
+        "who": "armorer",
+        "verb": "Pour Plate"
+      }
+    ]
+  },
+  "sawmill": {
+    "act": 1,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "saw",
+        "work": [
+          "sawmill",
+          "sawhorse",
+          "create:mechanical_saw"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "sawmill": 5.0,
+        "sawhorse": 3.0,
+        "create:mechanical_saw": 5.0
+      },
+      "furniture": {
+        "storage": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "woodcutter",
+        "verb": "Mill Boards"
+      }
+    ]
+  },
+  "masonry": {
+    "act": 1,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "stone_saw",
+        "work": [
+          "stonecutter",
+          "stone_saw"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "stonecutter": 4.0,
+        "stone_saw": 5.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "mason",
+        "verb": "Dress Stone"
+      }
+    ]
+  },
+  "stamp_mill": {
+    "act": 2,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "ore_mill",
+        "work": [
+          "stamp_mill",
+          "rocker_box",
+          "create:crushing_wheel"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "stamp_mill": 5.0,
+        "rocker_box": 3.0,
+        "create:crushing_wheel": 5.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "miner",
+        "verb": "Crush Ore"
+      }
+    ]
+  },
+  "gristmill": {
+    "act": 2,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "millstone",
+        "work": [
+          "millstone"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "millstone": 5.0
+      },
+      "furniture": {
+        "storage": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "farmer",
+        "verb": "Grind Flour"
+      }
+    ]
+  },
+  "fletchery": {
+    "act": 0,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "fletching_table",
+        "work": [
+          "fletching_table"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "fletching_table": 5.0
+      },
+      "furniture": {
+        "weapon_rack": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "fletcher",
+        "verb": "Fletch To Order"
+      },
+      {
+        "who": "hunter",
+        "verb": "Fletch To Order"
+      }
+    ]
+  },
+  "glassworks": {
+    "act": 1,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "glassblower",
+        "work": [
+          "glassblower"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "glassblower": 5.0,
+        "kiln": 1.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "glassblower",
+        "verb": "Blow Glass"
+      }
+    ]
+  },
+  "brewhouse": {
+    "act": 1,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "keg",
+        "work": [
+          "keg",
+          "fermentation_barrel"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bar": 1,
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "keg": 4.0,
+        "fermentation_barrel": 4.0
+      },
+      "furniture": {
+        "barrel": 1.0,
+        "storage": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "brewer",
+        "verb": "Lay Down Casks"
+      }
+    ]
+  },
+  "smokehouse": {
+    "act": 0,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "smoker",
+        "work": [
+          "smoker"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "stove": 1,
+        "bed": 1
+      },
+      "work": [
+        "prep_table",
+        "cooks_table"
+      ]
+    },
+    "weights": {
+      "work": {
+        "smoker": 5.0
+      },
+      "furniture": {
+        "food_storage": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "butcher",
+        "verb": "Cure Meat"
+      }
+    ]
+  },
+  "saltery": {
+    "act": 0,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "salt_works",
+        "work": [
+          "salt_pan",
+          "pickling_crock",
+          "exile_core:brine"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "stove": 1,
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "salt_pan": 4.0,
+        "pickling_crock": 4.0,
+        "exile_core:brine": 2.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "salter",
+        "verb": "Brine and Pickle"
+      }
+    ]
+  },
+  "darkroom": {
+    "act": 1,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "lightroom",
+        "work": [
+          "lightroom"
+        ]
+      }
+    ],
+    "limits": {
+      "light": 7,
+      "windows": 0
+    },
+    "weights": {
+      "work": {
+        "lightroom": 6.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "builder",
+        "verb": "Print Photographs"
+      }
+    ]
+  },
+  "map_room": {
+    "act": 1,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "chart_table",
+        "work": [
+          "cartography_table",
+          "drawing_bench"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "cartography_table": 5.0,
+        "drawing_bench": 4.0
+      },
+      "furniture": {
+        "shelf": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "cartographer",
+        "verb": "Chart Roads"
+      }
+    ]
+  },
+  "drafting_room": {
+    "act": 3,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "schematic_table",
+        "work": [
+          "schematic_table",
+          "schematicannon"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "schematic_table": 6.0,
+        "schematicannon": 4.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "builder",
+        "verb": "Draw Plans"
+      }
+    ]
+  },
+  "observatory": {
+    "act": 7,
+    "group": "craft",
+    "bonus": 5.0,
+    "requires": [
+      {
+        "need": "arcana_bench",
+        "traits": {
+          "workroom/arcana": 1
+        }
+      },
+      {
+        "need": "ritual_brazier",
+        "work": [
+          "ritual_brazier"
+        ]
+      },
+      {
+        "need": "windows_8",
+        "shape": {
+          "windows": 8
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "traits": {
+        "workroom/arcana": 3.0
+      },
+      "work": {
+        "ritual_brazier": 4.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "arcanist",
+        "verb": "Read The Sky"
+      }
+    ]
+  },
+  "ritual_chamber": {
+    "act": 3,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "ritual_rig",
+        "work": [
+          "ritual_brazier",
+          "imbuement_chamber",
+          "enchanting_apparatus"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      },
+      "traits": {
+        "workroom/arcana": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "ritual_brazier": 4.0,
+        "imbuement_chamber": 3.0,
+        "enchanting_apparatus": 4.0
+      },
+      "furniture": {
+        "candle": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "arcanist",
+        "verb": "Hold Rites"
+      }
+    ]
+  },
+  "engine_house": {
+    "act": 3,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "engine",
+        "work": [
+          "steam_engine",
+          "generator"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "steam_engine": 5.0,
+        "generator": 5.0,
+        "fluid_tank": 1.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "mechanic",
+        "verb": "Stoke The Engine"
+      }
+    ]
+  },
+  "factory_floor": {
+    "act": 6,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "factory_controller",
+        "work": [
+          "factory_controller"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "factory_controller": 8.0,
+        "factory_port": 1.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "mechanic",
+        "verb": "Run A Line"
+      },
+      {
+        "who": "mechanist",
+        "verb": "Run A Line"
+      }
+    ]
+  },
+  "computer_room": {
+    "act": 6,
+    "group": "craft",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "computer",
+        "work": [
+          "computercraft:computer"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "computercraft:computer": 5.0,
+        "computercraft:monitor": 2.0
+      },
+      "furniture": {
+        "desk": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "mechanist",
+        "verb": "Program Turtles"
+      }
+    ]
+  },
+  "armoury": {
+    "act": 3,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "munitions",
+        "work": [
+          "munitions_rack",
+          "ammo_crate"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "munitions_rack": 4.0,
+        "ammo_crate": 3.0
+      },
+      "furniture": {
+        "weapon_rack": 1.0,
+        "armor_stand": 1.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "watch",
+        "verb": "Arm The Watch"
+      },
+      {
+        "who": "gunsmith",
+        "verb": "Arm The Watch"
+      }
+    ]
+  },
+  "barracks": {
+    "act": 1,
+    "group": "civic",
+    "bonus": 5.0,
+    "requires": [
+      {
+        "need": "bed_3",
+        "furniture": {
+          "bed": 3
+        }
+      },
+      {
+        "need": "arms",
+        "furniture": {
+          "weapon_rack": 1,
+          "armor_stand": 1
+        },
+        "work": [
+          "munitions_rack"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "basin": 1,
+        "flask_shelf": 1
+      },
+      "materials": {
+        "iron_bars": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "bed": 4.0,
+        "weapon_rack": 3.0,
+        "armor_stand": 2.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "watch",
+        "verb": "Muster"
+      }
+    ]
+  },
+  "schoolhouse": {
+    "act": 2,
+    "group": "civic",
+    "bonus": 4.0,
+    "requires": [
+      {
+        "need": "desk_3",
+        "furniture": {
+          "desk": 3
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "bar": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "desk": 3.5,
+        "seat": 0.5,
+        "shelf": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "scribe",
+        "verb": "Teach Letters"
+      }
+    ]
+  },
+  "post_house": {
+    "act": 1,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "notice_board",
+        "work": [
+          "notice_board"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "notice_board": 5.0
+      },
+      "furniture": {
+        "desk": 1.0,
+        "storage": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Post Errands"
+      }
+    ]
+  },
+  "toll_house": {
+    "act": 2,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "toll_post",
+        "work": [
+          "toll_post",
+          "toll_bar"
+        ]
+      }
+    ],
+    "weights": {
+      "work": {
+        "toll_post": 5.0,
+        "toll_bar": 3.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "watch",
+        "verb": "Take Tolls"
+      }
+    ]
+  },
+  "well_house": {
+    "act": 0,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "well",
+        "work": [
+          "exile_core:well",
+          "rain_cistern"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "exile_core:well": 5.0,
+        "rain_cistern": 4.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "farmer",
+        "verb": "Draw Water"
+      },
+      {
+        "who": "gardener",
+        "verb": "Draw Water"
+      }
+    ]
+  },
+  "feast_hall": {
+    "act": 2,
+    "group": "civic",
+    "bonus": 5.0,
+    "requires": [
+      {
+        "need": "table_3",
+        "furniture": {
+          "table": 3
+        }
+      },
+      {
+        "need": "seat_8",
+        "furniture": {
+          "seat": 8
+        }
+      },
+      {
+        "need": "big_hall",
+        "shape": {
+          "volume": 120
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bar": 1,
+        "bed": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "table": 2.0,
+        "seat": 1.0,
+        "tableware": 1.5,
+        "banner": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "cook",
+        "verb": "Hold Feasts"
+      }
+    ]
+  },
+  "music_room": {
+    "act": 1,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "instrument",
+        "work": [
+          "jukebox",
+          "note_block"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "jukebox": 4.0,
+        "note_block": 1.5
+      },
+      "furniture": {
+        "seat": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Play Music"
+      }
+    ]
+  },
+  "dance_hall": {
+    "act": 2,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "disco_ball",
+        "work": [
+          "disco_ball"
+        ]
+      },
+      {
+        "need": "dance_floor",
+        "shape": {
+          "volume": 80
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "disco_ball": 6.0,
+        "jukebox": 1.0
+      },
+      "furniture": {
+        "lamp": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Hold Dances"
+      }
+    ]
+  },
+  "gallery": {
+    "act": 0,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "picture_4",
+        "furniture": {
+          "picture": 4
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "picture": 1.5,
+        "lamp": 0.25,
+        "seat": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "realtor",
+        "verb": "Hang Paintings"
+      }
+    ]
+  },
+  "menagerie": {
+    "act": 2,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "cage",
+        "work": [
+          "supplementaries:cage"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "supplementaries:cage": 5.0,
+        "supplementaries:jar": 2.0
+      },
+      "furniture": {
+        "plant": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "zoologist",
+        "verb": "Keep Critters"
+      }
+    ]
+  },
+  "strongroom": {
+    "act": 2,
+    "group": "shop",
+    "bonus": 6.0,
+    "requires": [
+      {
+        "need": "iron_door",
+        "materials": {
+          "iron_door": 1
+        }
+      },
+      {
+        "need": "storage_2",
+        "furniture": {
+          "storage": 2,
+          "crate": 2
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "limits": {
+      "windows": 0
+    },
+    "weights": {
+      "furniture": {
+        "storage": 1.0,
+        "crate": 1.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Lock The Treasury"
+      }
+    ]
+  },
+  "tackle_room": {
+    "act": 0,
+    "group": "shop",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "rod_holder",
+        "work": [
+          "rod_holder"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "rod_holder": 5.0
+      },
+      "furniture": {
+        "fish_mount": 0.5,
+        "barrel": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "angler",
+        "verb": "Tie Tackle"
+      },
+      {
+        "who": "fisher",
+        "verb": "Tie Tackle"
+      }
+    ]
+  },
+  "chapel": {
+    "act": 1,
+    "group": "faith",
+    "bonus": 4.0,
+    "requires": [
+      {
+        "need": "altar",
+        "furniture": {
+          "altar": 1
+        }
+      },
+      {
+        "need": "seat_4",
+        "furniture": {
+          "seat": 4
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bar": 1,
+        "bed": 1
+      },
+      "work": [
+        "dark_altar"
+      ]
+    },
+    "weights": {
+      "furniture": {
+        "altar": 4.0,
+        "seat": 1.0,
+        "candle": 0.5,
+        "banner": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "cleric",
+        "verb": "Hold Services"
+      }
+    ]
+  },
+  "ossuary": {
+    "act": 5,
+    "group": "faith",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "dark_altar",
+        "work": [
+          "goety:dark_altar"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "goety:dark_altar": 6.0
+      },
+      "furniture": {
+        "trophy": 1.0,
+        "candle": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "hexer",
+        "verb": "Raise Sentries"
+      }
+    ]
+  },
+  "mortuary": {
+    "act": 1,
+    "group": "faith",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "coffin",
+        "furniture": {
+          "coffin": 1
+        }
+      },
+      {
+        "need": "table",
+        "furniture": {
+          "table": 1
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "headstone": 1,
+        "bed": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "coffin": 3.0,
+        "table": 1.0,
+        "candle": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "cleric",
+        "verb": "Lay Out The Dead"
+      }
+    ]
+  },
+  "granary": {
+    "act": 0,
+    "group": "store",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "grain_store",
+        "work": [
+          "exile_core:basket",
+          "storage_jar"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "stove": 1,
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "exile_core:basket": 4.0,
+        "storage_jar": 3.0
+      },
+      "furniture": {
+        "storage": 0.5,
+        "crate": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "farmer",
+        "verb": "Keep Seed"
+      }
+    ]
+  },
+  "tool_shed": {
+    "act": 0,
+    "group": "store",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "tool_rack_2",
+        "furniture": {
+          "tool_rack": 2
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "workbench": 1,
+        "anvil": 1,
+        "bed": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "tool_rack": 2.0,
+        "storage": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "hands",
+        "verb": "Lend Tools"
+      }
+    ]
+  },
+  "drive_room": {
+    "act": 7,
+    "group": "store",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "me_drive",
+        "work": [
+          "ae2:drive",
+          "ae2:controller"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "ae2:drive": 5.0,
+        "ae2:controller": 3.0
+      }
+    },
+    "unlocks": [
+      {
+        "who": "hands",
+        "verb": "File Goods"
+      }
+    ]
+  },
+  "hayloft": {
+    "act": 0,
+    "group": "farm",
+    "bonus": 4.0,
+    "requires": [
+      {
+        "need": "hay_4",
+        "furniture": {
+          "trough": 4
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      },
+      "traits": {
+        "animal": 1
+      }
+    },
+    "limits": {
+      "crops": 0
+    },
+    "weights": {
+      "furniture": {
+        "trough": 4.0,
+        "storage": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "butcher",
+        "verb": "Winter The Herd"
+      },
+      {
+        "who": "shepherd",
+        "verb": "Winter The Herd"
+      }
+    ]
+  },
+  "potting_shed": {
+    "act": 1,
+    "group": "farm",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "plant_3",
+        "furniture": {
+          "plant": 3
+        }
+      },
+      {
+        "need": "compost_heap",
+        "furniture": {
+          "composter": 1
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1
+      }
+    },
+    "limits": {
+      "crops": 0
+    },
+    "weights": {
+      "furniture": {
+        "plant": 1.5,
+        "composter": 2.0,
+        "tool_rack": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "gardener",
+        "verb": "Raise Seedlings"
+      },
+      {
+        "who": "herbalist",
+        "verb": "Raise Seedlings"
+      }
+    ]
+  }
+}

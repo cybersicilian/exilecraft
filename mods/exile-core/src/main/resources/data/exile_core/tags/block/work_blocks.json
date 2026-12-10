@@ -20,6 +20,53 @@
     {
       "id": "#c:player_workstations/furnaces",
       "required": false
+    },
+    "exile_core:well",
+    "exile_core:rain_cistern",
+    "exile_core:basket",
+    "exile_core:storage_jar",
+    "exile_core:rod_holder",
+    "exile_core:munitions_rack",
+    "exile_core:ammo_crate",
+    "exile_core:drawing_bench",
+    "exile_core:sawhorse",
+    "exile_core:crank_sawmill",
+    "exile_core:crank_stamp_mill",
+    "exile_core:crank_stone_saw",
+    "exile_core:salt_pan",
+    "exile_core:pickling_crock",
+    "exile_core:brine",
+    "exile_core:kiln_hatch",
+    "exile_core:pit_kiln",
+    "exile_core:crucible",
+    "exile_core:clay_forming",
+    "exile_core:rocker_box",
+    "exile_core:ingot_mould",
+    "exile_core:axe_head_mould",
+    "exile_core:blade_mould",
+    "exile_core:pick_head_mould",
+    "minecraft:fletching_table",
+    "minecraft:cartography_table",
+    "minecraft:note_block",
+    {
+      "id": "chipped:glassblower",
+      "required": false
+    },
+    {
+      "id": "exile_legends:disco_ball",
+      "required": false
+    },
+    {
+      "id": "exile_legends:notice_board",
+      "required": false
+    },
+    {
+      "id": "exile_legends:toll_post",
+      "required": false
+    },
+    {
+      "id": "exile_legends:toll_bar",
+      "required": false
     }
   ]
 }

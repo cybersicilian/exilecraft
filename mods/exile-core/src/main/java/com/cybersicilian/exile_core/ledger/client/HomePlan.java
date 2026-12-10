@@ -43,7 +43,23 @@ final class HomePlan {
             Map.entry("laboratory", 0xFFB0C2C6), Map.entry("weaving_room", 0xFFD8BFC9), Map.entry("greenhouse", 0xFFAFD39A),
             Map.entry("clean_room", 0xFFDCE3E6), Map.entry("apiary", 0xFFE6CC7A), Map.entry("cold_store", 0xFFB8CCDA),
             Map.entry("dining_room", 0xFFDDB89A), Map.entry("library", 0xFF9FB0C9), Map.entry("bathroom", 0xFFB9D6DC),
-            Map.entry("stable", 0xFFC9B48C), Map.entry("mine", 0xFF9C9690));
+            Map.entry("stable", 0xFFC9B48C), Map.entry("mine", 0xFF9C9690),
+            // The long list (2026-12-10, Exile Commons' room_types.json).
+            Map.entry("bunkroom", 0xFFC4B4C8), Map.entry("parlour", 0xFFD9C3A8), Map.entry("dressing_room", 0xFFD6BFD0),
+            Map.entry("pantry", 0xFFDDC49A), Map.entry("kiln_house", 0xFFC9A08A), Map.entry("smeltery", 0xFFB59A8C),
+            Map.entry("sawmill", 0xFFC8B08A), Map.entry("masonry", 0xFFB4B2AC), Map.entry("stamp_mill", 0xFFA8A39C),
+            Map.entry("gristmill", 0xFFD6C79A), Map.entry("fletchery", 0xFFC2B994), Map.entry("glassworks", 0xFFC4D6D8),
+            Map.entry("brewhouse", 0xFFCFA97C), Map.entry("smokehouse", 0xFFB89A84), Map.entry("saltery", 0xFFD8D6CC),
+            Map.entry("darkroom", 0xFF9A8E94), Map.entry("map_room", 0xFFC9C2A0), Map.entry("drafting_room", 0xFFA9BCC8),
+            Map.entry("observatory", 0xFF9EA8C8), Map.entry("ritual_chamber", 0xFFB3A8CC), Map.entry("engine_house", 0xFFAFA59A),
+            Map.entry("factory_floor", 0xFFA4A8AC), Map.entry("computer_room", 0xFFA8BDB4), Map.entry("armoury", 0xFFBC9C98),
+            Map.entry("barracks", 0xFFC4A49C), Map.entry("schoolhouse", 0xFFCDC3A0), Map.entry("post_house", 0xFFD2C08E),
+            Map.entry("toll_house", 0xFFC9B796), Map.entry("well_house", 0xFFA9C4D2), Map.entry("feast_hall", 0xFFE0B993),
+            Map.entry("music_room", 0xFFC7B0C9), Map.entry("dance_hall", 0xFFD4B4D4), Map.entry("gallery", 0xFFD8CDB4),
+            Map.entry("menagerie", 0xFFB8CBA8), Map.entry("strongroom", 0xFFA9A6A0), Map.entry("tackle_room", 0xFFAFC6C4),
+            Map.entry("chapel", 0xFFC6D0E2), Map.entry("ossuary", 0xFFA49C9C), Map.entry("mortuary", 0xFFB0ACA8),
+            Map.entry("granary", 0xFFD9C88E), Map.entry("tool_shed", 0xFFBDB2A2), Map.entry("drive_room", 0xFFA6B0C0),
+            Map.entry("hayloft", 0xFFD9CC8C), Map.entry("potting_shed", 0xFFB9CF9E));
 
     /** Furniture categories that share another's symbol; the rest are drawn under their own name or as a plain piece. */
     private static final Map<String, String> SYMBOL = Map.ofEntries(Map.entry("anvil", "workbench"), Map.entry("tool_rack", "workbench"),

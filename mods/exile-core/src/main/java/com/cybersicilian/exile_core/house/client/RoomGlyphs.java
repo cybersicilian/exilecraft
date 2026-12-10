@@ -39,7 +39,23 @@ final class RoomGlyphs {
             Map.entry("laboratory", "glass_bottle"), Map.entry("weaving_room", "white_wool"), Map.entry("greenhouse", "wheat"),
             Map.entry("clean_room", "iron_trapdoor"), Map.entry("apiary", "honeycomb"), Map.entry("cold_store", "packed_ice"),
             Map.entry("dining_room", "bowl"), Map.entry("library", "bookshelf"), Map.entry("bathroom", "water_bucket"),
-            Map.entry("stable", "saddle"), Map.entry("mine", "iron_pickaxe"));
+            Map.entry("stable", "saddle"), Map.entry("mine", "iron_pickaxe"),
+            // The long list (2026-12-10, Exile Commons' room_types.json).
+            Map.entry("bunkroom", "white_bed"), Map.entry("parlour", "red_carpet"), Map.entry("dressing_room", "leather_chestplate"),
+            Map.entry("pantry", "bread"), Map.entry("kiln_house", "brick"), Map.entry("smeltery", "iron_ingot"),
+            Map.entry("sawmill", "oak_planks"), Map.entry("masonry", "stone_bricks"), Map.entry("stamp_mill", "raw_iron"),
+            Map.entry("gristmill", "wheat"), Map.entry("fletchery", "arrow"), Map.entry("glassworks", "glass"),
+            Map.entry("brewhouse", "potion"), Map.entry("smokehouse", "cooked_porkchop"), Map.entry("saltery", "sugar"),
+            Map.entry("darkroom", "ink_sac"), Map.entry("map_room", "map"), Map.entry("drafting_room", "paper"),
+            Map.entry("observatory", "spyglass"), Map.entry("ritual_chamber", "amethyst_shard"), Map.entry("engine_house", "piston"),
+            Map.entry("factory_floor", "hopper"), Map.entry("computer_room", "redstone"), Map.entry("armoury", "crossbow"),
+            Map.entry("barracks", "shield"), Map.entry("schoolhouse", "book"), Map.entry("post_house", "writable_book"),
+            Map.entry("toll_house", "gold_ingot"), Map.entry("well_house", "bucket"), Map.entry("feast_hall", "cake"),
+            Map.entry("music_room", "note_block"), Map.entry("dance_hall", "music_disc_cat"), Map.entry("gallery", "painting"),
+            Map.entry("menagerie", "lead"), Map.entry("strongroom", "iron_door"), Map.entry("tackle_room", "fishing_rod"),
+            Map.entry("chapel", "bell"), Map.entry("ossuary", "bone"), Map.entry("mortuary", "wither_rose"),
+            Map.entry("granary", "hay_block"), Map.entry("tool_shed", "iron_shovel"), Map.entry("drive_room", "chest"),
+            Map.entry("hayloft", "wheat_seeds"), Map.entry("potting_shed", "flower_pot"));
 
     private RoomGlyphs() {}
 

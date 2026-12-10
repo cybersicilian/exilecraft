@@ -47,6 +47,24 @@ public enum RoomType {
     STABLE(FARMHOUSE),
     /** A narrow way dug through raw rock: a tunnel or a mine, named so it isn't mistaken for a room anyone lives in. */
     MINE,
+    // The long list (Ian, 2026-12-10): rooms written as data, scored from RoomCatalog
+    // (data/exile_commons/exile/room_types.json). A parent is the town type it also counts as, so its trades work there.
+    // Homes
+    BUNKROOM(BEDROOM), PARLOUR, DRESSING_ROOM, PANTRY(STOREHOUSE),
+    // Crafts and stations, by act
+    KILN_HOUSE(WORKSHOP), SMELTERY(WORKSHOP), SAWMILL(WORKSHOP), MASONRY(WORKSHOP), STAMP_MILL(WORKSHOP),
+    GRISTMILL(FARMHOUSE), FLETCHERY(WORKSHOP), GLASSWORKS(WORKSHOP), BREWHOUSE, SMOKEHOUSE(KITCHEN), SALTERY(KITCHEN),
+    DARKROOM, MAP_ROOM(STUDY), DRAFTING_ROOM(WORKSHOP), OBSERVATORY(STUDY), RITUAL_CHAMBER(STUDY),
+    ENGINE_HOUSE(WORKSHOP), FACTORY_FLOOR(WORKSHOP), COMPUTER_ROOM,
+    // Civic
+    ARMOURY(GUARDHOUSE), BARRACKS(GUARDHOUSE), SCHOOLHOUSE, POST_HOUSE, TOLL_HOUSE, WELL_HOUSE,
+    FEAST_HALL(DINING_ROOM), MUSIC_ROOM, DANCE_HALL, GALLERY, MENAGERIE(MUSEUM),
+    // Shops and services
+    STRONGROOM(STOREHOUSE), TACKLE_ROOM(FARMHOUSE),
+    // Faith
+    CHAPEL(SHRINE), OSSUARY(SHRINE), MORTUARY,
+    // Storage and farm
+    GRANARY(STOREHOUSE), TOOL_SHED(STOREHOUSE), DRIVE_ROOM(STOREHOUSE), HAYLOFT(STABLE), POTTING_SHED(FARMHOUSE),
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

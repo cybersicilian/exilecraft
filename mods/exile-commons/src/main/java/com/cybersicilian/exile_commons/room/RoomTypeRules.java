@@ -32,6 +32,9 @@ public final class RoomTypeRules {
             RoomType.GREENHOUSE, RoomType.CLEAN_ROOM, RoomType.APIARY, RoomType.COLD_STORE, RoomType.DINING_ROOM,
             RoomType.LIBRARY, RoomType.BATHROOM, RoomType.STABLE, RoomType.MINE, RoomType.BEDROOM, RoomType.STUDY,
             RoomType.TAVERN);
+    static {
+        NEEDS_FIXTURE.addAll(RoomCatalog.types()); // every catalogued room needs its fixture (room_types.json)
+    }
     /** A cell is at most this many open blocks, with a bed and this many iron bars in its walls (one beside an iron door). */
     public static final int CELL_MAX_VOLUME = 40, CELL_MIN_BARS = 3;
 
@@ -197,6 +200,10 @@ public final class RoomTypeRules {
         List<Score> scores = new ArrayList<>();
         for (RoomType type : RoomType.values()) {
             if (type == RoomType.UNKNOWN) {
+                continue;
+            }
+            if (RoomCatalog.has(type)) {
+                scores.add(new Score(type, RoomCatalog.get(type).score(room)));
                 continue;
             }
             if (type == RoomType.TOWN_HALL && room.count("town_ledger") == 0
