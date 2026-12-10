@@ -153,6 +153,19 @@ pub struct Log<D: Dir> {
     next_seq: u64,
     /// Set when a write failed: what is on disk is no longer known, so the log refuses writes until reopened.
     poisoned: bool,
+    /// Opened by `view`: it writes nothing, ever.
+    view: bool,
+}
+
+/// What a view finds when it looks at the folder again.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Followed {
+    /// The rows written since the last look, oldest first.
+    More(Vec<Row>),
+    /// The log is not the one that was being followed: it is on another branch, its history is shorter, or rows
+    /// read before are no longer as they were (a re-roll, a compaction). The view now shows the log as it is, and
+    /// whatever was built from the earlier rows should be built again.
+    Changed,
 }
 
 impl<D: Dir> Log<D> {
@@ -166,25 +179,31 @@ impl<D: Dir> Log<D> {
         Log::load(dir, manifest)
     }
 
-    fn load(mut dir: D, manifest: Manifest) -> Res<Log<D>> {
+    /// Checks the current branch's segments against the chain and reads its tail. Gives the rows not yet sealed,
+    /// the number the next row takes, and the tail's bytes as they should be when they are not so already.
+    /// Segments at the front that match `trusted`, checked before, are not read again.
+    fn scan(dir: &D, manifest: &Manifest, trusted: &[SegRef]) -> Res<(Vec<Row>, u64, Option<Vec<u8>>)> {
+        let segments = &manifest.branches[&manifest.current].segments;
+        let known = trusted.iter().zip(segments).take_while(|(a, b)| a == b).count();
         let mut next_seq = 0u64;
         let mut head = Hash::ZERO;
-        for (at, seg) in manifest.branches[&manifest.current].segments.iter().enumerate() {
-            let bytes = dir.read(&seg.file())?.ok_or(StoreError::Chain { at })?;
-            let parsed = segment::open(&bytes)?;
-            let fits = Hash::of(&bytes) == seg.id
-                && parsed.prev == head
-                && seg.first_seq == next_seq
-                && parsed.rows[0].seq == next_seq
-                && parsed.rows.len() as u64 == seg.count;
-            if !fits {
-                return Err(StoreError::Chain { at });
+        for (at, seg) in segments.iter().enumerate() {
+            if at >= known {
+                let bytes = dir.read(&seg.file())?.ok_or(StoreError::Chain { at })?;
+                let parsed = segment::open(&bytes)?;
+                let fits = Hash::of(&bytes) == seg.id
+                    && parsed.prev == head
+                    && seg.first_seq == next_seq
+                    && parsed.rows[0].seq == next_seq
+                    && parsed.rows.len() as u64 == seg.count;
+                if !fits {
+                    return Err(StoreError::Chain { at });
+                }
             }
             next_seq = seg.end();
             head = seg.chain();
         }
-        let tail_name = tail_file(&manifest.current);
-        let stored = dir.read(&tail_name)?.unwrap_or_default();
+        let stored = dir.read(&tail_file(&manifest.current))?.unwrap_or_default();
         let (rows, good) = tail::recover(&stored);
         // Rows already sealed can linger if a crash fell between writing the manifest and clearing the tail.
         let mut hot: Vec<Row> = Vec::new();
@@ -195,12 +214,86 @@ impl<D: Dir> Log<D> {
             hot.push(row);
         }
         let kept: Vec<u8> = hot.iter().flat_map(tail::frame).collect();
-        if kept != stored || good != stored.len() {
-            dir.write_atomic(&tail_name, &kept)?;
-        }
+        let mend = (kept != stored || good != stored.len()).then_some(kept);
         let next_seq = next_seq + hot.len() as u64;
+        Ok((hot, next_seq, mend))
+    }
+
+    fn load(mut dir: D, manifest: Manifest) -> Res<Log<D>> {
+        let (hot, next_seq, mend) = Self::scan(&dir, &manifest, &[])?;
+        if let Some(kept) = mend {
+            dir.write_atomic(&tail_file(&manifest.current), &kept)?;
+        }
         let hot_bytes = crate::limits::payload_bytes(&hot);
-        Ok(Log { dir, manifest, hot, hot_bytes, next_seq, poisoned: false })
+        Ok(Log { dir, manifest, hot, hot_bytes, next_seq, poisoned: false, view: false })
+    }
+
+    /// Opens the log in `dir` to read only, for a viewer beside the one writer. Nothing in the folder is written:
+    /// a torn tail is read up to its last whole row and left as it is, since mending it is the writer's to do. The
+    /// log refuses every write. `follow` looks again.
+    pub fn view(dir: D) -> Res<Log<D>> {
+        let manifest = match dir.read(MANIFEST)? {
+            Some(bytes) => Manifest::decode(&bytes)?,
+            None => Manifest::fresh(),
+        };
+        let (hot, next_seq, _) = Self::scan(&dir, &manifest, &[])?;
+        let hot_bytes = crate::limits::payload_bytes(&hot);
+        Ok(Log { dir, manifest, hot, hot_bytes, next_seq, poisoned: false, view: true })
+    }
+
+    /// For a view: reads the folder again and gives the rows written since the last look. Segments already checked
+    /// are not read again, so a look costs what is new. A writer sealing between the view's reads can show it a
+    /// folder that is briefly short or missing a file; the view looks again before believing that. On an error
+    /// the view is as it was, and `follow` may be called again.
+    pub fn follow(&mut self) -> Res<Followed> {
+        const LOOKS: usize = 4;
+        if !self.view {
+            return Err(StoreError::Row("only a view follows; the writer knows what it wrote"));
+        }
+        let seen = self.next_seq;
+        let mut found = None;
+        let mut failed = None;
+        for look in 0..LOOKS {
+            let manifest = match self.dir.read(MANIFEST)? {
+                Some(bytes) => Manifest::decode(&bytes)?,
+                None => Manifest::fresh(),
+            };
+            let same_line = manifest.current == self.manifest.current;
+            let trusted: &[SegRef] = if same_line { &self.branch_now().segments } else { &[] };
+            match Self::scan(&self.dir, &manifest, trusted) {
+                Ok((_, next_seq, _)) if same_line && next_seq < seen && look + 1 < LOOKS => continue,
+                Ok((hot, next_seq, _)) => {
+                    found = Some((manifest, hot, next_seq, same_line));
+                    break;
+                }
+                Err(e) => failed = Some(e),
+            }
+        }
+        let Some((manifest, hot, next_seq, same_line)) = found else {
+            return Err(failed.unwrap_or(StoreError::Row("the folder kept changing under the view")));
+        };
+        let old_segments = self.branch_now().segments.clone();
+        let kept = same_line && next_seq >= seen && manifest.branches[&manifest.current].segments.starts_with(&old_segments);
+        let hot_bytes = crate::limits::payload_bytes(&hot);
+        let before = (std::mem::replace(&mut self.manifest, manifest), std::mem::replace(&mut self.hot, hot), self.hot_bytes, self.next_seq);
+        (self.hot_bytes, self.next_seq) = (hot_bytes, next_seq);
+        if !kept {
+            return Ok(Followed::Changed);
+        }
+        // The rows the view held unsealed must still be those rows, wherever they now lie.
+        let old_hot = &before.1;
+        let (mut again, mut more) = (Vec::new(), Vec::new());
+        let read = self
+            .rows_in(seen - old_hot.len() as u64, seen, |rows| again.extend_from_slice(rows))
+            .and_then(|_| self.rows_in(seen, next_seq, |rows| more.extend_from_slice(rows)));
+        match read {
+            Ok(_) if &again == old_hot => Ok(Followed::More(more)),
+            Ok(_) => Ok(Followed::Changed),
+            Err(e) => {
+                (self.manifest, self.hot, self.hot_bytes, self.next_seq) = before;
+                Err(e)
+            }
+        }
     }
 
     fn branch_now(&self) -> &Branch {
@@ -284,6 +377,9 @@ impl<D: Dir> Log<D> {
     }
 
     pub(crate) fn usable(&self) -> Res<()> {
+        if self.view {
+            return Err(StoreError::Row("a view writes nothing"));
+        }
         if self.poisoned { Err(StoreError::Io("a write failed; reopen the log".into())) } else { Ok(()) }
     }
 

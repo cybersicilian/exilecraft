@@ -18,8 +18,10 @@ pub mod tail;
 
 #[cfg(test)]
 mod branch_tests;
+#[cfg(test)]
+mod view_tests;
 
 pub use dir::{Dir, MemDir, Res, StoreError};
-pub use log::{Draft, Log, Manifest, SegRef, Snapshot, CANON};
+pub use log::{Draft, Followed, Log, Manifest, SegRef, Snapshot, CANON};
 pub use retain::{Audit, Compaction, CULLED};
 pub use row::Row;
