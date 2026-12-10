@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Boss clip viewer</title>
+<script>
+  // The front page is the gallery; the viewer opens on a model (?model=).
+  if (!new URLSearchParams(location.search).has('model')) location.replace('gallery.html');
+</script>
 <style>
   :root { color-scheme: dark; --bg: #16151b; --panel: #1f1d26; --line: #34303f; --text: #e6e1f0; --dim: #8f88a3;
           --accent: #ff8a4c; --on: #3b3550; }
@@ -40,6 +44,7 @@
   #cracks td.lv { color: var(--dim); font-variant-numeric: tabular-nums; }
   header { display: flex; gap: 6px; align-items: center; }
   header select { flex: 1; }
+  header a { color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -50,7 +55,7 @@
   <div id="help">Drag to turn · wheel to zoom · Space play · ←/→ one tick · ↑/↓ clip · R reload</div>
 </div>
 <aside>
-  <header><select id="model" aria-label="Model"></select><button id="reload" title="Reload the files (R)">Reload</button></header>
+  <header><a href="gallery.html" title="Every model, by boss and rung">Gallery</a><select id="model" aria-label="Model"></select><button id="reload" title="Reload the files (R)">Reload</button></header>
 
   <h2>Clips</h2>
   <table id="clips"><thead><tr><th>Clip</th><th>Length</th><th>Plays</th><th>Timings</th></tr></thead><tbody></tbody></table>

@@ -4,6 +4,7 @@ import { layer, loadClips, poseAt } from './clips.js';
 import { Renderer, grid, player, ring } from './gl.js';
 import { Effects } from './effects.js';
 import { Cracks } from './cracks.js';
+import { EXTRA } from './models.js';
 
 const params = new URLSearchParams(location.search);
 const ASSETS = params.get('assets') || '/mods/exile-frontier/src/main/resources/assets/exile_frontier';
@@ -66,6 +67,8 @@ MODELS.iron_harrier = { ...PLAIN, ambient: ['beat'], under: ['beat'],
 MODELS.selenarch = { ...PLAIN, zones: [...Array.from({ length: 8 }, (_, i) => `plate_${i + 1}`), 'horn_l', 'horn_r'],
   hitboxes: [...Array.from({ length: 8 }, (_, i) => `plate_${i + 1}`), 'head', 'jaw', 'horn_l', 'horn_r', 'body'],
   cracks: [...Array.from({ length: 8 }, (_, i) => `plate_${i + 1}`), 'horn_l', 'horn_r'] };
+// models.js: entries for bosses that landed without one here; an entry above wins.
+for (const [name, cfg] of Object.entries(EXTRA)) MODELS[name] ??= { ...PLAIN, ...cfg };
 const LIGHT = { day: 1.0, dusk: 0.82, night: 0.45 };
 const VIEWS = { '¾': [-35, 18], Front: [0, 10], Right: [90, 10], Back: [180, 10], Left: [-90, 10], Top: [-20, 70] };
 
@@ -110,8 +113,10 @@ async function load(model) {
   const geo = new Geo(await json(`${ASSETS}/geo/entity/${model}.geo.json`));
   const anim = await json(`${ASSETS}/animations/entity/${model}.animation.json`);
   const clips = loadClips(anim);
-  const base = await bitmap(`${ASSETS}/textures/entity/${model}.png`);
-  const glow = await bitmap(`${ASSETS}/textures/entity/${model}_glowmask.png`).catch(() => null);
+  // ?tex= names the skin when it isn't the model's own name (a remodel's variants: remodel/rat_brown)
+  const skin = (model === params.get('model') && params.get('tex')) || model;
+  const base = await bitmap(`${ASSETS}/textures/entity/${skin}.png`);
+  const glow = await bitmap(`${ASSETS}/textures/entity/${skin}_glowmask.png`).catch(() => null);
   const crackMap = await bitmap(`${ASSETS}/textures/entity/${model}_cracks.png`).catch(() => null);
   const heatSheet = await bitmap(`${ASSETS}/textures/entity/${model}_heat.png`).catch(() => null);
   const choreo = await json(`${DRAFTS}/${model}.choreo.json`).catch(() => null);
@@ -268,7 +273,12 @@ function select(name) {
   state.clip = name;
   state.t = 0;
   state.playing = true;
-  history.replaceState(null, '', `?model=${state.model}&clip=${name}`);
+  const query = new URLSearchParams(location.search); // keeps ?assets= and ?tex= (the gallery's links)
+  if (query.get('model') !== state.model) query.delete('tex');
+  query.set('model', state.model);
+  query.set('clip', name);
+  query.delete('t');
+  history.replaceState(null, '', `?${query}`);
   for (const row of document.querySelectorAll('#clips tbody tr')) row.classList.toggle('on', row.dataset.clip === name);
   const marks = state.marks.get(name) || [];
   $('marks').innerHTML = marks.length

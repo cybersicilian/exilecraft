@@ -132,6 +132,8 @@ export class Renderer {
 
   /** The skin, its glowmask, its crack map and its heat sheet (any but the skin may be null). */
   setTextures(base, glow, crack = null, heat = null) {
+    // the last model's go first: the gallery draws dozens of models through one renderer
+    for (const t of [this.tex, this.glow, this.crack, this.heat]) this.gl.deleteTexture(t);
     this.tex = this.texture(base);
     this.glow = this.texture(glow);
     this.crack = this.texture(crack);
