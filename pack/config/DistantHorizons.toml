@@ -14,8 +14,9 @@
 # Login chat (Ian, 2026-12-10: "so many messages on login!"): the mod-compatibility notice (Alex's Caves) and the
 # G1 notice are off. The pack picks G1 on purpose under the 8 GB cap, and Alex's Caves only changes fog inside its
 # cave biomes, where DH has nothing to draw. Both still go to the log. Generic rendering (DH's own clouds and
-# far beacon beams) is off: Exile Lantern has no dh_generic program, so with the shader on, Iris handed DH a null
-# program and DH shut its whole renderer down with a NullPointerException. The pack draws its own cloud layer.
+# far beacon beams) is on, as DH ships it, and set here so an instance that had it off comes back: Exile Lantern
+# now has the dh_generic program it needs. Without it Iris handed DH a null program and DH shut its whole renderer
+# down with a NullPointerException.
 
 [common]
 
@@ -39,7 +40,7 @@
 		[client.advanced.graphics]
 
 			[client.advanced.graphics.genericRendering]
-				enableGenericRendering = false
+				enableGenericRendering = true
 
 			[client.advanced.graphics.quality]
 				lodChunkRenderDistanceRadius = 128

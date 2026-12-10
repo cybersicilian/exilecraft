@@ -59,6 +59,7 @@ PROGRAMS = {
     "gbuffers_hand_water": ("gbuffers_water", ["PROGRAM_HAND"]),
     "dh_terrain": ("gbuffers_dh", ["PROGRAM_DH", "PROGRAM_DH_TERRAIN"]),
     "dh_water": ("gbuffers_dh", ["PROGRAM_DH", "PROGRAM_DH_WATER"]),
+    "dh_generic": ("gbuffers_dh", ["PROGRAM_DH", "PROGRAM_DH_GENERIC"]),  # DH clouds, far beacons; Iris needs it
     "composite": ("composite", []),
     "final": ("final", []),
 }

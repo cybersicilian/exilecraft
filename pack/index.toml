@@ -6,7 +6,7 @@ hash = "66e3e35633ef6ad69c572876519ea8c34d0f59584bcaeafa63cd66e09b542940"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "7c43578e86342762a1c9a49093876b3f1d3a1be54e9b544cea540d58e208d577"
+hash = "afcbe732f834e4660d3dcd02da9032735e3dcc71fcf64558d91148f7d6a70f8b"
 
 [[files]]
 file = "config/Weather2/Misc.toml"
@@ -2896,4 +2896,4 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
-hash = "d60061d602083bc60581dd0323e5a20a436c5b7e8e892544394c1ceec0e3262d"
+hash = "05fd3f8dd7ae5f0ef03a9586912e75ed3c78bb40a3675eba7f27c66010a0ab3a"
