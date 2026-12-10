@@ -53,6 +53,7 @@ import org.lwjgl.glfw.GLFW;
  * at the screen's own size. Each page lives in its own class ({@link DiaryPage}, {@link SelfPage}, {@link GrowthPage}, {@link SkillPages},
  * {@link MealsPage}, {@link HomePage}, {@link BodyPage}, {@link PlacesPage}, {@link BrewsPage}, {@link ChartSpread},
  * {@link HistorySpread}, {@link TonguesSpread}, {@link MarksPage}, {@link LibraryPage}, {@link WorksPage}, {@link BestiaryPage}, {@link SpecimenPage}, {@link SettingsPages}).
+ * Other mods add pages through {@link LedgerPages} (the {@code ADDED_*} spreads).
  */
 public final class LedgerScreen extends Screen {
     // The UI kit: brass, parchment, ink, and Resonance blue for what grows.
@@ -93,7 +94,7 @@ public final class LedgerScreen extends Screen {
         HOME(Chapter.HOME), MEALS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
-        BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
+        BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE), ADDED_NATURE(Chapter.NATURE),
         PROCESSES(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT), MARKS(Chapter.CRAFT),
         SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
         CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS), EXTRAS(Chapter.SETTINGS), GAME(Chapter.SETTINGS);
@@ -347,6 +348,7 @@ public final class LedgerScreen extends Screen {
             case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
+            case ADDED_NATURE -> LedgerPages.draw(spread, c);
             case TREE -> { }
         }
         g.disableScissor();
@@ -371,7 +373,10 @@ public final class LedgerScreen extends Screen {
 
     static Component label(Chapter ch) { return tr("chapter." + ch.id()); }
 
-    static Component label(Spread s) { return tr("tab." + s.name().toLowerCase(Locale.ROOT)); }
+    static Component label(Spread s) {
+        LedgerPages.Page added = LedgerPages.in(s);
+        return added != null ? added.label() : tr("tab." + s.name().toLowerCase(Locale.ROOT));
+    }
 
     /** What a page's tab says on hover: the Tree names its own key. */
     List<Component> tip(Spread s) {
@@ -422,6 +427,7 @@ public final class LedgerScreen extends Screen {
             case BREWS -> !RememberedBrews.latest.all().isEmpty();
             case WORKS -> WorksPage.any();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
+            case ADDED_NATURE -> LedgerPages.shown(s);
             default -> true;
         };
     }
@@ -483,6 +489,7 @@ public final class LedgerScreen extends Screen {
             case HISTORY -> historySpread.search;
             case WORKS -> worksPage.search;
             case HOME -> HomePage.SEARCH;
+            case ADDED_NATURE -> LedgerPages.search(spread);
             default -> settings.search(spread);
         };
     }
@@ -513,6 +520,7 @@ public final class LedgerScreen extends Screen {
         if (search != null && search.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (things() != null && things().scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (spread == Spread.DRAFT && growthPage.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
+        if (LedgerPages.scrolled(spread, mouseX / k, mouseY / k, scrollY)) return true;
         turn(scrollY < 0 ? 1 : -1);
         return true;
     }

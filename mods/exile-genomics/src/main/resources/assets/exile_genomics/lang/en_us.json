@@ -30,5 +30,17 @@
   "exile_genomics.greenhouse.cross": "%s × %s",
   "exile_genomics.gene.flavor": "Flavor",
   "exile_genomics.allele.flavor.bland": "Bland",
-  "exile_genomics.allele.flavor.savoury": "Savoury"
+  "exile_genomics.allele.flavor.savoury": "Savoury",
+  "exile_genomics.breeding.tab": "Breeding",
+  "exile_genomics.breeding.how": "Click a seed for the first parent, then one for the second.",
+  "exile_genomics.breeding.children": "Their children",
+  "exile_genomics.breeding.pick": "Pick two seeds on the left.",
+  "exile_genomics.breeding.no_cross": "Seeds of two different crops don't cross.",
+  "exile_genomics.breeding.selfed": "Crossed with itself.",
+  "exile_genomics.breeding.vigor": "Hybrid vigor: %s",
+  "exile_genomics.breeding.true_bred": "True-bred child: %s",
+  "exile_genomics.breeding.more_at": "Farming %s shows hybrid vigor and the parents' genes.",
+  "exile_genomics.breeding.parent": "%s: %s",
+  "exile_genomics.stat.yield": "yield",
+  "exile_genomics.stat.growth": "growth"
 }

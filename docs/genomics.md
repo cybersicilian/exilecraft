@@ -22,6 +22,8 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
   - `CropMutations`: species crosses (#1013): the conditions met where a crop grows, the tries per field (a chunk
     attachment), and the mutant seed. `gametest/CropMutationGameTest` checks the floor and an unmet condition.
   - `BreedersLoupe`, `client/LoupeTooltip` and `BeeGenes` (Complicated Bees, by name): reading genes.
+  - `client/BreedingPage`: the Ledger's Breeding page (#1012), added to Nature through Exile Core's `LedgerPages`
+    (the hook any mod uses to add a Ledger page).
   - Seed packets and bee boxes are holders (docs/holders.md): the items in `ExileGenomics`, their data in
     `data/exile_genomics/exile_core/holder/`, `SeedLines` (the loupe's note on each packet line) and
     `BeeGenes.species` (the bee box's kind). `PinnedPackets` and `client/PinRenderer`: packets pinned on fence posts.
@@ -49,6 +51,9 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
   Each miss in a field raises the next try's chance there by the base chance, so a 10% mutation comes by the tenth
   harvest. The mutant seed carries the parents' offspring genes. Today: wheat beside millet, hot and dry, gives
   sorghum; wheat beside rye, cold, gives quinoa (both 10%).
+- **The Breeding page** (Ledger, Nature, #1012). Pick two seed lines you carry, loose or in a packet, and it shows
+  per gene the chance each allele shows in a child, before you plant. Farming 30 adds the parents' pairs (on hover)
+  and the children's hybrid vigor, Farming 60 the chance of a true-bred child. Two different crops don't cross.
 - **True-bred lines** (both alleles the same in every gene) come up the same from their own seed.
 - **Hybrid vigor.** Every gene whose two alleles differ adds a share of +40% yield and +25% growth. A cross of two
   true lines that differ in every gene is fully vigorous, and it shows the dominant traits of both. Its saved seed
@@ -123,7 +128,6 @@ Next.
 - #2686 holders with composting, feeding, recipes and the worn backpack
 - #2713 farmhands replant from pinned packets
 - #2715 bees in a bee box are still discovered
-- #1012 the Ledger's Breeding page (odds before you plant; its model, `BreedingSheet`, is in the rules)
 - #1015 the Farming skill's breeding perks and the Farming 99 seed-saving unlock
 - #1016 the in-world check at the next boot
 - #54 bees, trees and livestock on the same genome
