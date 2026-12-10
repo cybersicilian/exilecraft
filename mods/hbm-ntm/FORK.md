@@ -99,26 +99,18 @@ every ore block and its worldgen, invented materials, and NTM's own fluid, hazar
 
 ## Placeholder art (#2761)
 
-These sprites are flat swatches with a magenta-and-black checker in the top-left corner, made so the items render.
-They are not art; each is redrawn to [docs/sprite-style.md](../../docs/sprite-style.md):
-
-- `src/main/resources/assets/hbm/textures/item/yellowcake.png`
-- `src/main/resources/assets/hbm/textures/item/fluorspar.png`
-- `src/main/resources/assets/hbm/textures/item/reactor_grade_uranium.png`
-- `src/main/resources/assets/hbm/textures/item/weapons_grade_uranium.png`
-- `src/main/resources/assets/hbm/textures/item/depleted_uranium.png`
-
-The buckets use NeoForge's fluid-container model and need no sprite.
+The fuel-cycle items (yellowcake, fluorspar, the three uranium grades) and slice 4's items (nuclear waste, irradiated
+uranium, plutonium-238, the RTG pellet, the pile control rod) are drawn: ChatGPT drafts fitted to 16 px by
+`tools/textures/item_drafts.py` (sheet `sweep_b`, 2026-12-10). The buckets use NeoForge's fluid-container model and
+need no sprite. What is still a placeholder (flat swatches with a magenta-and-black checker in the top-left corner):
 
 The RBMK's (#2525) are placeholders of the same kind, redrawn under #2773: every `textures/block/rbmk_*.png`
 (columns, lid, shield, cooling tower, debris, panel side, console, AZ-5, gauge and keypad fronts, the lever's five
 notch faces), `textures/item/rbmk_fuel_*.png` and `textures/item/tritium_cell.png`; the panels use the vanilla
 `orientable` model.
 
-Slice 4's (#2526) are the same kind, redrawn under #2783: `textures/block/purex.png`, `purex_top.png`,
-`waste_drum_side.png`, `waste_drum_top.png`, `rtg.png`, `rtg_top.png`, `pile_channel_side.png`,
-`pile_channel_{empty,fuel,bred,source,control}.png`, and `textures/item/nuclear_waste.png`, `irradiated_uranium.png`,
-`plutonium_238.png`, `rtg_pellet.png`, `pile_control_rod.png`.
+Slice 4's blocks (#2526: PUREX, waste drum, RTG, pile channel side and its five tops) and the RBMK crane's own top
+and side (#3190) are drawn too, by `tools/textures/block_faces.py` (sheets `blocks_01`, `blocks_02`, 2026-12-10).
 
 ## Build and test
 

@@ -2,7 +2,8 @@
 
     python3 tools/textures/item_drafts_bind.py <sheet> <columns> <cells.json> [--skip ns:item/name ...]
 
-cells.json lists [texture, current file] in reading order. A sprite keeps the palette ramps its current texture is drawn
+cells.json lists [texture, current file] in reading order (the file empty or absent for a new sprite, which takes the
+ramps nearest its draft). A sprite keeps the palette ramps its current texture is drawn
 in, or takes up to four that come nearest to the draft's colours, or failing that its own. One whose new colours stray far from its current ones
 (a wrong cell, a lost identity) is left unbound and named.
 """
@@ -93,10 +94,13 @@ def main() -> None:
     grid = [args.columns, -(-len(wanted) // args.columns)]
     bound = []
     for (name, file), part in zip(wanted, cells(keyed(DRAFTS / f"{args.sheet}_raw.png"), *grid)):
-        old = np.array(Image.open(file).convert("RGBA"))
         bound.append({})
         if part is None or name in args.skip:
             continue
+        if not file or not Path(file).exists():  # a new sprite: the ramps nearest its draft
+            bound[-1] = {name: nearest(part)}
+            continue
+        old = np.array(Image.open(file).convert("RGBA"))
         for ramps in (kept(old) or nearest(part), own(old)):
             far = stray(old, np.array(fit(part, colours(ramps))))
             if far <= STRAY:

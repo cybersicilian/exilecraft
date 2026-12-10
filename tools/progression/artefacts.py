@@ -119,8 +119,8 @@ def doc(src, es):
              "registered as a Tinkers tool of its form (#2509: `artefact/ArtefactItems`, with the form's tool "
              "definition, tags, swing and model copied by `artefact_items.py`). Every Artefact, Acts 0-10, is born "
              "with its verb, a modifier in its tool definition's traits (#2585, #2586, #2587: Exile Tinkers "
-             "`artefact/verb`; the Born column). Sprites (#2511) come next: until then each "
-             "draws with its form's part textures.", "",
+             "`artefact/verb`; the Born column). Each draws as its own 16 px sprite (#2511: "
+             "ChatGPT drafts fitted by `tools/textures/item_drafts.py`, sheets `artefacts_01` to `artefacts_07`).", "",
              "A found Artefact drops from its act's places: each boss kill (or, at Act 0, one shipwreck treasure "
              "chest in four) rolls one of the act's four finds, and one that already exists yields nothing "
              "(agent default).", "",

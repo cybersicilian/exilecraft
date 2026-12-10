@@ -163,7 +163,8 @@
               "function": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
-                  "book": "exile_core:wolf_tracks"
+                  "book": "exile_core:wolf_tracks",
+                  "kind": "field_notes"
                 }
               }
             }

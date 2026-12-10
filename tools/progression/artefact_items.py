@@ -5,8 +5,9 @@ from the table this writes (`artefact/ArtefactTable.java`). Per Artefact it writ
 
 - `tinkering/tool_definitions/<id>.json`: the form's definition as the pack loads it (Exile Tinkers' override of a
   Tinkers form first, then Exile Tinkers' own form, then Neo Tinkers' jar), so its parts match its prefab plan.
-- `models/item/<id>.json`: the form's item model, drawn with the form's part textures (a stand-in until #2511's
-  sprites).
+- `models/item/<id>.json`: the Artefact's own 16 px sprite (`textures/item/artefact/<id>.png`, #2511, fitted from
+  ChatGPT drafts by `tools/textures/item_drafts.py`) held like a tool; the form's item model, drawn with the form's part
+  textures, where no sprite exists yet.
 - `weapon_attributes/<id>.json`: the form's Better Combat swing, where the form has one.
 - Tags: `exile_tinkers:artefacts/<form>` lists the form's Artefacts and `exile_tinkers:artefacts` all of them; every
   item tag the form's own item is listed in (Tinkers' modifiable tags, weapon classes, tool tags) gains
@@ -190,6 +191,13 @@ def with_trait(definition, modifier):
     return d
 
 
+def sprite_model(aid):
+    """The Artefact's own sprite held like a tool (#2511), or None while it has none."""
+    if not os.path.exists(os.path.join(RES, "assets", NS, "textures/item/artefact", aid + ".png")):
+        return None
+    return {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/artefact/{aid}"}}
+
+
 def files(es, born=None):
     """Every file this writes, as {path: text}, and errors for forms it can't copy. `born` is {id: (modifier, ...)}."""
     out, errs = {}, []
@@ -198,7 +206,7 @@ def files(es, born=None):
     for e in es:
         aid, form = e["id"], e["form"]
         for kind, data, path in (("tool definition", form_definition(form), os.path.join(DEFS, aid + ".json")),
-                                 ("item model", form_model(form), os.path.join(MODELS, aid + ".json"))):
+                                 ("item model", sprite_model(aid) or form_model(form), os.path.join(MODELS, aid + ".json"))):
             if data is None and os.path.exists(path):
                 with open(path) as f:   # Neo Tinkers' jar isn't cached here: keep what was emitted before
                     out[path] = f.read()

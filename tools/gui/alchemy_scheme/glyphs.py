@@ -213,6 +213,17 @@ SHEETS: list[list[tuple[str, list[str], str]]] = [
         ("mint_leaf", ["foliage", "glass"], "a green mint sprig with a pale blue frost glint"),
         ("sinking_boot", ["leather", "stone"], "a brown boot half sunk into a grey stone block"),
     ],
+    [  # effects_12: the nine brews the roster gained with no symbol (#2908)
+        ("hooded_shadow", ["storm_cloud", "ash"], "a dark grey hood with no face inside, only shadow"),
+        ("flare_shield", ["iron", "ember"], "a grey round shield with an orange flame bouncing off it"),
+        ("frost_shield", ["iron", "glass"], "a grey round shield with a pale blue snowflake on it"),
+        ("holy_flask", ["glass", "gold"], "a small clear flask of water with a gold cross on it"),
+        ("numb_hand", ["linen", "sapphire"], "a white bandaged hand with a pale blue glint"),
+        ("rising_wing", ["linen", "sky_slime"], "a white wing with a pale green arrow pointing up beside it"),
+        ("hushed_ear", ["leather", "linen"], "a tan ear with a white finger laid across it"),
+        ("racing_heart", ["blood", "topaz"], "a red heart with three yellow speed lines behind it"),
+        ("stone_skin", ["stone", "leather"], "a grey stone-plated arm flexing"),
+    ],
 ]
 
 # effect id -> symbol; tiered effects (life_flask_1..4) look up their stem
@@ -271,6 +282,9 @@ EFFECT_GLYPH = {
     "vitriol_flask": "acid_drop", "phosphor_draught": "glowing_steps", "verdigris_oil": "corroded_plate",
     "leaden_oil": "dizzy_stars", "flare": "flare_burst", "salt_wash": "salt_crystal", "crocus_tonic": "crocus",
     "pinch_oil": "crab_claw", "slide_draught": "penguin", "cool_draught": "mint_leaf", "sinking_draught": "sinking_boot",
+    "cloaking_draught": "hooded_shadow", "flareward_draught": "flare_shield", "frostward_draught": "frost_shield",
+    "holy_water": "holy_flask", "painkilling_draught": "numb_hand", "soaring_draught": "rising_wing",
+    "stillear_draught": "hushed_ear", "stimulant": "racing_heart", "stoneskin_draught": "stone_skin",
 }
 
 PROMPT = """Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the \

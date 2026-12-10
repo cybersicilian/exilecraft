@@ -98,6 +98,7 @@ def main() -> None:
     if args.check:
         sys.exit("stale: " + ", ".join(stale) if stale else 0)
     for n in stale:
+        path(n).parent.mkdir(parents=True, exist_ok=True)
         imgs[n].save(path(n))
     print(f"{len(stale)} of {len(imgs)} textures written")
 

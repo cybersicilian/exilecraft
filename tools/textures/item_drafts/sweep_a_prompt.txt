@@ -1,0 +1,23 @@
+Draw a sprite sheet of Minecraft-style pixel-art ITEM ICONS, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no numbers, no drop shadows. 5 columns by 4 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Draw each object BIG, filling about 85% of its cell, one whole object by itself (no hand, no scenery), face on; a long thin thing lies on the diagonal from lower left to upper right. A bold silhouette that differs from its neighbours, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Details are few and large, at least two sprite pixels wide, so the icon still reads when reduced to 16x16. A quiet body and one or two bright accents.
+COLOUR RULE: no magenta, pink or purple in any icon.
+Icons, left to right, top to bottom, exactly one per cell:
+1 bellwood billet: a short thick split log of charred dark oak, black char on its bark side, pale end grain, with one scorched iron band round its middle.
+2 bearded axe head: the head of a felling axe with a long hooked beard dropping below the edge, dark iron with a bright worn cutting edge, a short stub of wooden haft in its eye.
+3 safety lamp, steady flame: a miner's Davy lamp, brass base and brass top cap with a ring handle, a tall cylinder of fine grey wire gauze between them, a steady yellow flame inside.
+4 the same safety lamp with a TALL pale BLUE flame filling the gauze.
+5 the same safety lamp with a tiny LOW dull orange flame at the bottom of the gauze.
+6 water sigil: a small upright rectangular tablet of polished silver with a rounded top, set with one big clear blue water drop symbol.
+7 mending sigil: the same silver tablet shape, set with a big curved needle trailing red thread in a stitch.
+8 beam face: a round disc with a thick bright silver rim and a deep blue photovoltaic face divided into four by thin silver lines.
+9 assay kit: a small open wooden box holding a little glass dropper bottle and a white square streak plate with one red streak.
+10 firebomb: a clear glass bottle of spirit with a cloth rag stuffed into its neck, the rag's tip burning orange.
+11 plunder sack: a fat bulging brown burlap sack tied shut at the top with rope, a gold coin peeking from a hole.
+12 pitch arrow: an arrow on the diagonal, its head wrapped in a black lump of pitch with orange embers, grey fletching.
+13 cinder pitch: a glossy black lump of pitch with cracks glowing orange.
+14 spotter's glass: a brass telescope on the diagonal with a brown leather grip band and a bright lens at the wide end.
+15 weighted pommel: a heavy round iron sword pommel with a short square tang, a dull lead weight band round it.
+16 challenge gorget: a steel crescent neck guard, curved like a moon, with brass rivets and a red cloth lining.
+17 fletcher's satchel: a brown leather satchel with a flap and buckle, three white feathers sticking out of the top.
+18 knife bandolier: a brown leather strap on the diagonal with three small steel throwing knives in loops along it.
+19 cleansing tablet: a grey stone ritual tablet with a rounded top, carved with one bright cyan swirl of wind.
+20 gene swab: a small glass test tube on the diagonal with a cork stopper, a wooden swab stick with a white cotton tip inside.

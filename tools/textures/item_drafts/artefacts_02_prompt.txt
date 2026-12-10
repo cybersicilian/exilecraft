@@ -1,0 +1,23 @@
+Draw a sprite sheet of Minecraft-style pixel-art ITEM ICONS of legendary weapons and instruments, each one of a kind, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no numbers, no drop shadows. 5 columns by 4 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Draw each object BIG, filling about 85% of its cell, one whole object by itself (no hand, no scenery), face on; a long thin thing lies on the diagonal from lower left to upper right. A bold silhouette that differs from its neighbours, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Details are few and large, at least two sprite pixels wide, so the icon still reads when reduced to 16x16. A quiet body and one or two bright accents.
+COLOUR RULE: no magenta, pink or purple in any icon.
+Icons, left to right, top to bottom, exactly one per cell:
+1 Gong Staff: a tall staff of a legendary make whose look shows what it does (Hold use to ring a dome that turns aside the next arrow at you or an ally), with one telling detail drawn big.
+2 Bell-Rope Lash: a coiled whip of a legendary make whose look shows what it does (A crack marks a foe; all your summons turn on it), with one telling detail drawn big.
+3 Tower Horn: a curved brass horn of a legendary make whose look shows what it does (Its blast sends all your summons charging ahead together), with one telling detail drawn big.
+4 Bellwether's Lute: a small lute of a legendary make whose look shows what it does (While you play, hostile mobs ignore your summons), with one telling detail drawn big.
+5 Strandcutter: a sword of a legendary make whose look shows what it does (A hit on a webbed or snared foe cuts it free and strikes twice), with one telling detail drawn big.
+6 Silver Reaping Scythe: a scythe of a legendary make whose look shows what it does (A sweep that kills an undead heals you by the blow), with one telling detail drawn big.
+7 Splinterhew: a hand axe of a legendary make whose look shows what it does (Hits chip crystal from crystal foes and throw it at the next foe), with one telling detail drawn big.
+8 Strand-Spinner: a crossbow of a legendary make whose look shows what it does (Its bolt trails a line that ties the foe to the block behind it), with one telling detail drawn big.
+9 Combshot Sling: a leather sling with a stone in its pouch of a legendary make whose look shows what it does (Its shot bursts into honey that holds a foe's feet for a moment), with one telling detail drawn big.
+10 Eye-Shard Knives: a small throwing knife of a legendary make whose look shows what it does (A knife that hits a foe in the back strikes twice), with one telling detail drawn big.
+11 Seer's Wand: a short wand of a legendary make whose look shows what it does (Its bolt shows invisible and hidden foes within 8 blocks for 10 seconds), with one telling detail drawn big.
+12 Splinter Prism: a tall staff of a legendary make whose look shows what it does (Its bolt splits in three on the first foe it hits), with one telling detail drawn big.
+13 Queen's Wand: a short wand of a legendary make whose look shows what it does (Heals you and allies a little for each bee near you), with one telling detail drawn big.
+14 Brood Lash: a coiled whip of a legendary make whose look shows what it does (A crack hatches a spiderling from a webbed foe that fights for you), with one telling detail drawn big.
+15 Drone Horn: a curved brass horn of a legendary make whose look shows what it does (Its call sends a swarm of bees at the foe you face), with one telling detail drawn big.
+16 Silkstring Lute: a small lute of a legendary make whose look shows what it does (While you play, a summon that would die is pulled back to you instead), with one telling detail drawn big.
+17 Pier-Breaker: a sledge hammer of a legendary make whose look shows what it does (A charged blow on stone opens the ground under the foe and drops it in), with one telling detail drawn big.
+18 Verdigris Blade: a sword of a legendary make whose look shows what it does (Moss grows on the foe it hits; a mossed foe can't heal), with one telling detail drawn big.
+19 Burrowing Spear: a spear of a legendary make whose look shows what it does (Thrust into the ground, it comes up under the foe you face within 6 blocks), with one telling detail drawn big.
+20 Gearwheel: a round chakram ring blade of a legendary make whose look shows what it does (Thrown along the ground, it rolls and climbs walls to the foe), with one telling detail drawn big.

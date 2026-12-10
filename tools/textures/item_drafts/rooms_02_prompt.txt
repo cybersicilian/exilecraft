@@ -1,0 +1,19 @@
+Draw a sprite sheet of Minecraft-style pixel-art ICONS, emblems for the kinds of room in a house, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no letters, no numbers, no frames or badges behind them, no drop shadows. 4 columns by 4 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Each emblem is ONE simple object that says the room, drawn BIG, filling about 85% of its cell, face on, by itself; a long thin thing lies on the diagonal. A bold silhouette that differs from its neighbours, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Details are few and large, at least two sprite pixels wide.
+COLOUR RULE: no magenta, pink or purple in any icon.
+Icons, left to right, top to bottom, exactly one per cell:
+1 museum: over an ammonite fossil shell.
+2 cell: a square of iron bars with a padlock.
+3 smithy: a black iron anvil.
+4 joinery: a wood plane with a curl of shaving.
+5 apothecary: a stone mortar with a pestle and a green herb sprig.
+6 laboratory: a glass round-bottom flask with bubbling green liquid.
+7 weaving room: a wooden spindle wound with white yarn.
+8 greenhouse: a terracotta flower pot with a green sprout.
+9 clean room: a white lab coat hanging flat.
+10 apiary: a straw beehive skep with a yellow bee.
+11 cold store: a pale blue block of ice with a white frost cap.
+12 dining room: a plate with a crossed knife and fork.
+13 library: three book spines standing side by side in red, green and blue.
+14 bathroom: a brass bath tap with a water drop.
+15 stable: an iron horseshoe, open end up.
+16 mine: an iron pickaxe on the diagonal.
