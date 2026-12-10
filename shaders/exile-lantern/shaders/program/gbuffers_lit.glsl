@@ -25,6 +25,7 @@ out vec3 viewBinormal;
 out vec3 playerPos;
 out vec4 sprite; // xy size, zw min corner, on the atlas
 flat out int mat;
+flat out float paintGlow; // Glow Coat paint (#1596)
 
 void main() {
     texUV = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
@@ -41,8 +42,11 @@ void main() {
     vec4 viewPos = gl_ModelViewMatrix * gl_Vertex;
     playerPos = (gbufferModelViewInverse * viewPos).xyz;
     mat = MAT_NONE;
+    paintGlow = 0.0;
 #ifdef PROGRAM_TERRAIN
-    mat = int(mc_Entity.x + 0.5);
+    int id = int(mc_Entity.x + 0.5);
+    mat = terrainMat(id);
+    paintGlow = paintGlowOf(id);
     bool isTop = texUV.y < mid.y;
     playerPos += windOffset(playerPos + cameraPosition, mat, isTop);
 #endif
@@ -69,6 +73,7 @@ in vec3 viewBinormal;
 in vec3 playerPos;
 in vec4 sprite;
 flat in int mat;
+flat in float paintGlow;
 
 /* RENDERTARGETS: 0,1 */
 layout(location = 0) out vec4 outColor;
@@ -133,7 +138,7 @@ void main() {
     s.f0 = mt.f0;
     s.metal = mt.metal;
     s.sss = mt.sss;
-    s.mapEmission = mt.emission;
+    s.mapEmission = max(mt.emission, paintGlow * PAINT_GLOW_EMISSION); // a Glow Coat glows like glowstone
     s.ao = mt.ao * (1.0 - pomDepth * 0.5);
 
     // Rain soaks porous things darker and pools on flat, open ground.

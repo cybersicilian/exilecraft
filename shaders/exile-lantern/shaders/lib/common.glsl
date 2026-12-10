@@ -46,6 +46,14 @@
 #define MAT_METAL     10052
 #define MAT_WORN_METAL 10053
 
+// Paint's Glow Coat (#1596): Exile Core adds MAT_PAINT_GLOW to a glow-coated block's own id (Iris's per-vertex block
+// id, set in its Sodium mesher hook), so the block keeps its material and also glows. Terrain programs split the id with
+// terrainMat() and paintGlowOf(); PAINT_GLOW_EMISSION is glowstone's strength (MAT_GLOW's 1.6) as a map emission.
+#define MAT_PAINT_GLOW 20000
+#define PAINT_GLOW_EMISSION (1.6 / 2.4)
+int terrainMat(int id) { return id >= MAT_PAINT_GLOW ? id - MAT_PAINT_GLOW : id; }
+float paintGlowOf(int id) { return id >= MAT_PAINT_GLOW ? 1.0 : 0.0; }
+
 // colortex1: r material code (* 255), g sky light, b heat (surfaceHeat, read by the heat haze).
 // colortex1 material codes (r channel * 255).
 #define CODE_NONE   0.0

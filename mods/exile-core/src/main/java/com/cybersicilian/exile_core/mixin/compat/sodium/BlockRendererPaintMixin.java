@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin.compat.sodium;
 
 import com.cybersicilian.exile_core.paint.Paint;
+import com.cybersicilian.exile_core.paint.client.PaintMesher;
 import com.cybersicilian.exile_core.paint.client.PaintView;
 import net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer;
 import net.caffeinemc.mods.sodium.client.render.frapi.mesh.MutableQuadViewImpl;
@@ -20,13 +21,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * and lights each quad and then hands it to {@code bufferQuad}; the tint and the Glow Coat's light go on there, after
  * the model and Sodium's own colour providers, before the vertices are written (Iris's per-vertex data is written
  * inside {@code bufferQuad}, so it is untouched). The paint is looked up once per block in {@code renderModel}, and not
- * at all in a section with none (one set lookup per section).
+ * at all in a section with none (one set lookup per section). The paint is also read, as {@link PaintMesher}, by
+ * {@code compat.iris.BlockRendererGlowMixin}, which marks a Glow Coat's quads for shader packs (#1596).
  */
 @Mixin(BlockRenderer.class)
-abstract class BlockRendererPaintMixin {
+abstract class BlockRendererPaintMixin implements PaintMesher {
     @Unique private int exile$paint;
     @Unique private long exile$section = Long.MIN_VALUE;
     @Unique private boolean exile$sectionPainted;
+
+    @Override
+    public int exile$paint() { return exile$paint; }
 
     @Inject(method = "prepare", at = @At("HEAD"))
     private void exile$newTask(CallbackInfo ci) {

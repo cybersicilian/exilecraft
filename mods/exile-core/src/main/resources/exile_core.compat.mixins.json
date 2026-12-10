@@ -162,6 +162,7 @@
     "celestech.client.TeclaVerOffMixin",
     "iris.CelestialUniformsSkyMixin",
     "iris.ShadowMatricesSkyMixin",
+    "iris.BlockRendererGlowMixin",
     "sereneseasons.client.SeasonColorHandlersMixin",
     "sereneseasons.client.ModClientMixin",
     "create.BeltDriveRenderMixin",
