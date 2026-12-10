@@ -16,7 +16,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * draught (data: {@code exile/forms/werewolf.json}). Its verb is the turn: on a full-moon night in the Overworld the beast
  * comes out, whether the player wants it or not, strong, fast and night-sighted, and every hit lands harder by the
  * Werewolf skill's {@code werewolf.beast_damage}. Each night it comes out trains the skill once. The rest of the month
- * the player is human, but silver still bites (the table's {@code silver_bane}).
+ * the player is human, but silver still bites (the table's {@code silver_bane}). The skill's unlocks loosen the moon's
+ * hold ({@link WerewolfUnlocks}): from 45 a howl lets the beast out on any night, and at 99 the full moon no longer
+ * forces it.
  */
 public final class Werewolf {
     public static final String FORM = "werewolf";
@@ -28,22 +30,36 @@ public final class Werewolf {
     static void init() {
         NeoForge.EVENT_BUS.addListener(Werewolf::onTick);
         NeoForge.EVENT_BUS.addListener(Werewolf::onHit);
+        WerewolfUnlocks.init();
     }
 
-    /** Whether the moon brings the beast out where this player stands: a full moon, at night, in the Overworld. */
-    static boolean fullMoonNight(Level level) {
-        return level.dimension() == Level.OVERWORLD && level.isNight() && level.getMoonPhase() == 0;
+    /** Whether it is night under the moon where this player stands: the Overworld, after dusk. */
+    static boolean night(Level level) { return level.dimension() == Level.OVERWORLD && level.isNight(); }
+
+    /** Which night it is: the day count, the same from dusk to dawn (the day turns over at sunrise). */
+    static long nightOf(Level level) { return level.getDayTime() / 24000L; }
+
+    /**
+     * Whether the player is in beast shape now: a werewolf on an Overworld night when the moon is full (until Master of
+     * the Moon, 99) or when it called the change tonight (Call the Change, 45).
+     */
+    public static boolean beast(ServerPlayer p) {
+        if (!Forms.has(p, FORM) || !night(p.level())) return false;
+        boolean called = Forms.state(p).calledNight == nightOf(p.level()), full = p.level().getMoonPhase() == 0;
+        return turns(called, full, called || !full ? 0 : WerewolfUnlocks.level(p));   // the level only when it matters
     }
 
-    /** Whether the player is in beast shape now. */
-    public static boolean beast(ServerPlayer p) { return Forms.has(p, FORM) && fullMoonNight(p.level()); }
+    /** On a night: whether the beast is out, called or not, under a full moon or not, at this Werewolf level. */
+    static boolean turns(boolean called, boolean fullMoon, int level) {
+        return called || fullMoon && level < WerewolfUnlocks.MASTER_OF_THE_MOON;
+    }
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || p.tickCount % 20 != 0 || !beast(p)) return;
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, HOLD_TICKS, 0, true, false));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, HOLD_TICKS, 0, true, false));
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, HOLD_TICKS + 200, 0, true, false));
-        long night = p.level().getDayTime() / 24000L;
+        long night = nightOf(p.level());
         FormState s = Forms.state(p);
         if (s.lastTurnNight != night) {
             s.lastTurnNight = night;

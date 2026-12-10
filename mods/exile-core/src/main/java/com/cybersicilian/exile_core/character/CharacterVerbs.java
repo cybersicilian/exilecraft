@@ -15,12 +15,15 @@ import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.net.PrivateGlow;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Function;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -121,6 +124,8 @@ public final class CharacterVerbs {
     /** Where each crouching player stood a second ago, who hasn't moved since, and whose outlines are its own verbs'. */
     private static final Map<UUID, Vec3> STOOD = new ConcurrentHashMap<>();
     private static final Set<UUID> STILL = ConcurrentHashMap.newKeySet(), SCENTING = ConcurrentHashMap.newKeySet();
+    /** What other systems show a player through walls, lit with the species' own ({@link #sight}). */
+    private static final List<Function<ServerPlayer, ? extends Collection<? extends LivingEntity>>> SIGHTS = new CopyOnWriteArrayList<>();
 
     private CharacterVerbs() {}
 
@@ -282,11 +287,21 @@ public final class CharacterVerbs {
     /** Whether the player is crouching and hasn't moved for a second. */
     static boolean still(Player p) { return STILL.contains(p.getUUID()) && p.isCrouching(); }
 
-    /** What shows through walls to this player alone: living things a still nose sorts out, and the kind it bears a grudge. */
+    /**
+     * Adds something another system shows a player through walls, to them alone (a werewolf's Keen Nose, a lich's Grave
+     * Sight): asked once a second, lit together with the species' outlines, since one player has one private glow.
+     */
+    public static void sight(Function<ServerPlayer, ? extends Collection<? extends LivingEntity>> source) { SIGHTS.add(source); }
+
+    /**
+     * What shows through walls to this player alone: living things a still nose sorts out, the kind it bears a grudge,
+     * and what each {@link #sight} shows them.
+     */
     private static void outline(ServerPlayer p) {
         if (SenseVerbs.soulsighted(p)) return;
         Set<LivingEntity> lit = new HashSet<>(BoonVerbs.grudged(p));
         lit.addAll(OddVerbs.marked(p));
+        for (Function<ServerPlayer, ? extends Collection<? extends LivingEntity>> sight : SIGHTS) lit.addAll(sight.apply(p));
         if (has(p, KEEN_NOSE) && still(p)) {
             lit.addAll(p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NOSE_RANGE),
                     l -> l != p && l.isAlive() && !(l instanceof ArmorStand) && l.distanceTo(p) <= NOSE_RANGE));

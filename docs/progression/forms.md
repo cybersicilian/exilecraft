@@ -30,8 +30,10 @@ coating that already bit the undead, bites werewolves and vampires too (`silver_
 Every node is a verb (README rule 2). The flat bonuses are live; the unlocks and nodes are the design, wired the way
 the niche skills' are (see Open work).
 
-**Werewolf.** Unlocks: Keen Nose (20), Call the Change (45: turn on any night), Pack Howl (70), Master of the Moon
-(99: the beast comes only when called). Branches: **Hunter** (Scent Trail, Pounce, Hamstring, Run Them Down, Apex),
+**Werewolf.** Unlocks: Keen Nose (20: in beast shape, wounded creatures within 16 blocks show through walls), Call
+the Change (45: turn on any night), Pack Howl (70: tamed wolves within 64 blocks get up and come), Master of the Moon
+(99: the beast comes only when called). The howl is a pose, not a key: crouch on an Overworld night and look straight
+up for two seconds (`forms/WerewolfUnlocks`, #1107). Branches: **Hunter** (Scent Trail, Pounce, Hamstring, Run Them Down, Apex),
 **Pack** (Wolf Kin, Alpha's Call, Moonsworn: pass the curse to a *willing* friend, Pack Tactics, Lord of the Hunt),
 **Feral** (Claws, Shrug Off, Moonlit Mending, Silverscar, Undying Beast).
 

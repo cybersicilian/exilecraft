@@ -20,19 +20,19 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Keen Nose: in beast shape, wounded creatures nearby show through walls"
+      "text": "Keen Nose: in beast shape, wounded creatures within 16 blocks show through walls"
     },
     {
       "level": 45,
-      "text": "Call the Change: crouch and howl to let the beast out on any night, not only the full moon"
+      "text": "Call the Change: crouch and look straight up at the night sky to howl, and the beast comes out until dawn on any night"
     },
     {
       "level": 70,
-      "text": "Pack Howl: a howl in beast shape calls your tamed wolves to fight beside you"
+      "text": "Pack Howl: howl in beast shape and your tamed wolves within 64 blocks get up and come to your side"
     },
     {
       "level": 99,
-      "text": "Master of the Moon: the beast comes only when you call it"
+      "text": "Master of the Moon: the full moon no longer forces the turn; the beast comes only when you howl for it"
     }
   ],
   "branches": [
