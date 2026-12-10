@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **Townsfolk pasts remain incomplete ([#1721](https://github.com/cybersicilian/exilecraft/issues/1721)).** The pure picker recognises site falls identified in their payload and excludes events after a site fell. It is not connected to persistent history, arrivals, memories, traits, ties, refugees, realm figures or talk. The shared Gradle build queue is sandbox-denied; resume Composite handoff h-febc35 for the remaining work and verification.
+
 2026-12-03: **Character checks remain unobserved**: #1645 closed with individual follow-ups [#1978](https://github.com/cybersicilian/exilecraft/issues/1978)–[#1984](https://github.com/cybersicilian/exilecraft/issues/1984). Sandbox denied the Gradle wrapper lock; isolated-cache retry produced no client. Run all seven through the shared slot with access to its locks.
 
 2026-12-03: **The Gale Orrery takes part damage, and boss hitboxes stand where the model is drawn ([#1953](https://github.com/cybersicilian/exilecraft/issues/1953); compiled, not seen).** Its storm glass is a weak spot and the plumb bob a low target; each of the gale ring's eight slabs breaks off (and stops being drawn) and weakens every gust, to 40% with the ring bare; an arm planet broken off before half health never flies loose. Both bosses' idle and walk loops run on the world clock (`BossParts` on the server, `WorldClockController` on the client), and a blow on a body box lands on the part its line meets, so the Regent's star coal and the Orrery's glass can be hit. [08-gale-orrery.md](docs/bosses/08-gale-orrery.md) § Model; seen in a client is [#1966](https://github.com/cybersicilian/exilecraft/issues/1966).
