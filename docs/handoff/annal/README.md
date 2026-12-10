@@ -299,6 +299,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: after the segment reader changed, the wasm module was rebuilt and the JVM checks re-run: `jvm/decode.sh` (3 segments, same text from module and native) and the pinned digest `bc36b207…14ee34` both hold.
 - 2026-12-10: `segment::pick` landed; the legend from disk fell from 5.8 ms to 2.2 ms. Whole-workspace `cargo test`: 84 passed, 1 ignored.
 - 2026-12-10: the legend query and `Log::rows_at` landed. Whole-workspace `cargo test`: 83 passed, 1 ignored (the release timing run). Legend from disk 5.8 ms against the 5 ms mark.
 - 2026-12-10: the interval index landed. `cargo test -p annal-model`: 11 passed (the other crates unchanged since the 80-test run).
