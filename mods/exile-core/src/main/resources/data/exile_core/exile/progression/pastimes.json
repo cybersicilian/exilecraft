@@ -35,9 +35,9 @@
       "id": "exposure:black_and_white_film",
       "act": 2,
       "change": "recipe",
-      "skill": "alchemy",
+      "skill": "chemistry",
       "level": 10,
-      "station": "exile:alchemy_bench"
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "exposure:broken_interplanar_projector",
@@ -154,25 +154,25 @@
       "id": "exposure:color_film",
       "act": 3,
       "change": "recipe",
-      "skill": "alchemy",
+      "skill": "chemistry",
       "level": 15,
-      "station": "exile:alchemy_bench"
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "exposure:developed_black_and_white_film",
       "act": 2,
       "change": "recipe",
-      "skill": "alchemy",
+      "skill": "chemistry",
       "level": 10,
-      "station": "exile:alchemy_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exposure:developed_color_film",
       "act": 3,
       "change": "recipe",
-      "skill": "alchemy",
-      "level": 15,
-      "station": "exile:alchemy_bench"
+      "skill": "chemistry",
+      "level": 10,
+      "station": "exile:workbench"
     },
     {
       "id": "exposure:flash",
@@ -203,17 +203,17 @@
       "id": "exposure:high_sensitivity_black_and_white_film",
       "act": 3,
       "change": "recipe",
-      "skill": "alchemy",
+      "skill": "chemistry",
       "level": 15,
-      "station": "exile:alchemy_bench"
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "exposure:high_sensitivity_color_film",
       "act": 3,
       "change": "recipe",
-      "skill": "alchemy",
+      "skill": "chemistry",
       "level": 15,
-      "station": "exile:alchemy_bench"
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "exposure:interplanar_projector",
@@ -231,7 +231,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exposure:photograph",
