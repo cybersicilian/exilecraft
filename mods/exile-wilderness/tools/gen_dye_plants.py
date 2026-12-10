@@ -1,6 +1,7 @@
 """Writes the rare dye plants' resources (docs/dyes.md § Rare dye plants, #1536) and cochineal's (#1533) from
 docs/progression/dyes.json: for each plant its block and potted models, blockstates, item model, loot, ground tag,
-lang, flower tags and compost value, and a rare patch feature added to the biomes of its tag
+lang, flower tags and compost value (the five plants that give light get cross models with a full-bright overlay
+layer, #1586), and a rare patch feature added to the biomes of its tag
 exile_wilderness:dye_plant/<id> (that tag is tools/progression/gen_dyes.py's); for cochineal its item model, lang and a
 global loot modifier that brushes it off Blooming Nature's prickly pear. Java: block/DyePlants.java. Textures:
 tools/textures/designs_dyeplants.py (build_families.py).
@@ -50,6 +51,58 @@ FLOWERS = {"four_oclock", "wispbell", "prismheath", "mirage_lily", "dunebell", "
            "brimstone_thistle", "nightglory", "ashpetal", "starwort"}
 NETHER = {"ashpetal", "soulwick"}
 RARITY = 48
+# The plants that give light (DyePlants.java): their glowing pixels are drawn a second time, full bright, from the
+# <id>_glow overlay build_families.py writes from the design's glow mask (#1586). Their block and potted models take
+# the glowing_cross parents below, which lay the overlay on the same planes as the plant, lit 15 and unshaded.
+GLOWS = {"wispbell", "nightsedge", "ashpetal", "soulwick", "starwort"}
+FULL_BRIGHT = {"block_light": 15, "sky_light": 15, "ambient_occlusion": False}
+# Vanilla's flower_pot_cross pot (its first five elements), so the glowing potted parent can carry its own planes.
+POT_TEX = {"particle": "minecraft:block/flower_pot", "flowerpot": "minecraft:block/flower_pot",
+           "dirt": "minecraft:block/dirt"}
+
+
+def _box(frm, to, faces):
+    return {"from": frm, "to": to, "faces": {
+        side: {"uv": uv, "texture": tex, **({"cullface": "down"} if side == "down" else {})}
+        for side, (uv, tex) in faces.items()}}
+
+
+POT = [
+    _box([5, 0, 5], [6, 6, 11], {"down": ([5, 5, 6, 11], "#flowerpot"), "up": ([5, 5, 6, 11], "#flowerpot"),
+                                 "north": ([10, 10, 11, 16], "#flowerpot"), "south": ([5, 10, 6, 16], "#flowerpot"),
+                                 "west": ([5, 10, 11, 16], "#flowerpot"), "east": ([5, 10, 11, 16], "#flowerpot")}),
+    _box([10, 0, 5], [11, 6, 11], {"down": ([10, 5, 11, 11], "#flowerpot"), "up": ([10, 5, 11, 11], "#flowerpot"),
+                                   "north": ([5, 10, 6, 16], "#flowerpot"), "south": ([10, 10, 11, 16], "#flowerpot"),
+                                   "west": ([5, 10, 11, 16], "#flowerpot"), "east": ([5, 10, 11, 16], "#flowerpot")}),
+    _box([6, 0, 5], [10, 6, 6], {"down": ([6, 10, 10, 11], "#flowerpot"), "up": ([6, 5, 10, 6], "#flowerpot"),
+                                 "north": ([6, 10, 10, 16], "#flowerpot"), "south": ([6, 10, 10, 16], "#flowerpot")}),
+    _box([6, 0, 10], [10, 6, 11], {"down": ([6, 5, 10, 6], "#flowerpot"), "up": ([6, 10, 10, 11], "#flowerpot"),
+                                   "north": ([6, 10, 10, 16], "#flowerpot"), "south": ([6, 10, 10, 16], "#flowerpot")}),
+    _box([6, 0, 6], [10, 4, 10], {"down": ([6, 12, 10, 16], "#flowerpot"), "up": ([6, 6, 10, 10], "#dirt")}),
+]
+
+
+def cross_planes(tex, y0=0, inset=0.8, shade=False, lit=False):
+    """Vanilla's two crossed planes (cross: from the ground, inset 0.8, unshaded; flower_pot_cross: from y 4, inset
+    2.6, shaded); `lit` makes them the full-bright overlay layer."""
+    rot = {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": True}
+    lo, hi = inset, 16 - inset
+    planes = []
+    for frm, to, sides in (([lo, y0, 8], [hi, 16, 8], ("north", "south")), ([8, y0, lo], [8, 16, hi], ("west", "east"))):
+        e = {"from": frm, "to": to, "rotation": rot}
+        if not shade or lit:
+            e["shade"] = False
+        if lit:
+            e["neoforge_data"] = FULL_BRIGHT
+        e["faces"] = {s: {"uv": [0, 0, 16, 16], "texture": tex} for s in sides}
+        planes.append(e)
+    return planes
+
+
+GLOWING_CROSS = {"ambientocclusion": False, "textures": {"particle": "#cross"}, "render_type": "minecraft:cutout",
+                 "elements": cross_planes("#cross") + cross_planes("#glow", lit=True)}
+GLOWING_POT = {"ambientocclusion": False, "textures": POT_TEX, "render_type": "minecraft:cutout",
+               "elements": POT + cross_planes("#plant", 4, 2.6, shade=True) + cross_planes("#glow", 4, 2.6, lit=True)}
 
 
 class Out:
@@ -165,6 +218,7 @@ def outputs(pid):
     return [f"assets/{NS}/models/block/{pid}.json", f"assets/{NS}/models/block/{potted}.json",
             f"assets/{NS}/blockstates/{pid}.json", f"assets/{NS}/blockstates/{potted}.json",
             f"assets/{NS}/models/item/{pid}.json", f"assets/{NS}/textures/block/{pid}.png",
+            f"assets/{NS}/textures/block/{pid}_glow.png", f"assets/{NS}/textures/block/{pid}_glow.png.mcmeta",
             f"data/{NS}/loot_table/blocks/{pid}.json", f"data/{NS}/loot_table/blocks/{potted}.json",
             f"data/{NS}/tags/block/dye_plant_ground/{pid}.json",
             f"data/{NS}/worldgen/configured_feature/dye_plant/{pid}.json",
@@ -186,12 +240,25 @@ def main():
             out.remove(rel)
     gone_ids = {i(x) for pid in gone for x in (pid, "potted_" + pid)}
     lang = {}
+    out.json(f"assets/{NS}/models/block/glowing_cross.json", GLOWING_CROSS)
+    out.json(f"assets/{NS}/models/block/glowing_flower_pot_cross.json", GLOWING_POT)
     for p in PLANTS:
         pid, potted = p["id"], "potted_" + p["id"]
-        out.json(f"assets/{NS}/models/block/{pid}.json", {"parent": "minecraft:block/cross",
-                                                         "textures": {"cross": b(pid)}, "render_type": "minecraft:cutout"})
-        out.json(f"assets/{NS}/models/block/{potted}.json", {"parent": "minecraft:block/flower_pot_cross",
-                                                            "textures": {"plant": b(pid)}, "render_type": "minecraft:cutout"})
+        if pid in GLOWS:
+            glow = b(pid + "_glow")
+            out.json(f"assets/{NS}/models/block/{pid}.json", {"parent": b("glowing_cross"),
+                                                             "textures": {"cross": b(pid), "glow": glow},
+                                                             "render_type": "minecraft:cutout"})
+            out.json(f"assets/{NS}/models/block/{potted}.json", {"parent": b("glowing_flower_pot_cross"),
+                                                                "textures": {"plant": b(pid), "glow": glow},
+                                                                "render_type": "minecraft:cutout"})
+        else:
+            out.json(f"assets/{NS}/models/block/{pid}.json", {"parent": "minecraft:block/cross",
+                                                             "textures": {"cross": b(pid)},
+                                                             "render_type": "minecraft:cutout"})
+            out.json(f"assets/{NS}/models/block/{potted}.json", {"parent": "minecraft:block/flower_pot_cross",
+                                                                "textures": {"plant": b(pid)},
+                                                                "render_type": "minecraft:cutout"})
         for name in (pid, potted):
             out.json(f"assets/{NS}/blockstates/{name}.json", {"variants": {"": {"model": b(name)}}})
         out.json(f"assets/{NS}/models/item/{pid}.json", {"parent": "minecraft:item/generated",

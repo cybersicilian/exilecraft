@@ -1,7 +1,8 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "exile_wilderness:block/glowing_cross",
   "textures": {
-    "cross": "exile_wilderness:block/nightsedge"
+    "cross": "exile_wilderness:block/nightsedge",
+    "glow": "exile_wilderness:block/nightsedge_glow"
   },
   "render_type": "minecraft:cutout"
 }

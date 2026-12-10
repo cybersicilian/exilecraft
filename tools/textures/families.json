@@ -308,12 +308,12 @@
    {"out": "block/sulphur_shelf_under", "draw": "sulphur_shelf_under", "compare": "block/mushroom_block_inside"},
    {"out": "item/sulphur_shelf", "draw": "sulphur_shelf", "compare": "item/brown_mushroom"}
   ]},
-  {"name": "dye_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "_doc": "The eighteen rare dye plants (#1536) and cochineal (#1533): designs_dyeplants.py; models, loot and worldgen from mods/exile-wilderness/tools/gen_dye_plants.py.", "members": [
+  {"name": "dye_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "_doc": "The eighteen rare dye plants (#1536) and cochineal (#1533): designs_dyeplants.py; models, loot and worldgen from mods/exile-wilderness/tools/gen_dye_plants.py (the five glowing plants' cross models with their _glow overlay too, so glow_model is off).", "members": [
    {"out": "block/pearlrush", "draw": "pearlrush", "compare": "block/short_grass"},
    {"out": "block/gildleaf", "draw": "gildleaf", "compare": "block/fern"},
    {"out": "block/four_oclock", "draw": "four_oclock", "compare": "block/rose_bush_top"},
-   {"out": "block/wispbell", "draw": "wispbell", "compare": "block/lily_of_the_valley"},
-   {"out": "block/nightsedge", "draw": "nightsedge", "compare": "block/short_grass"},
+   {"out": "block/wispbell", "draw": "wispbell", "glow_model": false, "compare": "block/lily_of_the_valley"},
+   {"out": "block/nightsedge", "draw": "nightsedge", "glow_model": false, "compare": "block/short_grass"},
    {"out": "block/prismheath", "draw": "prismheath", "compare": "block/allium"},
    {"out": "block/duskthorn", "draw": "duskthorn", "compare": "block/dead_bush"},
    {"out": "block/mirage_lily", "draw": "mirage_lily", "compare": "block/lily_of_the_valley"},
@@ -324,9 +324,9 @@
    {"out": "block/brimstone_thistle", "draw": "brimstone_thistle", "compare": "block/allium"},
    {"out": "block/ghostbriar", "draw": "ghostbriar", "compare": "block/dead_bush"},
    {"out": "block/nightglory", "draw": "nightglory", "compare": "block/cornflower"},
-   {"out": "block/ashpetal", "draw": "ashpetal", "compare": "block/torchflower"},
-   {"out": "block/soulwick", "draw": "soulwick", "compare": "block/soul_torch"},
-   {"out": "block/starwort", "draw": "starwort", "compare": "block/allium"},
+   {"out": "block/ashpetal", "draw": "ashpetal", "glow_model": false, "compare": "block/torchflower"},
+   {"out": "block/soulwick", "draw": "soulwick", "glow_model": false, "compare": "block/soul_torch"},
+   {"out": "block/starwort", "draw": "starwort", "glow_model": false, "compare": "block/allium"},
    {"out": "item/cochineal", "draw": "cochineal", "compare": "item/cocoa_beans"}
   ]},
   {"name": "spore_cow", "namespace": "minecraft", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "members": [

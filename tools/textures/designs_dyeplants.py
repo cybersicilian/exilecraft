@@ -25,6 +25,10 @@ the `shape` line in docs/progression/dyes.json:
 
 Ramps (families.json): one per petal or part, darkest first; stems use `foliage` unless the plant's stem is its own
 colour. Merged into build_families.py's table like the other design modules.
+
+The five plants that give light (wispbell, nightsedge, ashpetal, soulwick, starwort) return their glowing pixels as the
+glow mask, so build_families.py writes a `<id>_glow` overlay of those pixels alone (flickering a shade, as the other
+drawn glows do); gen_dye_plants.py lays it over the plant on the same planes, lit full bright (#1586).
 """
 from __future__ import annotations
 
@@ -47,6 +51,11 @@ def _sprite(art: list[str], *legends: Legend) -> tuple[Canvas, None]:
     for part in legends:
         legend.update(part)
     return ascii_canvas(art, legend), None
+
+
+def _lit(art: list[str], glowing: str, *legends: Legend) -> tuple[Canvas, np.ndarray]:
+    """A sprite whose characters in `glowing` give the plant's light: they are its emissive overlay."""
+    return _sprite(art, *legends)[0], mask_of(art, glowing)
 
 
 GREEN = _shades("foliage", "012345")
@@ -150,7 +159,7 @@ WISP_KEY = {"a": ("wispbell", 4), "b": ("wispbell", 3), "c": ("wispbell", 2), "d
 def wispbell(seed=1539):
     """Two stems arching over like a fountain, lavender bells hanging at the ends and one midway, each bell's mouth
     lit firefly-green (the plant gives light 5)."""
-    return _sprite(WISPBELL, GREEN, WISP_KEY)
+    return _lit(WISPBELL, "gh", GREEN, WISP_KEY)
 
 
 NIGHTSEDGE = [
@@ -175,8 +184,8 @@ NIGHTSEDGE = [
 
 def nightsedge(seed=1540):
     """Black sedge blades fanning from the root; on the tallest burns a small green marsh-light (light 3)."""
-    return _sprite(NIGHTSEDGE, _shades("nightsedge", "01234"), {"g": ("marshlight", 4), "h": ("marshlight", 3),
-                                                                 "i": ("marshlight", 1)})
+    return _lit(NIGHTSEDGE, "ghi", _shades("nightsedge", "01234"), {"g": ("marshlight", 4), "h": ("marshlight", 3),
+                                                                "i": ("marshlight", 1)})
 
 
 PRISMHEATH = [
@@ -466,7 +475,7 @@ ASHPETAL = [
 
 def ashpetal(seed=1551):
     """A low charred rosette and one stalk, crowned by an eight-rayed ember star with a white-hot heart (light 7)."""
-    return _sprite(ASHPETAL, _shades("cinder_stem", "0123"), _shades("ember", "edcba", 1))
+    return _lit(ASHPETAL, "abcde", _shades("cinder_stem", "0123"), _shades("ember", "edcba", 1))
 
 
 SOULWICK = [
@@ -491,7 +500,7 @@ SOULWICK = [
 
 def soulwick(seed=1552):
     """A candle-straight stalk with a cold soul-blue flame at its tip, a shorter wick lit beside it (light 6)."""
-    return _sprite(SOULWICK, _shades("soulwick_stalk", "01234"), _shades("soul_flame", "edcba"))
+    return _lit(SOULWICK, "abcde", _shades("soulwick_stalk", "01234"), _shades("soul_flame", "edcba"))
 
 
 STARWORT = [
@@ -517,8 +526,9 @@ STAR_KEY = {"a": ("starwort", 5), "b": ("starwort", 4), "c": ("starwort", 3), "d
 
 
 def starwort(seed=1553):
-    """A violet starburst of thin rays round a bright heart, on a pale End stem with small leaves (light 6)."""
-    return _sprite(STARWORT, _shades("end_stem", "0123"), STAR_KEY)
+    """A violet starburst of thin rays round a bright heart, on a pale End stem with small leaves (light 6); the heart
+    and its flecks glow, the rays do not."""
+    return _lit(STARWORT, "axy", _shades("end_stem", "0123"), STAR_KEY)
 
 
 # ---------------------------------------------------------------- cochineal (item)

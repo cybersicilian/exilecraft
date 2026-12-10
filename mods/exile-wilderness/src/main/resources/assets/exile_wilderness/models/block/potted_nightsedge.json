@@ -1,7 +1,8 @@
 {
-  "parent": "minecraft:block/flower_pot_cross",
+  "parent": "exile_wilderness:block/glowing_flower_pot_cross",
   "textures": {
-    "plant": "exile_wilderness:block/nightsedge"
+    "plant": "exile_wilderness:block/nightsedge",
+    "glow": "exile_wilderness:block/nightsedge_glow"
   },
   "render_type": "minecraft:cutout"
 }
