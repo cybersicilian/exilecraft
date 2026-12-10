@@ -165,7 +165,8 @@ redraws as their rows change, every five seconds while the clock runs.
   - `econ_good`, `econ_recipe` (each trade's work), `econ_town`, `econ_market`;
   - `econ_person`: trade, level, phase of the day, step at work, purse, wage, needs, wants, food;
   - `econ_driver`, `econ_road`, `econ_caravan` (on the road, and arrived today);
-  - `econ_price`: 60 days of prices for the lines over time.
+  - `econ_price`: 60 days of prices for the lines over time;
+  - `econ_gone`: townsfolk the realm's season killed (#2321), until the game has buried them.
 
   Only the identity that pushed a world shapes it; only the clock runs it. That identity is the world's one identity,
   the realm's history's too (#2320): Exile Core's `SimSetup.identity()` hands its token to the economy and the factory

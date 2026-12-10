@@ -15,20 +15,21 @@ use crate::realm::world::{ShockKind, TieView, TownRank, TownView, WorldView};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Share of a flooded town's people drowned or gone, and of its stores washed away, percent.
-const FLOOD_DEAD: i32 = 10;
-const FLOOD_LOSS: i64 = 25;
+pub(crate) const FLOOD_DEAD: i32 = 10;
+pub(crate) const FLOOD_LOSS: i64 = 25;
 
-/// What a season's events did to the towns.
+/// What a season's events did to the towns: here to the stand-ins, and through a seat to the economy's own towns
+/// (`simcore::realm_towns::losses`, #2321).
 #[derive(Default)]
-struct Toll {
-    money: BTreeMap<TownId, i64>,
-    dead: BTreeMap<TownId, i32>,
-    razed: BTreeSet<TownId>,
+pub(crate) struct Toll {
+    pub(crate) money: BTreeMap<TownId, i64>,
+    pub(crate) dead: BTreeMap<TownId, i32>,
+    pub(crate) razed: BTreeSet<TownId>,
     founded: Vec<LandId>,
 }
 
 impl Toll {
-    fn of(events: &[RealmEvent]) -> Toll {
+    pub(crate) fn of(events: &[RealmEvent]) -> Toll {
         let mut t = Toll::default();
         for e in events {
             match &e.what {

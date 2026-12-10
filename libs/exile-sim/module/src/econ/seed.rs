@@ -3,12 +3,13 @@
 //! appetites, and its roads. The clock owns what those people have done with it: stores, treasuries, purses, the
 //! step each one is at, and the caravans on the road. A town, market or person the database has never seen comes in
 //! with the game's figures; one it knows keeps its own. The game's local changes (a player's trade) come as deltas
-//! through `econ_sync`, never as a push.
+//! through `econ_sync`, never as a push. The dead are the database's too: a person the realm's season killed
+//! (`econ_gone`, #2321) is not brought back by a push that still has them, before the game has buried them.
 
 use crate::econ::rows::*;
 use crate::econ::snap;
 use spacetimedb::{ReducerContext, Table};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// A caravan's pace in blocks a tick and the share of its cargo lost on the way, by the link's kind (Commons
 /// `Transport.Kind`: a trail is slow and lossy, a train fast and safe).
@@ -23,10 +24,13 @@ pub fn road_kind(kind: &str) -> (f64, f64) {
 
 pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
     shape(ctx, w, s);
+    let gone = unburied(ctx, w, s);
     let old_towns: BTreeMap<String, EconTown> = ctx.db.econ_town().world().filter(w).map(|t| (t.town.clone(), t)).collect();
     for t in &s.towns {
+        let dead = t.people.iter().filter(|p| gone.contains(&p.id)).count() as i32;
         let row = EconTown {
-            id: 0, world: w, town: t.id.clone(), name: t.name.clone(), tier: t.tier.clone(), population: t.population,
+            id: 0, world: w, town: t.id.clone(), name: t.name.clone(), tier: t.tier.clone(),
+            population: (t.population - dead).max(0),
             treasury: t.treasury, mood: t.mood, dimension: t.dimension.clone(), x: t.x, z: t.z, purses: t.purses,
             wages: t.wages, spent: t.spent, alms: t.alms, month: t.month.unwrap_or(UNKNOWN_MONTH), swing: t.swing.unwrap_or(1.0),
         };
@@ -46,7 +50,21 @@ pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
         ctx.db.econ_town().id().delete(o.id);
     }
     markets(ctx, w, s);
-    people(ctx, w, s);
+    people(ctx, w, s, &gone);
+}
+
+/// The dead the game has not yet buried (still in its push); the ones it has are forgotten here.
+fn unburied(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) -> BTreeSet<String> {
+    let pushed: BTreeSet<&str> = s.towns.iter().flat_map(|t| t.people.iter().map(|p| p.id.as_str())).collect();
+    let mut gone = BTreeSet::new();
+    for g in ctx.db.econ_gone().world().filter(w).collect::<Vec<_>>() {
+        if pushed.contains(g.person.as_str()) {
+            gone.insert(g.person);
+        } else {
+            ctx.db.econ_gone().id().delete(g.id);
+        }
+    }
+    gone
 }
 
 /// Goods, trades, demand drivers and roads: the game's, replaced whole (roads keep the tolls they owe).
@@ -129,11 +147,11 @@ fn markets(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
     }
 }
 
-fn people(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
+fn people(ctx: &ReducerContext, w: u64, s: &snap::Snapshot, gone: &BTreeSet<String>) {
     let mut old: BTreeMap<String, EconPerson> =
         ctx.db.econ_person().world().filter(w).map(|p| (p.person.clone(), p)).collect();
     for t in &s.towns {
-        for p in &t.people {
+        for p in t.people.iter().filter(|p| !gone.contains(&p.id)) {
             // A trade the game works in the world makes no figure here (#2467): an empty trade makes nothing.
             let trade = p.trade.clone().filter(|tr| !t.real_work.contains(tr)).unwrap_or_default();
             let row = EconPerson {

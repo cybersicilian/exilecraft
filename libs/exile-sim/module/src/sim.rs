@@ -8,8 +8,9 @@ use exile_sim_rules::realm::history::{self, shocks};
 use exile_sim_rules::realm::model::RealmState;
 use exile_sim_rules::realm::turn;
 use exile_sim_rules::realm::world::{CompanyView, Land, PlayerOrder, Shock, SiegeOutcome, TieView, TownView, WorldView};
-use exile_sim_rules::simcore::realm_towns::{self, Held};
+use exile_sim_rules::simcore::realm_towns::{self, Held, Loss};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
 use std::sync::Arc;
 
 /// What a world is made from.
@@ -104,14 +105,29 @@ impl Sim {
     }
 
     /// A season on the economy's towns (`towns::held`), laid over the history's in their lands; the rest go on by
-    /// the history's rules, as in the deep past. Its events as JSON.
-    pub fn on_economy(&mut self, held: &[Held], companies: Option<Vec<CompanyView>>, acts: Vec<Act>) -> Result<String, String> {
-        realm_towns::overlay(&mut self.view, held);
+    /// the history's rules, as in the deep past. Its events as JSON, and what it took from the economy's towns
+    /// through their seats (`realm_towns::losses`, #2321) for `towns::bear` to put on their rows.
+    pub fn on_economy(
+        &mut self,
+        held: &[Held],
+        companies: Option<Vec<CompanyView>>,
+        acts: Vec<Act>,
+    ) -> Result<(String, Vec<Loss>), String> {
+        let seats = realm_towns::overlay(&mut self.view, held);
         if let Some(c) = companies {
             self.view.companies = c; // the game's companies this season (#2309); none named keeps last season's
         }
         self.acts(acts)?;
-        Ok(to(&history::season(&mut self.state, &mut self.view, &self.config, &self.geo)))
+        let shocks = self.view.shocks.clone();
+        let fought: BTreeSet<_> = self.view.fought.iter().map(|f| f.town).collect();
+        let events = history::season(&mut self.state, &mut self.view, &self.config, &self.geo);
+        let losses = realm_towns::losses(&seats, &events, &shocks, &fought);
+        Ok((to(&events), losses))
+    }
+
+    /// The world's seed, for the season's dice in the economy's rows.
+    pub fn seed(&self) -> i64 {
+        self.config.seed
     }
 
     fn acts(&mut self, acts: Vec<Act>) -> Result<(), String> {

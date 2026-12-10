@@ -178,6 +178,22 @@ pub struct EconPerson {
     pub made: f64,
 }
 
+/// A townsperson the realm's season killed (#2321, `towns::bear`): off `econ_person`, and kept here until the game,
+/// which reads these, has buried them and pushes its world without them. A push never brings one of them back.
+#[table(accessor = econ_gone, public)]
+#[derive(Clone, PartialEq)]
+pub struct EconGone {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub town: String,
+    pub person: String,
+    /// How they died, as the game's census says it ("in a siege").
+    pub how: String,
+}
+
 /// Who drives a town's demand: a trait, how many carry it, and what its basket adds (JSON good to units a day).
 #[table(accessor = econ_driver, public)]
 pub struct EconDriver {

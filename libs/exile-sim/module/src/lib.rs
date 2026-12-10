@@ -203,9 +203,11 @@ pub fn turn(ctx: &ReducerContext, world: u64, turn: i32, report: String) -> Resu
     let events = if towns::on_economy(&report) {
         // The sim core's own towns: the economy's rows, in the lands the game names (#1845).
         // An economy not (yet) in this database turns on the stand-ins alone, as before, rather than stall the realm.
-        let r: towns::EconomyReport = parse("economy report", &report)?;
+        let mut r: towns::EconomyReport = parse("economy report", &report)?;
         let held = towns::held(ctx, &r).unwrap_or_default();
-        sim.on_economy(&held, r.companies, acts)?
+        let (events, losses) = sim.on_economy(&held, r.companies.take(), acts)?;
+        towns::bear(ctx, &r, &losses, sim.seed(), turn); // the realm's losses reach the economy's towns (#2321)
+        events
     } else {
         let report: Option<Report> = if report.is_empty() { None } else { Some(parse("report", &report)?) };
         sim.live(report, acts)?

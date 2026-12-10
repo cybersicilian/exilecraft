@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -28,6 +29,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.gametest.framework.GameTestServer;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -167,8 +170,8 @@ public final class EconomyLink {
                 if (!refused.isEmpty()) throw new IOException(refused);
                 lastSent = hash;
                 Caravans.send(l, name);   // cargo lost on the road (#2212)
-                Map<UUID, EconomySync.Figures> sim = read(l, key(l.token(), name), time);
-                server.execute(() -> take(data, sim, captured));
+                Read sim = read(l, key(l.token(), name), time);
+                server.execute(() -> take(server, data, sim, captured));
                 warned = false;
             } catch (IOException | RuntimeException ex) {
                 if (!warned) ExileCommons.LOG.warn("Economy link: could not reach the economy's database: {}", ex.getMessage());
@@ -208,9 +211,13 @@ public final class EconomyLink {
         return Math.max(game, db);
     }
 
-    /** Sets each town to the database's figures, and its people's day as the database lived it (server thread). */
-    private static void take(SettlementData data, Map<UUID, EconomySync.Figures> sim, Map<UUID, EconomySync.Figures> captured) {
-        sim.forEach((id, figures) -> data.town(id).ifPresent(t -> {
+    /**
+     * Buries the database's dead, then sets each town to its figures, and its people's day as the database lived it
+     * (server thread).
+     */
+    private static void take(MinecraftServer server, SettlementData data, Read sim, Map<UUID, EconomySync.Figures> captured) {
+        bury(server, data, sim.gone());
+        sim.figures().forEach((id, figures) -> data.town(id).ifPresent(t -> {
             EconomySync.Figures was = captured.get(id);
             if (was != null) EconomySync.apply(t.settlement, figures, was);
             met(t.settlement, figures.met());
@@ -218,6 +225,23 @@ public final class EconomyLink {
             RUN.add(id);
         }));
         data.setDirty();
+    }
+
+    /**
+     * The dead of a season off-screen (#2321: a siege, a beast raid, a flood): off their town's ledger, heard by everyone
+     * who listens (Legends records and grieves), and a body of theirs that stands in a loaded world is gone. Once each:
+     * the next push leaves them out, and the database forgets them.
+     */
+    private static void bury(MinecraftServer server, SettlementData data, List<EconomySync.Gone> gone) {
+        for (EconomySync.Gone g : gone) {
+            data.town(g.town()).ifPresent(t -> t.settlement.remove(g.person()).ifPresent(p -> {
+                TownEvents.died(t.settlement, p, g.how());
+                for (ServerLevel level : server.getAllLevels()) {
+                    Entity body = level.getEntity(g.person());
+                    if (body != null) body.discard();
+                }
+            }));
+        }
     }
 
     /** Each person's day in the database moves their mood here, and the town's fed share is the database's (#2208). */
@@ -241,14 +265,26 @@ public final class EconomyLink {
         caughtUp = false;
     }
 
-    /** The towns' figures, and the caravans on the move with their times on the game's clock ({@code time} sent). */
-    private static Map<UUID, EconomySync.Figures> read(SpacetimeLink l, String key, long time) throws IOException {
+    /** What a round reads back: each town's figures, and the database's dead (#2321). */
+    private record Read(Map<UUID, EconomySync.Figures> figures, List<EconomySync.Gone> gone) {
+    }
+
+    /** The towns' figures, the dead, and the caravans on the move with their times on the game's clock ({@code time} sent). */
+    private static Read read(SpacetimeLink l, String key, long time) throws IOException {
         Map<String, Object> world = world(l, key);
-        if (world == null) return Map.of();
+        if (world == null) return new Read(Map.of(), List.of());
         Object w = world.get("id");
         String mine = " WHERE world = " + (w instanceof Number n ? n.longValue() : w);
         Caravans.read(l.rows("econ_caravan" + mine), EconomySync.num(world.get("time")).longValue() - time);
-        return EconomySync.read(l.rows("econ_town" + mine), l.rows("econ_market" + mine), l.rows("econ_person" + mine));
+        Map<UUID, EconomySync.Figures> figures =
+                EconomySync.read(l.rows("econ_town" + mine), l.rows("econ_market" + mine), l.rows("econ_person" + mine));
+        List<EconomySync.Gone> gone;
+        try {
+            gone = EconomySync.gone(l.rows("econ_gone" + mine));
+        } catch (IOException e) {
+            gone = List.of();   // a module from before #2321 has no econ_gone, and kills no one
+        }
+        return new Read(figures, gone);
     }
 
     /** The world's {@code econ_world} row, or null before its first push. */

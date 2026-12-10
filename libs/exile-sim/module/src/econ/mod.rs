@@ -172,6 +172,7 @@ pub fn econ_forget(ctx: &ReducerContext, name: String) -> Result<(), String> {
     ctx.db.econ_road().world().delete(w.id);
     ctx.db.econ_caravan().world().delete(w.id);
     ctx.db.econ_price().world().delete(w.id);
+    ctx.db.econ_gone().world().delete(w.id);
     let lines: Vec<u64> = ctx.db.factory_line().world().filter(w.id).map(|l| l.id).collect();
     lines.into_iter().for_each(|l| factory::forget(ctx, l));
     ctx.db.econ_world().id().delete(w.id);

@@ -41,6 +41,15 @@ final class EconomySync {
         }
     }
 
+    /** Someone the realm's season killed in a town the database runs ({@code econ_gone}, #2321), and how. */
+    record Gone(UUID town, UUID person, String how) {
+    }
+
+    /** The database's dead, from its {@code econ_gone} rows. */
+    static List<Gone> gone(List<Map<String, Object>> rows) {
+        return rows.stream().map(g -> new Gone(id(g.get("town")), id(g.get("person")), String.valueOf(g.get("how")))).toList();
+    }
+
     /** What changed in each town since its base, as `econ_sync` reads it; towns with no base or no change are left out. */
     static JsonObject deltas(Map<UUID, Figures> now, Map<UUID, Figures> base) {
         JsonObject out = new JsonObject();

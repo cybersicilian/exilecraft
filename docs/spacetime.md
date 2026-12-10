@@ -168,7 +168,12 @@ module reads each town's people, treasury, mood, how well its people were fed an
 the economy's rows, lays them over each land's seat town (`simcore::realm_towns::overlay`: summed per land, by head
 for shares; a land with a Commons town and no realm town gets one), and runs the season as the history does, so lands
 without a Commons town keep growing by the history's rules. The economy is the caller's own world of that name (one identity per world, #2320). An economy not in the database
-turns on the stand-ins, as before, rather than stall the realm. The other way (the realm's losses reaching the economy's towns) is #2321.
+turns on the stand-ins, as before, rather than stall the realm. The other way (#2321; Ian, 2026-12-05: "yes, fully"): what the season did to a
+seat falls on that land's economy towns (`realm_towns::losses`, `share`, `pick`; module `towns::bear`): the dead of a
+siege fought off-screen or a beast raid, a flood's tenth of the people and quarter of treasury and stores, coin paid
+or taken by tithes, loot and tribute, and a sack's whole treasury and stores (a played town stands). The dead come off
+`econ_person` by the dice and wait in `econ_gone`, which a push never undoes, until Commons `EconomyLink` buries them
+(`TownEvents.died`) and pushes without them. Plague kills realm figures, not townsfolk, in any town, so not here.
 
 ### Inventory and migration order
 
@@ -178,7 +183,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | System | Runs now | Clock | Needs loaded chunks? | Rust | Moves |
 | --- | --- | --- | --- | --- | --- |
 | Deep history, genesis, Starfall | module (`create_world`, slices) | once | no | yes | done |
-| Realm turn (houses, wars, sieges, plots, plague, beasts) | module `turn`, posted by Legends `RealmSeasons` | season | no | yes, golden | **done: on the economy's towns** (#1845); orders from play #2310; losses back #2321; its clock #2322 |
+| Realm turn (houses, wars, sieges, plots, plague, beasts) | module `turn`, posted by Legends `RealmSeasons` | season | no | yes, golden | **done: on the economy's towns** (#1845); orders from play #2310; losses back done (#2321); its clock #2322 |
 | Townsfolk work, wages, market, food, caravans | module `econ_tick` (`econ::life`) | slice | no | yes | done |
 | Caravans on the road, met by players | rows read by Commons `world/Caravans`; carters near players by Legends `roads/CaravanRoads`; losses back by `econ_lose` | slice (rows), 100 ticks (carters) | the carters | `econ::life::lose` | done (#2212) |
 | Unloaded factory lines | module (`factory_hand`/`take`) | slice | no | yes | done; game half on main, played check #2216; sales to towns #2428 |
