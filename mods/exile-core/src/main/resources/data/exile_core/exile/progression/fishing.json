@@ -88,8 +88,8 @@
     },
     {
       "id": "betterfishtanks:guide_book",
-      "act": 2,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "betterfishtanks:icon",
