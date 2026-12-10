@@ -43,7 +43,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * itself on a pier's footing, flipped with its heart to the sky.
  *
  * <p>Phases: Moss-backed (to {@link #BURN_OFF}), the Burn-off, Burned clean; Dissonant adds "Thrown gear" at
- * {@link #THROWN_GEAR}, with its Gyre ({@link MossbackGyre}; the rolling plates are #2052). Attacks in
+ * {@link #THROWN_GEAR}, with its Gyre ({@link MossbackGyre}) and two rolling plates ({@link MossbackPlate}, #3100). Attacks in
  * {@link MossbackAttacks}; rig, parts and clips in {@link MossbackRig}.
  *
  * <p>Its home is the Mossback shrine (#2578): the heart plinth ({@link MossbackPlinthBlockEntity}) wakes it out of its
@@ -309,6 +309,20 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
             var speed = getAttribute(Attributes.MOVEMENT_SPEED);
             if (speed != null) speed.setBaseValue(WALK_HOT);
         }
+        if (to == 3) shedPlates(level);
+    }
+
+    /**
+     * "Thrown gear" begins (Dissonant): a 20-tick lift with a shriek of metal, and plates 1 and 5 come off as rolling
+     * plates ({@link MossbackPlate}), one off each flank.
+     */
+    private void shedPlates(ServerLevel level) {
+        act(Act.SHED_PLATES);
+        MossbackRig.sound(level, position(), "brake", 3.0F, 1.6F);
+        windup(20, () -> {
+            Vec3 side = Vec3.directionFromRotation(0.0F, getYRot() + 90.0F).scale(3.0);
+            for (Vec3 at : new Vec3[]{position().add(side), position().subtract(side)}) MossbackPlate.shed(level, this, at);
+        });
     }
 
     private boolean resetIfEmpty(ServerLevel level) {

@@ -79,6 +79,8 @@ public final class FrontierClient {
                 .withScale(2.0F)); // built at 12 blocks, drawn at its 24
         event.registerEntityRenderer(FrontierRegistries.HOARD_STAR.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.HoardStarGeoModel(), 0.0F));
+        event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.MOSSBACK_PLATE.get(),
+                c -> new BossGeoRenderer<>(c, new com.cybersicilian.exile_frontier.client.model.MossbackPlateGeoModel(), 0.6F));
         for (var echo : com.cybersicilian.exile_frontier.boss.echoes.EchoesRig.Echo.values()) {
             var type = switch (echo) {
                 case FALL -> FrontierRegistries.REMEMBERED_FALL.get();

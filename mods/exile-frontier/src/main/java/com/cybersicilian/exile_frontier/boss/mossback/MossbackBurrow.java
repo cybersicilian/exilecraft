@@ -7,6 +7,7 @@ import com.cybersicilian.exile_frontier.boss.mossback.MossbackEngineEntity.Stanc
 import com.cybersicilian.exile_frontier.boss.mossback.MossbackRig.Act;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -60,6 +61,8 @@ final class MossbackBurrow {
     private @Nullable UUID target;
     private Vec3 from = Vec3.ZERO, to = Vec3.ZERO;
     private @Nullable BlockPos footing;
+    /** A toppled rolling plate across the lane (Dissonant): it flips on it as on a pier, once. */
+    private @Nullable MossbackPlate stall;
     private boolean hot, second, braked;
     /** The Burn-off's approach: a marked lane that hurts nobody, to {@link #dest}, then {@link #arrive}. */
     private boolean harmless;
@@ -211,9 +214,18 @@ final class MossbackBurrow {
         if (dir.lengthSqr() < 1.0E-4) dir = new Vec3(0.0, 0.0, 1.0);
         engine.face(from.add(dir));
         footing = null;
+        stall = null;
         double reach = REACH;
+        List<MossbackPlate> stalls = level.getEntitiesOfClass(MossbackPlate.class, engine.getBoundingBox().inflate(REACH + 4),
+                MossbackPlate::stall);
         for (double d = 1.0; d <= REACH; d += 0.5) {
             Vec3 p = from.add(dir.scale(d));
+            MossbackPlate across = stallAt(stalls, p);
+            if (across != null) {
+                stall = across;
+                reach = Math.max(0.0, d - 1.5);
+                break;
+            }
             if (!engine.nearCentre(p, MossbackEngineEntity.WALL)) {
                 reach = d - 1.0;
                 break;
@@ -230,6 +242,14 @@ final class MossbackBurrow {
         if (braked) reach = Math.max(0.0, reach - BRAKE);
         to = from.add(dir.scale(reach));
         MossbackRig.sound(level, engine.position(), "lock", 3.0F, hot ? 1.2F : 1.0F);
+    }
+
+    /** A whole toppled plate whose slab the lane meets at {@code at} (its width either side of the middle), or null. */
+    private static @Nullable MossbackPlate stallAt(List<MossbackPlate> stalls, Vec3 at) {
+        for (MossbackPlate plate : stalls) {
+            if (plate.getBoundingBox().inflate(HALF_WIDTH, 0.5, HALF_WIDTH).contains(at.x, plate.getY() + 0.3, at.z)) return plate;
+        }
+        return null;
     }
 
     /** The first block that stands in the lane at body height (either edge or the middle), or null. */
@@ -312,6 +332,14 @@ final class MossbackBurrow {
         }
         if (footing != null) {
             flip(level, footing);
+            return;
+        }
+        if (stall != null && stall.stall()) {
+            step = Step.FLIPPED;
+            ticks = hot ? FLIP_HOT : FLIP;
+            engine.act(Act.ERUPT_FLIP);
+            stall.spend(level);
+            stall = null;
             return;
         }
         step = Step.NONE;

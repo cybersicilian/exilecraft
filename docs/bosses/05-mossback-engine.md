@@ -12,7 +12,8 @@ the plinth (a harmless marked lane, `MossbackBurrow.approach`), Hollow's arch wa
 (`MossbackGuard`), with three more GameTests. #2653 finished the anti-cheese: blasts spare the arena as breaking
 does (`MossbackGuard.onDetonate`), and vines sprout on whoever stays dug in or on a pier top (`MossbackLinger`), with
 three more GameTests. A spawn egg still wakes one anywhere (no guard, no vents). The rolling
-plates' entity is #3100 (their model is built, #2052); the cog's model, the plinth's and tile's art and the sounds are #2648 (the cog and the Selenarch's
+plates' entity is `MossbackPlate` (#3100, written 2026-12-10, not yet compiled: shed as Dissonant's phase 3 begins, three
+lanes, topples into a stall that flips the burrow once, then cracks; GameTest `toppledPlateFlipsIt`); the cog's model, the plinth's and tile's art and the sounds are #2648 (the cog and the Selenarch's
 slab fly placeholder cubes until then).
 **Signature verb:** lead its burrow: aim the Engine's tunnelling charge so it ploughs the cogvines out by the root and
 breaks itself on the footings of the shrine's piers.
@@ -391,8 +392,8 @@ the whistles. Its particles are already its own (see Model).
   loot table `entities/mossback_engine`; the sound events; the lang entries.
 - Client: GeckoLib on the shared `BossGeoRenderer`. The model, skin, glow mask, cracks and every clip are built (see
   Model). Still to write: a `MossbackEngineGeoModel` that hides the moss and shows the seams and whistle mouths in
-  phase 2 and lowers `root` 3 px for curled poses without moss, a controller per stance plus `whirr`'s own, and the
-  rolling plate's entity (#3100; its model is built).
+  phase 2 and lowers `root` 3 px for curled poses without moss, a controller per stance plus `whirr`'s own. (The
+  rolling plate's entity is written: `MossbackPlate`, #3100.)
 
 **Attributes (before Exile Core's level multiplier):** health solo base 222 (720 for four, 1385 for eight, from
 ×(1 + 0.75 × (players − 1)) counted at the wake), armor 8, knockback resistance 1.0, walk speed 0.24 (0.3 in phase 2),

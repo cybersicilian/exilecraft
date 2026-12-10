@@ -49,6 +49,21 @@ public final class MossbackGameTest {
                 .thenSucceed();
     }
 
+    /** Dissonant's toppled rolling plate stops the burrow once: it flips on the slab, which cracks (#3100). */
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "mossback_plate")
+    public static void toppledPlateFlipsIt(GameTestHelper helper) {
+        Shrine shrine = Shrine.open(helper, Blocks.AIR.defaultBlockState());
+        MossbackPlate[] plate = new MossbackPlate[1];
+        helper.startSequence()
+                .thenExecute(() -> plate[0] = MossbackPlate.laidForTest(helper.getLevel(), shrine.engine(),
+                        Vec3.atBottomCenterOf(shrine.floor().offset(0, 0, AHEAD - 3))))
+                .thenExecute(shrine::burrow)
+                .thenWaitUntil(() -> helper.assertTrue(shrine.engine().burrow().flipped(), "the toppled plate never flipped it"))
+                .thenExecute(() -> helper.assertTrue(plate[0].step() == MossbackPlate.Step.CRACKED, "the plate did not crack"))
+                .thenExecute(() -> plate[0].discard())
+                .thenSucceed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 200, batch = "mossback_wall")
     public static void wallDazesIt(GameTestHelper helper) {
         Shrine shrine = Shrine.open(helper, Blocks.DIRT.defaultBlockState());

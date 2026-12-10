@@ -62,6 +62,12 @@ public final class MossbackRegistry {
                     .sized(1.0F, 1.0F).fireImmune().clientTrackingRange(10).updateInterval(2)
                     .build(ExileFrontier.MOD_ID + ":mossback_cog"));
 
+    /** Dissonant's rolling plate: a shed shell that rolls three lanes and topples into a stall (#3100). */
+    public static final DeferredHolder<EntityType<?>, EntityType<MossbackPlate>> MOSSBACK_PLATE = ENTITIES.register("mossback_plate",
+            () -> EntityType.Builder.<MossbackPlate>of(MossbackPlate::new, MobCategory.MONSTER)
+                    .sized(1.2F, 0.9F).fireImmune().clientTrackingRange(10).updateInterval(1)
+                    .build(ExileFrontier.MOD_ID + ":mossback_plate"));
+
     private MossbackRegistry() {
     }
 
@@ -71,6 +77,8 @@ public final class MossbackRegistry {
         BLOCK_ENTITIES.register(modBus);
         ENTITIES.register(modBus);
         modBus.addListener(MossbackRegistry::tab);
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
+                e.put(MOSSBACK_PLATE.get(), MossbackPlate.createAttributes().build()));
         NeoForge.EVENT_BUS.addListener(MossbackGuard::onPlace);
         NeoForge.EVENT_BUS.addListener(MossbackGuard::onBreak);
         NeoForge.EVENT_BUS.addListener(MossbackGuard::onDetonate);

@@ -752,6 +752,8 @@
   "death.attack.exile_frontier.thrummother_drone": "%1$s was stung by %2$s",
   "death.attack.exile_frontier.mossback_engine": "%1$s was crushed by %2$s",
   "death.attack.exile_frontier.mossback_engine_burrow": "%1$s was ground up in %2$s's burrow",
+  "death.attack.exile_frontier.mossback_engine_plate": "%1$s was flattened by %2$s's rolling plate",
+  "entity.exile_frontier.mossback_plate": "Rolling Plate",
   "death.attack.exile_frontier.mossback_engine_cog": "%1$s was struck by a cog thrown by %2$s",
   "death.attack.exile_frontier.foundry_keeper_torch": "%1$s was burned by %2$s's mould torch",
   "death.attack.exile_frontier.foundry_keeper_whirligig": "%1$s was caught by a whirligig of %2$s",
