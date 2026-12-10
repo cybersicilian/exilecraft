@@ -236,6 +236,11 @@ What each act gives you. Level bands are Exile Core monster levels (and the item
 
 **The four Reaches.** Each is gated by the tech it's named for, so you need your whole factory to reach all four: the Gearward needs a Create kinetic gate, the Kiln a Tinkers foundry gate, the Stormwire an FE gate (AE2 or Mekanism power), and the Prism a CelesTech optics gate. The Terraria-track thread designs the Reaches themselves; their ores get rows in the ore data pack.
 
+**The Prism Array (design, #464).** A ring of mirrors surrounds a central focus, framed in CelesTech stellar materials; its precision lenses are made in the clean room. The focus takes nebula gas through a fluid-input port. A radar-selected star can be held day or night: a larger complete ring reaches more distant stars. The proposed monument is about 15 blocks across, subject to the block-entity memory budget and performance tests. Its mirrors and casing should be ordinary blocks, with state concentrated at the focus and necessary ports. Range bands and the exact ring geometry remain to be settled against the radar's actual star data.
+
+A focus needs 1,024 FE/t-equivalent of light for 6,000 uninterrupted ticks to open the Prism through the Reach entry (#434); it must still hold a focus when the Stellar Cannon fires the four keys. Lasers and sunlight are alternative light roads as specified in `docs/progression/reach-gates.md`; the star road also needs its selected star and nebula gas. The Array outputs no FE: CelesTech's star generators remain the source of star power. The gate, entry, and firing interlock are not yet built.
+
+
 **Where infinite starts.** Nothing is infinite before Act 7. Ores deplete, fluids are finite and farms take real work. The first infinite sources arrive with the Wither's Nether Star (see "What the pack removes"), and the strongest ones (Create: Ore Excavation's endless veins, AE2 matter condensing) wait for Hardmode. This keeps the early world's limits meaningful while the late game becomes about scale.
 
 **Skills are not capped by act.** Skills level from 1 to 99 at their own pace. Perks at a skill level also need that act's materials, so a level-60 Smith still can't forge Nether alloys before Act 4.
