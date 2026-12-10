@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -23,7 +24,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * <pre>{ "types": { "storagedrawers:standard_drawers_1": { "spilled": ["Drawers"], "drops_itself": false } } }</pre>
  * {@code spilled}: save keys holding contents that spill on breaking (never copied, so nothing dupes);
  * {@code drops_itself}: the block already drops its own item in code, so only creative is added. A type whose mod
- * isn't loaded is ignored. A block entity implementing {@link KeepsState} itself wins over the table.
+ * isn't loaded is ignored. A block entity implementing {@link KeepsState} itself wins over the table, and a rule a
+ * compat registers in code ({@link #code}, for state no key list can describe) wins over the files.
  */
 public final class KeepsStateTable extends SimpleJsonResourceReloadListener {
     public static final KeepsStateTable INSTANCE = new KeepsStateTable();
@@ -37,6 +39,7 @@ public final class KeepsStateTable extends SimpleJsonResourceReloadListener {
     }
 
     private volatile Map<ResourceLocation, Rule> types = Map.of();
+    private static final Map<ResourceLocation, KeepsState> CODED = new ConcurrentHashMap<>();
 
     private KeepsStateTable() { super(new Gson(), "exile/keeps_state"); }
 
@@ -60,11 +63,16 @@ public final class KeepsStateTable extends SimpleJsonResourceReloadListener {
         types = Map.copyOf(out);
     }
 
-    /** How this block entity keeps its state: its own {@link KeepsState}, the table's rule, or null (it doesn't). */
+    /** A rule in code for another mod's block entity type (Create's fluid tank shares, #2861); call it at mod setup. */
+    public static void code(ResourceLocation type, KeepsState rule) { CODED.put(type, rule); }
+
+    /** How this block entity keeps its state: its own {@link KeepsState}, a coded or table rule, or null (it doesn't). */
     @Nullable
     public static KeepsState of(BlockEntity be) {
         if (be instanceof KeepsState own) return own;
         ResourceLocation id = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType());
-        return id == null ? null : INSTANCE.types.get(id);
+        if (id == null) return null;
+        KeepsState coded = CODED.get(id);
+        return coded != null ? coded : INSTANCE.types.get(id);
     }
 }

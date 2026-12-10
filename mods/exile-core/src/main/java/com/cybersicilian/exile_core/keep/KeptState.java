@@ -5,6 +5,8 @@ import com.cybersicilian.exile_core.carry.Carrying;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import java.util.Map;
+import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
@@ -37,6 +40,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  *   something (breaking a plain block in creative still just removes it).</li>
  *   <li>Placing: the state rides as vanilla {@code minecraft:block_entity_data} (plus the block entity's own item
  *   components), which {@link BlockItem} loads back into the new block entity.</li>
+ *   <li>A block whose removal rewrites its state before a player's loot runs ({@link KeepsState#changedByRemoval})
+ *   has it read at the break event, after every other listener, and the loot takes that reading.</li>
  * </ul>
  */
 public final class KeptState {
@@ -49,9 +54,13 @@ public final class KeptState {
         LOOT_MODIFIERS.register("keep_state", () -> KeepStateModifier.CODEC);
     }
 
+    /** States read at the break event for blocks their removal rewrites, taken by the loot that follows. */
+    private static final Map<BlockEntity, CompoundTag> AT_BREAK = new WeakHashMap<>();
+
     public static void init(IEventBus modBus) {
         LOOT_MODIFIERS.register(modBus);
         NeoForge.EVENT_BUS.addListener(KeptState::onBreak);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, KeptState::readAtBreak);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(KeepsStateTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener(KeptState::onTooltip);
     }
@@ -61,7 +70,13 @@ public final class KeptState {
     public static CompoundTag kept(BlockEntity be, HolderLookup.Provider registries) {
         KeepsState keeps = KeepsStateTable.of(be);
         if (keeps == null) return null;
-        CompoundTag tag = strip(be.saveCustomOnly(registries), keeps);
+        if (be.isRemoved() && keeps.changedByRemoval()) {
+            // Removal has rewritten it: only the reading taken at the break counts (none: nothing travels, no dupe).
+            CompoundTag atBreak = AT_BREAK.remove(be);
+            return atBreak == null || atBreak.isEmpty() ? null : atBreak;
+        }
+        CompoundTag tag = keeps.travelling(be, strip(be.saveCustomOnly(registries), keeps), registries);
+        if (tag == null) return null;
         BlockEntity fresh = be.getType().create(be.getBlockPos(), be.getBlockState());
         boolean componentsChanged = !be.collectComponents().isEmpty();
         if (fresh != null && strip(fresh.saveCustomOnly(registries), keeps).equals(tag) && !componentsChanged) return null;
@@ -102,6 +117,16 @@ public final class KeptState {
         ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
         drop.setDefaultPickUpDelay();
         level.addFreshEntity(drop);
+    }
+
+    /** Reads the state a block's removal will rewrite, while it still stands (last, so a cancelled break reads nothing). */
+    private static void readAtBreak(BlockEvent.BreakEvent event) {
+        if (event.isCanceled() || !(event.getLevel() instanceof ServerLevel level)) return;
+        BlockEntity be = level.getBlockEntity(event.getPos());
+        KeepsState keeps = be == null ? null : KeepsStateTable.of(be);
+        if (keeps == null || !keeps.changedByRemoval()) return;
+        CompoundTag tag = kept(be, level.registryAccess());
+        AT_BREAK.put(be, tag == null ? new CompoundTag() : tag);
     }
 
     /** A carried block says so; the stump names its cells itself, so it gets no second line. */

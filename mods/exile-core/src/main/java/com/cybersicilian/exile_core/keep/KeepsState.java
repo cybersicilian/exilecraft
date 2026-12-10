@@ -5,6 +5,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Set;
+import javax.annotation.Nullable;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * A block entity whose block keeps its state on the item (Ian, 29 Nov 2026: "this is a general property"). Breaking
@@ -28,6 +32,21 @@ public interface KeepsState {
 
     /** True when that code drop runs in creative too, so nothing is added there either (our own blocks do this). */
     default boolean dropsInCreative() { return dropsItselfInCode(); }
+
+    /**
+     * The state that travels, given everything the block entity saves minus {@link #spilledKeys()}; null keeps
+     * nothing. A block whose contents live elsewhere (a part of a connected tank, whose fluid sits on the tank's
+     * controller) builds its own share here instead of copying its save.
+     */
+    @Nullable
+    default CompoundTag travelling(BlockEntity be, CompoundTag saved, HolderLookup.Provider registries) { return saved; }
+
+    /**
+     * True when the block's own removal rewrites the state before a player's survival loot reads it (Create's tanks
+     * split their fluid in {@code onRemove}, which runs before {@code playerDestroy}), so the state is read at the
+     * break event instead. Drops computed before removal (explosions, {@code destroyBlock}, drills) read it live.
+     */
+    default boolean changedByRemoval() { return false; }
 
     /** A block entity that keeps nothing on an item, for a stated reason (a worksite, an unbreakable fixture). */
     @Retention(RetentionPolicy.SOURCE)
