@@ -133,7 +133,8 @@
         "bloomingnature:marshland",
         "exile_wilderness:blackmoss_fen",
         "exile_wilderness:heathmoor",
-        "exile_wilderness:fogwood"
+        "exile_wilderness:fogwood",
+        "werewolves:werewolf_heaven"
       ],
       "mountain": [
         "minecraft:windswept_hills",
@@ -241,7 +242,8 @@
         "terralith:warped_mesa",
         "terralith:basalt_cliffs",
         "exile_wilderness:smokewater_hollows",
-        "exile_wilderness:tusk_steppe"
+        "exile_wilderness:tusk_steppe",
+        "vampirism:vampire_forest"
       ],
       "mountain": [
         "minecraft:frozen_peaks",

@@ -124,7 +124,7 @@
   ],
   "skip": [
     "creatingspace:*",
-    "exile_*:*"
+    "exile_*:*", "vampirism:inject/*", "werewolves:inject/*"
   ],
   "tiers": [
     [

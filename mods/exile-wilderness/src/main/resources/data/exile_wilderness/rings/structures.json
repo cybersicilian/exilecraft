@@ -147,6 +147,15 @@
     "trek:overworld/rare/villager_fortress": "frontier",
     "trek:overworld/rare/wooden_manor": "frontier",
     "trek:overworld/very_rare/farm_island": "frontier",
-    "underground_bunkers:underground_bunker": "frontier"
+    "underground_bunkers:underground_bunker": "frontier",
+    "vampirism:crypt": "hardlands",
+    "vampirism:hunter_camp": "settling",
+    "vampirism:hunter_outpost_badlands": "settling",
+    "vampirism:hunter_outpost_desert": "settling",
+    "vampirism:hunter_outpost_plains": "settling",
+    "vampirism:hunter_outpost_vampire_forest": "settling",
+    "vampirism:mother": "hardlands",
+    "vampirism:vampire_altar": "hardlands",
+    "vampirism:vampire_hut": "hardlands"
   }
 }

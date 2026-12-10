@@ -1,0 +1,16 @@
+{
+  "entity": "vampirism:vampire",
+  "kind": "monster",
+  "act": 5,
+  "level": 420,
+  "habitat": [
+    "vampirism:vampire_forest",
+    "#c:is_spooky"
+  ],
+  "drops": "vampirism:entities/vampire",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.vampirism.vampire.lore",
+  "behaviour": "exile_core.bestiary.vampirism.vampire.behaviour"
+}

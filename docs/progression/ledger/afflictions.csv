@@ -172,8 +172,8 @@ vampirism,vampirism:purple_stone*,Purple Stone,block,5,Cut at the masonry table,
 vampirism,vampirism:*dark_spruce*,Dark Spruce,block,5,Vampire forest,,,,keep,none,,wood family; tree Picea tenebrosa
 vampirism,vampirism:*cursed*,"Cursed Spruce, earth and roots",block,5,Vampire forest,,,,keep,none,,wood family and terrain; tree Picea maledicta
 vampirism,vampirism:vampire_orchid,Vampire Orchid,block,5,Vampire forest,,,,keep,none,,herbarium flower; Dracula vampira
-werewolves,werewolves:*jacaranda*,Jacaranda,block,2,Werewolf forest,,,,keep,none,,wood family without hanging signs (rule 3 gap); Jacaranda mimosifolia
-werewolves,werewolves:*magic*,Magic wood,block,2,Werewolf forest,,,,keep,none,,wood family without hanging signs (rule 3 gap); Arcanodendron lunare
+werewolves,werewolves:*jacaranda*,Jacaranda,block,2,Werewolf forest,,,,keep,none,,no hanging sign of its own: the Framed Hanging Sign (framedblocks) takes its planks as its look, which fills rule 3 (#3062); Jacaranda mimosifolia
+werewolves,werewolves:*magic*,Magic wood,block,2,Werewolf forest,,,,keep,none,,no hanging sign of its own: the Framed Hanging Sign (framedblocks) takes its planks as its look, which fills rule 3 (#3062); Arcanodendron lunare
 werewolves,werewolves:wolfsbane,Wolfsbane,block,2,Forests,,,,keep,none,,"verb: the Wolfsbane draught's key (alchemy ingredient wolfsbane, #3060) and the diffuser core; Aconitum lycoctonum"
 werewolves,werewolves:wolf_berr*,Wolf Berries,item,2,Werewolf forest,,,,keep,none,,food; herbarium row
 werewolves,werewolves:daffodil,Daffodil,block,2,Werewolf forest,,,,keep,none,,flower; Narcissus pseudonarcissus; dye

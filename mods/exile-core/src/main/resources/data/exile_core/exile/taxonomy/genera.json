@@ -2771,6 +2771,12 @@
     "Saurischia",
     "Luxtructosauridae"
   ],
+  "Lycanthropus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Canidae"
+  ],
   "Lymantria": [
     "Animalia",
     "Insecta",
@@ -3250,6 +3256,12 @@
     "Enderia",
     "Natantes",
     "Nocturodontidae"
+  ],
+  "Nosferatus": [
+    "Necrota",
+    "Revenantia",
+    "Sanguisugae",
+    "Nosferatidae"
   ],
   "Notor": [
     "Machinae",
@@ -4972,6 +4984,12 @@
     "Reptilia",
     "Saurischia",
     "Tyrannosauridae"
+  ],
+  "Umbra": [
+    "Animae",
+    "Umbrae",
+    "Spectrales",
+    "Umbridae"
   ],
   "Umbrarbor": [
     "Plantae",

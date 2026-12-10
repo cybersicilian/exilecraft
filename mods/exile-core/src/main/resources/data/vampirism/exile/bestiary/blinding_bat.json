@@ -1,0 +1,11 @@
+{
+  "entity": "vampirism:blinding_bat",
+  "kind": "critter",
+  "act": 5,
+  "habitat": [
+    "vampirism:vampire_forest"
+  ],
+  "drops": "vampirism:entities/blinding_bat",
+  "lore": "exile_core.bestiary.vampirism.blinding_bat.lore",
+  "behaviour": "exile_core.bestiary.vampirism.blinding_bat.behaviour"
+}
