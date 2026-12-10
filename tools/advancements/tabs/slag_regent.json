@@ -157,6 +157,24 @@
           "trigger": "place",
           "match": "create:controls",
           "say": "Place train controls"
+        },
+        {
+          "kind": "raw",
+          "trigger": "minecraft:started_riding",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "vehicle": {
+                    "type": "create:carriage_contraption"
+                  }
+                }
+              }
+            ]
+          },
+          "say": "Ride a train"
         }
       ]
     },
