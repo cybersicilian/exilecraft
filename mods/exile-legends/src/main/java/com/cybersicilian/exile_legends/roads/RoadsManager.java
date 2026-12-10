@@ -64,7 +64,7 @@ public final class RoadsManager {
     private static final int CHECK_TICKS = 100;
     private static final int CHECK_SECONDS = CHECK_TICKS / 20;
     /** Most pieces of any one good a robbed peddler drops. */
-    private static final int MAX_DROP = 64;
+    static final int MAX_DROP = 64;
 
     /** Traveler id to the walker standing in for it (this session only; walkers loaded from disk are refused). */
     private static final Map<UUID, UUID> WALKERS = new HashMap<>();
@@ -571,7 +571,12 @@ public final class RoadsManager {
 
     // --- helpers ---
 
-    private static Optional<Traveler> find(MinecraftServer server, TravelerEntity e) {
+    /** How many walk with a group traveler beyond its leader (0 for one walking alone). */
+    static int followers(UUID traveler) {
+        return FOLLOWERS.getOrDefault(traveler, List.of()).size();
+    }
+
+    static Optional<Traveler> find(MinecraftServer server, TravelerEntity e) {
         UUID id = e.travelerId().orElse(null);
         if (id == null) return Optional.empty();
         return RoadsData.get(server).travelers.stream().filter(t -> t.id.equals(id) && t.status == Traveler.Status.ON_ROAD)
