@@ -58,11 +58,9 @@ public final class MachinePlate {
      * axes. A formed machine's renderer and the block entity hosts' plates (#2588, {@link HostPlateRenderer}) share it.
      */
     public static void draw(Level level, BlockPos origin, MachinePlates.Plate plate, PoseStack pose, MultiBufferSource buffers) {
+        if (!seen(origin, plate)) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return;
         BlockPos at = origin.offset(plate.control());
-        Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
-        if (eye.distanceToSqr(Vec3.atCenterOf(at)) > SEEN * SEEN) return;
         int light = LevelRenderer.getLightColor(level, at.relative(plate.face()));
         float lit = 0.35f + 0.65f * Math.max(LightTexture.block(light), LightTexture.sky(light) * skyShare(mc)) / 15f;
         Look look = look(plate.era());
@@ -82,6 +80,17 @@ public final class MachinePlate {
             rect(v, m, sx * rx - r, sy * ry - r, sx * rx + r, sy * ry + r, 0.002f, dim(look.rivet(), lit));
         gauges(pose, buffers, mc, plate.gauges(), dim(look.ink(), lit), light);
         pose.popPose();
+    }
+
+    /**
+     * Whether a plate at {@code origin} is drawn this frame: not with the GUI hidden (F1), and not beyond {@link #SEEN}
+     * of the camera from its control cell. Callers test it before setting up a pose (#3089).
+     */
+    public static boolean seen(BlockPos origin, MachinePlates.Plate plate) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options.hideGui) return false;
+        Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
+        return eye.distanceToSqr(Vec3.atCenterOf(origin.offset(plate.control()))) <= SEEN * SEEN;
     }
 
     private static void gauges(PoseStack pose, MultiBufferSource buffers, Minecraft mc, List<MachinePanel.Gauge> gauges, int ink, int light) {

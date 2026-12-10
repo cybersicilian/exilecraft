@@ -38,7 +38,7 @@ public final class HostPlateRenderer {
         Vec3 cam = e.getCamera().getPosition();
         PoseStack pose = e.getPoseStack();
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        boolean drew = cells(mc, chunks, cam, pose, buffers);
+        boolean drew = cells(mc, chunks, cam, pose, buffers);   // true only when a seen plate was drawn: no empty flush
         for (Iterator<BlockEntity> it = plated.iterator(); it.hasNext(); ) {
             BlockEntity be = it.next();
             Optional<MachinePlates.Plate> plate = be.isRemoved() || be.getLevel() != mc.level ? Optional.empty() : BlockPlates.of(be);
@@ -47,6 +47,7 @@ public final class HostPlateRenderer {
                 continue;
             }
             BlockPos at = be.getBlockPos();
+            if (!MachinePlate.seen(at, plate.get())) continue;   // far off or F1: no pose, no flush (#3089)
             pose.pushPose();
             pose.translate(at.getX() - cam.x, at.getY() - cam.y, at.getZ() - cam.z);
             MachinePlate.draw(mc.level, at, plate.get(), pose, buffers);
@@ -69,6 +70,7 @@ public final class HostPlateRenderer {
             }
             for (Map.Entry<BlockPos, MachinePlates.Plate> p : plates.entrySet()) {
                 BlockPos at = p.getKey();
+                if (!MachinePlate.seen(at, p.getValue())) continue;   // far off or F1: no pose, no flush (#3089)
                 if (mc.level.getBlockState(at).isAir()) continue;   // its block went with no break event (a blast)
                 pose.pushPose();
                 pose.translate(at.getX() - cam.x, at.getY() - cam.y, at.getZ() - cam.z);
