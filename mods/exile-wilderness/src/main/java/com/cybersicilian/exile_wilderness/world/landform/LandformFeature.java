@@ -15,8 +15,9 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 
 /**
  * A microbiome's landform (#503): a cone, bowl, shaft, boulder stack, fallen log or vent field, or one of bare rock
- * ({@link RockShapes}), drawn from {@link LandformConfig}. The shape is centred on its chunk so it stays inside the 3x3 chunks a feature may write, and its
- * outline wobbles with the angle so no two are perfect circles.
+ * ({@link RockShapes}), drawn from {@link LandformConfig}. The shape is centred on its chunk so it stays inside the 3x3 chunks a feature may write
+ * (an {@code anchored} cone or bowl on the column its placement chose, drawn in only as far as that limit needs), and
+ * its outline wobbles with the angle so no two are perfect circles.
  */
 public class LandformFeature extends Feature<LandformConfig> {
     /** Farthest a write may reach from the chunk centre (the 3x3 chunk limit, one block spare). */
@@ -37,7 +38,7 @@ public class LandformFeature extends Feature<LandformConfig> {
             }
             return took;
         }
-        Site s = new Site(ctx.level(), ctx.random(), ctx.config(), (o.getX() & ~15) + 8, (o.getZ() & ~15) + 8);
+        Site s = new Site(ctx.level(), ctx.random(), ctx.config(), o);
         switch (s.c.shape()) {
             case CONE -> cone(s);
             case BOWL -> bowl(s, false);
@@ -70,14 +71,22 @@ public class LandformFeature extends Feature<LandformConfig> {
         private final double phaseA;
         private final double phaseB;
 
-        Site(WorldGenLevel level, RandomSource random, LandformConfig c, int x, int z) {
+        /**
+         * At its chunk's centre, or anchored at the origin its placement chose (cone and bowl only), drawn in toward the
+         * centre just far enough that its span (and the one block past it some shapes touch) stays within REACH.
+         */
+        Site(WorldGenLevel level, RandomSource random, LandformConfig c, BlockPos origin) {
             this.level = level;
             this.random = random;
             this.c = c;
-            this.x = x;
-            this.z = z;
             this.r = Math.min(c.radius().sample(random), LandformConfig.MAX_RADIUS);
             this.span = Math.min(REACH, (int) Math.ceil(r * 1.5) + 1);
+            int cx = (origin.getX() & ~15) + 8;
+            int cz = (origin.getZ() & ~15) + 8;
+            boolean anchors = c.anchored() && (c.shape() == LandformConfig.Shape.CONE || c.shape() == LandformConfig.Shape.BOWL);
+            int slack = anchors ? Math.max(0, REACH - span - 1) : 0;
+            this.x = cx + Mth.clamp(origin.getX() - cx, -slack, slack);
+            this.z = cz + Mth.clamp(origin.getZ() - cz, -slack, slack);
             this.phaseA = random.nextDouble() * Math.PI * 2;
             this.phaseB = random.nextDouble() * Math.PI * 2;
             this.y0 = ground(x, z);

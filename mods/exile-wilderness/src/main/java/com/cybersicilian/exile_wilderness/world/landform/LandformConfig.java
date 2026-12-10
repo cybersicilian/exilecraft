@@ -20,13 +20,15 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
  * vents), {@code fluid} the water a hollow holds or a spring spills, {@code dressing} what grows on the rim or on top,
  * {@code finds} what a player can take from it ({@link LandformFinds}), {@code site} the kind it is recorded as, so a
  * player finding it learns its name ({@link LandformSite}; voices.json names each kind); without it, it stays unnamed;
- * {@code host} the rock a cave's ceiling must be (flowstone).
+ * {@code host} the rock a cave's ceiling must be (flowstone); {@code anchored} builds a cone or bowl round the column its
+ * placement chose (the drainage plan's spring or lake, #1580), moved toward its chunk's centre only as far as its
+ * footprint must to stay in the 3x3 chunks a feature may write, where without it the shape stands at its chunk's centre.
  */
 public record LandformConfig(Shape shape, IntProvider radius, IntProvider height, IntProvider rim,
                              BlockStateProvider body, BlockStateProvider inner, Optional<BlockState> fluid,
                              Optional<BlockStateProvider> dressing, float dressingChance, float innerChance,
                              boolean thaw, LandformFinds finds, Optional<String> site,
-                             Optional<TagKey<Block>> host) implements FeatureConfiguration {
+                             Optional<TagKey<Block>> host, boolean anchored) implements FeatureConfiguration {
     /**
      * Largest radius: a feature may write only in the 3x3 chunks round its own (23 blocks from the centre), and the
      * outline wobbles up to 18% out.
@@ -47,7 +49,8 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
             Codec.BOOL.optionalFieldOf("thaw", false).forGetter(LandformConfig::thaw),
             LandformFinds.CODEC.forGetter(LandformConfig::finds),
             Codec.STRING.optionalFieldOf("site").forGetter(LandformConfig::site),
-            TagKey.hashedCodec(Registries.BLOCK).optionalFieldOf("host").forGetter(LandformConfig::host)
+            TagKey.hashedCodec(Registries.BLOCK).optionalFieldOf("host").forGetter(LandformConfig::host),
+            Codec.BOOL.optionalFieldOf("anchored", false).forGetter(LandformConfig::anchored)
     ).apply(i, LandformConfig::new));
 
     /** The shapes the microbiomes share (docs/biomes.md, "Microbiomes"). */

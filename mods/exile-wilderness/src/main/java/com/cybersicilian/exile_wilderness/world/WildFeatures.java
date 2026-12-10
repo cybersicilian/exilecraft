@@ -50,6 +50,9 @@ public final class WildFeatures {
     /** Holds a placed feature to regions of some rocks (#1775). */
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<com.cybersicilian.exile_wilderness.world.rock.RockFilter>> ROCK_FILTER =
             PLACEMENTS.register("country_rock", () -> () -> com.cybersicilian.exile_wilderness.world.rock.RockFilter.CODEC);
+    /** Places a feature at the drainage plan's springs or small lakes, not by chance (#1580, #1582). */
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<com.cybersicilian.exile_wilderness.world.drainage.PlanWaterPlacement>> PLAN_WATER =
+            PLACEMENTS.register("plan_water", () -> () -> com.cybersicilian.exile_wilderness.world.drainage.PlanWaterPlacement.CODEC);
 
     private WildFeatures() {
     }

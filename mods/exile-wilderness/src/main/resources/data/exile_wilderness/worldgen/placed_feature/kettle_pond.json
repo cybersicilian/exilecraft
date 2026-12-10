@@ -2,14 +2,9 @@
   "feature": "exile_wilderness:kettle_pond",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 60
-    },
-    {
-      "type": "exile_wilderness:globe_density"
-    },
-    {
-      "type": "minecraft:in_square"
+      "type": "exile_wilderness:plan_water",
+      "site": "lake",
+      "max_cells": 4
     },
     {
       "type": "minecraft:heightmap",

@@ -65,6 +65,7 @@
       }
     },
     "dressing_chance": 0.5,
-    "site": "kettle_pond"
+    "site": "kettle_pond",
+    "anchored": true
   }
 }

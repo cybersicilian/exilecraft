@@ -340,6 +340,125 @@ public final class Watercourses {
         return Arrays.copyOf(out, size);
     }
 
+    /**
+     * True for a headwater: a course's first cell, where no wet cell flows in, so its stream rises at the cell's node
+     * ({@link Channel}). A course that leaves a lake's outlet has the lake above it and no headwater.
+     */
+    public boolean headwater(int cell) {
+        if (cell < 0 || course[cell] == NONE || upstream[cell] != NONE) {
+            return false;
+        }
+        int i = grid.col(cell);
+        int j = grid.row(cell);
+        for (int dj = -1; dj <= 1; dj++) {
+            for (int di = -1; di <= 1; di++) {
+                if ((di != 0 || dj != 0) && grid.inside(i + di, j + dj)) {
+                    int u = grid.index(i + di, j + dj);
+                    if (plan.parent(u) == cell && plan.wet(u)) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The springs of the headwaters whose spring lies in a box (#1580, #1582): for each, the column {@code back} blocks
+     * up the slope from the node its stream rises at (against the way it runs), so a spring standing there spills into
+     * the stream's first water at its foot. Each is {x, z}.
+     */
+    public List<int[]> springs(int x0, int z0, int w, int h, double back) {
+        List<int[]> out = new ArrayList<>();
+        double margin = grid.cell() * (1 + plan.config().jitter()) + back + 1;
+        int i0 = Math.max(0, grid.cellOf((int) Math.floor(x0 - margin)));
+        int i1 = Math.min(grid.size() - 1, grid.cellOf((int) Math.ceil(x0 + w + margin)));
+        int j0 = Math.max(0, grid.cellOf((int) Math.floor(z0 - margin)));
+        int j1 = Math.min(grid.size() - 1, grid.cellOf((int) Math.ceil(z0 + h + margin)));
+        for (int j = j0; j <= j1; j++) {
+            for (int i = i0; i <= i1; i++) {
+                int c = grid.index(i, j);
+                if (!headwater(c)) {
+                    continue;
+                }
+                double[] node = channel.node(c);
+                double[] way = channel.toward(c, plan.parent(c));
+                int x = (int) Math.floor(node[0] - way[0] * back);
+                int z = (int) Math.floor(node[1] - way[1] * back);
+                if (x >= x0 && x < x0 + w && z >= z0 && z < z0 + h) {
+                    out.add(new int[] {x, z});
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Each named lake's middle cell (its cell nearest the mean of its cells) and how many cells it covers, by id. */
+    private volatile java.util.Map<Integer, int[]> middles;
+
+    /**
+     * The middles of the small named lakes (at most {@code maxCells} cells) whose middle cell's centre lies in a box
+     * (#1580): there a kettle pond or a crater lake gives the lake its bed and rim. Each is {x, z}.
+     */
+    public List<int[]> smallLakes(int x0, int z0, int w, int h, int maxCells) {
+        java.util.Map<Integer, int[]> mids = middles();
+        List<int[]> out = new ArrayList<>();
+        int i0 = Math.max(0, grid.cellOf(x0));
+        int i1 = Math.min(grid.size() - 1, grid.cellOf(x0 + w - 1));
+        int j0 = Math.max(0, grid.cellOf(z0));
+        int j1 = Math.min(grid.size() - 1, grid.cellOf(z0 + h - 1));
+        for (int j = j0; j <= j1; j++) {
+            for (int i = i0; i <= i1; i++) {
+                int c = grid.index(i, j);
+                int[] mid = lake[c] == NONE ? null : mids.get(lake[c]);
+                if (mid == null || mid[0] != c || mid[1] > maxCells) {
+                    continue;
+                }
+                int x = (int) Math.floor(grid.centre(i));
+                int z = (int) Math.floor(grid.centre(j));
+                if (x >= x0 && x < x0 + w && z >= z0 && z < z0 + h) {
+                    out.add(new int[] {x, z});
+                }
+            }
+        }
+        return out;
+    }
+
+    /** {@link #middles}, worked out over the whole grid on the first ask (the same on every thread). */
+    private java.util.Map<Integer, int[]> middles() {
+        java.util.Map<Integer, int[]> m = middles;
+        if (m != null) {
+            return m;
+        }
+        java.util.Map<Integer, double[]> sums = new java.util.HashMap<>(); // id -> {sum col, sum row, count}
+        for (int c = 0; c < lake.length; c++) {
+            if (lake[c] != NONE) {
+                double[] s = sums.computeIfAbsent(lake[c], k -> new double[3]);
+                s[0] += grid.col(c);
+                s[1] += grid.row(c);
+                s[2]++;
+            }
+        }
+        java.util.Map<Integer, int[]> built = new java.util.HashMap<>();
+        java.util.Map<Integer, Double> best = new java.util.HashMap<>();
+        for (int c = 0; c < lake.length; c++) {
+            if (lake[c] == NONE) {
+                continue;
+            }
+            double[] s = sums.get(lake[c]);
+            double dx = grid.col(c) - s[0] / s[2];
+            double dz = grid.row(c) - s[1] / s[2];
+            double d = dx * dx + dz * dz;
+            Double had = best.get(lake[c]);
+            if (had == null || d < had) {
+                best.put(lake[c], d);
+                built.put(lake[c], new int[] {c, (int) s[2]});
+            }
+        }
+        middles = built;
+        return built;
+    }
+
     /** Blocks of ground per block of map between two cells: 1 on flat ground, less near a sphere's rim (#1616). */
     private double ground(int from, int to) {
         double map = Math.hypot(grid.col(to) - grid.col(from), grid.row(to) - grid.row(from)) * grid.cell();

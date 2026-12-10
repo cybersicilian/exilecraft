@@ -57,6 +57,7 @@
         "level": "0"
       }
     },
-    "site": "crater_lake"
+    "site": "crater_lake",
+    "anchored": true
   }
 }

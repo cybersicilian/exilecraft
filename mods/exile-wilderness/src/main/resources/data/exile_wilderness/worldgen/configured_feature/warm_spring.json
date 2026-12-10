@@ -39,6 +39,7 @@
     },
     "dressing_chance": 0.6,
     "thaw": true,
-    "site": "warm_spring"
+    "site": "warm_spring",
+    "anchored": true
   }
 }

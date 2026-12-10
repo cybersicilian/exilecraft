@@ -2,7 +2,8 @@
 """Writes Exile Wilderness's microbiomes (#503, docs/biomes.md "Microbiomes") from one table.
 
 Each is a configured feature of exile_wilderness:landform (LandformConfig), a placed feature (rarity, thinned on the
-ball when it is a named place, surface, not in water, its biome, its ring), a biome tag exile_wilderness:has_microbiome/<name> naming the biome kinds it suits (so new
+ball when it is a named place, surface, not in water, its biome, its ring; the pools in PLAN instead stand where the
+drainage plan has water for them, #1580), a biome tag exile_wilderness:has_microbiome/<name> naming the biome kinds it suits (so new
 biomes join by tag), and a NeoForge biome modifier adding it to that tag. Also the fumarole vent's block files and the
 Lens tour that places one of each. Run from anywhere: python3 gen_microbiomes.py
 """
@@ -44,28 +45,29 @@ WATER = {"Name": "minecraft:water", "Properties": {"level": "0"}}
 
 # The warm spring runs in top_layer_modification, after vanilla's snow and ice pass, so its thaw and open water last.
 # name: (shape, radius, height, rim, body, inner, fluid, dressing, dressing_chance, inner_chance, thaw,
-#        one in N chunks, ring from (None = every ring), step, biome tag values, what it gives)
+#        one in N chunks (None: only where PLAN puts it), ring from (None = every ring), step, biome tag values,
+#        what it gives)
 MICRO = {
     "cinder_cone": ("cone", (9, 14), (16, 26), 0, mix(basalt=4, tuff=3, blackstone=2, smooth_basalt=1),
                     one("minecraft:magma_block"), None, None, 0, 0, False, 160, "settling", "local_modifications",
                     ["#c:is_badlands", "#c:is_savanna", "#c:is_windswept"],
                     "basalt, tuff and magma above ground; heat from the throat for a forge or kiln built on it"),
     "crater_lake": ("bowl", (11, 16), (8, 12), (1, 3), mix(tuff=3, stone=1), mix(tuff=2, gravel=1), WATER, None, 0, 0,
-                    False, 200, "frontier", "local_modifications",
+                    False, None, "frontier", "local_modifications",
                     ["#c:is_mountain", "#c:is_plateau", "#c:is_hill"], "clear deep water with its own fish table"),
     "kettle_pond": ("bowl", (5, 8), (3, 4), 0, mix(clay=2, mud=1), mix(clay=2, mud=2, gravel=1), WATER,
-                    one(f"{NS}:rush"), 0.5, 0, False, 60, None, "local_modifications",
+                    one(f"{NS}:rush"), 0.5, 0, False, None, None, "local_modifications",
                     ["#c:is_plains", "#c:is_forest", f"{NS}:sedgemere", f"{NS}:chalk_downs", f"{NS}:hazel_coppice"],
                     "clay and still water where there is no river"),
     "dry_basin": ("bowl", (8, 12), (2, 3), 0, mix(coarse_dirt=2, packed_mud=1), mix(packed_mud=3, mud=1), None,
                   one("minecraft:dead_bush"), 0.15, 0, False, 80, None, "local_modifications",
                   ["#c:is_desert", "#c:is_savanna", "#c:is_badlands"], "dig the low point for water in dry country"),
     "warm_spring": ("bowl", (3, 5), (2, 3), 1, one("minecraft:calcite"), one("minecraft:calcite"), WATER,
-                    one("minecraft:short_grass"), 0.6, 0, True, 100, "settling", "top_layer_modification",
+                    one("minecraft:short_grass"), 0.6, 0, True, 6, "settling", "top_layer_modification",
                     ["#c:is_snowy", "#c:is_cold"], "a warm spot in the snow: green grass round a steaming pool"),
     "spring_head": ("cone", (4, 6), (5, 8), 0, mix(mossy_cobblestone=3, stone=2, cobblestone=1), one("minecraft:stone"),
-                    WATER, mix(moss_carpet=3, fern=1), 0.4, 0, False, 120, None, "local_modifications",
-                    ["#c:is_hill", "#c:is_windswept", "#c:is_mountain_slope"],
+                    WATER, mix(moss_carpet=3, fern=1), 0.4, 0, False, None, None, "local_modifications",
+                    ["#minecraft:is_overworld"],
                     "the source of a stream, spilling from a mossy rock"),
     "sinkhole": ("shaft", (4, 6), (18, 28), 0, mix(stone=3, mossy_cobblestone=2, calcite=1), mix(gravel=2, clay=1),
                  WATER, mix(moss_carpet=2, fern=1), 0.35, 0, False, 150, "frontier", "local_modifications",
@@ -105,6 +107,13 @@ MICRO = {
                   WATER, None, 0, 0.06, False, 6, None, "underground_decoration", ["#minecraft:is_overworld"],
                   "curtains, columns and pearl pools in limestone caves"),
 }
+# Pools placed from the drainage plan (#1580, #1582; Ian's rule that every water joins the Boundary Seas), not by chance:
+# exile_wilderness:plan_water gives each headwater's spring a few blocks up the slope from where its stream rises (a
+# spring head at every named stream's source; in cold country past the Settling a warm pool on it, one source in the
+# rarity), or the middle of each small named lake (a kettle pond's clay bed, a crater lake's tuff rim). Their landforms
+# are anchored there rather than at the chunk's centre.
+PLAN = {"spring_head": {"site": "spring"}, "warm_spring": {"site": "spring"},
+        "kettle_pond": {"site": "lake", "max_cells": 4}, "crater_lake": {"site": "lake", "max_cells": 9}}
 # In a cave, under a ceiling of this rock, between these heights; tries per chunk that passes the rarity.
 CAVE = {"flowstone": ("limestone_cave", 8, 90, 24)}
 
@@ -161,8 +170,10 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
     config.update(EXTRA.get(name, {}))
     if name not in UNNAMED:
         config["site"] = name
+    if name in PLAN:
+        config["anchored"] = True
     w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": f"{NS}:landform", "config": config})
-    placement = [{"type": "minecraft:rarity_filter", "chance": rarity}]
+    placement = [{"type": "minecraft:rarity_filter", "chance": rarity}] if rarity else []
     if name in CAVE:
         _, lo, hi, tries = CAVE[name]
         w(f"data/{NS}/tags/block/{CAVE[name][0]}.json", {"values": LIMESTONES})
@@ -180,11 +191,16 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
             "type": "neoforge:add_features", "biomes": f"#{NS}:has_microbiome/{name}",
             "features": f"{NS}:{name}", "step": step})
         continue
-    if name not in UNNAMED:
+    if name in PLAN:
+        # The plan's own sites, one per spring or lake (the plan is read on the ball, so no thinning either).
+        placement.append({"type": f"{NS}:plan_water", **PLAN[name]})
+    elif name not in UNNAMED:
         # A named place is a counted find: kept with probability k, so it stands as thick per area of ball from the
         # Wake to the Outlands (#1617). A fallen log is decoration, per column like trees.
         placement.append({"type": f"{NS}:globe_density"})
-    placement += [{"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
+    if name not in PLAN:
+        placement.append({"type": "minecraft:in_square"})
+    placement += [{"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
                   {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0}, {"type": "minecraft:biome"}]
     if ring:
         placement.append({"type": f"{NS}:ring", "from": ring})
