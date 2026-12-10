@@ -254,7 +254,7 @@
       ],
       "status": "designed",
       "issue": "#1080",
-      "notes": "The dissolving plant (#2343, a formed multiblock: acid tank, washer, crystallizer column) dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust, one for one; written, not compiled. The Moon's ore rows (#943) and the sintering and rolling (#1080) are still to come."
+      "notes": "The dissolving plant (#2343, a formed multiblock: acid tank, washer, crystallizer column) dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust, one for one; written, not compiled. Sintering and rolling are written (#1080, not booted): the tungsten powder is pressed with iron and coal in Create's compactor into raw carbide powder and fired under argon in CelesTech's plasma arc furnace into tungsten carbide; aluminium ingots are rolled on the rolling mill into airframe sheet (the Sputnik's plates). Still to come: the Moon's ore rows (#943) and carbide's drill-bit use."
     },
     "10": {
       "verb": "Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens.",

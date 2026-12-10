@@ -1,0 +1,8 @@
+{
+  "_comment": "#1080: the Act 9 metals' making steps. Tungsten carbide is sintered: tungsten dust (the Moon's dissolving plant, #2343) pressed with iron and coal in Create's compactor (create/recipe/compacting/raw_cemented_carbide_powder) and fired under argon in CelesTech's plasma arc furnace (celestech/recipe/horno_arco/carburo_cementado), so Superb Warfare's crafting-grid powder and its blasting are removed. Aluminium airframe sheet is rolled on the rolling mill (createaddition/recipe/rolling/aluminum_sheet), so the compat rolling of aluminium ingots into IE's hidden aluminium rods (the same input) is removed.",
+  "remove": [
+    "superbwarfare:raw_cemented_carbide_powder",
+    "superbwarfare:cemented_carbide_ingot_blasting",
+    "createaddition:compat/immersiveengineering/rolling/aluminum_ingot"
+  ]
+}

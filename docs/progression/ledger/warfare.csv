@@ -45,7 +45,7 @@ superbwarfare,superbwarfare:cemented_carbide_barrel,Cemented Carbide Barrel,item
 superbwarfare,superbwarfare:cemented_carbide_block,Cemented Carbide Block,block,9,nine ingots,superbwarfare:vehicle_assembling_table,smithing,,keep,none,,
 superbwarfare,superbwarfare:cemented_carbide_hammer,Cemented Carbide Hammer,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_hoe,Cemented Carbide Hoe,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
-superbwarfare,superbwarfare:cemented_carbide_ingot,Cemented Carbide Ingot,item,9,"tungsten dust, blasted",superbwarfare:vehicle_assembling_table,smithing,,keep,none,,the towers' and tanks' armor metal
+superbwarfare,superbwarfare:cemented_carbide_ingot,Cemented Carbide Ingot,item,9,"sintered: raw carbide powder fired under argon in the plasma arc furnace (#1080)",celestech:plasma_arc_furnace,engineering,,keep,none,,"tungsten carbide, the drill-bit metal; the towers' and tanks' armor metal"
 superbwarfare,superbwarfare:cemented_carbide_pickaxe,Cemented Carbide Pickaxe,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_shovel,Cemented Carbide Shovel,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:cemented_carbide_spring,Cemented Carbide Spring,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
@@ -262,7 +262,7 @@ superbwarfare,superbwarfare:ql_1031,"QL-1031 ""Qinglan""",item,-,cut,,,,cut,data
 superbwarfare,superbwarfare:ql_1031_blueprint,"QL-1031 ""Qinglan"" Blueprint",item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:rare_blueprint_data_chip,Rare Blueprint Data Chip,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:rare_material_pack,Rare Material Pack,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:raw_cemented_carbide_powder,Raw Cemented Carbide Powder,item,9,tungsten dust,superbwarfare:vehicle_assembling_table,smithing,,keep,none,,
+superbwarfare,superbwarfare:raw_cemented_carbide_powder,Raw Cemented Carbide Powder,item,9,"tungsten dust pressed with iron and coal dust in Create's compactor (#1080)",create:mechanical_press,engineering,,keep,none,,
 superbwarfare,superbwarfare:raw_galena_block,Raw Galena Block,block,2,one item: chemlib:lead_ingot,,,,merge,datapack,chemlib:lead_ingot,one item per material (Almost Unified)
 superbwarfare,superbwarfare:raw_scheelite_block,Raw Scheelite Block,block,9,one item: chemlib:tungsten_ingot,superbwarfare:vehicle_assembling_table,,,merge,datapack,chemlib:tungsten_ingot,one item per material (Almost Unified)
 superbwarfare,superbwarfare:raw_silver,Raw Silver,item,2,one item: chemlib:silver_ingot,,,,merge,datapack,chemlib:silver_ingot,one item per material (Almost Unified)

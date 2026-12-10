@@ -47,7 +47,7 @@ chemlib,chemlib:aluminum,,item,9,no recipe makes it in this pack,,,,hide,datapac
 chemlib,chemlib:aluminum_dust,,item,9,"Oritech's grinder, pulverizer and refinery, from aluminium ore, raw ore or ingots (Act 9)",,,,keep,none,,"canonical form (Almost Unified). Loose ends (#1403): had been hidden as having no source, but Oritech's IE-compat grinder, pulverizer and refinery recipes (live since IE joined) make IE's grit, which Almost Unified folds into this dust (its log, 1 Dec); it smelts to the ingot"
 chemlib,chemlib:aluminum_ingot,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:aluminum_nugget,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:aluminum_plate,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:aluminum_plate,,item,9,"aluminium airframe sheet: an ingot rolled on the rolling mill (#1080)",createaddition:rolling_mill,,,keep,none,,canonical form (Almost Unified); airframes (the Sputnik)
 chemlib,chemlib:aluminum_metal_block,,block,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:silicon,,item,7,one item: ae2:silicon,,,,merge,config,ae2:silicon,the other mod's item does this job (wave 3)
 chemlib,chemlib:silicon_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
