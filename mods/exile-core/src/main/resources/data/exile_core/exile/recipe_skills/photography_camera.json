@@ -1,0 +1,9 @@
+{
+  "_note": "Exposure's camera (#859): a brass mechanism, glass lens and silvered mirror made at the workbench is Engineering's, at the ledger's level. Soft: below it a craft may botch.",
+  "skill": "engineering",
+  "level": 10,
+  "xp": 4,
+  "recipes": [
+    "exposure:camera"
+  ]
+}

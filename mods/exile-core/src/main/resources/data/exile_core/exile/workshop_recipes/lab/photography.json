@@ -1,0 +1,147 @@
+{
+  "_note": "Photographic film in the Chemist's lab (#859, families/pastimes.md): the silver-halide emulsion is chemistry, so the four Exposure films are poured here, not laid on a grid (their grid recipes are switched off in the exile-progression data pack). Same materials as the old grid recipes: a silver nugget for the halide, bone meal as the gelatin (or lapis for the colour layers), gunpowder as the nitrate base (prismarine crystals for the fast films), dried kelp for the backing and two iron ingots for the canister, worked in the tub's water over a fire. Developing stays a grid recipe at the workbench, since it carries the exposed frames over to the developed roll (Exposure's FilmDevelopingRecipe), and pays Chemistry (recipe_skills/photography_developing.json).",
+  "exile_core:lab/black_and_white_film": {
+    "result": {
+      "item": "exposure:black_and_white_film",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "c:nuggets/silver"
+      },
+      {
+        "item": "minecraft:bone_meal",
+        "count": 2
+      },
+      {
+        "item": "minecraft:gunpowder",
+        "count": 2
+      },
+      {
+        "item": "minecraft:dried_kelp",
+        "count": 2
+      },
+      {
+        "tag": "c:ingots/iron",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 15,
+    "first_xp": 30,
+    "xp": 4
+  },
+  "exile_core:lab/high_sensitivity_black_and_white_film": {
+    "result": {
+      "item": "exposure:high_sensitivity_black_and_white_film",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "c:nuggets/silver"
+      },
+      {
+        "item": "minecraft:bone_meal",
+        "count": 2
+      },
+      {
+        "item": "minecraft:prismarine_crystals",
+        "count": 2
+      },
+      {
+        "item": "minecraft:dried_kelp",
+        "count": 2
+      },
+      {
+        "tag": "c:ingots/iron",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 15,
+    "first_xp": 30,
+    "xp": 5
+  },
+  "exile_core:lab/color_film": {
+    "result": {
+      "item": "exposure:color_film",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "c:nuggets/silver"
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 2
+      },
+      {
+        "item": "minecraft:gunpowder",
+        "count": 2
+      },
+      {
+        "item": "minecraft:dried_kelp",
+        "count": 2
+      },
+      {
+        "tag": "c:ingots/iron",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 15,
+    "first_xp": 30,
+    "xp": 5
+  },
+  "exile_core:lab/high_sensitivity_color_film": {
+    "result": {
+      "item": "exposure:high_sensitivity_color_film",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "c:nuggets/silver"
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 2
+      },
+      {
+        "item": "minecraft:prismarine_crystals",
+        "count": 2
+      },
+      {
+        "item": "minecraft:dried_kelp",
+        "count": 2
+      },
+      {
+        "tag": "c:ingots/iron",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 15,
+    "first_xp": 30,
+    "xp": 6
+  }
+}

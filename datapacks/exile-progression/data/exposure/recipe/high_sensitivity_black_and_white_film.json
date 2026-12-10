@@ -1,30 +1,7 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "N": {
-      "tag": "c:nuggets/silver"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "K": {
-      "item": "minecraft:dried_kelp"
-    },
-    "B": {
-      "item": "minecraft:bone_meal"
-    },
-    "G": {
-      "item": "minecraft:prismarine_crystals"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
     }
-  },
-  "pattern": [
-    "NBB",
-    "IGG",
-    "IKK"
-  ],
-  "result": {
-    "count": 1,
-    "id": "exposure:high_sensitivity_black_and_white_film"
-  }
+  ]
 }

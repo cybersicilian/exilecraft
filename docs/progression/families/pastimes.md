@@ -76,9 +76,11 @@ Brass horn and Lute (#542). Immersive Melodies' instruments only play songs, whi
 3. **Hung photographs and paintings score as decor.** What: the room scan counts photograph frames (and vanilla
    paintings) as furniture. Why: they are entities, and `FurnitureTable` keys blocks only. Where: Core's room scan
    and `FurnitureTable` (an entity key). Done when a room with a framed photo scores higher than without.
-4. **Stations for Exposure's grid recipes.** The camera to `exile:engineering_bench`, the films and the developing
-   recipes (`exposure:film_developing`) to `exile:alchemy_bench`, the lightroom to `exile:carpentry_bench`
-   (`exile/stations/*.json`, Core owns them).
+4. **Stations for Exposure's recipes (done, #859).** The camera, camera stand, lightroom and both developing
+   recipes (`exposure:film_developing`, which carry the exposed frames over) are named in Core's
+   `exile/stations/workbench.json`; the camera trains Engineering 10 and developing Chemistry 10
+   (`exile/recipe_skills/photography_*.json`). The four films are poured in the Chemist's lab
+   (`exile/workshop_recipes/lab/photography.json`: tub and fire), their grid recipes switched off in the data pack.
 
 ## In-game checks
 
