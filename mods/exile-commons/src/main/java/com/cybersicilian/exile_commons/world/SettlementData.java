@@ -305,6 +305,13 @@ public final class SettlementData extends SavedData {
         return added;
     }
 
+    /** Clears a flag; true when it was set. For GameTests that set a world flag and must not leak it (#2850). */
+    public boolean clearFlag(String flag) {
+        boolean removed = flags.remove(flag);
+        if (removed) setDirty();
+        return removed;
+    }
+
     public long lastDay() {
         return lastDay;
     }

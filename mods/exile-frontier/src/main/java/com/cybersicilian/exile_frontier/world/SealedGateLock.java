@@ -23,6 +23,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import java.util.function.Predicate;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -61,14 +62,26 @@ public final class SealedGateLock {
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level) || !event.getEntity().getType().is(GUARDIANS)) return;
         String gate = gateId(level, event.getEntity().blockPosition());
-        if (gate != null) SettlementData.get(level.getServer()).setFlag("unsealed/" + gate);
+        if (gate != null) SettlementData.get(level.getServer()).setFlag(unsealFlag(gate));
     }
 
     /** Whether the frame at this place still refuses eyes. */
     public static boolean sealed(ServerLevel level, BlockPos pos) {
         boolean guarded = BuiltInRegistries.ENTITY_TYPE.getTag(GUARDIANS).map(set -> set.size() > 0).orElse(false);
-        String gate = guarded ? gateId(level, pos) : null;
-        return gate != null ? !BossKills.flag(level, "unsealed/" + gate) : !BossKills.flag(level, INTERIM);
+        return sealed(guarded ? gateId(level, pos) : null, flag -> BossKills.flag(level, flag));
+    }
+
+    /**
+     * The lock's rule, apart from the world: a frame inside a guarded gate waits for that gate's own unseal flag, any
+     * other frame (no guardian named, or outside every gate) for the interim kill.
+     */
+    static boolean sealed(@Nullable String gate, Predicate<String> flags) {
+        return gate != null ? !flags.test(unsealFlag(gate)) : !flags.test(INTERIM);
+    }
+
+    /** The Commons flag a gate's fallen guardian sets. */
+    static String unsealFlag(String gate) {
+        return "unsealed/" + gate;
     }
 
     /** The gate holding this place, as {@code sealed_gate/<x>,<z>} of its start chunk, or null outside every gate. */
