@@ -43,6 +43,11 @@ MOST = 40.0  # degrees a joint may be turned off its clip at most
 COST = 0.0005
 HOLD = 4 * COST  # what moving off the eased turn costs when a frame is solved again: its fix stays near its neighbours'
 PASSES = 4  # easing passes, each solving again the frames it left short, before the last
+CLEAR = 20.0  # in the whole-clip solve, what a pixel of sinking in costs against the turns' smoothness: clearing comes first
+SMOOTH = 0.002  # model pixels one squared degree of a joint's added-turn second difference (its jerk) costs
+WIDTHS = ((9, 4), (5, 2), (3, 1), (1, 1))  # the nudges of the whole-clip solve: frames a nudge spans, frames between
+NUDGES = (8.0, 4.0, 2.0, 1.0, 0.5)  # degrees a nudge turns at its peak, coarse to fine
+SWEEPS = 3  # times each nudge size goes over the clip at most
 
 
 def still(geo: dict, materials: dict, hidden: list[str] = ()) -> set[str]:
@@ -358,14 +363,120 @@ def soften(body: Body, poses: list[dict], eased: dict[str, np.ndarray], before: 
                     series[nb] = want
 
 
+def offenders(body: Body, poses: list[dict], series: dict[str, np.ndarray], fixed: set[str]) -> list[str]:
+    """The joints a whole-clip solve may turn: those already turned, and the three nearest each side of every pair
+    left too deep in some frame (``solve``'s choice of joints, over the whole clip)."""
+    out = list(series)
+    for k, pose in enumerate(poses):
+        ex = body.excess(body.matrices(turned(pose, {b: s[k] for b, s in series.items()})))
+        for p in np.nonzero(ex > 0.0)[0]:
+            a, b = body.names[body.owner[body.ii[p]]], body.names[body.owner[body.jj[p]]]
+            common = ancestors(body, a) & ancestors(body, b)
+            for side in (body.chain(a, common), body.chain(b, common)):
+                out += [j for j in side if j not in fixed][:3]
+    return list(dict.fromkeys(out))
+
+
+def settle(body: Body, poses: list[dict], start: dict[str, np.ndarray], fixed: set[str], loop: bool
+           ) -> dict[str, np.ndarray]:
+    """The whole clip's turns (bone: frames x 3 degrees) solved as one: what every frame's pairs sink in too far, plus
+    ``COST`` a squared degree of turn, plus ``SMOOTH`` a squared degree of each turn's second difference from frame to
+    frame, made least by nudging one joint's turn about one axis over a few frames at a time (a smooth bump, wide and
+    coarse first, then narrower and finer), wherever a pair sinks in or a turn is held. So neighbouring frames share one
+    fix rather than each finding its own, and a turn rises and lets go smoothly (#2962).
+
+    Not yet the default (``unclip(whole=True)``, ``--whole``). Trials on Vohr's death (2026-12-10; the frame passes
+    leave 17 pairs, worst 1.3 px, jerk 36 degrees): ``CLEAR`` 1 left 5 pairs, worst 1.9 px, jerk 15 degrees; ``CLEAR``
+    20 left 3 pairs, worst 0.7 px, jerk 36 degrees; each took some 15 minutes of a loaded machine for the one clip.
+    Neither meets 0 pairs and 10 degrees: the hinge cost lets smoothness and clearing trade, so a hard clearance
+    (sinking as a constraint, smoothness the only cost) and a faster pose (only the moved subtree's pairs) are next."""
+    n = len(poses)
+    series = {b: s.copy() for b, s in start.items()}
+    joints = offenders(body, poses, series, fixed)
+    for j in joints:
+        series.setdefault(j, np.zeros((n, 3)))
+    picks = {}
+    for j in joints:
+        moved = list(body.subtree(j))
+        picks[j] = np.nonzero(np.isin(body.owner[body.ii], moved) ^ np.isin(body.owner[body.jj], moved))[0]
+    joints = [j for j in joints if len(picks[j])]
+    if not joints:
+        return {}
+
+    def frame(k: int) -> dict:
+        return turned(poses[k], {b: s[k] for b, s in series.items()})
+
+    mats = [body.matrices(frame(k)) for k in range(n)]
+    seen: dict[tuple[str, int], float] = {}  # (joint, frame): its pairs' sinking in, as posed now
+
+    def sink(j: str, m: dict) -> float:
+        return CLEAR * float(np.maximum(body.excess(m, picks[j]), 0.0).sum())
+
+    def held(j: str, k: int) -> float:
+        if (j, k) not in seen:
+            seen[(j, k)] = sink(j, mats[k])
+        return seen[(j, k)]
+
+    def smooth(x: np.ndarray) -> float:
+        dd = (np.roll(x, 1) - 2 * x + np.roll(x, -1)) if loop else (x[:-2] - 2 * x[1:-1] + x[2:])
+        return float(SMOOTH * np.dot(dd, dd) + COST * np.dot(x, x))
+
+    for width, stride in WIDTHS:
+        half = width // 2
+        bump = 0.5 - 0.5 * np.cos(2 * np.pi * (np.arange(width) + 1) / (width + 1))
+        for step in NUDGES:
+            for _ in range(SWEEPS):
+                better = False
+                for j in joints:
+                    s = series[j]
+                    sunk = np.array([held(j, k) > 0.0 for k in range(n)])
+                    for c in range(0, n, stride):
+                        frames = np.arange(c - half, c + half + 1)
+                        if loop:
+                            frames %= n
+                        inside = (frames >= 0) & (frames < n)
+                        frames, w = frames[inside], bump[inside]
+                        if not (sunk[frames].any() or np.abs(s[frames]).max() > 1e-6):
+                            continue
+                        for axis in range(3):
+                            for sign in (1.0, -1.0):
+                                trial = s[:, axis].copy()
+                                trial[frames] = np.clip(trial[frames] + sign * step * w, -MOST, MOST)
+                                gain = smooth(trial) - smooth(s[:, axis])
+                                if gain >= 0.0 and not sunk[frames].any():
+                                    continue
+                                tried = {}
+                                for k in frames:
+                                    d = s[k].copy()
+                                    d[axis] = trial[k]
+                                    extra = {b: x[k] for b, x in series.items()}
+                                    extra[j] = d
+                                    m = body.matrices(turned(poses[k], extra), mats[k], j)
+                                    tried[k] = m
+                                    gain += sink(j, m) - held(j, k)
+                                if gain < -1e-6:
+                                    s[:, axis] = trial
+                                    for k, m in tried.items():
+                                        mats[k] = m
+                                        for q in joints:
+                                            seen.pop((q, k), None)
+                                    sunk[frames] = [held(j, k) > 0.0 for k in frames]
+                                    better = True
+                if not better:
+                    break
+    return {b: s for b, s in series.items() if np.abs(s).max() > 1e-6}
+
+
 def unclip(geo: dict, clips: dict, hide: set[str], skip: set[str] = frozenset(), tol: float = 1.0,
            joint: float = 0.5, keep: set[str] = frozenset(),
-           pins: dict[str, set[str]] | None = None) -> tuple[dict, dict[str, int]]:
+           pins: dict[str, set[str]] | None = None, whole: bool = False) -> tuple[dict, dict[str, int]]:
     """The clips with their parts turned clear of each other, and how many frames of each clip were turned. Bones in
     ``keep`` are never turned (a hand closed on its prop by ``geo_hands``: the joints above it turn instead, carrying
     hand and prop together). ``pins`` (clip: bones it plants on the floor) pins a clip's planted hands and feet (#2961):
     nothing above or under a planted bone turns, so only a limb carrying none of them is turned clear (a plate, a cuff,
-    a coat's tail) and a crutch hand or a pushing foot stays where its gait solved it."""
+    a coat's tail) and a crutch hand or a pushing foot stays where its gait solved it. ``whole`` solves each clip's
+    turns as one after the frame-by-frame pass (``settle``, #2962) in place of the easing passes; off by default
+    until it is tuned (see ``settle``)."""
     body = Body(geo, hide, tol, joint)
     if not body.ok:
         return clips, {}
@@ -390,10 +501,15 @@ def unclip(geo: dict, clips: dict, hide: set[str], skip: set[str] = frozenset(),
             turned += bool(warm)
             for bone, d in warm.items():
                 raw.setdefault(bone, np.zeros((len(times), 3)))[k] = d
+        if whole:  # the frame-by-frame fixes, eased, are where the whole clip's solve starts (#2962)
+            eased = settle(body, poses, {bone: spread(series, loop) for bone, series in raw.items()}, fixed, loop)
+            last_passes = ()
+        else:
+            last_passes = (False,) * PASSES + (True,)
         # Easing can leave a frame short of its turn: solve it again from there, and ease again, so a frame's fix
         # reaches its neighbours. The last pass has the final word: each frame as eased where that is clear, else as
         # solved from it (a turn the easing could not carry, held for that frame alone).
-        for last in (False,) * PASSES + (True,):
+        for last in last_passes:
             eased = {bone: spread(series, loop) for bone, series in raw.items()}
             before = {bone: series.copy() for bone, series in eased.items()}
             short = False
@@ -433,13 +549,15 @@ def main() -> int:
     ap.add_argument("--hide", default="", help="bones left out with their children, comma separated")
     ap.add_argument("--materials", help="the model's materials, so soft parts (glow, cloud, gel) are left out")
     ap.add_argument("--out", help="write the turned clips here (default: report only)")
+    ap.add_argument("--whole", action="store_true", help="solve each clip's turns as one (settle, #2962)")
     args = ap.parse_args()
     geo = json.load(open(args.model))["minecraft:geometry"][0]
     data = json.load(open(args.anim))
     wanted = {c for c in args.clips.split(",") if c}
     clips = {n: c for n, c in data["animations"].items() if not wanted or n.split(".")[-1] in wanted}
     materials = json.load(open(args.materials)) if args.materials else {}
-    turned, report = unclip(geo, clips, still(geo, materials, [h for h in args.hide.split(",") if h]))
+    turned, report = unclip(geo, clips, still(geo, materials, [h for h in args.hide.split(",") if h]),
+                            whole=args.whole)
     for clip, frames in report.items():
         print(f"{clip}: {frames} frames turned")
     if args.out:
