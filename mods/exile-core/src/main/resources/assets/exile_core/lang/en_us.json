@@ -1235,6 +1235,7 @@
   "key.exile_core.wiki": "Look up the item under the cursor on the wiki",
   "key.exile_core.how_to": "How-to: tap for the card of the block you look at (or your last one); hold to watch its scene",
   "key.exile_core.quick_drink": "Quick drink: a flask from your belt bandolier (or hotbar)",
+  "key.exile_core.flip_gravity": "Flip gravity (under a tensile draught)",
   "hint.exile_core.card.again": "again",
   "exile_core.ledger.title": "The Ledger",
   "exile_core.ledger.opening": "Loading…",

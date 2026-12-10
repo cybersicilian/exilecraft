@@ -180,6 +180,7 @@
   ],
   "client": [
     "CoversWorldMixin",
+    "TensileFlipMixin",
     "reading.SignLegibleMixin",
     "reading.BookLegibleMixin",
     "reading.BookPageAccessor",

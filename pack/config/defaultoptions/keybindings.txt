@@ -131,6 +131,7 @@ key_key.emi_patternizer.patternize:key.keyboard.n:NONE
 key_key.entityculling.toggle:key.keyboard.unknown:NONE
 key_key.exile_core.adrenaline_dodge:key.keyboard.x:NONE
 key_key.exile_core.clear_search:key.keyboard.backspace:NONE
+key_key.exile_core.flip_gravity:key.keyboard.semicolon:NONE
 key_key.exile_core.how_to:key.keyboard.h:NONE
 key_key.exile_core.ledger:key.keyboard.j:NONE
 key_key.exile_core.mark:key.keyboard.a:NONE

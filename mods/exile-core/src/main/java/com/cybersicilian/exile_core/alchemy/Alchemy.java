@@ -34,6 +34,7 @@ public final class Alchemy {
         ReagentOils.init();
         ProjectileCoatings.init();
         MotionVerbs.init(modBus);
+        Tensile.init(modBus);   // the tensile draught flips gravity at will (#2927)
         AlchemyInstants.init();
         BrewWares.register();
         RememberedBrews.init(modBus);

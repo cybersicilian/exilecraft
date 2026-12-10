@@ -31,6 +31,7 @@ public final class AlchemyClient {
                 e.registerBlockEntityRenderer(AlchemyRegistry.CAULDRON_BE.get(), ctx -> new CauldronMapRenderer()));
         BaseFluids.init();
         QuickDrinkKey.init(modBus);   // Y drinks a belt flask (#2930)
+        TensileKey.init(modBus);   // ; flips gravity under a tensile draught (#2927)
         modBus.addListener(BrewBottles::register);
         MotionClient.init();
         modBus.addListener(AlchemyClient::brine);
