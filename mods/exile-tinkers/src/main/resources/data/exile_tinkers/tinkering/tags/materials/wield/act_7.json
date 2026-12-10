@@ -3,6 +3,10 @@
     {
       "id": "exile_tinkers:starsteel",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:adamant",
+      "required": false
     }
   ]
 }

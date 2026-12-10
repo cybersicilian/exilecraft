@@ -47,6 +47,10 @@
     {
       "id": "exile_tinkers:cinderite",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:dragonbone",
+      "required": false
     }
   ]
 }

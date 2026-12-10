@@ -70,6 +70,8 @@ jobs:
         run: python3 tools/progression/check_dyes.py --check
       - name: The dye roster's recipes, kinds and biome tags match their generator (#1532)
         run: python3 tools/progression/gen_dyes.py --check
+      - name: Every kept Tinkers head material asks a wield level (#2946)
+        run: python3 tools/progression/check_wield_acts.py
       - name: Folded family ledgers match their generators (#1292, #1293)
         run: tools/progression/generators/check_folded.sh
       - name: The ledger's index-free outputs and the progression map are current (#1294)

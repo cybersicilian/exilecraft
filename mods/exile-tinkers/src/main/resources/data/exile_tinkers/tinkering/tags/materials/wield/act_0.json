@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:wood",
+      "required": false
+    },
+    {
+      "id": "tconstruct:rock",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flint",
+      "required": false
+    },
+    {
+      "id": "tconstruct:bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:copper",
+      "required": false
+    }
+  ]
+}

@@ -19,6 +19,10 @@
     {
       "id": "exile_tinkers:froststeel",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:utherium",
+      "required": false
     }
   ]
 }
