@@ -6,6 +6,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 
 | | Consumer | Supplier | What | Recipes |
 | --- | --- | --- | --- | --- |
+| MISSING | `garnished:kitchen` | `expandeddelight:crops` | peanuts, garnished and in the shining dish | no recipe of the consumer takes a part of the supplier |
 | OK | `accdelight:dishes` | `naturalist:animals` | fat in the confit and jerky | 2 recipes, e.g. `naturalist:fat` |
 | OK | `ae2:certus` | `mysticalagriculture:resource_crops` | certus, fluix and sky stone grow as resource crops | 9 recipes, e.g. `mysticalagriculture:certus_quartz_essence`, `mysticalagriculture:fluix_essence`, `mysticalagriculture:sky_stone_essence` |
 | OK | `ae2:certus` | `oritech:machines` | the charger charges by induction through an Oritech coil (weave) | `ae2:network/blocks/crystal_processing_charger` (Act 7 into Act 7) |
@@ -38,8 +39,8 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `brewinandchewin:keg` | `farmersdelight:crops` | crops and mushrooms as ingredients | 12 recipes, e.g. `#c:crops/tomato`, `#c:foods/cabbage`, `#c:foods/onion` |
 | OK | `cccbridge:bridge` | `create:logistics` | the display sources the Target block reads | 2 recipes, e.g. `create:brass_hand`, `create:display_link` |
 | OK | `celestech:implants` | `chemlib:elements` | iridium plates in the upper implant tables | `celestech:mesa/mesa_implantes_4` (Act 9 into Act 9) |
-| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 103 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
-| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 103 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
+| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 103 recipes, e.g. `#c:ingots/duratium`, `#c:plates/plastic`, `oritech:motor` |
+| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 103 recipes, e.g. `#c:ingots/duratium`, `#c:plates/plastic`, `oritech:motor` |
 | OK | `celestech:refining` | `create:kinetics` | a mechanical piston in the rolling mill and the resonant pulverizer | `celestech:mesa/compresor` (Act 0 into Act 8) |
 | OK | `celestech:refining` | `rocketnautics:titanium_ore` | raw titanium crushes to ilmenite dust (weave) | `celestech:crushing/raw_titanium` (Act 8 into Act 8) |
 | OK | `celestech:refining` | `tfmg:industry` | fireproof bricks line the plasma arc furnace (weave) | `celestech:mesa/horno_arco` (Act 1 into Act 9) |
@@ -53,7 +54,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `complicated_bees:mellarium` | `alloyed:alloys` | bronze plates | 4 recipes, e.g. `#c:ingots/bronze`, `#c:ingots/steel`, `#c:plates/bronze` |
 | OK | `computercraft:colour` | `create:processing` | a precision mechanism | 18 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
 | OK | `computercraft:computers` | `create:processing` | an electron tube for the logic | 18 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
-| OK | `crabbersdelight:crab_trap` | `farmersdelight:kitchen` | a safety net in the trap | 10 recipes, e.g. `#c:foods/onion`, `#c:foods/tomato`, `farmersdelight:cooked_rice` |
+| OK | `crabbersdelight:crab_trap` | `farmersdelight:kitchen` | a safety net in the trap | 10 recipes, e.g. `#c:foods/cooked_rice`, `#c:foods/onion`, `#c:foods/tomato` |
 | OK | `create:contraptions` | `simulated:vehicles` | a symmetric sail turns back into a Create sail | 7 recipes, e.g. `simulated:incomplete_engine_assembly`, `simulated:incomplete_gyroscopic_mechanism`, `simulated:white_symmetric_sail` |
 | OK | `create:food` | `create_confectionery:decor` | chocolate bricks melt back into chocolate | 4 recipes, e.g. `create_confectionery:chocolate_bricks`, `create_confectionery:chocolate_bricks_slab`, `create_confectionery:chocolate_bricks_stairs` |
 | OK | `create:palette` | `createframed:framed_glass_and_cardboard` | dyed cardboard and stained framed glass wash back to Create's plain ones | 12 recipes, e.g. `#createframed:dyed_bound_cardboard_blocks`, `#createframed:dyed_cardboard_blocks`, `#createframed:horizontal_stained_framed_glass` |
@@ -148,9 +149,8 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `furniture:furniture` | `beachparty:beach` | palm planks and slabs | 8 recipes, e.g. `beachparty:palm_planks`, `beachparty:palm_slab` |
 | OK | `furniture:furniture` | `bloomingnature:biomes` | each Blooming Nature wood's planks and slabs make its furniture set | 88 recipes, e.g. `bloomingnature:aspen_planks`, `bloomingnature:aspen_slab`, `bloomingnature:baobab_planks` |
 | OK | `furniture:furniture` | `meadow:alpine` | pine planks and slabs; Meadow's wools and linen in curtains, lamps and sofas | 15 recipes, e.g. `meadow:chambray_wool`, `meadow:jacquard_wool`, `meadow:linen` |
-| OK | `garnished:kitchen` | `chemlib:elements` | salt (#c:dusts/sodium_chloride) | 31 recipes, e.g. `#c:dusts/sodium_chloride` |
+| OK | `garnished:kitchen` | `chemlib:elements` | salt (#c:dusts/sodium_chloride) | 31 recipes, e.g. `#c:dusts/salt` |
 | OK | `garnished:kitchen` | `create:processing` | wheat and cinder flour, bar of chocolate, pulp | 38 recipes, e.g. `create:bar_of_chocolate`, `create:cardboard`, `create:cinder_flour` |
-| OK | `garnished:kitchen` | `expandeddelight:crops` | peanuts, garnished and in the shining dish | 3 recipes, e.g. `expandeddelight:peanut` |
 | OK | `garnished:kitchen` | `farmersdelight:kitchen` | apple cider, cooked rice | `garnished:integration/glow_ink_roll` (Act 1 into Act 3) |
 | OK | `gnkinetics:gears` | `create:kinetics` | Create shafts and cogwheels | `gnkinetics:crafting/cogstone` (Act 0 into Act 1) |
 | OK | `goety:altar` | `goetydelight:kitchen` | an ectoplasmic melon cuts into ectoplasm and ice; a dish is the offering in the Vizier's ritual | 3 recipes, e.g. `goetydelight:creamy_berry_fish_paste_dumpling_with_chocolate_sauce`, `goetydelight:ectoplasmic_melon` |
@@ -217,7 +217,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `rocketnautics:rockets` | `create:processing` | electron tubes in the magnetic stabilizer | `exile_core:mechanical/rocketnautics/magnetic_stabilizer` (Act 2 into Act 9) |
 | OK | `schematicenergistics:cannon_interface` | `ae2:network` | an ME interface and an engineering processor in its recipes | 2 recipes, e.g. `#ae2:illuminated_panel`, `ae2:engineering_processor`, `ae2:interface` |
 | OK | `schematicenergistics:cannon_interface` | `create:kinetics` | brass casing, cogwheels and andesite alloy | 1 recipes, e.g. `create:andesite_alloy`, `create:brass_casing`, `create:cogwheel` |
-| OK | `seeddelight:forage` | `farmersdelight:kitchen` | the cutting board and cooking pot | 8 recipes, e.g. `#c:foods/onion`, `farmersdelight:cabbage`, `farmersdelight:cabbage_leaf` |
+| OK | `seeddelight:forage` | `farmersdelight:kitchen` | the cutting board and cooking pot | 6 recipes, e.g. `#c:foods/onion`, `farmersdelight:cabbage`, `farmersdelight:cabbage_leaf` |
 | OK | `simulated:autopilot` | `create:processing` | brass in sequenced assembly | 41 recipes, e.g. `#c:nuggets/brass`, `#c:nuggets/copper`, `#c:plates/brass` |
 | OK | `simulated:vehicles` | `create:processing` | brass and andesite casing, iron sheet and the engine's sequenced assembly | `simulated:analog_transmission` (Act 1 into Act 3) |
 | OK | `storagedrawers:drawers` | `create:processing` | brass in the controller and controller IO | `exile_core:mechanical/storagedrawers/controller` (Act 1 into Act 3) |

@@ -8,6 +8,10 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 
 - `hbm` (ledger family nuclear)
 
+### Part links with no recipe (1)
+
+- `garnished:kitchen` ← `expandeddelight:crops`: peanuts, garnished and in the shining dish (no recipe of the consumer takes a part of the supplier)
+
 ### Orphans (1)
 
 - `exile_core:beam_work`: dead end: nothing takes from it and it is no leaf
@@ -24,7 +28,7 @@ Subsystems per pillar and act.
 | Make | 12 | 17 | 2 | 5 | 7 | 1 | 2 | 7 | 4 | 2 |  |  |
 | Power | 4 | 9 | 1 | 6 | 2 |  | 1 | 6 | 1 | 1 | 1 |  |
 | Store | 6 | 2 |  | 5 | 2 |  | 1 | 3 | 1 | 2 |  |  |
-| Move | 8 | 3 | 1 | 8 | 8 | 8 |  |  | 2 | 3 |  |  |
+| Move | 9 | 3 | 1 | 8 | 8 | 8 |  |  | 2 | 4 |  |  |
 | Magic | 1 | 3 | 2 | 14 | 3 | 6 | 2 |  | 2 |  |  |  |
 | Fight | 13 | 18 | 6 | 7 | 3 | 6 | 1 | 1 | 2 | 1 | 1 |  |
 | Explore | 42 | 11 | 3 | 4 | 8 | 3 | 3 | 4 | 5 | 1 | 1 |  |
@@ -47,7 +51,7 @@ Declared links between families (row takes from column).
 | **create-power** |  |  |  |  |  |  |  |  | 12 | · |  | 1 | 10 |  |  |  | 1 |  |  |  |  |  | 1 | 2 |  |  | 6 |  |  |  |  |  |  |  | 5 | 2 |  |  |  |
 | **decor** |  |  |  |  |  | 1 |  |  | 21 | 1 | · | 1 | 24 |  | 1 |  | 1 |  | 2 | 1 |  |  |  |  | 2 |  | 2 |  |  |  | 3 |  |  |  | 56 |  |  |  |  |
 | **depths** |  |  |  |  |  |  |  |  |  |  |  | · | 3 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 1 | 1 |  |  |  |  |  |  | 5 |  |  |  |  |
-| **exile** |  |  |  | 1 | 9 | 2 |  |  | 7 | 5 | 14 | 6 | · |  | 28 | 3 | 8 |  | 9 | 1 |  |  |  | 8 | 6 | 2 | 7 | 5 |  |  | 5 | 1 | 5 | 2 | 12 |  | 1 |  |  |
+| **exile** |  |  |  | 1 | 9 | 2 |  |  | 7 | 5 | 16 | 6 | · |  | 28 | 3 | 8 |  | 9 | 1 |  |  |  | 9 | 6 | 2 | 7 | 5 |  |  | 5 | 1 | 5 | 2 | 12 |  | 1 |  |  |
 | **factory-sim** |  |  |  |  |  |  |  |  | 9 | 5 |  |  | 16 | · |  |  |  |  | 1 |  |  |  |  | 3 |  |  | 8 |  |  |  |  | 2 |  |  | 6 |  |  |  |  |
 | **fauna** |  |  |  |  | 10 |  |  |  |  |  |  |  | 5 |  | · |  | 3 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |  |  |  |
 | **fishing** |  |  |  |  |  |  |  |  | 1 |  |  |  | 6 |  | 3 | · |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 5 |  |  |  |  |
@@ -70,9 +74,9 @@ Declared links between families (row takes from column).
 | **twilight** |  |  |  |  |  |  |  |  | 1 |  |  |  | 5 |  |  |  | 2 |  | 2 |  |  |  |  |  |  |  |  | 1 |  |  |  |  | · |  | 3 |  |  |  |  |
 | **undergarden** |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | · |  |  |  |  |  |
 | **vanilla** |  |  |  |  |  |  |  |  | 1 |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  | · |  |  |  |  |
-| **vehicles** |  |  |  |  | 2 |  |  |  | 24 | 2 | 1 |  | 43 |  |  |  | 1 |  | 3 |  |  |  |  | 4 |  |  | 7 |  |  |  | 1 |  | 2 |  | 10 | · |  |  |  |
+| **vehicles** |  |  |  |  | 2 |  |  |  | 24 | 2 | 1 |  | 44 |  |  |  | 1 |  | 3 |  |  |  |  | 4 |  |  | 7 |  |  |  | 1 |  | 2 |  | 10 | · |  |  |  |
 | **vitae** |  |  | 3 |  |  | 1 |  |  | 1 |  |  |  | 2 |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 | 1 |  |  |  |  | 2 |  |  |  |  | · |  |  |
 | **warfare** |  |  |  |  |  |  |  |  | 1 | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  | 1 | 1 |  | · |  |
 | **weathering** |  |  |  |  |  |  |  |  |  |  | 3 |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  | 1 |  | 1 |  | 8 |  |  |  | · |
 
-Carriers: gate 417, material 380, part 304, place 177, host 160, hook 159, drop 86, power 69, fluid 20, carry 16, trade 10
+Carriers: gate 418, material 380, part 304, place 177, hook 162, host 160, drop 86, power 70, fluid 20, carry 16, trade 10
