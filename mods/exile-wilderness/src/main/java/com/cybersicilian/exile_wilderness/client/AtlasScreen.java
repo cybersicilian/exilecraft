@@ -198,6 +198,7 @@ public final class AtlasScreen extends Screen {
         g.disableScissor();
         AtlasPaper.age(g, b); // the paper's grain and wear, and the fold's shadow, over the pages and the maps on them
         g.enableScissor(p[0], p[1], p[2], p[3]);
+        AtlasGraticule.draw(g, font, minecraft.level.dimension().location(), p, cx, cz, ppb()); // the sextant's lines (#1790)
         MapLayers.Mark mark = AtlasLayers.plate(g, view(p), p, cx, cz, ppb(), mouseX, mouseY); // air, nests, tags (#2105)
         AtlasNames.draw(g, minecraft.level, p, sheets, cx, cz, ppb()); // fixed size, none over another
         drawYou(g, p, partialTick);

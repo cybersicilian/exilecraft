@@ -147,6 +147,7 @@ public final class Survey {
     public static void init(IEventBus modBus, ModContainer container) {
         ITEMS.register(modBus);
         SETTINGS.register(container, modBus);
+        SurveySync.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 for (DeferredItem<Item> i : List.of(BRASS_COMPASS, SURVEY_CHAIN, SEXTANT, THEODOLITE, STAR_CHART)) e.accept(i.get());
