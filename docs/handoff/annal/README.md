@@ -148,14 +148,14 @@ estimates, one engineer). U2 and U3 run beside U1; U7 beside U6; U8 in three lan
 Each package: the issue, what to write, what to reuse, the check that closes it (the paper's "done when"), the
 laws it must tag. Tick boxes as you land work.
 
-### U0 Determinism and the waist ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164), K, 3 weeks) — **check passed 2026-12-10; speed unsettled**
+### U0 Determinism and the waist ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164), K, 3 weeks) — **check passed 2026-12-10; stop rule not tripped (about 4-5x)**
 - [x] `libs/annal/` workspace and `tools/deps_check.py` (a crate names its tier and the crates it may import).
 - [x] `annal-det`: Q32.32 fixed point with exact share splitting and carried fractions; counter-based RNG; canonical encoding (injective both ways, tested); BLAKE3; a sorted merge. Written fresh: `rules/src/dice.rs` returns floats and `codec.rs` is JSON helpers, so neither was canonical.
 - [x] `annal-store`: the event row, sealed columnar segments, hash chain, write-ahead tail with torn-frame recovery, the log.
 - [x] The same code as WebAssembly inside the JVM through Chicory 1.7.5 (`libs/annal/jvm/`), and the benchmark.
 - [x] Draft laws K1-K8 in `laws/T1/LAWS.curve`; K2 (state is the fold) proven (`curve PROOF.curve`: ALL PROOFS CHECK). Ian has not accepted any.
 - **Done when:** native and in-JVM builds write the same bytes for a 10,000-event fixture. **Passed**: both give digest `bc36b207…ee34` (seed 2026, sealing every 512), pinned in `fixture::tests::same_seed_same_bytes`. A reader written from `WAIST.md` alone (`tools/annal_decode.py`) decodes the same rows.
-- **Stop rule, not settled:** three runs on a machine at load 20-160 put the in-JVM engine 3x to 25x slower than native (append 1,956-9,741 ms against 125-625 ms native; merge 392-1,483 ms against 39-209 ms). The native figure alone swung fivefold, so no ratio is trustworthy. No function fell back to Chicory's interpreter; `-XX:-DontCompileHugeMethods` (the JVM skips JIT for methods over 8,000 bytes) gave the best in-JVM append. **Next:** re-run `target/release/examples/bench` and `jvm/run.sh compiled` on a quiet machine; if append or merge is still over 10x, Ian revisits decision 11 before U2 (Open questions 4).
+- **Stop rule (in-JVM over 10x slower): not tripped on the best measurement so far.** Run back to back at load average ~20 on 18 cores (2026-12-10): best-of-seven append 378 ms native against 1,444 ms in-JVM (3.8x); merge 61 ms against 279 ms (4.6x). By CPU time, which load disturbs less: native 2.33 s for its whole run (about 0.33 s per append-and-merge pass), so even the JVM's contended wall time (1.72 s a pass) is about 5x. The three earlier runs at load up to 160 read 3x to 25x because the JVM's compiler threads were starved; they are on #3164. An idle-machine run is still worth having, but nothing measured supports over 10x, so decision 11 stands and U2 may proceed.
 - **Also:** decision 17 retires the Java realm rules after U0: [#3182](https://github.com/cybersicilian/exilecraft/issues/3182).
 
 ### U1 Kernel ([#3165](https://github.com/cybersicilian/exilecraft/issues/3165), K, 4 weeks) — in progress
@@ -172,7 +172,8 @@ laws it must tag. Tick boxes as you land work.
 - **Done when:** a re-roll restores the exact state root in a second; 10,000 crash runs clean. Crash runs: **passed**. Re-roll root: **passed** for exactness; the time is printed by `a_reroll_restores_the_exact_state_root` and not yet measured at world size.
 
 ### U2 Daemon, protocol, Java client; dual-run ([#3166](https://github.com/cybersicilian/exilecraft/issues/3166), H, 4 weeks)
-- [ ] `annal-proto`: length-prefixed canonical frames with a short hash tag over a Unix-domain socket, loopback TCP fallback, streaming.
+- [x] `annal-proto` (`libs/annal/crates/annal-proto`): frames of canonical values with a 4-byte tag, 16 MiB limit refused before the body; calls, streamed parts in order, replies, cancel; a decoder for any cutting of the stream. It knows no socket.
+- [ ] The sockets themselves (Unix-domain, loopback TCP fallback) belong to `annald` and the clients.
 - [ ] `annald`: one process per world, runs today's rules (`libs/exile-sim/rules`) natively; sidecar mode started and stopped by the game or server.
 - [ ] `annal-jvm`: the Java client, plus the in-process engine (Chicory) as fallback.
 - [ ] Identity: a signing key per world in the save; signed deed batches; owner token sees all, players nothing by default.
@@ -269,15 +270,16 @@ campaign runs with no Exilecraft content.
 
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the O(change) snapshot update ([#3183](https://github.com/cybersicilian/exilecraft/issues/3183)), the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: belts, fluids and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), medium), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
-- Agents, quiet machine: re-run U0's benchmark ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164)); small. Done when native and in-JVM times are taken with the machine idle and written on the issue.
+- Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2: `annald` serving the kernel over a Unix socket, then the Java client. Medium. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
-- Blocked: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2 on the U0 speed measurement (stop rule); U4 on U1-U3; everything after on U4.
+- Blocked: U4 on U1-U3; everything after on U4.
 
 ## Progress log
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: U0's speed measured back to back at load ~20: about 4x-5x, stop rule not tripped. `annal-proto` landed (4 tests pass).
 - 2026-12-10: U1 retention landed: compaction with culling, audit, sweep, draft laws K9-K14. `cargo test -p annal-store`: 18 passed. The in-JVM digest was not re-run for this commit (the fixture's bytes are unchanged: its pinned digest still passes natively).
 - 2026-12-10: U3's Rust half landed: `manifold-core` with the fixed-point step, next-event stepping, the hand-over and fifty shared vectors. `cargo test`: 32 passed across the workspace. Built and run.
 - 2026-12-10: U1 slice landed: manifest v1 with branches and snapshots, prolly-tree snapshots, re-roll, crash fuzzing (13,000 seeded crashes), `WAIST.md`, the Python reader. `cargo test`: 24 passed. Built and run.

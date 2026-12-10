@@ -10,6 +10,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-proto"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+]
+
+[[package]]
 name = "annal-store"
 version = "0.0.1"
 dependencies = [
