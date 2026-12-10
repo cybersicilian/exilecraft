@@ -99,7 +99,19 @@ in the Dissonant third phase; everything cools out over the 3 s death clip.
   every `BossGeoRenderer`) draws it emissive and translucent over the skin, per bone by the model's `GlowStrength`.
   The glowmask keeps only what really glows. A model that is no `GlowStrength` draws no sheet (it would stand
   white-hot all fight), and the sheet cache clears on a resource reload (#2166).
-- **Look (2026-12-03, Ian: "the foundry keeper also looks like shit").** Kept the bones Java names; added a
+- **Redrawn from a ChatGPT sheet (2026-12-09, Ian: "needs a lot of love and visual distinction from the slag
+  regent").** The 88-box hand build read as a grey brick golem, the Regent's read. ChatGPT drew a concept sheet
+  (`boss_drafts/foundry_keeper_raw.png`, prompt beside it) and modelled the body to it in three rounds
+  (`foundry_keeper_chatgpt_build.py`, briefed by `foundry_keeper_model_prompt.txt` and the two `_refine` prompts):
+  320 boxes, a gaunt rod-limbed caster with light between its arms and body, a round flared fireclay crucible under
+  its chin in riveted copper hoops, a helmet face with two big round eyes and the parting ridge, tongs to its shins,
+  a pale two-layer canvas apron, the ladle slung across its back, a chained ledger at its hip. Every bone, parent and
+  pivot is the old rig's, so the clips, hitboxes, cracks and Java stand. `foundry_keeper_rig.py` reads the draft
+  (`drafted`), snaps its quarter-pixel trims to the 2x skin's half pixel, and paints its body iron in `steel`
+  (cool blue-grey) instead of `cast_iron`, apart from the Regent's warm blackened and rusted iron. Its clips were
+  keyed for the old body: `anim.py --ground` shows the walk lifting 1.4 px and the summon and vault dipping 1.8 and
+  3.6 px, left to the animation audit (`tools/textures/anim_audit.py`, audit-2026-12-09.md).
+- **Look (2026-12-03, Ian: "the foundry keeper also looks like shit").** Superseded by the redraw above. Kept the bones Java names; added a
   `visor` (a sooted cast plate with a brow and cheek flanges where the flat face plate was; the eyes burn through it),
   a gate and sprue stub and a parting fin on the crown, copper `*_pauldron` rims and ridges on the shoulder caps, an
   upper chest and three cast ribs a side on the shell, a belt buckle, shin greave ridges, darker seamed iron at the

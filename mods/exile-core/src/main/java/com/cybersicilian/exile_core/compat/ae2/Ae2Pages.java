@@ -202,20 +202,31 @@ final class Ae2Pages {
         private static Things anchor() { return Things.of(AEParts.CABLE_ANCHOR); }
 
         @Override
-        public Collection<PageKind> kinds(@Nullable Thing t, Look look) { return leaves(FACADES, t, look).isEmpty() ? List.of() : List.of(FACADES); }
+        public Collection<PageKind> kinds(@Nullable Thing t, Look look) {
+            return candidates(t, look).anyMatch(facade -> !textureOf(facade).isEmpty()) ? List.of(FACADES) : List.of();
+        }
 
         @Override
         public List<Leaf> leaves(PageKind kind, @Nullable Thing t, Look look) {
-            if (!kind.equals(FACADES) || !AEConfig.instance().isEnableFacadeRecipesInRecipeViewer()) return List.of();
+            if (!kind.equals(FACADES)) return List.of();
+            return candidates(t, look).map(Facades::page).filter(Objects::nonNull).toList();
+        }
+
+        private static Stream<ItemStack> candidates(@Nullable Thing t, Look look) {
+            if (!AEConfig.instance().isEnableFacadeRecipesInRecipeViewer()) return Stream.empty();
             boolean all = t == null || look == Look.USING && anchor().takes(t);
             Stream<ItemStack> facades = all ? FacadeCreativeTab.getDisplayItems().stream()
                     : Stream.of(look == Look.MAKING ? t.stack() : AEItems.FACADE.get().createFacadeForItem(t.stack(), false));
-            return facades.filter(f -> f.getItem() instanceof FacadeItem).map(Facades::page).filter(Objects::nonNull).toList();
+            return facades.filter(f -> f.getItem() instanceof FacadeItem);
+        }
+
+        private static ItemStack textureOf(ItemStack facade) {
+            return ((FacadeItem) facade.getItem()).getTextureItem(facade);
         }
 
         @Nullable
         private static Leaf page(ItemStack facade) {
-            ItemStack of = ((FacadeItem) facade.getItem()).getTextureItem(facade);
+            ItemStack of = textureOf(facade);
             if (of.isEmpty()) return null;
             Things anchor = anchor();
             LaidPage p = new LaidPage(FACADES, null, 118, 60).in(anchor, 22, 4).in(anchor, 4, 22).in(Things.of(of), 22, 22).in(anchor, 40, 22).in(anchor, 22, 40);

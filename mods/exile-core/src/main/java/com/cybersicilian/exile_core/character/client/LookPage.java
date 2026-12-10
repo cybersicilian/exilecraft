@@ -89,12 +89,13 @@ final class LookPage {
         List<LookKit.Part> parts = kit.parts(slot.id(), draft.speciesId());
         Optional<LookKit.Part> worn = parts.stream().filter(p -> p.id().equals(now.part())).findFirst();
         rows.label(Component.literal(slot.name()), worn.<Component>map(p -> Component.literal(p.name())).orElse(none(slot)));
-        List<Picture> cells = new ArrayList<>();
-        if (!slot.required()) cells.add(cell(slot, none(slot), worn.isEmpty(), a.with(slot.id(), now.withPart(""))));
-        for (LookKit.Part p : parts) {
-            cells.add(cell(slot, Component.literal(p.name()), worn.filter(p::equals).isPresent(), a.with(slot.id(), picked(kit, slot, p, now, tone))));
-        }
-        rows.pictures(CELL_W, slot.view().equals("head") ? HEAD_H : BODY_H, cells);
+        int firstPart = slot.required() ? 0 : 1;
+        rows.pictures(CELL_W, slot.view().equals("head") ? HEAD_H : BODY_H, parts.size() + firstPart, index -> {
+            if (index < firstPart) return cell(slot, none(slot), worn.isEmpty(), a.with(slot.id(), now.withPart("")));
+            LookKit.Part part = parts.get(index - firstPart);
+            Appearance next = a.with(slot.id(), picked(kit, slot, part, now, tone));
+            return cell(slot, Component.literal(part.name()), part.equals(worn.orElse(null)), next);
+        });
         if (worn.isEmpty() || !worn.get().coloured()) return;
         List<Colour> colours = new ArrayList<>();
         if (!slot.follows().isEmpty()) colours.add(new Colour(new Choice(tr("follows." + slot.follows()), now.colour().isEmpty(),

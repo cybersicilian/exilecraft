@@ -162,7 +162,7 @@ async function start() {
   const byId = new Map(rows.map((m) => [m.id, m]));
   $('generated').textContent = index.generated ? `index written ${index.generated}` : 'no index.json yet: folders only';
   const kinds = [...new Set(rows.map((m) => m.kind).filter((k) => k !== 'new'))];
-  $('kinds').innerHTML = kinds.map((k) => `<label><input type="checkbox" value="${k}" checked> ${k}s</label>`).join('');
+  $('kinds').innerHTML = kinds.map((k) => `<label><input type="checkbox" value="${k}" checked> ${k.endsWith('s') ? `${k}es` : `${k}s`}</label>`).join('');
   const thumbs = new Thumbs();
   const observe = wireThumbs(thumbs, byId);
   const redraw = () => { render(rows); observe(); };
