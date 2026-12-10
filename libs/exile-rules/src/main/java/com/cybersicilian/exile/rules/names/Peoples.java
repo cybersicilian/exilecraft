@@ -198,6 +198,17 @@ public final class Peoples {
         return heritage(population, r).map(h -> named(h, sex, r, fixed)).orElse(Named.NAMELESS);
     }
 
+    /**
+     * The population's local form for a place: {@code <population>_<place>} where the peoples hold one
+     * ({@code townsfolk_outlands} for townsfolk in the outlands ring, #1542), else the population itself (no place, or
+     * a place without a form of its own).
+     */
+    public String local(String population, String place) {
+        if (place == null || place.isEmpty()) return population;
+        String local = population + "_" + place;
+        return populations.containsKey(local) ? local : population;
+    }
+
     /** Names for the population, as a function the rules can hold. */
     public PersonNamer namer(String population) {
         return new PersonNamer() {

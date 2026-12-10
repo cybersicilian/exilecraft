@@ -1,7 +1,12 @@
 {
-  "_comment": "Who draws names from which culture (docs/naming.md). A population weighs cultures (cultures/<id>.json); 'mixed' is the chance a person's family name comes from a second culture drawn the same way. Files from every namespace merge: a population by the same id replaces this one, deny lists add up. 'deny' turns away any generated word holding one of these pieces (it is redrawn); 'min_length' and 'max_length' bound a coined word's letters.",
+  "_comment": "Who draws names from which culture (docs/naming.md). A population weighs cultures (cultures/<id>.json); 'mixed' is the chance a person's family name comes from a second culture drawn the same way. Files from every namespace merge: a population by the same id replaces this one, deny lists add up. 'deny' turns away any generated word holding one of these pieces (it is redrawn); 'min_length' and 'max_length' bound a coined word's letters. A population named <id>_<place> is <id>'s local form there (Peoples.local): townsfolk_<ring> names a town's newcomers by the globe ring it stands in, following the land's voice (exile_wilderness geography/overworld.json ring_voices) with Settler families carried outward; a ring without one uses townsfolk (#1542).",
   "populations": {
     "townsfolk": {"cultures": {"settler": 72, "starwatch": 14, "artificer": 14}, "mixed": 0.22},
+    "townsfolk_wake": {"cultures": {"settler": 90, "starwatch": 5, "artificer": 5}, "mixed": 0.12},
+    "townsfolk_settling": {"cultures": {"settler": 72, "starwatch": 18, "artificer": 10}, "mixed": 0.22},
+    "townsfolk_frontier": {"cultures": {"settler": 50, "starwatch": 25, "artificer": 25}, "mixed": 0.3},
+    "townsfolk_hardlands": {"cultures": {"settler": 25, "starwatch": 25, "artificer": 50}, "mixed": 0.3},
+    "townsfolk_outlands": {"cultures": {"settler": 15, "starwatch": 43, "artificer": 42}, "mixed": 0.25},
     "merchants": {"cultures": {"settler": 55, "starwatch": 20, "artificer": 25}, "mixed": 0.3},
     "survivors": {"cultures": {"settler": 90, "starwatch": 5, "artificer": 5}, "mixed": 0.1},
     "order": {"cultures": {"artificer": 80, "starwatch": 20}, "mixed": 0.1},

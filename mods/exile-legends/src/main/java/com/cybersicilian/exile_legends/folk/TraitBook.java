@@ -30,6 +30,11 @@ public final class TraitBook {
         this.names = names;
     }
 
+    /** The same traits and likes with another namer (a town's ring's townsfolk, #1542). */
+    public TraitBook namedBy(PersonNamer other) {
+        return new TraitBook(all(), materials, foods, rooms, other);
+    }
+
     public Optional<Trait> get(String id) {
         return Optional.ofNullable(traits.get(id));
     }

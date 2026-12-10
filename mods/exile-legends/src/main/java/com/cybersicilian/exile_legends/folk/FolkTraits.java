@@ -31,18 +31,28 @@ public final class FolkTraits extends SimplePreparableReloadListener<TraitBook> 
     private static volatile TraitBook book = TraitBook.EMPTY;
 
     /** Townsfolk names: the peoples loaded now, population {@code townsfolk}. */
-    static final PersonNamer TOWNSFOLK = new PersonNamer() {
-        @Override
-        public String name(com.cybersicilian.exile.rules.names.Sex sex, java.util.random.RandomGenerator r) {
-            return PeopleNames.peoples().person("townsfolk", sex, r);
-        }
+    static final PersonNamer TOWNSFOLK = townsfolk(null);
 
-        @Override
-        public com.cybersicilian.exile.rules.names.Peoples.Named named(com.cybersicilian.exile.rules.names.Sex sex,
-                java.util.random.RandomGenerator r, Map<String, String> fixed) {
-            return PeopleNames.peoples().named("townsfolk", sex, r, fixed);
-        }
-    };
+    /**
+     * Townsfolk names for a town in a globe ring ({@code wake} ... {@code outlands}, null for none): the peoples'
+     * {@code townsfolk_<ring>} where they hold one, else {@code townsfolk} (#1542), read when someone is named.
+     */
+    static PersonNamer townsfolk(String ring) {
+        return new PersonNamer() {
+            @Override
+            public String name(com.cybersicilian.exile.rules.names.Sex sex, java.util.random.RandomGenerator r) {
+                com.cybersicilian.exile.rules.names.Peoples p = PeopleNames.peoples();
+                return p.person(p.local("townsfolk", ring), sex, r);
+            }
+
+            @Override
+            public com.cybersicilian.exile.rules.names.Peoples.Named named(com.cybersicilian.exile.rules.names.Sex sex,
+                    java.util.random.RandomGenerator r, Map<String, String> fixed) {
+                com.cybersicilian.exile.rules.names.Peoples p = PeopleNames.peoples();
+                return p.named(p.local("townsfolk", ring), sex, r, fixed);
+            }
+        };
+    }
 
     private FolkTraits() {}
 

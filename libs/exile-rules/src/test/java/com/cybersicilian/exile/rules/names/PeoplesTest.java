@@ -43,6 +43,33 @@ class PeoplesTest {
         }
     }
 
+    /** A town's newcomers follow its ring's voice (#1542): Settlers in the Wake, the old orders out in the outlands. */
+    @Test
+    void townsfolkHeritageFollowsTheRing() {
+        assertEquals("townsfolk_wake", PEOPLES.local("townsfolk", "wake"));
+        assertEquals("townsfolk_outlands", PEOPLES.local("townsfolk", "outlands"));
+        assertEquals("townsfolk", PEOPLES.local("townsfolk", "beyond"));
+        assertEquals("townsfolk", PEOPLES.local("townsfolk", null));
+        assertEquals("merchants", PEOPLES.local("merchants", "wake"));
+        double settlers = 1, previous = 1;
+        for (String ring : List.of("wake", "settling", "frontier", "hardlands", "outlands")) {
+            settlers = settlerShare(PEOPLES.local("townsfolk", ring));
+            assertTrue(settlers <= previous, ring + " has more Settlers than the ring inside it: " + settlers);
+            previous = settlers;
+        }
+        assertTrue(settlerShare("townsfolk_wake") > 0.8, "Wake towns are Settler towns");
+        assertTrue(settlerShare("townsfolk_outlands") < 0.3, "outlands towns are mostly Starwatch and Artificer");
+    }
+
+    private static double settlerShare(String population) {
+        SplittableRandom r = new SplittableRandom(1542);
+        int n = 4_000, settlers = 0;
+        for (int i = 0; i < n; i++) {
+            if (PEOPLES.heritage(population, r).orElseThrow().own().id().equals("settler")) settlers++;
+        }
+        return settlers / (double) n;
+    }
+
     @Test
     void townsfolkNamesAreAlmostNeverRepeated() {
         SplittableRandom r = new SplittableRandom(2027);

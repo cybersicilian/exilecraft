@@ -68,7 +68,9 @@ Ian (2026-12-01): "improve the namer to do more fantasy and unique names that al
 - Data: `mods/exile-core/src/main/resources/data/exile_core/exile/naming/`: `peoples.json` (populations, deny list,
   length limits) and `cultures/<id>.json` (corpora, parts, forms). Loaded by `exile_core.naming.PeopleNames`; until the
   first reload the jar's copy answers, so any thread can draw a name.
-- Users: `FolkTraits` (townsfolk, population `townsfolk`), `MerchantCircuits` (`merchants`), `RaidManager` (raid
+- Users: `FolkTraits` (townsfolk: a town's newcomers draw `townsfolk_<ring>` for the globe ring the town stands in, from
+  Settler-heavy `townsfolk_wake` to Starwatch and Artificer `townsfolk_outlands`, following the land's `ring_voices`;
+  `Peoples.local` falls back to `townsfolk` where there is no ring, #1542), `MerchantCircuits` (`merchants`), `RaidManager` (raid
   chiefs, `raiders`), `FoundingRecord` (`order` and `survivors`; the order's posts and towers take Artificer place
   names, villages Settler ones). A child keeps their parent's family name (`FamilyRules`), read from the custom,
   not the name's shape (#2516): `Peoples.named` says which words the form's `{family}` tokens drew (empty for "of
@@ -97,8 +99,3 @@ family name. A sexed part (`given_female`) serves that sex first, then the share
 
 A data pack adds a culture by dropping `data/<ns>/exile/naming/cultures/<id>.json` and naming it in a population in
 its own `peoples.json` (a population by the same id replaces ours).
-
-## Not yet
-
-- Townsfolk draw one population everywhere; weighting heritage by the town's ring (more old-order names out in the
-  far rings) waits on #1542.

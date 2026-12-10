@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -79,7 +80,7 @@ public final class FolkHooks implements TownEvents.Listener {
         FolkData data = FolkData.get(server);
         Folk f = data.folk.get(p.id);
         if (f == null) {
-            f = FolkRules.create(p.id, s.id, FolkTraits.book(), new Random(p.id.getMostSignificantBits()), drawnFemale(p));
+            f = FolkRules.create(p.id, s.id, localBook(server, s), new Random(p.id.getMostSignificantBits()), drawnFemale(p));
             data.folk.put(p.id, f);
             data.setDirty();
         } else if (!s.id.equals(f.town)) {
@@ -87,6 +88,16 @@ public final class FolkHooks implements TownEvents.Listener {
             data.setDirty();
         }
         return f;
+    }
+
+    /**
+     * The trait book naming the town's newcomers in its globe ring's townsfolk (#1542): a Wake town's are Settlers,
+     * an outlands town's mostly Starwatch and Artificer, as the land around them is named. No ring (another
+     * dimension, no Exile Wilderness, a town not on the ledger yet) keeps the plain townsfolk.
+     */
+    static TraitBook localBook(MinecraftServer server, Settlement s) {
+        String ring = Towns.town(server, s).map(t -> ExileServices.ring(Towns.level(server, t), t.center)).orElse(null);
+        return FolkTraits.book().namedBy(FolkTraits.townsfolk(ring));
     }
 
     /** The sex Commons draws them as: a specialist's definition fixes it ({@code slim}, #454), else their id. */
