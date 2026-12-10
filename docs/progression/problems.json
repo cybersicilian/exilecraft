@@ -284,7 +284,7 @@
       "problem": "Hold back the Dissonance, the sour ground that spreads by contact and spreads faster once the Seal breaks.",
       "test": "contact: sour ground spreads into touching soil and stone; air gaps, running water and bellbronze don't carry it",
       "roads": [
-        {"lens": "tech", "how": "Run a Harmonizer to tune sour ground back.", "verb": "tune it back", "status": "designed", "issue": "#13"},
+        {"lens": "tech", "how": "Set a Harmonizer against a turning fan or shaft; it tunes sour ground round it back.", "verb": "tune it back", "by": ["create:processing", "exile_frontier:bosses"], "status": "wired", "issue": "#3003"},
         {"lens": "build", "how": "Cut a trench, leave an air gap or edge the border in bellbronze.", "verb": "cut it off", "status": "designed", "issue": "#13"},
         {"lens": "husbandry", "how": "Plant chime lilies along the edge; ground they root in holds.", "verb": "plant a hedge that holds", "status": "designed", "issue": "#13"},
         {"lens": "alchemy", "how": "Splash a tuned solution on the front to clean a patch at once.", "verb": "splash it clean", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#13"}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "running=false": {
+      "model": "exile_frontier:block/harmonizer"
+    },
+    "running=true": {
+      "model": "exile_frontier:block/harmonizer"
+    }
+  }
+}

@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-24 problems, 102 roads: 48 built, 22 wired, 32 designed, 0 hole. 0 errors, 0 notes against the principle.
+24 problems, 102 roads: 48 built, 23 wired, 31 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -237,7 +237,7 @@ Hold back the Dissonance, the sour ground that spreads by contact and spreads fa
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| tech | tune it back | Run a Harmonizer to tune sour ground back. |  | ○ designed #13 |
+| tech | tune it back | Set a Harmonizer against a turning fan or shaft; it tunes sour ground round it back. | `create:processing`, `exile_frontier:bosses` | ◐ wired #3003 |
 | build | cut it off | Cut a trench, leave an air gap or edge the border in bellbronze. |  | ○ designed #13 |
 | husbandry | plant a hedge that holds | Plant chime lilies along the edge; ground they root in holds. |  | ○ designed #13 |
 | alchemy | splash it clean | Splash a tuned solution on the front to clean a patch at once. | `exile_core:alchemy` | ○ designed #13 |
