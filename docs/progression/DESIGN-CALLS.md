@@ -11881,4 +11881,8 @@ Its 26 decisions are recorded in [docs/annal.md](../annal.md) § Decision regist
    fidelity with no coarse off-screen rate, for absences past the fine window only; inside it, and while anyone
    plays, the simulation stays person by person and step by step.
 
+7. **Agents may run `cargo test` on `libs/annal/` without asking** (Ian, 2026-12-10: "Yes, allow it"). One cargo run
+   at a time on the machine, once per task at the end. Gradle builds, `libs/exile-sim`, games and GameTests still
+   wait for his word (AGENTS.md, Monolith § 2).
+
 All laws stay drafts until Ian accepts them in `LAWS.curve`. Nothing is built; U0 (#3164) is first.

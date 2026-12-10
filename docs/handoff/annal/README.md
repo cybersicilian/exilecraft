@@ -24,7 +24,7 @@ Read § Pick it up cold, then the phase you take in § Work packages, then work.
 4. Take the top unclaimed line of § Triage. Claim it: `fork_handoff` (eng-journal MCP) with `claim=#N`, or
    `uv run --project ~/Documents/Projects/composite ej handoff fork --claim N` from the repo root, and comment on
    the issue that you have it.
-5. Work its package in § Work packages. Write the code; **don't build without Ian's word** (Rules 2).
+5. Work its package in § Work packages. Write the code, then one `cargo test` on `libs/annal/` at the end (Rules 2).
 6. Before you stop: tick the package's checklist, add a line to § Progress log, update the issue, re-rank § Triage,
    and `merge_handoff` (or `pass_handoff` with a resume note if unfinished).
 
@@ -34,8 +34,10 @@ Read § Pick it up cold, then the phase you take in § Work packages, then work.
    `tools/git/land.py -m MSGFILE PATH...` (use `--compose FILE=SCRIPT` for shared files like `HANDOFF.md` and
    `docs/progression/DESIGN-CALLS.md`, so only your lines land). Never `git add -A`.
 2. **No builds by default** (Ian, 2026-12-05): write the code, land it unbuilt, say it was not compiled. When Ian
-   asks for a build, run one per task at the end. Gradle goes through `tools/game-slot/build.py`. Cargo has no queue
-   yet: run at most one `cargo` build or test at a time on the machine, and only with his word.
+   asks for a build, run one per task at the end. Gradle goes through `tools/game-slot/build.py`. **Exception
+   (Ian, 2026-12-10: "Yes, allow it"): agents may run `cargo test` (and the `cargo build` it needs) on `libs/annal/`
+   without asking**, at most one `cargo` run at a time on the machine, once per task at the end, not after each edit.
+   It covers that workspace only: Gradle, `libs/exile-sim`, games and GameTests still need his word.
 3. **Games:** one modded Minecraft plus one GameTest server per machine, launched through `tools/game-slot/`; never
    touch `~/.cache/exile-game-slot.hold`; stop what you start before your turn ends. Heap is hard-capped at 8 GB.
 4. **Laws in Curve.** Each tier keeps a folder with its model, `LAWS.curve` and `PROOF.curve`. Ian owns every
@@ -55,6 +57,7 @@ Read § Pick it up cold, then the phase you take in § Work packages, then work.
 
 | Date | Call |
 | --- | --- |
+| 2026-12-10 | Agents may run `cargo test` on `libs/annal/` without asking (Rules 2) |
 | 2026-12-10 | File the Annal paper; Annal replaces SpacetimeDB (DESIGN-CALLS § "Annal replaces SpacetimeDB") |
 | 2026-12-10 | **Keep the seven-day switch:** past seven real days away, towns run in aggregate and factories at steady state (F3); within it, and while anyone plays, full fidelity |
 | 2026-12-05 | Time and seasons go on while nobody plays (kept: catch-up honours it) |
@@ -244,21 +247,22 @@ campaign runs with no Exilecraft content.
 
 ## Open questions for Ian
 
-1. Cargo builds: may agents run `cargo test` for `libs/annal/` without asking each time? (Rules 2 says no today.)
+1. ~~Cargo builds~~: answered 2026-12-10, yes for `libs/annal/` (Rules 2).
 2. Accepting laws: each tier's `LAWS.curve` stays draft until he accepts it; how does he want them presented?
 3. The SpacetimeDB dual-run (U2) and the deletion of his Maincloud databases (U4) need his word when they come.
 
 ## Triage
 
-- Agents (needs Ian's build word for the check): [#3164](https://github.com/cybersicilian/exilecraft/issues/3164) U0, medium. Done when native and in-JVM write the same bytes for 10,000 events.
+- Agents (cargo test allowed): [#3164](https://github.com/cybersicilian/exilecraft/issues/3164) U0, medium. Done when native and in-JVM write the same bytes for 10,000 events.
 - Agents, after U0: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2 and [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3 in parallel, one session each.
-- Human (Ian): answer § Open questions 1 and 2 before U0's check runs.
+- Human (Ian): answer § Open questions 2 (how to present laws) before U0's laws are tagged.
 - Blocked: U4 on U1-U3; everything after on U4.
 
 ## Progress log
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: Ian allowed `cargo test` on `libs/annal/` without asking.
 - 2026-12-10: plan written (this file); paper filed (`e60c506c`), "Keep the switch" recorded (`9de7a903`). Nothing built.
 
 ## Hand-off policy (copied whole so it survives)
