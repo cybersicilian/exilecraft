@@ -66,7 +66,7 @@ public final class PrismChoirRig {
     /** The descend clip's length: the reveal holds it this long (the plan's 100 ticks). */
     static final int DESCEND_TICKS = 100;
     /** Ticks of each per-bell clip, and of the shared ones the fight times its blows by. */
-    static final int HYMN_AIM_TICKS = 50, HYMN_FIRE_TICKS = 30, CRACK_TICKS = 10, INVERT_TICKS = 60, OCTAVE_TICKS = 220,
+    public static final int HYMN_AIM_TICKS = 50, HYMN_FIRE_TICKS = 30, CRACK_TICKS = 10, INVERT_TICKS = 60, OCTAVE_TICKS = 220,
             SHATTER_TICKS = 60, KEYNOTE_TICKS = 70, FLARE_TICKS = 40, DEATH_TICKS = 60;
     /** Ticks into {@link #HELD_NOTE} the note takes hold (the finisher's seize), and when it shatters them. */
     static final int HELD_NOTE_SEIZE = 20, HELD_NOTE_KILL = 50;

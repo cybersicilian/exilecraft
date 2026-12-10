@@ -6026,6 +6026,18 @@
    ]
   },
   {
+   "id": "bookbinder",
+   "name": "Bookbinder",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/bookbinder.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/bookbinder_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
    "id": "brewer",
    "name": "Brewer",
    "slot": "outfit",
@@ -6081,6 +6093,18 @@
     {
      "texture": "exile_commons:textures/entity/folk/outfit/cleric.png",
      "slim": "exile_commons:textures/entity/folk/outfit/cleric_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "collier",
+   "name": "Collier",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/collier.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/collier_slim.png",
      "tint": "none"
     }
    ]

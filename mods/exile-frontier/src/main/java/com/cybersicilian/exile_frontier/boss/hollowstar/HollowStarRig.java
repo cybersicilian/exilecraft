@@ -73,7 +73,7 @@ public final class HollowStarRig {
             OPENING = "opening", TOP_LIFT = "top_lift", HEART_PULSE = "heart_pulse", LAST_STAR = "last_star",
             DEATH = "death";
     /** Ticks of the clips the fight times its beats by. */
-    static final int TURN_TELL_TICKS = 40, TURN_TICKS_P1 = 60, TURN_TICKS_P2 = 40, LANCE_TELL = 30,
+    public static final int TURN_TELL_TICKS = 40, TURN_TICKS_P1 = 60, TURN_TICKS_P2 = 40, LANCE_TELL = 30,
             CRACKING_TICKS = 120, OPENING_TICKS = 160, OPENING_SLAM = 140, TOP_LIFT_TICKS = 60, LAST_STAR_TICKS = 60,
             DEATH_TICKS = 300;
     /** Ticks into the cast the Inhale takes hold of a spent player (the finisher's seize). */

@@ -62,6 +62,6 @@ final class FolkFaceRenderer extends BlockEntityWithoutLevelRenderer {
         }
         Layers layers = LAYERS.computeIfAbsent(face, f -> kit.layers(looks.pick(kit, f.who()).body())
                 .orElseGet(() -> new Layers("", List.of())));
-        return LookBaker.ready(layers) ? LookBaker.texture(layers, FALLBACK) : FALLBACK;
+        return LookBaker.prepare(layers, FALLBACK, false) ? LookBaker.texture(layers, FALLBACK) : FALLBACK;
     }
 }

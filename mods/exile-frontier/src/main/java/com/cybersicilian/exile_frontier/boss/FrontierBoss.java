@@ -339,7 +339,7 @@ public abstract class FrontierBoss extends Monster {
      * Every blow still winding up is called off: none lands and its mark goes (it has fallen mid-swing, {@code Gait}).
      * Anyone it holds in a finisher is let go.
      */
-    protected void dropBlows() {
+    public void dropBlows() {
         windups.clear();
         finisher.free();
     }

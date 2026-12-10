@@ -40,7 +40,7 @@ public final class ArchonRig {
     // ---- clips (animation.archon.<clip>) ----
     static final String IDLE = "idle", WALK = "walk", DEATH = "death", COUNTED_OUT = "counted_out";
     /** Ticks of the clips the fight times its beats by. */
-    static final int WAKE_TICKS = 80, ITERATION_TICKS = 140, DEATH_TICKS = 120, COUNTED_SEIZE = 20, COUNTED_KILL = 58;
+    public static final int WAKE_TICKS = 80, ITERATION_TICKS = 140, DEATH_TICKS = 120, COUNTED_SEIZE = 20, COUNTED_KILL = 58;
     /** The Count: a lamp goes out every {@link #COUNT_STEP} ticks; the Take at {@link #TAKE_AT} lamps, the Put back at 0. */
     static final int COUNT_STEP = 20, TAKE_AT = 5;
 
