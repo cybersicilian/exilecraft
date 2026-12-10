@@ -10,6 +10,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.SleeperLine;
+import com.cybersicilian.exile_core.client.perf.CoversWorld;
 import com.cybersicilian.exile_core.geo.GeoText;
 import java.util.HashSet;
 import java.util.Set;
@@ -28,7 +29,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * where they lie, when last awake), each row with Wake and Retire, and a New sleeper button while a pod is free.
  * Retiring asks twice: the second click within the row deletes that character for good.
  */
-final class RegisterScreen extends Screen {
+final class RegisterScreen extends Screen implements CoversWorld {
     private static final int ROW = 22;
     private static final String[] HEADS = {"name", "species", "background", "level", "where", "last"};
     private static final float[] COLS = {0f, 0.22f, 0.36f, 0.52f, 0.60f, 0.80f};
