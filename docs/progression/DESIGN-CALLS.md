@@ -8039,6 +8039,9 @@ Defaults settled while building the last hook rows; change any by editing the co
 - **Magnifying glass cut.** Create's goggles (worn, or set in a Tinkers helmet, #2503) already read what it reads.
 - **Anchor boots are a Tinkers modifier.** `exile_tinkers:anchor` on Tinkers boots does what copper anchor boots do; it costs two copper ingots and a titanium-alloy plate, and only exists with Rocketnautics loaded.
 - **Gem stand-ins.** Shardglass is real (Frontier registers it), so tinted glass left `c:gems/shardglass`. Resonium and Starglass keep their stand-ins until #948 adds the items.
+- **Sails and nixie tubes dye in the world.** Create colours them by using a dye on the placed block; that stays. A dye is a crafted pack item and colour gates nothing, so there is nothing for a Core hook to protect.
+- **The annihilation plane needs no hook of its own.** Every insert into a basic cell goes through the cell rule, so what the plane breaks only lands in a Resonium cell; a storage bus on a chest meets the chest rule.
+- **The target designator stays.** It is the only way to aim the Enderic Laser and to link power poles in the Oritech fork, so it outlives the drone port's cut.
 - **Moon rams carry moonhorn.** Moonrams (1 in 5, player kills) and Ringhorns (1-2, always) drop moonhorn, a second road to the Act 9 material besides the Selenarch (#2654). Skippers give coins only. Moon fauna spawn in any light: the Moon's beasts are abroad by day.
 
 ## Cavern towns (2026-12-07, Ian's cards plus agent defaults, #2661-#2663)
@@ -11946,5 +11949,9 @@ Ian, 2026-12-10, after seeing no villages or Via Romana roads: "improve the plac
 2. **History counts.** `SiteHistory` (Exile Command) is the hook for the Annal plan (#3163): a region whose history ends
    living is a seat, where a settlement needs one size less; a region whose site fell to ruin counts as shelter. Nothing
    installs one until the #3194 adapter reads the plan (#3197), so worlds place by the needs alone for now.
-3. **Roads follow history next.** Trunk roads are to run along the region graph's edges between living seats, into
-   Commons `TownLinks` and Via Romana's charted roads (#3197). Until then roads join founded towns as before (#2699).
+3. **Roads follow history.** Annal writes each world's seats and roads (`annal-seats 1`, dd3ad5ae). Exile Command reads
+   `<world>/annal/seats.txt`, else `config/exile_command/annal-seats-<seed>.txt` (`AnnalSeats`), installs the history,
+   and hands the roads between living seats to Commons (`TownLinks.history`, `compat/HistoryRoads`): once a town stands
+   within 256 blocks of both seats, the road opens whatever the distance, toward the seat that held more people, and is
+   built like a realm road (charted on Via Romana's map once paved). The settlement tree (#2699) still joins the rest.
+   A world with no seats file places and links as before.

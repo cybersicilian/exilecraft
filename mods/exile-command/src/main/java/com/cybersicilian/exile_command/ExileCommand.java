@@ -53,6 +53,12 @@ public final class ExileCommand {
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.CommonsTowns.installStalls();
         // The generated settlements' road tree: hamlets and steadings to their hub, hubs toward the Foundry (#2699).
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.SettlementHubs.install();
+        // The Annal pre-history's seats for worldgen and its roads for Commons (#3197): read as a world opens.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent e) ->
+                com.cybersicilian.exile_command.role.growth.AnnalSeats.load(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_command.role.growth.AnnalSeats.unload());
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.HistoryRoads.install();
         // Cavern towns' delve (#2663): the cave's staples for the inverted market, and the guide who sells route slips.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
             com.cybersicilian.exile_command.compat.CavernStaples.install();

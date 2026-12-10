@@ -769,7 +769,9 @@ overworld's deep caves and towns and hubs in the Undergarden, peopled by the dee
 - **Sited for a reason.** A settlement scores five spots (its placement point and four 32 blocks out) for water, a
   crossing and shelter, and takes the dry spot meeting the most, the nearer on a tie. Steadings and hamlets need one, hubs
   two, a ruin or not (2026-12-10, #3091: with ruins thinned the old two/three-and-the-ruin left worlds almost townless);
-  a seat of the world's history needs one size less and a ruin of history counts as shelter (`SiteHistory`, Annal, #3197). The spots, the needs, the pick and the ruin check are one shared scorer
+  a seat of the world's history needs one size less and a ruin of history counts as shelter (`SiteHistory`, Annal, #3197;
+  read from `<world>/annal/seats.txt` or `config/exile_command/annal-seats-<seed>.txt` by `AnnalSeats`, whose roads between
+  living seats Commons builds as trunk roads, `TownLinks.history`). The spots, the needs, the pick and the ruin check are one shared scorer
   (`role/growth/SiteScore`, #2756) that both site kinds feed. Cavern sites read them in the rock (`CavernSite`, above). Surface sites
   (`role/growth/SurfaceSite`, #2752) read the ground from generation noise, one column read per point and kept:
   **water** is a stream, river, lake or the sea's shore within 20 blocks (the noise's standing water named by biome,

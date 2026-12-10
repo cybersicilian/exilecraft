@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -38,6 +39,12 @@ public final class TownLinks {
      * a town a realm holds keeps the realm's roads and lays none of these.
      */
     public static TownRealms hubs = TownRealms.NONE;
+    /**
+     * Roads the world's history laid (#3197): each feed joins the founded towns at two neighbouring living seats of the
+     * Annal pre-history, {@code to} the one that held more people; Exile Command's {@code compat/HistoryRoads}. Read
+     * after the realms and before {@link #hubs}: a town a realm holds keeps the realm's roads and lays none of these.
+     */
+    public static Function<SettlementData, List<FeederTree.Feed<UUID>>> history = data -> List.of();
     /** The act that gates trains; Commons has no act source yet, so links stop at roads and rivers. */
     static final int ACT = 0;
     /** The profession whose people lay roads. */
@@ -127,7 +134,7 @@ public final class TownLinks {
     }
 
     /**
-     * The realm roads wanted today, then the settlement tree's ({@link #hubs}): for each feed, the pair's key and the
+     * The realm roads wanted today, then the history's ({@link #history}), then the settlement tree's ({@link #hubs}): for each feed, the pair's key and the
      * town nearer the capital. Feeds between dimensions are left out (realms hold the overworld), and so are the tree's
      * feeds from a town a realm holds.
      */
@@ -137,6 +144,11 @@ public final class TownLinks {
         Set<UUID> held = new HashSet<>();
         groups.forEach(g -> members(g, held));
         feeds(data, groups, Set.of(), out);
+        for (FeederTree.Feed<UUID> f : history.apply(data)) {
+            Optional<SettlementData.Town> from = data.town(f.from()), to = data.town(f.to());
+            if (held.contains(f.from()) || from.isEmpty() || to.isEmpty() || !from.get().dimension.equals(to.get().dimension)) continue;
+            out.putIfAbsent(key(f.from(), f.to()), f.to());
+        }
         feeds(data, hubs.realms(data), held, out);
         return out;
     }
