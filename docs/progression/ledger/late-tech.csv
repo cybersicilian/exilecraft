@@ -229,7 +229,7 @@ oritech,oritech:still_biofuel_bucket,Biofuel Bucket,fluid,-,none,,,,cut,datapack
 oritech,oritech:still_diesel_block,Diesel,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_diesel_bucket,Diesel Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_fuel_block,Turbofuel,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,"verb: fluid block, not a machine: Oritech's fuel as it lies in the world"
-oritech,oritech:still_fuel_bucket,Turbofuel Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
+oritech,oritech:still_fuel_bucket,Turbofuel Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,"verb: engine fuel: the richest fluid fuel (32 MJ a bucket, exile/fuel/fluids.json), burnt by Diesel Generators' engines through Exile Core's turbofuel fuel type (#1548); the fuel generator that took it is cut"
 oritech,oritech:still_heavy_oil_block,Heavy Oil,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_heavy_oil_bucket,Heavy Oil Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_mineral_slurry_block,Mineral Slurry,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
@@ -254,7 +254,7 @@ oritech,oritech:still_sheol_fire_bucket,Sheol Fire Bucket,fluid,7,Made by its Or
 oritech,oritech:still_silicon_wash_block,Silicon Wash,item,-,none,,,,cut,datapack,#c:silicon (AE2 silicon from quartz dust),One silicon recipe: AE2's. Oritech's sand route and silicon-wash chain are removed.
 oritech,oritech:still_silicon_wash_bucket,Silicon Wash Bucket,item,-,none,,,,cut,datapack,#c:silicon (AE2 silicon from quartz dust),One silicon recipe: AE2's. Oritech's sand route and silicon-wash chain are removed.
 oritech,oritech:still_steam_block,Steam,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,"verb: fluid block, not a machine: Oritech's steam as it lies in the world"
-oritech,oritech:still_steam_bucket,Steam Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
+oritech,oritech:still_steam_bucket,Steam Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,"verb: chilled to snow in the Industrial Chiller (oritech:cooler/snow); a by-product of refining lava (#1548). Its steam engine is cut for Create's, which boils water in place"
 oritech,oritech:still_strange_matter_block,Strange Matter,fluid,8,Made by its Oritech machine,oritech:refinery_block,engineering,55,keep,none,,
 oritech,oritech:still_strange_matter_bucket,Strange Matter Bucket,fluid,8,Made by its Oritech machine,oritech:refinery_block,engineering,55,keep,none,,
 oritech,oritech:still_sulfuric_acid_block,Sulfuric Acid,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,"Wave 3b: the one sulfuric acid. Materials merged chemlib:sulfuric_acid_bucket into this (AU), so merging this way too would make a cycle. The leach takes #c:sulfuric_acid, which holds both."

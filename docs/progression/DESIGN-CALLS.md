@@ -1505,7 +1505,7 @@ Ian asked for these four; the calls below were made against the rules and are ap
    worms and fishing spots are cut or off: Tide is the one fishing engine. Crabber's own fish cuts (cod, salmon,
    pufferfish) are off as Farmer's Delight's and Ocean's Delight's duplicates; squid tentacles and fugu stay Ocean's
    Delight's.
-5. **Palm wood is Crabber's** (a new Act 0 wood on beaches; Every Compat gives it its sets). Let's Do Beachparty's palm,
+5. **Palm wood is Crabber's** _(superseded: "Palms are Beachparty's" below, then Dynamic Trees' palm type, #1548)_ (a new Act 0 wood on beaches; Every Compat gives it its sets). Let's Do Beachparty's palm,
    coconut and seashells are the duplicate (#583, #584). Crabber's notes, message bottles and conch are cut (the
    writable book; luck as text adds nothing); its fish plaque is cut for Tide's fish display. Its pearls are cut for
    Critters and Companions' (otters own pearls); its sea clam stays as food with no pearl.
