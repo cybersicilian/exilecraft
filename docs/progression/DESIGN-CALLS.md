@@ -11432,3 +11432,12 @@ still has to fold them into the cut lists and the hide tag (it needs the whole p
 8. **Electrodynamics' 19 ores are off** (`config/electrodynamics-common.toml`); Nuclear Science's other open items
    stay on #2889.
 9. **Simple Voice Chat and Distant Horizons**: no overlap. Simple Voice Chat's packwiz index line had never been committed (a9be0bbf added only its metafile), so installs never got it; it is in the index now. Distant Horizons' heap check is #2877.
+
+## The Hundredcar, a burrowing train worm (2026-12-09, agent defaults, #3078)
+
+Ian asked for "a very long burrowing worm boss like the destroyer from terraria". Plan: [docs/bosses/30-hundredcar.md](../bosses/30-hundredcar.md). Defaults applied, each open to Ian on #3078:
+1. **Placement: an Act 7 side boss**, beside the Wither. Act 7 had no side boss, and its laser era gives the cars their ruby lenses. Option not taken: Act 8, beside the Ender Dragon at the start of Hardmode.
+2. **A machine, not a creature:** the artificers' hundred-car boring train. The Sapper Leviathan is already the living worm, and the Crucible Wyrm the glass one.
+3. **Its own verb, not the Destroyer's:** cut it short. A cut length under 12 cars burns out (1% of the bar a car); a longer one becomes a second train. No probes: rule 1 of the boss brief.
+4. **Open country, no arena:** called anywhere at night with a Sounding Charge, as the Tolling Ring is; it swims through natural ground without changing it, so there is no world damage, and it is refused near claims and towns.
+5. **No core:** a trophy side boss with a material (Drawsteel, Disjoint: a hit on a breakable part strikes the part half again as hard), like Anu.
