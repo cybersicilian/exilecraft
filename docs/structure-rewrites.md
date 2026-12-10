@@ -214,3 +214,13 @@ python3 -I tools/structures/gen_ledger_swaps.py "$PWD" /tmp/blocks.json --report
 - This hook and the decor motifs' each keep a piece view and a wood lookup; one of each once #1864 lands: #1869.
 
 Issue: #1866.
+
+## Blocks above their place's act (#3115)
+
+The rewrites above follow the ledger's cuts; they don't hold a kept block to the act of the place it stands in. Where
+a template places a block of a later act as scenery, the template itself is overridden: `tools/structures/act_leaks.py`
+reads it from the jar and writes it, changed only there, under `datapacks/exile-progression/data/NS/structure/`
+(lossless, through `nbt_patch.py`; `--check` holds the overrides to the jars). So far: the single gold block (Act 2)
+in Additional Structures' sphinx, `pyramid_2`, `desert_pillars_2` and three villager statues and in Trek's small desert
+ruins becomes a honeycomb block (the same yellow, Act 0), and Create LTAB's cave rig (`cave_ruins/cave_ruin3`) has
+andesite casing where its five mechanical drills (Act 1) stood. Add an entry to `LEAKS` for the next one.
