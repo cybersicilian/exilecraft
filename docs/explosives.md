@@ -47,7 +47,8 @@ times at 100 (on top of Siegecraft's strength; the beenade and the popper stay t
 creeper's, a chest's) counts as 1.0, about grade 67. Bullets made at a crafting grid from graded powder keep its grade
 (`#exile_core:graded_rounds`, Iron's Arms bullets). A reload gives the gun the grade of the loose bullets carried,
 averaged by count (a box's count as plain), and each shot's damage scales by it, 0.6 to 1.2 times
-(`compat/guns/IronsArmsAmmo`, on Iron's `ComposeShotEvent`). Left for later: the Pyrochemist node.
+(`compat/guns/IronsArmsAmmo`, on Iron's `ComposeShotEvent`). Chemistry's True Ratio perk (Pyrochemist) grinds powder ten
+points better, up to 100.
 
 ## Casings
 

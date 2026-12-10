@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -113,6 +114,10 @@ public final class BlackPowder {
         NeoForge.EVENT_BUS.addListener(BlackPowder::onCrafted);
     }
 
+    /** Chemistry's Pyrochemist perk True Ratio: powder you grind comes out one grade (ten points) better. */
+    static final String TRUE_RATIO = "chemistry.true_ratio";
+    static final int TRUE_RATIO_STEP = 10;
+
     /** Rounds made from powder at a crafting grid keep its grade (#986): {@code #exile_core:graded_rounds}. */
     public static final TagKey<Item> GRADED_ROUNDS = tag("exile_core:graded_rounds");
 
@@ -167,6 +172,7 @@ public final class BlackPowder {
             Cue.no(player, Why.MISSING);
             return;
         }
+        if (ExileSkills.has(player, TRUE_RATIO)) grade = Math.min(100, grade + TRUE_RATIO_STEP);
         ItemStack powder = new ItemStack(Items.GUNPOWDER, Math.max(1, (mix.total() + 1) / 2));
         powder.set(GRADE.get(), grade);
         if (!player.getInventory().add(powder)) player.drop(powder, false);
