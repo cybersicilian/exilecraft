@@ -121,6 +121,22 @@
   "thistle_leaf": ["232d1d", "33402a", "465637", "5d6e49", "788a5f"],
   "ghost": ["434850", "626970", "858c92", "aab0b4", "d0d5d6"],
   "nightglory": ["0b0f30", "131a50", "1d2977", "2c3d9c", "465bbd", "6f84d8"],
+  "coal": ["0e0e10", "18181c", "222228", "2e2e36", "48485a", "8c8ca6"],
+  "hematite": ["181416", "2c2628", "443a3c", "5e4e4e", "847070", "c4b4b4"],
+  "ochre_stain": ["5a2a10", "7a3c16", "9a5220", "b8692c", "d08a42", "e6b070"],
+  "native_copper": ["4a200e", "7a3818", "a2521f", "c66d2e", "e3934e", "fbc896"],
+  "malachite": ["0e2e1c", "164a2c", "1f6a3e", "2f8c52", "4fb070", "9ae0b0"],
+  "milky_quartz": ["6e6a64", "9a968e", "bcb8b0", "d8d5ce", "ebe9e4", "fbfaf7"],
+  "cinnabar": ["3a0606", "6a0c0a", "9a140e", "c8221a", "ee4a32", "ffa08a"],
+  "lazurite": ["0e1640", "172466", "213690", "2e4cba", "4a6ede", "98b4ff"],
+  "diamond": ["184a50", "27747c", "3fa4ac", "6ed2d6", "b2f2f0", "ffffff"],
+  "kimberlite": ["141a18", "1e2622", "29332e", "36423b", "46534b", "5a685e"],
+  "beryl": ["08321a", "0e5028", "16723a", "22984e", "46c470", "a0f0bc"],
+  "sphalerite": ["1e1208", "3a220c", "603812", "8c5418", "bc7e28", "f0c060"],
+  "pentlandite": ["2e2614", "4a3e20", "6a5a30", "8c7a44", "ae9c5e", "d6c890"],
+  "pyrrhotite": ["2a2418", "3e3624", "544a34", "6a5e44", "827458", "a49674"],
+  "smithsonite": ["2e5250", "467472", "64948e", "88b6ae", "b0d6cc", "e2f6f0"],
+  "limonite": ["3a1c0e", "5e2e16", "84441f", "a8602e", "c88448", "e4b07a"],
   "cinder_stem": ["120e0e", "1e1716", "2c221f", "3c2f2a"],
   "soul_flame": ["0e4850", "187680", "2aabb0", "62dbd6", "bdf8f0"],
   "soulwick_stalk": ["362c25", "4f4237", "6a5a4a", "867460", "a2907a"],
@@ -534,6 +550,40 @@
   {"name": "resonance_geode", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "_doc": "The geode by the Wake Road (designs_geode.py): Resonance crystal with its glow spent; scenery, mined for building.", "blocks": {"loot": "plain", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["minecraft:mineable/pickaxe"]}, "members": [
    {"out": "block/depleted_resonance_crystal", "block": "depleted_resonance_crystal", "draw": "depleted_resonance_crystal", "compare": "block/amethyst_block"},
    {"out": "block/depleted_resonance_cluster", "block": "depleted_resonance_cluster", "kind": "cluster", "draw": "depleted_resonance_cluster", "compare": "block/amethyst_cluster", "pbr": "none"}
+  ]},
+  {"name": "ore_overlays", "namespace": "seamlessores", "root": "mods/exile-core/src/main/resources/resourcepacks/ore_look", "pbr": "none", "_doc": "Every placed ore as its mineral on a clear ground (designs_ores.py): Seamless Ores lays them over each host rock, and tools/textures/ore_models.py gives the base ore blocks the same two layers. Both live in Exile Core's ore_look top pack, above every mod.", "members": [
+   {"out": "block/coal_overlay", "draw": "coal_overlay", "compare": "block/coal_ore"},
+   {"out": "block/iron_overlay", "draw": "iron_overlay", "compare": "block/iron_ore"},
+   {"out": "block/copper_overlay", "draw": "copper_overlay", "compare": "block/copper_ore"},
+   {"out": "block/gold_overlay", "draw": "gold_overlay", "compare": "block/gold_ore"},
+   {"out": "block/redstone_overlay", "draw": "redstone_overlay", "compare": "block/redstone_ore"},
+   {"out": "block/lapis_overlay", "draw": "lapis_overlay", "compare": "block/lapis_ore"},
+   {"out": "block/diamond_overlay", "draw": "diamond_overlay", "compare": "block/deepslate_diamond_ore"},
+   {"out": "block/emerald_overlay", "draw": "emerald_overlay", "compare": "block/emerald_ore"},
+   {"out": "block/zinc_overlay", "draw": "zinc_overlay"},
+   {"out": "block/oritech_nickel_overlay", "draw": "nickel_overlay"},
+   {"out": "block/quartz_overlay", "draw": "nether_quartz_overlay", "compare": "block/nether_quartz_ore"},
+   {"out": "block/nether_gold_overlay", "draw": "nether_gold_overlay", "compare": "block/nether_gold_ore"}
+  ]},
+  {"name": "iron_geode", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "_doc": "Kidney ore lining and iron roses: the iron geode. designs_ores.py; placed by datapacks/tools/gen_ores.py (GEODES). The druse mines to itself for building; the crystals give the ore (Silk Touch keeps them).", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/WildOres.java", "tags": ["minecraft:mineable/pickaxe", "minecraft:needs_stone_tool"], "drops": {"hematite_rose": {"item": "minecraft:raw_iron", "min": 1, "max": 2, "fortune": true}}}, "members": [
+   {"out": "block/hematite_druse", "block": "hematite_druse", "draw": "hematite_druse", "compare": "block/amethyst_block"},
+   {"out": "block/hematite_rose", "block": "hematite_rose", "kind": "cluster", "draw": "hematite_rose", "compare": "block/amethyst_cluster", "pbr": "none"}
+  ]},
+  {"name": "copper_geode", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "_doc": "Banded malachite lining and native copper twigs: the copper geode. designs_ores.py; placed by datapacks/tools/gen_ores.py (GEODES). The druse mines to itself for building; the crystals give the ore (Silk Touch keeps them).", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/WildOres.java", "tags": ["minecraft:mineable/pickaxe", "minecraft:needs_stone_tool"], "drops": {"native_copper": {"item": "minecraft:raw_copper", "min": 1, "max": 2, "fortune": true}}}, "members": [
+   {"out": "block/malachite_druse", "block": "malachite_druse", "draw": "malachite_druse", "compare": "block/amethyst_block"},
+   {"out": "block/native_copper", "block": "native_copper", "kind": "cluster", "draw": "native_copper", "compare": "block/amethyst_cluster", "pbr": "none"}
+  ]},
+  {"name": "gold_geode", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "_doc": "Milky quartz lining with gold flecks and wire gold: the gold geode. designs_ores.py; placed by datapacks/tools/gen_ores.py (GEODES). The druse mines to itself for building; the crystals give the ore (Silk Touch keeps them).", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/WildOres.java", "tags": ["minecraft:mineable/pickaxe", "minecraft:needs_iron_tool"], "drops": {"wire_gold": {"item": "minecraft:raw_gold", "min": 1, "max": 2, "fortune": true}}}, "members": [
+   {"out": "block/gold_quartz_druse", "block": "gold_quartz_druse", "draw": "gold_quartz_druse", "compare": "block/amethyst_block"},
+   {"out": "block/wire_gold", "block": "wire_gold", "kind": "cluster", "draw": "wire_gold", "compare": "block/amethyst_cluster", "pbr": "none"}
+  ]},
+  {"name": "tin_geode", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "_doc": "Cassiterite crust and tin-stone crystals: the tin geode. designs_ores.py; placed by datapacks/tools/gen_ores.py (GEODES). The druse mines to itself for building; the crystals give the ore (Silk Touch keeps them).", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/WildOres.java", "tags": ["minecraft:mineable/pickaxe", "minecraft:needs_stone_tool"], "drops": {"cassiterite_cluster": {"item": "chemlib:tin_oxide_dust", "min": 1, "max": 2, "fortune": true}}}, "members": [
+   {"out": "block/cassiterite_druse", "block": "cassiterite_druse", "draw": "cassiterite_druse", "compare": "block/amethyst_block"},
+   {"out": "block/cassiterite_cluster", "block": "cassiterite_cluster", "kind": "cluster", "draw": "cassiterite_cluster", "compare": "block/amethyst_cluster", "pbr": "none"}
+  ]},
+  {"name": "zinc_geode", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "_doc": "Smithsonite lining and amber sphalerite: the zinc geode. designs_ores.py; placed by datapacks/tools/gen_ores.py (GEODES). The druse mines to itself for building; the crystals give the ore (Silk Touch keeps them).", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/WildOres.java", "tags": ["minecraft:mineable/pickaxe", "minecraft:needs_stone_tool"], "drops": {"sphalerite_cluster": {"item": "create:raw_zinc", "min": 1, "max": 2, "fortune": true}}}, "members": [
+   {"out": "block/smithsonite_druse", "block": "smithsonite_druse", "draw": "smithsonite_druse", "compare": "block/amethyst_block"},
+   {"out": "block/sphalerite_cluster", "block": "sphalerite_cluster", "kind": "cluster", "draw": "sphalerite_cluster", "compare": "block/amethyst_cluster", "pbr": "none"}
   ]}
  ]
 }

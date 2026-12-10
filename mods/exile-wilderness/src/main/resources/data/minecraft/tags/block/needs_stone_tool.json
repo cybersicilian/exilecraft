@@ -1,5 +1,14 @@
 {
+  "replace": false,
   "values": [
-    "exile_wilderness:cassiterite_ore"
+    "exile_wilderness:cassiterite_ore",
+    "exile_wilderness:hematite_druse",
+    "exile_wilderness:hematite_rose",
+    "exile_wilderness:malachite_druse",
+    "exile_wilderness:native_copper",
+    "exile_wilderness:cassiterite_druse",
+    "exile_wilderness:cassiterite_cluster",
+    "exile_wilderness:smithsonite_druse",
+    "exile_wilderness:sphalerite_cluster"
   ]
 }

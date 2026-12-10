@@ -308,6 +308,36 @@ with the ore showing through. They are what a Satiscraftory miner is worth placi
 scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
 was cut (Ian, 2026-11-30).
 
+**Ore geodes (2026-12-09).** Ian: "let's have ore geodes and make ores look nicer; to help make things more
+aesthetic". Five metals have a geode of their own, vanilla's geode feature (`exile_ores:geode_<metal>`,
+`GEODES` in `datapacks/tools/gen_ores.py`) at the metal's depths, one chunk in 64 for each. The crust is smooth basalt
+over calcite, as the amethyst geode's, so a crust in a cave wall reads as a geode; the lining and crystals say which
+metal (Exile Wilderness's blocks, `WildOres.GEODES`, drawn in `tools/textures/designs_ores.py`):
+
+| Metal | Act | Height | Lining (druse) | Crystals | Crystals break into |
+|---|---|---|---|---|---|
+| Iron | 1 | -24 to 56 | Hematite druse (kidney ore) | Hematite rose | 1-2 raw iron |
+| Copper | 0 | -16 to 80 | Malachite druse (banded) | Native copper | 1-2 raw copper |
+| Gold | 2 | -56 to 16 | Gold quartz druse | Wire gold | 1-2 raw gold |
+| Tin | 1 | -8 to 64 | Cassiterite druse | Cassiterite cluster | 1-2 cassiterite dust |
+| Zinc | 1 | -16 to 48 | Smithsonite druse | Sphalerite cluster | 1-2 raw zinc |
+
+Crystals grow only beside the few lining blocks of the alternate layer (as amethyst grows off budding blocks), and
+nothing regrows, so a geode gives a handful of raw ore and a wall of building stone: a find for a player with a pick,
+not a mine. Deposits stay the miners' road. Fortune adds to a crystal; Silk Touch keeps it whole as decor. The druse
+mines to itself (the metal's own tool tier). Amethyst geodes are vanilla's, unchanged.
+
+**How ores look (2026-12-09).** Every placed ore is drawn as its real mineral, one overlay per ore on a clear ground
+(`designs_ores.py`): coal in glossy bedded lenses, iron in rusty nodules, copper as native copper twigs with
+malachite, gold as flakes in a milky quartz stringer, redstone as sharp rhombs, lapis as mottled lazurite with pyrite,
+diamond as octahedra in a dark kimberlite rind, emerald as prisms in calcite, zinc as amber sphalerite tetrahedra,
+nickel as bronze pentlandite grains, Nether quartz as white prisms, Nether gold as loose grains. Seamless Ores
+already draws each ore as host rock plus `seamlessores:block/<ore>_overlay`, so the one overlay restyles the ore in
+every country rock; `tools/textures/ore_models.py` gives the base blocks (stone, deepslate and netherrack ores,
+Create's zinc and Oritech's nickel, read from the ore table) the same two layers. Both are in Exile Core's `ore_look`
+top pack, above every mod whatever the load order. Tin stone and echo-bearing deepslate keep their own full textures,
+and Seamless has no host variants for them ([#3129](https://github.com/cybersicilian/exilecraft/issues/3129)). Not yet seen in a client: [#3128](https://github.com/cybersicilian/exilecraft/issues/3128).
+
 | Ore | Act | Height (blocks) | Vein size | Veins per chunk | Why there |
 |---|---|---|---|---|---|
 | Coal | 0 | 0 to 192, peak 96 | 17 | 18 | Fuel for the first fires and boilers; burning it pollutes |

@@ -43,6 +43,16 @@
     "exile_wilderness:petrified_wood_brick_wall",
     "exile_wilderness:petrified_wood_tile_stairs",
     "exile_wilderness:petrified_wood_tile_slab",
-    "exile_wilderness:petrified_wood_tile_wall"
+    "exile_wilderness:petrified_wood_tile_wall",
+    "exile_wilderness:hematite_druse",
+    "exile_wilderness:hematite_rose",
+    "exile_wilderness:malachite_druse",
+    "exile_wilderness:native_copper",
+    "exile_wilderness:gold_quartz_druse",
+    "exile_wilderness:wire_gold",
+    "exile_wilderness:cassiterite_druse",
+    "exile_wilderness:cassiterite_cluster",
+    "exile_wilderness:smithsonite_druse",
+    "exile_wilderness:sphalerite_cluster"
   ]
 }

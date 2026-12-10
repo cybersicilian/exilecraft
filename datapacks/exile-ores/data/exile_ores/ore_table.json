@@ -632,6 +632,62 @@
       "requires_mod": "tfmg"
     }
   ],
+  "geodes": [
+    {
+      "name": "iron",
+      "act": 1,
+      "lining": "exile_wilderness:hematite_druse",
+      "crystals": "exile_wilderness:hematite_rose",
+      "min_y": -24,
+      "max_y": 56,
+      "rarity": 64,
+      "requires_mods": []
+    },
+    {
+      "name": "copper",
+      "act": 0,
+      "lining": "exile_wilderness:malachite_druse",
+      "crystals": "exile_wilderness:native_copper",
+      "min_y": -16,
+      "max_y": 80,
+      "rarity": 64,
+      "requires_mods": []
+    },
+    {
+      "name": "gold",
+      "act": 2,
+      "lining": "exile_wilderness:gold_quartz_druse",
+      "crystals": "exile_wilderness:wire_gold",
+      "min_y": -56,
+      "max_y": 16,
+      "rarity": 64,
+      "requires_mods": []
+    },
+    {
+      "name": "tin",
+      "act": 1,
+      "lining": "exile_wilderness:cassiterite_druse",
+      "crystals": "exile_wilderness:cassiterite_cluster",
+      "min_y": -8,
+      "max_y": 64,
+      "rarity": 64,
+      "requires_mods": [
+        "chemlib"
+      ]
+    },
+    {
+      "name": "zinc",
+      "act": 1,
+      "lining": "exile_wilderness:smithsonite_druse",
+      "crystals": "exile_wilderness:sphalerite_cluster",
+      "min_y": -16,
+      "max_y": 48,
+      "rarity": 64,
+      "requires_mods": [
+        "create"
+      ]
+    }
+  ],
   "removed_vanilla_features": [
     "minecraft:ore_coal_upper",
     "minecraft:ore_coal_lower",

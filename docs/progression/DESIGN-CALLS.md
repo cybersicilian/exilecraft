@@ -11589,3 +11589,24 @@ The family manifest (`exile_core/exile/families/pack.json`) now lists both famil
   which kinds take it, so the variants are the three kinds (flask, draught, coating), each member proved by that rule.
   Splash and lingering fit draughts only: a flask or coating that is thrown would be a draught, so those are cut. A
   new effect needs no manifest row.
+
+## Ore geodes and how ores look (2026-12-09, agent defaults)
+
+Ian: "let's have ore geodes and make ores look nicer; to help make things more aesthetic." Built in
+docs/worldgen.md § Ores (Ore geodes, How ores look).
+
+1. **Which metals get a geode:** iron, copper, gold, tin and zinc, the hand-mined metals of Acts 0 to 2. Coal, redstone,
+   lapis and diamond don't grow in vugs; gems keep their own homes (gems.md); the late metals are the miners'. Each
+   geode's lining and crystals are that metal's real vug minerals (kidney ore and an iron rose; malachite and native
+   copper; gold quartz and wire gold; cassiterite; smithsonite and sphalerite), so the metal reads before the colour.
+2. **Verb (rules 2, 12):** a geode is a find, not a mine. Crystals grow only beside the 8% "alternate" lining blocks, as
+   amethyst's grow off budding blocks, and nothing regrows (rule 5): about 15 crystals, 1-2 raw ore each. Deposits stay
+   the bulk road. The druse is a building stone that mines to itself, so the find also furnishes a room.
+3. **Rarity:** one chunk in 64 per metal, about one geode in 13 chunks in all (vanilla's amethyst is one in 24); every
+   ring, since the tool tier and Mining gate them as they gate the ore. Options were: (a) every ring; (b) the deposits'
+   Frontier-and-out rule. Default applied: (a), they're small and hand-scale.
+4. **Ore look:** every placed ore redrawn as its mineral on one overlay, which Seamless Ores lays over each host rock,
+   and the base blocks take the same two layers (tools/textures/ore_models.py). Shipped in a Core top pack, so no
+   load-order change. Tin stone and echo deepslate keep their full textures; giving them Seamless host variants is [#3129](https://github.com/cybersicilian/exilecraft/issues/3129); the in-game check is [#3128](https://github.com/cybersicilian/exilecraft/issues/3128).
+5. **Crystals as AmethystClusterBlock** (the Wake Road geode's precedent): a projectile striking one chimes as amethyst
+   does. Accepted for now; a quiet cluster class is a small follow-up if it grates.

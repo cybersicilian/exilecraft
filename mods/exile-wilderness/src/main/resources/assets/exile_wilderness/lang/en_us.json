@@ -600,5 +600,15 @@
   "landmark.exile_wilderness.workshop_ruin": "Workshop Ruin",
   "biome.exile_wilderness.krummholz": "Krummholz",
   "biome.exile_wilderness.alpine_tundra": "Alpine Tundra",
-  "biome.exile_wilderness.summit_scree": "Summit Scree"
+  "biome.exile_wilderness.summit_scree": "Summit Scree",
+  "block.exile_wilderness.hematite_druse": "Hematite Druse",
+  "block.exile_wilderness.hematite_rose": "Hematite Rose",
+  "block.exile_wilderness.malachite_druse": "Malachite Druse",
+  "block.exile_wilderness.native_copper": "Native Copper",
+  "block.exile_wilderness.gold_quartz_druse": "Gold Quartz Druse",
+  "block.exile_wilderness.wire_gold": "Wire Gold",
+  "block.exile_wilderness.cassiterite_druse": "Cassiterite Druse",
+  "block.exile_wilderness.cassiterite_cluster": "Cassiterite Cluster",
+  "block.exile_wilderness.smithsonite_druse": "Smithsonite Druse",
+  "block.exile_wilderness.sphalerite_cluster": "Sphalerite Cluster"
 }

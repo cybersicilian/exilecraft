@@ -9,7 +9,8 @@ Spec ("blocks" in a family):
   loot        "breaker:<item tag>" (drops only with that tool, as Foundry stone) or "plain"
   tags        block tags every block of the family joins (e.g. the Foundry's unbreakable set, mineable/pickaxe)
   shapes      {base block id: shape prefix}: <prefix>_stairs, <prefix>_slab, <prefix>_wall, textured like the base
-  drops       {block id: other id}: drops the other unless mined with Silk Touch (stone -> cobbled)
+  drops       {block id: other id}: drops the other unless mined with Silk Touch (stone -> cobbled); or {block id:
+              {"item": any id, "min", "max", "fortune"}} for a block that breaks into an item (crystals into raw ore)
   silk        {block id: other id}: what Silk Touch gives instead of the block itself (a find that must not be re-placed)
   smelting    {input id: output id}
   mossy       {mossy id: base id}: base + moss block, shapeless
@@ -140,6 +141,20 @@ def wall_state(ns, bid):
 
 # ---------------------------------------------------------------- loot
 
+def drop_entry(ns, drop):
+    """What a block drops without Silk Touch: a block id of this family, or {"item": any id, "min", "max",
+    "fortune"} for a find that breaks into something else (a geode's crystals into raw ore)."""
+    if isinstance(drop, str):
+        return {"type": "minecraft:item", "name": f"{ns}:{drop}"}
+    fns = [{"function": "minecraft:set_count", "add": False,
+            "count": {"type": "minecraft:uniform", "min": drop.get("min", 1), "max": drop.get("max", 1)}}]
+    if drop.get("fortune"):
+        fns.append({"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune",
+                    "formula": "minecraft:ore_drops"})
+    fns.append({"function": "minecraft:explosion_decay"})
+    return {"type": "minecraft:item", "name": drop["item"], "functions": fns}
+
+
 def loot(ns, bid, rule, drop=None, slab=False, silk=None):
     entry = {"type": "minecraft:item", "name": f"{ns}:{silk or bid}"}
     if slab:
@@ -148,8 +163,7 @@ def loot(ns, bid, rule, drop=None, slab=False, silk=None):
              "properties": {"type": "double"}}]}]
     entries = [entry]
     if drop:
-        entries = [{"type": "minecraft:alternatives", "children": [
-            dict(entry, conditions=[SILK]), {"type": "minecraft:item", "name": f"{ns}:{drop}"}]}]
+        entries = [{"type": "minecraft:alternatives", "children": [dict(entry, conditions=[SILK]), drop_entry(ns, drop)]}]
     conditions = [{"condition": "minecraft:survives_explosion"}]
     if rule.startswith("breaker:"):
         breaker = rule[len("breaker:"):]

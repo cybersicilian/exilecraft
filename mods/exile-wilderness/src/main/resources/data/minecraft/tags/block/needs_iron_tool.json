@@ -1,5 +1,8 @@
 {
+  "replace": false,
   "values": [
-    "exile_wilderness:mantle_seam"
+    "exile_wilderness:mantle_seam",
+    "exile_wilderness:gold_quartz_druse",
+    "exile_wilderness:wire_gold"
   ]
 }

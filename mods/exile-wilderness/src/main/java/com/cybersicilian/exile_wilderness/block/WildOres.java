@@ -2,9 +2,13 @@ package com.cybersicilian.exile_wilderness.block;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -17,6 +21,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * The rubber log is the jungle's rubber tree (#7): tapped with a bowl for latex from Act 0.
  * Enderite-bearing end stone is the Act 8 gear metal (#1073): outer-End ore that breaks into raw enderite, smelted to
  * the ingot Exile Tinkers forges into its Displace heads.
+ * The ore geodes (Ian, 2026-12-09, "let's have ore geodes"): five metals each have a vug lined with their own druse,
+ * a building stone that mines to itself, and grow their own crystals, which break into the metal's raw ore (Silk Touch
+ * keeps them as decor). Placed by datapacks/tools/gen_ores.py (GEODES); its list must match {@link #GEODES}.
  */
 public final class WildOres {
     public static final DeferredBlock<Block> CASSITERITE_ORE = WildBlocks.BLOCKS.register("cassiterite_ore",
@@ -33,6 +40,37 @@ public final class WildOres {
             new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL));   // the bowl it was tapped into comes back (#2618)
     public static final DeferredBlock<FumaroleBlock> FUMAROLE = WildBlocks.BLOCKS.register("fumarole",
             () -> new FumaroleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF)));
+
+    /** Geode linings and crystals by metal: iron, copper, gold, tin, zinc (gen_ores.py GEODES, same order). */
+    public static final DeferredBlock<Block> HEMATITE_DRUSE = druse("hematite_druse", MapColor.TERRACOTTA_BLACK, SoundType.STONE);
+    public static final DeferredBlock<AmethystClusterBlock> HEMATITE_ROSE = crystals("hematite_rose", MapColor.COLOR_GRAY, SoundType.METAL);
+    public static final DeferredBlock<Block> MALACHITE_DRUSE = druse("malachite_druse", MapColor.COLOR_GREEN, SoundType.CALCITE);
+    public static final DeferredBlock<AmethystClusterBlock> NATIVE_COPPER = crystals("native_copper", MapColor.COLOR_ORANGE, SoundType.COPPER);
+    public static final DeferredBlock<Block> GOLD_QUARTZ_DRUSE = druse("gold_quartz_druse", MapColor.QUARTZ, SoundType.CALCITE);
+    public static final DeferredBlock<AmethystClusterBlock> WIRE_GOLD = crystals("wire_gold", MapColor.GOLD, SoundType.METAL);
+    public static final DeferredBlock<Block> CASSITERITE_DRUSE = druse("cassiterite_druse", MapColor.TERRACOTTA_BROWN, SoundType.STONE);
+    public static final DeferredBlock<AmethystClusterBlock> CASSITERITE_CLUSTER = crystals("cassiterite_cluster", MapColor.TERRACOTTA_BROWN, SoundType.STONE);
+    public static final DeferredBlock<Block> SMITHSONITE_DRUSE = druse("smithsonite_druse", MapColor.COLOR_LIGHT_BLUE, SoundType.CALCITE);
+    public static final DeferredBlock<AmethystClusterBlock> SPHALERITE_CLUSTER = crystals("sphalerite_cluster", MapColor.TERRACOTTA_ORANGE, SoundType.STONE);
+    public static final java.util.List<String> GEODES = java.util.List.of(
+            "hematite_druse", "hematite_rose", "malachite_druse", "native_copper", "gold_quartz_druse", "wire_gold",
+            "cassiterite_druse", "cassiterite_cluster", "smithsonite_druse", "sphalerite_cluster");
+
+    private static DeferredBlock<Block> druse(String id, MapColor color, SoundType sound) {
+        DeferredBlock<Block> block = WildBlocks.BLOCKS.register(id, () -> new Block(BlockBehaviour.Properties.of()
+                .mapColor(color).strength(1.5F, 6.0F).sound(sound).requiresCorrectToolForDrops()));
+        WildBlocks.ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
+    /** As vanilla's amethyst cluster (stands out from the face it grows on), without its glow. */
+    private static DeferredBlock<AmethystClusterBlock> crystals(String id, MapColor color, SoundType sound) {
+        DeferredBlock<AmethystClusterBlock> block = WildBlocks.BLOCKS.register(id, () -> new AmethystClusterBlock(7.0F, 3.0F,
+                BlockBehaviour.Properties.of().mapColor(color).forceSolidOn().noOcclusion().strength(1.5F)
+                        .sound(sound).requiresCorrectToolForDrops().pushReaction(PushReaction.DESTROY)));
+        WildBlocks.ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
 
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(CASSITERITE_ORE);

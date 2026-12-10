@@ -343,6 +343,63 @@ w("exile_ores/worldgen/placed_feature/ore_samples.json", {"neoforge:conditions":
 w("exile_ores/neoforge/biome_modifier/add_ore_samples.json", {"neoforge:conditions": sc,
   "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
   "features": "exile_ores:ore_samples", "step": "vegetal_decoration"})
+# Ore geodes (Ian, 2026-12-09: "let's have ore geodes and make ores look nicer"). Vanilla's geode feature, the crust and
+# the calcite under it as the amethyst geode's (so a crust in a cave wall reads as a geode), lined with the metal's own
+# druse and grown with its own crystals (Exile Wilderness's blocks, WildOres.GEODES, drawn in designs_ores.py), at the
+# metal's own depths. Crystals grow only beside the few lining blocks of the alternate layer, as amethyst's grow off its
+# budding blocks, and nothing regrows: a geode is a find worth a handful of raw ore and a wall of building stone, not a
+# deposit (those stay the miners', above). name, act, druse, crystals, min y, max y, condition mods.
+GEODE_RARITY = 64   # one try per 64 chunks for each metal; five metals, about one geode in 13 chunks in all
+GEODES = [
+ ("iron",   1, "hematite_druse",    "hematite_rose",       -24, 56, []),
+ ("copper", 0, "malachite_druse",   "native_copper",       -16, 80, []),
+ ("gold",   2, "gold_quartz_druse", "wire_gold",           -56, 16, []),
+ ("tin",    1, "cassiterite_druse", "cassiterite_cluster",  -8, 64, ["chemlib"]),
+ ("zinc",   1, "smithsonite_druse", "sphalerite_cluster",  -16, 48, ["create"]),
+]
+with open(f"{root}/mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/WildOres.java") as f:
+    java_geodes = re.findall(r'"(\w+)"', re.search(r"GEODES = java\.util\.List\.of\(([^)]*)\)", f.read()).group(1))
+assert java_geodes == [b for g in GEODES for b in g[2:4]], f"WildOres.GEODES {java_geodes} != gen_ores GEODES"
+
+
+def state(block, **props):
+    return {"type": "minecraft:simple_state_provider", "state": {"Name": block, **({"Properties": props} if props else {})}}
+
+
+geodes = []
+for name, act, druse, crystal, lo, hi, mods in GEODES:
+    c = [{"type": "neoforge:mod_loaded", "modid": m} for m in ["exile_wilderness"] + mods]
+    lining = f"exile_wilderness:{druse}"
+    w(f"exile_ores/worldgen/configured_feature/geode_{name}.json", {"neoforge:conditions": c, "type": "minecraft:geode",
+      "config": {
+          "blocks": {"filling_provider": state("minecraft:air"), "inner_layer_provider": state(lining),
+                     "alternate_inner_layer_provider": state(lining),
+                     "middle_layer_provider": state("minecraft:calcite"),
+                     "outer_layer_provider": state("minecraft:smooth_basalt"),
+                     "inner_placements": [{"Name": f"exile_wilderness:{crystal}",
+                                           "Properties": {"facing": "up", "waterlogged": "false"}}],
+                     "cannot_replace": "#minecraft:features_cannot_replace",
+                     "invalid_blocks": "#minecraft:geode_invalid_blocks"},
+          "layers": {"filling": 1.7, "inner_layer": 2.2, "middle_layer": 3.2, "outer_layer": 4.2},
+          "crack": {"generate_crack_chance": 0.95, "base_crack_size": 2.0, "crack_point_offset": 2},
+          "use_potential_placements_chance": 0.35, "use_alternate_layer0_chance": 0.083,
+          "placements_require_layer0_alternate": True,
+          "outer_wall_distance": {"type": "minecraft:uniform", "min_inclusive": 4, "max_inclusive": 6},
+          "distribution_points": {"type": "minecraft:uniform", "min_inclusive": 3, "max_inclusive": 4},
+          "point_offset": {"type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 2},
+          "min_gen_offset": -16, "max_gen_offset": 16, "noise_multiplier": 0.05, "invalid_blocks_threshold": 1}})
+    w(f"exile_ores/worldgen/placed_feature/geode_{name}.json", {"neoforge:conditions": c,
+      "feature": f"exile_ores:geode_{name}", "placement": [
+          {"type": "minecraft:rarity_filter", "chance": GEODE_RARITY}, {"type": "minecraft:in_square"},
+          {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+              "min_inclusive": {"absolute": lo}, "max_inclusive": {"absolute": hi}}},
+          {"type": "minecraft:biome"}]})
+    # Vanilla places its amethyst geode in local_modifications, after the carvers: the crust can open on a cave.
+    w(f"exile_ores/neoforge/biome_modifier/add_geode_{name}.json", {"neoforge:conditions": c,
+      "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
+      "features": f"exile_ores:geode_{name}", "step": "local_modifications"})
+    geodes.append({"name": name, "act": act, "lining": lining, "crystals": f"exile_wilderness:{crystal}",
+                   "min_y": lo, "max_y": hi, "rarity": GEODE_RARITY, "requires_mods": mods})
 # Act 3 drive shards come from mining real ore far out (#1116, #1271). They came from Resource Node harvests until
 # Resource Nodes was cut (Ian, 2026-11-30); now any Overworld ore block broken in the Frontier ring or beyond, by hand
 # or by a Create drill, turns one up one time in SHARD_ODDS. exile_wilderness:ring reads the block's own position.
@@ -372,4 +429,5 @@ w("exile_ores/ore_table.json", {"_comment": "Generated by datapacks/tools/gen_or
   "stones": [{"name": n, "act": a, "block": b, "min_y": lo, "max_y": hi, "size": sz, "count": ct, "biomes": bi, "requires_mod": c}
              for n, a, b, lo, hi, sz, ct, bi, c in STONES],
   "deposits": deposits,
+  "geodes": geodes,
   "removed_vanilla_features": [f"minecraft:{v}" for v in VANILLA + VANILLA_NETHER]})
