@@ -1,0 +1,90 @@
+{
+ "_doc": "What each goad-hand clip throws off (anim_fx.py bakes it in); the Leviathan's own particles. Seconds; points are model pixels from each bone's pivot.",
+ "points": {
+  "tips": {
+   "goad_tips": [
+    0,
+    0.5,
+    0
+   ]
+  },
+  "feet": {
+   "shin_l": [
+    0,
+    -5.5,
+    0
+   ],
+   "shin_r": [
+    0,
+    -5.5,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "walk": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.5,
+    "pitch": 0.8
+   },
+   {
+    "t": 0.5,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.5,
+    "pitch": 0.75
+   }
+  ],
+  "attack": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.chain.place",
+    "volume": 0.7,
+    "pitch": 1.2
+   },
+   {
+    "t": 0.56,
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "volume": 0.6,
+    "pitch": 1.8,
+    "note": "the goad's arc"
+   },
+   {
+    "t": [
+     0.52,
+     0.72
+    ],
+    "every": 0.05,
+    "particle": "exile_frontier:sapper_leviathan/goad_spark",
+    "from": "tips",
+    "count": 2,
+    "spread": 0.05,
+    "speed": 0.08
+   }
+  ],
+  "death": [
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 0.5,
+    "pitch": 1.4
+   },
+   {
+    "t": 0.75,
+    "sound": "minecraft:block.chain.break",
+    "volume": 0.8,
+    "pitch": 0.9
+   },
+   {
+    "t": 0.75,
+    "particle": "exile_frontier:sapper_leviathan/grit",
+    "from": "feet",
+    "ground": 1,
+    "count": 4,
+    "spread": 0.3,
+    "speed": 0.05
+   }
+  ]
+ }
+}

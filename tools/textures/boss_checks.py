@@ -78,6 +78,8 @@ FIGHTS = {
 }
 # A projectile, an add or a summoned piece, not a boss with a body to break: only checked for collisions.
 ADDS = {"orrery_planet", "loose_storm", "tolling_bell", "egg_sac", "lay_brother", "gel_cork"}
+# The Act 9 trio's adds (#2101): one hit kills or downs each, so nothing on them breaks first.
+ADDS |= {"plate_louse", "goad_hand", "rigger", "merlin"}
 # Overlap past what is allowed that still counts as none (a tenth of a pixel, unseen at any size): rounding, a graze.
 EPS = 0.1
 

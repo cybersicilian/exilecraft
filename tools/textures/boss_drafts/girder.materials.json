@@ -1,0 +1,18 @@
+{
+ "girder_beam": {
+  "material": "steel",
+  "finish": [
+   "rivets",
+   "worn"
+  ]
+ },
+ "girder_ends": {
+  "material": "sunwort",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "girder_shackle": {
+  "material": "chrome"
+ }
+}

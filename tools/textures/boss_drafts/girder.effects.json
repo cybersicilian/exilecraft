@@ -1,0 +1,39 @@
+{
+ "_doc": "What the girder's flight throws off each loop: sand shaken off its flanges (the Foreman's own).",
+ "points": {
+  "ends": {
+   "girder_ends": [
+    0,
+    -8,
+    30
+   ]
+  },
+  "front": {
+   "girder_ends": [
+    0,
+    -8,
+    -30
+   ]
+  }
+ },
+ "clips": {
+  "flight": [
+   {
+    "t": 0.0,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "ends",
+    "count": 2,
+    "spread": 0.3,
+    "speed": 0.02
+   },
+   {
+    "t": 1.0,
+    "particle": "exile_frontier:crane_foreman/sand",
+    "from": "front",
+    "count": 2,
+    "spread": 0.3,
+    "speed": 0.02
+   }
+  ]
+ }
+}

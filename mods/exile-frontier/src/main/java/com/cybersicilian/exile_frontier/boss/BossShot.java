@@ -23,8 +23,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * entity type ({@code geo/entity/<type>.geo.json}, built by {@code tools/textures/bosses.py} from
  * {@code boss_drafts/<type>_rig.py}), its nose toward the model's front (-z, as every boss model faces), and it plays
  * its looping {@code flight} clip the whole way. A shot with more than one look (the Matriarch's venom or web) shows
- * the bone {@code look_<n>} for its {@link #look()} and hides the others. Subclasses keep their own flight (gravity,
- * life) and hits.
+ * the bone {@code look_<n>} for its {@link #look()} and hides the others. Its flight clip may throw a trail from its
+ * boss's particle set ({@link BossFx}, client side). Subclasses keep their own flight (gravity, life), hits and the
+ * splash where they land.
  */
 public abstract class BossShot extends ThrowableProjectile implements GeoEntity {
     private static final EntityDataAccessor<Byte> LOOK = SynchedEntityData.defineId(BossShot.class, EntityDataSerializers.BYTE);
@@ -68,7 +69,10 @@ public abstract class BossShot extends ThrowableProjectile implements GeoEntity 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         String model = BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
         RawAnimation flight = RawAnimation.begin().thenLoop("animation." + model + ".flight");
-        controllers.add(new AnimationController<>(this, "flight", 0, state -> state.setAndContinue(flight)));
+        AnimationController<BossShot> controller = new AnimationController<>(this, "flight", 0,
+                state -> state.setAndContinue(flight));
+        // its trail, if its flight clip throws one (boss_drafts/<model>.effects.json, from its boss's particle set)
+        controllers.add(BossFx.on(controller));
     }
 
     @Override

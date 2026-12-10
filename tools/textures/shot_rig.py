@@ -34,15 +34,22 @@ def key(t: float, pose: Pose, ease: str = "linear") -> dict:
     return {"t": t, "ease": ease, "pose": pose}
 
 
-def write(here: str, model: str, bones: list[dict], materials: dict, flight: dict, springs: dict | None = None) -> None:
-    """Writes ``<model>.geo.json`` (culling bounds of a block round the origin), ``<model>.materials.json`` (its bones'
-    looks, added to its boss's) and ``<model>.choreo.json`` (its looping ``flight`` clip: length and keys or tracks)."""
+def write(here: str, model: str, bones: list[dict], materials: dict, flight: dict, springs: dict | None = None,
+          effects: dict | None = None, bounds: float = 2) -> None:
+    """Writes ``<model>.geo.json`` (culling bounds ``bounds`` blocks across round the origin: 2 unless the shot is
+    longer, as a girder is), ``<model>.materials.json`` (its bones' looks, added to its boss's),
+    ``<model>.choreo.json`` (its looping ``flight`` clip: length and keys or tracks) and, given ``effects``,
+    ``<model>.effects.json``: what the ``flight`` clip throws off each loop (a trail from its boss's particle set), in
+    ``anim_fx.py``'s form. ``BossShot`` plays them through ``BossFx``; the splash where it lands is its entity's."""
     geo = {"format_version": "1.12.0", "minecraft:geometry": [{
         "description": {"identifier": f"geometry.exile_frontier.{model}", "texture_width": 64, "texture_height": 64,
-                        "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, 0, 0]},
+                        "visible_bounds_width": bounds, "visible_bounds_height": bounds, "visible_bounds_offset": [0, 0, 0]},
         "bones": bones}]}
     choreo = {"model": model, "fps": 20, "springs": springs or {}, "clips": {"flight": {"loop": True, **flight}}}
-    for suffix, data in ((".geo.json", geo), (".materials.json", materials), (".choreo.json", choreo)):
+    files = [(".geo.json", geo), (".materials.json", materials), (".choreo.json", choreo)]
+    if effects:
+        files.append((".effects.json", effects))
+    for suffix, data in files:
         with open(os.path.join(here, model + suffix), "w") as f:
             f.write(json.dumps(data, indent=1) + "\n")
         print("wrote", model + suffix)

@@ -1,0 +1,118 @@
+{
+ "_doc": "What each merlin clip throws off (anim_fx.py bakes it in); the Harrier's own particles. Seconds; points are model pixels from each bone's pivot.",
+ "points": {
+  "beak": {
+   "beak": [
+    0,
+    0,
+    -1.5
+   ]
+  },
+  "vent": {
+   "body": [
+    0,
+    0,
+    3
+   ]
+  },
+  "tail": {
+   "tail": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": [
+     0.0,
+     0.875
+    ],
+    "every": 0.125,
+    "sound": "minecraft:entity.phantom.flap",
+    "volume": 0.15,
+    "pitch": 2.0
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:iron_harrier/soot",
+    "from": "vent",
+    "count": 1,
+    "speed": 0.01
+   }
+  ],
+  "fly": [
+   {
+    "t": [
+     0.0,
+     0.75
+    ],
+    "every": 0.25,
+    "sound": "minecraft:entity.phantom.flap",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "t": [
+     0.0,
+     0.5
+    ],
+    "every": 0.5,
+    "particle": "exile_frontier:iron_harrier/soot",
+    "from": "vent",
+    "count": 1,
+    "speed": 0.01
+   }
+  ],
+  "attack": [
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.anvil.place",
+    "volume": 0.3,
+    "pitch": 2.0,
+    "note": "the peck"
+   },
+   {
+    "t": 0.3,
+    "particle": "exile_frontier:iron_harrier/spark",
+    "from": "beak",
+    "count": 4,
+    "spread": 0.03,
+    "speed": 0.1
+   }
+  ],
+  "death": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.chain.fall",
+    "volume": 0.5,
+    "pitch": 1.8
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:iron_harrier/soot",
+    "from": "vent",
+    "count": 5,
+    "spread": 0.1,
+    "speed": 0.04
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:iron_harrier/thread",
+    "from": "tail",
+    "count": 3,
+    "spread": 0.1,
+    "speed": 0.03
+   },
+   {
+    "t": 0.15,
+    "particle": "exile_frontier:iron_harrier/spark",
+    "from": "vent",
+    "count": 3,
+    "speed": 0.08
+   }
+  ]
+ }
+}

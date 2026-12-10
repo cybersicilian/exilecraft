@@ -1,0 +1,113 @@
+{
+ "model": "gorge_clod",
+ "fps": 20,
+ "springs": {},
+ "clips": {
+  "flight": {
+   "loop": true,
+   "length": 0.8,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "linear",
+     "pose": {
+      "clod_tumble": {
+       "rotation": [
+        0.0,
+        0,
+        0.0
+       ]
+      },
+      "clod_bile": {
+       "scale": [
+        1.05,
+        1.05,
+        0.9
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.2,
+     "ease": "linear",
+     "pose": {
+      "clod_tumble": {
+       "rotation": [
+        90.0,
+        0,
+        15.0
+       ]
+      },
+      "clod_bile": {
+       "scale": [
+        0.9,
+        0.9,
+        1.15
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "linear",
+     "pose": {
+      "clod_tumble": {
+       "rotation": [
+        180.0,
+        0,
+        30.0
+       ]
+      },
+      "clod_bile": {
+       "scale": [
+        1.05,
+        1.05,
+        0.9
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.6000000000000001,
+     "ease": "linear",
+     "pose": {
+      "clod_tumble": {
+       "rotation": [
+        270.0,
+        0,
+        45.0
+       ]
+      },
+      "clod_bile": {
+       "scale": [
+        0.9,
+        0.9,
+        1.15
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.8,
+     "ease": "linear",
+     "pose": {
+      "clod_tumble": {
+       "rotation": [
+        360.0,
+        0,
+        60.0
+       ]
+      },
+      "clod_bile": {
+       "scale": [
+        1.05,
+        1.05,
+        0.9
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

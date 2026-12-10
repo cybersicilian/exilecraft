@@ -1,0 +1,120 @@
+{
+ "_doc": "What each rigger clip throws off (anim_fx.py bakes it in); the Foreman's own particles. Seconds; points are model pixels from each bone's pivot.",
+ "points": {
+  "jaw": {
+   "spanner": [
+    0,
+    -6,
+    0
+   ]
+  },
+  "stack": {
+   "head": [
+    0,
+    4.5,
+    1
+   ]
+  },
+  "hose": {
+   "hose": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "clips": {
+  "walk": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.35,
+    "pitch": 1.6
+   },
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.35,
+    "pitch": 1.5
+   }
+  ],
+  "idle": [
+   {
+    "t": 2.0,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "stack",
+    "count": 1,
+    "spread": 0.02,
+    "up": 0.04
+   }
+  ],
+  "climb": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.4,
+    "pitch": 1.3
+   },
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.chain.step",
+    "volume": 0.4,
+    "pitch": 1.4
+   }
+  ],
+  "attack": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.iron_trapdoor.open",
+    "volume": 0.5,
+    "pitch": 1.8
+   },
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 0.4,
+    "pitch": 1.9,
+    "note": "the wrench"
+   },
+   {
+    "t": 0.4,
+    "particle": "exile_frontier:crane_foreman/spark",
+    "from": "jaw",
+    "count": 5,
+    "spread": 0.05,
+    "speed": 0.12
+   }
+  ],
+  "death": [
+   {
+    "t": 0.05,
+    "sound": "minecraft:entity.iron_golem.death",
+    "volume": 0.5,
+    "pitch": 2.0
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crane_foreman/steam",
+    "from": "stack",
+    "count": 6,
+    "spread": 0.1,
+    "speed": 0.05,
+    "up": 0.06
+   },
+   {
+    "t": 0.55,
+    "sound": "minecraft:block.anvil.place",
+    "volume": 0.5,
+    "pitch": 1.6
+   },
+   {
+    "t": 0.55,
+    "particle": "exile_frontier:crane_foreman/oil",
+    "from": "hose",
+    "count": 4,
+    "spread": 0.1,
+    "speed": 0.06
+   }
+  ]
+ }
+}

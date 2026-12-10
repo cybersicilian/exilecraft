@@ -1,6 +1,6 @@
 {
  "_doc": "The Iron Harrier's own particles (#2079): the ornithopter's matter, apart from the Foreman's steam and the Leviathan's spoil. Feathers of engine soot, threads off a rent sail, steel-white sparks off its beak, bomb smoke and the flak burst, dust under its beats, and Dissonant's blue afterburner flame. Each is exile_frontier:iron_harrier/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/iron_harrier/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/iron_harrier.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
- "models": ["iron_harrier"],
+ "models": ["iron_harrier", "merlin", "harrier_bomb"],
  "particles": {
   "soot": {
    "_doc": "Engine soot from its vents and its horn: a dark feather of smoke that thins as it trails.",

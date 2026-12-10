@@ -1,6 +1,6 @@
 {
  "_doc": "The Sapper Leviathan's own particles (#2079): the living sapper's matter, apart from every other boss's earth and blood. Clods of steppe spoil it throws up and their dun dust, grit of bronze ground off its plates, the yellow bile it retches, its dark blood where a seam splits, the goad's blue Resonance arc and the broken chain's orange sparks. Each is exile_frontier:sapper_leviathan/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/sapper_leviathan/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/sapper_leviathan.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
- "models": ["sapper_leviathan"],
+ "models": ["sapper_leviathan", "plate_louse", "goad_hand", "gorge_clod"],
  "particles": {
   "spoil": {
    "_doc": "A clod of steppe earth thrown up by a breach or a dive: dark peat that tumbles, falls and lands.",

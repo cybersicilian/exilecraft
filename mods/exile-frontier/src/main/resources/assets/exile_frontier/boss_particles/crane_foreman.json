@@ -1,6 +1,6 @@
 {
  "_doc": "The Crane Foreman's own particles (#2079): the steam crane's matter, apart from the Foundry Keeper's iron heat and the Slag Regent's slag. Ram steam, thrown sand, the cutting torch's blue-hearted flame and the scorch it leaves, welding sparks, amber hydraulic spit from a cut hose, black oil, and embers falling from the belly furnace. Each is exile_frontier:crane_foreman/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/crane_foreman/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/crane_foreman.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
- "models": ["crane_foreman"],
+ "models": ["crane_foreman", "rigger", "girder"],
  "particles": {
   "steam": {
    "_doc": "A ram's breath: a white billow that hisses out, rises and spreads.",

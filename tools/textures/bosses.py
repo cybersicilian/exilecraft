@@ -210,6 +210,15 @@ CRACKS["crucible_wyrm"] = {"zones": [f"bead_{i:02d}_shell" for i in range(1, 19)
 SHOTS["crucible_wyrm"] = ["kiln_glob"]
 # Its ram and its kill coil the chain tight, bead on bead by design: turning a collar clear jolts it a frame (anim_audit).
 UNCLIP_SKIP.setdefault("crucible_wyrm", set()).update({"gate_ram", "finisher_kill"})
+# The Act 9 trio's adds and shots (#2101), each drafted by its own ``<model>_rig.py`` in its boss's palette: the
+# Leviathan's plate louse and goad-hand (the hangar's muster) and its retched gorge clod; the Foreman's rigger and the
+# girder its hook drops; the Harrier's merlin and its finned bomb.
+BOSSES["sapper_leviathan"] += ["plate_louse", "goad_hand"]
+SHOTS["sapper_leviathan"] = ["gorge_clod"]
+BOSSES["crane_foreman"] += ["rigger"]
+SHOTS["crane_foreman"] = ["girder"]
+BOSSES["iron_harrier"] += ["merlin"]
+SHOTS["iron_harrier"] = ["harrier_bomb"]
 # The Arc Tyrant (docs/bosses/18-arc-tyrant.md, #3105): its forearms break to stumps, its coil and its crown's eight
 # segments crack by their own hits; its arcs are drawn lines, not shots.
 BOSSES["arc_tyrant"] = ["arc_tyrant"]
