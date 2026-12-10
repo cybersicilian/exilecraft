@@ -1,5 +1,5 @@
 {
-  "_note": "The joinery's ladder (docs/crafting-stations.md): general crafting, so a tiered grid (Ian, 2026-12-03: \"the crafting grid can still be used, it's just for these artisinal processes, I want something else\"). A tier's ring is the grid side the bench works to; inlaid cells past it lie idle until the tier stands. Tier 2 is the same workbench in its dedicated workroom with a carpenter's table at hand (Chipped's; the vanilla grindstone is cut, #2415); the grand assembly table works as tier 3 until a Create press and deployer touch it (#723's multiblock cap). Parts are kinds of the joinery workshop domain (tags exile_core:workshop/joinery/<kind>); the workroom is exile_core:workroom/joinery.",
+  "_note": "The joinery's ladder (docs/crafting-stations.md): general crafting, so a tiered grid (Ian, 2026-12-03: \"the crafting grid can still be used, it's just for these artisinal processes, I want something else\"). A tier's ring is the grid side the bench works to; inlaid cells past it lie idle until the tier stands. Tier 2 is the same workbench in its dedicated workroom with a carpenter's table at hand (Chipped's; the vanilla grindstone is cut, #2415); the grand assembly table works as tier 3 until it is formed into exile_core:grand_assembly, a long table with a Create press and deployer over its ends (#2301; #723's multiblock cap): a loose press and deployer beside it no longer count. Parts are kinds of the joinery workshop domain (tags exile_core:workshop/joinery/<kind>); the workroom is exile_core:workroom/joinery.",
   "domain": "joinery",
   "tiers": [
     {
@@ -36,15 +36,13 @@
     },
     {
       "station": "exile_core:grand_assembly_table",
+      "formed": "exile_core:grand_assembly",
       "act": 7,
       "skill": "engineering",
       "level": 70,
       "ring": 6,
       "grade": "masterwork",
-      "parts": [
-        "press",
-        "arm"
-      ],
+      "parts": [],
       "workroom": true
     }
   ]

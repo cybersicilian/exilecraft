@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile.rules.folk.Word;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -11,7 +13,8 @@ import javax.annotation.Nullable;
  * A travelling merchant: one person who works the roads for years, not a one-off peddler. They buy what a town has
  * spare, walk it to a linked town that pays more, sell, stand at that town's square for half a day, and go on. Their
  * coin is their own, and they remember who walked with them and who traded fairly. On the road a merchant is a
- * {@link Traveler} leg ({@link #leg}); in town the same leg stays, standing at its end. No Minecraft types.
+ * {@link Traveler} leg ({@link #leg}); in town the same leg stays, standing at its end. They carry the news of the town
+ * they left to the next ({@link #words}, #1901). No Minecraft types.
  */
 public final class Merchant {
     /** Towns remembered, so a circuit goes round instead of back and forth. */
@@ -34,6 +37,8 @@ public final class Merchant {
     /** Goodwill per player: escorts and trades raise it; it buys a discount. */
     public final Map<UUID, Integer> regard = new HashMap<>();
     public int trips;
+    /** The fresh words of the last town they left, told at the next one's square (Grapevine's word by road). */
+    public List<Word> words = List.of();
 
     public Merchant(UUID id, String name, String dimension, UUID town, String townName, long purse) {
         this.id = id;

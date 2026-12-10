@@ -21,6 +21,7 @@ public final class ExileServices {
     private static volatile Sight sight = Sight.PLAIN;
     private static volatile CrimeAccess crimes = CrimeAccess.NONE;
     private static volatile ChronicleAccess chronicle = ChronicleAccess.NONE;
+    private static volatile RealmAccess realm = RealmAccess.NONE;
     private static volatile ChronicleAccess realmHistory = ChronicleAccess.NONE;
     private static volatile ChronicleAccess both = ChronicleAccess.NONE;
     private static volatile SimService sim = SimService.NONE;
@@ -116,6 +117,14 @@ public final class ExileServices {
         if (realmHistory == ChronicleAccess.NONE) return chronicle;
         if (chronicle == ChronicleAccess.NONE) return realmHistory;
         return ChronicleAccess.combine(java.util.List.of(chronicle, realmHistory));
+    }
+
+    /** A character's place in the realm records (the Ledger's Realm page, #2318); {@link RealmAccess#NONE} until Exile Legends installs it. */
+    public static RealmAccess realm() { return realm; }
+
+    /** Exile Legends calls this once at construction; null turns it back to {@link RealmAccess#NONE}. */
+    public static void installRealm(RealmAccess r) {
+        realm = r == null ? RealmAccess.NONE : r;
     }
 
     /** The off-screen world (docs/spacetime.md); {@link SimService#NONE} when there is no link to it. */

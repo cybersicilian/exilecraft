@@ -14,6 +14,7 @@ import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.naming.PeopleNames;
+import com.cybersicilian.exile_legends.folk.WordHooks;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -139,6 +140,7 @@ final class MerchantCircuits {
             Sold sold = sell(m, s, t.cargo);
             payToll(towns, m, t, sold);
             arrived(server, m, t, escorts, s);
+            WordHooks.handOver(server, s, m.id, m.words);
             m.reached(here.id(), here.name(), now + MerchantRules.STAY_DAYS);
             return Optional.of(stay(server, m, here, now, sold.left()));
         }
@@ -158,6 +160,7 @@ final class MerchantCircuits {
         leg.people = 1;
         leg.cargo.putAll(pack);
         buy(m, s, plan.get().cargo()).forEach((k, n) -> leg.cargo.merge(k, n, Integer::sum));
+        m.words = WordHooks.gather(server, s);
         m.setOut(to.id(), to.name(), leg.id);
         return Optional.of(leg);
     }

@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.bestiary.client.SpecimenPage;
 import com.cybersicilian.exile_core.ledger.ChartPage;
 import com.cybersicilian.exile_core.ledger.FishingPage;
 import com.cybersicilian.exile_core.ledger.HistoryPage;
+import com.cybersicilian.exile_core.ledger.RealmPage;
 import com.cybersicilian.exile_core.ledger.TonguesPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
@@ -88,7 +89,7 @@ public final class LedgerScreen extends Screen {
     /** The pages in the order they turn, each in its chapter. */
     enum Spread {
         DIARY(Chapter.DIARY), TREE(Chapter.DIARY),
-        SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF),
+        SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF), REALM(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME), WORKS(Chapter.HOME),
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
@@ -331,6 +332,7 @@ public final class LedgerScreen extends Screen {
             case WORKS -> worksPage.draw(c);
             case BODY -> BodyPage.draw(c);
             case COMPANY -> CompanySpread.draw(c);
+            case REALM -> RealmSpread.draw(c);
             case PLACES -> placesPage.draw(c);
             case FISHING -> fishGallery.draw(c, this::toBestiary);
             case CATALOGUE, RECIPES, PLAN -> things().draw(c);
@@ -416,6 +418,7 @@ public final class LedgerScreen extends Screen {
             case LIBRARY -> !view.library().isEmpty();
             case HISTORY -> !HistoryPage.latest.rows().isEmpty();
             case TONGUES -> !TonguesPage.latest.rows().isEmpty();
+            case REALM -> RealmPage.latest.any();
             case BREWS -> !RememberedBrews.latest.all().isEmpty();
             case WORKS -> WorksPage.any();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
