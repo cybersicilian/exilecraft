@@ -11978,3 +11978,9 @@ Ian, 2026-12-10, after seeing no villages or Via Romana roads: "improve the plac
 **Cut:** Ian’s later 1 Dec instruction to remove the infinite railway (#1463) supersedes the 30 Nov trial request. Infinite Railways generates a connected network and a starting train; that conflicts with the chosen roads and player-built Act 5 railways. Its [author’s description](https://modrinth.com/mod/create-infinite-railways) says it requires Create 6.0.10+ and Railways Untold 1.2.2 and supports Steam ’n’ Rails track and signals. Transcontinental was already removed; there is no reason to run both generators. This is a desk review, not a boot or gameplay trial: compatibility with this pack and its tagged Commons settlements remains untested.
 
 The `minecraft:villages` set is already at frequency zero (#2698); Commons settlement placement still needs the fresh-world check (#2697). The vanilla ledger’s village rows now reflect the switch. Camel availability needs investigation: the old ledger names desert villages, and no replacement spawn was established in this review. #1322 remains open for the placement and progression checks.
+## #169 Act 0 food follow-ups (2026-12-10; written, not built)
+
+- **Act 0 flour:** `exile_core:flour_by_hand` (3 wheat + flint, 2 `create:wheat_flour`) stands in for the quern until its block is built; the millstone stays the Act 3 rung. Quern block: still open.
+- **Jerky:** keep TF's one-way meat drying (no salt). Salted meat is a later cured-meat step, not jerky.
+- **One salt:** `exile_core:sea_salt` is already only the fallback when ChemLib is absent (its recipe is conditioned on that, the salt pan yields ChemLib salt). Kept as the fallback; not removed, to spare existing worlds.
+- Still open: rack-XP hook, cooking-pot verb, cellar climate and sealed jar, `CampWeather` on Core climate (#21, #101).

@@ -1,0 +1,264 @@
+package com.cybersicilian.exile_core.chemistry.dissolving;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.form.FormedTableFace;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.fluids.FluidUtil;
+
+/**
+ * The formed dissolving plant (#2343, {@code exile/multiblocks/dissolving_plant.json}; processing-ladders.md § Ore): Act 9,
+ * the Moon's new metals. An acid tank, a washer and a crystallizer column. Ore loads on the washer; each dissolving takes
+ * {@code acid_mb} of hydrochloric acid ({@code #c:hydrochloric_acid}) from the tank and {@code fe} from the power port,
+ * and lays one dust of its metal on the column: wolframite or tungsten ore to tungsten powder, bauxite to aluminium dust
+ * ({@code properties.dissolving_plant.dissolves}, first match wins). One ore, one dust: new metals, never a multiplier.
+ *
+ * <ul>
+ *   <li><b>Tank</b>: a bucket of acid pours in (pipes fill it too); an empty hand reads it.</li>
+ *   <li><b>Washer</b> (the controller): ore loads, one kind at a time; what doesn't dissolve knocks with
+ *       {@link Why#WRONG_TOOL}.</li>
+ *   <li><b>Column</b>: an empty hand takes the dust; funnels and hoppers take it too.</li>
+ *   <li><b>Power</b>: an FE port; an empty hand reads the charge.</li>
+ * </ul>
+ * Unformed, the washer's ore and the column's dust drop; the acid and the charge are lost with the frame.
+ */
+public final class DissolvingPlant implements FormedBehaviour {
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "dissolving_plant");
+    public static final String TANK = "tank", WASHER = "washer", COLUMN = "column", POWER = "power";
+    public static final TagKey<Fluid> ACID = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "hydrochloric_acid"));
+    static final String STOCK = "dissolve", ACID_KEY = "acid", CHARGE = "charge", NEXT = "next";
+    /** Ticks between dissolvings, before speed upgrades. */
+    static final int BASE_TICKS = 100;
+    static final int CHECK_TICKS = 10;
+    /** Ores a dissolving takes, before jobs upgrades. */
+    public static final int BATCH = 2;
+    static final int WASHER_CAP = 128, COLUMN_SLOTS = 6, TANK_MB = 8000;
+    static final int DEFAULT_ACID = 250, DEFAULT_FE = 4000;
+    public static final DissolvingPlant INSTANCE = new DissolvingPlant();
+
+    private DissolvingPlant() {}
+
+    /** Registers itself and its faces on the mod bus, so {@code ExileCore} needs no line for it. */
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModEvents {
+        private ModEvents() {}
+
+        @SubscribeEvent
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            FormedFluidFaces.register(INSTANCE, (m, level, part) -> TANK.equals(part) ? tank(m) : null);
+            FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? charge(m) : null);
+            FormedItemFaces.register(INSTANCE, (m, level, part) -> COLUMN.equals(part)
+                    ? new FormedTableFace(() -> stock(m), s -> save(m, s), COLUMN_SLOTS) : null);
+        }
+    }
+
+    static JsonObject spec() {
+        return MultiblockTable.INSTANCE.get(ID)
+                .map(d -> GsonHelper.getAsJsonObject(d.properties(), "dissolving_plant", new JsonObject()))
+                .orElseGet(JsonObject::new);
+    }
+
+    /** Acid a dissolving takes, mB. */
+    public static int acidPerOre() { return Math.max(1, GsonHelper.getAsInt(spec(), "acid_mb", DEFAULT_ACID)); }
+
+    /** FE a dissolving takes. */
+    public static int fePerOre() { return Math.max(0, GsonHelper.getAsInt(spec(), "fe", DEFAULT_FE)); }
+
+    /** The dust one {@code ore} recrystallises into, or empty when it doesn't dissolve. */
+    public static ItemStack product(ItemStack ore) {
+        if (ore.isEmpty()) return ItemStack.EMPTY;
+        for (JsonElement e : GsonHelper.getAsJsonArray(spec(), "dissolves", new com.google.gson.JsonArray())) {
+            if (!e.isJsonObject()) continue;
+            JsonObject row = e.getAsJsonObject();
+            String match = GsonHelper.getAsString(row, "ore", "");
+            boolean hit = match.startsWith("#")
+                    ? ore.is(TagKey.create(Registries.ITEM, ResourceLocation.parse(match.substring(1))))
+                    : BuiltInRegistries.ITEM.getKey(ore.getItem()).toString().equals(match);
+            if (!hit) continue;
+            Item out = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(row, "out", "minecraft:air")));
+            return out == Items.AIR ? ItemStack.EMPTY : new ItemStack(out);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    public static FormedFluidFaces.Tank tank(FormedMachine m) {
+        return new FormedFluidFaces.Tank(m, ACID_KEY, TANK_MB, f -> f.defaultFluidState().is(ACID), FormedFluidFaces.Way.IN);
+    }
+
+    static FormedEnergyFaces.Charge charge(FormedMachine m) {
+        int fe = Math.max(1, fePerOre());
+        return new FormedEnergyFaces.Charge(m, CHARGE, 16 * fe, 2 * fe);
+    }
+
+    public static FormedStock stock(FormedMachine m) {
+        return FormedStock.read(m.data(), STOCK, COLUMN_SLOTS, m.level().registryAccess());
+    }
+
+    static void save(FormedMachine m, FormedStock s) {
+        s.write(m.data(), STOCK, m.level().registryAccess());
+        m.changed();
+    }
+
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (TANK.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, acid(m) / (double) TANK_MB, new ItemStack(Items.BUCKET)));
+        if (POWER.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FUEL, charged(m), new ItemStack(Items.REDSTONE)));
+        if (!COLUMN.equals(part)) return null;
+        List<ItemStack> dust = stock(m).table();
+        return dust.isEmpty() ? null : Tell.Reading.of(null, new com.cybersicilian.exile_core.work.Step.Take(dust.get(0).copy()));
+    }
+
+    static int acid(FormedMachine m) { return FormedFluidFaces.Tank.held(m, ACID_KEY).getAmount(); }
+
+    static double charged(FormedMachine m) {
+        FormedEnergyFaces.Charge c = charge(m);
+        return FormedEnergyFaces.Charge.stored(m, CHARGE) / (double) Math.max(1, c.capacity());
+    }
+
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (!(m.level() instanceof ServerLevel)) return ItemInteractionResult.SUCCESS;
+        ServerPlayer sp = player instanceof ServerPlayer p ? p : null;
+        BlockPos at = hit.getBlockPos();
+        if (TANK.equals(part)) {
+            if (stack.isEmpty()) {
+                if (sp != null) Cue.glance(sp, at, Cue.Gauge.FILL, acid(m) / (double) TANK_MB, new ItemStack(Items.BUCKET));
+            } else if (!FluidUtil.interactWithFluidHandler(player, hand, tank(m)) && sp != null) {
+                Cue.no(sp, at, acid(m) >= TANK_MB ? Why.FULL : Why.WRONG_TOOL);
+            }
+            return ItemInteractionResult.CONSUME;
+        }
+        if (POWER.equals(part)) {
+            if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (sp != null) Cue.glance(sp, at, Cue.Gauge.FUEL, charged(m), new ItemStack(Items.REDSTONE));
+            return ItemInteractionResult.CONSUME;
+        }
+        if (COLUMN.equals(part)) {
+            if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            FormedStock s = stock(m);
+            List<ItemStack> lifted = s.lift(-1);
+            if (lifted.isEmpty()) {
+                if (sp != null) Cue.no(sp, at, Why.EMPTY);
+                return ItemInteractionResult.CONSUME;
+            }
+            for (ItemStack d : lifted) if (!player.getInventory().add(d)) player.drop(d, false);
+            save(m, s);
+            return ItemInteractionResult.CONSUME;
+        }
+        if (!WASHER.equals(part) || stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        FormedStock s = stock(m);
+        if (load(m, s, stack) == 0 && sp != null) {
+            if (product(stack).isEmpty()) Cue.no(sp, at, Why.WRONG_TOOL);
+            else if (!s.bedTakes(stack)) Cue.no(sp, at, Why.WRONG_TOOL, s.kind().copyWithCount(1));   // another ore is in
+            else Cue.no(sp, at, Why.FULL);
+        }
+        return ItemInteractionResult.CONSUME;
+    }
+
+    /** Loads what of {@code stack} the washer takes (only ore that dissolves); how many went in. */
+    public static int load(FormedMachine m, FormedStock s, ItemStack stack) {
+        if (product(stack).isEmpty()) return 0;
+        int moved = s.load(stack, MachinePanels.upgrades(m).stats().scaled(WASHER_CAP));
+        if (moved > 0) save(m, s);
+        return moved;
+    }
+
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
+        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        var ups = MachinePanels.upgrades(m).stats();
+        m.data().putLong(NEXT, now + ups.ticks(BASE_TICKS));
+        if (MachineSettings.running(m)) dissolve(m, ups.jobs());
+    }
+
+    /**
+     * One dissolving: up to {@code jobs} x {@link #BATCH} ores off the washer, each spending its acid and power, one dust
+     * each onto the column. Stops at the first ore short of acid, power or room. Returns the dust made.
+     */
+    public static int dissolve(FormedMachine m, int jobs) {
+        FormedStock s = stock(m);
+        ItemStack dust = product(s.kind());
+        if (dust.isEmpty()) return 0;
+        int acidMb = acidPerOre(), fe = fePerOre(), made = 0;
+        for (int i = 0; i < Math.max(1, jobs) * BATCH && s.count() > 0; i++) {
+            if (acid(m) < acidMb || FormedEnergyFaces.Charge.stored(m, CHARGE) < fe || !s.fits(List.of(dust.copy()))) break;
+            if (fe > 0 && !FormedEnergyFaces.Charge.spend(m, CHARGE, fe)) break;
+            FormedFluidFaces.Tank.use(m, ACID_KEY, acidMb);
+            s.use(1);
+            s.lay(dust.copy());
+            made++;
+        }
+        if (made == 0) return 0;
+        MachineRecord.add(m, made);
+        save(m, s);
+        m.level().playSound(null, m.controllerPos(), SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6f, 0.7f);
+        return made;
+    }
+
+    @Override
+    public void formed(FormedMachine m) {
+        save(m, FormedStock.empty(COLUMN_SLOTS));
+        m.data().putLong(NEXT, m.level().getGameTime() + BASE_TICKS);
+    }
+
+    @Override
+    public void unforming(FormedMachine m) {
+        Level level = m.level();
+        FormedStock s = stock(m);
+        BlockPos at = m.controllerPos();
+        for (ItemStack o : s.clearBed()) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, o);
+        for (ItemStack d : s.lift(-1)) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, d);
+        m.data().remove(STOCK);
+    }
+
+    /** The column's first stack, for tests and panels; empty when none. */
+    static Optional<ItemStack> firstDust(FormedMachine m) {
+        List<ItemStack> t = stock(m).table();
+        return t.isEmpty() ? Optional.empty() : Optional.of(t.get(0).copy());
+    }
+}
