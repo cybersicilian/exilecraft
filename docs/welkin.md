@@ -308,7 +308,7 @@ Many roads, no keys (README rule 13): the only test is altitude.
 ## Gotchas
 
 - Crossing is still a dimension change: sounds and music stop, and with a shader pack on Iris rebuilds its pipeline, a
-  freeze of a few seconds (#1611). Not yet seen in a client (#1609).
+  freeze of a few seconds (#1611). The crossing still needs a client check ([#3091](https://github.com/cybersicilian/exilecraft/issues/3091)).
 - Airships (Sable sub-levels) do not cross yet: a ship rising into the deck stays in the overworld while its
   passengers cross alone. Contraptions likewise; entity types tagged `exile_wilderness:below_the_clouds` never cross
   (#1607).
@@ -332,16 +332,10 @@ Many roads, no keys (README rule 13): the only test is altitude.
 
 ## Open work
 
-- #1606: look at the cloud layer, the crossing and the Aether portal in a client (Sodium and Iris), run the survey,
-  tune.
-- #1888: the ground of the crossing band is the same on both sides (`CloudLine`); still to look at in a client on
-  three peaks.
-- #1609: cross without the loading screen (with #1572).
-- #1607: airships and contraptions across the deck.
-- #1672: summits, Welkin life and Welkin weather in a client: where cairns and storm-watches stand, their names and
-  signs, the register, the spawns, what the per-chunk summit check costs, how thin air feels and how often
-  thunderheads come and flash.
-- #1635: look at minor and major floating islands in a client and tune their spacing and sizes.
+- [#1607](https://github.com/cybersicilian/exilecraft/issues/1607): airships and contraptions do not cross the deck; investigate Sable's re-homing API and choose a workable crossing or document its limitation.
+- [#3091](https://github.com/cybersicilian/exilecraft/issues/3091): check the crossing walking, gliding and falling, with and without shaders. #1609 was closed with this verification outstanding.
+- [#2489](https://github.com/cybersicilian/exilecraft/issues/2489): client checks for summit landmarks, life, weather, floating islands and matching terrain at the seam; #1672, #1635 and #1888 were closed onto that checklist.
+- #1606's original cloud-bank checklist was superseded by the cloud layer (#1887); a current client look, survey and Aether portal check remain necessary. #1608's content pass is implemented; its play checks remain above.
 
 ## Where the code is
 
