@@ -299,3 +299,14 @@ def add(eff, ing):
     eff("sting_oil", C, 2, ["tarantula_hawk_wing", "scorpion_venom"], "Sting oil",
         "Hits paralyse bugs and spiders; one that dies of it hatches a tarantula hawk", hits=20,
         on_hit=dict(mob_effect="alexsmobs:debilitating_sting", seconds=6))
+
+
+def medicines(eff):
+    """First Aid's medicines as Core brews (#1796), a wave of their own placed after every shipped node."""
+    # First Aid's medicines become Core brews (#1796, one body system): its painkillers, morphine and injectors are
+    # cut. Meadowsweet is the plant aspirin was named for, with nightlace for sleep; a grade III brew numbs like First
+    # Aid's morphine. The stimulant flask is the adrenaline injector, on the belt for a fight (coffee and sugar).
+    eff("painkilling_draught", D, 1, ["meadowsweet", "nightlace"], "Painkilling draught",
+        "Dulls pain after a short wait; a grade III brew numbs it fully", instant="dull_pain")
+    eff("stimulant", F, 2, ["coffee_beans", "sugar", "magnetite_dust"], "Stimulant flask",
+        "Absorption, regeneration and pain held off for a short while", instant="stimulant", charges=3)

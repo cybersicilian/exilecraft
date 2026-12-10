@@ -2,7 +2,7 @@
   "_doc": "The Sunken Foundry's loot (site_loot.py): what each kind of place holds, as groups of the pack's items. Acts: the Archive is reached before the Keeper (1); the labyrinth is behind it (4), its deep and its vaults later (5). Wake supplies are their own table (docs/act0-first-hour.md).",
   "data": "mods/exile-frontier/src/main/resources/data/exile_frontier",
   "groups": {
-    "bandages": {"include": ["exile_core:bandage", "exile_core:splint", "firstaid:painkillers", "firstaid:morphine", "irons_spellbooks:*_healing_potion"], "count": [1, 3]},
+    "bandages": {"include": ["exile_core:bandage", "exile_core:splint", "irons_spellbooks:*_healing_potion"], "count": [1, 3]},
     "remedies": {"include": ["exile_core:dried_herbs", "exile_core:herb_tea", "hexalia:*_paste", "hexalia:purifying_sac", "hexalia:fragrant_nectar", "hexalia:tree_resin", "herbalbrews:dried_*", "species:youth_potion", "goety:refuse_bottle"], "exclude": ["*_block"], "count": [1, 2]},
     "drinks": {"include": ["vinery:*_grapejuice", "vinery:*wine*", "brewery:*brew*", "herbalbrews:*_tea", "herbalbrews:herbal_infusion", "herbalbrews:*coffee", "brewinandchewin:glittering_grenadine", "irons_spellbooks:fire_ale", "irons_spellbooks:casters_tea"], "exclude": ["*wine_rack*", "vinery:wine_box", "vinery:wine_bottle", "herbalbrews:dried_*"], "count": [1, 2]},
     "rations": {"include": ["exile_core:ash_flatbread", "minecraft:bread", "minecraft:dried_kelp", "minecraft:honey_bottle", "brewinandchewin:kippers", "brewinandchewin:kimchi", "brewinandchewin:pickled_pickles", "brewinandchewin:cocoa_fudge", "farmersdelight:smoked_ham", "farmersdelight:*_jerky", "brewery:pretzel", "create:*chocolate*", "aquamirae:spinefish"], "count": [1, 4]},

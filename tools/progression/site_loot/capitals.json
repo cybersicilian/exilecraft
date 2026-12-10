@@ -2,7 +2,7 @@
   "_doc": "The faction capitals' loot (site_loot.py, #1687): one table per kind of room that keeps a chest (or a kitchen's barrels), held to its city's ring: the Settler crown city stands in the Settling ring (act 1), the Starwatch city in the Frontier (3), the Hollowed citadel in the Hardlands (5) (docs/capitals.md). Each room item names its table in data/exile_wilderness/exile/capitals/<culture>.json.",
   "data": "mods/exile-wilderness/src/main/resources/data/exile_wilderness",
   "groups": {
-    "bandages": {"include": ["exile_core:bandage", "exile_core:splint", "firstaid:painkillers", "firstaid:morphine", "irons_spellbooks:*_healing_potion"], "count": [1, 3]},
+    "bandages": {"include": ["exile_core:bandage", "exile_core:splint", "irons_spellbooks:*_healing_potion"], "count": [1, 3]},
     "remedies": {"include": ["exile_core:dried_herbs", "exile_core:herb_tea", "hexalia:*_paste", "hexalia:purifying_sac", "hexalia:fragrant_nectar", "hexalia:tree_resin", "herbalbrews:dried_*", "species:youth_potion"], "exclude": ["*_block"], "count": [1, 2]},
     "herbs": {"include": ["exile_core:*_bloom", "hexalia:lotus_blossom", "hexalia:witchheart_cluster", "hexalia:heartseed", "goety:nightshade_blossom", "goety:henbane_flower", "goety:firethorn_berries", "ars_nouveau:magebloom"], "count": [1, 3]},
     "drinks": {"include": ["vinery:*_grapejuice", "vinery:*wine*", "brewery:*brew*", "herbalbrews:*_tea", "herbalbrews:herbal_infusion", "herbalbrews:*coffee", "irons_spellbooks:fire_ale"], "exclude": ["*wine_rack*", "vinery:wine_box", "vinery:wine_bottle", "herbalbrews:dried_*"], "count": [1, 2]},

@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
+import com.cybersicilian.exile_core.body.BodyBackend;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.compat.TreeTonics;
 import com.cybersicilian.exile_core.spellcraft.Stains;
@@ -89,6 +90,13 @@ final class AlchemyInstants {
                 ExileBody.cure(player, Sickness.Cure.RESTORATIVE_FLASK);
             }
             case "purge_radiation" -> ExileBody.cure(player, Sickness.Cure.IODINE_DRAUGHT);
+            // First Aid's medicines as Core brews (#1796): a grade III painkilling draught numbs like morphine
+            case "dull_pain" -> {
+                return ExileBody.medicate(player, grade >= 3 ? BodyBackend.Medicine.MORPHINE : BodyBackend.Medicine.PAINKILLER);
+            }
+            case "stimulant" -> {
+                return ExileBody.medicate(player, BodyBackend.Medicine.ADRENALINE);
+            }
             case "quench" -> {
                 player.clearFire();
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(r))) e.clearFire();

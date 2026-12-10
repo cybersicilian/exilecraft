@@ -360,6 +360,8 @@ for rid in ("apothic_enchanting:sightshelf_t2", "apothic_enchanting:treasure_she
 # ---------------------------------------------------------------- First Aid
 remove("firstaid:bandage")
 remove("firstaid:plaster")
+for fa in ("painkillers", "morphine", "morphine_injector", "adrenaline_injector"):
+    remove("firstaid:" + fa)   # Core's painkilling draught and stimulant flask treat pain (#1796)
 t = json.loads(json.dumps(ALLREC["firstaid:defibrillator"]))
 t["key"] = {"C": {"tag": "c:ingots/electrum"}, "D": {"tag": "c:storage_blocks/redstone"}, "I": {"tag": "c:ingots/bronze"}, "R": {"tag": "c:dusts/redstone"}}
 replace("firstaid:defibrillator", t)

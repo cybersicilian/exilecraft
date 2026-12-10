@@ -675,6 +675,24 @@
       "xp": 12
     },
     {
+      "id": "painkilling_draught",
+      "kind": "draught",
+      "x": 6.02,
+      "y": 5.98,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
+      "id": "stimulant",
+      "kind": "flask",
+      "x": 7.56,
+      "y": -1.59,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 12
+    },
+    {
       "id": "life_flask_3",
       "kind": "flask",
       "x": 3.42,

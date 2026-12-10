@@ -406,10 +406,10 @@ F = "firstaid"
 R(F, "mechanic:firstaid:body", "Body parts (First Aid New)", "mechanic", 0, "The body system (#80): only the torso is fatal, max health uncapped and unscaled, no sleep healing, Core applies the injury penalties", "config", mechanism="config")
 R(F, "firstaid:bandage", "Bandage (First Aid)", "item", 0, "Second bandage", "cut", mechanism="datapack", replaced_by="exile_core:bandage")
 R(F, "firstaid:plaster", "Plaster", "item", 0, "Second bandage", "cut", mechanism="datapack", replaced_by="exile_core:bandage")
-R(F, "firstaid:painkillers", "Painkillers", "item", 1, "Poppy, sugar, paper; until Core's draughts treat pain", "hook", "exile:alchemy_bench", "alchemy", 5, mechanism="core-hook", replaced_by="exile_core:draught (restorative) once ExileBody.treat reads flasks (#80)")
-R(F, "firstaid:morphine", "Morphine", "item", 2, "Fermented spider eyes", "hook", "exile:alchemy_bench", "alchemy", 10, mechanism="core-hook", replaced_by="exile_core:draught (#80)")
-R(F, "firstaid:morphine_injector", "Morphine Injector", "item", 2, "Iron and morphine", "hook", "exile:alchemy_bench", "alchemy", 10, mechanism="core-hook", replaced_by="exile_core:draught (#80)")
-R(F, "firstaid:adrenaline_injector", "Adrenaline Injector", "item", 2, "Golden apple and iron", "hook", "exile:alchemy_bench", "alchemy", 10, mechanism="core-hook", replaced_by="exile_core:flask (stimulant) (#80)")
+R(F, "firstaid:painkillers", "Painkillers", "item", 0, "Core's brews treat pain", "cut", mechanism="datapack", replaced_by="exile_core:brew (painkilling draught)")  # #1796
+R(F, "firstaid:morphine", "Morphine", "item", 0, "Core's brews treat pain", "cut", mechanism="datapack", replaced_by="exile_core:brew (painkilling draught, grade III)")  # #1796
+R(F, "firstaid:morphine_injector", "Morphine Injector", "item", 0, "Core's brews treat pain", "cut", mechanism="datapack", replaced_by="exile_core:brew (painkilling draught, grade III)")  # #1796
+R(F, "firstaid:adrenaline_injector", "Adrenaline Injector", "item", 0, "Core's brews treat pain", "cut", mechanism="datapack", replaced_by="exile_core:brew (stimulant flask)")  # #1796
 R(F, "firstaid:defibrillator", "Defibrillator", "item", 3, "Bronze, electrum, redstone block: electricity opens at Act 3", "recipe", "exile:engineering_bench", "engineering", 15, mechanism="datapack")
 
 # ============================================================== ParCool

@@ -2257,6 +2257,28 @@
         "magnetite_dust"
       ]
     },
+    "painkilling_draught": {
+      "kind": "draught",
+      "instant": "dull_pain",
+      "act": 1,
+      "ingredients": [
+        "meadowsweet",
+        "nightlace",
+        "bone_ash"
+      ]
+    },
+    "stimulant": {
+      "kind": "flask",
+      "instant": "stimulant",
+      "charges": 3,
+      "act": 2,
+      "ingredients": [
+        "coffee_beans",
+        "sugar",
+        "magnetite_dust",
+        "red_cap"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

@@ -51,6 +51,14 @@ public final class ExileBody {
     /** The six parts now, or null without First Aid. */
     public static BodyHealth health(ServerPlayer player) { return backend.read(player); }
 
+    /**
+     * A brew's medicine reaches the body's pain state (#1796: the painkilling draught, the stimulant flask). False
+     * without First Aid, whose pain it is.
+     */
+    public static boolean medicate(ServerPlayer player, BodyBackend.Medicine medicine) {
+        return backend.medicate(player, medicine);
+    }
+
     /** The penalties of the last body update (once a second): stamina, study, crafting and parkour read these. */
     public static BodyPenalties penalties(Player player) { return data(player).penalties; }
 

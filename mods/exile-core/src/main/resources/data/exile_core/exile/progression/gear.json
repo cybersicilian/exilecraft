@@ -4189,11 +4189,8 @@
     },
     {
       "id": "firstaid:adrenaline_injector",
-      "act": 2,
-      "change": "hook",
-      "skill": "alchemy",
-      "level": 10,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "firstaid:bandage",
@@ -4210,27 +4207,18 @@
     },
     {
       "id": "firstaid:morphine",
-      "act": 2,
-      "change": "hook",
-      "skill": "alchemy",
-      "level": 10,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "firstaid:morphine_injector",
-      "act": 2,
-      "change": "hook",
-      "skill": "alchemy",
-      "level": 10,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "firstaid:painkillers",
-      "act": 1,
-      "change": "hook",
-      "skill": "alchemy",
-      "level": 5,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "firstaid:plaster",

@@ -7,10 +7,6 @@
     {
       "id": "exile_core:splint",
       "required": false
-    },
-    {
-      "id": "firstaid:painkillers",
-      "required": false
     }
   ]
 }

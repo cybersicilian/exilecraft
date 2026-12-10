@@ -6,9 +6,11 @@ import com.cybersicilian.exile_core.body.BodyBackend;
 import ichttt.mods.firstaid.api.damagesystem.AbstractDamageablePart;
 import ichttt.mods.firstaid.api.damagesystem.AbstractPlayerDamageModel;
 import ichttt.mods.firstaid.api.enums.EnumPlayerPart;
+import ichttt.mods.firstaid.api.medicine.MedicineUseContext;
 import ichttt.mods.firstaid.common.util.CommonUtils;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Part health stored in First Aid New's damage model (Design tab: redundancy table, Health: First Aid New). First Aid
@@ -108,5 +110,23 @@ public final class FirstAidBackend implements BodyBackend {
         main.setMaxHealth(target);
         main.currentHealth = Math.max(0, Math.min(main.getMaxHealth(), main.getMaxHealth() - missing));
         model.scheduleResync();
+    }
+
+    /**
+     * Core's brews in place of First Aid's medicines (#1796): the same pain state, through First Aid's own medicine
+     * context, so its HUD drops, pain suppression, addiction and withdrawal follow as if its item had been used.
+     */
+    @Override
+    public boolean medicate(ServerPlayer player, Medicine medicine) {
+        AbstractPlayerDamageModel model = model(player);
+        if (model == null) return false;
+        MedicineUseContext use = new MedicineUseContext(player, player.level(), ItemStack.EMPTY, model);
+        switch (medicine) {
+            case PAINKILLER -> use.queuePainkillerActivation();
+            case MORPHINE -> use.queueMorphineActivation();
+            case ADRENALINE -> use.applyAdrenalineInjection();
+        }
+        model.scheduleResync();
+        return true;
     }
 }

@@ -25,6 +25,19 @@ public interface BodyBackend {
     /** Sets a part's maximum (Vitality). */
     void setMax(ServerPlayer player, BodyPart part, int max);
 
+    /** What a brew does to pain and shock (#1796): Core's draughts and flasks in place of First Aid's own medicines. */
+    enum Medicine {
+        /** Dulls pain after a short wait (First Aid's painkillers). */
+        PAINKILLER,
+        /** Numbs pain fully for longer (First Aid's morphine). */
+        MORPHINE,
+        /** The adrenaline push: absorption, regeneration, pain held off (First Aid's adrenaline injector). */
+        ADRENALINE
+    }
+
+    /** Gives {@code medicine} to the store's pain state; false when the store keeps none. */
+    default boolean medicate(ServerPlayer player, Medicine medicine) { return false; }
+
     /** The store without part health: hurts become plain vanilla damage. */
     BodyBackend NONE = new BodyBackend() {
         @Override public boolean present() { return false; }
