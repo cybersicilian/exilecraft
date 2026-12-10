@@ -39,7 +39,9 @@ handles to facts and claims, never free text. Third-party packs run as WebAssemb
   in-game days; after that only seasons turn, towns in aggregate, factories at steady state. A daemon running live
   and a game catching up on open reach the same bits. 72 in-game days and 1.7 seasons per real day; a month away is
   about thirteen in-game years. This keeps Ian's ruling that time goes on (2026-12-05, [spacetime.md](spacetime.md) § Ian's calls);
-  the pacing presets are where it is softened.
+  the pacing presets are where it is softened. **Ian, 2026-12-10: "Keep the switch"**: the move to aggregate towns and steady-state
+  factories after seven days stays, overruling his 2026-12-04 call for full fidelity off-screen at any length of
+  absence (DESIGN-CALLS § "Annal replaces SpacetimeDB" 6).
 - **Where it runs:** a sidecar daemon for singleplayer (started and stopped with the game), a service beside a
   dedicated server, an optional rented machine, the engine as WebAssembly inside the JVM through Chicory as the
   fallback, and a static replica of sealed segments for sharing legends.

@@ -11876,4 +11876,9 @@ Its 26 decisions are recorded in [docs/annal.md](../annal.md) § Decision regist
 4. **Unit of time is the beat** of 20 game ticks (decision 4), replacing the world minute.
 5. **Java realm rules retire after U0; Commons' offline economy after U4** (decision 17).
 
+6. **The seven-day switch stays** (Ian, 2026-12-10: "Keep the switch"). After seven real days away, towns run in
+   aggregate and factories at steady state (F3), as the paper has it. This overrules his 2026-12-04 call for full
+   fidelity with no coarse off-screen rate, for absences past the fine window only; inside it, and while anyone
+   plays, the simulation stays person by person and step by step.
+
 All laws stay drafts until Ian accepts them in `LAWS.curve`. Nothing is built; U0 (#3164) is first.
