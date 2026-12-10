@@ -388,12 +388,15 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     - **Slime: merged.** It is a look for Tinkers' slime armor, not a second slime set.
     - **Wooden: Act 0 armor.** The first armor, before the smeltery, from wood plating and cordage. It catches arrows.
     - **Bone: Skeleton guise.** With the full set worn, skeletons and strays don't aim at you until you hit one.
+      Built (#3019): Prismarine at Act 3 (three prismarine shards; +10% swim speed and a level of breath a piece),
+      Robe at Act 4 by Arcana (two wool and a blaze powder; a tenth off magic a piece, attackers burn 2 s a piece),
+      Bone at Act 1 (three bones; bogged fooled too, wither skeletons not; a hit breaks it for 30 s).
     - **Steampunk: all four gadgets, one per piece, on steam.** A radar helmet, a clock chestplate, double-jump
       leggings and steam-jet boots that stop fall damage.
     - **Loot: legendaries.** The chests and mobs that carried Immersive Armors' pieces carry prefab pieces with
       rolled materials and grade (#3021): each chest Immersive Armors stocked adds one piece of the set it carried
-      (its own table and weights, 10% per unit of weight), and mobs dressed in leather, gold, chainmail or iron wear a
-      wooden, warrior, heavy or divine piece instead at 2.5% a slot, graded as they spawn
+      (its own table and weights, 10% per unit of weight), and mobs dressed in leather, gold, chainmail, iron or diamond
+      wear a wooden, warrior, heavy, divine or prismarine piece instead at 2.5% a slot, graded as they spawn
       (`tools/gen_immersive_armors_prefabs.py --legendaries`). Its own loot and mob armor stay off
       (`pack/config/immersive_armors.json`) so no hidden piece drops; a set with no prefab yet has no legendaries.
     **Fur (Ian, 1 Dec 2026, #1363): "fur armour returns as a prefab Tinkers piece with a cold-weather trait."**
