@@ -621,4 +621,10 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return geoCache;
     }
+
+    /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    @Override
+    protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.oozeRegent(this);
+    }
 }

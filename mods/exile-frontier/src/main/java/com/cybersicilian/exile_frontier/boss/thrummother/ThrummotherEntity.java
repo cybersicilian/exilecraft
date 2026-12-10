@@ -583,4 +583,10 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return geoCache;
     }
+
+    /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    @Override
+    protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.thrummother(this);
+    }
 }

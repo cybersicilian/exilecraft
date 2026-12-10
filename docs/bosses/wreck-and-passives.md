@@ -42,6 +42,7 @@ Two shared pieces answer it, both run by `boss/FrontierBoss` for every Frontier 
 | `Trample` | Breaks what stands in its body's way as it walks, up to its grade; never its floor | The Regent; any heavy walker |
 | `Scorch` | A field round its feet: every few ticks some cells turn (snow to air, nylium to netherrack), each with a puff | The Regent's heat; a frost, a rot, a wind |
 | `Tend` | Its round at rest: post to post, a dwell and a chore at each | The Regent stoking its flues |
+| `Shed` | A look-only passive: its own particles every few ticks from its body, feet, top or a ring, with a sound | Every boss's at-rest and fight tells |
 | `Passive.when` | Narrows any passive to a stance or a phase (`resting()`, `fighting()`, `fromPhase(n)`) | All |
 
 A boss lists its passives once (`passiveList()`); `Passives` ticks, saves and ends them. A boss's craters and breaches
@@ -50,7 +51,7 @@ mends and the player's block left in place.
 
 ## The roster
 
-Built: the Slag Regent. Every plan (`NN-*.md`) carries its row as a "Wreck and passives" paragraph at the end of its
+Built: the Slag Regent in full (`RegentWreck`). The Tolling Ring, Ooze Regent, Splinter Matriarch, Thrummother, Mossback Engine, Foundry Keeper, Gale Orrery and Selenarch list their rows from `boss/passive/PassiveRows` (#2717), with `Shed` for look-only passives (a boss's own particles from its body, feet, top or a ring on the ground) and `PassiveRowsGameTest`. Their first cut is lighter than some rows: the Ooze's trail is drips, not a slowing gel; the Matriarch's splinters glint and chime but lay no clusters; the Keeper and the Thrummother do their chores in place, not on a `Tend` round; the Orrery snuffs candles but not campfires (a block entity the wreck never touches); the Selenarch's charges do not yet break placed blocks. Kaplan and Vohr Ym Terat are still to wire. Every plan (`NN-*.md`) carries its row as a "Wreck and passives" paragraph at the end of its
 Summon and arena section, checked against its counterplay (#2718; rows changed for a plan's reason are in DESIGN-CALLS,
 "Boss plans take their wreck and passives rows"). The built bosses' code takes them in under
 [#2717](https://github.com/cybersicilian/exilecraft/issues/2717). The superseded Siege Loom, Cannon Walker and Drill

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:fences",
+    "#minecraft:saplings",
+    "#minecraft:small_flowers",
+    "#minecraft:crops",
+    "minecraft:short_grass",
+    "minecraft:fern",
+    "minecraft:dead_bush",
+    "minecraft:sweet_berry_bush"
+  ]
+}

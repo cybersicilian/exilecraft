@@ -578,4 +578,10 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         vault.touchDown(); // saved mid-vault: back under gravity (the arc is not saved)
         heat.load(tag.getInt("Heat"), tag.getInt("HeatState"), tag.getInt("HeatTicks"));
     }
+
+    /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    @Override
+    protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.foundryKeeper(this);
+    }
 }
