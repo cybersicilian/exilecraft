@@ -20,7 +20,7 @@ in play calls it. **None** = not built.
 | Characters | `Person` with traits, family, deeds, epithets | Run, Sim | Players were not people in the records, so nothing could marry, plot on or inherit through them. **Built in the rules**: `Seat` |
 | Joining a house | Companies in Exile Core (party and house, docs/companies.md) | Run (game only) | The realm never heard of them. **Built in the rules**: the report of companies; nothing in play sends it yet (C1) |
 | Titles | Barony, duchy, kingdom; de jure map, elevation, usurpation, charters (`chartered` flag) | Run, Sim | A player house got land only in fixtures. **Built in the rules**: a company's seat town on wild land is chartered as a free barony. Grants from a liege and swearing a player city are not built (C3, [#1426](https://github.com/cybersicilian/exilecraft/issues/1426)) |
-| Claims | Blood, marriage, lost, de jure; NPC wars press them | Sim | A player's DECLARE was a claim war on anything, with no claim. **Fixed**: it needs a claim (or, in reach, a conquering people's or hated neighbour's land), as an NPC's does. **Built**: FABRICATE, a forged claim in reach. NPC houses do not forge yet (C4) |
+| Claims | Blood, marriage, lost, de jure; NPC wars press them | Sim | A player's DECLARE was a claim war on anything, with no claim. **Fixed**: it needs a claim (or, in reach, a conquering people's or hated neighbour's land), as an NPC's does. **Built**: FABRICATE, a forged claim in reach; NPC rulers who are crafty or ambitious forge by the same rule (C4, `step/Claims`) |
 | Succession | Laws per people (primogeniture, partition, …), heirs, splits, contests; player houses never end by extinction | Sim | **Built**: a player house's titles follow its leader; seated people never die of age, plague, flood or a starfall (realms R8: "the group's house passes between its members"). A player house's own law and a named heir are not built (C10) |
 | Wars | Casus, allies, sieges, peace terms, truces | Sim; sieges near players Run | Nothing in play sends a DECLARE (C2) |
 | Marriage | Matchmaking by score; MARRY order picks a spouse for the player house's heir | Sim | NPC houses never court a player house or a player's character (C5, [#1919](https://github.com/cybersicilian/exilecraft/issues/1919)) |
@@ -84,7 +84,10 @@ C1 unlocks everything in play; C3 and C5 are what make a player house a peer of 
   records takes effect from the next season.
 - **A player's war needs a reason** (the same goals an NPC's has), so pressing a claim means having one. The two live
   goldens were rewritten for it.
-- **Forging is player-only for now**; NPC forging (C4) rewrites every golden, so it waits for the next turn session.
+- **Every house forges** (C4, 2026-12-09): a crafty or ambitious NPC ruler forges a claim on a barony of another realm
+  in reach of its seat on 4% of seasons, with the gap, the quarter chance of being found and the grudge a player's
+  FABRICATE has (`Claims.forgeable`/`forge`, shared). It rewrites every golden: write them again with
+  `EXILE_GOLDEN=write` and run `cargo test` (landed uncompiled under the no-build rule).
 
 ## Ian's calls (2026-12-05, by card)
 

@@ -30,8 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Players in the realm records (docs/plans/ck3-layer.md): companies get houses and characters people; joining moves a
  * person, a new leader takes the house's titles, a disbanded company's house ends, a company's seat on wild land is
- * chartered as a free barony, seated people never die of age, a forged claim needs reach, and a player's war needs
- * a reason. Every season folds exactly, and records without players read and write as before.
+ * chartered as a free barony, seated people never die of age, a forged claim needs reach (and NPC rulers forge too),
+ * and a player's war needs a reason. Every season folds exactly, and records without players read and write as before.
  */
 class RealmPlayersTest {
     private static final String A = "00000000-0000-4000-8000-00000000000a";
@@ -152,7 +152,8 @@ class RealmPlayersTest {
                 .filter(g -> at.geo().hops(land, ix.seat(g)) > at.c().tuning().reachHops() + 2).findFirst().orElseThrow();
         List<RealmEvent> e = new ArrayList<>();
         r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.FABRICATE, far.id().v())), e);
-        assertEquals(0, count(e, RealmEvent.ClaimGained.class), "no forged claim out of reach");
+        assertFalse(e.stream().anyMatch(x -> x instanceof RealmEvent.ClaimGained g && g.claim().house().equals(h)),
+                "no forged claim out of reach");
         e.clear();
         r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.DECLARE, far.id().v())), e);
         assertFalse(e.stream().anyMatch(x -> x instanceof RealmEvent.WarDeclared w && w.war().attacker().equals(h)),
@@ -167,5 +168,14 @@ class RealmPlayersTest {
         e.stream().filter(x -> x instanceof RealmEvent.WarDeclared w && w.war().attacker().equals(h))
                 .forEach(x -> assertEquals(com.cybersicilian.exile.rules.realm.model.War.Casus.CLAIM,
                         ((RealmEvent.WarDeclared) x).war().casus(), "a pressed claim"));
+    }
+
+    @Test
+    void npcRulersForgeClaimsToo() {
+        RealmFixture.Setup f = RealmFixture.setup(7, 40);
+        List<RealmEvent> all = new ArrayList<>();
+        History.run(f.genesis(), f.world(), f.config(), 120, (r, w) -> all.addAll(r.events()));
+        assertTrue(all.stream().anyMatch(e -> e instanceof RealmEvent.ClaimGained g
+                && g.claim().kind() == Claim.Kind.FORGED), "a crafty or ambitious ruler forges a claim (#2312)");
     }
 }

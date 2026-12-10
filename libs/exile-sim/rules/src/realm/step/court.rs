@@ -6,25 +6,17 @@
 //! salt or ids move.
 
 use super::ctx::{Ctx, sal};
-use super::plots;
+use super::{claims, plots};
 use crate::dice;
 use crate::realm::event::{Cause, Event};
 use crate::realm::ids::{ArtifactId, CultureId, HoldingId, HouseId, LandId, PersonId, PlotId};
 use crate::realm::index::Index;
-use crate::realm::model::{
-    ClaimKind, CompanyHouse, GrudgeTag, Holding, House, Method, Motive, Person, Plot, PlotKind, Rank, Seat,
-};
+use crate::realm::model::{CompanyHouse, Holding, House, Method, Motive, Person, Plot, PlotKind, Rank, Seat};
 use crate::realm::world::{CompanyView, OrderKind};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A character comes into the records this many seasons past coming of age.
 const SEATED_PAST_ADULT: i32 = 8;
-/// Seasons a house waits between forged claims.
-const FORGE_GAP: i32 = 4;
-/// Chance a forgery is found out and the wronged house swears a grudge, permille.
-const FORGE_FOUND_PERMILLE: i32 = 250;
-/// How hot a forgery's grudge runs.
-const FORGE_HEAT: i32 = 40;
 
 pub fn run(x: &mut Ctx) {
     let ix = x.ix;
@@ -224,26 +216,13 @@ fn plotter<'a>(ix: &Index<'a>, h: HouseId, leader: &BTreeMap<HouseId, PersonId>)
     who.filter(|q| q.alive() && !ix.s.plots.values().any(|pl| pl.plotter == q.id && !pl.struck()))
 }
 
-/// A forged claim on a holding in reach of the house's seat; found out, the holder's house swears a grudge.
+/// A forged claim on a holding in reach of the house's seat, by the rule every house follows (`claims::forge`).
 fn fabricate(x: &mut Ctx, h: HouseId, on: HoldingId, company_seat: Option<LandId>) {
     let ix = x.ix;
     let Some(g) = ix.holding(on) else { return };
-    if ix.house_of(ix.top(g)) == Some(h) || ix.house_of(g) == Some(h) {
-        return;
-    }
-    let recent = |c: &&crate::realm::model::Claim| c.kind == ClaimKind::Forged && c.since_turn > x.turn - FORGE_GAP;
-    if ix.s.claims.values().filter(|c| c.house == h).any(|c| c.on == on || recent(&c)) {
-        return;
-    }
     let Some(home) = ix.realm(h).map(|r| ix.seat(r)).or(company_seat) else { return };
-    if ix.geo.hops(home, ix.seat(g)) > x.t.reach_hops {
-        return;
-    }
-    let made = x.claim(h, on, ClaimKind::Forged, 1, None);
-    if let Some(wronged) = ix.house_of(g)
-        && x.chance(on.l(), 1, FORGE_FOUND_PERMILLE)
-    {
-        x.grudge(wronged, h, GrudgeTag::Betrayed, FORGE_HEAT, None, made, ix.seat(g));
+    if claims::forgeable(x, h, g, home) {
+        claims::forge(x, h, g);
     }
 }
 

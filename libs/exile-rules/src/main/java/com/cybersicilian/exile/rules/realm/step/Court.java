@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.realm.calc.Dice;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Chartered;
-import com.cybersicilian.exile.rules.realm.event.RealmEvent.ClaimGained;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.CompanyRaised;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HeirSucceeded;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseEnded;
@@ -49,12 +48,6 @@ import java.util.Set;
 final class Court {
     /** A character comes into the records this many seasons past coming of age. */
     static final int SEATED_PAST_ADULT = 8;
-    /** Seasons a house waits between forged claims. */
-    static final int FORGE_GAP = 4;
-    /** Chance a forgery is found out and the wronged house swears a grudge, permille. */
-    static final int FORGE_FOUND_PERMILLE = 250;
-    /** How hot a forgery's grudge runs. */
-    static final int FORGE_HEAT = 40;
 
     private Court() {
     }
@@ -186,22 +179,13 @@ final class Court {
                 .noneMatch(pl -> pl.plotter().equals(q.id()) && !pl.struck()));
     }
 
-    /** A forged claim on a holding in reach of the house's seat; found out, the holder's house swears a grudge. */
+    /** A forged claim on a holding in reach of the house's seat, by the rule every house follows ({@link Claims}). */
     private static void fabricate(Ctx x, HouseId h, HoldingId on, LandId companySeat) {
         Index ix = x.ix;
         Holding g = ix.holding(on);
-        if (g == null || ix.houseOf(ix.top(g)).equals(Optional.of(h)) || ix.houseOf(g).equals(Optional.of(h))) return;
-        for (Claim c : ix.s.claims()) {
-            if (!c.house().equals(h)) continue;
-            if (c.on().equals(on) || c.kind() == Claim.Kind.FORGED && c.sinceTurn() > x.turn - FORGE_GAP) return;
-        }
+        if (g == null) return;
         Optional<LandId> home = ix.realm(h).map(ix::seat).or(() -> Optional.ofNullable(companySeat));
-        if (home.isEmpty() || ix.geo.hops(home.get(), ix.seat(g)) > x.t.reachHops()) return;
-        ClaimGained made = x.claim(h, on, Claim.Kind.FORGED, 1, null);
-        Optional<HouseId> wronged = ix.houseOf(g);
-        if (wronged.isPresent() && x.roll(on.v(), 1) * 1000 < FORGE_FOUND_PERMILLE) {
-            x.grudge(wronged.get(), h, Grudge.Tag.BETRAYED, FORGE_HEAT, Optional.empty(), made.cause(), ix.seat(g));
-        }
+        if (home.isPresent() && Claims.forgeable(x, h, g, home.get())) Claims.forge(x, h, g);
     }
 
     /** A murder plot, for a claim the house holds on one of the victim's titles or a hot grudge on the victim's house. */
