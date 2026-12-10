@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.genome.Breeding;
 import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
 import com.cybersicilian.exile.rules.genome.Mutation;
+import com.cybersicilian.exile_core.compat.resonance.ResonanceNearby;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import com.mojang.serialization.Codec;
 import java.util.HashMap;
@@ -35,13 +36,21 @@ import net.neoforged.neoforge.attachment.AttachmentType;
  * <ul>
  *   <li>{@code warmth:<band>} and {@code wetness:<band>}: the climate the crop grows in, its glass room's when it
  *   stands in one ({@link RoomClimates#nearby}), so a warm dry greenhouse can stand in for a hot dry land;</li>
- *   <li>{@code soil:<block id>}: the block under the crop.</li>
+ *   <li>{@code soil:<block id>}: the block under the crop;</li>
+ *   <li>{@code resonance:<level>}: at least {@code level} x {@link #RESONANCE_PER_LEVEL} R of Resonance stored within
+ *   {@link #RESONANCE_RADIUS} blocks of the crop (lanterns, coils, mana pools, Source jars; Exile Core's
+ *   {@link ResonanceNearby}), up to level {@link #RESONANCE_MAX_LEVEL} (#3033).</li>
  * </ul>
  * Failed tries are counted per field (the chunk the crop stands in) and mutation, so each miss raises the next try's
  * chance there; a hit sets the count back to zero. The mutant seed carries the parents' offspring genes under its
  * new species, so a well-bred field gives a well-bred mutant.
  */
 public final class CropMutations {
+    /** R stored nearby per level of a {@code resonance:<level>} condition: a bucket of Liquid Resonance a level. */
+    public static final int RESONANCE_PER_LEVEL = 1000, RESONANCE_MAX_LEVEL = 10;
+    /** How far from the crop stored Resonance counts, in blocks (an Experience Lantern's own reach). */
+    public static final double RESONANCE_RADIUS = 8;
+
     private CropMutations() {}
 
     /** Failed tries per mutation in one chunk; registered in {@link ExileGenomics}, saved only when it holds a count. */
@@ -68,13 +77,15 @@ public final class CropMutations {
         return (a.compareTo(b) <= 0 ? a + "+" + b : b + "+" + a) + ">" + m.child();
     }
 
-    /** The conditions that hold for a crop at {@code pos}: its climate bands and its soil. */
+    /** The conditions that hold for a crop at {@code pos}: its climate bands, its soil and each Resonance level reached. */
     public static Set<String> met(ServerLevel level, BlockPos pos) {
         RoomClimate.Reading r = RoomClimates.nearby(level, pos, level.canSeeSky(pos), RoomClimate.AVERAGE_SUN);
         Set<String> out = new HashSet<>();
         out.add("warmth:" + r.warmth().id());
         out.add("wetness:" + r.wetness().id());
         out.add("soil:" + BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos.below()).getBlock()));
+        long levels = Math.min(RESONANCE_MAX_LEVEL, ResonanceNearby.held(level, pos, RESONANCE_RADIUS) / RESONANCE_PER_LEVEL);
+        for (int n = 1; n <= levels; n++) out.add("resonance:" + n);
         return out;
     }
 

@@ -42,5 +42,21 @@
   "exile_genomics.breeding.more_at": "Farming %s shows hybrid vigor and the parents' genes.",
   "exile_genomics.breeding.parent": "%s: %s",
   "exile_genomics.stat.yield": "yield",
-  "exile_genomics.stat.growth": "growth"
+  "exile_genomics.stat.growth": "growth",
+  "exile_genomics.breeding.crosses": "Crosses that make a new crop",
+  "exile_genomics.breeding.no_crosses": "None you know of yet.",
+  "exile_genomics.breeding.new_crop": "a new crop",
+  "exile_genomics.breeding.cross": "%s × %s: %s",
+  "exile_genomics.breeding.chance": "%s a harvest, higher after each miss",
+  "exile_genomics.condition.anywhere": "Anywhere",
+  "exile_genomics.condition.warmth.freezing": "Freezing",
+  "exile_genomics.condition.warmth.cold": "Cold",
+  "exile_genomics.condition.warmth.cool": "Cool",
+  "exile_genomics.condition.warmth.warm": "Warm",
+  "exile_genomics.condition.warmth.hot": "Hot",
+  "exile_genomics.condition.wetness.dry": "Dry",
+  "exile_genomics.condition.wetness.normal": "Neither dry nor damp",
+  "exile_genomics.condition.wetness.damp": "Damp",
+  "exile_genomics.condition.soil": "On %s",
+  "exile_genomics.condition.resonance": "%s R stored within 8 blocks"
 }

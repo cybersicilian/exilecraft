@@ -6,8 +6,11 @@ import com.cybersicilian.exile.rules.genome.Genome;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 
 /**
  * How a genome reads (#54, design rule 1, "you can see the genes"). What shows is always readable; what a breeder
@@ -24,6 +27,38 @@ public final class GenomeText {
 
     public static Component allele(Gene gene, String allele) {
         return Component.translatable("exile_genomics.allele." + gene.id() + "." + allele);
+    }
+
+    /** A crop by its species (a block id): the name of the seed it is planted from, else the block's own name. */
+    public static Component crop(String species) {
+        ResourceLocation id = ResourceLocation.tryParse(species);
+        Block block = id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
+        if (block == null) return Component.literal(species);
+        return block.asItem() != net.minecraft.world.item.Items.AIR ? block.asItem().getDescription() : block.getName();
+    }
+
+    /**
+     * A mutation's condition in plain words (#3033): {@code warmth:hot} "Hot", {@code wetness:dry} "Dry",
+     * {@code soil:<block>} "On Farmland", {@code resonance:2} "2,000 R stored near" ({@link CropMutations}).
+     */
+    public static Component condition(String condition) {
+        int colon = condition.indexOf(':');
+        String kind = colon < 0 ? condition : condition.substring(0, colon), value = colon < 0 ? "" : condition.substring(colon + 1);
+        return switch (kind) {
+            case "warmth", "wetness" -> Component.translatable("exile_genomics.condition." + kind + "." + value);
+            case "soil" -> Component.translatable("exile_genomics.condition.soil", crop(value));
+            case "resonance" -> {
+                int level;
+                try {
+                    level = Integer.parseInt(value);
+                } catch (NumberFormatException e) {
+                    yield Component.literal(condition);
+                }
+                yield Component.translatable("exile_genomics.condition.resonance",
+                        String.format(java.util.Locale.ROOT, "%,d", level * CropMutations.RESONANCE_PER_LEVEL));
+            }
+            default -> Component.literal(condition);
+        };
     }
 
     /**

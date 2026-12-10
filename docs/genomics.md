@@ -47,13 +47,30 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
   their cross. Keep a line pure by planting it on its own.
 - **Mutations (#1013).** A ripe seed crop beside a crop of another species may give one seed of a third species,
   when the crop kind's `mutations` table lists the pair and every condition holds: `warmth:<band>` and
-  `wetness:<band>` (the climate where the crop grows, its glass room's when it stands in one) and `soil:<block id>`.
+  `wetness:<band>` (the climate where the crop grows, its glass room's when it stands in one), `soil:<block id>`, and
+  `resonance:<level>`: at least 1,000 R per level stored within 8 blocks (lanterns, coils, mana pools, Source jars;
+  Exile Core's `compat/resonance/ResonanceNearby`, #3033).
   Each miss in a field raises the next try's chance there by the base chance, so a 10% mutation comes by the tenth
-  harvest. The mutant seed carries the parents' offspring genes. Today: wheat beside millet, hot and dry, gives
-  sorghum; wheat beside rye, cold, gives quinoa (both 10%).
+  harvest. The mutant seed carries the parents' offspring genes. One cross per climate band (#3033), each child a
+  crop whose wild garden lies in that band, so a glass room set to the band grows it far from home:
+
+  | Parents | Child | Conditions | Chance |
+  | --- | --- | --- | --- |
+  | rye, beetroot | rutabaga | freezing | 10% |
+  | wheat, rye | quinoa | cold | 10% |
+  | wheat, peas | lentil | cool, dry | 10% |
+  | millet, kale | taro | warm, damp | 10% |
+  | wheat, millet | sorghum | hot, dry | 10% |
+  | okra, tomatillo | arrowroot | hot, damp | 10% |
+  | wheat, candleberry | magebloom (Ars) | Resonance 1 | 5% |
+
+  Magebloom by Resonance is a second road to it beside the mana-pool infusion. All the Pam's crops here are
+  `BlockPamCrop`, a `CropBlock` in `#minecraft:crops`, kept in the food ledger; magebloom is Ars' `MageBloomCrop`.
 - **The Breeding page** (Ledger, Nature, #1012). Pick two seed lines you carry, loose or in a packet, and it shows
   per gene the chance each allele shows in a child, before you plant. Farming 30 adds the parents' pairs (on hover)
-  and the children's hybrid vigor, Farming 60 the chance of a true-bred child. Two different crops don't cross.
+  and the children's hybrid vigor, Farming 60 the chance of a true-bred child. Two different crops don't cross; for
+  them it lists what the pair may mutate into, and with no pair picked, every cross whose parents you carry seed of
+  (`Mutation.visible`), with its conditions and chance. A child you carry no seed of reads "a new crop".
 - **True-bred lines** (both alleles the same in every gene) come up the same from their own seed.
 - **Hybrid vigor.** Every gene whose two alleles differ adds a share of +40% yield and +25% growth. A cross of two
   true lines that differ in every gene is fully vigorous, and it shows the dominant traits of both. Its saved seed

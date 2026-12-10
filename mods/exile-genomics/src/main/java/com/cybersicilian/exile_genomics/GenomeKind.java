@@ -27,7 +27,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param excludeNamespaces mods whose organisms of this kind carry no genes (resource crops that make ore essence:
  *                  multiplying them would break the finite world)
  * @param mutations species crosses that can make a new species (#1013, {@link CropMutations}); conditions are
- *                  {@code warmth:<band>}, {@code wetness:<band>} and {@code soil:<block id>}
+ *                  {@code warmth:<band>}, {@code wetness:<band>}, {@code soil:<block id>} and {@code resonance:<level>}
  */
 public record GenomeKind(List<Gene> genes, Map<String, Double> vigor, List<LandraceRule> landraces, List<String> excludeNamespaces,
                          List<Mutation> mutations) {

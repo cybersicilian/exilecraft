@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.genome.AllelePair;
 import com.cybersicilian.exile.rules.genome.BreedingSheet;
 import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
+import com.cybersicilian.exile.rules.genome.Mutation;
 import com.cybersicilian.exile_core.holder.HolderItem;
 import com.cybersicilian.exile_core.holder.HolderLines;
 import com.cybersicilian.exile_core.ledger.LedgerView;
@@ -28,10 +29,14 @@ import java.util.Optional;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.CropBlock;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -44,7 +49,10 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
  * is selfing), a third click starts over. On the right, per gene, the chance each allele shows in a child; the numbers
  * are {@link BreedingSheet}'s, the same {@code Breeding.odds} the field rolls. What a breeder knows more comes with
  * Farming, as on the loupe ({@link GenomeText}): the parents' pairs and the children's hybrid vigor at 30, the chance
- * of a true-bred child at 60. Two lines of different crops don't cross. The page shows once you carry a seed with genes.
+ * of a true-bred child at 60. Two lines of different crops don't cross: for them the page lists what the pair may
+ * mutate into, and with no pair picked, every cross whose two parents you carry seed of ({@link Mutation#visible},
+ * #3033), each with its conditions and chance; a child you have no seed of stays "a new crop" until you do. The
+ * page shows once you carry a seed with genes or the parents of a cross.
  */
 @EventBusSubscriber(modid = ExileGenomics.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class BreedingPage implements LedgerPages.Page {
@@ -67,7 +75,12 @@ public final class BreedingPage implements LedgerPages.Page {
     @Override
     public boolean shown() {
         Player p = Minecraft.getInstance().player;
-        return p != null && kind(p).isPresent() && !carried(p).isEmpty();
+        if (p == null) return false;
+        Optional<GenomeKind> kind = kind(p);
+        if (kind.isEmpty()) return false;
+        if (!carried(p).isEmpty()) return true;
+        Set<String> seen = seen(p);
+        return kind.get().mutations().stream().anyMatch(m -> m.visible(seen));
     }
 
     @Override
@@ -82,7 +95,7 @@ public final class BreedingPage implements LedgerPages.Page {
         if (second != null && lines.stream().noneMatch(l -> l.genome.equals(second))) second = null;
         if (first == null) second = null;
         lines(c, set, lines, farming);
-        odds(c, set, farming);
+        odds(c, kind.get(), seen(p), farming);
     }
 
     // ---- Left: the lines you carry -------------------------------------------------------------------------------
@@ -121,16 +134,20 @@ public final class BreedingPage implements LedgerPages.Page {
 
     // ---- Right: what the children show -----------------------------------------------------------------------------
 
-    private void odds(LedgerCtx c, GeneSet set, int farming) {
+    private void odds(LedgerCtx c, GenomeKind kind, Set<String> seen, int farming) {
+        GeneSet set = kind.set();
         int x = c.rx();
         c.header(Component.translatable("exile_genomics.breeding.children"), x);
         int y = c.top() + 18;
         if (first == null || second == null) {
-            c.wrap(Component.translatable("exile_genomics.breeding.pick"), x, y, FADED);
+            y = c.wrap(Component.translatable("exile_genomics.breeding.pick"), x, y, FADED) + 6;
+            crosses(c, kind.mutations().stream().filter(m -> m.visible(seen)).toList(), seen, y);
             return;
         }
         if (!first.species().equals(second.species())) {
-            c.wrap(Component.translatable("exile_genomics.breeding.no_cross"), x, y, FADED);
+            y = c.wrap(Component.translatable("exile_genomics.breeding.no_cross"), x, y, FADED) + 6;
+            String a = first.species(), b = second.species();
+            crosses(c, kind.mutations().stream().filter(m -> m.matches(a, b)).toList(), seen, y);
             return;
         }
         if (first.equals(second)) y = c.wrap(Component.translatable("exile_genomics.breeding.selfed"), x, y, FADED) + 4;
@@ -205,6 +222,52 @@ public final class BreedingPage implements LedgerPages.Page {
         return String.format(Locale.ROOT, "%.0f%%", p * 100);
     }
 
+    // ---- Crosses that make a new crop (#3033) ---------------------------------------------------------------------
+
+    /** The crosses in {@code list}: the child's seed, both parents, the conditions and the base chance. */
+    private static void crosses(LedgerCtx c, List<Mutation> list, Set<String> seen, int y) {
+        int x = c.rx(), w = LedgerCtx.w();
+        c.text(Component.translatable("exile_genomics.breeding.crosses"), x, y, INK);
+        y += 12;
+        if (list.isEmpty()) {
+            c.wrap(Component.translatable("exile_genomics.breeding.no_crosses"), x, y, FADED);
+            return;
+        }
+        for (Mutation m : list) {
+            if (y + ROW > c.bottom()) return;
+            boolean known = seen.contains(m.child());
+            ItemStack icon = seedOf(m.child());
+            if (known && !icon.isEmpty()) c.g().renderItem(icon, x, y + 1);
+            else c.text(Component.literal("?"), x + 5, y + 5, FADED);
+            Component child = known ? GenomeText.crop(m.child()) : Component.translatable("exile_genomics.breeding.new_crop");
+            Component cross = Component.translatable("exile_genomics.breeding.cross", GenomeText.crop(m.parentA()),
+                    GenomeText.crop(m.parentB()), child);
+            Component when = when(m);
+            c.text(Component.literal(c.font().plainSubstrByWidth(cross.getString(), w - ICON - 4)), x + ICON + 4, y + 1, INK);
+            c.text(Component.literal(c.font().plainSubstrByWidth(when.getString(), w - ICON - 4)), x + ICON + 4, y + 10, FADED);
+            c.hot().add(x, y, w, ROW - 2, null, List.of(cross, when,
+                    Component.translatable("exile_genomics.breeding.chance", pct(m.chance()))));
+            y += ROW;
+        }
+    }
+
+    /** {@code Hot, Dry · 10%}: a cross's conditions in plain words, then its base chance. */
+    private static Component when(Mutation m) {
+        MutableComponent out = Component.empty();
+        if (m.conditions().isEmpty()) out.append(Component.translatable("exile_genomics.condition.anywhere"));
+        for (int i = 0; i < m.conditions().size(); i++) {
+            if (i > 0) out.append(", ");
+            out.append(GenomeText.condition(m.conditions().get(i)));
+        }
+        return out.append(" · " + pct(m.chance()));
+    }
+
+    private static ItemStack seedOf(String species) {
+        ResourceLocation id = ResourceLocation.tryParse(species);
+        return id == null ? ItemStack.EMPTY
+                : BuiltInRegistries.BLOCK.getOptional(id).map(b -> new ItemStack(b.asItem())).orElse(ItemStack.EMPTY);
+    }
+
     // ---- What the player has -----------------------------------------------------------------------------------
 
     private static Optional<GenomeKind> kind(Player p) {
@@ -216,17 +279,37 @@ public final class BreedingPage implements LedgerPages.Page {
         return page == null ? 0 : page.level();
     }
 
+    /** Everything the player carries, a holder's lines one by one (a seed packet's seeds). */
+    private static List<ItemStack> stacks(Player p) {
+        List<ItemStack> out = new ArrayList<>();
+        List<ItemStack> held = new ArrayList<>(p.getInventory().items);
+        held.addAll(p.getInventory().offhand);
+        for (ItemStack s : held) {
+            if (HolderItem.is(s)) {
+                for (HolderLines.Line line : HolderItem.lines(s).lines()) out.add(line.item());
+            } else if (!s.isEmpty()) {
+                out.add(s);
+            }
+        }
+        return out;
+    }
+
     /** Every distinct seed line the player carries, loose in the inventory or a line of a seed packet there. */
     static List<Carried> carried(Player p) {
         List<Carried> out = new ArrayList<>();
         Set<Genome> seen = new HashSet<>();
-        List<ItemStack> stacks = new ArrayList<>(p.getInventory().items);
-        stacks.addAll(p.getInventory().offhand);
-        for (ItemStack s : stacks) {
-            if (HolderItem.is(s)) {
-                for (HolderLines.Line line : HolderItem.lines(s).lines()) add(out, seen, line.item());
-            } else {
-                add(out, seen, s);
+        for (ItemStack s : stacks(p)) add(out, seen, s);
+        return out;
+    }
+
+    /** The crops the player carries seed of, by species (block id): a seed with genes by its genome, any other by its crop. */
+    static Set<String> seen(Player p) {
+        Set<String> out = new HashSet<>();
+        for (ItemStack s : stacks(p)) {
+            Optional<Genome> g = CropGenetics.seedGenome(s);
+            if (g.isPresent()) out.add(g.get().species());
+            else if (s.getItem() instanceof BlockItem bi && bi.getBlock() instanceof CropBlock) {
+                out.add(BuiltInRegistries.BLOCK.getKey(bi.getBlock()).toString());
             }
         }
         return out;

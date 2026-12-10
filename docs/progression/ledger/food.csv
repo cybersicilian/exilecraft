@@ -2570,7 +2570,7 @@ pamhc2crops,pamhc2crops:amaranthseeditem,Amaranth Seed,item,3,"Wild garden (wind
 pamhc2crops,pamhc2crops:pamamaranthcrop,Amaranth Crop,block,3,"Wild garden (windy), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons spring/summer
 pamhc2crops,pamhc2crops:arrowrootitem,Arrowroot,item,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop; seasons summer
 pamhc2crops,pamhc2crops:arrowrootseeditem,Arrowroot Seed,item,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own seed; seasons summer
-pamhc2crops,pamhc2crops:pamarrowrootcrop,Arrowroot Crop,block,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons summer
+pamhc2crops,pamhc2crops:pamarrowrootcrop,Arrowroot Crop,block,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland; or bred: okra beside tomatillo, hot and damp (Exile Genomics mutation, #3033)",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons summer
 pamhc2crops,pamhc2crops:artichokeitem,Artichoke,item,0,Wild garden (windy); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own crop; seasons spring/summer
 pamhc2crops,pamhc2crops:artichokeseeditem,Artichoke Seed,item,0,Wild garden (windy); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own seed; seasons spring/summer
 pamhc2crops,pamhc2crops:pamartichokecrop,Artichoke Crop,block,0,Wild garden (windy); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own crop block; seasons spring/summer
@@ -2618,7 +2618,7 @@ pamhc2crops,pamhc2crops:leekseeditem,Leek Seed,item,0,Wild garden (shaded); plan
 pamhc2crops,pamhc2crops:pamleekcrop,Leek Crop,block,0,Wild garden (shaded); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own crop block; seasons spring/autumn
 pamhc2crops,pamhc2crops:lentilitem,Lentil,item,1,Wild garden (arid); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop; seasons summer
 pamhc2crops,pamhc2crops:lentilseeditem,Lentil Seed,item,1,Wild garden (arid); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own seed; seasons summer
-pamhc2crops,pamhc2crops:pamlentilcrop,Lentil Crop,block,1,Wild garden (arid); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons summer
+pamhc2crops,pamhc2crops:pamlentilcrop,Lentil Crop,block,1,"Wild garden (arid); planted on farmland; or bred: wheat beside peas, cool and dry (Exile Genomics mutation, #3033)",,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons summer
 pamhc2crops,pamhc2crops:milletitem,Millet,item,1,Wild garden (soggy); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop; seasons summer/autumn
 pamhc2crops,pamhc2crops:milletseeditem,Millet Seed,item,1,Wild garden (soggy); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own seed; seasons summer/autumn
 pamhc2crops,pamhc2crops:pammilletcrop,Millet Crop,block,1,Wild garden (soggy); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons summer/autumn
@@ -2639,7 +2639,7 @@ pamhc2crops,pamhc2crops:peasseeditem,Peas Seed,item,1,Wild garden (frost); plant
 pamhc2crops,pamhc2crops:pampeascrop,Peas Crop,block,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons autumn/winter
 pamhc2crops,pamhc2crops:quinoaitem,Quinoa,item,3,"Wild garden (frost), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop; seasons autumn/winter
 pamhc2crops,pamhc2crops:quinoaseeditem,Quinoa Seed,item,3,"Wild garden (frost), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own seed; seasons autumn/winter
-pamhc2crops,pamhc2crops:pamquinoacrop,Quinoa Crop,block,3,"Wild garden (frost), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons autumn/winter
+pamhc2crops,pamhc2crops:pamquinoacrop,Quinoa Crop,block,3,"Wild garden (frost), rich gardens from the Frontier; planted on farmland; or bred: wheat beside rye, cold (Exile Genomics mutation, #3033)",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons autumn/winter
 pamhc2crops,pamhc2crops:radishitem,Radish,item,0,Wild garden (shaded); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own crop; seasons spring/autumn
 pamhc2crops,pamhc2crops:radishseeditem,Radish Seed,item,0,Wild garden (shaded); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own seed; seasons spring/autumn
 pamhc2crops,pamhc2crops:pamradishcrop,Radish Crop,block,0,Wild garden (shaded); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own crop block; seasons spring/autumn
@@ -2651,7 +2651,7 @@ pamhc2crops,pamhc2crops:rhubarbseeditem,Rhubarb Seed,item,0,Wild garden (shaded)
 pamhc2crops,pamhc2crops:pamrhubarbcrop,Rhubarb Crop,block,0,Wild garden (shaded); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own crop block; seasons spring/autumn
 pamhc2crops,pamhc2crops:rutabagaitem,Rutabaga,item,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop; seasons autumn/winter
 pamhc2crops,pamhc2crops:rutabagaseeditem,Rutabaga Seed,item,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own seed; seasons autumn/winter
-pamhc2crops,pamhc2crops:pamrutabagacrop,Rutabaga Crop,block,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons autumn/winter
+pamhc2crops,pamhc2crops:pamrutabagacrop,Rutabaga Crop,block,1,"Wild garden (frost); planted on farmland; or bred: rye beside beetroot, freezing (Exile Genomics mutation, #3033)",,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons autumn/winter
 pamhc2crops,pamhc2crops:ryeitem,Rye,item,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop; seasons autumn/winter
 pamhc2crops,pamhc2crops:ryeseeditem,Rye Seed,item,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own seed; seasons autumn/winter
 pamhc2crops,pamhc2crops:pamryecrop,Rye Crop,block,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons autumn/winter
@@ -2672,7 +2672,7 @@ pamhc2crops,pamhc2crops:spinachseeditem,Spinach Seed,item,1,Wild garden (frost);
 pamhc2crops,pamhc2crops:pamspinachcrop,Spinach Crop,block,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons autumn/winter
 pamhc2crops,pamhc2crops:taroitem,Taro,item,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop; seasons summer
 pamhc2crops,pamhc2crops:taroseeditem,Taro Seed,item,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own seed; seasons summer
-pamhc2crops,pamhc2crops:pamtarocrop,Taro Crop,block,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons summer
+pamhc2crops,pamhc2crops:pamtarocrop,Taro Crop,block,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland; or bred: millet beside kale, warm and damp (Exile Genomics mutation, #3033)",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons summer
 pamhc2crops,pamhc2crops:tomatilloitem,Tomatillo,item,1,Wild garden (soggy); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop; seasons summer/autumn
 pamhc2crops,pamhc2crops:tomatilloseeditem,Tomatillo Seed,item,1,Wild garden (soggy); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own seed; seasons summer/autumn
 pamhc2crops,pamhc2crops:pamtomatillocrop,Tomatillo Crop,block,1,Wild garden (soggy); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons summer/autumn
@@ -3073,7 +3073,7 @@ pamhc2crops,pamhc2crops:cloudberryseeditem,Cloudberry Seed,item,1,Wild garden (f
 pamhc2crops,pamhc2crops:pamcloudberrycrop,Cloudberry Crop,block,1,Wild garden (frost); planted on farmland,,farming,5,keep,none,,verb: grow: HC2's own crop block; seasons autumn/winter
 pamhc2crops,pamhc2crops:sorghumitem,Sorghum,item,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop; seasons summer
 pamhc2crops,pamhc2crops:sorghumseeditem,Sorghum Seed,item,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own seed; seasons summer
-pamhc2crops,pamhc2crops:pamsorghumcrop,Sorghum Crop,block,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons summer
+pamhc2crops,pamhc2crops:pamsorghumcrop,Sorghum Crop,block,3,"Wild garden (tropical), rich gardens from the Frontier; planted on farmland; or bred: wheat beside millet, hot and dry (Exile Genomics mutation, #3033)",,farming,15,keep,none,,verb: grow: HC2's own crop block; seasons summer
 pamhc2crops,pamhc2crops:sunchokeitem,Sunchoke,item,0,Wild garden (windy); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own crop; seasons spring/summer
 pamhc2crops,pamhc2crops:sunchokeseeditem,Sunchoke Seed,item,0,Wild garden (windy); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own seed; seasons spring/summer
 pamhc2crops,pamhc2crops:pamsunchokecrop,Sunchoke Crop,block,0,Wild garden (windy); planted on farmland,,farming,1,keep,none,,verb: grow: HC2's own crop block; seasons spring/summer

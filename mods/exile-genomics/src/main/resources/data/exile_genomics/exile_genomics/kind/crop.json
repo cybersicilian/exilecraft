@@ -48,6 +48,16 @@
     {"parents": ["minecraft:wheat", "pamhc2crops:pammilletcrop"], "child": "pamhc2crops:pamsorghumcrop",
      "chance": 0.1, "conditions": ["warmth:hot", "wetness:dry"]},
     {"parents": ["minecraft:wheat", "pamhc2crops:pamryecrop"], "child": "pamhc2crops:pamquinoacrop",
-     "chance": 0.1, "conditions": ["warmth:cold"]}
+     "chance": 0.1, "conditions": ["warmth:cold"]},
+    {"parents": ["pamhc2crops:pamryecrop", "minecraft:beetroots"], "child": "pamhc2crops:pamrutabagacrop",
+     "chance": 0.1, "conditions": ["warmth:freezing"]},
+    {"parents": ["minecraft:wheat", "pamhc2crops:pampeascrop"], "child": "pamhc2crops:pamlentilcrop",
+     "chance": 0.1, "conditions": ["warmth:cool", "wetness:dry"]},
+    {"parents": ["pamhc2crops:pammilletcrop", "pamhc2crops:pamkalecrop"], "child": "pamhc2crops:pamtarocrop",
+     "chance": 0.1, "conditions": ["warmth:warm", "wetness:damp"]},
+    {"parents": ["pamhc2crops:pamokracrop", "pamhc2crops:pamtomatillocrop"], "child": "pamhc2crops:pamarrowrootcrop",
+     "chance": 0.1, "conditions": ["warmth:hot", "wetness:damp"]},
+    {"parents": ["minecraft:wheat", "pamhc2crops:pamcandleberrycrop"], "child": "ars_nouveau:magebloom_crop",
+     "chance": 0.05, "conditions": ["resonance:1"]}
   ]
 }

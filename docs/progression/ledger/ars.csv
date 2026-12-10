@@ -311,7 +311,7 @@ ars_nouveau,ars_nouveau:sourceberry_sack,Sourceberry Sack,block,0,Nine sourceber
 ars_nouveau,ars_nouveau:source_berry_roll,Sourceberry Roll,item,0,Wheat and a sourceberry,exile:kitchen,cooking,1,keep,none,,
 ars_nouveau,ars_nouveau:source_berry_pie,Sourceberry Pie,item,3,"Egg, sugar, magebloom, sourceberries",exile:kitchen,cooking,15,keep,none,,
 ars_nouveau,ars_nouveau:*_pod,Archwood fruit pods,block,0,Grow on archwood trees,,farming,1,keep,none,,Dye and ritual reagents
-ars_nouveau,ars_nouveau:magebloom_crop,Magebloom Seeds,block,3,"A sourceberry infused in the mana pool (2,000 mana)",botania:mana_pool,farming,15,recipe,datapack,,Was the apparatus with four source gems
+ars_nouveau,ars_nouveau:magebloom_crop,Magebloom Seeds,block,3,"A sourceberry infused in the mana pool (2,000 mana); or bred: wheat beside candleberry with 1,000 R stored near (Exile Genomics mutation, #3033)",botania:mana_pool,farming,15,recipe,datapack,,Was the apparatus with four source gems
 ars_nouveau,ars_nouveau:potted_magebloom_crop,Potted magebloom,block,3,Magebloom in a pot,,,,keep,none,,
 ars_nouveau,ars_nouveau:magebloom,Magebloom,item,3,Magebloom crop,,farming,15,keep,none,,
 ars_nouveau,ars_nouveau:magebloom_fiber,Magebloom Fiber,item,3,Magebloom crop,,farming,15,keep,none,,
