@@ -49,6 +49,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.BossLoot.register(modBus); // first-kill and per-player boss loot (#2730)
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
+        com.cybersicilian.exile_frontier.boss.leviathan.LeviathanRegistry.register(modBus); // the Sapper Leviathan (#2999)
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)

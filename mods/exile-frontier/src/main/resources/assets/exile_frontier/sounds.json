@@ -832,5 +832,65 @@
     "_doc": "Stand-in until its own .ogg (#2163).",
     "subtitle": "subtitles.exile_frontier.entity.foundry_keeper.quench",
     "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event"}]
+  },
+  "boss.sapper_leviathan.rear": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:entity.ravager.roar", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.lunge": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:entity.ravager.attack", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.taut": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.stretch": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:entity.elder_guardian.curse", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.recoil": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:block.chain.fall", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.link_pop": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:block.chain.break", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.sweep": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.retch": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:entity.ravager.stunned", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.burrow": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:block.rooted_dirt.break", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.burst": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event", "pitch": 0.6, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.goad": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:entity.lightning_bolt.impact", "type": "event", "pitch": 1.4, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.chain_drag": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:block.chain.step", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.anchor": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:block.anvil.destroy", "type": "event", "pitch": 0.4, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.unseam": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:entity.warden.roar", "type": "event", "pitch": 1.2, "volume": 1.0}]
+  },
+  "boss.sapper_leviathan.death": {
+    "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
+    "sounds": [{"name": "minecraft:entity.ravager.death", "type": "event", "pitch": 0.5, "volume": 1.0}]
   }
 }

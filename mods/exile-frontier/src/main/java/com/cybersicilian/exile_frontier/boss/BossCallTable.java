@@ -123,6 +123,11 @@ public final class BossCallTable {
                     q.setCentre(at);
                     q.setPersistenceRequired();
                 })));
+        // The Sapper Leviathan rises at the end of its chain, anchored ahead of the caller as a rolled cask sets it (#2999).
+        add(com.cybersicilian.exile_frontier.boss.leviathan.LeviathanRegistry.SAPPER_LEVIATHAN, "sapper_leviathan",
+                "the Sapper Leviathan", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.leviathan.SapperLeviathanEntity.class,
+                (level, p) -> found(com.cybersicilian.exile_frontier.boss.leviathan.GorgingCaskItem.call(level, p)));
         add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }
 

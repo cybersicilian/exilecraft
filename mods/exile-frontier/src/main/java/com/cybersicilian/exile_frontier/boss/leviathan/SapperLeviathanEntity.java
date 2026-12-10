@@ -1,0 +1,499 @@
+package com.cybersicilian.exile_frontier.boss.leviathan;
+
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.BossLoot;
+import com.cybersicilian.exile_frontier.boss.GroundLane;
+import com.cybersicilian.exile_frontier.boss.GroundTell;
+import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.leviathan.LeviathanRig.Act;
+import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+/**
+ * The Sapper Leviathan, Last Heresy (docs/bosses/13-sapper-leviathan.md, #2999): a 48-block worm ringed in bronze
+ * plates over raw seams, chained to the wall of its stall. Its verb is <b>make it overreach</b>: its plates part only
+ * at full stretch, so draw its strike to the very end of its reach and cut the seams before it recoils.
+ *
+ * <p>Its box is its collar and head; its body is its part hitboxes ({@link LeviathanRig#PARTS}), the seams taking
+ * nothing while shut ({@link #hurtPart}). Phase one ({@link LeviathanChained}): chained, lunging, sweeping, retching,
+ * undermining and thrashing; each overreach pops a link. At half health the anchor scene ({@link #anchorScene}, 140
+ * ticks, unhurt) tears its anchor from the wall. Phase two ({@link LeviathanLoose}): loose under the yard, breaching,
+ * surfacing, whipping its chain, coiling and retching. In Dissonant phase three at a quarter: the tail's second maw
+ * opens and it lunges with both. Its finisher is Taken Under ({@link LeviathanFinisher}); any open seam struck frees.
+ *
+ * <p>Left for the next slices (#2999 comment): the Stall under the Barrens (the hangar, gouge ring, gallery and feed
+ * chute; the cask wakes it where it is rolled until then), {@code FightBlocks} spoil that slumps and refills, the
+ * anchor's wall slab as blocks, plate lice and goad-hands, the spine path, the trophy jaw and Overreach.
+ */
+public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, BossLoot.Fight {
+    public static final String FLAG = "boss/sapper_leviathan";
+    /** Health shares where the chain breaks (phase two) and, in Dissonant, the second maw opens (phase three). */
+    static final float LOOSE_AT = 0.5F, UNSEAM_AT = 0.25F;
+    /** Who counts as in the vault: players this near its anchor. The Hollow seal's radius. */
+    static final double PRESENT = 40.0, SEAL = 36.0;
+    /** Ticks with nobody in the vault before it coils and heals 2% a second to the top of its phase. */
+    static final int RESET = 200;
+    static final float RESET_HEAL = 0.02F;
+
+    /** Which seams are open, a bit a seam ({@link LeviathanRig#seam}), for its hitboxes here and its glow there. */
+    private static final EntityDataAccessor<Integer> OPEN =
+            SynchedEntityData.defineId(SapperLeviathanEntity.class, EntityDataSerializers.INT);
+
+    /** Its blows, each its own damage type ({@code exile_frontier:sapper_leviathan_<name>}), for the death message. */
+    enum Blow {
+        LUNGE, SWEEP, RETCH, UNDERMINE, THRASH, SLAB, BREACH, SURFACE, WHIP, COIL;
+
+        final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
+                ExileFrontier.id("sapper_leviathan_" + name().toLowerCase(Locale.ROOT)));
+    }
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private final LeviathanChain chain = new LeviathanChain();
+    private final LeviathanChained chained = new LeviathanChained(this);
+    private final LeviathanLoose loose = new LeviathanLoose(this);
+    /** Ticks its seams stay open; ticks a scene holds it unhurt (the anchor, the unseaming); ticks the vault is empty. */
+    private int openFor, scene, empty;
+    /** Its clods' bile slicks: where each lies and the game time it dries. */
+    private final List<Slick> slicks = new ArrayList<>();
+
+    private record Slick(Vec3 at, long until) {}
+
+    public SapperLeviathanEntity(EntityType<? extends SapperLeviathanEntity> type, Level level) {
+        super(type, level, BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_20, SEAL);
+        setNoGravity(true);
+    }
+
+    /**
+     * Act 9's second-wave boss, level 80, set as flat numbers until the first playtest. Its attack damage is the
+     * Lunge's (35% of an on-band player's health), the unit its other blows are weighed in; armour 20 on its flesh,
+     * the plates as their zones have them.
+     */
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 4200.0)
+                .add(Attributes.ARMOR, 20.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
+                .add(Attributes.FOLLOW_RANGE, 56.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.ATTACK_DAMAGE, 24.0);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(OPEN, 0);
+    }
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return LeviathanRig.PARTS;
+    }
+
+    @Override
+    protected void registerGoals() {
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    }
+
+    // ---- what its moves and parts ask ----
+
+    LeviathanChain chain() {
+        return chain;
+    }
+
+    LeviathanChained chained() {
+        return chained;
+    }
+
+    LeviathanLoose loose() {
+        return loose;
+    }
+
+    /** Its seams open now, a bit a seam (both sides: synced). */
+    public int openSeams() {
+        return entityData.get(OPEN);
+    }
+
+    /** Opens {@code mask}'s seams for {@code ticks}: it is stretched. Each opening plays its stretch clip. */
+    void open(int mask, int ticks) {
+        entityData.set(OPEN, mask);
+        openFor = ticks;
+        act(Act.STRETCH);
+        if (level() instanceof ServerLevel level) {
+            LeviathanRig.sound(level, position(), LeviathanRig.S_STRETCH, 4.0F, 0.8F);
+            level.sendParticles(LeviathanRig.fx(LeviathanRig.P_BLOOD), getX(), getY() + 2.0, getZ(), 30, 6.0, 1.0, 6.0, 0.05);
+        }
+    }
+
+    /** Its seams slam shut, front to back: the recoil. */
+    void close() {
+        if (openSeams() == 0) return;
+        entityData.set(OPEN, 0);
+        openFor = 0;
+        act(Act.RECOIL);
+        if (level() instanceof ServerLevel level) {
+            LeviathanRig.sound(level, position(), LeviathanRig.S_RECOIL, 4.0F, 1.0F);
+            level.sendParticles(LeviathanRig.fx(LeviathanRig.P_GRIT), getX(), getY() + 2.0, getZ(), 40, 6.0, 1.0, 6.0, 0.1);
+        }
+    }
+
+    /** True while the anchor scene or the unseaming holds it: unhurt, starting nothing. */
+    boolean inScene() {
+        return scene > 0;
+    }
+
+    /** Where its jaws are: {@link LeviathanChain#HEAD} before its collar. */
+    Vec3 maw() {
+        return position().add(forward().scale(LeviathanChain.HEAD));
+    }
+
+    Vec3 forward() {
+        return Vec3.directionFromRotation(0.0F, getYRot()).multiply(1.0, 0.0, 1.0).normalize();
+    }
+
+    void face(Vec3 at) {
+        double dx = at.x - getX(), dz = at.z - getZ();
+        if (dx * dx + dz * dz < 1.0E-4) return;
+        float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+    }
+
+    /** Puts its collar at {@code at} (its feet on the yard's floor), out of the world's physics. */
+    void place(Vec3 at) {
+        setPos(at.x, at.y, at.z);
+        setDeltaMovement(Vec3.ZERO);
+    }
+
+    void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
+        windup(ticks, mark, land);
+    }
+
+    /** Plays one of its clips everywhere: on every client by its event, and on its hitboxes here. */
+    void act(Act act) {
+        level().broadcastEntityEvent(this, act.event);
+        parts().play(act.clip);
+    }
+
+    /** Players in the fight: within {@link #PRESENT} of its anchor (of itself, unanchored). */
+    List<Player> players() {
+        Vec3 c = chain.anchored() ? chain.anchor() : position();
+        return level().getEntitiesOfClass(Player.class, new AABB(c, c).inflate(PRESENT, 16.0, PRESENT),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+    }
+
+    @Override
+    public int fighters() {
+        return Math.max(1, players().size());
+    }
+
+    /** A blow on {@code victim}: {@code weight} of the Lunge's damage, thrown {@code up} blocks and {@code away}. */
+    boolean strike(LivingEntity victim, Blow blow, float weight, double up, @Nullable Vec3 from) {
+        DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(blow.type), this);
+        if (!victim.hurt(source, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight)) return false;
+        Vec3 push = Vec3.ZERO;
+        if (from != null) {
+            Vec3 d = LeviathanChain.flat(victim.position().subtract(from));
+            if (d.lengthSqr() > 1.0E-4) push = d.normalize().scale(0.8);
+        }
+        if (up > 0.0 || push.lengthSqr() > 0.0) {
+            victim.setDeltaMovement(victim.getDeltaMovement().multiply(0.3, 0.0, 0.3)
+                    .add(push.x, up > 0.0 ? 0.25 + up * 0.2 : 0.0, push.z));
+            victim.hurtMarked = true;
+        }
+        return true;
+    }
+
+    /** Whoever stands on the strip from {@code from} along {@code fwd}, {@code length} long and {@code half} either side. */
+    static boolean inStrip(Vec3 at, Vec3 from, Vec3 fwd, double length, double half) {
+        Vec3 d = at.subtract(from);
+        double along = d.x * fwd.x + d.z * fwd.z;
+        double side = Math.abs(d.x * -fwd.z + d.z * fwd.x);
+        return along >= 0.0 && along <= length && side <= half && Math.abs(d.y) < 4.0;
+    }
+
+    /** Its lane: from {@code from} to {@code to}, {@code half} either side, drawn in its tell dust. */
+    static GroundLane lane(Vec3 from, Vec3 to, double half) {
+        return new GroundLane(from, to, half, LeviathanRig.TELL);
+    }
+
+    /** A clod landed at {@code at}: a 2 × 2 slick of bile for {@link GorgeClod#SLICK} ticks. */
+    void slick(Vec3 at) {
+        if (slicks.size() < 64) slicks.add(new Slick(at, level().getGameTime() + GorgeClod.SLICK));
+    }
+
+    /** Its slicks drip and slow whoever wades one ({@link GorgeClod#SLOWED} ticks a step); dried ones go. */
+    private void tickSlicks(ServerLevel level) {
+        long t = level.getGameTime();
+        slicks.removeIf(s -> s.until < t);
+        if (t % 10 != 0) return;
+        for (Slick s : slicks) {
+            level.sendParticles(LeviathanRig.fx(LeviathanRig.P_BILE), s.at.x, s.at.y + 0.1, s.at.z, 2, 0.6, 0.02, 0.6, 0.0);
+            AABB box = new AABB(s.at.x - 1.0, s.at.y - 0.5, s.at.z - 1.0, s.at.x + 1.0, s.at.y + 1.5, s.at.z + 1.0);
+            for (Player p : level.getEntitiesOfClass(Player.class, box)) {
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, GorgeClod.SLOWED, 1));
+            }
+        }
+    }
+
+    /** How many fight it, for the plan's one-player and eight-player numbers. */
+    int crowd() {
+        return players().size();
+    }
+
+    // ---- blows on it ----
+
+    /** A shut seam takes nothing (its hitbox refuses the blow); an open one any blow frees Taken Under's hold on. */
+    @Override
+    public boolean hurtPart(MonsterPartEntity<?> part, DamageSource source, float amount) {
+        if (part instanceof BossPartEntity<?> box) {
+            int seam = LeviathanRig.seamOf(box.bone());
+            if (seam >= 0 && (openSeams() & 1 << seam) == 0) return false;
+            if (seam >= 0 && !level().isClientSide) finisher().free(); // Taken Under: strike any open seam
+        }
+        return super.hurtPart(part, source, amount);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if ((scene > 0 || loose.under()) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (!level().isClientSide && source.getEntity() instanceof LivingEntity by && chain.anchored()
+                && LeviathanChain.distance(by.position(), chain.anchor()) > PRESENT + 8.0) {
+            return false; // outside the vault: the Hollow seal makes the refusal plain
+        }
+        return super.hurt(source, amount);
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    // ---- its fight ----
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (finisher().busy()) { // Taken Under: dragging them down stretches it, surface to maw
+            if (openSeams() != LeviathanRig.ALL_SEAMS) entityData.set(OPEN, LeviathanRig.ALL_SEAMS);
+            openFor = Math.max(openFor, 2);
+        }
+        if (openFor > 0 && --openFor == 0) close();
+        chained.tickHazards(level);
+        loose.tickHazards(level);
+        tickSlicks(level);
+        if (scene > 0) {
+            scene--;
+            return;
+        }
+        if (resetIfEmpty(level)) return;
+        if (!windingUp()) phases(level);
+        if (phase() == 1) chained.tick(level);
+        else loose.tick(level);
+    }
+
+    private void phases(ServerLevel level) {
+        float share = getHealth() / getMaxHealth();
+        if (phase() == 1 && share <= LOOSE_AT) setPhase(2);
+        else if (phase() == 2 && share <= UNSEAM_AT && Resonance.dissonant(level.getServer())) setPhase(3);
+    }
+
+    /** Its phase changes are its set pieces: the anchor tearing out at half, the second maw at a quarter. */
+    @Override
+    protected void phaseBeat(int from, int to) {
+        if (!(level() instanceof ServerLevel level)) return;
+        dropBlows();
+        chained.cancel();
+        loose.cancel();
+        if (openSeams() != 0) close();
+        if (to == 2) anchorScene(level);
+        else if (to == 3) unseam(level);
+    }
+
+    /**
+     * The anchor (§ The memorable moment): one last chained lunge at the farthest player, eight links popping back
+     * toward the wall, the anchor plate cracking out of a marked 9 × 5 footprint, the slab crashing into the yard, then
+     * it pours into the floor, loose. {@link LeviathanRig#CHAIN_BREAK_TICKS} ticks, unhurt, nothing else lands.
+     */
+    private void anchorScene(ServerLevel level) {
+        scene = LeviathanRig.CHAIN_BREAK_TICKS;
+        Player far = null;
+        for (Player p : players()) {
+            if (far == null || LeviathanChain.distance(p.position(), chain.anchor()) > LeviathanChain.distance(far.position(), chain.anchor())) far = p;
+        }
+        if (far != null) {
+            face(far.position());
+            place(chain.stop(far.position()).subtract(chain.toward(far.position()).scale(LeviathanChain.HEAD)));
+        }
+        act(Act.CHAIN_BREAK);
+        LeviathanRig.sound(level, position(), LeviathanRig.S_TAUT, 5.0F, 0.6F);
+        for (int i = 0; i < 8; i++) {
+            final int link = i;
+            windup(20 + i * 8, null, () -> {
+                Vec3 at = chain.anchor().add(chain.toward(position()).scale(LeviathanChain.CHAIN * (1.0 - link / 8.0)));
+                level.sendParticles(LeviathanRig.fx(LeviathanRig.P_CHAIN), at.x, at.y + 0.5, at.z, 24, 0.4, 0.3, 0.4, 0.25);
+                LeviathanRig.sound(level, at, LeviathanRig.S_LINK_POP, 3.0F + link * 0.3F, 0.6F + link * 0.08F);
+            });
+        }
+        Vec3 slabFrom = chain.anchor(), slabTo = chain.anchor().add(chain.out().scale(9.0));
+        windup(60, null, () -> windup(40, lane(slabFrom, slabTo, 2.5), () -> {
+            for (Player p : players()) {
+                if (inStrip(p.position(), slabFrom, chain.out(), 9.0, 2.5)) strike(p, Blow.SLAB, 1.1F, 0.5, slabFrom);
+            }
+            LeviathanRig.sound(level, slabTo, LeviathanRig.S_ANCHOR, 5.0F, 0.5F);
+            Vec3 mid = slabFrom.add(slabTo).scale(0.5);
+            level.sendParticles(LeviathanRig.fx(LeviathanRig.P_DUST), mid.x, mid.y + 0.5, mid.z, 80, 3.0, 0.5, 2.0, 0.08);
+            BossImpact.shake(level, mid, 40.0, 0.8F, 30);
+        }));
+        windup(LeviathanRig.CHAIN_BREAK_TICKS, null, () -> {
+            chain.snap();
+            loose.dive(level);
+        });
+    }
+
+    /** Dissonant at a quarter: the tail's bronze wire bursts and the second maw opens. Unhurt for its clip. */
+    private void unseam(ServerLevel level) {
+        scene = LeviathanRig.UNSEAM_TICKS;
+        loose.surfaceHere(level);
+        act(Act.UNSEAM);
+        LeviathanRig.sound(level, position(), LeviathanRig.S_UNSEAM, 5.0F, 1.0F);
+    }
+
+    /**
+     * Nobody in the vault for {@link #RESET} ticks: it coils (in its stall while chained, in the yard once loose) and
+     * heals {@link #RESET_HEAL} a second to the top of its phase. The summon is spent only on a kill.
+     */
+    private boolean resetIfEmpty(ServerLevel level) {
+        if (!chain.anchored()) return false;
+        empty = players().isEmpty() ? empty + 1 : 0;
+        if (empty < RESET) return false;
+        if (empty == RESET) {
+            dropBlows();
+            chained.cancel();
+            loose.cancel();
+            if (!chain.broken()) {
+                place(chain.rest());
+                face(chain.rest().add(chain.out()));
+            } else {
+                loose.surfaceHere(level);
+            }
+        }
+        float top = getMaxHealth() * (phase() == 1 ? 1.0F : phase() == 2 ? LOOSE_AT : UNSEAM_AT);
+        if (tickCount % 20 == 0 && getHealth() < top) setHealth(Math.min(top, getHealth() + getMaxHealth() * RESET_HEAL));
+        return true;
+    }
+
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (!(level() instanceof ServerLevel level)) return;
+        level.sendParticles(LeviathanRig.fx(LeviathanRig.P_GRIT), at.x, at.y, at.z, 30, 0.8, 0.6, 0.8, 0.2);
+        level.sendParticles(LeviathanRig.fx(LeviathanRig.P_BLOOD), at.x, at.y, at.z, 16, 0.6, 0.6, 0.6, 0.05);
+        if (zone.equals(LeviathanRig.GOAD)) LeviathanRig.sound(level, at, LeviathanRig.S_GOAD, 4.0F, 0.5F);
+        reel(8);
+    }
+
+    /** It rises out of the spoil at its anchor's end over 100 ticks, held still while the bar fills. */
+    @Override
+    protected void onReveal(int ticks) {
+        act(Act.SUMMON);
+        if (ticks < LeviathanRig.SUMMON_TICKS) windup(LeviathanRig.SUMMON_TICKS, null, () -> {});
+    }
+
+    @Override
+    public boolean playSummon() {
+        handleEntityEvent(Act.SUMMON.event);
+        return true;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof ServerLevel server) {
+            chained.clear();
+            loose.clear();
+            LeviathanRig.sound(server, position(), LeviathanRig.S_DEATH, 5.0F, 1.0F);
+            FoundryData.get(server.getServer()).setFlag(FLAG);
+            Resonance.bossFell(server.getServer(), FLAG);
+            server.getServer().getPlayerList().broadcastSystemMessage(
+                    Component.translatable("exile_frontier.boss.sapper_leviathan.defeated"), false);
+        }
+    }
+
+    @Override
+    protected int deathTicks() {
+        return LeviathanRig.DEATH_TICKS;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!LeviathanRig.play(this, id)) super.handleEntityEvent(id);
+    }
+
+    /** Its body runs 48 blocks behind the collar and its chain 26 more. */
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(50.0, 8.0, 50.0);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        chain.save(tag);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        chain.load(tag);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        LeviathanRig.register(this, controllers);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+}

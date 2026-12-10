@@ -5,7 +5,10 @@ monster level 80 (band 75 to 85). **Fight:** 4 minutes (3 for a skilled group, 5
 Dissonant). **Status:** new (2026-12-03). It takes the Siege Loom's place by Ian's card ("I would also like a leviathan
 worm boss in there"; the worm replaces the Loom and is an armoured living worm), and the old trio is redone from
 scratch ([#563](https://github.com/cybersicilian/exilecraft/issues/563)). Model, skin, clips, effects and its own
-particles are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)); no code yet.
+particles are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)). Fight slice 1 written, not
+compiled ([#2999](https://github.com/cybersicilian/exilecraft/issues/2999), `boss/leviathan/`): both phases and
+Dissonant's third, the chain and its lever, the anchor scene, the gorging cask (rolled anywhere until the Stall lands),
+Taken Under, the loot table and core; the Stall, `FightBlocks` spoil, lice, goad-hands and the spine path are next.
 **Signature verb:** make it overreach. Its bronze ring-plates part only when its body is at full stretch, so draw its
 strike to the very end of its reach and cut the raw seams before it recoils.
 

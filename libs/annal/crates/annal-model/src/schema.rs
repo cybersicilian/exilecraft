@@ -17,6 +17,11 @@ use std::collections::BTreeMap;
 /// A step from one version of a kind's body to the next. It must give a body for anything it is handed.
 pub type Upcast = fn(Value) -> Value;
 
+/// The keys an event is found by, beyond the kernel's own (entity, kind, time, cause): each a tag the pack chooses
+/// (name, child of, site, cell) and the key's bytes, which sort as the pack wants them ranged over. It is handed
+/// the row and its body in the kind's current shape.
+pub type Keys = fn(&Row, &Value) -> Vec<(u32, Vec<u8>)>;
+
 #[derive(Clone, Debug)]
 pub struct Kind {
     pub id: u32,
@@ -25,11 +30,19 @@ pub struct Kind {
     pub roles: Vec<(u32, String)>,
     /// `upcasts[i]` turns version `i + 1` into version `i + 2`.
     pub upcasts: Vec<Upcast>,
+    /// The keys the kind's events are indexed by, if it declares any.
+    pub keys: Option<Keys>,
 }
 
 impl Kind {
     pub fn new(id: u32, name: &str, roles: &[(u32, &str)]) -> Kind {
-        Kind { id, name: name.into(), roles: roles.iter().map(|(id, name)| (*id, (*name).to_owned())).collect(), upcasts: Vec::new() }
+        Kind { id, name: name.into(), roles: roles.iter().map(|(id, name)| (*id, (*name).to_owned())).collect(), upcasts: Vec::new(), keys: None }
+    }
+
+    /// The same kind, its events found by the keys `keys` gives.
+    pub fn indexed(mut self, keys: Keys) -> Kind {
+        self.keys = Some(keys);
+        self
     }
 
     /// The same kind one version on: `step` turns the version before into the new one.

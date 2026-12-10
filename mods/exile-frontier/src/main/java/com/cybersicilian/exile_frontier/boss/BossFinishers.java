@@ -121,11 +121,17 @@ final class BossFinishers {
             // Entomb: the grave fire drags them under where his staff points; shutting any lid throws them out.
             "dread_lich", com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichFinisher.SPEC);
 
+    /** Past the late ten (Map.of's limit). */
+    private static final Map<String, Spec> MORE = Map.of(
+            // Taken Under: it pours into the floor dragging them down, stretched; strike any open seam (#2999).
+            "sapper_leviathan", com.cybersicilian.exile_frontier.boss.leviathan.LeviathanFinisher.SPEC);
+
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
         if (!ExileFrontier.MOD_ID.equals(id.getNamespace())) return null;
         Spec spec = BY_TYPE.get(id.getPath());
-        return spec != null ? spec : LATE.get(id.getPath());
+        if (spec == null) spec = LATE.get(id.getPath());
+        return spec != null ? spec : MORE.get(id.getPath());
     }
 
     /** A boss's own particle (boss_particles/<boss>.json), never a vanilla stand-in (#2061). */

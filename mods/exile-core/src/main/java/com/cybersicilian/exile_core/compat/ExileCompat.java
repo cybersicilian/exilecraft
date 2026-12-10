@@ -87,6 +87,9 @@ public final class ExileCompat {
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.incubation.BirdNests.MODID)) {
             com.cybersicilian.exile_core.compat.incubation.BirdNests.init(modBus, game);   // every bird nests (#599)
         }
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.fossils.FossilRevivals.MODID)) {
+            com.cybersicilian.exile_core.compat.fossils.FossilRevivals.init(game);   // revivals of merged animals make ours (#2532)
+        }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.astikor.Wheelbarrows.MODID)) {
