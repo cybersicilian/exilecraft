@@ -1439,6 +1439,25 @@ replace stone. A feature that could land in a base (a vent, a boulder, a tree) t
 replayed only where players spent at most that long (6,000 ticks is five minutes). Never renumber or delete a
 shipped update; epochs only grow. The ledger is read once as the server starts.
 
+**Cut mods' blocks (`rename_blocks`, #1569).** When a release cuts a mod (docs/progression/cuts.md), its blocks in old
+land would load as air, since NeoForge drops a palette entry whose block is gone, leaving holes in builds and veins.
+The release's update maps each such block to the one that replaces it:
+
+```json
+{
+  "epoch": 3,
+  "note": "Oldmod cut; its tin ore and marble carry over (#1234)",
+  "rename_blocks": { "oldmod:tin_ore": "exile_ores:tin_ore", "oldmod:marble": "minecraft:calcite" }
+}
+```
+
+Every kept stale chunk of the update's dimensions has those names rewritten in its stored section palettes, and in
+the ids of its block entities, as it is read and before it is deserialised (`world/update/BlockRenames`); the catch-up
+then stamps it current and it is saved renamed. A block's properties carry over where the new block has the same
+ones; the rest take the new block's defaults. Renames across updates chain (a block renamed twice goes straight to its
+last name) and land generated after the update is never touched. Items in containers, inventories and entities are
+not renamed.
+
 ## How we look at it
 
 `mods/exile-lens` is a dev-only client mod (not in the pack). With the worldgen stack on its runtime classpath,

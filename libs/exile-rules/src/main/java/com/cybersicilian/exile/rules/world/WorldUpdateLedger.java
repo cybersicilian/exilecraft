@@ -30,12 +30,22 @@ public final class WorldUpdateLedger {
         public static final long ANYWHERE = Long.MAX_VALUE;
     }
 
-    /** One release's worldgen. */
-    public record Update(int epoch, String note, Set<String> dimensions, List<Replay> replay) {
+    /**
+     * One release's worldgen. {@code renameBlocks} maps a block id from a mod the release cut to the block that
+     * replaces it (#1569): stale chunks have it rewritten in their stored palettes (and block entities of the same id)
+     * before they load, so old builds and veins keep a block instead of a hole of air.
+     */
+    public record Update(int epoch, String note, Set<String> dimensions, List<Replay> replay,
+                         Map<String, String> renameBlocks) {
         public Update {
             if (epoch < 1) throw new IllegalArgumentException("a world update's epoch starts at 1, not " + epoch);
             dimensions = Set.copyOf(dimensions);
             replay = List.copyOf(replay);
+            renameBlocks = Map.copyOf(renameBlocks);
+        }
+
+        public Update(int epoch, String note, Set<String> dimensions, List<Replay> replay) {
+            this(epoch, note, dimensions, replay, Map.of());
         }
 
         boolean covers(String dimension) { return dimensions.contains(dimension); }
@@ -91,5 +101,23 @@ public final class WorldUpdateLedger {
             for (Replay r : u.replay()) if (chunk.inhabitedTicks() <= r.maxInhabitedTicks()) out.putIfAbsent(r.feature(), r);
         }
         return List.copyOf(out.values());
+    }
+
+    /**
+     * The block renames a stored chunk stamped {@code epoch} still needs: every update to its dimension after the
+     * stamp, applied in epoch order and chained, so a block renamed twice goes straight to its last name and a
+     * rename undone later is no rename at all. Empty when the chunk has none to take.
+     */
+    public Map<String, String> renames(String dimension, int epoch) {
+        int after = Math.max(epoch, 0);
+        Map<String, String> out = new LinkedHashMap<>();
+        for (Update u : updates) {
+            if (u.epoch() <= after || !u.covers(dimension) || u.renameBlocks().isEmpty()) continue;
+            Map<String, String> step = u.renameBlocks(); // one update's renames apply all at once
+            out.replaceAll((from, to) -> step.getOrDefault(to, to));
+            step.forEach(out::putIfAbsent);
+        }
+        out.entrySet().removeIf(e -> e.getKey().equals(e.getValue()));
+        return Map.copyOf(out);
     }
 }

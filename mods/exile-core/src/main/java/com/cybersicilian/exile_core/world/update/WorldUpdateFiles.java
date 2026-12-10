@@ -9,6 +9,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -22,11 +23,13 @@ import net.minecraft.server.packs.resources.ResourceManager;
  * world generation (docs/worldgen.md, "World updates"):
  * <pre>{@code
  * { "epoch": 1, "note": "Tin ore (#1234)", "dimensions": ["minecraft:overworld"],
- *   "replay": ["exile_ores:tin", { "feature": "exile_core:geothermal_vent", "max_inhabited_ticks": 6000 }] }
+ *   "replay": ["exile_ores:tin", { "feature": "exile_core:geothermal_vent", "max_inhabited_ticks": 6000 }],
+ *   "rename_blocks": { "oldmod:tin_ore": "exile_ores:tin_ore" } }
  * }</pre>
- * {@code dimensions} defaults to the Overworld and {@code replay} to none (the update then only regenerates unused
- * land). A data pack overrides a file at the same path, as with any data. A file that doesn't parse is logged and
- * skipped, so a typo never stops a server.
+ * {@code dimensions} defaults to the Overworld, {@code replay} and {@code rename_blocks} to none (the update then only
+ * regenerates unused land). {@code rename_blocks} carries a cut mod's blocks in kept land over to their replacements.
+ * A data pack overrides a file at the same path, as with any data. A file that doesn't parse is logged and skipped,
+ * so a typo never stops a server.
  */
 public final class WorldUpdateFiles {
     public static final String DIR = "exile/world_updates";
@@ -57,8 +60,13 @@ public final class WorldUpdateFiles {
         else dimensions.add(OVERWORLD);
         List<Replay> replay = new ArrayList<>();
         if (o.has("replay")) o.getAsJsonArray("replay").forEach(r -> replay.add(replay(r)));
+        Map<String, String> renames = new LinkedHashMap<>();
+        if (o.has("rename_blocks")) {
+            o.getAsJsonObject("rename_blocks").entrySet()
+                    .forEach(r -> renames.put(id(r.getKey()), id(r.getValue().getAsString())));
+        }
         String note = o.has("note") ? o.get("note").getAsString() : "";
-        return new Update(o.get("epoch").getAsInt(), note, dimensions, replay);
+        return new Update(o.get("epoch").getAsInt(), note, dimensions, replay, renames);
     }
 
     private static Replay replay(JsonElement e) {

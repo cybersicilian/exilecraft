@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.mixin.world.EntitySectionsAccess;
 import com.cybersicilian.exile_core.mixin.world.EntityStorageAccess;
 import com.mojang.serialization.Codec;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
@@ -42,7 +43,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * <li>a stale chunk never settled nor inhabited is dropped as it is read, with the creatures saved with it, so it
  *     generates afresh; {@link RegenScanner} shows Chunky and structure checks the same, so the spawn pregen
  *     regenerates such land in bulk after an update;
- * <li>any other stale chunk keeps its blocks and gets the new placed features as it loads ({@link FeatureReplay}).
+ * <li>any other stale chunk keeps its blocks, with blocks of cut mods renamed to their replacements as it is read
+ *     ({@link BlockRenames}), and gets the new placed features as it loads ({@link FeatureReplay}).
  * </ul>
  * A chunk generated before stamping existed was never watched, so it is only ever given features, never regenerated.
  */
@@ -62,6 +64,7 @@ public final class WorldUpdates {
     private static final String SETTLED_KEY = ExileCore.MODID + ":settled";
     private static final String ATTACHMENTS = AttachmentHolder.ATTACHMENTS_NBT_KEY;
     private static final AtomicInteger REGENERATED = new AtomicInteger();
+    private static final AtomicInteger RENAMED = new AtomicInteger();
 
     private static volatile WorldUpdateLedger ledger = WorldUpdateLedger.EMPTY;
 
@@ -82,10 +85,14 @@ public final class WorldUpdates {
         NeoForge.EVENT_BUS.addListener((ServerAboutToStartEvent e) -> {
             ledger = WorldUpdateFiles.load(e.getServer().getResourceManager());
             REGENERATED.set(0);
+            RENAMED.set(0);
         });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             if (REGENERATED.get() > 0) {
                 ExileCore.LOGGER.info("World updates: {} unused chunks generated afresh this run", REGENERATED.get());
+            }
+            if (RENAMED.get() > 0) {
+                ExileCore.LOGGER.info("World updates: cut mods' blocks renamed in {} chunks this run", RENAMED.get());
             }
             ledger = WorldUpdateLedger.EMPTY;
         });
@@ -142,10 +149,16 @@ public final class WorldUpdates {
 
     /**
      * The chunk read hook: a stale chunk nothing used reads as missing, so it generates afresh, and the creatures
-     * saved with it are deleted so the new generation's don't join them. Runs on the storage threads.
+     * saved with it are deleted so the new generation's don't join them. Any other stale chunk has its cut mods'
+     * blocks renamed to their replacements ({@link BlockRenames}); the catch-up then stamps it current, and it is
+     * saved renamed. Runs on the storage threads.
      */
     public static Optional<CompoundTag> filter(ServerLevel level, ChunkPos pos, Optional<CompoundTag> chunk) {
-        if (chunk.isEmpty() || !regenerates(level, chunk.get())) return chunk;
+        if (chunk.isEmpty()) return chunk;
+        if (!regenerates(level, chunk.get())) {
+            rename(level, pos, chunk.get());
+            return chunk;
+        }
         PersistentEntitySectionManager<Entity> sections = ((LevelEntities) level).exile$entities();
         if (((EntitySectionsAccess) sections).exile$permanentStorage() instanceof EntityStorage entities) {
             ((EntityStorageAccess) entities).exile$regions().write(pos, null);
@@ -157,4 +170,14 @@ public final class WorldUpdates {
         return Optional.empty();
     }
 
+    /** Renames the cut mods' blocks a kept stale chunk still holds, as its updates say. */
+    private static void rename(ServerLevel level, ChunkPos pos, CompoundTag chunk) {
+        Map<String, String> renames = ledger.renames(dimension(level), stampOf(chunk).epoch());
+        if (renames.isEmpty()) return;
+        int changed = BlockRenames.apply(chunk, renames);
+        if (changed > 0 && RENAMED.getAndIncrement() == 0) {
+            ExileCore.LOGGER.info("World updates: renaming cut mods' blocks in old land in {} (first: {})",
+                    dimension(level), pos);
+        }
+    }
 }
