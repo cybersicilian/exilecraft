@@ -27,7 +27,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * The niche skills trained by a state held over time, checked once a second per player (a position, a block and a
  * light lookup; no scans): Swimming, Riding, Helm, Gliding and Hitchhiking by distance, driving a machine (a minecart,
  * a train or contraption, an Offroad car: any vehicle that is no boat or mount, steered or unsteered) Exploration and
- * Engineering by distance (#956), Navigation by distance with a compass in a world with a north, Skating by fast distance on
+ * Engineering by distance (#956), Navigation by distance with a compass in a world with a north, Getting Lost by
+ * distance where none of the maps you carry is drawn ({@code ChartPerks.lost}, #3014), Skating by fast distance on
  * ice, and Spelunking, Storm Chasing, Standing Still, Fasting and Shivering by seconds spent so. A distance act pays
  * every {@link #METRES} metres and a seconds act every {@link #SECONDS} seconds, from {@code exile/act_xp/niche.json}.
  * The tally lives in memory and starts over at login, so nothing is saved.
@@ -36,7 +37,7 @@ public final class NicheTicks {
     public static final ResourceLocation SWIM = act("swim"), RIDE = act("ride"), HELM = act("helm"), GLIDE = act("glide"),
             HITCHHIKE = act("hitchhike"), SKATE = act("skate"), SPELUNK = act("spelunk"), STORM = act("storm"),
             STILL = act("stand_still"), FAST = act("fast"), SHIVER = act("shiver"),
-            DRIVE = act("drive"), INSOMNIA = act("sleepless_night"), SNEEZE = act("sneeze"), DISGUISE = act("disguise");
+            DRIVE = act("drive"), LOST = act("get_lost"), INSOMNIA = act("sleepless_night"), SNEEZE = act("sneeze"), DISGUISE = act("disguise");
     /** Persistent keys (in {@link NicheActs#memo}): the day number + 1 of the last night slept, awake at midnight. */
     static final String SLEPT = "slept", AWAKE = "awake_night", STREAK = "sleepless";
 
@@ -120,6 +121,7 @@ public final class NicheTicks {
                 && com.cybersicilian.exile_core.survey.Survey.carries(p, com.cybersicilian.exile.rules.survey.Readings.Instrument.COMPASS)) {
             t.add(p, com.cybersicilian.exile_core.skills.Senses.NAVIGATE, moved, METRES);   // Navigation: any way of going, compass along
         }
+        if (moved > MOVED && com.cybersicilian.exile_core.skills.ChartPerks.lost(p)) t.add(p, LOST, moved, METRES);   // Getting Lost: off every map you carry
 
         Level level = p.level();
         BlockPos at = p.blockPosition();

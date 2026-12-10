@@ -17,6 +17,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -43,6 +44,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li><b>Star Reader</b>: outdoors at night (the local sun), look up and the stars over each structure within
  *       {@value #STAR_CHUNKS} chunks shine in its direction, seen by you alone.</li>
  * </ul>
+ * It also says when a player is off their maps, which trains Getting Lost ({@link #lost}, #3014).
  */
 public final class ChartPerks {
     public static final String TRIANGULATE = "exploration.triangulate", CARTOGRAPHER_ROYAL = "exploration.cartographer_royal",
@@ -96,6 +98,37 @@ public final class ChartPerks {
     static boolean covers(MapItemSavedData data, ServerLevel level, BlockPos pos) {
         int half = 64 << data.scale;
         return data.dimension == level.dimension() && Math.abs(pos.getX() - data.centerX) < half && Math.abs(pos.getZ() - data.centerZ) < half;
+    }
+
+    // ---- Getting Lost ----
+
+    /**
+     * Getting Lost (#3014): the player carries a filled map, and none they carry has the spot under them drawn. A map's
+     * colours are its revealed set: a pixel stays blank (0) until someone holding the map walks near it, or Cartographer
+     * Royal charts it. So past a map's edge and on its blank parts are both off the map; with a map in hand the ground
+     * round you draws as you go, and you are not lost. Carrying no map at all is not getting lost, only walking.
+     */
+    public static boolean lost(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        BlockPos at = p.blockPosition();
+        Inventory inv = p.getInventory();
+        boolean carries = false;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (!s.is(Items.FILLED_MAP)) continue;
+            carries = true;
+            MapItemSavedData data = MapItem.getSavedData(s, level);
+            if (data != null && drawn(data, level, at)) return false;
+        }
+        return carries;
+    }
+
+    /** Whether the map's pixel over {@code pos} is drawn: the pixel is {@code 2^scale} blocks, the map 128 of them. */
+    static boolean drawn(MapItemSavedData data, ServerLevel level, BlockPos pos) {
+        if (!covers(data, level, pos)) return false;
+        int size = 1 << data.scale;
+        int x = Math.floorDiv(pos.getX() - data.centerX, size) + 64, z = Math.floorDiv(pos.getZ() - data.centerZ, size) + 64;
+        return x >= 0 && x < 128 && z >= 0 && z < 128 && data.colors[x + z * 128] != 0;
     }
 
     // ---- Cartographer Royal ----

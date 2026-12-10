@@ -43,6 +43,7 @@ import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -353,6 +354,19 @@ public final class NicheSkillsGameTest {
             NicheTicks.second(p);
             p.stopRiding();
             boat.discard();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void travellingOffYourMapTrainsGettingLost(GameTestHelper helper) {
+        gains(helper, "nk_lost", skill("getting_lost"), 1, p -> {
+            if (ChartPerks.lost(p)) helper.fail("lost with no map at all");
+            // a map of country far to the east: none of it is drawn, and the player stands off it
+            p.getInventory().add(MapItem.create(helper.getLevel(), (int) p.getX() + 20_000, (int) p.getZ(), (byte) 0, false, false));
+            if (!ChartPerks.lost(p)) helper.fail("not lost off the only map carried");
+            NicheTicks.second(p);
+            p.setPos(p.getX() + 60, p.getY(), p.getZ());
+            NicheTicks.second(p);
         });
     }
 

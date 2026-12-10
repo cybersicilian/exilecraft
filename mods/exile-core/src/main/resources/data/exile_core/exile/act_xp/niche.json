@@ -98,6 +98,7 @@
   "exile_core:sneak_past": { "skill": "sneaking", "xp": 5 },
   "exile_core:sprint": { "skill": "sprinting", "xp": 3 },
   "exile_core:navigate": { "skill": "navigation", "xp": 3 },
+  "exile_core:get_lost": { "skill": "getting_lost", "xp": 3 },
   "exile_core:hurt": { "skill": "self_awareness", "xp": 2, "per_level": 0.5 },
   "exile_core:winded": { "skill": "self_awareness", "xp": 4 },
   "exile_core:read_figures": { "skill": "precision", "xp": 3 },
