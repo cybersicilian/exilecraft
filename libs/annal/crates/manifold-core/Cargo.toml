@@ -1,0 +1,14 @@
+[package]
+name = "manifold-core"
+description = "The off-game half of a factory: production lines as stores and stages, stepped in fixed point at several fidelities, with a hand-over that keeps one owner per line. Knows no ledger, game or host."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 5
+may = ["annal-det"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }

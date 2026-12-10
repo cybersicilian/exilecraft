@@ -41,3 +41,11 @@ sealing every 512: `bc36b20763403019f4d56e466178a134e975772d9894731c3c46371a2914
 if the waist's byte format or the fixture changes, which before the U1 freeze is allowed and after it is not).
 
 Run one `cargo` at a time on the machine, once per task at the end (Ian, 2026-12-10).
+
+## The factory core
+
+`crates/manifold-core` is tier 5's game-free half: production lines as stores and stages, stepped in fixed point
+(`Line::advance`, and `Line::advance_by_events`, which reaches the same state in fewer steps), and the hand-over
+that keeps one owner per line (`handover.rs`). `vectors/lines.txt` holds fifty lines before and after a run for any
+other implementation to reproduce; after a deliberate change of rules, rewrite it with
+`ANNAL_BLESS=1 cargo test -p manifold-core`.

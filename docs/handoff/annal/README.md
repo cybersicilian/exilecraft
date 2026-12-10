@@ -180,12 +180,16 @@ laws it must tag. Tick boxes as you land work.
 - **Done when:** per-turn digests agree with the hosted database for 14 days on a test world.
 - **Needs Ian:** running the dual-run touches his Maincloud databases (reading them is fine; any publish needs his word).
 
-### U3 Factory core ([#3167](https://github.com/cybersicilian/exilecraft/issues/3167), F, 4 weeks)
-- [ ] Extract `manifold-core` (depends on `annal-det` only): records of paper Table 4 (node, port and edge, store, stage, lane with gaps, fluid segment, power network, adapter); start from `rules/src/factory*.rs`.
-- [ ] F1 measured (today's every-20-ticks replay) and F2 next-event stepping, with the conservation laws.
-- [ ] The hand-over state machine of paper § 5 (GAME_OWNED → HANDING → ENGINE_OWNED → TAKING → GAME_OWNED; refuse seq ≤ last; repeats return the last ack; the game freezes a line while it hands). Re-point `LineHandOff` and `ManifoldKeeper` at the daemon instead of SpacetimeDB; [../../spacetime-factory-1757.md](../../spacetime-factory-1757.md) holds the requirements that carry over.
-- [ ] Shared test vectors: record fifty real lines from Java Manifold; Rust must reproduce them.
-- **Done when:** fifty recorded lines give the same stores in Java and Rust.
+### U3 Factory core ([#3167](https://github.com/cybersicilian/exilecraft/issues/3167), F, 4 weeks) — in progress; Rust half landed 2026-12-10
+- [x] `manifold-core` (`libs/annal/crates/manifold-core`, depends on `annal-det` only): stores and stages in Q32.32. The rule differs from `rules/src/factory.rs` where doubles hid a flaw: everything rounds down, a give may hold under one unit made and waiting, and a stage may not name one store twice on a side (two flows into one store overfilled it).
+- [ ] The other records of paper Table 4 (node, port and edge, lane with gaps, fluid segment, power network, adapter) and Create belts from `factory_belt.rs`: [#3187](https://github.com/cybersicilian/exilecraft/issues/3187).
+- [x] F1 measured (`Line::advance`) and F2 next-event (`Line::advance_by_events`), which lands on exactly F1's state: tested on 600 seeded lines and a blocked chain run for a game year. Conservation: a good that is only moved keeps its total through any step.
+- [ ] F2 skips only stretches where every stage is flat out or still (8% of steps on the mixed samples); bottlenecked lines fall back to measured steps: [#3186](https://github.com/cybersicilian/exilecraft/issues/3186).
+- [x] The hand-over (`handover.rs`): numbered offers, repeated until answered; old ones ignored; the giver stops before it offers and keeps the load until answered. 5,000 seeded runs over a channel that drops, repeats, delays and reorders: never two owners, nothing lost (110,992 hand-overs).
+- [ ] Re-point `LineHandOff` and `ManifoldKeeper` at the daemon instead of SpacetimeDB (after U2); [../../spacetime-factory-1757.md](../../spacetime-factory-1757.md) holds the requirements that carry over.
+- [x] Shared vectors: fifty seeded lines before and after a run, as plain text (`vectors/lines.txt`, form at the top of `src/vectors.rs`); the Rust core reproduces them both ways.
+- [ ] Java Manifold reproduces them, and fifty lines recorded from a real game join them (needs a Gradle build and a game: Ian's word): [#3185](https://github.com/cybersicilian/exilecraft/issues/3185).
+- **Done when:** fifty recorded lines give the same stores in Java and Rust. **Not yet**: the Rust side holds its fifty; Java has not been run against them.
 
 ### U4 Cut-over; delete SpacetimeDB ([#3168](https://github.com/cybersicilian/exilecraft/issues/3168), H, 2 weeks)
 - [ ] The schedule function: which slices are due = f(ledger at last attendance, wall clock). First seven real days: economy every in-game hour, seasons every 42 in-game days; after: seasons only, towns in aggregate, factories at F3 (Ian: "Keep the switch").
@@ -263,8 +267,9 @@ campaign runs with no Exilecraft content.
 ## Triage
 
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: retention and compaction ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), the O(change) snapshot update ([#3183](https://github.com/cybersicilian/exilecraft/issues/3183)), U1's laws, then the waist freeze. Medium.
-- Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3 factory core, medium-large. `manifold-core` depends on `annal-det` only, which exists. Independent of U1.
+- Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: belts, fluids and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), medium), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
 - Agents, quiet machine: re-run U0's benchmark ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164)); small. Done when native and in-JVM times are taken with the machine idle and written on the issue.
+- Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
 - Blocked: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2 on the U0 speed measurement (stop rule); U4 on U1-U3; everything after on U4.
 
@@ -272,6 +277,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: U3's Rust half landed: `manifold-core` with the fixed-point step, next-event stepping, the hand-over and fifty shared vectors. `cargo test`: 32 passed across the workspace. Built and run.
 - 2026-12-10: U1 slice landed: manifest v1 with branches and snapshots, prolly-tree snapshots, re-roll, crash fuzzing (13,000 seeded crashes), `WAIST.md`, the Python reader. `cargo test`: 24 passed. Built and run.
 - 2026-12-10: U0 landed (`0e7b62f5`, `60b2162c`): `libs/annal/` with `annal-det`, `annal-store`, `annal-wasm`, T1 draft laws. Native and in-JVM bytes equal. In-JVM speed not settled (loaded machine).
 - 2026-12-10: Ian allowed `cargo test` on `libs/annal/` without asking.
