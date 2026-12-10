@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Index every mod jar's content: items, blocks, entities, names, recipes, loot tables, tags, worldgen.
 Usage: python3 index_jars.py OUT_DIR [--vanilla] JAR_OR_DIR...   Writes OUT_DIR/<jarstem>.json and OUT_DIR/index.tsv.
+Structure pieces (.nbt) are listed by id (`structures_nbt`) and with the namespaced strings inside each
+(`structure_strings`: loot tables, jigsaw pools, spawner mobs), which check_purpose.py reads (#1545).
 A directory argument is a folder of jars, or a resource root (it holds assets/ or data/, as a source tree's
 src/main/resources does), indexed as if it were a jar: that is how mods we build from source enter the index.
 --vanilla also indexes Minecraft's client jar (vanilla's items, names, recipes and tags) and NeoForge's universal jar
@@ -8,6 +10,8 @@ src/main/resources does), indexed as if it were a jar: that is how mods we build
 pack/pack.toml; index_pack.sh passes those jars explicitly instead. The whole pack's index: tools/progression/index_pack.sh."""
 import sys, os, io, json, zipfile, re, glob
 import tomllib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nbt_strings import nbt_ids
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -120,7 +124,11 @@ def index(z, out, src):
                 if len(p) >= 5 and (kind, p[3]) in (("mantle", "fluid_transfer"), ("tinkering", "fluid_effects")):
                     out.setdefault(p[3], {})[ns + ":" + "/".join(p[4:])[:-5]] = loadjson(z, n)
         elif len(p) >= 4 and p[0] == "data" and p[2] in ("structure", "structures") and n.endswith(".nbt"):
-            out.setdefault("structures_nbt", []).append(p[1] + ":" + "/".join(p[3:])[:-4])
+            piece = p[1] + ":" + "/".join(p[3:])[:-4]
+            out.setdefault("structures_nbt", []).append(piece)
+            # what the piece holds (loot tables, jigsaw pools, spawner mobs), so the purpose audit can look inside
+            # pieces it finds in no jar it reads: Minecraft's own, a jar inside a jar (#1545)
+            out.setdefault("structure_strings", {})[piece] = sorted(nbt_ids(z.read(n)))
 
 def vanilla_jars():
     """Minecraft's client jar and NeoForge's universal jar at the pack's versions, from the Gradle caches."""

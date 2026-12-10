@@ -30,16 +30,18 @@ A ledger row whose notes start with `verb:` names a verified job the data can't 
 implant table reads); the audit counts it as verified and skips it. purpose_passes.py adds blocks (recipe types with
 nothing left, and their machines), mobs (no useful drop and no job in the world; a bestiary page alone is not one) and structures (hollow loot, scenery, or built in
 code). The passes read the jars in --run (default $PACK_RUN; data json and structure NBT) and take a couple of minutes.
-The index lists a structure piece's id, not what is in it, so without the jars every structure would read as built in
-code and every use a jar's data shows would be missed: the audit stops instead (#1403). A git worktree has no pack-run
+An index made before #1545 lists a structure piece's id, not what is in it, and every use a jar's data shows (data_refs)
+is read from the jars alone, so without the jars the audit stops instead (#1403). A fresh index stores each piece's
+strings (index_jars.py `structure_strings`), which fill in the pieces no jar read. A git worktree has no pack-run
 of its own, so there the main checkout's is read.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import glob, gzip, json, re, zipfile
+import glob, json, re, zipfile
 from collections import defaultdict
 from repo_paths import CONTENT_INDEX, PACK_RUN, REPO
 import build, world
+from nbt_strings import nbt_ids
 import purpose_passes as passes
 
 USE_TAG = re.compile(
@@ -139,31 +141,15 @@ def scan_jsons():
 NBT = re.compile(r"^data/([a-z0-9_.-]+)/structures?/(.+)\.nbt$")
 
 
-def nbt_ids(b):
-    """The namespaced strings in a structure's NBT. A string sits behind its two-byte length, and a length of 45, 46,
-    48-57, 95 or 97-122 is itself a character an id may hold ('.', '2', 'a'), so the match starts one byte early: that
-    byte is dropped. Left in, a jigsaw's 46-character pool read as '.minecraft:illager_mansion/...' and the manor
-    behind it was never followed (#1403)."""
-    out = set()
-    for m in re.finditer(rb"[a-z0-9_.-]+:[a-z0-9_/.-]+", b):
-        s = m.group()
-        if s[0] == len(s) - 1 and b[m.start() - 1:m.start()] == b"\x00":
-            s = s[1:]
-        out.add(s.decode())
-    return out
-
-
-def structure_pieces():
-    """Structure piece id (ns:path) -> the namespaced strings inside it: loot tables, jigsaw pools, spawner mobs."""
-    out = {}
+def structure_pieces(indexed_strings=None):
+    """Structure piece id (ns:path) -> the namespaced strings inside it: loot tables, jigsaw pools, spawner mobs. Read
+    from the jars and our mods; a piece no jar read (Minecraft's own, a jar inside a jar) takes the strings a fresh
+    content index stored for it (`structure_strings`, #1545), so only an index older than that leaves it unread."""
+    out = {k: set(v) for k, v in (indexed_strings or {}).items()}
     ours = [(p[p.index("/data/") + 1:], open(p, "rb").read()) for p in
             glob.glob(os.path.join(REPO, "mods/*/src/main/resources/data/*/structure*/**/*.nbt"), recursive=True)]
     for n, b in list(jar_entries(NBT.match)) + ours:
         m = NBT.match(n)
-        try:
-            b = gzip.decompress(b)
-        except (OSError, EOFError):
-            pass
         out[m.group(1) + ":" + m.group(2)] = nbt_ids(b)
     return out
 
@@ -196,10 +182,11 @@ def our_data(kind):
 
 def index_extras(idxdir):
     """Item names (lang `item.`), blocks (index blocks and lang `block.`), loot tables (id -> json, our data's
-    overrides applied), worldgen {"structure", "template_pool"} (id -> json, ours applied), every recipe as the
-    jars ship it, and the structure pieces the index lists (`structures_nbt`: ids only)."""
-    named, blocks, tables, raw, listed = set(), set(), {}, {}, set()
-    wg = {"structure": {}, "template_pool": {}}
+    overrides applied), worldgen {"structure", "template_pool", "processor_list"} (id -> json, ours applied), every
+    recipe as the jars ship it, the structure pieces the index lists (`structures_nbt`) and the strings it stored for
+    each (`structure_strings`, empty in an index made before #1545)."""
+    named, blocks, tables, raw, listed, strings = set(), set(), {}, {}, set(), {}
+    wg = {"structure": {}, "template_pool": {}, "processor_list": {}}
     langs = []  # (kind, id) from every jar's lang, kept once mod ids are known
     mod_ids = {"minecraft"}
     def walk(d):
@@ -218,6 +205,7 @@ def index_extras(idxdir):
                 wg[kind][k[len("worldgen/"):].replace(f":{kind}/", ":", 1)] = v
         raw.update(d.get("recipes", {}))
         listed.update(d.get("structures_nbt", []))
+        strings.update(d.get("structure_strings", {}))
         for sub in d.get("jarjar", {}).values():
             walk(sub)
     for f in glob.glob(os.path.join(idxdir, "*.json")):
@@ -231,7 +219,7 @@ def index_extras(idxdir):
     tables.update(our_data("loot_table"))
     for kind, d in wg.items():
         d.update((k, v) for k, v in our_data("worldgen/" + kind) if isinstance(v, dict))
-    return named, blocks, tables, wg, raw, listed
+    return named, blocks, tables, wg, raw, listed, strings
 
 
 def audit(idxdir):
@@ -241,7 +229,7 @@ def audit(idxdir):
                  "mob and data passes read the jars: pass --run PACK_RUN (or set $PACK_RUN).")
     print(f"reading {len(pack_jars())} jars from {RUN[0]}", file=sys.stderr)
     w = world.load(idxdir)
-    named, blocks, tables, wg, raw, listed = index_extras(idxdir)
+    named, blocks, tables, wg, raw, listed, strings = index_extras(idxdir)
     structs = wg["structure"]
     loot = defaultdict(set)
     for table, lt in tables.items():
@@ -298,10 +286,10 @@ def audit(idxdir):
         flags[i] = dict(id=i, why=why, family=row.get("_family", "") or w.nsfam.get(i.split(":")[0], ""),
                         act=row.get("act", ""), change=row.get("change", "(no row)"), notes=row.get("notes", ""),
                         lost=sorted(lost.get(i, ()))[:3], loot=tables_of[:4], made=sorted(made.get(i, ()))[:2])
-    pieces = structure_pieces()
+    pieces = structure_pieces(strings)
     ctx = passes.Ctx(w=w, rows=build.read_rows()[0], blocks=blocks, tables=tables, raw=raw, items=set(live),
                      flags=flags, refs=refs, structures=structs, pools=wg["template_pool"], pieces=pieces,
-                     unread=listed - set(pieces))
+                     unread=listed - set(pieces), processors=wg["processor_list"])
     return dict(items=flags, verified=verified, blocks=passes.blocks(ctx), mobs=passes.mobs(ctx),
                 structures=passes.structures(ctx))
 
