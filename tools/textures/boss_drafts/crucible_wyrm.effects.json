@@ -84,6 +84,154 @@
     "up": 0.03
    }
   ],
+  "idle": [
+   {
+    "t": [
+     0,
+     1.5
+    ],
+    "particle": "exile_frontier:crucible_wyrm/glass_ember",
+    "from": "spine",
+    "every": 0.5,
+    "count": 1,
+    "spread": 0.6,
+    "up": 0.03
+   }
+  ],
+  "ride": [
+   {
+    "t": [
+     0,
+     1.0
+    ],
+    "particle": "exile_frontier:crucible_wyrm/glass_ember",
+    "from": "spine",
+    "every": 0.25,
+    "count": 1,
+    "spread": 0.6,
+    "up": 0.05
+   }
+  ],
+  "coil": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.chain.place",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": [
+     0,
+     1.0
+    ],
+    "particle": "exile_frontier:crucible_wyrm/glass_ember",
+    "from": "spine",
+    "every": 0.25,
+    "count": 2,
+    "spread": 0.6,
+    "up": 0.05
+   }
+  ],
+  "shrug": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.glass.hit",
+    "volume": 2.0,
+    "pitch": 0.9
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crucible_wyrm/glass_ember",
+    "from": "spine",
+    "count": 8,
+    "spread": 0.8,
+    "up": 0.1
+   }
+  ],
+  "stagger": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.glass.hit",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crucible_wyrm/glass_shard",
+    "from": "spine",
+    "count": 6,
+    "spread": 0.6,
+    "speed": 0.2
+   }
+  ],
+  "coil_seize": [
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.chain.hit",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.7,
+    "sound": "minecraft:block.chain.place",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.7,
+    "particle": "exile_frontier:crucible_wyrm/kiln_spark",
+    "from": "spine",
+    "count": 24,
+    "spread": 0.8,
+    "speed": 0.25
+   }
+  ],
+  "fire": [
+   {
+    "t": 0,
+    "sound": "minecraft:block.furnace.fire_crackle",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.5,
+     1.2
+    ],
+    "particle": "exile_frontier:crucible_wyrm/kiln_spark",
+    "from": "spine",
+    "every": 0.1,
+    "count": 3,
+    "spread": 0.6,
+    "up": 0.1
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:item.firecharge.use",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.2,
+    "particle": "exile_frontier:crucible_wyrm/kiln_spark",
+    "from": "spine",
+    "count": 40,
+    "spread": 0.9,
+    "speed": 0.35
+   },
+   {
+    "t": [
+     1.2,
+     2.0
+    ],
+    "particle": "exile_frontier:crucible_wyrm/glass_ember",
+    "from": "spine",
+    "every": 0.1,
+    "count": 3,
+    "spread": 0.8,
+    "up": 0.08
+   }
+  ],
   "summon": [
    {
     "t": 0,
@@ -371,6 +519,90 @@
     "sound": "minecraft:block.fire.extinguish",
     "volume": 3.0,
     "pitch": 0.4
+   }
+  ],
+  "finisher_seize": [
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.chain.hit",
+    "volume": 2.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 0.7,
+    "sound": "minecraft:block.chain.place",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 0.7,
+    "particle": "exile_frontier:crucible_wyrm/kiln_spark",
+    "from": "spine",
+    "count": 24,
+    "spread": 0.8,
+    "speed": 0.25
+   }
+  ],
+  "finisher_kill": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.furnace.fire_crackle",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.5,
+     1.2
+    ],
+    "particle": "exile_frontier:crucible_wyrm/kiln_spark",
+    "from": "spine",
+    "every": 0.1,
+    "count": 3,
+    "spread": 0.6,
+    "up": 0.1
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:item.firecharge.use",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.2,
+    "particle": "exile_frontier:crucible_wyrm/kiln_spark",
+    "from": "spine",
+    "count": 40,
+    "spread": 0.9,
+    "speed": 0.35
+   },
+   {
+    "t": [
+     1.2,
+     2.0
+    ],
+    "particle": "exile_frontier:crucible_wyrm/glass_ember",
+    "from": "spine",
+    "every": 0.1,
+    "count": 3,
+    "spread": 0.8,
+    "up": 0.08
+   }
+  ],
+  "finisher_break": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.glass.hit",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:crucible_wyrm/glass_shard",
+    "from": "spine",
+    "count": 6,
+    "spread": 0.6,
+    "speed": 0.2
    }
   ]
  }

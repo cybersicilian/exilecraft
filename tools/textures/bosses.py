@@ -185,6 +185,8 @@ SHOTS["escapement"] = ["escapement_tooth"]
 BOSSES["crucible_wyrm"] = ["crucible_wyrm"]
 CRACKS["crucible_wyrm"] = {"zones": [f"bead_{i:02d}_shell" for i in range(1, 19)] + ["tail_a"], "origins": ["head", "root"]}
 SHOTS["crucible_wyrm"] = ["kiln_glob"]
+# Its ram and its kill coil the chain tight, bead on bead by design: turning a collar clear jolts it a frame (anim_audit).
+UNCLIP_SKIP.setdefault("crucible_wyrm", set()).update({"gate_ram", "finisher_kill"})
 # The Arc Tyrant (docs/bosses/18-arc-tyrant.md, #3105): its forearms break to stumps, its coil and its crown's eight
 # segments crack by their own hits; its arcs are drawn lines, not shots.
 BOSSES["arc_tyrant"] = ["arc_tyrant"]
