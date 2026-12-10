@@ -124,7 +124,8 @@ fn advance(x: &mut Ctx, p: &Plot) -> bool {
     true
 }
 
-/// Whether there is nothing left to strike at: the victim dead, the house ended, the heirloom moved on.
+/// Whether there is nothing left to strike at: the victim dead, the house ended, the heirloom moved on, the heir gone
+/// from the house.
 fn gone(ix: &Index, p: &Plot) -> bool {
     let against = ix.house(p.against);
     if !against.living() {
@@ -136,6 +137,7 @@ fn gone(ix: &Index, p: &Plot) -> bool {
             holder != Some(p.against)
         }
         PlotKind::Murder => !against.player && p.victim.and_then(|v| ix.living(v)).is_none(),
+        PlotKind::Abduct => p.victim.and_then(|v| ix.living(v)).is_none_or(|v| v.house != p.against),
     }
 }
 
@@ -150,17 +152,19 @@ fn exposure(x: &Ctx, id: i64) -> Exposure {
     ways[x.pick(id, 4, ways.len())]
 }
 
-/// A plot comes to light: told, and the wronged house swears a grudge against the plotter's.
-fn found(x: &mut Ctx, p: &Plot, how: Exposure) {
+/// A plot comes to light: told, and the wronged house swears a grudge against the plotter's: kin slain for a murder
+/// done, betrayal (hotter, naming the heir) for an abduction done, betrayal otherwise.
+pub fn found(x: &mut Ctx, p: &Plot, how: Exposure) {
     let at = home(x.ix, p.against);
     let head = x.head(40, at, &[p.cause], &[p.plotter.l(), p.against.l()]);
     let cause = x.emit(head, Event::PlotFound { plot: p.id, how });
     if !x.ix.house(p.against).living() || p.against == p.house {
         return;
     }
-    let (tag, heat, wronged) = match p.kind == PlotKind::Murder && p.struck() {
-        true => (GrudgeTag::KinSlain, 80, p.victim),
-        false => (GrudgeTag::Betrayed, 60, None),
+    let (tag, heat, wronged) = match (p.kind, p.struck()) {
+        (PlotKind::Murder, true) => (GrudgeTag::KinSlain, 80, p.victim),
+        (PlotKind::Abduct, true) => (GrudgeTag::Betrayed, 80, p.victim),
+        _ => (GrudgeTag::Betrayed, 60, None),
     };
     x.grudge(p.against, p.house, tag, heat, wronged, cause, at);
 }
@@ -173,7 +177,7 @@ fn sign(x: &mut Ctx, p: &Plot) {
     x.emit(head, Event::PlotSigned { plot: p.id, sign: p.method.sign(friend) });
 }
 
-/// A ripe plot on a figure: done (a murder, a theft) or the plotter caught.
+/// A ripe plot on a figure: done (a murder, a theft, an heir taken into the plotter's house) or the plotter caught.
 fn strike(x: &mut Ctx, p: &Plot, plotter: &Person) {
     let ix = x.ix;
     let sly = |p: &Person| if p.has(TraitTag::Crafty) { 100 } else { 0 };
@@ -185,7 +189,11 @@ fn strike(x: &mut Ctx, p: &Plot, plotter: &Person) {
     let at = home(ix, p.against);
     let head = x.head(0, at, &[p.cause], &[p.plotter.l(), p.against.l()]);
     let cause = x.emit(head, Event::PlotStruck { plot: p.id });
-    if let Some(v) = p.victim.and_then(|v| ix.person(v)) {
+    let victim = p.victim.and_then(|v| ix.person(v));
+    if let (PlotKind::Abduct, Some(v)) = (p.kind, victim) {
+        let head = x.head(30, at, &[cause], &[v.id.l(), p.against.l(), p.house.l()]);
+        x.emit(head, Event::HouseJoined { person: v.id, from: p.against, to: p.house });
+    } else if let Some(v) = victim {
         let loud = if ix.titled(v.id) { 40 } else { 20 };
         let head = x.head(loud, home(ix, v.house), &[cause], &[v.id.l(), v.house.l()]);
         let head = vitals::laid_to_rest(x, v, head);

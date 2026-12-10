@@ -10,7 +10,10 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent.HoldingChangedHands;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseEnded;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseJoined;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlayerSeated;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlotAbandoned;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlotFound;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlotHatched;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlotStruck;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SeatRetired;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SworeFealty;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Why;
@@ -46,12 +49,12 @@ import java.util.Set;
 /**
  * The last step: players in the realm records (docs/plans/ck3-layer.md). The game reports its companies each season
  * ({@code WorldView.companies}); this step gives each a house and each character a person in it, moves characters who
- * changed company, hands a house's titles on by the house's law (to its leader, or to a named heir or its eldest
- * when the holder is gone), retires the seats of characters who left the game, ends houses whose company disbanded,
- * and charters a free barony on wild land where a company's seat town stands. Then it reads the orders only players give: FABRICATE a
- * claim, SCHEME a murder, STEAL an heirloom, each with the same motives an NPC's plot needs, and SWEAR an oath. It
- * runs last so no other step's salt or ids move in a world without players; what it records takes effect from the
- * next season.
+ * changed company, hands a house's titles on by the house's law (to its leader, or to a named heir or its eldest when
+ * the holder is gone), retires the seats of characters who left the game (#2317), ends houses whose company disbanded,
+ * and charters a free barony on wild land where a company's seat town stands. Then it reads the orders only players
+ * give: FABRICATE a claim, SCHEME a murder, STEAL an heirloom, ABDUCT an heir, each with the same motives an NPC's plot
+ * needs, EXPOSE a plot on the house that has signed (#2315), and SWEAR an oath. It runs last so no other step's salt or
+ * ids move in a world without players; what it records takes effect from the next season.
  */
 final class Court {
     /** A character comes into the records this many seasons past coming of age. */
@@ -221,6 +224,8 @@ final class Court {
                 case SCHEME -> scheme(x, o.house(), plotter(ix, o.house(), leader), new PersonId(o.target()));
                 case STEAL -> steal(x, o.house(), plotter(ix, o.house(), leader), new ArtifactId(o.target()));
                 case SWEAR -> swear(x, o.house(), new HoldingId(o.target()), seats.get(o.house()), leader);
+                case ABDUCT -> abduct(x, o.house(), plotter(ix, o.house(), leader), new PersonId(o.target()));
+                case EXPOSE -> expose(x, o.house(), new PlotId(o.target()));
                 default -> { }
             }
         }
@@ -309,6 +314,53 @@ final class Court {
         if (why.isEmpty()) return;
         hatch(x, plotter.get(), h, from, Plot.Kind.THEFT, Plot.Method.HAND,
                 forebear ? Plot.Motive.HEIRLOOM : Plot.Motive.GRUDGE, Optional.empty(), Optional.of(prize), why.get());
+    }
+
+    /**
+     * An heir taken to be raised as a ward in the house (#2315): a living child of a titled person of an NPC house,
+     * holding nothing and seated by no player, for a claim the house holds on one of the parent's titles (father's
+     * first) or a hot grudge on the heir's house. Struck, the heir joins the house; found, a hot grudge follows.
+     */
+    private static void abduct(Ctx x, HouseId h, Optional<Person> plotter, PersonId heir) {
+        Index ix = x.ix;
+        Person v = ix.person(heir);
+        if (plotter.isEmpty() || v == null || !v.alive() || v.house().equals(h) || ix.seated(heir)) return;
+        House from = ix.house(v.house());
+        if (from == null || !from.living() || from.player() || !ix.heldBy(heir).isEmpty()) return;
+        if (ix.s.plots().stream().anyMatch(p -> p.victim().equals(Optional.of(heir)))) return;
+        List<Holding> parents = new ArrayList<>();
+        v.father().ifPresent(f -> parents.addAll(ix.heldBy(f)));
+        v.mother().ifPresent(m -> parents.addAll(ix.heldBy(m)));
+        if (parents.isEmpty()) return;
+        Optional<Cause> why = Optional.empty();
+        Plot.Motive motive = Plot.Motive.CLAIM;
+        for (Claim c : ix.s.claims()) {
+            if (c.house().equals(h) && parents.stream().anyMatch(t -> t.id().equals(c.on()))) {
+                why = Optional.of(c.cause());
+                break;
+            }
+        }
+        if (why.isEmpty()) {
+            why = hot(ix, h, v.house());
+            motive = Plot.Motive.GRUDGE;
+        }
+        if (why.isEmpty()) return;
+        Plot.Method[] ways = {Plot.Method.BLADES, Plot.Method.KNIFE};
+        hatch(x, plotter.get(), h, v.house(), Plot.Kind.ABDUCT, ways[x.pick(h.v(), 3, ways.length)], motive,
+                Optional.of(heir), Optional.empty(), why.get());
+    }
+
+    /**
+     * A plot on the house that has signed, followed up (#2315): the sign is the motive, and the deed brings the plot to
+     * light as finding it would, with the grudge that follows. Not one already found, abandoned or struck this season.
+     */
+    private static void expose(Ctx x, HouseId h, PlotId id) {
+        Plot p = x.ix.s.plots().stream().filter(q -> q.id().equals(id)).findFirst().orElse(null);
+        if (p == null || !p.against().equals(h) || p.sign().isEmpty() || p.struck()) return;
+        boolean over = x.prior.stream().anyMatch(e -> e instanceof PlotFound f && f.plot().equals(id)
+                || e instanceof PlotAbandoned a && a.plot().equals(id)
+                || e instanceof PlotStruck s && s.plot().equals(id));
+        if (!over) Plots.found(x, p, Plot.exposedBy(p.sign().get()));
     }
 
     /** The cause of the hottest grudge the house bears {@code against}, if hot enough for a plot. */

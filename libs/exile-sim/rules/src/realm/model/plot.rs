@@ -10,6 +10,8 @@ use serde::{Deserialize, Serialize};
 pub enum PlotKind {
     Murder,
     Theft,
+    /// An heir taken to be raised as a ward in the plotter's house (#2315).
+    Abduct,
 }
 
 /// Blades on the road or at the gate, poison at a feast, a knife in the night, a thief's hand.
@@ -63,7 +65,7 @@ pub struct Plot {
     pub plotter: PersonId,
     pub house: HouseId,
     pub against: HouseId,
-    /// Who a murder is for.
+    /// Who a murder is for, or the heir an abduction takes.
     pub victim: Option<PersonId>,
     /// What a theft takes.
     pub prize: Option<ArtifactId>,
@@ -85,6 +87,19 @@ impl Plot {
 
     pub fn signed(&self) -> bool {
         self.sign.is_some()
+    }
+}
+
+impl Sign {
+    /// How a sign, followed up, brings its plot to light (the expose order, #2315): a friend's letter names the
+    /// hireling's letter, a rumour is traced, a watcher is caught, an ill taster's cook confesses.
+    pub fn exposure(self) -> Exposure {
+        match self {
+            Self::WarningLetter => Exposure::LetterTaken,
+            Self::Rumour => Exposure::Rumour,
+            Self::Watcher => Exposure::Caught,
+            Self::TasterIll => Exposure::Confession,
+        }
     }
 }
 

@@ -192,8 +192,9 @@ final class Golden {
      * A <i>court</i> golden (docs/plans/ck3-layer.md): players' companies come into a running history. One house charters
      * wild land, takes in a lone character, hands its barony to a new leader, then takes an heir law (#2317), so its
      * titles stay with their holder until that character is deleted and the named heir takes them; another disbands into
-     * lone characters, and one of them is deleted too. Every player house gives an order a season by the dice, the court's own kinds among them: oaths,
-     * and a seated character open to the matches NPC houses offer.
+     * lone characters, and one of them is deleted too. Every player house gives an order a season by the dice, the
+     * court's own kinds among them: oaths, a seated character open to the matches NPC houses offer, an heir abducted
+     * and a signed plot exposed (#2315).
      */
     private static String court(RealmFixture.Setup f, int before, int turns) {
         TurnConfig c = f.config();
@@ -252,7 +253,8 @@ final class Golden {
             if (!h.player() || !h.living()) continue;
             PlayerOrder.Kind[] kinds = {PlayerOrder.Kind.FABRICATE, PlayerOrder.Kind.SCHEME, PlayerOrder.Kind.STEAL,
                     PlayerOrder.Kind.DECLARE, PlayerOrder.Kind.MARRY, PlayerOrder.Kind.FABRICATE,
-                    PlayerOrder.Kind.SWEAR, PlayerOrder.Kind.ACCEPT, PlayerOrder.Kind.ACCEPT};
+                    PlayerOrder.Kind.SWEAR, PlayerOrder.Kind.ACCEPT, PlayerOrder.Kind.ACCEPT, PlayerOrder.Kind.ABDUCT,
+                    PlayerOrder.Kind.EXPOSE};
             PlayerOrder.Kind k = kinds[Dice.pick(seed, turn, STEP, h.id().v(), 7, kinds.length)];
             int target = switch (k) {
                 case FABRICATE -> near(ix, s, h, seed, turn, i == 0 ? held : wild);
@@ -267,11 +269,23 @@ final class Golden {
                         .flatMap(CompanyView::seat).orElse(held));
                 case ACCEPT -> s.seats().stream().map(Seat::person).filter(p -> ix.person(p) != null
                         && ix.person(p).house().equals(h.id())).findFirst().map(PersonId::v).orElse(0);
+                case ABDUCT -> heir(ix, s, h, seed, turn);
+                case EXPOSE -> s.plots().stream().filter(pl -> pl.against().equals(h.id()) && pl.signed())
+                        .findFirst().map(pl -> pl.id().v()).orElse(0);
                 default -> 0;
             };
             orders.add(new PlayerOrder(h.id(), k, target));
         }
         return new WorldView(w.lands(), w.towns(), w.ties(), List.of(), w.shocks(), orders, companies);
+    }
+
+    /** A titled person's child of an NPC house who holds nothing, to abduct (#2315). */
+    private static int heir(Index ix, RealmState s, House h, long seed, int turn) {
+        List<Person> in = s.people().stream().filter(p -> p.alive() && !p.house().equals(h.id())
+                && !ix.house(p.house()).player() && ix.heldBy(p.id()).isEmpty()
+                && java.util.stream.Stream.of(p.father(), p.mother()).flatMap(Optional::stream)
+                .anyMatch(q -> !ix.heldBy(q).isEmpty())).toList();
+        return in.isEmpty() ? 0 : in.get(Dice.pick(seed, turn, STEP, h.id().v(), 10, in.size())).id().v();
     }
 
     /** A holding within reach of the house's realm, or of {@code fallback} for a house without land. */

@@ -12,8 +12,11 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
  * the house's free realm to a greater one in reach, or, for a landless house, swears to the realm its seat town stands
  * in, whose ruler grants it the barony under the town (#2311). Matchmaking reads ACCEPT (target one of the house's own
  * people: a seated character or an heir), who takes the best match an NPC house offers this season; the spouse joins
- * the player house (#2313). A player house with no order this season does nothing in those steps.
+ * the player house (#2313). The court step also reads ABDUCT (target a person: an heir, a child of a titled person of
+ * an NPC house who holds nothing, taken to be raised in the house, for a claim on a parent's title or a hot grudge)
+ * and EXPOSE (target a plot on the house that has signed: the sign followed up brings it to light, #2315). A player
+ * house with no order this season does nothing in those steps.
  */
 public record PlayerOrder(HouseId house, Kind kind, int target) {
-    public enum Kind { GRANT, REFUSE, MARRY, DECLARE, HOLD_PEACE, FABRICATE, SCHEME, STEAL, SWEAR, ACCEPT }
+    public enum Kind { GRANT, REFUSE, MARRY, DECLARE, HOLD_PEACE, FABRICATE, SCHEME, STEAL, SWEAR, ACCEPT, ABDUCT, EXPOSE }
 }

@@ -223,6 +223,11 @@ pub enum OrderKind {
     Swear,
     /// Takes the best match NPC houses offer this season; the target is one of the house's own people (#2313).
     Accept,
+    /// An heir taken to be raised in the house; the target is a person: a child of a titled person of an NPC house who
+    /// holds nothing (#2315).
+    Abduct,
+    /// Follows up a sign: the target is a plot on the house that has signed, brought to light (#2315).
+    Expose,
 }
 
 /// A company as the game has it this season (docs/companies.md, docs/plans/ck3-layer.md): its key, the land its seat

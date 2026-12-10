@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.ArtifactMoved;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Death;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.HouseJoined;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Loss;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PersonDied;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PlotAbandoned;
@@ -116,10 +117,17 @@ final class Plots {
         return false;
     }
 
-    /** Whether there is nothing left to strike at: the victim dead, the house ended, the heirloom moved on. */
+    /**
+     * Whether there is nothing left to strike at: the victim dead, the house ended, the heirloom moved on, the heir
+     * gone from the house.
+     */
     private static boolean gone(Index ix, Plot p) {
         House against = ix.house(p.against());
         if (against == null || !against.living()) return true;
+        if (p.kind() == Plot.Kind.ABDUCT) {
+            return p.victim().map(ix::person).filter(Person::alive).filter(v -> v.house().equals(p.against()))
+                    .isEmpty();
+        }
         if (p.kind() == Plot.Kind.THEFT) {
             return p.prize().map(a -> ix.s.artifacts().stream().filter(r -> r.id().equals(a)).findFirst()
                     .flatMap(Artifact::holder).filter(p.against()::equals).isEmpty()).orElse(true);
@@ -141,16 +149,20 @@ final class Plots {
         return ways[x.pick(id, 4, ways.length)];
     }
 
-    /** A plot comes to light: told, and the wronged house swears a grudge against the plotter's. */
-    private static void found(Ctx x, Plot p, Plot.Exposure how) {
+    /**
+     * A plot comes to light: told, and the wronged house swears a grudge against the plotter's: kin slain for a murder
+     * done, betrayal (hotter, naming the heir) for an abduction done, betrayal otherwise.
+     */
+    static void found(Ctx x, Plot p, Plot.Exposure how) {
         Index ix = x.ix;
         LandId where = home(ix, p.against());
         PlotFound f = x.emit(new PlotFound(x.head(40, where, List.of(p.cause()), p.plotter().v(), p.against().v()),
                 p.id(), how));
         if (!ix.house(p.against()).living() || p.against().equals(p.house())) return;
         boolean blood = p.kind() == Plot.Kind.MURDER && p.struck();
-        x.grudge(p.against(), p.house(), blood ? Grudge.Tag.KIN_SLAIN : Grudge.Tag.BETRAYED, blood ? 80 : 60,
-                blood ? p.victim() : Optional.empty(), f.cause(), where);
+        boolean taken = p.kind() == Plot.Kind.ABDUCT && p.struck();
+        x.grudge(p.against(), p.house(), blood ? Grudge.Tag.KIN_SLAIN : Grudge.Tag.BETRAYED, blood || taken ? 80 : 60,
+                blood || taken ? p.victim() : Optional.empty(), f.cause(), where);
     }
 
     /** The sign before a strike on a player's house: a friend's letter where a friendly house stands near. */
@@ -162,7 +174,9 @@ final class Plots {
                 Plot.signFor(p.method(), friend)));
     }
 
-    /** A ripe plot on a figure: done (a murder, a theft) or the plotter caught. */
+    /**
+     * A ripe plot on a figure: done (a murder, a theft, an heir taken into the plotter's house) or the plotter caught.
+     */
     private static void strike(Ctx x, Plot p, Person plotter) {
         Index ix = x.ix;
         int odds = STRIKE_PERMILLE + (plotter.has(TraitTag.CRAFTY) ? 100 : 0)
@@ -181,6 +195,10 @@ final class Plots {
             Head h = x.head(holds ? 40 : 20, home(ix, v.house()), why, v.id().v(), v.house().v());
             x.emit(new PersonDied(holds ? Vitals.crypt(x, v.house(), h) : Vitals.lodged(ix, v.house(), h), v.id(),
                     Death.MURDER));
+        } else if (p.kind() == Plot.Kind.ABDUCT) {
+            Person v = ix.person(p.victim().orElseThrow());
+            x.emit(new HouseJoined(x.head(30, where, why, v.id().v(), p.against().v(), p.house().v()), v.id(),
+                    p.against(), p.house()));
         } else {
             x.emit(new ArtifactMoved(x.head(30, where, why, p.prize().orElseThrow().v(), p.against().v()),
                     p.prize().orElseThrow(), Optional.of(p.house()), Optional.empty(), Loss.STOLEN));

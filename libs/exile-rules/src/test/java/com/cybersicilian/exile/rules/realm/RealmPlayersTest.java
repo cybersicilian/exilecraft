@@ -4,16 +4,21 @@ import com.cybersicilian.exile.rules.realm.calc.Geo;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.codec.RealmCodec;
 import com.cybersicilian.exile.rules.realm.event.Apply;
+import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.history.History;
 import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.CompanyHouse;
+import com.cybersicilian.exile.rules.realm.model.Grudge;
 import com.cybersicilian.exile.rules.realm.model.Holding;
+import com.cybersicilian.exile.rules.realm.model.Ids.GrudgeId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PlotId;
 import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.Plot;
 import com.cybersicilian.exile.rules.realm.model.Rank;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.world.CompanyView;
@@ -24,6 +29,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -35,7 +41,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
  * person, a new leader takes the house's titles, a disbanded company's house ends, a company's seat on wild land is
  * chartered as a free barony, seated people never die of age, a forged claim needs reach (and NPC rulers forge too),
  * a player's war needs a reason, a named heir takes the titles when their holder leaves the game, and a deleted
- * character's seat retires. Every season folds exactly, and records without players read and write as before.
+ * character's seat retires, and a player house abducts an heir or exposes a plot whose sign it saw. Every season folds exactly, and records without players read and write as before.
  */
 class RealmPlayersTest {
     private static final String A = "00000000-0000-4000-8000-00000000000a";
@@ -159,6 +165,95 @@ class RealmPlayersTest {
         r = r.turn(rest, List.of(), new ArrayList<>());
         assertFalse(r.ix().barony(land).map(Holding::holder).orElse(Optional.empty()).equals(Optional.of(a)),
                 "with no one left in the house, the title passes as anyone's does");
+    }
+
+    /** The same records with a grudge, a plot or both added (ids from the counter, lists kept sorted). */
+    private static Run with(Run r, Optional<Grudge> grudge, Optional<Plot> plot) {
+        RealmState s = r.s();
+        List<Grudge> grudges = new ArrayList<>(s.grudges());
+        grudge.ifPresent(grudges::add);
+        List<Plot> plots = new ArrayList<>(s.plots());
+        plot.ifPresent(plots::add);
+        int next = s.nextId() + 2;
+        RealmState t = new RealmState(s.version(), s.turn(), next, s.holdings(), s.houses(), s.people(), s.lineages(),
+                s.claims(), grudges, s.wars(), s.pacts(), s.pending(), s.artifacts(), s.sites(), s.beasts(), plots,
+                s.deJure(), s.seats(), s.companies()).checkSorted();
+        return new Run(t, r.w(), r.c(), r.geo());
+    }
+
+    private static Grudge hot(Run r, HouseId holder, HouseId against) {
+        return new Grudge(new GrudgeId(r.s().nextId()), holder, against, Grudge.Tag.BETRAYED, 95, Optional.empty(),
+                r.s().turn(), Cause.GENESIS);
+    }
+
+    @Test
+    void aPlayerHouseAbductsAnHeirForAMotiveAndTheAbductionStrikesOrIsFound() {
+        Run r = start();
+        List<CompanyView> roster = List.of(new CompanyView("house-1", Optional.of(wild(r)), List.of(m(A, true))));
+        r = r.turn(roster, List.of(), new ArrayList<>());
+        HouseId h = r.house("house-1");
+        Index ix = r.ix();
+        Optional<Person> heir = r.s().people().stream().filter(p -> p.alive() && !ix.house(p.house()).player()
+                && ix.house(p.house()).living() && ix.heldBy(p.id()).isEmpty()
+                && Stream.of(p.father(), p.mother()).flatMap(Optional::stream).anyMatch(q -> !ix.heldBy(q).isEmpty()))
+                .findFirst();
+        assumeTrue(heir.isPresent(), "the fixture has a titled person's child");
+        Person v = heir.get();
+        PlayerOrder abduct = new PlayerOrder(h, PlayerOrder.Kind.ABDUCT, v.id().v());
+        List<RealmEvent> e = new ArrayList<>();
+        r = r.turn(roster, List.of(abduct), e);
+        assertTrue(e.stream().noneMatch(x -> x instanceof RealmEvent.PlotHatched), "no abduction without a motive");
+        r = with(r, Optional.of(hot(r, h, v.house())), Optional.empty());
+        e.clear();
+        r = r.turn(roster, List.of(abduct), e);
+        Plot plot = e.stream().filter(x -> x instanceof RealmEvent.PlotHatched)
+                .map(x -> ((RealmEvent.PlotHatched) x).plot()).findFirst().orElseThrow();
+        assertEquals(Plot.Kind.ABDUCT, plot.kind());
+        assertEquals(Plot.Motive.GRUDGE, plot.motive(), "a hot grudge on the heir's house");
+        assertEquals(Optional.of(v.id()), plot.victim());
+        boolean over = false;
+        for (int i = 0; i < 30 && !over; i++) {
+            e.clear();
+            r = r.turn(roster, List.of(), e);
+            for (RealmEvent x : e) {
+                if (x instanceof RealmEvent.PlotStruck st && st.plot().equals(plot.id())) {
+                    assertTrue(e.stream().anyMatch(j -> j instanceof RealmEvent.HouseJoined hj
+                            && hj.person().equals(v.id()) && hj.to().equals(h)), "the heir is taken into the house");
+                    assertEquals(h, r.ix().person(v.id()).house());
+                    over = true;
+                } else if (x instanceof RealmEvent.PlotFound f && f.plot().equals(plot.id())) {
+                    assertTrue(r.s().grudges().stream().anyMatch(g -> g.holder().equals(v.house())
+                            && g.against().equals(h)), "found, the heir's house swears a grudge");
+                    over = true;
+                } else if (x instanceof RealmEvent.PlotAbandoned a && a.plot().equals(plot.id())) {
+                    over = true;
+                }
+            }
+        }
+        assertTrue(over, "the abduction ripens within thirty seasons");
+    }
+
+    @Test
+    void aPlayerHouseExposesASignedPlotOnIt() {
+        Run r = start();
+        List<CompanyView> roster = List.of(new CompanyView("house-1", Optional.of(wild(r)), List.of(m(A, true))));
+        r = r.turn(roster, List.of(), new ArrayList<>());
+        HouseId h = r.house("house-1");
+        Index ix = r.ix();
+        Person plotter = r.s().houses().stream().filter(x -> x.living() && !x.player()).map(x -> ix.ruler(x.id()))
+                .flatMap(Optional::stream).filter(Person::alive).findFirst().orElseThrow();
+        int turn = r.s().turn();
+        Plot signed = new Plot(new PlotId(r.s().nextId() + 1), Plot.Kind.MURDER, Plot.Method.BLADES,
+                Plot.Motive.GRUDGE, plotter.id(), plotter.house(), h, Optional.of(r.person(A)), Optional.empty(),
+                turn, turn + 12, Optional.of(Plot.Sign.RUMOUR), turn, 0, Cause.GENESIS);
+        r = with(r, Optional.empty(), Optional.of(signed));
+        List<RealmEvent> e = new ArrayList<>();
+        r = r.turn(roster, List.of(new PlayerOrder(h, PlayerOrder.Kind.EXPOSE, signed.id().v())), e);
+        assertEquals(1, e.stream().filter(x -> x instanceof RealmEvent.PlotFound f && f.plot().equals(signed.id()))
+                .count(), "the sign followed up brings the plot to light, once");
+        assertTrue(r.s().plots().stream().noneMatch(p -> p.id().equals(signed.id())));
+        assertTrue(r.s().grudges().stream().anyMatch(g -> g.holder().equals(h) && g.against().equals(plotter.house())),
+                "the house swears a grudge on the plotter's");
     }
 
     @Test

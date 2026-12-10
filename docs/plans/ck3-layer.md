@@ -24,7 +24,7 @@ in play calls it. **None** = not built.
 | Succession | Laws per people (primogeniture, partition, …), heirs, splits, contests; player houses never end by extinction | Sim | **Built**: a player house's titles follow its leader; seated people never die of age, plague, flood or a starfall (realms R8: "the group's house passes between its members"). **Built** (C10): a player house's own law (LEADER, HEIR, ELDEST) and a named heir, reported with its company; a deleted character's seat retires |
 | Wars | Casus, allies, sieges, peace terms, truces | Sim; sieges near players Run | Nothing in play sends a DECLARE (C2) |
 | Marriage | Matchmaking by score; MARRY order picks a spouse for the player house's heir | Sim | **Built** (C5): a player house's seated characters seek matches too; ACCEPT (target the house's own person) takes the best match NPC houses offer, MARRY names one; the NPC spouse holds no title, is no heir, and joins the player house; claims both ways (the player house's on the spouse's parent's title). The letter that shows the offer is C2's ([#1919](https://github.com/cybersicilian/exilecraft/issues/1919)) |
-| Schemes | NPC murder and theft plots from a grudge, a claim or an heirloom; found, strike, secret; a plot on a player house signs a season ahead | Sim | Players could not plot. **Built**: SCHEME (murder) and STEAL (theft) with the motives an NPC needs. Other kinds (sway, befriend, abduct, expose) are not built (C8); staging a strike in play is not built (C9) |
+| Schemes | NPC murder and theft plots from a grudge, a claim or an heirloom; found, strike, secret; a plot on a player house signs a season ahead | Sim | Players could not plot. **Built**: SCHEME (murder) and STEAL (theft) with the motives an NPC needs. **Built** (C8, part): ABDUCT (an heir raised as a ward in the house) and EXPOSE (a signed plot on you brought to light); sway and befriend wait on opinion between people (C6); staging a strike in play is not built (C9) |
 | Opinion | A holding's opinion of its liege; standing between realms (`Relations.tie`) | Sim | No opinion between people (C6) |
 | Factions | Vassals who share a grudge press a demand; GRANT and REFUSE orders | Sim | Nothing in play sends them (C2) |
 | Fealty | A small free barony may swear to a strong friendly neighbour | Sim | **Built** (C3): a player house's free realm SWEARs to a greater realm in reach (any liege not at war with it takes the oath); NPC small baronies swear to a player realm of duchy rank or above as to any ([#1919](https://github.com/cybersicilian/exilecraft/issues/1919)) |
@@ -101,6 +101,14 @@ C1 unlocks everything in play; C3 and C5 are what make a player house a peer of 
   marks the person gone as the dead are, without a death to tell, so no cause of death is made up. Retirement is read
   from the report, as disbanding is, so the game needs no deletion hook; titles left with no one in the house pass by
   the people's law the next season, as any dead holder's do.
+- **Abduct and expose** (C8, #2315, 2026-12-09): ABDUCT (target a person) takes an heir, a living child of a titled
+  person of an NPC house who holds nothing, for a claim on a parent's title (father's first) or a hot grudge on the
+  heir's house; it hatches as a plot (blades or a knife), is found as any plot is, and struck, the heir joins the
+  plotter's house as a ward (`HouseJoined`; kin still inherit by blood, so a ward can carry a title home to the
+  abductor's house). Found after striking, the grudge burns at 80 and names the heir. EXPOSE (target a plot on the house
+  that has signed) is the sign followed up: the sign is the motive, and the plot is found at once (letter taken,
+  rumour, caught, confession by the sign), with the usual grudge. Sway and befriend wait on regard (C6, #2314). NPC
+  rulers do not hatch abductions yet.
 - **Every house forges** (C4, 2026-12-09): a crafty or ambitious NPC ruler forges a claim on a barony of another realm
   in reach of its seat on 4% of seasons, with the gap, the quarter chance of being found and the grudge a player's
   FABRICATE has (`Claims.forgeable`/`forge`, shared). It rewrites every golden: write them again with

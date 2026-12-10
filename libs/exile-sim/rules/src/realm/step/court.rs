@@ -1,10 +1,10 @@
 //! The last step: players in the realm records (docs/plans/ck3-layer.md). The game reports its companies each season;
 //! this step gives each a house and each character a person in it, moves characters who changed company, hands a
-//! house's titles to its leader, ends houses whose company disbanded, and charters a free barony on wild land where a
-//! company's seat town stands. Titles pass by the house's law (to its leader, or to a named heir or its eldest when the
-//! holder is gone), and the seats of characters who left the game retire (#2317). Then it reads the orders only players give: fabricate a claim, scheme a murder, steal an
-//! heirloom, each with the motives an NPC's plot needs, and swear an oath. It runs last, so in a world without players
-//! no other step's salt or ids move.
+//! house's titles on by its law (to its leader, or to a named heir or its eldest when the holder is gone), retires the
+//! seats of characters who left the game (#2317), ends houses whose company disbanded, and charters a free barony on
+//! wild land where a company's seat town stands. Then it reads the orders only players give: fabricate a claim, scheme
+//! a murder, steal an heirloom, abduct an heir, each with the motives an NPC's plot needs, expose a plot on the house
+//! that has signed, and swear an oath. It runs last, so in a world without players no other step's salt or ids move.
 
 use super::ctx::{Ctx, sal};
 use super::{claims, plots, tithe};
@@ -262,6 +262,8 @@ fn orders(x: &mut Ctx, leader: &BTreeMap<HouseId, PersonId>, seats: &BTreeMap<Ho
             OrderKind::Scheme => scheme(x, o.house, plotter(ix, o.house, leader), PersonId::new(o.target)),
             OrderKind::Steal => steal(x, o.house, plotter(ix, o.house, leader), ArtifactId::new(o.target)),
             OrderKind::Swear => swear(x, o.house, HoldingId::new(o.target), seats.get(&o.house).copied(), leader),
+            OrderKind::Abduct => abduct(x, o.house, plotter(ix, o.house, leader), PersonId::new(o.target)),
+            OrderKind::Expose => expose(x, o.house, PlotId::new(o.target)),
             _ => {}
         }
     }
@@ -367,6 +369,55 @@ fn steal(x: &mut Ctx, h: HouseId, plotter: Option<&Person>, prize: ArtifactId) {
     let Some(why) = why else { return };
     let motive = if forebear { Motive::Heirloom } else { Motive::Grudge };
     hatch(x, plotter, h, from, PlotKind::Theft, Method::Hand, motive, (None, Some(prize)), why);
+}
+
+/// An heir taken to be raised as a ward in the house (#2315): a living child of a titled person of an NPC house,
+/// holding nothing and seated by no player, for a claim the house holds on one of the parent's titles (father's first)
+/// or a hot grudge on the heir's house. Struck, the heir joins the house; found, a hot grudge follows.
+fn abduct(x: &mut Ctx, h: HouseId, plotter: Option<&Person>, heir: PersonId) {
+    let ix = x.ix;
+    let (Some(plotter), Some(v)) = (plotter, ix.person(heir)) else { return };
+    if !v.alive() || v.house == h || ix.seated(heir) {
+        return;
+    }
+    let from = ix.house(v.house);
+    if !from.living() || from.player || ix.titled(heir) {
+        return;
+    }
+    if ix.s.plots.values().any(|p| p.victim == Some(heir)) {
+        return;
+    }
+    let parents: Vec<HoldingId> =
+        [v.father, v.mother].into_iter().flatten().flat_map(|q| ix.held_by(q)).map(|t| t.id).collect();
+    if parents.is_empty() {
+        return;
+    }
+    let claim = ix.s.claims.values().find(|c| c.house == h && parents.contains(&c.on));
+    let (motive, why) = match claim {
+        Some(c) => (Motive::Claim, c.cause),
+        None => match hot(ix, h, v.house) {
+            Some(cause) => (Motive::Grudge, cause),
+            None => return,
+        },
+    };
+    let ways = [Method::Blades, Method::Knife];
+    let method = ways[x.pick(h.l(), 3, ways.len())];
+    hatch(x, plotter, h, v.house, PlotKind::Abduct, method, motive, (Some(heir), None), why);
+}
+
+/// A plot on the house that has signed, followed up (#2315): the sign is the motive, and the deed brings the plot to
+/// light as finding it would, with the grudge that follows. Not one already found, abandoned or struck this season.
+fn expose(x: &mut Ctx, h: HouseId, id: PlotId) {
+    let ix = x.ix;
+    let Some(p) = ix.s.plots.get(&id) else { return };
+    let Some(sign) = p.sign.filter(|_| p.against == h && !p.struck()) else { return };
+    let over = x.prior.iter().any(|e| match e.what {
+        Event::PlotFound { plot, .. } | Event::PlotAbandoned { plot } | Event::PlotStruck { plot } => plot == id,
+        _ => false,
+    });
+    if !over {
+        plots::found(x, p, sign.exposure());
+    }
 }
 
 /// The cause of the hottest grudge the house bears `against` (the eldest among equals), if hot enough for a plot.
