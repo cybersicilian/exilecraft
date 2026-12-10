@@ -294,7 +294,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
-- 2026-12-10: claims landed in `annal-model` (ranks, believed by, three-valued answers). Whole-workspace `cargo test`: 76 passed.
+- 2026-12-10: claims landed in `annal-model` (ranks, believed by, three-valued answers). Whole-workspace `cargo test`: 79 passed (det 9, model 9, proto 4, sim 5, store 27, annald 4, manifold-core 21; commit b85be784's message says 76, a miscount).
 - 2026-12-10: the tier-2 schema and upcasters landed (`annal-model/src/schema.rs`). `cargo test -p annal-model`: 5 passed.
 - 2026-12-10: the daemon's identity landed (world key, owner's token, `hello`). `cargo test -p annald`: 4 passed; `jvm/client.sh` passed with the handshake.
 - 2026-12-10: the bundled WebAssembly decoder landed (`jvm/decode.sh`: 3 segments of 512 rows, same text from the module in the JVM and from native). The wasm was rebuilt and the in-JVM fixture digest re-checked at this commit.
