@@ -326,7 +326,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "a5165a0be0262d04565a1cb2841daf3dfc3a831dab308d92aa834a6bc5818ec2"
+hash = "f49fa80ca8da90937b7eb4e882a745ff97ef92a6b100b2d97431538b2940987c"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
