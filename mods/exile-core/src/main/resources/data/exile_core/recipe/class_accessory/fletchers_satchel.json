@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "H H",
+    "HHH"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:strings"
+    },
+    "H": {
+      "tag": "exile_core:hides"
+    }
+  },
+  "result": {
+    "id": "exile_core:fletchers_satchel",
+    "count": 1
+  }
+}

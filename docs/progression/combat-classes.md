@@ -208,5 +208,6 @@ decision.
   exist yet get their parts when they're built.
 - **Traits and fixes:** Hushed, Displace and the amethyst broadhead go into the Cataclysm fix (#541).
 - **Accessories:** Weighted pommel, Challenge gorget, Fletcher's satchel and Knife bandolier join the Curios pool as
-  Exile Core items (#543).
+  Exile Core items (#543). Built (#2985): `combat/ClassAccessories` (pommel strike, challenge), `FletchersSatchel`,
+  `KnifeBandolier` (Exile Tinkers throws the knife, `compat/BandolierThrow`); their 16 px sprites are still owed.
 - **Core rule:** Wireless resupply on `AmmoRefill` (#543): built, `compat/ae2/WirelessResupply` (docs/ammo-and-turrets.md).

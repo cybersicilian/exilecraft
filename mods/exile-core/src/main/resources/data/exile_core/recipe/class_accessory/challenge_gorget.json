@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "H H",
+    "BBB",
+    " B "
+  ],
+  "key": {
+    "H": {
+      "tag": "exile_core:hides"
+    },
+    "B": {
+      "tag": "c:ingots/bronze"
+    }
+  },
+  "result": {
+    "id": "exile_core:challenge_gorget",
+    "count": 1
+  }
+}

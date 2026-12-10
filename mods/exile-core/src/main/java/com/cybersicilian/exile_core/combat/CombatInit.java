@@ -8,7 +8,8 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 /**
  * Wires gear-asks-for-skill (the wield config, table, held-weapon checks and the GameTest), the max-health ceiling,
- * party scaling (bosses, and ordinary mobs by players near at spawn) and the per-player boss shares.
+ * party scaling (bosses, and ordinary mobs by players near at spawn), the per-player boss shares and the class
+ * accessories (#2985).
  */
 public final class CombatInit {
     private CombatInit() {}
@@ -22,6 +23,7 @@ public final class CombatInit {
         NeoForge.EVENT_BUS.addListener(PartyScaling::onIncomingDamage);
         PartyMobs.init();
         BossShares.init(modBus);
+        ClassAccessories.init(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(WieldTable.INSTANCE));
     }
 }
