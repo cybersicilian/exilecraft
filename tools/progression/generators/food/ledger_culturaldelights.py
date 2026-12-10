@@ -136,7 +136,7 @@ add("recipe:culturaldelights:pie_crust_alt", "recipe", 1, "Wheat around a milk (
 CROPS = [
     # (ids, act, gate, notes)
     (["cucumber", "cucumber_seeds", "cut_cucumber"], 1, "Wild cucumbers in swamps (Settling); summer crop", "Cucumbers extend CropBlock: Right Click Harvest picks them"),
-    (["eggplant", "white_eggplant", "eggplant_seeds", "cut_eggplant"], 3, "Wild eggplants in jungles (Frontier); summer and autumn crop", "Eggplants extend CropBlock: Right Click Harvest picks them"),
+    (["eggplant", "white_eggplant", "eggplant_seeds", "cut_eggplant"], 3, "Wild eggplants in jungles (Frontier), or a sniffer digs the seed up there; summer and autumn crop", "Eggplants extend CropBlock: Right Click Harvest picks them"),
     (["beans", "bean_pod"], 1, "Wild beans in dark forests and swamps (Settling); spring and summer crop", "Bean vines climb a rope or stick; picked by right-click like FD tomatoes (RCH blacklisted for them)"),
     (["avocado", "avocado_pit", "avocado_sapling", "cut_avocado"], 3, "Avocado trees in jungles (Frontier); fruit on fruiting leaves", "Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)"),
     (["lemon", "lemon_sapling"], 1, "Lemon trees in every savanna (#c:is_savanna; #661); fruit on fruiting leaves", "Request: nature family adds a Dynamic Trees species"),

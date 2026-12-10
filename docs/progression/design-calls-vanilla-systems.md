@@ -18,7 +18,9 @@ Each call names its owning family (`families/<family>.md`), its verb and its iss
    Atlas gazetteer entry ([#1452](https://github.com/cybersicilian/exilecraft/issues/1452)) names them. Brushing trains Exploration (rockhounding). Issue [#1478](https://github.com/cybersicilian/exilecraft/issues/1478).
 2. **The sniffer finds lost crops** (nature, with food). Verb: *breed a sniffer and let it dig.*
    `minecraft:gameplay/sniffer_digging` adds the pack's rare or lost seeds, chosen by biome, as a husbandry road
-   beside finding them in the world (rule 13). No crop is reachable only this way. Issue [#1479](https://github.com/cybersicilian/exilecraft/issues/1479).
+   beside finding them in the world (rule 13). No crop is reachable only this way. Issue [#1479](https://github.com/cybersicilian/exilecraft/issues/1479). Done (2026-12-10):
+   in a wild-garden climate a third of digs are that garden's rich-pool seeds (the Act 3 crops wild gardens grow
+   from the Frontier out); the vanilla and Trail&Tales Delight seeds stay everywhere.
 3. **Critters in buckets; wolves by biome** (fauna). Verb: *catch it whole.* Bucketed axolotls, tadpoles and fish
    keep their variant, and that bucket is the item the terrarium takes (Collecting and critters). Wolf variants are
    a data registry: each region's wolf gets its own variant and a Systema name in `exile/taxonomy`. Issue [#1480](https://github.com/cybersicilian/exilecraft/issues/1480).

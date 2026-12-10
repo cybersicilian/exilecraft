@@ -173,7 +173,7 @@ def ledger_rows(pack, dishes):
     C, T = IDS[CROPS], IDS[TREES]
     for stem, (act, _) in sorted(CROP_KEEP.items()):
         g = next(k for k, v in GARDEN_CROPS.items() if stem in v.split())
-        gate = f"Wild garden ({g}){', rich gardens from the Frontier' if act >= 3 else ''}; planted on farmland"
+        gate = f"Wild garden ({g}){', rich gardens from the Frontier, or a sniffer digs the seed up there' if act >= 3 else ''}; planted on farmland"
         for path, kind, what in ((f"{stem}item", "item", "crop"), (f"{stem}seeditem", "item", "seed"),
                                  (f"pam{stem}crop", "block", "crop block")):
             if path in C["items"] or path in C["blocks"]:

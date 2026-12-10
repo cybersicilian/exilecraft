@@ -687,7 +687,7 @@ minecraft,mob:minecraft:axolotl,Axolotl,mob,1,Spawns: lush caves,,,,keep,none,,
 minecraft,mob:minecraft:frog,Frog,mob,1,Spawns: swamps (Settling ring),,,,keep,none,,"verb: raised by climate for light: eats a small slime or magma cube and leaves the froglight of its climate (warm pearlescent, cold verdant, temperate ochre; #1481). Scavenged with a knife for a frog leg (Crabber's Delight), and jarred"
 minecraft,mob:minecraft:tadpole,Tadpole,mob,1,Spawns: frogspawn,,,,keep,none,,
 minecraft,mob:minecraft:llama,Llama,mob,1,"Spawns: savanna, windswept hills",,,,keep,none,,Pack animal
-minecraft,mob:minecraft:sniffer,Sniffer,mob,1,Spawns: hatched from a sniffer egg (ocean ruins),,,,keep,none,,Digs ancient seeds
+minecraft,mob:minecraft:sniffer,Sniffer,mob,1,Spawns: hatched from a sniffer egg (ocean ruins),,,,keep,none,,Digs ancient seeds; in a wild-garden climate also that garden's rare seeds (#1479)
 minecraft,mob:minecraft:armadillo,Armadillo,mob,1,Spawns: savanna and badlands,,,,keep,none,,"verb: brushed for armadillo scutes, the wolf armor's plates; brushing trains Husbandry and Farming (#1481). Caged too (#supplementaries:cage_catchable); Scutes"
 minecraft,mob:minecraft:allay,Allay,mob,1,Spawns: pillager outposts and mansions (caged),,,,keep,none,,"verb: fetcher: handed an item, it gathers matching drops and brings them to its note block. Jarred too (#supplementaries:jar_catchable); Item fetcher"
 minecraft,mob:minecraft:skeleton_horse,Skeleton Horse,mob,1,Spawns: lightning traps,,,,keep,none,,
@@ -781,6 +781,7 @@ minecraft,dimension:minecraft:the_end,The End,dimension,8,After the Wither; Hard
 minecraft,loot:minecraft:chests/*,Structure chests,loot,0,"Act of where each is found; gear becomes Tinkers casts, emeralds coins, diamonds and gold the act's material; coin pools added",,,,loot,datapack,,
 minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie and husk iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
 minecraft,loot:minecraft:gameplay/*,Gameplay loot,loot,0,"Fishing, bartering and hero gifts lose gear, enchanted books and brewed potions",,,,loot,datapack,,
+minecraft,loot:minecraft:gameplay/sniffer_digging,Sniffer digging,loot,1,"A sniffer digs it up (sniffers hatch from ocean-ruin eggs, Act 1)",,,,loot,datapack,,"Torchflower seeds, pitcher pods and Trail&Tales Delight's lantern fruit and crystal crabapple seeds everywhere; in a wild-garden climate (exile_wilderness:has_wild_garden/*) a third of digs are that garden's rare seeds: quinoa (frost), jicama and water chestnut (soggy), amaranth (windy), aloe, arrowroot, calabash, eggplant, sesame, sorghum, soybean and taro (tropical). Second road only: rich wild gardens grow them all (rule 13, #1479). Quark's ancient sapling and Fruits Delight's durian ride on as loot modifiers"
 minecraft,loot:minecraft:archaeology/*,Archaeology,loot,0,"Emeralds become coins; diamonds become lapis (deserts, act 3); hoes and axes become casts",,,,loot,datapack,,
 minecraft,loot:minecraft:equipment/*,Trial chamber equipment,loot,0,Tinkers builds: scrub_gear_loot.py rebuilds the swords and armor (bows stay for the AI),,,,loot,datapack,,
 minecraft,loot:minecraft:spawners/*,Trial spawner drops,loot,0,Brewed potions removed,,,,loot,datapack,,
