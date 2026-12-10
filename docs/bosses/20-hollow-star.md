@@ -345,6 +345,22 @@ Death sets `boss/hollow_star` and calls `Resonance.bossFell`. The bestiary page 
 
 ## Build plan
 
+**Built, slice 2 (2026-12-10, #3102; written, not yet compiled or played):** the hoard as stars (`HollowHoard`:
+damage fills a spill, each spill knocks a star loose from a phase 1 plate, a phase 2 emblem (three each, dark at three)
+or the phase 3 heart (eleven, then the Last Star); the Star's health stands for the stars not yet home, so the bar,
+its phases and its death follow deliveries; a star taken back regrows its spill); `HoardStarEntity` (pops 8 toward
+the Landing, hangs, drifts back, is carried laden over the head, thrown by holding sneak for 10 ticks, caught within
+1.5, dropped on a knockdown, rises from the Homeward Ring); the Draw by phase, laden and Inhale, four times outside
+the arena, with shell contact and the Underdraw (`HollowDraw`); hit grace (`HollowStrikes`); the Hollow Lance and all
+eight casts (`HollowForces`) on the plan's timers (`HollowCasts`), with the turned-away face's cast in phase 2, the
+reefs and spires going at each turn; the advance (2 blocks on each of phase 2's first four turns); the Opening's slam
+at tick 140 and the cross of petals laid at 160; phase 3's Quartering, Twin Lance, Heart Pulse and Unmaking Edge
+(`HollowHeart`); the Recall; the reseal after 1,200 ticks alone. Departures: the throw is a held sneak (a bare-hand
+use never reaches the server), the petals are blackstone until a Nullium block exists, and the dazzle is blindness
+until its overlay is drawn. The rest (turning hitboxes, the arena's islands and crumbling, phase 3's dark and sight,
+gear halving, motes, the death sky, sounds, GameTests) is
+[#3200](https://github.com/cybersicilian/exilecraft/issues/3200).
+
 **Classes** (Exile Frontier, `boss/hollowstar/`, each under 600 lines):
 - `HollowStarEntity`: synced state, the hoard and spills, phases and thresholds, Resonance hooks, drops.
 - `HollowStarForces`: the four forces as data (a record per attack: tell ticks, cadence, P1/P2/P3 variant, targets),

@@ -77,6 +77,8 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.HOLLOW_STAR.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.HollowStarGeoModel(), 0.0F)
                 .withScale(2.0F)); // built at 12 blocks, drawn at its 24
+        event.registerEntityRenderer(FrontierRegistries.HOARD_STAR.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.HoardStarGeoModel(), 0.0F));
         for (var echo : com.cybersicilian.exile_frontier.boss.echoes.EchoesRig.Echo.values()) {
             var type = switch (echo) {
                 case FALL -> FrontierRegistries.REMEMBERED_FALL.get();

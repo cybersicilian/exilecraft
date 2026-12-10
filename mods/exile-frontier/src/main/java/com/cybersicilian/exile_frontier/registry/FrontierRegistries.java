@@ -146,6 +146,12 @@ public final class FrontierRegistries {
             ENTITIES.register("hollow_star", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity>of(
                     com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity::new, MobCategory.MONSTER)
                     .sized(24.0F, 24.0F).fireImmune().clientTrackingRange(24).build(ExileFrontier.MOD_ID + ":hollow_star"));
+    /** A star knocked loose from the Hollow Star's hoard: carried, thrown, delivered or taken back; never saved (#3102). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.hollowstar.HoardStarEntity>> HOARD_STAR =
+            ENTITIES.register("hoard_star", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.hollowstar.HoardStarEntity>of(
+                    com.cybersicilian.exile_frontier.boss.hollowstar.HoardStarEntity::new, MobCategory.MISC)
+                    .sized(0.8F, 0.8F).fireImmune().noSave().clientTrackingRange(12).updateInterval(1)
+                    .build(ExileFrontier.MOD_ID + ":hoard_star"));
     // The Echoes (Afterlight, docs/bosses/21-echoes.md): the Remembered Fall, the Broken Chord and the First Voice, one
     // class (boss/echoes/EchoEntity) by its EchoesRig.Echo.
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.EchoEntity>> REMEMBERED_FALL =
