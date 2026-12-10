@@ -7766,5 +7766,13 @@
   "item.exile_core.pyrrhium_dust": "Pyrrhium Dust",
   "item.exile_core.fulgurium_dust": "Fulgurium Dust",
   "item.exile_core.prismium_dust": "Prismium Dust",
-  "item.exile_core.nullium_dust": "Nullium Dust"
+  "item.exile_core.nullium_dust": "Nullium Dust",
+  "block.exile_core.rain_cistern": "Rain Cistern",
+  "block.exile_core.dew_cairn": "Dew Cairn",
+  "block.exile_core.well": "Well",
+  "exile_core.water.rate.rain": "Rain: %s mB per minute of rain",
+  "exile_core.water.rate.dew": "Dew: %s mB a day",
+  "exile_core.water.rate.well": "Aquifer: recharges %s mB a day",
+  "exile_core.water.holds": "%s of %s mB. ",
+  "exile_core.water.table": " (water table %s%%)"
 }

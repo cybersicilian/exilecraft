@@ -99,8 +99,16 @@ A cistern and a Create fluid tank are both fluid handlers, so a pump, a pipe or 
      Moderate and wet places and dry-band crops show nothing. Compiled: no; not yet seen in a client.
    - The greenhouse's cistern (#2381, Act 3) is a hand-filled cauldron that wets a greenhouse's beds; it is not
      step 2's rain cistern, which fills from the sky.
-2. Capture: cistern, dew cairn, well (with the region aquifer as saved data). Rates in exile-rules `WaterCapture`,
-   tested per biome.
+2. **Written, not compiled (2026-12-09).** Capture: exile-rules `WaterCapture` (rain, dew, recharge, draw,
+   evaporation; `WaterCaptureTest`, 6) and Core `world/capture`: `rain_cistern`, `dew_cairn`, `well` (one block class,
+   one block entity, `CaptureKind`), `AquiferData` (saved data, one aquifer per 8x8 chunks, lazy daily recharge),
+   `Catch` (readings and rate lines), Jade `CaptureJade`, a fluid-handler capability on each (bucket, pipe; only the
+   cistern takes water in). Placing one shows the spot's rate on the action bar; a bare hand shows water held and rate.
+   Choices: an open cistern catches a 3x3 apron, a roofed one its room's floor area; a cairn's night drop is
+   4 + 20 x (1 - humidity) C; a well pumps 20 mB/s into its 1,000 mB tank from the aquifer (16,000 mB, recharge
+   3,000 x downfall a day, x1.5 with water within 8, floor 150). Rain/aquifer numbers are `WaterCapture` constants,
+   not yet in the finite-world table. Still to do: GameTests per biome, art (vanilla stone models stand in), the
+   windlass/pump tiers for wells, a Create-fluid-tank-style placement ghost, and seeing it in a client.
 3. Ditch and olla, drawing from the stores in step 2.
 4. Drip line with fertigation, once soil N-P-K exists (#21).
 

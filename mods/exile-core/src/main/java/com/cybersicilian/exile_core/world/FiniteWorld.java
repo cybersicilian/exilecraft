@@ -50,6 +50,7 @@ public final class FiniteWorld {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(FiniteWorldGameTest.class));
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(FieldWaterGameTest.class));
         FieldWater.init();
+        com.cybersicilian.exile_core.world.capture.WaterCaptureBlocks.init(modBus);   // cistern, dew cairn, well (#475)
         com.cybersicilian.exile_core.measure.Measures.init(modBus);
         DrySpawners.init();
         NeverSpawns.init();
