@@ -47,7 +47,7 @@ public final class ForgeEvents {
     }
 
     @SubscribeEvent
-    static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
@@ -72,7 +72,7 @@ public final class ForgeEvents {
     }
 
     @SubscribeEvent
-    static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+    public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         if (event.getEntity() instanceof ServerPlayer player && act(player, event.getHand())) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
@@ -81,7 +81,7 @@ public final class ForgeEvents {
 
     /** Lets cooled metal in a player's inventory shed its heat data, so it stacks again. */
     @SubscribeEvent
-    static void onPlayerTick(PlayerTickEvent.Post event) {
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 40 == 0) {
             long now = player.level().getGameTime();
             for (ItemStack stack : player.getInventory().items) {

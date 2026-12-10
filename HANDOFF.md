@@ -309,6 +309,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
+- `@SubscribeEvent` methods on a class registered with `EVENT_BUS.register(SomeClass.class)` (or `@EventBusSubscriber`) must be `public static`: the bus finds them with `getMethods()`, so a package-private one is silently never called. That is why forging never heated or laid metal on an anvil until 2026-12-10 (ForgeEvents); ApothBridge, ForgedTools, WildClient, FogOfWar and TacticalView had the same slip.
+
 - Weather: with WS&T loaded `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#481). WS&T loads in Core's GameTests only with `-PwithWeather2`. Tests in a batch run side by side: one FakePlayer profile each.
 - Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
 - Named geography's core is in Exile Wilderness (`geo/`), not `libs/exile-rules`: Wilderness doesn't depend on Core (Lens's runtime lacks it). Commons gets the namer over IMC.

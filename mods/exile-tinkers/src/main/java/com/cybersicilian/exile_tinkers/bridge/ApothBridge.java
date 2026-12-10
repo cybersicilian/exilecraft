@@ -34,28 +34,28 @@ public final class ApothBridge {
     }
 
     @SubscribeEvent
-    static void onEquipmentChange(LivingEquipmentChangeEvent event) {
+    public static void onEquipmentChange(LivingEquipmentChangeEvent event) {
         if (event.getEntity() instanceof ServerPlayer) {
             sync(event.getTo());
         }
     }
 
     @SubscribeEvent
-    static void onPickup(ItemEntityPickupEvent.Pre event) {
+    public static void onPickup(ItemEntityPickupEvent.Pre event) {
         if (event.getPlayer() instanceof ServerPlayer) {
             sync(event.getItemEntity().getItem());
         }
     }
 
     @SubscribeEvent
-    static void onCrafted(PlayerEvent.ItemCraftedEvent event) {
+    public static void onCrafted(PlayerEvent.ItemCraftedEvent event) {
         if (event.getEntity() instanceof ServerPlayer) {
             sync(event.getCrafting());
         }
     }
 
     @SubscribeEvent
-    static void onContainerClose(PlayerContainerEvent.Close event) {
+    public static void onContainerClose(PlayerContainerEvent.Close event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             player.getInventory().items.forEach(ApothBridge::sync);
             player.getInventory().offhand.forEach(ApothBridge::sync);

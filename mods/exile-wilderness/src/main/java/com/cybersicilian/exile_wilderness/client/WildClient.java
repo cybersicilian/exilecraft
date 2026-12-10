@@ -19,17 +19,17 @@ public final class WildClient {
 
     /** The sign atlas needs to know the redwood wood type before it builds its materials. */
     @SubscribeEvent
-    static void clientSetup(FMLClientSetupEvent event) {
+    public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> Sheets.addWoodType(WildBlocks.REDWOOD_TYPE));
     }
 
     @SubscribeEvent
-    static void blockColors(RegisterColorHandlersEvent.Block event) {
+    public static void blockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> NEEDLES, WildBlocks.REDWOOD_LEAVES.get());
     }
 
     @SubscribeEvent
-    static void itemColors(RegisterColorHandlersEvent.Item event) {
+    public static void itemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tint) -> NEEDLES, WildBlocks.REDWOOD_LEAVES.get());
     }
 }
