@@ -13,6 +13,7 @@ tags, the belt and the register. Rebuilt here:
 - **The mantle**: a torn shoulder cape, open over the ribs so the fire shows.
 - **The arms**: loose sleeves to the elbow with their hems torn, and bare bone forearms below (two bones each).
 - **The staff**: it leaned back over his shoulder; now it stands upright in his hand, the lantern hanging off its crook.
+- **The fingers**: each finger and thumb gets a tip joint (``geo_hands.split``), so his fist wraps the staff.
 
 Writes ``dread_lich.geo.json`` and ``dread_lich.materials.json``, then ``dread_lich_clips.py``'s choreography.
 """
@@ -26,6 +27,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
+from geo_hands import split  # noqa: E402
 from geo_rig import bone, write  # noqa: E402
 
 
@@ -195,6 +197,11 @@ def build() -> tuple[dict, dict]:
         if name not in names and not name.startswith("_"):
             materials.pop(name)
     materials.update(MATERIALS)
+    # Each finger and thumb was one rigid bar, so a hand could only swing them open or shut like a paddle: a second
+    # joint at each makes a fist that wraps the staff and a hand that rests, claws or splays (geo_hands, boss_hands).
+    for side in ("l", "r"):
+        for finger in (*(f"finger_{i}_{side}" for i in range(4)), f"thumb_{side}"):
+            split(bones, materials, finger)
     return draft, materials
 
 

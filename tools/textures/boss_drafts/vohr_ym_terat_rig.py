@@ -85,8 +85,20 @@ def arm(name: str, s: int) -> list[dict]:
     """A pointed pauldron over a puffed sleeve, an arm that hangs below her knees, a dagged bell cuff and a
     long-fingered glove with gold talons."""
     x = 9.5 * s
-    fingers = [cube((x, 22, z), (0.5, 7, 0.5)) for z in (-1.25, -0.5, 0.25, 1.0)]
-    claws = [cube((x, 17.75, z), (0.5, 1.5, 0.5), (14, 0, 0)) for z in (-1.25, -0.5, 0.25, 1.0)]
+    # Each long finger has a knuckle, a middle joint and its gold talon, and the thumb a joint and a talon, so her
+    # fist closes on the scythe and her free hand rests, claws and splays (geo_hands, boss_hands; Ian, 2026-12-09).
+    # ``*_claws`` stays, empty, for the clips and springs that still key it.
+    fingers = []
+    for i, z in enumerate((-1.25, -0.5, 0.25, 1.0)):
+        fingers += [
+            bone(f"{name}_finger_{i}", f"{name}_hand", (x, 25.5, z), [cube((x, 23.75, z), (0.5, 3.5, 0.5))]),
+            bone(f"{name}_finger_{i}_tip", f"{name}_finger_{i}", (x, 22, z), [cube((x, 20.25, z), (0.5, 3.5, 0.5))]),
+            bone(f"{name}_talon_{i}", f"{name}_finger_{i}_tip", (x, 18.5, z),
+                 [cube((x, 17.75, z), (0.5, 1.5, 0.5), (14, 0, 0))])]
+    tx = x - 0.75 * s
+    fingers += [
+        bone(f"{name}_thumb", f"{name}_hand", (tx, 27.25, -1.75), [cube((tx, 25.5, -1.75), (0.5, 3.5, 0.5))]),
+        bone(f"{name}_thumb_talon", f"{name}_thumb", (tx, 23.75, -1.9), [cube((tx, 23.25, -1.9), (0.5, 1.5, 0.5))])]
     return [
         bone(f"{name}_arm", "chest", (9.0 * s, 70, 0), [
             cube((x, 68, 0), (6, 5, 6)), cube((x, 57.5, 0), (2.5, 21, 2.5))], rotation=(0, 0, -8 * s)),
@@ -101,9 +113,9 @@ def arm(name: str, s: int) -> list[dict]:
             *dags(29.5, [x - 1.25, x + 1.25], -2.25), *dags(29.5, [x - 1.25, x + 1.25], 2.25),
             *dags(29.5, [-1.25, 1.25], x + 2.25 * s, side=True)]),
         bone(f"{name}_cuff", f"{name}_forearm", (x, 32.5, 0), [cube((x, 32.5, 0), (5, 0.75, 5))]),
-        bone(f"{name}_hand", f"{name}_forearm", (x, 29.5, 0), [
-            cube((x, 27.5, 0), (1.5, 4, 3)), *fingers, cube((x - 0.75 * s, 25.5, -1.75), (0.5, 3.5, 0.5))]),
-        bone(f"{name}_claws", f"{name}_hand", (x, 19, 0), claws + [cube((x - 0.75 * s, 23.25, -1.9), (0.5, 1.5, 0.5))]),
+        bone(f"{name}_hand", f"{name}_forearm", (x, 29.5, 0), [cube((x, 27.5, 0), (1.5, 4, 3))]),
+        bone(f"{name}_claws", f"{name}_hand", (x, 19, 0), []),
+        *fingers,
     ]
 
 
@@ -269,7 +281,9 @@ def materials() -> dict:
         out.update({f"{name}_leg": MOTLEY, f"{name}_shin": MOTLEY, f"{name}_foot": WHITE, f"{name}_ribbon": GOLD,
                     f"coat_{name}": GILT, f"coat_{name}_hem": GOLD, f"{name}_arm": MOTLEY, f"{name}_forearm": GILT,
                     f"{name}_hand": WHITE, f"{name}_pauldron": GILT, f"{name}_pauldron_spike": GOLD,
-                    f"{name}_cuff": GOLD, f"{name}_claws": GOLD})
+                    f"{name}_cuff": GOLD, f"{name}_claws": GOLD, f"{name}_thumb": WHITE, f"{name}_thumb_talon": GOLD})
+        for i in range(4):
+            out.update({f"{name}_finger_{i}": WHITE, f"{name}_finger_{i}_tip": WHITE, f"{name}_talon_{i}": GOLD})
     return out
 
 

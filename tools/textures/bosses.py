@@ -27,6 +27,7 @@ import numpy as np
 
 from anim import bake
 from anim_fx import bake_effects
+from boss_hands import posed as hands_posed
 from entity_sheet import main
 from geo_cracks import cracks
 from geo_paint import paint
@@ -266,6 +267,7 @@ def outputs() -> dict[str, np.ndarray | str]:
             clips, turned = unclip(geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()))
             for clip, frames in turned.items():
                 print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
+            clips = hands_posed(model, geo, clips)  # fingers posed, fists closed on what they hold (boss_hands.py)
             out[os.path.join(ASSETS, "animations", "entity", model + ".animation.json")] = text(
                 {"format_version": anims.get("format_version", "1.8.0"), "animations": clips})
     return out

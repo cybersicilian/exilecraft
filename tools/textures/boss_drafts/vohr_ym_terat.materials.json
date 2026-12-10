@@ -231,6 +231,75 @@
  "left_claws": {
   "material": "gold"
  },
+ "left_thumb": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_thumb_talon": {
+  "material": "gold"
+ },
+ "left_finger_0": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_finger_0_tip": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_talon_0": {
+  "material": "gold"
+ },
+ "left_finger_1": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_finger_1_tip": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_talon_1": {
+  "material": "gold"
+ },
+ "left_finger_2": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_finger_2_tip": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_talon_2": {
+  "material": "gold"
+ },
+ "left_finger_3": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_finger_3_tip": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "left_talon_3": {
+  "material": "gold"
+ },
  "right_leg": {
   "material": "wraith_white",
   "finish": [
@@ -298,6 +367,75 @@
   "material": "gold"
  },
  "right_claws": {
+  "material": "gold"
+ },
+ "right_thumb": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_thumb_talon": {
+  "material": "gold"
+ },
+ "right_finger_0": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_finger_0_tip": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_talon_0": {
+  "material": "gold"
+ },
+ "right_finger_1": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_finger_1_tip": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_talon_1": {
+  "material": "gold"
+ },
+ "right_finger_2": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_finger_2_tip": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_talon_2": {
+  "material": "gold"
+ },
+ "right_finger_3": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_finger_3_tip": {
+  "material": "wraith_white",
+  "finish": [
+   "glow"
+  ]
+ },
+ "right_talon_3": {
   "material": "gold"
  }
 }

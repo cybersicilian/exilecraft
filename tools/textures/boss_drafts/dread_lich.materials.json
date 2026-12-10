@@ -245,5 +245,65 @@
    "soot"
   ],
   "cracks": "wound"
+ },
+ "finger_0_tip_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_1_tip_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_2_tip_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_3_tip_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "thumb_tip_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_0_tip_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_1_tip_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_2_tip_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_3_tip_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "thumb_tip_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
  }
 }

@@ -5646,76 +5646,32 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "left_claws",
+     "pivot": [
+      9.5,
+      19.0,
+      0.0
+     ],
+     "parent": "left_hand"
+    },
+    {
+     "name": "left_finger_0",
+     "pivot": [
+      9.5,
+      25.5,
+      -1.25
+     ],
+     "parent": "left_hand",
+     "cubes": [
       {
        "origin": [
         9.25,
-        18.5,
+        22.0,
         -1.5
-       ],
-       "size": [
-        0.5,
-        7.0,
-        0.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      },
-      {
-       "origin": [
-        9.25,
-        18.5,
-        -0.75
-       ],
-       "size": [
-        0.5,
-        7.0,
-        0.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      },
-      {
-       "origin": [
-        9.25,
-        18.5,
-        0.0
-       ],
-       "size": [
-        0.5,
-        7.0,
-        0.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      },
-      {
-       "origin": [
-        9.25,
-        18.5,
-        0.75
-       ],
-       "size": [
-        0.5,
-        7.0,
-        0.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      },
-      {
-       "origin": [
-        8.5,
-        23.75,
-        -2.0
        ],
        "size": [
         0.5,
@@ -5730,13 +5686,40 @@
      ]
     },
     {
-     "name": "left_claws",
+     "name": "left_finger_0_tip",
      "pivot": [
       9.5,
-      19.0,
-      0.0
+      22.0,
+      -1.25
      ],
-     "parent": "left_hand",
+     "parent": "left_finger_0",
+     "cubes": [
+      {
+       "origin": [
+        9.25,
+        18.5,
+        -1.5
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_talon_0",
+     "pivot": [
+      9.5,
+      18.5,
+      -1.25
+     ],
+     "parent": "left_finger_0_tip",
      "cubes": [
       {
        "origin": [
@@ -5763,7 +5746,72 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "left_finger_1",
+     "pivot": [
+      9.5,
+      25.5,
+      -0.5
+     ],
+     "parent": "left_hand",
+     "cubes": [
+      {
+       "origin": [
+        9.25,
+        22.0,
+        -0.75
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_finger_1_tip",
+     "pivot": [
+      9.5,
+      22.0,
+      -0.5
+     ],
+     "parent": "left_finger_1",
+     "cubes": [
+      {
+       "origin": [
+        9.25,
+        18.5,
+        -0.75
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_talon_1",
+     "pivot": [
+      9.5,
+      18.5,
+      -0.5
+     ],
+     "parent": "left_finger_1_tip",
+     "cubes": [
       {
        "origin": [
         9.25,
@@ -5789,7 +5837,72 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "left_finger_2",
+     "pivot": [
+      9.5,
+      25.5,
+      0.25
+     ],
+     "parent": "left_hand",
+     "cubes": [
+      {
+       "origin": [
+        9.25,
+        22.0,
+        0.0
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_finger_2_tip",
+     "pivot": [
+      9.5,
+      22.0,
+      0.25
+     ],
+     "parent": "left_finger_2",
+     "cubes": [
+      {
+       "origin": [
+        9.25,
+        18.5,
+        0.0
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_talon_2",
+     "pivot": [
+      9.5,
+      18.5,
+      0.25
+     ],
+     "parent": "left_finger_2_tip",
+     "cubes": [
       {
        "origin": [
         9.25,
@@ -5815,7 +5928,72 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "left_finger_3",
+     "pivot": [
+      9.5,
+      25.5,
+      1.0
+     ],
+     "parent": "left_hand",
+     "cubes": [
+      {
+       "origin": [
+        9.25,
+        22.0,
+        0.75
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_finger_3_tip",
+     "pivot": [
+      9.5,
+      22.0,
+      1.0
+     ],
+     "parent": "left_finger_3",
+     "cubes": [
+      {
+       "origin": [
+        9.25,
+        18.5,
+        0.75
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_talon_3",
+     "pivot": [
+      9.5,
+      18.5,
+      1.0
+     ],
+     "parent": "left_finger_3_tip",
+     "cubes": [
       {
        "origin": [
         9.25,
@@ -5841,7 +6019,45 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "left_thumb",
+     "pivot": [
+      8.75,
+      27.25,
+      -1.75
+     ],
+     "parent": "left_hand",
+     "cubes": [
+      {
+       "origin": [
+        8.5,
+        23.75,
+        -2.0
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_thumb_talon",
+     "pivot": [
+      8.75,
+      23.75,
+      -1.9
+     ],
+     "parent": "left_thumb",
+     "cubes": [
       {
        "origin": [
         8.5,
@@ -6310,76 +6526,32 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "right_claws",
+     "pivot": [
+      -9.5,
+      19.0,
+      0.0
+     ],
+     "parent": "right_hand"
+    },
+    {
+     "name": "right_finger_0",
+     "pivot": [
+      -9.5,
+      25.5,
+      -1.25
+     ],
+     "parent": "right_hand",
+     "cubes": [
       {
        "origin": [
         -9.75,
-        18.5,
+        22.0,
         -1.5
-       ],
-       "size": [
-        0.5,
-        7.0,
-        0.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      },
-      {
-       "origin": [
-        -9.75,
-        18.5,
-        -0.75
-       ],
-       "size": [
-        0.5,
-        7.0,
-        0.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      },
-      {
-       "origin": [
-        -9.75,
-        18.5,
-        0.0
-       ],
-       "size": [
-        0.5,
-        7.0,
-        0.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      },
-      {
-       "origin": [
-        -9.75,
-        18.5,
-        0.75
-       ],
-       "size": [
-        0.5,
-        7.0,
-        0.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      },
-      {
-       "origin": [
-        -9.0,
-        23.75,
-        -2.0
        ],
        "size": [
         0.5,
@@ -6394,13 +6566,40 @@
      ]
     },
     {
-     "name": "right_claws",
+     "name": "right_finger_0_tip",
      "pivot": [
       -9.5,
-      19.0,
-      0.0
+      22.0,
+      -1.25
      ],
-     "parent": "right_hand",
+     "parent": "right_finger_0",
+     "cubes": [
+      {
+       "origin": [
+        -9.75,
+        18.5,
+        -1.5
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_talon_0",
+     "pivot": [
+      -9.5,
+      18.5,
+      -1.25
+     ],
+     "parent": "right_finger_0_tip",
      "cubes": [
       {
        "origin": [
@@ -6427,7 +6626,72 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "right_finger_1",
+     "pivot": [
+      -9.5,
+      25.5,
+      -0.5
+     ],
+     "parent": "right_hand",
+     "cubes": [
+      {
+       "origin": [
+        -9.75,
+        22.0,
+        -0.75
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_finger_1_tip",
+     "pivot": [
+      -9.5,
+      22.0,
+      -0.5
+     ],
+     "parent": "right_finger_1",
+     "cubes": [
+      {
+       "origin": [
+        -9.75,
+        18.5,
+        -0.75
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_talon_1",
+     "pivot": [
+      -9.5,
+      18.5,
+      -0.5
+     ],
+     "parent": "right_finger_1_tip",
+     "cubes": [
       {
        "origin": [
         -9.75,
@@ -6453,7 +6717,72 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "right_finger_2",
+     "pivot": [
+      -9.5,
+      25.5,
+      0.25
+     ],
+     "parent": "right_hand",
+     "cubes": [
+      {
+       "origin": [
+        -9.75,
+        22.0,
+        0.0
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_finger_2_tip",
+     "pivot": [
+      -9.5,
+      22.0,
+      0.25
+     ],
+     "parent": "right_finger_2",
+     "cubes": [
+      {
+       "origin": [
+        -9.75,
+        18.5,
+        0.0
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_talon_2",
+     "pivot": [
+      -9.5,
+      18.5,
+      0.25
+     ],
+     "parent": "right_finger_2_tip",
+     "cubes": [
       {
        "origin": [
         -9.75,
@@ -6479,7 +6808,72 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "right_finger_3",
+     "pivot": [
+      -9.5,
+      25.5,
+      1.0
+     ],
+     "parent": "right_hand",
+     "cubes": [
+      {
+       "origin": [
+        -9.75,
+        22.0,
+        0.75
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_finger_3_tip",
+     "pivot": [
+      -9.5,
+      22.0,
+      1.0
+     ],
+     "parent": "right_finger_3",
+     "cubes": [
+      {
+       "origin": [
+        -9.75,
+        18.5,
+        0.75
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_talon_3",
+     "pivot": [
+      -9.5,
+      18.5,
+      1.0
+     ],
+     "parent": "right_finger_3_tip",
+     "cubes": [
       {
        "origin": [
         -9.75,
@@ -6505,7 +6899,45 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "right_thumb",
+     "pivot": [
+      -8.75,
+      27.25,
+      -1.75
+     ],
+     "parent": "right_hand",
+     "cubes": [
+      {
+       "origin": [
+        -9.0,
+        23.75,
+        -2.0
+       ],
+       "size": [
+        0.5,
+        3.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_thumb_talon",
+     "pivot": [
+      -8.75,
+      23.75,
+      -1.9
+     ],
+     "parent": "right_thumb",
+     "cubes": [
       {
        "origin": [
         -9.0,
