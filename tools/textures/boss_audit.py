@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit every boss model against the pipeline in docs/bosses/README.md, the checks a script can make.
 
-    python3 tools/textures/boss_audit.py [--json OUT] [--collide FILE] [--ground DIR] [--only MODEL ...]
+    python3 tools/textures/boss_audit.py [--json OUT] [--collide FILE] [--ground DIR] [--anim FILE] [--only MODEL ...]
 
 For each boss with a model in the mod (``ROSTER``) it reads the files the README's steps leave behind and marks each
 check ``✓``, ``partial`` or ``✗`` with a short note:
@@ -15,6 +15,9 @@ check ``✓``, ``partial`` or ``✗`` with a short note:
 - **parts**: fight code with a ``BossParts.Spec``; ``Limbs`` declared (and a kneel or fall gait for a biped).
 - **omen**, **finisher**, **epithet**, **tag** (``#exile_core:boss_fights``), **relic** (``gen_gun_forms.RELICS``),
   **viewer** (an entry in the geo viewer's ``MODELS``).
+- **coverage** (``boss_coverage.py``): rig depth, body parts, the clip set and wiring, the gaps by group.
+- **anim** (``anim_audit.py --json``, ``--anim``): its motion findings (slides, pops, seams, weight, ground, joints,
+  balance) and cohesion outliers.
 - **ground** and **collide** read the saved output of ``anim.py --ground`` (one ``<model>.txt`` a model in DIR) and
   of ``boss_checks.py`` (FILE), since both take minutes; without them those columns say ``n/a``.
 
@@ -79,8 +82,8 @@ OVERHAUL: list[tuple[str, str, int | None]] = [
      "103 cubes on a 256 sheet; the Great Casting unbuilt", None),
     ("kaplan", "Fight is slice 1 (Felling Stroke only); 21 plan moves unbaked; clips sink 21-30 px; grip clips "
      "unclipped (2458 pairs); no Limbs, omen or finisher", 2202),
-    ("thrummother", "No effects on any clip, no crack zones or limbs, clips sink 11-24 px, no finisher; a flat, lumpy "
-     "low-fidelity bee", 3093),
+    ("thrummother", "No effects on any clip, only the shard cracks (no leg zones or limbs), clips sink 11-24 px, "
+     "no finisher; a flat, lumpy low-fidelity bee", 3093),
     ("selenarch", "Model is a box on four posts, not a colossal ram; not in #boss_fights", 3094),
     ("splinter_matriarch", "No Dissonant phase, Hollow, Pluck or Restring; no omen or summon clip; spindly 127-cube "
      "model on a 256 sheet", 2048),
@@ -233,8 +236,24 @@ def ground_counts(folder: Path | None, model: str) -> tuple[int, list[tuple[str,
     return len(rows), deep
 
 
+def anim_mark(model: str, anim: dict | None) -> tuple[str, str]:
+    """The motion audit's counts (``anim_audit.py --json``) as a mark: clean, a few findings, or many."""
+    r = (anim or {}).get(model)
+    if r is None:
+        return NA, "not run"
+    counts = {k: v for k, v in r["counts"].items() if k != "start" and v}
+    n = sum(counts.values()) + len(r["cohesion"].get("flags", []))
+    worst = max(r["clips"].items(), key=lambda kv: kv[1]["score"], default=(None, None))
+    note = ", ".join(f"{v} {k}" for k, v in counts.items()) or "clean"
+    if r["cohesion"].get("flags"):
+        note += "; " + "; ".join(r["cohesion"]["flags"])
+    if worst[0] and worst[1]["score"] > 0:
+        note += f"; worst {worst[0]} ({worst[1]['score']:.0f})"
+    return (OK if n == 0 else PART if n <= 12 else NO), note
+
+
 def audit(model: str, collide: dict, ground: Path | None,
-          findings: dict[str, list[str]] | None = None) -> dict[str, tuple[str, str]]:
+          findings: dict[str, list[str]] | None = None, anim: dict | None = None) -> dict[str, tuple[str, str]]:
     plan_file, globs = ROSTER[model]
     plan = PLANS / plan_file
     tex = ASSETS / "textures/entity"
@@ -305,6 +324,9 @@ def audit(model: str, collide: dict, ground: Path | None,
     relic = re.search(rf'\("(\w+)", "\w+", "exile_frontier:{model}"', RELICS.read_text())
     r["relic"] = (OK if relic else NO, relic.group(1) if relic else "none")
     r["viewer"] = (OK if model in viewer_models() else NO, "MODELS entry" if model in viewer_models() else "none")
+    import boss_coverage  # it reads this module's tables, so it is loaded once they are
+    r["coverage"] = boss_coverage.mark(boss_coverage.coverage(model, java))
+    r["anim"] = anim_mark(model, anim)
     g = ground_counts(ground, model)
     r["ground"] = (NA, "not run") if g is None else (
         OK if not g[1] else PART if g[1][0][1] < 12 else NO,
@@ -358,7 +380,7 @@ def _epithet(model: str) -> str:
 
 
 COLUMNS = ["model", "clips", "ground", "collide", "effects", "particles", "shots", "cracks", "parts", "omen",
-           "finisher", "epithet", "tag", "relic", "viewer"]
+           "finisher", "epithet", "tag", "relic", "viewer", "coverage", "anim"]
 
 
 def main() -> None:
@@ -366,11 +388,13 @@ def main() -> None:
     ap.add_argument("--json", type=Path, help="write the marks as JSON here")
     ap.add_argument("--collide", type=Path, help="saved boss_checks.py output (self-collision and parts findings)")
     ap.add_argument("--ground", type=Path, help="folder of saved anim.py --ground output, <model>.txt each")
+    ap.add_argument("--anim", type=Path, help="anim_audit.py --json output (the anim column)")
     ap.add_argument("--only", nargs="*", default=[])
     args = ap.parse_args()
     collide = collide_counts(args.collide)
     findings = parts_findings(args.collide)
-    marks = {m: audit(m, collide, args.ground, findings) for m in ROSTER if not args.only or m in args.only}
+    anim = json.loads(args.anim.read_text()) if args.anim else None
+    marks = {m: audit(m, collide, args.ground, findings, anim) for m in ROSTER if not args.only or m in args.only}
     if args.json:
         args.json.write_text(json.dumps({m: {k: list(v) for k, v in r.items()} for m, r in marks.items()},
                                         indent=1, ensure_ascii=False) + "\n")

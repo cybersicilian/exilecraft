@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the geo viewer gallery's index: every boss, shot, add and creature model in the mods, grouped and marked.
 
-    python3 tools/textures/geo_viewer/build_index.py [--collide FILE] [--ground DIR]
+    python3 tools/textures/geo_viewer/build_index.py [--collide FILE] [--ground DIR] [--anim FILE]
 
 Walks every ``mods/*/src/main/resources/assets/<ns>/geo/entity`` folder Exilecraft writes its own models to
 (``ROOTS``) and writes ``geo_viewer/index.json``, which ``gallery.html`` reads. Nothing here names a boss: a model is
@@ -9,7 +9,8 @@ a **boss** when ``bosses.py``'s ``BOSSES`` has it first or ``docs/bosses/README.
 (its rung comes from that table; a plan the ladder no longer links is *retired*); a **shot** when ``SHOTS`` lists it
 or ``boss_audit.OTHER_SHOTS`` does; an **add** when a boss's ``BOSSES`` list carries it; anything else is a
 **creature**. Each boss carries its audit marks (``boss_audit.py``; ``--collide`` and ``--ground`` hand it the saved
-output of ``boss_checks.py`` and ``anim.py --ground``) and its place on the overhaul list.
+output of ``boss_checks.py`` and ``anim.py --ground``, ``--anim`` that of ``anim_audit.py --json``) and its place on the
+overhaul list; a boss still being built, its coverage gaps (``boss_coverage.py``); every other model, its motion marks.
 
 The gallery also lists the folders itself, so a model that lands before this is run again still shows (as new). Run
 it after a boss lands to give it its group, clip count and marks. Stdlib only.
@@ -120,7 +121,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--collide", type=Path)
     ap.add_argument("--ground", type=Path)
+    ap.add_argument("--anim", type=Path, help="anim_audit.py --json output: every model's motion marks")
     args = ap.parse_args()
+    motion = json.loads(args.anim.read_text()) if args.anim and args.anim.exists() else {}
+    import boss_coverage  # noqa: E402  (after boss_audit, whose tables it reads)
     data = boss_audit.BOSS_DATA
     rungs, plans = ladder(), plan_files()
     owner = {m: b for b, ms in data["BOSSES"].items() for m in ms[1:]}
@@ -156,8 +160,13 @@ def main() -> None:
                 entry.update(kind="boss", group=f"Rung {order}" if order < 99 else "Retired Act 9 engines",
                              order=order, rung=rung, title=title, plan=f"docs/bosses/{plan}" if plan else "")
                 if stem in boss_audit.ROSTER:
-                    marks = boss_audit.audit(stem, collide, args.ground)
+                    marks = boss_audit.audit(stem, collide, args.ground, anim=motion or None)
                     entry["epithet"] = marks["epithet"][1] if marks["epithet"][0] == boss_audit.OK else ""
+                    entry["status"] = summary(marks)
+                else:  # a boss still being built: what it lacks, and how it moves
+                    marks = {"coverage": boss_coverage.mark(boss_coverage.coverage(stem))}
+                    if stem in motion:
+                        marks["anim"] = boss_audit.anim_mark(stem, motion)
                     entry["status"] = summary(marks)
                 if stem in ranks:
                     entry["overhaul"] = {"rank": ranks[stem][0], "redo": ranks[stem][1], "issue": ranks[stem][2]}
@@ -168,6 +177,8 @@ def main() -> None:
             else:
                 entry.update(kind="creature", group="Creatures: Exile Core remodels" if lead else "Creatures: Exile Frontier",
                              order=400 if lead else 410)
+            if "status" not in entry and stem in motion:  # shots, adds and creatures: their motion marks alone
+                entry["status"] = summary({"anim": boss_audit.anim_mark(stem, motion)})
             entry.setdefault("title", stem.replace("_", " ").title())
             models.append(entry)
     models.sort(key=lambda e: (e["order"], e["group"], e.get("owner", ""), e["title"]))

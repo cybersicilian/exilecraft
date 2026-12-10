@@ -380,9 +380,9 @@ def pirouette() -> dict:
     return {"length": 1.6, "loop": False, "keys": [
         key(0.0, None, stance()), key(0.3, "in_out_cubic", up), key(0.75, "in", spin, root=[0, -360, 0]),
         key(1.15, "out_cubic", up, root=[0, -540, 0]), key(1.55, "in_out_cubic", stance(), root=[0, -360, 0]),
-        key(1.6, "step", stance())],
+        key(1.6, "linear", stance(), root=[0, -360, 0])],  # a whole turn round is rest: a step back to 0 spins
         "tracks": gaze((0.0, None, [0, 0, 0]), (0.45, None, [0, 0, 0]), (0.62, "in_out", [0, -360, 0]),
-                       (1.55, None, [0, -360, 0]), (1.6, "step", [0, 0, 0])),
+                       (1.55, None, [0, -360, 0]), (1.6, None, [0, -360, 0])),
         "marks": [{"t": 0.75, "label": "The blade has passed all round: a ring 2 to 5 blocks (15 ticks)"}]}
 
 
@@ -416,8 +416,8 @@ def fouette() -> dict:
         looks += [(c - 0.2, None, [0, r, 0]), (c - 0.08, "in_out", [0, r - 360, 0])]
     end = -360.0 * len(FOUETTE_PASSES)
     keys += [key(2.4, "in_out_cubic", fifth, root=[0, end, 0]), key(2.55, "linear", fifth, root=[0, end, 0]),
-             key(2.6, "step", fifth)]
-    looks += [(2.55, None, [0, end, 0]), (2.6, "step", [0, 0, 0])]
+             key(2.6, "linear", fifth, root=[0, end, 0])]  # held whole turns round: a step back to 0 spins
+    looks += [(2.55, None, [0, end, 0]), (2.6, None, [0, end, 0])]
     return {"length": 2.6, "loop": False, "keys": keys, "tracks": gaze(*looks),
             "marks": [{"t": t, "label": f"Pass {i + 1}: a ring 2 to 5 blocks ({round(t * 20)} ticks)"}
                       for i, t in enumerate(FOUETTE_PASSES)]}
@@ -542,13 +542,13 @@ def lights_out() -> dict:
              key(5.3, "out", level, root=[0, 360, 0], chest={"rotation": [8, -300, 0], "position": [0, 0.8, 0]},
                  coat_left=[0, 0, -20], coat_right=[0, 0, 20]),
              key(5.95, "in_out_cubic", stance(), root=[0, 360, 0], chest=[-3, -360, 0]),
-             key(6.0, "step", stance())]
+             key(6.0, "linear", stance(), root=[0, 360, 0], chest=[-3, -360, 0])]  # a whole turn: no snap back
     return {"length": 6.0, "loop": False, "keys": keys,
             "tracks": gaze((0.0, None, [0, 0, 0]), (1.5, "in_out_quint", [-34, 0, 0]), (2.45, None, [-30, 0, 0]),
                            (2.95, "in_out", [-10, 0, 0]), (3.2, None, [-10, 2, 0]), (3.25, "step", [-10, 120, 8]),
                            (3.8, None, [-10, 122, 8]), (3.85, "step", [-10, 210, -8]), (4.4, None, [-10, 212, -8]),
                            (4.45, "step", [-10, 300, 6]), (4.75, None, [-8, 300, 0]), (5.0, "in_cubic", [0, 330, 0]),
-                           (5.3, "out", [0, 360, 0]), (5.95, None, [0, 360, 0]), (6.0, "step", [0, 0, 0])),
+                           (5.3, "out", [0, 360, 0]), (5.95, None, [0, 360, 0]), (6.0, None, [0, 360, 0])),
             "waves": waves(flow("left", 1.5, 0.8, 0.0, to=1.5, fade=0.4), flow("right", 1.5, 0.5, 0.5, to=1.5, fade=0.4)),
             "marks": [{"t": 2.0, "label": "Her hand closes: every light within 14 blocks dies (LIGHTS_SNUFF 40)"},
                       {"t": 5.0, "label": "The Great Reap: anyone unlit within 12 blocks (GREAT_REAP 100)"}]}
@@ -641,11 +641,11 @@ def summon() -> dict:
         key(11.0, "out", stance(torso(1.1, [-4, 0, 0]), rise(1)), root=[0, 360, 0], right_arm=[-60, 0, 8],
             right_forearm=[0, 0, 0], scythe=[60, 0, 0], left_arm=[-10, 0, -15]),
         key(11.9, "in_out", stance(), root=[0, 360, 0]),
-        key(12, "step", stance())],          # 360 is rest: the step back to 0 cannot be seen
+        key(12, "linear", stance(), root=[0, 360, 0])],  # 360 is rest, but a step back to 0 spins in the last frame
         "tracks": gaze((0, None, [20, 180, 0]), (3.75, None, [20, 180, 0]), (3.8, "step", [16, 228, 10]),
                        (4.75, None, [15, 232, 11]), (4.8, "step", [8, 292, 16]), (5.65, None, [7, 296, 17]),
                        (5.7, "step", [0, 360, 12]), (8.0, None, [0, 360, 10]), (10.0, "in_out", [-12, 360, 0]),
-                       (11.0, "out", [-4, 360, 0]), (11.9, "in_out", [0, 360, 0]), (12, "step", [0, 0, 0])),
+                       (11.0, "out", [-4, 360, 0]), (11.9, "in_out", [0, 360, 0]), (12, None, [0, 360, 0])),
         "waves": waves(flow("left", 2.0, 0.9, 0.0, **{"from": 7.5, "to": 10.0, "fade": 0.6}),
                        flow("right", 2.0, 0.5, 0.5, **{"from": 7.5, "to": 10.0, "fade": 0.6})),
         "marks": [{"t": 3.8, "label": "Her head starts to turn (beat 4)"},

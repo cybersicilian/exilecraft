@@ -203,7 +203,16 @@ def hobble_cycle(m: gait.Model, b: Biped, down: int):
     c_front, c_back = mid - stride / 2, mid + stride / 2
     held = carry(carried)
     legs_keys, arm_keys, travel = [], [], []
+
+    def crutch_at(u: float) -> tuple[float, float]:
+        if u < PUSH:
+            return c_front + stride * gait.smooth(u / PUSH), 0.0
+        w = (u - PUSH) / (1.0 - PUSH)
+        return c_back - stride * gait.smooth(w), gait.LIFT_HAND * math.sin(math.pi * w)
+
     last = None
+    for tick in range(0, ticks, 2):  # once round first, so the loop starts on the arm's bend it ends on (no seam)
+        last = solver.solve({}, crutch, 0.0, *crutch_at(tick / ticks), near=last)
     for tick in range(0, ticks + 1, 2):
         u = (tick / ticks) % 1.0 if tick < ticks else 0.0
         if u < PUSH:  # planted: the foot and the crutch slide back as the body comes forward over them
@@ -231,7 +240,20 @@ def hobble_cycle(m: gait.Model, b: Biped, down: int):
     knee_pose, _ = one_knee(m, b, down, 12.0)
     still_legs = {**knee_pose, **good.planted(front * 0.6, floor)}
     still_arms = {**gait._arm_pose(crutch, rest_crutch), **held}
-    return legs_keys, arm_keys, still_legs, still_arms, ticks, travel, stride
+    return unwrapped(legs_keys), unwrapped(arm_keys), still_legs, still_arms, ticks, travel, stride
+
+
+def unwrapped(keys: list[dict]) -> list[dict]:
+    """Each bone's turns moved by whole turns to the reading nearest its key before, so a joint the solver reads past
+    180 degrees between two keys doesn't spin the long way round (GeckoLib lerps the numbers; anim_audit.py's flips)."""
+    last: dict[str, list[float]] = {}
+    for k in keys:
+        for bone, turn in k["pose"].items():
+            if isinstance(turn, list):
+                if bone in last:
+                    turn[:] = [r + 360.0 * round((p - r) / 360.0) for r, p in zip(turn, last[bone])]
+                last[bone] = turn
+    return keys
 
 
 def carry(arm: gait.Arm) -> dict:
@@ -277,8 +299,9 @@ def main(models: list[str]) -> int:
         path = os.path.join(DRAFTS, model + ".choreo.json")
         with open(path) as f:
             choreo = json.load(f)
+        text = json.dumps(apply(choreo, model), indent=1) + "\n"  # worked out first: a stopped run leaves the file whole
         with open(path, "w") as f:
-            f.write(json.dumps(apply(choreo, model), indent=1) + "\n")
+            f.write(text)
         print(f"wrote {model}'s knee clips into {os.path.relpath(path)} and its gait file")
     return 0
 

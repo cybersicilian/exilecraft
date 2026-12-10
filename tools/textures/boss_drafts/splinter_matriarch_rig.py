@@ -324,7 +324,7 @@ def death(t: float) -> dict:
 def dropped(t: float) -> dict:
     """On her back for 4 s, legs kicking at the sky, then a roll upright. The back of her abdomen rests on the ground."""
     roll = smooth((t - 3.15) / 0.75)
-    flip = 180.0 + 180.0 * roll
+    flip = 180.0 + 180.0 * roll  # ends a whole turn round, held there: snapped back to 0 it spun the long way in a frame
     lift = 38.0 * (1 - roll)  # flipped about the feet, her back would be 38 under the ground
     land = math.exp(-t * 6.0) * math.cos(t * 24) if t < 1.0 else 0.0
 
@@ -334,7 +334,7 @@ def dropped(t: float) -> dict:
         return k * (-30 + 25 * math.sin(rate * t + n)), k * 20 * math.sin(rate * 0.8 * t + 2 * n), \
             k * (40 + 30 * math.sin(rate * t + n + 1.4)), 0.0
 
-    pose = {"root": {"rotation": r3([0, 0, flip if roll < 1 else 0]), "position": r3([0, lift + 2 * land, 0])},
+    pose = {"root": {"rotation": r3([0, 0, flip]), "position": r3([0, lift + 2 * land, 0])},
             "head": r3([-10 * (1 - roll), 12 * math.sin(5 * t) * (1 - roll), 0]),
             "fang_l": r3([0, 0, 12 * max(0, math.sin(11 * t))]), "fang_r": r3([0, 0, -12 * max(0, math.sin(11 * t))])}
     pose.update(legs_pose(leg))

@@ -34,12 +34,14 @@
    "epithet": "Ravenous Slime",
    "status": {
     "ok": 11,
-    "partial": 2,
-    "no": 2,
+    "partial": 3,
+    "no": 3,
     "failing": [
      "effects: 22/24 moves; none on half_squeeze_front, half_squeeze_back",
      "finisher: planned only: Subsume",
      "relic: none",
+     "coverage: clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 2 weight, 12 ground; idle does not breathe; worst drink (5)",
      "ground: 12/27 clips sink past 4 px: drink 66, subsume 28, expel 26, gape_open 22, gape_two 22"
     ]
    },
@@ -69,10 +71,12 @@
    "epithet": "Brazen Herald",
    "status": {
     "ok": 13,
-    "partial": 1,
-    "no": 0,
+    "partial": 2,
+    "no": 1,
     "failing": [
-     "clips: 8 clips; plan names 15; not baked: arrival, toll_hold, hush, hourstrike, low_hang, breaking, falter, last_hour …"
+     "clips: 8 clips; plan names 15; not baked: arrival, toll_hold, hush, hourstrike, low_hang, breaking, falter, last_hour …",
+     "coverage: clips: no walk or other way of moving, no hurt or stagger, 10 plan moves unbaked: arrival, toll_hold, hush, hourstrike, low_hang, breaking, no finisher clips of its own",
+     "anim: 28 pop; idle does not breathe; worst summon (36)"
     ]
    },
    "overhaul": {
@@ -101,13 +105,15 @@
    "epithet": "Shimmering Brood",
    "status": {
     "ok": 10,
-    "partial": 3,
+    "partial": 5,
     "no": 2,
     "failing": [
      "clips: 19 clips; plan names 14; not baked: crawl, crack",
      "effects: 11/16 moves; none on burst, pounce, land, spit, web_shot",
      "omen: no playSummon",
      "relic: none",
+     "coverage: parts: legs, but no wounded gait (kneel, hobble, limp); clips: no hurt or stagger, 2 plan moves unbaked: crawl, crack, no finisher clips of its own",
+     "anim: 1 seam, 5 ground, 2 joint; idle breath 1.90% of height (median 0.46%); worst land (1)",
      "ground: 5/19 clips sink past 4 px: land 11, pounce 9, hang 9, arrive 7, restring 5"
     ]
    },
@@ -136,21 +142,22 @@
    "plan": "docs/bosses/04-thrummother.md",
    "epithet": "Honeyed Horde",
    "status": {
-    "ok": 8,
-    "partial": 2,
+    "ok": 9,
+    "partial": 3,
     "no": 4,
     "failing": [
      "effects: 0/12 moves; none on summon, dance_turn, buzz, buzz_fast, launch, charge_windup",
-     "cracks: 0 zones, no crack map",
      "finisher: planned only: Heat Ball",
      "relic: none",
+     "coverage: parts: 6 major bones with no zone: leg_front_l, leg_front_r, leg_hind_l, leg_hind_r, leg_mid_l, leg_mid_r, legs, but no wounded gait (kneel, hobble, limp); clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 22 slide, 17 pop, 1 seam, 4 ground, 1 balance; idle period 1.0 s (median 3.0); idle does not breathe; worst walk (40)",
      "ground: 4/15 clips sink past 4 px: charge_windup 24, swarming 15, thrum 13, fan 11",
      "collide: 78 pairs in 4 clips, worst 1.4 px"
     ]
    },
    "overhaul": {
     "rank": 3,
-    "redo": "No effects on any clip, no crack zones or limbs, clips sink 11-24 px, no finisher; a flat, lumpy low-fidelity bee",
+    "redo": "No effects on any clip, only the shard cracks (no leg zones or limbs), clips sink 11-24 px, no finisher; a flat, lumpy low-fidelity bee",
     "issue": 3093
    }
   },
@@ -176,12 +183,14 @@
    "epithet": "The First Heresy",
    "status": {
     "ok": 10,
-    "partial": 2,
-    "no": 3,
+    "partial": 3,
+    "no": 4,
     "failing": [
      "parts: spec, no Limbs",
      "finisher: planned only: Rolled",
      "relic: none",
+     "coverage: parts: legs, but no wounded gait (kneel, hobble, limp); clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 74 slide, 50 pop, 1 seam, 7 weight, 11 ground, 40 joint; idle period 1.0 s (median 3.0); worst walk (65)",
      "ground: 11/22 clips sink past 4 px: lock 75, shed_plates 21, slam 16, double_slam_l 15, double_slam_r 15",
      "collide: 790 pairs in 15 clips, worst 8.1 px"
     ]
@@ -199,10 +208,10 @@
    "skin": "foundry_keeper",
    "ambient": [],
    "hidden": [],
-   "clips": 33,
+   "clips": 37,
    "loops": 17,
-   "bones": 46,
-   "cubes": 103,
+   "bones": 77,
+   "cubes": 338,
    "kind": "boss",
    "group": "Rung 4",
    "order": 4,
@@ -212,12 +221,14 @@
    "epithet": "Cast-Iron Jailer",
    "status": {
     "ok": 11,
-    "partial": 3,
-    "no": 1,
+    "partial": 4,
+    "no": 2,
     "failing": [
-     "clips: 33 clips; plan names 21; not baked: wake, grab_reach, grab_hold, grab_slam, great_casting, cast_sweep, cast_pound, crucible_crack …",
-     "effects: 11/14 moves; none on stamp, kneel_strike, prone_strike",
+     "clips: 37 clips; plan names 21; not baked: wake, grab_reach, grab_hold, grab_slam, great_casting, cast_sweep, cast_pound, crucible_crack …",
+     "effects: 11/18 moves; none on stamp, finisher_mark, finisher_seize, finisher_kill, finisher_break, kneel_strike",
      "shots: none (plan throws the cast copy)",
+     "coverage: clips: no hurt or stagger, 9 plan moves unbaked: wake, grab_reach, grab_hold, grab_slam, great_casting, cast_sweep",
+     "anim: 30 slide, 12 pop, 4 weight, 9 ground, 8 joint, 1 balance; walk beat 4.12 (median 1.76); worst hobble_left (17)",
      "collide: 127 pairs in 15 clips, worst 4.7 px"
     ]
    },
@@ -225,6 +236,33 @@
     "rank": 1,
     "redo": "Reads as the Slag Regent: redraw its silhouette, ramps, glow, particles and props apart; 103 cubes on a 256 sheet; the Great Casting unbuilt",
     "issue": null
+   }
+  },
+  {
+   "id": "exile_frontier:anu",
+   "model": "anu",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "anu",
+   "ambient": [],
+   "hidden": [],
+   "clips": 17,
+   "loops": 2,
+   "bones": 61,
+   "cubes": 336,
+   "kind": "boss",
+   "group": "Rung 5",
+   "order": 5,
+   "rung": "5 side",
+   "title": "Anu",
+   "plan": "docs/bosses/27-anu.md",
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 1,
+    "failing": [
+     "coverage: clips: no hurt or stagger, 2 plan moves unbaked: lean, sweep, no finisher clips of its own",
+     "anim: 7 ground, 6 balance; worst last_weighing (5)"
+    ]
    }
   },
   {
@@ -247,10 +285,12 @@
    "epithet": "Howling Heavens",
    "status": {
     "ok": 12,
-    "partial": 3,
+    "partial": 5,
     "no": 0,
     "failing": [
      "clips: 13 clips; plan names 12; not baked: low_pass, arms_open, retrograde, planet_aim, knockout, relaunch",
+     "coverage: clips: no walk or other way of moving, no hurt or stagger, 6 plan moves unbaked: low_pass, arms_open, retrograde, planet_aim, knockout, relaunch, no finisher clips of its own",
+     "anim: 9 pop, 1 ground; idle breath 1.53% of height (median 0.46%); worst summon (10)",
      "ground: 1/13 clips sink past 4 px: downdraft 11",
      "collide: 5 pairs in 1 clips, worst 1.2 px"
     ]
@@ -270,7 +310,9 @@
     "slag",
     "breathe"
    ],
-   "hidden": [],
+   "hidden": [
+    "tongs"
+   ],
    "clips": 35,
    "loops": 19,
    "bones": 102,
@@ -284,11 +326,13 @@
    "epithet": "Molten Tyrant",
    "status": {
     "ok": 11,
-    "partial": 2,
-    "no": 2,
+    "partial": 3,
+    "no": 3,
     "failing": [
      "clips: 35 clips; plan names 18; not baked: emerge, bellows, stoke_wrench, plate_shatter, tapping, overpour, crucible_rain",
      "effects: 12/14 moves; none on kneel_strike, prone_strike",
+     "coverage: clips: no hurt or stagger, 7 plan moves unbaked: emerge, bellows, stoke_wrench, plate_shatter, tapping, overpour, no finisher clips of its own",
+     "anim: 23 slide, 8 pop, 2 weight, 9 ground, 14 joint, 3 balance; worst walk (12)",
      "ground: 6/35 clips sink past 4 px: pummel 30, drag 8, kneel 8, gutter 6, maul_slam 5",
      "collide: 358 pairs in 19 clips, worst 9.2 px"
     ]
@@ -297,6 +341,33 @@
     "rank": 6,
     "redo": "358 self-collision pairs in the wounded gaits; pummel sinks 30 px; the cut slag wave still runs; dampers, Tapping and Bellows unbuilt",
     "issue": 3095
+   }
+  },
+  {
+   "id": "exile_frontier:dread_lich",
+   "model": "dread_lich",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "dread_lich",
+   "ambient": [],
+   "hidden": [],
+   "clips": 14,
+   "loops": 2,
+   "bones": 42,
+   "cubes": 296,
+   "kind": "boss",
+   "group": "Rung 6",
+   "order": 6,
+   "rung": "6 side",
+   "title": "The Dread Lich",
+   "plan": "docs/bosses/28-dread-lich.md",
+   "status": {
+    "ok": 0,
+    "partial": 2,
+    "no": 0,
+    "failing": [
+     "coverage: clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 3 slide, 1 pop, 4 ground; worst reform (8)"
+    ]
    }
   },
   {
@@ -319,8 +390,8 @@
    "epithet": "Threefold Colossus",
    "status": {
     "ok": 6,
-    "partial": 1,
-    "no": 7,
+    "partial": 2,
+    "no": 8,
     "failing": [
      "clips: 17 clips; plan names 17; no summon",
      "particles: no set; vanilla left: minecraft:block, minecraft:cloud, minecraft:crit, minecraft:electric_spark, minecraft:end_rod",
@@ -329,6 +400,8 @@
      "omen: no playSummon",
      "finisher: planned only",
      "relic: none",
+     "coverage: parts: no BossParts.Spec in its fight, breakable limbs with no stump: a_arm_l_fore, a_arm_r_fore, w_leg_bl_shin, w_leg_br_shin, w_leg_fl_shin, w_leg_fr_shin, legs, but no wounded gait (kneel, hobble, limp); clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 30 slide, 14 pop, 1 seam, 12 weight, 19 joint; idle breath 0.16% of height (median 0.46%); worst misread (30)",
      "collide: 2329 pairs in 17 clips, worst 18.4 px"
     ]
    },
@@ -358,14 +431,16 @@
    "epithet": "Grasping Taskmaster",
    "status": {
     "ok": 7,
-    "partial": 1,
-    "no": 6,
+    "partial": 2,
+    "no": 7,
     "failing": [
      "shots: none (plan throws the wrecking ball, the bucket's spoil)",
      "parts: no fight code",
      "omen: no playSummon",
      "finisher: planned only: Clamshelled",
      "relic: none",
+     "coverage: parts: no BossParts.Spec in its fight; clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 7 pop, 3 weight, 14 ground; idle breath 0.12% of height (median 0.46%); worst summon (9)",
      "ground: 14/21 clips sink past 4 px: limp_ball 90, limp_hook 72, hook_cast 57, slew 52, ball_swing 41",
      "collide: 119 pairs in 1 clips, worst 50.9 px"
     ]
@@ -383,8 +458,8 @@
    "skin": "gleam_consort",
    "ambient": [],
    "hidden": [],
-   "clips": 1,
-   "loops": 1,
+   "clips": 22,
+   "loops": 4,
    "bones": 57,
    "cubes": 259,
    "kind": "boss",
@@ -392,7 +467,16 @@
    "order": 9,
    "rung": "9 side",
    "title": "The Gleam Consort",
-   "plan": "docs/bosses/12-gleam-consort.md"
+   "plan": "docs/bosses/12-gleam-consort.md",
+   "status": {
+    "ok": 0,
+    "partial": 2,
+    "no": 0,
+    "failing": [
+     "coverage: clips: 1 plan moves unbaked: drift, no finisher clips of its own",
+     "anim: 1 pop; worst death (1)"
+    ]
+   }
   },
   {
    "id": "exile_frontier:iron_harrier",
@@ -420,13 +504,15 @@
    "status": {
     "ok": 8,
     "partial": 1,
-    "no": 5,
+    "no": 7,
     "failing": [
      "shots: none (plan throws the grapnel)",
      "parts: no fight code",
      "omen: no playSummon",
      "finisher: planned only: Stooped On",
      "relic: none",
+     "coverage: rig: 2 far limb bones hung off the body: talon_l, talon_r; parts: no BossParts.Spec in its fight, breakable limbs with no stump: tail, talon_l_claws, talon_r_claws; clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 10 slide, 59 pop, 8 weight, 8 ground, 2 balance; worst stall (20)",
      "ground: 6/18 clips sink past 4 px: iris_ram 38, right 30, stoop 28, tumble 26, stall 20"
     ]
    },
@@ -456,14 +542,16 @@
    "epithet": "Last Heresy",
    "status": {
     "ok": 7,
-    "partial": 2,
-    "no": 5,
+    "partial": 3,
+    "no": 6,
     "failing": [
      "shots: none (plan throws retched spoil)",
      "parts: no fight code",
      "omen: no playSummon",
      "finisher: planned only: Taken Under",
      "relic: none",
+     "coverage: parts: no BossParts.Spec in its fight, 1 major bones with no zone: tail; clips: no finisher clips of its own",
+     "anim: 28 pop, 8 weight, 8 ground; worst dive (110)",
      "ground: 8/17 clips sink past 4 px: sweep 250, rear 94, coil 71, chain_break 61, slither 44",
      "collide: 7 pairs in 3 clips, worst 4.3 px"
     ]
@@ -494,11 +582,13 @@
    "epithet": "Weightless Juggernaut",
    "status": {
     "ok": 12,
-    "partial": 2,
-    "no": 1,
+    "partial": 3,
+    "no": 2,
     "failing": [
      "effects: 12/13 moves; none on flare",
      "tag: not listed",
+     "coverage: parts: 5 major bones with no zone: leg_bl, leg_br, leg_fl, leg_fr, tail, legs, but no wounded gait (kneel, hobble, limp); clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 41 slide, 2 pop, 3 weight, 3 ground, 10 joint, 2 balance; worst return_windup (29)",
      "ground: 2/17 clips sink past 4 px: bound 6, flare 6"
     ]
    },
@@ -532,12 +622,14 @@
    "epithet": "Harlequin of Charon's Court",
    "status": {
     "ok": 9,
-    "partial": 3,
-    "no": 2,
+    "partial": 4,
+    "no": 3,
     "failing": [
      "effects: 17/18 moves; none on kneel_strike",
      "finisher: planned only: Curtain Call",
      "relic: none",
+     "coverage: parts: 1 major bones with no zone: neck; clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 41 slide, 34 pop, 1 seam, 1 weight, 11 ground, 2 joint, 7 balance; idle period 8.0 s (median 3.0); worst bow (30)",
      "ground: 11/31 clips sink past 4 px: shadow_reap 21, bow 16, hobble_left 16, hobble_right 16, kneel_left 15",
      "collide: 46 pairs in 9 clips, worst 4.5 px"
     ]
@@ -570,8 +662,8 @@
    "epithet": "Lieutenant of Einhar",
    "status": {
     "ok": 7,
-    "partial": 3,
-    "no": 5,
+    "partial": 4,
+    "no": 6,
     "failing": [
      "clips: 15 clips; plan names 36; not baked: fell_windup, fell_bite, swath, hook, stamp, felling_run, cleave, grab_reach …",
      "effects: 5/11 moves; none on low_left, low_right, haul_left, haul_right, fall, climb",
@@ -579,6 +671,8 @@
      "omen: no playSummon",
      "finisher: planned only: Felled",
      "relic: none",
+     "coverage: clips: no hurt or stagger, 27 plan moves unbaked: fell_windup, fell_bite, swath, hook, stamp, felling_run, no finisher clips of its own",
+     "anim: 4 slide, 3 pop, 4 weight, 5 ground; walk beat 3.16 (median 1.76); worst axe_stuck (9)",
      "ground: 6/15 clips sink past 4 px: fell 30, axe_stuck 29, axe_wrench 29, kneel 21, plant 9",
      "collide: 2458 pairs in 15 clips, worst 41.5 px"
     ]
@@ -587,6 +681,113 @@
     "rank": 2,
     "redo": "Fight is slice 1 (Felling Stroke only); 21 plan moves unbaked; clips sink 21-30 px; grip clips unclipped (2458 pairs); no Limbs, omen or finisher",
     "issue": 2202
+   }
+  },
+  {
+   "id": "exile_frontier:arc_tyrant",
+   "model": "arc_tyrant",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "arc_tyrant",
+   "ambient": [],
+   "hidden": [],
+   "clips": 18,
+   "loops": 2,
+   "bones": 78,
+   "cubes": 231,
+   "kind": "boss",
+   "group": "Rung 10",
+   "order": 10,
+   "rung": "10 Reach",
+   "title": "The Arc Tyrant",
+   "plan": "docs/bosses/18-arc-tyrant.md",
+   "status": {
+    "ok": 1,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "coverage: parts: 1 major bones with no zone: tail_1; clips: 2 plan moves unbaked: idle_perch, ride, no finisher clips of its own"
+    ]
+   }
+  },
+  {
+   "id": "exile_frontier:escapement",
+   "model": "escapement",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "escapement",
+   "ambient": [],
+   "hidden": [],
+   "clips": 29,
+   "loops": 12,
+   "bones": 63,
+   "cubes": 393,
+   "kind": "boss",
+   "group": "Rung 10",
+   "order": 10,
+   "rung": "10 Reach",
+   "title": "The Escapement",
+   "plan": "docs/bosses/16-escapement.md",
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 1,
+    "failing": [
+     "coverage: clips: no finisher clips of its own",
+     "anim: 26 slide, 20 pop, 4 weight, 7 ground, 6 joint, 2 balance; idle period 1.0 s (median 3.0); idle does not breathe; worst hobble_left (25)"
+    ]
+   }
+  },
+  {
+   "id": "exile_frontier:hollow_star",
+   "model": "hollow_star",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "hollow_star",
+   "ambient": [],
+   "hidden": [],
+   "clips": 39,
+   "loops": 1,
+   "bones": 129,
+   "cubes": 344,
+   "kind": "boss",
+   "group": "Rung 10",
+   "order": 10,
+   "rung": "10",
+   "title": "The Hollow Star",
+   "plan": "docs/bosses/20-hollow-star.md",
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 1,
+    "failing": [
+     "coverage: clips: no hurt or stagger, 5 plan moves unbaked: heat, current, light, plate_break, gaze, no finisher clips of its own",
+     "anim: 18 pop, 3 ground; worst wake (7)"
+    ]
+   }
+  },
+  {
+   "id": "exile_frontier:prism_choir",
+   "model": "prism_choir",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "prism_choir",
+   "ambient": [],
+   "hidden": [],
+   "clips": 38,
+   "loops": 1,
+   "bones": 95,
+   "cubes": 460,
+   "kind": "boss",
+   "group": "Rung 10",
+   "order": 10,
+   "rung": "10 Reach",
+   "title": "The Prism Choir",
+   "plan": "docs/bosses/19-prism-choir.md",
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 1,
+    "failing": [
+     "coverage: clips: no hurt or stagger, 4 plan moves unbaked: hymn_aim, hymn_fire, crack, split, no finisher clips of its own",
+     "anim: 2 pop, 4 weight, 6 ground; idle period 0.1 s (median 3.0); idle does not breathe; worst shatter (6)"
+    ]
    }
   },
   {
@@ -609,8 +810,8 @@
    "epithet": "",
    "status": {
     "ok": 4,
-    "partial": 2,
-    "no": 8,
+    "partial": 3,
+    "no": 9,
     "failing": [
      "clips: 17 clips; plan names 15; not baked: aim, lift_leg, batteries_wake",
      "particles: no set; vanilla left: minecraft:block, minecraft:cloud, minecraft:crit, minecraft:electric_spark, minecraft:end_rod",
@@ -620,6 +821,8 @@
      "finisher: planned only",
      "epithet: none",
      "relic: none",
+     "coverage: parts: no BossParts.Spec in its fight, breakable limbs with no stump: leg_bl_shin, leg_br_shin, leg_fl_shin, leg_fr_shin; clips: no hurt or stagger, 3 plan moves unbaked: aim, lift_leg, batteries_wake, no finisher clips of its own",
+     "anim: 10 slide, 5 weight, 1 ground, 8 joint; worst kneel (20)",
      "ground: 1/17 clips sink past 4 px: shed_mantlet 5",
      "collide: 454 pairs in 12 clips, worst 18.9 px"
     ]
@@ -650,8 +853,8 @@
    "epithet": "",
    "status": {
     "ok": 5,
-    "partial": 0,
-    "no": 9,
+    "partial": 1,
+    "no": 10,
     "failing": [
      "particles: no set; vanilla left: minecraft:block, minecraft:crit, minecraft:electric_spark, minecraft:end_rod, minecraft:explosion",
      "shots: none (plan throws spoil throws)",
@@ -660,6 +863,8 @@
      "finisher: planned only",
      "epithet: none",
      "relic: none",
+     "coverage: parts: no BossParts.Spec in its fight, breakable limbs with no stump: arm_r_fore; clips: no hurt or stagger, no finisher clips of its own",
+     "anim: 8 pop, 1 seam, 5 weight, 3 ground; idle period 0.5 s (median 3.0); worst death (15)",
      "ground: 3/18 clips sink past 4 px: stall 24, tear_free 22, undercut 18",
      "collide: 170 pairs in 15 clips, worst 12.2 px"
     ]
@@ -690,7 +895,7 @@
    "epithet": "",
    "status": {
     "ok": 4,
-    "partial": 1,
+    "partial": 3,
     "no": 8,
     "failing": [
      "clips: 16 clips; plan names 13; not baked: pick",
@@ -700,6 +905,8 @@
      "finisher: planned only",
      "epithet: none",
      "relic: none",
+     "coverage: parts: no BossParts.Spec in its fight; clips: no hurt or stagger, 1 plan moves unbaked: pick, no finisher clips of its own",
+     "anim: 1 seam, 2 weight, 1 ground; idle period 1.0 s (median 3.0); idle does not breathe; worst misread (3)",
      "ground: 1/16 clips sink past 4 px: misread 27",
      "collide: 711 pairs in 14 clips, worst 16.7 px"
     ]
@@ -709,6 +916,52 @@
     "redo": "Retired (2026-12-03): vanilla particles, 711 collision pairs; remove or rework",
     "issue": 2074
    }
+  },
+  {
+   "id": "exile_frontier:cold_skull",
+   "model": "cold_skull",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "cold_skull",
+   "ambient": [],
+   "hidden": [],
+   "clips": 1,
+   "loops": 1,
+   "bones": 6,
+   "cubes": 10,
+   "kind": "shot",
+   "group": "Shots",
+   "owner": "dread_lich",
+   "order": 200,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
+   "title": "Cold Skull"
+  },
+  {
+   "id": "exile_frontier:escapement_tooth",
+   "model": "escapement_tooth",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "escapement_tooth",
+   "ambient": [],
+   "hidden": [],
+   "clips": 1,
+   "loops": 1,
+   "bones": 5,
+   "cubes": 6,
+   "kind": "shot",
+   "group": "Shots",
+   "owner": "escapement",
+   "order": 200,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
+   "title": "Escapement Tooth"
   },
   {
    "id": "exile_frontier:loose_storm",
@@ -725,6 +978,14 @@
    "group": "Shots",
    "owner": "gale_orrery",
    "order": 200,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 seam, 1 ground; idle does not breathe; worst rain (7)"
+    ]
+   },
    "title": "Loose Storm"
   },
   {
@@ -742,6 +1003,14 @@
    "group": "Shots",
    "owner": "gale_orrery",
    "order": 200,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 ground; 20 of 23 big moves linear; worst knockout (1)"
+    ]
+   },
    "title": "Orrery Planet"
   },
   {
@@ -759,6 +1028,14 @@
    "group": "Shots",
    "owner": "gleam_consort",
    "order": 200,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: clean; 4 of 4 big moves linear"
+    ]
+   },
    "title": "Gleam Shard"
   },
   {
@@ -776,6 +1053,12 @@
    "group": "Shots",
    "owner": "mossback_engine",
    "order": 200,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Mossback Cog"
   },
   {
@@ -793,6 +1076,12 @@
    "group": "Shots",
    "owner": "ooze_regent",
    "order": 200,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Gel Glob"
   },
   {
@@ -810,6 +1099,14 @@
    "group": "Shots",
    "owner": "selenarch",
    "order": 200,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 ground; worst flight (1)"
+    ]
+   },
    "title": "Selenarch Slab"
   },
   {
@@ -827,6 +1124,12 @@
    "group": "Shots",
    "owner": "slag_regent",
    "order": 200,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Flue Jet"
   },
   {
@@ -844,6 +1147,12 @@
    "group": "Shots",
    "owner": "slag_regent",
    "order": 200,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Molten Glob"
   },
   {
@@ -861,6 +1170,12 @@
    "group": "Shots",
    "owner": "splinter_matriarch",
    "order": 200,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Matriarch Glob"
   },
   {
@@ -878,6 +1193,12 @@
    "group": "Shots",
    "owner": "splinter_matriarch",
    "order": 200,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Matriarch Shard"
   },
   {
@@ -895,6 +1216,12 @@
    "group": "Adds",
    "owner": "drill_abbot",
    "order": 300,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Lay Brother"
   },
   {
@@ -912,7 +1239,38 @@
    "group": "Adds",
    "owner": "gleam_consort",
    "order": 300,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Gleamlet"
+  },
+  {
+   "id": "exile_frontier:mossback_plate",
+   "model": "mossback_plate",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "mossback_plate",
+   "ambient": [],
+   "hidden": [],
+   "clips": 5,
+   "loops": 1,
+   "bones": 5,
+   "cubes": 7,
+   "kind": "add",
+   "group": "Adds",
+   "owner": "mossback_engine",
+   "order": 300,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 2 ground; worst crack (1)"
+    ]
+   },
+   "title": "Mossback Plate"
   },
   {
    "id": "exile_frontier:gel_cork",
@@ -929,6 +1287,14 @@
    "group": "Adds",
    "owner": "ooze_regent",
    "order": 300,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 weight, 1 ground; idle does not breathe; 2 of 4 big moves linear; worst pop (2)"
+    ]
+   },
    "title": "Gel Cork"
   },
   {
@@ -946,6 +1312,12 @@
    "group": "Adds",
    "owner": "splinter_matriarch",
    "order": 300,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Egg Sac"
   },
   {
@@ -963,6 +1335,14 @@
    "group": "Adds",
    "owner": "splinter_matriarch",
    "order": 300,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 weight"
+    ]
+   },
    "title": "Splinterling"
   },
   {
@@ -980,6 +1360,14 @@
    "group": "Adds",
    "owner": "thrummother",
    "order": 300,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 2 slide, 2 pop, 2 ground; idle period 0.2 s (median 3.0); worst idle (3)"
+    ]
+   },
    "title": "Thrummother Drone"
   },
   {
@@ -997,6 +1385,12 @@
    "group": "Adds",
    "owner": "tolling_ring",
    "order": 300,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Tolling Bell"
   },
   {
@@ -1013,6 +1407,12 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Ant"
   },
   {
@@ -1029,6 +1429,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 2 pop; worst fly (2)"
+    ]
+   },
    "title": "Butterfly"
   },
   {
@@ -1045,6 +1453,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: clean; idle does not breathe"
+    ]
+   },
    "title": "Caterpillar"
   },
   {
@@ -1061,6 +1477,12 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
    "title": "Clam"
   },
   {
@@ -1077,6 +1499,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 2 pop; idle does not breathe; worst fly (4)"
+    ]
+   },
    "title": "Firefly"
   },
   {
@@ -1093,6 +1523,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 2 pop; idle does not breathe; worst rollGround (5)"
+    ]
+   },
    "title": "Hedgehog"
   },
   {
@@ -1109,6 +1547,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: clean; idle does not breathe"
+    ]
+   },
    "title": "Lizard"
   },
   {
@@ -1125,6 +1571,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: clean; idle does not breathe"
+    ]
+   },
    "title": "Lizard Tail"
   },
   {
@@ -1141,6 +1595,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 slide, 3 ground; worst spawn (1)"
+    ]
+   },
    "title": "Mole"
   },
   {
@@ -1157,6 +1619,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 3 slide, 2 pop; worst swim (3)"
+    ]
+   },
    "title": "Rat"
   },
   {
@@ -1173,7 +1643,87 @@
    "kind": "creature",
    "group": "Creatures: Exile Core remodels",
    "order": 400,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: clean; idle does not breathe"
+    ]
+   },
    "title": "Starfish"
+  },
+  {
+   "id": "exile_frontier:broken_chord",
+   "model": "broken_chord",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "broken_chord",
+   "ambient": [],
+   "hidden": [],
+   "clips": 8,
+   "loops": 1,
+   "bones": 18,
+   "cubes": 104,
+   "kind": "creature",
+   "group": "Creatures: Exile Frontier",
+   "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 3 weight, 2 ground; worst stagger (3)"
+    ]
+   },
+   "title": "Broken Chord"
+  },
+  {
+   "id": "exile_frontier:chord_note",
+   "model": "chord_note",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "chord_note",
+   "ambient": [],
+   "hidden": [],
+   "clips": 2,
+   "loops": 1,
+   "bones": 10,
+   "cubes": 31,
+   "kind": "creature",
+   "group": "Creatures: Exile Frontier",
+   "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 weight; worst strike (1)"
+    ]
+   },
+   "title": "Chord Note"
+  },
+  {
+   "id": "exile_frontier:first_voice",
+   "model": "first_voice",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "first_voice",
+   "ambient": [],
+   "hidden": [],
+   "clips": 10,
+   "loops": 2,
+   "bones": 31,
+   "cubes": 109,
+   "kind": "creature",
+   "group": "Creatures: Exile Frontier",
+   "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 pop, 2 ground; worst fold (2)"
+    ]
+   },
+   "title": "First Voice"
   },
   {
    "id": "exile_frontier:gale_rider",
@@ -1189,7 +1739,37 @@
    "kind": "creature",
    "group": "Creatures: Exile Frontier",
    "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 2 slide, 2 ground, 1 balance; 21 of 21 big moves linear; worst mark (2)"
+    ]
+   },
    "title": "Gale Rider"
+  },
+  {
+   "id": "exile_frontier:hoard_star",
+   "model": "hoard_star",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "hoard_star",
+   "ambient": [],
+   "hidden": [],
+   "clips": 2,
+   "loops": 1,
+   "bones": 9,
+   "cubes": 8,
+   "kind": "creature",
+   "group": "Creatures: Exile Frontier",
+   "order": 410,
+   "status": {
+    "ok": 1,
+    "partial": 0,
+    "no": 0,
+    "failing": []
+   },
+   "title": "Hoard Star"
   },
   {
    "id": "exile_frontier:mare_lurker",
@@ -1205,6 +1785,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Frontier",
    "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 2 ground; worst tremble (2)"
+    ]
+   },
    "title": "Mare Lurker"
   },
   {
@@ -1221,6 +1809,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Frontier",
    "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 5 slide, 2 weight; 15 of 15 big moves linear; worst stamp (7)"
+    ]
+   },
    "title": "Moon Ram"
   },
   {
@@ -1237,7 +1833,39 @@
    "kind": "creature",
    "group": "Creatures: Exile Frontier",
    "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 slide; worst leap (1)"
+    ]
+   },
    "title": "Regolith Skipper"
+  },
+  {
+   "id": "exile_frontier:remembered_fall",
+   "model": "remembered_fall",
+   "assets": "/mods/exile-frontier/src/main/resources/assets/exile_frontier",
+   "skin": "remembered_fall",
+   "ambient": [],
+   "hidden": [],
+   "clips": 14,
+   "loops": 2,
+   "bones": 26,
+   "cubes": 116,
+   "kind": "creature",
+   "group": "Creatures: Exile Frontier",
+   "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: 1 weight, 8 ground; worst stagger (5)"
+    ]
+   },
+   "title": "Remembered Fall"
   },
   {
    "id": "exile_frontier:vacuum_drifter",
@@ -1253,6 +1881,14 @@
    "kind": "creature",
    "group": "Creatures: Exile Frontier",
    "order": 410,
+   "status": {
+    "ok": 0,
+    "partial": 1,
+    "no": 0,
+    "failing": [
+     "anim: clean; 6 of 6 big moves linear"
+    ]
+   },
    "title": "Vacuum Drifter"
   }
  ]

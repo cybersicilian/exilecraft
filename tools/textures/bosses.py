@@ -103,6 +103,9 @@ CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
 CRACKS["vohr_ym_terat"] = {"zones": ["mask", "spike", "blade", "left_forearm", "left_shin", "right_shin"], "origins": ["bodice", "waist", "right_arm", "left_leg"]}
 # The Selenarch's eight fleece plates (a fall breaks one) and two horns crack by their own hits; its hide, wounded.
 CRACKS["selenarch"] = {"zones": ["plate_1", "plate_2", "plate_3", "plate_4", "plate_5", "plate_6", "plate_7", "plate_8", "horn_l", "horn_r"], "origins": ["body", "neck", "leg_fl", "leg_br"]}
+# The Thrummother's comb shard breaks by its own hits (ThrumRig.PARTS); her body and abdomen, weak zones of no bone of
+# their own, wound from the bones their hitboxes ride (boss_coverage.py, 2026-12-09).
+CRACKS["thrummother"] = {"zones": ["shard"], "origins": ["thorax", "abdomen_2", "head", "abdomen_3"]}
 # The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body. As
 # on the Walker and the Abbot, a shin snaps at the knee and a forearm at the elbow.
 CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card", "a_arm_l_fore", "a_arm_r_fore"]
