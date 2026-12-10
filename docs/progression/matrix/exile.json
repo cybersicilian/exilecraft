@@ -139,6 +139,12 @@
             {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam: one stock laser does an item about every 2 s"},
             {"from": "create:logistics", "via": "host", "what": "the depot or belt the item rides on, which the beam crosses", "optional": true}
           ]},
+        "teleporter_pads": {"name": "Teleporter pads", "pillar": "move", "act": 9,
+          "role": "Send a body between two built pads (#2345, after Mekanism's teleporter): matching keys in two formed pads' sockets pair them within one world; a use on a pad sends every living body on it to the other, at a high laser cost to both. Pads are fixed and there is no portable teleporter, so roads, trains and airships stay the everyday way.",
+          "leaf": "A crossing: bodies move between two fixed places; nothing is made.",
+          "takes": [
+            {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam on each pad's port: twenty seconds of laser a body and a tick a block to send, five seconds to catch"}
+          ]},
         "facades": {"name": "Conduit facades (plain, transparent, hardened)", "pillar": "build", "act": 3,
           "role": "Hides wires inside a wall: a facade takes any block's look at the bench, a held wrench or worn goggles show the wires, and hardened facades (Act 4) are blast-proof.",
           "leaf": "Decor over the wires.",

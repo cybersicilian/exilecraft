@@ -1,0 +1,81 @@
+{
+  "_comment": "The teleporter pad (#2345; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 9, inspired by Mekanism's teleporter, built natively. Its verb: send a body between two built pads at a high power cost. A pad (P, 3x3 quartz) on an iron footing (F), four glass coil pillars (G) two high at its corners holding an iron ring (F) overhead, 5x5 and 4 high; the two cells over the pad stay air (I) for the bodies that stand there. The laser port (T, the controller) is the middle of the ring's back, where an Enderic Laser aims its beam (compat/FormedBeams): each pad needs its own feed. The front-left pillar's foot is the plate (V, the control part); the front-right pillar's foot is the key socket (K): use any item on it to set it as the pad's key (an empty hand takes it back). Two pads in the same world holding matching keys (the same item and the same name) pair; a third pad on the same key crosses them and neither sends. Use the pad (any hand) to send every body standing on it to the other pad: the sender pays the trip from its charge, the far pad pays the catch from its own. Pads stay fixed and there is no portable teleporter: roads, trains and airships stay the everyday way. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "T",
+  "layers": [
+    [
+      "FFFFF",
+      "FPPPF",
+      "FPPPF",
+      "FPPPF",
+      "FFFFF"
+    ],
+    [
+      "G   G",
+      " III ",
+      " III ",
+      " III ",
+      "V   K"
+    ],
+    [
+      "G   G",
+      " III ",
+      " III ",
+      " III ",
+      "G   G"
+    ],
+    [
+      "FFTFF",
+      "F   F",
+      "F   F",
+      "F   F",
+      "FFFFF"
+    ]
+  ],
+  "keys": {
+    "F": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "T": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "P": [
+      "minecraft:smooth_quartz",
+      "minecraft:quartz_block",
+      "minecraft:quartz_bricks"
+    ],
+    "G": [
+      "minecraft:glass",
+      "create:framed_glass",
+      "#c:glass_blocks"
+    ],
+    "V": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "K": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "I": "air"
+  },
+  "form": {
+    "parts": {
+      "T": "port",
+      "P": "pad",
+      "G": "coil",
+      "V": "plate",
+      "K": "socket",
+      "F": "frame"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 9
+  }
+}
