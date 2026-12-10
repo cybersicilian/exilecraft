@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.role.work;
 
 import com.cybersicilian.exile.rules.command.Alarm;
+import com.cybersicilian.exile_command.compat.CoreRepairs;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.role.DamageLedger;
 import com.cybersicilian.exile_command.role.GapBook;
@@ -25,8 +26,9 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * Puts back what mobs, explosions and fire took out of the town ({@link DamageLedger}), then raises what commanders
  * planned from the post ({@link PlanBook}): walks to the store near the gap that holds the block, takes it there,
  * carries it to the gap in hand and sets it. A plan for air (a town's builder clearing its site, #2519) it walks to and
- * takes down into the stores. A gap someone else has since filled is struck off. Nothing is set
- * without its block from the stores.
+ * takes down into the stores. A gap someone else has since filled is struck off, and one another crew has taken
+ * (MineTorio's robots, #1911) is left to it, while a gap a mender takes holds the other crews off ({@link CoreRepairs}),
+ * so a broken block is mended once. Nothing is set without its block from the stores.
  */
 public final class Mender extends Work {
     /** How far a mender looks for gaps... */
@@ -74,6 +76,7 @@ public final class Mender extends Work {
                 continue;
             }
             if (upperWaitingOnLower(from, d)) continue;
+            if (CoreRepairs.claimed(level, d.pos())) continue; // the robots have it (#1911)
             if (duty == Alarm.Duty.SAFE_GAPS && !hostiles(level, new net.minecraft.world.phys.AABB(d.pos()).inflate(Alarm.GAP_CLEAR)).isEmpty()) {
                 continue; // in battle, no gap with a hostile near it
             }
@@ -99,6 +102,7 @@ public final class Mender extends Work {
             }
             job = d;
             book = from;
+            CoreRepairs.take(level, d.pos()); // and the robots leave it to us
             return true;
         }
         return false;
@@ -118,6 +122,7 @@ public final class Mender extends Work {
             ItemStack got = CoreStores.take(level, store, 1, s -> s.is(cost), 1);
             store = null;
             if (got.isEmpty()) { // someone took it first: look again
+                CoreRepairs.release(level, job.pos());
                 job = null;
                 book = null;
                 return false;
@@ -173,7 +178,9 @@ public final class Mender extends Work {
 
     @Override
     public void gaveUp() {
-        if (job != null) gaveUpAt.put(job.pos().asLong(), mob.level().getGameTime());
+        if (job == null) return;
+        gaveUpAt.put(job.pos().asLong(), mob.level().getGameTime());
+        CoreRepairs.release((ServerLevel) mob.level(), job.pos()); // the robots may reach it
     }
 
     @Override
@@ -185,6 +192,7 @@ public final class Mender extends Work {
         }
         carried = ItemStack.EMPTY;
         store = null;
+        if (job != null) CoreRepairs.release((ServerLevel) mob.level(), job.pos());
         job = null;
         book = null;
     }

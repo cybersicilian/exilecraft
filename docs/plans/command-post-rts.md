@@ -329,7 +329,7 @@ this round and compiled through `tools/game-slot/build.py`; the GameTests named 
 | Threats | Invasions: herald, waves, bar, leaders, six rosters | invasions-and-command §1, invasions-and-defense | Reachable | #557 (rosters 2-13) |
 | Threats | Raider roles on any mob, shared with the bands | tower-defence P1 | Reachable (GameTests unrun) | #1906 closed; bombards in #1913 |
 | Threats | The muster reads the walls; the herald names the roles | tower-defence P0 | Reachable (GameTests unrun) | #1929 |
-| Threats | **Nightly bands muster on the town's least-ready side** (a biter band where the fewest guns reach) | tower-defence P6 | **Landed**: exile-rules `Approach.weakest` (JUnit in `MusterTest`), Legends `raids/defence/BandMuster` | #1911 (the robots' share of the repair list is still open) |
+| Threats | **Nightly bands muster on the town's least-ready side** (a biter band where the fewest guns reach) | tower-defence P6 | **Landed**: exile-rules `Approach.weakest` (JUnit in `MusterTest`), Legends `raids/defence/BandMuster` | #1911 |
 | Threats | **Nightly bands move the alarm**: the horn sets battle, the band gone stands the town down | §11 here ("bands don't move the alarm yet") | **Landed**: `BandMuster.arrived`/`gone` from `RaidManager`; the band's bearing and roles reach the post's survey (`RaidData.Active.musterAngle`, `roles`) | #1946 item 1, #1911 |
 | Threats | Realm sieges played on screen | tower-defence P5 | Doc; needs the CK3 lane's trigger | #1910 |
 | Threats | War engines (bombards) and crews | tower-defence P8 | Doc | #1913 |
@@ -343,7 +343,7 @@ this round and compiled through `tools/game-slot/build.py`; the GameTests named 
 | Defences | **Ammo supply**: haulers keep a fed turret's crate in rounds from the stores, before any work crate; a new turret is fed | C4, ammo-and-turrets | **Landed**: `role/work/Hauler` (FEED trip), `compat/CoreTurrets`; `TurretFeedGameTest` | #1924 |
 | Defences | **A dry turret is no gun** to the raiders' survey | tower-defence §3 gap, C4 | **Landed**: Legends `WallSurvey.armed`; `WallSurveyGameTest` extended | #1924 |
 | Defences | Superb Warfare towers don't read the ammo stores | warfare.md, Known limits | Known limit, kept (they run on FE or shells by hand) | #610 |
-| Defences | MineTorio robots and menders share one repair list | tower-defence P6 | Doc; Ian's #1336 calls are all answered (robots repair and build blueprints), so nothing blocks it | #1911 |
+| Defences | MineTorio robots and menders share one repair list | tower-defence P6 | **Landed 2026-12-09**, unbuilt: Core `api/RepairCrews`, Compat `minetorio/RobotRepairs` (a promised ghost is the robots'), Command `compat/CoreRepairs` in `role/work/Mender` (skips a taken gap, promises the ghost of one it takes) | #1911 |
 | Command | Selection, orders, attack-move, patrol, stances, volley, shield wall, squads with upkeep | invasions-and-command § RTS | Reachable | — |
 | Command | Alarm (peace, alert, battle), rally point, the bell | C2 | Reachable | #1922 closed |
 | Command | Guard posts and patrol routes saved with the town, drafted from the town's books, raising its safety | C3 | **Built 2026-12-06**, unbuilt and GameTests unrun: `post/Posts`, rules `GuardPosts` (JUnit), `client/WatchTool`, `client/LayerBar` | #1923 |

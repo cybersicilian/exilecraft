@@ -186,7 +186,7 @@ Phase 0 (built, the muster reads the walls): [#1929](https://github.com/cybersic
   construction robots share one repair list.
 - Why: the factory-sim direction keeps biters for base defence. Today they ignore the walls.
 - Where: `raids/RaidForce`, `raids/RaidManager` (band muster side); Command `role/Repairs`, `DamageLedger`.
-- Done when: a biter band musters on the unguarded side (GameTest); a broken block is mended once. The band half landed 2026-12-05; the robots' half is open (#1336 is answered).
+- Done when: a biter band musters on the unguarded side (GameTest); a broken block is mended once. The band half landed 2026-12-05; the robots' half landed 2026-12-09 (Core `api/RepairCrews`, Compat `minetorio/RobotRepairs`, Command `compat/CoreRepairs` in the mender).
 
 **P7. Killing grounds and lures** [#1912](https://github.com/cybersicilian/exilecraft/issues/1912)
 - What: `Front` counts traps (wire, claymores) on a stretch. They lower the fighters' pull. A rung alarm bell or a
@@ -224,7 +224,7 @@ Command Post's side, is in [command-post-rts.md](command-post-rts.md) §12.
 | 3. Weak points layer | Reachable. **Landed 2026-12-05:** a Core turret with nothing to fire no longer counts as a gun (`WallSurvey.armed`), the §3 gap "the survey counts a turret with no ammo" | #1908 closed, #1924 |
 | 4. Aftermath | Doc | #1909 |
 | 5. On-screen siege | Doc; waits on the CK3 lane's `SiegeRaised` hand-over | #1910 |
-| 6. Biters and robots | **Landed 2026-12-05:** every nightly band, biters included, musters on the side its roles pull hardest toward (`Approach.weakest`, `raids/defence/BandMuster`), and its horn and end move the town's alarm. Robots sharing the repair list is open (#1336 answered) | #1911 |
+| 6. Biters and robots | **Landed 2026-12-05:** every nightly band, biters included, musters on the side its roles pull hardest toward (`Approach.weakest`, `raids/defence/BandMuster`), and its horn and end move the town's alarm. **Landed 2026-12-09**, unbuilt: robots and menders share one repair list through Core `api/RepairCrews`: a mender leaves a ghost promised to a robot, and promises the ghost of a gap it takes so no robot is sent (`RobotRepairsGameTest`, `MenderGameTest.aGapAnotherCrewTookIsLeftToIt`) | #1911 |
 | 7. Killing grounds and lures | **Landed 2026-12-09**, unbuilt: `Front.traps` (barbed wire blocks and claymores in `#exile_legends:traps` on the walk in) lowers the fighters' pull (`WeakPoints.PER_TRAP`, half a gun); a bell rung by hand, a player's arrow or wire lures an invasion's next wave after the first to its side (`Alarms.ring(.., lure)`, `Defences.Lure`, `InvasionMuster.lure`); JUnit `KillingGroundTest`, `InvasionMusterTest`. Nightly bands don't heed lures | #1912 |
 | 8. War engines and crews | Doc | #1913 |
 

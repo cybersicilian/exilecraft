@@ -37,8 +37,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Menders and the post's repair panel against real stores (#898, #899), fire as damage (#900), and a player's own
- * repair in a battle training Siegecraft (#915). Each test mends a
+ * Menders and the post's repair panel against real stores (#898, #899), fire as damage (#900), a player's own
+ * repair in a battle training Siegecraft (#915), and the repair list shared with other crews (#1911). Each test mends a
  * block no other test uses, so a mender from a neighbouring test can't fill its gap or empty its barrel.
  */
 @GameTestHolder(ExileCommand.MODID)
@@ -156,6 +156,50 @@ public final class MenderGameTest {
         } finally {
             DamageLedger.get(h.getLevel()).clear(gap);
         }
+    }
+
+    /** Spots the test crew has taken, and spots it was held off ({@link #aGapAnotherCrewTookIsLeftToIt}). */
+    private static final java.util.Set<BlockPos> CREW_TOOK = java.util.concurrent.ConcurrentHashMap.newKeySet(),
+            CREW_HELD = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static final AtomicBoolean CREW = new AtomicBoolean();
+
+    /**
+     * #1911: a gap another crew has taken (as MineTorio's robots take a promised ghost) is left to it, and the gap the
+     * mender takes holds the crews off it. The test crew answers only for this test's two spots.
+     */
+    @GameTest(template = "field", timeoutTicks = 600)
+    public static void aGapAnotherCrewTookIsLeftToIt(GameTestHelper h) {
+        if (!CREW.getAndSet(true)) {
+            com.cybersicilian.exile_core.api.RepairCrews.register(new com.cybersicilian.exile_core.api.RepairCrews.Crew() {
+                @Override
+                public boolean claimed(ServerLevel level, BlockPos pos) {
+                    return CREW_TOOK.contains(pos);
+                }
+
+                @Override
+                public void hold(ServerLevel level, BlockPos pos, long until) {
+                    if (until > level.getGameTime()) CREW_HELD.add(pos.immutable());
+                }
+            });
+        }
+        floor(h);
+        town(h, "Twicemend");
+        BlockPos theirs = new BlockPos(9, 1, 9), ours = new BlockPos(9, 1, 5);
+        broken(h, theirs, Blocks.DEEPSLATE_BRICKS);
+        broken(h, ours, Blocks.DEEPSLATE_TILES);
+        BarrelBlockEntity bricks = barrel(h, new BlockPos(1, 1, 1), new ItemStack(Items.DEEPSLATE_BRICKS, 1));
+        barrel(h, new BlockPos(1, 1, 3), new ItemStack(Items.DEEPSLATE_TILES, 1));
+        CREW_TOOK.add(h.absolutePos(theirs));
+        person(h, new BlockPos(9, 1, 7), "builder");
+        h.succeedWhen(() -> {
+            h.assertBlockPresent(Blocks.DEEPSLATE_TILES, ours);
+            if (!CREW_HELD.contains(h.absolutePos(ours))) h.fail("taking the gap should hold the other crews off it");
+            h.assertBlockNotPresent(Blocks.DEEPSLATE_BRICKS, theirs);
+            if (count(bricks, Items.DEEPSLATE_BRICKS) != 1) h.fail("the crew's gap should be left to the crew, its bricks unspent");
+            if (DamageLedger.get(h.getLevel()).at(h.absolutePos(theirs)).isEmpty()) h.fail("the crew's gap stays on the list");
+            CREW_TOOK.remove(h.absolutePos(theirs));
+            DamageLedger.get(h.getLevel()).clear(h.absolutePos(theirs));
+        });
     }
 
     /**

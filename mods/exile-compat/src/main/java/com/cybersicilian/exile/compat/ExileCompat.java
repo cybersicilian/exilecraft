@@ -46,6 +46,12 @@ public final class ExileCompat {
             com.cybersicilian.exile.compat.monsterexpansion.HuntAsks.install();   // the hunt on the quest tracker (#2711)
         }
         if (com.cybersicilian.exile.compat.plan.Plans.active()) com.cybersicilian.exile.compat.plan.Plans.install(modBus);  // #2376
+        // Robots and menders share one repair list (#1911); checked here, as the crew names Core's and MineTorio's types.
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_core") && net.neoforged.fml.ModList.get().isLoaded("minetorio")) {
+            com.cybersicilian.exile.compat.minetorio.RobotRepairs.install();
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.minetorio.RobotRepairsGameTest.class));
+        }
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {  // its test names Commons types (#1129)
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile.compat.tradingpost.TradingPostGameTest.class));
