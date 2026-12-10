@@ -1,6 +1,0 @@
-# Pack changes only (docs/progression/families/pastimes.md); NeoForge fills in the rest.
-[lightroom]
-	# Rule 8, no vanilla XP: printing a photograph gives none (upstream 2, 4 and 4).
-	experience_black_and_white = 0
-	experience_color = 0
-	experience_chromatic = 0

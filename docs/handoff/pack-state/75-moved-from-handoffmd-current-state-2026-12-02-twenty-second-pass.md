@@ -1,7 +1,0 @@
-# Moved from HANDOFF.md Current state, 2026-12-02, twenty-second pass
-
-2026-12-02: **The Ledger is a drawn journal in eight chapters** (Ian; 4091d8f9, [#1503](https://github.com/cybersicilian/exilecraft/issues/1503), [#1412](https://github.com/cybersicilian/exilecraft/issues/1412)): an open stitched book, a cloth tab per chapter, its pages on slips along the top, any page one click away from a tab's fan. Diary (the old Notes) goes by the day with the places found; Self, Growth and Body are redone; the Body page's plate is drawn per species (32, `tools/gui/body_plates.py --check`); the HUD's figure is still one human ([#1759](https://github.com/cybersicilian/exilecraft/issues/1759)). Seen in the dev client (`:exile-lens:runClient -PlensTour=ledger -PlensMods=exile-core`), not in the full pack.
-
-2026-12-02: **The realm rules run in Rust, the same as the Java, event by event** (e41fe69c, #1754; [spacetime.md](docs/spacetime.md)): `libs/exile-sim/rules`, 8 golden tests; no game code yet. The Java is the truth until [#1756](https://github.com/cybersicilian/exilecraft/issues/1756): a rule changes in both (its README). Names stay in Java.
-
-2026-12-02: **The Herbarium and the Lapidary open beside the Bestiary** (Ian: "let's do something similar with the herbarium, etc."; aa2790fc, af5324c2, 9f62ee86; [bestiary.md](docs/bestiary.md)): 428 plants, 159 minerals (`gen_cabinet.py`); a study is picking one up, once a day, or sketching it. Seen in a client (`-PlensTour=cabinet -PlensMods=exile-core`), not in the full pack; GameTests not run.

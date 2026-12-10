@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:netherrack_replace_blobs",
-  "config": {
-    "target": { "Name": "minecraft:stone" },
-    "state": { "Name": "terramity:igneostone" },
-    "radius": { "type": "minecraft:uniform", "min_inclusive": 3, "max_inclusive": 7 }
-  }
-}

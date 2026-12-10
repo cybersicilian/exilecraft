@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "#exile_commons:commodities/salt",
-      "required": false
-    }
-  ]
-}

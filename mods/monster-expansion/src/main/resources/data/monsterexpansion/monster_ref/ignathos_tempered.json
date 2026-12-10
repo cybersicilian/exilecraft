@@ -1,7 +1,0 @@
-{
-  "entity_id": "monsterexpansion:ignathos",
-  "name": "Tempered Ignathos",
-  "tempered": true,
-  "small_icon": "monsterexpansion:textures/gui/guidebook_ignathos_tempered_small.png",
-  "big_icon": "monsterexpansion:textures/gui/guidebook_ignathos_tempered_big.png"
-}

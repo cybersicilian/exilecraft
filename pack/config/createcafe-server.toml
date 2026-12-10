@@ -1,5 +1,0 @@
-# Create Cafe: only the keys the pack changes (food family)
-
-["Server Config"]
-	# Drinks give no lasting buff; 1 is the smallest allowed value until Exile Core strips food effects
-	effectDuration = 1

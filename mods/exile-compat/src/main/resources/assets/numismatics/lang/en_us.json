@@ -1,7 +1,0 @@
-{
-  "block.numismatics.andesite_depositor.tooltip.price": "Price: %s %s (%s garnets)",
-  "block.numismatics.brass_depositor.tooltip.price": "Price: %s %s, %s garnets",
-  "block.numismatics.vendor.tooltip.price": "For: %s %s, %s garnets",
-  "gui.numismatics.bank_terminal.balance": "Balance: %s %s, %s garnets",
-  "gui.numismatics.salepoint.price": "Price/Unit: %s %s, %s garnets"
-}

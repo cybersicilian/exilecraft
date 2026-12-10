@@ -1,7 +1,0 @@
-{
-  "parent": "exile_legends:block/memorial_stone",
-  "textures": {
-    "stone": "exile_legends:block/memorial_stone_carved",
-    "particle": "exile_legends:block/memorial_stone_carved"
-  }
-}

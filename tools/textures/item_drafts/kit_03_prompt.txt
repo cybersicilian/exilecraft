@@ -1,7 +1,0 @@
-Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./kit_03.png in the current directory and stop. Do not write code to draw it.
-
-One image is attached: the style guide. Follow its drawing style.
-The image: a sprite sheet of Minecraft-style pixel-art ITEM ICONS, as if each were a 16x16 pixel item drawn by Mojang and enlarged with hard square pixels: each icon is EXACTLY 16 sprite pixels across, every sprite pixel a big square block of one flat colour. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no drop shadows. 2 columns by 2 rows, every icon centred in its own equal cell; only the first cell holds an icon, leave every other cell empty magenta.
-The icon: one whole object by itself, a bold readable silhouette filling about 85% of its cell, a one-pixel dark brown outline, light from the top left, 4 clear shades of paper in clean clusters, no gradients, no dithering, no noise. No magenta or pink in the icon.
-Icons, left to right, top to bottom:
-1 a hand-drawn construction plan: one upright sheet of warm cream parchment, its top right corner folded over. On it a VERY simple sketch in MEDIUM GREY charcoal (a mid slate grey, clearly lighter than the dark outline, never black), every line TWO sprite pixels thick: a square frame with one diagonal brace from corner to corner and a small pointed roof on top. Only those few thick lines, with a pixel of paper between them. Warm paper, NOT blue, not a blueprint.

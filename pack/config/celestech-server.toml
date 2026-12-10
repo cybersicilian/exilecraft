@@ -1,6 +1,0 @@
-# CelesTech: only the keys the pack changes (late-tech family, docs/progression/families/late-tech.md).
-# NeoForge fills in every other key. Ledger rows: docs/progression/ledger/late-tech.csv.
-
-[guia]
-	# Not on first join: the Holotablet is the Act 8 handheld display, crafted with platinum (DESIGN-CALLS late-tech 14); the Ledger is the guide (rule 4).
-	tabletaAlEntrar = false

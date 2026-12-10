@@ -1,5 +1,0 @@
-# ExtendedAE: only the keys the pack changes (storage family, docs/progression/families/storage.md).
-# Infinity and void cells have no config switch; the data pack removes their recipes and hides them.
-[device]
-	# One recipe per processor (rule 1): processors go through the inscriber's presses, never straight from the assembler.
-	enable_crystal_assembler_inscribe_processors = false

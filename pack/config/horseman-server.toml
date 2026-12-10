@@ -1,6 +1,0 @@
-# Exilecraft (fauna, #337): only the keys the pack changes.
-# The Copper Horn binds a horse only for a player with Husbandry's Herder perk Training
-# (Exile Core data/exile_core/exile/perk_uses/horseman.json); a refused bind puffs smoke from the horse.
-[summoning]
-	# Feedback stays in the world (sound, notes, smoke), never text over the hotbar.
-	copper_horn_error_messages = false

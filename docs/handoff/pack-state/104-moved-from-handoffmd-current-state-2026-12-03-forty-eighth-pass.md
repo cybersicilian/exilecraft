@@ -1,7 +1,0 @@
-# Current state moved from HANDOFF.md, 2026-12-03 (forty-eighth pass)
-
-Moved to keep the root handoff within its size budget. Status references describe the time they were written.
-
-2026-12-03: #1745 was split into seven client-acceptance issues, [#1931](https://github.com/cybersicilian/exilecraft/issues/1931)–[#1937](https://github.com/cybersicilian/exilecraft/issues/1937). No checks were observed: this session's sandbox denied the Gradle wrapper lock before launch, and no Minecraft window was available.
-
-2026-12-03: **Raider roles act on any mob, and the bands share them ([#1906](https://github.com/cybersicilian/exilecraft/issues/1906)); compiled, not seen.** Each raider marches at its role's weak point on its side (exile-rules `Assault`, `EdgeWalk.meet`), then its role works the wall: climbers climb, sappers tunnel under, breachers break, thieves rob a store and run, fire-throwers throw fire, archers of any kind shoot, shield bearers turn shots from in front. Legends `raids/roles/`; `RaidDirector.Role` retired for `RaidRole`. Climbers and sappers are seen and heard (scrape and grit; rumble and dust over a tunnel), and `RaiderRoles.onDig` tells listeners of each block dug. JUnit passes; `RoleGameTest` is written and waits for the GameTest slot ([#1938](https://github.com/cybersicilian/exilecraft/issues/1938)). See docs/invasions-and-defense.md. Four sessions work on from here: defence answers (#1907, #556), the Command Post (#1908, #1922), toll posts (#1914), crime with realm warrants and the dungeon (#1427).

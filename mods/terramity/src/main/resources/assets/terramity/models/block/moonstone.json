@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/moonstone",
-    "particle": "terramity:block/moonstone"
-  },
-  "render_type": "solid"
-}

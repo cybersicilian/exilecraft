@@ -1,9 +1,0 @@
-{
-  "disaster_fire": "fire came to {town}.",
-  "disaster_flood": "the river rose over {town}.",
-  "disaster_tornado": "a whirlwind tore through {town}.",
-  "disaster_sack": "the invaders sacked {town} and carried off its stores.",
-  "relief_brought": "{who} brought {what} to {town} after the {disaster}.",
-  "relief_lapsed": "nobody came with {what} for {town} after the {disaster}.",
-  "relief_sent": "{from} sent {what} down the road to {town}."
-}

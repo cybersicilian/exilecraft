@@ -1,8 +1,0 @@
-{
-  "_comment": "Ground fouled by mercury and arsenic, where a specimen takes the tainted mutation (exile/mutations/tainted.json): Exile Core's mine tailings and garbage heaps.",
-  "replace": false,
-  "values": [
-    { "id": "exile_core:tailings", "required": false },
-    { "id": "exile_core:garbage", "required": false }
-  ]
-}

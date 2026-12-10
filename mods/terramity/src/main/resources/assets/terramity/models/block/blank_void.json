@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/void_alloy_blank",
-    "particle": "terramity:block/void_alloy_blank"
-  },
-  "render_type": "solid"
-}

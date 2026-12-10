@@ -1,7 +1,0 @@
-# Exilecraft (create-core): only the keys the pack changes.
-[features]
-	[features.fluid]
-		# Dripstone would make dragon's breath (an End material, Act 8) infinite.
-		"fluid/dragon_breath/dripstone_duplication" = false
-		# Concrete is mortar mixed in a basin (materials table); lava and dye would be a second recipe.
-		"fluid/dye/lava_interaction_generate_colored_concrete" = false

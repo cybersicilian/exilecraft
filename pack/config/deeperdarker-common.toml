@@ -1,4 +1,0 @@
-# Exilecraft: only the keys the pack changes; Deeper and Darker fills in the rest.
-# Owner: the depths family (docs/progression/families/depths.md, #328).
-# Sculk Snappers drop no enchanted books: gear verbs are Tinkers modifiers, and nothing hands out enchantments.
-snapperDropLimit = 0

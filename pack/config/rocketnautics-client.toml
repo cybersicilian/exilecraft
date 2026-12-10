@@ -1,3 +1,0 @@
-# Exile (2026-12-01): the one-time "limit the world border?" prompt is marked shown. Its Yes sets the
-# clicking player's level border to 40,000, which would undo the disc world's borders (rings/dimensions.json).
-hasShownWorldBorderWarning = true

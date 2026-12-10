@@ -1,7 +1,0 @@
-{
-  "takes": "#exile_genomics:bee_box",
-  "key": "bee_species",
-  "capacity": 64,
-  "fold_at": 2,
-  "use": false
-}

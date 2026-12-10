@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/soul_lantern_hanging",
-  "textures": {
-    "particle": "exile_compat:block/snuffed/minecraft/soul_lantern",
-    "lantern": "exile_compat:block/snuffed/minecraft/soul_lantern"
-  }
-}

@@ -1,8 +1,0 @@
-Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./material_swatches_2_raw.png in the current directory and stop. Do not write code to draw it.
-
-A material sheet for hand-painted HD Minecraft entity textures: a 4 x 4 grid of sixteen square, seamless, tileable texture swatches, each exactly 256 x 256 pixels, the tiles touching edge to edge with no borders, gaps, labels or text. Painterly game-art style: soft shapes in clean clusters of 5 to 8 shades, crisp small details, light baked only faintly from the top left so each tile stays even overall and tiles cleanly; not photoreal, no noise, no blur. Each tile's pattern must be readable when shrunk to 32 x 32 pixels: bold, chunky detail, not fine grain.
-
-Row 1, left to right: coarse dark wool cloth (a heavy twill weave with a few darker darns and pulled threads); frayed grey rag (loose burlap weave with torn holes and hanging threads); worn leather (creased and scuffed, a few cracks and a stitched seam); packed earth (dirt packed hard with pebbles, a few roots and darker clods).
-Row 2: charred skin (cracked like dried mud into plates, the cracks dark); claw horn (keratin with long ridges running down it and a few chips); fired clay (a smooth clay plate with fine crazing and a few chips); grey felted wool (dense and matted, soft shapes, a few pills).
-Row 3: grass turf (a mat of short blades and clover, seen from above); oak wood grain (long straight grain with a knot); lump charcoal (glossy black chunks with cracked faces); twisted rope (diagonal strands).
-Row 4: short coarse fur (tufts lying one way); overlapping reptile scales; layered feathers; rough-hewn stone blocks with mortar joints.

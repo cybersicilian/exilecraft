@@ -1,5 +1,0 @@
-# Moved from HANDOFF.md Current state, 1 Dec 2026 (twelfth pass)
-
-Kept whole; HANDOFF.md was at its 60,000 character limit.
-
-2026-12-01: **Content tightened, two passes** ([#1403](https://github.com/cybersicilian/exilecraft/issues/1403); defaults in [design-calls-tightening-1201.md](docs/progression/design-calls-tightening-1201.md), numbers in [TIGHTENING.md](docs/progression/TIGHTENING.md)). Recipe holes about 250 to 0, content with no purpose 198 items, 73 mobs and 408 structures to 5, 0 and 5, undeclared seams 157 to 3 (the 3 and the 5 structures are Monster Expansion's, #1469). Collapsed: one kitchen (#1384), late-tech repeat machines (#1385), 24 recipes pick their metal by role (#1386), decor sets whole, Acts 2-9 tabs move every pillar. `regen.sh --check` now fails on a hole, `build.py` on an id in two families or a row a later glob reverses, `gen.py` on a tab missing a built pillar. Ian answered the calls by card: Cultural Delights' oven stays, chip, belt and spreader tiers stay as each act's grade, both sprinklers stay. Data only, not booted.

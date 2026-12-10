@@ -1,9 +1,0 @@
-# Current state moved from HANDOFF.md, 2026-12-03 (Act 9 models pass)
-
-Moved to keep the root handoff within its size budget. Status references describe the time they were written.
-
-2026-12-03: **The Splinter Matriarch refined by Ian's cards** ([03](docs/bosses/03-splinter-matriarch.md), DESIGN-CALLS; one commit with #2047's shatter and phase two and the limb core it needs (`Limbs`, `Parted`, `PartHooks`, `FrontierBoss.reel`); Frontier compiled against Core's and Commons' last good classes, since both were broken by other sessions' unfinished work at the time; GameTests not run, not seen in a client): her moves split by stance (web: volley, drop-bite, brood; walls and floor: pounce, venom, web shot, bite, brood), four legs gone drop her and keep her off web and walls until the shatter regrows them (`MatriarchBody.GRIP_LEGS`, shared `BossParts.mend` and `Limbs.regrow`; GameTest `fourLegsGoneDropHer`; #2096 closed as superseded), phase two the swarm's moves plus her bite; the arena, shatter payoff and Unbinding defaults confirmed.
-
-2026-12-03: **The alchemy scheme is drawn art and plays like Potion Craft** ([docs/alchemy-scheme.md](docs/alchemy-scheme.md); Ian: "Yes, build it" to [scheme-fine.png](docs/media/gui/alchemy-scheme/scheme-fine.png); compiled, not seen in a client). Its sheet, fog, pins, blots, tag, depth tube and all 177 effect icons (shared with the Ledger) are ChatGPT art fitted to the pack's ramps (`tools/gui/alchemy_scheme/`). The steered effect's field shows as a ring; from Alchemy 10 the queued path, ghosts of what is in your hand and curdle warnings. Ledger pages to match: [#2108](https://github.com/cybersicilian/exilecraft/issues/2108); icon crowding: [#2109](https://github.com/cybersicilian/exilecraft/issues/2109).
-
-2026-12-03: **The diegetic systems map** ([docs/diegetics-map.md](docs/diegetics-map.md)): every hands-on system, what feeds what, and ranked opportunities. Research only.

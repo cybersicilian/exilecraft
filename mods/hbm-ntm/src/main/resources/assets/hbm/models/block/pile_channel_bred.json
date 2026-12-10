@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "hbm:block/pile_channel_side",
-    "end": "hbm:block/pile_channel_bred"
-  }
-}

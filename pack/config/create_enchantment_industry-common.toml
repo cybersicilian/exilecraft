@@ -1,6 +1,0 @@
-# Exilecraft: only the keys the pack changes. Owner: the magic family (docs/progression/families/magic.md).
-[features]
-	[features.processing]
-		# One enchanting machine: the Blaze Enchanter. The classic one is a second way (rule 1). Same as the default,
-		# written so a mod update can't turn it back on.
-		"processing/classic_blaze_enchanter" = false

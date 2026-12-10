@@ -1,5 +1,0 @@
-# Moved from HANDOFF.md Current state, 1 Dec 2026 (seventeenth pass)
-
-Kept whole; HANDOFF.md was over its 60 KB limit.
-
-2026-12-01: **Places show as latitude, longitude and altitude** (Ian: "convert coordinates as far as display goes to latitude, longitude, altitude"; [docs/globe.md](docs/globe.md) § Coordinates; defaults in DESIGN-CALLS). Blocks stay the game's coordinates; F3 (vanilla and BetterF3), the Gravestone obituary, the Ledger's places and library finds, and both web maps read latitude (90° N at the Foundry to 90° S at the rim), longitude (0° due south of the Foundry, east positive) and metres above the layer's sea level. Every listed disc that follows the overworld's centre in `rings/dimensions.json` maps the sphere at its scale; others keep x, y, z. Rule `world/Geo` in exile-rules; frames published by Exile Wilderness (`GlobeFrames`) and synced by Exile Core (`geo/GeoFrames`). Compiled and unit-tested, not booted: [#1629](https://github.com/cybersicilian/exilecraft/issues/1629) client look; [#1630](https://github.com/cybersicilian/exilecraft/issues/1630) Ian: a true heading on F3, or keep the map's compass (default).

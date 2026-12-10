@@ -1,7 +1,0 @@
-{
-  "parent": "chipped:block/green_paper_lantern",
-  "textures": {
-    "0": "exile_compat:block/snuffed/chipped/lantern/green_paper_lantern",
-    "1": "exile_compat:block/snuffed/chipped/lantern/paper_lantern_bottom"
-  }
-}

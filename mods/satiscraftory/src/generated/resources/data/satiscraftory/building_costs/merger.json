@@ -1,9 +1,0 @@
-{
-  "buildingItemId": "manifold:merger",
-  "inputs": [
-    {
-      "amount": 1,
-      "itemId": "manifold:merger"
-    }
-  ]
-}

@@ -1,5 +1,0 @@
-# Create in the pack: only the keys the pack changes. The pack has no menus it doesn't need, and Create's settings are
-# the pack's: no Create config button on the title or pause screen (row 0 hides it).
-[client]
-	mainMenuConfigButtonRow = 0
-	ingameMenuConfigButtonRow = 0

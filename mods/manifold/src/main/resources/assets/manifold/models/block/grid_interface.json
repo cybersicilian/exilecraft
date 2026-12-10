@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "manifold:block/grid_interface_side",
-    "top": "manifold:block/grid_interface_top",
-    "bottom": "manifold:block/grid_interface_bottom"
-  }
-}

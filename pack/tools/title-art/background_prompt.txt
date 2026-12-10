@@ -1,8 +1,0 @@
-Use your image generation tool to create ONE image, then save the generated PNG into the current working directory as background_raw.png (copy it from wherever the tool stores it). Do nothing else; do not write code.
-
-Image: a wide landscape (16:9, as wide as the tool allows) title-screen background for a dark-fantasy survival Minecraft modpack called Exilecraft, whose motto is "into shadow we are cast". Blocky voxel world exactly in Minecraft's cubic block style, rendered like a moody cinematic screenshot with soft depth of field and drifting fog.
-- Deep blue dusk turning to night: a huge pale moon low on the left, a few streaks of falling stars, cold mist pooling in the valley.
-- Foreground left third: the mouth of an ancient half-buried stone-and-iron hall cut into a cliff, its great door open, a faint cold cyan glow from old cryo pods inside, a single warm lantern on a post at the threshold.
-- Foreground right third: a lonely frontier camp on a rocky ledge: a small campfire, a bedroll, a wooden crate, a pickaxe leaning on a rock, the campfire light the only warm colour in the scene. No people, no characters, no animals.
-- Middle: a dark winding path down into a valley of black spruce and dead trees, a still river reflecting the moon, ruined towers on far ridges, distant jagged mountains.
-- Composition: keep the upper-middle of the frame mostly open sky (a logo will sit there), and keep the center of the frame calm and darker (menu buttons will sit there). No text, no logo, no UI, no watermark.

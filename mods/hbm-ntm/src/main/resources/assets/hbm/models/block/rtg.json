@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "hbm:block/rtg",
-    "top": "hbm:block/rtg_top",
-    "bottom": "hbm:block/rtg"
-  }
-}

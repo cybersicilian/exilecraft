@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "chemlib:nitric_acid",
-      "required": false
-    }
-  ]
-}

@@ -1,7 +1,0 @@
-# Exilecraft: only the keys the pack changes; NeoForge fills in the rest with Steam 'n' Rails' defaults.
-# Owner: vehicles family (docs/progression/families/vehicles.md).
-[realism]
-	# Trains burn fuel (Ian's rule: vehicle fuel comes from the one fuel table, exile/fuels). Solid fuel in a
-	# train's chests or barrels burns for its furnace time, which Exile Core sets from the fuel table; liquid fuel
-	# in fuel tanks reads railways_liquid_fuel data (hook: derive it from exile/fuels in MJ).
-	realisticTrains = true

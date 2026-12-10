@@ -1,5 +1,0 @@
-# Mystical Agradditions, pack values only (ledger: docs/progression/ledger/nature.csv). NeoForge fills in the rest.
-
-[General]
-	# One dragon scale, Tinkers' (rule 1, #1403): Agradditions' own scale is merged into it, so the dragon drops none.
-	dragonScalesAmount = 0

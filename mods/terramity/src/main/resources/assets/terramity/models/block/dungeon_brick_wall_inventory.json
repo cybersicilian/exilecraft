@@ -1,8 +1,0 @@
-{
-  "parent": "block/wall_inventory",
-  "textures": {
-    "wall": "terramity:block/dungeon_bricks",
-    "particle": "terramity:block/dungeon_bricks"
-  },
-  "render_type": "solid"
-}

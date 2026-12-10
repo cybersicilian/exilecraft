@@ -1,5 +1,0 @@
-{
-  "_comment": "Miner Mk.1: Satisfactory's 5 MW at the pack's 10 kW per Satisfactory MW (#35). Pollution: air units per minute of mining into Exile Core's model (a lit furnace is 2).",
-  "power_w": 50000,
-  "pollution_per_minute": 1
-}

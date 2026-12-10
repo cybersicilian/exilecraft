@@ -1,6 +1,0 @@
-{
-  "takes": "#exile_genomics:packetable",
-  "key": "item",
-  "capacity_stacks": 4,
-  "fold_at": 2
-}

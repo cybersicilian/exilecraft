@@ -1,9 +1,0 @@
-{
-  "feature": "terramity:igneostone_patches",
-  "placement": [
-    { "type": "minecraft:count", "count": 24 },
-    { "type": "minecraft:in_square" },
-    { "type": "minecraft:height_range", "height": { "type": "minecraft:uniform", "min_inclusive": { "absolute": -60 }, "max_inclusive": { "absolute": 48 } } },
-    { "type": "minecraft:biome" }
-  ]
-}

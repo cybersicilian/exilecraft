@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/block_of_amethyst",
-    "particle": "terramity:block/block_of_amethyst"
-  },
-  "render_type": "solid"
-}

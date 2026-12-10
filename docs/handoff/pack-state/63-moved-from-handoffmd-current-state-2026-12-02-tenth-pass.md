@@ -1,7 +1,0 @@
-Entries moved out of `HANDOFF.md` § Current state to keep the hand-off under its size limit. They were true when written.
-
-2026-12-02: **Icons before words, first part** ([#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): all 61 exile_tinkers modifiers have their own icon (`tools/textures/modifier_icons.py`), and the Ledger's Self page and stat cards show icons and figures. No full build yet: `:exile-core` did not compile with another session's `LookKit` edits in the checkout; the three changed classes compile alone. No client look.
-
-2026-12-02: **Characters no longer start at Exploration 20 to 25** (Ian; e73cb79d; [worldgen.md](docs/worldgen.md) § Exploration XP). The region and land that hold the world spawn are recorded and credited but train nothing. Wilderness's 200 tests pass, with Core's last good classes: Core doesn't compile while the Look page edits are in the tree. Not booted or installed. The next finds are still worth up to 18 levels each: [#1734](https://github.com/cybersicilian/exilecraft/issues/1734).
-
-2026-12-02: **MineTorio's hand crafting is gone** (Ian; [factory-sim.md](docs/progression/families/factory-sim.md)): Exile Compat (`MINETORIO_NO_HAND_CRAFTING`) drops its G key from Controls and unbinds it, and leaves its tab out of the row beside the inventory. Exile Compat compiles against Core's last good classes (Core itself is held up by the Look page edits); not booted or installed, the look is a box on [#1335](https://github.com/cybersicilian/exilecraft/issues/1335).

@@ -1,7 +1,0 @@
-{
-  "parent": "chipped:block/jungle_wall_torch",
-  "textures": {
-    "particle": "exile_compat:block/snuffed/chipped/torch/jungle_torch",
-    "torch": "exile_compat:block/snuffed/chipped/torch/jungle_torch"
-  }
-}

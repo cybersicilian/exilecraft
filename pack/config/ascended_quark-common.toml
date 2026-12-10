@@ -1,5 +1,0 @@
-# Ascended Quark: only the keys the pack changes; Zeta fills in every other key.
-# No popup in chat telling the player about the "aq" menu when a character spawns in (Ian, 2026-12-09).
-
-[general]
-	"Enable Onboarding" = false

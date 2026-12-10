@@ -1,7 +1,0 @@
-Use your built-in image generation tool (image_gen) once to make ONE square PNG, then copy the generated file to ./mana_prism.png in this folder. Do not write code to draw it.
-
-The picture: ONE square Minecraft-style block texture, centred on a flat pure magenta (#FF00FF) background with a wide magenta margin all round, no labels, no text, no border.
-
-Style: a vanilla Minecraft 16x16 block texture, drawn as large crisp flat square pixels (exactly 16 pixels across and 16 down), 5 to 7 flat shades, light from the top left, clumpy hand-placed pixels, no gradients, no dithering, no blur, no outline round the square, the texture runs to all four edges of its square.
-
-What it is: the long side of a cut sapphire crystal prism, for the faces of tall pointed crystal points (like vanilla amethyst, but its own). Four long flat facets run straight from top to bottom as vertical bands, each band 3 to 5 pixels wide: the leftmost band pale ice blue (the lit edge), the next two mid sapphire blue, the rightmost deep navy (the shadowed edge). A single one-pixel bright white-blue line runs down the seam between the first and second band. Inside the bands, a few single pale blue-white specks like stars in a night sky, and one short diagonal glint near the top. Smooth, glassy and clean: big flat areas of colour, not a busy pattern.

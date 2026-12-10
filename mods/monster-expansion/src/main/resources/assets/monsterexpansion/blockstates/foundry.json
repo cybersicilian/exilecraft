@@ -1,8 +1,0 @@
-{
-  "variants": {
-    "facing=east": { "model": "monsterexpansion:block/foundry_front", "y": 90 },
-    "facing=north": { "model": "monsterexpansion:block/foundry_front" },
-    "facing=south": { "model": "monsterexpansion:block/foundry_front", "y": 180 },
-    "facing=west": { "model": "monsterexpansion:block/foundry_front", "y": 270 }
-  }
-}

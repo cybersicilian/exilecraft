@@ -1,6 +1,0 @@
-{
-  "parent": "chipped:block/white_paper_lantern_hanging",
-  "textures": {
-    "0": "exile_compat:block/snuffed/chipped/lantern/white_paper_lantern"
-  }
-}

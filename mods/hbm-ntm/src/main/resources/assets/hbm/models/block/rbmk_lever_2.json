@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "hbm:block/rbmk_lever_2",
-    "side": "hbm:block/rbmk_panel_side",
-    "top": "hbm:block/rbmk_panel_side"
-  }
-}

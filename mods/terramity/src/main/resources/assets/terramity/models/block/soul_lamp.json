@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/soul_lamp",
-    "particle": "terramity:block/soul_lamp"
-  },
-  "render_type": "solid"
-}

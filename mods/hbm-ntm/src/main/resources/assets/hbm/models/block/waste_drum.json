@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "hbm:block/waste_drum_side",
-    "end": "hbm:block/waste_drum_top"
-  }
-}

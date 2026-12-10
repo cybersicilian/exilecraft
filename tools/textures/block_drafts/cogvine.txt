@@ -1,7 +1,0 @@
-Use your built-in image generation tool (image_gen) once to make ONE landscape 1536x512 PNG, then copy the generated file to ./cogvine.png in the current directory and stop. Do not write code to draw it.
-
-Three Minecraft block textures side by side, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel a solid square block about 30 px wide, no detail smaller than one block), in Mojang's vanilla style like the vanilla vine, glow lichen and moss carpet textures: light from the top left, 3 to 5 flat shades per material, no gradients, no dithering, no outline round the tile. Each tile is a mat lying flat on the ground seen from directly above, with gaps where the floor shows through: draw those gaps as flat pure magenta #FF00FF. Flat pure magenta #FF00FF also between the three tiles. No text, labels or grid lines.
-Left to right, the same plant in three stages, each tile designed to tile seamlessly with itself:
-1. SPROUT: a few thin pale yellow-green shoots and tiny curled tendrils scattered on the floor, mostly magenta gaps (about 25% covered).
-2. GROWN: a dense dark green tangle of looping vines (about 70% covered) with three or four small copper-orange cogwheels (each 3x3 blocks with a dark hub) caught in it, and a few pale leaf tips.
-3. BURNING: the same tangle as GROWN but charred black-brown, with bright orange and yellow embers glowing along the vines and the cogs glowing red-hot.

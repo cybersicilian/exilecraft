@@ -1,9 +1,0 @@
-# Applied Energistics 2: only the keys the pack changes (#2394, Ian 2026-12-05: "AE2 should also be more expensive").
-# AE2 helps logistics through interfaces and packagers onto Create belts; it is never the pipe network.
-[general]
-	# Strict channels: 8 per cable, 32 per dense cable. Never INFINITE, never the X2-X4 modes; a big network is planned.
-	channels = "DEFAULT"
-
-[powerRatios]
-	# A running cost: every device draws four times its idle power, so a large network needs its own power plant.
-	usageMultiplier = 4.0

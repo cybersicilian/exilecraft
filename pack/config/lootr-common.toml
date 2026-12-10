@@ -1,6 +1,0 @@
-# Exile (#936): the End ship's elytra frame becomes a Lootr chest that rolls lootr:chests/elytra (a wing membrane per
-# player) instead of a Lootr item frame, which hard-codes an elytra. The elytra is cut; wings are Exile Tinkers'.
-# Other keys are Lootr's defaults (NeoForge fills them in).
-[conversion]
-	convert_elytras_to_chests = true
-	convert_elytras_to_item_frames = false

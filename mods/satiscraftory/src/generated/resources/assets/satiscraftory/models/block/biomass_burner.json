@@ -1,6 +1,0 @@
-{
-  "parent": "satiscraftory:block/particle_only",
-  "textures": {
-    "particle": "satiscraftory:block/biomass_burner"
-  }
-}

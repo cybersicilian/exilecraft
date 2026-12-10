@@ -1,8 +1,0 @@
-# Exilecraft (create-core): only the keys the pack changes.
-# The cobblestone generator is the one infinite source allowed before Act 7 (progression rule 5). Stone is just
-# cooked cobble, so it stays; basalt (a Nether material, Act 4), limestone and scoria would be more infinite stone.
-[common]
-	[common.generatorsEnabled]
-		basaltGeneratorEnabled = false
-		limestoneGeneratorEnabled = false
-		scoriaGeneratorEnabled = false

@@ -1,6 +1,0 @@
-{
-  "parent": "neoforge:item/bucket",
-  "loader": "neoforge:fluid_container",
-  "fluid": "hbm:hydrogen_fluoride",
-  "apply_tint": true
-}

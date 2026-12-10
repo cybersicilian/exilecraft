@@ -1,5 +1,0 @@
-Entries moved out of `HANDOFF.md` § Current state to keep the hand-off under its size limit. They were true when written.
-
-2026-12-02: **First Aid's knockdown rules popup is off** (Ian; 5b80a196, [#1259](https://github.com/cybersicilian/exilecraft/issues/1259)): Exile Core cancels it as it opens. The class compiles; a full `:exile-core:build` waits on the Look page edits in the tree, and the playtest install (da34b6c2) still shows the popup until it is rebuilt.
-
-2026-12-02: **Plain words on the creation sheet and in the Ledger** (Ian: "slop everywhere"; 070e69f9; rule in [feedback.md](docs/feedback.md) § Plain words). Species, flaws, kits, page labels, Notes, skill pages and the bestiary (Core, Frontier, Legends) are rewritten. Skill pages print `tools/skills/player_text.json`, not the docs' notes; the generators stop on a design note. 82 bestiary pages had lost their language lines and printed raw keys; restored. **No Gradle build passed:** it stopped in the Look page's files, half-changed by another session; our three Java files compile alone. Not booted ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).

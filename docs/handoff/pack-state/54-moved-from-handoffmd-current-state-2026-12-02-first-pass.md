@@ -1,9 +1,0 @@
-# Moved from HANDOFF.md Current state, 2 Dec 2026 (first pass)
-
-Entries moved out of `HANDOFF.md` § Current state to keep the hand-off under its size limit. They were true when written.
-
-2026-12-01: **Player ties and epithets** ([exile-ai.md](docs/exile-ai.md) § Relationships, Built; [#1696](https://github.com/cybersicilian/exilecraft/issues/1696) closed; unit-tested, no game). Pure rules in `libs/exile-rules` `story`: `Bonds.after` reads a player's ties off the ending they chose (friend, rival, nemesis, sworn; an oath broken is a deed), `Renown` gives the one epithet their deeds earn (only a weightier one replaces it; figures read it by `TraitTag`s), and `Director.planFor` casts the figures they know. Nothing in game keeps them yet: [#1716](https://github.com/cybersicilian/exilecraft/issues/1716).
-
-2026-12-01: **One pace** ([#1718](https://github.com/cybersicilian/exilecraft/issues/1718)) and **riches** ([#1719](https://github.com/cybersicilian/exilecraft/issues/1719)), from RimWorld; unit-tested, not booted ([exile-ai.md](docs/exile-ai.md) § The pace). A town's one tension, in seen days, holds raids and invasions inside a rest (rules `story/Pacing`, glue Legends `pace/`); a hoard draws raiders (`ThreatPressure.WEALTH`), a hurt town is eased, and a raid's Chronicle line says what drew it. Still to ask the pace: #1698, #1662, #1694. Next [#1720](https://github.com/cybersicilian/exilecraft/issues/1720) breaks, then #1721 (after #1421).
-
-2026-12-01: **Skald, the quest language** ([docs/quest-script.md](docs/quest-script.md); design only). Quests, triggers, conditions, cues and localized patches in one language, checked by Curve. Epic [#1722](https://github.com/cybersicilian/exilecraft/issues/1722), first step [#1723](https://github.com/cybersicilian/exilecraft/issues/1723). P0 is next. § Variety gives every questline a tone and a tenor, with guards against repeats ([#1729](https://github.com/cybersicilian/exilecraft/issues/1729)).

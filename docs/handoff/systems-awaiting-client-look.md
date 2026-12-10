@@ -1,5 +1,0 @@
-# Systems built earlier, waiting on a client look
-
-Moved out of HANDOFF.md's Current state on 2026-11-29 to keep it within its 60 KB limit. Still true as of that date.
-
-Exile Core skills, meals, room scan and XP multiplier ([#5](https://github.com/cybersicilian/exilecraft/issues/5)); coins and the shop (#502); townsfolk, merchants and shopkeepers (#452), with core trades, Terraria-style likes, a Terraria-style talk box (their line and Shop / verb / Happiness / Close buttons; Exile Core `cue/Talk`) and specialists' own verbs as its buttons (`mods/exile-commons/docs/specialists.md`); invasions and the Command Post (#421, #422); magic as *The Resonant Art* (#384), Spellcraft's Core slices (#528), circles and the deck runtime on a test wand (#552); ammo stores and turrets (#477-#479); weather (#480, #510, #511); room climate (#436); irrigation (#475); kill cam (#441); energy wires and redstone on electricity (#405-#408; the Exile Core rebuild, #1252). The aesthetic pass redrew our textures to one palette (`tools/textures/`); in-game look #586, then #585, #587. Combat classes and 30 skills are drafted in docs (#547, #548).

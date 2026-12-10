@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/mossy_dungeon_bricks",
-    "particle": "terramity:block/mossy_dungeon_bricks"
-  },
-  "render_type": "solid"
-}

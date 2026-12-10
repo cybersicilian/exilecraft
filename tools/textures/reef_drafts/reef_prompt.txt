@@ -1,7 +1,0 @@
-Use your image generation tool once to draw one 1024x1024 sheet and save it as reef_draft.png in the current folder. Do nothing else.
-The sheet: flat #00FF00 background, an even 2 by 2 grid, one object a cell, centred, none touching, no text.
-Minecraft-style pixel art, as if each were a 16x16 texture drawn by Mojang and enlarged with hard square pixels. Light from the top left, 4 to 6 clear shades a material, clean clusters, one-pixel darker rim. No gradients, dithering, noise or blur.
-1. Sea anemone, side view, standing on the bottom edge: a short fat cream column with a full crown of thick rounded tentacles, warm tan with pale pink tips.
-2. Sea fan (gorgonian coral), side view, standing on the bottom edge: a flat branching lattice fan in deep violet with lighter violet edges and clear gaps.
-3. Sea urchin, seen from the side: a round dark purple-black ball with thick spines standing out all round, a few lighter purple spine highlights.
-4. Urchin roe, food item icon: five plump golden-orange tongues in a shallow broken dark purple urchin shell half.

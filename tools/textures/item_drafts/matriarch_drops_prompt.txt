@@ -1,8 +1,0 @@
-Use your built-in image generation tool (image_gen) once to make ONE landscape 1536x1024 PNG, then copy the generated file to ./matriarch_drops_raw.png in the current directory and stop. Do not write code to draw it.
-
-The attached image is the style guide: follow its drawing style. Draw three Minecraft item icons in that style, each drawn ON A 16x16 PIXEL GRID and enlarged: every sprite pixel is one hard square block, so each icon is about 16 blocks across, and no detail is smaller than one block. One whole object by itself per cell, bold silhouette filling about 85% of its cell's width, a one-block near-black outline, light from the top left, 3 or 4 flat shades per material, no gradients, no dithering, no noise. Few, big details: anything that must read is at least 2 blocks wide. A long thin thing lies on the diagonal.
-Flat pure magenta #FF00FF background everywhere, no grid lines, labels, text or shadows. 3 columns by 1 row, every icon centred in its own equal cell, none touching a neighbour.
-Icons, left to right:
-1. Splinter Core: a cluster of three dark violet glass shards growing from one point, like a small geode heart, a pale lilac glowing seam down the middle shard and two short white hum-lines either side of it.
-2. Shardglass: a single long jagged shard of smoky dark violet glass, near-black at its base fading to pale lilac at its tip, a white glint top left, lying on the diagonal tip up-right.
-3. Splinter Fang: a curved spider fang, glossy dark violet chitin at the root, turning to clear lilac glass toward a sharp tip, lying on the diagonal tip up-right.

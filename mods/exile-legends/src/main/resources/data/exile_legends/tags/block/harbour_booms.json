@@ -1,9 +1,0 @@
-{
-  "values": [
-    "minecraft:chain",
-    {"id": "dustydecorations:giant_chain", "required": false},
-    {"id": "dustydecorations:wooden_buoys", "required": false},
-    {"id": "dustydecorations:glass_buoy", "required": false},
-    {"id": "dustydecorations:small_glass_buoys", "required": false}
-  ]
-}

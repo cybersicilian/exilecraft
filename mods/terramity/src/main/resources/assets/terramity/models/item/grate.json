@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "terramity:item/grateitem"
-  },
-  "render_type": "translucent"
-}

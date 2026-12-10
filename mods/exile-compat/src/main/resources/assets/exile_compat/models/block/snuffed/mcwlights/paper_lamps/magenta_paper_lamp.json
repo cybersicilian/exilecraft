@@ -1,8 +1,0 @@
-{
-  "parent": "mcwlights:block/paper_lamps/magenta_paper_lamp",
-  "textures": {
-    "0": "exile_compat:block/snuffed/mcwlights/magenta_paper_top",
-    "1": "exile_compat:block/snuffed/mcwlights/magenta_paper_side",
-    "particle": "exile_compat:block/snuffed/mcwlights/magenta_paper_top"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "mcwlights:block/bell_wall_lantern",
-  "textures": {
-    "0": "exile_compat:block/snuffed/mcwlights/bell_lantern",
-    "particle": "exile_compat:block/snuffed/mcwlights/bell_lantern"
-  }
-}

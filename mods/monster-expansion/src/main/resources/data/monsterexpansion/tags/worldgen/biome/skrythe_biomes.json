@@ -1,7 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {"id": "exile_wilderness:gale_isle", "required": false},
-    {"id": "exile_wilderness:sky_isle", "required": false}
-  ]
-}

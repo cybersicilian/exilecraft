@@ -1,9 +1,0 @@
-{
-  "parent": "quark:block/paper_lantern",
-  "textures": {
-    "particle": "exile_compat:block/snuffed/quark/paper_lantern_side",
-    "side": "exile_compat:block/snuffed/quark/paper_lantern_side",
-    "bottom": "exile_compat:block/snuffed/quark/paper_lantern_top_bottom",
-    "inside": "exile_compat:block/snuffed/quark/paper_lantern_inside"
-  }
-}

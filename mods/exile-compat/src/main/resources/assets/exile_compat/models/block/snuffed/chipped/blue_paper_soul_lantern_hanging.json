@@ -1,7 +1,0 @@
-{
-  "parent": "chipped:block/blue_paper_soul_lantern_hanging",
-  "textures": {
-    "0": "exile_compat:block/snuffed/chipped/soul_lantern/blue_paper_soul_lantern",
-    "particle": "exile_compat:block/snuffed/chipped/lantern/paper_lantern_bottom"
-  }
-}

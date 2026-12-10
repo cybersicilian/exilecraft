@@ -1,6 +1,0 @@
-build/
-.gradle/
-run/
-dist/
-.idea/
-*.iml

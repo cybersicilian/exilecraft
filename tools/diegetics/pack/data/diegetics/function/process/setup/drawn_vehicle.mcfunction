@@ -1,3 +1,0 @@
-# Builds exile_core:drawn_vehicle before the player; called by process/drawn_vehicle turned to their heading.
-$setblock ^-2 ^0 ^2 minecraft:chest[facing=$(toward)]
-summon exile_core:wheelbarrow ^0 ^0 ^3

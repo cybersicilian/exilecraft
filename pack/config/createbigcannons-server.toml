@@ -1,7 +1,0 @@
-# Exilecraft: only the keys the pack changes; NeoForge fills in the rest with Create Big Cannons' defaults.
-# Owner: vehicles family (docs/progression/families/vehicles.md).
-[munitions]
-	[munitions.chunkloading]
-		# One chunk-loading system: towns and Outpost Deeds (redundancy audit). Shells and smoke clouds don't load chunks.
-		projectilesCanChunkload = false
-		smokeCloudsCanChunkload = false

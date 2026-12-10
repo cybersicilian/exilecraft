@@ -1,8 +1,0 @@
-{
-  "entity": "exile_legends:wanderer",
-  "kind": "monster",
-  "act": 2,
-  "habitat": ["minecraft:overworld"],
-  "lore": "exile_legends.bestiary.wanderer.lore",
-  "behaviour": "exile_legends.bestiary.wanderer.behaviour"
-}

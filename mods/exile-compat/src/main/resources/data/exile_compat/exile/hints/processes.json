@@ -1,9 +1,0 @@
-{
-  "_note": "How-to cards for this mod's hand-worked blocks (docs/feedback.md, \"How a process is taught\"); tools/pack-audit/howto_coverage.py lists blocks still without one.",
-  "snuffed": {
-    "trigger": "look",
-    "match": "exile_compat:snuffed/*",
-    "text": "exile_compat.hint.process.snuffed",
-    "tooltip": true
-  }
-}

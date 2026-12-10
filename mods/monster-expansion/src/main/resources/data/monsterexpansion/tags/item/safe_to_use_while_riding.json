@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "monsterexpansion:guidebook",
-    "minecraft:writable_book",
-    "minecraft:written_book"
-  ]
-}

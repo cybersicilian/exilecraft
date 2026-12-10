@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "oritech:block/laser_mirror_front",
-    "side": "oritech:block/laser_mirror_side",
-    "top": "oritech:block/laser_mirror_side",
-    "particle": "oritech:block/laser_mirror_side"
-  }
-}

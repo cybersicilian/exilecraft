@@ -1,8 +1,0 @@
-# Exilecraft (create-core): only the keys the pack changes.
-[feature_categories]
-	# Copycats are Create's own panel and step plus Copycats+ (decor family); Create: Connected's set duplicates
-	# them, and its migration options carry any placed ones over to Copycats+.
-	copycats = false
-[features]
-	# Create Encased makes the brass gearbox (one per casing); Connected's is the same block.
-	brass_gearbox = false

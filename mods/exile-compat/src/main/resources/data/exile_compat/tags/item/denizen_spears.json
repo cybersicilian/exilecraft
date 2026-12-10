@@ -1,8 +1,0 @@
-{
-  "_comment": "What an Undergarden Denizen may hold to throw spears (DenizenSpears, DenizenSpearGoalMixin). The pack gives them Tinkers' javelin (undergarden/tinkering/mob_equipment/denizen.json).",
-  "replace": false,
-  "values": [
-    {"id": "undergarden:spear", "required": false},
-    {"id": "tconstruct:javelin", "required": false}
-  ]
-}

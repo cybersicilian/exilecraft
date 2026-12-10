@@ -1,7 +1,0 @@
-# Exilecraft (#608): Perception's module switches.
-# Off: its chromatic aberration (explosions, dragon, warden) goes through OctoLib's post chain, which blends with the
-# framebuffer's alpha. The game clears that to 0, so the screen goes black while the effect runs. Shake and trails stay.
-enabledChromaticAberrationModule: false
-enabledExtendedConfigs: false
-enabledShakesModule: true
-enabledTrailsModule: true

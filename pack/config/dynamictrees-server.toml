@@ -1,4 +1,0 @@
-# Exilecraft: the world's pace (docs/pacing.md). Only changed keys; NeoForge fills the rest.
-[trees]
-	# Trees grow three times slower than Dynamic Trees' own default of 0.5, matching crops.
-	treeGrowthMultiplier = 0.167

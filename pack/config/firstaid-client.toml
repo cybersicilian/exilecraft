@@ -1,8 +1,0 @@
-# Exilecraft (#283, #80): First Aid New's client settings. Only the keys the pack changes.
-# Exile Core's HUD plate draws the body figure, the downed countdown and medicine states, and hides First Aid's own
-# overlay layers (hud/client/HudPlate.HIDDEN; the status text through a compat mixin), so these say the same.
-[Overlay]
-	# The plate's figure replaces First Aid's body overlay.
-	overlayMode = "OFF"
-	# Vanilla's hearts stay hidden; the plate's health bar replaces them.
-	vanillaHealthBarMode = "HIDE"
