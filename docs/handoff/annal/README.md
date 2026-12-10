@@ -177,7 +177,8 @@ laws it must tag. Tick boxes as you land work.
 - [x] `annald` (`libs/annal/crates/annald`): one process per world, serving its log over a Unix socket (append, seal, head, streamed rows, snapshot, branch, checkout, audit, stop), a thread per connection, with a Rust client. Tested end to end: two clients, a re-roll over the wire, a restart.
 - [x] Batched appends (`Log::append_batch`, `log.append_batch`): one write and one wait for the disk. 1,000 rows over the socket in 5.9 ms, against 27 s one at a time. A crash may keep a batch's first rows without its last (3,000 seeded cases), so a batch that must stand or fall together ends with a row saying it is whole: that row is the T2 schema's to define (U5).
 - [ ] Still to come in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): the rules (`libs/exile-sim/rules`, needs Ian's word to build), sidecar start and stop, loopback TCP, reads by segment.
-- [ ] `annal-jvm`: the Java client, plus the in-process engine (Chicory) as fallback.
+- [x] The Java client (`libs/annal/jvm/AnnalClient.java`, plain Java 21, no libraries): canonical values, BLAKE3 for frame tags, frames, calls with streamed parts, over a Unix-domain socket. `jvm/client.sh` starts the real daemon and runs the client's check through it: 301 rows written and read back, then the Python reader reads the folder. Passed 2026-12-10.
+- [ ] `annal-jvm` as a module the mods use: the client packaged into Exile Core's build, and the in-process engine (Chicory, `jvm/Bench.java`) behind the same calls as fallback. Needs a Gradle build: Ian's word.
 - [ ] Identity: a signing key per world in the save; signed deed batches; owner token sees all, players nothing by default.
 - [ ] Migration step 1: export every SpacetimeDB table to an import bundle; the import makes a branch whose first events assert the imported state, with provenance.
 - [ ] Migration step 2: dual-run. The game sends every deed to both systems and compares a digest per pack each turn; compare only turns after the import (JSON-damaged values before it).
@@ -272,7 +273,7 @@ campaign runs with no Exilecraft content.
 
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the O(change) snapshot update ([#3183](https://github.com/cybersicilian/exilecraft/issues/3183)), the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: belts, fluids and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), medium), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
-- Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): the Java client (`annal-jvm`: canonical values, BLAKE3 tags, frames), then reads by segment. Medium. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
+- Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): reads by segment, loopback TCP, sidecar start and stop. Small-medium each. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
 - Blocked: U4 on U1-U3; everything after on U4.
@@ -281,6 +282,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: the plain-Java client landed and passed against the running daemon (`jvm/client.sh`).
 - 2026-12-10: batched appends landed (store 19 tests, daemon 1 test pass).
 - 2026-12-10: `annald` landed: the kernel over a Unix socket with a client; end-to-end test passes (1 test, 27 s: one disk sync per append).
 - 2026-12-10: U0's speed measured back to back at load ~20: about 4x-5x, stop rule not tripped. `annal-proto` landed (4 tests pass).
