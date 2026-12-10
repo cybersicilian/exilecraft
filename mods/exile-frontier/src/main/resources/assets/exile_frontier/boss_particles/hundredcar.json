@@ -1,0 +1,55 @@
+{
+ "_doc": "The Hundredcar's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): its own spoil, rubble flecked with safety orange off its crown and its cars; the ruby beam its lenses charge and fire; sparks off a straining coupling; and the dust its crest throws as it breaches. Each is exile_frontier:hundredcar/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/hundredcar/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/hundredcar.particles.txt and written by tools/textures/boss_particles.py. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "hundredcar",
+  "hundredcar_car"
+ ],
+ "particles": {
+  "spoil": {
+   "_doc": "A clod of its own spoil, flecked with safety orange: thrown off the crown and the hoppers, it falls and lies.",
+   "frames": 3,
+   "pick": "random",
+   "life": [24, 40],
+   "size": [0.08, 0.14],
+   "alpha": [1, 1, 1, 0],
+   "gravity": 0.03,
+   "friction": 0.96,
+   "collide": true,
+   "far": true
+  },
+  "lens_beam": {
+   "_doc": "A bead of a lens's beam: deep red with a white core, it swells and closes where the beam runs.",
+   "frames": 3,
+   "pick": "age",
+   "life": [6, 10],
+   "size": [0.1, 0.16],
+   "alpha": [1, 1, 0.8, 0],
+   "gravity": 0.0,
+   "friction": 0.8,
+   "glow": true,
+   "far": true
+  },
+  "coupling_spark": {
+   "_doc": "An amber spark off a coupling under strain or a car's lamp as it gutters.",
+   "frames": 2,
+   "pick": "age",
+   "life": [6, 12],
+   "size": [0.05, 0.1],
+   "alpha": [1, 1, 0.6, 0],
+   "gravity": 0.03,
+   "friction": 0.9,
+   "glow": true
+  },
+  "crest_dust": {
+   "_doc": "Dust thrown up where its crest breaks the ground: a pale puff that spreads and settles.",
+   "frames": 2,
+   "pick": "age",
+   "life": [20, 34],
+   "size": [0.14, 0.24],
+   "alpha": [0.9, 0.9, 0.6, 0],
+   "gravity": 0.002,
+   "friction": 0.9,
+   "far": true
+  }
+ }
+}
