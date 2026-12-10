@@ -96,7 +96,9 @@ mod tests {
         assert_ne!(digest(a.dir()).unwrap(), run(2027, 10_000, 512).unwrap());
         assert_eq!(a.next_seq(), 10_000);
         assert_eq!(a.segments().len(), 19);
-        println!("fixture digest (seed 2026, 10000 events, seal every 512): {}", digest(a.dir()).unwrap().hex());
+        // The digest U0 compared natively and as WebAssembly inside the JVM. It moves only when the byte format or
+        // the fixture changes: allowed before the waist freezes at the end of U1, never after.
+        assert_eq!(digest(a.dir()).unwrap().hex(), "68a7d52f3345b5bebf9de7db145133a78ddaaea252fc04536598cd0bdbb5a158");
         let sealed: usize = a.segments().iter().map(|s| a.dir().files[&s.file()].len()).sum();
         println!("sealed bytes per row: {:.2}", sealed as f64 / (19.0 * 512.0));
         assert_eq!(merge_checksum(1, 8, 1000), merge_checksum(1, 8, 1000));

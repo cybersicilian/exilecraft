@@ -30,6 +30,8 @@ pub struct Log<D: Dir> {
     segments: Vec<SegRef>,
     hot: Vec<Row>,
     next_seq: u64,
+    /// Set when a write failed: what is on disk is no longer known, so the log refuses writes until reopened.
+    poisoned: bool,
 }
 
 fn manifest_bytes(segments: &[SegRef]) -> Vec<u8> {
@@ -98,14 +100,16 @@ impl<D: Dir> Log<D> {
             dir.write_atomic(TAIL, &kept)?;
         }
         let next_seq = next_seq + hot.len() as u64;
-        Ok(Log { dir, segments, hot, next_seq })
+        Ok(Log { dir, segments, hot, next_seq, poisoned: false })
     }
 
     /// Appends one event and returns its sequence number. The row is in the tail before this returns.
     pub fn append(&mut self, kind: u32, time: u32, precision: u8, roles: Vec<(u32, u64)>, causes: Vec<u64>, payload: Vec<u8>) -> Res<u64> {
+        self.usable()?;
         let row = Row { seq: self.next_seq, kind, time, precision, roles, causes, payload };
         row.check()?;
-        self.dir.append(TAIL, &tail::frame(&row))?;
+        let wrote = self.dir.append(TAIL, &tail::frame(&row));
+        self.guard(wrote)?;
         self.hot.push(row);
         self.next_seq += 1;
         Ok(self.next_seq - 1)
@@ -114,17 +118,30 @@ impl<D: Dir> Log<D> {
     /// Seals the tail's rows into a segment. The segment is written first, then the manifest, then the tail is
     /// cleared: a crash between any two leaves a log that opens to the same rows.
     pub fn seal(&mut self) -> Res<Option<Hash>> {
+        self.usable()?;
         if self.hot.is_empty() {
             return Ok(None);
         }
         let bytes = segment::seal(self.head(), &self.hot)?;
         let seg = SegRef { id: Hash::of(&bytes), first_seq: self.hot[0].seq, count: self.hot.len() as u64 };
-        self.dir.write_atomic(&seg.file(), &bytes)?;
+        let wrote = self.dir.write_atomic(&seg.file(), &bytes);
+        self.guard(wrote)?;
         self.segments.push(seg);
-        self.dir.write_atomic(MANIFEST, &manifest_bytes(&self.segments))?;
-        self.dir.write_atomic(TAIL, &[])?;
+        let wrote = self.dir.write_atomic(MANIFEST, &manifest_bytes(&self.segments));
+        self.guard(wrote)?;
+        let wrote = self.dir.write_atomic(TAIL, &[]);
+        self.guard(wrote)?;
         self.hot.clear();
         Ok(Some(seg.id))
+    }
+
+    fn usable(&self) -> Res<()> {
+        if self.poisoned { Err(StoreError::Io("a write failed; reopen the log".into())) } else { Ok(()) }
+    }
+
+    fn guard(&mut self, wrote: Res<()>) -> Res<()> {
+        self.poisoned |= wrote.is_err();
+        wrote
     }
 
     /// The id of the last sealed segment: it vouches for every sealed row.

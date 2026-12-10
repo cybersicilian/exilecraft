@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 pub mod dir;
+pub mod fault;
 pub mod fixture;
 pub mod log;
 pub mod row;

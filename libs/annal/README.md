@@ -1,0 +1,43 @@
+# Annal
+
+A layered worldbuilding engine: a deterministic world record, a simulation runtime, setting-free packs, a factory
+module and a host with no hosted database. Exilecraft is one content pack on top. The plan and hand-off are
+[docs/handoff/annal/README.md](../../docs/handoff/annal/README.md); the design is [docs/annal.md](../../docs/annal.md).
+
+A crate imports only tiers at or below its own. `python3 tools/deps_check.py` checks it from each crate's
+`[package.metadata.annal]` (`tier`, and `may`: the workspace crates it may name).
+
+| Crate | Tier | Holds |
+| --- | --- | --- |
+| `annal-det` | T1 | Q32.32 fixed point, exact share splitting, counter-based randomness, a sorted merge, the canonical encoding, BLAKE3 |
+| `annal-store` | T1 | The event row, sealed columnar segments on a hash chain, the write-ahead tail, the log, a seeded fixture |
+| `annal-wasm` | T1 | The fixture as a WebAssembly module, for the in-JVM comparison (empty on other targets) |
+
+`laws/T<n>/` holds each tier's Curve model, `LAWS.curve` (Ian's; agents add drafts only) and `PROOF.curve`.
+
+## Run
+
+```sh
+cargo test                                   # every crate's tests
+(cd laws/T1 && curve PROOF.curve)            # ALL PROOFS CHECK
+python3 tools/deps_check.py                  # the layering rule
+cargo run --release -p annal-store --example bench        # native: fixture digest, append and merge times
+```
+
+The in-JVM half of U0's check (the same fixture as WebAssembly inside the JVM, through Chicory):
+
+```sh
+PATH="$HOME/.rustup/toolchains/stable-aarch64-apple-darwin/bin:$PATH" \
+  cargo build --release --target wasm32-unknown-unknown -p annal-wasm
+jvm/run.sh compiled        # or: interp; add `2026 10000 512 digest-only` for the digest alone
+```
+
+Homebrew's `cargo` comes first on this machine's PATH and has no WebAssembly target; rustup's toolchain has it, so
+the WebAssembly build puts rustup's `bin` first. `jvm/run.sh` fetches pinned Chicory and ASM jars from Maven Central
+into `jvm/lib/` (not committed) on first use.
+
+The two digests must be equal: the same seed writes the same bytes on every build. For seed 2026, 10,000 events,
+sealing every 512: `68a7d52f3345b5bebf9de7db145133a78ddaaea252fc04536598cd0bdbb5a158` (2026-12-10; it changes only
+if the waist's byte format or the fixture changes, which before the U1 freeze is allowed and after it is not).
+
+Run one `cargo` at a time on the machine, once per task at the end (Ian, 2026-12-10).
