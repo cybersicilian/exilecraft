@@ -106,7 +106,7 @@ public final class VariantGameTest {
             ArmorStand stand = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(7, 2, 0));
             MobTraits.apply(z, rule("dissonant"), List.of(Variants.Trait.SHARD_SHOT));
             z.setTarget(stand);
-            AABB box = new AABB(helper.absolutePos(new BlockPos(-2, 0, -2)), helper.absolutePos(new BlockPos(9, 6, 3)));
+            AABB box = AABB.encapsulatingFullBlocks(helper.absolutePos(new BlockPos(-2, 0, -2)), helper.absolutePos(new BlockPos(9, 6, 3)));
             helper.succeedWhen(() -> {
                 if (helper.getLevel().getEntitiesOfClass(VariantShot.class, box, s -> !s.bolt()).isEmpty()) {
                     throw new GameTestAssertException("no shard fired yet");

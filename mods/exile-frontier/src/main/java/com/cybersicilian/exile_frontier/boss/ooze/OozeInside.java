@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -129,7 +130,7 @@ final class OozeInside {
             Vec3 l = local(p.position());
             boolean in = within(l);
             UUID id = p.getUUID();
-            if (regent.finisher().busy() && BossFinisher.pinned(p)) { // gulped: inside, however full or shut
+            if (regent.finisher().busy() && p instanceof ServerPlayer sp && BossFinisher.pinned(sp)) { // gulped: inside, however full or shut
                 if (!inside.contains(id)) enter(p);
                 held.add(id);
                 continue;
