@@ -59,6 +59,26 @@ public final class ChunkKeeping {
             return side * side;
         }
 
+        /** Does this claim's square cover the chunk at (x, z)? */
+        public boolean covers(int x, int z) {
+            return radius >= 0 && Math.abs(x - chunkX) <= radius && Math.abs(z - chunkZ) <= radius;
+        }
+
+        /** The chunks this claim covers, packed as {@link TicketLedger#pack}. */
+        public long[] cells() {
+            if (radius < 0) {
+                return new long[0];
+            }
+            long[] out = new long[chunks()];
+            int i = 0;
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    out[i++] = TicketLedger.pack(chunkX + dx, chunkZ + dz);
+                }
+            }
+            return out;
+        }
+
         /** The day's fee at the server's price level, so the sink keeps pace with inflation. */
         public long dailyFee() {
             return com.cybersicilian.exile_commons.economy.PriceLevel.apply(
