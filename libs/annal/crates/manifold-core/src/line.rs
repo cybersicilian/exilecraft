@@ -1,5 +1,6 @@
 //! The records of a line and the measured step (F1).
 
+use crate::belt::Belt;
 use annal_det::Fix;
 
 /// Ticks one measured step covers.
@@ -43,6 +44,8 @@ pub struct Line {
     pub time: u64,
     pub stores: Vec<Store>,
     pub stages: Vec<Stage>,
+    /// Conveyors between the stores; they move before the stages run.
+    pub belts: Vec<Belt>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -56,6 +59,8 @@ pub enum LineError {
     BadFraction,
     /// A stage takes from one store twice, or gives to one twice: the adapter sums such flows into one.
     RepeatedStore,
+    /// A belt that does not fit the line: see [`Belt::sound`].
+    BadBelt,
 }
 
 impl Stage {
@@ -152,11 +157,18 @@ impl Line {
                 return Err(LineError::BadFraction);
             }
         }
+        if self.belts.iter().any(|b| !b.sound(&self.stores)) {
+            return Err(LineError::BadBelt);
+        }
         Ok(())
     }
 
-    /// One measured step of `dt` ticks: every stage runs, in order, as far as its inputs and room allow.
+    /// One measured step of `dt` ticks: every belt moves and hands on its stacks, then every stage runs, in order,
+    /// as far as its inputs and room allow.
     pub fn step(&mut self, dt: u32) {
+        for belt in &mut self.belts {
+            belt.step(&mut self.stores, dt);
+        }
         for i in 0..self.stages.len() {
             let ran = if self.stages[i].adaptable(&self.stores) { replay(&mut self.stages[i], &mut self.stores, dt) } else { 0 };
             self.stages[i].ran = Fix::from_raw(ran as i64);
@@ -171,8 +183,8 @@ impl Line {
         }
     }
 
-    /// All of one good the line holds, raw: its stores, plus what stages have taken and not used or made and not
-    /// given. A line whose stages only move a good keeps this number through any step.
+    /// All of one good the line holds, raw: its stores, what its belts carry, plus what stages have taken and not
+    /// used or made and not given. A line whose stages only move a good keeps this number through any step.
     pub fn held(&self, good: u32) -> i128 {
         let of = |f: &Flow| self.stores[f.store as usize].good == good;
         let in_stores: i128 = self.stores.iter().filter(|s| s.good == good).map(|s| i128::from(s.amount) << 32).sum();
@@ -183,7 +195,15 @@ impl Line {
             .filter(|(f, _)| of(f))
             .map(|(_, x)| i128::from(x.raw()))
             .sum();
-        in_stores + in_stages
+        let on_belts: i128 = self
+            .belts
+            .iter()
+            .flat_map(|b| &b.lanes)
+            .filter(|l| self.stores[l.from as usize].good == good)
+            .flat_map(|l| &l.carried)
+            .map(|p| i128::from(p.count) << 32)
+            .sum();
+        in_stores + in_stages + on_belts
     }
 }
 
@@ -210,7 +230,7 @@ mod tests {
             // A sixteenth a tick is exact in binary: 125 in 2,000 ticks. A twentieth is not: it is stored a hair
             // low, so the hundredth unit is a hair from done (4 units short over a real year).
             for (per, want) in [(16, 125), (20, 99)] {
-                let mut line = Line { time: 0, stores: vec![store(1, 1000, 1000), store(1, 0, 1000)], stages: vec![mover(rate(1, per))] };
+                let mut line = Line { time: 0, stores: vec![store(1, 1000, 1000), store(1, 0, 1000)], stages: vec![mover(rate(1, per))], belts: vec![] };
                 while line.time < 2000 {
                     line.step(dt.min((2000 - line.time) as u32));
                 }
@@ -222,7 +242,7 @@ mod tests {
 
     #[test]
     fn a_stage_stops_when_starved_or_blocked() {
-        let mut line = Line { time: 0, stores: vec![store(1, 5, 100), store(1, 0, 3)], stages: vec![mover(rate(1, 1))] };
+        let mut line = Line { time: 0, stores: vec![store(1, 5, 100), store(1, 0, 3)], stages: vec![mover(rate(1, 1))], belts: vec![] };
         line.advance(200);
         // The fourth unit is made, all but a hair, and waits in the stage for room.
         assert_eq!((line.stores[0].amount, line.stores[1].amount), (1, 3), "blocked by a full store");
@@ -236,7 +256,7 @@ mod tests {
     #[test]
     fn matter_never_comes_from_nothing() {
         let free = Stage::new(0, vec![], vec![Flow { store: 0, per_tick: rate(1, 1) }]);
-        let mut line = Line { time: 0, stores: vec![store(1, 0, 100)], stages: vec![free] };
+        let mut line = Line { time: 0, stores: vec![store(1, 0, 100)], stages: vec![free], belts: vec![] };
         line.advance(100);
         assert_eq!(line.stores[0].amount, 0);
         line.stores[0].matter = false;

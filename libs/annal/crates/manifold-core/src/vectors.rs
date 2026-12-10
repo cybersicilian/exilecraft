@@ -8,13 +8,19 @@
 //! stage <kind> <ran>
 //! take <store> <per tick> <stock>
 //! give <store> <per tick> <credit>
+//! belt <kind> <length> <speed> <gap> <f|r> <drops after> <dark> <dropped>      f runs head to tail, r reversed
+//! draw <store> <per tick> <charge>         at most one, for the belt above
+//! lane <from> <to> <stack>
+//! parcel <count> <at>                      nearest the tail first
 //! after
 //! line ...                                 the line after running to <tick>, in the same form
 //! end
 //! ```
 //!
-//! Rates, fractions and `ran` are raw Q32.32: the number times 2^32, as an integer.
+//! Rates, speeds, positions, fractions and `ran` are raw Q32.32: the number times 2^32, as an integer.
+//! `vectors/belts.txt` holds twenty lines with belts, in the same form.
 
+use crate::belt::{Belt, Draw, Lane, Parcel};
 use crate::line::{Flow, Line, Stage, Store};
 use crate::sample;
 use annal_det::{Fix, Stream};
@@ -39,6 +45,19 @@ fn line_text(line: &Line, out: &mut String) {
         }
         for (f, credit) in st.gives.iter().zip(&st.credit) {
             writeln!(out, "give {} {} {}", f.store, f.per_tick.raw(), credit.raw()).unwrap();
+        }
+    }
+    for b in &line.belts {
+        let way = if b.reversed { 'r' } else { 'f' };
+        writeln!(out, "belt {} {} {} {} {way} {} {} {}", b.kind, b.length, b.speed.raw(), b.gap.raw(), b.drops_after, b.dark, b.dropped).unwrap();
+        if let Some(d) = &b.draw {
+            writeln!(out, "draw {} {} {}", d.store, d.per_tick.raw(), d.charge.raw()).unwrap();
+        }
+        for lane in &b.lanes {
+            writeln!(out, "lane {} {} {}", lane.from, lane.to, lane.stack).unwrap();
+            for p in &lane.carried {
+                writeln!(out, "parcel {} {}", p.count, p.at.raw()).unwrap();
+            }
         }
     }
 }
@@ -94,6 +113,24 @@ pub fn parse(text: &str) -> Result<Vec<Vector>, String> {
                     stage.credit.push(carried);
                 }
             }
+            "belt" => {
+                let line = lines.last_mut().ok_or_else(bad)?;
+                let (speed, gap, reversed) = (Fix::from_raw(num(3)?), Fix::from_raw(num(4)?), words.get(5) == Some(&"r"));
+                let (drops_after, dark, dropped) = (num(6)? as u32, num(7)? as u32, num(8)? as u64);
+                line.belts.push(Belt { kind: num(1)? as u32, length: num(2)? as u32, speed, gap, reversed, draw: None, drops_after, dark, dropped, lanes: vec![] });
+            }
+            "draw" => {
+                let belt = lines.last_mut().and_then(|l| l.belts.last_mut()).ok_or_else(bad)?;
+                belt.draw = Some(Draw { store: num(1)? as u32, per_tick: Fix::from_raw(num(2)?), charge: Fix::from_raw(num(3)?) });
+            }
+            "lane" => {
+                let belt = lines.last_mut().and_then(|l| l.belts.last_mut()).ok_or_else(bad)?;
+                belt.lanes.push(Lane::new(num(1)? as u32, num(2)? as u32, num(3)? as u32));
+            }
+            "parcel" => {
+                let lane = lines.last_mut().and_then(|l| l.belts.last_mut()).and_then(|b| b.lanes.last_mut()).ok_or_else(bad)?;
+                lane.carried.push(Parcel { count: num(1)? as u32, at: Fix::from_raw(num(2)?) });
+            }
             "end" if lines.len() == 2 => {
                 let after = lines.pop().expect("two lines");
                 vectors.push(Vector { before: lines.pop().expect("two lines"), to, after });
@@ -118,30 +155,56 @@ pub fn standard() -> Vec<Vector> {
         .collect()
 }
 
+/// The belt twenty: belt lines 0 to 19, each run for up to a game day.
+pub fn standard_belts() -> Vec<Vector> {
+    (0..20u64)
+        .map(|seed| {
+            let before = sample::belt_line(seed);
+            let to = before.time + 1 + Stream::new(0xBE17, seed).below(0, 24_000);
+            let mut after = before.clone();
+            after.advance(to);
+            Vector { before, to, after }
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{parse, render, standard};
+    use super::{parse, render, standard, standard_belts, Vector};
 
-    /// The stored vectors are the standard fifty, and both ways of stepping reach each one's answer. Run with
-    /// `ANNAL_BLESS=1` to write the file after a deliberate change of rules.
-    #[test]
-    fn the_shared_vectors_hold() {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/vectors/lines.txt");
+    /// The stored vectors are the standard ones, and both ways of stepping reach each one's answer. Run with
+    /// `ANNAL_BLESS=1` to write the files after a deliberate change of rules.
+    fn hold(file: &str, standard: Vec<Vector>) {
+        let path = format!("{}/vectors/{file}", env!("CARGO_MANIFEST_DIR"));
         if std::env::var_os("ANNAL_BLESS").is_some() {
-            std::fs::write(path, render(&standard())).unwrap();
+            std::fs::write(&path, render(&standard)).unwrap();
         }
-        let text = std::fs::read_to_string(path).expect("vectors/lines.txt: run once with ANNAL_BLESS=1");
+        let text = std::fs::read_to_string(&path).expect("no vectors file: run once with ANNAL_BLESS=1");
         let vectors = parse(&text).unwrap();
-        assert_eq!(vectors.len(), 50);
         assert_eq!(render(&vectors), text, "the text form round-trips");
-        assert_eq!(vectors, standard(), "the stored vectors are the standard ones");
+        assert_eq!(vectors, standard, "the stored vectors are the standard ones");
         for (n, v) in vectors.iter().enumerate() {
             v.before.check().unwrap();
             let (mut measured, mut jumped) = (v.before.clone(), v.before.clone());
             measured.advance(v.to);
             jumped.advance_by_events(v.to);
-            assert_eq!(measured, v.after, "vector {n}, measured steps");
-            assert_eq!(jumped, v.after, "vector {n}, next-event steps");
+            assert_eq!(measured, v.after, "{file} vector {n}, measured steps");
+            assert_eq!(jumped, v.after, "{file} vector {n}, next-event steps");
         }
+    }
+
+    #[test]
+    fn the_shared_vectors_hold() {
+        let fifty = standard();
+        assert_eq!(fifty.len(), 50);
+        hold("lines.txt", fifty);
+    }
+
+    #[test]
+    fn the_belt_vectors_hold() {
+        let twenty = standard_belts();
+        assert!(twenty.iter().filter(|v| v.after.belts.iter().any(|b| b.load() > 0)).count() >= 5, "cargo in transit in several");
+        assert!(twenty.iter().any(|v| v.after.belts.iter().any(|b| b.dropped > 0)), "and some dropped");
+        hold("belts.txt", twenty);
     }
 }

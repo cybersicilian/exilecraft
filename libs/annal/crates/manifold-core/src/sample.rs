@@ -1,6 +1,7 @@
 //! Seeded lines for tests and for the shared vectors: two in three are tangles of stages over a few stores, one in
 //! three is a production chain (a node, a miner, machines, buffers, a chest at the end).
 
+use crate::belt::{Belt, Draw, Lane};
 use crate::line::{Flow, Line, Stage, Store};
 use annal_det::{Fix, Stream};
 
@@ -31,7 +32,7 @@ fn chain(s: &Stream) -> Line {
     }
     // The game ticks downstream first.
     stages.reverse();
-    Line { time: s.below(5, 100_000), stores, stages }
+    Line { time: s.below(5, 100_000), stores, stages, belts: vec![] }
 }
 
 fn tangle(s: &Stream) -> Line {
@@ -61,11 +62,55 @@ fn tangle(s: &Stream) -> Line {
             Stage::new(j as u32, flows(1, 2), flows(500, 2))
         })
         .collect();
-    Line { time: s.below(5, 100_000), stores, stages }
+    Line { time: s.below(5, 100_000), stores, stages, belts: vec![] }
 }
 
 /// The line for `seed`: always the same, and always one that passes [`Line::check`].
 pub fn line(seed: u64) -> Line {
     let s = Stream::new(0x11FE_5EED, seed);
     if seed % 3 == 0 { chain(&s) } else { tangle(&s) }
+}
+
+/// The belt line for `seed`: one to three belts, each hauling a good (some two) between stores of its own, some on
+/// a grid that runs dry or is kept up, some that drop their cargo in the dark, some feeding a machine.
+pub fn belt_line(seed: u64) -> Line {
+    let s = Stream::new(0xBE17_5EED, seed);
+    let mut line = Line { time: s.below(1, 100_000), ..Line::default() };
+    for b in 0..1 + s.below(2, 3) {
+        let t = s.child(b);
+        let pair = |line: &mut Line, at: u64, good: u32| {
+            let n = line.stores.len() as u32;
+            line.stores.push(Store { good, amount: t.below(at, 5_000) as i64, capacity: 1_000_000, matter: true });
+            let capacity = [8, 64, 640, 1_000_000][t.below(at + 1, 4) as usize];
+            line.stores.push(Store { good, amount: t.below(at + 2, 1 + capacity as u64 / 2) as i64, capacity, matter: true });
+            Lane::new(n, n + 1, [1, 4, 16, 64, 250][t.below(at + 3, 5) as usize])
+        };
+        let good = 10 + 2 * b as u32;
+        let mut lanes = vec![pair(&mut line, 10, good)];
+        if t.below(3, 4) == 0 {
+            lanes.push(pair(&mut line, 20, good + 1));
+        }
+        let speed = [Fix::ratio(0, 1), Fix::ratio(24, 480), Fix::ratio(64, 480), Fix::ratio(128, 480), Fix::ratio(256, 480), Fix::ratio(7, 25), Fix::ratio(3, 1)][t.below(4, 7) as usize];
+        let mut belt = Belt::new(b as u32, 1 + t.below(5, 32) as u32, speed.expect("small numbers"), lanes.remove(0));
+        belt.lanes.extend(lanes);
+        belt.gap = [Fix::ONE, Fix::ratio(21, 40).expect("small"), Fix::ratio(1, 3).expect("small")][t.below(6, 3) as usize];
+        belt.reversed = t.below(7, 5) == 0;
+        if t.below(8, 2) == 0 {
+            let grid = line.stores.len() as u32;
+            line.stores.push(Store { good: 99, amount: t.below(9, 4_000) as i64, capacity: 10_000, matter: false });
+            belt.draw = Some(Draw { store: grid, per_tick: rate(&t, 30), charge: Fix::ZERO });
+            belt.drops_after = if t.below(11, 2) == 0 { 40 } else { 0 };
+            if t.below(12, 2) == 0 {
+                line.stages.push(Stage::new(90, vec![], vec![Flow { store: grid, per_tick: rate(&t, 40) }]));
+            }
+        }
+        // One belt in three feeds a machine from its tail store.
+        if t.below(13, 3) == 0 {
+            let (from, out) = (if belt.reversed { belt.lanes[0].from } else { belt.lanes[0].to }, line.stores.len() as u32);
+            line.stores.push(Store { good: 50 + b as u32, amount: 0, capacity: 640, matter: true });
+            line.stages.push(Stage::new(1, vec![Flow { store: from, per_tick: rate(&t, 50) }], vec![Flow { store: out, per_tick: rate(&t, 60) }]));
+        }
+        line.belts.push(belt);
+    }
+    line
 }

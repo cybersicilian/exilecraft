@@ -9,15 +9,19 @@
 //! state ([`Line::advance_by_events`]). F0 (live, in the game) is the game's own; F3 (steady state) comes with the
 //! ledger coupling.
 //!
+//! [`belt`] is the conveyor: stacks in transit between two stores, a gap apart, with their own conservation.
+//!
 //! [`handover`] is the protocol that moves a line between the game and the engine with one owner at a time.
 //!
 //! Depends on `annal-det` alone: fixed point and seeded draws. No ledger, no game, no host.
 #![forbid(unsafe_code)]
 
+pub mod belt;
 pub mod event;
 pub mod handover;
 pub mod line;
 pub mod sample;
 pub mod vectors;
 
+pub use belt::{Belt, Draw, Lane, Parcel};
 pub use line::{Flow, Line, LineError, Stage, Store, STEP_TICKS};

@@ -46,8 +46,10 @@ Run one `cargo` at a time on the machine, once per task at the end (Ian, 2026-12
 
 `crates/manifold-core` is tier 5's game-free half: production lines as stores and stages, stepped in fixed point
 (`Line::advance`, and `Line::advance_by_events`, which reaches the same state in fewer steps), and the hand-over
-that keeps one owner per line (`handover.rs`). `vectors/lines.txt` holds fifty lines before and after a run for any
-other implementation to reproduce; after a deliberate change of rules, rewrite it with
+that keeps one owner per line (`handover.rs`). A line may have belts (`belt.rs`): stacks in transit between two
+stores, a gap apart, on a drive that may draw power and may drop its cargo in the dark; a line with belts runs by
+measured steps only. `vectors/lines.txt` holds fifty lines before and after a run, and `vectors/belts.txt` twenty
+with belts, for any other implementation to reproduce; after a deliberate change of rules, rewrite them with
 `ANNAL_BLESS=1 cargo test -p manifold-core`.
 
 ## The daemon
