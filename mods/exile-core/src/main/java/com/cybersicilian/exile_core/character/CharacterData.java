@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -15,6 +16,7 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.attachment.AttachmentSyncHandler;
@@ -176,6 +178,11 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
 
     /** Sends name, species, look and verbs to the player and those who see them; a client refreshes the nameplate once it lands. */
     static final class Sync implements AttachmentSyncHandler<CharacterData> {
+        @Override
+        public boolean sendToPlayer(IAttachmentHolder holder, ServerPlayer to) {
+            return ToClient.canSync(to);
+        }
+
         @Override
         public void write(RegistryFriendlyByteBuf buf, CharacterData d, boolean initialSync) {
             buf.writeUtf(d.name, Naming.MAX_LENGTH * 4);

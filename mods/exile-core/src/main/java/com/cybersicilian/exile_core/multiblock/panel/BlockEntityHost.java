@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -8,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.IEventBus;
@@ -53,6 +55,11 @@ public abstract class BlockEntityHost<B extends BlockEntity> implements MachineH
     /** Syncs a tag whole; the client notes the holder that carries a plate. */
     private static AttachmentSyncHandler<CompoundTag> synced() {
         return new AttachmentSyncHandler<>() {
+            @Override
+            public boolean sendToPlayer(IAttachmentHolder holder, ServerPlayer to) {
+                return ToClient.canSync(to);
+            }
+
             @Override
             public void write(RegistryFriendlyByteBuf buf, CompoundTag tag, boolean initialSync) {
                 ByteBufCodecs.COMPOUND_TAG.encode(buf, tag);

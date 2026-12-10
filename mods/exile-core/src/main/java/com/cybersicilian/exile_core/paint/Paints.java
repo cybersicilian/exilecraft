@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.paint;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
@@ -50,7 +51,7 @@ public final class Paints {
             () -> AttachmentType.builder(ChunkPaint::new).serialize(ChunkPaint.CODEC, p -> !p.isEmpty()).sync(ChunkPaint.SYNC).build());
     /** The paint a falling block carries, saved with it and sent to who sees it, put back where it lands. */
     public static final Supplier<AttachmentType<Integer>> FALLING = ATTACHMENTS.register("falling_paint",
-            () -> AttachmentType.builder(() -> Paint.NONE).serialize(Codec.INT).sync(ByteBufCodecs.INT).build());
+            () -> AttachmentType.builder(() -> Paint.NONE).serialize(Codec.INT).sync((holder, to) -> ToClient.canSync(to), ByteBufCodecs.INT).build());
 
     public static void init(IEventBus modBus) {
         ITEMS.register(modBus);

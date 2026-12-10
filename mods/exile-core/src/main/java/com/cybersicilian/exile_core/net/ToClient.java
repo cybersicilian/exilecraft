@@ -4,6 +4,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.payload.SyncAttachmentsPayload;
 
 /**
  * Sends a play payload only to a player whose connection negotiated its channel. GameTest mock players
@@ -23,5 +24,14 @@ public final class ToClient {
 
     public static boolean canReceive(ServerPlayer player, CustomPacketPayload.Type<?> type) {
         return !(player instanceof FakePlayer) && player.connection != null && player.connection.hasChannel(type);
+    }
+
+    /**
+     * For a synced attachment's {@code AttachmentSyncHandler.sendToPlayer}: whether {@code to} can take NeoForge's
+     * attachment sync. A GameTest mock player's connection never negotiated it and throws on it (#2913); a real
+     * client always can.
+     */
+    public static boolean canSync(ServerPlayer to) {
+        return canReceive(to, SyncAttachmentsPayload.TYPE);
     }
 }

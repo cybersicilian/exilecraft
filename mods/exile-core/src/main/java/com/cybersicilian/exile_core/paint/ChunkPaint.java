@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.paint;
 
+import com.cybersicilian.exile_core.net.ToClient;
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
@@ -8,6 +9,7 @@ import java.util.stream.IntStream;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.attachment.AttachmentSyncHandler;
@@ -71,6 +73,11 @@ public final class ChunkPaint {
 
     /** Full on first sight of the chunk (nothing when unpainted, so nothing is sent), else the places changed since. */
     public static final AttachmentSyncHandler<ChunkPaint> SYNC = new AttachmentSyncHandler<>() {
+        @Override
+        public boolean sendToPlayer(IAttachmentHolder holder, ServerPlayer to) {
+            return ToClient.canSync(to);
+        }
+
         @Override
         public void write(RegistryFriendlyByteBuf buf, ChunkPaint p, boolean initialSync) {
             if (initialSync && p.paints.isEmpty()) return;
