@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-10 atlas lag pass** (unbuilt, [#3154](https://github.com/cybersicilian/exilecraft/issues/3154)): a held atlas visits at most 16 maps a pass instead of lettering and diffing all of them; the holder's finds are read once a pass (`PlaceMaps.Finds`); the map-geography cache is an LRU of 2048 instead of clearing at 512; the atlas drops vanilla's map holders on logout and respawn (old player objects leaked). Atlas screen: landmark list reads every 10 ticks, not every frame; names and icons are lettered by `client/AtlasNames` at a fixed size with no overlaps; neatline graduation fits the zoom.
+
 **2026-12-10 crank and test cleanup:** stamp mill, sawmill and drawing bench share their feed slot, tray and inventory save code. Eight machine GameTests use one multiblock fixture builder. Added a sawmill legacy-save and full-tray regression. Changed Java files pass targeted javac; full build and GameTests remain under [#2489](https://github.com/cybersicilian/exilecraft/issues/2489).
 
 **2026-12-09 pack staging:** export, install, play and both boot checks now stage the same local JARs and tracked datapacks. The Tide build restores the prior Stonecutter target after failure. Fixture tests cover parity, readiness and failure; full pack boot remains on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489).

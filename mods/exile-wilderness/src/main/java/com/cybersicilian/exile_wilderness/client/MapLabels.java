@@ -34,6 +34,8 @@ import org.joml.Matrix4f;
 final class MapLabels {
     /** Set while the minimap draws: icons only, no names (too small to read there). */
     static boolean quiet;
+    /** Set while the atlas screen draws its sheets: none of ours at all, since {@link AtlasNames} sets them itself. */
+    static boolean bare;
 
     private record Style(int ink, int halo, float scale, boolean italic, boolean icon) implements IMapDecorationRenderer {
         @Override
@@ -42,6 +44,9 @@ final class MapLabels {
             float x = d.x() / 2f + 64;
             float y = d.y() / 2f + 64;
             float z = -0.02f - index * 0.001f;
+            if (bare) {
+                return true;
+            }
             if (icon) {
                 pose.pushPose();
                 pose.translate(x, y, z);
@@ -129,6 +134,38 @@ final class MapLabels {
         pose.scale(scale, scale, 1);
         font.drawInBatch8xOutline(text, 0, 0, style.ink, style.halo, pose.last().pose(), g.bufferSource(), LightTexture.FULL_BRIGHT);
         pose.popPose();
+    }
+
+    /** A named place's icon on a screen, {@code size} pixels square, centred on (x, y); nothing for a bare name. */
+    static void icon(GuiGraphics g, MapDecoration d, float x, float y, int size) {
+        Style style = STYLES.get(label(d));
+        if (style == null || !style.icon) {
+            return;
+        }
+        TextureAtlasSprite s = Minecraft.getInstance().getMapDecorationTextures().get(d);
+        g.blit(Math.round(x - size / 2f), Math.round(y - size / 2f), 40, size, size, s);
+    }
+
+    /**
+     * The screen box (x0, y0, x1, y1) {@link #letter} and {@link #icon} fill for this decoration at (x, y), icon
+     * included; null if it isn't one of ours.
+     */
+    static float[] bounds(MapDecoration d, float x, float y, float iconHalf) {
+        Style style = STYLES.get(label(d));
+        if (style == null || d.name().isEmpty()) {
+            return null;
+        }
+        Font font = Minecraft.getInstance().font;
+        float scale = style.scale * 2;
+        float w = font.width(d.name().get()) * scale + (style.italic ? scale : 0);
+        float top = style.icon ? y + iconHalf + 1 : y - 4.5f * scale;
+        float[] box = {x - w / 2 - scale, top - scale, x + w / 2 + scale, top + 9 * scale};
+        if (style.icon) {
+            box[0] = Math.min(box[0], x - iconHalf);
+            box[1] = y - iconHalf;
+            box[2] = Math.max(box[2], x + iconHalf);
+        }
+        return box;
     }
 
     /** The decoration's icon, centred, as vanilla draws its own (a quad from -1 to 1 under the pose's scale). */

@@ -36,6 +36,7 @@ public final class Atlases {
         SERIALIZERS.register(modBus);
         NeoForge.EVENT_BUS.addListener(AtlasTicker::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(AtlasTicker::onLogout);
+        NeoForge.EVENT_BUS.addListener(AtlasTicker::onClone);
         modBus.addListener(AtlasBind::register);
     }
 }

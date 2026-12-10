@@ -25,7 +25,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -53,9 +52,7 @@ public final class AtlasScreen extends Screen {
     /** GUI pixels per block; powers of two keep the map's pixels square and crisp. */
     private static final float[] ZOOMS = {0.0625f, 0.125f, 0.25f, 0.5f, 1, 2, 4};
     private static final int START_ZOOM = 3;
-    /** Names smaller than regions and seas are lettered only this close in. */
-    private static final float SMALL_NAMES = 0.25f;
-    /** Blocks per segment of the graduated neatline. */
+    /** Blocks per segment of the graduated neatline, at the start; doubled or halved to stay 8 to 64 pixels long. */
     private static final int GRADUATION = 64;
 
     static final int PAGE = 0xFFE9DDBA;
@@ -202,7 +199,7 @@ public final class AtlasScreen extends Screen {
         AtlasPaper.age(g, b); // the paper's grain and wear, and the fold's shadow, over the pages and the maps on them
         g.enableScissor(p[0], p[1], p[2], p[3]);
         MapLayers.Mark mark = AtlasLayers.plate(g, view(p), p, cx, cz, ppb(), mouseX, mouseY); // air, nests, tags (#2105)
-        drawNames(g, p, sheets);
+        AtlasNames.draw(g, minecraft.level, p, sheets, cx, cz, ppb()); // fixed size, none over another
         drawYou(g, p, partialTick);
         CompanyNet.Mark ally = drawParty(g, p, mouseX, mouseY);
         if (listing()) {
@@ -256,7 +253,7 @@ public final class AtlasScreen extends Screen {
         float ppb = ppb();
         float midX = (p[0] + p[2]) / 2f;
         float midY = (p[1] + p[3]) / 2f;
-        MapLabels.quiet = true;
+        MapLabels.bare = true; // the names and their icons are AtlasNames', at a fixed size
         try {
             for (AtlasContents.Sheet s : order) {
                 float left = midX + (float) ((s.x() - s.half() - cx) * ppb);
@@ -280,49 +277,8 @@ public final class AtlasScreen extends Screen {
             }
             g.flush();
         } finally {
-            MapLabels.quiet = false;
+            MapLabels.bare = false;
         }
-    }
-
-    /** Place names at a fixed size, once each (a region spanning several sheets is lettered on each of them). */
-    private void drawNames(GuiGraphics g, int[] p, List<AtlasContents.Sheet> sheets) {
-        float ppb = ppb();
-        float midX = (p[0] + p[2]) / 2f;
-        float midY = (p[1] + p[3]) / 2f;
-        List<String> done = new ArrayList<>();
-        List<float[]> at = new ArrayList<>();
-        for (AtlasContents.Sheet s : sheets) {
-            MapItemSavedData data = minecraft.level.getMapData(new MapId(s.id()));
-            if (data == null) {
-                continue;
-            }
-            float k = ppb * (1 << s.scale());
-            float left = midX + (float) ((s.x() - s.half() - cx) * ppb);
-            float top = midY + (float) ((s.z() - s.half() - cz) * ppb);
-            for (MapDecoration d : data.getDecorations()) {
-                if (d.name().isEmpty() || !MapLabels.lettered(d) || (ppb < SMALL_NAMES && !MapLabels.large(d))) {
-                    continue;
-                }
-                float x = left + (d.x() / 2f + 64) * k;
-                float y = top + (d.y() / 2f + 64) * k;
-                if (x < p[0] - 40 || x > p[2] + 40 || y < p[1] - 10 || y > p[3] + 10 || near(done, at, d.name().get().getString(), x, y)) {
-                    continue;
-                }
-                done.add(d.name().get().getString());
-                at.add(new float[] {x, y});
-                MapLabels.letter(g, d, x, y, 3 * k);
-            }
-        }
-        g.flush();
-    }
-
-    private static boolean near(List<String> done, List<float[]> at, String name, float x, float y) {
-        for (int i = 0; i < done.size(); i++) {
-            if (done.get(i).equals(name) && Math.abs(at.get(i)[0] - x) < 120 && Math.abs(at.get(i)[1] - y) < 60) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /** You, once you carry a compass: the arrow, ringed in red ink so it reads over any ground. */
@@ -371,14 +327,21 @@ public final class AtlasScreen extends Screen {
         float ppb = ppb();
         float midX = (p[0] + p[2]) / 2f;
         float midY = (p[1] + p[3]) / 2f;
+        int grad = GRADUATION; // zoomed far out 64 blocks is a pixel or two, a flicker; zoomed in, one segment spans the plate
+        while (grad * ppb < 8) {
+            grad *= 2;
+        }
+        while (grad > 16 && grad * ppb > 64) {
+            grad /= 2;
+        }
         for (int x = p[0]; x < p[2]; x++) {
-            if (Math.floorMod((long) Math.floor((cx + (x - midX) / ppb) / GRADUATION), 2) == 0) {
+            if (Math.floorMod((long) Math.floor((cx + (x - midX) / ppb) / grad), 2) == 0) {
                 g.fill(x, y0 + 1, x + 1, y0 + 3, INK);
                 g.fill(x, y1 - 3, x + 1, y1 - 1, INK);
             }
         }
         for (int y = p[1]; y < p[3]; y++) {
-            if (Math.floorMod((long) Math.floor((cz + (y - midY) / ppb) / GRADUATION), 2) == 0) {
+            if (Math.floorMod((long) Math.floor((cz + (y - midY) / ppb) / grad), 2) == 0) {
                 g.fill(x0 + 1, y, x0 + 3, y + 1, INK);
                 g.fill(x1 - 3, y, x1 - 1, y + 1, INK);
             }

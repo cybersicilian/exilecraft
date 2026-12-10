@@ -61,8 +61,23 @@ final class LandmarkList {
         return places.isEmpty();
     }
 
-    /** Reads the sheets' lettering; far sheets arrive a moment after the atlas opens. */
+    /** Game time of the last read, and how many sheets it read. */
+    private long readAt = Long.MIN_VALUE;
+    private int readSheets = -1;
+    /** Ticks between reads: the server sends maps a half second apart, and a read walks every sheet's lettering. */
+    private static final int READ_EVERY = 10;
+
+    /**
+     * Reads the sheets' lettering; far sheets arrive a moment after the atlas opens. Asked every frame, it reads
+     * every {@link #READ_EVERY} ticks or when the sheets change (it used to walk every name of every sheet each frame).
+     */
     void read(ClientLevel level, List<AtlasContents.Sheet> sheets) {
+        long now = level.getGameTime();
+        if (sheets.size() == readSheets && now >= readAt && now - readAt < READ_EVERY) {
+            return;
+        }
+        readAt = now;
+        readSheets = sheets.size();
         List<AtlasPlaces.Seen> seen = new ArrayList<>();
         for (AtlasContents.Sheet s : sheets) {
             MapItemSavedData data = level.getMapData(new MapId(s.id()));

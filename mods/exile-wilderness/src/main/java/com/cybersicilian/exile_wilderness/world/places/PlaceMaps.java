@@ -11,11 +11,13 @@ import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -81,8 +83,20 @@ public final class PlaceMaps {
     }
 
     private static final int MAX_EACH = 12;
-    /** Each map's geography, worked out once off-thread: by map id, centre and scale. */
-    private static final Map<String, CompletableFuture<List<Placed>>> GEOGRAPHY = new ConcurrentHashMap<>();
+    /** The most maps whose geography is kept; past it the least lately lettered goes (not all at once). */
+    private static final int GEOGRAPHY_KEPT = 2048;
+    /**
+     * Each map's geography, worked out once off-thread: by map id, centre and scale. Least lately used goes first: it
+     * used to be cleared outright past 512, and a full atlas (512 maps) and a loose map or two then re-queued every
+     * map's geography on each pass, a burst of work on the shared pool every few seconds.
+     */
+    private static final Map<String, CompletableFuture<List<Placed>>> GEOGRAPHY = Collections.synchronizedMap(
+            new LinkedHashMap<>(256, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, CompletableFuture<List<Placed>>> eldest) {
+                    return size() > GEOGRAPHY_KEPT;
+                }
+            });
 
     private PlaceMaps() {
     }
@@ -140,13 +154,15 @@ public final class PlaceMaps {
      * finds in the map's own dimension (#2760).
      */
     public static void letter(ServerPlayer player, MapId id, MapItemSavedData data) {
+        letter(player, id, data, finds(player));
+    }
+
+    /** As {@link #letter(ServerPlayer, MapId, MapItemSavedData)}, with the holder's finds read once for many maps. */
+    public static void letter(ServerPlayer player, MapId id, MapItemSavedData data, Finds finds) {
         Geography g = data.dimension.equals(Level.OVERWORLD) ? Places.of(player.server.overworld()) : null;
         int size = 128 << data.scale;
         int cx = data.centerX;
         int cz = data.centerZ;
-        if (GEOGRAPHY.size() > 512) {
-            GEOGRAPHY.clear();
-        }
         List<Placed> geo = g == null ? List.of() : GEOGRAPHY.computeIfAbsent(id.id() + "@" + cx + "," + cz + "," + data.scale,
                 k -> CompletableFuture.supplyAsync(() -> geography(g, cx, cz, size), Places.work())
                         .exceptionally(t -> {
@@ -157,9 +173,7 @@ public final class PlaceMaps {
             return; // still working it out; the next check letters it
         }
         List<Placed> all = new ArrayList<>(geo);
-        if (Survey.layers(player).contains(Layer.STRUCTURES)) { // the sites wait for the sextant
-            all.addAll(found(player, data.dimension, cx, cz, size));
-        }
+        all.addAll(finds.on(data.dimension, cx, cz, size));
         ServerLevel level = player.serverLevel();
         for (Placed p : all) {
             if (explored(data, p.x(), p.z())) {
@@ -231,7 +245,50 @@ public final class PlaceMaps {
     }
 
     /** The villages, landmarks and named landforms this player has found on the map, in the map's dimension. */
+    /**
+     * The holder's finds, read once for a pass over many maps: the atlas letters dozens at a time, and each used to
+     * read the survey layers (an inventory search) and walk every find the player has made.
+     */
+    public static final class Finds {
+        private final ServerPlayer player;
+        private final boolean shown;
+        private final Map<ResourceKey<Level>, List<Placed>> byDimension = new HashMap<>();
+
+        private Finds(ServerPlayer player) {
+            this.player = player;
+            this.shown = Survey.layers(player).contains(Layer.STRUCTURES); // the sites wait for the sextant
+        }
+
+        List<Placed> on(ResourceKey<Level> dimension, int cx, int cz, int size) {
+            if (!shown) {
+                return List.of();
+            }
+            List<Placed> out = new ArrayList<>();
+            for (Placed p : byDimension.computeIfAbsent(dimension, d -> found(player, d))) {
+                if (inside(cx, cz, size / 2, p.x(), p.z())) {
+                    out.add(p);
+                }
+            }
+            return out;
+        }
+    }
+
+    public static Finds finds(ServerPlayer player) {
+        return new Finds(player);
+    }
+
     static List<Placed> found(ServerPlayer player, ResourceKey<Level> dimension, int cx, int cz, int size) {
+        List<Placed> out = new ArrayList<>();
+        for (Placed p : found(player, dimension)) {
+            if (inside(cx, cz, size / 2, p.x(), p.z())) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
+    /** Every find the holder has made in this dimension, wherever it lies. */
+    private static List<Placed> found(ServerPlayer player, ResourceKey<Level> dimension) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<Placed> out = new ArrayList<>();
         for (String key : all.getAllKeys()) {
@@ -240,25 +297,22 @@ public final class PlaceMaps {
                 continue;
             }
             Label l = !"village".equals(e.getString("kind")) ? Label.LANDMARK : e.getInt("below") > 0 ? Label.CAVERN : Label.VILLAGE;
-            add(out, key, l, e, cx, cz, size);
+            add(out, key, l, e);
         }
         // Regions, rivers, lakes and peaks are lettered from the geography itself; landforms only once found.
         CompoundTag land = player.getPersistentData().getCompound(PlaceDiscovery.KEY);
         for (String key : land.getAllKeys()) {
             CompoundTag e = land.getCompound(key);
             if (e.getString("kind").startsWith("site/") && LandmarkDiscovery.in(e, dimension)) {
-                add(out, key, Label.SITE, e, cx, cz, size);
+                add(out, key, Label.SITE, e);
             }
         }
         return out;
     }
 
-    private static void add(List<Placed> out, String key, Label label, CompoundTag e, int cx, int cz, int size) {
-        int x = e.getInt("x");
-        int z = e.getInt("z");
-        if (inside(cx, cz, size / 2, x, z)) {
-            out.add(new Placed(ExileWilderness.MODID + ":found/" + key, label, e.getString("name") + depth(e.getInt("below")), x, z));
-        }
+    private static void add(List<Placed> out, String key, Label label, CompoundTag e) {
+        out.add(new Placed(ExileWilderness.MODID + ":found/" + key, label, e.getString("name") + depth(e.getInt("below")),
+                e.getInt("x"), e.getInt("z")));
     }
 
     /** A place below the ground carries its depth after its name, a figure under a down arrow ("Hollowmere ↓54"); "" on the ground. */

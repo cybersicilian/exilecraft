@@ -2,9 +2,12 @@ package com.cybersicilian.exile_wilderness.world.atlas;
 
 import com.cybersicilian.exile_wilderness.world.places.PlaceMaps;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.component.DataComponents;
@@ -28,19 +31,62 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * letters its maps with place names, and sends the maps round you to your client for the minimap. Vanilla sends a
  * map's pixels only to players carrying that map loose, so the atlas sends its own: what changed since it last sent.
  * It also takes in the filled maps you carry loose ({@link #gather}), so adding one needs no click.
+ *
+ * Lag (10 Dec): a held atlas used to letter and compare every one of its maps each half second, reading the holder's
+ * finds afresh for each, and loaded every map from disk in the tick it was first held. Now a pass visits at most
+ * {@link #VISITS} maps (unsent ones first, nearest first, then the rest in turn), and the finds are read once a pass.
+ * Drawing a map makes vanilla keep the drawer as one of its holders, which it drops only for loose maps; the atlas lets
+ * go of its maps' holders when the player leaves or dies ({@link #release}), so old player objects aren't kept.
  */
 public final class AtlasTicker {
     /** What each player's client was last sent, per map: pixels and decorations. Not saved; a login sends afresh. */
     private record Sent(byte[] colours, List<MapDecoration> decorations) {
     }
 
-    private static final Map<UUID, Map<Integer, Sent>> SENT = new ConcurrentHashMap<>();
+    /** Per player: what was sent, where the turn through a held atlas stands, and the maps it drew as their holder. */
+    private static final class Reader {
+        final Map<Integer, Sent> sent = new HashMap<>();
+        final Set<Integer> drawn = new HashSet<>();
+        int turn;
+    }
+
+    private static final Map<UUID, Reader> READERS = new ConcurrentHashMap<>();
+
+    private static Reader reader(ServerPlayer player) {
+        return READERS.computeIfAbsent(player.getUUID(), u -> new Reader());
+    }
 
     private AtlasTicker() {
     }
 
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        SENT.remove(event.getEntity().getUUID());
+        Reader r = READERS.remove(event.getEntity().getUUID());
+        if (r != null && event.getEntity() instanceof ServerPlayer player) {
+            release(player, r.drawn);
+        }
+    }
+
+    /**
+     * A respawn (a death, or the way home from the End) makes a new player object: let the old one's maps go. What was
+     * sent stays true, since the client keeps its map data across a respawn.
+     */
+    public static void onClone(PlayerEvent.Clone event) {
+        Reader r = READERS.get(event.getOriginal().getUUID());
+        if (r != null && event.getOriginal() instanceof ServerPlayer old) {
+            release(old, r.drawn);
+            r.drawn.clear();
+        }
+    }
+
+    /** Takes the player off the holders vanilla keeps for each map the atlas drew; only maps already in memory. */
+    private static void release(ServerPlayer player, Set<Integer> drawn) {
+        for (int id : drawn) {
+            MapItemSavedData data = player.server.overworld().getMapData(new MapId(id));
+            if (data != null) {
+                data.carriedBy.removeIf(h -> h.player == player);
+                data.carriedByPlayers.remove(player);
+            }
+        }
     }
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -62,6 +108,7 @@ public final class AtlasTicker {
             MapItemSavedData data = level.getMapData(new MapId(here.id()));
             if (data != null && !data.locked) {
                 ((MapItem) Items.FILLED_MAP).update(level, player, data);
+                reader(player).drawn.add(here.id());
             }
         }
         if (player.tickCount % 10 == 3) {
@@ -72,13 +119,15 @@ public final class AtlasTicker {
         }
         if (player.tickCount % 20 == 7) {
             List<AtlasContents.Sheet> near = near(AtlasItem.contents(atlas), dim, player);
+            PlaceMaps.Finds finds = near.isEmpty() || player.tickCount % 40 != 7 ? null : PlaceMaps.finds(player);
+            Reader r = reader(player);
             for (AtlasContents.Sheet s : near) {
                 MapItemSavedData data = level.getMapData(new MapId(s.id()));
                 if (data != null) {
-                    if (player.tickCount % 40 == 7) {
-                        PlaceMaps.letter(player, new MapId(s.id()), data);
+                    if (finds != null) {
+                        PlaceMaps.letter(player, new MapId(s.id()), data, finds);
                     }
-                    send(player, s.id(), data);
+                    send(player, r, s.id(), data);
                 }
             }
         }
@@ -107,10 +156,13 @@ public final class AtlasTicker {
 
     /** Maps a held (open) atlas sends each pass, nearest first, so a big atlas fills in over a few seconds. */
     private static final int READING_BUDGET = 8;
+    /** Maps a pass looks at (letters and compares) at most: a 512-map atlas comes round in about 16 seconds. */
+    private static final int VISITS = 16;
 
     /**
      * While an atlas is in hand (open or about to be), every map it holds in this dimension goes to the client, not
-     * only those round you, lettered first: the atlas screen shows them all.
+     * only those round you, lettered first: the atlas screen shows them all. Maps not yet sent go first, nearest
+     * first; then a pass takes the next few in turn, for what changed.
      */
     private static void sendHeld(ServerPlayer player, ServerLevel level, String dim) {
         ItemStack held = player.getMainHandItem().getItem() instanceof AtlasItem ? player.getMainHandItem() : player.getOffhandItem();
@@ -123,17 +175,44 @@ public final class AtlasTicker {
                 sheets.add(s);
             }
         }
-        sheets.sort(java.util.Comparator.comparingDouble(s -> Math.abs(s.x() - player.getX()) + Math.abs(s.z() - player.getZ())));
-        int budget = READING_BUDGET;
+        if (sheets.isEmpty()) {
+            return;
+        }
+        Reader r = reader(player);
+        PlaceMaps.Finds finds = PlaceMaps.finds(player);
+        List<AtlasContents.Sheet> unsent = new ArrayList<>();
         for (AtlasContents.Sheet s : sheets) {
-            MapItemSavedData data = level.getMapData(new MapId(s.id()));
-            if (data != null) {
-                PlaceMaps.letter(player, new MapId(s.id()), data);
-                if (send(player, s.id(), data) && --budget == 0) {
-                    return;
-                }
+            if (!r.sent.containsKey(s.id())) {
+                unsent.add(s);
             }
         }
+        unsent.sort(Comparator.comparingDouble(s -> Math.abs(s.x() - player.getX()) + Math.abs(s.z() - player.getZ())));
+        int budget = READING_BUDGET;
+        int visits = VISITS;
+        for (AtlasContents.Sheet s : unsent) {
+            if (budget == 0 || visits-- == 0) {
+                return;
+            }
+            if (visit(player, level, r, s, finds)) {
+                budget--;
+            }
+        }
+        for (int i = 0; i < sheets.size() && budget > 0 && visits-- > 0; i++) {
+            AtlasContents.Sheet s = sheets.get(Math.floorMod(r.turn++, sheets.size()));
+            if (visit(player, level, r, s, finds)) {
+                budget--;
+            }
+        }
+    }
+
+    /** Letters one map and sends what changed; whether anything was sent. */
+    private static boolean visit(ServerPlayer player, ServerLevel level, Reader r, AtlasContents.Sheet s, PlaceMaps.Finds finds) {
+        MapItemSavedData data = level.getMapData(new MapId(s.id()));
+        if (data == null) {
+            return false;
+        }
+        PlaceMaps.letter(player, new MapId(s.id()), data, finds);
+        return send(player, r, s.id(), data);
     }
 
     /** A new map, centred on vanilla's grid cell for this spot at the atlas's scale. */
@@ -164,8 +243,8 @@ public final class AtlasTicker {
     }
 
     /** Sends the part of the map that changed since this player was last sent it (all of it, the first time). */
-    private static boolean send(ServerPlayer player, int id, MapItemSavedData data) {
-        Map<Integer, Sent> sent = SENT.computeIfAbsent(player.getUUID(), u -> new HashMap<>());
+    private static boolean send(ServerPlayer player, Reader r, int id, MapItemSavedData data) {
+        Map<Integer, Sent> sent = r.sent;
         Sent was = sent.get(id);
         List<MapDecoration> decorations = new ArrayList<>();
         data.getDecorations().forEach(decorations::add);
