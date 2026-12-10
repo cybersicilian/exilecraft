@@ -27,19 +27,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -50,15 +43,13 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * says. All of it is written on the mob ({@value #TAG}), so it survives saves and later rule changes. The verbs run from
  * one server tick over the variant mobs alone (a weak set filled at spawn and on load), never over every entity.
  *
- * <p>Stand-ins: the shard and the resonance bolt fly as plain arrows (no pickup) until they have their own projectiles;
- * the glow is a ring of end-rod motes.
+ * <p>The shard and the souring bolt are their own projectile ({@link VariantShot}), drawn as their items for now; the
+ * glow is a ring of end-rod motes. A rule's {@code drop} is empty in our data: Resonant motes were dropped (#533 call 2).
  */
 @EventBusSubscriber(modid = ExileCore.MODID)
 public final class MobTraits {
     /** The persistent-data compound a variant mob carries. */
     public static final String TAG = "exile_core:variant";
-    /** On a bolt: the block it sours what it strikes into. */
-    private static final String SOURS = "exile_core:sours";
     private static final TagKey<EntityType<?>> BOSSES =
             TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("c", "bosses"));
     private static final int SHOT_EVERY = 60, BOLT_EVERY = 80;
@@ -180,36 +171,18 @@ public final class MobTraits {
         }
     }
 
-    /** A shard (or, with {@code soursTo}, a souring bolt) at its target when it is in range and in sight. */
+    /** A shard (or, with {@code soursTo}, a souring bolt, {@link VariantShot}) at its target when it is in range and in sight. */
     private static void shoot(ServerLevel level, Mob m, String soursTo) {
         LivingEntity target = m.getTarget();
         if (target == null || !m.hasLineOfSight(target)) return;
         double d = m.distanceTo(target);
         if (d < SHOT_MIN || d > SHOT_MAX) return;
-        Arrow a = new Arrow(level, m, new ItemStack(Items.ARROW), null);
-        a.pickup = AbstractArrow.Pickup.DISALLOWED;
-        a.setBaseDamage(soursTo.isEmpty() ? 2.0 : 1.0);
-        if (!soursTo.isEmpty()) a.getPersistentData().putString(SOURS, soursTo);
-        double dx = target.getX() - m.getX(), dz = target.getZ() - m.getZ();
-        double dy = target.getY(0.33) - a.getY() + Math.sqrt(dx * dx + dz * dz) * 0.2;
-        a.shoot(dx, dy, dz, 1.4F, 6F);
-        level.addFreshEntity(a);
-        m.playSound(soursTo.isEmpty() ? SoundEvents.AMETHYST_CLUSTER_BREAK : SoundEvents.AMETHYST_BLOCK_RESONATE, 1.0F, 1.4F);
-    }
-
-    /** A souring bolt that strikes a block turns it to its rule's ground (never a block entity or an unbreakable block). */
-    @SubscribeEvent
-    static void onImpact(ProjectileImpactEvent event) {
-        if (!(event.getProjectile().level() instanceof ServerLevel level)) return;
-        String to = event.getProjectile().getPersistentData().getString(SOURS);
-        if (to.isEmpty() || !(event.getRayTraceResult() instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;
-        ResourceLocation id = ResourceLocation.tryParse(to);
-        Optional<Block> block = id == null ? Optional.empty() : BuiltInRegistries.BLOCK.getOptional(id);
-        BlockPos p = hit.getBlockPos();
-        var state = level.getBlockState(p);
-        if (block.isEmpty() || state.hasBlockEntity() || state.getDestroySpeed(level, p) < 0 || state.isAir()) return;
-        level.setBlockAndUpdate(p, block.get().defaultBlockState());
-        level.playSound(null, p, SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 0.7F);
+        VariantShot shot = new VariantShot(level, m, soursTo);
+        double dx = target.getX() - shot.getX(), dz = target.getZ() - shot.getZ();
+        double dy = target.getY(0.5) - shot.getY() + Math.sqrt(dx * dx + dz * dz) * 0.05;
+        shot.shoot(dx, dy, dz, 1.4F, 6F);
+        level.addFreshEntity(shot);
+        m.playSound(shot.bolt() ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.AMETHYST_CLUSTER_BREAK, 1.0F, 1.4F);
     }
 
     /** A splitter dies into two of its rule's kind; any variant leaves its rule's drop. */

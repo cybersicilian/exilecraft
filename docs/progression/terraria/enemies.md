@@ -151,7 +151,7 @@ never names, art or exact designs. Terraria names appear only in the first two c
 | Source | Thing (members) | Its verb | Status | Where in our pack | Proposal: lean change, act, lens | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
 | Terraria | Pixie, Unicorn, Gastropod, Chaos Elemental, Illuminant Bat and Slime, Rainbow Slime, Hallowed Mimic | A bright biome's quick, charging and blinking monsters | partial | The Starwake's mobs are Starborn variants of the ring's (`acts-5-onward-mechanics.md`); the Starwake glowfly critter | Thin spot 2 covers it: Starwake spawns are always Starborn | Core |
-| Terraria | Hardened evil rosters (Corruptor, World Feeder, Clinger; Ichor Sticker, Herpling, Floaty Gross) | The evil grows teeth after the switch | partial | "Hardened Dissonance mobs" drop Resonant motes (`acts-5-onward.md`) | Thin spot 1: after Act 8 Dissonant variants roll two traits | Core |
+| Terraria | Hardened evil rosters (Corruptor, World Feeder, Clinger; Ichor Sticker, Herpling, Floaty Gross) | The evil grows teeth after the switch | partial | Built (#2182): after the Seal Dissonant variants roll two traits (`after` in `variants.json`). Resonant motes were dropped (#533 call 2), so they drop nothing extra | Thin spot 1: after Act 8 Dissonant variants roll two traits | Core |
 
 ### Event rosters (the events themselves are [world-and-events.md](world-and-events.md)'s)
 
@@ -191,7 +191,7 @@ variant rule or a spawn rule.
 | # | What | Act | Verb | Size | Owner | What done looks like |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **Dissonant variants and the shardling** | 2 (two traits from 8) | Fight the evil's swoopers, splitters and casters on its own ground | M | Frontier (shardling), Core (trait rule) | The shardling is a PartedMob climber with a page. Mobs spawned on Dissonance ground roll one trait from a four-entry table (shard shot, split into shardlings, souring bolt, the climb). The Shard Brood and Backlash files run on them (#13) |
-| 2 | **Starborn built** | 8 | The old world harder at once | M | Core | After the Seal flag, night spawns in every ring and all Starwake spawns roll Starborn: a band up, a glow and one trick from the shared table. They drop Resonant motes. A GameTest spawns one of each |
+| 2 | **Starborn built** | 8 | The old world harder at once | M | Core | After the Seal flag, night spawns in every ring and all Starwake spawns roll Starborn: a band up, a glow and one trick from the shared table. No Resonant mote drop (motes dropped, #533 call 2). A GameTest spawns one of each (`VariantGameTest`, #2182) |
 | 3 | **The Foundry by verb** (#56, #1198) | 0-4, 8 | Walker, wall-phaser, blinking caster, key-carrier; harder on return | S-M | Frontier | `foundry_spawns` by room kind and act from pack mobs (forgotten, vex, illusioner, drowned holding a Cast Key; fallen knights, haunted armor and Iron's casters deep; `deep_act8`). No vanilla stand-in rosters left |
 | 4 | **Mushroom kin to the Foxfire Hollows** | 2-3 | The glowing caves' own creatures | S | pack | Bunfungus, mungus, the mushroom enderman and the sporeling spawn on `c:is_mushroom`. Their `fauna.csv` acts follow depth. No mob is left spawning by a retired biome |
 | 5 | **A sand-swimmer** | 3-4 | Make it surface: stone underfoot, a thumper, a drum | M | Frontier | One PartedMob under loose sand in the Frontier deserts and the Erg. It surfaces at footfall and sandstorms bring more. Its grown form is bosses.md thin spot 7. A page |
