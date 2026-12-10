@@ -27,7 +27,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  * The post's template tray (docs/plans/command-post-rts.md phase 7, #1925): the view asks for the buildings its town
  * may stamp, and stamps one centred on a ground spot, turned a quarter at a time ({@link Stamps}). The spot must be in
  * the post's sight, as every order is. The town's book comes back after each order, with what each template still
- * lacks in the stores. Without Commons there is no town to build for.
+ * lacks in the stores. A capture order boxes a building on the town's ground and keeps a copy the tray offers after
+ * the pack's ({@link TownTemplates}, #3188). Without Commons there is no town to build for.
  */
 public final class StampNetwork {
     private StampNetwork() {}
@@ -63,7 +64,20 @@ public final class StampNetwork {
         public Type<Order> type() { return TYPE; }
     }
 
+    /** Client to server: keep a copy of the building boxed between ground spots {@code a} and {@code b} (#3188). */
+    public record Capture(BlockPos a, BlockPos b) implements CustomPacketPayload {
+        public static final Type<Capture> TYPE = new Type<>(ExileCommand.id("stamp_capture"));
+        public static final StreamCodec<ByteBuf, Capture> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Capture::a,
+                BlockPos.STREAM_CODEC, Capture::b, Capture::new);
+
+        @Override
+        public Type<Capture> type() { return TYPE; }
+    }
+
     static void register(PayloadRegistrar r) {
+        r.playToServer(Capture.TYPE, Capture.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer p) capture(p, msg);
+        }));
         r.playToClient(Book.TYPE, Book.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.stamps(msg)))
                 .playToServer(Order.TYPE, Order.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) order(p, msg);
@@ -76,7 +90,7 @@ public final class StampNetwork {
         Optional<CommonsTowns.View> town = Stamps.townAt(level, post);
         if (town.isEmpty()) return Book.NONE;
         List<Row> rows = new ArrayList<>();
-        for (Stamps.Template t : Stamps.catalogue(town.get().act())) {
+        for (Stamps.Template t : Stamps.catalogue(level, town.get())) {
             if (rows.size() >= MAX_ROWS) break;
             int lacking = Stamps.lacking(level, town.get(), t).values().stream().mapToInt(Integer::intValue).sum();
             rows.add(new Row(t.blueprint().id().toString(), t.blueprint().icon(), t.first().size().getX(), t.first().size().getZ(), lacking));
@@ -95,6 +109,20 @@ public final class StampNetwork {
         PacketDistributor.sendToPlayer(p, book(level, s.post()));
     }
 
+    /** Keeps a copy of the boxed building when the post can see both corners and the box is the town's. */
+    private static void capture(ServerPlayer p, Capture msg) {
+        Sessions.Session s = Sessions.get(p);
+        if (s == null || p.serverLevel().dimension() != s.dimension() || !PostRules.commons()) return;
+        ServerLevel level = p.serverLevel();
+        Optional<CommonsTowns.View> town = Stamps.townAt(level, s.post());
+        Lookout look = PostRules.lookout(level, p, s.post(), s.range());
+        boolean kept = town.isPresent() && look.reachesBlock(level, msg.a().below()) && look.reachesBlock(level, msg.b().below())
+                && com.cybersicilian.exile_command.role.growth.TownTemplates.get(level)
+                        .capture(level, town.get(), msg.a(), msg.b(), Math.min(town.get().act(), 9)).isPresent();
+        if (!kept) Cue.no(p, msg.a(), Why.PLACE);
+        PacketDistributor.sendToPlayer(p, book(level, s.post()));
+    }
+
     /** Stamps the order's template when the post can see its spot and it can stand there. */
     private static boolean stamp(ServerPlayer p, Sessions.Session s, Order msg) {
         ServerLevel level = p.serverLevel();
@@ -102,7 +130,7 @@ public final class StampNetwork {
         if (id == null || !PostRules.commons() || !level.isLoaded(msg.at())) return false;
         Optional<CommonsTowns.View> town = Stamps.townAt(level, s.post());
         if (town.isEmpty()) return false;
-        Optional<Stamps.Template> t = Stamps.template(id, town.get().act());
+        Optional<Stamps.Template> t = Stamps.template(level, town.get(), id);
         if (t.isEmpty()) return false;
         BlockPos ground = new BlockPos(msg.at().getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, msg.at().getX(), msg.at().getZ()),
                 msg.at().getZ());

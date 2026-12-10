@@ -47,6 +47,8 @@
   "screen.exile_command.stamp_hint": "%s: click the ground to stamp it for the builders (R turns it; right-click or Esc puts it down)",
   "screen.exile_command.stamp_empty": "No buildings to stamp at this act",
   "screen.exile_command.stamp_no_town": "The post stands in no town",
+  "screen.exile_command.capture_first": "Copy a building: click the ground at one corner",
+  "screen.exile_command.capture_second": "Now the opposite corner",
   "screen.exile_command.stamp_size": "%s by %s",
   "screen.exile_command.stamp_lacking": "Stores lack %s items",
   "screen.exile_command.stamp_paid": "Stores hold all of it",

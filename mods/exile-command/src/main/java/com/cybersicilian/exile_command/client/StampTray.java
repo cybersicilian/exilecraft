@@ -39,6 +39,9 @@ public final class StampTray {
     @Nullable private String picked;
     /** Quarter turns clockwise from the template's own facing (door north). */
     private int turns;
+    /** Capturing (C, #3188): the box's first corner once clicked, null before; {@link #capturing} while the mode is on. */
+    @Nullable private BlockPos corner;
+    private boolean capturing;
 
     StampTray(TacticalScreen screen) {
         this.screen = screen;
@@ -56,6 +59,8 @@ public final class StampTray {
 
     void drop() {
         picked = null;
+        capturing = false;
+        corner = null;
     }
 
     boolean key(int key) {
@@ -70,7 +75,13 @@ public final class StampTray {
             }
             return true;
         }
-        if (key == GLFW.GLFW_KEY_ESCAPE && picked != null) {
+        if (key == GLFW.GLFW_KEY_C && open) {
+            capturing = !capturing;
+            corner = null;
+            picked = null;
+            return true;
+        }
+        if (key == GLFW.GLFW_KEY_ESCAPE && (picked != null || capturing)) {
             drop();
             return true;
         }
@@ -95,6 +106,18 @@ public final class StampTray {
                 screen.input.armed = null;
                 screen.plans.drop();
                 screen.districts.drop();
+            }
+            return true;
+        }
+        if (capturing && button == 0) {
+            BlockPos at = screen.input.groundAt(x, y);
+            if (at == null) return true;
+            screen.mark(Vec3.atBottomCenterOf(at).add(0, 0.05, 0), GHOST);
+            if (corner == null) {
+                corner = at;
+            } else {
+                if (Minecraft.getInstance().getConnection() != null) PacketDistributor.sendToServer(new StampNetwork.Capture(corner, at));
+                drop();
             }
             return true;
         }
@@ -187,7 +210,10 @@ public final class StampTray {
             g.renderItem(stack, cx + 2, cy + 2);
             if (r.lacking() > 0) g.renderItemDecorations(font, stack, cx + 2, cy + 2, "-" + r.lacking());
         }
-        if (rows.isEmpty()) {
+        if (capturing) {
+            String key = corner == null ? "screen.exile_command.capture_first" : "screen.exile_command.capture_second";
+            g.drawCenteredString(font, Component.translatable(key), screen.width / 2, y0 - 10, DIM);
+        } else if (rows.isEmpty()) {
             String key = book.town() ? "screen.exile_command.stamp_empty" : "screen.exile_command.stamp_no_town";
             g.drawCenteredString(font, Component.translatable(key), screen.width / 2, y0 - 10, DIM);
         }

@@ -90,7 +90,7 @@ public final class StampGameTest {
         List<ItemStack> stock = new ArrayList<>();
         for (int i = 0; i < names.size(); i++) {
             ResourceLocation id = ExileCommand.id(Stamps.FOLDER + names.get(i));
-            Optional<Stamps.Template> tpl = Stamps.template(id, view.get().act());
+            Optional<Stamps.Template> tpl = Stamps.template(h.getLevel(), view.get(), id);
             if (tpl.isEmpty()) {
                 h.fail("no stamp template " + id + " in the loaded data");
                 return Optional.empty();

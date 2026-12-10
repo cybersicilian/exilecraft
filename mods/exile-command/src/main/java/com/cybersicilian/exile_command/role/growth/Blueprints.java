@@ -89,8 +89,10 @@ public final class Blueprints implements VillageGrowth.Catalogue {
         e.addListener(INSTANCE.layoutFiles);
     }
 
+    /** A blueprint by id: the pack's, else a town's captured copy ({@link TownTemplates}, #3188). */
     public Optional<Blueprint> get(ResourceLocation id) {
-        return Optional.ofNullable(blueprints.get(id));
+        Blueprint bp = blueprints.get(id);
+        return bp != null ? Optional.of(bp) : TownTemplates.find(id);
     }
 
     /** Every loaded blueprint. */

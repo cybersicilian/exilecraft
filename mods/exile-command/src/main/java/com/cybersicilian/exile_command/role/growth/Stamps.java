@@ -71,8 +71,19 @@ public final class Stamps {
         return out;
     }
 
-    public static Optional<Template> template(ResourceLocation id, int act) {
-        return catalogue(act).stream().filter(t -> t.blueprint().id().equals(id)).findFirst();
+    /** The templates {@code town} may stamp: the copies it captured ({@link TownTemplates}, #3188), then the pack's for its act. */
+    public static List<Template> catalogue(ServerLevel level, CommonsTowns.View town) {
+        List<Template> out = new ArrayList<>();
+        for (Blueprint bp : TownTemplates.get(level).of(town.id())) {
+            Blueprint.Variant v = bp.variants().get(0);
+            out.add(new Template(bp, v, v.stages().get(0)));
+        }
+        out.addAll(catalogue(town.act()));
+        return out;
+    }
+
+    public static Optional<Template> template(ServerLevel level, CommonsTowns.View town, ResourceLocation id) {
+        return catalogue(level, town).stream().filter(t -> t.blueprint().id().equals(id)).findFirst();
     }
 
     /** What the town's stores lack to raise {@code t}, after what its works under way still owe, by item; empty when they can. */
