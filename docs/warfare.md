@@ -32,7 +32,7 @@ power instead of ammunition. Each piece answers a threat from [invasions-and-def
 | 5 | TOW launcher | Wire-guided missile | One big target (a boss, a ravager) |
 | 5 | Drone | Scouts beyond the wall | The herald's side, a sapper's tunnel mouth |
 | 7 | H/PJ-11 CIWS | Shoots down incoming fire: missiles, bombs, fireballs, wither skulls | The Cinder Host's fire, the Starfall bombards' shells |
-| 7 | IFF, charging station | Marks teammates on screen (towers do not read it, #2960); FE relayed to towers and vehicles | Running the towers |
+| 7 | IFF, charging station | Marks your party on screen (a party is a vanilla team, #3013; towers do not read it, #2960); FE relayed to towers and vehicles | Running the towers |
 | 9 | Wave-Force tower | Self-aiming area blast on FE | Reach incursions |
 | 9-10 | Every vehicle | Armed sorties, the war engines' tier | Starfall Muster and later |
 | 10 | Annihilator | Crewed energy cannon | The Last Muster |
@@ -117,7 +117,7 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
   motor (Act 7) and cemented carbide (Act 9).
 - The config's section and key names were read from the jar, not from a generated file; boot test deferred to #632.
 - The towers fire at hostile mobs. The IFF does not change their aim: in the jar it only marks teammates on screen
-  (#2960). Their numbers (the CIWS's 1,200 rounds a minute,
+  (#2960), and a party is a vanilla team (`PartyTeams`, #3013), so it marks the party. Their numbers (the CIWS's 1,200 rounds a minute,
   the Wave-Force's 350 damage) are Superb Warfare's and not yet tuned to the act's mobs (#610).
 - Superb Warfare's own turret logic is separate from the turret core: its towers do not read the ammo stores (they
   run on FE, or shells loaded by hand or through its item interface).

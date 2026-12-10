@@ -23,6 +23,7 @@ minute to accept. No menu. A banner tells each side what happened. (Sneaking wit
 | Map and compass | Members in your dimension show as small blue figures on the compass bar and the minimap, each second. |
 | Progress | A criterion of the act and trade tabs (`ProgressTabs`) one member earns, every member earns; those away on their return. Joining merges: everyone gets the union. Leaving keeps what you earned. |
 | Bounties | A raid leader's bounty (Bounty Hunting) pays every member near the body. |
+| Team | Members are on one vanilla scoreboard team (`party_…`, `PartyTeams`), so whatever asks "allied?" sees the party: area blows, spells and verbs spare members, Superb Warfare's IFF marks them, crime's Share and Divide the Spoils count them. Teams are the account's, so the awake character's party decides. An admin's `/team` stands, and a party's team opens no locks (a house's members do). |
 
 At most `size` (8) characters. The leader hands the lead to someone (Ledger), and when the leader leaves, the highest
 rank left leads, the eldest among equals. A party of one ends.
@@ -80,7 +81,7 @@ Character slots per player are in `exile_core-characters-server.toml` (docs/char
   (SavedData `exile_core_companies`; offers are not saved), `CompanyConfig`, `CompanyNet`, `CompanyView`;
   `company/client/` (`CompanyClient`, `HouseNameScreen`); the Ledger page is `ledger/client/CompanySpread`.
 - Hooks elsewhere: `Locks.keyHolder`, `OthersBeds.theirs`, `Sleep.sleptAtHome`, `CombatEvents.shareKill`,
-  `Ledger.held` / `Gain.held`, `LedgerClient` (the gesture), Commons `CoinItem` and `TownLedgerBlock` (purse), Legends
+  `Ledger.held` / `Gain.held`, `PartyTeams` (the party's scoreboard team, kept by `Fellows.refresh`), `LedgerClient` (the gesture), Commons `CoinItem` and `TownLedgerBlock` (purse), Legends
   `RaidManager` (bounty), Wilderness `CompassBar` and `Minimap` (marks).
 
 ## Limits

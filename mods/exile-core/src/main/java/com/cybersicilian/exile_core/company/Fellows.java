@@ -295,12 +295,13 @@ public final class Fellows {
         refresh(p.server, others);
     }
 
-    /** Sends each awake character among {@code characters} its view, and renames them in the tab list. */
+    /** Sends each awake character among {@code characters} its view, puts it on its party's team, and renames it in the tab list. */
     static void refresh(MinecraftServer server, Set<UUID> characters) {
         for (UUID id : characters) {
             ServerPlayer o = Characters.awake(server, id);
             if (o == null) continue;
             sendView(o);
+            PartyTeams.sync(o);
             o.refreshTabListName();
         }
     }

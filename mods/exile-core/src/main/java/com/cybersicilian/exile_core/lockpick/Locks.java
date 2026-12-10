@@ -158,7 +158,7 @@ public final class Locks {
         if (account.equals(player.getUUID())) return false;   // the account's other sleepers hold no key (Ian, 1 Dec)
         if (com.cybersicilian.exile_core.company.Fellows.housemate(player, lock.owner())) return true;   // a house's locks are all its members'
         PlayerTeam mine = player.getTeam();
-        if (mine == null) return false;
+        if (mine == null || com.cybersicilian.exile_core.company.PartyTeams.ours(mine)) return false;   // a party's team shares no keys (#3013)
         ServerPlayer online = level.getServer().getPlayerList().getPlayer(account);
         if (online != null) return mine.equals(online.getTeam());
         return level.getServer().getProfileCache() != null && level.getServer().getProfileCache().get(account)
