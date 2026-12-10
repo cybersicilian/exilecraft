@@ -48,7 +48,7 @@
     {
       "id": "ae2:annihilation_plane",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"

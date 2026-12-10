@@ -1,0 +1,10 @@
+{
+  "kind": "journal",
+  "title": "An Archevoker's Logbook (untranslated)",
+  "author": "an archevoker",
+  "act": 2,
+  "item": "irons_spellbooks:archevoker_logbook_untranslated",
+  "text": [
+    "Written in the raiders' cipher. The shape of a log is there (dates, places, tallies), but not its words."
+  ]
+}

@@ -60,6 +60,11 @@ public final class LoreBooks {
     public static final Supplier<Item> NOTE = ITEMS.register("note", () -> new BookItem(new Item.Properties().stacksTo(1)));
     public static final Supplier<AttachmentType<Library>> LIBRARY = ATTACHMENTS.register("library", () -> AttachmentType.serializable(Library::new).copyOnDeath().build());
     private static final Map<ResourceLocation, Definition> DEFINITIONS = new LinkedHashMap<>();
+    /**
+     * Other mods' lore items logged as books (a book file's {@code item}, #2647): Iron's Chronicle and its sealed books.
+     * Picking one up or using it records the book in the Ledger's library; the mod's own screen still opens.
+     */
+    private static volatile Map<Item, ResourceLocation> itemBooks = Map.of();
     /** Books a world writes as it runs (Exile Legends' Founding Record), by the source that set them, beside the pack's. */
     private static final Map<String, Map<ResourceLocation, Definition>> WORLD = new java.util.concurrent.ConcurrentHashMap<>();
     private static final Set<String> KINDS = Set.of("journal", "letter", "note", "field_notes", "treatise");
@@ -72,6 +77,19 @@ public final class LoreBooks {
         ATTACHMENTS.register(bus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new Table()));
         NeoForge.EVENT_BUS.addListener(LoreBooks::readOnLectern);
+        NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickItem e) -> {
+            if (e.getEntity() instanceof ServerPlayer player) logItemBook(player, e.getItemStack());
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent.Post e) -> {
+            if (e.getPlayer() instanceof ServerPlayer player) logItemBook(player, e.getOriginalStack());
+        });
+    }
+
+    /** Logs the book another mod's lore item stands for, without opening Core's screen over the mod's own. */
+    private static void logItemBook(ServerPlayer player, ItemStack stack) {
+        ResourceLocation key = stack.isEmpty() ? null : itemBooks.get(stack.getItem());
+        Definition def = definition(key);
+        if (def != null) record(player, key, def);
     }
 
     /** A lore book standing on a lectern (a structure's, #1546) is read where it stands, not opened as a blank book. */
@@ -122,6 +140,7 @@ public final class LoreBooks {
         Table() { super(new Gson(), "exile/books"); }
         @Override protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
             Map<ResourceLocation, Definition> next = new LinkedHashMap<>();
+            Map<Item, ResourceLocation> items = new java.util.HashMap<>();
             files.forEach((id, json) -> {
                 try {
                     JsonObject o = json.getAsJsonObject();
@@ -134,9 +153,15 @@ public final class LoreBooks {
                     if (text.isEmpty() || text.size() > 60) throw new IllegalArgumentException("expected 1-60 pages");
                     next.put(id, new Definition(id, kind, o.get("title").getAsString(), o.get("author").getAsString(), o.get("act").getAsInt(), List.copyOf(text), skill, entity,
                             o.has("tongue") ? o.get("tongue").getAsString() : ""));
+                    if (o.has("item")) {
+                        ResourceLocation item = ResourceLocation.parse(o.get("item").getAsString());
+                        if (net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(item))
+                            items.put(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(item), id);
+                    }
                 } catch (RuntimeException ex) { ExileCore.LOGGER.error("Bad lore book {}: {}", id, ex.toString()); }
             });
             DEFINITIONS.clear(); DEFINITIONS.putAll(next);
+            itemBooks = Map.copyOf(items);
         }
     }
 
@@ -168,14 +193,19 @@ public final class LoreBooks {
         ResourceLocation key = ResourceLocation.tryParse(id);
         Definition def = definition(key);
         if (def == null) return false;
-        Library library = player.getData(LIBRARY);
-        if (library.record(key.toString(), player)) {
-            if (def.skill() != null) ExileXp.grantLevel(player, def.skill());
-            if (def.kind().equals("field_notes") && def.entity() != null) Bestiary.study(player, def.entity(), 1);
-            if (def.kind().equals("journal") || def.kind().equals("letter") || def.kind().equals("note")) NicheActs.credit(player, History.READ_ACCOUNT, null, 0);
-            Ledger.noted(player);
-        }
+        record(player, key, def);
         show(player, def);
+        return true;
+    }
+
+    /** Records a first read in the player's library and pays its reward once; true when it was new. */
+    private static boolean record(ServerPlayer player, ResourceLocation key, Definition def) {
+        Library library = player.getData(LIBRARY);
+        if (!library.record(key.toString(), player)) return false;
+        if (def.skill() != null) ExileXp.grantLevel(player, def.skill());
+        if (def.kind().equals("field_notes") && def.entity() != null) Bestiary.study(player, def.entity(), 1);
+        if (def.kind().equals("journal") || def.kind().equals("letter") || def.kind().equals("note")) NicheActs.credit(player, History.READ_ACCOUNT, null, 0);
+        Ledger.noted(player);
         return true;
     }
 

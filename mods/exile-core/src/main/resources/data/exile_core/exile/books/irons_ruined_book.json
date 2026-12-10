@@ -1,0 +1,10 @@
+{
+  "kind": "journal",
+  "title": "A Ruined Book",
+  "author": "unknown",
+  "act": 5,
+  "item": "irons_spellbooks:ruined_book",
+  "text": [
+    "The pages are fused by damp and sculk. A few lines can still be made out: a list of names, crossed through one by one."
+  ]
+}

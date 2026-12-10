@@ -126,11 +126,15 @@ Each: title line, then what, why, where, done when.
 9. **Per-spell config by act**
    What: dump Iron's spell ids and write `data/irons_spellbooks/irons_spellbooks_spell_config/<spell>.json` where a spell
    breaks a rule. Why: the content index has no spell ids; nothing was written blind. Where: a dev instance (#3).
-   Done when every spell has a school and act, and rule-breakers are disabled. **Open**: tracked in #2647.
+   Done when every spell has a school and act, and rule-breakers are disabled. **Settled** (#2647): the 115 spell ids
+   come from the jar's lang file. A spell keeps Iron's own school, and its act is its scroll's (scrolls come by act through
+   the rebuilt loot tables), so no per-spell act file is needed. Teleport, Recall and Portal are off
+   (`data/irons_spellbooks/irons_spellbooks_spell_config/`), by #29's no-teleport rule; the short blinks stay.
 10. **Iron's lore books in the Ledger**
     What: chronicle, ruined, chained and unchained books and the archevoker logbook log as Ledger lore. Why: guide and
     lore books live in the Ledger. Where: Exile Core Ledger (#45). Done when reading one logs it. **Open**: #45 closed
-    with the Ledger's own books; nothing logs Iron's yet. The rows now point at #2647.
+    with the Ledger's own books. **Settled** (#2647): a book file may name another mod's item
+    (`exile/books/irons_*.json`), and LoreBooks logs it when the item is picked up or used.
 
 ## Requests to other families
 

@@ -73,6 +73,7 @@ public final class Shop {
                 })));
         CounterTrade.init(modBus);
         MerchantCoins.init(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);   // other mods' merchants trade in coins (#640)
+        com.cybersicilian.exile_core.progress.CutGear.init(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);   // cut items in frames, stands and mob drops (#2647)
     }
 
     /** Makes the trade at {@code index} once, or up to {@link #BATCH} times; returns how many trades were made. */

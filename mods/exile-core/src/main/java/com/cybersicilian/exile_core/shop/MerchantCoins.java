@@ -4,11 +4,14 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.progress.CutItems;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -37,7 +40,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * With no coin items in the pack (no Exile Commons) the offers stay as they are. Mods reuse it with data only: a
  * merchant mod's currency gets a rate, its entity is covered by default (Duckling's quackling, Stoneborn #617). A file
  * that lists {@code merchants} (entity ids) scopes its currencies to them, for an item that is money only there: the
- * Ribbits' amethyst shards (#591), a material everywhere else.
+ * Ribbits' amethyst shards (#591), a material everywhere else. A file may also list {@code drop}: goods (item ids)
+ * whose offers go from its merchants even though the pack keeps the item, for a merchant that would sell something
+ * above its act (the Stratling's diamonds and enchanted books, #2647).
  */
 public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     public static final MerchantCoins INSTANCE = new MerchantCoins();
@@ -49,6 +54,8 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
 
     private volatile Map<Item, Long> rates = Map.of();
     private volatile Map<EntityType<?>, Map<Item, Long>> scoped = Map.of();
+    /** Goods a merchant may not trade, by merchant; the {@code null} key holds what no merchant trades. */
+    private volatile Map<EntityType<?>, Set<Item>> dropped = Map.of();
 
     private MerchantCoins() { super(new Gson(), "exile/merchant_coins"); }
 
@@ -65,6 +72,7 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         Map<Item, Long> out = new HashMap<>();
         Map<EntityType<?>, Map<Item, Long>> byMerchant = new HashMap<>();
+        Map<EntityType<?>, Set<Item>> drops = new HashMap<>();
         files.forEach((file, json) -> {
             JsonObject o = json.getAsJsonObject();
             Map<Item, Long> these = new HashMap<>();
@@ -73,17 +81,33 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
                 if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) continue;
                 these.put(BuiltInRegistries.ITEM.get(id), e.getValue().getAsLong());
             }
+            Set<Item> gone = new HashSet<>();
+            for (JsonElement d : GsonHelper.getAsJsonArray(o, "drop", new JsonArray())) {
+                ResourceLocation id = ResourceLocation.tryParse(d.getAsString());
+                if (id != null && BuiltInRegistries.ITEM.containsKey(id)) gone.add(BuiltInRegistries.ITEM.get(id));
+            }
             if (!o.has("merchants")) {
                 out.putAll(these);
+                drops.computeIfAbsent(null, k -> new HashSet<>()).addAll(gone);
                 return;
             }
             for (JsonElement m : GsonHelper.getAsJsonArray(o, "merchants")) {
                 ResourceLocation id = ResourceLocation.tryParse(m.getAsString());
                 if (id != null && BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
-                    byMerchant.computeIfAbsent(BuiltInRegistries.ENTITY_TYPE.get(id), k -> new HashMap<>()).putAll(these);
+                    EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(id);
+                    byMerchant.computeIfAbsent(type, k -> new HashMap<>()).putAll(these);
+                    drops.computeIfAbsent(type, k -> new HashSet<>()).addAll(gone);
                 }
             }
         });
+        Set<Item> everywhere = drops.getOrDefault(null, Set.of());
+        Map<EntityType<?>, Set<Item>> frozenDrops = new HashMap<>();
+        drops.forEach((type, own) -> {
+            Set<Item> all = new HashSet<>(everywhere);
+            all.addAll(own);
+            frozenDrops.put(type, Set.copyOf(all));
+        });
+        dropped = java.util.Collections.unmodifiableMap(frozenDrops);
         rates = Map.copyOf(out);
         Map<EntityType<?>, Map<Item, Long>> frozen = new HashMap<>();
         byMerchant.forEach((type, own) -> {
@@ -106,14 +130,22 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     /** As {@link #convert(MerchantOffers, EntityType)} for a merchant with no currency of its own. */
     public static int convert(MerchantOffers offers) { return convert(offers, null); }
 
+    /** The goods a merchant of {@code type} may not trade: everyone's {@code drop} lists, and its own. */
+    static Set<Item> droppedFor(@Nullable EntityType<?> type) {
+        Map<EntityType<?>, Set<Item>> d = INSTANCE.dropped;
+        Set<Item> own = type == null ? null : d.get(type);
+        return own != null ? own : d.getOrDefault(null, Set.of());
+    }
+
     /** Rewrites the offers in place; returns how many changed or went. Stock, uses, XP and demand are kept. */
     public static int convert(MerchantOffers offers, @Nullable EntityType<?> merchant) {
         Map<Item, Long> rates = ratesFor(merchant);
+        Set<Item> gone = droppedFor(merchant);
         if (Purse.coin(Purse.Kind.GARNET, 1).isEmpty() || rates.isEmpty()) return 0;
         int changed = 0;
         for (int i = offers.size() - 1; i >= 0; i--) {
             MerchantOffer o = offers.get(i);
-            MerchantOffer to = rewrite(o, rates);
+            MerchantOffer to = gone.contains(o.getResult().getItem()) ? null : rewrite(o, rates);
             if (to == o) continue;
             changed++;
             if (to == null) offers.remove(i);

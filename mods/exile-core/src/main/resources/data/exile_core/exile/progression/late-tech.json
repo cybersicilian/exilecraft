@@ -5332,7 +5332,7 @@
     {
       "id": "oritech:target_designator",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 46
     },

@@ -1,0 +1,8 @@
+{
+  "_comment": "The Stratling (Legendary Monsters, Cloudy Temple) prices its trades in amethyst shards, money only on it, at the Ribbits' rate. It also sells diamonds and enchanted books, Act 6 goods in an Act 3 temple, so those offers go; the Cloud Rod and Ancient Spike are cut items and go anyway. MerchantCoins (#640, #2647).",
+  "merchants": ["legendary_monsters:stratling"],
+  "currency": {
+    "minecraft:amethyst_shard": 25
+  },
+  "drop": ["minecraft:diamond", "minecraft:enchanted_book"]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "journal",
+  "title": "An Archevoker's Logbook",
+  "author": "an archevoker",
+  "act": 2,
+  "item": "irons_spellbooks:archevoker_logbook_translated",
+  "text": [
+    "A captain's log of a raiding band's casters: marches, camps and the spells they drilled.",
+    "Now that it reads plainly, it is mostly complaints about the weather and the rations."
+  ]
+}

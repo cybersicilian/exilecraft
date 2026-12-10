@@ -1,0 +1,4 @@
+{
+  "_comment": "Off: travel by spell breaks the no-teleport rule (#29), as Ars' Mark and Recall and the warp scrolls do (DESIGN-CALLS § Ars Additions). Short combat blinks (frost, blood, thunder step) stay. #2647.",
+  "enabled": false
+}

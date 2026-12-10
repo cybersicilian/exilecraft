@@ -1453,12 +1453,12 @@
     {
       "id": "irons_spellbooks:archevoker_logbook_translated",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "irons_spellbooks:archevoker_logbook_untranslated",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "irons_spellbooks:archevoker_spawn_egg",
@@ -1619,7 +1619,7 @@
     {
       "id": "irons_spellbooks:chained_book",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "irons_spellbooks:chronicle",
@@ -2796,7 +2796,7 @@
     {
       "id": "irons_spellbooks:ruined_book",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "irons_spellbooks:scroll",
@@ -3007,7 +3007,7 @@
     {
       "id": "irons_spellbooks:unchained_book",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "irons_spellbooks:uncommon_ink",

@@ -266,7 +266,7 @@ oritech,oritech:superconductor_connection,Superconductor Connection,block,7,not 
 oritech,oritech:superconductor_duct_block,Superconductor Duct,block,8,none,,,,cut,datapack,oritech:laser_mirror (the laser grid),Late-tech call 9 (#1104): the superconductor is a crafting part only; power goes long distances as a laser beam.
 oritech,oritech:tainted_refinery_block,Tainted Refinery,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
 oritech,oritech:tank_item_model,Tank Item Model,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
-oritech,oritech:target_designator,Target Designator,item,7,Engineering 46,,engineering,46,hook,fork,nothing once the drone port is gone,"Links drone ports; check in the fork whether any kept machine needs it, then cut. Stays craftable until then.; Tracked: #2647."
+oritech,oritech:target_designator,Target Designator,item,7,Engineering 46,,engineering,46,keep,none,,"verb: aims the Enderic Laser (LaserArmBlockEntity.setTargetFromDesignator) and links power poles; the fork has no other way to set either, so it stays after the drone port's cut (#2647)"
 oritech,oritech:tech_door_hinge,Industrial Door,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
 oritech,oritech:transparent_item_pipe,Transparent Item Pipe,block,-,none,,,,cut,datapack,"create:belt, chutes and funnels",Audit: Create carries items and fluids; Oritech keeps only energy cables. Recipes that used these pipes now take a hopper or a copper sheet.
 oritech,oritech:transparent_item_pipe_connection,Transparent Item Pipe Connection,block,-,none,,,,cut,datapack,create:chute,Technical part of a cut pipe.
