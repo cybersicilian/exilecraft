@@ -11,24 +11,25 @@ import java.util.Optional;
  */
 public enum BeltBody {
     /** Act 0, Create's belt as it is: in a line, one item at a time. */
-    KELP(0, 64, false, false),
+    KELP(0, 64, false, false, false),
     /** Act 2, brass = precision: faster, still one item at a time. */
-    BRASS_LACED(2, 128, false, false),
-    /** Act 4, steel = quench and temper: a funnel's whole stack in a slot. */
-    STEEL_MESH(4, 256, true, false),
+    BRASS_LACED(2, 128, false, false, false),
+    /** Act 4, steel = quench and temper: a funnel's whole stack in a slot, and metal hot from the forge (#2617). */
+    STEEL_MESH(4, 256, true, true, false),
     /** Act 7, silicon age: steel mesh's, enclosed, so a sealed room's wall stays whole where it passes. */
-    SEALED(7, 256, true, true);
+    SEALED(7, 256, true, true, true);
 
     /** Create's rule: a belt moves {@code rpm / 480} blocks a tick. */
     public static final float RPM_PER_BLOCK_TICK = 480f;
 
     private final int act, capRpm;
-    private final boolean fullStacks, sealed;
+    private final boolean fullStacks, hot, sealed;
 
-    BeltBody(int act, int capRpm, boolean fullStacks, boolean sealed) {
+    BeltBody(int act, int capRpm, boolean fullStacks, boolean hot, boolean sealed) {
         this.act = act;
         this.capRpm = capRpm;
         this.fullStacks = fullStacks;
+        this.hot = hot;
         this.sealed = sealed;
     }
 
@@ -41,6 +42,12 @@ public enum BeltBody {
 
     /** Whether a slot carries a whole stack; otherwise one item. */
     public boolean fullStacks() { return fullStacks; }
+
+    /**
+     * Whether it carries metal still hot from the forge (#2617): steel's bodies do; kelp and brass-laced refuse it, so
+     * a hot line before Act 4 runs over a depot and by hand.
+     */
+    public boolean carriesHot() { return hot; }
 
     /** Whether the belt closes the wall it passes through (a clean or sealed room stays whole). */
     public boolean sealed() { return sealed; }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin.compat.create;
 
 import com.cybersicilian.exile.rules.belt.BeltBody;
+import com.cybersicilian.exile_core.compat.belt.BeltBodies;
 import com.cybersicilian.exile_core.compat.belt.BeltBodyHolder;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
@@ -19,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Belt bodies (#2392, {@code compat/belt/BeltBodies}) on Create's belt segments: each keeps its body, saved and sent
  * with the belt's own data; the belt's item speed is held to the body's cap on both sides; and a side insertion
- * (funnels, depots, a hand) onto a kelp or brass-laced belt puts one item in a slot, handing back the rest. Applied
+ * (funnels, depots, a hand) onto a kelp or brass-laced belt puts one item in a slot, handing back the rest, and hands
+ * back metal hot from the forge whole (#2617: only steel mesh and sealed carry it). Applied
  * only with Create loaded.
  */
 @Mixin(value = BeltBlockEntity.class, remap = false)
@@ -56,9 +58,13 @@ abstract class BeltBodyMixin implements BeltBodyHolder {
         cir.setReturnValue(exile$body.clamp(cir.getReturnValueF()));
     }
 
-    /** One item a slot: the single item goes through Create's own insertion, the rest comes back. */
+    /** One item a slot: the single item goes through Create's own insertion, the rest comes back. Hot metal comes back whole. */
     @Inject(method = "tryInsertingFromSide", at = @At("HEAD"), cancellable = true)
     private void exile$oneItem(TransportedItemStack transported, Direction side, boolean simulate, CallbackInfoReturnable<ItemStack> cir) {
+        if (BeltBodies.refuses((BeltBlockEntity) (Object) this, transported.stack)) {
+            cir.setReturnValue(transported.stack);
+            return;
+        }
         int offered = transported.stack.getCount();
         int takes = exile$body.takes(offered);
         if (takes >= offered) return;

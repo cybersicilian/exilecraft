@@ -27,6 +27,8 @@ import net.neoforged.neoforge.common.util.FakePlayer;
  * anvil) into its part at {@link ForgeQuality#PLAIN}, once the press's owner has forged that part in that metal by hand
  * ({@link #learn}, from the anvil's finish). The ingots the part does not use come back plain, as off the anvil.
  *
+ * <p>A hot blank rides only a steel-mesh or sealed belt (Act 4, #2617); before that the line runs over a depot.
+ *
  * <p>Refused, the blank stays as it is (Create never presses it into sheets): too cold to work (metals that take cold
  * work press cold), too few ingots, or a pattern its owner has not forged; the owner, if near, sees the mark and the
  * first time a hint says why ({@link #UNKNOWN_HINT}).

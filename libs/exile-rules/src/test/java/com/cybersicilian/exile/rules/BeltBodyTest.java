@@ -30,4 +30,12 @@ class BeltBodyTest {
         assertFalse(BeltBody.STEEL_MESH.sealed());
         assertEquals(BeltBody.BRASS_LACED, BeltBody.byId("brass_laced").orElseThrow());
     }
+
+    @Test
+    void onlySteelBodiesCarryHotMetal() {
+        assertFalse(BeltBody.KELP.carriesHot());
+        assertFalse(BeltBody.BRASS_LACED.carriesHot());
+        assertTrue(BeltBody.STEEL_MESH.carriesHot());
+        assertTrue(BeltBody.SEALED.carriesHot());
+    }
 }

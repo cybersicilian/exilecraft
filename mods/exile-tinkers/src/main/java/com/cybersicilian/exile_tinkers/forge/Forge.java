@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.heat.ItemHeat;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
@@ -92,6 +93,7 @@ public final class Forge {
         NeoForge.EVENT_BUS.register(HotMetal.class);   // hot metal dropped in a bath quenches (#300)
         NeoForge.EVENT_BUS.register(ForgedTools.class);
         PressedParts.register();   // Create's press makes known parts from hot blanks (#303)
+        ItemHeat.register(Heat::of);   // the forge's heat, read by Core (only steel-mesh belts carry hot metal, #2617)
     }
 
     private static void addReloadListener(AddReloadListenerEvent event) {

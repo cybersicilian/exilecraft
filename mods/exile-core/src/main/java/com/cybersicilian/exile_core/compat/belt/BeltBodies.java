@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.belt.BeltBody;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.heat.ItemHeat;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
@@ -32,7 +33,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * lacing in the off hand ({@code #exile_core:belt_lacing/<body>}), used on any segment, re-lace the whole belt for one
  * lacing a segment. Funnels, tunnels and arms stay. The body's rules ({@link BeltBody}) hold through
  * {@code mixin/compat/create/BeltBodyMixin} and {@code BeltSegmentInsertMixin}: the speed cap, and one item a slot on
- * kelp and brass-laced; a sealed belt is a wall to the room scanner ({@link LevelBlockGrid#installSeal}), so a clean
+ * kelp and brass-laced; metal hot from the forge ({@link ItemHeat}) rides only steel mesh and sealed (#2617), so kelp
+ * and brass-laced turn it away whole ({@link #refuses}); a sealed belt is a wall to the room scanner ({@link LevelBlockGrid#installSeal}), so a clean
  * or sealed room stays whole where it passes. Loaded only with Create ({@code CreateCompat}).
  */
 public final class BeltBodies {
@@ -58,6 +60,11 @@ public final class BeltBodies {
     /** A segment's body; Create's belt as it comes is kelp. */
     public static BeltBody of(BlockEntity be) {
         return be instanceof BeltBodyHolder h ? h.exile$body() : BeltBody.KELP;
+    }
+
+    /** Whether the belt segment {@code be} turns {@code stack} away whole: hot metal on a body that cannot carry it. */
+    public static boolean refuses(BlockEntity be, ItemStack stack) {
+        return !of(be).carriesHot() && be.getLevel() != null && ItemHeat.hot(stack, be.getLevel().getGameTime());
     }
 
     /**
