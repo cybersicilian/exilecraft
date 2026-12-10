@@ -10,6 +10,7 @@
     "SporeCowShearMixin",
     "DiscBorderMixin",
     "LandmarkLocateMixin",
+    "GlobeThinnedMixin",
     "SeaHolderMixin",
     "SeaCoordinateMixin",
     "StreamFlowMixin",

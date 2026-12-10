@@ -77,7 +77,11 @@ roads and spacing all fan in round the Rising. So every generator works on the b
 4. **Amounts count ball area.** Catchments weigh each column by `k` (#1616), and so do the biome niches RingNiches
    samples (#1639). Counted things are kept with
    probability `k`: regions, settlements, landmarks, structures and wayside finds (#1617, the `globe_density`
-   placement modifier). Per-block decoration that the player walks among stays per column: trees, ores, boulders
+   placement modifier and the `globe_spread` structure placement). Structure sets on another mod's placement type
+   (Moogs' `advanced_random_spread`, YUNG's, Goety's, Supplementaries'), or whose override another generator writes,
+   keep their placement and are thinned by the structure_set tag `#exile_wilderness:thinned_on_the_ball` instead
+   (`GlobeThinned`, #1628). `tools/worldgen/structure_spread.py` writes both and its `--check` fails while any
+   overworld set on a spacing grid is left at the map's density. Per-block decoration that the player walks among stays per column: trees, ores, boulders
    and grass.
 
 **What it means in game.** Past the equator, everything runs long east-west, as a map's polar regions do. Mountains,

@@ -20,9 +20,13 @@ over them at the same data path (datapacks/*/data, mods/*/src/*/resources/data),
   4. turns a set expecting fewer than MIN_ATTEMPTS into exile_wilderness:landmark with spread "even": count copies
      spread evenly by area over the annulus (by ball area, "globe" set, in the overworld), each steered toward the
      set's own biomes;
-  5. thins every other overworld minecraft:random_spread set on the ball (#1617): the same spread as
-     exile_wilderness:globe_spread, which keeps each candidate with probability k = sin(r/R)/(r/R), so it stands as
-     thick per area of ball from the Wake to the Outlands. Sets on a mod's own placement type are kept as they are.
+  5. thins every other overworld set on a spacing grid on the ball, so it stands as thick per area of ball from the
+     Wake to the Outlands: a minecraft:random_spread set becomes exile_wilderness:globe_spread (#1617), which keeps
+     each candidate with probability k = sin(r/R)/(r/R); a set on a mod's own placement type (Moogs'
+     advanced_random_spread and the like), or one whose override another generator writes, is listed in the
+     structure_set tag #exile_wilderness:thinned_on_the_ball instead (#1628), whose placements Exile Wilderness keeps
+     with the same k (world/globe/GlobeThinned), the placement itself untouched. The report's "unthinned" lists every
+     overworld set on a spacing grid left on the map's density; --check fails while there is one.
   6. switches off the sets in SWITCHED_OFF (vanilla and Terralith villages, #2698, and other sets whose houses hold
      villagers, #2743: the generated settlements stand instead): each written as its own random spread at frequency
      0, so it stays valid and places nothing.
@@ -63,6 +67,8 @@ DEFAULT_STEER_Y = 64
 GOLDEN = math.pi * (3 - math.sqrt(5))
 LANDMARK = "exile_wilderness:landmark"
 GLOBE_SPREAD = "exile_wilderness:globe_spread"
+THINNED_TAG = "exile_wilderness:thinned_on_the_ball"  # GlobeThinned.TAG: sets on other placement types, kept with k
+TAG_FILE = os.path.join(WILD, "tags", "worldgen", "structure_set", "thinned_on_the_ball.json")
 OVERWORLD = "minecraft:overworld"
 # dimension -> clear centre: no structure starts within this radius
 CLEAR = {
@@ -558,7 +564,7 @@ def analyse(sid, entry, world):
         span = world.annulus(dim, {s: b for s, b in ring_biomes.items() if b}, p)
         if span is None or not spacing:
             return span, (0.0 if spacing else None)
-        sphere = SPHERES.get(dim, 0) if p.get("type") in ("minecraft:random_spread", GLOBE_SPREAD) else 0
+        sphere = SPHERES.get(dim, 0)  # every spacing grid there is thinned on the ball (globe_spread or the tag)
         return span, area(*span, sphere) / (spacing * 16) ** 2 * freq
 
     for d in discs:
@@ -607,13 +613,13 @@ def analyse(sid, entry, world):
     if row["annulus"] is None:
         return done("skip", "no allowed area: none of its biomes may stand inside the disc")
     a = row["attempts"]
-    if a >= MIN_ATTEMPTS and SPHERES.get(row["dimension"]) and p.get("type") == "minecraft:random_spread":
-        if owner:
-            return done("keep", f"{a:,.1f} attempts on the ball, but its override is {owner}'s: thin it there")
-        return thin_on_ball(row, eff, entry, world)
+    if a >= MIN_ATTEMPTS and SPHERES.get(row["dimension"]):
+        if p.get("type") == "minecraft:random_spread" and not owner:
+            return thin_on_ball(row, eff, entry, world)
+        if p.get("type") not in (GLOBE_SPREAD, LANDMARK):
+            return thin_by_tag(row, owner)
     if a >= MIN_ATTEMPTS:
-        flat = " (its own placement type, not thinned on the ball)" if SPHERES.get(row["dimension"]) else ""
-        return done("keep", f"{a:,.1f} attempts expected in its area{flat}")
+        return done("keep", f"{a:,.1f} attempts expected in its area")
     if owner:
         return done("skip", f"{a:,.1f} attempts, but its override is {owner}'s: change it there")
     return convert(row, eff, entry, world, biomes, starts)
@@ -667,6 +673,30 @@ def thin_on_ball(row, eff, entry, world):
         reason += " (dropped " + ", ".join(dropped) + ")"
     row.update(decision="thin", reason=reason)
     return row, override(row, eff, entry, world, placement, reason)
+
+
+def thin_by_tag(row, owner):
+    """A set on another mod's placement type, or one whose override another generator writes: listed in THINNED_TAG,
+    whose placements GlobeThinned keeps with probability k, its placement untouched (#1628)."""
+    by = f"its override is {owner}'s" if owner else f"its own placement type ({row['placement']})"
+    row.update(decision="thin", thinned_by="tag", file=os.path.relpath(TAG_FILE, ROOT),
+               reason=f"{row['attempts']:,.1f} attempts on the ball; {by}, so #{THINNED_TAG} thins it to stand "
+                      f"evenly on it (a candidate kept with probability k)")
+    return row, None
+
+
+def tag_file(rows):
+    """The THINNED_TAG file: every set thinned by the tag, each optional (its mod may leave the pack)."""
+    sets = sorted(r["set"] for r in rows if r.get("thinned_by") == "tag")
+    return dump({"_comment": f"Written by {MARK} (#1628): overworld structure sets on another mod's placement type, "
+                             f"or whose override another generator writes, thinned on the ball by "
+                             f"world/globe/GlobeThinned. Rerun the script to change it; don't edit by hand.",
+                 "replace": False, "values": [{"id": sid, "required": False} for sid in sets]})
+
+
+def unthinned(rows):
+    """Overworld sets on a spacing grid still at the map's density: neither globe_spread, a landmark nor tagged."""
+    return sorted(r["set"] for r in rows if SPHERES.get(r.get("dimension")) and r["decision"] == "keep")
 
 
 def switch_off(row, eff, entry, world):
@@ -833,6 +863,7 @@ def plan(mods_dir):
     for rel, obj in our_files().items():
         if rel not in files:
             files[rel] = dump(restore(obj)) if obj["_original"].get("source") == rel else None
+    files[os.path.relpath(TAG_FILE, ROOT)] = tag_file(rows)
     summary = collections.defaultdict(collections.Counter)
     for r in rows:
         summary[r.get("dimension") or "unknown"][r["decision"]] += 1
@@ -844,6 +875,7 @@ def plan(mods_dir):
                   for d, (r, c) in DISCS.items()},
         "summary": {d: dict(sorted(c.items())) for d, c in sorted(summary.items())},
         "written": sorted(k for k, v in files.items() if v is not None),
+        "unthinned": unthinned(rows),
         "conflicts": dict(sorted((k, v) for k, v in pack.conflicts.items() if k.startswith("worldgen/structure"))),
         "missing_required_biomes": {k: sorted(v) for k, v in sorted(pack.missing.items()) if v},
         "dense": {r["set"]: r["attempts"] for r in sorted(rows, key=lambda r: -(r.get("attempts") or 0))
@@ -867,6 +899,10 @@ def print_summary(report):
                   f"  {r['landmark']['inner_radius']:>5}..{r['landmark']['outer_radius']:<5}")
     near = sorted((r for r in report["sets"] if r["decision"] == "keep"), key=lambda r: r["attempts"])[:6]
     print("\nclosest kept: " + ", ".join(f"{r['set']} {r['attempts']:.1f}" for r in near))
+    if report["unthinned"]:
+        print("\nnot thinned on the ball (still at the map's density toward the rim):")
+        for sid in report["unthinned"]:
+            print(f"  {sid}")
     thin = [r for r in report["sets"] if r["decision"] == "skip" and r.get("attempts") is not None
             and r["attempts"] < MIN_ATTEMPTS and not r["reason"].startswith(("switched", "a stronghold", "ours"))]
     if thin:
@@ -908,7 +944,9 @@ def main(argv):
         for rel in stale:
             print(f"out of date: {rel}", file=sys.stderr)
         print(f"\n{len(stale)} file(s) out of date; rerun python3 {MARK}" if stale else "\nall up to date")
-        return 1 if stale else 0
+        if report["unthinned"]:
+            print(f"{len(report['unthinned'])} overworld set(s) not thinned on the ball", file=sys.stderr)
+        return 1 if stale or report["unthinned"] else 0
     print(f"\n{len(report['written'])} set file(s) written; {len(stale)} file(s) changed, report "
           f"{os.path.relpath(REPORT, ROOT)} included")
     return 0

@@ -20,7 +20,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Placing things on the ball (#1617, docs/globe.md § Generated on the sphere): which sphere each dimension's map
  * stands for, the {@code exile_wilderness:globe_density} placement modifier for counted features, the
- * {@code exile_wilderness:globe_spread} structure placement for sets on a spacing grid, and the ground metric roads
+ * {@code exile_wilderness:globe_spread} structure placement for sets on a spacing grid (and {@link GlobeThinned} for
+ * sets on other mods' placement types), and the ground metric roads
  * and town links measure with ({@code ExileServices.surface}).
  */
 public final class Globes {
@@ -40,6 +41,7 @@ public final class Globes {
     public static void register(IEventBus modBus) {
         MODIFIERS.register(modBus);
         PLACEMENTS.register(modBus);
+        GlobeThinned.register(); // sets on other mods' placement types, thinned by the tag (#1628)
         ExileServices.installSurfaces(Globes::metric);
         // The globe's crossings past a dimension's own guard (MineTorio's biter world, the hive), heard last.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, EntityTravelToDimensionEvent.class,

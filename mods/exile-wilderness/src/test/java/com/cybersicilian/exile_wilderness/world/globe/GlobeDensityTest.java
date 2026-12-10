@@ -10,8 +10,9 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Counted things stand evenly on the ball (#1617): settlements and wayside finds on a spacing grid, thinned by
- * {@link GlobeDensity#keep} as {@code exile_wilderness:globe_spread} thins them, come out as thick per km² of ground in
- * every ring from the Wake to the Outlands; the grid alone piles them up toward the rim.
+ * {@link GlobeDensity#keep} as {@code exile_wilderness:globe_spread} and {@link GlobeThinned} (#1628) thin them, come
+ * out as thick per km² of ground in every ring from the Wake to the Outlands; the grid alone piles them up toward the
+ * rim.
  */
 class GlobeDensityTest {
     /** The overworld's sphere as BoundarySea reads it (rings/overworld.json: sphere_radius 3,189). */
@@ -61,10 +62,14 @@ class GlobeDensityTest {
         return s.toString();
     }
 
-    /** Settlements at the villages' spread (spacing 44, separation 14) and wayside finds at the wells' (34, 12). */
+    /**
+     * Settlements at the villages' spread (spacing 44, separation 14), wayside finds at the wells' (34, 12), and a Moogs
+     * set (advanced_random_spread at mes:astral_hideaway's 40, 18), whose grid is vanilla's and which
+     * {@link GlobeThinned} keeps with the same {@link GlobeDensity#keep} (#1628).
+     */
     @Test
     void thinnedSpreadsStandEvenlyPerAreaOfBall() {
-        for (int[] spread : new int[][] {{44, 14, 400}, {34, 12, 300}}) {
+        for (int[] spread : new int[][] {{44, 14, 400}, {34, 12, 300}, {40, 18, 400}}) {
             double[] thinned = perGround(spread[0], spread[1], spread[2], true);
             double mean = Arrays.stream(thinned).average().orElseThrow();
             for (double d : thinned) {
