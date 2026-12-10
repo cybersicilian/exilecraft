@@ -37,6 +37,9 @@
     },
     "exile_core:barbed_coping",
     "exile_core:spalling_stone",
-    "exile_core:bench_vise"
+    "exile_core:bench_vise",
+    "exile_core:rain_cistern",
+    "exile_core:dew_cairn",
+    "exile_core:well"
   ]
 }
