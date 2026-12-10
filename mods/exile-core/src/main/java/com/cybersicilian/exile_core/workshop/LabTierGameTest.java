@@ -27,8 +27,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The lab's ladder (#2133, exile/station_ladders/lab.json): a Chemist's bench stands at tier 1 alone, at tier 2 with a
- * retort and a cupel hearth in its own room, at tier 3 with a vent there too and at tier 4 with the electrolysis cell
- * besides (those two only where a vent mod is loaded); with the door open it is tier 1 again. A batch a chemist at
+ * retort and a cupel hearth in its own room, at tier 3 with the electrolysis cell there too (the Act 3 cell, #2294) and
+ * at tier 4 with a vent besides (only where a vent mod is loaded); with the door open it is tier 1 again. A batch a chemist at
  * Chemistry 70 works there comes out at that tier's grade ({@link Batch#grade}), which sets its chance of one more.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -55,14 +55,14 @@ public final class LabTierGameTest {
                 expectTier(h, chemist, 1, ForgeQuality.PLAIN, "a retort without a cupel hearth");
                 h.setBlock(BENCH.west(), Workshops.CUPEL_HEARTH.get().defaultBlockState());
                 expectTier(h, chemist, 2, ForgeQuality.FINE, "a retort and a cupel hearth in its lab");
+                h.setBlock(BENCH.south(), Workshops.ELECTROLYSIS_CELL.get().defaultBlockState());
+                expectTier(h, chemist, 3, ForgeQuality.SUPERIOR, "a lab with an electrolysis cell");
                 Optional<Block> vent = BuiltInRegistries.BLOCK.getTag(VENT).flatMap(t -> t.stream().findFirst()).map(Holder::value);
                 if (vent.isPresent()) {
                     h.setBlock(BENCH.north(), vent.get());
-                    expectTier(h, chemist, 3, ForgeQuality.SUPERIOR, "a vented lab");
-                    h.setBlock(BENCH.south(), Workshops.ELECTROLYSIS_CELL.get().defaultBlockState());
                     expectTier(h, chemist, 4, ForgeQuality.MASTERWORK, "a vented lab with an electrolysis cell");
                 } else {
-                    ExileCore.LOGGER.info("LabTierGameTest: no vent block is loaded; tiers 3 and 4 are skipped");
+                    ExileCore.LOGGER.info("LabTierGameTest: no vent block is loaded; tier 4 is skipped");
                 }
                 h.setBlock(new BlockPos(3, 2, 0), Blocks.AIR);   // the door out: no longer the lab's own room
                 h.setBlock(new BlockPos(3, 3, 0), Blocks.AIR);

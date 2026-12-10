@@ -69,7 +69,7 @@
         ],
         "status": "wired",
         "issue": "#2294",
-        "notes": "The cell is in Exile Core (workshop/Workshops.ELECTROLYSIS_CELL, rules units/Electrolysis; recipes in exile/workshop_recipes/lab/electrolysis.json; GameTests LabGameTest.cellMakesABatch and cellNeedsTheWire). Owed on #2294: its art pass (textures are placeholders), pouring gas into an adjacent tank instead of buckets, and the in-world check. CelesTech's PEM electrolyzer stays the Act 8 tier."
+        "notes": "The cell is in Exile Core (workshop/Workshops.ELECTROLYSIS_CELL, rules units/Electrolysis; recipes in exile/workshop_recipes/lab/electrolysis.json; GameTests LabGameTest.cellMakesABatch and cellNeedsTheWire). Its gases pour into a tank touching the cell (workshop/TankPour, the buckets coming back empty), and it is the lab ladder's tier-3 part (Act 3). Owed on #2294: its art pass (textures are placeholders) and the in-world check. CelesTech's PEM electrolyzer stays the Act 8 tier."
       }
     },
     "4": {

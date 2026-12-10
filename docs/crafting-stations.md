@@ -169,14 +169,15 @@ and the appliances an order of arrival.
 | --- | --- | --- | --- | --- | --- |
 | 1 | Chemist's bench | 0 | Chemistry 0 | Plain | none (its first recipes ask for a leaching tub or roasting hearth) |
 | 2 | Bench in its lab | 2 | Chemistry 20 | Fine | a retort and a cupel hearth, the workroom |
-| 3 | Vented lab | 4 | Chemistry 45 | Superior | those and a fume hood or chimney (`workshop/vent`), the workroom |
-| 4 | The full lab (multiblock) | 6 | Chemistry 70 | Masterwork | those and an electrolysis cell, the workroom |
+| 3 | Electric lab | 3 | Chemistry 45 | Superior | those and an electrolysis cell (the Act 3 cell, [#2294](https://github.com/cybersicilian/exilecraft/issues/2294)), the workroom |
+| 4 | The full lab (multiblock) | 6 | Chemistry 70 | Masterwork | those and a fume hood or chimney (`workshop/vent`) to draw off the cell's chlorine and the retort's fumes, the workroom |
 
 Built: `exile/station_ladders/lab.json` (#2133), every tier the same Chemist's bench, the room around it the machine.
 A batch a player works is graded by the tier they work it at, one grade lower per 10 Chemistry levels short, and that
 grade is its chance of one more product (`workshop/Batch.grade`): Fine 10%, Superior 20%, Masterwork 30%, on top of
-Chemistry's recovery bonus. A townsperson's batch takes no share, as before. ChemLib has no glassware block, so the
-electrolysis cell alone is the full lab's part. Tested by `workshop/LabTierGameTest`.
+Chemistry's recovery bonus. A townsperson's batch takes no share, as before. The cell arrives with the Act 3 wire, so
+it is tier 3's part (#2294), and the vent, which tier 3 asked for before, is the full lab's: ChemLib has no glassware
+block to stand in for it. Tested by `workshop/LabTierGameTest`.
 
 ### Apothecary: Alchemy bench ([#2134](https://github.com/cybersicilian/exilecraft/issues/2134))
 

@@ -191,10 +191,13 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
         be.working = ItemStack.EMPTY;
         List<ItemStack> made = b.finish(sl);
         Cue.made(sl, pos, made);   // what the batch made pops up over the appliance
-        for (ItemStack s : made) {
-            ItemStack left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, pos), s, false);
-            if (!left.isEmpty()) left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, b.table()), left, false);
-            if (!left.isEmpty()) be.done.add(left);
+        for (ItemStack product : made) {
+            // an electric appliance's gases pour into a tank beside it, the buckets coming back empty (#2294)
+            for (ItemStack s : be.electric() ? TankPour.pour(sl, pos, product) : List.of(product)) {
+                ItemStack left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, pos), s, false);
+                if (!left.isEmpty()) left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, b.table()), left, false);
+                if (!left.isEmpty()) be.done.add(left);
+            }
         }
         ApplianceBlock.Look look = be.look();
         sl.sendParticles(look.done(), pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 12, 0.25, 0.2, 0.25, 0.05);
