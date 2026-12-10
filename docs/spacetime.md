@@ -1,5 +1,7 @@
 # The world simulation on SpacetimeDB
 
+> **Replaced by Annal (2026-12-10, [annal.md](annal.md), #3163).** Ian's white paper removes SpacetimeDB: a local daemon per world runs the rules, and unattended time is caught up from the ledger and the clock. Everything below stays live until the cut-over (U4, #3168) passes its check; then the databases, reducers, HTTP client and shims are deleted.
+
 Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server, it should be Spacetime!" Then, on
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.

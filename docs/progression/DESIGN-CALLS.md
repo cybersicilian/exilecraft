@@ -11858,3 +11858,22 @@ Ian: "make sure these dungeons are skyrimesque and randomly generated". Defaults
 5. **The way back:** a ladder from the deepest room, a tunnel over the delve and an iron hatch into the threshold that
    only its lever (tunnel side) opens. Every deep test delve gets one.
 6. **Puzzle gate:** not built; filed as #3158 for Ian's call.
+
+## Annal replaces SpacetimeDB (2026-12-10, Ian's paper, #3163)
+
+Ian filed the Ten Point Data white paper *Annal: A Layered Worldbuilding Engine* (Plan v1.0) and said "Yes, file it".
+Its 26 decisions are recorded in [docs/annal.md](../annal.md) § Decision register; the paper is
+`docs/papers/annal-layered-worldbuilding-engine.pdf`. The calls that change earlier ones here and in
+[docs/spacetime.md](../spacetime.md):
+
+1. **No hosted database.** The 2026-12-02 call (simulation in SpacetimeDB on Maincloud) is replaced by a local
+   daemon per world (sidecar for singleplayer, service beside a dedicated server), with the engine inside the JVM as
+   fallback. SpacetimeDB stays live until the cut-over (U4, #3168) passes, then is deleted with a CI check.
+2. **Time while nobody plays is catch-up** (decision 12): a pure function of the ledger and the clock; seven real
+   days at the fine step, then seasons only. Ian's 2026-12-05 ruling that time goes on is kept.
+3. **The factory module sits below the host** (decision 2): `manifold-core` is a standalone Rust crate; Java
+   Manifold keeps loaded lines (decision 18).
+4. **Unit of time is the beat** of 20 game ticks (decision 4), replacing the world minute.
+5. **Java realm rules retire after U0; Commons' offline economy after U4** (decision 17).
+
+All laws stay drafts until Ian accepts them in `LAWS.curve`. Nothing is built; U0 (#3164) is first.

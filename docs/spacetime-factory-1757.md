@@ -1,5 +1,7 @@
 # Unloaded factory handover (#1757): implementation plan
 
+> **2026-12-10:** the hand-over's other side moves from SpacetimeDB to `manifold-core`, the Rust factory crate of Annal (U3, #3167; [annal.md](annal.md) § What changes). The state machine and its tests carry over.
+
 Done means an unloaded connected line matches its measured clock within one step, any loaded member keeps the whole line game-owned, and link failures at either handover preserve items without a second owner. Trade must use the same stocks.
 
 1. Define connected components including lanes, adapters, stores and power edges; invalidate ownership on topology and chunk changes. Test a line straddling loaded and unloaded chunks and topology changes.
