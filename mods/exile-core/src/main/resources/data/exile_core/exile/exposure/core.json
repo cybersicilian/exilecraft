@@ -27,9 +27,14 @@
       "amount": 0.002, "protected_by": "#exile_core:respirators", "protection": 1.0
     },
     {
-      "_comment": "Sour rain over smog (#1172, Act 7; docs/progression/terraria/world-and-events.md thin spot 7): a thunderstorm over a chunk at or above Smog Night's pollution line (0.25) rains its dose on whoever stands under the open sky, about 5.5 minutes to lung sickness. Any roof, glass included, keeps it off; a respirator stops nine tenths and the clearbreath draught wards it; scrubbers lower the line. The Act 2 sour rain over the Dissonance waits on the Dissonance (#13).",
+      "_comment": "Sour rain over smog (#1172, Act 7; docs/progression/terraria/world-and-events.md thin spot 7): a thunderstorm over a chunk at or above Smog Night's pollution line (0.25) rains its dose on whoever stands under the open sky, about 5.5 minutes to lung sickness. Any roof, glass included, keeps it off; a respirator stops nine tenths and the clearbreath draught wards it; scrubbers lower the line. Crops under it leach their soil (SoilAcidRain) and weathering copper greens sooner (CopperAcidRainMixin).",
       "sickness": "lung_sickness", "trigger": "area", "min_pollution": 0.25, "storm": true,
       "amount": 0.003, "protected_by": "#exile_core:respirators", "protection": 0.9
+    },
+    {
+      "_comment": "Sour rain over the Dissonance (#1172, Act 2; world-and-events.md thin spot 7): a thunderstorm over the Dissonance rains its dose on whoever stands under the open sky there, about 11 minutes to lung sickness, half Act 7's smog rain. A roof keeps it off and a respirator stops nine tenths. It reads the Dissonance's biome tag, which holds nothing until the Dissonance biome lands (#3003), so it starts with it.",
+      "sickness": "lung_sickness", "trigger": "area", "biomes": "#exile_core:is_dissonance", "storm": true,
+      "amount": 0.0015, "protected_by": "#exile_core:respirators", "protection": 0.9
     },
     {
       "_comment": "The Deep (#1170, Act 5; docs/progression/terraria/world-and-events.md thin spot 1): under water in deep ocean or the Abyssal Chasm, from 24 blocks below sea level (the Drowned Resonator's floor), every ten blocks further down is one more band. Each band squeezes 2 more air ticks a second (Respiration cuts it; a water-breathing draught makes it moot) and adds a pressure dose: about 33 minutes in the first band, 3.3 at the chasm floor (ten bands), half that in the dark. Air around the head (a sealed room, a diving bell) and the submarine keep it off; sleeping in a sealed room cures it.",
