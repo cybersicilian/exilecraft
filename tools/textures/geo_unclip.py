@@ -224,6 +224,22 @@ def ancestors(body: Body, bone: str) -> set[str]:
     return out
 
 
+def pinned(body: Body, planted: set[str]) -> set[str]:
+    """The bones that would move a planted bone if turned: each planted bone that the model has, everything above it and
+    everything under it (its bottom is what is planted, a fist with the maul it holds)."""
+    out: set[str] = set()
+    for bone in planted:
+        if bone not in body.bones:
+            continue
+        out |= ancestors(body, bone)
+        todo = [bone]
+        while todo:
+            n = todo.pop()
+            out.add(n)
+            todo.extend(body.children[n])
+    return out
+
+
 def turned(pose: dict, extra: dict[str, np.ndarray]) -> dict:
     """``pose`` with ``extra`` (bone: degrees) added to its bones' rotations."""
     out = {k: dict(v) for k, v in pose.items()}
@@ -343,10 +359,13 @@ def soften(body: Body, poses: list[dict], eased: dict[str, np.ndarray], before: 
 
 
 def unclip(geo: dict, clips: dict, hide: set[str], skip: set[str] = frozenset(), tol: float = 1.0,
-           joint: float = 0.5, keep: set[str] = frozenset()) -> tuple[dict, dict[str, int]]:
+           joint: float = 0.5, keep: set[str] = frozenset(),
+           pins: dict[str, set[str]] | None = None) -> tuple[dict, dict[str, int]]:
     """The clips with their parts turned clear of each other, and how many frames of each clip were turned. Bones in
     ``keep`` are never turned (a hand closed on its prop by ``geo_hands``: the joints above it turn instead, carrying
-    hand and prop together)."""
+    hand and prop together). ``pins`` (clip: bones it plants on the floor) pins a clip's planted hands and feet (#2961):
+    nothing above or under a planted bone turns, so only a limb carrying none of them is turned clear (a plate, a cuff,
+    a coat's tail) and a crutch hand or a pushing foot stays where its gait solved it."""
     body = Body(geo, hide, tol, joint)
     if not body.ok:
         return clips, {}
@@ -357,9 +376,9 @@ def unclip(geo: dict, clips: dict, hide: set[str], skip: set[str] = frozenset(),
         length = float(clip.get("animation_length", 0.0))
         times = np.round(np.arange(0.0, length + 1e-6, STEP), 4)
         loop = clip.get("loop") is True
-        fixed = set(keep) | {bone for bone, ch in clip.get("bones", {}).items()
-                             if "math." in json.dumps(ch.get("rotation", ""))
-                             or "query." in json.dumps(ch.get("rotation", ""))}
+        fixed = set(keep) | pinned(body, (pins or {}).get(name.split(".")[-1], set())) | {
+            bone for bone, ch in clip.get("bones", {}).items()
+            if "math." in json.dumps(ch.get("rotation", "")) or "query." in json.dumps(ch.get("rotation", ""))}
         poses = [pose_at(clip, float(t)) for t in times]
         if all(body.excess(body.matrices(p)).max(initial=0.0) <= 0.0 for p in poses):
             continue

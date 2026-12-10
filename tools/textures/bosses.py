@@ -34,6 +34,7 @@ from geo_paint import paint
 from geo_stumps import LIMB, stumps
 from geo_unclip import still, unclip
 from geo_zfight import separate
+import kneel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DRAFTS = os.path.join(HERE, "boss_drafts")
@@ -172,6 +173,13 @@ for _model in ("slag_regent", "foundry_keeper", "vohr_ym_terat"):
         f"{c}_{s}" for c in ("kneel", "hobble", "brace", "crutch") for s in ("left", "right"))
 for _model in ("slag_regent", "foundry_keeper"):
     UNCLIP_SKIP[_model].update({"topple", "downed", "push_up", "prone", "crawl", "lie", "trail", "prone_strike"})
+# model: clip: the bones it plants on the floor, pinned by the self-collision pass (``geo_unclip`` ``pins``, #2961). The
+# wounded gaits are turned clear after all, but only by limbs that carry no planted hand or foot (a coat's tail, a
+# pauldron, a cuff), so the skips above no longer hold for them.
+PINS: dict[str, dict[str, set[str]]] = {}
+for _model in ("slag_regent", "foundry_keeper", "vohr_ym_terat"):
+    PINS[_model] = {c: kneel.planted(_model) for c in kneel.clip_names(_model)}
+    UNCLIP_SKIP[_model] -= set(PINS[_model])
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []
 # ``--model NAME``: write just these models (a boss's projectile), leaving the rest of their boss's outputs alone.
@@ -298,12 +306,13 @@ def outputs() -> dict[str, np.ndarray | str]:
                     clips = bake_effects(clips, json.load(f), model, {b["name"] for b in geo["bones"]},
                                          {n: c["bpm"] for n, c in choreo.get("clips", {}).items() if "bpm" in c})
             # No part passes through another (Ian, 2026-12-03): the lighter limb turns clear at its joint (geo_unclip.py).
-            clips, turned = unclip(geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()))
+            clips, turned = unclip(geo, clips, still(geo, materials, HIDDEN.get(model, [])), UNCLIP_SKIP.get(model, set()),
+                                   pins=PINS.get(model))
             for clip, frames in turned.items():
                 print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
             # Fingers posed, fists closed on what they hold, then cleared again with the fists kept (boss_hands.py).
             clips = hands_posed(model, geo, clips, still(geo, materials, HIDDEN.get(model, [])),
-                                UNCLIP_SKIP.get(model, set()))
+                                UNCLIP_SKIP.get(model, set()), PINS.get(model))
             out[os.path.join(ASSETS, "animations", "entity", model + ".animation.json")] = text(
                 {"format_version": anims.get("format_version", "1.8.0"), "animations": clips})
     return out

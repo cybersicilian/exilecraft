@@ -144,13 +144,15 @@ def carried(model: str, geo: dict) -> set[str]:
     return out
 
 
-def posed(model: str, geo: dict, clips: dict, hide: set[str] | None = None, skip: set[str] = frozenset()) -> dict:
-    """``clips`` with the model's hands posed; given ``hide`` (``geo_unclip.still``) and ``skip`` (the clips left as
-    drafted), turned clear of itself again with the hands' work kept (see the module)."""
+def posed(model: str, geo: dict, clips: dict, hide: set[str] | None = None, skip: set[str] = frozenset(),
+          pins: dict[str, set[str]] | None = None) -> dict:
+    """``clips`` with the model's hands posed; given ``hide`` (``geo_unclip.still``), ``skip`` (the clips left as
+    drafted) and ``pins`` (clip: the bones it plants), turned clear of itself again with the hands' work kept (see the
+    module)."""
     spec = SPECS.get(model)
     if not spec:
         return clips
     out = hands_posed(geo, clips, spec)
     if hide is not None:
-        out, _ = unclip(geo, out, hide, skip, keep=carried(model, geo))
+        out, _ = unclip(geo, out, hide, skip, keep=carried(model, geo), pins=pins)
     return out

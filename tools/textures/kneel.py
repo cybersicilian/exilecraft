@@ -123,6 +123,17 @@ def clip_names(model: str) -> list[str]:
     return out + (list(gait.CLIPS) if model in gait.FALLERS else [])
 
 
+def planted(model: str) -> set[str]:
+    """The bones ``model``'s wounded gaits solve onto the floor: its feet (a shin, with no foot), its hands, and the
+    bones of its hook that bite (Vohr's blade), for the self-collision pass to pin (``geo_unclip`` ``pins``, #2961)."""
+    b = BIPEDS[model]
+    out = {foot or shin for foot, shin in zip(b.feet, b.shins)} | {arm.hand for arm in b.arms}
+    fall = gait.FALLERS.get(model)
+    if fall is not None:
+        out |= {fall.left.hand, fall.right.hand} | set(fall.hook.bite if fall.hook else ())
+    return out
+
+
 # -- both knees (a biped that doesn't fall, both legs lost) ----------------------------------------------------------
 
 def legs(b: Biped, left_thigh: float, right_thigh: float) -> dict:
