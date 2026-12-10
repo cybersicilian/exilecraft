@@ -11393,7 +11393,26 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 2. **Rates.** The Ring's table (1 on the first Dissonant kill, 20% on a repeat) is used for the Keeper and the Orrery too, whose plans named no rate; the Regent pays every Dissonant kill, as its plan says. A boss's first Dissonant kill is the flag `boss/<id>/dissonant`, set by `Resonance.bossFell(server, flag)`. Options were: (a) first kill plus 20%; (b) every Dissonant kill. Default applied: (a).
 3. **Smother counts at most 10 seconds of fire** (15 extra damage), so a target that stood in lava doesn't take a one-hit kill. It puts out only fire the target had before the hit, so it doesn't undo Tinkers' Fiery on the same swing.
 4. **Brittle Cast's mark is on the target**, so a group's Brittle Cast hits share it. "Doused" means a snowball hit or a splash of water within 4 blocks in the last 3 seconds.
-5. **Updraft goes on boots only**: the pack has no Tinkers wings to set it in.
+5. **Updraft goes on boots only**: the pack has no Tinkers wings to set it in. Its id is `exile_tinkers:gale_step`, shown as **Gale Step**: the Leeward Bow's artefact verb already owns `exile_tinkers:updraft` (two registrations would crash the boot).
+
+## Work vehicles are builds, not bespoke entities (2026-12-09, agent default, #381)
+
+Ian chose route B on #381 (Sable and Aeronautics back, vehicles built block by block). So no vehicle gets its own Exile Core entity: the skid steer and excavator are wheeled Offroad builds carrying the borehead or rock-cutting wheel (Act 4, steel), whose driver earns the block's Mining (#2608); the dump truck (Act 5) and garbage truck (Act 6) are Aeronautics trucks whose bed or cargo box tips into a stockpile or, through a hopper, into Core's landfill. The matrix marks `offroad:earthworks` a leaf (a work head the driver uses), which closes its dead-end gap. Options were: (a) builds from the parts we have; (b) a bespoke loader-bucket or bin-emptying head in Core. Default applied: (a); (b) only if play shows the builds can't do the job.
+
+## Exile: SCP's pest and power leech (2026-12-09, agent defaults, #1056, #1057)
+
+1. **The pest's one verb is the swarm.** One pest taking prey (sight or a hurt) gives every prey-less pest within 12
+   blocks the same prey (`PestEntity.setTarget`), so a pack moves as one. "Never enters towns" is read as never
+   spawning inside a village structure; Exile Core's towns are not checked, since Exile: SCP does not depend on Core.
+2. **Only the volatile form is built** of the game's four pest variants: it is the one the roster names (bursts, a
+   minefield that runs at you). It reuses `bursts_on_death` and appears in dripstone caves and the badlands. Electro,
+   snow and magma wait for a job no specimen already does.
+3. **The leech drains FE only**, through NeoForge's `Capabilities.EnergyStorage.BLOCK`, so Oritech, Voltaic and powered
+   belts are all food with no compat code. Create's rotation is not drained: stress is not a stored quantity, and
+   circuits and rotation stay apart (#1351).
+4. **No drops for either.** Neither has a drop with a job yet; the purpose rule keeps them empty.
+5. **Bodies:** the pest has its own small box model; the leech uses the silverfish's segmented body with its own
+   texture. Both textures are still to be drawn (art).
 
 ## Room detection, more room types and the room card's redesign (2026-12-09, Ian's cards and agent defaults)
 
@@ -11612,6 +11631,27 @@ spellcraft.md § 2b (Psi) and magic-roots.md § Borrowed from ChromatiCraft.
 4. **The one open option is Psi's sensors.** Options were: (a) cut, as Ars' reactive enchantment is; (b) a Contingency
    trinket holding one card that casts itself on a short event list (struck, falling, set alight, low health), Act 7.
    Default applied: (a). (b) is a small add on the deck runtime if Ian wants it.
+
+## Ore geodes and how ores look (2026-12-09, agent defaults)
+
+Ian: "let's have ore geodes and make ores look nicer; to help make things more aesthetic." Built in
+docs/worldgen.md § Ores (Ore geodes, How ores look).
+
+1. **Which metals get a geode:** iron, copper, gold, tin and zinc, the hand-mined metals of Acts 0 to 2. Coal, redstone,
+   lapis and diamond don't grow in vugs; gems keep their own homes (gems.md); the late metals are the miners'. Each
+   geode's lining and crystals are that metal's real vug minerals (kidney ore and an iron rose; malachite and native
+   copper; gold quartz and wire gold; cassiterite; smithsonite and sphalerite), so the metal reads before the colour.
+2. **Verb (rules 2, 12):** a geode is a find, not a mine. Crystals grow only beside the 8% "alternate" lining blocks, as
+   amethyst's grow off budding blocks, and nothing regrows (rule 5): about 15 crystals, 1-2 raw ore each. Deposits stay
+   the bulk road. The druse is a building stone that mines to itself, so the find also furnishes a room.
+3. **Rarity:** one chunk in 64 per metal, about one geode in 13 chunks in all (vanilla's amethyst is one in 24); every
+   ring, since the tool tier and Mining gate them as they gate the ore. Options were: (a) every ring; (b) the deposits'
+   Frontier-and-out rule. Default applied: (a), they're small and hand-scale.
+4. **Ore look:** every placed ore redrawn as its mineral on one overlay, which Seamless Ores lays over each host rock,
+   and the base blocks take the same two layers (tools/textures/ore_models.py). Shipped in a Core top pack, so no
+   load-order change. Tin stone and echo deepslate keep their full textures; giving them Seamless host variants is [#3129](https://github.com/cybersicilian/exilecraft/issues/3129); the in-game check is [#3128](https://github.com/cybersicilian/exilecraft/issues/3128).
+5. **Crystals as AmethystClusterBlock** (the Wake Road geode's precedent): a projectile striking one chimes as amethyst
+   does. Accepted for now; a quiet cluster class is a small follow-up if it grates.
 
 ## Meat and fish, brews: the family inventory (2026-12-09, agent defaults, #1833)
 

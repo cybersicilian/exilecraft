@@ -60,10 +60,9 @@
       "description": "The reeve keeps a board of what the town lacks. Bring what an ask names, by its day.",
       "criteria": [
         {
-          "kind": "skill",
-          "skill": "trade",
-          "level": 10,
-          "say": "Trade 10"
+          "kind": "hint",
+          "trigger": "exile_legends:ask_done",
+          "say": "Fill an ask on the reeve's board"
         }
       ]
     },

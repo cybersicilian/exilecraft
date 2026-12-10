@@ -242,7 +242,7 @@
       "required": false,
       "icon": "createbigcannons:solid_shot",
       "title": "Cannon",
-      "description": "A Cannon Mount (cast iron sheets, shafts, cogwheels, gunpowder) at the Workbench, and Solid Shot (4 iron ingots, 2 iron nuggets, a wooden slab).",
+      "description": "A Cannon Mount (cast iron sheets, shafts, cogwheels, gunpowder) at the Workbench, and Solid Shot (4 iron ingots, 2 iron nuggets, a wooden slab). Load it, sit at it and fire.",
       "criteria": [
         {
           "kind": "hint",
@@ -254,6 +254,11 @@
           "kind": "have",
           "match": "createbigcannons:solid_shot",
           "say": "Solid shot"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:cannon_fired",
+          "say": "Fire it from its seat"
         }
       ]
     },

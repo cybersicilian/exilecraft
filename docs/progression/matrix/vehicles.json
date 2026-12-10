@@ -347,7 +347,7 @@
           ]},
         "earthworks": {"name": "Borehead bearing and rock-cutting wheel", "pillar": "move", "act": 4,
           "role": "The digging heads of the Act 4 skid steer and excavator: work vehicles that move earth into stockpiles.",
-          "gap": "#381",
+          "leaf": "A work head: it breaks ground for the vehicle's driver, who earns that block's Mining (BoreheadMining, #2608); what it digs drops as by hand.",
           "takes": [
             {"from": "offroad:wheels", "via": "part", "what": "mounted on a wheeled vehicle"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel sheet"},

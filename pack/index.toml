@@ -70,7 +70,7 @@ hash = "4187cef00da71d49b1a0afe9077635fba11dfc7f353d43e062d41e23d21c91a2"
 
 [[files]]
 file = "config/almostunified/placeholders.json"
-hash = "0fccb71450eb5b0394eff881b2f920d78937f28854c85c387190c5b4b06834f4"
+hash = "09da7b86adf5173e12eabb2abc811cb8a1062a1ec5f5a40af5e7ab65b2867ae0"
 
 [[files]]
 file = "config/almostunified/startup.json"
@@ -326,7 +326,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "ae2b1526426bac0332599e2ad12289b66ea124ebf60b8bcca46bae55fe0d2516"
+hash = "a5165a0be0262d04565a1cb2841daf3dfc3a831dab308d92aa834a6bc5818ec2"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -506,7 +506,7 @@ hash = "8d3d2d3e5ac53b381c171a9ac3598539299d9e56706e75e4a7552f7c906c5e7a"
 
 [[files]]
 file = "config/immersive_armors.json"
-hash = "1be370212df51ceff27b8c17ef8b9fbe5e28c52702181cb7f1d5a8fb6a5b05ab"
+hash = "458bfa0328a54bba46b2693c3d2665503c1c7401685a873a45fe0f1169a903cc"
 
 [[files]]
 file = "config/immersive_melodies.json"
@@ -586,7 +586,7 @@ hash = "9987168d6d7ffc8964d41d1d7ae92e5724c331f799680dfe3b67de13c2220a72"
 
 [[files]]
 file = "config/paraglider-common.toml"
-hash = "6eea0a19bd3346d65447596841b3605c67c6c4b17e5e5433b8d7cdbbd2f65937"
+hash = "3591af1dfe7c222121d0aee717d6a4007166cca6145c22875cb4ae09a98c3677"
 
 [[files]]
 file = "config/paraglider-server.toml"
@@ -642,7 +642,7 @@ hash = "e16d9a8fa95d99da45f1e6dc644a8da523dc3dd39a65940639c6f8db7ac6a8c7"
 
 [[files]]
 file = "config/rusticdelight-common.toml"
-hash = "665d686c1db45d75f9929547ca3578bbdf72244c6d0abfdc0fa7b8f2c9681b95"
+hash = "f143c44b1d773ae543ab68ab1d1a3d16f2ef13c653092b04084148f3ea7c112e"
 
 [[files]]
 file = "config/sable-server.toml"
@@ -750,7 +750,7 @@ hash = "a8858c6aacebec30ea67769fe0234f9ac9a0f1ba7a7c5e86a6595569c4e88d9c"
 
 [[files]]
 file = "config/via_romana.json"
-hash = "c09af36ec7378a0eed9627fb43be7e1276cfbb747312303d807ca020d30152c3"
+hash = "98b23e41922e266a9253846870c031d1dade58b7c2d0c64e69b2839e6d3a78ce"
 
 [[files]]
 file = "config/vinery-common.toml"

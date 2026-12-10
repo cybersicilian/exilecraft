@@ -131,10 +131,6 @@
       "required": false
     },
     {
-      "id": "mvs:lil_house",
-      "required": false
-    },
-    {
       "id": "mvs:log_ruin",
       "required": false
     },
@@ -292,10 +288,6 @@
     },
     {
       "id": "mvs:tall_house",
-      "required": false
-    },
-    {
-      "id": "mvs:tree_monument",
       "required": false
     },
     {

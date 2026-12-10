@@ -110,6 +110,7 @@ public final class FightClient {
         return switch (turret.kind()) {
             case ARROW -> Turrets.ARROW;
             case COIN -> Turrets.COIN;
+            case GUN -> Turrets.GUN;
             case CANNON -> Turrets.CANNON;
         };
     }

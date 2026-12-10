@@ -125,7 +125,7 @@ its toast, so change an earned node's criteria only to fix it. Text (`title`, `d
 | `advancement` | `match` | `exile_core:earned` | having every named advancement (alternatives: any) |
 | `raw` | `trigger`, `conditions` | as given | an escape hatch for a vanilla criterion |
 
-Progression's own hint triggers (each an `ExileHints.fire` at the moment it names; #907 lists those still to come):
+Progression's own hint triggers (each an `ExileHints.fire` at the moment it names, #907):
 
 | Trigger | Fires when | Subject |
 |---|---|---|
@@ -139,6 +139,14 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_tinkers:socket` | a gem is set in a tool at the lapidary | the gem |
 | `exile_commons:trade` | a town stall trade settles | the ware key or commodity |
 | `exile_frontier:fork_struck` | the Cracked Tuning Fork calls the Tolling Ring down | `tolling_ring` |
+| `exile_core:event_survived` | a player lives through an ordeal to its end (`Ordeals`: lunar events, storm nights, invasions won) | the ordeal's id |
+| `exile_core:in_season` | a ripe crop is harvested in its Serene Seasons season | the crop block |
+| `exile_core:replant` | a right-click harvest puts the seed back | the crop block |
+| `exile_core:salted` | a raw cut is salted at the crafting grid | the salted item |
+| `exile_core:cannon_fired` | a Create Big Cannons round leaves a cannon the player sits at (`CannonShots`; at most once a second) | the round's entity id |
+| `exile_legends:ask_done` | the player's goods close an ask on the reeve's notice board (`ReeveHooks`) | the commodity |
+
+Riding a train is vanilla's `started_riding` with the vehicle `create:carriage_contraption` (Slag Regent's Running a line).
 
 Blocks that code sets for the player fire `place` themselves, as if placed: a lit charcoal pit
 (`exile_core:charcoal_pit`, `CharcoalPitBlockEntity.tryLight`) and a new pit kiln (`exile_core:pit_kiln`,

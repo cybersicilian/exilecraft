@@ -7,7 +7,6 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 - `exile_core:belt_pulleys`: dead end: nothing takes from it and it is no leaf (#2383)
 - `manifold:research`: dead end: nothing takes from it and it is no leaf (#1145)
 - `monsterexpansion:hunts`: dead end: nothing takes from it and it is no leaf (#1470)
-- `offroad:earthworks`: dead end: nothing takes from it and it is no leaf (#381)
 
 ## Seams in the recipes that no link declares
 
