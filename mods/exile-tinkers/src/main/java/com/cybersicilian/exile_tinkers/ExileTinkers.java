@@ -61,6 +61,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.BroadheadModifier.register();
         com.cybersicilian.exile_tinkers.modifier.DisplaceModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();
+        com.cybersicilian.exile_tinkers.modifier.ObsidianFacing.register();   // a raised plated shield stops a blast (#2986)
         com.cybersicilian.exile_tinkers.vessel.VesselTraits.register();   // vessel trait verbs (#2401)
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
         com.cybersicilian.exile_tinkers.modifier.AfterringModifier.register();   // the Dissonant boss drops (#1019)
