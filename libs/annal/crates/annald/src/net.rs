@@ -60,15 +60,20 @@ fn connection<D: Dir>(mut stream: UnixStream, world: &Mutex<World<D>>, stop: &At
                 stop.store(true, Ordering::SeqCst);
                 Ok(Value::Nil)
             } else {
-                let (mut seq, mut too_long) = (0u64, false);
+                // Each part goes out as it is made, so a long answer is never held whole in memory.
+                let (mut seq, mut too_long, mut broken) = (0u64, false, None);
                 let mut part = |part: Value| match (Message::Part { id, seq, part }).frame() {
-                    Ok(frame) => {
-                        out.extend(frame);
-                        seq += 1;
-                    }
+                    Ok(frame) if broken.is_none() && !too_long => match stream.write_all(&frame) {
+                        Ok(()) => seq += 1,
+                        Err(e) => broken = Some(e),
+                    },
+                    Ok(_) => {}
                     Err(_) => too_long = true,
                 };
                 let result = world.lock().unwrap_or_else(|poisoned| poisoned.into_inner()).handle(&method, &args, &mut part);
+                if let Some(e) = broken {
+                    return Err(e);
+                }
                 if too_long { Err(Fault { code: crate::STORE, text: "a part too long for a frame".into() }) } else { result }
             };
             let reply = Message::Reply { id, result }.frame().or_else(|_| {
@@ -160,7 +165,8 @@ mod tests {
         // A second client, a tool, reads the whole log back while the game is still connected.
         let mut tool = Client::connect(&socket).unwrap();
         let (parts, count) = tool.call("log.rows", vec![int(0), int(5000)]).unwrap();
-        assert_eq!((parts.len(), count), (4, Ok(int(1000))));
+        // Parts follow the log's own runs: the sealed 400 rows (256 + 144), then the 600 in the tail (256 + 256 + 88).
+        assert_eq!((parts.len(), count), (5, Ok(int(1000))));
         let read: Vec<Row> = parts
             .iter()
             .flat_map(|part| match part {
