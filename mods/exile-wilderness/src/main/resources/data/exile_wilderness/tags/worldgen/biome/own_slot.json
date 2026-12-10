@@ -41,6 +41,9 @@
       "id": "terralith:valley_clearing",
       "required": false
     },
-    "exile_wilderness:grove_of_einhar"
+    "exile_wilderness:grove_of_einhar",
+    "exile_wilderness:krummholz",
+    "exile_wilderness:alpine_tundra",
+    "exile_wilderness:summit_scree"
   ]
 }

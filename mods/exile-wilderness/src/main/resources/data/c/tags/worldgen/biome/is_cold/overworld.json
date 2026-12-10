@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "exile_wilderness:smokewater_hollows",
-    "exile_wilderness:tusk_steppe"
+    "exile_wilderness:tusk_steppe",
+    "exile_wilderness:krummholz",
+    "exile_wilderness:alpine_tundra",
+    "exile_wilderness:summit_scree"
   ]
 }

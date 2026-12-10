@@ -178,6 +178,23 @@ mountain and highland columns take a band biome. A climb passes through three pl
 | **Alpine Tundra** | Above the trees | Cushion plants and alpine herbs (edelweiss, gentian) | Alchemy reagents |
 | **Summit Scree** | The tops, 40 blocks over the trees | Loose scree to run down and snowfields that melt to water | A fast way down, water on the heights |
 
+**Built (#1668, uncompiled).** The ring data's `altitude_bands` (rings/overworld.json) and `world/rings/AltitudeBands`:
+after the rings have picked a land or mountain column's biome, a quart at or over the treeline takes the highest band
+it reaches. The treeline is y 130 at a base temperature of 0.0 or less and y 170 at 0.8 or more, straight between; the
+Krummholz starts at it, the Alpine Tundra 12 blocks over, the Summit Scree 40 over. Oceans, rivers, beaches and caves
+pass. The three biomes are written by `mods/exile-wilderness/tools/gen_ring_biomes.py`, palette-only (so possible) and
+`own_slot` (so slot sharing never deals them out), mountain-tagged (frost wild gardens grow in each):
+
+- **Krummholz**: grove's features less its trees; a sparse Dynamic Trees spruce (exile-core `default.json`), a thicker
+  frost wild garden of its own (`krummholz_juniper`, where juniper berries are foraged), grass, podzol and coarse dirt.
+- **Alpine Tundra**: snowy slopes' features; Alpine Whispers' snow gentian and Christmas rose (the alpine herbs) and
+  hoarfrost-grass cushions in short turf over grass, coarse dirt and bare stone; goats and rabbits; no trees.
+- **Summit Scree**: jagged peaks' features; loose ground of gravel, andesite, tuff and snow-block snowfields, one to
+  three deep; goats; no trees.
+
+Not built: the scree run itself (a fast slide down loose scree) and snowmelt water need a mechanic of their own, and
+the alpine herbs are not yet alchemy reagents (#1668 stays open for them).
+
 ### 3e. Cave biomes by depth (#1669)
 
 Like the Foxfire Hollows, each lies under the surface climate that suits it, by depth. Caves still cross rings,

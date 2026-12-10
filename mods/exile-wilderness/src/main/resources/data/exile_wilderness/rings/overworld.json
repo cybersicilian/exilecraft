@@ -53,6 +53,16 @@
     "sea_share": 0.35,
     "continents": ["tectonic:noise/raw_continents", "minecraft:overworld/continents"]
   },
+  "altitude_bands": {
+    "_comment": "Altitude bands (#1668, docs/biome-expansion.md 3d; world/rings/AltitudeBands): above a treeline at y 130 in cold country and y 170 in mild (by the column's biome's base temperature, 0.0 to 0.8, straight between), a land or mountain column takes the highest band it reaches: the Krummholz at the treeline, the Alpine Tundra 12 blocks over it, the Summit Scree 40 over. Oceans, rivers, beaches and caves pass. Peaks keep their names: they are places, not biomes.",
+    "treeline": {"cold": 130, "mild": 170},
+    "temperature": {"cold": 0.0, "mild": 0.8},
+    "bands": [
+      {"biome": "exile_wilderness:krummholz", "above": 0},
+      {"biome": "exile_wilderness:alpine_tundra", "above": 12},
+      {"biome": "exile_wilderness:summit_scree", "above": 40}
+    ]
+  },
   "retired": [
     "minecraft:mushroom_fields"
   ],

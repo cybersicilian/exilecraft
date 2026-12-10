@@ -45,6 +45,8 @@ import net.minecraft.world.level.biome.Climate;
  * underground) is swapped for a stand-in in every ring, past the last one too.</li>
  * <li>Beyond the last ring nothing is limited, and past the land's circle every column is the Boundary Seas when
  * the ring data sets boundary_sea (BoundarySea; SeaWiring lowers the terrain there to open sea).</li>
+ * <li>Last, above the treeline a land or mountain column takes its altitude band by height (ring data {@code
+ * altitude_bands}, {@link AltitudeBands}, #1668): Krummholz, Alpine Tundra, then Summit Scree.</li>
  * </ul>
  *
  * Terrain shape is untouched: biomes don't shape terrain in 1.21, so a mountain stays a mountain whatever it is
@@ -182,8 +184,26 @@ public final class RingBiomeSource extends BiomeSource {
         return seaBiome == null ? own : Stream.concat(own, Stream.of(seaBiome)).distinct();
     }
 
+    /** The altitude bands over the treeline (#1668), or NONE; set by RingInstaller from the ring data. */
+    private volatile AltitudeBands bands = AltitudeBands.NONE;
+
+    void setBands(AltitudeBands bands) {
+        this.bands = bands;
+    }
+
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
+        Holder<Biome> b = ringed(qx, qy, qz, sampler);
+        AltitudeBands a = bands;
+        if (!a.on() || kindOf(b) == Kind.PASS || a.isBand(b)) {
+            return b;
+        }
+        Holder<Biome> band = a.at((qy << 2) + 2, b);
+        return band == null ? b : band;
+    }
+
+    /** The column's biome by the climate map and the rings, before any altitude band. */
+    private Holder<Biome> ringed(int qx, int qy, int qz, Climate.Sampler sampler) {
         if (seaBiome != null && sea.sea((qx << 2) + 2, (qz << 2) + 2)) {
             return seaBiome;
         }

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:krummholz",
+    "exile_wilderness:alpine_tundra",
+    "exile_wilderness:summit_scree"
+  ]
+}

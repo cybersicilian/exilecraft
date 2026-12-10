@@ -597,5 +597,8 @@
   "entity.exile_wilderness.sky_moth": "Sky Moth",
   "exile_core.bestiary.exile_wilderness.sky_moth.behaviour": "Flutters round the small floating islands at night and makes for the brightest light near it. Lanterns set out on a high platform draw them in.",
   "landmark.exile_wilderness.tuning_tower": "Tuning Tower",
-  "landmark.exile_wilderness.workshop_ruin": "Workshop Ruin"
+  "landmark.exile_wilderness.workshop_ruin": "Workshop Ruin",
+  "biome.exile_wilderness.krummholz": "Krummholz",
+  "biome.exile_wilderness.alpine_tundra": "Alpine Tundra",
+  "biome.exile_wilderness.summit_scree": "Summit Scree"
 }

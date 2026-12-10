@@ -84,6 +84,13 @@ still preserving expansiveness and immersiveness".
     again, as placed stone does for every specimen. Cut as too much (lean): the drying-rack step and the brushed
     Settler relic in a peat face.
 
+19. **Altitude bands (#1668, 2026-12-09).** A band goes by the column's own biome's base temperature (no second
+    climate sample per quart): treeline y 130 at 0.0 or colder, y 170 at 0.8 or warmer. Bands are not ring-gated: any
+    ring's mountains reach them. They are palette-only and `own_slot`, so only height places them. Krummholz's juniper
+    is the frost wild garden (where Pam's juniper berries are foraged), thicker there, rather than a new block; the
+    alpine herbs are Alpine Whispers' snow gentian and Christmas rose. Left for later: the scree run, snowmelt water and
+    the herbs as alchemy reagents.
+
 ## The natural world, eleven additions (Ian, 2026-12-02)
 
 Ian asked what flora, fauna and minerals could still "beautify and expand the natural world nicely", was shown eleven
