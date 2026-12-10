@@ -21,6 +21,18 @@ import net.minecraft.util.Mth;
  */
 public class CaretakerModel extends HierarchicalModel<CaretakerEntity> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(ExileFrontier.id("caretaker"), "main");
+    /**
+     * Ground covered by one loop of its limp: the good leg's 42° swing on a 10 px leg sweeps about 0.45 blocks a step,
+     * the peg less. A pace set for a brisk mob played the loop once every 2.5 blocks, so its feet slid.
+     */
+    private static final float STRIDE = 0.75F;
+    /**
+     * Its shuffle, in blocks a tick: speed 0.2 × 0.55, squared by a mob's travel, over ground drag (0.454): about 0.026,
+     * half a block a second. At this pace the walk plays its whole swing, not the third it did.
+     */
+    private static final float SHUFFLE_SPEED = 0.026F;
+    private static final float WALK_PACE = Keys.pace(1.0F, STRIDE);
+    private static final float WALK_SCALE = Keys.fullSwingAt(SHUFFLE_SPEED);
 
     private final ModelPart root;
     private final ModelPart head;
@@ -81,7 +93,7 @@ public class CaretakerModel extends HierarchicalModel<CaretakerEntity> {
         root.getAllParts().forEach(ModelPart::resetPose);
         head.yRot += netHeadYaw * Mth.DEG_TO_RAD * 0.8F;
         head.xRot += headPitch * Mth.DEG_TO_RAD * 0.6F;
-        animateWalk(CaretakerAnimations.WALK, limbSwing, limbSwingAmount, 2.0F, 3.0F);
+        animateWalk(CaretakerAnimations.WALK, limbSwing, limbSwingAmount, WALK_PACE, WALK_SCALE);
         animate(entity.idleAnimation, CaretakerAnimations.IDLE, ageInTicks);
     }
 

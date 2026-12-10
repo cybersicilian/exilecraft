@@ -10,8 +10,30 @@ import net.minecraft.client.animation.KeyframeAnimations;
  */
 public final class Keys {
     private static final AnimationChannel.Interpolation SMOOTH = AnimationChannel.Interpolations.CATMULLROM;
+    /**
+     * How far limb swing runs per block walked: {@code LivingEntity#updateWalkAnimation} feeds it four times the
+     * distance moved each tick, which holds below a quarter block a tick (past that the walk speed caps at 1).
+     */
+    private static final float SWING_PER_BLOCK = 4.0F;
 
     private Keys() {
+    }
+
+    /**
+     * The {@code maxAnimationSpeed} for {@code HierarchicalModel#animateWalk} that plays a walk loop of
+     * {@code loopSeconds} once per {@code strideBlocks} of ground, so planted feet keep pace with the ground instead of
+     * sliding under a body that glides past them.
+     */
+    public static float pace(float loopSeconds, float strideBlocks) {
+        return loopSeconds * 1000.0F / (50.0F * SWING_PER_BLOCK * strideBlocks);
+    }
+
+    /**
+     * The {@code animationScaleFactor} for {@code HierarchicalModel#animateWalk} that reaches the full swing at a walk
+     * of {@code blocksPerTick}; slower mobs otherwise only ever play a sliver of their keyframes.
+     */
+    public static float fullSwingAt(float blocksPerTick) {
+        return 1.0F / (SWING_PER_BLOCK * blocksPerTick);
     }
 
     /** A rotation keyframe. */
