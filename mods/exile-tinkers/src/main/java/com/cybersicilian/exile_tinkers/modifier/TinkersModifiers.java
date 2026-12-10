@@ -73,7 +73,7 @@ public final class TinkersModifiers {
     public static final ModifierId AFTERRING = new ModifierId(ExileTinkers.id("afterring"));
     public static final ModifierId BRITTLE_CAST = new ModifierId(ExileTinkers.id("brittle_cast"));
     public static final ModifierId SMOTHER = new ModifierId(ExileTinkers.id("smother"));
-    public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("updraft"));
+    public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
     /** The Ooze Regent's cured slime binding (#2732): one more upgrade slot (data). */
     public static final ModifierId CURED_BINDING = new ModifierId(ExileTinkers.id("cured_binding"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
