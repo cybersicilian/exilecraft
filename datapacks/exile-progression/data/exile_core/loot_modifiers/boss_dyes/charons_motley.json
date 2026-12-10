@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "exile_core:boss_dyes/charons_motley",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "exile_frontier:entities/vohr_ym_terat"
+    }
+  ]
+}

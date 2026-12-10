@@ -128,7 +128,8 @@ glass bottle; any recipe made with a dye already trains Dyeing.
   the pack's own mordants.
 - **Blends**: two to four plain dyes and a bottle make a gradient up the body, feet to head, in grid order. Any
   combination, held as colours on the item. Terraria's flame and rainbow dyes, open-ended.
-- **Effect dyes** (48): each made from one rare plant, one creature part or one boss's drop, with a bottle. Each has its
+- **Effect dyes** (81): each made from one rare plant, one creature part or one boss's drop, with a bottle, or
+  dropped by a boss as the vial itself. Each has its
   own look, never repeated (the checker fails on two with the same program and palette). They span eighteen programs:
 
 | Program | What it draws | Example |
@@ -185,9 +186,13 @@ does ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)). A Dyer 
 whose land holds the town (its centre in the plant's biome tag), each from its act, at 60 copper times one more than
 the act; it buys every rare plant the town's act has opened, eight of each a day, at a third of that, paid from the
 town's treasury. Its stock is `exile_commons/exile/profession_wares/dyer.json`, written by
-`tools/progression/gen_dyes.py`. Every boss rung drops its own effect dye
-([#1539](https://github.com/cybersicilian/exilecraft/issues/1539)); the Warden, Wither and Ender Dragon have theirs in
-the roster.
+`tools/progression/gen_dyes.py`. Every boss drops its own signature effect dye
+([#1539](https://github.com/cybersicilian/exilecraft/issues/1539)). The Warden, Wither and Ender Dragon's are made from
+their drops (sculk catalyst, Nether Star, dragon's breath); every other boss in the ledger drops 1-2 vials of its own
+kind straight from its kill: a roster row with no source names the boss and the loot table its kill rolls (`drop`), and
+the generator writes a vial table (`exile_core:boss_dyes/<dye>`) and a global loot modifier adding it there. A boss not
+built yet rolls no table, so its vial waits for its fight. The boss's manifest slot reads `dye=exile_core:wearable_dye`
+(`tools/textures/boss_drops.py`).
 
 ## Paint
 

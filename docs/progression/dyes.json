@@ -943,6 +943,466 @@
       "look": "violet and pink breath rolling over the piece"
     },
     {
+      "id": "knell",
+      "name": "Knell",
+      "program": "sheen",
+      "colours": [
+        "5c3a1e",
+        "c8873a",
+        "f6d9a0"
+      ],
+      "source": [],
+      "boss": "exile_frontier:tolling_ring",
+      "drop": "exile_frontier:entities/tolling_ring",
+      "act": 1,
+      "look": "bell bronze whose shine swings round the piece like a struck bell"
+    },
+    {
+      "id": "regents_gel",
+      "name": "Regent's Gel",
+      "program": "ooze",
+      "colours": [
+        "3fa8d8",
+        "9be8ff",
+        "d9b3ff"
+      ],
+      "source": [],
+      "boss": "exile_frontier:ooze_regent",
+      "drop": "exile_frontier:entities/ooze_regent",
+      "act": 1,
+      "look": "sky-slime blue gel bubbling over the piece, a violet gleam of crown in it"
+    },
+    {
+      "id": "splinterlight",
+      "name": "Splinterlight",
+      "program": "frost",
+      "colours": [
+        "c79cff",
+        "f4e8ff"
+      ],
+      "source": [],
+      "boss": "exile_frontier:splinter_matriarch",
+      "drop": "exile_frontier:entities/splinter_matriarch",
+      "act": 2,
+      "look": "shardglass violet with splinters glinting as you move"
+    },
+    {
+      "id": "royal_amber",
+      "name": "Royal Amber",
+      "program": "flow",
+      "colours": [
+        "5a3200",
+        "e09a1a",
+        "ffe08a"
+      ],
+      "source": [],
+      "boss": "exile_frontier:thrummother",
+      "drop": "exile_frontier:entities/thrummother",
+      "act": 2,
+      "look": "amber honey rolling slowly down the piece"
+    },
+    {
+      "id": "mossback_green",
+      "name": "Mossback Green",
+      "program": "blend",
+      "colours": [
+        "2f4a1e",
+        "4f9a7a",
+        "9ad8b8"
+      ],
+      "source": [],
+      "boss": "exile_frontier:mossback_engine",
+      "drop": "exile_frontier:entities/mossback_engine",
+      "act": 3,
+      "look": "moss green at the hem rising to verdigris"
+    },
+    {
+      "id": "scorch",
+      "name": "Scorch",
+      "program": "deep",
+      "colours": [
+        "c2501e"
+      ],
+      "source": [],
+      "boss": "exile_frontier:foundry_keeper",
+      "drop": "exile_frontier:entities/foundry_keeper",
+      "act": 4,
+      "look": "scorchsteel: a burnt orange darkened in the forge"
+    },
+    {
+      "id": "slagcrust",
+      "name": "Slagcrust",
+      "program": "ember",
+      "colours": [
+        "2a1a14",
+        "d43a00"
+      ],
+      "source": [],
+      "boss": "exile_frontier:slag_regent",
+      "drop": "exile_frontier:entities/slag_regent",
+      "act": 5,
+      "look": "black slag crust with red heat breaking up through it"
+    },
+    {
+      "id": "gale",
+      "name": "Gale",
+      "program": "flow",
+      "colours": [
+        "2a3a5a",
+        "8aa8c8",
+        "f0f8ff"
+      ],
+      "source": [],
+      "boss": "exile_frontier:gale_orrery",
+      "drop": "exile_frontier:entities/gale_orrery",
+      "act": 5,
+      "look": "storm grey-blue clouds racing across the piece"
+    },
+    {
+      "id": "buried_heart",
+      "name": "Buried Heart",
+      "program": "ooze",
+      "colours": [
+        "3a0008",
+        "a0102a"
+      ],
+      "source": [],
+      "boss": "vampirism:vulnerable_remains_dummy",
+      "drop": "vampirism:blocks/mother",
+      "act": 5,
+      "look": "dark blood creeping over the piece like roots"
+    },
+    {
+      "id": "weighing_dust",
+      "name": "Weighing Dust",
+      "program": "drift",
+      "colours": [
+        "2a6a8a",
+        "e8c060"
+      ],
+      "source": [],
+      "boss": "exile_frontier:anu",
+      "drop": "exile_frontier:entities/anu",
+      "act": 5,
+      "look": "lapis blue with gold dust streaming down"
+    },
+    {
+      "id": "sliding_rune",
+      "name": "Sliding Rune",
+      "program": "glow",
+      "colours": [
+        "5ab0ff"
+      ],
+      "source": [],
+      "boss": "aether:slider",
+      "drop": "aether:entities/slider",
+      "act": 5,
+      "look": "the Slider's carved runes, lit blue whatever the light"
+    },
+    {
+      "id": "sextons_pall",
+      "name": "Sexton's Pall",
+      "program": "phase",
+      "colours": [
+        "9ab8a8"
+      ],
+      "source": [],
+      "boss": "iceandfire:dread_lich",
+      "drop": "iceandfire:entities/dread_lich",
+      "act": 6,
+      "look": "a grave-green pallor, half there"
+    },
+    {
+      "id": "queens_velvet",
+      "name": "Queen's Velvet",
+      "program": "deep",
+      "colours": [
+        "5a1040"
+      ],
+      "source": [],
+      "boss": "iceandfire:dread_queen",
+      "drop": "iceandfire:entities/dread_queen",
+      "act": 6,
+      "look": "a dark wine velvet, heavy and deep"
+    },
+    {
+      "id": "valkyrie_plume",
+      "name": "Valkyrie Plume",
+      "program": "sheen",
+      "colours": [
+        "e8e8f0",
+        "ffd86a"
+      ],
+      "source": [],
+      "boss": "aether:valkyrie_queen",
+      "drop": "aether:entities/valkyrie_queen",
+      "act": 6,
+      "look": "white plumes with gold glancing off them"
+    },
+    {
+      "id": "sunfire",
+      "name": "Sunfire",
+      "program": "ember",
+      "colours": [
+        "ff9a00",
+        "fff8a0"
+      ],
+      "source": [],
+      "boss": "aether:sun_spirit",
+      "drop": "aether:entities/sun_spirit",
+      "act": 7,
+      "look": "bright gold sun-flame rising"
+    },
+    {
+      "id": "tunnelfall",
+      "name": "Tunnelfall",
+      "program": "drift",
+      "colours": [
+        "3a2a1a",
+        "8a6a4a"
+      ],
+      "source": [],
+      "boss": "exile_frontier:hundredcar",
+      "drop": "exile_frontier:entities/hundredcar",
+      "act": 7,
+      "look": "earth pouring down the piece as from a tunnel roof"
+    },
+    {
+      "id": "leviathan_bile",
+      "name": "Leviathan Bile",
+      "program": "ooze",
+      "colours": [
+        "2a3a10",
+        "9ac83a"
+      ],
+      "source": [],
+      "boss": "exile_frontier:sapper_leviathan",
+      "drop": "exile_frontier:entities/sapper_leviathan",
+      "act": 9,
+      "look": "bilious green swelling and crawling"
+    },
+    {
+      "id": "foremans_stripe",
+      "name": "Foreman's Stripe",
+      "program": "flow",
+      "colours": [
+        "1a1a1a",
+        "ffc400"
+      ],
+      "source": [],
+      "boss": "exile_frontier:crane_foreman",
+      "drop": "exile_frontier:entities/crane_foreman",
+      "act": 9,
+      "look": "black and hazard-yellow bands sliding across the piece"
+    },
+    {
+      "id": "harrier_steel",
+      "name": "Harrier Steel",
+      "program": "sheen",
+      "colours": [
+        "3a4250",
+        "b8c8d8"
+      ],
+      "source": [],
+      "boss": "exile_frontier:iron_harrier",
+      "drop": "exile_frontier:entities/iron_harrier",
+      "act": 9,
+      "look": "blued steel feathering, its shine turning with the view"
+    },
+    {
+      "id": "moonhorn_white",
+      "name": "Moonhorn White",
+      "program": "lustre",
+      "colours": [
+        "d8d8e8"
+      ],
+      "source": [],
+      "boss": "exile_frontier:selenarch",
+      "drop": "exile_frontier:entities/selenarch",
+      "act": 9,
+      "look": "moon-white horn with a pearly highlight"
+    },
+    {
+      "id": "gleam",
+      "name": "Gleam",
+      "program": "ooze",
+      "colours": [
+        "2a0a4a",
+        "c86aff"
+      ],
+      "source": [],
+      "boss": "exile_frontier:gleam_consort",
+      "drop": "exile_frontier:entities/gleam_consort",
+      "act": 9,
+      "look": "ender-violet gel gleaming as it creeps"
+    },
+    {
+      "id": "charons_motley",
+      "name": "Charon's Motley",
+      "program": "flow",
+      "colours": [
+        "8a0a1a",
+        "101010",
+        "e8dcc0"
+      ],
+      "source": [],
+      "boss": "exile_frontier:vohr_ym_terat",
+      "drop": "exile_frontier:entities/vohr_ym_terat",
+      "act": 9,
+      "look": "harlequin red, black and bone sliding across the piece"
+    },
+    {
+      "id": "concord",
+      "name": "Concord",
+      "program": "blend",
+      "colours": [
+        "6a6a6a",
+        "b08a3a",
+        "3a6aaa"
+      ],
+      "source": [],
+      "boss": "exile_frontier:concord_engine",
+      "drop": "exile_frontier:entities/concord_engine",
+      "act": 9,
+      "look": "gunmetal, brass and blue, the three engines' colours, rising up the body"
+    },
+    {
+      "id": "wound_brass",
+      "name": "Wound Brass",
+      "program": "aged",
+      "colours": [
+        "8a6a3a"
+      ],
+      "source": [],
+      "boss": "exile_frontier:escapement",
+      "drop": "exile_frontier:entities/escapement",
+      "act": 10,
+      "look": "old clock brass, gone tea-dark"
+    },
+    {
+      "id": "starfire",
+      "name": "Starfire",
+      "program": "ember",
+      "colours": [
+        "ff4a8a",
+        "fff0ff"
+      ],
+      "source": [],
+      "boss": "exile_frontier:crucible_wyrm",
+      "drop": "exile_frontier:entities/crucible_wyrm",
+      "act": 10,
+      "look": "pink-white starfire licking up the piece"
+    },
+    {
+      "id": "arc_light",
+      "name": "Arc Light",
+      "program": "glow",
+      "colours": [
+        "e0f8ff",
+        "4a8aff"
+      ],
+      "source": [],
+      "boss": "exile_frontier:arc_tyrant",
+      "drop": "exile_frontier:entities/arc_tyrant",
+      "act": 10,
+      "look": "white-blue arc light, lit in the dark"
+    },
+    {
+      "id": "choir_prism",
+      "name": "Choir Prism",
+      "program": "sheen",
+      "colours": [
+        "ff6ad8",
+        "6ad8ff",
+        "fff06a"
+      ],
+      "source": [],
+      "boss": "exile_frontier:prism_choir",
+      "drop": "exile_frontier:entities/prism_choir",
+      "act": 10,
+      "look": "prism colours turning with the view"
+    },
+    {
+      "id": "hollow_starlight",
+      "name": "Hollow Starlight",
+      "program": "shade",
+      "colours": [
+        "000000",
+        "fff4d0"
+      ],
+      "source": [],
+      "boss": "exile_frontier:hollow_star",
+      "drop": "exile_frontier:entities/hollow_star",
+      "act": 10,
+      "look": "a black that swallows light, rimmed with starlight"
+    },
+    {
+      "id": "hearthbrand",
+      "name": "Hearthbrand",
+      "program": "bright",
+      "colours": [
+        "ff5a1a"
+      ],
+      "source": [],
+      "boss": "exile_frontier:kaplan",
+      "drop": "exile_frontier:entities/kaplan",
+      "act": 10,
+      "look": "the Hearth's forge orange, lifted bright"
+    },
+    {
+      "id": "fallen_sky",
+      "name": "Fallen Sky",
+      "program": "drift",
+      "colours": [
+        "2a2a4a",
+        "b8b8ff"
+      ],
+      "source": [],
+      "boss": "exile_frontier:echo_fall",
+      "drop": "exile_frontier:entities/echo_fall",
+      "act": 10,
+      "look": "pale grains of a falling sky streaming down"
+    },
+    {
+      "id": "chordbreak",
+      "name": "Chordbreak",
+      "program": "phase",
+      "colours": [
+        "ffb8e8"
+      ],
+      "source": [],
+      "boss": "exile_frontier:echo_chord",
+      "drop": "exile_frontier:entities/echo_chord",
+      "act": 10,
+      "look": "a rose ghost flickering at the edges"
+    },
+    {
+      "id": "first_light",
+      "name": "First Light",
+      "program": "glow",
+      "colours": [
+        "fff8e8"
+      ],
+      "source": [],
+      "boss": "exile_frontier:echo_voice",
+      "drop": "exile_frontier:entities/echo_voice",
+      "act": 10,
+      "look": "a warm first light, breathing"
+    },
+    {
+      "id": "afterlight",
+      "name": "Afterlight",
+      "program": "invert",
+      "colours": [
+        "fff4b0"
+      ],
+      "source": [],
+      "boss": "exile_frontier:archon",
+      "drop": "exile_frontier:entities/archon",
+      "act": 10,
+      "look": "the piece's own colours turned to light"
+    },
+    {
       "id": "heartsblood",
       "name": "Heartsblood",
       "program": "status",

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "exile_core:boss_dyes/valkyrie_plume",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "aether:entities/valkyrie_queen"
+    }
+  ]
+}

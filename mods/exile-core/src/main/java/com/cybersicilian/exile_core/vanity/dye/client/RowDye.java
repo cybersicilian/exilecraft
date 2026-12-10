@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.vanity.dye.client;
 
 import com.cybersicilian.exile_core.vanity.dye.DyeBlend;
 import com.cybersicilian.exile_core.vanity.dye.DyeKind;
+import com.cybersicilian.exile_core.vanity.dye.DyeProgram;
 import com.cybersicilian.exile_core.vanity.dye.Dyes;
 import com.cybersicilian.exile_core.vanity.dye.WearableDyeItem;
 import javax.annotation.Nullable;
@@ -29,7 +30,9 @@ record RowDye(DyeLook look, int colour, @Nullable DyeBlend blend) {
         if (kind != null) {
             DyeKind k = kind.value();
             int c = k.reads().isPresent() && wearer != null ? StatusReadings.colour(k, wearer) : k.colour(0);
-            return new RowDye(DyeLook.of(k), c, null);
+            // A blend kind (a boss's dye, #1539) runs its own palette feet to head, as a crafted blend does.
+            DyeBlend own = k.program() == DyeProgram.BLEND && k.colours().size() > 1 ? new DyeBlend(k.colours()) : null;
+            return new RowDye(DyeLook.of(k), c, own);
         }
         return blend != null ? new RowDye(DyeLook.VERTEX, blend.colours().get(0), blend) : null;
     }

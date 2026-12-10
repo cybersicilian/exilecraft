@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "exile_core:boss_dyes/regents_gel",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "exile_frontier:entities/ooze_regent"
+    }
+  ]
+}

@@ -12,7 +12,8 @@ Rules:
        colour's parents do (the overlap Ian asked for: dyeing draws on plants and animal drops alike).
     2. Mordants, blends and effects only use programs the roster defines, and every program is used.
     3. Effect dyes: unique id, unique name, unique look (program and palette), an act from 0 to 10, at least one
-       source, hex colours; a status dye names what it reads.
+       source, hex colours; a status dye names what it reads. A boss's dye with no source drops as the vial itself: it
+       names its boss and the loot table (drop) the boss's kill rolls (#1539); a boss has one signature dye.
     4. Rare dye plants: each feeds at least one effect, an effect fed by a plant names the plant in its source and
        the plant lists it back, and a plant is never needed before its act.
     5. Paint has a plant and an animal binder; its coats' ids and names are unique and no dye's.
@@ -32,6 +33,7 @@ PLAIN = ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yell
          "light_blue", "blue", "purple", "magenta", "pink"]
 READS = {"health", "depth", "hour", "warmth", "speed"}
 HEX = re.compile(r"^[0-9a-f]{6}$")
+ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9/._-]+$")
 WILD = "exile_wilderness:"
 
 
@@ -104,6 +106,8 @@ def check(d):
         errs += [f"effect {field} {v} repeated" for v, n in Counter(e[field] for e in d["effects"]).items() if n > 1]
     looks = Counter((e["program"], tuple(e["colours"])) for e in d["effects"])
     errs += [f"two effects share the look {p} {c}" for (p, c), n in looks.items() if n > 1]
+    errs += [f"boss {b} has {n} signature dyes" for b, n in Counter(e["boss"] for e in d["effects"]
+                                                                       if e.get("boss")).items() if n > 1]
     mordant_names = {f"{m['name']} {c.replace('_', ' ').title()}" for m in d["mordants"] for c in PLAIN}
     for e in d["effects"]:
         tag = f"effect {e['id']}"
@@ -111,9 +115,13 @@ def check(d):
             errs.append(f"{tag}: name collides with a mordanted plain dye")
         if not (0 <= e["act"] <= 10):
             errs.append(f"{tag}: act {e['act']} outside 0 to 10")
-        if not e["source"]:
-            errs.append(f"{tag}: no source")
+        if e.get("drop") and not (e.get("boss") and ID.fullmatch(e["drop"]) and ID.fullmatch(e["boss"])):
+            errs.append(f"{tag}: a dropped dye names its boss and the loot table it drops from as ids")
+        if not e["source"] and not e.get("drop"):
+            errs.append(f"{tag}: no source (or a boss drop)")
         errs += [f"{tag}: bad colour {c}" for c in e["colours"] if not HEX.match(c)]
+        if e["program"] == "blend" and not (d["blend"]["min"] <= len(e["colours"]) <= d["blend"]["max"]):
+            errs.append(f"{tag}: a blend dye runs {d['blend']['min']} to {d['blend']['max']} colours")
         if e["program"] == "status" and e.get("reads") not in READS:
             errs.append(f"{tag}: a status dye reads one of {sorted(READS)}")
         if not e.get("look"):
@@ -207,7 +215,8 @@ def report(d):
     out += ["## Effect dyes", "", "| Dye | Program | Act | Source | Look |", "| --- | --- | --- | --- | --- |"]
     for e in sorted(d["effects"], key=lambda e: (e["act"], e["program"], e["name"])):
         prog = e["program"] + (f" ({e['reads']})" if e.get("reads") else "")
-        src = ", ".join(f"`{s}`" for s in e["source"]) + (f"; boss `{e['boss']}`" if e.get("boss") else "")
+        src = ", ".join(f"`{s}`" for s in e["source"]) or f"dropped (`{e['drop']}`)"
+        src += f"; boss `{e['boss']}`" if e.get("boss") else ""
         out.append(f"| {e['name']} | {prog} | {e['act']} | {src} | {e['look']} |")
     out += ["", "## Rare dye plants", "", "| Plant | Home | Act | Grows now in | Feeds |",
             "| --- | --- | --- | --- | --- |"]

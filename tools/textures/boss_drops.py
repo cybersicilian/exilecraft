@@ -10,7 +10,7 @@ in its `slot` column, so there is no second table:
     trophy=todo #543; painting=todo #1484; disc=todo #1484; dye=todo #1539; material=exile_frontier:bellbronze_ingot; artefact=todo #2510
 
 Every boss has the six slots, each once: its trophy (part or wall trophy, #543), painting and disc (#1484), signature
-dye (the dye's source item, #1539), material (its row in `material-roles.md`) and Artefact (the found Artefacts of its
+dye (the dye's source item, or `exile_core:wearable_dye` for a dye the boss drops as the vial itself, #1539), material (its row in `material-roles.md`) and Artefact (the found Artefacts of its
 act, #2486, #2510). A slot holds an item id, or `todo #N` naming the open issue that will make the item; only the
 Artefact slot may be `none` (a boss no act's found pool names).
 
@@ -140,6 +140,8 @@ def dye_sources() -> dict[str, set[str]]:
     for e in effects:
         if isinstance(e, dict) and e.get("boss"):
             out.setdefault(e["boss"], set()).update(e.get("source", []))
+            if e.get("drop"):  # dropped as the vial itself (gen_dyes.py boss_drops)
+                out[e["boss"]].add("exile_core:wearable_dye")
     return out
 
 

@@ -15,6 +15,9 @@ Writes, and owns every file in these folders:
     mods/exile-wilderness/src/main/resources/data/exile_wilderness/tags/worldgen/biome/dye_plant/  where each rare
         dye plant grows
     mods/exile-commons/src/main/resources/data/exile_commons/exile/profession_wares/dyer.json  the Dyer's stock (#1537)
+    datapacks/exile-progression/data/exile_core/loot_table/boss_dyes/  one vial table per boss-dropped dye (#1539)
+    datapacks/exile-progression/data/exile_core/loot_modifiers/boss_dyes/  adds each to its boss's kill table
+and keeps its own entries (exile_core:boss_dyes/...) in the datapack's shared global_loot_modifiers.json.
 
 Every recipe carries a neoforge:item_exists condition on the items that may not exist yet (a source from a mod, a
 new item, the wearable dye), so nothing errors before its lane lands.
@@ -25,6 +28,10 @@ Dye kind file (the contract Exile Core's DyeKind codec reads):
     colours   palette, six hex digits each, in order
     act       the act it can first be made
     reads     status dyes only: health, depth, hour, warmth or speed
+
+A boss's signature dye (#1539) is either made from its drop (a source, as the Warden's sculk catalyst) or, with no
+source, dropped as the vial itself: its "drop" names the loot table the boss's kill rolls, and a global loot modifier
+adds 1-2 vials of the kind there. A boss not built yet rolls no table, so its vial waits for its loot table.
 """
 import json, os, sys
 
@@ -41,7 +48,11 @@ OWNED = {  # folder -> filename prefix the generator owns in it
     os.path.join(CORE, "recipe/wearable_dye"): "",
     os.path.join(CORE, "recipe/paint"): "",
     os.path.join(WILD, "tags/worldgen/biome/dye_plant"): "",
+    os.path.join(DP, "loot_table/boss_dyes"): "",
+    os.path.join(DP, "loot_modifiers/boss_dyes"): "",
 }
+GLM = os.path.join(ROOT, "datapacks/exile-progression/data/neoforge/loot_modifiers/global_loot_modifiers.json")
+BOSS_DYES = "exile_core:boss_dyes/"
 ITEM = "exile_core:wearable_dye"
 # Vanilla's DyeColor texture diffuse colours, the base each mordant works from.
 DIFFUSE = {"white": "f9fffe", "orange": "f9801d", "magenta": "c74ebd", "light_blue": "3ab3da", "yellow": "fed83d",
@@ -109,6 +120,8 @@ def kinds(d):
         if e.get("reads"):
             kind["reads"] = e["reads"]
         out[os.path.join(kdir, e["id"] + ".json")] = kind
+        if not e["source"]:
+            continue  # a boss drops this one as the vial itself (boss_drops)
         out[os.path.join(rdir, e["id"] + ".json")] = wearable(
             e["id"], [ingredient(s) for s in e["source"]], [s for s in e["source"] if not s.startswith("#")],
             e.get("makes", 1))
@@ -178,10 +191,34 @@ def dyer(d):
         "picks": len(wares), "wares": wares, "buys": buys}}
 
 
+def boss_drops(d):
+    """Each boss-dropped dye: a table of 1-2 vials of its kind, and a modifier adding it to the boss's kill table; the
+    shared modifier list keeps every entry not ours in order, ours after them."""
+    out, names = {}, []
+    for e in d["effects"]:
+        if not e.get("drop"):
+            continue
+        out[os.path.join(DP, "loot_table/boss_dyes", e["id"] + ".json")] = {
+            "type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [{
+                "type": "minecraft:item", "name": ITEM, "functions": [
+                    {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}},
+                    {"function": "minecraft:set_components",
+                     "components": {"exile_core:dye_kind": f"exile_core:{e['id']}"}}]}]}]}
+        out[os.path.join(DP, "loot_modifiers/boss_dyes", e["id"] + ".json")] = {
+            "type": "neoforge:add_table", "table": BOSS_DYES + e["id"],
+            "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": e["drop"]}]}
+        names.append(BOSS_DYES + e["id"])
+    with open(GLM) as f:
+        glm = json.load(f)
+    keep = [n for n in glm.get("entries", []) if not n.startswith(BOSS_DYES)]
+    out[GLM] = {"replace": glm.get("replace", False), "entries": keep + names}
+    return out
+
+
 def main():
     with open(ROSTER) as f:
         d = json.load(f)
-    files = {**dyestuff(d), **kinds(d), **paint(d), **biomes(d), **dyer(d)}
+    files = {**dyestuff(d), **kinds(d), **paint(d), **biomes(d), **dyer(d), **boss_drops(d)}
     texts = {p: json.dumps(v, indent=2) + "\n" for p, v in files.items()}
     check = "--check" in sys.argv
     errs = []

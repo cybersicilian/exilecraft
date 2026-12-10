@@ -1,0 +1,9 @@
+{
+  "name": "Arc Light",
+  "program": "glow",
+  "colours": [
+    "e0f8ff",
+    "4a8aff"
+  ],
+  "act": 10
+}
