@@ -178,10 +178,11 @@ laws it must tag. Tick boxes as you land work.
 - [ ] The sockets themselves (Unix-domain, loopback TCP fallback) belong to `annald` and the clients.
 - [x] `annald` (`libs/annal/crates/annald`): one process per world, serving its log over a Unix socket (append, seal, head, streamed rows, snapshot, branch, checkout, audit, stop), a thread per connection, with a Rust client. Tested end to end: two clients, a re-roll over the wire, a restart.
 - [x] Batched appends (`Log::append_batch`, `log.append_batch`): one write and one wait for the disk. 1,000 rows over the socket in 5.9 ms, against 27 s one at a time. A crash may keep a batch's first rows without its last (3,000 seeded cases), so a batch that must stand or fall together ends with a row saying it is whole: that row is the T2 schema's to define (U5).
-- [ ] Still to come in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): the rules (`libs/exile-sim/rules`, needs Ian's word to build), sidecar start and stop, loopback TCP, identity. `log.rows` now reads only the segments its range touches and sends each part as it is made.
+- [ ] Still to come in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): the rules (`libs/exile-sim/rules`, needs Ian's word to build), sidecar start and stop, loopback TCP. `log.rows` now reads only the segments its range touches and sends each part as it is made.
 - [x] The Java client (`libs/annal/jvm/AnnalClient.java`, plain Java 21, no libraries): canonical values, BLAKE3 for frame tags, frames, calls with streamed parts, over a Unix-domain socket. `jvm/client.sh` starts the real daemon and runs the client's check through it: 301 rows written and read back, then the Python reader reads the folder. Passed 2026-12-10.
 - [ ] `annal-jvm` as a module the mods use: the client packaged into Exile Core's build, and the in-process engine (Chicory, `jvm/Bench.java`) behind the same calls as fallback. Needs a Gradle build: Ian's word.
-- [ ] Identity: a signing key per world in the save; signed deed batches; owner token sees all, players nothing by default.
+- [x] Identity, first half (2026-12-10, `annald/src/identity.rs`): a key per world in `<LOG_FOLDER>.key` (32 random bytes, owner-readable only, made on first start); the owner's token is derived from it; over the socket every call but `hello` is refused until the connection has shown the token. The Java client derives the same token and is checked against the real daemon.
+- [ ] Identity, second half: signed deed batches (needs a signature scheme chosen: nothing in the workspace does public-key signatures, and a hand-written one is not acceptable), and any view for a caller without the owner's token (the tiers above decide what; today it is nothing).
 - [ ] Migration step 1: export every SpacetimeDB table to an import bundle; the import makes a branch whose first events assert the imported state, with provenance.
 - [ ] Migration step 2: dual-run. The game sends every deed to both systems and compares a digest per pack each turn; compare only turns after the import (JSON-damaged values before it).
 - **Done when:** per-turn digests agree with the hosted database for 14 days on a test world.
@@ -290,6 +291,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: the daemon's identity landed (world key, owner's token, `hello`). `cargo test -p annald`: 4 passed; `jvm/client.sh` passed with the handshake.
 - 2026-12-10: the bundled WebAssembly decoder landed (`jvm/decode.sh`: 3 segments of 512 rows, same text from the module in the JVM and from native). The wasm was rebuilt and the in-JVM fixture digest re-checked at this commit.
 - 2026-12-10: declared limits for every kernel buffer (`annal-store/src/limits.rs`, `WAIST.md` § Limits): a write past one is refused with `StoreError::Limit` and changes nothing.
 - 2026-12-10: one daemon per world: `annald` holds an operating-system lock on `<folder>.lock` for its life and refuses a socket another daemon answers on (`crates/annald/src/guard.rs`). Tried with two real daemons; `cargo test -p annald`: 2 passed; `jvm/client.sh` passed.

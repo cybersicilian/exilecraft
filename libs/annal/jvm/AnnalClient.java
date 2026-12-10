@@ -384,6 +384,19 @@ public final class AnnalClient implements AutoCloseable {
     }
 
     /** Makes one call and waits for its answer: the streamed parts in order, then the result. */
+    /** The owner's token for the world whose key file (LOG_FOLDER.key, 32 bytes) holds {@code key}. */
+    public static byte[] ownerToken(byte[] key) {
+        byte[] label = "annal owner token 1".getBytes(StandardCharsets.UTF_8);
+        byte[] in = Arrays.copyOf(label, label.length + key.length);
+        System.arraycopy(key, 0, in, label.length, key.length);
+        return Blake3.hash(in);
+    }
+
+    /** Shows the owner's token; until this succeeds the daemon refuses every other call on this connection. */
+    public void hello(byte[] token) throws IOException {
+        call("hello", List.of(token));
+    }
+
     public Reply call(String method, Object args) throws IOException {
         long id = nextId++;
         ByteBuffer out = ByteBuffer.wrap(frame(Arrays.asList(0L, id, method, args)));
@@ -434,6 +447,15 @@ public final class AnnalClient implements AutoCloseable {
         check(Arrays.equals(encode(decode(encode(nested))), encode(nested)), "the encoding round-trips");
 
         try (AnnalClient daemon = connect(Path.of(args[0]))) {
+            // A stranger is refused; with the token from the world's key file, the owner is answered.
+            boolean refused = false;
+            try {
+                daemon.call("log.head", List.of());
+            } catch (Fault e) {
+                refused = true;
+            }
+            check(refused, "a call before hello is refused");
+            daemon.hello(ownerToken(java.nio.file.Files.readAllBytes(Path.of(args[1]))));
             // 300 rows in one batch, payloads up to 6,000 bytes, so frames run from one hash block to hundreds of chunks.
             List<Object> batch = new ArrayList<>();
             for (int i = 0; i < 300; i++) {

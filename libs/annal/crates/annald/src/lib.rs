@@ -15,13 +15,16 @@
 //! log.branch   [name, at seq]           -> nil
 //! log.checkout [name]                   -> next seq on that branch
 //! log.audit    []                       -> [branches, segments, cold, rows, culled, snapshots, chunks, loose files, rows citing culled rows]
+//! hello        [owner's token]          -> nil; over a socket every other call is refused until this one succeeds
 //! daemon.stop  []                       -> nil; the daemon then stops (answered by the socket layer)
 //! ```
 //!
-//! Not here yet: the rules that turn deeds into events (they run above the log), and identity and signed batches.
+//! Not here yet: the rules that turn deeds into events (they run above the log), signed deed batches, and any view
+//! for a caller without the owner's token ([`identity`]).
 #![forbid(unsafe_code)]
 
 pub mod guard;
+pub mod identity;
 #[cfg(unix)]
 pub mod net;
 
@@ -34,6 +37,8 @@ pub const BAD_ARGS: u32 = 1;
 pub const STORE: u32 = 2;
 pub const NO_METHOD: u32 = 3;
 pub const CLOSED: u32 = 4;
+/// The caller has not shown the owner's token.
+pub const DENIED: u32 = 5;
 const ROWS_PER_PART: usize = 256;
 
 fn bad() -> Fault {

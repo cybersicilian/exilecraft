@@ -13,7 +13,7 @@ trap '[ -n "$pid" ] && kill "$pid" 2>/dev/null; rm -rf "$work"' EXIT
 pid=$!
 i=0
 while [ ! -S "$work/s" ] && [ "$i" -lt 100 ]; do sleep 0.1; i=$((i + 1)); done
-java "$here/AnnalClient.java" "$work/s"
+java "$here/AnnalClient.java" "$work/s" "$work/log.key"
 wait "$pid"
 pid=
 python3 -I "$here/../tools/annal_decode.py" "$work/log"

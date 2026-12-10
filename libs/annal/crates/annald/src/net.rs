@@ -13,8 +13,10 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-/// Serves `world` on `listener` until a client calls `daemon.stop`, then hands the world back.
-pub fn serve<D: Dir + Send>(world: World<D>, listener: UnixListener) -> io::Result<World<D>> {
+/// Serves `world` on `listener` until a client calls `daemon.stop`, then hands the world back. With an `owner`
+/// token, a connection is answered nothing until it has shown that token with `hello`; with none, every caller is
+/// the owner (a test, or a host that keeps the socket to itself).
+pub fn serve<D: Dir + Send>(world: World<D>, listener: UnixListener, owner: Option<[u8; 32]>) -> io::Result<World<D>> {
     listener.set_nonblocking(true)?;
     let world = Mutex::new(world);
     let stop = AtomicBool::new(false);
@@ -25,7 +27,7 @@ pub fn serve<D: Dir + Send>(world: World<D>, listener: UnixListener) -> io::Resu
                 Ok((stream, _)) => {
                     scope.spawn(move || {
                         // A connection that breaks is that client's loss; the daemon goes on.
-                        let _ = connection(stream, world, stop);
+                        let _ = connection(stream, world, stop, owner);
                     });
                 }
                 Err(e) if e.kind() == ErrorKind::WouldBlock => std::thread::sleep(Duration::from_millis(5)),
@@ -40,7 +42,8 @@ pub fn serve<D: Dir + Send>(world: World<D>, listener: UnixListener) -> io::Resu
     Ok(world.into_inner().unwrap_or_else(|poisoned| poisoned.into_inner()))
 }
 
-fn connection<D: Dir>(mut stream: UnixStream, world: &Mutex<World<D>>, stop: &AtomicBool) -> io::Result<()> {
+fn connection<D: Dir>(mut stream: UnixStream, world: &Mutex<World<D>>, stop: &AtomicBool, owner: Option<[u8; 32]>) -> io::Result<()> {
+    let mut known = owner.is_none();
     stream.set_nonblocking(false)?;
     stream.set_read_timeout(Some(Duration::from_millis(50)))?;
     let mut decoder = Decoder::default();
@@ -56,7 +59,25 @@ fn connection<D: Dir>(mut stream: UnixStream, world: &Mutex<World<D>>, stop: &At
         while let Some(message) = decoder.next().map_err(|e| io::Error::other(format!("{e:?}")))? {
             let Message::Call { id, method, args } = message else { continue };
             let mut out: Vec<u8> = Vec::new();
-            let result = if method == "daemon.stop" {
+            let result = if method == "hello" {
+                let shown = match &args {
+                    Value::List(items) => match items.as_slice() {
+                        [Value::Bytes(shown)] => Some(shown.as_slice()),
+                        _ => None,
+                    },
+                    _ => None,
+                };
+                match (owner, shown) {
+                    (Some(token), Some(shown)) if crate::identity::same(&token, shown) => {
+                        known = true;
+                        Ok(Value::Nil)
+                    }
+                    (None, _) => Ok(Value::Nil),
+                    _ => Err(Fault { code: crate::DENIED, text: "not the owner's token".into() }),
+                }
+            } else if !known {
+                Err(Fault { code: crate::DENIED, text: "say hello with the owner's token first".into() })
+            } else if method == "daemon.stop" {
                 stop.store(true, Ordering::SeqCst);
                 Ok(Value::Nil)
             } else {
@@ -96,6 +117,11 @@ pub struct Client {
 impl Client {
     pub fn connect(path: impl AsRef<Path>) -> io::Result<Client> {
         Ok(Client { stream: UnixStream::connect(path)?, decoder: Decoder::default(), calls: Calls::default() })
+    }
+
+    /// Shows the owner's token, after which the daemon answers this connection's calls.
+    pub fn hello(&mut self, token: &[u8; 32]) -> io::Result<Result<Value, Fault>> {
+        Ok(self.call("hello", vec![Value::Bytes(token.to_vec())])?.1)
     }
 
     /// Makes one call and waits for its answer: the streamed parts in order, then the result.
@@ -141,7 +167,7 @@ mod tests {
         let _ = std::fs::remove_file(&socket);
         let world = World::open(FsDir::open(folder.join("log")).unwrap()).unwrap();
         let listener = UnixListener::bind(&socket).unwrap();
-        (std::thread::spawn(move || drop(serve(world, listener).unwrap())), socket)
+        (std::thread::spawn(move || drop(serve(world, listener, None).unwrap())), socket)
     }
 
     #[test]
@@ -206,6 +232,37 @@ mod tests {
         println!("a batch of 1000 rows over the socket: {:?}", started.elapsed());
         let Ok(Value::List(head)) = game.call("log.head", vec![]).unwrap().1 else { panic!("a head") };
         assert_eq!(head[0], int(2000));
+        assert_eq!(game.call("daemon.stop", vec![]).unwrap().1, Ok(Value::Nil));
+        daemon.join().unwrap();
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn a_stranger_is_answered_nothing_until_it_shows_the_owners_token() {
+        use crate::identity::Key;
+        let folder = std::env::temp_dir().join(format!("annald-owner-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&folder);
+        std::fs::create_dir_all(folder.join("log")).unwrap();
+        let key = Key::load_or_create(&Key::file(&folder.join("log")).unwrap()).unwrap();
+        let socket = folder.join("s");
+        let world = World::open(FsDir::open(folder.join("log")).unwrap()).unwrap();
+        let listener = UnixListener::bind(&socket).unwrap();
+        let token = key.owner_token();
+        let daemon = std::thread::spawn(move || drop(serve(world, listener, Some(token)).unwrap()));
+
+        let mut stranger = Client::connect(&socket).unwrap();
+        for method in ["log.head", "log.rows", "log.append", "log.audit", "daemon.stop", "log.nonsense"] {
+            assert_eq!(stranger.call(method, vec![]).unwrap().1.unwrap_err().code, crate::DENIED, "{method}");
+        }
+        assert_eq!(stranger.hello(&[7; 32]).unwrap().unwrap_err().code, crate::DENIED, "a wrong token");
+        assert_eq!(stranger.call("hello", vec![]).unwrap().1.unwrap_err().code, crate::DENIED, "no token");
+        assert_eq!(stranger.call("log.head", vec![]).unwrap().1.unwrap_err().code, crate::DENIED, "still a stranger");
+
+        let mut game = Client::connect(&socket).unwrap();
+        assert_eq!(game.hello(&token).unwrap(), Ok(Value::Nil));
+        assert!(game.call("log.head", vec![]).unwrap().1.is_ok());
+        // One connection's hello opens nothing for another.
+        assert_eq!(stranger.call("log.head", vec![]).unwrap().1.unwrap_err().code, crate::DENIED);
         assert_eq!(game.call("daemon.stop", vec![]).unwrap().1, Ok(Value::Nil));
         daemon.join().unwrap();
         std::fs::remove_dir_all(&folder).unwrap();

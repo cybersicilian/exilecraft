@@ -1,6 +1,7 @@
 //! `annald LOG_FOLDER SOCKET_PATH`: serves the world whose log is in LOG_FOLDER on a Unix socket at SOCKET_PATH
 //! until a client calls `daemon.stop`. Keep the socket outside the log folder: a sweep removes files it does not
-//! know. One daemon serves a world at a time: a second one started on the same folder stops at once, and so does one
+//! know. A caller must first show the owner's token, which is derived from the key in LOG_FOLDER.key (`identity`).
+//! One daemon serves a world at a time: a second one started on the same folder stops at once, and so does one
 //! pointed at a socket another daemon is answering on.
 
 #[cfg(unix)]
@@ -21,7 +22,9 @@ fn main() -> std::process::ExitCode {
         }
         let _ = std::fs::remove_file(socket);
         let listener = std::os::unix::net::UnixListener::bind(socket).map_err(|e| e.to_string())?;
-        annald::net::serve(world, listener).map(drop).map_err(|e| e.to_string())?;
+        // Made on the first start; whoever can read it can derive the owner's token, and nobody else can.
+        let key = annald::identity::Key::file(std::path::Path::new(folder)).and_then(|path| annald::identity::Key::load_or_create(&path)).map_err(|e| e.to_string())?;
+        annald::net::serve(world, listener, Some(key.owner_token())).map(drop).map_err(|e| e.to_string())?;
         std::fs::remove_file(socket).map_err(|e| e.to_string())
     };
     match run() {
