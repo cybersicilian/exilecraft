@@ -117,6 +117,7 @@ def stumps(geo: dict, materials: dict, zones: list[str], k: int = 2) -> list[str
             at = parents.get(at)
         if at is not None and name not in materials:
             look = copy.deepcopy(materials[at])
+            look.pop("same", None)  # a mirrored limb's stump is cut its own size: it paints its own skin
             if look.get("material") in PLATED:
                 look["finish"] = sorted(set(look.get("finish", [])) | {"chipped"})
             materials[name] = look

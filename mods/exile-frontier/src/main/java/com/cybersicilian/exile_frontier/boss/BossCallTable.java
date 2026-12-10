@@ -73,6 +73,34 @@ public final class BossCallTable {
                 VohrYmTeratEntity.class, (level, p) -> found(CharonsObolItem.call(level, p)));
         add(FrontierRegistries.SELENARCH, "selenarch", "the Selenarch", EnumSet.of(Need.OPEN_SKY), null, SelenarchEntity.class,
                 (level, p) -> found(AirLureItem.call(level, p)));
+        // The Gleam Consort rises ahead of the caller, its bed where it rose, until its End summon lands (#3025).
+        add(FrontierRegistries.GLEAM_CONSORT, "gleam_consort", "the Gleam Consort", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.GLEAM_CONSORT, 10.0, (c, at) -> {
+                    c.setCentre(at);
+                    c.setPersistenceRequired();
+                })));
+        // The Escapement climbs out ahead of the caller, the dial centred where it stands, until the Winding Key lands (#3103).
+        add(FrontierRegistries.ESCAPEMENT, "escapement", "the Escapement", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.escapement.EscapementEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.ESCAPEMENT, 10.0, (e, at) -> {
+                    e.setCentre(at);
+                    e.setPersistenceRequired();
+                })));
+        // The Crucible Wyrm rises from the floor ahead of the caller, its lap centred there, until the basin lands (#3104).
+        add(FrontierRegistries.CRUCIBLE_WYRM, "crucible_wyrm", "the Crucible Wyrm", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.wyrm.CrucibleWyrmEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.CRUCIBLE_WYRM, 14.0, (w, at) -> {
+                    w.setCentre(at);
+                    w.setPersistenceRequired();
+                })));
+        // The Arc Tyrant comes down ahead of the caller, its six caps ringed there, until the spire forest lands (#3105).
+        add(FrontierRegistries.ARC_TYRANT, "arc_tyrant", "the Arc Tyrant", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity.class,
+                (level, p) -> found(ahead(level, p, FrontierRegistries.ARC_TYRANT, 12.0, (t, at) -> {
+                    t.setCentre(at);
+                    t.setPersistenceRequired();
+                })));
         add(FrontierRegistries.KAPLAN, "kaplan", "Kaplan", Set.of(), null, null, BossCallTable::kaplan);
     }
 

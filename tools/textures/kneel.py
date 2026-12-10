@@ -94,6 +94,16 @@ BIPEDS: dict[str, Biped] = {
                 "left_forearm": [-20, 0, 0], "chest": [-12, 0, 0]},
         struck={"right_arm": [-72, 0, 4], "right_forearm": [-28, 0, 0], "left_arm": [-40, 0, -10],
                 "left_forearm": [-10, 0, 0], "chest": [26, 0, 0]}, speed=1.6),
+    # The Escapement (#3103): both anchor arms go up over the hood and come down into the floor before its knees, a
+    # pallet strike from the ground; down on a knee it crutches on the anchor of the lost side.
+    "escapement": Biped(
+        ("left_thigh", "right_thigh"), ("left_shin", "right_shin"), ("left_foot", "right_foot"),
+        (gait.Arm("left_upper_arm", "left_forearm", "left_anchor", -8.0),
+         gait.Arm("right_upper_arm", "right_forearm", "right_anchor", 8.0)),
+        raised={**_both("left_upper_arm", "right_upper_arm", [-168, 0, -8]), **_both("left_forearm", "right_forearm", [-18, 0, 0]),
+                "trunk": [-10, 0, 0], "hood": [-6, 0, 0]},
+        struck={**_both("left_upper_arm", "right_upper_arm", [-62, 0, -6]), **_both("left_forearm", "right_forearm", [-10, 0, 0]),
+                "trunk": [24, 0, 0], "hood": [10, 0, 0]}, speed=1.0),
 }
 
 

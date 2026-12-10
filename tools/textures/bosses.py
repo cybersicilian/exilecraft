@@ -160,6 +160,35 @@ MODELS: list[str] = []
 # painted from its boss's materials plus its own ``<model>.materials.json``, with one looping ``flight`` clip.
 SHOTS = {"slag_regent": ["molten_glob", "flue_jet"], "splinter_matriarch": ["matriarch_glob", "matriarch_shard"],
          "ooze_regent": ["gel_glob"]}
+# The Gleam Consort (docs/bosses/12-gleam-consort.md, #3025) and its gleamlet: its eight veil plates, two doors and
+# crown spike crack by their own hits (a plate cracked through falls and bares the gel); its gel never cracks.
+BOSSES["gleam_consort"] = ["gleam_consort", "gleamlet"]
+CRACKS["gleam_consort"] = {"zones": ["door_l", "door_r", "plate_l", "plate_r", "plate_back", "plate_ne", "plate_nw",
+                                     "plate_se", "plate_sw", "spike_c"], "origins": ["veil", "spikes", "core"]}
+SHOTS["gleam_consort"] = ["gleam_shard"]
+# Its death drops the veil plates through the soft gel by design: turning one clear jolts it a frame (anim_audit).
+UNCLIP_SKIP.setdefault("gleam_consort", set()).add("death")
+# The Escapement (docs/bosses/16-escapement.md): its anchor arms break to stumps at the elbow, its hood and escape
+# wheel crack by their own hits (the plan's part hitboxes); it throws its own wheel teeth.
+BOSSES["escapement"] = ["escapement"]
+CRACKS["escapement"] = {"zones": ["left_forearm", "right_forearm", "hood", "escape_wheel", "left_shin", "right_shin"],
+                        "origins": ["trunk", "pelvis"]}
+# Its knee clips are solved onto the floor (kneel.py), as the other bipeds' are.
+UNCLIP_SKIP.setdefault("escapement", set()).update(
+    f"{c}_{s}" for c in ("kneel", "hobble", "brace", "crutch") for s in ("left", "right"))
+# Its lock crosses both anchors behind the hood into the wheel by design: turning them clear undoes the lock's pose.
+UNCLIP_SKIP["escapement"].update({"lock_windup", "lock_clunk", "lock_release"})
+SHOTS["escapement"] = ["escapement_tooth"]
+# The Crucible Wyrm (docs/bosses/17-crucible-wyrm.md, #3104): each of its eighteen bead shells cracks and shatters by
+# its own hits (glass, the core left spent); its head and collars never break; it spits its own kiln glass.
+BOSSES["crucible_wyrm"] = ["crucible_wyrm"]
+CRACKS["crucible_wyrm"] = {"zones": [f"bead_{i:02d}_shell" for i in range(1, 19)] + ["tail_a"], "origins": ["head", "root"]}
+SHOTS["crucible_wyrm"] = ["kiln_glob"]
+# The Arc Tyrant (docs/bosses/18-arc-tyrant.md, #3105): its forearms break to stumps, its coil and its crown's eight
+# segments crack by their own hits; its arcs are drawn lines, not shots.
+BOSSES["arc_tyrant"] = ["arc_tyrant"]
+CRACKS["arc_tyrant"] = {"zones": ["left_forearm", "right_forearm", "coil"] + [f"crown_seg_{i}" for i in range(8)],
+                        "origins": ["chest", "crown"]}
 
 
 def retimed(clip: dict, factor: float) -> dict:

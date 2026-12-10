@@ -61,6 +61,17 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.MOSSBACK_ENGINE.get(), c -> new BossGeoRenderer<>(c, new MossbackEngineGeoModel(), 2.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH.get(), c -> new BossGeoRenderer<>(c, new SelenarchGeoModel(), 3.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH_SLAB.get(), c -> new BossShotRenderer<>(c, "selenarch_slab"));
+        event.registerEntityRenderer(FrontierRegistries.GLEAM_CONSORT.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.GleamConsortGeoModel(), 2.6F));
+        event.registerEntityRenderer(FrontierRegistries.GLEAM_SHARD.get(), c -> new BossShotRenderer<>(c, "gleam_shard"));
+        event.registerEntityRenderer(FrontierRegistries.ESCAPEMENT.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.EscapementGeoModel(), 2.0F));
+        event.registerEntityRenderer(FrontierRegistries.ESCAPEMENT_TOOTH.get(), c -> new BossShotRenderer<>(c, "escapement_tooth"));
+        event.registerEntityRenderer(FrontierRegistries.CRUCIBLE_WYRM.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.CrucibleWyrmGeoModel(), 3.0F));
+        event.registerEntityRenderer(FrontierRegistries.KILN_GLOB.get(), c -> new BossShotRenderer<>(c, "kiln_glob"));
+        event.registerEntityRenderer(FrontierRegistries.ARC_TYRANT.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.ArcTyrantGeoModel(), 1.6F));
         event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.MOSSBACK_COG.get(),
                 c -> new BossShotRenderer<>(c, "mossback_cog"));
         event.registerEntityRenderer(FrontierRegistries.MATRIARCH_SHARD.get(), c -> new BossShotRenderer<>(c, "matriarch_shard"));

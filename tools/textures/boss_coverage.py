@@ -34,6 +34,7 @@ import boss_audit as B
 DISTAL = re.compile(r"(^|_)(forearm|fore|hand|fist|shin|foot|hoof|paw|tibia|claw|claws|talon|talons|jaw)(_|$|\d)")
 PROXIMAL = re.compile(r"(^|_)(arm|leg|thigh|femur)(_|$|\d)")
 MAJOR = re.compile(r"(^|_)(head|skull|mask|arm|arms|leg|legs|thigh|femur|tail|wing|neck)(_|$|\d)")
+JAW, HEADS = re.compile(r"(^|_)jaw(_|$|\d)"), re.compile(r"(^|_)(head|skull)(_|$|\d)")
 LEGGED = re.compile(r"(^|_)(leg|thigh|femur|shin|tibia|foot|hoof)(_|$|\d)")
 SKIP = re.compile(r"_stump$|_crack\d*$|_glow|_glint|_flash|_patina|_rivets?|_band|fuzz|mesh|vein|_trim|_rim")
 MOVE = {"walk", "run", "stride", "drift", "crawl", "roll", "fly", "flight", "hover", "swim", "glide", "slither",
@@ -126,7 +127,7 @@ def coverage(model: str, java: str | None = None) -> dict[str, list[str]]:
     live = [n for n in bones if not SKIP.search(n) and n not in PROPS.get(model, ())]
     roots = {n for n in bones if parents[n] is None}
     flat = [n for n in live if DISTAL.search(n) and not any(PROXIMAL.search(a) or DISTAL.search(a) for a in up(n))
-            and len(up(n)) <= 2]
+            and len(up(n)) <= 2 and not (JAW.search(n) and up(n) and HEADS.search(up(n)[0]))]  # a jaw hangs off its head
     if flat:
         gaps["rig"].append(f"{len(flat)} far limb bones hung off the body: {', '.join(sorted(flat)[:5])}")
     single = [n for n in live if PROXIMAL.search(n) and not DISTAL.search(n)

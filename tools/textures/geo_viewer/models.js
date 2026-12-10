@@ -15,6 +15,10 @@
 /** @type {(prefix: string, n: number) => string[]} */
 const range = (prefix, n) => Array.from({ length: n }, (_, i) => `${prefix}${i}`);
 const SHINS = ['fl', 'fr', 'bl', 'br'];
+const CONSORT_PLATES = ['door_l', 'door_r', 'plate_l', 'plate_r', 'plate_back', 'plate_ne', 'plate_nw', 'plate_se',
+  'plate_sw'];
+/** @type {string[]} */
+const WYRM_SHELLS = Array.from({ length: 18 }, (_, i) => `bead_${String(i + 1).padStart(2, '0')}_shell`);
 
 /** @type {Record<string, ModelCfg>} */
 export const EXTRA = {
@@ -47,4 +51,22 @@ export const EXTRA = {
       ...SHINS.map((k) => `w_leg_${k}_shin`)] },
   splinterling: { zones: ['crystal', ...['l', 'r'].flatMap((s) => range(`leg_${s}`, 5).slice(1))],
     cracks: ['crystal', ...['l', 'r'].flatMap((s) => range(`leg_${s}`, 5).slice(1))] },
+  // ConsortRig.PARTS (#3025): the doors, side, back and top plates and the centre spike break off the gel; the gel is
+  // the body zone. The core glows by script (GleamConsortGeoModel), shown lit here.
+  gleam_consort: { zones: [...CONSORT_PLATES, 'spike_c'], hitboxes: ['gel', ...CONSORT_PLATES, 'spike_c'],
+    cracks: [...CONSORT_PLATES, 'spike_c'] },
+  // EscapementRig.PARTS (#3103): the hood and escape wheel crack, both anchor arms and both shins break to stumps. The
+  // wheel's turn is the GeoModel's (one tooth a beat), so no clip turns it here.
+  escapement: { zones: ['hood', 'escape_wheel', 'left_forearm', 'right_forearm', 'left_shin', 'right_shin'],
+    hitboxes: ['trunk', 'hood', 'escape_wheel', 'left_forearm', 'right_forearm', 'left_shin', 'right_shin'],
+    cracks: ['left_forearm', 'right_forearm', 'hood', 'escape_wheel', 'left_shin', 'right_shin'] },
+  // WyrmRig.PARTS (#3104): eighteen bead shells shatter to bare cores, the tail's first bead breaks (the lash goes);
+  // the head is the body zone.
+  crucible_wyrm: { zones: [...WYRM_SHELLS, 'tail_a'], hitboxes: ['head', ...WYRM_SHELLS, 'tail_a'],
+    cracks: [...WYRM_SHELLS, 'tail_a'] },
+  // TyrantRig.PARTS (#3105): the coil, both forearms and the crown's eight segments break; the chest and head are
+  // the body zone. The crown's spin is the GeoModel's, so no clip turns it here.
+  arc_tyrant: { zones: ['coil', 'left_forearm', 'right_forearm', ...range('crown_seg_', 8)],
+    hitboxes: ['chest', 'head', 'tail_1', 'coil', 'left_forearm', 'right_forearm', ...range('crown_seg_', 8)],
+    cracks: ['left_forearm', 'right_forearm', 'coil', ...range('crown_seg_', 8)] },
 };

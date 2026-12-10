@@ -92,11 +92,24 @@ final class BossFinishers {
             // Subsume: it gulps them to its middle beside the nucleus; 3% struck there from inside spits them out.
             "ooze_regent", com.cybersicilian.exile_frontier.boss.ooze.OozeFinisher.SPEC,
             // Hoof-Pinned: it rears and grinds them under a forehoof; any push that moves it skids the hoof off.
-            "selenarch", com.cybersicilian.exile_frontier.boss.selenarch.SelenarchFinisher.SPEC);
+            "selenarch", com.cybersicilian.exile_frontier.boss.selenarch.SelenarchFinisher.SPEC,
+            // Digested: its swallow, faster; breaking a door or a heavy blow cuts them out.
+            "gleam_consort", com.cybersicilian.exile_frontier.boss.consort.ConsortFinisher.SPEC,
+            // Stopped: time locked on them alone, the pendulum swinging through; striking its wheel frees them.
+            "escapement", com.cybersicilian.exile_frontier.boss.escapement.EscapementFinisher.SPEC);
+
+    /** The late bosses' finishers (Map.of takes ten pairs, and BY_TYPE has them). */
+    private static final Map<String, Spec> LATE = Map.of(
+            // Fired: coiled in kiln-glass beads and fired white; breaking a coil bead from its back lets go (#3104).
+            "crucible_wyrm", com.cybersicilian.exile_frontier.boss.wyrm.WyrmFinisher.SPEC,
+            // Earthed: lifted as its lightning rod for the stroke; breaking either claw's forearm drops them (#3105).
+            "arc_tyrant", com.cybersicilian.exile_frontier.boss.tyrant.TyrantFinisher.SPEC);
 
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
-        return ExileFrontier.MOD_ID.equals(id.getNamespace()) ? BY_TYPE.get(id.getPath()) : null;
+        if (!ExileFrontier.MOD_ID.equals(id.getNamespace())) return null;
+        Spec spec = BY_TYPE.get(id.getPath());
+        return spec != null ? spec : LATE.get(id.getPath());
     }
 
     /** A boss's own particle (boss_particles/<boss>.json), never a vanilla stand-in (#2061). */

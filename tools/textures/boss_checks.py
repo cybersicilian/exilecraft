@@ -58,6 +58,10 @@ NOT_LIMBS: dict[str, dict[str, str]] = {
     "sapper_leviathan": {"tail_wire": "the bronze wire sewing its tail's mouth shut, which bursts in Dissonant (unseam)"},
     "vohr_ym_terat": {"right_claws": "the scythe hand's grip on the haft: the blade breaks, the hand holding it does not"},
     "selenarch": {"leg_fl": "its legs wound and limp but never break: a stump on a quadruped this size would end the charge, the verb's window", "leg_fr": "its legs wound and limp but never break: a stump on a quadruped this size would end the charge, the verb's window", "leg_bl": "its legs wound and limp but never break: a stump on a quadruped this size would end the charge, the verb's window", "leg_br": "its legs wound and limp but never break: a stump on a quadruped this size would end the charge, the verb's window", "tail": "a stub of fleece, not a limb the fight breaks"},
+    "arc_tyrant": {"left_arm_bolts": "trim on the upper arm, which stays when the forearm breaks off at the elbow", "left_arm_patina": "trim on the upper arm, which stays when the forearm breaks off at the elbow", "right_arm_bolts": "trim on the upper arm, which stays when the forearm breaks off at the elbow",
+                   "right_arm_patina": "trim on the upper arm, which stays when the forearm breaks off at the elbow",
+                   "tail_collar": "a copper collar on its tail of lightning, which no blade cuts"},
+    "escapement": {"left_thigh_train": "a gear train on the thigh, which stays when the shin breaks off at the knee", "right_thigh_train": "a gear train on the thigh, which stays when the shin breaks off at the knee"},
 }
 # model: limb gaps held open under an issue: listed as todo, not failed. The issue says what is wanted.
 LATER: dict[str, dict[str, str]] = {}
@@ -69,6 +73,8 @@ FIGHTS = {
     "tolling_ring": ["TollingRingEntity.java"], "foundry_keeper": ["FoundryKeeperEntity.java"],
     "splinter_matriarch": ["matriarch/MatriarchBody.java", "matriarch/SplinterMatriarchEntity.java"],
     "splinterling": ["matriarch/SplinterlingParts.java"], "vohr_ym_terat": ["vohr/VohrBody.java"],
+    "gleam_consort": ["consort/ConsortRig.java"], "escapement": ["escapement/EscapementRig.java"],
+    "crucible_wyrm": ["wyrm/WyrmRig.java"], "arc_tyrant": ["tyrant/TyrantRig.java"],
 }
 # A projectile, an add or a summoned piece, not a boss with a body to break: only checked for collisions.
 ADDS = {"orrery_planet", "loose_storm", "tolling_bell", "egg_sac", "lay_brother", "gel_cork"}

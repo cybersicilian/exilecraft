@@ -122,6 +122,42 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<SelenarchSlab>> SELENARCH_SLAB = ENTITIES.register("selenarch_slab",
             () -> EntityType.Builder.<SelenarchSlab>of(SelenarchSlab::new, MobCategory.MISC)
                     .sized(1.2F, 0.6F).fireImmune().clientTrackingRange(10).updateInterval(5).build(ExileFrontier.MOD_ID + ":selenarch_slab"));
+    // The Gleam Consort, Jilted Bride (Act 9, docs/bosses/12-gleam-consort.md, #3025): an enamel-veiled gel
+    // cube 4.5 blocks across, its plates, doors and crown carried as parts, and the crystal shards it fans.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity>> GLEAM_CONSORT =
+            ENTITIES.register("gleam_consort", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity>of(
+                    com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity::new, MobCategory.MONSTER)
+                    .sized(4.0F, 5.5F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":gleam_consort"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.consort.GleamShard>> GLEAM_SHARD =
+            ENTITIES.register("gleam_shard", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.consort.GleamShard>of(
+                    com.cybersicilian.exile_frontier.boss.consort.GleamShard::new, MobCategory.MISC)
+                    .sized(0.3F, 0.3F).fireImmune().clientTrackingRange(10).updateInterval(2).build(ExileFrontier.MOD_ID + ":gleam_shard"));
+    // The Escapement (Act 10's Reach, docs/bosses/16-escapement.md, #3103): a walking longcase clock ten blocks tall,
+    // its hood, wheel and anchor arms carried as parts, and the wheel teeth it rolls out.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.escapement.EscapementEntity>> ESCAPEMENT =
+            ENTITIES.register("escapement", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.escapement.EscapementEntity>of(
+                    com.cybersicilian.exile_frontier.boss.escapement.EscapementEntity::new, MobCategory.MONSTER)
+                    .sized(2.5F, 9.8F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":escapement"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.escapement.EscapementTooth>> ESCAPEMENT_TOOTH =
+            ENTITIES.register("escapement_tooth", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.escapement.EscapementTooth>of(
+                    com.cybersicilian.exile_frontier.boss.escapement.EscapementTooth::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(10).updateInterval(2).build(ExileFrontier.MOD_ID + ":escapement_tooth"));
+    // The Crucible Wyrm, Incandescent Serpent (Act 10's Reach, docs/bosses/17-crucible-wyrm.md, #3104): a sea serpent of
+    // eighteen glass beads behind a crucible head, its bead shells carried as parts, and the kiln glass it spits.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.wyrm.CrucibleWyrmEntity>> CRUCIBLE_WYRM =
+            ENTITIES.register("crucible_wyrm", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.wyrm.CrucibleWyrmEntity>of(
+                    com.cybersicilian.exile_frontier.boss.wyrm.CrucibleWyrmEntity::new, MobCategory.MONSTER)
+                    .sized(3.0F, 3.5F).fireImmune().clientTrackingRange(20).build(ExileFrontier.MOD_ID + ":crucible_wyrm"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.wyrm.KilnGlob>> KILN_GLOB =
+            ENTITIES.register("kiln_glob", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.wyrm.KilnGlob>of(
+                    com.cybersicilian.exile_frontier.boss.wyrm.KilnGlob::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F).fireImmune().clientTrackingRange(10).updateInterval(2).build(ExileFrontier.MOD_ID + ":kiln_glob"));
+    // The Arc Tyrant, Crowned Thunder (Act 10's Reach, docs/bosses/18-arc-tyrant.md, #3105): a copper tyrant on a tail of
+    // lightning, perched on spire caps; its coil, claws and crown segments carried as parts.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity>> ARC_TYRANT =
+            ENTITIES.register("arc_tyrant", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity>of(
+                    com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity::new, MobCategory.MONSTER)
+                    .sized(2.0F, 7.5F).fireImmune().clientTrackingRange(20).build(ExileFrontier.MOD_ID + ":arc_tyrant"));
     // The Mossback Engine, the First Heresy (Act 3, docs/bosses/05-mossback-engine.md): a brass-cased woodlouse 6.1
     // blocks long; its monster parts carry the long body's hits.
     public static final DeferredHolder<EntityType<?>, EntityType<MossbackEngineEntity>> MOSSBACK_ENGINE = ENTITIES.register("mossback_engine",
@@ -645,6 +681,10 @@ public final class FrontierRegistries {
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
                 List.of(TOLLING_RING, OOZE_REGENT, THRUMMOTHER, FOUNDRY_KEEPER, MOSSBACK_ENGINE, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT, SELENARCH)
                         .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
+                out.accept(BossOmenBlock.stack(GLEAM_CONSORT.get())); // the Gleam Consort's (#3025)
+                out.accept(BossOmenBlock.stack(ESCAPEMENT.get())); // the Escapement's (#3103)
+                out.accept(BossOmenBlock.stack(CRUCIBLE_WYRM.get())); // the Crucible Wyrm's (#3104)
+                out.accept(BossOmenBlock.stack(ARC_TYRANT.get())); // the Arc Tyrant's (#3105)
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
                 GEODE_ITEMS.forEach(i -> out.accept(i.get()));
                 WORKS_ITEMS.forEach(i -> out.accept(i.get()));

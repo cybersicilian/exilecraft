@@ -35,7 +35,7 @@ from skin import GLOWING
 
 # Materials with no body to collide: light and glow, cloud, gel, smoke, liquid, leaves, cloth.
 SOFT = GLOWING | {"storm_cloud", "sky_slime", "earth_slime", "blood", "sulfuric_acid", "ink", "umbra", "foliage", "linen",
-                  "soot_rag"}
+                  "soot_rag", "ender_gel"}
 STEP = 0.05  # seconds a frame: the bake's 20 fps
 MOST = 40.0  # degrees a joint may be turned off its clip at most
 # Model pixels of overlap one squared degree of turn is worth: small, so clearing a pair outweighs the turn it takes
