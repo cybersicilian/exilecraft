@@ -34,7 +34,8 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
  * one ({@link HeatSheet}: iron that heats, drawn over the skin, never cut from it). A {@link BodyTurn} is drawn turned
  * (a climber on a wall or ceiling). A move cut short on its "action" controller eases into the next pose instead of
  * jumping ({@link CutBlendClient}). A parted mob that has lost legs leans toward that side, and rocks back as a part
- * breaks ({@link Limbs}); one fallen on its face is drawn lying as its hitboxes lie ({@link Gait}). Each boss brings only its {@link GeoModel} and shadow.
+ * breaks ({@link Limbs}); one fallen on its face is drawn lying as its hitboxes lie ({@link Gait}). A bone scaled to
+ * nothing is not drawn at all ({@link #renderCubesOfBone}). Each boss brings only its {@link GeoModel} and shadow.
  */
 public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntityRenderer<T> {
     public BossGeoRenderer(EntityRendererProvider.Context context, GeoModel<T> model, float shadow) {
@@ -132,6 +133,24 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
         BonePass pass = bonePass;
         if (isReRender && pass != null) colour = pass.colour(bone, colour); // its damage or glow rides in its alpha
         super.renderRecursively(pose, animatable, bone, type, buffers, buffer, isReRender, partial, light, overlay, colour);
+    }
+
+    /** |det| of a bone's drawn space below which it has collapsed (scaled to about 1/1000 or less on some axis). */
+    private static final float COLLAPSED = 1.0E-9F;
+
+    /**
+     * A bone a clip has scaled to nothing (the Orrery's resting bolts in its storm glass, the Matriarch's spires and
+     * legs through shatter, burst and reform, Vohr's neck flattened at death) is left undrawn, its layers' re-draws too.
+     * GeckoLib would still send its quads, collapsed to a point or a plane: with no area a shader pack's per-face
+     * tangent comes out NaN, and a non-uniform zero scale makes the normal matrix infinite, so the normals do too; the
+     * pack's bloom then spreads each such pixel into a black block (#2082). Its children are posed by it, so they have
+     * collapsed with it and are left out by the same test.
+     */
+    @Override
+    public void renderCubesOfBone(PoseStack pose, GeoBone bone, VertexConsumer buffer, int light, int overlay,
+            int colour) {
+        if (Math.abs(pose.last().pose().determinant3x3()) < COLLAPSED) return;
+        super.renderCubesOfBone(pose, bone, buffer, light, overlay, colour);
     }
 
     @Override
