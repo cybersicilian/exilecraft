@@ -1,0 +1,14 @@
+{
+  "entity": "fossilslegacy:gallimimus",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/gallimimus",
+  "lore": "exile_core.bestiary.fossilslegacy.gallimimus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.gallimimus.behaviour"
+}

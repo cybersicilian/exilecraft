@@ -114,6 +114,8 @@
     "exile_wilderness:tide_pool",
     "exile_wilderness:tor",
     "exile_wilderness:travertine_terraces",
-    "exile_wilderness:warm_spring"
+    "exile_wilderness:warm_spring",
+    "fossilslegacy:ore_fossil",
+    "fossilslegacy:ore_permafrost"
   ]
 }

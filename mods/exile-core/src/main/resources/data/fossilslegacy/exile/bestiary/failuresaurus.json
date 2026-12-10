@@ -1,0 +1,14 @@
+{
+  "entity": "fossilslegacy:failuresaurus",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/failuresaurus",
+  "lore": "exile_core.bestiary.fossilslegacy.failuresaurus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.failuresaurus.behaviour"
+}

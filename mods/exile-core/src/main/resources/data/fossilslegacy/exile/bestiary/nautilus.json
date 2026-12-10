@@ -1,0 +1,14 @@
+{
+  "entity": "fossilslegacy:nautilus",
+  "kind": "critter",
+  "act": 3,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/nautilus",
+  "lore": "exile_core.bestiary.fossilslegacy.nautilus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.nautilus.behaviour"
+}

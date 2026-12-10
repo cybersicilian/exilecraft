@@ -1,0 +1,17 @@
+{
+  "entity": "fossilslegacy:smilodon",
+  "kind": "creature",
+  "act": 5,
+  "habitat": [
+    "exile_wilderness:tusk_steppe"
+  ],
+  "drops": "fossilslegacy:entities/smilodon",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_core.bestiary.fossilslegacy.smilodon.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.smilodon.behaviour"
+}

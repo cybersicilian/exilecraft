@@ -1,0 +1,17 @@
+{
+  "entity": "fossilslegacy:tyrannosaurus",
+  "kind": "creature",
+  "act": 5,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/tyrannosaurus",
+  "resistances": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.fossilslegacy.tyrannosaurus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.tyrannosaurus.behaviour"
+}

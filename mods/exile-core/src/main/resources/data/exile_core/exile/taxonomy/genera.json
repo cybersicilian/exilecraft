@@ -269,6 +269,12 @@
     "Animopisciformes",
     "Animopiscidae"
   ],
+  "Ankylosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Ornithischia",
+    "Ankylosauridae"
+  ],
   "Annona": [
     "Plantae",
     "Magnoliopsida",
@@ -653,6 +659,12 @@
     "Artiodactyla",
     "Bovidae"
   ],
+  "Brachiosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Brachiosauridae"
+  ],
   "Brachylagus": [
     "Animalia",
     "Mammalia",
@@ -736,6 +748,12 @@
     "Reptilia",
     "Crocodylia",
     "Alligatoridae"
+  ],
+  "Calamites": [
+    "Plantae",
+    "Equisetopsida",
+    "Equisetales",
+    "Calamitaceae"
   ],
   "Calamus": [
     "Plantae",
@@ -892,6 +910,12 @@
     "Magnoliopsida",
     "Caryophyllales",
     "Cactaceae"
+  ],
+  "Carnotaurus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Abelisauridae"
   ],
   "Carya": [
     "Plantae",
@@ -1133,6 +1157,12 @@
     "Alismatales",
     "Araceae"
   ],
+  "Compsognathus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Compsognathidae"
+  ],
   "Convallaria": [
     "Plantae",
     "Liliopsida",
@@ -1252,6 +1282,12 @@
     "Mammalia",
     "Carnivora",
     "Odobenidae"
+  ],
+  "Cryolophosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Dilophosauridae"
   ],
   "Cryopithecus": [
     "Animalia",
@@ -1469,6 +1505,18 @@
     "Lamiales",
     "Plantaginaceae"
   ],
+  "Dilophosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Dilophosauridae"
+  ],
+  "Dimetrodon": [
+    "Animalia",
+    "Synapsida",
+    "Pelycosauria",
+    "Sphenacodontidae"
+  ],
   "Dinornis": [
     "Animalia",
     "Aves",
@@ -1660,6 +1708,12 @@
     "Abyssozoa",
     "Erratiformes",
     "Erratoridae"
+  ],
+  "Errosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Errosauridae"
   ],
   "Esox": [
     "Animalia",
@@ -1877,11 +1931,23 @@
     "Fusoriformes",
     "Fusoridae"
   ],
+  "Futabasaurus": [
+    "Animalia",
+    "Reptilia",
+    "Plesiosauria",
+    "Elasmosauridae"
+  ],
   "Gadus": [
     "Animalia",
     "Actinopterygii",
     "Gadiformes",
     "Gadidae"
+  ],
+  "Gallimimus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Ornithomimidae"
   ],
   "Gallus": [
     "Animalia",
@@ -2507,6 +2573,12 @@
     "Carnivora",
     "Felidae"
   ],
+  "Lepidodendron": [
+    "Plantae",
+    "Lycopodiopsida",
+    "Lepidodendrales",
+    "Lepidodendraceae"
+  ],
   "Lepisma": [
     "Animalia",
     "Insecta",
@@ -2975,6 +3047,12 @@
     "Rosales",
     "Moraceae"
   ],
+  "Mosasaurus": [
+    "Animalia",
+    "Reptilia",
+    "Squamata",
+    "Mosasauridae"
+  ],
   "Muranthropus": [
     "Animalia",
     "Mammalia",
@@ -3358,6 +3436,12 @@
     "Mammalia",
     "Artiodactyla",
     "Bovidae"
+  ],
+  "Pachycephalosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Ornithischia",
+    "Pachycephalosauridae"
   ],
   "Pachycereus": [
     "Plantae",
@@ -3911,6 +3995,12 @@
     "Scorpaeniformes",
     "Psychrolutidae"
   ],
+  "Pteranodon": [
+    "Animalia",
+    "Reptilia",
+    "Pterosauria",
+    "Pteranodontidae"
+  ],
   "Pteranthropus": [
     "Animalia",
     "Aves",
@@ -4313,6 +4403,12 @@
     "Poales",
     "Poaceae"
   ],
+  "Sigillaria": [
+    "Plantae",
+    "Lycopodiopsida",
+    "Lepidodendrales",
+    "Sigillariaceae"
+  ],
   "Silurus": [
     "Animalia",
     "Actinopterygii",
@@ -4330,6 +4426,12 @@
     "Umbrae",
     "Spectrales",
     "Simulacridae"
+  ],
+  "Smilodon": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Felidae"
   ],
   "Solanum": [
     "Plantae",
@@ -4427,6 +4529,12 @@
     "Caryophyllales",
     "Amaranthaceae"
   ],
+  "Spinosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Spinosauridae"
+  ],
   "Spinoxylon": [
     "Plantae",
     "Magnoliopsida",
@@ -4480,6 +4588,12 @@
     "Actinopterygii",
     "Cypriniformes",
     "Cyprinidae"
+  ],
+  "Stegosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Ornithischia",
+    "Stegosauridae"
   ],
   "Stellaria": [
     "Plantae",
@@ -4649,6 +4763,12 @@
     "Malvales",
     "Malvaceae"
   ],
+  "Therizinosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Therizinosauridae"
+  ],
   "Theropithecus": [
     "Animalia",
     "Mammalia",
@@ -4726,6 +4846,12 @@
     "Revenantia",
     "Ossiformes",
     "Tricephalidae"
+  ],
+  "Triceratops": [
+    "Animalia",
+    "Reptilia",
+    "Ornithischia",
+    "Ceratopsidae"
   ],
   "Trichophaga": [
     "Animalia",
@@ -4829,6 +4955,12 @@
     "Artiodactyla",
     "Delphinidae"
   ],
+  "Tyrannosaurus": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Tyrannosauridae"
+  ],
   "Umbrarbor": [
     "Plantae",
     "Magnoliopsida",
@@ -4900,6 +5032,12 @@
     "Mammalia",
     "Perissodactyla",
     "Rhinocerotidae"
+  ],
+  "Velociraptor": [
+    "Animalia",
+    "Reptilia",
+    "Saurischia",
+    "Dromaeosauridae"
   ],
   "Venatorculus": [
     "Animalia",

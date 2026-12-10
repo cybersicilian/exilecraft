@@ -1,0 +1,17 @@
+{
+  "entity": "fossilslegacy:stegosaurus",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/stegosaurus",
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_core.bestiary.fossilslegacy.stegosaurus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.stegosaurus.behaviour"
+}

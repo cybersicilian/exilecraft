@@ -1,0 +1,14 @@
+{
+  "entity": "fossilslegacy:compsognathus",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/compsognathus",
+  "lore": "exile_core.bestiary.fossilslegacy.compsognathus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.compsognathus.behaviour"
+}

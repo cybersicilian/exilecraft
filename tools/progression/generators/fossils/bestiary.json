@@ -1,0 +1,288 @@
+{
+ "_comment": "Fossils and Archaeology: Legacy's revived animals (#2531, docs/plans/fossils-intake.md): kind, habitat (where the animal's fossil is found: the Banded Scarps and badlands beds, or the Tusk Steppe permafrost; revived animals have no wild spawns), lore and behaviour. Acts from docs/progression/ledger/fauna.csv; Systema names in tools/bestiary/species.csv. Pregnant surrogates fold under their parent's page; Anu and his embalmed piglins get their pages with the boss (#2533), which must take this namespace's anu rows into its own table. bestiary.py writes the pages.",
+ "_loot": [
+  "fossilslegacy:ankylosaurus",
+  "fossilslegacy:brachiosaurus",
+  "fossilslegacy:carnotaurus",
+  "fossilslegacy:compsognathus",
+  "fossilslegacy:cryolophosaurus",
+  "fossilslegacy:dilophosaurus",
+  "fossilslegacy:dimetrodon",
+  "fossilslegacy:failuresaurus",
+  "fossilslegacy:futabasaurus",
+  "fossilslegacy:gallimimus",
+  "fossilslegacy:mosasaurus",
+  "fossilslegacy:nautilus",
+  "fossilslegacy:pachycephalosaurus",
+  "fossilslegacy:pteranodon",
+  "fossilslegacy:smilodon",
+  "fossilslegacy:spinosaurus",
+  "fossilslegacy:stegosaurus",
+  "fossilslegacy:therizinosaurus",
+  "fossilslegacy:triceratops",
+  "fossilslegacy:tyrannosaurus",
+  "fossilslegacy:velociraptor"
+ ],
+ "fossilslegacy:ankylosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A low, broad grazer plated from neck to tail. Its bones come up from the fossil beds in heavy, knobbed slabs.",
+  "behaviour": "Grazes and keeps to its herd; blows glance off its plates, and its tail club answers anything that presses it. Revived, raised and penned like any herd beast.",
+  "weaknesses": [
+   "blunt"
+  ],
+  "resistances": [
+   "blades",
+   "piercing"
+  ]
+ },
+ "fossilslegacy:brachiosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "The tallest animal ever revived: forelegs longer than hind, neck raised to the canopy.",
+  "behaviour": "Browses treetops and ignores most things below it; its size alone keeps predators off. Needs a wide pen and a great deal of leaf."
+ },
+ "fossilslegacy:carnotaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A short-armed hunter with two horns over the eyes. The skull is light and the legs long.",
+  "behaviour": "Sprints at prey over open ground and gores with its horns. Kept fed and penned, it stays a hunter."
+ },
+ "fossilslegacy:compsognathus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A hunter no bigger than a chicken. Its fine bones are the hardest fossils in the beds to keep whole.",
+  "behaviour": "Runs in small packs and scavenges what larger animals leave. Alone it is timid."
+ },
+ "fossilslegacy:cryolophosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:tusk_steppe"
+  ],
+  "lore": "A crested hunter whose bones are found frozen in the steppe's permafrost, not in the warm beds.",
+  "behaviour": "Hunts in the cold where other reptiles slow. Kin to Dilophosaurus.",
+  "weaknesses": [
+   "fire"
+  ],
+  "resistances": [
+   "cold"
+  ]
+ },
+ "fossilslegacy:dilophosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A lean hunter with a paired crest on its snout and venom glands in its jaws.",
+  "behaviour": "Spits venom that blinds, then closes in. Tamed young, it spits at its keeper's foes."
+ },
+ "fossilslegacy:dimetrodon": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A sail-backed synapsid, older than any dinosaur and nearer kin to mammals than to them.",
+  "behaviour": "Basks to warm its sail and snaps at what comes near the water's edge. The first of the large revivals.",
+  "weaknesses": [
+   "cold"
+  ]
+ },
+ "fossilslegacy:futabasaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A long-necked sea reptile from the deep marine layers of the beds.",
+  "behaviour": "Swims open water and takes fish; a tamed one carries a rider through the sea."
+ },
+ "fossilslegacy:gallimimus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A toothless, long-legged runner built like an ostrich.",
+  "behaviour": "Flees anything larger at great speed. Saddled, it is the fastest mount on land."
+ },
+ "fossilslegacy:mosasaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A sea lizard the size of a ship, from the deepest marine strata.",
+  "behaviour": "Hunts anything in the water, boats included. Kept only in a sea pen."
+ },
+ "fossilslegacy:nautilus": {
+  "kind": "critter",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A shelled cephalopod, unchanged since the oldest beds. Its shells are the commonest fossil there.",
+  "behaviour": "Drifts in warm water and draws into its shell when touched. The easiest revival and the first most keepers make."
+ },
+ "fossilslegacy:pachycephalosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A grazer with a skull domed thick as a helmet.",
+  "behaviour": "Head-butts rivals and threats, and breaks soft blocks in its way.",
+  "resistances": [
+   "blunt"
+  ]
+ },
+ "fossilslegacy:pteranodon": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A toothless flying reptile with a long backswept crest, from the marine layers.",
+  "behaviour": "Glides over water and plucks fish from the surface. A tamed one can be flown.",
+  "weaknesses": [
+   "ranged"
+  ]
+ },
+ "fossilslegacy:smilodon": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:tusk_steppe"
+  ],
+  "lore": "A heavy cat with sabre teeth, found whole in the steppe's permafrost.",
+  "behaviour": "Waits in cover and springs on prey. Raised from a cub, it hunts for its keeper.",
+  "weaknesses": [
+   "fire"
+  ],
+  "resistances": [
+   "cold"
+  ]
+ },
+ "fossilslegacy:spinosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A sail-backed river hunter with a crocodile's snout, from the marine strata.",
+  "behaviour": "Hunts in rivers and shallows as readily as on land."
+ },
+ "fossilslegacy:stegosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A grazer with two rows of plates down its back and four spikes on its tail.",
+  "behaviour": "Grazes in herds; swings its spiked tail at anything behind it.",
+  "resistances": [
+   "blades"
+  ]
+ },
+ "fossilslegacy:therizinosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A pot-bellied plant-eater with claws a metre long.",
+  "behaviour": "Rakes leaves and crops with its claws, and turns them on anything that threatens it."
+ },
+ "fossilslegacy:triceratops": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A three-horned grazer behind a broad bony frill.",
+  "behaviour": "Charges what threatens its herd. Saddled, it charges for its rider.",
+  "resistances": [
+   "piercing"
+  ]
+ },
+ "fossilslegacy:tyrannosaurus": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "The largest land hunter in the beds. Its skull is the prize of any dig.",
+  "behaviour": "Hunts anything it can see. It can be tamed only once knocked out, and even then it is fed by hand with care.",
+  "resistances": [
+   "blunt"
+  ]
+ },
+ "fossilslegacy:velociraptor": {
+  "kind": "creature",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "A feathered hunter the size of a large dog, with a sickle claw on each foot.",
+  "behaviour": "Hunts in packs and leaps onto prey, pinning it with its claws."
+ },
+ "fossilslegacy:failuresaurus": {
+  "kind": "monster",
+  "habitat": [
+   "exile_wilderness:banded_scarps",
+   "minecraft:badlands",
+   "minecraft:eroded_badlands",
+   "minecraft:wooded_badlands"
+  ],
+  "lore": "What a culture makes when the DNA was poor: a misshapen thing of no one species.",
+  "behaviour": "Wanders and attacks whatever is near. It cannot be bred or tamed."
+ }
+}

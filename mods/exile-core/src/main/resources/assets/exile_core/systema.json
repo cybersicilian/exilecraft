@@ -157,6 +157,12 @@
       "Animopisciformes",
       "Animopiscidae"
     ],
+    "Ankylosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Ornithischia",
+      "Ankylosauridae"
+    ],
     "Anobium": [
       "Animalia",
       "Insecta",
@@ -409,6 +415,12 @@
       "Artiodactyla",
       "Bovidae"
     ],
+    "Brachiosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Brachiosauridae"
+    ],
     "Brachylagus": [
       "Animalia",
       "Mammalia",
@@ -583,6 +595,12 @@
       "Erratiformes",
       "Carinifrangidae"
     ],
+    "Carnotaurus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Abelisauridae"
+    ],
     "Castor": [
       "Animalia",
       "Mammalia",
@@ -709,6 +727,12 @@
       "Mordaciformes",
       "Mordacidae"
     ],
+    "Compsognathus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Compsognathidae"
+    ],
     "Copiopinna": [
       "Animalia",
       "Actinopterygii",
@@ -774,6 +798,12 @@
       "Mammalia",
       "Carnivora",
       "Odobenidae"
+    ],
+    "Cryolophosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Dilophosauridae"
     ],
     "Cryopithecus": [
       "Animalia",
@@ -925,6 +955,18 @@
       "Didelphimorphia",
       "Didelphidae"
     ],
+    "Dilophosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Dilophosauridae"
+    ],
+    "Dimetrodon": [
+      "Animalia",
+      "Synapsida",
+      "Pelycosauria",
+      "Sphenacodontidae"
+    ],
     "Dinornis": [
       "Animalia",
       "Aves",
@@ -1044,6 +1086,12 @@
       "Abyssozoa",
       "Erratiformes",
       "Erratoridae"
+    ],
+    "Errosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Errosauridae"
     ],
     "Esox": [
       "Animalia",
@@ -1201,11 +1249,23 @@
       "Fusoriformes",
       "Fusoridae"
     ],
+    "Futabasaurus": [
+      "Animalia",
+      "Reptilia",
+      "Plesiosauria",
+      "Elasmosauridae"
+    ],
     "Gadus": [
       "Animalia",
       "Actinopterygii",
       "Gadiformes",
       "Gadidae"
+    ],
+    "Gallimimus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Ornithomimidae"
     ],
     "Gallus": [
       "Animalia",
@@ -1873,6 +1933,12 @@
       "Magiformes",
       "Mortimagidae"
     ],
+    "Mosasaurus": [
+      "Animalia",
+      "Reptilia",
+      "Squamata",
+      "Mosasauridae"
+    ],
     "Muranthropus": [
       "Animalia",
       "Mammalia",
@@ -2148,6 +2214,12 @@
       "Mammalia",
       "Artiodactyla",
       "Bovidae"
+    ],
+    "Pachycephalosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Ornithischia",
+      "Pachycephalosauridae"
     ],
     "Pacificator": [
       "Animalia",
@@ -2449,6 +2521,12 @@
       "Scorpaeniformes",
       "Psychrolutidae"
     ],
+    "Pteranodon": [
+      "Animalia",
+      "Reptilia",
+      "Pterosauria",
+      "Pteranodontidae"
+    ],
     "Pteranthropus": [
       "Animalia",
       "Aves",
@@ -2689,6 +2767,12 @@
       "Spectrales",
       "Simulacridae"
     ],
+    "Smilodon": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Felidae"
+    ],
     "Solavis": [
       "Animalia",
       "Aves",
@@ -2749,6 +2833,12 @@
       "Carcharhiniformes",
       "Sphyrnidae"
     ],
+    "Spinosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Spinosauridae"
+    ],
     "Spiracollis": [
       "Animalia",
       "Reptilia",
@@ -2778,6 +2868,12 @@
       "Actinopterygii",
       "Cypriniformes",
       "Cyprinidae"
+    ],
+    "Stegosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Ornithischia",
+      "Stegosauridae"
     ],
     "Stellicustos": [
       "Sidera",
@@ -2875,6 +2971,12 @@
       "Octopoda",
       "Octopodidae"
     ],
+    "Therizinosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Therizinosauridae"
+    ],
     "Theropithecus": [
       "Animalia",
       "Mammalia",
@@ -2941,6 +3043,12 @@
       "Ossiformes",
       "Tricephalidae"
     ],
+    "Triceratops": [
+      "Animalia",
+      "Reptilia",
+      "Ornithischia",
+      "Ceratopsidae"
+    ],
     "Trichophaga": [
       "Animalia",
       "Insecta",
@@ -3001,6 +3109,12 @@
       "Artiodactyla",
       "Delphinidae"
     ],
+    "Tyrannosaurus": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Tyrannosauridae"
+    ],
     "Ursus": [
       "Animalia",
       "Mammalia",
@@ -3036,6 +3150,12 @@
       "Mammalia",
       "Perissodactyla",
       "Rhinocerotidae"
+    ],
+    "Velociraptor": [
+      "Animalia",
+      "Reptilia",
+      "Saurischia",
+      "Dromaeosauridae"
     ],
     "Venatorculus": [
       "Animalia",
@@ -3815,6 +3935,51 @@
     "fishofthieves:stormfish": "Procellichthys fulgurans",
     "fishofthieves:wildsplash": "Spumipiscis ferox",
     "fishofthieves:wrecker": "Naufragichthys vorax",
+    "fossilslegacy:ankylosaurus": "Ankylosaurus magniventris",
+    "fossilslegacy:anu": "Porcinus divus",
+    "fossilslegacy:brachiosaurus": "Brachiosaurus altithorax",
+    "fossilslegacy:carnotaurus": "Carnotaurus sastrei",
+    "fossilslegacy:compsognathus": "Compsognathus longipes",
+    "fossilslegacy:cryolophosaurus": "Cryolophosaurus ellioti",
+    "fossilslegacy:dilophosaurus": "Dilophosaurus wetherilli",
+    "fossilslegacy:dimetrodon": "Dimetrodon limbatus",
+    "fossilslegacy:dodo": "Raphus cucullatus",
+    "fossilslegacy:failuresaurus": "Errosaurus informis",
+    "fossilslegacy:futabasaurus": "Futabasaurus suzukii",
+    "fossilslegacy:gallimimus": "Gallimimus bullatus",
+    "fossilslegacy:mammoth": "Mammuthus primigenius",
+    "fossilslegacy:moa": "Dinornis robustus",
+    "fossilslegacy:mosasaurus": "Mosasaurus hoffmannii",
+    "fossilslegacy:nautilus": "Nautilus pompilius",
+    "fossilslegacy:pachycephalosaurus": "Pachycephalosaurus wyomingensis",
+    "fossilslegacy:pregnant_armadillo": "Dasypus novemcinctus",
+    "fossilslegacy:pregnant_cat": "Felis catus",
+    "fossilslegacy:pregnant_cow": "Bos taurus",
+    "fossilslegacy:pregnant_dolphin": "Tursiops truncatus",
+    "fossilslegacy:pregnant_donkey": "Equus africanus asinus",
+    "fossilslegacy:pregnant_fox": "Vulpes vulpes",
+    "fossilslegacy:pregnant_goat": "Capra hircus",
+    "fossilslegacy:pregnant_horse": "Equus ferus caballus",
+    "fossilslegacy:pregnant_llama": "Lama glama",
+    "fossilslegacy:pregnant_mammoth": "Mammuthus primigenius",
+    "fossilslegacy:pregnant_mule": "Equus mulus",
+    "fossilslegacy:pregnant_ocelot": "Leopardus pardalis",
+    "fossilslegacy:pregnant_panada": "Ailuropoda melanoleuca",
+    "fossilslegacy:pregnant_pig": "Sus domesticus",
+    "fossilslegacy:pregnant_polar_bear": "Ursus maritimus",
+    "fossilslegacy:pregnant_rabbit": "Oryctolagus cuniculus",
+    "fossilslegacy:pregnant_sheep": "Ovis aries",
+    "fossilslegacy:pregnant_smilodon": "Smilodon populator",
+    "fossilslegacy:pregnant_wolf": "Canis lupus",
+    "fossilslegacy:pteranodon": "Pteranodon longiceps",
+    "fossilslegacy:smilodon": "Smilodon populator",
+    "fossilslegacy:spinosaurus": "Spinosaurus aegyptiacus",
+    "fossilslegacy:stegosaurus": "Stegosaurus stenops",
+    "fossilslegacy:tamed_zombified_piglin": "Necrosus porcinus",
+    "fossilslegacy:therizinosaurus": "Therizinosaurus cheloniformis",
+    "fossilslegacy:triceratops": "Triceratops horridus",
+    "fossilslegacy:tyrannosaurus": "Tyrannosaurus rex",
+    "fossilslegacy:velociraptor": "Velociraptor mongoliensis",
     "friendsandfoes:barnacle": "Balanus vorax",
     "friendsandfoes:copper_golem": "Golemus cupreus",
     "friendsandfoes:crab": "Minuca pugnax",
@@ -5224,6 +5389,17 @@
     "fishofthieves:tall_pomegranate_plant": "Punica granatum",
     "fishofthieves:tropical_red_fern": "Blechnum rubrum",
     "fishofthieves:white_plumeria": "Plumeria rubra",
+    "fossilslegacy:calamites_leaves": "Calamites suckowii",
+    "fossilslegacy:calamites_log": "Calamites suckowii",
+    "fossilslegacy:calamites_sapling": "Calamites suckowii",
+    "fossilslegacy:jurassic_fern": "Osmunda claytoniites",
+    "fossilslegacy:jurassic_fern_spores": "Osmunda claytoniites",
+    "fossilslegacy:lepidodendron_leaves": "Lepidodendron aculeatum",
+    "fossilslegacy:lepidodendron_log": "Lepidodendron aculeatum",
+    "fossilslegacy:lepidodendron_sapling": "Lepidodendron aculeatum",
+    "fossilslegacy:sigillaria_leaves": "Sigillaria elegans",
+    "fossilslegacy:sigillaria_log": "Sigillaria elegans",
+    "fossilslegacy:sigillaria_sapling": "Sigillaria elegans",
     "friendsandfoes:buttercup": "Ranunculus acris",
     "fruitsdelight:apple_sapling": "Malus domestica",
     "fruitsdelight:bayberry": "Morella rubra",

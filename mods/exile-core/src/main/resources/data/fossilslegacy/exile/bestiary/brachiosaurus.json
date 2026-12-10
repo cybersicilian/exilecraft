@@ -1,0 +1,14 @@
+{
+  "entity": "fossilslegacy:brachiosaurus",
+  "kind": "creature",
+  "act": 5,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/brachiosaurus",
+  "lore": "exile_core.bestiary.fossilslegacy.brachiosaurus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.brachiosaurus.behaviour"
+}

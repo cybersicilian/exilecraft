@@ -1,0 +1,14 @@
+{
+  "entity": "fossilslegacy:velociraptor",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/velociraptor",
+  "lore": "exile_core.bestiary.fossilslegacy.velociraptor.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.velociraptor.behaviour"
+}

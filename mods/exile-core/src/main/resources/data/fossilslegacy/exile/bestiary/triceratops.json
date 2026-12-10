@@ -1,0 +1,17 @@
+{
+  "entity": "fossilslegacy:triceratops",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/triceratops",
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_core.bestiary.fossilslegacy.triceratops.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.triceratops.behaviour"
+}

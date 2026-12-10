@@ -1,0 +1,17 @@
+{
+  "entity": "fossilslegacy:pachycephalosaurus",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/pachycephalosaurus",
+  "resistances": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.fossilslegacy.pachycephalosaurus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.pachycephalosaurus.behaviour"
+}

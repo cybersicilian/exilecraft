@@ -1,0 +1,17 @@
+{
+  "entity": "fossilslegacy:dimetrodon",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/dimetrodon",
+  "weaknesses": [
+    "cold"
+  ],
+  "lore": "exile_core.bestiary.fossilslegacy.dimetrodon.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.dimetrodon.behaviour"
+}

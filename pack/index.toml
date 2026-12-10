@@ -1756,6 +1756,11 @@ hash = "875d85990bd50cc8dd7bc3e1699b722e7aa1a78704a6ade47952e7e971daf951"
 metafile = true
 
 [[files]]
+file = "mods/fossils-and-archaeology-legacy.pw.toml"
+hash = "e21c433b84ae24001f574e358d47124735dd1bdb7c0909f04b559b784b3b0180"
+metafile = true
+
+[[files]]
 file = "mods/fragmentum.pw.toml"
 hash = "e937517aca4968decca4550ea9f436bcf371892fb6bd9dcd0d6b06d0beb350a4"
 metafile = true

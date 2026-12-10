@@ -1,0 +1,14 @@
+{
+  "entity": "fossilslegacy:dilophosaurus",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/dilophosaurus",
+  "lore": "exile_core.bestiary.fossilslegacy.dilophosaurus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.dilophosaurus.behaviour"
+}

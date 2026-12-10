@@ -512,3 +512,7 @@ pamhc2trees:soursopitem pamhc2trees:soursop_sapling pamhc2trees:pamsoursop exile
 pamhc2trees:starfruititem pamhc2trees:starfruit_sapling pamhc2trees:pamstarfruit exile_core:starfruit_seed exile_wilderness:starfruit_leaves,Star fruit tree,tree,Averrhoa carambola,Wild in jungles; grafted on wild starfruit (HarvestCraft 2)
 pamhc2trees:tamarinditem pamhc2trees:tamarind_sapling pamhc2trees:pamtamarind exile_core:tamarind_seed exile_wilderness:tamarind_leaves,Tamarind tree,tree,Tamarindus indica,Wild in savannas; grafted on acacia (HarvestCraft 2)
 pamhc2trees:vanillabeanitem pamhc2trees:vanillabean_sapling pamhc2trees:pamvanillabean exile_wilderness:vanilla_vine exile_wilderness:vanilla_cutting,Vanilla orchid,crop,Vanilla planifolia,Rich tropical wild gardens; a trellis crop (HarvestCraft 2)
+fossilslegacy:calamites_sapling fossilslegacy:calamites_log fossilslegacy:calamites_leaves,Calamites,tree,Calamites suckowii,"Revived from fossil DNA at the culture vat; wild in the Prehistory"
+fossilslegacy:lepidodendron_sapling fossilslegacy:lepidodendron_log fossilslegacy:lepidodendron_leaves,Lepidodendron,tree,Lepidodendron aculeatum,"Revived from fossil DNA at the culture vat; wild in the Prehistory"
+fossilslegacy:sigillaria_sapling fossilslegacy:sigillaria_log fossilslegacy:sigillaria_leaves,Sigillaria,tree,Sigillaria elegans,"Revived from fossil DNA at the culture vat; wild in the Prehistory"
+fossilslegacy:jurassic_fern fossilslegacy:jurassic_fern_spores,Jurassic fern,wild,Osmunda claytoniites,"Revived from fossil spores at the culture vat"

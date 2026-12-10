@@ -1,0 +1,21 @@
+{
+  "entity": "fossilslegacy:ankylosaurus",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "exile_wilderness:banded_scarps",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "drops": "fossilslegacy:entities/ankylosaurus",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades",
+    "piercing"
+  ],
+  "lore": "exile_core.bestiary.fossilslegacy.ankylosaurus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.ankylosaurus.behaviour"
+}

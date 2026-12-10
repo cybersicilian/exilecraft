@@ -30510,6 +30510,334 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:ancient_axe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_axe_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_hoe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_hoe_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_pickaxe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_pickaxe_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_shovel",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_shovel_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_sword",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_sword_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ankylosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:anu_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:brachiosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_diamond_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_golden_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_iron_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_netherite_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_scarab_gem_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_stone_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_wooden_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:carnotaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:compsognathus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:cooked_dodo",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:cooked_mammoth",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:cooked_moa",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:cryolophosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:diamond_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:dilophosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:dimetrodon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:dodo_dna",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:dodo_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:dodo_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:failuresaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:futabasaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:gallimimus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:golden_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:incubated_dodo_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:incubated_moa_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:iron_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:mammoth_dna",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:mammoth_embryo_syringe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:mammoth_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:moa_dna",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:moa_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:moa_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:mosasaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:nautilus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:netherite_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:pachycephalosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:pteranodon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:raw_dodo",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:raw_mammoth",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:raw_moa",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_axe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_hoe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_pickaxe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_shovel",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_sword",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:smilodon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:spinosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:stegosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:stone_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:therizinosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:triceratops_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:tyrannosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:velociraptor_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:wooden_javelin",
+      "required": false
+    },
+    {
       "id": "framedblocks:error",
       "required": false
     },

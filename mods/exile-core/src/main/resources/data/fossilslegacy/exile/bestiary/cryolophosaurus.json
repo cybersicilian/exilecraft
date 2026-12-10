@@ -1,0 +1,17 @@
+{
+  "entity": "fossilslegacy:cryolophosaurus",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "exile_wilderness:tusk_steppe"
+  ],
+  "drops": "fossilslegacy:entities/cryolophosaurus",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_core.bestiary.fossilslegacy.cryolophosaurus.lore",
+  "behaviour": "exile_core.bestiary.fossilslegacy.cryolophosaurus.behaviour"
+}
