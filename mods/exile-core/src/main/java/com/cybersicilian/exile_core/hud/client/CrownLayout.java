@@ -69,8 +69,8 @@ final class CrownLayout {
     /** Band {@code k}'s top row; band 0 stands on the spine. */
     static int bandY(int guiH, int k) { return spineY(guiH) - k * BAND_STEP - BAND_H; }
 
-    /** A secondary row's band. */
-    static int rowY(int guiH, int i) { return bandY(guiH, BAND_ROWS + i); }
+    /** A secondary row's band: above the frame's top border. */
+    static int rowY(int guiH, int i) { return bandY(guiH, BAND_ROWS + i) - PAD - FRAME; }
 
     /** Every band's tip (exclusive) on screen row {@code y}: tips stand on one slanted line. */
     static int outer(int guiH, int y) { return OUTER + sweep(u(guiH, y)); }
@@ -89,6 +89,27 @@ final class CrownLayout {
         return span(guiW, left, tip - CELL_W, tip)[0] + (CELL_W - HudGlyph.SIZE) / 2;
     }
 
+    /**
+     * The frame (Ian, 2026-12-10: "an ornate frame; and no dead space"): one plate under the vitals' bands, the centre
+     * pieces and the spine, resting on the hotbar, its sides on the bands' slant {@link #PAD} past their tips, with a
+     * {@link #FRAME}-pixel gilt border along its top, its slanted ends and its foot. Secondary bands stand above it.
+     */
+    static final int FRAME = 2, PAD = 1;
+    /** The drawn ornaments' sizes ({@code textures/gui/sprites/hud/crown/}, fitted from a ChatGPT draft). */
+    static final int CREST_W = 45, CREST_H = 9, FINIAL_W = 14, FINIAL_H = 15, CAP_W = 9, CAP_H = 7, STRIP_W = 32;
+
+    /** The plate's top row: the border above the tall vitals' band. */
+    static int plateTop(int guiH) { return bandY(guiH, BAND_BIG) - PAD - FRAME; }
+
+    /** The plate's foot: the row on the hotbar's top edge, the border's last. */
+    static int plateFoot(int guiH) { return guiH - HOTBAR_UP - 1; }
+
+    /** The hotbar's top, up from the bottom of the window. */
+    static final int HOTBAR_UP = 22;
+
+    /** How far the plate reaches from the middle on row {@code y} (exclusive): its ends keep the slant to its foot. */
+    static int plateHalf(int guiH, int y) { return OUTER + PAD + FRAME + Math.max(-SPINE_H - 1, Math.min(u(guiH, y), SWEEP_CAP)); }
+
     /** The limb figure's left x: outside the off-hand slot. */
     static int figureX(int guiW) { return guiW / 2 - HOTBAR_HALF - HAND - GAP - FIG_W; }
 
@@ -97,7 +118,7 @@ final class CrownLayout {
 
     /** Where the Ledger's quill stands: over the right wing's highest band ({@code rows} secondary ones shown). */
     static int[] quill(int guiW, int guiH, int rows) {
-        int top = bandY(guiH, BAND_ROWS + rows - 1);
+        int top = rows == 0 ? plateTop(guiH) : rowY(guiH, rows - 1);
         return new int[]{guiW / 2 + outer(guiH, top) - 12, top};
     }
 
