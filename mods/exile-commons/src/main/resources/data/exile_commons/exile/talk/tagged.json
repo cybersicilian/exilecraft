@@ -8,7 +8,24 @@
     {"if": "arcane", "line": "exile_commons.tagged.greet.arcane"},
     {"if": "soldier", "line": "exile_commons.tagged.greet.soldier"},
     {"if": "faithful", "line": "exile_commons.tagged.greet.faithful"},
-    {"if": "seafolk", "line": "exile_commons.tagged.greet.seafolk"}
+    {"if": "seafolk", "line": "exile_commons.tagged.greet.seafolk"},
+    {"if": "rogue", "line": "exile_commons.tagged.greet.rogue"},
+    {"if": "oddball", "line": "exile_commons.tagged.greet.oddball"},
+    {"if": "urchin", "line": "exile_commons.tagged.greet.urchin"},
+    {"if": "convict", "line": "exile_commons.tagged.greet.convict"},
+    {"if": "gentry", "line": "exile_commons.tagged.greet.gentry"},
+    {"if": "busker", "line": "exile_commons.tagged.greet.busker"},
+    {"if": "novice", "line": "exile_commons.tagged.greet.novice"},
+    {"if": "archivist", "line": "exile_commons.tagged.greet.archivist"},
+    {"if": "veteran", "line": "exile_commons.tagged.greet.veteran"},
+    {"if": "deserter", "line": "exile_commons.tagged.greet.deserter"},
+    {"if": "hillborn", "line": "exile_commons.tagged.greet.hillborn"},
+    {"if": "guild_clerk", "line": "exile_commons.tagged.greet.guild_clerk"},
+    {"if": "haunted", "line": "exile_commons.tagged.greet.haunted"},
+    {"if": "local_hero", "line": "exile_commons.tagged.greet.local_hero"},
+    {"if": "courier", "line": "exile_commons.tagged.greet.courier"},
+    {"if": "deckhand", "line": "exile_commons.tagged.greet.deckhand"},
+    {"if": "stablehand", "line": "exile_commons.tagged.greet.stablehand"}
   ],
   "asks": [
     {"id": "drill", "if": "soldier", "who": ["guard"], "label": "exile_commons.tagged.ask.drill", "line": "exile_commons.tagged.answer.drill", "rapport": true},
@@ -25,6 +42,20 @@
     {"id": "known_face", "if": "notorious", "who": ["guard"], "label": "exile_commons.tagged.ask.known_face", "line": "exile_commons.tagged.answer.known_face", "rapport": false},
     {"id": "shy", "if": "beastfolk", "who": ["zoologist", "shepherd"], "label": "exile_commons.tagged.ask.shy", "line": "exile_commons.tagged.answer.shy", "rapport": true},
     {"id": "road", "if": "adventurer", "who": ["wayfinder"], "label": "exile_commons.tagged.ask.road", "line": "exile_commons.tagged.answer.road", "rapport": true},
-    {"id": "doors", "if": "smallfolk", "who": ["builder", "realtor"], "label": "exile_commons.tagged.ask.doors", "line": "exile_commons.tagged.answer.doors", "rapport": true}
+    {"id": "doors", "if": "smallfolk", "who": ["builder", "realtor"], "label": "exile_commons.tagged.ask.doors", "line": "exile_commons.tagged.answer.doors", "rapport": true},
+    {"id": "locks", "if": "rogue", "who": ["guard"], "label": "exile_commons.tagged.ask.locks", "line": "exile_commons.tagged.answer.locks", "rapport": true},
+    {"id": "odd_trade", "if": "oddball", "label": "exile_commons.tagged.ask.odd_trade", "line": "exile_commons.tagged.answer.odd_trade", "rapport": true},
+    {"id": "fare", "if": "gourmand", "who": ["cook"], "label": "exile_commons.tagged.ask.fare", "line": "exile_commons.tagged.answer.fare", "rapport": true},
+    {"id": "rats", "if": "ratcatcher", "who": ["farmer"], "label": "exile_commons.tagged.ask.rats", "line": "exile_commons.tagged.answer.rats", "rapport": true},
+    {"id": "bees", "if": "beekeeper", "who": ["gardener", "herbalist"], "label": "exile_commons.tagged.ask.bees", "line": "exile_commons.tagged.answer.bees", "rapport": true},
+    {"id": "wanted", "if": "bounty_hunter", "who": ["guard"], "label": "exile_commons.tagged.ask.wanted", "line": "exile_commons.tagged.answer.wanted", "rapport": true},
+    {"id": "roofs", "if": "stuntman", "who": ["builder"], "label": "exile_commons.tagged.ask.roofs", "line": "exile_commons.tagged.answer.roofs", "rapport": true},
+    {"id": "best_house", "if": "gentry", "who": ["realtor"], "label": "exile_commons.tagged.ask.best_house", "line": "exile_commons.tagged.answer.best_house", "rapport": true},
+    {"id": "player", "if": "busker", "who": ["brewer"], "label": "exile_commons.tagged.ask.player", "line": "exile_commons.tagged.answer.player", "rapport": true},
+    {"id": "books", "if": "guild_clerk", "who": ["scribe"], "label": "exile_commons.tagged.ask.books", "line": "exile_commons.tagged.answer.books", "rapport": true},
+    {"id": "followed", "if": "haunted", "who": ["cleric", "mender"], "label": "exile_commons.tagged.ask.followed", "line": "exile_commons.tagged.answer.followed", "rapport": true},
+    {"id": "roads", "if": "courier", "who": ["wayfinder"], "label": "exile_commons.tagged.ask.roads", "line": "exile_commons.tagged.answer.roads", "rapport": true},
+    {"id": "done_time", "if": "convict", "who": ["guard"], "label": "exile_commons.tagged.ask.done_time", "line": "exile_commons.tagged.answer.done_time", "rapport": true},
+    {"id": "crusts", "if": "urchin", "who": ["cook"], "label": "exile_commons.tagged.ask.crusts", "line": "exile_commons.tagged.answer.crusts", "rapport": true}
   ]
 }
