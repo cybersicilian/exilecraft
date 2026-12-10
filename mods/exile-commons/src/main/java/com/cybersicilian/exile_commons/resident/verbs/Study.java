@@ -26,9 +26,13 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * The Archivist's verb ({@code exile_commons:study}), a Study button: hold up a creature's drop and they write it up, a study of
  * that creature in your bestiary ({@link Bestiary#study}). A drop several creatures share fills the page with the
  * fewest studies. The drop is kept for the archive. Which creature drops what comes from each bestiary page's
- * {@code drops} loot table, read once per data load.
+ * {@code drops} loot table, read once per data load. In a town whose museum shows more than {@link #FREE_ABOVE}
+ * species ({@code Settlement.prestige()}), one study a day per character is free: they copy the drop out and hand it
+ * back (#1178).
  */
 final class Study implements Verb {
+    /** Museum prestige above which a character's first study of the day keeps its drop. */
+    static final int FREE_ABOVE = 20;
     private Object loadedFrom;
     private Map<Item, List<ResourceLocation>> byDrop = Map.of();
 
@@ -40,9 +44,13 @@ final class Study implements Verb {
         var studies = Bestiary.studies(c.player());
         ResourceLocation creature = drops.get(held.getItem()).stream().min(Comparator.comparingInt(studies::count)
                 .thenComparing(ResourceLocation::toString)).orElseThrow();
+        String freeKey = c.tally(true) + "#free";
+        boolean free = c.town().settlement.prestige() > FREE_ABOVE && c.used(freeKey) == 0;
         if (!Bestiary.study(c.player(), creature, 1)) return Component.translatable("exile_commons.verb.study.bring");
-        held.shrink(1);
-        return Component.translatable("exile_commons.verb.study.done", Bestiary.name(creature));
+        if (free) c.use(freeKey);
+        else held.shrink(1);
+        return Component.translatable(free ? "exile_commons.verb.study.free" : "exile_commons.verb.study.done",
+                Bestiary.name(creature));
     }
 
     /** Item to the creatures whose drops table names it, rebuilt when the server's loot tables reload. */

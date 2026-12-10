@@ -265,7 +265,6 @@ public final class TownShop {
         }
     }
 
-    /** Whether a specialist's ware is open to this town: its flag is set and it doesn't grow wild here. */
     /** A trade's own stock beyond its product, what the town's act has opened ({@link ProfessionWares}, #549). */
     private static void professionWares(ServerLevel level, SettlementData.Town town, String profession, Stall stall,
                                         double price, boolean exact) {
@@ -292,8 +291,13 @@ public final class TownShop {
         stall.wares().put(o, new WareLot(w.key(), pay.value(), true));
     }
 
-    private static boolean carries(ServerLevel level, Settlement s, ResidentDefinition.Ware ware) {
-        return (ware.after().isEmpty() || SpecialistArrivals.flag(level, ware.after().get())) && !Wares.grownHere(ware, s.biomes);
+    /**
+     * Whether a specialist's ware is open to this town: its flag is set, the town's museum prestige has reached the
+     * ware's (the Zoologist's later stock, #1178), and it doesn't grow wild here.
+     */
+    static boolean carries(ServerLevel level, Settlement s, ResidentDefinition.Ware ware) {
+        return (ware.after().isEmpty() || SpecialistArrivals.flag(level, ware.after().get()))
+                && s.prestige() >= ware.prestige() && !Wares.grownHere(ware, s.biomes);
     }
 
     /** Whether the town has done this commission and its reward is for sale. */

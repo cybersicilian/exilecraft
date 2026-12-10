@@ -162,6 +162,7 @@
   "exile_commons.verb.mend.done": "There. Good as new, or near enough.",
   "exile_commons.verb.mend.short": "Not without beads, I'm afraid.",
   "exile_commons.verb.study.done": "Ah, from a %s. That goes in the book.",
+  "exile_commons.verb.study.free": "Ah, from a %s. That goes in the book. Keep it: your town's museum earns you one free study a day.",
   "exile_commons.verb.fish_request.wants": "Today I'm after a %s. Bring me one.",
   "exile_commons.verb.fish_request.thanks": "A %s! Beautiful. Here, for your trouble.",
   "exile_commons.verb.fish_request.tomorrow": "You've brought me my %s already. Come back tomorrow.",

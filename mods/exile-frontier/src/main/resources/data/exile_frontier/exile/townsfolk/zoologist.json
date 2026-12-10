@@ -30,6 +30,20 @@
       "copper": 150,
       "after": "boss/tolling_ring",
       "per_day": 2
+    },
+    {
+      "item": "supplementaries:jar_tinted",
+      "count": 1,
+      "copper": 120,
+      "prestige": 5,
+      "per_day": 2
+    },
+    {
+      "item": "betterfishtanks:fish_tank_block",
+      "count": 1,
+      "copper": 600,
+      "prestige": 15,
+      "per_day": 1
     }
   ],
   "likes": [

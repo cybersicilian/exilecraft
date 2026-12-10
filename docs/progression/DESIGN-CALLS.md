@@ -2365,8 +2365,12 @@ cut or moved rows in the ledger; check_holes adds no hole.
 1. **A donation is a trophy hung inside a room the rules type as a museum** (`RoomsAt.typeNear`, one scan when it is
    hung). Hung anywhere else in town it still wards, but is no exhibit.
 2. **Each species counts once, for good.** A second exhibit of a species adds nothing, and taking one down does not
-   take the donation back (`Settlement.exhibited`, `prestige()`). Prestige has no reader yet; the inspiration doc's
-   use (an arrival condition for some residents) comes with the first resident that asks for it.
+   take the donation back (`Settlement.exhibited`, `prestige()`).
+3. **Prestige opens wares and a free study (#1178).** A specialist's ware may ask a prestige (`"prestige"` in its
+   `wares` row, read in `TownShop.carries`). The Zoologist sells a tinted jar from 5 species and a fish tank (the
+   larger terrarium) from 15; the gilded-critter frame planned at 30 waits for its item. Above 20, each character's
+   first Archivist study of the day keeps its drop (`Study.FREE_ABOVE`). Existing items, not new ones: the tinted
+   jar and the tank are the pack's terrarium glass already.
 
 ## relief between towns (#511)
 

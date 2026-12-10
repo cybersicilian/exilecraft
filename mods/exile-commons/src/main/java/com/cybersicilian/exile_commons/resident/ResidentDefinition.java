@@ -93,12 +93,13 @@ public record ResidentDefinition(String name, int order, Optional<Boolean> slim,
 
     /**
      * One thing a specialist sells from their own stock: {@code count} of {@code item} for {@code copper} (before the
-     * price level and their mood), at most {@code per_day} times a day per town, once the flag {@code after} is set.
+     * price level and their mood), at most {@code per_day} times a day per town, once the flag {@code after} is set
+     * and the town's museum prestige ({@code Settlement.prestige()}, species exhibited) has reached {@code prestige}.
      * {@code components} are item components as JSON, read with the world's registries when offered (a
      * dyed item's colour); {@code native} is a {@code #biome} tag where it grows wild, so it isn't sold in a town there.
      */
     public record Ware(ResourceLocation item, int count, long copper, Optional<String> after, int perDay,
-                       Optional<JsonElement> components, Optional<String> nativeTo) {
+                       Optional<JsonElement> components, Optional<String> nativeTo, int prestige) {
         public static final Codec<Ware> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("item").forGetter(Ware::item),
                 Codec.INT.optionalFieldOf("count", 1).forGetter(Ware::count),
@@ -106,7 +107,8 @@ public record ResidentDefinition(String name, int order, Optional<Boolean> slim,
                 Codec.STRING.optionalFieldOf("after").forGetter(Ware::after),
                 Codec.INT.optionalFieldOf("per_day", 4).forGetter(Ware::perDay),
                 ExtraCodecs.JSON.optionalFieldOf("components").forGetter(Ware::components),
-                Codec.STRING.optionalFieldOf("native").forGetter(Ware::nativeTo)
+                Codec.STRING.optionalFieldOf("native").forGetter(Ware::nativeTo),
+                Codec.INT.optionalFieldOf("prestige", 0).forGetter(Ware::prestige)
         ).apply(i, Ware::new));
     }
 
