@@ -5,6 +5,7 @@ use crate::econ::rows::*;
 use crate::econ::seed::road_kind;
 use exile_sim_rules::econ::Kind;
 use exile_sim_rules::econ::life::{self, Caravan, Person, Phase, Place, Portion, Recipe, Report, Route, Step, Task};
+use exile_sim_rules::econ::price_level::Inflation;
 use exile_sim_rules::econ::price_multiplier;
 use exile_sim_rules::econ::season::Way;
 use exile_sim_rules::econ::steps::Act;
@@ -82,6 +83,26 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
     })).collect();
     let world = life::World { time: w.time, price_level: w.price_level, goods, recipes, places, routes, caravans };
     Loaded { world, towns, markets, people, roads }
+}
+
+/// The price level after `dawns` dawns (#2323): each steps it toward the level the towns' coin and people set
+/// (`price_level::Inflation`), with the game's part of the census. The world's prices from here on are at it. A world
+/// whose game sends no census keeps the game's level.
+pub fn price_level(l: &mut Loaded, inflation: Option<&str>, dawns: usize) -> f64 {
+    let Some(inflation) = inflation.and_then(|i| serde_json::from_str::<Inflation>(i).ok()) else {
+        return l.world.price_level;
+    };
+    if dawns == 0 {
+        return l.world.price_level;
+    }
+    let towns = l.towns.iter().zip(&l.world.places).map(|(t, p)| {
+        (t.tier.as_str(), p.town.people, p.town.treasury + p.people.iter().map(|q| q.purse).sum::<i64>())
+    });
+    let (money, demand) = inflation.census(towns);
+    for _ in 0..dawns {
+        l.world.price_level = inflation.day(l.world.price_level, money, demand).level;
+    }
+    l.world.price_level
 }
 
 fn person(p: &EconPerson) -> Person {

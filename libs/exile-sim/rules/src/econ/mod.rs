@@ -2,9 +2,10 @@
 //! with price, a need barely and a want a lot. `libs/exile-rules` `economy` holds the Java twins; both test suites read
 //! `libs/exile-rules/src/test/resources/economy/curves.txt`, so the towns players stand in and the towns nobody visits
 //! price alike. [`trade`] runs a season of trade between towns nobody is near; [`season`] times the land's yield and
-//! the stores' spoilage by the town's month.
+//! the stores' spoilage by the town's month; [`price_level`] steps the world's price level at each dawn (#2323).
 
 pub mod life;
+pub mod price_level;
 pub mod season;
 pub mod steps;
 pub mod trade;

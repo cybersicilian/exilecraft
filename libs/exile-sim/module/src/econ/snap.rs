@@ -22,6 +22,8 @@ pub struct Snapshot {
     pub processes: Vec<exile_sim_rules::econ::steps::Process>,
     /// Item or `#tag` to the good it is in the economy (Commons `CommodityRegistry`), for the step files' stacks.
     pub items: BTreeMap<String, String>,
+    /// The price level's tuning and the census the rows don't hold (#2323); none from a game that steps it itself.
+    pub inflation: Option<exile_sim_rules::econ::price_level::Inflation>,
 }
 
 #[derive(Deserialize, Default)]

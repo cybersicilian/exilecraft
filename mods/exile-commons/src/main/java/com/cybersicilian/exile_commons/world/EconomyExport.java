@@ -1,8 +1,12 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.economy.EconomyView;
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.PriceLevel;
+import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_commons.economy.WorldEconomy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
@@ -14,6 +18,7 @@ import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
@@ -41,7 +46,35 @@ final class EconomyExport {
         JsonObject snapshot = EconomyView.snapshot(server.getWorldData().getLevelName(), day, Market.priceLevel(),
                 DailyTick.goods, DailyTick.professions, places, data.links(), TownLinks.lastHaul());
         EconomySteps.addTo(snapshot); // the trades' station steps, for the database's simulation (#2155)
+        snapshot.add("inflation", inflation(data, day)); // the database steps the price level from it (#2323)
         return snapshot;
+    }
+
+    /**
+     * What the economy's database sets the price level from that its rows don't hold (#2323; the rules crate's
+     * {@code econ::price_level::Inflation}): the tuning, each tier's daily spend a head at base prices, and the coin and
+     * reserve outside the towns' treasuries and purses: Ledger accounts, and the purses and reserves of players seen
+     * within the active window, online or not.
+     */
+    static JsonObject inflation(SettlementData data, long day) {
+        PriceLevel.Params p = EconomyData.inflation();
+        JsonObject o = new JsonObject();
+        o.addProperty("elasticity", p.elasticity());
+        o.addProperty("min", p.min());
+        o.addProperty("max", p.max());
+        o.addProperty("drift", p.drift());
+        o.addProperty("holdDays", p.holdDays());
+        JsonObject spend = new JsonObject();
+        for (Tier t : Tier.values()) {
+            spend.addProperty(t.name().toLowerCase(Locale.ROOT), PriceLevel.dailySpend(DailyTick.goods.all(), t));
+        }
+        o.add("spend", spend);
+        double[] players = data.economy().moneyAndDemand(p, new WorldEconomy.Census(0, 0), day);
+        long accounts = 0;
+        for (SettlementData.Town t : data.towns()) for (long v : t.accounts.values()) accounts += v;
+        o.addProperty("money", players[0] + accounts);
+        o.addProperty("demand", players[1]);
+        return o;
     }
 
     static void write(MinecraftServer server, SettlementData data, long day) {

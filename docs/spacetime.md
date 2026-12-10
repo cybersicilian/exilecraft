@@ -192,7 +192,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | Caravans on the road, met by players | rows read by Commons `world/Caravans`; carters near players by Legends `roads/CaravanRoads`; losses back by `econ_lose` | slice (rows), 100 ticks (carters) | the carters | `econ::life::lose` | done (#2212) |
 | Unloaded factory lines | module (`factory_hand`/`take`) | slice | no | yes | done; game half on main, played check #2216; sales to towns #2428 |
 | Season yield, spoilage | `econ::season` | month | no | yes | done |
-| Price level, inflation | Commons `DailyTick.economyDay` | day | no | no | #2323 |
+| Price level, inflation | module `econ_tick` at each dawn (rules `econ::price_level`), census from Commons `EconomyExport.inflation` | day | no | yes, golden (30 days) | **done** (#2323): the game reads it back (`EconomyLink`), and steps it itself only while unlinked |
 | Town tier, mood, needs, migration, arrivals, upkeep fees | Commons `Settlement.step` | day | no (migration needs a loaded body today) | no | #2324 |
 | Folk lives, family, reeve, relief, the dead, grapevine | Legends day hooks | day | no | no | #2325, after #2324 |
 | Town links and trade planning | Commons `TownLinks.step` | day | no (paving does) | caravans only | #2326 |

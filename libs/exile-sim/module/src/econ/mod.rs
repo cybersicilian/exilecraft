@@ -57,10 +57,13 @@ pub fn econ_push(ctx: &ReducerContext, name: String, snapshot: String) -> Result
     }
     let time = if s.time > 0 { s.time } else { s.day * DAY_TICKS };
     let key = key(ctx, &name);
+    let inflation = s.inflation.as_ref().and_then(|i| serde_json::to_string(i).ok());
     let w = match ctx.db.econ_world().key().find(&key) {
         Some(w) => ctx.db.econ_world().id().update(EconWorld {
-            sample: s.sample, price_level: s.price_level, game_time: beat(ctx, &w, time), heard_at: ctx.timestamp,
-            pushed_at: ctx.timestamp, ..w
+            sample: s.sample, game_time: beat(ctx, &w, time), heard_at: ctx.timestamp, pushed_at: ctx.timestamp,
+            // A game that sends its census reads the level back: the database's own stands (#2323).
+            price_level: if inflation.is_some() { w.price_level } else { s.price_level },
+            inflation: inflation.or(w.inflation.clone()), ..w
         }),
         None => {
             crate::let_in(ctx)?;   // a new world needs the server's key, as a new history does (#1773)
@@ -68,6 +71,7 @@ pub fn econ_push(ctx: &ReducerContext, name: String, snapshot: String) -> Result
             ctx.db.econ_world().insert(EconWorld {
                 id: 0, key, owner: ctx.sender(), name, sample: s.sample, price_level: s.price_level, time: aligned,
                 day: aligned.div_euclid(DAY_TICKS), game_time: time, heard_at: ctx.timestamp, pushed_at: ctx.timestamp,
+                inflation,
             })
         }
     };
@@ -198,8 +202,9 @@ pub fn econ_tick(ctx: &ReducerContext, _clock: EconClock) -> Result<(), String> 
         };
         let mut loaded = clock::load(ctx, &w);
         let report = life::advance(&mut loaded.world, to);
+        let price_level = clock::price_level(&mut loaded, w.inflation.as_deref(), report.dawns.len());
         let time = loaded.world.time;
-        let w = EconWorld { time, day: time.div_euclid(DAY_TICKS), ..w };
+        let w = EconWorld { time, day: time.div_euclid(DAY_TICKS), price_level, ..w };
         clock::store(ctx, &w, loaded, &report);
         factory::run(ctx, &w);
         let w = ctx.db.econ_world().id().update(w);

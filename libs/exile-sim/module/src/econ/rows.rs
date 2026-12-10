@@ -19,6 +19,8 @@ pub struct EconWorld {
     pub name: String,
     /// Made-up towns to show the page working, never a played world's; they run on their own clock.
     pub sample: bool,
+    /// The price level every town price is multiplied by: stepped here at each dawn once the game sends `inflation`
+    /// (#2323), the game's own before.
     pub price_level: f64,
     /// The simulation's time, in game ticks (the overworld's day time), and its day.
     pub time: i64,
@@ -28,6 +30,10 @@ pub struct EconWorld {
     pub game_time: i64,
     pub heard_at: Timestamp,
     pub pushed_at: Timestamp,
+    /// What the price level is set from that the rows don't hold (`econ::price_level::Inflation` JSON), as last pushed;
+    /// none from a game that steps the level itself.
+    #[default(None::<String>)]
+    pub inflation: Option<String>,
 }
 
 /// A good as the world prices it.

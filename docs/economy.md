@@ -17,7 +17,7 @@ Most of the market was built before this pass; this doc ties it together and fil
 | --- | --- | --- |
 | Market | A town's stock of each good and its purse (treasury) | `economy/Market` |
 | Price | Price follows stock against target: `base × clamp((target / stock)^0.6, ¼, 4)` | `economy/PriceRule`, now over `libs/exile-rules` `economy/PriceCurve` |
-| Price level | One server-wide multiplier from the money in circulation (inflation) | `economy/PriceLevel`, `WorldEconomy` |
+| Price level | One server-wide multiplier from the money in circulation (inflation); stepped at the economy database's dawn while linked (#2323: the game sends the census its rows lack, `EconomyExport.inflation`, and reads the level back) | `economy/PriceLevel`, `WorldEconomy`; rules crate `econ::price_level` |
 | Production | Each worker makes their trade's product from its inputs, by skill and mood | `town/Settlement.produce`, `exile/economy/defaults.json` professions |
 | Jobs by pay | A newcomer takes the trade that pays best at today's prices | `Settlement.pay`, `work/Wages` |
 | Shops | A working townsperson sells their product and buys their inputs, in lots, at the town's prices × mood × goodwill × hygiene | `world/TownShop`, `economy/ShopLots` |
@@ -161,7 +161,8 @@ economy in `src/econ`; `libs/exile-sim/new-server.sh` makes it, docs/spacetime.m
 redraws as their rows change, every five seconds while the clock runs.
 
 - **The tables** are public to read and written only by reducers:
-  - `econ_world`: owner, price level, the simulation's time and day, and the game's last heartbeat;
+  - `econ_world`: owner, price level (stepped at each dawn from the towns' rows and the game's `inflation` census,
+    #2323), the simulation's time and day, and the game's last heartbeat;
   - `econ_good`, `econ_recipe` (each trade's work), `econ_town`, `econ_market`;
   - `econ_person`: trade, level, phase of the day, step at work, purse, wage, needs, wants, food;
   - `econ_driver`, `econ_road`, `econ_caravan` (on the road, and arrived today);

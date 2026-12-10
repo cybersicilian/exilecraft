@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.sim.SimContract;
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.TownWants;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -42,7 +43,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * Maincloud runs every town at full fidelity, near a player or not; a loaded town is its view. Every half minute this
  * sends what players changed in each town since it last read them ({@code econ_sync}), the world's shape when it
  * changed ({@code econ_push}, else the clock alone, {@code econ_beat}), then reads the towns' stores, treasuries and
- * purses back ({@link EconomySync}). A town read back is the database's to run ({@link Settlement#SIMULATED}): it no
+ * purses back ({@link EconomySync}), and the price level the database stepped at its dawn (#2323). A town read back is the database's to run ({@link Settlement#SIMULATED}): it no
  * longer makes, buys, pays or trades on its own here. If the link fails, every town goes back to running here until it
  * works again. Off the server thread; one round at a time. GameTest servers never link.
  *
@@ -153,7 +154,7 @@ public final class EconomyLink {
                 SimSetup.Target at = SimSetup.target().orElse(null);
                 if (!s.live || at == null || refused != null) {
                     idle = true;
-                    server.execute(EconomyLink::standDown);
+                    server.execute(() -> standDown(server));
                     return;
                 }
                 idle = false;
@@ -177,7 +178,7 @@ public final class EconomyLink {
                 if (!warned) ExileCommons.LOG.warn("Economy link: could not reach the economy's database: {}", ex.getMessage());
                 warned = true;
                 lastSent = 0;
-                server.execute(EconomyLink::standDown);
+                server.execute(() -> standDown(server));
             } finally {
                 BUSY.set(false);
             }
@@ -217,6 +218,10 @@ public final class EconomyLink {
      */
     private static void take(MinecraftServer server, SettlementData data, Read sim, Map<UUID, EconomySync.Figures> captured) {
         bury(server, data, sim.gone());
+        if (sim.level() > 0 && Double.isFinite(sim.level())) {
+            data.economy().fromDatabase(sim.level());   // the database's dawn stepped it (#2323)
+            Market.setPriceLevel(sim.level());
+        }
         sim.figures().forEach((id, figures) -> data.town(id).ifPresent(t -> {
             EconomySync.Figures was = captured.get(id);
             if (was != null) EconomySync.apply(t.settlement, figures, was);
@@ -258,21 +263,22 @@ public final class EconomyLink {
         s.simFed = fed / met.size();
     }
 
-    /** Every town runs here again; the next link catches up afresh. */
-    private static void standDown() {
+    /** Every town runs here again, and the price level steps here again; the next link catches up afresh. */
+    private static void standDown(MinecraftServer server) {
         RUN.clear();
         BASE.clear();
         caughtUp = false;
+        SettlementData.get(server).economy().release();
     }
 
-    /** What a round reads back: each town's figures, and the database's dead (#2321). */
-    private record Read(Map<UUID, EconomySync.Figures> figures, List<EconomySync.Gone> gone) {
+    /** What a round reads back: each town's figures, the database's dead (#2321), and its price level (0: none). */
+    private record Read(Map<UUID, EconomySync.Figures> figures, List<EconomySync.Gone> gone, double level) {
     }
 
     /** The towns' figures, the dead, and the caravans on the move with their times on the game's clock ({@code time} sent). */
     private static Read read(SpacetimeLink l, String key, long time) throws IOException {
         Map<String, Object> world = world(l, key);
-        if (world == null) return new Read(Map.of(), List.of());
+        if (world == null) return new Read(Map.of(), List.of(), 0);
         Object w = world.get("id");
         String mine = " WHERE world = " + (w instanceof Number n ? n.longValue() : w);
         Caravans.read(l.rows("econ_caravan" + mine), EconomySync.num(world.get("time")).longValue() - time);
@@ -284,7 +290,9 @@ public final class EconomyLink {
         } catch (IOException e) {
             gone = List.of();   // a module from before #2321 has no econ_gone, and kills no one
         }
-        return new Read(figures, gone);
+        // The database steps the level from the census this game pushes (#2323); a contract-3 module always does.
+        Object level = world.get("price_level");
+        return new Read(figures, gone, level == null ? 0 : EconomySync.num(level).doubleValue());
     }
 
     /** The world's {@code econ_world} row, or null before its first push. */

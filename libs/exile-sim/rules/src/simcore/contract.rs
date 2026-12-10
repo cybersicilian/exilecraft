@@ -10,7 +10,8 @@ use serde::Serialize;
 
 /// The contract's version. 1: the first module (#1755, #2127). 2: the sim core: one clock model, rows exact for
 /// floating point, this registry. 3: the realm's seasons turn on the economy's clock (`realm_clock`, #2322): a game
-/// that sets a clock reads its seasons back instead of sending `turn`, and a reopened save goes on, not back.
+/// that sets a clock reads its seasons back instead of sending `turn`, and a reopened save goes on, not back; a game
+/// that sends its census (`inflation`) reads the price level back, stepped at the economy's dawn (#2323).
 pub const CONTRACT: u32 = 3;
 /// The oldest contract a game may still speak and be served.
 pub const OLDEST: u32 = 1;
