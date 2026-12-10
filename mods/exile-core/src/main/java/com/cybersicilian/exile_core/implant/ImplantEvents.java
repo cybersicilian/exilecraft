@@ -59,6 +59,7 @@ public final class ImplantEvents {
         if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
             Implants.apply(p);
             CelestechImplants.tick(p);   // CelesTech's implants weaken with a hurt limb too (#939)
+            Implants.settleUses(p);   // Cybernetics for an implant used this second (#3017)
         }
     }
 

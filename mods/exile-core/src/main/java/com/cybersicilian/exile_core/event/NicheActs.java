@@ -95,7 +95,7 @@ public final class NicheActs {
             LANDFILL = act("landfill"), FORM_CLAY = act("form_clay"), FIRE_CLAY = act("fire_clay"), HOARD = act("hoard"),
             CURATE = act("curate"), IMPLANTS = act("implants"), GOSSIP = act("gossip"), TIDY = act("tidy"),
             GARDEN = act("garden"), FREELOAD = act("freeload"), HOST = act("host"), CAMP_OUT = act("camp_out"),
-            PROPERTY = act("property");
+            PROPERTY = act("property"), IMPLANT_USE = act("implant_use");
 
     public static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE, id("vermin"));
     public static final TagKey<Item> JUNK = TagKey.create(Registries.ITEM, id("improvised_armour"));

@@ -42,6 +42,7 @@
     "celestech.MissionReturnsMixin",
     "celestech.BuildCostsMixin",
     "celestech.ImplantStrengthMixin",
+    "celestech.ImplantUseMixin",
     "celestech.LearningImplantMixin",
     "celestech.CreatePipePortsMixin",
     "celestech.ChemLibGasesMixin",

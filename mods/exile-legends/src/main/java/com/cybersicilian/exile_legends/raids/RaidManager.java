@@ -224,6 +224,7 @@ public final class RaidManager {
         raid.bandTotal = raid.band.size();
         data.active = raid;
         BandMuster.arrived(level, raid, town.center, muster, roles); // the post reads its side; the town goes to battle
+        com.cybersicilian.exile_commons.world.NightWatch.raidSeen(level, muster);   // a watcher saw it start: Watchkeeping (#3017)
         TownPace.get(server).blow(s.id, Blow.RAID, raid.id.toString());
         data.setDirty();
 

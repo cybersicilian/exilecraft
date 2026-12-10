@@ -25,7 +25,14 @@ Tables:
   `compat/computercraft/ProgramAuthors` (saved data; `mixin/compat/computercraft/FsApiMixin` on `fs.open`, `move` and
   `copy`). Other mods credit through it too (#1008): Exile Tinkers' bench salvage (`exile_tinkers:salvage`, Salvage,
   a `Plan.act()`), Exile Commons' `Payroll.payday` (`exile_commons:paid_wage`, the employer's Middle Management) and
-  `world/NightWatch` (`exile_commons:night_watch`, Watchkeeping on a town's walls and roofs at night). `event/NicheTicks`
+  `world/NightWatch` (`exile_commons:night_watch`, Watchkeeping on a town's walls and roofs at night; and
+  `exile_commons:spot_raid` from `NightWatch.raidSeen`, which Legends' `RaidManager.start` calls at the muster, for
+  everyone on watch within 96 blocks, #3017), and `world/Overhearing` (`exile_commons:eavesdrop`, Gossip for standing
+  within 8 blocks of two townsfolk talking, once a day per townsperson, #3017). The sort stud
+  (`inventory/InventorySort`) pays Tidying's `exile_core:tidy` when it moves anything, rationed with Quick Stack's,
+  and `implant/Implants.used` pays Cybernetics' `exile_core:implant_use` on the next second (rationed to 30 s); CelesTech
+  marks it whenever its body energy is spent on an implant effect (`mixin/compat/celestech/ImplantUseMixin` on
+  `EnergiaCuerpo.gastar`, #3017). `event/NicheTicks`
   pays Getting Lost (`exile_core:get_lost`) by distance off every map carried (`skills/ChartPerks.lost`: no carried
   filled map has the pixel underfoot drawn, #3014), and `NicheActs.campOut` Bushcraft (`exile_core:camp_out`) for a
   night slept on a `#exile_core:bedrolls` block (Let's Do Camping's sleeping bags) 64+ blocks from any found home

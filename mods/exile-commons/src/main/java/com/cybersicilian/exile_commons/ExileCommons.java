@@ -49,6 +49,7 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.world.TownShop.init();   // counter gifts and deals (#2508), everyday errands (#2279)
         com.cybersicilian.exile_commons.world.Humblebrag.init();   // townsfolk who see you work a skill at 99 (#2104)
         com.cybersicilian.exile_commons.world.NightWatch.init();   // Watchkeeping: a night on a town's walls or roofs (#1008)
+        com.cybersicilian.exile_commons.world.Overhearing.init();   // Gossip: two townsfolk talking, overheard (#3017)
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);

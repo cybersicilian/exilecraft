@@ -503,4 +503,26 @@ public final class NicheSkillsGameTest {
             BedBuilders.movedIn(helper.getLevel(), helper.absolutePos(foot.east()), tenant);
         });
     }
+
+    // ---- #1008 follow-ups: Tidying's sort stud and Cybernetics per use (#3017) -------------------------------------
+
+    @GameTest(template = "empty")
+    public static void theSortStudTrainsTidying(GameTestHelper helper) {
+        gains(helper, "nk_sort", skill("tidying"), 1, p -> {
+            // out of order in every row, so whichever rows are open have something to put right
+            for (int row = 9; row < 36; row += 9) {
+                p.getInventory().setItem(row, new ItemStack(Items.STONE));
+                p.getInventory().setItem(row + 1, new ItemStack(Items.DIRT));
+            }
+            com.cybersicilian.exile_core.inventory.InventorySort.ownRows(p);
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void usingAnImplantTrainsCybernetics(GameTestHelper helper) {
+        gains(helper, "nk_implant", skill("cybernetics"), 1, p -> {
+            com.cybersicilian.exile_core.implant.Implants.used(p);
+            com.cybersicilian.exile_core.implant.Implants.settleUses(p);
+        });
+    }
 }

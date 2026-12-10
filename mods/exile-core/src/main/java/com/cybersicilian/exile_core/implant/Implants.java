@@ -9,9 +9,13 @@ import com.cybersicilian.exile.rules.implant.ImplantSpec;
 import com.cybersicilian.exile.rules.implant.ImplantSpec.Modifier;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -40,6 +44,27 @@ public final class Implants {
             for (String item : data(player).loadout.at(part)) if (ImplantTable.INSTANCE.spec(item) != null) n++;
         }
         return n;
+    }
+
+    /** Players whose implants did something since the last second, waiting for their Cybernetics credit. */
+    private static final Set<UUID> USED = ConcurrentHashMap.newKeySet();
+    /** Ticks between Cybernetics credits for implant uses: an implant that works every tick still pays twice a minute. */
+    static final long USE_GAP = 600;
+
+    /**
+     * An implant of the player's was used (#3017): CelesTech's spent body energy on an effect ({@code ImplantUseMixin}),
+     * or any other implant source's active part. Only marks it: the credit is paid on the next second
+     * ({@link #settleUses}), so a use inside an XP award (the learning implant) never awards XP inside it.
+     */
+    public static void used(Player player) {
+        if (player instanceof ServerPlayer p) USED.add(p.getUUID());
+    }
+
+    /** Pays a marked use: Cybernetics, at most once per {@link #USE_GAP}. Run once a second ({@link ImplantEvents}). */
+    public static void settleUses(ServerPlayer player) {
+        if (USED.remove(player.getUUID()) && NicheActs.rationed(player, "implant_use", USE_GAP)) {
+            NicheActs.credit(player, NicheActs.IMPLANT_USE, null, 0);
+        }
     }
 
     /** Whether an implant sits in the player's head: Core's head slots or CelesTech's cortex and nerves. */
