@@ -12,6 +12,8 @@
     "FuelUpgradesMixin",
     "HeaterUpgradesMixin",
     "FurLinedFreezeMixin",
+    "ImmovablePushMixin",
+    "ImmovableHookMixin",
     "AnvilIronDefaultMixin",
     "AnchorBootsMixin",
     "CastBlankMixin",

@@ -26,7 +26,9 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 /**
  * Immersive Armors' set gimmicks as Tinkers modifiers (docs/gear/immersive-armors.md): Aegis (divine) turns one hit
  * and then recharges, and never turns a hit with no attacker; Withering (wither, R3) withers a weapon's target and keeps
- * Wither I off whoever wears it; Fur-lined (the fur prefab, #1363) keeps its wearer from freezing.
+ * Wither I off whoever wears it; Fur-lined (the fur prefab, #1363) keeps its wearer from freezing; Raging on armour
+ * (warrior) makes a hurt wearer's blows land harder; a full Immovable set (heavy) can't be shoved; Arrow-catching
+ * (wooden) lodges arrows by the piece (#3018).
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -88,6 +90,45 @@ public final class SetGimmickGameTest {
         Pig bare = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 1));
         helper.assertTrue(bare.canFreeze(), "a bare pig can freeze");
         helper.assertTrue(!wearer.canFreeze(), "one fur-lined piece keeps the cold off");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void ragingArmorHitsHarderWhenHurt(GameTestHelper helper) {
+        Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(1, 1, 1));
+        Pig target = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 1));
+        attacker.setItemSlot(EquipmentSlot.CHEST, withModifier(helper, "tconstruct:plate_chestplate", RagingPlate.RAGING));
+        attacker.setHealth(attacker.getMaxHealth() / 2);
+        float before = target.getHealth();
+        target.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
+        float expected = 4 * RagingPlate.factor(1, attacker.getHealth(), attacker.getMaxHealth());
+        helper.assertTrue(expected > 4, "a hurt wearer's blow is raised");
+        helper.assertTrue(Math.abs(before - target.getHealth() - expected) < 0.01F,
+                "the blow took " + (before - target.getHealth()) + ", expected " + expected);
+        helper.assertTrue(RagingPlate.factor(4, 20, 20) == 1, "an unhurt wearer hits as usual");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void fullImmovableSetCantBeShoved(GameTestHelper helper) {
+        Pig wearer = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        String[] pieces = {"tconstruct:plate_helmet", "tconstruct:plate_chestplate", "tconstruct:plate_leggings",
+                "tconstruct:plate_boots"};
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        for (int i = 0; i < 3; i++) {
+            wearer.setItemSlot(slots[i], withModifier(helper, pieces[i], Immovable.IMMOVABLE));
+        }
+        helper.assertTrue(wearer.isPushable(), "three pieces still let the wearer be shoved");
+        wearer.setItemSlot(slots[3], withModifier(helper, pieces[3], Immovable.IMMOVABLE));
+        helper.assertTrue(!wearer.isPushable(), "a full Immovable set can't be shoved");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void arrowCatchingGrowsByThePiece(GameTestHelper helper) {
+        helper.assertTrue(!ArrowCatching.catches(0, helper.getLevel().random), "no wooden piece catches nothing");
+        helper.assertTrue(Math.abs(ArrowCatching.chance(1) - 0.2F) < 1e-6, "one piece catches one arrow in five");
+        helper.assertTrue(Math.abs(ArrowCatching.chance(4) - 0.8F) < 1e-6, "a full set catches four in five");
         helper.succeed();
     }
 

@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:heavy_helmet",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "c:ingots/lead"
+    },
+    {
+      "tag": "c:ingots/lead"
+    },
+    {
+      "tag": "c:ingots/lead"
+    }
+  ]
+}

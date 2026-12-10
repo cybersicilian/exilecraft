@@ -7,6 +7,22 @@
     "exile_tinkers:vessel_binding": {
       "recharge": 35,
       "burn": 1.0
+    },
+    "tconstruct:plating_helmet": {
+      "armor": 1.0,
+      "durability": 70
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 2.0,
+      "durability": 100
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 2.0,
+      "durability": 95
+    },
+    "tconstruct:plating_boots": {
+      "armor": 1.0,
+      "durability": 80
     }
   }
 }

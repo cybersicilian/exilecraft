@@ -7,6 +7,7 @@ import static com.cybersicilian.exile_tinkers.assembly.GunAssemblyGameTest.strai
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.look.Looks;
+import com.cybersicilian.exile_tinkers.modifier.ArrowCatching;
 import com.cybersicilian.exile_tinkers.modifier.Conduction;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -81,6 +82,47 @@ public final class PrefabGameTest {
                 "a straight fit grades the piece: " + tool.getModifiers());
         helper.assertTrue(tool.getFreeSlots(SlotType.UPGRADE) >= 1, "the piece still takes upgrades at the station");
         helper.assertTrue(Conduction.conducts(piece), "an iron prefab conducts storm lightning like plate armor");
+        helper.succeed();
+    }
+
+    /** The Act 0 wooden set (#3018): wood plating, cordage maille and two planks make a helmet born Arrow-catching. */
+    @GameTest(template = "empty")
+    public static void woodenPlanBuildsAnActZeroPiece(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        BlockPos top = new BlockPos(1, 2, 1);
+        helper.setBlock(top.below(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tconstruct:tinker_station")));
+        helper.setBlock(top, Assembly.ASSEMBLY.get().defaultBlockState().setValue(AssemblyBlock.FACING, Direction.EAST));
+        AssemblyBlockEntity bench = (AssemblyBlockEntity) helper.getBlockEntity(top);
+        Item helmet = item("exile_tinkers:wooden_helmet");
+        for (ItemStack laid : List.of(part(item("tconstruct:helmet_plating"), "tconstruct:wood"),
+                part(item("tconstruct:maille"), "exile_tinkers:cordage"), new ItemStack(Items.OAK_PLANKS),
+                new ItemStack(Items.OAK_PLANKS))) {
+            if (!bench.add(smith, laid)) {
+                helper.fail("the bench refused " + laid);
+                return;
+            }
+        }
+        if (!bench.preview().is(helmet)) {
+            helper.fail("expected the wooden helmet over the parts, got " + bench.preview());
+            return;
+        }
+        long t = level.getGameTime() + 1;
+        for (int i = 0; i <= bench.joint().drives() && helper.getBlockEntity(top) instanceof AssemblyBlockEntity; i++) {
+            t = straight(t + 1, bench.phase());
+            bench.strike(smith, 0.0, t);
+        }
+        ItemStack piece = popped(helper, top, helmet);
+        if (piece.isEmpty()) {
+            helper.fail("no wooden helmet came off the bench");
+            return;
+        }
+        ToolStack tool = ToolStack.from(piece);
+        helper.assertTrue(tool.getMaterial(0).getId().toString().equals("tconstruct:wood"),
+                "the plating's wood is the piece's: " + tool.getMaterials());
+        helper.assertTrue(tool.getModifierLevel(ArrowCatching.ARROW_CATCHING) == 1, "the wooden helmet is born Arrow-catching");
+        helper.assertTrue(ResourceLocation.parse("immersive_armors:wooden").equals(Looks.of(piece)),
+                "a wooden piece wears Immersive Armors' wooden set: " + Looks.of(piece));
         helper.succeed();
     }
 

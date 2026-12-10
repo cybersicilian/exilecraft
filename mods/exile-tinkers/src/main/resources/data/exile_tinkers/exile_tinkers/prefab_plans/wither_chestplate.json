@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:wither_chestplate",
+  "act": 7,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "item": "minecraft:nether_brick"
+    },
+    {
+      "item": "minecraft:nether_brick"
+    }
+  ]
+}

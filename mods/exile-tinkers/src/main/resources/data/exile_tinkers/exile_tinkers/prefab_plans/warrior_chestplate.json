@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:warrior_chestplate",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:goat_horn"
+    },
+    {
+      "tag": "c:leathers"
+    },
+    {
+      "tag": "c:leathers"
+    }
+  ]
+}

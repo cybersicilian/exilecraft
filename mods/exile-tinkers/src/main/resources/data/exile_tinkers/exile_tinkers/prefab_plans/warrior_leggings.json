@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:warrior_leggings",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:goat_horn"
+    },
+    {
+      "tag": "c:leathers"
+    },
+    {
+      "tag": "c:leathers"
+    }
+  ]
+}

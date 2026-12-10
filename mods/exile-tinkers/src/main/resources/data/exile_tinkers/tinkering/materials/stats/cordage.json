@@ -4,6 +4,7 @@
     "exile_tinkers:vessel_binding": {
       "recharge": 35,
       "burn": 1.0
-    }
+    },
+    "tconstruct:maille": {}
   }
 }

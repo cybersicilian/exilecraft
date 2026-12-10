@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:wooden_chestplate",
+  "act": 0,
+  "skill": "construction",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    }
+  ]
+}
