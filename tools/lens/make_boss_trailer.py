@@ -24,10 +24,13 @@ SLOW = 3  # the game runs at 20 / SLOW ticks a second while filming; cut.py's "s
 REC_FPS = 12  # frames taken a second: 30 fps of film at SLOW 3 needs 10; the encoder manages about 12 on a loaded Mac
 
 
-def arena(x, z, r, floor, accent, pillar, lamp, dim='overworld', walls=True, rim=None):
+def arena(x, z, r, floor, accent, pillar, lamp, dim='overworld', walls=True, rim=None, ledge=None, pillars=True):
     """A floating floor (above the clouds), lit by invisible light lines, corner pillars and, unless asked not to,
     invisible walls that keep a pushed player on it. rim: a block for real walls round it instead, 14 high, for a boss
-    that climbs and pegs strands to walls (the Splinter Matriarch, #2085)."""
+    that climbs and pegs strands to walls (the Splinter Matriarch, #2085). ledge: a block for a finished edge, a
+    parapet 2 high round the floor and a stone skirt tapering under it, so the floor reads as a crag, not a slab over
+    the void (the Nether stop, #2089). pillars=False drops the corner pillars and their lamps, which hid a boss that
+    the orbit camera circles (the Slag Regent, #2089)."""
     ex = f'execute in minecraft:{dim} run '
     c = [
         f'{ex}fill {x-r} {Y+1} {z-r} {x+r} {Y+21} {z+r} minecraft:air',
@@ -35,7 +38,7 @@ def arena(x, z, r, floor, accent, pillar, lamp, dim='overworld', walls=True, rim
         f'{ex}fill {x-r//2} {Y} {z-r//2} {x+r//2} {Y} {z+r//2} minecraft:{accent}',
         f'{ex}fill {x-r//2+1} {Y} {z-r//2+1} {x+r//2-1} {Y} {z+r//2-1} minecraft:{floor}',
     ]
-    for dx, dz in ((-r, -r), (-r, r), (r, -r), (r, r)):
+    for dx, dz in ((-r, -r), (-r, r), (r, -r), (r, r)) if pillars else ():
         c.append(f'{ex}fill {x+dx} {Y+1} {z+dz} {x+dx} {Y+6} {z+dz} minecraft:{pillar}')
         c.append(f'{ex}setblock {x+dx} {Y+7} {z+dz} minecraft:{lamp}')
     for d in (-r // 2, r // 2):
@@ -53,6 +56,17 @@ def arena(x, z, r, floor, accent, pillar, lamp, dim='overworld', walls=True, rim
               f'{ex}fill {x-R} {Y+1} {z+R} {x+R} {Y+7} {z+R} minecraft:barrier',
               f'{ex}fill {x-R} {Y+1} {z-R} {x-R} {Y+7} {z+R} minecraft:barrier',
               f'{ex}fill {x+R} {Y+1} {z-R} {x+R} {Y+7} {z+R} minecraft:barrier']
+    if ledge:
+        R = r + 1
+        # Parapet over the barriers' foot, then a skirt: each layer down steps in, the deepest a quarter as wide.
+        c += [f'{ex}fill {x-R} {Y} {z-R} {x+R} {Y+2} {z-R} minecraft:{ledge}',
+              f'{ex}fill {x-R} {Y} {z+R} {x+R} {Y+2} {z+R} minecraft:{ledge}',
+              f'{ex}fill {x-R} {Y} {z-R} {x-R} {Y+2} {z+R} minecraft:{ledge}',
+              f'{ex}fill {x+R} {Y} {z-R} {x+R} {Y+2} {z+R} minecraft:{ledge}']
+        step = max(1, r // 6)
+        for i in range(1, 5):
+            k = R - i * step
+            c.append(f'{ex}fill {x-k} {Y-i} {z-k} {x+k} {Y-i} {z+k} minecraft:{ledge}')
     return c
 
 
@@ -163,9 +177,11 @@ def main():
                            'phase2': shoulder(5, 2, 1.5),
                            'phase3': orbit(8, 1.5, 20, -8),
                            'death': orbit(10, 2.5, 140)}))
-    # 4. The Slag Regent: the Nether, above its roof by x0 z0; the kindled crucible, used facing open floor.
+    # 4. The Slag Regent: the Nether, above its roof by x0 z0; the kindled crucible, used facing open floor. A blackstone
+    #    parapet and skirt finish the edge over the void; no corner pillars, which hid him from the orbit camera.
     stops.append(place('regent-arena', 0, 0, 18,
-                       arena(0, 0, 18, 'polished_blackstone', 'magma_block', 'basalt', 'lantern', dim='the_nether'),
+                       arena(0, 0, 18, 'polished_blackstone', 'magma_block', 'basalt', 'lantern', dim='the_nether',
+                             ledge='polished_blackstone_bricks', pillars=False),
                        'execute in minecraft:the_nether run tp @s 0.5 220 -11.5 0 10', dim='the_nether'))
     stops.append(fight('slag_regent', 'b4-slag-regent',
                        ['item replace entity @s weapon.mainhand with exile_frontier:kindled_crucible', '@useitem'],
