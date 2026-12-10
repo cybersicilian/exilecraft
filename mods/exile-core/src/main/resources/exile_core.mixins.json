@@ -224,6 +224,7 @@
     "creative.CreativeResultsAccess",
     "creative.CreativeSearchClearMixin",
     "vanity.ArmorLayerDyeMixin",
+    "vanity.HeadLayerDyeMixin",
     "vanity.InventoryScreenDyeMixin",
     "vanity.CompositeRenderTypeAccessor",
     "vanity.CompositeStateAccessor",

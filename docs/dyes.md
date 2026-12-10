@@ -258,7 +258,11 @@ The armour layer and the cloak layer draw a dyed row through a buffer source tha
 textured entity render type it is asked for (same texture, blending, depth and layering), so vanilla armour, its trims
 and any armour model drawn through the layer's buffer are dyed; the enchantment glint is left alone. Tinkers'
 Construct draws its armour through a buffer it captured from the render event, not the layer's, so that captured buffer
-is pointed at the dyed one while the row draws. With an Iris shader pack in use (or if the dye shader fails to load),
+is pointed at the dyed one while the row draws; that covers Tinkers' slimesuit too (the slimeskull's head and the
+slimelytra's wings are drawn by its armour model through that buffer), so it needs nothing of its own. A head, carved
+pumpkin or block worn as a hat (the head layer, from the vanity head place or the helmet slot) draws through the head
+row's dye the same way, and the elytra, worn on the back, through the chest row's
+([#1567](https://github.com/cybersicilian/exilecraft/issues/1567)). With an Iris shader pack in use (or if the dye shader fails to load),
 custom core shaders are not safe, so a dyed piece falls back to the vanilla render type tinted with the kind's first
 colour (a blend and a status dye keep their colours; animated and glowing looks need shaders off). Build and checks:
 [#1535](https://github.com/cybersicilian/exilecraft/issues/1535).
