@@ -1,0 +1,11 @@
+{
+  "_comment": "The weaving-stalk role (docs/progression/design-calls-ingredient-roles.md): what a woven basket is made of where a recipe asked for bamboo. Exile Core's IngredientRoles points those slots here (exile/ingredient_roles/weaving_stalks.json), so a player away from jungles weaves it from reeds, cattails or sugar cane.",
+  "replace": false,
+  "values": [
+    "minecraft:bamboo",
+    {
+      "id": "#c:reeds",
+      "required": false
+    }
+  ]
+}

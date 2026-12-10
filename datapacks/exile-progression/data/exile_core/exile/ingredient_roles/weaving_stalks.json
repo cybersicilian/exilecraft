@@ -1,0 +1,10 @@
+{
+  "_comment": "Bamboo as a weaving stalk: the Farmer's Delight bamboo basket. Bamboo as timber, a panda's food or a scaffold stays bamboo only. Found by tools/progression/check_biome_locks.py (bamboo only grows in jungles and bamboo forests). docs/progression/design-calls-ingredient-roles.md",
+  "role": "#exile_core:weaving_stalks",
+  "stands_for": [
+    "minecraft:bamboo"
+  ],
+  "recipes": [
+    "farmersdelight:bamboo_basket"
+  ]
+}

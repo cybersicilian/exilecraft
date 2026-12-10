@@ -1,0 +1,6 @@
+{
+  "_comment": "Cut (Ian, 2026-12-07, #1727): Alex's Mobs' Devils Hole pupfish never spawns, and Exile Compat's NoPupfishSearchMixin stops its spawn-chunk search. Tide's pupfish, the legendary catch, stays. remove_spawns runs after Alex's code-driven add.",
+  "type": "neoforge:remove_spawns",
+  "biomes": "#minecraft:is_overworld",
+  "entity_types": "alexsmobs:devils_hole_pupfish"
+}
