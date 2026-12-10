@@ -240,7 +240,16 @@ ran. Each change below is a leftover named on an issue, with the cost it was fil
 The Incendium override changes one thing: an entity summoned by a mob's init is first checked on the next tick instead
 of later in the same tick. Diff Incendium's `clocks/main.mcfunction` against ours on every Incendium update.
 
-Left, with reasons on their issues: the Quark/Zeta wrapper memo (#1394: each handler has its own wrapper function, so a
-per-function memo saves nothing; sharing wrappers across handlers needs every wrapper class checked first), Curios
+Left, with reasons on their issues: Curios
 mirrors (#2261 item 1, dupe-sensitive), per-network wire versions (#2261
 item 4, second half) and the EntityTick dispatcher (#2261 item 7). Measure the pass with #1332.
+
+**9 Dec 2026, #1394 closed (not compiled, not measured).** Quark's per-event wrappers: the fifth pass misread Zeta. Its
+wrapper function comes from a per-event-class map, so every handler of one Zeta event already shares it. Exile Compat
+`ZETA_SHARED_WRAPPERS` (`zeta.SharedWrappers`) puts one memo in front of each function: the handlers of one NeoForge
+event now share one wrapper (about 13 per GUI layer per frame and 4 per living tick before, 2.3% of client allocation).
+It shares only the 27 per-frame and per-tick wrapper classes checked in Zeta 1.1-41 to hold nothing but the final
+event; recheck that list on a Zeta update. Sable's particles (about 2.2%) are kept: the allocation is inside Sable's
+own particle mixin (`ParticleMixin.sable$moveWithSubLevels`, a bounding box, a hash set and six vectors per particle
+move, plus `sable$checkSubLevelLightColor`). Patching it means a MixinSquared rewrite of Sable's sub-level collision,
+which was not done blind.

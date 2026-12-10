@@ -37,6 +37,7 @@ public final class ExileCompat {
         if (CompatPatch.MANIFOLD_PACE.active()) com.cybersicilian.exile.compat.manifold.ManifoldPace.install();
         if (CompatPatch.COSMONAUTICS_VACUUM_AIR.active()) com.cybersicilian.exile.compat.cosmonautics.VacuumAir.install(); // #942
         if (CompatPatch.SATISCRAFTORY_SCAN_READING.active()) com.cybersicilian.exile.compat.satiscraftory.ScannerReading.install(); // #2370
+        if (CompatPatch.ZETA_SHARED_WRAPPERS.active()) com.cybersicilian.exile.compat.zeta.SharedWrappers.install(); // #1394
         if (CompatPatch.ONE_DODGE.active()) {
             com.cybersicilian.exile.compat.monsterexpansion.OneDodge.install();
             com.cybersicilian.exile.compat.monsterexpansion.DodgePerks.install();   // Dance Partner, Taunt, Roll With It (#2421)

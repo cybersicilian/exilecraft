@@ -223,6 +223,11 @@ public enum CompatPatch {
      */
     QUARK_POSTS_OUT(Set.of("SkipWoodenPostsMixin", "SkippedTagEntryMixin"), Set.of(), Mods.QUARK),
     /**
+     * Quark's handlers of one NeoForge event share one Zeta wrapper instead of each making its own (2.3% of the client's
+     * allocation; {@code zeta.SharedWrappers}, #1394).
+     */
+    ZETA_SHARED_WRAPPERS("SharedWrapperMixin", null, Mods.ZETA),
+    /**
      * Blocks and items the ledger cuts in a kept mod are never registered, for each mod listed as enabled in
      * {@code config/exile_compat/unload.json} ({@code unload.CutIds}, #1106). Needs no other mod.
      */
@@ -371,6 +376,7 @@ public enum CompatPatch {
         public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
         public static final String QUARK = "quark";
+        public static final String ZETA = "zeta";
         public static final String MORE_CULLING = "moreculling";
         public static final String COSY_CRITTERS = "cosycritters";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";

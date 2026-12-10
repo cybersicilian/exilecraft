@@ -67,7 +67,8 @@
     "curios.ItemKeyCacheMixin",
     "viaromana.SignWarpOffMixin",
     "viaromana.ServerWarpOffMixin",
-    "trmt.ChartedRoadHoldsMixin"
+    "trmt.ChartedRoadHoldsMixin",
+    "zeta.SharedWrapperMixin"
   ],
   "client": [
     "benches.BenchModelsMixin",
