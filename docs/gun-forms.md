@@ -50,6 +50,7 @@ Each signature is a condition no Iron's modifier has, so a house never repeats a
 | Barrel | Snub | Faster fire, wider scatter, a little less damage. 2 ingots |
 | Barrel | Heavy | x1.25 damage and a shove; slower fire and rounds. 4 ingots |
 | Barrel | Ported | Half the recoil; slightly slower rounds. 3 ingots |
+| Barrel | Coil | Loads from charge cells, never bullets (#1173, [ammo-and-turrets.md](ammo-and-turrets.md) § Charge cells); rounds x1.2 faster, fire x0.85. 4 ingots |
 | Stock | Light (skeleton) | Quicker reloads, more kick |
 | Stock | Steady (cheekpiece) | Tighter, less kick, slower reloads |
 | Stock | Quick (pistol grip) | Faster fire, a little looser |

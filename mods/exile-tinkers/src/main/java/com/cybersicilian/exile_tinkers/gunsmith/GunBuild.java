@@ -107,6 +107,11 @@ public record GunBuild(Piece barrel, Piece lock, Piece stock, ForgeQuality fit, 
         return out;
     }
 
+    /** Whether a part's form makes this gun load from charge cells, not bullets (the Coil barrel, #1173). */
+    public boolean cellFed() {
+        return pieces().stream().anyMatch(p -> p.spec().map(GunForms.Spec::cellFed).orElse(false));
+    }
+
     /** The gun's maker: its lock's form, when that form is a house. */
     public Optional<GunForms.Spec> house() {
         return lock.spec().filter(GunForms.Spec::house);

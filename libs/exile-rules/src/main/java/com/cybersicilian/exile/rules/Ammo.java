@@ -19,7 +19,8 @@ public final class Ammo {
     public enum Kind {
         /** Arrows and rockets, for bows and crossbows ({@code #curios:ammo}). */
         ARROWS("ammo"),
-        /** Bullets, rounds, nails and gun rockets, for guns ({@code #curios:bullets}). */
+        /** Bullets, rounds, nails and gun rockets, for guns, and the charge cells a cell-fed gun draws on
+         * ({@link ChargeCell}; {@code #curios:bullets}). */
         BULLETS("bullets");
 
         private final String slot;

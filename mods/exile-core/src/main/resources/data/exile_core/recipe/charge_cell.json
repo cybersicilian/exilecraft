@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
+  "type": "exile_core:shaped",
+  "category": "equipment",
+  "pattern": [
+    " W ",
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "W": {
+      "item": "createaddition:copper_wire"
+    },
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "C": {
+      "item": "createaddition:capacitor"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_core:charge_cell"
+  }
+}

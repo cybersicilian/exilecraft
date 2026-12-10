@@ -470,6 +470,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:charge_cell",
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "irons_artifice:antigravity_modifer",
       "act": 0,
       "change": "hide"

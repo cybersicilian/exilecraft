@@ -158,6 +158,7 @@ public final class ExileCore {
             com.cybersicilian.exile_core.progress.client.ActFogClient.init();
         }
         com.cybersicilian.exile_core.automata.Automata.init(modBus);
+        com.cybersicilian.exile_core.gear.ChargeCells.init(modBus);   // charge cells, the third ammunition (#1173)
 
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
         com.cybersicilian.exile_core.storage.StorageRegistry.init(modBus, container);

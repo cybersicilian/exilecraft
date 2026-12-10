@@ -1,0 +1,19 @@
+{
+  "part": "barrel",
+  "made": {
+    "forging": "exile_tinkers:parts/gun_barrel_coil"
+  },
+  "feed": "cells",
+  "effects": [
+    {
+      "when": "always",
+      "stat": "bullet_speed",
+      "multiply": 1.2
+    },
+    {
+      "when": "always",
+      "stat": "fire_rate",
+      "multiply": 0.85
+    }
+  ]
+}

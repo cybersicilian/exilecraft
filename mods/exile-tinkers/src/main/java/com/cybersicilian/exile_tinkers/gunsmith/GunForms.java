@@ -32,6 +32,8 @@ import net.minecraft.world.item.ItemStack;
  *       none: it only drops.</li>
  *   <li>{@code house}: a lock form that names the gun's maker; its effects are the house's signature.</li>
  *   <li>{@code relic}: {@code {"from": [entity ids]}}, the bosses whose salvage can be this part.</li>
+ *   <li>{@code feed}: {@code "cells"} for a form whose gun loads from charge cells, not bullets (the Coil barrel,
+ *       #1173; Exile Core {@code gear/ChargeCells}).</li>
  *   <li>{@code effects}: each {@code when} ({@link GunForm.When}), {@code stat} ({@link GunForm.Stat}) and one of
  *       {@code multiply} or {@code add}.</li>
  * </ul>
@@ -56,7 +58,7 @@ public final class GunForms extends SimpleJsonResourceReloadListener {
 
     /** A form as data. {@code table} and {@code row} are empty for a relic. */
     public record Spec(ResourceLocation id, Part part, String table, Optional<ResourceLocation> row, boolean house,
-                       List<ResourceLocation> relicFrom, List<Effect> effects) {
+                       List<ResourceLocation> relicFrom, List<Effect> effects, boolean cellFed) {
         public boolean relic() {
             return row.isEmpty();
         }
@@ -157,6 +159,7 @@ public final class GunForms extends SimpleJsonResourceReloadListener {
         if (house && part != Part.LOCK) {
             throw new IllegalArgumentException("only a lock names a house");
         }
-        return new Spec(id, part, table, row, house, List.copyOf(from), List.copyOf(effects));
+        boolean cellFed = json.has("feed") && "cells".equals(json.get("feed").getAsString());
+        return new Spec(id, part, table, row, house, List.copyOf(from), List.copyOf(effects), cellFed);
     }
 }

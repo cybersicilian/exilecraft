@@ -48,6 +48,9 @@ public final class IronsArms implements GunAdapter, ItemFitter {
     public static void register() {
         Gunsmith.register(INSTANCE);
         Vise.register(INSTANCE);
+        // a gun with a Coil barrel reloads from charge cells (#1173; Exile Core's IronsArmsAmmo asks this)
+        com.cybersicilian.exile_core.gear.ChargeCells.feedsFromCells(gun -> gun.getItem() instanceof GunItem
+                && java.util.Optional.ofNullable(gun.get(Gunsmith.GUN_BUILD.get())).map(GunBuild::cellFed).orElse(false));
         NeoForge.EVENT_BUS.addListener(IronsArms::onCompose);
         NeoForge.EVENT_BUS.addListener((GunAboutToShootEvent e) -> {
             if (GunWear.misfires(e.getEntity(), e.getShotProfile().itemStack())) {

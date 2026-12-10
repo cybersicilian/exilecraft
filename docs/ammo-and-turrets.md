@@ -7,7 +7,7 @@ for base defense too."
 
 | Piece | Where | What it does |
 |---|---|---|
-| Worn ammo slots | Exile Core `gear/AmmoSlots`, exile-rules `Ammo` (#460) | One `ammo` (arrows, rockets) and one `bullets` slot, up to 3 each with Quivers and Pouches |
+| Worn ammo slots | Exile Core `gear/AmmoSlots`, exile-rules `Ammo` (#460) | One `ammo` (arrows, rockets) and one `bullets` slot (rounds and charge cells), up to 3 each with Quivers and Pouches |
 | Ammo tags | `data/curios/tags/item/ammo.json`, `bullets.json` | Arrow ammo, and Iron's Arms and Create: Gunsmithing rounds |
 | Item storage | Exile Core `storage/StorageBoxBlock` (basket, hide sack, crates) | Items-only boxes; nearby storage reads every `#exile_core:items_only` block within 4 |
 | Munition tags | Create Big Cannons | `big_cannon_projectiles`, `big_cannon_propellant`, `autocannon_cartridges`, `autocannon_rounds`, `autocannon_ammo_containers` |
@@ -44,6 +44,24 @@ what moves: a slot holding ammo takes more of the same; an empty slot takes the 
 powered access point reaches you, an empty ammo slot refills from that network every two seconds, by the same pick
 (the ammo of its kind the network holds most of). Slots still holding ammo are left alone. Each round costs the
 terminal 0.5 AE and the network its extraction power (`compat/ae2/WirelessResupply`).
+
+## Charge cells: ammunition from the grid (#1173)
+
+Ian kept it on 2026-11-30 (player-power call 1, (b)): charge comes back only as cells, the third ammunition, with no
+powered armour or tools. Act 3's reveal is that current from a turning shaft is the first power the Hollow Star can't
+take, so a gun fed by it is the first weapon it can't drain.
+
+- **The cell** (`exile_core:charge_cell`, Exile Core `gear/ChargeCells`, rules in exile-rules `ChargeCell`) holds
+  20,000 FE, forty shots of 500 FE. It is an FE item that only takes charge in: any item charger fills it (Crafts &
+  Additions' tesla coil over a depot, in a second at most), and nothing drains it as a battery. A spent cell is kept.
+  Act 3, Engineering 15 at the workbench: a capacitor, a copper wire and three brass sheets.
+- **Where it rides.** No new worn slot: a cell is `#curios:bullets`, so it sits in a bullet slot (or the bag) and the
+  ammo crate takes it like a box of rounds.
+- **What fires it.** A gun built with a **Coil barrel** (docs/gun-forms.md; `"feed": "cells"` on the form) loads from
+  the cells carried, bullet slots first, then the bag, and never from bullets. Iron's Arms guns only so far
+  (`compat/guns/IronsArmsAmmo`, the reload mixin); the gun is read from the main hand.
+- **Not built yet (#1173):** a cell launcher for the turret core (a turret that draws charge from a cell in its
+  store), and Act 7's beam-charged cell filled in a laser line.
 
 ## Turrets: one targeting core, launchers per ammo kind
 

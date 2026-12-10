@@ -268,6 +268,8 @@
   "exile_tinkers.gun_form.exile_tinkers.barrel.heavy.desc": "Hits and shoves harder, fires and flies slower",
   "exile_tinkers.gun_form.exile_tinkers.barrel.ported": "Ported",
   "exile_tinkers.gun_form.exile_tinkers.barrel.ported.desc": "Vented: half the recoil, a little slower",
+  "exile_tinkers.gun_form.exile_tinkers.barrel.coil": "Coil",
+  "exile_tinkers.gun_form.exile_tinkers.barrel.coil.desc": "Fires from charge cells, not bullets; rounds fly faster, fire a little slower",
   "exile_tinkers.gun_form.exile_tinkers.stock.skeleton": "Light",
   "exile_tinkers.gun_form.exile_tinkers.stock.skeleton.desc": "Quick to reload, kicks harder",
   "exile_tinkers.gun_form.exile_tinkers.stock.cheekpiece": "Steady",

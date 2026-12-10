@@ -50,6 +50,10 @@ BARRELS = [
                        ("always", "fire_rate", "multiply", 0.85), ("always", "bullet_speed", "multiply", 0.85)]),
     ("ported", "Ported", "Vented: half the recoil, a little slower",
      ("ports", 3), 3, [("always", "recoil", "multiply", 0.5), ("always", "bullet_speed", "multiply", 0.9)]),
+    # the gun loads from charge cells, not bullets (#1173; Exile Core gear/ChargeCells): a 7th field is its feed
+    ("coil", "Coil", "Fires from charge cells, not bullets; rounds fly faster, fire a little slower",
+     ("windings", 5, 8, 11), 4, [("always", "bullet_speed", "multiply", 1.2), ("always", "fire_rate", "multiply", 0.85)],
+     "cells"),
 ]
 
 STOCKS = [
@@ -162,6 +166,12 @@ def edit(rows, op, root=None):
                 break
             src = [x for x, c in enumerate(g[top - i + 1]) if c == "#"]
             g[top - i] = ["#" if (x - 1) in src else "." for x in range(16)]
+    elif kind == "windings":  # a coil wound round the bore: one more pixel each side of the rows named
+        for y in op[1:]:
+            xs = [x for x, c in enumerate(g[y]) if c == "#"]
+            for x in (xs[0] - 1, xs[-1] + 1):
+                if 0 <= x < 16:
+                    g[y][x] = "#"
     elif kind in ("ports", "holes"):  # a one-pixel hole in every n-th filled row, inside its run
         for k, y in enumerate([y for y, r in enumerate(g) if "#" in r]):
             xs = [x for x, c in enumerate(g[y]) if c == "#"]
@@ -224,12 +234,13 @@ for i, (hid, word, desc, op, fx) in enumerate(HOUSES):
         "part": "lock", "house": True, "made": {"forging": f"{NS}:parts/gun_lock_{hid}"}, "effects": effects(fx)})
     lang(f"lock/{hid}", word, desc)
 
-for i, (fid, word, desc, op, ingots, fx) in enumerate(BARRELS):
+for i, (fid, word, desc, op, ingots, fx, *feed) in enumerate(BARRELS):
     row = dict(base_barrel, pattern=edit(base_barrel["pattern"], op, base_barrel["root"]), ingots=ingots,
                order=base_barrel["order"] + 1 + i)
     write(f"exile/forging/parts/gun_barrel_{fid}.json", row)
     write(f"exile_tinkers/gun_forms/barrel/{fid}.json", {
-        "part": "barrel", "made": {"forging": f"{NS}:parts/gun_barrel_{fid}"}, "effects": effects(fx)})
+        "part": "barrel", "made": {"forging": f"{NS}:parts/gun_barrel_{fid}"}, **({"feed": feed[0]} if feed else {}),
+        "effects": effects(fx)})
     lang(f"barrel/{fid}", word, desc)
 
 for i, (fid, word, desc, op, fx) in enumerate(STOCKS):

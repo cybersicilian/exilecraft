@@ -169,7 +169,9 @@ Read-only pass. Mechanics and shapes only: no Terraria or mod names, art or item
    (Draedon's arsenal). Hook: Act 3's reveal is that "current from a turning shaft is the first power the Star can't
    take" (story doc, Act 3). Weapons fed by current are the first the Hollow Star can't drain, so this is the act
    where you start arming against it, not just working. Plugs into `Ammo`/`AmmoSlots`, the turret core's launcher per
-   kind and the power ladder. Size M. Needs Ian (call 1): powered gear was cut on 28 Nov.
+   kind and the power ladder. Size M. Ian kept it (call 1, (b), 2026-11-30). Act 3 built 2026-12-09 (#1173): the
+   charge cell (`exile_core:charge_cell`, rides the bullet slots) and the Coil barrel, whose gun loads from it
+   (docs/ammo-and-turrets.md § Charge cells). Still open on #1173: the cell turret launcher and the Act 7 beam-charged cell.
 2. **Carried instruments feed the HUD; an instrument case fuses them.** Acts 1 to 6, following the survey tools.
    Original verb: carry info gadgets for a standing readout, then combine them into one. Hook: the Starwatch's and the
    order's survey kits, found piecemeal in ruins and put back together. Reuses `HudPlate.gauge` and the combination
@@ -207,7 +209,7 @@ Read-only pass. Mechanics and shapes only: no Terraria or mod names, art or item
    Options: (a) keep it cut and let Fulgurium's energy weapons stay the only charged gear, at Act 10; (b) bring charge
    back only as **cells**, a third ammo kind for guns and turrets, refilled at FE chargers and later in laser lines,
    with no powered armor or tools; (c) reopen powered tools and armor as prefabs. **Recommended: (b).** It gives the
-   electricity and laser rungs a fight verb without reopening powered armor.
+   electricity and laser rungs a fight verb without reopening powered armor. **Ian: (b)** (2026-11-30, #1183).
 2. **The capstone weapon.** Options: (a) keep the Starforge transfer only (one trophy modifier onto another
    archetype's tool); (b) add **Lineage** as the Starforge's second verb (a tool built with trophy parts from three or
    more rungs echoes each part's verb in turn); (c) a dedicated capstone item. **Recommended: (b).** It needs no new
