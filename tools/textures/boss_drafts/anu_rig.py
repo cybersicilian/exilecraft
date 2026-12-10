@@ -13,6 +13,8 @@ The draft's beam, chains, pans, heart, feather, shroud, lappets and hands are ke
 - **The head**: raised clear of the beam (it ran through his jaw), a piglin's mask with a real snout, brow, cheek
   plates and nostrils, tusks that curve up past the snout, and the mummified face fitted inside the mask (the draft's
   stood out round it), so it shows only once the mask breaks.
+- **The fingers**: each finger and thumb gets a tip joint (``geo_hands.split``), so his hands close, cup and splay
+  (``boss_hands.ANU``).
 - **The sun disc**: the draft stacked relief into a gold bun; now a flat stepped disc two pixels deep, a darker rim
   standing proud on both faces, and a raised boss.
 
@@ -29,6 +31,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
+from geo_hands import split  # noqa: E402
 from geo_rig import bone, write  # noqa: E402
 
 Box = tuple[float, float, float, float, float, float]
@@ -235,7 +238,25 @@ def build() -> tuple[dict, dict]:
     geo["description"]["visible_bounds_height"] = 9.5
     materials.update(MATERIALS)
     materials.pop("disc_relief", None)
+    # Each finger and thumb was one rigid bar: a second joint at each lets his hands close, cup and splay.
+    for side in ("l", "r"):
+        for finger in (*(f"finger_{i}_{side}" for i in range(4)), f"thumb_{side}"):
+            split(bones, materials, finger, on_grid(bones, finger))
     return draft, materials
+
+
+def on_grid(bones: list[dict], name: str) -> float:
+    """The fraction of finger ``name`` at which ``geo_hands.split`` cuts nearest its middle with the cut on the
+    half-pixel grid, so both halves stay whole texels at the skin's two texels a pixel."""
+    b = next(x for x in bones if x["name"] == name)
+    pivot = b["pivot"]
+    corners = [[c["origin"][a] + c["size"][a] * k[a] for a in range(3)]
+               for c in b.get("cubes", []) for k in [(i, j, l) for i in (0, 1) for j in (0, 1) for l in (0, 1)]]
+    far = max(corners, key=lambda p: sum((p[a] - pivot[a]) ** 2 for a in range(3)))
+    d = [far[a] - pivot[a] for a in range(3)]
+    ax = max(range(3), key=lambda a: abs(d[a]))
+    cut = round((pivot[ax] + d[ax] * 0.5) * 2) / 2
+    return (cut - pivot[ax]) / d[ax]
 
 
 def main() -> None:

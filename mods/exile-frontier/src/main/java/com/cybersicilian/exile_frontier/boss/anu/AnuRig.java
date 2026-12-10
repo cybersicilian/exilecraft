@@ -84,7 +84,7 @@ final class AnuRig {
         RISE("rise", 79), GROUND_HEART("ground", 80), SPILL("spill", 81), REGATHER("regather", 82),
         BOLT_WINDUP("bolt_windup", 83), GORE("gore", 84), SWEEP_L("sweep_l", 85), SWAP("swap", 86),
         ASH("ash", 88), SWEEP_R("sweep_r", 89), WEIGH("weigh", 90), GROUND_FEATHER("ground_feather", 91),
-        LAST_WEIGHING("last_weighing", 92), TURN("turn", 93);
+        LAST_WEIGHING("last_weighing", 92), TURN("turn", 93), STAGGER("stagger", 94);
 
         final String clip;
         final byte event;

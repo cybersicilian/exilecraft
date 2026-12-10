@@ -393,5 +393,75 @@
   "finish": [
    "chipped"
   ]
+ },
+ "finger_0_tip_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_1_tip_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_2_tip_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_3_tip_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "thumb_tip_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_0_tip_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_1_tip_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_2_tip_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_3_tip_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "thumb_tip_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
  }
 }

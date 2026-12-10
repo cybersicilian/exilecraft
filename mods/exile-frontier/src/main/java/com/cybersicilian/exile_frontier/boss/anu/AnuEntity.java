@@ -67,6 +67,8 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     static final float JUDGEMENT = 0.65F, FOUND_WANTING = 0.30F, LAST_WEIGHING = 0.15F, SWAPPED = 0.10F;
     static final double LEASH = 30.0, SEAL = 24.0;
     static final int RESET = 300;
+    /** The recoil when a part is struck off him: the stagger clip's length. */
+    static final int STAGGER_TICKS = 24;
     static final double PRESENT = 40.0;
     /** The Last Weighing: the Assessors' count, its won window and its multiplier, and the heal if it is lost. */
     static final int WEIGHING_COUNT = 200, WEIGHING_WINDOW = 160, ASSESSORS = 10;
@@ -392,6 +394,11 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
         if (!(level() instanceof ServerLevel level)) return;
         level.sendParticles(AnuRig.fx(AnuRig.P_ASH), at.x, at.y, at.z, 24, 0.5, 0.5, 0.5, 0.06);
+        if (source != null && isAlive() && grounded <= 0 && !scales.down() && !scales.weighing()) { // struck off: he recoils
+            dropBlows();
+            act(Act.STAGGER);
+            reel(STAGGER_TICKS);
+        }
         switch (zone) {
             case AnuRig.MASK -> level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_BREAK, SoundSource.HOSTILE, 2.5F, 1.4F);
             case AnuRig.TUSK_L, AnuRig.TUSK_R -> level.playSound(null, at.x, at.y, at.z, SoundEvents.BONE_BLOCK_BREAK,

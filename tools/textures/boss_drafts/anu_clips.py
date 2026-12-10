@@ -167,6 +167,14 @@ CLIPS: dict[str, dict] = {
         key(1.2, "in_out", root=at(position=[0, 90, 0]), body=[-8, 0, 0], head=[-12, 0, 0], **SPREAD),
         key(2.0, "in_out", root=at(position=[0, 96, 0]), body=[-6, 0, 0], head=[-10, 0, 0], **SPREAD)],
         "marks": [{"t": 2.0, "note": "the Assessors' count begins"}]},
+    # A part struck off him (mask, tusk, arm): he recoils, head thrown back, arms flung wide, and gathers himself.
+    "stagger": {"length": 1.2, "loop": False, "keys": [
+        key(0.0),
+        key(0.15, "out", body=[-14, 0, 4], head=[-22, 8, 0], neck=[-8, 0, 0], arm_l=[-30, 0, -40], arm_r=[-20, 0, 36],
+            root=at(position=[0, 0, 6])),
+        key(0.45, "in_out", body=[-10, 0, -3], head=[-14, -6, 0], neck=[-6, 0, 0], arm_l=[-22, 0, -30],
+            arm_r=[-26, 0, 28], root=at(position=[0, -1, 8])),
+        key(1.2, "in_out")]},
     "turn": {"length": 0.8, "loop": False, "keys": [
         key(0.0), key(0.35, "in_out", body=[0, 20, 0], head=[0, 14, 0]), key(0.8, "in_out")]},
     "death": {"length": 6.0, "loop": "hold", "keys": [
@@ -177,6 +185,9 @@ CLIPS: dict[str, dict] = {
         "marks": [{"t": 6.0, "note": "he is under the floor"}]},
 }
 
+from dread_lich_clips import follow_through  # noqa: E402  (this lane's shared pass)
+
+follow_through(CLIPS)
 CHOREO = {
     "model": "anu", "fps": 20,
     "_doc": "Anu's clips (docs/bosses/27-anu.md). Written by anu_clips.py; anim.py bakes them.",

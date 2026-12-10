@@ -81,15 +81,18 @@ to his knees: a glowing heart in the left pan, a white feather in the right.
 | --- | --- | --- | --- |
 | `rise` | summon scene | 100 | bandages rise out of the floor, then the beam, then he straightens and the pans swing |
 | `idle` | loop | 60 | floats, the beam rocking slowly, the shroud trailing |
-| `lean` | beam state | var | the beam pivots to its current tilt, pans swing to follow (driven, not clipped) |
 | `ground` | event 80 | 30 | the heavy pan slams to the floor, he buckles toward it |
 | `spill` | event 81 | 20 | the heart rolls out of the pan onto the floor, still tethered by a resin thread |
 | `regather` | event 82 | 40 | he scoops the heart back and rights the beam |
 | `bolt_windup` | event 83 | 20 | the sun disc brightens, head tilts back |
 | `gore` | event 84 | 18 | a low tusk lunge |
-| `sweep` | event 85 | 26 | an ankh-shaped sweep of one arm |
+| `sweep_l`, `sweep_r` | events 85, 89 | 36 | an ankh-shaped sweep of one arm, the body wheeling through it |
+| `stagger` | event 94 | 24 | a part struck off him: head thrown back, arms flung wide, then he gathers himself |
 | `swap` | event 86 | 30 | (Hollow) lifts the beam over his head and turns it round |
 | `death` | event 87 | 120 | the beam settles level, the heart dims, he sinks back into the floor wrapped |
+
+The beam's lean is no clip: `AnuGeoModel` turns the beam each frame from the synced tilt, and the pans hang plumb
+under it.
 
 Bespoke particles: `anu:sun_bolt` (his own projectile, a gold sliver trailing cyan), `anu:feather_down`,
 `anu:soul_ash`, `anu:resin_thread`. No vanilla stand-ins.
