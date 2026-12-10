@@ -39,7 +39,8 @@ public final class Gait {
      * @param names each leg's bone prefix ({@code leg_l1}: {@code leg_l1_femur}, {@code _tibia}, {@code _tip})
      * @param firstSet the legs that step together first; the rest are the other set
      * @param body the bone the legs hang from
-     * @param glint how far each leg's last cube runs past its {@code _glint} pivot, pixels
+     * @param glint how far each leg's last cube runs past its {@code _glint} pivot, pixels; for one-bone legs (no
+     *     {@code _femur}, {@link LegIk}) each leg's whole length
      * @param stride how far, in blocks at scale 1, a foot may lag its rest spot before it steps
      * @param stepTicks how long a step takes
      * @param lift how high a step lifts the foot off the surface, blocks

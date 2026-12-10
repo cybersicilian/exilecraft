@@ -1,13 +1,16 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.parts.BodyTurn;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedMob;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -31,6 +34,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -44,15 +48,27 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * the size of a cat, hatched from her {@link EggSac}s. It scuttles over floor and walls as a vanilla spider climbs,
  * and bites. Its body is monster parts ({@link SplinterlingParts}): pop the glowing crystal on its back and it falls
  * apart at once; each blow on a flank takes off a leg and it limps slower. Her venom and web don't touch it.
+ *
+ * <p>On a wall its body lies flat to it ({@link BodyTurn}, #2060): pitched up a quarter turn about the line along the
+ * wall, so its belly is to the stone and its heading runs up the face, its hitboxes turned the same way. The turn
+ * eases on over a few ticks on the client, and its feet plant on the wall ({@code SplinterlingGeoModel}).
  */
-public class SplinterlingEntity extends PartedMob implements GeoEntity {
-    /** Bit 1: climbing a wall (vanilla's spider flag, synced so the client climbs too). */
+public class SplinterlingEntity extends PartedMob implements GeoEntity, BodyTurn {
+    /**
+     * Bit 1: climbing a wall (vanilla's spider flag, synced so the client climbs too). Bits 2 to 4: the side its box
+     * presses on the wall (a horizontal direction's 2D index plus one; 0 none found).
+     */
     private static final EntityDataAccessor<Byte> FLAGS = SynchedEntityData.defineId(SplinterlingEntity.class,
             EntityDataSerializers.BYTE);
     private static final byte BITE = 70;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.splinterling.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.splinterling.walk");
+    /** How much of its quarter turn onto a wall each client tick eases in. */
+    private static final float LEAN_RATE = 0.35F;
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    /** Client: how far it has turned onto its wall (0 upright, 1 flat to it), last tick and this, and which wall. */
+    private float lean, leanO;
+    private Direction leanWall = Direction.NORTH;
 
     public SplinterlingEntity(EntityType<? extends SplinterlingEntity> type, Level level) {
         super(type, level);
@@ -105,7 +121,71 @@ public class SplinterlingEntity extends PartedMob implements GeoEntity {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide) entityData.set(FLAGS, (byte) (horizontalCollision ? 1 : 0));
+        if (!level().isClientSide) {
+            entityData.set(FLAGS, climbFlags());
+            return;
+        }
+        Direction wall = wall();
+        if (wall != null) leanWall = wall;
+        leanO = lean;
+        lean += ((wall != null ? 1.0F : 0.0F) - lean) * LEAN_RATE;
+    }
+
+    private byte climbFlags() {
+        if (!horizontalCollision) return 0;
+        Direction side = pressedSide();
+        return (byte) (1 | (side == null ? 0 : side.get2DDataValue() + 1) << 1);
+    }
+
+    /** The side of its box pressed on a wall, the one nearest its heading; null if none (it slid off a corner). */
+    @Nullable
+    private Direction pressedSide() {
+        Vec3 heading = Vec3.directionFromRotation(0.0F, yBodyRot);
+        Direction best = null;
+        double bestDot = -2.0;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (level().noCollision(this, getBoundingBox().move(d.getStepX() * 0.05, 0.0, d.getStepZ() * 0.05))) continue;
+            double dot = d.getStepX() * heading.x + d.getStepZ() * heading.z;
+            if (dot > bestDot) {
+                best = d;
+                bestDot = dot;
+            }
+        }
+        return best;
+    }
+
+    /** The side its box presses on the wall it climbs, or null off a wall. */
+    @Nullable
+    public Direction wall() {
+        byte flags = entityData.get(FLAGS);
+        int side = flags >> 1 & 7;
+        return (flags & 1) == 0 || side == 0 ? null : Direction.from2DDataValue(side - 1);
+    }
+
+    /** How far it is turned onto its wall: eased on the client, all or nothing on the server (its hitboxes). */
+    private float leanAt(float partial) {
+        if (!level().isClientSide) return wall() != null ? 1.0F : 0.0F;
+        return Mth.lerp(partial, leanO, lean);
+    }
+
+    /** Nose up a quarter turn about the line along the wall ({@code side} x up): its forward into the wall goes up it. */
+    @Override
+    public Quaternionf bodyTurn(float partial) {
+        float t = leanAt(partial);
+        if (t <= 1.0E-3F) return new Quaternionf();
+        Direction side = level().isClientSide ? leanWall : wall();
+        if (side == null) return new Quaternionf();
+        return new Quaternionf().rotationAxis(t * Mth.HALF_PI, -side.getStepZ(), 0.0F, side.getStepX());
+    }
+
+    /** Its feet plane on the middle of its box's side against the wall ({@link Surface#footing}). */
+    @Override
+    public Vec3 bodyFooting(float partial) {
+        float t = leanAt(partial);
+        if (t <= 1.0E-3F) return Vec3.ZERO;
+        Direction side = level().isClientSide ? leanWall : wall();
+        if (side == null) return Vec3.ZERO;
+        return Surface.footing(side.getOpposite(), getBbWidth(), getBbHeight()).scale(t);
     }
 
     @Override

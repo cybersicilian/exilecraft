@@ -16,10 +16,21 @@ import software.bernie.geckolib.model.GeoModel;
  *
  * <p>Lengths and the rest stance are read from the baked bones: femur to tibia pivot, tibia to tip pivot, and the
  * tip's own length (to its glint's far end). {@link Gait} decides where each foot stands.
+ *
+ * <p>A small creature's leg may be one bone, a stick with no knee (a splinterling's {@code leg_l1}): it has no
+ * {@code _femur}, and it is aimed at its foot instead of bent to it ({@link Leg#stick}).
  */
 public final class LegIk {
-    /** One leg: its bones' names, measured lengths (pixels) and its foot's rest spot (model space, on the ground). */
+    /**
+     * One leg: its bones' names, measured lengths (pixels) and its foot's rest spot (model space, on the ground). A
+     * one-bone leg has only {@code femur} (the bone itself, {@code upper} its length); {@code tibia} and {@code tip}
+     * are null.
+     */
     public record Leg(String femur, String tibia, String tip, float upper, float lower, float foot, Vector3f home) {
+        /** Whether this is a one-bone leg, aimed rather than bent. */
+        public boolean stick() {
+            return tibia == null;
+        }
     }
 
     /** The tip's pitch when planted: steeply down, a little forward, as a spider's last segment stands. */
@@ -31,10 +42,12 @@ public final class LegIk {
     /**
      * Measures leg {@code name} ({@code leg_l1} → {@code leg_l1_femur}, {@code _tibia}, {@code _tip}, {@code _glint}) in
      * {@code model}, or null if its bones are missing. Its home is where the rest pose stands its foot, dropped to y 0
-     * (the model's ground). {@code glintLength} is how far the glint's cube runs past its pivot, in pixels.
+     * (the model's ground). {@code glintLength} is how far the glint's cube runs past its pivot, in pixels. With no
+     * {@code _femur}, a bone named {@code name} itself is a one-bone leg, and {@code glintLength} is its whole length.
      */
     public static Leg measure(GeoModel<?> model, String name, float glintLength) {
         GeoBone femur = model.getBone(name + "_femur").orElse(null);
+        if (femur == null) return stick(model, name, glintLength);
         GeoBone tibia = model.getBone(name + "_tibia").orElse(null);
         GeoBone tip = model.getBone(name + "_tip").orElse(null);
         GeoBone glint = model.getBone(name + "_glint").orElse(null);
@@ -50,6 +63,16 @@ public final class LegIk {
         float yaw = femur.getInitialSnapshot().getRotY();
         Vector3f home = new Vector3f(femur.getPivotX() - Mth.sin(yaw) * reach, 0.0F, femur.getPivotZ() - Mth.cos(yaw) * reach);
         return new Leg(name + "_femur", name + "_tibia", name + "_tip", upper, lower, foot, home);
+    }
+
+    /** A one-bone leg {@code length} pixels long, its rest spot where its rest pose points, dropped to y 0. */
+    private static Leg stick(GeoModel<?> model, String name, float length) {
+        GeoBone bone = model.getBone(name).orElse(null);
+        if (bone == null) return null;
+        float reach = length * Mth.cos(bone.getInitialSnapshot().getRotX());
+        float yaw = bone.getInitialSnapshot().getRotY();
+        Vector3f home = new Vector3f(bone.getPivotX() - Mth.sin(yaw) * reach, 0.0F, bone.getPivotZ() - Mth.cos(yaw) * reach);
+        return new Leg(name, null, null, length, 0.0F, 0.0F, home);
     }
 
     private static float distance(GeoBone a, GeoBone b) {
@@ -78,15 +101,20 @@ public final class LegIk {
      */
     public static void reach(GeoModel<?> model, Leg leg, Vector3f foot, float weight) {
         GeoBone femur = model.getBone(leg.femur()).orElse(null);
-        GeoBone tibia = model.getBone(leg.tibia()).orElse(null);
-        GeoBone tip = model.getBone(leg.tip()).orElse(null);
-        if (femur == null || tibia == null || tip == null || weight <= 0.0F) return;
+        if (femur == null || weight <= 0.0F) return;
         float dx = foot.x - femur.getPivotX();
         float dy = foot.y - femur.getPivotY();
         float dz = foot.z - femur.getPivotZ();
         float flat = Mth.sqrt(dx * dx + dz * dz);
         // The leg's plane faces the foot: a leg built along -z, turned about y, points along (-sin yaw, -cos yaw).
         float yaw = flat > 1.0E-3F ? (float) Mth.atan2(-dx, -dz) : femur.getRotY();
+        if (leg.stick()) { // one bone: it points at the foot, its end on or near the spot
+            set(femur, (float) Mth.atan2(dy, flat), yaw, weight);
+            return;
+        }
+        GeoBone tibia = model.getBone(leg.tibia()).orElse(null);
+        GeoBone tip = model.getBone(leg.tip()).orElse(null);
+        if (tibia == null || tip == null) return;
         // In the plane: h out from the hip, v up. The tip stands at a set pitch, so the ankle is behind and above it.
         float ankleH = flat - leg.foot() * Mth.cos(TIP_PITCH);
         float ankleV = dy - leg.foot() * Mth.sin(TIP_PITCH);
