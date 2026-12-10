@@ -190,6 +190,20 @@ The generator reads each mob's native attributes (dumped once from a booted serv
 the multipliers; the spawn hook only applies them. Bosses keep their hand-tuned numbers and use the yardstick only for
 the AttackDirector's "share of on-band health".
 
+**Built (#2250, uncompiled and not booted).** Roles: `python3 tools/progression/mob_budgets.py --seed-roles` gave
+each of the 373 bestiary monsters a role in [balance/mob_roles.json](balance/mob_roles.json), read from its behaviour
+text (swarm words, then bruiser, then skirmisher, else common; a page's own `"role"` wins, hand edits stay); about
+205 common, 110 skirmisher, 35 bruiser, 20 swarm, to be corrected by hand where the words mislead. `--write` puts the
+yardstick's role windows per act and the roles into Exile Core's `data/exile_core/exile/mob_budgets/budgets.json`;
+`MobBudgets` applies them when the level is written (`MobLevels`), or on the tick after a world-generated or
+pre-#2250 creature joins. The arithmetic is `libs/exile-rules` `combat/RoleBudget` (same in the tool): an act's row
+stands at its band's middle and levels between take the geometric step; the mob's own health over damage against
+the role's at Act 0 tilts it inside the window (a glass cannon stays one, clamped); a mob with no melee attribute
+counts as the role's middle damage. Health is a saved max-health modifier; damage is a factor on everything the mob
+deals (arrows and spells too); a blast scales by the role's growth since Act 0 and never past half the struck one's
+max health. Mobs use today's windows, not the target road, until each act's gear reaches its row (§ 1). Unbanded
+creatures (no place or entity band) keep their native numbers, and armour stays native everywhere.
+
 ### 5. Where a level comes from: the place
 
 A mob's level comes from **where it stands**, then from what it is: biome, structure and dimension bands first, the
@@ -308,9 +322,9 @@ the lever is the grave's place (harder bands), not harsher penalties.
 
 | Tool | What it does | Status |
 |---|---|---|
-| `/exile balance dump` | Writes every registered living entity's native attributes to JSON, once per mod change | to build |
+| `/exile balance dump` | Writes every registered living entity's native attributes to `exile-balance/attributes.json`, once per mod change | built, uncompiled (#2250) |
 | `tools/progression/yardstick.py` | The on-band player per act, from Tinkers, armour, passives and resistances data | to build |
-| `tools/progression/mob_budgets.py` | Joins the dump, the bands and roles; writes the per-entity multipliers and the hits matrix (player act x mob level), and fails on any mob outside its window | to build |
+| `tools/progression/mob_budgets.py` | `--seed-roles` a role per bestiary monster (`balance/mob_roles.json`); `--write`/`--check` the spawn data; `--dump` joins the dump and roles, writes the per-entity multipliers (`balance/mob_multipliers.json`) and fails on any mob outside its window. The hits matrix (player act x mob level) is still owed | built (#2250); `--dump` waits on one dump from a booted server |
 | Field telemetry | `/exile trial` extended to ordinary fights: hits taken and dealt per mob, by act, into `exile-trials/fights/` | to build |
 
 ## Order of work
@@ -336,4 +350,4 @@ The verb side (one affix table, later forms add a behaviour, armour bars, provoc
 | 13 | Weapon forms filling the gaps | [#2488](https://github.com/cybersicilian/exilecraft/issues/2488) |
 | - | Resistances balanced once mobs deal typed harm | [#1800](https://github.com/cybersicilian/exilecraft/issues/1800) |
 
-Nothing here has been built or booted yet.
+Nothing here has been booted yet; what is built says so where it stands.

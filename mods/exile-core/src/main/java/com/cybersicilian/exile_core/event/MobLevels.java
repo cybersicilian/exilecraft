@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -22,7 +23,8 @@ import java.util.OptionalInt;
  * the bands in {@link MobLevelTable} (natural spawns, spawners and trial spawners alike), or, for creatures placed
  * by world generation (whose spawn runs off the server thread, where structure lookups aren't safe), the first time
  * a level is asked for. A creature no band names counts as level with the player's skill (the skill times ten, on
- * this scale), so the gap factor is 1.
+ * this scale), so the gap factor is 1. When the level is written, a creature with a role is set to its role's budget at
+ * that level ({@link MobBudgets}, #2250).
  */
 public final class MobLevels {
     public static final String TAG = "exile_core:mob_level";
@@ -33,7 +35,10 @@ public final class MobLevels {
 
     public static void init(IEventBus game) {
         game.addListener((AddReloadListenerEvent e) -> e.addListener(MobLevelTable.INSTANCE));
+        game.addListener((AddReloadListenerEvent e) -> e.addListener(MobBudgets.INSTANCE));
         game.addListener(MobLevels::onSpawn);
+        MobBudgets.init(game);
+        BalanceDump.init(game);   // /exile balance dump (#2250)
     }
 
     public static int of(Entity mob, ServerPlayer player, Skill skill) {
@@ -60,6 +65,7 @@ public final class MobLevels {
                 .map(band -> {
                     int lv = LevelBands.roll(band, mob.getRandom().nextDouble());
                     mob.getPersistentData().putInt(TAG, lv);
+                    if (mob instanceof LivingEntity living) MobBudgets.normalise(living, lv);   // its role's budget at the level (#2250)
                     return OptionalInt.of(lv);
                 })
                 .orElse(OptionalInt.empty());

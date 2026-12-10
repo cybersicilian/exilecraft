@@ -7,7 +7,7 @@ road). Targets: docs/progression/balance/census-targets.json. --check exits 1 wh
 
 Reads:
 - bestiary pages (data/*/exile/bestiary/**.json in every mod): kind, act or an "acts" span, and role once pages carry
-  one (#2250); a mob counts in every act it spans (Ian, 2026-12-06: enemies aren't single tier);
+  one, else balance/mob_roles.json (#2250); a mob counts in every act it spans (Ian, 2026-12-06: enemies aren't single tier);
 - Tinkers materials the role table opens by act, with head (weapon) and plating (armour) stats, via yardstick.py;
 - Artefacts (one per server; the targets file names their folder) and prefab plans for the prefab weapons it lists;
 - weapon forms by archetype and opening act (the targets file, plus the gun plans) and the ladder's trophy parts, to
@@ -21,6 +21,9 @@ import yardstick  # noqa: E402
 ROOT, OUT, ACTS = yardstick.ROOT, yardstick.OUT, yardstick.ACTS
 PREFABS = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/data/exile_tinkers/exile_tinkers/prefab_plans")
 ROSTER = os.path.join(OUT, "roster.json")
+# A page's own role wins; else the role table mob_budgets.py --seed-roles keeps (#2250).
+TABLE_ROLES = {e: r["role"] for e, r in json.load(open(os.path.join(OUT, "mob_roles.json"), encoding="utf-8"))["roles"].items()} \
+    if os.path.exists(os.path.join(OUT, "mob_roles.json")) else {}
 
 
 def bestiary():
@@ -68,7 +71,7 @@ def mobs(pages, targets):
     rows = []
     for act in ACTS:
         here = hostile.get(act, [])
-        roles = collections.Counter(p.get("role", "unrecorded") for p in here)
+        roles = collections.Counter(p.get("role") or TABLE_ROLES.get(p["entity"], "unrecorded") for p in here)
         sources = collections.Counter(p["entity"].split(":")[0] for p in here)
         rows.append({"act": act, "hostile": len(here), "target": floor, "short": max(0, floor - len(here)),
                      "spanning": sum(1 for p in here if len(span(p)) > 1), "bosses": bosses.get(act, 0),

@@ -34,13 +34,12 @@
       "spanning": 0,
       "bosses": 0,
       "roles": {
-        "unrecorded": 13
+        "common": 9,
+        "skirmisher": 3,
+        "bruiser": 1
       },
       "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
+        "swarm"
       ],
       "native": 0,
       "planned": 0,
@@ -61,69 +60,64 @@
       "spanning": 0,
       "bosses": 2,
       "roles": {
-        "unrecorded": 35
+        "common": 23,
+        "skirmisher": 10,
+        "swarm": 2
       },
       "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
         "bruiser"
       ],
-      "native": 3,
+      "native": 4,
       "planned": 0,
       "planned_roles": [],
       "sources": {
         "minecraft": 7,
         "creeperoverhaul": 4,
         "alexsmobs": 3,
-        "endermanoverhaul": 3,
-        "enderzoology": 3
+        "enderzoology": 3,
+        "species": 3
       }
     },
     {
       "act": 2,
-      "hostile": 30,
+      "hostile": 33,
       "target": 40,
-      "short": 10,
+      "short": 7,
       "spanning": 0,
       "bosses": 5,
       "roles": {
-        "unrecorded": 30
+        "common": 23,
+        "swarm": 2,
+        "bruiser": 2,
+        "skirmisher": 6
       },
-      "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
-      ],
-      "native": 2,
+      "missing_roles": [],
+      "native": 3,
       "planned": 0,
       "planned_roles": [],
       "sources": {
         "minecraft": 4,
         "butterflies": 3,
         "creeperoverhaul": 3,
-        "irons_spellbooks": 3,
-        "alexscaves": 2
+        "endermanoverhaul": 3,
+        "irons_spellbooks": 3
       }
     },
     {
       "act": 3,
-      "hostile": 67,
+      "hostile": 73,
       "target": 40,
       "short": 0,
       "spanning": 0,
       "bosses": 8,
       "roles": {
-        "unrecorded": 67
+        "bruiser": 7,
+        "common": 45,
+        "skirmisher": 18,
+        "swarm": 3
       },
-      "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
-      ],
-      "native": 1,
+      "missing_roles": [],
+      "native": 3,
       "planned": 0,
       "planned_roles": [],
       "sources": {
@@ -136,20 +130,18 @@
     },
     {
       "act": 4,
-      "hostile": 48,
+      "hostile": 49,
       "target": 40,
       "short": 0,
       "spanning": 0,
       "bosses": 10,
       "roles": {
-        "unrecorded": 48
+        "common": 29,
+        "skirmisher": 15,
+        "bruiser": 2,
+        "swarm": 3
       },
-      "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
-      ],
+      "missing_roles": [],
       "native": 0,
       "planned": 0,
       "planned_roles": [],
@@ -163,25 +155,23 @@
     },
     {
       "act": 5,
-      "hostile": 85,
+      "hostile": 86,
       "target": 40,
       "short": 0,
       "spanning": 0,
-      "bosses": 21,
+      "bosses": 24,
       "roles": {
-        "unrecorded": 85
+        "skirmisher": 36,
+        "bruiser": 7,
+        "common": 42,
+        "swarm": 1
       },
-      "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
-      ],
-      "native": 1,
+      "missing_roles": [],
+      "native": 2,
       "planned": 0,
       "planned_roles": [],
       "sources": {
-        "goety": 36,
+        "goety": 32,
         "twilightforest": 10,
         "aether": 7,
         "alexsmobs": 6,
@@ -190,29 +180,27 @@
     },
     {
       "act": 6,
-      "hostile": 30,
+      "hostile": 35,
       "target": 40,
-      "short": 10,
+      "short": 5,
       "spanning": 0,
-      "bosses": 14,
+      "bosses": 16,
       "roles": {
-        "unrecorded": 30
+        "common": 19,
+        "skirmisher": 6,
+        "swarm": 4,
+        "bruiser": 6
       },
-      "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
-      ],
+      "missing_roles": [],
       "native": 0,
       "planned": 0,
       "planned_roles": [],
       "sources": {
         "twilightforest": 11,
         "deeperdarker": 10,
+        "iceandfire": 5,
         "alexscaves": 4,
-        "alexsmobs": 2,
-        "goety": 2
+        "alexsmobs": 2
       }
     },
     {
@@ -223,14 +211,12 @@
       "spanning": 0,
       "bosses": 9,
       "roles": {
-        "unrecorded": 24
+        "common": 7,
+        "skirmisher": 8,
+        "swarm": 3,
+        "bruiser": 6
       },
-      "missing_roles": [
-        "swarm",
-        "common",
-        "skirmisher",
-        "bruiser"
-      ],
+      "missing_roles": [],
       "native": 0,
       "planned": 0,
       "planned_roles": [],
@@ -250,14 +236,12 @@
       "spanning": 1,
       "bosses": 10,
       "roles": {
-        "unrecorded": 18,
-        "skirmisher": 1
+        "skirmisher": 8,
+        "swarm": 2,
+        "common": 8,
+        "bruiser": 1
       },
-      "missing_roles": [
-        "swarm",
-        "common",
-        "bruiser"
-      ],
+      "missing_roles": [],
       "native": 1,
       "planned": 0,
       "planned_roles": [],
@@ -327,7 +311,8 @@
         "wood"
       ],
       "armour_materials": [
-        "copper"
+        "copper",
+        "wood"
       ],
       "artefacts": {
         "melee": 3,
@@ -373,6 +358,7 @@
         "gold",
         "lead",
         "rose_gold",
+        "shardglass",
         "silver"
       ],
       "artefacts": {
@@ -388,11 +374,13 @@
       "act": 3,
       "weapon_materials": [
         "amethyst_bronze",
-        "bronze"
+        "bronze",
+        "verdigris_alloy"
       ],
       "armour_materials": [
         "amethyst_bronze",
-        "bronze"
+        "bronze",
+        "verdigris_alloy"
       ],
       "artefacts": {
         "melee": 3,
@@ -936,9 +924,9 @@
     }
   },
   "totals": {
-    "hostile": 357,
-    "hostile_short_of_total": 43,
-    "presence_short": 155,
+    "hostile": 373,
+    "hostile_short_of_total": 27,
+    "presence_short": 147,
     "artefacts_short": 0,
     "acts_without_weapon_material": [
       10

@@ -88,4 +88,36 @@ public final class MobLevelGameTest {
             ExileServices.installRings(before);
         }
     }
+
+    /**
+     * The level moves the numbers (#2250): a level 50 and a level 500 zombie are set to the common budget at their
+     * levels, the later one tougher by the budget's own figures and both inside the window.
+     */
+    @GameTest(template = "empty")
+    public static void theLevelSetsTheBudget(GameTestHelper helper) {
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        Zombie early = EntityType.ZOMBIE.spawn(helper.getLevel(), pos, MobSpawnType.SPAWNER);
+        Zombie late = EntityType.ZOMBIE.spawn(helper.getLevel(), pos, MobSpawnType.SPAWNER);
+        helper.assertTrue(early != null && late != null, "zombies spawn");
+        helper.assertTrue(MobBudgets.INSTANCE.roleOf(EntityType.ZOMBIE).isPresent(), "the zombie has a role (mob_budgets.json)");
+        for (Zombie z : List.of(early, late)) {   // no leader bonus or party share: the budget's alone
+            var hp = z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            if (hp != null) hp.removeModifiers();
+        }
+        helper.assertTrue(MobBudgets.normalise(early, 50) && MobBudgets.normalise(late, 500), "both are budgeted");
+        var fit50 = MobBudgets.INSTANCE.fitFor(early, 50).orElseThrow();
+        var fit500 = MobBudgets.INSTANCE.fitFor(late, 500).orElseThrow();
+        helper.assertTrue(Math.abs(early.getMaxHealth() - fit50.health()) < 0.01 && Math.abs(late.getMaxHealth() - fit500.health()) < 0.01,
+                "max health is the budget's: " + early.getMaxHealth() + " / " + fit50.health() + ", " + late.getMaxHealth() + " / " + fit500.health());
+        helper.assertTrue(late.getMaxHealth() > early.getMaxHealth() * 2, "level 500 is far tougher than level 50");
+        var row = com.cybersicilian.exile.rules.combat.RoleBudget.window(MobBudgets.INSTANCE.acts(), "common", 500).orElseThrow();
+        helper.assertTrue(row.health().holds(fit500.health()) && row.damage().holds(fit500.damage()), "inside the common window at 500");
+        float d50 = early.getPersistentData().getCompound(MobBudgets.TAG).getFloat("d");
+        float d500 = late.getPersistentData().getCompound(MobBudgets.TAG).getFloat("d");
+        helper.assertTrue(d500 > d50 && Math.abs(d500 / d50 - fit500.damageFactor() / fit50.damageFactor()) < 1e-3,
+                "it hits harder by the budget's figure: x" + d50 + " to x" + d500);
+        early.discard();
+        late.discard();
+        helper.succeed();
+    }
 }
