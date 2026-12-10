@@ -162,4 +162,53 @@ class GrapevineTest {
         assertEquals(Optional.of(others), Grapevine.toSay(held, OTHER_PLAYER, 6));
         assertEquals(Optional.empty(), Grapevine.toSay(held, OTHER_PLAYER, 6 + Grapevine.KEEP_DAYS + 1), "forgotten");
     }
+
+    static final UUID MERCHANT = new UUID(2, 1), ELL = new UUID(3, 1), FENN = new UUID(3, 2);
+
+    @Test
+    void aMerchantCarriesATownsFreshWordsEachDeedOnceTheFewestHopsKept() {
+        Word gift = gift(MARA, 10);
+        Word stale = Word.firstHand(PLAYER, "defended_town", 10, BREN, "Bren", "Saltmarsh", 1);
+        Word wordOfWord = Word.firstHand(PLAYER, "theft", -20, CASS, "Cass", "Saltmarsh", 9).passedOn(CASS).passedOn(BREN);
+        List<Word> carried = Grapevine.carried(List.of(List.of(gift, stale), List.of(gift.passedOn(MARA), wordOfWord)), 11);
+        assertEquals(List.of(gift), carried, "the deed once, first-hand; a stale word and word of word stay behind");
+    }
+
+    @Test
+    void aMerchantCarriesTheWeightiestWordsFirst() {
+        List<Word> many = new ArrayList<>();
+        for (int i = 0; i < Grapevine.CARRIED + 3; i++) {
+            many.add(Word.firstHand(PLAYER, "deed_" + i, 3 + i, MARA, "Mara", "Saltmarsh", 10));
+        }
+        List<Word> carried = Grapevine.carried(List.of(many), 11);
+        assertEquals(Grapevine.CARRIED, carried.size());
+        assertEquals("deed_" + (Grapevine.CARRIED + 2), carried.get(0).deed(), "the weightiest first");
+        assertFalse(carried.stream().anyMatch(w -> w.deed().equals("deed_0")), "the faintest are left behind");
+    }
+
+    @Test
+    void theNextTownHearsAMerchantsWordAsAFriendsThird() {
+        Word gift = Word.firstHand(PLAYER, "liked_gift", 9, MARA, "Mara", "Saltmarsh", 10);
+        Map<UUID, List<Word>> known = Map.of(ELL, List.of(), FENN, List.of(gift.passedOn(MARA)), MARA, List.of());
+        List<Heard> heard = Grapevine.handOver(List.of(gift), known, MERCHANT, 12);
+        assertEquals(List.of(ELL), hearers(heard), "Fenn knew it already, and Mara is never told her own deed");
+        assertEquals(3, heard.get(0).regard(), "a friend's third of 9");
+        assertEquals(1, heard.get(0).word().hops());
+        assertEquals(MERCHANT, heard.get(0).word().teller());
+        assertEquals("Saltmarsh", heard.get(0).word().place(), "the word still names the town it was done in");
+        assertTrue(Grapevine.handOver(List.of(gift), known, MERCHANT, 10 + Grapevine.FRESH_DAYS + 1).isEmpty(),
+                "a word gone stale on the road is not passed on");
+    }
+
+    @Test
+    void wordHeardFromAMerchantGoesOneStepFurtherInItsNewTown() {
+        Word gift = gift(MARA, 10);
+        Map<UUID, List<Word>> known = new HashMap<>(Map.of(ELL, List.of()));
+        for (Heard h : Grapevine.handOver(List.of(gift), known, MERCHANT, 11)) {
+            known.put(h.hearer(), Grapevine.remember(known.get(h.hearer()), h.word(), 11));
+        }
+        Map<UUID, List<Link>> links = Map.of(ELL, List.of(new Link(FENN, Closeness.KIN)), FENN, List.of(new Link(DOV, Closeness.KIN)));
+        assertEquals(List.of(FENN), hearers(step(known, links, 12)));
+        assertTrue(step(known, links, 13).isEmpty(), "and no further than word of word");
+    }
 }

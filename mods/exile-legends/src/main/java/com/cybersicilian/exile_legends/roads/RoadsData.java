@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.roads;
 
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_legends.folk.WordHooks;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -145,6 +146,7 @@ public final class RoadsData extends SavedData {
         CompoundTag regard = new CompoundTag();
         m.regard.forEach((k, v) -> regard.putInt(k.toString(), v));
         c.put("regard", regard);
+        if (!m.words.isEmpty()) c.put("words", WordHooks.save(m.words));
         return c;
     }
 
@@ -157,6 +159,7 @@ public final class RoadsData extends SavedData {
         for (Tag r : c.getList("recent", Tag.TAG_COMPOUND)) m.recent.addLast(((CompoundTag) r).getUUID("u"));
         CompoundTag regard = c.getCompound("regard");
         for (String k : regard.getAllKeys()) m.regard.put(UUID.fromString(k), regard.getInt(k));
+        m.words = WordHooks.load(c.getList("words", Tag.TAG_COMPOUND));
         return m;
     }
 }

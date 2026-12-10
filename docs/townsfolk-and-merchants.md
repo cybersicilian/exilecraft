@@ -162,7 +162,14 @@ words saved on each folk record; lines `exile_legends.word.<deed>.done|heard`.
 
 Not yet: crimes the law lane records (`law/Witnesses`, `pickpocket/PickpocketGrudge`) set regard directly, so they
 don't become word until those call `Relationship.witness.felt(person, character, Relationship.Event.THEFT)` after
-their own change. Merchants don't carry word between towns yet.
+their own change.
+
+- **Word travels by road** (#1901, not compiled or booted). A merchant setting out takes the town's fresh words with
+  them (each deed once, the weightiest 8, none already word of word) and tells them at the next town's square: each
+  person there who doesn't know a deed hears it as a friend's word, a third of what it did, and can pass it one step
+  further in their own town. `Grapevine.carried` and `handOver` (`GrapevineTest`); Legends `WordHooks.gather` and
+  `handOver`, called from `MerchantCircuits.legEnded`; the words ride on the `Merchant` record. Not yet: pilgrims and
+  refugees carry nothing, and the Gossip skill's Introductions (sending word ahead for a character) is #1904's.
 
 ## Roads between towns
 

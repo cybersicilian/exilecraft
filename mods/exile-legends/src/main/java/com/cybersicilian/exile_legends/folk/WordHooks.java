@@ -90,6 +90,45 @@ public final class WordHooks {
         return out;
     }
 
+    // --- word by road (#1901) ---
+
+    /** What a merchant takes out of a town as they leave: its people's fresh words ({@link Grapevine#carried}). */
+    public static List<Word> gather(MinecraftServer server, Settlement s) {
+        FolkData data = FolkData.get(server);
+        List<List<Word>> held = new ArrayList<>();
+        for (Townsperson p : s.people) {
+            Folk f = data.folk.get(p.id);
+            if (f != null && !f.words.isEmpty()) held.add(f.words);
+        }
+        return Grapevine.carried(held, Towns.day(server));
+    }
+
+    /**
+     * A merchant reached a town's square: its people who don't know what they carry hear it as a friend's word
+     * ({@link Grapevine#handOver}), and it moves their regard like any word.
+     */
+    public static void handOver(MinecraftServer server, Settlement s, UUID merchant, List<Word> carried) {
+        if (carried.isEmpty()) return;
+        FolkData data = FolkData.get(server);
+        long day = Towns.day(server);
+        Map<UUID, List<Word>> known = new HashMap<>();
+        for (Townsperson p : s.people) {
+            Folk f = data.folk.get(p.id);
+            if (f != null) known.put(f.id, f.words);
+        }
+        List<Grapevine.Heard> heard = Grapevine.handOver(carried, known, merchant, day);
+        if (heard.isEmpty()) return;
+        boolean moved = false;
+        for (Grapevine.Heard h : heard) {
+            Folk hearer = data.folk.get(h.hearer());
+            hearer.words = Grapevine.remember(hearer.words, h.word(), day);
+            Optional<Townsperson> person = s.person(h.hearer());
+            if (person.isPresent() && WordRules.hear(person.get(), h.word().player(), h.regard())) moved = true;
+        }
+        data.setDirty();
+        if (moved) SettlementData.get(server).setDirty();
+    }
+
     // --- what they say ---
 
     /** The word they hold about this character and haven't said to them yet, as they say it; it is then said. */
@@ -107,9 +146,9 @@ public final class WordHooks {
         return Component.translatable(WordRules.key(w.deed(), w.firstHand()), w.subjectName(), w.place());
     }
 
-    // --- saved with the folk ---
+    // --- saved with the folk, and with a merchant's pack of news ---
 
-    static ListTag save(List<Word> words) {
+    public static ListTag save(List<Word> words) {
         ListTag list = new ListTag();
         for (Word w : words) {
             CompoundTag t = new CompoundTag();
@@ -128,7 +167,7 @@ public final class WordHooks {
         return list;
     }
 
-    static List<Word> load(ListTag list) {
+    public static List<Word> load(ListTag list) {
         List<Word> out = new ArrayList<>();
         for (Tag raw : list) {
             if (!(raw instanceof CompoundTag t) || !t.hasUUID("player") || !t.hasUUID("subject")) continue;

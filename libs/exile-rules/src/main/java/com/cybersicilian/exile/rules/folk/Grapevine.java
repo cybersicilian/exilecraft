@@ -28,6 +28,8 @@ public final class Grapevine {
     public static final int HELD = 16;
     /** Hearsay alone never moves regard further than this from the first impression. */
     public static final int HEARSAY_CAP = 25;
+    /** Words a merchant carries from one town to the next. */
+    public static final int CARRIED = 8;
 
     private Grapevine() {
     }
@@ -122,6 +124,50 @@ public final class Grapevine {
         }
         List<Heard> out = new ArrayList<>();
         byHearer.values().forEach(out::addAll);
+        return out;
+    }
+
+    /**
+     * Word by road: what a merchant takes out of a town when they leave. Every fresh word its people hold that can
+     * still go a step ({@code hops} under {@link #MAX_HOPS}), each deed once (the fewest hops kept), the weightiest
+     * {@link #CARRIED} of them, then the latest. Pure.
+     *
+     * @param townsWords the words each of the town's people hold
+     */
+    public static List<Word> carried(Iterable<List<Word>> townsWords, long day) {
+        List<Word> out = new ArrayList<>();
+        for (List<Word> held : townsWords) {
+            for (Word w : held) {
+                if (!fresh(w, day) || w.hops() >= MAX_HOPS) continue;
+                int at = -1;
+                for (int i = 0; i < out.size() && at < 0; i++) if (out.get(i).sameDeed(w)) at = i;
+                if (at < 0) out.add(w);
+                else if (w.hops() < out.get(at).hops()) out.set(at, w);
+            }
+        }
+        out.sort(Comparator.comparingDouble(Grapevine::weight).thenComparingLong(Word::day).reversed());
+        return List.copyOf(out.subList(0, Math.min(CARRIED, out.size())));
+    }
+
+    /**
+     * Word by road: a merchant reaches a town's square and says what they carry. Each of the town's people who
+     * doesn't know a deed hears it from the merchant, as a friend's word ({@link Closeness#FRIEND}'s share of the
+     * deed, a step further than the word was). The one it was done to is never told their own deed, and words gone
+     * stale on the road are dropped. Pure: returns what was heard, by hearer.
+     *
+     * @param carried  what the merchant carries ({@link #carried})
+     * @param known    what each of the town's people knows now, by id
+     * @param merchant the merchant, who becomes the words' teller
+     */
+    public static List<Heard> handOver(List<Word> carried, Map<UUID, List<Word>> known, UUID merchant, long day) {
+        List<Heard> out = new ArrayList<>();
+        for (Map.Entry<UUID, List<Word>> e : new TreeMap<>(known).entrySet()) {
+            UUID hearer = e.getKey();
+            for (Word w : carried) {
+                if (!fresh(w, day) || w.hops() >= MAX_HOPS || w.subject().equals(hearer) || knows(e.getValue(), w)) continue;
+                out.add(new Heard(hearer, w.passedOn(merchant), heardRegard(w.regard(), Closeness.FRIEND, 1)));
+            }
+        }
         return out;
     }
 
