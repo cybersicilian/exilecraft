@@ -116,6 +116,7 @@
     "FurnaceLoadMixin", "AbstractFurnaceAccess", "CampfireLoadMixin",
     "MasonTableStonecutterMixin",
     "SurveyDeskMixin",
+    "SurveySheetMergeMixin",
     "LoomTableMixin",
     "RetiredBrewingStandMixin",
     "RetiredHopperMixin",

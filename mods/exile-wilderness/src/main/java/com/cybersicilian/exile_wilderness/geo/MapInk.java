@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.geo;
 
+import com.cybersicilian.exile.rules.survey.MapSheets;
 import java.util.Objects;
 
 /**
@@ -57,10 +58,7 @@ public final class MapInk {
      * pixels are not finer, since the outline draws over blank and vanilla keeps water.
      */
     public static boolean finerThanOutline(int colour, Shade shade, int outlineColour, int waterColour) {
-        if (colour == 0 || colour == waterColour) {
-            return false;
-        }
-        return colour != outlineColour || (shade != Shade.NORMAL && shade != Shade.LOWEST);
+        return MapSheets.finerThanOutline(colour, shade.ordinal(), outlineColour, waterColour);  // shared with the desk's merge (#2973)
     }
 
     /** The shade for a land pixel: ink on a contour or border, else the relief. */
