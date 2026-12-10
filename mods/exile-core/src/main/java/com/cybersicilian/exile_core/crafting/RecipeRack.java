@@ -122,9 +122,25 @@ public final class RecipeRack {
         stump.returnAll(player);
         if (layOut(player, stump, pick.recipe(), pick.max() ? MAX_SETS : 1, pick.kind()) == 0) {
             Cue.want(player, pick.pos(), wanted(player, stump, pick.recipe()));   // not enough in reach for one set
-        } else if (stump.kind().tray()) {
-            stump.picked(pick.recipe());   // the tray's bill reads as the picked card first
+        } else {
+            if (stump.kind().tray()) stump.picked(pick.recipe());   // the tray's bill reads as the picked card first
+            pulseSide(player, stump, pick.recipe());
         }
+    }
+
+    /**
+     * After a card is laid out, a ghost of what it makes stands at the side nearest the player (#2677): laying out
+     * crafts nothing, and the second use, on that side, is the one that does.
+     */
+    static void pulseSide(ServerPlayer player, CraftingStumpBlockEntity stump, ResourceLocation id) {
+        Level level = player.level();
+        ItemStack out = level.getRecipeManager().byKey(id)
+                .map(h -> h.value().getResultItem(level.registryAccess())).orElse(ItemStack.EMPTY);
+        BlockPos pos = stump.getBlockPos();
+        Vec3 c = Vec3.atCenterOf(pos);
+        net.minecraft.core.Direction side = net.minecraft.core.Direction.getNearest(player.getX() - c.x, 0, player.getZ() - c.z);
+        Vec3 at = new Vec3(c.x + side.getStepX() * 0.62, pos.getY() + stump.kind().top() - 0.25, c.z + side.getStepZ() * 0.62);
+        Cue.show(player, at, out.isEmpty() ? new ItemStack(stump.getBlockState().getBlock()) : out);
     }
 
     /** What would fill the first ingredient one set of this recipe can't find in reach; nothing when none is short. */

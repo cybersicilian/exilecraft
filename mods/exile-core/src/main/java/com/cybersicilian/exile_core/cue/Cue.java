@@ -207,12 +207,15 @@ public final class Cue {
     }
 
     /** Shows what this is set to make (a ghost of it, no knock): the clay form chosen, the knapping head picked. */
-    public static void show(ServerPlayer player, BlockPos pos, ItemStack... what) {
+    public static void show(ServerPlayer player, BlockPos pos, ItemStack... what) { show(player, Vec3.atCenterOf(pos), what); }
+
+    /** As {@link #show(ServerPlayer, BlockPos, ItemStack...)}, at a point: the side of a stump to use next (#2677). */
+    public static void show(ServerPlayer player, Vec3 at, ItemStack... what) {
         List<ItemStack> items = new ArrayList<>();
         for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
         if (items.isEmpty()) return;
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
-        ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, items));
+        ToClient.send(player, new Show(SHOW, at, 0, 0, items));
     }
 
     /**

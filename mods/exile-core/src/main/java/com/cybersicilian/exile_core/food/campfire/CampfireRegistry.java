@@ -64,6 +64,8 @@ public final class CampfireRegistry {
         NeoForge.EVENT_BUS.addListener(FuelTable::furnaceBurnTime);
         NeoForge.EVENT_BUS.register(new CampfireFuelEvents());
         NeoForge.EVENT_BUS.addListener(DryingRackTakes::onUse);
+        // a cold campfire tells the bow drill and, sneaking, the looker's odds and a draw's calories (#2677)
+        com.cybersicilian.exile_core.cue.Tells.source(net.minecraft.tags.BlockTags.CAMPFIRES, BowDrillItem::tell);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SALT_PAN_ITEM.get());
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BOW_DRILL.get());

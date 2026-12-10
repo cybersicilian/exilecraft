@@ -138,7 +138,7 @@ public final class Tells {
         if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return null;
         Show show = read(p.serverLevel(), bh.getBlockPos());
         Tell tell = show == null || !p.isShiftKeyDown() ? null : tellAt(p.serverLevel(), bh.getBlockPos());
-        return tell == null ? show : show.withSlip(slip(p, tell.figures()));
+        return tell == null ? show : show.withSlip(slip(p, tell.figures(p)));
     }
 
     /**

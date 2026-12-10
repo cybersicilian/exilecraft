@@ -139,11 +139,9 @@ public final class BowDrillItem extends Item {
             ExileXp.of(player).calories().drain(DRAW_CALORIES);
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         }
-        // Foraging's Tinder: dry tinder catches in the rain as in the dry
-        boolean wet = Sky.precipitating(level, pos) && !com.cybersicilian.exile_core.skills.ForagePerks.tinder(player);
+        boolean wet = wet(player, level, pos);
         boolean open = CampWeather.openSky(level, pos);
-        double chance = player.isCreative() ? 1.0 : CampRules.bowDrillChance(Cooking.baseLevel(player), wet, open);
-        if (player.getRandom().nextDouble() < chance) {
+        if (player.getRandom().nextDouble() < chance(player, level, pos)) {
             ignite(level, player, spark, stack);
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.6f, 1.2f);
         } else if (level instanceof ServerLevel server) {
@@ -153,6 +151,46 @@ public final class BowDrillItem extends Item {
                     wet && open ? 0.5f : 0.4f, wet && open ? 1.6f : 0.7f);
         }
         return stack;
+    }
+
+    /** Foraging's Tinder: dry tinder catches in the rain as in the dry. */
+    private static boolean wet(ServerPlayer player, Level level, BlockPos pos) {
+        return Sky.precipitating(level, pos) && !com.cybersicilian.exile_core.skills.ForagePerks.tinder(player);
+    }
+
+    /** The chance one full draw by {@code player} at {@code pos} catches now: their Cooking, the damp, open rain. */
+    public static double chance(ServerPlayer player, Level level, BlockPos pos) {
+        if (player.isCreative()) return 1.0;
+        return CampRules.bowDrillChance(Cooking.baseLevel(player), wet(player, level, pos), CampWeather.openSky(level, pos));
+    }
+
+    /** The slip lines a cold campfire gives (#2677): the looker's odds in one draw, and what a draw costs. */
+    public static final String ODDS_LINE = "exile_core:slip_odds", CALORIES_LINE = "exile_core:slip_calories";
+
+    /**
+     * A cold campfire's look-at (#2677): the steel work mark with a bow drill beside it; sneaking, the slip gives the
+     * looker's own odds of a catch in one draw here and now, and the calories each draw spends, lit or not.
+     */
+    @Nullable
+    public static com.cybersicilian.exile_core.cue.Tell tell(ServerLevel level, BlockPos pos) {
+        if (!lightable(level.getBlockState(pos))) return null;
+        ItemStack drill = new ItemStack(CampfireRegistry.BOW_DRILL.get());
+        com.cybersicilian.exile_core.work.Step draw = new com.cybersicilian.exile_core.work.Step.Stroke("draw",
+                s -> s.getItem() instanceof BowDrillItem, List.of(drill));
+        return new com.cybersicilian.exile_core.cue.Tell() {
+            @Override
+            public com.cybersicilian.exile_core.cue.Tell.Dial dial() { return null; }
+
+            @Override
+            public com.cybersicilian.exile_core.work.Step next() { return draw; }
+
+            @Override
+            public List<Figure> figures(ServerPlayer looker) {
+                long odds = Math.round(chance(looker, level, pos) * 100);
+                return List.of(Figure.of(ODDS_LINE, CampfireRegistry.BOW_DRILL.get(), odds + "%"),
+                        Figure.of(CALORIES_LINE, net.minecraft.world.item.Items.BREAD, "-" + Math.round(DRAW_CALORIES) + " kcal"));
+            }
+        };
     }
 
     /** The tinder caught: light the block in place, or set fire as flint and steel does. */

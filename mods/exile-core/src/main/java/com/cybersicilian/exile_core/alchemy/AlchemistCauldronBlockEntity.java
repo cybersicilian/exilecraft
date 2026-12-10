@@ -322,9 +322,16 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         }
     }
 
-    /** Nothing to read on a dial: the brew map is its own gauge. */
+    /**
+     * The brew map is its own gauge, so a hot pot shows no dial. A cold one with something in it shows the heat dial at
+     * zero with a campfire in its face (#2677): fire is otherwise only checked when the bellows are pumped.
+     */
     @Override
-    public com.cybersicilian.exile_core.cue.Tell.Dial dial() { return null; }
+    public com.cybersicilian.exile_core.cue.Tell.Dial dial() {
+        if (level == null || !hasLiquid() || bottling() || AlchemistCauldronBlock.heated(level, worldPosition)) return null;
+        return com.cybersicilian.exile_core.cue.Tell.Dial.of(com.cybersicilian.exile_core.cue.Cue.Gauge.HEAT, 0,
+                new ItemStack(net.minecraft.world.item.Items.CAMPFIRE));
+    }
 
     /**
      * What to do next, read while a player looks (docs/diegetic-tells.md, layers 2 and 3): fill it with water, add an

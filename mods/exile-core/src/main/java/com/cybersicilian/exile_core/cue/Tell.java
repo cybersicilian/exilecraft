@@ -33,6 +33,12 @@ public interface Tell {
      */
     default List<Figure> figures() { return List.of(); }
 
+    /**
+     * The slip's lines as {@code looker} sees them: a figure that is theirs alone (their odds at a bow drill, their
+     * account at a town's desk, #2677). By default the same lines for everyone ({@link #figures()}).
+     */
+    default List<Figure> figures(net.minecraft.server.level.ServerPlayer looker) { return figures(); }
+
     /** One line of the slip: its look-at line id, its icon, and its figure ("1,240 °C", "3/8", "2:10"). */
     record Figure(String line, ItemStack icon, Component value) {
         public static final String HEAT = "exile_core:slip_heat", TIME = "exile_core:slip_time",

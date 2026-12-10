@@ -132,6 +132,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station,
                 pieces.set(i, stack.copyWithCount(1));
                 if (who.spends()) stack.shrink(1);
                 changed();
+                markGaps(who);
                 return true;
             }
         }
@@ -171,7 +172,18 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station,
         restage();
         changed();
         glance(who);
+        markGaps(who);
         return true;
+    }
+
+    /**
+     * While the pit is loaded but its lining has gaps, each piece and fuel put in puffs dust at the open sides (#2677),
+     * so the lining is mended before the light, not found wanting at it.
+     */
+    private void markGaps(Worker who) {
+        if (level == null || PitKilnBlock.lined(level, worldPosition)) return;
+        List<BlockPos> gaps = PitKilnBlock.gaps(level, worldPosition);
+        who.cue(p -> { for (BlockPos gap : gaps) Cue.mark(p, gap); });
     }
 
     private boolean takesFuel(ItemStack stack, int need, int min) {
