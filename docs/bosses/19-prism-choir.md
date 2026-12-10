@@ -322,6 +322,21 @@ a group of four can do. The curtain seals the door.
 
 ## Build plan
 
+**Built, slice 2 (2026-12-10, #3101; written, not yet compiled or played):** the Belfry (`PrismBelfry`: eight inner
+mirrors at r11 when the fight starts, eight rim mirrors at r20 at phase 2, shards, all laid through
+`FightBlocks.Laid` and gone when the fight ends); `ChoirMirrorBlock` with sixteen bearings (so the rim's half-step
+homes are reachable), use to turn clockwise and sneak-use counter-clockwise, a turn queue of 3, and the beam lock;
+`LightBeam` (front aims, back stops, 3 reflections, stops at the first player or a solid block or shard; returned when
+a pane sends it back into its singer); `ChoirBeams` (tell, hold, one hit per player per beam, a 10-tick grace between
+any two of its blows); `PrismChoirSong` (Hymn, Duet, Solo and the Skyward Solo, Facet Fall, Rising Chord, Dome Focus,
+the damage-taken rule by voice); `PrismChoirOctave` (both branches); `PrismChoirHeart` (Lighthouse and Twin,
+Keynote, Flare, survivors' Solos); the leash (nobody within 32 for 200 ticks: it leaves and the Belfry lowers); a
+GameTest of the beam rules. Departures from the plan: the tracer reads the level (a mirror is a block, so a level
+is its natural index), the pane sits 1.5 over its floor (a block model can't reach 2), the path is drawn with
+particles rather than a block entity renderer, and the Flare's white wash is blindness until its overlay is drawn.
+Deferred to [#3199](https://github.com/cybersicilian/exilecraft/issues/3199): the echo bells and their
+toll, the Dissonant split, fogged panes, the Mended Fork and tuning stone's reset, and the mirrors' own textures (art).
+
 **Classes** (Exile Frontier, `boss/prism/`; every file under 600 lines, no `any`-style raw types):
 - `PrismChoirEntity` (`exile_frontier:prism_choir`, extends `Monster`): phases, synced data, the damage-taken rule,
   lifecycle, drops, flag. Base health 3600 before Exile Core's level scaling and the group formula. Armour 12,

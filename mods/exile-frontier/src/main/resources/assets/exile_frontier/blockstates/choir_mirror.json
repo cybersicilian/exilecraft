@@ -1,0 +1,160 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "at_home": "true"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pedestal_home"
+      }
+    },
+    {
+      "when": {
+        "at_home": "false"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pedestal_away"
+      }
+    },
+    {
+      "when": {
+        "bearing": "0"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_0"
+      }
+    },
+    {
+      "when": {
+        "bearing": "1"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_1"
+      }
+    },
+    {
+      "when": {
+        "bearing": "2"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_2"
+      }
+    },
+    {
+      "when": {
+        "bearing": "3"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_3"
+      }
+    },
+    {
+      "when": {
+        "bearing": "4"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bearing": "5"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bearing": "6"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bearing": "7"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bearing": "8"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bearing": "9"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bearing": "10"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bearing": "11"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bearing": "12"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bearing": "13"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bearing": "14"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bearing": "15"
+      },
+      "apply": {
+        "model": "exile_frontier:block/choir_mirror_pane_3",
+        "y": 270
+      }
+    }
+  ]
+}

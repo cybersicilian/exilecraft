@@ -8,6 +8,7 @@ import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.prism.PrismChoirRig.Act;
 import com.cybersicilian.exile_frontier.boss.prism.PrismChoirRig.Bellwise;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -41,9 +42,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <p>Slice 1 (this class): the body, its parts ({@link PrismChoirRig#PARTS}: eight bells and the heart), its synced
  * state (which bells sing, unvoiced, the heart freed), its three phases and their beats (the Ring Remembers at
  * {@link #CHOIR}, the hoop's shatter at {@link #OCTAVE}), its descend as summon and omen, its death and flag, and its
- * finisher (Held Note, {@link PrismChoirFinisher}). It hangs anchored where it was called and never moves. The
- * Belfry's mirrors, the beam tracer and the attack scheduler (Hymn, Duet, Solo, Facet Fall, the Octave, Lighthouse,
- * Keynote, Flare) are slice 2: they call {@link #sing}, {@link #crack}, {@link #unvoice} and {@link #act}.
+ * finisher (Held Note, {@link PrismChoirFinisher}). It hangs anchored where it was called and never moves.
+ *
+ * <p>Slice 2 (#3101): the Belfry's mirrors ({@link PrismBelfry}, {@link ChoirMirrorBlock}), the beam rules
+ * ({@link LightBeam}), every beam it sings ({@link ChoirBeams}), the song of phases 1 and 2 ({@link PrismChoirSong}),
+ * the Octave ({@link PrismChoirOctave}) and the Heart ({@link PrismChoirHeart}); its damage taken by voice; the leash.
  */
 public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/prism_choir";
@@ -62,6 +65,19 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     /** Where it was called (the tuning stone's column): it hangs here. */
     private @Nullable Vec3 anchor;
+    /** The Belfry floor's top under it, once found. */
+    private int floorY = Integer.MIN_VALUE;
+    private final PrismBelfry belfry = new PrismBelfry();
+    private final ChoirBeams beams = new ChoirBeams(this, belfry);
+    private final PrismChoirSong song = new PrismChoirSong(this, belfry, beams);
+    private final PrismChoirHeart heart = new PrismChoirHeart(this, belfry, beams, song.octave());
+    /** Ticks it reels (a returned Keynote or Lighthouse, the Octave's stun): it takes 150%. */
+    private int reelLeft;
+    /** Ticks nobody has been within {@link #LEASH} of it. */
+    private int alone;
+    /** Nobody within this many blocks for {@link #ALONE_TICKS} and it rises out of the oculus: the fight resets. */
+    static final double LEASH = 32.0, FIGHT = 28.0;
+    static final int ALONE_TICKS = 200;
 
     public PrismChoirEntity(EntityType<? extends PrismChoirEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
@@ -171,12 +187,71 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (!(level() instanceof ServerLevel)) return;
+        if (!(level() instanceof ServerLevel level)) return;
         if (anchor == null) anchor = aloft(position());
+        if (floorY == Integer.MIN_VALUE) floorY = floor(anchor);
         if (position().distanceToSqr(anchor) > 1.0E-4) setPos(anchor); // anchored: it never drifts off its stone
         setDeltaMovement(Vec3.ZERO);
+        if (reelLeft > 0) reelLeft--;
         if (revealing()) return;
+        if (!belfry.raised() && floorY != Integer.MIN_VALUE) belfry.raise(level, anchor, floorY);
+        belfry.tick(level);
+        if (leash(level)) return;
         phases();
+        if (phase() >= 3 && !heartFree() && !song.octave().running() && !song.octave().done()) {
+            song.octave().start(level); // loaded mid-Octave: it begins again
+        }
+        List<Player> fighters = level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(FIGHT, 12.0, FIGHT),
+                p -> !p.isSpectator() && !p.isCreative() && p.isAlive());
+        if (heartFree()) heart.tick(level, fighters);
+        else song.tick(level, fighters);
+    }
+
+    /** Nobody near for {@link #ALONE_TICKS}: it rises out of the oculus and the Belfry lowers. True when it went. */
+    private boolean leash(ServerLevel level) {
+        boolean near = !level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(LEASH),
+                p -> !p.isSpectator() && p.isAlive()).isEmpty();
+        alone = near ? 0 : alone + 1;
+        if (alone < ALONE_TICKS) return false;
+        beams.stopAll(level);
+        belfry.lower(level);
+        BossSound.play(level, position(), PrismChoirRig.S_DESCEND, 3.0F, 1.4F);
+        discard();
+        return true;
+    }
+
+    /** Damage taken by voice (plan § Attacks): voiced, 30% plus 5% a silenced bell (at most 70%); unvoiced or
+     * reeling, 150%; the bare heart, 100%. */
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (level().isClientSide || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return super.hurt(source, amount);
+        }
+        float scale;
+        if (reelLeft > 0 || (!heartFree() && unvoiced())) scale = 1.5F;
+        else if (heartFree()) scale = 1.0F;
+        else scale = Math.min(0.70F, 0.30F + 0.05F * song.silencedCount());
+        return super.hurt(source, amount * scale);
+    }
+
+    /** It reels {@code ticks}: it starts nothing and takes 150%. */
+    void reelFor(int ticks) {
+        reelLeft = Math.max(reelLeft, ticks);
+        reel(ticks);
+    }
+
+    /** The Octave's end: the hoop breaks and the heart hangs free; {@code stun} ticks of reel if every beam came home. */
+    void breakHoop(int stun) {
+        if (!(level() instanceof ServerLevel level)) return;
+        act(Act.SHATTER);
+        BossSound.play(level, position(), PrismChoirRig.S_SHATTER, 4.0F, 1.0F);
+        entityData.set(HEART_FREE, true);
+        entityData.set(UNVOICED, false);
+        entityData.set(SINGING, (byte) 0);
+        Vec3 at = position();
+        level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_SHARD), at.x, at.y + 1.5, at.z, 80, 3.5, 0.6, 3.5, 0.15);
+        BossImpact.shake(level, at, 32.0, 0.5F, 20);
+        if (stun > 0) reelFor(stun);
     }
 
     private void phases() {
@@ -186,29 +261,22 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     }
 
     /**
-     * Phase 2, the Ring Remembers: the bells turn over and toll once in the Tolling Ring's voice. Phase 3 (slice 1's
-     * stand-in for the Octave's cascade): the bells burst round the ring, the hoop breaks and the heart hangs free.
+     * Phase 2, the Ring Remembers: the bells turn over and toll once in the Tolling Ring's voice, and the rim mirrors
+     * rise. Phase 3: the Octave ({@link PrismChoirOctave}), whose cascade breaks the hoop ({@link #breakHoop}).
      */
     @Override
     protected void phaseBeat(int from, int to) {
         if (!(level() instanceof ServerLevel level)) return;
         entityData.set(SINGING, (byte) 0);
         if (to == 2) {
+            beams.stopAll(level);
             act(Act.INVERT);
             windup(PrismChoirRig.INVERT_TICKS, () -> {});
             BossSound.play(level, position(), PrismChoirRig.S_TOLL, 4.0F, 0.5F);
+            belfry.raiseRim(level); // the rim mirrors grind up and every shard shatters
             return;
         }
-        act(Act.SHATTER);
-        BossSound.play(level, position(), PrismChoirRig.S_SHATTER, 4.0F, 1.0F);
-        windup(PrismChoirRig.SHATTER_TICKS, () -> {
-            for (String bell : PrismChoirRig.BELLS) parts().shatter(bell, true);
-            entityData.set(HEART_FREE, true);
-            entityData.set(UNVOICED, false);
-            Vec3 at = position();
-            level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_SHARD), at.x, at.y + 1.5, at.z, 80, 3.5, 0.6, 3.5, 0.15);
-            BossImpact.shake(level, at, 32.0, 0.5F, 20);
-        });
+        song.octave().start(level); // the Octave: its cascade breaks the hoop (breakHoop)
     }
 
     @Override
@@ -217,6 +285,15 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_SHARD), at.x, at.y, at.z, 24, 0.5, 0.6, 0.5, 0.12);
         level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_GLINT), at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.05);
         if (PrismChoirRig.BELLS.contains(zone)) act(Act.STAGGER); // a bell gone: the ring lurches and rights itself
+    }
+
+    /** The top of the first solid floor under {@code at} (searched 24 blocks down), as a block y. */
+    private int floor(Vec3 at) {
+        BlockPos.MutableBlockPos pos = BlockPos.containing(at).mutable();
+        for (int i = 0; i < 24; i++, pos.move(0, -1, 0)) {
+            if (!level().getBlockState(pos).getCollisionShape(level(), pos).isEmpty()) return pos.getY();
+        }
+        return BlockPos.containing(at).getY() - 5;
     }
 
     /** Where it hangs: {@code at}, lifted so its lowest point is {@link PrismChoirRig#ALOFT} blocks over the first
@@ -250,6 +327,8 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
+            beams.stopAll(server);
+            belfry.lower(server);
             BossSound.play(server, position(), PrismChoirRig.S_DEATH, 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -283,6 +362,9 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
             tag.putDouble("AnchorZ", anchor.z);
         }
         tag.putBoolean("HeartFree", heartFree());
+        tag.putInt("FloorY", floorY);
+        belfry.save(tag);
+        song.save(tag);
     }
 
     @Override
@@ -290,6 +372,9 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         if (tag.contains("AnchorX")) anchor = new Vec3(tag.getDouble("AnchorX"), tag.getDouble("AnchorY"), tag.getDouble("AnchorZ"));
         entityData.set(HEART_FREE, tag.getBoolean("HeartFree"));
+        if (tag.contains("FloorY")) floorY = tag.getInt("FloorY");
+        belfry.load(tag);
+        song.load(tag);
         setNoGravity(true);
     }
 
