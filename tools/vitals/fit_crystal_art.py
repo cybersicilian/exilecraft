@@ -3,9 +3,10 @@
 
 Items: tools/textures/item_drafts/pool_crystals_raw.png (3 x 2: Life, Stamina, Mana Crystal, then shards no longer
 used since the crystals come only from the world; only the top row is bound), fitted by
-sprite_fit, bound in item_drafts/sheets.json as sheet "pool_crystals". Block faces: tools/vitals/crystal_drafts/faces.png
-(three squares in a row; Life and Stamina are bound) and mana_prism.png (one square, a prism side of vertical facet
-bands, 2026-12-10), fitted by block_fit to exile_core:block/<kind>_crystal. Each kind has its own ramp in
+sprite_fit, bound in item_drafts/sheets.json as sheet "pool_crystals" (redrawn 2026-12-10 as cut crystal clusters).
+Block faces: tools/vitals/crystal_drafts/prisms.png (Life, Stamina) and mana_prism.png (Mana), prism sides in one
+layout of four vertical facet bands (2026-12-10; faces.png, the older facet-noise faces, is no longer bound), fitted
+by block_fit to exile_core:block/<kind>_crystal. Each kind has its own ramp in
 tools/textures/palette.json (life_crystal, stamina_crystal, mana_crystal). Run from the repository root.
 """
 import json
@@ -23,7 +24,7 @@ from sprite_fit import keyed, ramp  # noqa: E402
 
 KINDS = ("life", "stamina", "mana")
 # Each kind's face: its draft sheet, how many squares the sheet holds and which one is the kind's.
-FACES = {"life": ("faces.png", 3, 0), "stamina": ("faces.png", 3, 1), "mana": ("mana_prism.png", 1, 0)}
+FACES = {"life": ("prisms.png", 2, 0), "stamina": ("prisms.png", 2, 1), "mana": ("mana_prism.png", 1, 0)}
 BLOCKS = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/textures/block"
 
 

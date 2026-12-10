@@ -34,15 +34,16 @@ import org.joml.Vector3f;
  * A crystal item sneak-used on a face stands as the same block (Ian: "we'll want placeables for such crystals"), and
  * by card it gives a small aura: every {@link #AURA_TICKS} ticks each player within {@link #AURA_RADIUS} blocks takes a
  * little of its pool back ({@link CrystalAura}); one crystal of a kind counts per player. Each kind has its own shape
- * (Ian: "They should have distinct visual profiles"): Life a squat heart-shaped geode, Stamina needles leaning in a
- * wind, Mana a cluster of pointed sapphire prisms, each with its own ambient motes.
+ * (Ian: "They should have distinct visual profiles"), all cut crystal points (2026-12-10): Life a squat V of blunt
+ * points, Stamina tall needles leaning in a wind, Mana an upright point with smaller ones splayed out, each with its
+ * own ambient motes.
  */
 public final class Crystals {
     /** A crystal kind: its pool, its colour (its palette ramp's middle, for motes), its glow and its model's height
      * in texels, which sizes its outline ({@link PlacedCrystal}). */
     public enum Kind {
-        LIFE(Attribute.VITALITY, 0xE84A58, 8, 10),
-        STAMINA(Attribute.STAMINA, 0x5CC86A, 6, 14),
+        LIFE(Attribute.VITALITY, 0xE84A58, 8, 7),
+        STAMINA(Attribute.STAMINA, 0x5CC86A, 6, 13),
         MANA(Attribute.FOCUS, 0x4F86E6, 9, 13);
 
         public final Attribute pool;

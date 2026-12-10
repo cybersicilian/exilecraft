@@ -6,15 +6,16 @@ Blockstates, block and item models, block loot tables and the crystals' worldgen
 repository root; it overwrites only its own files.
 
 Each kind has its own profile (Ian, 2026-12-09: "They should have distinct visual profiles"), drawn with model
-elements so the shape reads before the colour does:
-  Life     a squat, wide geode clump crowned by two round lobes, a heart seen side-on; warm and heavy.
-  Stamina  a tuft of tall thin needles all leaning one way, as grass in a wind; light and quick.
-  Mana     a cluster of pointed sapphire prisms, a tall one turned to show an edge and three smaller ones splayed
-           out, hanging from cave roofs (Ian, 2026-12-10: "the crystals don't look very crystal like and shouldn't be
-           surface common"; it was a tumbled cube over a cradle, one chunk in twelve on open ground).
-Faces and icons are ChatGPT drafts fitted to the grid by fit_crystal_art.py, each kind on its own palette ramp. Mana's
-face is a prism side (vertical facet bands, lit edge left, shadowed edge right), and each prism face is mapped onto a
-band of it one texel to a unit, so the points read as cut crystal rather than squashed noise.
+elements so the shape reads before the colour does. All three are cut crystal points (Ian, 2026-12-10: "the
+crystals don't look very crystal like"; then "let's update all the crystals, though they should have distinct
+profiles"), told apart by how the points stand:
+  Life     squat and wide: two fat, blunt points leaning apart in a V over a few stubs, a heart seen side-on.
+  Stamina  tall and thin: a tuft of needle points all leaning one way, as grass in a wind.
+  Mana     tall and upright: one point turned to show an edge with three smaller ones splayed out, hanging from
+           cave roofs (Ian, 2026-12-10: "shouldn't be surface common").
+Faces and icons are ChatGPT drafts fitted to the grid by fit_crystal_art.py, each kind on its own palette ramp. Each
+face is a prism side in the same layout (four vertical facet bands of 4 texels, lit edge left, shadowed edge right),
+and every prism face is mapped onto it one texel to a unit, so the points read as cut crystal, not squashed noise.
 """
 import json
 import pathlib
@@ -55,44 +56,20 @@ def box(x0, y0, z0, x1, y1, z1, axis=None, angle=0, origin=None, uv=None):
     return e
 
 
-def life(k):
-    """A heart-shaped geode: a wide low clump, a body turned 45 degrees, two round lobes on top."""
-    w, h = 10 * k, 6 * k
-    lo, hi = 8 - w / 2, 8 + w / 2
-    parts = [box(lo, 0, 8 - w / 2 + 1, hi, 2.5 * k, 8 + w / 2 - 1),
-             box(8 - w / 2 + 1, 0, lo, 8 + w / 2 - 1, 2.5 * k, hi),
-             box(8 - 3 * k, 0, 8 - 3 * k, 8 + 3 * k, h, 8 + 3 * k, "y", 45)]
-    if k >= 0.6:
-        r = 2.4 * k
-        for cx in (8 - 2.2 * k, 8 + 2.2 * k):
-            parts.append(box(cx - r, h - 0.5, 8 - r, cx + r, h - 0.5 + 2 * r, 8 + r, "z", 45, [cx, h - 0.5 + r, 8]))
-    return parts
-
-
-def stamina(k):
-    """Needles leaning one way: tall, thin, staggered, all bent 22.5 degrees by the same wind."""
-    needles = [(8, 8, 15), (5, 10, 11), (10.5, 5.5, 12), (6, 5, 8), (11, 10.5, 7), (8.5, 12, 6)]
-    count = {0.4: 2, 0.6: 3, 0.8: 5, 1.0: 6}[k]
-    parts = []
-    for x, z, tall in needles[:count]:
-        t = 0.8 if tall >= 11 else 0.65
-        parts.append(box(x - t, 0, z - t, x + t, tall * k, z + t, "x", -22.5, [x, 0, z]))
-    return parts
-
-
 # Where each side of a prism starts on the prism face (bands of 4: pale, bright, mid, navy). Each side straddles a
 # seam, so it shows a one-texel lit edge against its body colour; the east side sits in the shadowed band.
 BAND = {"north": 3, "west": 7, "south": 9, "east": 12}
 
 
-def prism(cx, cz, w, h, axis=None, angle=0, tip=1.25):
-    """A crystal point standing on (cx, cz): a w x w body h tall, then a stepped tip one texel narrower a step up to
-    a single texel, every step turned about the same root so a leaning point stays whole. Each side face samples its
+def prism(cx, cz, w, h, axis=None, angle=0, tip=1.25, point=1):
+    """A crystal point standing on (cx, cz): a w x w body h tall, then a stepped tip one texel narrower a step down to
+    `point` texels across (1 is sharp, more is blunt), every step turned about the same root so a leaning point stays
+    whole. Each side face samples its
     own band of the prism texture, one texel to a unit, so the facets keep their width; the tip's tops take the lit
     corner and the root's underside the dark one."""
     origin = [cx, 0, cz]
     parts, y, s = [], 0.0, w
-    while s >= 1:
+    while s >= point:
         top = h if s == w else y + tip
         off = (w - s) / 2
         uv = {f: [min(b + off, 16 - s), 16 - top, min(b + off, 16 - s) + s, 16 - y] for f, b in BAND.items()}
@@ -100,6 +77,22 @@ def prism(cx, cz, w, h, axis=None, angle=0, tip=1.25):
         parts.append(box(cx - s / 2, y, cz - s / 2, cx + s / 2, top, cz + s / 2, axis, angle, origin, uv))
         y, s = top, s - 1
     return parts
+
+
+def life(k):
+    """Squat and wide, a heart seen side-on: two fat blunt points leaning apart in a V from one root, and stubs round
+    the base."""
+    return (prism(6.5, 8, 4, 4.5 * k, "z", 22.5, point=2)
+            + prism(9.5, 8, 4, 4.5 * k, "z", -22.5, point=2)
+            + prism(5, 11.5, 2, 2 * k, "x", 22.5)
+            + prism(11, 4.5, 2, 2.5 * k, "x", -22.5)
+            + prism(8, 4, 2, 1.5 * k, "x", -22.5))
+
+
+def stamina(k):
+    """Tall and thin: needle points of staggered heights, all bent 22.5 degrees by the same wind."""
+    needles = [(8, 8, 14), (5, 10, 10), (10.5, 5.5, 11), (6, 5, 7), (11, 10.5, 6.5), (8.5, 12, 5)]
+    return [part for x, z, tall in needles for part in prism(x, z, 2, (tall - 1.25) * k, "x", -22.5)]
 
 
 def mana(k):

@@ -1,0 +1,11 @@
+Use your built-in image generation tool (image_gen) once to make ONE square PNG, then copy the generated file to ./prisms.png in this folder. Do not write code to draw it.
+
+The picture: a 2 by 1 row of two square Minecraft-style block textures on a flat pure magenta (#FF00FF) background, each texture a filled square of the same size, with a wide magenta gap between them and a wide magenta margin all round, nothing overlapping, no labels, no text, no borders.
+
+Style: vanilla Minecraft 16x16 block textures, drawn as large crisp flat square pixels (each texture exactly 16 pixels across and 16 down), 5 to 7 flat shades, light from the top left, clumpy hand-placed pixels, no gradients, no dithering, no blur, no outline round the square, the texture runs to all four edges of its square.
+
+Both are the long side of a cut crystal prism, for the faces of pointed crystal points (like vanilla amethyst, but each its own). Both use the same layout: four long flat facets run straight from top to bottom as vertical bands, each band exactly 4 pixels wide: the leftmost band the palest (the lit edge), the next band bright, the third band mid, the rightmost band the darkest (the shadowed edge). Smooth, glassy and clean: big flat areas of colour, not a busy pattern.
+
+Left to right:
+1 Life crystal: deep crimson. Bands: pale pink, bright red, deep red, near-black maroon. Inside the bands, one or two short dark cloudy veins and a single pale pink glint near the top. Heavy and warm.
+2 Stamina crystal: bright fresh green. Bands: pale mint, bright green, mid green, deep forest green. Inside each band one thin straight darker groove running from top to bottom, like a bundle of needles. Light and quick.
