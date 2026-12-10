@@ -384,19 +384,41 @@ public final class HudPlate {
     }
 
     /**
-     * The level's spine across the hotbar and the plaque on it (Ian, 2026-12-10: "an XP bar ... reworked to show
-     * player level and progress towards the next real level"): the spine fills toward the next character level, the
-     * plaque gives the level. While a level-up draft waits the plaque's face is red, beating when the draft is new; at
-     * rest Self Awareness's Body Clock tints it with the time of day ({@link InnerEar#bodyClock}).
+     * The level's spine across the hotbar and the pieces on it (Ian, 2026-12-10: "an XP bar ... reworked to show
+     * player level and progress towards the next real level"; then "the level in the center hex; two triangles each
+     * with the multiplier from calories and from housing on the right, and on the left another diamond"):
+     * <ul>
+     *   <li>the spine fills toward the next character level, and the hex plaque gives the level, its face tinted by
+     *       Self Awareness's Body Clock ({@link InnerEar#bodyClock});</li>
+     *   <li>right, the meals multiplier in a triangle rimmed in the calories' colour, the home multiplier in one rimmed
+     *       in hearth brown; a figure over 1 is green, under 1 red, and a stomach too empty for XP shows 0;</li>
+     *   <li>left, the level-up drafts waiting in a diamond, red and beating when one is new, dim at 0.</li>
+     * </ul>
      */
     static void middle(GuiGraphics g, int w, int h, float dt, long now) {
-        HudWing.spine(g, w, h, ease(SPINE, LedgerHud.characterProgress(), dt));
-        boolean waiting = LedgerHud.draftWaiting();
-        int face = !waiting ? InnerEar.bodyClock(DuskArt.opaque(Dusk.SLOT_HI))
-                : Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
-        HudWing.plaque(g, w, h, LedgerHud.characterLevel(), DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT), face,
-                DuskArt.opaque(waiting ? Dusk.TEXT : Dusk.HEADING));
+        com.cybersicilian.exile_core.ledger.Ledger.Hud s = LedgerHud.state();
+        HudWing.spine(g, w, h, ease(SPINE, s.progress(), dt));
+        HudWing.plaque(g, w, h, s.level(), DuskArt.opaque(Dusk.GILT), InnerEar.bodyClock(DuskArt.opaque(Dusk.SLOT_HI)),
+                DuskArt.opaque(Dusk.HEADING));
+        int face = DuskArt.opaque(Dusk.SLOT_HI);
+        HudWing.triangle(g, w, h, CrownLayout.TRI_UP_AT, true, DuskArt.opaque(Dusk.CALORIES), face,
+                s.noCalories() ? "0" : times(s.meals()), DuskArt.opaque(s.noCalories() ? Dusk.HEALTH : tone(s.meals())));
+        HudWing.triangle(g, w, h, CrownLayout.TRI_DOWN_AT, false, DuskArt.opaque(HEARTH), face, times(s.home()),
+                DuskArt.opaque(tone(s.home())));
+        boolean waiting = s.waiting();
+        int gemFace = !waiting ? face : Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
+        HudWing.gem(g, w, h, DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT_DIM), gemFace,
+                Integer.toString(Math.min(9, s.drafts())), DuskArt.opaque(waiting ? Dusk.TEXT : Dusk.MUTED));
     }
+
+    /** The home multiplier's triangle rim: hearth brown. */
+    static final int HEARTH = 0xA0703C;
+
+    /** A multiplier as one decimal, 0.0 to 9.9. */
+    static String times(float m) { return String.format(java.util.Locale.ROOT, "%.1f", Mth.clamp(m, 0f, 9.9f)); }
+
+    /** A multiplier's colour: green above 1, red below, plain at 1. */
+    static int tone(float m) { return m > 1.04f ? Dusk.UNCOMMON : m < 0.96f ? 0xE07060 : Dusk.TEXT; }
 
     static final ResourceLocation SPINE = id("level");
 

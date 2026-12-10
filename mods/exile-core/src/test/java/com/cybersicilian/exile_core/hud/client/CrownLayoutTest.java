@@ -57,6 +57,20 @@ class CrownLayoutTest {
     }
 
     @Test
+    void theTrianglesAndTheDiamondClearThePlaqueAndTheWings() {
+        int h = 360;
+        assertTrue(CrownLayout.u(h, CrownLayout.thinY(h) + CrownLayout.THIN_H) > CrownLayout.u(h, CrownLayout.plaqueY(h)),
+                "the lowest feather's shadow stands above the spine's pieces");
+        for (int j = 0; j < CrownLayout.PLAQUE_H; j++) {
+            int plaque = CrownLayout.plaqueHalf(j) + 1;
+            assertTrue(CrownLayout.TRI_UP_AT - CrownLayout.triHalf(j, true) - 1 > plaque);
+            assertTrue(CrownLayout.TRI_DOWN_AT - CrownLayout.triHalf(j, false) - 1
+                    > CrownLayout.TRI_UP_AT + CrownLayout.triHalf(j, true) + 1);
+        }
+        assertTrue(CrownLayout.GEM_AT + 1 - CrownLayout.GEM_R - 1 > CrownLayout.PLAQUE_HALF + 1);
+    }
+
+        @Test
     void theSocketsStackWithoutOverlapping() {
         for (int[] win : WINDOWS) {
             int h = win[1];

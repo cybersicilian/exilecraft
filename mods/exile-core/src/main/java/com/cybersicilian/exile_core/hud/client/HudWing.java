@@ -132,4 +132,59 @@ final class HudWing {
         g.fill(x - 2, y - 1, x + tw + 1, y + 8, DuskArt.argb(Dusk.EDGE, Math.round(alpha * 0.7f)));
         g.drawString(font, name, x, y, DuskArt.argb(Bezel.mix(f.colour(), Dusk.TEXT, 0.55f), Math.max(alpha, 9)), true);
     }
+
+    /**
+     * A flat triangle on the spine beside the plaque, pointing {@code up} or down, centred {@code at} from the middle on
+     * the right: a rim in {@code rim} round a dark face, {@code text} in small digits by its wide side.
+     */
+    static void triangle(GuiGraphics g, int w, int h, int at, boolean up, int rim, int face, String text, int ink) {
+        int cx = w / 2 + at, y0 = CrownLayout.plaqueY(h), last = CrownLayout.TRI_H - 1;
+        for (int j = 0; j < CrownLayout.TRI_H; j++) {
+            int half = CrownLayout.triHalf(j, up), y = y0 + j, fromBase = up ? last - j : j;
+            g.fill(cx - half - 1, y, cx + half + 2, y + 1, DuskArt.opaque(Dusk.EDGE));
+            if (fromBase >= 1) g.fill(cx - half, y, cx + half + 1, y + 1, rim);
+            if (fromBase >= 2 && half >= 1) g.fill(cx - half + 1, y, cx + half, y + 1, face);
+        }
+        tiny(g, text, cx, y0 + (up ? last - 6 : 2), ink);
+    }
+
+    /** The diamond on the spine left of the plaque, {@code text} in small digits in its middle. */
+    static void gem(GuiGraphics g, int w, int h, int rim, int face, String text, int ink) {
+        int cx = w / 2 - CrownLayout.GEM_AT - 1, cy = CrownLayout.plaqueY(h) + CrownLayout.PLAQUE_H / 2;
+        DuskArt.diamond(g, cx, cy, CrownLayout.GEM_R + 1, DuskArt.opaque(Dusk.EDGE));
+        DuskArt.diamond(g, cx, cy, CrownLayout.GEM_R, rim);
+        DuskArt.diamond(g, cx, cy, CrownLayout.GEM_R - 1, face);
+        tiny(g, text, cx, cy - 2, ink);
+    }
+
+    /** Digits 3 x 5 and a 1-wide point, for figures in the HUD's small shapes, where the game's font won't fit. */
+    static final String[] DIGITS = {"####.##.##.####", ".#.##..#..#.###", "###..#####..###", "###..#.##..####",
+            "#.##.####..#..#", "####..###..####", "####..####.####", "###..#..#.#..#.", "####.#####.####",
+            "####.####..####"};
+
+    /** {@code text} (digits and points) in {@link #DIGITS}, centred on {@code cx}, its top at {@code y}, shadowed. */
+    static void tiny(GuiGraphics g, String text, int cx, int y, int ink) {
+        int width = -1;
+        for (char c : text.toCharArray()) width += (c == '.' ? 1 : 3) + 1;
+        int x = cx - width / 2, shadow = DuskArt.argb(Dusk.EDGE, 200);
+        for (char c : text.toCharArray()) {
+            if (c == '.') {
+                g.fill(x + 1, y + 5, x + 2, y + 6, shadow);
+                g.fill(x, y + 4, x + 1, y + 5, ink);
+                x += 2;
+                continue;
+            }
+            if (c < '0' || c > '9') continue;
+            String d = DIGITS[c - '0'];
+            for (int k = 0; k < 15; k++) {
+                if (d.charAt(k) != '#') continue;
+                int px = x + k % 3, py = y + k / 3;
+                g.fill(px + 1, py + 1, px + 2, py + 2, shadow);
+            }
+            for (int k = 0; k < 15; k++) {
+                if (d.charAt(k) == '#') g.fill(x + k % 3, y + k / 3, x + k % 3 + 1, y + k / 3 + 1, ink);
+            }
+            x += 4;
+        }
+    }
 }

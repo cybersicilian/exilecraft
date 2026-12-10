@@ -21,15 +21,25 @@ final class CrownLayout {
     static final int SPINE_UP = 26, SPINE_H = 3, SPINE_HALF = 90;
     /** The level's plaque on the spine: a hexagon pointed at both sides, standing on the spine's top. */
     static final int PLAQUE_W = 29, PLAQUE_H = 11, PLAQUE_HALF = PLAQUE_W / 2;
+    /**
+     * The level's companions on the spine, in the plaque's rows (Ian, 2026-12-10): right of it two flat triangles, one
+     * pointing up and one down, interlocked, holding the meals and home XP multipliers; left of it a diamond holding
+     * how many level-up drafts wait. {@link #triHalf} gives a triangle's reach on its row; the centres are from the middle.
+     */
+    static final int TRI_H = PLAQUE_H, TRI_UP_AT = 27, TRI_DOWN_AT = 45, GEM_R = 5, GEM_AT = 22;
+
+    /** A triangle's reach from its centre on row {@code j} (0 the top): flat, half again as wide as tall. */
+    static int triHalf(int j, boolean up) { return 3 * (up ? j : TRI_H - 1 - j) / 2; }
+
     /** A vital feather: its inner end at the spine's top (it moves out with {@link #sweep}), and its length. */
     static final int INNER = 12, BAR_W = 80, OUTER = INNER + BAR_W;
     static final int BIG_H = 5, THIN_H = 2;
     /** The tall bar's and the thin line's tops, up from the bottom of the window. */
-    static final int BIG_UP = 40, THIN_UP = 31;
+    static final int BIG_UP = 51, THIN_UP = 42;
     /** A feather's glyph socket: past its outer tip by {@link #SOCKET_GAP}, this wide and tall, centred on the bar. */
     static final int SOCKET_GAP = 1, SOCKET_W = 11, SOCKET_H = 7;
     /** A secondary feather: a short line, the rows stacked upward from {@link #ROWS_UP}. */
-    static final int ROW_H = 8, ROW_W = 38, ROW_LINE = 2, ROWS_UP = 48;
+    static final int ROW_H = 8, ROW_W = 38, ROW_LINE = 2, ROWS_UP = 59;
     /** The sweep stops here, so a tall stack of secondary rows climbs straight instead of running off the window. */
     static final int SWEEP_CAP = 40;
     /** The off-hand slot and the attack indicator reach this far out from the hotbar's middle. */

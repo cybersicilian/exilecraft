@@ -39,6 +39,9 @@ public final class LedgerHud {
     /** Your character's level, 0 until the server has said. */
     public static int characterLevel() { return hud.level(); }
 
+    /** All the server last said for the HUD: the multipliers, the level, the drafts waiting. */
+    public static Ledger.Hud state() { return hud; }
+
     /** How far your character is toward the next level, 0..1 (the crown's level spine). */
     public static float characterProgress() { return hud.progress(); }
 
