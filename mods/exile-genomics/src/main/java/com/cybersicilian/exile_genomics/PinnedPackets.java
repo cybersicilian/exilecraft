@@ -163,9 +163,18 @@ public final class PinnedPackets {
         return Optional.ofNullable(best);
     }
 
-    /** One seed of the pinned line for a crop of {@code seed}'s kind at {@code crop}, taken from the nearest pin; or empty. For farmhands. */
+    /**
+     * One seed of the pinned line for a crop of {@code seed}'s kind at {@code crop}, taken from the nearest pin; or
+     * empty. For farmhands (#2713, through {@code CropTraits.pinnedSeed}): the farmhand plants it itself, so a replant
+     * its harvest queued for this spot is dropped and the pin pays once.
+     */
     public static ItemStack draw(ServerLevel level, BlockPos crop, Item seed) {
-        return find(level, crop, seed).map(pin -> drawAt(level, pin, seed)).orElse(ItemStack.EMPTY);
+        ItemStack one = find(level, crop, seed).map(pin -> drawAt(level, pin, seed)).orElse(ItemStack.EMPTY);
+        if (!one.isEmpty()) {
+            Map<BlockPos, Pending> due = PENDING.get(level);
+            if (due != null) due.remove(crop);
+        }
+        return one;
     }
 
     static ItemStack drawAt(Level level, BlockPos pinPos, Item seed) {

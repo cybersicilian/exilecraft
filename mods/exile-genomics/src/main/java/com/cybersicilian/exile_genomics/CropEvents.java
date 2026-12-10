@@ -8,6 +8,7 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
@@ -37,6 +38,14 @@ final class CropEvents {
 
             @Override public boolean droughtHardy(ServerLevel level, BlockPos pos, BlockState state) {
                 return has(level, pos, state, CropGenetics.DROUGHT_HARDY);
+            }
+
+            @Override public ItemStack pinnedSeed(ServerLevel level, BlockPos pos, Item seed) {
+                return PinnedPackets.draw(level, pos, seed);   // a hired farmhand replants from a pin (#2713)
+            }
+
+            @Override public void planted(ServerLevel level, BlockPos pos, BlockState state, ItemStack seed) {
+                CropGenetics.planted(level, pos, state, seed);
             }
         });
     }

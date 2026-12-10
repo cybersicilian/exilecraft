@@ -77,7 +77,10 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
   the seed the harvester took back drops beside it.
 - **A broken crop:** the pinned line's seed is planted in the empty farmland.
 - **Taking it back:** right-click the pin with an empty hand; breaking the pin drops the packet.
-- **Farmhands** should call `PinnedPackets.draw` (#2713).
+- **A hired farmhand** (Exile Command's field work, #2713): the pin pays the seed of its line for the cell it
+  harvested and the farmhand plants it; every drop goes to the field's out crate. Command reaches it through Core's
+  `CropTraits.pinnedSeed` and `planted` (Genomics installs them), so seed sown from the field's stock keeps its genes
+  too. Taking the seed settles the cell, so the pin doesn't replant it a second time.
 
 ## Where it lives
 

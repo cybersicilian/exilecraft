@@ -26,7 +26,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * tills bare soil and sows it in the same stroke, sows empty farmland, and harvests ripe crops, keeping one seed to
  * resow the cell and putting the rest in the field's out crate (else on the ground for the haulers). The crop is "as
  * planted": the field's commonest crop when there is seed for it in the field's container, else any crop seed there
- * that is in season. Out of season the field lies fallow. Dry cells are not irrigated.
+ * that is in season. Out of season the field lies fallow. Dry cells are not irrigated. A seed packet pinned by the
+ * plot replants a harvested cell from its line and pays the seed (#2713); every seed sown carries its genes.
  */
 final class Farming {
     private Farming() {}
@@ -137,20 +138,33 @@ final class Farming {
             Optional<BlockPos> box = DistrictStock.find(level, field, sow);
             if (box.isEmpty()) return;
             ItemStack seed = DistrictStock.take(level, box.get(), sow);
-            if (seed.getItem() instanceof BlockItem b) plant(level, spot, b.getBlock());
+            if (!(seed.getItem() instanceof BlockItem b) || plant(level, spot, b.getBlock(), seed)) return;
+            DistrictStock.output(level, DistrictStock.outCrate(level, field), spot, seed);   // it didn't take: the seed isn't lost
         }
 
+        /**
+         * A ripe crop cut and its cell resown. A seed packet pinned by the plot (#2713) pays the seed of its line, as it
+         * does for a player's harvest, and every drop goes out; else one seed of the drops resows it, in season.
+         */
         private void harvest(ServerLevel level, BlockPos spot) {
             BlockState ripe = level.getBlockState(spot);
             Item seedItem = ripe.getBlock().asItem();
-            List<ItemStack> drops = Block.getDrops(ripe, level, spot, null);
+            List<ItemStack> drops = new ArrayList<>(Block.getDrops(ripe, level, spot, null));
             level.removeBlock(spot, false);
-            boolean resown = false;
             boolean keeps = pegged(field).map(seedItem::equals).orElse(true);   // a crop peg turns the field over to its crop
+            boolean resown = false;
+            if (keeps) {
+                ItemStack pinned = CoreWork.pinnedSeed(level, spot, seedItem);
+                if (!pinned.isEmpty()) {
+                    resown = plant(level, spot, ripe.getBlock(), pinned);
+                    if (!resown) drops.add(pinned);
+                }
+            }
             for (ItemStack d : drops) {
-                if (!resown && keeps && d.is(seedItem) && CoreWork.inSeason(level, spot, ripe.getBlock().defaultBlockState())) {
+                if (!resown && keeps && d.is(seedItem) && CoreWork.inSeason(level, spot, ripe.getBlock().defaultBlockState())
+                        && plant(level, spot, ripe.getBlock(), d.copyWithCount(1))) {
                     d.shrink(1);
-                    resown = plant(level, spot, ripe.getBlock());
+                    resown = true;
                 }
             }
             Optional<BlockPos> out = DistrictStock.outCrate(level, field);
@@ -162,10 +176,12 @@ final class Farming {
             if (!resown) sowFromStock(level, spot);
         }
 
-        private static boolean plant(ServerLevel level, BlockPos spot, Block crop) {
+        /** Plants {@code crop} at {@code spot} from {@code seed}, whose genes the crop then carries; false when it can't stand there. */
+        private static boolean plant(ServerLevel level, BlockPos spot, Block crop, ItemStack seed) {
             BlockState s = crop.defaultBlockState();
             if (!level.getBlockState(spot).isAir() || !s.canSurvive(level, spot)) return false;
             level.setBlockAndUpdate(spot, s);
+            CoreWork.planted(level, spot, s, seed);
             return true;
         }
     }

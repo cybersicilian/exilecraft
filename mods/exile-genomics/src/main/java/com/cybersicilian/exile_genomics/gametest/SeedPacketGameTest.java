@@ -128,4 +128,39 @@ public final class SeedPacketGameTest {
             else h.succeed();
         });
     }
+
+    /**
+     * A hired farmhand's harvest (#2713), as Exile Command's field work does it through Core's crop service: the drops
+     * are rolled (which queues the pin's own replant), the crop is cut, the farmhand takes the pinned line's seed and
+     * plants it. The line grows there and the packet pays one seed, not two.
+     */
+    @GameTest(template = "empty")
+    public static void aFarmhandReplantsFromAPinnedPacketAndItPaysOnce(GameTestHelper h) {
+        BlockPos crop = new BlockPos(1, 2, 1), post = new BlockPos(2, 2, 1);
+        h.setBlock(new BlockPos(1, 1, 1), Blocks.FARMLAND);
+        h.setBlock(post, Blocks.OAK_FENCE);
+        h.setBlock(post.above(), PinnedPackets.PIN.get());
+        if (!(h.getLevel().getBlockEntity(h.absolutePos(post.above())) instanceof PinnedPackets.Pin pin)) { h.fail("no pin block entity"); return; }
+        pin.set(packet(h, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 3), gold())));
+        CropGenomicsGameTest.ripe(h, crop, Blocks.WHEAT, swift());
+        net.minecraft.server.level.ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(crop);
+        net.minecraft.world.level.block.state.BlockState ripe = level.getBlockState(at);
+        net.minecraft.world.level.block.Block.getDrops(ripe, level, at, null);
+        level.removeBlock(at, false);
+        com.cybersicilian.exile_core.api.CropTraits traits = com.cybersicilian.exile_core.api.ExileServices.cropTraits();
+        ItemStack seed = traits.pinnedSeed(level, at, Items.WHEAT_SEEDS);
+        if (seed.isEmpty()) { h.fail("the pin should hand the farmhand a seed of its line"); return; }
+        net.minecraft.world.level.block.state.BlockState sown = Blocks.WHEAT.defaultBlockState();
+        level.setBlockAndUpdate(at, sown);
+        traits.planted(level, at, sown, seed);
+        h.runAfterDelay(2, () -> {
+            h.assertBlockPresent(Blocks.WHEAT, crop);
+            Optional<Genome> g = PlantedGenes.get(level, at);
+            if (g.isEmpty() || !g.get().genes().equals(gold().genes())) { h.fail("the farmhand's wheat should be the pinned line, got " + g); return; }
+            int left = HolderItem.lines(pin.packet()).total();
+            if (left != 2) h.fail("the pinned packet should have paid one seed, has " + left + " of 3");
+            else h.succeed();
+        });
+    }
 }

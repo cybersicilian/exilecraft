@@ -199,6 +199,19 @@ public final class CoreWork {
         return !loaded() || com.cybersicilian.exile_core.food.WildHarvest.inSeason(level, pos, crop);
     }
 
+    /**
+     * One seed of the line a seed packet pinned near {@code pos} keeps, for a crop of {@code seed}'s kind, the packet
+     * paying it (#2713); empty without Core, without Genomics or with no pin in reach.
+     */
+    public static ItemStack pinnedSeed(ServerLevel level, BlockPos pos, net.minecraft.world.item.Item seed) {
+        return loaded() ? com.cybersicilian.exile_core.api.ExileServices.cropTraits().pinnedSeed(level, pos, seed) : ItemStack.EMPTY;
+    }
+
+    /** Records a crop a hand just planted from {@code seed}, so it grows on the seed's genes (#2713); nothing without Core. */
+    public static void planted(ServerLevel level, BlockPos pos, BlockState crop, ItemStack seed) {
+        if (loaded()) com.cybersicilian.exile_core.api.ExileServices.cropTraits().planted(level, pos, crop, seed);
+    }
+
     /** A Work Crate chalked "in" or "out", as builders raise one against a workshop's station (#2451); empty without Core. */
     public static Optional<BlockState> crate(boolean in) {
         if (!loaded()) return Optional.empty();
