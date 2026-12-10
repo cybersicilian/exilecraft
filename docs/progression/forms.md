@@ -22,6 +22,10 @@ Code: `mods/exile-core/.../forms/` (`Forms`, `FormTable`, `FormState`, `Werewolf
 | Vampire | 5 | Drinking the Sanguine draught (gravewater, Act 5: raw meat, cinderbloom). Only drunk: a thrown one turns nobody | Dawn draught (Act 5: sunwort, silver dust) | **Feed**: crouch with an empty hand on a living creature (not a player, not the undead) to drink, healing by `vampire.feed_heal` | The sun burns you bareheaded under an open sky; a day unfed leaves you weak and slow; silver bites | Feeding, kills as a vampire |
 | Lich | 8 | Goety's Potion of Transformation (necroturgy ritual) | Goety's own | **No body**: no bodily needs, the multiplier from the home alone (#669); spells land harder by `lich.spell_damage` | Goety's: the sun, and holy things | Kills as a lich (Goety's foci still train Channeling and Summoning) |
 
+Forms show on the body to everyone near (`forms/BeastSync`): the werewolf's beast shape as a great wolf (#1110), and
+the vampire's pallor, drawn as its built look on the palest tone of its own family with red irises, all from the look
+kit's existing art (`forms/client/VampireLook`, #2838; an account's own skin has no tones and shows nothing).
+
 Vampire and lich have no bodily needs (the form table's `needs_off`); the werewolf keeps them. Silver oil, the Act 2
 coating that already bit the undead, bites werewolves and vampires too (`silver_bane`).
 

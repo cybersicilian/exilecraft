@@ -37,7 +37,7 @@ final class FeatureLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
     public void render(PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer p, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (p.isInvisible() || !p.hasData(Characters.DATA.get())) return;
-        var look = p.getData(Characters.DATA).look();
+        var look = SleeperSkins.drawn(p, p.getData(Characters.DATA).look());   // a form's colours too (#2838)
         List<LookKit.Worn> shapes = SleeperSkins.shapes(look);
         if (shapes.isEmpty()) return;
         ItemStack chest = Vanity.shown(p, EquipmentSlot.CHEST, p.getItemBySlot(EquipmentSlot.CHEST));

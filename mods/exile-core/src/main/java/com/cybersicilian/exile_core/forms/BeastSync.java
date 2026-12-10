@@ -3,7 +3,7 @@ package com.cybersicilian.exile_core.forms;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import io.netty.buffer.ByteBuf;
-import java.util.Set;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -22,62 +22,76 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * Who is in beast shape, told to everyone who sees them (#1110), so the werewolf's turn shows on the body
- * ({@link com.cybersicilian.exile_core.forms.client.BeastLook}) and not only in its effects. The server checks
- * {@link Werewolf#beast} each second and sends a change only; a watcher who starts tracking a beast is told at once,
- * and a respawn or a change of dimension (a new entity id) is told again.
+ * Which forms show on whose body, told to everyone who sees them: the werewolf's beast shape (#1110,
+ * {@link com.cybersicilian.exile_core.forms.client.BeastLook}) and the vampire's pallor and red eyes (#2838,
+ * {@link com.cybersicilian.exile_core.forms.client.VampireLook}). The server checks each player once a second and sends
+ * a change only; a watcher who starts tracking someone showing a form is told at once, and a respawn or a change of
+ * dimension (a new entity id) is told again.
  */
 public final class BeastSync {
     static final int EVERY = 20;
 
-    /** Server to client: entity {@code entity} is in beast shape ({@code on}) or out of it. */
-    public record Beast(int entity, boolean on) implements CustomPacketPayload {
-        public static final Type<Beast> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "beast_shape"));
-        public static final StreamCodec<ByteBuf, Beast> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, Beast::entity, ByteBufCodecs.BOOL, Beast::on, Beast::new);
+    /** What a body shows, as bits of {@link Look#shows}. */
+    public static final int BEAST = 1, PALE = 2;
+
+    /** Server to client: entity {@code entity} shows the forms in {@code shows} ({@link #BEAST}, {@link #PALE}), and no others. */
+    public record Look(int entity, int shows) implements CustomPacketPayload {
+        public static final Type<Look> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "form_look"));
+        public static final StreamCodec<ByteBuf, Look> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Look::entity, ByteBufCodecs.VAR_INT, Look::shows, Look::new);
 
         @Override
-        public Type<Beast> type() { return TYPE; }
+        public Type<Look> type() { return TYPE; }
     }
 
-    /** Server: the players last told to be in beast shape. */
-    private static final Set<UUID> SENT = ConcurrentHashMap.newKeySet();
-    /** Client: the entity ids heard to be in beast shape. */
-    private static final Set<Integer> HEARD = ConcurrentHashMap.newKeySet();
+    /** Server: what each player was last told to show (absent for nothing). */
+    private static final Map<UUID, Integer> SENT = new ConcurrentHashMap<>();
+    /** Client: what each entity id was heard to show (absent for nothing). */
+    private static final Map<Integer, Integer> HEARD = new ConcurrentHashMap<>();
 
     private BeastSync() {}
 
     static void init(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
-                .playToClient(Beast.TYPE, Beast.CODEC, (msg, ctx) -> {
-                    if (msg.on()) HEARD.add(msg.entity());
+                .playToClient(Look.TYPE, Look.CODEC, (msg, ctx) -> {
+                    if (msg.shows() != 0) HEARD.put(msg.entity(), msg.shows());
                     else HEARD.remove(msg.entity());
                 }));
         NeoForge.EVENT_BUS.addListener(BeastSync::onTick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.StartTracking e) -> {
-            if (e.getTarget() instanceof ServerPlayer beast && e.getEntity() instanceof ServerPlayer watcher && SENT.contains(beast.getUUID())) {
-                ToClient.send(watcher, new Beast(beast.getId(), true));
+            if (e.getTarget() instanceof ServerPlayer shown && e.getEntity() instanceof ServerPlayer watcher) {
+                Integer shows = SENT.get(shown.getUUID());
+                if (shows != null) ToClient.send(watcher, new Look(shown.getId(), shows));
             }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> SENT.remove(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> SENT.remove(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.forms.client.BeastLook.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            com.cybersicilian.exile_core.forms.client.BeastLook.init();
+            com.cybersicilian.exile_core.forms.client.VampireLook.init();
+        }
     }
 
     /** Client: whether this entity was last heard to be in beast shape. */
-    public static boolean heard(int entity) { return HEARD.contains(entity); }
+    public static boolean heard(int entity) { return (HEARD.getOrDefault(entity, 0) & BEAST) != 0; }
 
-    /** Client: forgets every beast heard (leaving a server). */
+    /** Client: whether this entity was last heard to show a vampire's pallor. */
+    public static boolean pale(int entity) { return (HEARD.getOrDefault(entity, 0) & PALE) != 0; }
+
+    /** Client: forgets everything heard (leaving a server). */
     public static void forget() { HEARD.clear(); }
+
+    /** What this player's body shows now, as {@link Look#shows} bits. */
+    static int shows(ServerPlayer p) { return (Werewolf.beast(p) ? BEAST : 0) | (Forms.has(p, Vampire.FORM) ? PALE : 0); }
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || p.tickCount % EVERY != 0) return;
-        boolean now = Werewolf.beast(p);
-        if (now == SENT.contains(p.getUUID())) return;
-        if (now) SENT.add(p.getUUID());
+        int now = shows(p);
+        if (now == SENT.getOrDefault(p.getUUID(), 0)) return;
+        if (now != 0) SENT.put(p.getUUID(), now);
         else SENT.remove(p.getUUID());
-        Beast msg = new Beast(p.getId(), now);
+        Look msg = new Look(p.getId(), now);
         ToClient.send(p, msg);
         PacketDistributor.sendToPlayersTrackingEntity(p, msg);
     }

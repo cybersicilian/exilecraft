@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
@@ -26,6 +27,8 @@ import org.jetbrains.annotations.Nullable;
  * from {@code AbstractClientPlayer#getSkin}, so the body, the first-person hand and the wide or slim model all follow. A
  * character wearing its own skin, or a look the kit can't draw, keeps the account skin. No player shows the account's
  * cape or the elytra drawn from it ({@link #capeless}; Ian, 7 Dec 2026): a cloak is worn in the cape slot instead.
+ * What a player is going through may change how their look is drawn while it lasts ({@link Restyle}: a vampire's pallor
+ * and red eyes, #2838); the look itself, and the Look page, stay as chosen.
  */
 public final class SleeperSkins {
     /** Each look's layers, once per kit (cleared when the kit reloads). */
@@ -34,16 +37,42 @@ public final class SleeperSkins {
     private static final Map<Appearance, List<LookKit.Worn>> SHAPES = new HashMap<>();
     /** Looks kept before both start over: the Look page shows each choice on a look of its own. */
     private static final int MOST = 1024;
+    private static final List<Restyle> RESTYLES = new CopyOnWriteArrayList<>();
 
     private SleeperSkins() {}
+
+    /** A change to how a player's built look is drawn while something lasts; render thread only. */
+    public interface Restyle {
+        /** The look to draw {@code player} in instead of {@code look} (body and boxes); {@code look} when unchanged. */
+        Appearance look(AbstractClientPlayer player, LookKit kit, Appearance look);
+
+        /** The body layers to bake instead of {@code layers}, built from {@link #look}'s answer; {@code layers} when unchanged. */
+        default Layers body(AbstractClientPlayer player, LookKit kit, Layers layers) { return layers; }
+    }
+
+    /** Adds a restyle, asked for every player drawn, in the order added. */
+    public static void restyle(Restyle r) { RESTYLES.add(r); }
+
+    /** The look {@code player} is drawn in now: {@code look} as each restyle changes it. */
+    public static Appearance drawn(AbstractClientPlayer player, Appearance look) {
+        if (look.own()) return look;
+        for (Restyle r : RESTYLES) look = r.look(player, LookKitLoader.current(), look);
+        return look;
+    }
+
+    private static Layers body(AbstractClientPlayer player, Layers layers) {
+        for (Restyle r : RESTYLES) layers = r.body(player, LookKitLoader.current(), layers);
+        return layers;
+    }
 
     /** The skin to draw for this player instead of {@code account}, or null to draw the account's. */
     public static @Nullable PlayerSkin skin(AbstractClientPlayer player, PlayerSkin account) {
         if (!RenderSystem.isOnRenderThread() || !player.hasData(Characters.DATA.get())) return null;
         CharacterData d = player.getData(Characters.DATA);
-        Optional<ResourceLocation> texture = texture(d.look(), account.texture());
+        Appearance look = drawn(player, d.look());
+        Optional<ResourceLocation> texture = layers(look).map(l -> LookBaker.texture(body(player, l), account.texture()));
         return texture.map(t -> new PlayerSkin(t, null, null, null,
-                d.look().slender() ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE, true)).orElse(null);
+                look.slender() ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE, true)).orElse(null);
     }
 
     /** {@code skin} without the account cape and the elytra drawn from it, so neither layer shows them. */
