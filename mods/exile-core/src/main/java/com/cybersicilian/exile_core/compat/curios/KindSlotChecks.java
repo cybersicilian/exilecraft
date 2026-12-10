@@ -37,7 +37,7 @@ final class KindSlotChecks {
     private KindSlotChecks() {}
 
     // a FakePlayer, not makeMockServerPlayerInLevel: the mock's connection rejects NeoForge's attachment sync
-    private static ServerPlayer carrier(GameTestHelper helper, String... perks) {
+    static ServerPlayer carrier(GameTestHelper helper, String... perks) {
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), CARRIER);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         p.getInventory().clearContent();
@@ -54,7 +54,7 @@ final class KindSlotChecks {
         return p;
     }
 
-    private static ICurioStacksHandler handler(ServerPlayer p, String kind) {
+    static ICurioStacksHandler handler(ServerPlayer p, String kind) {
         return CuriosApi.getCuriosInventory(p).flatMap(inv -> inv.getStacksHandler(kind))
                 .orElseThrow(() -> new IllegalStateException("players have no '" + kind + "' Curios slot"));
     }

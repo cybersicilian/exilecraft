@@ -14,6 +14,10 @@ their mods (exile_frontier, exile_wilderness: data/<mod>/tags/item/chipped/); th
 Members come from the naming rules below. With the content index (pack-run/content-index, or EXILE_INDEX) a member
 the pack does not have is dropped, and one in c:hidden_from_recipe_viewers is never written; without the index the
 rules are written as they are, each entry `required: false` so a missing block never breaks the tag.
+
+The hod (Curios `curios:hod`, Exile Core) takes every group: a group with no line there gets one, after the last
+stone line, in the tag's own one-entry-per-line form (#2819). Lines are only added, never removed, so a group the
+content index drops keeps its harmless `required: false` line.
 """
 from __future__ import annotations
 
@@ -30,6 +34,8 @@ RECIPE = DP / "chipped/recipe/exile/stones.json"
 HIDDEN = DP / "c/tags/item/hidden_from_recipe_viewers.json"
 INDEX = Path(os.environ.get("EXILE_INDEX", ROOT / "pack-run/content-index"))
 COND = [{"type": "neoforge:mod_loaded", "modid": "chipped"}]
+HOD = ROOT / "mods/exile-core/src/main/resources/data/curios/tags/item/hod.json"
+STONE_TAG = "#chipped:exile/stone/"
 
 # Create's palette (create:<s>, cut, polished cut, cut bricks, small bricks, layered, pillar) and Bits 'n' Bobs' tiles.
 PALETTE = ["{ns}:{s}", "{ns}:cut_{s}", "{ns}:polished_cut_{s}", "{ns}:cut_{s}_bricks", "{ns}:small_{s}_bricks",
@@ -100,6 +106,28 @@ def files() -> dict[Path, dict]:
     return out
 
 
+def hod_text(written: dict[Path, dict]) -> str:
+    """The hod tag's text with a line for every stone group in `written`, the rest of the file as it is."""
+    text = HOD.read_text(encoding="utf-8")
+    have = {v if isinstance(v, str) else v["id"] for v in json.loads(text)["values"]}
+    missing = [f"{STONE_TAG}{p.stem}" for p in sorted(written) if p.parent == TAGS]
+    missing = [t for t in missing if t not in have]
+    if not missing:
+        return text
+    lines = text.split("\n")
+    at = max((i for i, line in enumerate(lines) if f'"{STONE_TAG}' in line), default=None)
+    if at is None:   # no stone line yet: after the list's last entry, the line before its closing bracket
+        at = max(i for i, line in enumerate(lines) if line.strip() == "]") - 1
+    indent = lines[at][: len(lines[at]) - len(lines[at].lstrip())]
+    last = not lines[at].rstrip().endswith(",")
+    if last:
+        lines[at] = lines[at].rstrip() + ","
+    new = [f'{indent}{{"id": "{t}", "required": false}},' for t in missing]
+    if last:
+        new[-1] = new[-1][:-1]
+    return "\n".join(lines[: at + 1] + new + lines[at + 1:])
+
+
 def main() -> int:
     check = "--check" in sys.argv
     stale = []
@@ -111,6 +139,12 @@ def main() -> int:
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
+    hod = hod_text(files())
+    if hod != HOD.read_text(encoding="utf-8"):
+        if check:
+            stale.append(str(HOD.relative_to(ROOT)))
+        else:
+            HOD.write_text(hod, encoding="utf-8")
     n = sum(len(v) for v in groups().values())
     print(f"{len(groups())} stones, {n} looks; {len(stale)} stale")
     for s in stale:

@@ -9,8 +9,8 @@ Part of the [master list](../README.md). RULES, CORE and COREDATA as in [progres
 - **Where:** `COREDATA/skills/*.json` (163 files); `RULES/Skill.java` (30 core constants L51-85; retired ids migrate:
   blades, blunt, polearms → warrior; defense → sentinel, L91-92); loader `CORE/skills/SkillTable.java`; docs
   `docs/progression/skills-30.md`, `skills-niche*.md`, `skill-importance.md`, `superskills.md`,
-  `docs/handoff/design-doc/04-skills-and-perks.md`; generators `tools/skills/gen_skills_30.py`, `gen_skills_niche.py`,
-  `importance.py`.
+  `docs/handoff/design-doc/04-skills-and-perks.md`; generators `tools/skills/gen_skills_niche.py`, `importance.py` (the
+  30 core tables are edited by hand: `gen_skills_30.py` is retired and refuses to write, #2803).
 - **Counts (data):** 163 files: settle 10, make 11 (core 10 + Chemistry), fight 10, odd 120, super 12; 161 levelled,
   2 bonus (Social, Overachiever, `character_level: false`); weighted units 159.75. Stale elsewhere: `skill-importance.md`
   L37 (155 skills, 157.75 units), `superskills.md` L5 ("130 skills"), README "Skills (21)".
