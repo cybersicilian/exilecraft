@@ -11935,3 +11935,10 @@ All laws stay drafts until Ian accepts them in `LAWS.curve`. Nothing is built; U
 Wired, not built or booted: **Bounty Hunting 15 Description** (a hunter sees a puff mark on every named foe within 48 blocks, per player, every two seconds; `Bounty.onTick`) and **70 Trail** (a named foe that flees a hunter who hit it shows that hunter its new camp, marked and in the action bar; Legends calls `CrimeActs.escaped` from `RaidManager`'s escape branch). No GameTest yet.
 
 Left, each needing a system Legends lacks, and kept open on #1553: Plundering 99 First Pick (sieges), 70 Trophy and 90 Dread Name (factions per camp), Grave Robbing 45 Heirloom (artifacts, R9), 99 Barrow King (a crypt master tomb; the Wake Hall may be it, #1522), Bounty Hunting 50 Stakeout (camp captains that ride out at dusk). No stand-in is invented: each waits for its system rather than a hook on nothing.
+
+
+### #1553 acceptance audit (2026-12-10)
+
+The earlier entry is an implementation note, not a resolution of #1553. Description and Trail have no GameTests and have not been verified in game. Description marks every custom-named hostile in a 48-block box, without a line-of-sight check; verify that this is the intended definition of knowing a foe on sight. Trail currently reveals the destination coordinates immediately rather than leaving a physical trail. The escape callback also runs for `BAND_FADED` when a chief is loaded, not only `LEADER_ESCAPED`; test both outcomes and decide whether that is intended. The callback records only the last player to hit the foe, and an offline hunter receives no notification.
+
+The other six perks remain unimplemented, not cut or re-scoped: First Pick needs siege outcomes and a sack; Trophy needs faction-linked banners, halls and raid attribution; Dread Name needs faction identity and persistent plunder counts; Heirloom needs the R9 artifact system; Barrow King needs a master tomb with guardian activation; Stakeout needs camp roads and captain travel. Do not mark #1553 complete until each has an explicit design disposition or is implemented and GameTested, and Description and Trail have meaningful coverage and in-game verification.
