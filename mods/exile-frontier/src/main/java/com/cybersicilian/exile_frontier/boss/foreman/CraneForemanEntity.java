@@ -12,7 +12,6 @@ import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -61,9 +60,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * and the lamp chalks every player amber. Phase two adds Three-Hand, the Ram, Strides and the Girder Drop
  * ({@link GirderShot}); Dissonant's overtime at a quarter adds Four-Hand and the Slew, and a knot spits burning oil.
  *
- * <p>Left for later slices (#3000 comment): the Raising Yard and tally board (the work order calls it ahead of the
- * caller until then), girder stacks and tower frames as {@code FightBlocks}, riggers, the rim's chalk, the Rail Grab,
- * the Clamshelled finisher, a synced slew and reach for the client, the trophy ball, Pincer, real art and sounds.
+ * <p>Its yard ({@link ForemanYard}): girder stacks and tower frames raised where it was called until the Raising Yard is
+ * built, the rim's chalk, Dissonant's Rail Grab and the riggers ({@link RiggerEntity}) that splice its knots. Its
+ * finisher is Clamshelled ({@link ForemanFinisher}); a knot with the bucket springs it. Each boom turns on the slew
+ * toward what it strikes, synced ({@link #aim}).
+ *
+ * <p>Left (#3000): the Raising Yard as worldgen with its tally board and Cast Lock, the trophy ball, Pincer, and the
+ * art and sound pass (Codex's half of the split).
  */
 public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoot.Fight {
     public static final String FLAG = "boss/crane_foreman";
@@ -77,6 +80,14 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     /** Which heads are knotted now, a bit a head; which are limp (both synced, for its hose glow and limp clips). */
     private static final EntityDataAccessor<Integer> KNOT = SynchedEntityData.defineId(CraneForemanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LIMP = SynchedEntityData.defineId(CraneForemanEntity.class, EntityDataSerializers.INT);
+    /** Each head's boom turned off its rest toward what it strikes, degrees (synced: the client turns the boom the same). */
+    private static final List<EntityDataAccessor<Float>> AIM = List.of(
+            SynchedEntityData.defineId(CraneForemanEntity.class, EntityDataSerializers.FLOAT),
+            SynchedEntityData.defineId(CraneForemanEntity.class, EntityDataSerializers.FLOAT),
+            SynchedEntityData.defineId(CraneForemanEntity.class, EntityDataSerializers.FLOAT),
+            SynchedEntityData.defineId(CraneForemanEntity.class, EntityDataSerializers.FLOAT));
+    /** The most a boom turns off its rest on the slew to aim. */
+    static final float AIM_MOST = 50.0F;
 
     /** Its blows, each its own damage type ({@code exile_frontier:crane_foreman_<name>}), for the death message. */
     enum Blow {
@@ -89,15 +100,15 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final ForemanBooms booms = new ForemanBooms();
     private final ForemanMoves moves = new ForemanMoves(this);
+    private final ForemanYard yard = new ForemanYard(this);
     private final FightBlocks.Laid laid = new FightBlocks.Laid((level, pos, early) -> {
         if (level.getBlockState(pos).is(Blocks.SAND)) level.removeBlock(pos, false);
     });
     private @Nullable Vec3 centre;
     private @Nullable Vec3 knotAt;
     private int knotFor, scene, empty, helmLow;
-    private final List<Scorch> scorches = new ArrayList<>();
-
-    private record Scorch(Vec3 at, long until) {}
+    /** Whether a rigger has spliced the knot now holding: once a knot. */
+    private boolean spliced;
 
     public CraneForemanEntity(EntityType<? extends CraneForemanEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_20, SEAL);
@@ -120,6 +131,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
         super.defineSynchedData(builder);
         builder.define(KNOT, 0);
         builder.define(LIMP, 0);
+        for (EntityDataAccessor<Float> a : AIM) builder.define(a, 0.0F);
     }
 
     @Override
@@ -136,6 +148,10 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
 
     ForemanBooms booms() {
         return booms;
+    }
+
+    ForemanYard yard() {
+        return yard;
     }
 
     FightBlocks.Laid laid() {
@@ -158,6 +174,22 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     /** The heads gone limp, a bit a head (both sides). */
     public int limpHeads() {
         return entityData.get(LIMP);
+    }
+
+    /** How far {@code head}'s boom is turned off its rest, degrees, Minecraft's sense (clockwise from above). */
+    public float aim(int head) {
+        return entityData.get(AIM.get(head));
+    }
+
+    /** Turns {@code head}'s boom toward {@code at} (null: back to rest), within {@link #AIM_MOST}. */
+    void aimAt(Head head, @Nullable Vec3 at) {
+        float yaw = 0.0F;
+        if (at != null) {
+            Vec3 from = ForemanBooms.shoulder(position(), getYRot(), head);
+            float rest = getYRot() + (head.front() ? 0.0F : 180.0F);
+            yaw = Mth.clamp(Mth.wrapDegrees(ForemanMoves.yawTo(from, at) - rest), -AIM_MOST, AIM_MOST);
+        }
+        entityData.set(AIM.get(head.ordinal()), yaw);
     }
 
     /** True while a set piece holds it: unhurt, starting nothing. */
@@ -242,7 +274,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     }
 
     void scorch(Vec3 at, int ticks) {
-        if (scorches.size() < 32) scorches.add(new Scorch(at, level().getGameTime() + ticks));
+        yard.scorch(at, level().getGameTime() + ticks);
     }
 
     /** A plain white tally on the sand where a blow landed. */
@@ -266,10 +298,25 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
         entityData.set(KNOT, a.bit() | b.bit());
         knotAt = at;
         knotFor = knotTicks();
+        spliced = false;
         booms.knotted(a, b, Resonance.hollow(level.getServer()));
+        if (a == Head.BUCKET || b == Head.BUCKET) finisher().free(); // Clamshelled: the knot springs the jaws
         act(Act.KNOT);
         ForemanRig.sound(level, at, ForemanRig.S_KNOT, 5.0F, 0.8F);
         level.sendParticles(ForemanRig.fx(ForemanRig.P_SPARK), at.x, at.y + 3.0, at.z, 40, 1.0, 1.0, 1.0, 0.3);
+    }
+
+    /** Where the knot now holding crossed, or null (server side). */
+    public @Nullable Vec3 knotAt() {
+        return knotFor > 0 ? knotAt : null;
+    }
+
+    /** A rigger spliced the bared hoses: the knot wrenches free {@link RiggerEntity#EARLY} ticks early, once a knot. */
+    void splice(RiggerEntity rigger) {
+        if (spliced || knotFor <= 0) return;
+        spliced = true;
+        knotFor = Math.max(1, knotFor - RiggerEntity.EARLY);
+        if (level() instanceof ServerLevel level) ForemanRig.sound(level, rigger.position(), ForemanRig.S_HOSE_CUT, 2.0F, 1.8F);
     }
 
     int knotTicks() {
@@ -307,12 +354,18 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
         if (part instanceof BossPartEntity<?> box) {
             String bone = box.bone();
             for (Head h : Head.values()) {
-                if (bone.equals(h.hose()) && ((knotted() & h.bit()) == 0 || booms.limp(h))) return false;
+                if (bone.equals(h.hose()) && !bared(h)) return false;
             }
             if (bone.equals(ForemanRig.FURNACE) && !furnaceOpen()) return false;
             if (bone.equals(ForemanRig.HELM) && helmLow > 0) amount *= 2.0F;
         }
         return super.hurtPart(part, source, amount);
+    }
+
+    /** Whether {@code h}'s hoses take blows: bared by a knot, or the bucket's while Clamshelled holds someone. */
+    boolean bared(Head h) {
+        if (booms.limp(h)) return false;
+        return (knotted() & h.bit()) != 0 || h == Head.BUCKET && finisher().busy();
     }
 
     @Override
@@ -362,8 +415,11 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
         if (!(level() instanceof ServerLevel level) || revealing()) return;
         laid.tick(level);
         tickKnot(level);
-        tickScorch(level);
+        yard.tickScorch(level);
         if (helmLow > 0) helmLow--;
+        yard.tickRail(level);
+        if (tickCount % 5 == 0) yard.muster(level, centre());
+        if (scene <= 0) yard.tickRim(level, centre());
         if (tickCount % 10 == 0) showChalk(level);
         if (furnaceOpen() && tickCount % 4 == 0) {
             level.sendParticles(ForemanRig.fx(ForemanRig.P_EMBER), getX(), getY() + 6.0, getZ(), 3, 1.2, 0.2, 1.2, 0.02);
@@ -380,7 +436,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
 
     /** It crawls after its farthest-chalked work: toward the nearest player while none is in its reach. */
     private void follow() {
-        if (windingUp() || knotted() != 0) return;
+        if (windingUp() || knotted() != 0 || yard.railing()) return;
         Player near = null;
         for (Player p : players()) if (near == null || p.distanceToSqr(this) < near.distanceToSqr(this)) near = p;
         if (near == null || near.distanceTo(this) < 10.0) {
@@ -397,16 +453,6 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
         }
     }
 
-    private void tickScorch(ServerLevel level) {
-        long t = level.getGameTime();
-        scorches.removeIf(s -> s.until < t);
-        if (t % 10 != 0) return;
-        for (Scorch s : scorches) {
-            level.sendParticles(ForemanRig.fx(ForemanRig.P_SCORCH), s.at.x, s.at.y + 0.1, s.at.z, 3, 1.0, 0.02, 1.0, 0.0);
-            for (Player p : players()) if (ForemanMoves.flat(p.position(), s.at) <= 1.5 && Math.abs(p.getY() - s.at.y) < 1.5) p.igniteForSeconds(2.0F);
-        }
-    }
-
     private void phases(ServerLevel level) {
         float share = getHealth() / getMaxHealth();
         if (phase() == 1 && share <= STAND_AT) setPhase(2);
@@ -418,6 +464,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
         if (!(level() instanceof ServerLevel level)) return;
         dropBlows();
         moves.cancel();
+        yard.cancel();
         if (knotted() != 0) wrench(level);
         if (to == 2) standingOrder(level);
         else if (to == 3) ForemanRig.sound(level, position(), ForemanRig.S_WHISTLE, 6.0F, 1.4F);
@@ -457,6 +504,9 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
             moves.cancel();
             if (knotted() != 0) wrench(level);
             laid.undoAll(level);
+            yard.cancel();
+            yard.giveBack(level);
+            yard.raise(level, centre()); // the yard put right: stacks whole again
             getNavigation().moveTo(centre().x, centre().y, centre().z, 1.0);
         }
         float top = getMaxHealth() * (phase() == 1 ? 1.0F : phase() == 2 ? STAND_AT : OVERTIME_AT);
@@ -481,6 +531,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
         super.die(source);
         if (level() instanceof ServerLevel server) {
             laid.undoAll(server);
+            yard.giveBack(server);
             ForemanRig.sound(server, position(), ForemanRig.S_DEATH, 5.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer(), FLAG);
@@ -509,6 +560,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         booms.save(tag);
+        yard.save(tag);
         laid.save(tag, "ForemanLaid");
         if (centre != null) {
             tag.putDouble("CentreX", centre.x);
@@ -521,6 +573,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         booms.load(tag);
+        yard.load(tag, level());
         entityData.set(LIMP, booms.limpMask());
         laid.load(tag, "ForemanLaid");
         if (tag.contains("CentreX")) centre = new Vec3(tag.getDouble("CentreX"), tag.getDouble("CentreY"), tag.getDouble("CentreZ"));

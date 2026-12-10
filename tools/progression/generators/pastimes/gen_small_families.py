@@ -92,7 +92,7 @@ for film, (top, key) in FILMS.items():
 
 WATER_BOTTLE = [{"type": "neoforge:components", "items": "minecraft:potion",
                  "components": {"minecraft:potion_contents": {"potion": "minecraft:water"}}}]
-SALT = "c:dusts/sodium_chloride"          # Talbot's salt fix
+SALT = "c:dusts/salt"          # Talbot's salt fix
 LYE = "c:dusts/potassium_hydroxide"       # the alkaline developer
 put(EX + "black_and_white_film_developing.json", {
     "type": "exposure:film_developing", "film": T("exposure:black_and_white_film_rolls"),

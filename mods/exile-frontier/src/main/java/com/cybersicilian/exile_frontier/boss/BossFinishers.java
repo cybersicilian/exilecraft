@@ -129,7 +129,9 @@ final class BossFinishers {
             // Taken Under: it pours into the floor dragging them down, stretched; strike any open seam (#2999).
             "sapper_leviathan", com.cybersicilian.exile_frontier.boss.leviathan.LeviathanFinisher.SPEC,
             // Stooped On: it drops onto them and drives its beak down; anyone above its stall line draws it off (#3001).
-            "iron_harrier", com.cybersicilian.exile_frontier.boss.harrier.HarrierFinisher.SPEC);
+            "iron_harrier", com.cybersicilian.exile_frontier.boss.harrier.HarrierFinisher.SPEC,
+            // Clamshelled: the bucket lifts them and the ball swings into it; a knot with the bucket springs it (#3000).
+            "crane_foreman", com.cybersicilian.exile_frontier.boss.foreman.ForemanFinisher.SPEC);
 
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);

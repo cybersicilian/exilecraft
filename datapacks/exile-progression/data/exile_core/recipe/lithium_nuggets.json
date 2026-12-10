@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:ingots/lithium"
+    }
+  ],
+  "result": {
+    "id": "chemlib:lithium_nugget",
+    "count": 9
+  }
+}

@@ -12382,10 +12382,6 @@
       "required": false
     },
     {
-      "id": "chemlib:lithium_nugget",
-      "required": false
-    },
-    {
       "id": "chemlib:lithium_oxide",
       "required": false
     },
@@ -13787,10 +13783,6 @@
     },
     {
       "id": "chemlib:zinc_carbonate_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:zinc_dust",
       "required": false
     },
     {

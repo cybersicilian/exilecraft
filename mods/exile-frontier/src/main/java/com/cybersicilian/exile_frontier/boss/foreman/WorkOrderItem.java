@@ -69,6 +69,7 @@ public class WorkOrderItem extends Item {
         crane.setTarget(player);
         crane.setPersistenceRequired();
         server.addFreshEntity(crane);
+        crane.yard().raise(server, at); // its stacks and frames, until the Raising Yard is built
         crane.reveal(); // its reveal and the summon clip: unfolding from the bay
         server.playSound(null, player.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 1.0F, 0.6F);
         ForemanRig.sound(server, at, ForemanRig.S_WHISTLE, 5.0F, 0.8F);
