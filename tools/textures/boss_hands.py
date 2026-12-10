@@ -71,7 +71,7 @@ VOHR = Spec(
         # Pierce: the claw reaches up to the spire, the fist draws the spike, the hand flies open on the throw,
         # beckons it back, snaps shut on it at 2.6 s and drives it home.
         "pierce": {"left_hand": [(0.0, "rest"), (0.45, "claw"), (0.6, "fist"), (1.2, "fist"), (1.3, "splay"),
-                                 (1.95, "claw"), (2.15, "cup"), (2.35, "claw"), (2.55, "splay"), (2.6, "fist"),
+                                 (1.95, "claw"), (2.15, "cup"), (2.35, "claw"), (2.5, "claw"), (2.6, "fist"),
                                  (3.1, "fist"), (3.4, "rest")]},
     })
 
@@ -81,7 +81,44 @@ KAPLAN = Spec(hands=[], default={}, links={
     "right_thumb_claw": Link("right_thumb", 1.0, (45.0, 0.0, 20.0)),
     "left_thumb_claw": Link("left_thumb", 1.0, (45.0, 0.0, -20.0))})
 
-SPECS: dict[str, Spec] = {"dread_lich": LICH, "vohr_ym_terat": VOHR, "kaplan": KAPLAN}
+# Anu (plan 27): no prop in either hand; his wrapped hands shape each move: cupped to weigh and to scoop the heart back,
+# splayed as the sun bolt gathers and as the ash rings go out, clawed as the pan buckles him, gripping the beam's arms
+# when he lifts it over his head to swap the pans.
+ANU = Spec(
+    hands=[bone_hand("r"), bone_hand("l")],
+    default={"hand_r": "rest", "hand_l": "rest"},
+    tracks={
+        "idle": {"hand_l": [(0.0, "rest"), (1.5, "cup"), (3.0, "rest")]},
+        "rise": {"hand_l": [(0.0, "claw"), (3.6, "claw"), (5.0, "rest")],
+                 "hand_r": [(0.0, "claw"), (3.6, "claw"), (5.0, "rest")]},
+        "bolt_windup": {"hand_l": [(0.0, "rest"), (0.8, "splay"), (1.0, "splay"), (1.5, "rest")],
+                        "hand_r": [(0.0, "rest"), (0.8, "splay"), (1.0, "splay"), (1.5, "rest")]},
+        "gore": {"hand_l": [(0.0, "rest"), (0.6, "fist"), (1.0, "fist"), (1.4, "rest")],
+                 "hand_r": [(0.0, "rest"), (0.6, "fist"), (1.0, "fist"), (1.4, "rest")]},
+        "sweep_l": {"hand_l": [(0.0, "rest"), (0.9, "claw"), (1.1, "splay"), (1.8, "rest")]},
+        "sweep_r": {"hand_r": [(0.0, "rest"), (0.9, "claw"), (1.1, "splay"), (1.8, "rest")]},
+        "ash": {"hand_l": [(0.0, "rest"), (0.9, "cup"), (1.2, "splay"), (1.9, "splay"), (2.4, "rest")],
+                "hand_r": [(0.0, "rest"), (0.9, "cup"), (1.2, "splay"), (1.9, "splay"), (2.4, "rest")]},
+        # The feather set on a player: the hand held out, palm down, then open.
+        "weigh": {"hand_r": [(0.0, "rest"), (0.4, "cup"), (0.5, "point"), (1.0, "point"), (1.4, "rest")]},
+        "swap": {"hand_l": [(0.0, "rest"), (0.4, "grip"), (1.1, "grip"), (1.5, "rest")],
+                 "hand_r": [(0.0, "rest"), (0.4, "grip"), (1.1, "grip"), (1.5, "rest")]},
+        "ground": {"hand_l": [(0.0, "rest"), (0.6, "splay"), (0.9, "claw")],
+                   "hand_r": [(0.0, "rest"), (0.6, "splay"), (0.9, "claw")]},
+        "ground_feather": {"hand_l": [(0.0, "rest"), (0.5, "splay"), (0.8, "claw")],
+                           "hand_r": [(0.0, "rest"), (0.5, "splay"), (0.8, "claw")]},
+        "spill": {"hand_l": [(0.0, "claw"), (0.4, "claw"), (1.0, "splay")],
+                  "hand_r": [(0.0, "claw"), (0.4, "claw"), (1.0, "splay")]},
+        "regather": {"hand_l": [(0.0, "splay"), (0.8, "cup"), (1.3, "cup"), (2.0, "rest")],
+                     "hand_r": [(0.0, "splay"), (0.8, "cup"), (1.3, "cup"), (2.0, "rest")]},
+        "last_weighing": {"hand_l": [(0.0, "rest"), (1.2, "splay")], "hand_r": [(0.0, "rest"), (1.2, "splay")]},
+        "stagger": {"hand_l": [(0.0, "rest"), (0.15, "splay"), (0.45, "claw"), (1.2, "rest")],
+                    "hand_r": [(0.0, "rest"), (0.15, "splay"), (0.45, "claw"), (1.2, "rest")]},
+        "death": {"hand_l": [(0.0, "rest"), (2.0, "claw"), (4.0, "splay"), (6.0, "rest")],
+                  "hand_r": [(0.0, "rest"), (2.0, "claw"), (4.0, "splay"), (6.0, "rest")]},
+    })
+
+SPECS: dict[str, Spec] = {"dread_lich": LICH, "vohr_ym_terat": VOHR, "kaplan": KAPLAN, "anu": ANU}
 
 
 def posed(model: str, geo: dict, clips: dict) -> dict:
