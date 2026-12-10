@@ -8,7 +8,7 @@ Which materials get a crop (docs/progression/families/nature.md, "The pack's own
 table (docs/progression/material-roles.md) that is mined, grown, smelted or alloyed and has an item in the pack. Not:
 mob and boss drops (hunting supplies them, as for MA's own mob crops), the war engines' loot-only metals (C8), coins,
 processed forms whose base already has a crop (coke, plates, verdigris from copper), and materials with no item yet
-(resonium, verdigris alloy, the Reach metals; #1010). Grades follow MA's own peers: a material sits on the grade of the
+(resonium, the Reach metals; #1010; verdigris alloy got its crop with its ingot, #3141). Grades follow MA's own peers: a material sits on the grade of the
 MA crops most like it, and never opens before its own act.
 """
 from __future__ import annotations
@@ -65,6 +65,7 @@ CROPS = [
     C("mercury", "Mercury", 2, "dust", "#C0C4CC", "chemlib:mercury", "chemlib", 2, "Quickens: the Alchemy bench's quick finish"),
     C("arsenic", "White arsenic", 2, "dust", "#D8D8C8", "chemlib:arsenic_dust", "chemlib", 5, "poison reagent"),
     C("cast_iron", "Cast iron", 3, "ingot", "#4F4B49", "#c:ingots/cast_iron", "tfmg", 1, "heavy, brittle, cheap armor"),
+    C("verdigris_alloy", "Verdigris alloy", 3, "ingot", "#57937F", "#c:ingots/verdigris_alloy", "exile_core", 3, "Sunfed"),
     C("bellbronze", "Bellbronze", 3, "ingot", "#C9A24A", "#c:ingots/bellbronze", "exile_frontier", 1, "Tolling"),
     C("scarlet_neodymium", "Scarlet neodymium", 3, "ingot", "#C8323C", "alexscaves:scarlet_neodymium_ingot", "alexscaves", 3, "polarity: pull"),
     C("azure_neodymium", "Azure neodymium", 3, "ingot", "#3A6FD0", "alexscaves:azure_neodymium_ingot", "alexscaves", 3, "polarity: push"),

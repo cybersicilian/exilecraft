@@ -42,6 +42,14 @@
       "requires": "tfmg"
     },
     {
+      "name": "verdigris_alloy",
+      "tier": 3,
+      "look": "ingot",
+      "color": "#57937F",
+      "material": "#c:ingots/verdigris_alloy",
+      "requires": "exile_core"
+    },
+    {
       "name": "bellbronze",
       "tier": 3,
       "look": "ingot",

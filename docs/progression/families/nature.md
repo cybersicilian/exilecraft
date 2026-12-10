@@ -402,8 +402,8 @@ crops are magic, and an infinite source that stops for winter isn't one.
 **Not given a crop** (each with its reason): mob and boss drops (carminite, ender slime; hunting supplies them, as for
 MA's cut mob crops); the war engines' loot-only metals (engine bronze, gunmetal, drill carbide, C8); coins; processed
 forms whose base has a crop (coke, plates, wires; verdigris dust, crushed from oxidized copper, which the copper crop
-feeds); materials with no item yet (resonium's salts, verdigris alloy, the Reach metals): these get a row in `CROPS`
-when their item lands (resonium #948, verdigris alloy #934, the Reach metals #2286). Starsteel, enderite, mercury
+feeds); materials with no item yet (resonium's salts, the Reach metals): these get a row in `CROPS`
+when their item lands (resonium #948, the Reach metals #2286). Verdigris alloy got its crop when its ingot landed (#934, #3141). Starsteel, enderite, mercury
 (`chemlib:mercury`, from the retort) and white arsenic (`chemlib:arsenic_dust`) got their items and their crops (#1010).
 
 **Design calls.** (1) Which materials get crops: every made or mined one with an item (default), or only those of a

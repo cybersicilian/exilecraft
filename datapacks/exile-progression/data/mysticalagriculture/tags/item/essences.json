@@ -22,6 +22,10 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:verdigris_alloy_essence",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:bellbronze_essence",
       "required": false
     },

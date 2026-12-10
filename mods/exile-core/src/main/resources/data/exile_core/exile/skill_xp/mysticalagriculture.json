@@ -437,6 +437,10 @@
     "mysticalagriculture:gaia_spirit_crop": {
       "xp": 11,
       "calories": 3
+    },
+    "mysticalagriculture:verdigris_alloy_crop": {
+      "xp": 5,
+      "calories": 2
     }
   }
 }

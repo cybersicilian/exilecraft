@@ -22,6 +22,10 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:verdigris_alloy_seeds",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:bellbronze_seeds",
       "required": false
     },

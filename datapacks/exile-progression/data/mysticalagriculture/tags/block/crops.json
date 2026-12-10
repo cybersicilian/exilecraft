@@ -22,6 +22,10 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:verdigris_alloy_crop",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:bellbronze_crop",
       "required": false
     },
