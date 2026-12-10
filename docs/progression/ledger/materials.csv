@@ -28,7 +28,7 @@ chemlib,chemlib:beryllium,,item,9,reduced from emerald (beryl) at Act 9 beside a
 chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lithium_dust,,item,5,"Boiled from brine at a superheated mixer (Act 5, slow, #946); crushed from spodumene (Act 8, Create crushing wheels or CelesTech), the bulk source",,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_ingot,,item,5,"Smelted from lithium dust (brine from Act 5, spodumene at Act 8)",,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium_nugget,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
+chemlib,chemlib:lithium_nugget,,item,5,Crafted from a lithium ingot (Act 5),minecraft:crafting_table,,,keep,datapack,,Canonical lithium nugget; nine craft back into an ingot (#1387)
 chemlib,chemlib:lithium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:carbon,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:coal,Chemist's Chart entry (#34) shows it by formula
@@ -94,7 +94,7 @@ chemlib,chemlib:copper,,item,0,no recipe makes it in this pack,,,,hide,datapack,
 chemlib,chemlib:copper_dust,,item,0,made from copper (Act 0),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:copper_plate,,item,0,one item: create:copper_sheet,,,,merge,config,create:copper_sheet,the other mod's item does this job (wave 3)
 chemlib,chemlib:zinc,,item,1,no recipe makes it in this pack,,,,hide,datapack,create:zinc_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:zinc_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,create:zinc_ingot,no source: hidden (wave 3)
+chemlib,chemlib:zinc_dust,,item,1,Crushed from a zinc ingot (Act 1),create:crushing_wheel,engineering,5,keep,datapack,,Canonical zinc dust for unified sources (#1387)
 chemlib,chemlib:zinc_ingot,,item,1,one item: create:zinc_ingot,,,,merge,config,create:zinc_ingot,the other mod's item does this job (wave 3)
 chemlib,chemlib:zinc_nugget,,item,1,one item: create:zinc_nugget,,,,merge,config,create:zinc_nugget,the other mod's item does this job (wave 3)
 chemlib,chemlib:zinc_plate,,item,1,made from zinc (Act 1),,,,keep,none,,canonical form (Almost Unified)
@@ -597,7 +597,7 @@ tfmg,tfmg:aluminum_nugget,,item,9,Almost Unified picks chemlib:aluminum_nugget,,
 tfmg,tfmg:aluminum_block,,item,9,Almost Unified picks chemlib:aluminum_metal_block,,,,merge,config,chemlib:aluminum_metal_block,one item per element/alloy
 tfmg,tfmg:aluminum_sheet,,item,9,Almost Unified picks chemlib:aluminum_plate,,,,merge,config,chemlib:aluminum_plate,one item per element/alloy
 tfmg,tfmg:lithium_ingot,,item,3,Almost Unified picks chemlib:lithium_ingot,,,,merge,config,chemlib:lithium_ingot,one item per element/alloy
-tfmg,tfmg:lithium_nugget,,item,3,Almost Unified picks chemlib:lithium_nugget,,,,merge,config,chemlib:lithium_ingot,one item per element/alloy
+tfmg,tfmg:lithium_nugget,,item,5,Almost Unified picks chemlib:lithium_nugget,,,,merge,config,chemlib:lithium_nugget,one item per element/alloy (#1387)
 tfmg,tfmg:lithium_block,,item,3,Almost Unified picks chemlib:lithium_metal_block,,,,merge,config,chemlib:lithium_ingot,one item per element/alloy
 tfmg,tfmg:steel_ingot,,item,4,Almost Unified picks alloyed:steel_ingot,,,,merge,config,alloyed:steel_ingot,one item per element/alloy
 tfmg,tfmg:steel_block,,item,4,Almost Unified picks alloyed:steel_block,,,,merge,config,alloyed:steel_block,one item per element/alloy

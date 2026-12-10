@@ -173,7 +173,7 @@ for e in ["ravaging", "salvaging", "striking", "quick_step", "rejuvenate", "leec
     L(G, f"enchantment:garnished:{e}", "-", "Hatchet/armour enchantment", "cut", mech="datapack", repl="Tinkers modifier (gear family)", kind="enchantment",
       nm=e.replace("_", " ").title(), notes="Leaves with the hatchets; gear family decides whether a modifier carries it (Apotheosis pool)")
 L(G, "garnished:salt_compound", "-", "Merged into ChemLib salt", "merge", mech="datapack", repl="chemlib:sodium_chloride_dust",
-  notes="One item per element (rule 7). Every Garnished recipe that took salt compound now takes #c:dusts/sodium_chloride; the limestone salt chain now ends in chemlib:sodium_chloride_dust")
+  notes="One item per element (rule 7). Every Garnished recipe that took salt compound now takes #c:dusts/salt; the limestone salt chain now ends in chemlib:sodium_chloride_dust")
 L(G, "garnished:salt_compound_block", "-", "Merged with the salt", "merge", mech="datapack", repl="chemlib:sodium_chloride_dust", kind="block", notes="Recipes removed")
 L(G, "garnished:crushed_salt", 3, "Crushed limestone (Create crushing)", station="create:crushing_wheel", skill="engineering", level=15,
   notes="Iron and zinc nugget byproducts removed (no ore from generator stone, rule 5)")
@@ -396,7 +396,7 @@ for rid, r in GR.items():
     if rid in SALT_SKIP or rid.startswith("garnished:compacting/effect/"): continue
     s = json.dumps(r)
     if '"item": "garnished:salt_compound"' in s and rid != "garnished:sequenced_assembly/salt_compound":
-        replace(rid, json.loads(s.replace('{"item": "garnished:salt_compound"}', '{"tag": "c:dusts/sodium_chloride"}')))
+        replace(rid, json.loads(s.replace('{"item": "garnished:salt_compound"}', '{"tag": "c:dusts/salt"}')))
 sa = copy.deepcopy(GR["garnished:sequenced_assembly/salt_compound"])
 sa = json.loads(json.dumps(sa).replace('"id": "garnished:salt_compound"', '"id": "chemlib:sodium_chloride_dust"'))
 replace("garnished:sequenced_assembly/salt_compound", sa)
