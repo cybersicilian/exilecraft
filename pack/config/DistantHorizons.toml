@@ -4,7 +4,10 @@
 # is what made singleplayer fall behind and crashed world creation through Chunky (#151). Few threads at half
 # duty keep its workers off the game's cores. Every key here is an ordinary DH setting: a player changes or turns
 # it off in Video Settings (the DH button) or in this file. Keys not listed keep DH's defaults.
-# Measuring its heap share with the smooth tour is the open check (see docs/memory-budget.md).
+# Key names checked against the config DH 3.4.1 writes (2026-12-09, #2877).
+# Quality cap: the LOD radius is half DH's default (128 of 256 chunks, about 2 km) and the two quality keys DH says
+# cost memory sit at its LOW preset (DH's default is MEDIUM). Measuring its heap share with the smooth tour is the
+# open check (see docs/memory-budget.md).
 
 [common]
 
@@ -14,3 +17,10 @@
 
 	[common.worldGenerator]
 		chunkGeneratorMode = "PRE_EXISTING_ONLY"
+
+[client]
+
+			[client.advanced.graphics.quality]
+				lodChunkRenderDistanceRadius = 128
+				verticalQuality = "LOW"
+				horizontalQuality = "LOW"

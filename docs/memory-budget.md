@@ -178,8 +178,11 @@ What else holds memory, and where it is tracked:
   Compat is the largest source; its cuts sit in `everycomp-hazardous.toml` (the only file it reliably honours) and are
   listed in DESIGN-CALLS § "The 8 GB client budget".
 - Every Compat generates its assets in `CACHED` mode (on disk, read like any pack), not `ALWAYS` (held in the heap).
-- Render distance 12 is the default the budget is measured at. Distant Horizons is out (30 Nov 2026), so no far-terrain
-  LODs or their worker threads count against it.
+- Render distance 12 is the default the budget is measured at. Distant Horizons is back (8 Dec 2026), client only and
+  capped in `pack/config/DistantHorizons.toml`: far terrain only from chunks that exist (`PRE_EXISTING_ONLY`), 2
+  worker threads at half duty, LOD radius 128 chunks (half DH's default), vertical and horizontal quality at DH's LOW
+  preset. Its heap share is not measured yet: the check is a smooth-tour run at 8 GB with DH on, no full-GC stalls
+  past this budget (#2877). A player who raises the radius or quality spends the heap they free elsewhere.
 - **Garbage counts as much as the live set.** A mixin `@Inject` on a hot method allocates a callback object per call;
   on `Block`, `BlockState`, `ItemStack` or `ResourceLocation` methods that is gigabytes a minute, and G1 then runs
   full collections. Exile Compat replaces or cancels such mixins (`CompatPatch`, MixinSquared) and uses

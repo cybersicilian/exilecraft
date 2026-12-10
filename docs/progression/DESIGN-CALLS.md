@@ -10446,7 +10446,10 @@ rotational, absent things that take an electrical signal".
 1. **Distant Horizons back, budgeted** (card: "budgeted client only but make it an option that can be configured").
    Client only; `config/DistantHorizons.toml` draws far terrain only from chunks that exist (`PRE_EXISTING_ONLY`) on 2
    threads at half duty. Every key is a normal DH setting a player can change in Video Settings. The 8 GB heap stays
-   hard; the heap check is #2877. Reverses "Distant Horizons cut (30 Nov 2026)" above.
+   hard; the heap check is #2877. Reverses "Distant Horizons cut (30 Nov 2026)" above. Key names checked against
+   the file 3.4.1 writes (2026-12-09); the cap (agent default) is an LOD radius of 128 chunks (half DH's 256) and
+   vertical and horizontal quality at DH's LOW preset (its default is MEDIUM). Options were: (a) that cap; (b) DH's
+   defaults. Default applied: (a), raised only if the smooth-tour heap run shows room.
 2. **Seamless Ores** is Ian's "Universal Ores" (card). Look only; it must never move ore off the globe's table (#2878).
 3. **Vampirism and Werewolves are afflictions** (card): caught in play on top of any species, never a creation pick;
    their progress through our skills, their clans and hunters as factions, their looks through the one character
