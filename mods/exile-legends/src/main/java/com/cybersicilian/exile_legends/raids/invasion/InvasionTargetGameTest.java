@@ -7,8 +7,11 @@ import com.cybersicilian.exile_legends.raids.RaidTarget;
 import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -18,13 +21,16 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The later rosters' targets in a real server (#2978): the Gleaning's stores, the Hush's loudest block and the players
  * Storm Night and the Eclipse go for. Each runs in one call, so no other test's invasion moves the listening between.
+ * The machine test (#3039) needs Create in the run and passes without it.
  */
 @GameTestHolder(ExileLegends.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -79,6 +85,40 @@ public final class InvasionTargetGameTest {
             InvasionTargets.listen(null, BlockPos.ZERO);
         }
         helper.succeed();
+    }
+
+    /**
+     * A running Create machine is loud (#3039): a creative motor turning a shaft draws a loudest invasion, though Create
+     * plays its sounds only on the client, and it outshouts a footstep heard the same tick.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void aRunningMachineIsLoud(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("create")) {
+            helper.succeed();
+            return;
+        }
+        Block motor = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", "creative_motor"));
+        Block shaft = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", "shaft"));
+        BlockPos motorAt = new BlockPos(3, 2, 3), shaftAt = motorAt.east();
+        helper.setBlock(motorAt, motor.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST));
+        helper.setBlock(shaftAt, shaft.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1)), step = helper.absolutePos(new BlockPos(2, 2, 2));
+        java.util.Set<BlockPos> machine = java.util.Set.of(helper.absolutePos(motorAt), helper.absolutePos(shaftAt));
+        helper.startSequence().thenIdle(10).thenExecute(() -> {
+            ServerLevel level = helper.getLevel();
+            long now = level.getGameTime();
+            try {
+                helper.assertTrue(machine.contains(InvasionTargets.first(level, center, RaidTarget.LOUDEST)),
+                        "a loudest invasion first marches on the running machine");
+                InvasionTargets.listen(level, center);
+                InvasionTargets.heard(step, 0.15, now);
+                InvasionTargets.hearMachines(level, center);
+                helper.assertTrue(InvasionTargets.loud(now).map(machine::contains).orElse(false),
+                        "the machine outshouts a footstep");
+            } finally {
+                InvasionTargets.listen(null, BlockPos.ZERO);
+            }
+        }).thenSucceed();
     }
 
     /** With {@code players}, an invader's goal is the player nearest it, and it sets on one it sees close by. */

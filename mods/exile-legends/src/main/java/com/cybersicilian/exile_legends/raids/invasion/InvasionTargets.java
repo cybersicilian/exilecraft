@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_core.compat.KineticSpeed;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.raids.RaidTarget;
 import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
@@ -21,7 +22,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  * block heard in town (the Hush) and the players (Storm Night, the Eclipse). The first goal is picked when the invasion
  * begins; each check of the fight then moves it (the next stocked store, the latest loudest block) and each invader's
  * with it, and with {@code players} each invader goes for the player nearest it. Block sounds are heard only while an
- * invasion that listens is under way; nothing is scanned for sound.
+ * invasion that listens is under way. Create's machines make their noise on the client, so the server never hears them
+ * as sounds: instead each check of a listening invasion looks over the town's loaded chunks for turning kinetic blocks
+ * and hears each chunk's machines as one sound, louder the faster and the more of them turn ({@link #hum}, #3039).
  */
 public final class InvasionTargets {
     /** A block sound counts as the loudest for this many ticks (ten seconds), unless a louder one is heard. */
@@ -30,6 +33,8 @@ public final class InvasionTargets {
     static final double HEARD_REACH = RaidManager.AIR_RADIUS * 16;
     /** An invader within this many blocks of a player it can see sets on them. */
     static final double SET_ON = 16;
+    /** A chunk's turning machines are heard this loud for every so many RPM they turn, summed: one shaft at 64 RPM is 1. */
+    static final double RPM_PER_VOLUME = 64;
 
     /** The loudest block sound heard at the listening town: its place, volume and tick. */
     record Heard(long pos, double volume, long tick) {
@@ -49,7 +54,7 @@ public final class InvasionTargets {
     static BlockPos first(ServerLevel level, BlockPos center, RaidTarget target) {
         return switch (target) {
             case STORES -> store(level, center).orElse(center);
-            case LOUDEST -> loud(level.getGameTime()).orElse(center);
+            case LOUDEST -> loud(level.getGameTime()).or(() -> hum(level, center).map(h -> BlockPos.of(h.pos()))).orElse(center);
             case PLAYERS -> nearest(level, center, Vec3.atCenterOf(center)).map(ServerPlayer::blockPosition).orElse(center);
             default -> RaidManager.marchTarget(level, center, target);
         };
@@ -61,6 +66,7 @@ public final class InvasionTargets {
      */
     static BlockPos aim(ServerLevel level, InvasionData.Active a, RaidTarget target, BlockPos center, BlockPos goal) {
         listen(target == RaidTarget.LOUDEST ? level : null, center);
+        if (target == RaidTarget.LOUDEST) hearMachines(level, center);
         BlockPos next = switch (target) {
             case STORES -> stocked(level, goal) ? goal : store(level, center).orElse(goal);
             case LOUDEST -> loud(level.getGameTime()).orElse(goal);
@@ -105,6 +111,43 @@ public final class InvasionTargets {
         if (listenCenter == null || pos.distSqr(listenCenter) > HEARD_REACH * HEARD_REACH) return;
         Heard was = loudest;
         if (was == null || tick - was.tick() > LOUD_WINDOW || volume >= was.volume()) loudest = new Heard(pos.asLong(), volume, tick);
+    }
+
+    /** The town's running machines heard as one sound, at this tick, by the listening invasion (#3039). */
+    static void hearMachines(ServerLevel level, BlockPos center) {
+        hum(level, center).ifPresent(h -> heard(BlockPos.of(h.pos()), h.volume(), h.tick()));
+    }
+
+    /**
+     * The loudest chunk of turning Create machines within {@link RaidManager#AIR_RADIUS} loaded chunks of {@code center}:
+     * its kinetic blocks' RPM summed over {@link #RPM_PER_VOLUME}, heard at the fastest of them. Empty when nothing turns
+     * (and always without Create, as {@link KineticSpeed} reads zero).
+     */
+    static Optional<Heard> hum(ServerLevel level, BlockPos center) {
+        Heard best = null;
+        long tick = level.getGameTime();
+        int cx = center.getX() >> 4, cz = center.getZ() >> 4, r = RaidManager.AIR_RADIUS;
+        for (int x = cx - r; x <= cx + r; x++) {
+            for (int z = cz - r; z <= cz + r; z++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk == null) continue;
+                double sum = 0;
+                float top = 0;
+                BlockPos at = null;
+                for (BlockPos p : new ArrayList<>(chunk.getBlockEntities().keySet())) {
+                    float rpm = KineticSpeed.at(level, p);
+                    if (rpm <= 0) continue;
+                    sum += rpm;
+                    if (rpm > top) {
+                        top = rpm;
+                        at = p;
+                    }
+                }
+                double volume = sum / RPM_PER_VOLUME;
+                if (at != null && (best == null || volume > best.volume())) best = new Heard(at.asLong(), volume, tick);
+            }
+        }
+        return Optional.ofNullable(best);
     }
 
     /** The loudest block heard in the last {@link #LOUD_WINDOW} ticks, if any. */
