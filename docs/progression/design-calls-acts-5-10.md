@@ -85,3 +85,21 @@ bizzare, rifts erupting everywhere, etc." Direction page: [eldritch-end.md](eldr
   that grinds the rod (#683). When they land: the rod joins the laser arm's recipe, and sapphire glass takes the place
   of plain glass in `#oritech:laser_passthrough`, so a beam cuts ordinary glass and only a sapphire window lets it into
   a sealed room. This changes laser-power call 5 ("glass lets it through"); overturn it if plain glass should stay.
+
+## One place per act (#2289): default calls
+
+Ian kept "one place per ring"; these picks are defaults (2026-12-10) for him to overturn. The table is in
+[docs/biomes.md](../biomes.md#one-place-per-act-acts-5-to-9-2289).
+
+- **Each act's place is the one that holds that act's new things**, not the one that opens first: a ring opens all its
+  places at its first act. So Stonewood Barrens, built and full of Act 7 finds, is Act 9's place (the Sapper
+  Leviathan's Stall lies under it), and the Obsidian Flows take Act 7 (the Collapsed Kingdom, the tar pits).
+- **Act 5 is Smokewater Hollows**, not Tusk Steppe: both open at 5 with Act 5 gems; the Hollows' warm pools are the
+  more distinct verb, and the steppe keeps its Act 9 shaft. Two places at Act 5 stay, since cutting one would leave a hole.
+- **Act 6 is the Outwash Plain** (#1663), the trough's new content: its gravel bars carry worn pebbles of the Hardlands
+  mountains' Act 6 gems (alexandrite, imperial topaz, kunzite), a second road to them (README rule 13), beside its rock
+  flour. Built with #1663.
+- **Act 8 is Titan's Rest** (#1663): black opal moves from "Outlands deep caves" to the giants' opalised bones there, as
+  black opal grows in opalised fossils in the world (Lightning Ridge), and as the Barrens' opal comes from petrified wood.
+- **The Pilot, Act 9's resident, is found in the Stall** under Stonewood Barrens, since the resident pattern finds each
+  act's resident in its place.

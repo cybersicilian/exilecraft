@@ -90,8 +90,9 @@ Act 6 is the trough (41 rows per level against 94 and 48 beside it), so its thre
 - **Invasions at Acts 5, 7, 8 and 9** (#2287): 5 and 7 exist (Cinder Host, Smog Night); add the Eclipse at Act 8 and a
   second-wave roster at Act 9. No hangar musters, no other sky events.
 - **The Starwake** (#2288): Act 8's counter-biome spreading from the craters, on the Dissonance's spread code.
-- **One place per act** (#2289): the Hardlands and Outlands drafts assigned to Acts 5-9, each hosting its act's new
-  content.
+- **One place per act** (#2289, assigned 2026-12-10): Smokewater Hollows (5), the Outwash Plain (6), the Obsidian
+  Flows (7), Titan's Rest (8) and Stonewood Barrens (9), each hosting its act's new content (docs/biomes.md § One
+  place per act). The three unbuilt ones are #1663.
 
 ### 3. Act 10, after the redraft
 

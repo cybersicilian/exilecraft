@@ -178,6 +178,26 @@ pack animals as the biggest one. Wolves follow the herds.
 wood, banded inside. Palette: rust, cream, opal glints. Petrified wood (new) is a stone family with a wood grain, so
 it gets the full stone set; breaking a trunk's heart can give opal or agate specimens. Vultures, lizards.
 
+## One place per act: Acts 5 to 9 (#2289)
+
+Ian kept "one place per ring" (#533 call 1, 2026-12-05), so each of Acts 5 to 9 has one place on the map to go to for
+that act's new things, from the drafts above and #1663's (no biome is designed here). A ring opens all of its places
+at its first act (the Hardlands at 5, the Outlands at 7); the act a place is listed under is the act whose new content
+it holds, so a player comes back to it. The calls behind the picks are in
+[design-calls-acts-5-10.md](progression/design-calls-acts-5-10.md#one-place-per-act-2289-default-calls).
+
+| Act | Place | Ring | Built | What it hosts at that act |
+|---|---|---|---|---|
+| 5 | **Smokewater Hollows** | Hardlands | yes (#1659) | Kyanite and tanzanite (Act 5 gems, [gems.md](progression/gems.md)); Rimebloom, the ring's dye plant; snow leopards; warm pools where crops grow and fish bite all winter |
+| 6 | **Outwash Plain** | Hardlands | no (#1663) | Rock flour, the gem-cutter's polish; the plain lies under the Hardlands mountains, and its gravel bars carry worn pebbles of their Act 6 gems (alexandrite, imperial topaz, kunzite), a second road to them that needs no climb |
+| 7 | **Obsidian Flows** | Outlands | no (#1663) | Obsidian and lava-tube skylights; the Collapsed Kingdom (Act 7, the Possessed Paladin) in its volcanic ground; the tar pits microbiome (crude seeps, so Act 7's oil has a place) by the flows' edge |
+| 8 | **Titan's Rest** | Outlands | no (#1663) | Black opal (Act 8): the giants' bones lie opalised, and a bone broken with a pick may give a rough black opal, as opal comes from petrified wood in the Barrens |
+| 9 | **Stonewood Barrens** | Outlands | yes (#1659) | The Sapper Leviathan's Stall under it (Act 9, [bosses/13](bosses/13-sapper-leviathan.md)), and the Pilot, Act 9's resident, found there; its petrified wood, opal, red beryl and Ghostbriar open earlier, with the ring at Act 7 |
+
+Tusk Steppe opens at Act 5 too (its demantoid and charoite are Act 5 gems), and the Iron Harrier's shaft lies under
+it at Act 9. The three unbuilt places are built under #1663, and what they host is built with them: black opal's bone, the
+plain's gem pebbles and the Kingdom's place in the flows' biome list. Until then those finds keep their old homes.
+
 ## Foxfire Hollows: the glowing mushroom caves (built 2026-11-30)
 
 Ian (2026-11-30): "a glowing mushroom biome a la Terraria", as a deep cave biome that **replaces mushroom fields**, with

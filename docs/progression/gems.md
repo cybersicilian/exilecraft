@@ -89,7 +89,7 @@ _hydrated silica with play of colour._
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Fire Opal** `SiO2·nH2O (Fe)` | 4 | The Nether's basalt deltas | uncut gem | facet | Inferno | detonation on light weapons, Berserker's Fury on chestplates, fire damage on helmets | existing: `apotheosis:the_nether/inferno` |
 | **Opal** `SiO2·nH2O` | 7 | Stonewood Barrens petrified wood | `exile_core:rough_opal` | cabochon | Splendor | luck on armour; its XP bonus is dead (rule 8) and moves to Resonance | existing: `apotheosis:core/splendor` |
-| **Black Opal** `SiO2·nH2O (C)` | 8 | Outlands deep caves | uncut gem | cabochon | Sunder | hits make the target take more damage (Sundering) | data: `exile_tinkers:opal/black_opal` |
+| **Black Opal** `SiO2·nH2O (C)` | 8 | Titan's Rest: opalised giants' bones (Outlands deep caves until it is built) | uncut gem | cabochon | Sunder | hits make the target take more damage (Sundering) | data: `exile_tinkers:opal/black_opal` |
 
 ## Carbon
 

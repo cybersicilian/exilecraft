@@ -497,7 +497,7 @@ legendary_monsters,structure:legendary_monsters:warped_fungussus_nest,Warped Fun
 legendary_monsters,structure:legendary_monsters:frostbitten_temple,Frostbitten Temple,structure,5,Hardlands snow forests,,,,worldgen,datapack,,biome tag replaced,
 legendary_monsters,structure:legendary_monsters:skeletosaurus_nest,Skeletosaurus Nest,structure,5,Nether (mod's biomes),,,,keep,none,,,
 legendary_monsters,structure:legendary_monsters:soul_fortress_remains,Soul Fortress Remains,structure,6,Nether (mod's biomes),,,,keep,none,,,
-legendary_monsters,structure:legendary_monsters:collapsed_kingdom,Collapsed Kingdom,structure,7,Outlands (Terralith canyons and volcanics),,,,worldgen,datapack,,biome tag replaced,
+legendary_monsters,structure:legendary_monsters:collapsed_kingdom,Collapsed Kingdom,structure,7,Outlands (Terralith canyons and volcanics),,,,worldgen,datapack,,"biome tag replaced; Act 7's place is the Obsidian Flows (#2289), which joins the tag when built (#1663)",
 legendary_monsters,structure:legendary_monsters:ancient_tower_remains,Ancient Tower Remains,structure,8,the End (mod's biomes),,,,keep,none,,,
 legendary_monsters,structure:legendary_monsters:shulker_tower,Shulker Tower,structure,8,the End (mod's biomes),,,,keep,none,,,
 legendary_monsters,structure:legendary_monsters:space_station,Space Station,structure,8,the End (mod's biomes),,,,keep,none,,,

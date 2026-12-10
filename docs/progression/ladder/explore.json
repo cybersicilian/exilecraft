@@ -76,7 +76,8 @@
         "goety:places",
         "betteroceanmonuments:monuments"
       ],
-      "status": "built"
+      "status": "built",
+      "notes": "Place: Smokewater Hollows (Hardlands), docs/biomes.md, #2289."
     },
     "6": {
       "verb": "Pass the Warden: the ancient city's portal, opened with the Heart of the Deep, leads into the Otherside.",
@@ -86,7 +87,8 @@
         "deeperdarker:otherside",
         "mr_dungeons_andtavernsancientcityoverhaul:ancient_city"
       ],
-      "status": "built"
+      "status": "built",
+      "notes": "Place: the Outwash Plain (Hardlands, #1663), docs/biomes.md, #2289."
     },
     "7": {
       "verb": "Enter a dungeon realm: the blood school's rituals open the Demon Realm's Antechamber and Endless Realm, and the Lost Castle in the Outlands heralds the End.",
@@ -97,7 +99,8 @@
         "tlc:castle",
         "betterfortresses:fortresses"
       ],
-      "status": "built"
+      "status": "built",
+      "notes": "Place: the Obsidian Flows (Outlands, #1663), docs/biomes.md, #2289."
     },
     "8": {
       "verb": "Cross the End: the main island, the outer End's broken islands and their citadels, and asteroid missions that bring back space matter.",
@@ -110,7 +113,8 @@
         "mes:end_structures",
         "celestech:space"
       ],
-      "status": "built"
+      "status": "built",
+      "notes": "Place: Titan's Rest (Outlands, #1663), docs/biomes.md, #2289."
     },
     "9": {
       "verb": "Land on the Moon: orbit and the Moon's seven biomes, reached by rocket.",
@@ -121,7 +125,7 @@
       ],
       "status": "wired",
       "issue": "#943",
-      "notes": "The places exist; the Moon's ores, structures and loot (a reason to land) are owed."
+      "notes": "The places exist; the Moon's ores, structures and loot (a reason to land) are owed. Place on Earth: Stonewood Barrens (Outlands), docs/biomes.md, #2289."
     },
     "10": {
       "verb": "Explore the four Reaches: Nether-sized dimensions in any order, each with its own hazard, signature verb, exotic, citadel and boss key.",
