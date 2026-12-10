@@ -1225,6 +1225,12 @@
       "Passeriformes",
       "Fringillidae"
     ],
+    "Fulgurisuga": [
+      "Sidera",
+      "Astrozoa",
+      "Hirudiniformes",
+      "Fulgurisugidae"
+    ],
     "Fungilepus": [
       "Animalia",
       "Mammalia",
@@ -1944,6 +1950,12 @@
       "Mammalia",
       "Rodentia",
       "Muridae"
+    ],
+    "Muristella": [
+      "Sidera",
+      "Astrozoa",
+      "Muristelliformes",
+      "Muristellidae"
     ],
     "Musca": [
       "Animalia",
@@ -2875,12 +2887,6 @@
       "Ornithischia",
       "Stegosauridae"
     ],
-    "Stellicustos": [
-      "Sidera",
-      "Astrozoa",
-      "Custodes",
-      "Stellicustodidae"
-    ],
     "Sternutosaurus": [
       "Animalia",
       "Reptilia",
@@ -3749,7 +3755,6 @@
     "celestech:combat_drone": "Machinula bellica",
     "celestech:stellar_alien": "Advena stellaris",
     "celestisynth:traverser": "Sanguiviator cautus",
-    "celestisynth:veilguard": "Stellicustos velatus",
     "clay:horse/cake": "Golemus hippoformis",
     "clay:horse/carrot": "Golemus hippoformis",
     "clay:horse/clay": "Golemus hippoformis",
@@ -3906,6 +3911,8 @@
     "exile_legends:wayfarer": "Homo sapiens",
     "exile_scp:carbuncle": "Carbunculus pendens",
     "exile_scp:composer": "Cantor susurrans",
+    "exile_scp:pest": "Muristella ruderalis",
+    "exile_scp:power_leech": "Fulgurisuga sitiens",
     "exile_wilderness:cicada": "Lyristes plebejus",
     "exile_wilderness:crane": "Grus grus",
     "exile_wilderness:cricket": "Gryllus campestris",

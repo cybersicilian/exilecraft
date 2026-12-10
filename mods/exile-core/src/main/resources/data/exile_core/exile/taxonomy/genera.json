@@ -1901,6 +1901,12 @@
     "Passeriformes",
     "Fringillidae"
   ],
+  "Fulgurisuga": [
+    "Sidera",
+    "Astrozoa",
+    "Hirudiniformes",
+    "Fulgurisugidae"
+  ],
   "Fumixylon": [
     "Plantae",
     "Magnoliopsida",
@@ -3058,6 +3064,12 @@
     "Mammalia",
     "Rodentia",
     "Muridae"
+  ],
+  "Muristella": [
+    "Sidera",
+    "Astrozoa",
+    "Muristelliformes",
+    "Muristellidae"
   ],
   "Murraya": [
     "Plantae",

@@ -8,7 +8,6 @@ import org.thecelestialworkshop.celestisynth.client.models.entity.projectile.Sol
 import org.thecelestialworkshop.celestisynth.client.particles.*;
 import org.thecelestialworkshop.celestisynth.client.renderers.entity.mob.StarMonolithRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.entity.mob.TraverserRenderer;
-import org.thecelestialworkshop.celestisynth.client.renderers.entity.mob.VeilguardRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.entity.projectile.*;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.CSEffectEntityRenderer;
 import org.thecelestialworkshop.celestisynth.client.renderers.misc.NullRenderer;
@@ -28,7 +27,6 @@ public class CSClientSetupEvents {
     @SubscribeEvent
     public static void onRegisterRenderersEvent(final EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(CSEntityTypes.TRAVERSER.get(), TraverserRenderer::new);
-        event.registerEntityRenderer(CSEntityTypes.VEILGUARD.get(), VeilguardRenderer::new);
         event.registerEntityRenderer(CSEntityTypes.CS_EFFECT.get(), CSEffectEntityRenderer::new);
         event.registerEntityRenderer(CSEntityTypes.CRESCENTIA_RANGED.get(), NullRenderer::new);
         event.registerEntityRenderer(CSEntityTypes.BREEZEBREAKER_TORNADO.get(), NullRenderer::new);

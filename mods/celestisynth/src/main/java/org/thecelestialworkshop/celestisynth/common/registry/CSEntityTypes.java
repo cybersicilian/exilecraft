@@ -5,7 +5,6 @@ import org.thecelestialworkshop.celestisynth.common.entity.base.CSEffectEntity;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.RainfallTurret;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.StarMonolith;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.natural.Traverser;
-import org.thecelestialworkshop.celestisynth.common.entity.mob.natural.Veilguard;
 import org.thecelestialworkshop.celestisynth.common.entity.projectile.*;
 import org.thecelestialworkshop.celestisynth.common.entity.skillcast.*;
 import net.minecraft.world.entity.Entity;
@@ -21,9 +20,6 @@ public class CSEntityTypes {
 
     public static final DeferredHolder<EntityType<?>, EntityType<Traverser>> TRAVERSER = ENTITY_TYPES.register("traverser", () -> EntityType.Builder.of(Traverser::new, MobCategory.MONSTER)
             .sized(1F, 2F).clientTrackingRange(64).build(Celestisynth.prefix("traverser").toString()));
-
-    public static final DeferredHolder<EntityType<?>, EntityType<Veilguard>> VEILGUARD = ENTITY_TYPES.register("veilguard", () -> EntityType.Builder.of(Veilguard::new, MobCategory.MONSTER)
-            .sized(1.8F, 4F).clientTrackingRange(64).build(Celestisynth.prefix("veilguard").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<CSEffectEntity>> CS_EFFECT = ENTITY_TYPES.register("cs_effect", () -> EntityType.Builder.of(CSEffectEntity::new, MobCategory.MISC)
             .sized(0.5F, 0.5F).clientTrackingRange(64).build(Celestisynth.prefix("cs_effect").toString())

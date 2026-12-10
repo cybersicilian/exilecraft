@@ -13,7 +13,6 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.RainfallTurret;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.misc.StarMonolith;
 import org.thecelestialworkshop.celestisynth.common.entity.mob.natural.Traverser;
-import org.thecelestialworkshop.celestisynth.common.entity.mob.natural.Veilguard;
 import org.thecelestialworkshop.celestisynth.common.registry.CSEntityTypes;
 import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
 
@@ -45,7 +44,6 @@ public class CSCommonSetupEvents {
             event.put(CSEntityTypes.RAINFALL_TURRET.get(), RainfallTurret.createAttributes().build());
             event.put(CSEntityTypes.STAR_MONOLITH.get(), StarMonolith.createAttributes().build());
             event.put(CSEntityTypes.TRAVERSER.get(), Traverser.createAttributes().build());
-            event.put(CSEntityTypes.VEILGUARD.get(), Veilguard.createAttributes().build());
         }
     }
 }
