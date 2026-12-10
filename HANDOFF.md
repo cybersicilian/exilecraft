@@ -309,7 +309,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
-- `@SubscribeEvent` methods on a class registered with `EVENT_BUS.register(SomeClass.class)` (or `@EventBusSubscriber`) must be `public static`: the bus finds them with `getMethods()`, so a package-private one is silently never called. That is why forging never heated or laid metal on an anvil until 2026-12-10 (ForgeEvents); ApothBridge, ForgedTools, WildClient, FogOfWar and TacticalView had the same slip.
+- Action-bar text never shows: Core's `mixin/ActionBarMixin` cancels `Gui.setOverlayMessage` for every mod, so `displayClientMessage(..., true)` is silently dropped. Report through `cue.Cue` (no/want/show/glance/done). Forging sent all its feedback that way, which is why heating and refused hammer blows looked like nothing happened (fixed 2026-12-10); other mods still do it, see the open issue on action-bar leftovers.
+- Forge heat comes from `exile/forging/heat_sources.json` and Core's shared `heat/Heat.at` (kiln hatches, Core's blast furnace), whichever is hotter. A new heat-giving block should implement `Heat.Source` or carry an `#exile_core:heat/<rung>` tag rather than a forging row.
+- NeoForge's bus (8.0.x) does register package-private static `@SubscribeEvent` methods (getDeclaredMethods plus privateLookupIn), so `public` is style, not a fix.
 
 - Weather: with WS&T loaded `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#481). WS&T loads in Core's GameTests only with `-PwithWeather2`. Tests in a batch run side by side: one FakePlayer profile each.
 - Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).

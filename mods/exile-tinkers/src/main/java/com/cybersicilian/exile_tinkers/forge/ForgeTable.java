@@ -14,6 +14,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -23,6 +24,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -253,6 +255,20 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
 
     public static Optional<Part> part(ResourceLocation id) {
         return parts.stream().filter(p -> p.id().equals(id)).findFirst();
+    }
+
+    /**
+     * The heat at a block: the hotter of this table's rows and Exile Core's shared heat query
+     * ({@link com.cybersicilian.exile_core.heat.Heat#at}), so a lit kiln hatch or a blast furnace at white heats metal
+     * too, as every other cook over a block does.
+     */
+    public static Optional<HeatLevel> heatAt(Level level, BlockPos pos, BlockState state) {
+        Optional<HeatLevel> own = heatAt(state);
+        Optional<HeatLevel> shared = com.cybersicilian.exile_core.heat.Heat.at(level, pos);
+        if (own.isEmpty()) {
+            return shared;
+        }
+        return shared.filter(s -> s.compareTo(own.get()) > 0).or(() -> own);
     }
 
     public static Optional<HeatLevel> heatAt(BlockState state) {
