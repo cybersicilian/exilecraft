@@ -173,7 +173,8 @@
     "create.BeltDriveRenderMixin",
     "jei.StartEventObserverHoldMixin",
     "jei.farmersdelight.CuttingRegistrationMixin",
-    "jei.farmersdelight.CuttingToolIngredientMixin"
+    "jei.farmersdelight.CuttingToolIngredientMixin",
+    "accessories.client.AccessoryDyeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

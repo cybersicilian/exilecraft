@@ -88,6 +88,15 @@ public final class DyedBuffers implements MultiBufferSource {
         return d == null ? buffer : new DyedBuffers(buffer, d, pose, bottom, top);
     }
 
+    /**
+     * The buffer a worn piece draws through in {@code dye}, in the wearer's model space as a render layer has it (an
+     * Accessories piece with a model of its own, #3181): a blend runs feet to the top of the head. Empty or no dye:
+     * {@code buffer} as it is.
+     */
+    public static MultiBufferSource worn(MultiBufferSource buffer, PoseStack pose, ItemStack dye, @Nullable LivingEntity wearer) {
+        return whole(buffer, pose, dye, wearer, BODY_BOTTOM, BODY_TOP);
+    }
+
     private static MultiBufferSource wrap(MultiBufferSource buffer, PoseStack pose, LivingEntity wearer, Place row, float bottom, float top) {
         if (!(wearer instanceof Player p)) return buffer;
         ItemStack stack = Dyes.dye(p, row);
