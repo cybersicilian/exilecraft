@@ -4572,7 +4572,7 @@
     "act": 1
   },
   "decocraft:cash_register": {
-    "category": "decor",
+    "category": "register",
     "value": 1,
     "room": "any",
     "act": 1
@@ -8064,103 +8064,103 @@
     "act": 1
   },
   "decocraft:display_counter_bottom_ebony": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_bottom_oak": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_bottom_palm": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_bottom_spruce": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_bottom_white": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_cookies": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_doughnuts": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_icecream_1": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_icecream_2": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_icecream_3": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_pastries": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_pie": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_pie_slices": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_pizza": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_popsicles_1": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_popsicles_2": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:display_counter_top_popsicles_3": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
@@ -18882,7 +18882,7 @@
     "act": 1
   },
   "decocraft:sunglass_display": {
-    "category": "decor",
+    "category": "display",
     "value": 1,
     "room": "any",
     "act": 1
@@ -20574,7 +20574,7 @@
     "act": 1
   },
   "decocraft:vintage_cash_register": {
-    "category": "decor",
+    "category": "register",
     "value": 1,
     "room": "any",
     "act": 1

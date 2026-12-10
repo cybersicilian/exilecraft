@@ -96,97 +96,97 @@
     "act": 0
   },
   "create:white_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:orange_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:magenta_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:light_blue_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:yellow_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:lime_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:pink_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:gray_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:light_gray_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:cyan_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:purple_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:blue_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:brown_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:green_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:red_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
   },
   "create:black_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -216,7 +216,7 @@
     "act": 1
   },
   "create:amber_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -246,7 +246,7 @@
     "act": 1
   },
   "create:aqua_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -270,7 +270,7 @@
     "act": 1
   },
   "create:beige_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -360,7 +360,7 @@
     "act": 1
   },
   "create:coral_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -402,7 +402,7 @@
     "act": 1
   },
   "create:forest_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -426,7 +426,7 @@
     "act": 1
   },
   "create:ginger_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -486,7 +486,7 @@
     "act": 1
   },
   "create:indigo_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -582,7 +582,7 @@
     "act": 1
   },
   "create:maroon_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -606,7 +606,7 @@
     "act": 1
   },
   "create:mint_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -630,7 +630,7 @@
     "act": 1
   },
   "create:navy_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -660,7 +660,7 @@
     "act": 1
   },
   "create:olive_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -750,7 +750,7 @@
     "act": 1
   },
   "create:rose_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -774,7 +774,7 @@
     "act": 1
   },
   "create:slate_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -798,7 +798,7 @@
     "act": 1
   },
   "create:tan_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -822,7 +822,7 @@
     "act": 1
   },
   "create:teal_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2
@@ -846,7 +846,7 @@
     "act": 1
   },
   "create:verdant_toolbox": {
-    "category": "storage",
+    "category": "tool_rack",
     "value": 3,
     "room": "workshop",
     "act": 2

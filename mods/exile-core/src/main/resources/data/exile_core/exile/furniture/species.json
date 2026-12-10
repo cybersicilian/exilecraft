@@ -4,16 +4,16 @@
   "species:hopelight": {"category": "lamp", "value": 2, "room": "any", "act": 2},
   "species:speclight": {"category": "lamp", "value": 1, "room": "any", "act": 2},
   "species:chaindelier": {"category": "lamp", "value": 4, "room": "any", "act": 2},
-  "species:wicked_candle": {"category": "lamp", "value": 2, "room": "any", "act": 2},
-  "species:wicked_wall_candle": {"category": "lamp", "value": 2, "room": "any", "act": 1},
+  "species:wicked_candle": {"category": "candle", "value": 2, "room": "any", "act": 2},
+  "species:wicked_wall_candle": {"category": "candle", "value": 2, "room": "any", "act": 1},
   "species:ghoul_head": {"category": "trophy", "value": 3, "room": "any", "act": 2},
   "species:ghoul_wall_head": {"category": "trophy", "value": 3, "room": "any", "act": 1},
   "species:bewereager_head": {"category": "trophy", "value": 3, "room": "any", "act": 2},
   "species:bewereager_wall_head": {"category": "trophy", "value": 3, "room": "any", "act": 1},
   "species:quake_head": {"category": "trophy", "value": 4, "room": "any", "act": 2},
   "species:quake_wall_head": {"category": "trophy", "value": 4, "room": "any", "act": 2},
-  "species:goober_fossil_mount": {"category": "trophy", "value": 5, "room": "museum", "act": 1},
-  "species:springling_fossil_mount": {"category": "trophy", "value": 5, "room": "museum", "act": 1},
-  "species:cruncher_fossil_mount": {"category": "trophy", "value": 5, "room": "museum", "act": 1},
-  "species:sniffer_fossil_mount": {"category": "trophy", "value": 5, "room": "museum", "act": 1}
+  "species:goober_fossil_mount": {"category": "fossil", "value": 5, "room": "museum", "act": 1},
+  "species:springling_fossil_mount": {"category": "fossil", "value": 5, "room": "museum", "act": 1},
+  "species:cruncher_fossil_mount": {"category": "fossil", "value": 5, "room": "museum", "act": 1},
+  "species:sniffer_fossil_mount": {"category": "fossil", "value": 5, "room": "museum", "act": 1}
 }

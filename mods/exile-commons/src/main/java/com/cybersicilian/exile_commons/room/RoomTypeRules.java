@@ -52,14 +52,17 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.KITCHEN, Map.of("stove", 4.0, "counter", 1.0, "food_storage", 1.5, "sink", 1.5));
         FURNITURE.put(RoomType.TAVERN, Map.of("seat", 0.75, "table", 1.5, "barrel", 1.5, "bar", 3.0));
         FURNITURE.put(RoomType.WORKSHOP, Map.of("tool_rack", 1.5, "workbench", 2.0, "anvil", 3.0));
-        FURNITURE.put(RoomType.FARMHOUSE, Map.of("composter", 3.0, "trough", 3.0, "seed_storage", 1.0));
+        FURNITURE.put(RoomType.FARMHOUSE, Map.of("composter", 3.0, "trough", 3.0));
         FURNITURE.put(RoomType.STOREHOUSE, Map.of("storage", 1.0, "crate", 1.0));
         FURNITURE.put(RoomType.SHOP, Map.of("counter", 2.0, "display", 2.5, "register", 3.0));
         // Categories are Exile Core's furniture table vocabulary (data/<ns>/exile/furniture/*.json); Commons adds its
-        // own in data/exile_commons/exile/furniture/commons.json. Work blocks are only blocks with a block entity
+        // own in data/exile_commons/exile/furniture/commons.json. Every category weighed here is carried by at least one
+        // row (#3055): wardrobes, larders (kitchen cabinets), Brewery's barrels and bar, toolboxes, crates, displays and
+        // tills, altars, basins, the armory's racks and stands, the brew shelf, fish mounts, fossils, photographs. Work blocks are only blocks with a block entity
         // (Core's RoomSummaries), so anvils and composters count as furniture, not work blocks.
         FURNITURE.put(RoomType.STUDY, Map.of("desk", 3.0, "shelf", 1.0));
-        FURNITURE.put(RoomType.SHRINE, Map.of("altar", 4.0, "resonance_lamp", 3.0, "candle", 0.5));
+        // Resonance shows through its work blocks (WORK below): no placeable lamp carries it (#3055).
+        FURNITURE.put(RoomType.SHRINE, Map.of("altar", 4.0, "candle", 0.5));
         FURNITURE.put(RoomType.CLINIC, Map.of("basin", 3.0, "flask_shelf", 3.0, "bed", 0.75));
         FURNITURE.put(RoomType.GUARDHOUSE, Map.of("weapon_rack", 3.0, "armor_stand", 2.0, "bed", 0.5));
         FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5, "trophy", 0.5, "town_ledger", 10.0));

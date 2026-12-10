@@ -1,30 +1,30 @@
 {
   "brewery:bar_counter": {
-    "category": "counter",
+    "category": "bar",
     "value": 3,
     "room": "kitchen",
     "act": 0
   },
   "brewery:barrel_head_right": {
-    "category": "storage",
+    "category": "barrel",
     "value": 2,
     "room": "any",
     "act": 0
   },
   "brewery:barrel_main": {
-    "category": "storage",
+    "category": "barrel",
     "value": 2,
     "room": "any",
     "act": 0
   },
   "brewery:barrel_main_head": {
-    "category": "storage",
+    "category": "barrel",
     "value": 2,
     "room": "any",
     "act": 0
   },
   "brewery:barrel_right": {
-    "category": "storage",
+    "category": "barrel",
     "value": 2,
     "room": "any",
     "act": 0

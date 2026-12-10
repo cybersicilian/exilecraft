@@ -24,7 +24,7 @@
     "act": 2
   },
   "furniture:acacia_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -96,7 +96,7 @@
     "act": 2
   },
   "furniture:aspen_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -138,7 +138,7 @@
     "act": 2
   },
   "furniture:baobab_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -168,7 +168,7 @@
     "act": 2
   },
   "furniture:birch_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -216,7 +216,7 @@
     "act": 2
   },
   "furniture:cactus_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -246,7 +246,7 @@
     "act": 2
   },
   "furniture:cherry_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -288,7 +288,7 @@
     "act": 2
   },
   "furniture:chestnut_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -330,7 +330,7 @@
     "act": 2
   },
   "furniture:cypress_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -372,7 +372,7 @@
     "act": 2
   },
   "furniture:dark_cherry_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 2
@@ -402,7 +402,7 @@
     "act": 2
   },
   "furniture:dark_oak_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -444,7 +444,7 @@
     "act": 2
   },
   "furniture:ebony_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -486,7 +486,7 @@
     "act": 2
   },
   "furniture:fan_palm_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -528,7 +528,7 @@
     "act": 2
   },
   "furniture:fir_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -558,7 +558,7 @@
     "act": 2
   },
   "furniture:jungle_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -750,7 +750,7 @@
     "act": 2
   },
   "furniture:larch_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -780,7 +780,7 @@
     "act": 2
   },
   "furniture:mangrove_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -810,7 +810,7 @@
     "act": 2
   },
   "furniture:oak_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -852,7 +852,7 @@
     "act": 2
   },
   "furniture:palm_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -1020,7 +1020,7 @@
     "act": 2
   },
   "furniture:spruce_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -1080,7 +1080,7 @@
     "act": 2
   },
   "furniture:swamp_cypress_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0
@@ -1122,7 +1122,7 @@
     "act": 2
   },
   "furniture:swamp_oak_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 0

@@ -50,7 +50,11 @@ final class HomePlan {
             Map.entry("meeting_table", "table"), Map.entry("trading_post", "counter"), Map.entry("town_ledger", "desk"),
             Map.entry("command_post", "desk"), Map.entry("coffin", "grave"), Map.entry("headstone", "grave"),
             Map.entry("tableware", "pot"), Map.entry("trough", "storage"), Map.entry("composter", "storage"),
-            Map.entry("carving", "trophy"), Map.entry("photo", "picture"), Map.entry("fish_mount", "trophy"), Map.entry("fossil", "trophy"));
+            Map.entry("carving", "trophy"), Map.entry("photo", "picture"), Map.entry("fish_mount", "trophy"), Map.entry("fossil", "trophy"),
+            Map.entry("wardrobe", "storage"), Map.entry("food_storage", "storage"), Map.entry("barrel", "storage"),
+            Map.entry("crate", "storage"), Map.entry("bar", "counter"), Map.entry("register", "counter"), Map.entry("display", "shelf"),
+            Map.entry("flask_shelf", "shelf"), Map.entry("altar", "table"), Map.entry("basin", "sink"),
+            Map.entry("weapon_rack", "workbench"), Map.entry("armor_stand", "trophy"), Map.entry("candle", "lamp"));
     private static final Set<String> DRAWN = Set.of("bed", "seat", "table", "counter", "stove", "sink", "storage", "shelf", "desk",
             "workbench", "lamp", "pot", "plant", "picture", "rug", "banner", "trophy", "decor", "grave", "toilet");
 

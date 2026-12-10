@@ -534,7 +534,7 @@
     "act": 0
   },
   "dustydecorations:vintage_cash_register": {
-    "category": "storage",
+    "category": "register",
     "value": 2,
     "room": "any",
     "act": 2

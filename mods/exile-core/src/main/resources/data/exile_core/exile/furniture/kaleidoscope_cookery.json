@@ -64,5 +64,11 @@
     "value": 4,
     "room": "any",
     "act": 4
+  },
+  "kaleidoscope_cookery:enamel_basin": {
+    "category": "basin",
+    "value": 2,
+    "room": "any",
+    "act": 2
   }
 }

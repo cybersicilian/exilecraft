@@ -58,5 +58,11 @@
     "value": 3,
     "room": "market_hall",
     "act": 1
+  },
+  "animal_feeding_trough:feeding_trough": {
+    "category": "trough",
+    "value": 3,
+    "room": "farmhouse",
+    "act": 0
   }
 }

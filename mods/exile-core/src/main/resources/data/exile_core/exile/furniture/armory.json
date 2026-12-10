@@ -1,0 +1,8 @@
+{
+  "_comment": "The armory and the brew shelf (StorageRegistry, #389) as furniture, so a guardhouse counts its racks and stands and a clinic its brews (#3055). minecraft:armor_stand is an entity type, read like hung decor (world/LevelBlockGrid.hung) in the cell it stands in.",
+  "exile_core:weapon_rack": {"category": "weapon_rack", "value": 3, "room": "any", "act": 0},
+  "exile_core:arrow_rack": {"category": "weapon_rack", "value": 2, "room": "any", "act": 0},
+  "exile_core:armour_rack": {"category": "armor_stand", "value": 3, "room": "any", "act": 0},
+  "minecraft:armor_stand": {"category": "armor_stand", "value": 2, "room": "any", "act": 0},
+  "exile_core:brew_shelf": {"category": "flask_shelf", "value": 3, "room": "any", "act": 0}
+}

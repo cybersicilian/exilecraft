@@ -1,6 +1,6 @@
 {
   "tide:fish_display": {
-    "category": "trophy",
+    "category": "fish_mount",
     "value": 6,
     "room": "any",
     "act": 7

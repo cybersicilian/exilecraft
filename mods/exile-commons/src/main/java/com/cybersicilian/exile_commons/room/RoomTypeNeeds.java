@@ -46,7 +46,7 @@ public final class RoomTypeNeeds {
         NEEDS.put(RoomType.STOREHOUSE, List.of(n("storage_3", r -> r.count("storage") + r.count("crate") >= 3)));
         NEEDS.put(RoomType.SHOP, List.of(count("counter", 1), n("display", r -> r.count("display") + r.count("register") > 0)));
         NEEDS.put(RoomType.STUDY, List.of(n("desk", r -> r.count("desk") > 0 || r.hasAnyWork("lectern")), count("shelf", 1)));
-        NEEDS.put(RoomType.SHRINE, List.of(n("altar", r -> r.count("altar") + r.count("resonance_lamp") > 0)));
+        NEEDS.put(RoomType.SHRINE, List.of(count("altar", 1)));
         NEEDS.put(RoomType.CLINIC, List.of(n("basin", r -> r.count("basin") + r.count("flask_shelf") > 0), count("bed", 1)));
         NEEDS.put(RoomType.GUARDHOUSE, List.of(count("weapon_rack", 1), count("armor_stand", 1)));
         NEEDS.put(RoomType.TOWN_HALL, List.of(n("town_ledger", r -> r.count("town_ledger") > 0 || r.has("exile_commons:town_ledger")),

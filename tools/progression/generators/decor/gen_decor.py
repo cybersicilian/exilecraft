@@ -254,8 +254,8 @@ row(m, "loot:mcwfurnitures:blocks/light_gray_*", 1, "Block drop", "loot", kind="
     notes="Fixed: the light gray chaise and couch dropped the light blue one")
 # furniture rows for every kept piece
 mf = json.load(open(f"{FURN}/mcwfurnitures.json"))
-CAT = {"wardrobe": ("storage", 5, "bedroom"), "modern_wardrobe": ("storage", 5, "bedroom"),
-       "double_wardrobe": ("storage", 5, "bedroom"), "bookshelf": ("shelf", 4, "study"),
+CAT = {"wardrobe": ("wardrobe", 5, "bedroom"), "modern_wardrobe": ("wardrobe", 5, "bedroom"),
+       "double_wardrobe": ("wardrobe", 5, "bedroom"), "bookshelf": ("shelf", 4, "study"),
        "bookshelf_cupboard": ("shelf", 4, "study"), "bookshelf_drawer": ("shelf", 4, "study"),
        "lower_bookshelf_drawer": ("shelf", 4, "study"), "coffee_table": ("table", 4, "any"),
        "glass_table": ("table", 5, "any"), "kitchen_sink": ("sink", 5, "kitchen")}

@@ -1260,7 +1260,7 @@
     "act": 2
   },
   "handcrafted:pufferfish_trophy": {
-    "category": "trophy",
+    "category": "fish_mount",
     "value": 6,
     "room": "any",
     "act": 2
@@ -1296,7 +1296,7 @@
     "act": 2
   },
   "handcrafted:tropical_fish_trophy": {
-    "category": "trophy",
+    "category": "fish_mount",
     "value": 6,
     "room": "any",
     "act": 2

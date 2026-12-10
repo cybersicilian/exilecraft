@@ -1,180 +1,180 @@
 {
   "mcwfurnitures:oak_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:oak_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:oak_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:spruce_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:spruce_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:spruce_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:birch_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:birch_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:birch_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:jungle_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:jungle_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:jungle_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:acacia_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:acacia_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:acacia_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:dark_oak_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:dark_oak_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:dark_oak_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:mangrove_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:mangrove_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:mangrove_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:cherry_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:cherry_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:cherry_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:crimson_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
   },
   "mcwfurnitures:crimson_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
   },
   "mcwfurnitures:crimson_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
   },
   "mcwfurnitures:warped_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
   },
   "mcwfurnitures:warped_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
   },
   "mcwfurnitures:warped_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
@@ -612,7 +612,7 @@
     "act": 1
   },
   "mcwfurnitures:stripped_acacia_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -636,13 +636,13 @@
     "act": 1
   },
   "mcwfurnitures:stripped_acacia_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:stripped_acacia_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -672,7 +672,7 @@
     "act": 1
   },
   "mcwfurnitures:stripped_birch_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -696,13 +696,13 @@
     "act": 1
   },
   "mcwfurnitures:stripped_birch_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:stripped_birch_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -732,7 +732,7 @@
     "act": 1
   },
   "mcwfurnitures:stripped_cherry_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -756,13 +756,13 @@
     "act": 1
   },
   "mcwfurnitures:stripped_cherry_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:stripped_cherry_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -792,7 +792,7 @@
     "act": 4
   },
   "mcwfurnitures:stripped_crimson_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
@@ -816,13 +816,13 @@
     "act": 4
   },
   "mcwfurnitures:stripped_crimson_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
   },
   "mcwfurnitures:stripped_crimson_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
@@ -852,7 +852,7 @@
     "act": 1
   },
   "mcwfurnitures:stripped_dark_oak_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -876,13 +876,13 @@
     "act": 1
   },
   "mcwfurnitures:stripped_dark_oak_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:stripped_dark_oak_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -912,7 +912,7 @@
     "act": 1
   },
   "mcwfurnitures:stripped_jungle_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -936,13 +936,13 @@
     "act": 1
   },
   "mcwfurnitures:stripped_jungle_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:stripped_jungle_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -972,7 +972,7 @@
     "act": 1
   },
   "mcwfurnitures:stripped_mangrove_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -996,13 +996,13 @@
     "act": 1
   },
   "mcwfurnitures:stripped_mangrove_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:stripped_mangrove_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -1032,7 +1032,7 @@
     "act": 1
   },
   "mcwfurnitures:stripped_oak_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -1056,13 +1056,13 @@
     "act": 1
   },
   "mcwfurnitures:stripped_oak_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:stripped_oak_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -1092,7 +1092,7 @@
     "act": 1
   },
   "mcwfurnitures:stripped_spruce_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -1116,13 +1116,13 @@
     "act": 1
   },
   "mcwfurnitures:stripped_spruce_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "mcwfurnitures:stripped_spruce_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
@@ -1152,7 +1152,7 @@
     "act": 4
   },
   "mcwfurnitures:stripped_warped_double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
@@ -1176,13 +1176,13 @@
     "act": 4
   },
   "mcwfurnitures:stripped_warped_modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
   },
   "mcwfurnitures:stripped_warped_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 4
@@ -1206,13 +1206,13 @@
     "act": 1
   },
   "#mcwfurnitures:modern_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1
   },
   "#mcwfurnitures:double_wardrobe": {
-    "category": "storage",
+    "category": "wardrobe",
     "value": 5,
     "room": "bedroom",
     "act": 1

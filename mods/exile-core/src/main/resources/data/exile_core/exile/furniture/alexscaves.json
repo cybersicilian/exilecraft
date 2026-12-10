@@ -60,7 +60,7 @@
     "act": 6
   },
   "alexscaves:abyssal_altar": {
-    "category": "decor",
+    "category": "altar",
     "value": 2,
     "room": "any",
     "act": 4

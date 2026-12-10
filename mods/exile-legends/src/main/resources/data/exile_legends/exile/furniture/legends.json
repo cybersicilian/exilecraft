@@ -31,7 +31,7 @@
     "act": 1
   },
   "exile_legends:display_case": {
-    "category": "shelf",
+    "category": "display",
     "value": 2,
     "room": "any",
     "act": 1

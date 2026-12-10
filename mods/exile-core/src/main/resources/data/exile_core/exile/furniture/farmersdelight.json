@@ -24,67 +24,67 @@
     "act": 1
   },
   "farmersdelight:oak_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:spruce_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:birch_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:jungle_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:acacia_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:dark_oak_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:mangrove_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:cherry_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:bamboo_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:crimson_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
   },
   "farmersdelight:warped_cabinet": {
-    "category": "storage",
+    "category": "food_storage",
     "value": 4,
     "room": "kitchen",
     "act": 1
