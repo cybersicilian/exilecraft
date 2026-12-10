@@ -168,6 +168,8 @@ dependencies {
         localRuntime project(':exile-frontier')
     // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
     localRuntime project(':monster-expansion')
+        // ...and Exile Ramps, which Frontier also requires (#2921).
+        localRuntime project(':exile-ramps')
         localRuntime 'maven.modrinth:immersive-portals-neoforge:HbBv6YVB'
         localRuntime 'maven.modrinth:cloth-config:izKINKFg'
     }
