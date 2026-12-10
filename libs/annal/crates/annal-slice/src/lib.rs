@@ -36,6 +36,8 @@ pub const BURNED_IN: u32 = 1;
 pub const FAITH_YEAR: u32 = 30;
 /// Years a tale keeps spreading.
 pub const TALE_LIFE: u32 = 80;
+/// The farthest a tale travels, in places from where it happened: a burning is local news, not the world's.
+pub const TALE_HOPS: u8 = 4;
 
 /// What a promoted figure was promoted for.
 pub const PROPHET: u64 = 1;
@@ -88,14 +90,18 @@ impl Config {
 pub struct Heard {
     pub claim: Cause,
     pub value: i64,
+    /// Places the tale passed through to get here: zero where it happened.
+    pub hops: u8,
 }
 
 /// A burning, as a tale: the thing talked about, where and when it happened.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Tale {
     pub named: u64,
     pub origin: u32,
     pub year: u32,
+    /// The places that have heard it, in the order they heard.
+    pub places: Vec<u32>,
 }
 
 #[derive(Clone, Debug)]
@@ -261,8 +267,8 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
         r.burnings.push((named, destroyed, year));
         let record = tales::witness(schema, &mut lane, time, named, BURNED_IN, Value::Int(i64::from(year)), destroyed).expect(KNOWN);
         let claim = tales::tell(schema, &mut lane, time, named, people.cohort, BURNED_IN, Value::Int(i64::from(year)), record).expect(KNOWN);
-        r.tales.insert(named, Heard { claim, value: i64::from(year) });
-        r.born_tales.push(Tale { named, origin: r.index, year });
+        r.tales.insert(named, Heard { claim, value: i64::from(year), hops: 0 });
+        r.born_tales.push(Tale { named, origin: r.index, year, places: vec![r.index] });
         let (born, died) = natural(people.pool.count, s.child(5), y);
         people.census(schema, &mut lane, time, born, died + hungry + people.pool.count / 3, vec![destroyed]).expect(KNOWN);
         if people.pool.count < 20 || s.child(6).chance(y, ratio(1, 6)) {
@@ -328,8 +334,25 @@ pub fn schema() -> Schema {
 }
 
 impl World {
+    /// A world over the slice's own small graph: a ring of `cfg.regions` with seeded chords.
     pub fn new(cfg: Config) -> Res<World> {
-        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph: Graph::ring_with_chords(cfg.regions, cfg.regions / 4, Stream::new(cfg.seed, 1 << 32)), regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None })
+        World::on(cfg, Graph::ring_with_chords(cfg.regions, cfg.regions / 4, Stream::new(cfg.seed, 1 << 32)))
+    }
+
+    /// A world over a given graph (a planet plan's regions, say); `cfg.regions` is taken from it.
+    pub fn on(mut cfg: Config, graph: Graph) -> Res<World> {
+        cfg.regions = graph.len() as u32;
+        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None })
+    }
+
+    /// Runs every year of the configuration over a given graph.
+    pub fn run_on(cfg: Config, graph: Graph) -> Result<World, ModelError> {
+        let mut world = World::on(cfg, graph)?;
+        for year in 0..cfg.years {
+            world.year(year)?;
+        }
+        world.log.seal()?;
+        Ok(world)
     }
 
     pub(crate) fn write(&mut self, lanes: Vec<Lane>) -> Result<(), ModelError> {

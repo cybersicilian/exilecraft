@@ -20,6 +20,7 @@ A crate imports only tiers at or below its own. `python3 tools/deps_check.py` ch
 | `annal-std-artifacts` | T4 | Sites, strata, artifacts, destruction and ruin; `dig` reports |
 | `annal-std-ecology` | T4 | Land shares, fertility and pollution; a year's harvest, clearing, abandoning and fallowing |
 | `annal-std-culture` | T4 | Cultures as bounded traits that drift, meet and split; names from a grammar held as data |
+| `annal-history` | T4 | A planet plan's pre-history: each region's seat and fate (living, ruin, never settled) and roads between living seats, as `annal-seats 1` text (`cargo run --release -p annal-history --example seats -- SEED [YEARS]`) |
 | `annal-std-wasm` | T4 | The packs' vectors digests as a WebAssembly module; `jvm/packs.sh` checks them inside the JVM |
 | `annal-slice` | T4 | The world slice: every pack over 30 regions; `tests/slice.rs` runs 300 years, `tests/soak.rs` 3,000 (`cargo test -p annal-slice -- --nocapture`) |
 

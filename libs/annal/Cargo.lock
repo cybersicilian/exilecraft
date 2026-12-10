@@ -10,6 +10,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-history"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-slice",
+ "annal-std-geo",
+]
+
+[[package]]
 name = "annal-model"
 version = "0.0.1"
 dependencies = [

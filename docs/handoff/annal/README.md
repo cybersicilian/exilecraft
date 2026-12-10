@@ -321,6 +321,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: #3197's Annal half: `annal-history` (seats, fates and roads from the pre-history over the plan's graph; `annal-seats 1` text). The slice runs on any graph (`World::on`); tales now travel at most four places (`TALE_HOPS`) and each tale keeps the places that heard it. Overworld, seed 2027, 1,000 years: 401 regions, 1,422,260 rows, 352 living, 49 ruins, 919 roads; 29 s of CPU (477 s wall at load 70). `cargo test -p annal-slice -p annal-history` passed.
 - 2026-12-10: U8 (#3173): ecology, culture, migration and epidemics, pack vectors, `annal-std-wasm`, the 3,000-year soak. Whole-workspace `cargo test`: all passed (slice 4, soak 1 in 16 s debug); `jvm/packs.sh`: 6 packs, same digests in the JVM as natively. `deps_check.py`: 16 crates, 0 findings. Soak drift filed as #3196.
 - 2026-12-10: U7's Rust half (#3171): `annal-std-geo`. `cargo test -p annal-std-geo`: 7 passed; the release timing run: 0.57 s for the overworld plan. The Java adapter is not written.
 

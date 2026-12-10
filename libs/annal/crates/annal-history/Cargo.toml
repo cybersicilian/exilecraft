@@ -1,0 +1,18 @@
+[package]
+name = "annal-history"
+description = "A planet plan's pre-history: the standard packs run over the plan's own region graph, read back as each region's seat (a block position) and its fate (never settled, in ruin, living), and the roads between living neighbours. No setting."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 4
+may = ["annal-det", "annal-store", "annal-model", "annal-sim", "annal-std-geo", "annal-slice"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-model = { path = "../annal-model" }
+annal-sim = { path = "../annal-sim" }
+annal-std-geo = { path = "../annal-std-geo" }
+annal-slice = { path = "../annal-slice" }
