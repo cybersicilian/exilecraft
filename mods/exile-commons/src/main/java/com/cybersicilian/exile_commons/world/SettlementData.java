@@ -224,6 +224,14 @@ public final class SettlementData extends SavedData {
         return t;
     }
 
+    /**
+     * Takes a town off the books, and nothing else of it: for GameTests, whose finished towns linger in the test world
+     * and crowd a test that needs its ground to itself (#2917). Never called in play.
+     */
+    public void forget(UUID town) {
+        if (towns.remove(town) != null) setDirty();
+    }
+
     public List<ChunkKeeping.Claim> claims() {
         return claims;
     }

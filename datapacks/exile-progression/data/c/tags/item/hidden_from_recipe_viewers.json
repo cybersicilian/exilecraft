@@ -5534,6 +5534,10 @@
       "required": false
     },
     {
+      "id": "betterfishtanks:guide_book",
+      "required": false
+    },
+    {
       "id": "betterfishtanks:icon",
       "required": false
     },

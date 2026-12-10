@@ -38,6 +38,7 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.town.MoodModifiers.register(com.cybersicilian.exile_commons.town.Affinities::offset);
         com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.TownLessons()); // paid lessons (docs/station-work.md)
         com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.HireTalk()); // hire for a day (#2508)
+        com.cybersicilian.exile_commons.world.TownTopics.register(new com.cybersicilian.exile_commons.world.ScribeResets()); // a Scribe rewrites one skill's perks for coin (#1823)
         com.cybersicilian.exile_core.progress.ProgressGroups.register("town", p -> com.cybersicilian.exile_commons.world.SettlementData
                 .get(p.getServer()).townAt(p.serverLevel(), p.blockPosition())
                 .filter(t -> t.member(p) || t.accounts.containsKey(p.getUUID())) // a citizen: charter holder, housemate or account holder

@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The coin turret's launcher (#505): Terraria's Coin Cannon as base defence. It draws any coin in
- * {@code #exile_core:coins/<metal>} from the containers touching it and fires it; the coin is spent, so the turret is a
+ * {@code #exile_core:coins/<gem>} from the containers touching it and fires it; the coin is spent, so the turret is a
  * money sink. Core never names Commons' coins or their shot: Exile Commons installs {@link Shot}, and with none
  * installed the turret accepts nothing and holds fire.
  */
@@ -31,7 +31,8 @@ public final class CoinLauncher implements Launcher {
         @Nullable Projectile make(ServerLevel level, Vec3 muzzle, ItemStack coin);
     }
 
-    private static final List<TagKey<Item>> COINS = Stream.of("copper", "silver", "gold", "diamond")
+    /** The four gem beads' tags since money became beads (#1523); the old metal names matched nothing (#2917). */
+    private static final List<TagKey<Item>> COINS = Stream.of("garnet", "topaz", "sapphire", "diamond")
             .map(m -> TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "coins/" + m)))
             .toList();
     private static volatile Shot shot;

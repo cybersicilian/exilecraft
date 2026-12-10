@@ -45,6 +45,18 @@ public final class ResidentDefinitions extends SimpleJsonResourceReloadListener 
         ExileCommons.LOG.info("Loaded {} specialists", loaded.size());
     }
 
+    /**
+     * Stands {@code def} in under {@code id} beside the loaded residents until the returned handle runs, which puts the
+     * loaded set back as it was: for GameTests whose run lacks such a resident (the bound ones are Exile Frontier's; #2917).
+     */
+    static Runnable standIn(ResourceLocation id, ResidentDefinition def) {
+        Map<ResourceLocation, ResidentDefinition> before = definitions;
+        Map<ResourceLocation, ResidentDefinition> with = new LinkedHashMap<>(before);
+        with.put(id, def);
+        definitions = Map.copyOf(with);
+        return () -> definitions = before;
+    }
+
     public static ResidentDefinition get(ResourceLocation id) {
         return definitions.get(id);
     }

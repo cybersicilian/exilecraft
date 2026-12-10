@@ -2,10 +2,12 @@ package com.cybersicilian.exile_commons.resident;
 
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.town.Needs;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
@@ -28,17 +30,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class LodgingsGameTest {
     private static final BlockPos BED = new BlockPos(1, 2, 1), TOWN = new BlockPos(3, 2, 3);
+    private static final ResourceLocation STAND_IN = ExileCommons.id("test_lodger");
 
     private LodgingsGameTest() {}
 
     @GameTest(template = "empty", batch = "lodgings", timeoutTicks = 100)
     public static void aFreedResidentLodgesThenSettlesInTheTownPicked(GameTestHelper helper) {
-        Map.Entry<ResourceLocation, ResidentDefinition> rescued = ResidentDefinitions.inArrivalOrder().stream()
+        Map.Entry<ResourceLocation, ResidentDefinition> found = ResidentDefinitions.inArrivalOrder().stream()
                 .filter(e -> Lodgings.rescued(e.getValue()) && e.getValue().arrival().flag().isPresent()).findFirst().orElse(null);
-        if (rescued == null) {
-            helper.fail("no rescued resident (a bound one with an arrival flag) is defined");
-            return;
-        }
+        // The bound residents are Exile Frontier's data; a run of Commons alone stands one in for the test (#2917).
+        Runnable unstand = found == null ? ResidentDefinitions.standIn(STAND_IN, standIn()) : () -> {};
+        Map.Entry<ResourceLocation, ResidentDefinition> rescued = found != null ? found : Map.entry(STAND_IN, ResidentDefinitions.get(STAND_IN));
         String id = rescued.getKey().toString();
         String flag = rescued.getValue().arrival().flag().get();
         ServerLevel level = helper.getLevel();
@@ -77,6 +79,17 @@ public final class LodgingsGameTest {
             SpecialistArrivals.setFlagPredicate(flags);
             Lodgings.setBeds(beds);
             lodge.forget(id);
+            unstand.run();
         }
+    }
+
+    /** A bound resident freed by a flag, as Exile Frontier's Delver is: the test's own when no such resident is loaded. */
+    private static ResidentDefinition standIn() {
+        return new ResidentDefinition("Lodger", 100, Optional.empty(), Optional.empty(), Optional.empty(), "bedroom",
+                Optional.empty(), new ResidentDefinition.Arrival("flag", List.of(), Optional.of("rescued/test_lodger"), List.of()),
+                List.of(), List.of(), List.of(), new ResidentDefinition.Dialogue(List.of(), List.of(), List.of()),
+                Optional.of(new ResidentDefinition.Bound(ResourceLocation.withDefaultNamespace("ancient_city"),
+                        ExileCommons.id("test_lodger"))),
+                new ResidentDefinition.Traits(List.of(), List.of(), Optional.empty(), Needs.Weights.EVEN));
     }
 }

@@ -31,9 +31,10 @@ public final class VillagerConversionGameTest {
         SettlementData data = SettlementData.get(level.getServer());
         BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
         int reach = SettlementData.TOWN_RADIUS;
-        if (data.nearest(level, at, reach * 2 + 32).isPresent()) {
-            helper.fail("another test's town stands within " + (reach * 2 + 32) + " blocks; run this batch alone");
-            return;
+        // Towns of tests run before this batch linger in the test world; this batch runs alone, so any near is litter:
+        // cleared past where the lone villager below stands, so this test's town is the nearest to it (#2917).
+        for (SettlementData.Town old; (old = data.nearest(level, at, reach * 3 + 64).orElse(null)) != null; ) {
+            data.forget(old.settlement.id);
         }
         int before = count(data);
         // 1: a settler founds its town where it stands

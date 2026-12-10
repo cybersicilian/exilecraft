@@ -118,10 +118,17 @@ public final class TownShopGameTest {
         return TownShop.goods(commodity).orElseThrow(() -> new IllegalStateException("no item for " + commodity));
     }
 
-    @GameTest(template = "empty")
+    /**
+     * A batch of its own (#2917): a town's ground is wide, so its stock counted the meat in other tests' chests; the
+     * test empties every chest on its ground of meat, which only a test running alone may do.
+     */
+    @GameTest(template = "empty", batch = "town_shop_sold_out")
     public static void aShopkeeperKeepsTheirShopWhileItIsSoldOut(GameTestHelper helper) {
         Shop1 s = shop(helper, "butcher");
         helper.setBlock(STORE, Blocks.AIR);
+        while (TownStock.take(helper.getLevel(), s.town(), "meat", 64, false) > 0) {
+            // a stack at a time, till the town's ground holds no meat
+        }
         s.market().addTreasury(-s.market().treasury());
         if (!s.entity().getOffers().isEmpty()) helper.fail("No stock and no coin should leave nothing to trade");
         if (!TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("A sold-out butcher still keeps a shop");
@@ -182,16 +189,26 @@ public final class TownShopGameTest {
         s.entity().setTradingPlayer(null);
     }
 
+    /**
+     * A hostile regard shuts the shop to them (#2508): the offers already handed out empty, or every one sells out
+     * (#2917: they once had to be sold out, never empty).
+     */
     @GameTest(template = "empty")
     public static void aHostileCustomerFindsTheShopSoldOut(GameTestHelper helper) {
         Shop1 s = shop(helper, "butcher");
         ServerPlayer p = customer(helper, 10_000);
-        for (int i = 0; i < 5; i++) s.person().feel(p.getUUID(), Relationship.Event.HARMED);
         MerchantOffers offers = s.entity().getOffers();
+        if (offers.isEmpty()) {
+            helper.fail("The herder should have meat for sale before the customer turns hostile");
+            return;
+        }
+        UUID who = com.cybersicilian.exile_core.character.Characters.id(p);   // regard is kept per character (#1643)
+        for (int i = 0; i < 5; i++) s.person().feel(who, Relationship.Event.HARMED);
         s.entity().setTradingPlayer(p);
-        boolean soldOut = !offers.isEmpty() && offers.stream().allMatch(MerchantOffer::isOutOfStock);
+        boolean nothing = s.entity().getOffers().stream().allMatch(MerchantOffer::isOutOfStock)
+                && offers.stream().allMatch(MerchantOffer::isOutOfStock);
         s.entity().setTradingPlayer(null);
-        if (!soldOut) helper.fail("A hostile customer should see only sold-out offers");
+        if (!nothing) helper.fail("A hostile customer should find nothing to trade");
         else helper.succeed();
     }
 

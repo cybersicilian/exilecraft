@@ -35,8 +35,10 @@ Ian, 2 Dec 2026 (#1844): "On each save or server, I should have 3 character slot
 or server, I click on a character (or create a new one!)".
 
 The world list and the server list show, under each save's or server's own lines, the account's slots there: one card
-per slot (the server's `slots`, default 3) with the character standing whole,
-its name (in up to two lines, cut short with … past that) and its level, and an empty slot as **+ New**.
+per slot (the server's `slots`, default 3) with the character standing whole in the vanity clothes it wore last (the
+register keeps each line's clothes as item and dyes, #1969; a cloak's design is left off, and a save from before shows
+the bare look until that character has been awake once), its name (in up to two lines, cut short with … past that)
+and its level, and an empty slot as **+ New**.
 A click on a card joins as that character, so the save or server needs no click of its own. The one awake last has a
 gold frame; the play arrow, a double click and the screen's join button still join as them. A card's tooltip names
 the species and background and when it was last awake.
