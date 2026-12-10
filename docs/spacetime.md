@@ -67,8 +67,12 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
   again. A deed it refuses is dropped with a line in the log.
 - **The world's clock runs on its own** (Ian, 2026-12-05). The database keeps each world's time at the game's pace,
   20 ticks a real second, whether or not the server is up; the game's heartbeats only move it on (a night slept
-  through). The economy already runs this way; the realm's seasons still wait for the game to post them until the
-  season clock moves into the database ([#2322](https://github.com/cybersicilian/exilecraft/issues/2322)). A game
+  through). The economy runs this way, and so do the realm's seasons on it
+  ([#2322](https://github.com/cybersicilian/exilecraft/issues/2322)): Legends sends its economy report and calendar
+  once a day (`realm_clock`, the rules crate's `simcore::calendar` port of `Reckoning` and `Ages.turnOn`), the module
+  turns a season each time the economy's time crosses one (`seasons.rs`, a reducer of its own per season, one per
+  economy tick at most), and `SimClient` listens for the seasons and tells them. A clocked world never goes back: a
+  save opened behind it reads its own turn's ledger (or the oldest kept) and takes in the seasons since. A game
   coming back catches up once when its link comes up (Commons `EconomyLink.onLink`, #2364): the overworld's day moves
   forward to the database's time, never back, as one skip of the day ledger, and the round's read brings markets,
   treasuries and purses down before any day runs here.
@@ -151,12 +155,12 @@ harness, and adding a row to the contract; the module only maps rows and schedul
 
 | Foundation | What it is now |
 | --- | --- |
-| **Tick model** | One clock model, `simcore::clock`. A world's time runs at the game's pace, 20 ticks a real second, whether or not the game is there (`Pace::ECONOMY` is unattended, Ian 2026-12-05); a heartbeat only moves it on, never back (`Pace::beat`), so a game back from being off catches up to the world. Catch-up is capped (two days a run). `Pace::FOLLOWING` keeps the old behaviour (frozen a minute after the game goes quiet, a step back past 1,200 ticks jumps) for any system that must follow the game. Systems recur on a `Cadence` (`crossed(from, to)` gives every dawn or season in a stretch once, however it is cut). The economy's clock (`econ_tick`, every 5 s, slices of 100 ticks) runs on it. The realm's seasons are still posted by the game (#2322 moves them) |
+| **Tick model** | One clock model, `simcore::clock`. A world's time runs at the game's pace, 20 ticks a real second, whether or not the game is there (`Pace::ECONOMY` is unattended, Ian 2026-12-05); a heartbeat only moves it on, never back (`Pace::beat`), so a game back from being off catches up to the world. Catch-up is capped (two days a run). `Pace::FOLLOWING` keeps the old behaviour (frozen a minute after the game goes quiet, a step back past 1,200 ticks jumps) for any system that must follow the game. Systems recur on a `Cadence` (`crossed(from, to)` gives every dawn or season in a stretch once, however it is cut). The economy's clock (`econ_tick`, every 5 s, slices of 100 ticks) runs on it, and the realm's seasons on that (`simcore::calendar::SeasonClock`, #2322) |
 | **Determinism** | Rows are now exact: serde_json's `float_roundtrip` is on in both crates. Without it, **195,096 of 2,000,000** floats changed on a trip through a JSON column, so factory fractions, appetites and yields drifted on every 5-second run. A guard test fails on maths whose bits differ between the host and Wasm (`exp`, `ln`, `powf`, trigonometry outside `libm`) and on hidden state (`HashMap`, clocks, thread RNG) anywhere in the rules |
 | **Persistence** | `simcore::harness::rows_agree`: a system run in memory and the same system written to rows and read back at every cut end the same, bit for bit. The economy, factory lines and 24 realm seasons pass it |
 | **Test harness** | `splits_agree` (one call or many: the same end; the economy passes, factory lines are exact only within a step and are held to the next two), `rows_agree`, `repeatable`, all natively under `cargo test`, with a JSON-path diff on failure. The module's live checks stay in `check.py` (#2327) |
 | **Performance** | `a_slice_of_a_big_economy_is_cheap`: 40 towns of 25 people, a day of slices, must stay under 25 ms a slice natively, because a long reducer holds up every other world |
-| **The contract** | `simcore::contract`: version 2 (1 still served), and every system with its driver (game, clock or genesis), cadence, the reducers the game calls and the rows it reads. The module publishes it as the public `sim_contract` row and answers `speak(contract)`; the game's three links (`SimClient`, Commons `EconomyLink`, Compat `ManifoldKeeper`) say it once a link through `libs/exile-rules` `SimContract` and stand their system down with the database's reason when refused; a database without `speak` (HTTP 404, an older module) counts as contract 1 and is served (#2319). Bump `CONTRACT` only when an older game could not follow a change |
+| **The contract** | `simcore::contract`: version 3 (1 still served; 3 is the realm's season clock, #2322), and every system with its driver (game, clock or genesis), cadence, the reducers the game calls and the rows it reads. The module publishes it as the public `sim_contract` row and answers `speak(contract)`; the game's three links (`SimClient`, Commons `EconomyLink`, Compat `ManifoldKeeper`) say it once a link through `libs/exile-rules` `SimContract` and stand their system down with the database's reason when refused; a database without `speak` (HTTP 404, an older module) counts as contract 1 and is served (#2319). Bump `CONTRACT` only when an older game could not follow a change |
 
 ### Migration 1: the realm's seasons on the economy's towns (#1845)
 
@@ -183,7 +187,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | System | Runs now | Clock | Needs loaded chunks? | Rust | Moves |
 | --- | --- | --- | --- | --- | --- |
 | Deep history, genesis, Starfall | module (`create_world`, slices) | once | no | yes | done |
-| Realm turn (houses, wars, sieges, plots, plague, beasts) | module `turn`, posted by Legends `RealmSeasons` | season | no | yes, golden | **done: on the economy's towns** (#1845); orders from play #2310; losses back done (#2321); its clock #2322 |
+| Realm turn (houses, wars, sieges, plots, plague, beasts) | module `turn`, posted by Legends `RealmSeasons` | season | no | yes, golden | **done: on the economy's towns** (#1845); orders from play #2310; losses back done (#2321); on the economy's clock (#2322) |
 | Townsfolk work, wages, market, food, caravans | module `econ_tick` (`econ::life`) | slice | no | yes | done |
 | Caravans on the road, met by players | rows read by Commons `world/Caravans`; carters near players by Legends `roads/CaravanRoads`; losses back by `econ_lose` | slice (rows), 100 ticks (carters) | the carters | `econ::life::lose` | done (#2212) |
 | Unloaded factory lines | module (`factory_hand`/`take`) | slice | no | yes | done; game half on main, played check #2216; sales to towns #2428 |
@@ -192,7 +196,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | Town tier, mood, needs, migration, arrivals, upkeep fees | Commons `Settlement.step` | day | no (migration needs a loaded body today) | no | #2324 |
 | Folk lives, family, reeve, relief, the dead, grapevine | Legends day hooks | day | no | no | #2325, after #2324 |
 | Town links and trade planning | Commons `TownLinks.step` | day | no (paving does) | caravans only | #2326 |
-| Calendar, season of a place | Core `WorldCalendar`, rules `Reckoning`, `LocalSeason` | day | no | no | #2322 |
+| Calendar, season of a place | Core `WorldCalendar`, rules `Reckoning`, `LocalSeason` | day | no | yes, golden | **done for the realm's seasons** (`simcore::calendar`, #2322); `LocalSeason` stays in the game |
 | Town pace and tension | Legends `PaceHooks` | 100 ticks | no | no | with #2324 |
 | Story director, questlines | libs/exile-rules `story` (unused in play) | on demand | no | the director (`story::plan`), the pace (`story::pace`) and adapting (`story::adapt`), golden; events and letters, ties, delves not yet | #1756 |
 | Faction standing, squad payday | Legends, Command | events, daily | no | no | not yet: small, player-facing |
@@ -241,7 +245,7 @@ Until phase 4, the Java rules are the truth, and work on them goes on as before.
 ## Defaults to overrule
 
 1. ~~The game's clock drives the simulation.~~ **Overruled 2026-12-05:** time and seasons go on while nobody plays
-   (§ Ian's calls). The economy runs unattended now; the realm's seasons follow with #2322.
+   (§ Ian's calls). The economy runs unattended, and the realm's seasons turn on its clock (#2322).
 2. Politics and lore move first, automation last, because the in-game measured clock works and costs almost nothing.
 3. Commons' daily step for townsfolk stays in the game; only a town's aggregate goes up.
 4. Singleplayer and dev worlds get their own identity in the same database. GameTests run without the link.

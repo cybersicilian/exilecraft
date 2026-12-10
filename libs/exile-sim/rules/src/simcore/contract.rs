@@ -4,11 +4,14 @@
 //! sends or reads, or a row the game reads changes in a way an older game cannot follow; adding a system, a table or
 //! an optional field does not.
 
+use super::calendar::Reckoning;
+use super::clock::DAY_TICKS;
 use serde::Serialize;
 
 /// The contract's version. 1: the first module (#1755, #2127). 2: the sim core: one clock model, rows exact for
-/// floating point, this registry.
-pub const CONTRACT: u32 = 2;
+/// floating point, this registry. 3: the realm's seasons turn on the economy's clock (`realm_clock`, #2322): a game
+/// that sets a clock reads its seasons back instead of sending `turn`, and a reopened save goes on, not back.
+pub const CONTRACT: u32 = 3;
 /// The oldest contract a game may still speak and be served.
 pub const OLDEST: u32 = 1;
 
@@ -16,7 +19,7 @@ pub const OLDEST: u32 = 1;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Driver {
-    /// The game calls a reducer for each step (the realm's seasons today).
+    /// The game calls a reducer for each step (the realm's seasons on the game's own towns).
     Game,
     /// The database's own schedule, on the world's clock ([`super::clock::Pace`]).
     Clock,
@@ -48,6 +51,11 @@ pub const SYSTEMS: &[System] = &[
     System {
         name: "realm", driver: Driver::Game, every: 0, calls: &["turn", "do_deed", "open", "look"],
         reads: &["my_ledgers", "my_seasons"], rules: "realm::turn",
+    },
+    System {
+        name: "seasons", driver: Driver::Clock, every: Reckoning::FALL.season_days() * DAY_TICKS,
+        calls: &["realm_clock"],
+        reads: &["my_worlds", "my_seasons", "my_ledgers"], rules: "simcore::calendar",
     },
     System {
         name: "economy", driver: Driver::Clock, every: 100, calls: &["econ_push", "econ_beat", "econ_sync", "econ_forget", "econ_rekey"],

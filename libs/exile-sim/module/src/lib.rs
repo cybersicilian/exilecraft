@@ -6,6 +6,7 @@
 mod contract;
 mod econ;
 mod rows;
+mod seasons;
 mod sim;
 mod towns;
 
@@ -104,6 +105,8 @@ pub fn create_world(ctx: &ReducerContext, name: String, spec: String) -> Result<
         starfall_severity: spec.starfall.as_ref().map_or(0, |s| s.severity),
         from_turn: 1,
         to_turn: 0,
+        clocked: false,
+        opened: rows::OWN_TURN,
     });
     ctx.db.ground().insert(Ground { world: w.id, config: sim.config_json(), lands: sim.lands_json() });
     write(ctx, &w, &sim);
@@ -142,12 +145,21 @@ pub fn run_slice(ctx: &ReducerContext, s: Slice) -> Result<(), String> {
     Ok(())
 }
 
-/// A save was opened that had taken in the seasons up to `turn`: the ledger goes back to just after it.
+/// A save was opened that had taken in the seasons up to `turn`: the ledger goes back to just after it. A clocked
+/// world (#2322) went on without the game, and its seasons stand: the save reads the records at its own turn (or the
+/// oldest kept, when it is older still; the ledger row says which) and takes in the seasons since with `look`.
 #[reducer]
 pub fn open(ctx: &ReducerContext, world: u64, turn: i32) -> Result<(), String> {
     let mut w = made(ctx, world)?;
     if turn > w.turn {
         return Err(format!("the ledger is at turn {}, behind the save's {turn}", w.turn));
+    }
+    if w.clocked {
+        let first = ctx.db.ledger().by_turn().filter(w.id).map(|l| l.turn).min().unwrap_or(w.turn);
+        w.opened = turn.max(first);
+        w.show(1, 0);
+        ctx.db.world().id().update(w);
+        return Ok(());
     }
     if turn < w.turn && ctx.db.ledger().by_turn().filter((w.id, turn)).next().is_none() {
         let first = ctx.db.ledger().by_turn().filter(w.id).map(|l| l.turn).min().unwrap_or(w.turn);
@@ -163,6 +175,7 @@ pub fn open(ctx: &ReducerContext, world: u64, turn: i32) -> Result<(), String> {
         ctx.db.deed().id().delete(d.id);
     }
     w.turn = turn;
+    w.opened = rows::OWN_TURN;
     w.show(1, 0);
     ctx.db.world().id().update(w);
     Ok(())
@@ -183,11 +196,11 @@ pub fn do_deed(ctx: &ReducerContext, world: u64, id: String, act: String) -> Res
 
 /// One season, to `turn`, on the towns the game reports (the rules' own stand-in towns when `report` is empty), or on
 /// the economy's towns when the report names an economy (`towns`). Then the season's events are the ones shown. The
-/// same turn again only shows them again.
+/// same turn again only shows them again, and so does one a clocked world (#2322) has already turned on its own.
 #[reducer]
 pub fn turn(ctx: &ReducerContext, world: u64, turn: i32, report: String) -> Result<(), String> {
     let mut w = made(ctx, world)?;
-    if turn == w.turn {
+    if turn == w.turn || (w.clocked && turn < w.turn) {
         w.show(turn, turn);
         ctx.db.world().id().update(w);
         return Ok(());
@@ -195,33 +208,44 @@ pub fn turn(ctx: &ReducerContext, world: u64, turn: i32, report: String) -> Resu
     if turn != w.turn + 1 {
         return Err(format!("the ledger is at turn {}, so {turn} is not next", w.turn));
     }
+    season(ctx, &mut w, &report)?;
+    ctx.db.world().id().update(w);
+    Ok(())
+}
+
+/// The world's next season on `report` (see `turn`), whoever asked: the game, or the world's clock (`seasons`). The
+/// economy a report names is the world owner's.
+pub(crate) fn season(ctx: &ReducerContext, w: &mut World, report: &str) -> Result<(), String> {
+    let turn = w.turn + 1;
     let mut acts = vec![];
     for d in ctx.db.deed().by_turn().filter((w.id, w.turn)) {
         acts.push(parse::<Act>("deed", &d.act)?);
     }
-    let mut sim = read(ctx, &w)?;
-    let events = if towns::on_economy(&report) {
+    let mut sim = read(ctx, w)?;
+    let events = if towns::on_economy(report) {
         // The sim core's own towns: the economy's rows, in the lands the game names (#1845).
         // An economy not (yet) in this database turns on the stand-ins alone, as before, rather than stall the realm.
-        let mut r: towns::EconomyReport = parse("economy report", &report)?;
-        let held = towns::held(ctx, &r).unwrap_or_default();
+        let mut r: towns::EconomyReport = parse("economy report", report)?;
+        let held = towns::held(ctx, w.owner, &r).unwrap_or_default();
         let (events, losses) = sim.on_economy(&held, r.companies.take(), acts)?;
-        towns::bear(ctx, &r, &losses, sim.seed(), turn); // the realm's losses reach the economy's towns (#2321)
+        towns::bear(ctx, w.owner, &r, &losses, sim.seed(), turn); // the realm's losses reach the economy's towns (#2321)
         events
     } else {
-        let report: Option<Report> = if report.is_empty() { None } else { Some(parse("report", &report)?) };
+        let report: Option<Report> = if report.is_empty() { None } else { Some(parse("report", report)?) };
         sim.live(report, acts)?
     };
     w.turn = sim.turn();
     ctx.db.season().insert(Season { id: 0, world: w.id, turn: w.turn, events });
-    write(ctx, &w, &sim);
+    write(ctx, w, &sim);
     for l in ctx.db.ledger().by_turn().filter((w.id, i32::MIN..(w.turn - KEPT))).collect::<Vec<_>>() {
         ctx.db.ledger().id().delete(l.id);
     }
     // Deeds also serve as durable idempotency receipts. Keep them beyond the ledger's rewind window;
     // otherwise a delayed retry can be applied again after the corresponding snapshot is pruned.
+    if w.opened >= 0 && w.opened < w.turn - KEPT {
+        w.opened = rows::OWN_TURN; // a reopened save's ledger is gone: it reads the world's own
+    }
     w.show(turn, turn);
-    ctx.db.world().id().update(w);
     Ok(())
 }
 
@@ -247,7 +271,7 @@ pub fn my_worlds(ctx: &ViewContext) -> Vec<World> {
 #[view(accessor = my_ledgers, public)]
 pub fn my_ledgers(ctx: &ViewContext) -> Vec<Ledger> {
     let worlds = ctx.db.world().owner().filter(ctx.sender());
-    worlds.filter(|w| !w.making()).flat_map(|w| ctx.db.ledger().by_turn().filter((w.id, w.turn))).collect()
+    worlds.filter(|w| !w.making()).flat_map(|w| ctx.db.ledger().by_turn().filter((w.id, w.ledger_turn()))).collect()
 }
 
 /// The seasons the caller's worlds are showing: the last one turned, or the ones last looked at.
@@ -261,12 +285,12 @@ pub fn my_seasons(ctx: &ViewContext) -> Vec<Season> {
 }
 
 /// The caller's world, its history made. Someone else's is no world at all.
-fn made(ctx: &ReducerContext, world: u64) -> Result<World, String> {
+pub(crate) fn made(ctx: &ReducerContext, world: u64) -> Result<World, String> {
     let w = ctx.db.world().id().find(world).filter(|w| w.owner == ctx.sender()).ok_or("no such world")?;
     if w.making() { Err("its history is still being made".into()) } else { Ok(w) }
 }
 
-fn parse<T: serde::de::DeserializeOwned>(what: &str, text: &str) -> Result<T, String> {
+pub(crate) fn parse<T: serde::de::DeserializeOwned>(what: &str, text: &str) -> Result<T, String> {
     serde_json::from_str(text).map_err(|e| format!("not a {what}: {e}"))
 }
 

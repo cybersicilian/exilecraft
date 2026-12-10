@@ -36,7 +36,18 @@ final class FakeLedger implements SimWire {
     Answer speak = Answer.DONE;
     /** The contracts the game said it speaks, in order. */
     final List<Integer> spoken = new ArrayList<>();
-    private int shown = -1;
+    private int shownFrom = -1;
+    private int shownTo = -1;
+    /** The world turns on its economy's clock (#2322), on this report; a reopened save reads this turn's ledger. */
+    boolean clocked;
+    String clockReport;
+    private int openedAt = -1;
+
+    /** The economy's clock turns the world a season, as the module's {@code realm_season} does. */
+    synchronized void season() {
+        states.put(turn + 1, Apply.fold(states.get(turn), List.of()));
+        turn++;
+    }
 
     @Override
     public synchronized Answer call(String reducer, List<Object> args) throws IOException {
@@ -62,7 +73,15 @@ final class FakeLedger implements SimWire {
             }
             case "open" -> {
                 int to = (int) args.get(1);
-                if (to > turn || to < oldest) return new Answer("not that turn");
+                if (to > turn) return new Answer("not that turn");
+                if (clocked) {
+                    openedAt = Math.max(to, oldest);
+                    shownFrom = 1;
+                    shownTo = 0;
+                    return Answer.DONE;
+                }
+                if (to < oldest) return new Answer("not that turn");
+                openedAt = -1;
                 turn = to;
                 states.tailMap(to, false).clear();
                 deeds.values().removeIf(t -> t >= to);
@@ -72,8 +91,20 @@ final class FakeLedger implements SimWire {
                 if (args.get(1).equals("bad")) return new Answer("not a deed");
                 deeds.putIfAbsent((String) args.get(1), turn);
             }
+            case "realm_clock" -> {
+                clockReport = (String) args.get(2);
+                clocked = !clockReport.isEmpty();
+            }
+            case "look" -> {
+                shownFrom = (int) args.get(1);
+                shownTo = (int) args.get(2);
+            }
             case "turn" -> {
                 int to = (int) args.get(1);
+                if (clocked && to < turn) {
+                    shownFrom = shownTo = to;
+                    return Answer.DONE;
+                }
                 if (to != turn && to != turn + 1) return new Answer("not next");
                 if (to == turn + 1) {
                     int at = turn;
@@ -86,7 +117,7 @@ final class FakeLedger implements SimWire {
                     states.put(to, Apply.fold(states.get(turn), List.of()));
                     turn = to;
                 }
-                shown = to;
+                shownFrom = shownTo = to;
             }
             default -> throw new AssertionError(reducer);
         }
@@ -97,11 +128,17 @@ final class FakeLedger implements SimWire {
     public synchronized List<Map<String, Object>> rows(String view) throws IOException {
         if (faults.getOrDefault(view, Fault.NONE) != Fault.NONE) throw new IOException("lost");
         if (worlds == 0) return List.of();
+        if (view.equals("my_seasons")) {
+            List<Map<String, Object>> out = new ArrayList<>();
+            for (int t = Math.max(1, shownFrom); t <= shownTo && t <= turn; t++) out.add(Map.of("turn", (double) t, "events", "[]"));
+            return out;
+        }
+        int read = openedAt >= 0 ? openedAt : turn;
         return List.of(switch (view) {
-            case "my_worlds" -> Map.of("id", 7.0, "name", "world", "turn", (double) turn, "until", (double) until);
-            case "my_ledgers" -> Map.of("state", Json.write(RealmCodec.encode(states.get(turn))), "view",
-                    Json.write(RealmCodec.encode(RealmFixture.setup(1, 12).world())));
-            case "my_seasons" -> Map.of("turn", (double) shown, "events", "[]");
+            case "my_worlds" -> Map.of("id", 7.0, "name", "world", "turn", (double) turn, "until", (double) until,
+                    "clocked", clocked);
+            case "my_ledgers" -> Map.of("turn", (double) read, "state", Json.write(RealmCodec.encode(states.get(read))),
+                    "view", Json.write(RealmCodec.encode(RealmFixture.setup(1, 12).world())));
             default -> throw new AssertionError(view);
         });
     }

@@ -72,6 +72,14 @@ public interface SimService {
         }
     }
 
+    /**
+     * How the world's calendar sits on the economy's clock (#2322, the rules crate's {@code simcore::calendar}): its
+     * reckoning (months, days a month, the year of day 0), the years of history before the Fall ({@code Ages.before}),
+     * and {@code offset}, the calendar day less the overworld's day ({@code day time / 24000}).
+     */
+    record Calendar(int months, int daysPerMonth, long yearOfDayZero, int before, long offset) {
+    }
+
     /** The season that led to {@code turn}, and the records after it. */
     record Season(int turn, List<RealmEvent> events, RealmState after) {
     }
@@ -110,6 +118,15 @@ public interface SimService {
     /** Turns the next season on the economy's towns; where there is no simulation, on the rules' own. */
     default void turn(EconomyReport report) {
         turn(Optional.<Report>empty());
+    }
+
+    /**
+     * Has the database turn the world's seasons on its economy's clock (#2322), on this report and calendar, from now
+     * on: a season then passes while the server is off, and comes back here on its own. Sent again whenever the report
+     * changes. True once the database turns them; false while it does not (yet), so the game turns them itself.
+     */
+    default boolean clock(EconomyReport report, Calendar calendar) {
+        return false;
     }
 
     /** The last turn reported, whether or not it has come back yet. */

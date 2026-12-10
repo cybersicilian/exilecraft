@@ -9,14 +9,14 @@ use exile_sim_rules::realm::ids::LandId;
 use exile_sim_rules::realm::world::CompanyView;
 use exile_sim_rules::simcore::realm_towns::{self, Held, Loss, Standing};
 use serde::Deserialize;
-use spacetimedb::{ReducerContext, Table};
+use spacetimedb::{Identity, ReducerContext, Table};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A turn report that names an economy instead of listing towns:
 /// `{"economy": world name, "lands": {town id: land id}, "near": [town ids a player is near]}`.
 #[derive(Deserialize)]
 pub struct EconomyReport {
-    economy: String,
+    pub economy: String,
     lands: BTreeMap<String, i32>,
     #[serde(default)]
     near: BTreeSet<String>,
@@ -30,10 +30,11 @@ pub fn on_economy(report: &str) -> bool {
     report.trim_start().starts_with('{') && report.contains("\"economy\"")
 }
 
-/// The economy's towns that stand in a land, as the realm reads them. The economy is the caller's own world of that
-/// name: a world has one identity for its history and its economy (#2320), so no other identity's economy is read.
-pub fn held(ctx: &ReducerContext, r: &EconomyReport) -> Result<Vec<Held>, String> {
-    let w = ctx.db.econ_world().key().find(crate::econ::key(ctx, &r.economy))
+/// The economy's towns that stand in a land, as the realm reads them. The economy is the realm world's `owner`'s own
+/// world of that name: a world has one identity for its history and its economy (#2320), so no other identity's
+/// economy is read, whether the game turned the season or the world's clock did (#2322).
+pub fn held(ctx: &ReducerContext, owner: Identity, r: &EconomyReport) -> Result<Vec<Held>, String> {
+    let w = ctx.db.econ_world().key().find(crate::econ::owned(owner, &r.economy))
         .ok_or_else(|| format!("no economy named {} for this world: push it first", r.economy))?;
     let food: BTreeSet<String> = ctx.db.econ_good().world().filter(w.id).filter(|g| g.food).map(|g| g.good).collect();
     let mut stores: BTreeMap<String, f64> = BTreeMap::new();
@@ -68,11 +69,11 @@ pub fn held(ctx: &ReducerContext, r: &EconomyReport) -> Result<Vec<Held>, String
 /// played towns like any other: each land's dead come off its towns' people, by the dice, each kept as an `econ_gone`
 /// row the game reads to bury them; treasuries move by the coin the season took or gave; a flood or a sack takes its
 /// share of the stores. The next season's overlay reads these rows, so the loss carries.
-pub fn bear(ctx: &ReducerContext, r: &EconomyReport, losses: &[Loss], seed: i64, turn: i32) {
+pub fn bear(ctx: &ReducerContext, owner: Identity, r: &EconomyReport, losses: &[Loss], seed: i64, turn: i32) {
     if losses.is_empty() {
         return;
     }
-    let Some(w) = ctx.db.econ_world().key().find(crate::econ::key(ctx, &r.economy)) else { return };
+    let Some(w) = ctx.db.econ_world().key().find(crate::econ::owned(owner, &r.economy)) else { return };
     for loss in losses {
         let mut here: Vec<EconTown> = ctx.db.econ_town().world().filter(w.id)
             .filter(|t| t.population > 0 && r.lands.get(&t.town).is_some_and(|&l| LandId::new(l) == loss.land))

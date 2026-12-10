@@ -76,15 +76,18 @@ final class RealmSeasons {
 
     /**
      * Reports the seasons the calendar has passed since the last one reported, at most {@code most}; how many. Turns
-     * wait in the link's outbox while the simulation is out of reach.
+     * wait in the link's outbox while the simulation is out of reach. A world on the economy's database turns on the
+     * economy's clock there instead (#2322): the day's report and calendar go up, and the seasons come back on their own,
+     * also those that passed while the server was off.
      */
     static int turnTo(MinecraftServer server, long day, int most) {
         SimService sim = ExileServices.sim();
         Optional<Prehistory.Ages> ages = RealmPeoples.INSTANCE.ages();
         if (ages.isEmpty() || RealmData.get(server).made().isEmpty() || sim.records().isEmpty()) return 0;
+        Optional<SimService.EconomyReport> economy = economy(server);
+        if (economy.isPresent() && sim.clock(economy.get(), calendar(server, ages.get()))) return 0;
         int due = ages.get().turnOn(WorldCalendar.reckoning(), day);
         int n = 0;
-        Optional<SimService.EconomyReport> economy = economy(server);
         while (sim.turn() < due && n < most) {
             if (economy.isPresent()) sim.turn(economy.get());
             else sim.turn(Optional.<SimService.Report>empty());   // the rules' own towns while Commons runs its towns here
@@ -113,6 +116,16 @@ final class RealmSeasons {
         if (lands.isEmpty()) return Optional.empty();
         return Optional.of(new SimService.EconomyReport(server.getWorldData().getLevelName(), lands, near,
                 RealmCompanies.report(server)));   // the players' houses and seats (#2309)
+    }
+
+    /**
+     * The calendar as the database reads it (#2322): the reckoning, the history's years before the Fall, and the
+     * calendar day less the overworld's day, so the database dates its own clock's days as the game dates them.
+     */
+    static SimService.Calendar calendar(MinecraftServer server, Prehistory.Ages ages) {
+        Reckoning r = WorldCalendar.reckoning();
+        return new SimService.Calendar(r.months().size(), r.daysPerMonth(), r.yearOfDayZero(), ages.before(),
+                WorldCalendar.dated(server, 0));
     }
 
     /** Forces the next season, whatever the calendar says ({@code /legends realm turn}). */

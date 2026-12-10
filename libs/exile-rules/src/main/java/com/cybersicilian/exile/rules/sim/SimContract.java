@@ -11,7 +11,7 @@ import java.util.Optional;
  */
 public final class SimContract {
     /** The contract this game was built for: the rules crate's {@code CONTRACT} when it was. */
-    public static final int SPOKEN = 2;
+    public static final int SPOKEN = 3;
 
     private SimContract() {
     }

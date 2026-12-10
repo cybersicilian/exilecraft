@@ -65,6 +65,10 @@ public final class SimClient implements SimService, AutoCloseable {
     private record Look(int from, int to, CompletableFuture<List<Past>> answer) {
     }
 
+    /** What the world's clock is to turn on (#2322): its calendar and its economy report, as the module reads them. */
+    private record ClockAsk(String calendar, String report) {
+    }
+
     /** The module refused something it will refuse again. */
     private static final class Refused extends Exception {
         Refused(String why) {
@@ -84,10 +88,15 @@ public final class SimClient implements SimService, AutoCloseable {
      * then goes on without it and asks again at its next start, where a fixed module picks the history up.
      */
     private static final int KICKS = 6;
+    /** How often a clocked world (#2322) is asked whether its seasons have turned, and most seasons one look takes in. */
+    private static final long LISTEN_MS = 20_000;
+    private static final int LISTEN_MOST = 64;
 
     private final Wires wires;
     private final Consumer<String> log;
     private final long retryMs;
+    /** How long a clocked world is left between listens ({@link #LISTEN_MS}, sooner for a test's quick retries). */
+    private final long listenMs;
     /** The server's key for its database's gate (#1773), or blank. */
     private final Supplier<String> key;
     private final Thread worker;
@@ -112,6 +121,13 @@ public final class SimClient implements SimService, AutoCloseable {
     private boolean poked;
     /** Someone asked for the world's identity ({@link #identity}): the wire opens for it even with no world asked for. */
     private boolean wanted;
+    /** The clock last asked for, and the one the module last had (#2322). */
+    private ClockAsk clockAsk;
+    private ClockAsk clockSent;
+    /** The world's seasons turn on its economy's clock: they are listened for, and a reopened save goes on, not back. */
+    private boolean clocked;
+    /** The last season put in {@link #arrived} (or opened at); a season at or before it is not put in again. */
+    private int heard = -1;
 
     // The worker's own.
     private SimWire wire;
@@ -132,6 +148,7 @@ public final class SimClient implements SimService, AutoCloseable {
         this.wires = wires;
         this.log = log;
         this.retryMs = retryMs;
+        listenMs = Math.min(LISTEN_MS, Math.max(1, retryMs) * 10);
         this.key = key;
         token = save.token();
         taken = save.taken();
@@ -174,12 +191,34 @@ public final class SimClient implements SimService, AutoCloseable {
 
     @Override
     public synchronized void turn(EconomyReport r) {
+        report(new Pending.Turn(turn() + 1, json(r)));
+    }
+
+    @Override
+    public synchronized boolean clock(EconomyReport r, Calendar c) {
+        Map<String, Object> reckoning = new LinkedHashMap<>();
+        reckoning.put("months", c.months());
+        reckoning.put("days_per_month", c.daysPerMonth());
+        reckoning.put("year_of_day_zero", c.yearOfDayZero());
+        Map<String, Object> calendar = new LinkedHashMap<>();
+        calendar.put("reckoning", reckoning);
+        calendar.put("before", c.before());
+        calendar.put("offset", c.offset());
+        ClockAsk ask = new ClockAsk(Json.write(calendar), json(r));
+        if (!ask.equals(clockAsk)) {
+            clockAsk = ask;
+            poke();
+        }
+        return clocked;
+    }
+
+    private static String json(EconomyReport r) {
         Map<String, Object> o = new LinkedHashMap<>();
         o.put("economy", r.economy());
         o.put("lands", new TreeMap<>(r.lands()));
         o.put("near", new ArrayList<>(new TreeSet<>(r.near())));
         if (!r.companies().isEmpty()) o.put("companies", Tree.encode(r.companies()));   // players' houses (#2309)
-        report(new Pending.Turn(turn() + 1, Json.write(o)));
+        return Json.write(o);
     }
 
     @Override
@@ -259,23 +298,34 @@ public final class SimClient implements SimService, AutoCloseable {
     }
 
     private synchronized Arrived take() {
-        Arrived a = arrived.poll();
-        switch (a) {
-            case null -> { }
-            case Arrived.Open o -> {
-                records = o.opened().state();
-                taken = o.turn();
-            }
-            case Arrived.Turned t -> {
-                records = Apply.fold(records, t.events());
-                taken = t.turn();
-                int through = outbox.indexOf(outbox.stream()
-                        .filter(p -> p instanceof Pending.Turn x && x.turn() == t.turn()).findFirst().orElseThrow());
-                outbox.subList(0, through + 1).clear();
-                sent -= through + 1;
+        for (Arrived a; (a = arrived.poll()) != null; ) {
+            switch (a) {
+                case Arrived.Open o -> {
+                    records = o.opened().state();
+                    taken = o.turn();
+                    return a;
+                }
+                case Arrived.Turned t -> {
+                    clearThrough(t.turn());
+                    if (t.turn() <= taken) continue;   // heard twice: a clocked world's season the game also turned
+                    records = Apply.fold(records, t.events());
+                    taken = t.turn();
+                    return a;
+                }
             }
         }
-        return a;
+        return null;
+    }
+
+    /** The outbox through its last turn at or before {@code turn}: that season has come back. */
+    private void clearThrough(int turn) {
+        int through = -1;
+        for (int i = 0; i < outbox.size(); i++) {
+            if (outbox.get(i) instanceof Pending.Turn x && x.turn() <= turn) through = i;
+        }
+        if (through < 0) return;
+        outbox.subList(0, through + 1).clear();
+        sent = Math.max(0, sent - (through + 1));
     }
 
     private void work() {
@@ -348,25 +398,32 @@ public final class SimClient implements SimService, AutoCloseable {
         if (!opened) return open();
         Look look;
         Pending next;
+        ClockAsk ask;
         synchronized (this) {
             if (status.state() != State.LIVE) status = new Status(State.LIVE, taken, taken, "");
             look = looks.poll();
             next = sent < outbox.size() ? outbox.get(sent) : null;
+            ask = clockAsk != null && !clockAsk.equals(clockSent) ? clockAsk : null;
         }
         if (look != null) {
             see(look);
             return 0;
         }
-        if (next == null) return Long.MAX_VALUE;
+        if (ask != null) {
+            setClock(ask);
+            return 0;
+        }
+        if (next == null) return clocked() ? listen() : Long.MAX_VALUE;
         switch (next) {
             case Pending.Deed d -> {
                 SimWire.Answer a = wire.call("do_deed", List.of(world, d.id(), d.act()));
                 synchronized (this) {
-                    if (a.done()) {
+                    if (a.done() && !clocked) {
                         sent++;
                     } else {
+                        // A clocked world never goes back, so a deed it has is kept there for good (#2322).
                         outbox.remove(sent);
-                        log.accept("The simulation will not have the deed " + d.id() + ": " + a.refusal());
+                        if (!a.done()) log.accept("The simulation will not have the deed " + d.id() + ": " + a.refusal());
                     }
                 }
             }
@@ -375,12 +432,57 @@ public final class SimClient implements SimService, AutoCloseable {
                 Past p = seasons().stream().filter(x -> x.turn() == t.turn()).findFirst()
                         .orElseThrow(() -> new IOException("no season " + t.turn()));
                 synchronized (this) {
-                    arrived.add(new Arrived.Turned(p.turn(), p.events()));
+                    if (p.turn() > heard) {
+                        arrived.add(new Arrived.Turned(p.turn(), p.events()));
+                        heard = p.turn();
+                    }
                     sent++;
                 }
             }
         }
         return 0;
+    }
+
+    private synchronized boolean clocked() {
+        return clocked;
+    }
+
+    /**
+     * Has the module turn the world on its economy's clock (#2322). Refused (no economy pushed yet), the game goes on
+     * turning the seasons itself and the clock is asked for again when the report next changes.
+     */
+    private void setClock(ClockAsk ask) throws IOException {
+        SimWire.Answer a = wire.call("realm_clock", List.of(world, ask.calendar(), ask.report()));
+        synchronized (this) {
+            clockSent = ask;
+            clocked = a.done();
+        }
+        if (!a.done()) log.accept("The simulation will not turn the seasons on the economy's clock: " + a.refusal());
+    }
+
+    /** A clocked world's seasons since the last one heard, in order, as they come (#2322). */
+    private long listen() throws IOException {
+        Optional<Map<String, Object>> row = wire.rows("my_worlds").stream().filter(r -> NAME.equals(r.get("name"))).findFirst();
+        if (row.isEmpty()) return listenMs;
+        int turn = (int) number(row.get(), "turn");
+        int from;
+        synchronized (this) {
+            from = heard + 1;
+        }
+        if (turn < from || !wire.call("look", List.of(world, from, Math.min(turn, from + LISTEN_MOST - 1))).done()) {
+            return listenMs;
+        }
+        boolean added = false;
+        List<Past> got = seasons();
+        synchronized (this) {
+            for (Past p : got) {
+                if (p.turn() != heard + 1) continue;
+                arrived.add(new Arrived.Turned(p.turn(), p.events()));
+                heard = p.turn();
+                added = true;
+            }
+        }
+        return added ? 0 : listenMs;
     }
 
     /** Finds the world, or asks for it, and once its history is made puts it where the save is. */
@@ -425,9 +527,15 @@ public final class SimClient implements SimService, AutoCloseable {
         Map<String, Object> ledger = wire.rows("my_ledgers").stream().findFirst()
                 .orElseThrow(() -> new IOException("no ledger"));
         Opened o = new Opened(RealmCodec.decode(tree(ledger, "state")), RealmCodec.decodeWorld(tree(ledger, "view")));
+        // A clocked world went on without the game (#2322): its ledger is the save's turn, or the oldest kept when the
+        // save is older still, and the seasons since are listened for.
+        int got = ledger.get("turn") instanceof Number n ? n.intValue() : back;
         synchronized (this) {
             sent = 0;
-            arrived.add(new Arrived.Open(back, o));
+            heard = got;
+            clocked = Boolean.TRUE.equals(row.get().get("clocked"));
+            clockSent = null;   // the module hears the clock again with this link
+            arrived.add(new Arrived.Open(got, o));
         }
         opened = true;
         return 0;

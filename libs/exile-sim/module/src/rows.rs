@@ -26,11 +26,26 @@ pub struct World {
     /// The seasons it shows, none when the first is past the last.
     pub from_turn: i32,
     pub to_turn: i32,
+    /// Its seasons turn on its economy's clock (`seasons`, #2322): the game reads them back, and a save opened behind
+    /// the world goes on from where the world is, never back.
+    #[default(false)]
+    pub clocked: bool,
+    /// The turn whose ledger a reopened save of a clocked world reads (`my_ledgers`); -1 for the world's own turn.
+    #[default(OWN_TURN)]
+    pub opened: i32,
 }
+
+/// `World::opened` when the game reads the world's own turn.
+pub const OWN_TURN: i32 = -1;
 
 impl World {
     pub fn making(&self) -> bool {
         self.turn < self.until
+    }
+
+    /// The turn whose records the game reads.
+    pub fn ledger_turn(&self) -> i32 {
+        if self.opened >= 0 { self.opened } else { self.turn }
     }
 
     pub fn show(&mut self, from_turn: i32, to_turn: i32) {

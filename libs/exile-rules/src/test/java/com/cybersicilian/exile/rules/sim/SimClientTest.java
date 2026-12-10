@@ -289,4 +289,30 @@ class SimClientTest {
         assertEquals(List.of("a"), ledger.deedsOf.get(5));
         assertTrue(log.stream().anyMatch(s -> s.contains("bad")), log.toString());
     }
+
+    @Test
+    void aClockedWorldsSeasonsComeBackOnTheirOwnAndASaveGoesOnNotBack() {
+        SimClient c = made();
+        SimService.Calendar calendar = new SimService.Calendar(12, 14, 61, 240, 0);
+        SimService.EconomyReport r = new SimService.EconomyReport("Coral", Map.of("a-town", 7), Set.of());
+        assertFalse(c.clock(r, calendar), "the game turns its seasons until the database has the clock");
+        until(c, () -> c.clock(r, calendar));
+        assertTrue(ledger.clockReport.contains("\"economy\":\"Coral\""), ledger.clockReport);
+        ledger.season();
+        ledger.season();
+        until(c, () -> seasons.size() == 2);
+        assertEquals(List.of(5, 6), seasons, "the database's own seasons come back in order");
+        c.deed("d1", ORDER);
+        until(c, () -> ledger.deeds.containsKey("d1") && c.save().outbox().isEmpty());
+        Save save = c.save();
+        assertEquals(6, save.taken());
+        c.close();
+        ledger.season();
+        ledger.season();   // the world went on while the server was off
+        SimClient again = client(save);
+        until(again, () -> seasons.size() == 4);
+        assertEquals(List.of(5, 6, 7, 8), seasons);
+        assertEquals(List.of(4, 6), opened, "the save opened where it was, and went on");
+        assertEquals(8, ledger.turn, "never back");
+    }
 }

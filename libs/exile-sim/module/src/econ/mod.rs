@@ -43,7 +43,7 @@ pub(crate) fn key(ctx: &ReducerContext, name: &str) -> String {
     owned(ctx.sender(), name)
 }
 
-fn owned(owner: Identity, name: &str) -> String {
+pub(crate) fn owned(owner: Identity, name: &str) -> String {
     format!("{}:{name}", owner.to_hex())
 }
 
@@ -202,7 +202,8 @@ pub fn econ_tick(ctx: &ReducerContext, _clock: EconClock) -> Result<(), String> 
         let w = EconWorld { time, day: time.div_euclid(DAY_TICKS), ..w };
         clock::store(ctx, &w, loaded, &report);
         factory::run(ctx, &w);
-        ctx.db.econ_world().id().update(w);
+        let w = ctx.db.econ_world().id().update(w);
+        crate::seasons::poke(ctx, &w); // a realm on this clock whose season has come (#2322)
     }
     Ok(())
 }
