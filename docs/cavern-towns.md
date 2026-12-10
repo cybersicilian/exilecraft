@@ -220,7 +220,8 @@ Three things, each built from what towns already have:
 - **The lamp-day.** There is no sun underground, so the town's day is the surface sun at its place on the globe
   (`docs/sky.md`). The lamplighter turns the great lamps up at local sunrise and down at sunset; schedules, shops and
   the raid clock follow that. Seen in the world: the cavern brightens and dims.
-  *As built (#2758):* Commons' `TownClock` gives any town a clock of its own; Exile Command's `CavernClock` sets a
+  *As built (#2758):* Commons' `TownClock` gives any town a clock of its own (a surface town keeps the local sun over
+  it, #2781); Exile Command's `CavernClock` sets a
   town with lamps on its lamp-day, which FolkDay's day plan, shop hours, work-goal hours, the alarm's first light and
   the raid and invasion night all read. The lamplighter is a duty (`Duties.LAMPLIGHTER`, one per 24 lamps from four
   people up), with the `lamps` work goal (`LampRound`): lantern in hand they walk the lamps and turn each full up at

@@ -17,7 +17,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * home again at work time (no work site here); in a town with no hall the market hour leashes them home, as before.
  * The day sets the leash, not the path, so these check the leash. The walk in through a door and Fuzs' Trading Post
  * listing the herder are tested in Exile Compat ({@code TradingPostGameTest}). The day's time is the level's, so each
- * test has a batch of its own.
+ * test has a batch of its own, and each test town is pinned to the world clock ({@link TownClock#worldClock}) rather
+ * than the local sun over it (#2781), so {@code setDayTime} sets its hours.
  */
 @GameTestHolder(ExileCommons.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -50,6 +51,13 @@ public final class MarketHourGameTest {
         return SettlementData.get(helper.getLevel().getServer()).found(helper.getLevel(), helper.absolutePos(AT), name);
     }
 
+    /** Pins {@code town} to the world clock; the test removes the returned source when it passes. */
+    static TownClock.Source onWorldClock(SettlementData.Town town) {
+        TownClock.Source clock = TownClock.worldClock(town);
+        TownClock.install(clock);
+        return clock;
+    }
+
     private static void assertLeash(GameTestHelper helper, TownspersonEntity e, BlockPos center, int radius, String when) {
         helper.assertTrue(e.getRestrictCenter().equals(center) && (int) e.getRestrictRadius() == radius,
                 when + " the herder should be leashed to " + center + " within " + radius + ", but is leashed to "
@@ -63,21 +71,30 @@ public final class MarketHourGameTest {
         town.marketHall = hall; // what a Trading Post opened in a hall records (MarketHalls.record, tested in Compat)
         TownspersonEntity herder = herder(helper, town);
         BlockPos home = herder.home();
+        TownClock.Source clock = onWorldClock(town);
         helper.getLevel().setDayTime(MARKET);
         helper.startSequence()
                 .thenWaitUntil(() -> assertLeash(helper, herder, hall, MarketHalls.ROAM, "At the market hour"))
                 .thenExecute(() -> helper.getLevel().setDayTime(WORK))
                 .thenWaitUntil(() -> assertLeash(helper, herder, home, DayPlan.roam(DayPlan.Phase.WAKE), "At work time"))
-                .thenExecute(() -> town.marketHall = null)
+                .thenExecute(() -> {
+                    town.marketHall = null;
+                    TownClock.remove(clock);
+                })
                 .thenSucceed();
     }
 
     @GameTest(template = "empty", batch = "market_hour_no_hall", timeoutTicks = TIMEOUT)
     public static void withNoHallTheMarketHourIsSpentAtHome(GameTestHelper helper) {
-        TownspersonEntity herder = herder(helper, town(helper, "No Hall Test"));
+        SettlementData.Town town = town(helper, "No Hall Test");
+        TownspersonEntity herder = herder(helper, town);
         BlockPos home = herder.home();
+        TownClock.Source clock = onWorldClock(town);
         helper.getLevel().setDayTime(MARKET);
-        helper.succeedWhen(() -> assertLeash(helper, herder, home, DayPlan.roam(DayPlan.Phase.MARKET), "At the market hour"));
+        helper.succeedWhen(() -> {
+            assertLeash(helper, herder, home, DayPlan.roam(DayPlan.Phase.MARKET), "At the market hour");
+            TownClock.remove(clock);
+        });
     }
 
     /** D6 (#2448): a town that has painted a commercial district keeps the market hour there, not round home. */
@@ -92,8 +109,11 @@ public final class MarketHourGameTest {
         int[] m = market.cells.middle();
         BlockPos square = helper.getLevel().getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 new BlockPos(m[0], 0, m[1]));
+        TownClock.Source clock = onWorldClock(town);
         helper.getLevel().setDayTime(MARKET);
-        helper.succeedWhen(() -> assertLeash(helper, herder, square, com.cybersicilian.exile.rules.district.Districts.roam(market),
-                "At the market hour"));
+        helper.succeedWhen(() -> {
+            assertLeash(helper, herder, square, com.cybersicilian.exile.rules.district.Districts.roam(market), "At the market hour");
+            TownClock.remove(clock);
+        });
     }
 }

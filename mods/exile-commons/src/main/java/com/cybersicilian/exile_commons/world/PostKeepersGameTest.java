@@ -48,12 +48,16 @@ public final class PostKeepersGameTest {
         e.keepPost(post);
         e.setHaunt(town.marketHall); // a drinker's tavern in town: also not theirs while they keep a post
         level.addFreshEntity(e);
+        TownClock.Source clock = MarketHourGameTest.onWorldClock(town); // the world clock, not the local sun (#2781)
         level.setDayTime(MARKET);
         int radius = DayPlan.roam(DayPlan.Phase.MARKET);
-        helper.succeedWhen(() -> helper.assertTrue(e.getRestrictCenter().equals(post) && (int) e.getRestrictRadius() == radius
-                        && radius <= FolkDay.POST_REACH,
-                "at the market hour a post keeper should be leashed to their post " + post + " within " + radius
-                        + ", but is leashed to " + e.getRestrictCenter() + " within " + e.getRestrictRadius()));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(e.getRestrictCenter().equals(post) && (int) e.getRestrictRadius() == radius
+                            && radius <= FolkDay.POST_REACH,
+                    "at the market hour a post keeper should be leashed to their post " + post + " within " + radius
+                            + ", but is leashed to " + e.getRestrictCenter() + " within " + e.getRestrictRadius());
+            TownClock.remove(clock);
+        });
     }
 
     @GameTest(template = "empty", batch = "post_keepers_claim")

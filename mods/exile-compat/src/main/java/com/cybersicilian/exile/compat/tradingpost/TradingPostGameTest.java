@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.MarketHalls;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownClock;
 import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.api.MockPlayers;
@@ -245,6 +246,8 @@ public final class TradingPostGameTest {
         level.setBlockAndUpdate(at, post().defaultBlockState());
         MarketHalls.record(level, at);
         TownspersonEntity herder = walker(helper, town, in.offset(W + 4, 0, 2));
+        TownClock.Source clock = TownClock.worldClock(town); // the world clock, not the local sun over the test (#2781)
+        TownClock.install(clock);
         level.setDayTime(10_000); // the market hour, whatever the herder's own offset
         Item meat = TownShop.goods("meat").orElseThrow();
         helper.succeedWhen(() -> {
@@ -259,6 +262,7 @@ public final class TradingPostGameTest {
             } finally {
                 done(helper, p);
             }
+            TownClock.remove(clock);
         });
     }
 }

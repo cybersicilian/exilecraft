@@ -172,6 +172,9 @@ laid. Land generated before this keeps its bare rocks.
   `compat/sereneseasons/Seasons` and the mixins in `mixin/compat/sereneseasons/` and `mixin/compat/dynamictrees/`;
   `LocalSeasonsGameTest` runs with `-PwithSereneSeasons`.
 - Exile Frontier's `client/SandsTwilight` is a hold.
+- Towns keep the sun over their centre (#2781): Commons' `world/TownClock` falls back on `LocalSky.timeOfDayAt` when
+  no source (a cavern town's lamp-day) speaks for a town, so its folk's day, shop and work hours, the alarm's first
+  light and the raid and invasion night follow its own sun. Days are still counted on the world clock.
 - Exile Lantern: `lib/common.glsl` (the uniforms), `lib/stars.glsl`.
 
 ## Limits

@@ -29,7 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The town clock and the lamplighter (#2758, docs/cavern-towns.md § Living below): a town with lamps lives by its
- * lamp-day in Commons ({@code TownClock}, {@code CavernClock}) while a town without keeps the world clock; a lamplighter
+ * lamp-day in Commons ({@code TownClock}, {@code CavernClock}) while a town without keeps the sun over it; a lamplighter
  * walks the lamps and turns them one by one to the hour; with no lamplighter the lamps turn on their own.
  */
 @GameTestHolder(ExileCommand.MODID)
@@ -80,7 +80,8 @@ public final class LampRoundGameTest {
                 "the town's day time should be the world's day with the lamp-day's hour, is " + day);
 
         SettlementData.Town plain = SettlementData.get(level.getServer()).found(level, h.absolutePos(CENTER.east(4)), "Bellclock");
-        h.assertTrue(TownClock.dayTime(level, plain) == level.getDayTime(), "a town without lamps should keep the world clock");
+        h.assertTrue(Double.compare(TownClock.own(level, plain), TownClock.localSun(level, plain)) == 0,
+                "a town without lamps should keep the local sun over it (#2781), or the world clock where the sun is not local");
         TownClock.Source midnight = (l, t) -> t == plain ? 0.5 : Double.NaN;
         TownClock.install(midnight);
         try {

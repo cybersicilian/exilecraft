@@ -1,20 +1,26 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.DayPlan;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiPredicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 
 /**
  * A town's own clock (#2758, docs/cavern-towns.md § Living below): what its townsfolk's day ({@link DayPlan},
  * {@link FolkDay}), its shop hours, its workers' goal hours and the raid clock read instead of the level's. A town may
  * have a time of day of its own, given by a {@link Source} a content mod installs (Exile Command's cavern towns: the
- * surface sun over them, since the Undergarden's sky is fixed at 18000); a town no source speaks for keeps the world
- * clock, as every town did before. Only the time within the day is the town's: days are still counted on the world
- * clock ({@code getDayTime() / 24000}), so pay, stock and the daily step are not moved.
+ * surface sun over them, since the Undergarden's sky is fixed at 18000); a town no source speaks for keeps the sun
+ * over its centre where Exile Core's sky is local ({@link LocalSky#timeOfDayAt}, docs/sky.md, #2781), so a town far
+ * east of the prime meridian opens shop and goes to bed by its own sun, and else the world clock. Only the time within
+ * the day is the town's: days are still counted on the world clock ({@code getDayTime() / 24000}), so pay, stock and
+ * the daily step are not moved.
  */
 public final class TownClock {
     /** One source of towns' times of day; the first installed that answers a town wins. */
@@ -45,14 +51,36 @@ public final class TownClock {
         SOURCES.remove(source);
     }
 
-    /** The town's own time of day, or NaN when it keeps the world clock (no town, or no source answers). */
+    /**
+     * A source that keeps {@code town} on its level's world clock, ahead of the local sun: a GameTest's own, so it can
+     * set the town's hours with {@code setDayTime}. {@link #install} it, and {@link #remove} it when done.
+     */
+    public static Source worldClock(SettlementData.Town town) {
+        return (level, t) -> t == town ? level.dimensionType().timeOfDay(level.getDayTime()) : Double.NaN;
+    }
+
+    /**
+     * The town's own time of day: the first source's that answers, else the local sun over its centre; NaN when it
+     * keeps the world clock (no town, no source answers and the sun is not local in its level).
+     */
     public static double own(ServerLevel level, @Nullable SettlementData.Town town) {
         if (town == null) return Double.NaN;
         for (Source s : SOURCES) {
             double t = s.timeOfDay(level, town);
             if (!Double.isNaN(t)) return t;
         }
-        return Double.NaN;
+        return localSun(level, town);
+    }
+
+    /** The sun over the town's centre in its own level (#2781), NaN where that level's sun is not local. */
+    public static double localSun(ServerLevel level, SettlementData.Town town) {
+        ServerLevel at = level.dimension().location().toString().equals(town.dimension) ? level : levelOf(level, town.dimension);
+        return at == null ? Double.NaN : LocalSky.timeOfDayAt(at, town.center.getX(), town.center.getZ());
+    }
+
+    private static @Nullable ServerLevel levelOf(ServerLevel any, String dimension) {
+        ResourceLocation id = ResourceLocation.tryParse(dimension);
+        return id == null ? null : any.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, id));
     }
 
     /**
