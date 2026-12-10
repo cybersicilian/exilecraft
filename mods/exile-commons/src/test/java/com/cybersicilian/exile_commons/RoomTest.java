@@ -179,4 +179,16 @@ class RoomTest {
         assertEquals(RoomType.FARMHOUSE, RoomTypeRules.classify(
                 room(Map.of("composter", 1, "trough", 2), Set.of())).best());
     }
+
+    @Test
+    void lookAlikeRoomsNeedTheirOwnFixture() {
+        // A bed with a desk is still a bedroom; a study needs a desk or lectern; seats and tables without a bar or
+        // barrel are no tavern.
+        assertEquals(RoomType.BEDROOM, RoomTypeRules.classify(
+                room(Map.of("bed", 1, "desk", 1, "shelf", 2), Set.of())).best());
+        assertEquals(0.0, RoomTypeRules.classify(room(Map.of("shelf", 2), Set.of())).ranked().stream()
+                .filter(sc -> sc.type() == RoomType.STUDY).findFirst().orElseThrow().score());
+        assertEquals(0.0, RoomTypeRules.classify(room(Map.of("seat", 6, "table", 2), Set.of())).ranked().stream()
+                .filter(sc -> sc.type() == RoomType.TAVERN).findFirst().orElseThrow().score());
+    }
 }

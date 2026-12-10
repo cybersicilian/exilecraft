@@ -30,7 +30,8 @@ public final class RoomTypeRules {
     public static final java.util.Set<RoomType> NEEDS_FIXTURE = java.util.EnumSet.of(RoomType.TOWN_HALL, RoomType.MARKET_HALL,
             RoomType.CELL, RoomType.SMITHY, RoomType.JOINERY, RoomType.APOTHECARY, RoomType.LABORATORY, RoomType.WEAVING_ROOM,
             RoomType.GREENHOUSE, RoomType.CLEAN_ROOM, RoomType.APIARY, RoomType.COLD_STORE, RoomType.DINING_ROOM,
-            RoomType.LIBRARY, RoomType.BATHROOM, RoomType.STABLE, RoomType.MINE);
+            RoomType.LIBRARY, RoomType.BATHROOM, RoomType.STABLE, RoomType.MINE, RoomType.BEDROOM, RoomType.STUDY,
+            RoomType.TAVERN);
     /** A cell is at most this many open blocks, with a bed and this many iron bars in its walls (one beside an iron door). */
     public static final int CELL_MAX_VOLUME = 40, CELL_MIN_BARS = 3;
 
@@ -180,6 +181,14 @@ public final class RoomTypeRules {
             case STABLE -> room.trait(RoomTraits.ANIMAL) >= 2 ? s : 0;
             case APIARY -> room.trait(RoomTraits.HIVE) > 0 ? s : 0;
             case BATHROOM -> room.count("sink") > 0 ? s : 0;
+            // Rooms that read alike kept swapping names (Ian, 2026-12-10: "Bedroom vs Study, ... vs Tavern"). Each
+            // now needs its own fixture: a bedroom a bed; a study a desk, a lectern or an Arcana block, and every bed
+            // in it counts against the study; a tavern a bar or a barrel, so seats and tables alone read as dining.
+            case BEDROOM -> room.count("bed") > 0 ? s : 0;
+            case STUDY -> room.count("desk") + room.trait(RoomTraits.workroom("arcana"))
+                    + room.workBlocks().stream().filter(b -> b.contains("lectern")).count() > 0
+                    ? Math.max(0, s - 3.0 * Math.min(room.count("bed"), 2)) : 0;
+            case TAVERN -> room.count("bar") + room.count("barrel") > 0 ? s : 0;
             default -> s;
         };
     }
