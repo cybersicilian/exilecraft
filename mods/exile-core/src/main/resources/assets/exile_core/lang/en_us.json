@@ -7014,7 +7014,7 @@
   "exile_core.alchemy.effect.potash_wash": "Potash wash",
   "exile_core.alchemy.effect.potash_wash.desc": "Thrown: blocks within 2 of the splash won't catch fire or burn for seven days",
   "exile_core.alchemy.effect.charcoal_draught": "Charcoal draught",
-  "exile_core.alchemy.effect.charcoal_draught.desc": "For 10 minutes, turned food doesn't make you sick, and mercury and arsenic leave your body",
+  "exile_core.alchemy.effect.charcoal_draught.desc": "For 10 minutes, turned food doesn't make you sick, metals in food pass through you, and metal poisoning lifts",
   "exile_core.alchemy.effect.vitriol_flask": "Vitriol flask",
   "exile_core.alchemy.effect.vitriol_flask.desc": "Thrown: dissolves the block of soft stone, ice or cobweb it hits",
   "exile_core.alchemy.effect.phosphor_draught": "Phosphor draught",

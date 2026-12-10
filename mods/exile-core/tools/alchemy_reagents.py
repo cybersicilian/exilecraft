@@ -36,7 +36,8 @@ def add(eff_, ing, taken):
     eff("potash_wash", D, 0, ["potash", "rainleaf"], "Potash wash",
         "Thrown: blocks within 2 of the splash won't catch fire or burn for seven days", instant="fireproof")
     eff("charcoal_draught", D, 0, ["charcoal", "yarrow"], "Charcoal draught",
-        "For 10 minutes, turned food doesn't make you sick", seconds=600, custom=True)
+        "For 10 minutes, turned food doesn't make you sick, metals in food pass through you, and metal poisoning lifts",
+        seconds=600, custom=True)  # activated charcoal: binds the metals (#981, body/MetalLoad)
     eff("vitriol_flask", D, 1, ["green_vitriol", "pitcher_plant_fluid"], "Vitriol flask",
         "Thrown: dissolves the block of soft stone, ice or cobweb it hits", instant="dissolve")
     eff("phosphor_draught", D, 2, ["phosphorus", "glow_berries"], "Phosphor draught",
