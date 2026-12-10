@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-09 pack staging:** export, install, play and both boot checks now stage the same local JARs and tracked datapacks. The Tide build restores the prior Stonecutter target after failure. Fixture tests cover parity, readiness and failure; full pack boot remains on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489).
+
 **2026-12-08, what is true now.** `main` carries a large amount of code landed **unbuilt and unbooted** under the monolith rule (AGENTS.md: no Gradle builds unless Ian asks). Every play check from these passes is a line on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489); compile errors are expected on the first build and are the first job when Ian asks for one.
 
 - **The 2026-12-08/09 mods audited and retooled** (2026-12-09, af477390, unbuilt): Confluence dropped (Ian, same day; Terra Curio 1.1.1 pinned on its own again), Seamless Ores look only, Vampirism/Werewolves trimmed to the bitten body, Burnt charred land only, The Sift rifts off, TRMT charted roads hold, Dive in owns fast entries. Calls in DESIGN-CALLS.md; ledgers `afflictions`, `burnt`, `seamless-ores`, `the-sift`.

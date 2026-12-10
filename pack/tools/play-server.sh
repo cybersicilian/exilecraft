@@ -8,7 +8,7 @@
 #   PLAY_PORT   port (default 25565)     PLAY_WORLD  world folder (default playtest)
 #   PLAY_OP     player to op, name:uuid  PLAY_XMX    heap (default 8G, the pack's cap)
 #
-# Build first (./gradlew buildMods): it takes the jars in mods/*/dist. The server never opens e4mc's public tunnel. The
+# Build first (python3 pack/tools/pack-artifacts.py build). The server never opens e4mc's public tunnel. The
 # diegetics test kit (tools/diegetics) goes into this world only. Clients must run the same pack: install-instance.sh.
 set -euo pipefail
 export PATH="$PATH:$HOME/go/bin"  # packwiz
@@ -34,21 +34,8 @@ lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1 && { echo "port $PORT is tak
 cd "$SERVER"
 java -jar "$BOOT" -g -s server "file://$ROOT/pack/pack.toml" > "$RUN/install.log" 2>&1 || { tail -20 "$RUN/install.log"; exit 1; }
 
-# Our jars, as boot-test.sh copies them; mods/.exile-ours lists the last copy so stale ones go first.
-OURS=mods/.exile-ours
-if [ -f "$OURS" ]; then while IFS= read -r f; do rm -f "mods/$f"; done < "$OURS"; fi
-: > "$OURS"
-for jar in "$ROOT"/mods/*/dist/*.jar "$ROOT"/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-*.jar; do
-  [ -f "$jar" ] || continue
-  case "$(basename "$jar")" in exile_lens*|*-sources.jar) continue ;; esac
-  [ "$(wc -c < "$jar")" -gt 1000 ] || continue   # an empty Stonecutter build of Tide
-  cp "$jar" mods/ && basename "$jar" >> "$OURS"
-done
-
+python3 "$ROOT/pack/tools/pack-artifacts.py" stage mods --track --datapacks "$LEVEL/datapacks"
 mkdir -p "$LEVEL/datapacks" logs config/e4mc
-for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
-  rsync -a --delete "$(dirname "$dp")/" "$LEVEL/datapacks/$(basename "$(dirname "$dp")")/"
-done
 rsync -a --delete "$ROOT/tools/diegetics/pack/" "$LEVEL/datapacks/diegetics/"
 
 set_key() { # file key value

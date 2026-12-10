@@ -14,7 +14,6 @@ set -euo pipefail
 export PATH="$PATH:$HOME/go/bin"  # packwiz
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 GAME="${1:?usage: install-instance.sh GAME_DIR}"
-TIDE_JAR="$ROOT/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar"
 BOOTSTRAP="$ROOT/pack-run/packwiz-installer-bootstrap.jar"
 
 [ -d "$GAME" ] || { echo "No instance at $GAME" >&2; exit 1; }
@@ -23,9 +22,7 @@ pgrep -f -- "--gameDir $GAME( |\$)" >/dev/null && { echo "This instance's Minecr
 [ -f "$GAME/packwiz-installer-bootstrap.jar" ] || cp "$BOOTSTRAP" "$GAME/"
 
 if [ -z "${SKIP_BUILD:-}" ]; then
-  (cd "$ROOT" && ./gradlew buildMods)
-  (cd "$ROOT/mods/tide" && ./gradlew "Set active project to 1.21.1-neoforge" \
-    && { ./gradlew :1.21.1-neoforge:build -x test; r=$?; ./gradlew "Reset active project"; exit $r; })
+  python3 "$ROOT/pack/tools/pack-artifacts.py" build
 fi
 
 STAMP="$(date +%Y-%m-%d-%H%M)"
@@ -35,24 +32,8 @@ tar -czf "$GAME/backups/mods-config-$STAMP.tgz" -C "$GAME" mods config $(cd "$GA
 (cd "$ROOT/pack" && packwiz refresh)
 (cd "$GAME" && java -jar packwiz-installer-bootstrap.jar -g -s client "file://$ROOT/pack/pack.toml" | tee "install-$STAMP.log" | tail -3)
 
-# packwiz leaves jars it did not install alone, so mods/.exile-ours lists the last copy and a mod we cut goes first
-# (boot-test.sh and play-server.sh do the same): a server without it refuses a client that still has it.
-OURS="$GAME/mods/.exile-ours"
-if [ -f "$OURS" ]; then while IFS= read -r f; do rm -f "$GAME/mods/$f"; done < "$OURS"; fi
-: > "$OURS"
-for jar in "$ROOT"/mods/*/dist/*.jar; do
-  case "$(basename "$jar")" in exile_lens*) continue ;; esac
-  cp "$jar" "$GAME/mods/" && basename "$jar" >> "$OURS"
-done
-if [ -f "$TIDE_JAR" ] && [ "$(wc -c < "$TIDE_JAR")" -gt 100000 ]; then
-  cp "$TIDE_JAR" "$GAME/mods/" && basename "$TIDE_JAR" >> "$OURS"
-fi
-
-# Our data packs, mirrored as boot-client.sh does: Moonlight's global data packs (packwiz does not carry them).
-mkdir -p "$GAME/moonlight-global-datapacks"
-for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
-  rsync -a --delete "$(dirname "$dp")/" "$GAME/moonlight-global-datapacks/$(basename "$(dirname "$dp")")/"
-done
+python3 "$ROOT/pack/tools/pack-artifacts.py" stage "$GAME/mods" --track \
+  --datapacks "$GAME/moonlight-global-datapacks"
 
 if [ -n "${EVERYCOMP_CLIENT_SNAPSHOT:-}" ]; then
   python3 "$ROOT/pack/tools/everycompat-cache.py" seed "$EVERYCOMP_CLIENT_SNAPSHOT" "$GAME" --side client

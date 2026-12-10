@@ -15,30 +15,15 @@ export PATH="$PATH:$HOME/go/bin"  # packwiz
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/pack/pack.toml")"
 OUT="${1:-$ROOT/dist/Exilecraft-BC27-$VERSION.mrpack}"
-TIDE_JAR="$ROOT/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar"
 
 if [ -z "${SKIP_BUILD:-}" ]; then
-  (cd "$ROOT" && ./gradlew buildMods)
-  # Stonecutter builds only its active version; switch to NeoForge, build, and always switch back (FORK.md).
-  (cd "$ROOT/mods/tide" && ./gradlew "Set active project to 1.21.1-neoforge" \
-    && { ./gradlew :1.21.1-neoforge:build -x test; r=$?; ./gradlew "Reset active project"; exit $r; })
+  python3 "$ROOT/pack/tools/pack-artifacts.py" build
 fi
 [ -z "${SKIP_SHADERS:-}" ] && python3 "$ROOT/shaders/build.py" build
 
-# A NeoForge build left on the wrong Stonecutter version is an empty jar of a few hundred bytes.
-[ -f "$TIDE_JAR" ] && [ "$(wc -c < "$TIDE_JAR")" -gt 100000 ] || { echo "no usable Tide jar at $TIDE_JAR" >&2; exit 1; }
-
 STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
-mkdir -p "$STAGE/overrides/mods"
-for jar in "$ROOT"/mods/*/dist/*.jar; do
-  case "$(basename "$jar")" in exile_lens*) continue ;; esac
-  cp "$jar" "$STAGE/overrides/mods/"
-done
-cp "$TIDE_JAR" "$STAGE/overrides/mods/"
-mkdir -p "$STAGE/overrides/moonlight-global-datapacks"
-for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
-  rsync -a --delete "$(dirname "$dp")/" "$STAGE/overrides/moonlight-global-datapacks/$(basename "$(dirname "$dp")")/"
-done
+python3 "$ROOT/pack/tools/pack-artifacts.py" stage "$STAGE/overrides/mods" \
+  --datapacks "$STAGE/overrides/moonlight-global-datapacks"
 
 (cd "$ROOT/pack" && packwiz refresh && packwiz modrinth export -o "$STAGE/pack.mrpack")
 LAYERS=(overrides/mods overrides/moonlight-global-datapacks)

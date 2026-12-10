@@ -38,6 +38,18 @@ cd mods/exile-core && ../../gradlew runClient   # a dev client with that mod
 Install into a launcher instance with Modlab (Composite): add the instance as a folder, then Install each mod, which
 links its built jar into the instance's `mods/`.
 
+### Pack staging and boot checks
+
+Use `python3 pack/tools/pack-artifacts.py build` to build the pack JARs, including Tide, through the rolling build
+queue and Tide's standalone wrapper. `pack/tools/export.sh` and `pack/tools/install-instance.sh` run this step unless
+`SKIP_BUILD=1` is set. Tide returns to the target it was on before the build, even when the build exits with an error.
+
+Export, install, play, and client and server boot checks stage the same local JARs and tracked datapacks.
+`pack/tools/boot-test.sh` exits successfully when the server reaches readiness and shuts down cleanly. Set
+`BOOT_CLIENT=1` with `BOOT_CLIENT_CMD` to check the client after a successful server run. Use
+`BOOT_ALLOW_PARTIAL=1` for an intentionally incomplete local build, `BOOT_OURS=0` for pinned dependencies only,
+and `BOOT_SKIP="name1 name2"` to omit JAR prefixes temporarily. Each boot writes a `boot-summary.txt`.
+
 ## Privacy
 
 Town room judging may send a few in-game views of a room (game render only, never stored) to the server's judge.

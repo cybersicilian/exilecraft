@@ -4,8 +4,10 @@
 #
 #   PACK_RUN=DIR      install and boot there instead of pack-run (e.g. an APFS clone, `cp -cR pack-run/server DIR/server`,
 #                     so a test does not touch the shared install)
-#   BOOT_NO_INSTALL=1 boot the mods already installed in PACK_RUN (no packwiz, no network)
-#   BOOT_OURS=0       leave out our own mods (default: in, see below)
+#   BOOT_NO_INSTALL=1 reuse the pinned dependencies already in PACK_RUN (no packwiz, no network)
+#   BOOT_OURS=0       leave out our own mods
+#   BOOT_ALLOW_PARTIAL=1  diagnostic boot with only the available pack JARs
+#   BOOT_SKIP="name1 name2" temporarily omit matching JARs in the test instances
 #   BOOT_CLIENT=1     after the server boot, boot the client too (pack/tools/boot-client.sh; needs BOOT_CLIENT_CMD)
 #   BOOT_TIMEOUT=SEC  give up on reaching Done after SEC seconds (default 900; a loaded machine needs longer)
 set -euo pipefail
@@ -14,8 +16,9 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PACK="$ROOT/pack"
 RUN="${PACK_RUN:-$ROOT/pack-run}"
 NEOFORGE="$(sed -n 's/^neoforge = "\(.*\)"/\1/p' "$PACK/pack.toml")"
-BOOT="$RUN/packwiz-installer-bootstrap.jar"
 mkdir -p "$RUN/server" "$RUN/client"
+RUN="$(cd "$RUN" && pwd)"
+BOOT="$RUN/packwiz-installer-bootstrap.jar"
 if [ "${BOOT_NO_INSTALL:-0}" != 1 ]; then
 (cd "$PACK" && packwiz refresh)
 [ -f "$BOOT" ] || curl -fL -o "$BOOT" https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
@@ -33,32 +36,15 @@ java -jar "$BOOT" -g -s server "file://$PACK/pack.toml"
 (cd "$RUN/client" && java -jar "$BOOT" -g -s client "file://$PACK/pack.toml")
 fi
 
-# Our own mods, as pack/tools/export.sh ships them (#606): every mods/*/dist/*.jar from `./gradlew buildMods` except
-# Exile Lens (dev only), and the Tide fork when built. Without them the data pack's recipe rules (Exile Core) never run,
-# so ten thousand removed recipes come back. mods/.exile-ours lists what was copied, so the next run removes stale
-# copies first; packwiz leaves jars it did not install alone.
+# Restore diagnostic skips before synchronizing the tracked JARs.
 cd "$RUN/server"
-OURS=mods/.exile-ours
-[ -f "$OURS" ] && while IFS= read -r f; do rm -f "mods/$f"; done < "$OURS"
-: > "$OURS"
-if [ "${BOOT_OURS:-1}" = 1 ]; then
-  for jar in "$ROOT"/mods/*/dist/*.jar "$ROOT"/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-*.jar; do
-    [ -f "$jar" ] || continue
-    case "$(basename "$jar")" in exile_lens*|*-sources.jar) continue ;; esac
-    [ "$(wc -c < "$jar")" -gt 1000 ] || continue   # an empty Stonecutter build of Tide
-    cp "$jar" mods/ && basename "$jar" >> "$OURS"
-  done
-  if [ -s "$OURS" ]; then echo "Our mods: $(tr '\n' ' ' < "$OURS")"
-  else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): booting without our mods, so recipe rules don't apply" >&2; fi
-fi
-
-# Boot once: stop as soon as the server reports Done, or give up after BOOT_TIMEOUT seconds (15 minutes).
-# BOOT_SKIP="name1 name2" moves mods/<name>*.jar aside for this run only (to look past a known conflict); the
-# manifest is untouched and the next install puts them back.
-cd "$RUN/server"
-mkdir -p mods-skipped
-mv mods-skipped/*.jar mods/ 2>/dev/null || true
-for skip in ${BOOT_SKIP:-}; do mv mods/"$skip"*.jar mods-skipped/ 2>/dev/null && echo "Skipping $skip for this boot"; done
+mkdir -p mods mods-skipped
+for jar in mods-skipped/*.jar; do
+  if [ -f "$jar" ]; then
+    # A fresh packwiz install can already have replaced a skipped dependency.
+    if [ -e "mods/${jar##*/}" ]; then rm "$jar"; else mv "$jar" mods/; fi
+  fi
+done
 # Boot on a spare port (BOOT_PORT, default 25599) so a dev server already on 25565 does not block the bind.
 PORT="${BOOT_PORT:-25599}"
 touch server.properties
@@ -73,35 +59,15 @@ printf -- '-Xmx%s\n-XX:ReservedCodeCacheSize=512m\n-XX:+UseStringDeduplication\n
 # A copy left from an earlier run goes stale (#308: an old exile-progression without its mod_loaded conditions kept
 # Create Aeronautics' engine recipe after the mod was set aside, and Create's parser threw at datapack load).
 LEVEL="$(sed -n 's/^level-name=//p' server.properties)"; LEVEL="${LEVEL:-world}"
-mkdir -p "$LEVEL/datapacks"
-for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
-  name="$(basename "$(dirname "$dp")")"
-  rsync -a --delete "$(dirname "$dp")/" "$LEVEL/datapacks/$name/" && echo "Data pack $name -> $LEVEL/datapacks"
+python3 "$ROOT/pack/tools/pack-artifacts.py" stage mods --track --profile boot --datapacks "$LEVEL/datapacks"
+for skip in ${BOOT_SKIP:-}; do
+  case "$skip" in *[!a-zA-Z0-9_.+-]*) echo "Invalid BOOT_SKIP prefix: $skip" >&2; exit 1 ;; esac
+  for jar in mods/"$skip"*.jar; do
+    if [ -f "$jar" ]; then mv "$jar" mods-skipped/; echo "Skipping $jar for this boot"; fi
+  done
 done
 # One modded Minecraft per machine (tools/game-slot): wait for the slot before booting.
 "$ROOT/tools/game-slot/game-slot.sh" boot-test || exit 1
-rm -f boot.log
-mkfifo -m 600 console.fifo 2>/dev/null || true
-# Hold the console open for the whole run so no writer closing it ends the server's input; every stop goes through fd 3.
-exec 3<>console.fifo
-( sleep "${BOOT_TIMEOUT:-900}"; echo stop >&3 ) &
-TIMER=$!
-./run.sh nogui < console.fifo 2>&1 | tee boot.log | while IFS= read -r line; do
-  case "$line" in
-    # BOOT_HOLD=<seconds> keeps the server ticking that long after Done (lazily loaded classes, such as entity
-    # tracking, only apply their mixins once the world runs).
-    *"Done ("*) kill "$TIMER" 2>/dev/null; ( sleep "${BOOT_HOLD:-0}"; echo stop >&3 ) & ;;
-    # A crashed server can hang on non-daemon threads; kill this server's JVM (matched by working directory).
-    *"This crash report has been saved to"*)
-      ( sleep 20; for pid in $(pgrep -f "unix_args.txt nogui"); do
-          lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | grep -qx "n$RUN/server" || continue
-          # A hung JVM can ignore SIGTERM (run 10 did, and held the world's session.lock for the next run).
-          kill "$pid"; sleep 15; kill -9 "$pid" 2>/dev/null || true; done ) & ;;
-  esac
-done || echo "Server exited with an error"
-kill "$TIMER" 2>/dev/null || true
-exec 3>&-
-rm -f console.fifo
-grep -E "Done \(|ERROR|Exception|Mixin apply failed|Missing or unsupported mandatory dependencies" boot.log | head -200 > boot-summary.txt || true
-echo "Log: $RUN/server/boot.log  Summary: $RUN/server/boot-summary.txt"
+python3 "$ROOT/pack/tools/boot-check.py" server "$PWD" \
+  --timeout "${BOOT_TIMEOUT:-900}" --hold "${BOOT_HOLD:-0}"
 [ "${BOOT_CLIENT:-0}" != 1 ] || exec "$ROOT/pack/tools/boot-client.sh"
