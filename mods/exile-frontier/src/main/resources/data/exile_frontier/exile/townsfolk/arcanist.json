@@ -2,10 +2,8 @@
   "name": "Arcanist",
   "order": 35,
   "arrival": {
-    "kind": "holding",
-    "items": [
-      "irons_spellbooks:scroll"
-    ]
+    "kind": "flag",
+    "flag": "boss/splinter_matriarch"
   },
   "slim": true,
   "room": "study",
