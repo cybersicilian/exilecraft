@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.roles;
 
+import com.cybersicilian.exile_legends.raids.invasion.InvasionLeader;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
@@ -22,7 +23,8 @@ import net.neoforged.neoforge.items.IItemHandler;
 /**
  * A thief (docs/invasions-and-defense.md: it goes for the stores, takes a stack and runs for the edge of town; carries it
  * until killed): it goes for the nearest store with anything in it, not a strongbox ({@link RaiderRoles#STRONGBOXES}),
- * lifts its biggest stack into its hand, where everyone can see it, and walks out away from the target. Killed, it drops
+ * lifts its biggest stack into its hand, where everyone can see it, and walks out away from the target. The Gleaning's
+ * elder goes instead for the store holding the biggest stack round it ({@link #find}). Killed, it drops
  * the stack whole; past {@link #GONE} blocks out it is gone with it. It runs from a fight rather than stand in one: a thief
  * can be caught.
  */
@@ -132,13 +134,18 @@ final class ThiefGoal extends Goal {
         level.playSound(null, at, SoundEvents.ITEM_PICKUP, SoundSource.HOSTILE, 1F, 0.8F);
     }
 
-    /** The nearest store round it with anything in it that isn't a strongbox. */
+    /**
+     * The nearest store round it with anything in it that isn't a strongbox. The Gleaning's elder (an invasion leader,
+     * #2994) is greedier: it passes the near stores by for the one holding the biggest stack, the nearer of two that tie.
+     */
     @Nullable
     private BlockPos find() {
         if (!(mob.level() instanceof ServerLevel level)) return null;
+        boolean greedy = InvasionLeader.leader(mob);
         BlockPos at = mob.blockPosition();
         BlockPos best = null;
         double near = STORES * STORES;
+        int most = 0;
         int cx = at.getX() >> 4, cz = at.getZ() >> 4;
         for (int x = cx - 1; x <= cx + 1; x++) {
             for (int z = cz - 1; z <= cz + 1; z++) {
@@ -146,9 +153,12 @@ final class ThiefGoal extends Goal {
                 if (chunk == null) continue;
                 for (BlockPos p : new ArrayList<>(chunk.getBlockEntities().keySet())) {
                     double d = p.distSqr(at);
-                    if (d >= near || level.getBlockState(p).is(RaiderRoles.STRONGBOXES) || !stocked(level, p)) continue;
+                    if (d >= STORES * STORES || (!greedy && d >= near) || level.getBlockState(p).is(RaiderRoles.STRONGBOXES)) continue;
+                    int n = biggest(level, p);
+                    if (n == 0 || (greedy && (n < most || (n == most && d >= near)))) continue;
                     best = p.immutable();
                     near = d;
+                    most = n;
                 }
             }
         }
@@ -160,5 +170,14 @@ final class ThiefGoal extends Goal {
         if (h == null) return false;
         for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) return true;
         return false;
+    }
+
+    /** The size of the biggest stack in the store at {@code p}; 0 if it holds nothing or isn't a store. */
+    private static int biggest(ServerLevel level, BlockPos p) {
+        IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
+        if (h == null) return 0;
+        int most = 0;
+        for (int i = 0; i < h.getSlots(); i++) most = Math.max(most, h.getStackInSlot(i).getCount());
+        return most;
     }
 }
