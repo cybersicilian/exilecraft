@@ -149,6 +149,17 @@
       "notes": "No act gate: the rule holds from Act 0 whenever a metal exists. Per element (exile/progression/materials.json): potassium Act 1, sodium Act 3, lithium Act 3 (dust and ingot kept from Act 5, the first a player can make). Lithium only burns; sodium and potassium burst, harder with the stack (rules chemistry/Hydroactive)."
     },
     {
+      "id": "clay",
+      "act": 0,
+      "problem": "Get clay enough for the clay forming table, the pit kiln and bricks.",
+      "test": "clay in hand: clay blocks or clay balls, wherever they came from",
+      "roads": [
+        {"lens": "knowledge", "how": "Find where water sits: clay lies in riverbeds, lake floors and swamps.", "verb": "dig the riverbed", "by": ["minecraft:terrain"], "status": "built"},
+        {"lens": "build", "how": "Set mud on top of the block a stalactite of pointed dripstone hangs from: it dries to clay, slowly, anywhere but the Nether, far from any river.", "verb": "let the cave drip", "by": ["minecraft:terrain"], "status": "built", "issue": "#1488"}
+      ],
+      "notes": "The dripstone road opens with mud (Act 1: water on dirt, or swamps and mangroves). Vanilla's own behaviour, untouched by the pack (families/vanilla.md, design call 12)."
+    },
+    {
       "id": "vacuum",
       "act": 9,
       "problem": "Breathe on the Moon and in orbit.",

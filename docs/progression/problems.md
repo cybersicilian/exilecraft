@@ -5,12 +5,13 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-23 problems, 100 roads: 46 built, 22 wired, 32 designed, 0 hole. 0 errors, 0 notes against the principle.
+24 problems, 102 roads: 48 built, 22 wired, 32 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
 | Act | Problem | Lenses (have/aim) | Built roads | Gap |
 | --- | --- | --- | --- | --- |
+| 0 | clay | build, knowledge (2/1) | 2 of 2 |  |
 | 0 | hydroactive-metals | build (1/1) | 0 of 1 |  |
 | 2 | thin-air | alchemy, build, gear, tech (4/1) | 0 of 4 |  |
 | 4 | keeper-quench | build, fight, magic, tech (4/2) | 4 of 4 |  |
@@ -51,6 +52,19 @@ not the answers: anything that meets a problem's test solves it.
 | husbandry | animals, crops, bees |
 | people | towns, trade, residents |
 | knowledge | scouting, instruments, maps |
+
+## Act 0: clay
+
+Get clay enough for the clay forming table, the pit kiln and bricks.
+
+**Test:** clay in hand: clay blocks or clay balls, wherever they came from
+
+_The dripstone road opens with mud (Act 1: water on dirt, or swamps and mangroves). Vanilla's own behaviour, untouched by the pack (families/vanilla.md, design call 12)._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| knowledge | dig the riverbed | Find where water sits: clay lies in riverbeds, lake floors and swamps. | `minecraft:terrain` | ● built |
+| build | let the cave drip | Set mud on top of the block a stalactite of pointed dripstone hangs from: it dries to clay, slowly, anywhere but the Nether, far from any river. | `minecraft:terrain` | ● built #1488 |
 
 ## Act 0: hydroactive-metals
 

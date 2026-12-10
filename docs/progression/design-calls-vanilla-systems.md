@@ -68,6 +68,8 @@ Each call names its owning family (`families/<family>.md`), its verb and its iss
 12. **Dripstone and cauldrons** (vanilla, Acts 0-1). Verb: *let the cave drip.* Pointed dripstone under water or
     lava fills a cauldron slowly, and dripstone over mud dries it to clay. These are hands-on and slow, and come
     before pumps. Check that nothing removes them and that the ledger rows say so. Issue [#1488](https://github.com/cybersicilian/exilecraft/issues/1488).
+    Done (2026-12-10): the pack's cauldron takes the drip (`DripstoneCauldronMixin`, `alchemy/CauldronDrip`); water
+    only, since the cauldron holds no lava (the cauldron merge); mud to clay is vanilla's, untouched (families/vanilla.md).
 13. **Signal smoke on roads** (vehicles and roads). Verb: *light a beacon fire.* A campfire on hay sends tall smoke,
     a waypoint for Via Romana roads ([#1462](https://github.com/cybersicilian/exilecraft/issues/1462)). Waystations and town gates may place one. Issue [#1489](https://github.com/cybersicilian/exilecraft/issues/1489).
 14. **Copper patina** (weathering). Verb: *age copper, or wax and scrape it.* Oxidation, waxing, axe scraping and a

@@ -435,3 +435,19 @@ sunflower plains, the only biome that lists `minecraft:patch_sunflower`: Spawn s
 Nature removed it for its own flower. Both are undone by data at the mods' own ids (fauna.md, letsdo.md), so the
 vanilla patch generates again at vanilla's rate. Restoring it cannot make a feature-order cycle: no other biome lists
 it. Not booted.
+
+## Let the cave drip: dripstone, cauldrons and clay (Acts 0-1; design call 12, #1488)
+
+Vanilla's two dripstone verbs stay, hands-on and slow, before any pump.
+
+- **A cauldron under a stalactite fills.** Pointed dripstone hanging from a block with water on top of it drips into
+  the cauldron below (up to ten blocks down, through anything a drop falls through), a third of plain water a drip,
+  as vanilla's did. The pack's only cauldron is Exile Core's (the clay cauldron of Act 0 and the iron one of Act 1),
+  which vanilla's search does not know, so `DripstoneCauldronMixin` and `alchemy/CauldronDrip` look for it and its
+  scheduled tick takes the drop. A brew in the pot takes no drip. **Water only:** the cauldron holds no lava (the
+  cauldron merge, no infinite fluids), so dripstone under lava fills nothing.
+- **Mud over dripstone dries to clay.** Mud set on top of the block a stalactite hangs from turns to clay after a
+  while (not in the Nether, whose heat leaves mud as it is). Vanilla's own behaviour: nothing in the pack touches it
+  (no mixin on `PointedDripstoneBlock`'s fluid transfer, no data on mud or clay). Mud is Act 1 (water on dirt, or
+  swamps and mangroves), so this road to clay opens there; it is listed among clay's roads in `problems.json`
+  (`clay`).

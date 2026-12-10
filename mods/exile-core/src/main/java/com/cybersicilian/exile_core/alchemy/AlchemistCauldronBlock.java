@@ -339,6 +339,12 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         return new ItemStack(kind == BrewKind.FLASK ? AlchemyRegistry.FLASK_BODY.get() : Items.GLASS_BOTTLE);
     }
 
+    /** A drop from pointed dripstone lands (vanilla schedules this tick, #1488): a third of plain water. */
+    @Override
+    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, RandomSource random) {
+        CauldronDrip.land(level, pos);
+    }
+
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be) || !be.view().liquid()) return;

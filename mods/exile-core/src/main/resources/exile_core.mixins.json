@@ -119,6 +119,7 @@
     "SurveySheetMergeMixin",
     "LoomTableMixin",
     "RetiredBrewingStandMixin",
+    "DripstoneCauldronMixin",
     "RetiredHopperMixin",
     "TwilightPortalLitMixin",
     "RecipeManagerRulesMixin",
