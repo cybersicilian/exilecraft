@@ -211,7 +211,8 @@ public final class DailyTick {
         }
     }
 
-    private static void migrate(ServerLevel level, SettlementData data, SettlementData.Town from, UUID id) {
+    /** Sends a town's migrant of the day ({@code Settlement.DayReport#migrant}) on to the best town in reach; package-private for MigrationGameTest (#2938). */
+    static void migrate(ServerLevel level, SettlementData data, SettlementData.Town from, UUID id) {
         if (!(level.getEntity(id) instanceof TownspersonEntity entity) || entity.keepsPost()) return; // a post is kept
         List<Migration.Place> places = new ArrayList<>();
         for (SettlementData.Town town : data.towns()) {
@@ -271,7 +272,7 @@ public final class DailyTick {
         if (radius < 0) {
             if (own != null) {
                 ChunkKeeping.Claim gone = own;
-                level(server, data.claimDimension(gone)).ifPresent(l -> Keeping.apply(l, gone, false));
+                level(server, data.claimDimension(gone)).ifPresent(l -> Keeping.release(l, gone.id));
                 data.removeClaim(gone);
             }
             return;
@@ -287,14 +288,16 @@ public final class DailyTick {
 
     private static void upkeep(MinecraftServer server, SettlementData data) {
         List<ChunkKeeping.Claim> claims = new ArrayList<>(data.claims());
-        // Release everything first, so a claim that shrank or lapsed leaves no stray tickets; re-force the kept.
-        for (ChunkKeeping.Claim c : claims) {
-            level(server, data.claimDimension(c)).ifPresent(l -> Keeping.apply(l, c, false));
-        }
+        // Each claim is brought to exactly what it should hold: a paid, unchanged claim forces and releases nothing,
+        // one that shrank releases only its lost ring, a lapsed one releases all (#2864).
+        Map<ServerLevel, Set<UUID>> live = new java.util.HashMap<>();
         for (ChunkKeeping.Outcome o : ChunkKeeping.upkeep(claims, data::pay, serverCap)) {
             ChunkKeeping.Claim c = o.claim();
             boolean keep = o.status() == ChunkKeeping.Status.KEPT || o.status() == ChunkKeeping.Status.WARNED;
-            level(server, data.claimDimension(c)).ifPresent(l -> Keeping.apply(l, c, keep));
+            level(server, data.claimDimension(c)).ifPresent(l -> {
+                Keeping.apply(l, c, keep);
+                live.computeIfAbsent(l, k -> new java.util.HashSet<>()).add(c.id);
+            });
             if (o.paid() > 0) {
                 data.town(c.town).ifPresent(t -> t.settlement.market.addTreasury(o.paid() - o.sunk()));
             }
@@ -306,6 +309,9 @@ public final class DailyTick {
                             c.chunkX, c.chunkZ, Coins.format(c.dailyFee())));
                 }
             }
+        }
+        for (ServerLevel l : server.getAllLevels()) {
+            Keeping.releaseAllBut(l, live.getOrDefault(l, Set.of()));   // claims removed since their tickets were placed
         }
     }
 

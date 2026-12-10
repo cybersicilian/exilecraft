@@ -446,6 +446,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     public boolean isMigrating() { return migrationTown != null; }
 
+    /** The town they are walking to, or null while they stay put. */
+    @Nullable public UUID migrationTown() { return migrationTown; }
+
     private final class MigrationGoal extends Goal {
         MigrationGoal() { setFlags(java.util.EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() { return migrationTown != null && customer == null && listener == null; }
