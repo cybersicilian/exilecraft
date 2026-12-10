@@ -276,7 +276,6 @@ Build issue: [#3078](https://github.com/cybersicilian/exilecraft/issues/3078). P
 
 ## Open questions
 
-- **Placement** is the agent default: an Act 7 side boss, because the Act 7 laser era gives it its lenses and Act 7
-  had no side boss. Act 8 (beside the Ender Dragon, the start of Hardmode) is the other fit.
+- **Placement** is settled: an Act 7 side boss (Ian, 2026-12-09: "Keep Act 7"). Act 8 was declined.
 - **Does its drop open anything?** Default: no core, a trophy side boss with a material, like Anu. A Sounding Charge
   that finds a certus seam once it falls is the cheapest option if Ian wants one.
