@@ -108,12 +108,19 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         return LoadingModList.get().getModFileById(modId) != null;
     }
 
-    @Override public void onLoad(String mixinPackage) {}
+    /** Registers the audit's Mixin extension, so it checks each target after MixinExtras's late injectors (#1413). */
+    @Override public void onLoad(String mixinPackage) {
+        try {
+            com.cybersicilian.exile_core.compat.MixinAuditExtension.install();
+        } catch (Throwable e) {
+            // without it the audit checks its queued classes when read; it never stops the config loading
+        }
+    }
     @Override public String getRefMapperConfig() { return null; }
     @Override public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}
     @Override public List<String> getMixins() { return null; }
     @Override public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
-    /** Records which injectors found their target, for the audit logged at server start (#1383). */
+    /** Queues the mixin for the audit logged at server start (#1383), checked once the target is finished (#1413). */
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
         try {
             com.cybersicilian.exile_core.compat.MixinAudit.applied(mixinClassName, mixinInfo.getClassNode(0), targetClass);

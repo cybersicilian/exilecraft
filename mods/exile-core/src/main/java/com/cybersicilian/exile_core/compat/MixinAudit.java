@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.AnnotationNode;
 import org.objectweb.asm.tree.ClassNode;
@@ -21,6 +22,13 @@ import org.slf4j.LoggerFactory;
  * MixinExtras method) counts as applied when the transformed target calls it. A mixin with several targets applies a
  * handler if any target calls it. {@link #report()} logs one line at server start, and a warning per handler that no
  * loaded target calls. Only ASM and SLF4J here: this runs while classes are being transformed.
+ *
+ * <p>The check waits for the finished class (#1413). MixinExtras applies some injectors ({@code @WrapOperation},
+ * {@code @ModifyExpressionValue} chained on one call) in its own extension's {@code postApply}, after the config
+ * plugin's {@code postApply}, so a check made there missed handlers that did apply. {@link #applied} only queues the
+ * mixin against its target node; {@link MixinAuditExtension}, registered after MixinExtras's extensions, hands the
+ * finished node to {@link #settled}. Whatever it did not settle (the extension could not be registered, or a
+ * MixinExtras extension runs after it) is checked on its own node, by then final, when the audit is read.
  */
 public final class MixinAudit {
     private static final Logger LOG = LoggerFactory.getLogger("exile_core/mixin-audit");
@@ -29,11 +37,37 @@ public final class MixinAudit {
     /** Mixin class name to its handler names, and to the handlers some target calls. */
     private static final Map<String, Set<String>> HANDLERS = new ConcurrentHashMap<>();
     private static final Map<String, Set<String>> APPLIED = new ConcurrentHashMap<>();
+    /** Target internal name to the compat mixins applied to it and not yet checked against the finished class. */
+    private static final Map<String, List<Pending>> PENDING = new ConcurrentHashMap<>();
+
+    private record Pending(String mixinClass, ClassNode mixin, ClassNode target) {}
 
     private MixinAudit() {}
 
-    /** One compat mixin was applied to {@code target}; {@code mixin} is the mixin class as written. */
+    /**
+     * One compat mixin was applied to {@code target}; {@code mixin} is the mixin class as written. Queued until the
+     * target is finished: late MixinExtras injectors are not in {@code target} yet.
+     */
     public static void applied(String mixinClass, ClassNode mixin, ClassNode target) {
+        PENDING.computeIfAbsent(target.name, k -> new CopyOnWriteArrayList<>()).add(new Pending(mixinClass, mixin, target));
+    }
+
+    /** Every extension has run on {@code target}: checks the mixins queued against it, and lets their nodes go. */
+    public static void settled(ClassNode target) {
+        List<Pending> queued = PENDING.remove(target.name);
+        if (queued == null) return;
+        for (Pending p : queued) check(p.mixinClass(), p.mixin(), target);
+    }
+
+    /** Checks whatever was not settled, on the node it was queued with (the class is finished once it has loaded). */
+    private static void flush() {
+        for (String name : List.copyOf(PENDING.keySet())) {
+            List<Pending> queued = PENDING.remove(name);
+            if (queued != null) for (Pending p : queued) check(p.mixinClass(), p.mixin(), p.target());
+        }
+    }
+
+    private static void check(String mixinClass, ClassNode mixin, ClassNode target) {
         Set<String> handlers = HANDLERS.computeIfAbsent(mixinClass, k -> ConcurrentHashMap.newKeySet());
         Set<String> found = APPLIED.computeIfAbsent(mixinClass, k -> ConcurrentHashMap.newKeySet());
         for (MethodNode m : mixin.methods) {
@@ -45,6 +79,7 @@ public final class MixinAudit {
 
     /** Handlers of the applied mixin {@code mixinClass} that no target calls; null if it has not been applied. */
     public static Set<String> missed(String mixinClass) {
+        flush();
         Set<String> handlers = HANDLERS.get(mixinClass);
         if (handlers == null) return null;
         Set<String> out = new TreeSet<>(handlers);
@@ -54,6 +89,7 @@ public final class MixinAudit {
 
     /** Every applied mixin with at least one handler that found nothing, to the handlers missed. */
     public static Map<String, Set<String>> misses() {
+        flush();
         Map<String, Set<String>> out = new TreeMap<>();
         for (String mixin : HANDLERS.keySet()) {
             Set<String> m = missed(mixin);
