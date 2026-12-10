@@ -73,7 +73,7 @@ final class DreadLichRig {
     enum Act {
         RISE("rise", 89), SKULL_WINDUP("skull_windup", 90), CHILL("chill", 91), RAISE("raise", 92),
         DISSOLVE("dissolve", 93), REFORM("reform", 94), UNMADE("unmade", 95), ROLLCALL("rollcall", 96),
-        OSSUARY("ossuary", 88), WAIL("wail", 87), ENTOMB("entomb", 86);
+        OSSUARY("ossuary", 88), WAIL("wail", 87), ENTOMB("entomb", 86), STAGGER("stagger", 85);
 
         final String clip;
         final byte event;
@@ -87,7 +87,7 @@ final class DreadLichRig {
     /** Ticks each clip runs to its blow, as the choreography's marks (dread_lich_clips.py). */
     static final int RISE_TICKS = 80, SKULL_TELL = 20, CHILL_TELL = 24, RAISE_TELL = 26, OSSUARY_TELL = 30,
             WAIL_TELL = 28, DISSOLVE_TICKS = 30, REFORM_TICKS = 40, UNMADE_TICKS = 100, DEATH_TICKS = 100,
-            ENTOMB_IMPACT = 20;
+            ENTOMB_IMPACT = 20, STAGGER_TICKS = 24;
     /** The Roll Call's nine beats: the first 20 ticks in, then one every 26 (the clip's 1.3 s). */
     static final int ROLL_FIRST = 20, ROLL_BEAT = 26, ROLL_BEATS = 9;
 

@@ -400,6 +400,11 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
         if (!(level() instanceof ServerLevel level)) return;
         level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), at.x, at.y, at.z, 24, 0.4, 0.4, 0.4, 0.06);
+        if (source != null && isAlive() && dissolve < 0 && unmade <= 0 && rollCall < 0) {
+            dropBlows(); // struck off him, not cracked off by a phase: he reels (the stagger clip)
+            act(Act.STAGGER);
+            reel(DreadLichRig.STAGGER_TICKS);
+        }
         switch (zone) {
             case DreadLichRig.RIBS, DreadLichRig.STAFF -> level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK,
                     SoundSource.HOSTILE, 2.5F, 0.6F);

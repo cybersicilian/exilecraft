@@ -59,11 +59,11 @@ CLIPS: dict[str, dict] = {
                   "arm_l": {"rotation": [4, 0, -2], "period": 3.0, "phase": 0.2},
                   "head": {"rotation": [0, 4, 0], "period": 3.0, "phase": 0.5}}},
     "walk": {"length": 2.0, "loop": True, "keys": [
-        key(0.0, body=[4, 6, 0], arm_r=[-24, 0, 0], arm_l=[16, 0, 0], root=at(position=[0, 0, 0])),
-        key(0.5, "in_out", body=[6, 0, 2], arm_r=[-14, 0, 0], arm_l=[4, 0, 0], root=at(position=[0, -1, 0])),
-        key(1.0, "in_out", body=[4, -6, 0], arm_r=[10, 0, 0], arm_l=[-14, 0, 0], root=at(position=[0, 0, 0])),
-        key(1.5, "in_out", body=[6, 0, -2], arm_r=[-6, 0, 0], arm_l=[0, 0, 0], root=at(position=[0, -1, 0])),
-        key(2.0, "in_out", body=[4, 6, 0], arm_r=[-24, 0, 0], arm_l=[16, 0, 0], root=at(position=[0, 0, 0]))],
+        key(0.0, body=[4, 6, 0], arm_r=[-24, 0, 0], arm_l=[16, 0, 0], forearm_r=[-34, 0, 0], forearm_l=[-30, 0, 0], root=at(position=[0, 0, 0])),
+        key(0.5, "in_out", body=[6, 0, 2], arm_r=[-14, 0, 0], arm_l=[4, 0, 0], forearm_r=[-32, 0, 0], forearm_l=[-30, 0, 0], root=at(position=[0, -1, 0])),
+        key(1.0, "in_out", body=[4, -6, 0], arm_r=[10, 0, 0], arm_l=[-14, 0, 0], forearm_r=[-28, 0, 0], forearm_l=[-34, 0, 0], root=at(position=[0, 0, 0])),
+        key(1.5, "in_out", body=[6, 0, -2], arm_r=[-6, 0, 0], arm_l=[0, 0, 0], forearm_r=[-30, 0, 0], forearm_l=[-32, 0, 0], root=at(position=[0, -1, 0])),
+        key(2.0, "in_out", body=[4, 6, 0], arm_r=[-24, 0, 0], arm_l=[16, 0, 0], forearm_r=[-34, 0, 0], forearm_l=[-30, 0, 0], root=at(position=[0, 0, 0]))],
         "marks": [{"t": 0.0, "note": "the staff is planted"}]},
     "rise": {"length": 4.0, "loop": False, "keys": [
         key(0.0, root=at(position=[0, -84, 0]), body=[30, 0, 0], arm_l=[-40, 0, 0], arm_r=[-40, 0, 0]),
@@ -88,14 +88,14 @@ CLIPS: dict[str, dict] = {
         key(0.0),
         key(0.9, "in_out", arm_r=[-50, 0, 6], body=[-10, 0, 0], head=[-10, 0, 0],
             root=at(position=[0, 2, 0])),
-        key(1.3, "in_cubic", arm_r=[0, 0, 0], forearm_r=[20, 0, 0], body=[22, 0, 0], head=[8, 0, 0],
-            root=at(position=[0, -3, 0])),
+        key(1.3, "in_cubic", arm_r=[-6, 0, 0], forearm_r=[-14, 0, 0], body=[18, 0, 0], head=[8, 0, 0],
+            root=at(position=[0, -1, 0])),
         key(1.8, "in_out")],
         "marks": [{"t": 1.3, "note": "the staff strikes the floor"}]},
     "ossuary": {"length": 2.0, "loop": False, "keys": [
         key(0.0),
         key(1.0, "in_out", arm_r=[-120, 0, 10], arm_l=[-100, 0, -14], body=[-16, 0, 0], head=[-24, 0, 0]),
-        key(1.5, "in_cubic", arm_r=[-20, 0, 0], arm_l=[-10, 0, 0], body=[16, 0, 0], head=[6, 0, 0]),
+        key(1.5, "in_cubic", arm_r=[-24, 0, 0], forearm_r=[-36, 0, 0], arm_l=[-10, 0, 0], body=[16, 0, 0], head=[6, 0, 0]),
         key(2.0, "in_out")],
         "marks": [{"t": 1.5, "note": "the bones fall"}]},
     "wail": {"length": 2.0, "loop": False, "keys": [
@@ -113,13 +113,14 @@ CLIPS: dict[str, dict] = {
         "marks": [{"t": 1.5, "note": "gone into the floor; ash runs to the graves"}]},
     "reform": {"length": 2.0, "loop": False, "keys": [
         key(0.0, body=[40, 0, 0], root=at(position=[0, -96, 0])),
-        key(1.4, "in_out", body=[24, 0, 0], root=at(position=[0, -4, 0]), arm_l=[-30, 0, -20], arm_r=[-30, 0, 20]),
+        key(1.4, "in_out", body=[24, 0, 0], root=at(position=[0, -4, 0]), arm_l=[-30, 0, -20], arm_r=[-30, 0, 20],
+            forearm_l=[-34, 0, 0], forearm_r=[-34, 0, 0]),
         key(2.0, "out")],
         "marks": [{"t": 2.0, "note": "he stands whole"}]},
     "unmade": {"length": 1.5, "loop": "hold", "keys": [
         key(0.0, body=[40, 0, 0], root=at(position=[0, -96, 0])),
-        key(0.9, "out", body=[30, 0, 0], root=at(position=[0, -10, 0])),
-        key(1.5, "out_back", None, HEAPED)],
+        key(0.9, "in_out", body=[34, 0, 0], root=at(position=[0, -12, 0])),
+        key(1.5, "out", None, HEAPED)],
         "marks": [{"t": 1.5, "note": "a heap of bones: x2.5"}]},
     "rollcall": {"length": 13.0, "loop": False, "keys": (
         [key(0.0), key(0.8, "in_out", None, READING)]
@@ -131,9 +132,17 @@ CLIPS: dict[str, dict] = {
     "entomb": {"length": 1.6, "loop": False, "keys": [
         key(0.0),
         key(0.6, "in_out", arm_r=[-80, 0, 0], forearm_r=[20, 0, 0], body=[0, -8, 0], head=[-8, 0, 0]),
-        key(1.0, "in_cubic", arm_r=[-20, 0, 0], forearm_r=[0, 0, 0], body=[14, 0, 0]),
+        key(1.0, "in_cubic", arm_r=[-24, 0, 0], forearm_r=[-30, 0, 0], body=[14, 0, 0]),
         key(1.6, "in_out")],
         "marks": [{"t": 1.0, "note": "the lid drags them under"}]},
+    # A part struck off him (ribs, staff, an arm): he reels back a step, the hood thrown back, and hunches again.
+    "stagger": {"length": 1.2, "loop": False, "keys": [
+        key(0.0),
+        key(0.15, "out", body=[-12, 0, 5], head=[-20, 10, 0], arm_l=[-20, 0, -36], arm_r=[-10, 0, 30],
+            root=at(position=[0, 0, 5])),
+        key(0.45, "in_out", body=[-8, 0, -3], head=[-12, -6, 0], arm_l=[-16, 0, -26], arm_r=[-14, 0, 22],
+            root=at(position=[0, -1, 7])),
+        key(1.2, "in_out")]},
     "death": {"length": 5.0, "loop": "hold", "keys": [
         key(0.0),
         key(1.2, "in_out", body=[-14, 0, 0], head=[-30, 0, 0], arm_l=[-60, 0, -40], arm_r=[-40, 0, 30]),
@@ -142,6 +151,37 @@ CLIPS: dict[str, dict] = {
         "marks": [{"t": 2.4, "note": "the robe drops, empty"}]},
 }
 
+
+def _beyond(a, b, k: float):
+    """``b`` carried ``k`` past itself along ``a`` to ``b``: a pose value, a list of three or a rotation/position dict."""
+    if isinstance(b, dict):
+        a = a if isinstance(a, dict) else {"rotation": a or [0, 0, 0]}
+        return {f: _beyond(a.get(f, [0, 0, 0]), v, k) for f, v in b.items()}
+    a = a if isinstance(a, list) else (a or {}).get("rotation", [0, 0, 0])
+    return [round(y + (y - x) * k, 2) for x, y in zip(a, b)]
+
+
+def follow_through(clips: dict, overshoot: float = 0.15, at: float = 0.35) -> dict:
+    """Every one-shot blow given a follow-through (Ian, 2026-12-09: nothing stops dead): where a clip goes straight from
+    its mark's key to its last, a key is set ``at`` of the way between them carrying the blow ``overshoot`` past its mark
+    (eased out), so the body runs on and settles instead of reversing on the impact frame. Shared by this lane's
+    clip scripts (anu_clips.py, dread_lich_clips.py)."""
+    for clip in clips.values():
+        if clip.get("loop") is not False or not clip.get("marks"):
+            continue
+        mark = clip["marks"][0]["t"]
+        keys = clip["keys"]
+        i = next((n for n, k in enumerate(keys) if abs(k["t"] - mark) < 1e-6), None)
+        if i is None or i == 0 or i != len(keys) - 2:
+            continue
+        before, hit = keys[i - 1]["pose"], keys[i]["pose"]
+        pose = {b: _beyond(before.get(b), v, overshoot) for b, v in hit.items()}
+        t = round(mark + (keys[-1]["t"] - mark) * at, 3)
+        keys.insert(i + 1, {"t": t, "ease": "out", "pose": pose})
+    return clips
+
+
+follow_through(CLIPS)
 CHOREO = {
     "model": "dread_lich", "fps": 20,
     "_doc": "The Dread Lich's clips (docs/bosses/28-dread-lich.md). Written by dread_lich_clips.py; anim.py bakes them.",
