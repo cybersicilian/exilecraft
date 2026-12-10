@@ -57,7 +57,9 @@ Each call names its owning family (`families/<family>.md`), its verb and its iss
     [#1486](https://github.com/cybersicilian/exilecraft/issues/1486).
 11. **Sculk reads machines** (depths, with wiring). Verb: *listen for a machine.* Pack machines emit game events, so
     sculk sensors calibrated to a frequency pick them up as a wireless, in-world signal. Wool hides a machine. In the
-    Deep Dark this makes a running machine a risk around the Warden. Issue [#1487](https://github.com/cybersicilian/exilecraft/issues/1487).
+    Deep Dark this makes a running machine a risk around the Warden. Issue [#1487](https://github.com/cybersicilian/exilecraft/issues/1487). Done (2026-12-09):
+    a turning Create machine or a working Oritech machine sends `exile_core:machine_hum` every two seconds on
+    frequency 14; the Warden hears it too (`compat/MachineHum`, families/depths.md).
 
 ## Early verbs and a possible gap
 

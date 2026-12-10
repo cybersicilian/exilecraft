@@ -113,6 +113,7 @@
     "oritech.AcceleratorFirstRunMixin",
     "oritech.OritechFirstWorkMixin",
     "oritech.OritechPatternMixin",
+    "oritech.OritechHumMixin",
     "irons.PortalFrameCrossingMixin",
     "irons.ScrollForgeActMixin",
     "sereneseasons.SeasonHooksMixin",

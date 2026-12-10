@@ -71,6 +71,15 @@ Changes:
   as they join the level (`VanillaXpRemoval`), after that point, so catalysts and ancient cities spread as in vanilla.
   A kill beside a catalyst therefore feeds the sculk, not a nearby Experience Lantern. GameTest:
   `VanillaXpRemovalGameTest.sculkCatalystSpreadsOnAMobDeath`.
+- **Sculk hears machines** (#1487, verb: *listen for a machine*): a running machine sends the game event
+  `exile_core:machine_hum` every two seconds, so a sculk sensor beside it fires, and a calibrated sensor set to
+  frequency 14 reads it as a wireless, in-world signal (14 is otherwise only entity placing, lightning and teleports,
+  so footsteps don't swamp it). Create machines in `#exile_core:machine_hum` hum while they turn (press, mixer,
+  millstone, crushing wheel, saw, drill, fan, deployer, pump, arm, crafter, the steam engine's shaft; shafts, cogs and
+  belts stay quiet); an Oritech machine hums while it reports itself at work. The event is in
+  `#minecraft:warden_can_listen`, so in the Deep Dark a running machine draws the Warden. Wool hides a machine as it
+  hides any vibration. Code: Exile Core `compat/MachineHum`, from `mixin/compat/create/SmartTickerMixin` and
+  `mixin/compat/oritech/OritechHumMixin`; frequency in `data/neoforge/data_maps/game_event/vibration_frequencies.json`.
 - **Ores:** the Otherside's gloomslate and sculk-stone ores drop vanilla raw ores and exist only in that dimension, so
   `exile-ores` stays the one Overworld ore table.
 - Building blocks (echo and bloom woods, the gloomslate, sculk stone and grime palettes, soundproof glass) are decor
