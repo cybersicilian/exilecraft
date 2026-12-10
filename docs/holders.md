@@ -24,8 +24,8 @@ its job.
 
 ## How every holder works
 
-- **It forms by itself.** When one kind a holder takes stands in two or more stacks in your own 36 slots
-  (`fold_at`), they fold into one holder, made in the first stack's slot. The check runs every half second on the
+- **It forms by itself.** When one kind a holder takes stands in two or more stacks in your own 36 slots or the
+  worn pack's rows (`fold_at`), they fold into one holder, made in the first stack's slot. The check runs every half second on the
   server and never while something is on the cursor. One stack alone stays loose, since it already takes one slot.
   Later stacks join the holder. When a holder is full, the next stacks wait loose until there are two of them again.
   Nothing crafts a holder, and an emptied one is gone.
@@ -51,6 +51,18 @@ its job.
   then the small of the back. They are drawn from the body after the species body has shaped it, and they sway as you
   walk. There's no slot. The server sends each player's belt (which holder items they carry, not what is in them) to
   everyone who can see them.
+- **Blocks and creatures take the selected item (#2686).** Using a holder on a block that takes the item itself
+  hands that block the selected item, as if it were loose: a seed packet on a composter composts one seed of its
+  selected line. Sneaking skips the block, as vanilla does. A creature that refuses the holder is offered the
+  selected item next, so a packet held out feeds and breeds chickens and tames parrots, and a creel tames cats.
+- **Crafting draws from holders (#2686).** A holder lying in your inventory or in a chest is storage of its own to
+  everything that crafts from nearby storage (stations and the recipe rack, the nearby panel, town stock): each line
+  is a slot, and taking from it takes from that line (`HolderStore`, beside the parts pouch's view in
+  `storage/pouch/Pouches.inside`). The Ledger's Plan counts a holder's lines as things you have. Your own hand grid
+  stays a grid you lay by hand: take a stack out of the holder with a right-click, as from a bundle.
+- **The worn pack folds too (#2686).** Your own 36 slots and the rows of the pack on your back fold as one
+  inventory, your own slots first: seeds in the pack join the packet you carry, and two loose stacks in the pack fold
+  into a packet there.
 - **Quick drink (#2930).** Y drinks a flask from the brew bandolier on your belt without letting go of what you
   hold: its selected line if that flask has a charge, else its first that does (a loose flask in the hotbar or off
   hand serves when no bandolier does). The drink is instant; the flask's drink time follows as a cooldown on every
@@ -78,6 +90,7 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
   - `HolderItem`: the one item class every holder is.
   - `Holders`: registration, folding, pickup, and Core's holders.
   - `BeltSync`: the belt payload.
+  - `HolderStore`: a holder in a container slot as storage, for crafting from nearby storage.
   - `client/HolderClient`: the decorator and the letter reader.
   - `client/HolderBelt`: the waist layer.
   - `HolderGameTest`.
@@ -95,8 +108,6 @@ within 4 blocks (one up or down) from its selected line, and pays one seed each 
 ## Limits and what's next
 
 - Sprites are vanilla stand-ins (#2685).
-- A recipe, the composter or feeding an animal doesn't reach into a holder; only your own 36 slots fold, not a worn
-  backpack's (#2686).
 - The critter jar shows the item icon, not the live critter; the terrarium is #2714 (with #1181, #1480).
 - Bees in a box are not discovered by their inventory tick (#2715).
 - Nothing is compiled or booted yet; the check is #2712.

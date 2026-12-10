@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.storage.pouch;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.holder.HolderStore;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
@@ -11,8 +12,8 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 /**
- * The parts pouch's hooks into storage. {@link #SMALL_ITEMS} says what a pouch takes (data, so a new screw or gem
- * joins by tag); {@link #inside} turns the pouches lying in a container into storage of their own, which
+ * The parts pouch's hooks into storage, and the holders' ({@link HolderStore}). {@link #SMALL_ITEMS} says what a
+ * pouch takes (data, so a new screw or gem joins by tag); {@link #inside} turns the pouches lying in a container into storage of their own, which
  * {@code StockpileService} and the nearby panel add after the container itself. Only containers whose slots can be
  * set hold usable pouches (every chest, barrel, crate and basket here): elsewhere a pouch is just an item.
  */
@@ -23,7 +24,10 @@ public final class Pouches {
 
     private Pouches() {}
 
-    /** A storage view of each parts pouch lying in {@code host}; empty when there are none. */
+    /**
+     * A storage view of each parts pouch lying in {@code host}, then of each holder lying there (a seed packet, a creel:
+     * {@link HolderStore}, #2686); empty when there are none.
+     */
     public static List<IItemHandler> inside(IItemHandler host) {
         if (!(host instanceof IItemHandlerModifiable m)) return List.of();
         List<IItemHandler> out = null;
@@ -32,7 +36,11 @@ public final class Pouches {
             if (out == null) out = new ArrayList<>();
             out.add(new PouchHandler(m, i));
         }
-        return out == null ? List.of() : out;
+        List<IItemHandler> holders = HolderStore.inside(m);
+        if (holders.isEmpty()) return out == null ? List.of() : out;
+        if (out == null) return holders;
+        out.addAll(holders);
+        return out;
     }
 
     /** {@code hosts} followed by the pouches in each, the order storage walks them in. */

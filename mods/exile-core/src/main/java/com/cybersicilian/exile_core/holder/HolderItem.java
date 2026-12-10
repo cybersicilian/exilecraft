@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
@@ -194,8 +195,34 @@ public class HolderItem extends Item {
         Optional<HolderType> type = type(ctx.getLevel(), holder);
         if (player == null || lines(holder).isEmpty() || type.isEmpty() || !type.get().use()) return InteractionResult.PASS;
         BlockHitResult hit = new BlockHitResult(ctx.getClickLocation(), ctx.getClickedFace(), ctx.getClickedPos(), ctx.isInside());
-        return withSelected(player, ctx.getHand(), holder, type.get(),
-                () -> player.getItemInHand(ctx.getHand()).useOn(new UseOnContext(player, ctx.getHand(), hit)), r -> null);
+        Level level = ctx.getLevel();
+        return withSelected(player, ctx.getHand(), holder, type.get(), () -> {
+            ItemStack one = player.getItemInHand(ctx.getHand());
+            // A block that takes the item itself (the composter takes a seed, #2686) gets the selected item, as it would
+            // loose; sneaking skips the block, as vanilla does for an item in hand.
+            if (!player.isSecondaryUseActive()) {
+                ItemInteractionResult r = level.getBlockState(ctx.getClickedPos()).useItemOn(one, level, player, ctx.getHand(), hit);
+                if (r.consumesAction()) return r.result();
+            }
+            return one.useOn(new UseOnContext(player, ctx.getHand(), hit));
+        }, r -> null);
+    }
+
+    /**
+     * An animal that wants the selected item (a chicken or parrot fed seeds, a cat fed fish, #2686) gets it from the
+     * holder held out: the creature's own interaction runs with that item in hand, then the item's own, so breeding,
+     * taming and feeding keep their rules. Only reached when the creature refused the holder itself.
+     */
+    @Override
+    public InteractionResult interactLivingEntity(ItemStack holder, Player player, LivingEntity target, InteractionHand hand) {
+        Optional<HolderType> type = type(player.level(), holder);
+        if (lines(holder).isEmpty() || type.isEmpty() || !type.get().use()) return InteractionResult.PASS;
+        return withSelected(player, hand, holder, type.get(), () -> {
+            InteractionResult r = target.interact(player, hand);
+            if (r.consumesAction()) return r;
+            ItemStack one = player.getItemInHand(hand);
+            return one.isEmpty() ? InteractionResult.PASS : one.interactLivingEntity(player, target, hand);
+        }, r -> null);
     }
 
     @Override

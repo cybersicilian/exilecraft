@@ -133,7 +133,14 @@ abstract class ThingPage {
         java.util.Map<String, Long> out = new java.util.HashMap<>();
         com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel.contents().forEach((id, n) -> out.merge(id.toString(), n, Long::sum));
         for (ItemStack s : Minecraft.getInstance().player.getInventory().items) {
-            if (!s.isEmpty()) out.merge(com.cybersicilian.exile_core.recipes.ItemThing.of(s).key(), (long) s.getCount(), Long::sum);
+            if (s.isEmpty()) continue;
+            if (!com.cybersicilian.exile_core.holder.HolderItem.is(s)) {
+                out.merge(com.cybersicilian.exile_core.recipes.ItemThing.of(s).key(), (long) s.getCount(), Long::sum);
+                continue;
+            }
+            // a holder counts as what it holds, line by line (a packet's seeds are seeds you have, #2686)
+            for (com.cybersicilian.exile_core.holder.HolderLines.Line l : com.cybersicilian.exile_core.holder.HolderItem.lines(s).lines())
+                out.merge(com.cybersicilian.exile_core.recipes.ItemThing.of(l.item()).key(), (long) l.count(), Long::sum);
         }
         return out;
     }

@@ -11612,3 +11612,15 @@ docs/worldgen.md § Ores (Ore geodes, How ores look).
    load-order change. Tin stone and echo deepslate keep their full textures; giving them Seamless host variants is [#3129](https://github.com/cybersicilian/exilecraft/issues/3129); the in-game check is [#3128](https://github.com/cybersicilian/exilecraft/issues/3128).
 5. **Crystals as AmethystClusterBlock** (the Wake Road geode's precedent): a projectile striking one chimes as amethyst
    does. Accepted for now; a quiet cluster class is a small follow-up if it grates.
+
+## What reaches into a holder (2026-12-09, agent defaults, #2686)
+
+1. **Blocks and creatures get the selected item.** A holder used on a block that takes the item itself (the composter)
+   hands it the selected item; a creature that refuses the holder is offered the selected item (chickens and parrots
+   take seeds, cats take fish). One general hook in `HolderItem` for every holder, not a composter or chicken case.
+2. **Crafting from storage reads holders.** A holder in your inventory or a chest is a storage view per line
+   (`HolderStore`, added where parts pouches are), so station and rack recipes that want seeds draw from a packet,
+   and the Ledger's Plan counts the lines.
+3. **Declined: the hand grid reaching into a holder.** Your own grid is laid by hand; a right-click takes a stack out of
+   the holder as from a bundle, so a lend-the-selected-line hook there would be a second way to do one thing (rule 1).
+4. **The worn pack folds.** The pack's rows fold with your own 36 slots as one inventory, your own slots first.

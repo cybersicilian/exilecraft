@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.holder;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.inventory.PackRows;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -25,6 +26,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -35,7 +37,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * registers the contents component, the {@link HolderType} data registry and Core's own holders, and runs the two
  * rules every holder shares:
  * <ul>
- *   <li><b>Fold.</b> When one kind a holder takes stands in {@code fold_at} or more stacks in your own 36 slots, they
+ *   <li><b>Fold.</b> When one kind a holder takes stands in {@code fold_at} or more stacks in your own 36 slots and
+ *   the worn pack's rows ({@link #foldWithPack}), they
  *   fold into one holder, made in the first stack's slot. Later stacks join it; a full one leaves the next stacks loose
  *   until there are enough of them again. Every {@link #PERIOD} ticks on the server, never while something is on the
  *   cursor.</li>
@@ -96,7 +99,33 @@ public final class Holders {
         Player p = e.getEntity();
         if (p.level().isClientSide || p.isSpectator() || p.tickCount % PERIOD != 0) return;
         if (!p.containerMenu.getCarried().isEmpty()) return;
-        if (fold(types(p.level().registryAccess()), p.getInventory().items)) p.getInventory().setChanged();
+        if (foldWithPack(types(p.level().registryAccess()), p)) p.getInventory().setChanged();
+    }
+
+    /**
+     * Folds your own 36 slots and the rows of the pack on your back as one inventory (#2686), your own slots first, so
+     * seeds in the pack join the packet on your belt and two loose stacks in the pack fold into a packet there. The
+     * pack's slots are read as copies and only those that changed are written back.
+     */
+    static boolean foldWithPack(List<Typed> types, Player p) {
+        NonNullList<ItemStack> own = p.getInventory().items;
+        IItemHandlerModifiable pack = PackRows.of(p);
+        int n = pack == null ? 0 : Math.min(PackRows.MAX, pack.getSlots());
+        if (n == 0) return fold(types, own);
+        NonNullList<ItemStack> all = NonNullList.withSize(own.size() + n, ItemStack.EMPTY);
+        ItemStack[] before = new ItemStack[n];
+        for (int i = 0; i < own.size(); i++) all.set(i, own.get(i));
+        for (int j = 0; j < n; j++) {
+            before[j] = pack.getStackInSlot(j).copy();
+            all.set(own.size() + j, before[j].copy());
+        }
+        if (!fold(types, all)) return false;
+        for (int i = 0; i < own.size(); i++) if (all.get(i) != own.get(i)) own.set(i, all.get(i));
+        for (int j = 0; j < n; j++) {
+            ItemStack now = all.get(own.size() + j);
+            if (!ItemStack.matches(now, before[j])) pack.setStackInSlot(j, now);
+        }
+        return true;
     }
 
     /** Folds the loose stacks of {@code items} into holders as the class comment says; returns whether anything moved. */
