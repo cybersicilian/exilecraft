@@ -9,10 +9,14 @@ pub mod dir;
 pub mod fault;
 pub mod fixture;
 pub mod log;
+pub mod prolly;
 pub mod row;
 pub mod segment;
 pub mod tail;
 
+#[cfg(test)]
+mod branch_tests;
+
 pub use dir::{Dir, MemDir, Res, StoreError};
-pub use log::{Log, SegRef};
+pub use log::{Log, Manifest, SegRef, Snapshot, CANON};
 pub use row::Row;

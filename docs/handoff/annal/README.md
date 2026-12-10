@@ -37,7 +37,9 @@ Read § Pick it up cold, then the phase you take in § Work packages, then work.
    asks for a build, run one per task at the end. Gradle goes through `tools/game-slot/build.py`. **Exception
    (Ian, 2026-12-10: "Yes, allow it"): agents may run `cargo test` (and the `cargo build` it needs) on `libs/annal/`
    without asking**, at most one `cargo` run at a time on the machine, once per task at the end, not after each edit.
-   It covers that workspace only: Gradle, `libs/exile-sim`, games and GameTests still need his word.
+   It covers that workspace only: Gradle, `libs/exile-sim`, games and GameTests still need his word. Homebrew's `cargo`
+   is first on PATH and has no WebAssembly target: for a `wasm32` build put rustup's toolchain `bin` first
+   (`libs/annal/README.md`).
 3. **Games:** one modded Minecraft plus one GameTest server per machine, launched through `tools/game-slot/`; never
    touch `~/.cache/exile-game-slot.hold`; stop what you start before your turn ends. Heap is hard-capped at 8 GB.
 4. **Laws in Curve.** Each tier keeps a folder with its model, `LAWS.curve` and `PROOF.curve`. Ian owns every
@@ -87,6 +89,7 @@ overturn any. Anything not listed is a default an agent may set and record in `d
 | `libs/exile-sim/view/`, `libs/exile-sim/economy/web` | Web views of the simulation | Seed of `annal-view` (T6) reading sealed segments plus a live tail |
 | Manifold (`mods/manifold`, also `~/Documents/Projects/manifold`): `rules/LineReplay`, `factory/LineHandOff`; Compat `manifold/ManifoldKeeper` | Live and measured factory engine; the #1757 hand-over, compiled, not played | Java stays authoritative for loaded lines (F0); hand-over re-pointed at the daemon (U3); shared test vectors with `manifold-core` |
 | `~/Documents/Projects/curve` | The Curve language | Laws and proofs for every tier |
+| `libs/annal/` (since 2026-12-10) | The engine's workspace: `annal-det`, `annal-store`, `annal-wasm`; `laws/T1`; `WAIST.md`; `tools/`; `jvm/` | Grows a crate per row of § Where Annal lives; see its [README](../../../libs/annal/README.md) for how to run it |
 
 Docs this replaces or touches: [../../spacetime.md](../../spacetime.md) (marked replaced),
 [../../spacetime-factory-1757.md](../../spacetime-factory-1757.md), [../../simulation-engine.md](../../simulation-engine.md),
@@ -145,22 +148,27 @@ estimates, one engineer). U2 and U3 run beside U1; U7 beside U6; U8 in three lan
 Each package: the issue, what to write, what to reuse, the check that closes it (the paper's "done when"), the
 laws it must tag. Tick boxes as you land work.
 
-### U0 Determinism and the waist ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164), K, 3 weeks) — first, the riskiest unknown
-- [ ] Create `libs/annal/` workspace and `tools/deps-check` (fails if a crate imports an equal or higher tier).
-- [ ] `annal-det`: fixed-point types with exact share splitting; counter-based RNG (seed, stream, counter → value); canonical encoding (injective, length-prefixed, sorted maps); BLAKE3 hashing. Read `rules/src/codec.rs` and `dice.rs` first.
-- [ ] `annal-store` start: the event row, sealed segment format, hash chain, write-ahead tail.
-- [ ] Build the same code to WebAssembly and run it inside the JVM through Chicory; a JMH-style benchmark of the append and merge loop, native against in-JVM.
-- [ ] Draft laws in `laws/T1/LAWS.curve`: injective encoding, exact share splitting, append-only, state is the fold.
-- **Done when:** native and in-JVM builds write the same bytes for a 10,000-event fixture.
-- **Stop rule:** in-JVM more than 10x slower than native on append and merge → write the numbers on #3164 and ask Ian to revisit decision 11 (default host) before U2 starts.
-- **Also:** decision 17 retires the Java realm rules after U0. Don't delete them in this package; open an issue for it.
+### U0 Determinism and the waist ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164), K, 3 weeks) — **check passed 2026-12-10; speed unsettled**
+- [x] `libs/annal/` workspace and `tools/deps_check.py` (a crate names its tier and the crates it may import).
+- [x] `annal-det`: Q32.32 fixed point with exact share splitting and carried fractions; counter-based RNG; canonical encoding (injective both ways, tested); BLAKE3; a sorted merge. Written fresh: `rules/src/dice.rs` returns floats and `codec.rs` is JSON helpers, so neither was canonical.
+- [x] `annal-store`: the event row, sealed columnar segments, hash chain, write-ahead tail with torn-frame recovery, the log.
+- [x] The same code as WebAssembly inside the JVM through Chicory 1.7.5 (`libs/annal/jvm/`), and the benchmark.
+- [x] Draft laws K1-K8 in `laws/T1/LAWS.curve`; K2 (state is the fold) proven (`curve PROOF.curve`: ALL PROOFS CHECK). Ian has not accepted any.
+- **Done when:** native and in-JVM builds write the same bytes for a 10,000-event fixture. **Passed**: both give digest `bc36b207…ee34` (seed 2026, sealing every 512), pinned in `fixture::tests::same_seed_same_bytes`. A reader written from `WAIST.md` alone (`tools/annal_decode.py`) decodes the same rows.
+- **Stop rule, not settled:** three runs on a machine at load 20-160 put the in-JVM engine 3x to 25x slower than native (append 1,956-9,741 ms against 125-625 ms native; merge 392-1,483 ms against 39-209 ms). The native figure alone swung fivefold, so no ratio is trustworthy. No function fell back to Chicory's interpreter; `-XX:-DontCompileHugeMethods` (the JVM skips JIT for methods over 8,000 bytes) gave the best in-JVM append. **Next:** re-run `target/release/examples/bench` and `jvm/run.sh compiled` on a quiet machine; if append or merge is still over 10x, Ian revisits decision 11 before U2 (Open questions 4).
+- **Also:** decision 17 retires the Java realm rules after U0: [#3182](https://github.com/cybersicilian/exilecraft/issues/3182).
 
-### U1 Kernel ([#3165](https://github.com/cybersicilian/exilecraft/issues/3165), K, 4 weeks)
-- [ ] Manifest (atomic replace), prolly-tree snapshots, branches, rollback, four retention levels (hot, warm sealed, cold compacted, digests), audit.
-- [ ] Archive readable without the project: bundled decoder as WebAssembly and a short Python script, written description of the encoding.
-- [ ] Seeded fault-injection simulation (TigerBeetle style): declared limits for every buffer, crash fuzzing.
+### U1 Kernel ([#3165](https://github.com/cybersicilian/exilecraft/issues/3165), K, 4 weeks) — in progress
+- [x] Manifest `annal-manifest-1` (atomic replace): named branches (canon first), each with its segments and snapshots.
+- [x] Prolly-tree snapshots (`prolly.rs`): same entries, same root; a small change writes few chunks; `diff` opens only what differs. `apply` still re-chunks the whole map (time grows with the map; writes do not): the cursor rewrite is [#3183](https://github.com/cybersicilian/exilecraft/issues/3183).
+- [x] Branches and rollback: `branch(name, at_seq)` shares whole segments, `checkout`; a re-roll is the two together. Tested: the re-rolled rows fold to the very root the snapshot recorded; canon is untouched.
+- [x] Seeded fault injection (`fault.rs`): 10,000 crashes on one branch and 3,000 across branches, snapshots and checkouts; every acknowledged row survives, every branch opens. A failed write poisons the log until reopened.
+- [x] `WAIST.md` (the written description) and the Python reference reader.
+- [ ] Four retention levels (hot, warm sealed, cold compacted, digests), cull only at zero references, compaction preserves results, audit: [#3184](https://github.com/cybersicilian/exilecraft/issues/3184).
+- [ ] The bundled decoder as WebAssembly, declared limits for every buffer, schema upcasters: [#3184](https://github.com/cybersicilian/exilecraft/issues/3184).
+- [ ] Laws for U1 in `laws/T1` (atomic manifest, snapshot round trip, branch isolation, cull at zero references) and their tags.
 - [ ] Freeze the waist (event row, segment file, canonical encoding) at the end; record the freeze on #3163.
-- **Done when:** a re-roll restores the exact state root in a second; 10,000 crash runs clean.
+- **Done when:** a re-roll restores the exact state root in a second; 10,000 crash runs clean. Crash runs: **passed**. Re-roll root: **passed** for exactness; the time is printed by `a_reroll_restores_the_exact_state_root` and not yet measured at world size.
 
 ### U2 Daemon, protocol, Java client; dual-run ([#3166](https://github.com/cybersicilian/exilecraft/issues/3166), H, 4 weeks)
 - [ ] `annal-proto`: length-prefixed canonical frames with a short hash tag over a Unix-domain socket, loopback TCP fallback, streaming.
@@ -250,18 +258,22 @@ campaign runs with no Exilecraft content.
 1. ~~Cargo builds~~: answered 2026-12-10, yes for `libs/annal/` (Rules 2).
 2. Accepting laws: each tier's `LAWS.curve` stays draft until he accepts it; how does he want them presented?
 3. The SpacetimeDB dual-run (U2) and the deletion of his Maincloud databases (U4) need his word when they come.
+4. In-JVM speed (U0's stop rule): measure on a quiet machine. If it stays over 10x slower than native, does the in-process engine stay as the always-present fallback (decision 11), slow as it is, or does the sidecar become required?
 
 ## Triage
 
-- Agents (cargo test allowed): [#3164](https://github.com/cybersicilian/exilecraft/issues/3164) U0, medium. Done when native and in-JVM write the same bytes for 10,000 events.
-- Agents, after U0: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2 and [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3 in parallel, one session each.
-- Human (Ian): answer § Open questions 2 (how to present laws) before U0's laws are tagged.
-- Blocked: U4 on U1-U3; everything after on U4.
+- Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: retention and compaction ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), the O(change) snapshot update ([#3183](https://github.com/cybersicilian/exilecraft/issues/3183)), U1's laws, then the waist freeze. Medium.
+- Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3 factory core, medium-large. `manifold-core` depends on `annal-det` only, which exists. Independent of U1.
+- Agents, quiet machine: re-run U0's benchmark ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164)); small. Done when native and in-JVM times are taken with the machine idle and written on the issue.
+- Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
+- Blocked: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2 on the U0 speed measurement (stop rule); U4 on U1-U3; everything after on U4.
 
 ## Progress log
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: U1 slice landed: manifest v1 with branches and snapshots, prolly-tree snapshots, re-roll, crash fuzzing (13,000 seeded crashes), `WAIST.md`, the Python reader. `cargo test`: 24 passed. Built and run.
+- 2026-12-10: U0 landed (`0e7b62f5`, `60b2162c`): `libs/annal/` with `annal-det`, `annal-store`, `annal-wasm`, T1 draft laws. Native and in-JVM bytes equal. In-JVM speed not settled (loaded machine).
 - 2026-12-10: Ian allowed `cargo test` on `libs/annal/` without asking.
 - 2026-12-10: plan written (this file); paper filed (`e60c506c`), "Keep the switch" recorded (`9de7a903`). Nothing built.
 

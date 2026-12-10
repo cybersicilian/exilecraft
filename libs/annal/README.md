@@ -37,7 +37,7 @@ the WebAssembly build puts rustup's `bin` first. `jvm/run.sh` fetches pinned Chi
 into `jvm/lib/` (not committed) on first use.
 
 The two digests must be equal: the same seed writes the same bytes on every build. For seed 2026, 10,000 events,
-sealing every 512: `68a7d52f3345b5bebf9de7db145133a78ddaaea252fc04536598cd0bdbb5a158` (2026-12-10; it changes only
+sealing every 512: `bc36b20763403019f4d56e466178a134e975772d9894731c3c46371a2914ee34` (2026-12-10; it changes only
 if the waist's byte format or the fixture changes, which before the U1 freeze is allowed and after it is not).
 
 Run one `cargo` at a time on the machine, once per task at the end (Ian, 2026-12-10).

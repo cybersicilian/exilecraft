@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A reference reader for an Annal log folder, written from WAIST.md alone (no Annal code).
 
-    python3 tools/annal_decode.py DIR [--rows]
+    python3 tools/annal_decode.py DIR [--rows] [--branch=NAME]
 
 Prints `rows N segments S head H plain P` (the line `--example fixture` prints) and, with --rows, each row as JSON.
 Hashes are checked when the `blake3` module is installed; without it the structure is still checked and the line
@@ -136,16 +136,19 @@ def segment(buf):
     return prev, rows
 
 
-def read_log(folder):
+def read_log(folder, branch=None):
     folder = pathlib.Path(folder)
     rows, head, segments = [], bytes(32), 0
     manifest = folder / "MANIFEST"
+    name = branch or "canon"
     if manifest.exists():
         r = Reader(manifest.read_bytes())
-        tag, entries = value(r)
+        tag, current, branches = value(r)
         r.done()
-        if tag != "annal-manifest-0":
+        if tag != "annal-manifest-1":
             raise Bad("unknown manifest")
+        name = branch or current
+        entries, _snapshots = dict(branches["map"])[name]
         for seg_id, first, count in entries:
             buf = (folder / f"seg-{first:016x}-{seg_id.hex()[:16]}").read_bytes()
             if blake3 and blake3(buf).digest() != seg_id:
@@ -155,7 +158,7 @@ def read_log(folder):
                 raise Bad(f"segment at {first} breaks the chain")
             rows += seg_rows
             head, segments = seg_id, segments + 1
-    tail = folder / "tail.wal"
+    tail = folder / f"tail-{name}.wal"
     if tail.exists():
         r = Reader(tail.read_bytes())
         while r.left():
@@ -184,7 +187,8 @@ def plain(rows):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    rows, head, segments = read_log(args[0])
+    branch = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--branch=")), None)
+    rows, head, segments = read_log(args[0], branch)
     for r in rows:
         payload = value(Reader(r["payload"])) if r["payload"] else None
         if "--rows" in sys.argv:

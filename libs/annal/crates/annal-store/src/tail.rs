@@ -6,7 +6,13 @@ use crate::row::Row;
 use annal_det::enc::{put_varint, Reader};
 use annal_det::Hash;
 
-pub const TAIL: &str = "tail.wal";
+/// The tail of the first branch, canon.
+pub const TAIL: &str = "tail-canon.wal";
+
+/// Each branch keeps its own tail.
+pub fn tail_file(branch: &str) -> String {
+    format!("tail-{branch}.wal")
+}
 
 pub fn frame(row: &Row) -> Vec<u8> {
     let mut body = Vec::new();

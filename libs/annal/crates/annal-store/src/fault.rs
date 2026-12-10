@@ -4,9 +4,11 @@
 
 use crate::dir::{Dir, MemDir, Res, StoreError};
 use annal_det::Stream;
+use std::cell::RefCell;
+use std::rc::Rc;
 
 pub struct FaultDir {
-    disk: MemDir,
+    disk: Rc<RefCell<MemDir>>,
     writes: u64,
     crash_at: u64,
     dice: Stream,
@@ -16,7 +18,7 @@ pub struct FaultDir {
 impl FaultDir {
     /// `crash_at` counts writes from 1; 0 never crashes.
     pub fn new(disk: MemDir, crash_at: u64, seed: u64) -> FaultDir {
-        FaultDir { disk, writes: 0, crash_at, dice: Stream::new(seed, 0xFA17), crashed: false }
+        FaultDir { disk: Rc::new(RefCell::new(disk)), writes: 0, crash_at, dice: Stream::new(seed, 0xFA17), crashed: false }
     }
 
     pub fn crashed(&self) -> bool {
@@ -25,7 +27,12 @@ impl FaultDir {
 
     /// What survived.
     pub fn into_disk(self) -> MemDir {
-        self.disk
+        self.disk.borrow().clone()
+    }
+
+    /// The disk itself, for a test to look at after whatever held this `FaultDir` is gone.
+    pub fn disk(&self) -> Rc<RefCell<MemDir>> {
+        Rc::clone(&self.disk)
     }
 
     fn down() -> StoreError {
@@ -45,30 +52,30 @@ impl FaultDir {
 
 impl Dir for FaultDir {
     fn read(&self, name: &str) -> Res<Option<Vec<u8>>> {
-        if self.crashed { Err(Self::down()) } else { self.disk.read(name) }
+        if self.crashed { Err(Self::down()) } else { self.disk.borrow().read(name) }
     }
 
     fn write_atomic(&mut self, name: &str, bytes: &[u8]) -> Res<()> {
         if self.strikes()? {
             if self.dice.below(self.writes, 2) == 0 {
-                self.disk.write_atomic(name, bytes)?;
+                self.disk.borrow_mut().write_atomic(name, bytes)?;
             }
             return Err(Self::down());
         }
-        self.disk.write_atomic(name, bytes)
+        self.disk.borrow_mut().write_atomic(name, bytes)
     }
 
     fn append(&mut self, name: &str, bytes: &[u8]) -> Res<()> {
         if self.strikes()? {
             let landed = self.dice.below(self.writes, bytes.len() as u64 + 1) as usize;
-            self.disk.append(name, &bytes[..landed])?;
+            self.disk.borrow_mut().append(name, &bytes[..landed])?;
             return Err(Self::down());
         }
-        self.disk.append(name, bytes)
+        self.disk.borrow_mut().append(name, bytes)
     }
 
     fn list(&self) -> Res<Vec<String>> {
-        if self.crashed { Err(Self::down()) } else { self.disk.list() }
+        if self.crashed { Err(Self::down()) } else { self.disk.borrow().list() }
     }
 }
 
@@ -114,6 +121,73 @@ mod tests {
             reopened.seal().unwrap();
             let again = Log::open(reopened.into_dir()).unwrap();
             assert_eq!((again.next_seq(), again.rows().unwrap().len() as u64), (kept + 1, kept + 1), "case {case}");
+        }
+    }
+
+    /// The same across branches: appends, seals, snapshots, and branch-and-checkout, crashed at a seeded write.
+    /// Whichever branch the restart finds in use holds exactly what it acknowledged (and at most the one row the
+    /// crash tore), and every other branch still opens to its own rows.
+    #[test]
+    fn crashes_across_branches_keep_every_line_whole() {
+        use annal_det::Hash;
+        use std::collections::BTreeMap;
+        for case in 0..3000u64 {
+            let s = Stream::new(0xB4A2_C4, case);
+            let fault = FaultDir::new(MemDir::default(), 1 + s.below(0, 120), case);
+            let disk = fault.disk();
+            let mut log = Some(Log::open(fault).unwrap());
+            let mut lines: BTreeMap<String, Vec<u32>> = BTreeMap::from([("canon".to_owned(), vec![])]);
+            let mut current = String::from("canon");
+            let mut torn: Option<u32> = None;
+            let mut kind = 0u32;
+            for op in 0..80u64 {
+                let l = log.as_mut().unwrap();
+                match s.below(10 + op, 20) {
+                    0..=13 => {
+                        kind += 1;
+                        if l.append(kind, 0, 0, vec![], vec![], vec![]).is_err() {
+                            torn = Some(kind);
+                            break;
+                        }
+                        lines.get_mut(&current).unwrap().push(kind);
+                    }
+                    14..=16 => {
+                        if l.seal().is_err() {
+                            break;
+                        }
+                    }
+                    17 => {
+                        if l.snapshot(Hash::of(&op.to_le_bytes())).is_err() {
+                            break;
+                        }
+                    }
+                    _ => {
+                        let name = format!("b{op}");
+                        let at = s.below(1000 + op, l.next_seq() + 1);
+                        if l.branch(&name, at).is_err() {
+                            break;
+                        }
+                        let rows = lines[&current][..at as usize].to_vec();
+                        lines.insert(name.clone(), rows);
+                        match log.take().unwrap().checkout(&name) {
+                            Ok(on) => log = Some(on),
+                            Err(_) => break,
+                        }
+                        current = name;
+                    }
+                }
+            }
+            drop(log);
+            let kinds = |l: &Log<MemDir>| -> Vec<u32> { l.rows().unwrap().iter().map(|r| r.kind).collect() };
+            let mut reopened = Log::open(disk.borrow().clone()).unwrap_or_else(|e| panic!("case {case}: {e:?}"));
+            let (got, want) = (kinds(&reopened), &lines[reopened.current()]);
+            let with_torn = torn.is_some_and(|k| got.len() == want.len() + 1 && got[..want.len()] == want[..] && got[want.len()] == k);
+            assert!(got == *want || with_torn, "case {case}: {} holds {got:?}, acknowledged {want:?}", reopened.current());
+            let found = reopened.current().to_owned();
+            for (name, want) in lines.iter().filter(|(name, _)| **name != found) {
+                reopened = reopened.checkout(name).unwrap_or_else(|e| panic!("case {case}: branch {name}: {e:?}"));
+                assert_eq!(&kinds(&reopened), want, "case {case}: branch {name}");
+            }
         }
     }
 

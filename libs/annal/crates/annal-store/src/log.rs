@@ -4,12 +4,14 @@
 use crate::dir::{Dir, Res, StoreError};
 use crate::row::Row;
 use crate::segment;
-use crate::tail::{self, TAIL};
-use annal_det::{Hash, Value};
+use crate::tail::{self, tail_file};
+use annal_det::{Hash, Map, Value};
+use std::collections::BTreeMap;
 
 pub const MANIFEST: &str = "MANIFEST";
-/// The provisional manifest form of U0; U1 replaces it with the full manifest (branches, snapshots, retention).
-const MANIFEST_TAG: &str = "annal-manifest-0";
+const MANIFEST_TAG: &str = "annal-manifest-1";
+/// The first branch: canon is a named branch like any other.
+pub const CANON: &str = "canon";
 
 /// One sealed segment, as the manifest lists it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,55 +25,120 @@ impl SegRef {
     pub fn file(&self) -> String {
         format!("seg-{:016x}-{}", self.first_seq, &self.id.hex()[..16])
     }
+
+    fn end(&self) -> u64 {
+        self.first_seq + self.count
+    }
+}
+
+/// A recorded state: `root` is the state after every row below `seq`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Snapshot {
+    pub seq: u64,
+    pub root: Hash,
+}
+
+/// One line of history: its sealed segments, oldest first, and the snapshots taken along it.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Branch {
+    pub segments: Vec<SegRef>,
+    pub snapshots: Vec<Snapshot>,
+}
+
+/// What the log is: its branches and the one in use. Replaced whole on every change, never edited.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Manifest {
+    pub current: String,
+    pub branches: BTreeMap<String, Branch>,
+}
+
+/// A branch name: 1 to 32 of `a-z`, `0-9` and `-`.
+pub fn valid_name(name: &str) -> bool {
+    (1..=32).contains(&name.len()) && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+}
+
+impl Manifest {
+    fn fresh() -> Manifest {
+        Manifest { current: CANON.into(), branches: BTreeMap::from([(CANON.to_owned(), Branch::default())]) }
+    }
+
+    pub fn encode(&self) -> Vec<u8> {
+        let int = |n: u64| Value::Int(n as i64);
+        let branches = self.branches.iter().map(|(name, branch)| {
+            let segments = branch.segments.iter().map(|s| Value::List(vec![Value::Bytes(s.id.0.to_vec()), int(s.first_seq), int(s.count)]));
+            let snapshots = branch.snapshots.iter().map(|s| Value::List(vec![int(s.seq), Value::Bytes(s.root.0.to_vec())]));
+            (Value::Text(name.clone()), Value::List(vec![Value::List(segments.collect()), Value::List(snapshots.collect())]))
+        });
+        let map = Map::new(branches.collect()).expect("branch names are distinct");
+        Value::List(vec![Value::Text(MANIFEST_TAG.into()), Value::Text(self.current.clone()), Value::Map(map)]).encode()
+    }
+
+    pub fn decode(bytes: &[u8]) -> Res<Manifest> {
+        let bad = || StoreError::Corrupt("manifest");
+        let hash = |v: &Value| -> Res<Hash> {
+            let Value::Bytes(b) = v else { return Err(bad()) };
+            Ok(Hash(b.as_slice().try_into().map_err(|_| bad())?))
+        };
+        let num = |v: &Value| -> Res<u64> {
+            let Value::Int(i) = v else { return Err(bad()) };
+            u64::try_from(*i).map_err(|_| bad())
+        };
+        let Value::List(top) = Value::decode(bytes)? else { return Err(bad()) };
+        let [Value::Text(tag), Value::Text(current), Value::Map(map)] = top.as_slice() else { return Err(bad()) };
+        if tag != MANIFEST_TAG {
+            return Err(bad());
+        }
+        let mut branches = BTreeMap::new();
+        for (name, body) in map.entries() {
+            let (Value::Text(name), Value::List(body)) = (name, body) else { return Err(bad()) };
+            let [Value::List(segments), Value::List(snapshots)] = body.as_slice() else { return Err(bad()) };
+            let mut branch = Branch::default();
+            for entry in segments {
+                let Value::List(f) = entry else { return Err(bad()) };
+                let [id, first, count] = f.as_slice() else { return Err(bad()) };
+                branch.segments.push(SegRef { id: hash(id)?, first_seq: num(first)?, count: num(count)? });
+            }
+            for entry in snapshots {
+                let Value::List(f) = entry else { return Err(bad()) };
+                let [seq, root] = f.as_slice() else { return Err(bad()) };
+                branch.snapshots.push(Snapshot { seq: num(seq)?, root: hash(root)? });
+            }
+            if !valid_name(name) || branch.snapshots.windows(2).any(|w| w[0].seq >= w[1].seq) {
+                return Err(bad());
+            }
+            branches.insert(name.clone(), branch);
+        }
+        if !branches.contains_key(current) {
+            return Err(bad());
+        }
+        Ok(Manifest { current: current.clone(), branches })
+    }
 }
 
 pub struct Log<D: Dir> {
     dir: D,
-    segments: Vec<SegRef>,
+    manifest: Manifest,
     hot: Vec<Row>,
     next_seq: u64,
     /// Set when a write failed: what is on disk is no longer known, so the log refuses writes until reopened.
     poisoned: bool,
 }
 
-fn manifest_bytes(segments: &[SegRef]) -> Vec<u8> {
-    let list = segments
-        .iter()
-        .map(|s| Value::List(vec![Value::Bytes(s.id.0.to_vec()), Value::Int(s.first_seq as i64), Value::Int(s.count as i64)]))
-        .collect();
-    Value::List(vec![Value::Text(MANIFEST_TAG.into()), Value::List(list)]).encode()
-}
-
-fn manifest_read(bytes: &[u8]) -> Res<Vec<SegRef>> {
-    let bad = || StoreError::Corrupt("manifest");
-    let Value::List(top) = Value::decode(bytes)? else { return Err(bad()) };
-    let [Value::Text(tag), Value::List(list)] = top.as_slice() else { return Err(bad()) };
-    if tag != MANIFEST_TAG {
-        return Err(bad());
-    }
-    let mut out = Vec::with_capacity(list.len());
-    for entry in list {
-        let Value::List(fields) = entry else { return Err(bad()) };
-        let [Value::Bytes(id), Value::Int(first), Value::Int(count)] = fields.as_slice() else { return Err(bad()) };
-        out.push(SegRef {
-            id: Hash(id.as_slice().try_into().map_err(|_| bad())?),
-            first_seq: u64::try_from(*first).map_err(|_| bad())?,
-            count: u64::try_from(*count).map_err(|_| bad())?,
-        });
-    }
-    Ok(out)
-}
-
 impl<D: Dir> Log<D> {
-    /// Opens the log in `dir`, or starts an empty one. Fails if a segment is missing, altered or out of chain.
-    pub fn open(mut dir: D) -> Res<Log<D>> {
-        let segments = match dir.read(MANIFEST)? {
-            Some(bytes) => manifest_read(&bytes)?,
-            None => Vec::new(),
+    /// Opens the log in `dir` on the branch it was last using, or starts an empty one. Fails if a segment of that
+    /// branch is missing, altered or out of chain.
+    pub fn open(dir: D) -> Res<Log<D>> {
+        let manifest = match dir.read(MANIFEST)? {
+            Some(bytes) => Manifest::decode(&bytes)?,
+            None => Manifest::fresh(),
         };
+        Log::load(dir, manifest)
+    }
+
+    fn load(mut dir: D, manifest: Manifest) -> Res<Log<D>> {
         let mut next_seq = 0u64;
         let mut head = Hash::ZERO;
-        for (at, seg) in segments.iter().enumerate() {
+        for (at, seg) in manifest.branches[&manifest.current].segments.iter().enumerate() {
             let bytes = dir.read(&seg.file())?.ok_or(StoreError::Chain { at })?;
             let parsed = segment::open(&bytes)?;
             let fits = Hash::of(&bytes) == seg.id
@@ -82,10 +149,11 @@ impl<D: Dir> Log<D> {
             if !fits {
                 return Err(StoreError::Chain { at });
             }
-            next_seq += seg.count;
+            next_seq = seg.end();
             head = seg.id;
         }
-        let stored = dir.read(TAIL)?.unwrap_or_default();
+        let tail_name = tail_file(&manifest.current);
+        let stored = dir.read(&tail_name)?.unwrap_or_default();
         let (rows, good) = tail::recover(&stored);
         // Rows already sealed can linger if a crash fell between writing the manifest and clearing the tail.
         let mut hot: Vec<Row> = Vec::new();
@@ -97,10 +165,19 @@ impl<D: Dir> Log<D> {
         }
         let kept: Vec<u8> = hot.iter().flat_map(tail::frame).collect();
         if kept != stored || good != stored.len() {
-            dir.write_atomic(TAIL, &kept)?;
+            dir.write_atomic(&tail_name, &kept)?;
         }
         let next_seq = next_seq + hot.len() as u64;
-        Ok(Log { dir, segments, hot, next_seq, poisoned: false })
+        Ok(Log { dir, manifest, hot, next_seq, poisoned: false })
+    }
+
+    fn branch_now(&self) -> &Branch {
+        &self.manifest.branches[&self.manifest.current]
+    }
+
+    fn write_manifest(&mut self) -> Res<()> {
+        let wrote = self.dir.write_atomic(MANIFEST, &self.manifest.encode());
+        self.guard(wrote)
     }
 
     /// Appends one event and returns its sequence number. The row is in the tail before this returns.
@@ -108,7 +185,7 @@ impl<D: Dir> Log<D> {
         self.usable()?;
         let row = Row { seq: self.next_seq, kind, time, precision, roles, causes, payload };
         row.check()?;
-        let wrote = self.dir.append(TAIL, &tail::frame(&row));
+        let wrote = self.dir.append(&tail_file(&self.manifest.current), &tail::frame(&row));
         self.guard(wrote)?;
         self.hot.push(row);
         self.next_seq += 1;
@@ -126,10 +203,10 @@ impl<D: Dir> Log<D> {
         let seg = SegRef { id: Hash::of(&bytes), first_seq: self.hot[0].seq, count: self.hot.len() as u64 };
         let wrote = self.dir.write_atomic(&seg.file(), &bytes);
         self.guard(wrote)?;
-        self.segments.push(seg);
-        let wrote = self.dir.write_atomic(MANIFEST, &manifest_bytes(&self.segments));
-        self.guard(wrote)?;
-        let wrote = self.dir.write_atomic(TAIL, &[]);
+        let current = self.manifest.current.clone();
+        self.manifest.branches.get_mut(&current).expect("the current branch exists").segments.push(seg);
+        self.write_manifest()?;
+        let wrote = self.dir.write_atomic(&tail_file(&current), &[]);
         self.guard(wrote)?;
         self.hot.clear();
         Ok(Some(seg.id))
@@ -146,15 +223,83 @@ impl<D: Dir> Log<D> {
 
     /// The id of the last sealed segment: it vouches for every sealed row.
     pub fn head(&self) -> Hash {
-        self.segments.last().map_or(Hash::ZERO, |s| s.id)
+        self.branch_now().segments.last().map_or(Hash::ZERO, |s| s.id)
     }
 
     pub fn next_seq(&self) -> u64 {
         self.next_seq
     }
 
+    /// The current branch's sealed segments.
     pub fn segments(&self) -> &[SegRef] {
-        &self.segments
+        &self.branch_now().segments
+    }
+
+    /// The current branch's snapshots, oldest first.
+    pub fn snapshots(&self) -> &[Snapshot] {
+        &self.branch_now().snapshots
+    }
+
+    pub fn current(&self) -> &str {
+        &self.manifest.current
+    }
+
+    pub fn branches(&self) -> impl Iterator<Item = &str> {
+        self.manifest.branches.keys().map(String::as_str)
+    }
+
+    /// The folder, for the snapshot store's chunks (`prolly`), which live beside the segments.
+    pub fn dir_mut(&mut self) -> &mut D {
+        &mut self.dir
+    }
+
+    /// Records `root` as the state after every row so far. A second snapshot at the same point replaces the first.
+    pub fn snapshot(&mut self, root: Hash) -> Res<()> {
+        self.usable()?;
+        let snap = Snapshot { seq: self.next_seq, root };
+        let current = self.manifest.current.clone();
+        let snapshots = &mut self.manifest.branches.get_mut(&current).expect("the current branch exists").snapshots;
+        if snapshots.last().is_some_and(|last| last.seq == snap.seq) {
+            snapshots.pop();
+        }
+        snapshots.push(snap);
+        self.write_manifest()
+    }
+
+    /// Starts branch `name` holding this branch's rows below `at_seq`, with the snapshots taken up to there. Whole
+    /// segments are shared, not copied; the rows of a segment the cut falls inside go to the new branch's tail.
+    /// Nothing on this branch changes.
+    pub fn branch(&mut self, name: &str, at_seq: u64) -> Res<()> {
+        self.usable()?;
+        if !valid_name(name) || self.manifest.branches.contains_key(name) || at_seq > self.next_seq {
+            return Err(StoreError::Row("not a new branch name, or a point past the end"));
+        }
+        let from = self.branch_now();
+        let shared: Vec<SegRef> = from.segments.iter().copied().take_while(|s| s.end() <= at_seq).collect();
+        let mut carried: Vec<Row> = Vec::new();
+        if let Some(seg) = from.segments.get(shared.len()) {
+            let bytes = self.dir.read(&seg.file())?.ok_or(StoreError::Chain { at: shared.len() })?;
+            carried.extend(segment::open(&bytes)?.rows);
+        }
+        carried.extend(self.hot.iter().cloned());
+        carried.retain(|r| r.seq < at_seq);
+        let snapshots = from.snapshots.iter().copied().filter(|s| s.seq <= at_seq).collect();
+        let frames: Vec<u8> = carried.iter().flat_map(tail::frame).collect();
+        let wrote = self.dir.write_atomic(&tail_file(name), &frames);
+        self.guard(wrote)?;
+        self.manifest.branches.insert(name.to_owned(), Branch { segments: shared, snapshots });
+        self.write_manifest()
+    }
+
+    /// Reopens the log on branch `name`. A re-roll is a branch at an earlier point and a checkout of it.
+    pub fn checkout(mut self, name: &str) -> Res<Log<D>> {
+        self.usable()?;
+        if !self.manifest.branches.contains_key(name) {
+            return Err(StoreError::Row("no such branch"));
+        }
+        self.manifest.current = name.to_owned();
+        self.write_manifest()?;
+        Log::load(self.dir, self.manifest)
     }
 
     pub fn dir(&self) -> &D {
@@ -168,7 +313,7 @@ impl<D: Dir> Log<D> {
     /// Every row, oldest first.
     pub fn rows(&self) -> Res<Vec<Row>> {
         let mut out = Vec::with_capacity(self.next_seq as usize);
-        for (at, seg) in self.segments.iter().enumerate() {
+        for (at, seg) in self.segments().iter().enumerate() {
             let bytes = self.dir.read(&seg.file())?.ok_or(StoreError::Chain { at })?;
             out.extend(segment::open(&bytes)?.rows);
         }

@@ -31,6 +31,9 @@ pub trait Dir {
     fn append(&mut self, name: &str, bytes: &[u8]) -> Res<()>;
     /// File names, sorted.
     fn list(&self) -> Res<Vec<String>>;
+    fn exists(&self, name: &str) -> Res<bool> {
+        Ok(self.read(name)?.is_some())
+    }
 }
 
 /// Files in memory.
@@ -56,6 +59,10 @@ impl Dir for MemDir {
 
     fn list(&self) -> Res<Vec<String>> {
         Ok(self.files.keys().cloned().collect())
+    }
+
+    fn exists(&self, name: &str) -> Res<bool> {
+        Ok(self.files.contains_key(name))
     }
 }
 
