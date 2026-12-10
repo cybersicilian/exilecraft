@@ -39,6 +39,9 @@ def lend(pipeline: bool = True) -> None:
     import bosses
     bosses.BOSSES.setdefault(MODEL, [MODEL])
     bosses.CRACKS.setdefault(MODEL, CRACKS)
+    # The shatter's hoop pieces tumble about the hoop's centre and land on the floor as drafted (prism_choir_clips.py
+    # ``landed``); debris passing debris as it falls is left be, where a turn clear would drive a piece under the floor.
+    bosses.UNCLIP_SKIP.setdefault(MODEL, set()).add("shatter")
     import boss_checks
     boss_checks.NOT_LIMBS.setdefault(MODEL, NOT_LIMBS)
 

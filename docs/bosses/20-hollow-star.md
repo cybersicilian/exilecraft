@@ -125,13 +125,15 @@ Entity events 70 and up (built with `Keys.java`). State lives in synced data: `P
 | idle | always | 120 loop | Bobs ±4 px; the heart's light pulses through the seams every 60; rays shimmer |
 | turn_tell | event 70 | 40 | Vertical seams flare one by one; the shell shudders ±1° |
 | turn | `TURN_START` + `FACING` | 60 (P1), 40 (P2) | Shell yaw +90°, eased; the new face's emblem lights 20 ticks before the turn ends |
-| cast_motion / heat / current / light | events 71-74 | 40-60 | The emblem works: the gear spins up, the crucible lip pours, the coils crackle, the lenses brighten |
+| cast_motion / cast_heat / cast_current / cast_light | events 71-74 | 40-60 | The emblem works: the gear spins up, the crucible lip pours, the coils crackle, the lenses brighten |
 | lance | event 75 | 30 + 10 | A seam slit opens 8 px on the awake face (in phase 3, on the heart) |
-| plate_break | event 76 + `PLATES` | 20 | The plate pops out 16 px and fades; its star leaves through the hole |
+| plate_break_motion_0, …, plate_break_light_3 (one per plate) | event 76 + `PLATES` | 20 | The plate pops out 16 px and fades; its star leaves through the hole |
 | cracking | event 77 | 120 | Two half-turns (180° each) with heavy shake; every seam brightens for good |
 | opening | event 78 | 140 | The four side faces unlatch and swing out and down about their bottom hinges, front first; at the last frame `OPEN` = 2 and the petals hide (blocks take over) |
 | top_lift | event 79 | 60 | The top cap lifts 40 blocks and hangs overhead as a lid |
-| gaze | `GAZE` | 40 | `heart_mid` turns to face the chosen petal; that petal's seam blocks blaze |
+| gaze_0, …, gaze_3 (one per petal) | `GAZE` | 40 | `heart_mid` turns to face the chosen petal; that petal's seam blocks blaze |
+| wake | the summon (event 90) | 90 | The faces seat home one by one, the emblems flare, the heart beats once |
+| stagger | a plate or emblem broken by hits (event 91) | 28 | The shell rocks back 3° and jumps 7 px on its stone, rings and settles; the heart flinches, the rays gutter |
 | heart_pulse | event 80 | 30 | Heart scale 1.0 → 0.8 → 1.3 → 1.0 |
 | last_star | event 81 | 60 | The heart collapses into one star twice the usual size |
 | death | vanilla 3 + 300 | 300 | See the memorable moment |

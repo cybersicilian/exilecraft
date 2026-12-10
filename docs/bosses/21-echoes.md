@@ -75,6 +75,15 @@ first voice), and a passive would be noise on it.
 
 ## Model
 
+**Moved onto GeckoLib (2026-12-09).** The Echoes now follow [README § Building a boss's look](README.md) like every
+other boss, not the `HierarchicalModel` route below: ChatGPT drew the concept (`tools/textures/boss_drafts/echoes_raw.png`
+from `echoes_prompt.txt`) and drafted four GeckoLib models, `remembered_fall`, `broken_chord`, `chord_note` and
+`first_voice` (`echoes_model_prompt.txt`), painted from shared `echoes.materials.json` ramps (`nullium`, `starglass`,
+`chord_teal`, `bone_white`, `resonance`), with clips choreographed in `echoes_clips.py` and its own particles. Each
+Echo is a GeoEntity on `FrontierBoss` with its parts in `BossParts`; the ghost of the Fall is the same model drawn
+see-through. The part tables below still give each model's shape and sizes; where they say Box UV, a sheet size or
+`AnimationDefinition`, read the GeckoLib pipeline instead.
+
 All three are boxes only, Box UV, 1/16 texel, no scaled parts, typed `HierarchicalModel` classes with vanilla
 `AnimationDefinition`s through `Keys`. Palette from the Dark Realm: void-black shell (the Hollow Star's Nullium, cracked and
 clinging), with each star's own light. Every core glows Resonance blue-white, because they are stars; the second
@@ -163,7 +172,7 @@ tick. The Fall's ghost receives each event 60 ticks before the body does.
 | Voice | sing_line | 73 | 25 + 10 | Right arm rises to point, plate toward the target |
 | Voice | fold | 74 | 20 | Arms cross, body sinks 20 px, it goes to a streak of light; reversed on standing |
 | Voice | glide | synced `CONVERGE` | 60 | Leans 20° forward, arms trailing |
-| All | set_in_sky (death) | vanilla 3 + 100 | 100 | Shell plates drift off; the core rises as a point of light and keeps rising |
+| All | death (set in the sky) | vanilla 3 + 100 | 100 | Shell plates drift off; the core rises as a point of light and keeps rising |
 
 ## Attacks
 

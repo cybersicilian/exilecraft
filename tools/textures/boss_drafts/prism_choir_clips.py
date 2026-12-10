@@ -24,6 +24,7 @@ slides out along its own face (0 and 2 along x, 1 and 3 along z); the hoop turns
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 import sys
@@ -31,7 +32,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
-from geo_rig import blip, merge, ramp, sampled, turn, write  # noqa: E402
+from geo_rig import blip, extent, merge, ramp, sampled, settled, turn, write  # noqa: E402
 
 MODEL = "prism_choir"
 BELLS = 8
@@ -63,7 +64,8 @@ def facets(out: float, which=range(4)) -> dict:
 # ---- the ring ----
 
 def idle(t: float) -> dict:
-    pose = {"hoop": turn(y=-360.0 * t / 18.0),
+    # The whole ring breathes: it rises and settles 1.5 px on a 6 s swell, the heart a beat behind.
+    pose = {"root": turn(move=[0, 1.5 * math.sin(2 * math.pi * t / 6), 0]), "hoop": turn(y=-360.0 * t / 18.0),
             "heart": turn(x=1.5 * math.sin(2 * math.pi * t / 6 + 1), z=2.0 * math.sin(2 * math.pi * t / 9),
                           move=[0, math.sin(2 * math.pi * t / 6), 0]),
             "key": turn(y=-360.0 * t / 18.0)}
@@ -80,10 +82,12 @@ def descend(t: float) -> dict:
             "key": turn(scale=0.6 + 0.4 * ramp(t, 3.5, 4.5))}
     for n in range(BELLS):
         t0 = 1.6 + 0.3 * n
-        up = back((t - t0) / 0.6)
-        pose[f"bell_{n}"] = turn(z=180.0 * (1 - up) + shiver(t, 2.0 * blip(t, t0 + 0.7, 0.15), 14))
-        pose[f"bell_{n}_clapper"] = turn(move=[0, 2.0 * blip(t, t0 + 0.65, 0.12), 0],
-                                         scale=max(0.01, ramp(t, t0 + 0.45, t0 + 0.7)))
+        # Each bell swings down from folded over a full second, eased in, and overshoots a little as it settles.
+        up = ramp(t, t0, t0 + 1.0)
+        pose[f"bell_{n}"] = turn(z=180.0 * (1 - up) - 8.0 * blip(t, t0 + 1.05, 0.15)
+                                 + shiver(t, 2.0 * blip(t, t0 + 1.2, 0.15), 14))
+        pose[f"bell_{n}_clapper"] = turn(move=[0, 2.0 * blip(t, t0 + 1.05, 0.12), 0],
+                                         scale=max(0.01, ramp(t, t0 + 0.7, t0 + 1.0)))
     return pose
 
 
@@ -123,16 +127,18 @@ def droop(t: float, amount: float) -> dict:
 
 
 def unvoiced(t: float) -> dict:
-    a = ramp(t, 0.0, 0.6) + 0.05 * blip(t, 0.62, 0.06)
+    a = ramp(t, 0.0, 1.1) + 0.05 * blip(t, 1.12, 0.08)
     return droop(t, a)
 
 
 def rising_chord(t: float) -> dict:
-    pose = droop(t, 1.0 - ramp(t, 0.15, 0.9))
+    # Gathers from the droop (the bells sag a little further, 0.3 s), then snaps up on the chord at 0.4 s and rings.
+    pose = droop(t, 1.0 + 0.1 * ramp(t, 0.0, 0.3) - 1.1 * ramp(t, 0.3, 1.0))
     for n in range(BELLS):
-        snap = 30.0 * (1 - back((t - 0.05) / 0.25)) if t < 0.5 else -2.0 * blip(t, 0.55, 0.08)
+        snap = 33.0 * (1 - ramp(t, 0.3, 0.45)) - 6.0 * blip(t, 0.5, 0.08) + 2.0 * blip(t, 0.65, 0.08) \
+            if t < 0.9 else 0.0
         pose[f"bell_{n}"] = turn(z=snap)
-        pose[f"bell_{n}_clapper"] = turn(move=[0, 3.0 * blip(t, 0.25, 0.1), 0], scale=1.0 + 0.3 * blip(t, 0.25, 0.1))
+        pose[f"bell_{n}_clapper"] = turn(move=[0, 3.0 * blip(t, 0.4, 0.1), 0], scale=1.0 + 0.3 * blip(t, 0.4, 0.1))
     return pose
 
 
@@ -140,9 +146,9 @@ def invert(t: float) -> dict:
     pose = {}
     for n in range(BELLS):
         t0 = 0.2 * n
-        over = 180.0 * ramp(t, t0, t0 + 0.5)
-        toll = 28.0 * blip(t, t0 + 0.7, 0.1) - 16.0 * blip(t, t0 + 0.9, 0.1) + 6.0 * blip(t, t0 + 1.05, 0.08)
-        right = 180.0 * ramp(t, t0 + 1.1, t0 + 1.55)
+        over = 180.0 * ramp(t, t0, t0 + 0.55)
+        toll = 28.0 * blip(t, t0 + 0.7, 0.12) - 16.0 * blip(t, t0 + 0.92, 0.12) + 6.0 * blip(t, t0 + 1.08, 0.1)
+        right = 180.0 * ramp(t, t0 + 1.05, t0 + 1.6)
         pose[f"bell_{n}"] = turn(z=over + toll + right)
         pose[f"bell_{n}_clapper"] = turn(scale=max(0.01, 1 - ramp(t, t0, t0 + 0.2) + ramp(t, t0 + 1.4, t0 + 1.55)))
     pose["heart"] = turn(move=[0, 2.0 * math.sin(math.pi * min(1.0, t / 3.0)), 0])
@@ -161,27 +167,69 @@ def octave(t: float) -> dict:
     return pose
 
 
+with open(os.path.join(HERE, MODEL + ".geo.json")) as _f:
+    GEO = json.load(_f)["minecraft:geometry"][0]
+_KIDS: dict[str, list[str]] = {}
+for _b in GEO["bones"]:
+    _KIDS.setdefault(_b.get("parent"), []).append(_b["name"])
+
+
+def _subtree(bone: str) -> set[str]:
+    out, todo = set(), [bone]
+    while todo:
+        b = todo.pop()
+        out.add(b)
+        todo += _KIDS.get(b, [])
+    return out
+
+
+_OTHERS = {}
+
+
+def landed(bone: str, x: float, y: float, z: float, drop: float, scale: float):
+    """A falling piece turned (x, y, z) and dropped ``drop`` px, stopped where its own lowest corner meets the Belfry
+    floor (FLOOR under the rest pose): it tumbles about the hoop's centre, so its turn alone can carry it lower."""
+    if bone not in _OTHERS:
+        _OTHERS[bone] = {b["name"] for b in GEO["bones"]} - _subtree(bone)
+    if drop > 0:
+        low = extent(GEO, {bone: turn(x=x, y=y, z=z)}, _OTHERS[bone])[0]
+        drop = min(drop, max(0.0, low + FLOOR))
+    return turn(x=x, y=y, z=z, move=[0, -drop, 0], scale=scale)
+
+
 def shatter(t: float) -> dict:
     pose = {}
     for n in range(BELLS):
         t0 = 0.15 + 0.25 * n
-        burst = 1.0 + 0.3 * ramp(t, t0, t0 + 0.08) if t < t0 + 0.08 else max(0.01, 1.3 * (1 - ramp(t, t0 + 0.08,
+        # A bell swells a little as it bursts (more would press it into the hoop) and is gone in 0.12 s.
+        burst = 1.0 + 0.1 * ramp(t, t0, t0 + 0.08) if t < t0 + 0.08 else max(0.01, 1.1 * (1 - ramp(t, t0 + 0.08,
                                                                                                         t0 + 0.2)))
         pose[f"bell_{n}"] = turn(z=35.0 + shiver(t, 3.0 * (1 - ramp(t, t0 - 0.3, t0)), 9), scale=burst)
     fall = max(0.0, t - 2.0)
     for n in range(8):
         f = max(0.0, fall - 0.04 * n)
         side = 1 if n % 2 else -1
-        pose[f"hoop_seg_{n}"] = turn(x=side * 70.0 * min(1.0, f / 0.9), z=side * 25.0 * min(1.0, f / 0.9),
-                                     move=[0, -min(FLOOR, 260.0 * f * f), 0],
-                                     scale=max(0.01, 1 - ramp(f, 0.75, 1.0)))
+        pose[f"hoop_seg_{n}"] = landed(f"hoop_seg_{n}", side * 70.0 * min(1.0, f / 0.9), 0.0,
+                                       side * 25.0 * min(1.0, f / 0.9), 260.0 * f * f, max(0.01, 1 - ramp(f, 0.75, 1.0)))
     for n in range(4):
         f = max(0.0, fall - 0.1 - 0.05 * n)
-        pose[f"spoke_{n}"] = turn(z=-40.0 * min(1.0, f / 0.8), move=[0, -min(FLOOR, 240.0 * f * f), 0],
-                                  scale=max(0.01, 1 - ramp(f, 0.75, 1.0)))
+        pose[f"spoke_{n}"] = landed(f"spoke_{n}", 0.0, 0.0, -40.0 * min(1.0, f / 0.8), 240.0 * f * f,
+                                    max(0.01, 1 - ramp(f, 0.75, 1.0)))
     pose["heart"] = turn(move=[0, -16.0 * ramp(t, 2.0, 2.35) + 3.0 * blip(t, 2.5, 0.1), 0],
                          x=shiver(t, 3.0 * blip(t, 2.4, 0.25), 7))
     pose["key"] = turn(scale=1.0 + 0.4 * blip(t, 2.0, 0.2))
+    return pose
+
+
+def stagger(t: float) -> dict:
+    """A bell shattered by the players' hits: the ring is knocked off true, tips 8 degrees and drops 6 px, every bell
+    swings in its cradle and rings down, the heart shivers; it rights itself by 1.4 s."""
+    knock = back(t / 0.18) * (1 - ramp(t, 0.45, 1.4))
+    pose = {"root": turn(move=[0, -6.0 * knock, 0]), "hoop": turn(x=-8.0 * knock, z=3.0 * knock),
+            "heart": turn(x=shiver(t, 3.0 * (1 - ramp(t, 0.0, 1.0)), 7), z=-4.0 * knock)}
+    for n in range(BELLS):
+        ring = 1 - ramp(t, 0.1, 1.3)
+        pose[f"bell_{n}"] = turn(z=10.0 * knock * math.cos(2 * math.pi * n / BELLS) + shiver(t, 5.0 * ring, 4.5, n))
     return pose
 
 
@@ -216,6 +264,25 @@ def sweep(which):
     return pose
 
 
+# (Dissonant) the heart splits along its band into three parts that drift 3 blocks (48 px) apart, 120 degrees round,
+# and stay apart: the top tip with one facet, two facets, the bottom tip with the last; the key hangs in the middle.
+SPLIT_PARTS = ((0.0, ("heart_tip_top", "heart_facet_0")), (120.0, ("heart_facet_1", "heart_facet_2")),
+               (240.0, ("heart_tip_bottom", "heart_facet_3")))
+
+
+def split(t: float) -> dict:
+    crack = shiver(t, 2.5 * ramp(t, 0.0, 0.5) * (1 - ramp(t, 0.5, 0.7)), 13)
+    pose = {"heart": turn(x=crack, z=shiver(t, 1.5 * blip(t, 0.5, 0.2), 11, 1.0)),
+            "heart_band": turn(scale=1.0 + 0.15 * blip(t, 0.55, 0.1) - 0.1 * ramp(t, 0.6, 1.0)),
+            "key": turn(scale=1.0 + 0.3 * ramp(t, 0.5, 0.9), y=90.0 * ramp(t, 0.5, 2.0))}
+    for deg, bones in SPLIT_PARTS:
+        out = 48.0 * ramp(t, 0.55, 2.0) + 2.0 * blip(t, 2.05, 0.15)
+        dx, dz = out * math.cos(math.radians(deg)), out * math.sin(math.radians(deg))
+        for b in bones:
+            pose[b] = turn(move=[dx, 0, dz], y=30.0 * ramp(t, 0.55, 2.0))
+    return pose
+
+
 def held_note(t: float) -> dict:
     grow = ramp(t, 0.0, 2.5)
     snap = blip(t, 2.55, 0.08)
@@ -241,20 +308,25 @@ def death(t: float) -> dict:
     return pose
 
 
-def s(length: float, fn, loop=False, step: float = STEP, **extra) -> dict:
+def s(length: float, fn, loop=False, step: float = STEP, into: float = 0.25, out: float = 0.35, **extra) -> dict:
+    """A clip sampled every ``step``. An action clip (not a loop) eases out of the idle's first pose and back into it,
+    or only out of it when it holds (``"hold"``) or hands on (``out=0``); a clip chained from a held one starts where
+    that one stopped (``into=0``)."""
+    if loop is not True:
+        fn = settled(fn, idle(0.0), length, into, 0.0 if loop == "hold" else out)
     return sampled(length, step, fn, loop, **extra)
 
 
 def clips() -> dict:
     out = {
         "idle": s(18.0, idle, True, 0.1),
-        "descend": s(5.0, descend, marks=[{"t": 5.0, "note": "the reveal ends (DESCEND_TICKS 100); the bar shows"}]),
-        "unvoiced": s(0.75, unvoiced, "hold", marks=[{"t": 0.75, "note": "unvoiced: it takes 150% until the chord"}]),
-        "rising_chord": s(1.0, rising_chord, marks=[{"t": 0.25, "note": "the chord: a 6-block ring, 3 knockback",
+        "descend": s(5.0, descend, into=0.0, marks=[{"t": 5.0, "note": "the reveal ends (DESCEND_TICKS 100); the bar shows"}]),
+        "unvoiced": s(1.2, unvoiced, "hold", marks=[{"t": 1.2, "note": "unvoiced: it takes 150% until the chord"}]),
+        "rising_chord": s(1.2, rising_chord, into=0.0, marks=[{"t": 0.4, "note": "the chord: a 6-block ring, 3 knockback",
                                                      "ring": [0, 6]}]),
         "invert": s(3.0, invert, marks=[{"t": 3.0, "note": "the Ring Remembers ends (INVERT_TICKS 60)"}]),
         "octave": s(11.0, octave, "hold", marks=[{"t": 11.0, "note": "the beams fire (OCTAVE_TICKS 220)"}]),
-        "shatter": s(3.0, shatter, "hold", marks=[{"t": 3.0, "note": "the heart hangs free (SHATTER_TICKS 60)"}]),
+        "shatter": s(3.0, shatter, "hold", into=0.4, marks=[{"t": 3.0, "note": "the heart hangs free (SHATTER_TICKS 60)"}]),
         "keynote": s(3.5, keynote, marks=[{"t": 2.0, "note": "the Keynote fires for 30 ticks"}]),
         "keynote_reel": s(2.0, keynote_reel),
         "flare": s(2.0, flare, marks=[{"t": 0.4, "note": "the white wash"}]),
@@ -262,11 +334,13 @@ def clips() -> dict:
         "sweep_twin": s(6.0, sweep([0, 2])),
         "held_note": s(3.0, held_note, marks=[{"t": 1.0, "note": "the held player is seized (HELD_NOTE_SEIZE 20)"},
                                               {"t": 2.5, "note": "they shatter (HELD_NOTE_KILL 50)"}]),
+        "stagger": s(1.5, stagger, into=0.1),
+        "split": s(2.0, split, "hold", marks=[{"t": 0.55, "note": "the heart splits (Dissonant, SPLIT 40 ticks)"}]),
         "death": s(3.0, death, "hold", marks=[{"t": 3.0, "note": "the body is removed (DEATH_TICKS 60)", "end": True}]),
     }
     for n in range(BELLS):
-        out[f"hymn_aim_{n}"] = s(2.5, hymn_aim(n), marks=[{"t": 2.5, "note": "the beam fires (HYMN_AIM_TICKS 50)"}])
-        out[f"hymn_fire_{n}"] = s(1.5, hymn_fire(n))
+        out[f"hymn_aim_{n}"] = s(2.5, hymn_aim(n), "hold", marks=[{"t": 2.5, "note": "the beam fires (HYMN_AIM_TICKS 50)"}])
+        out[f"hymn_fire_{n}"] = s(1.5, hymn_fire(n), into=0.0)
         out[f"crack_{n}"] = s(0.5, crack(n))
     return out
 
@@ -279,7 +353,10 @@ def springs() -> dict:
 def choreo() -> dict:
     return {"_doc": "The Prism Choir's clips as key poses (tools/textures/anim.py), written by prism_choir_clips.py. "
                     "Marks are the server's timings (PrismChoirRig) for tools/textures/geo_viewer.",
-            "model": MODEL, "fps": 20, "springs": springs(), "clips": clips()}
+            "model": MODEL, "fps": 20, "springs": springs(), "clips": clips(),
+            # It hangs anchored with its lowest point FLOOR px over the Belfry floor (PrismChoirEntity lifts its anchor
+            # there), so it may sink that far (the Unvoiced droop, the hoop's fall) without going under.
+            "aloft": FLOOR}
 
 
 # ---- effects ----
@@ -319,14 +396,14 @@ def clip_fx() -> dict:
         "descend": [sound(0.0, "minecraft:block.beacon.ambient", 2.0, 0.5, "a long shimmer falling in pitch"),
                     fx([0.0, 3.6], GLINT, "hoop", every=0.4, count=1, spread=0.2),
                     *[x for n in range(BELLS) for x in (
-                        sound(2.25 + 0.3 * n, CHIME, 1.4, pitch(n), f"bell {n} rights"),
-                        fx(2.25 + 0.3 * n, MOTE, f"clapper_{n}", count=3, speed=0.03, up=0.02))],
-                    sound(4.6, BELL, 1.2, 1.6, "it settles, ringing"), fx(4.6, SPARK, "key", count=6, speed=0.06)],
+                        sound(2.65 + 0.3 * n, CHIME, 1.4, pitch(n), f"bell {n} rights"),
+                        fx(2.65 + 0.3 * n, MOTE, f"clapper_{n}", count=3, speed=0.03, up=0.02))],
+                    sound(4.85, BELL, 1.2, 1.6, "it settles, ringing"), fx(4.85, SPARK, "key", count=6, speed=0.06)],
         "unvoiced": [sound(0.0, "minecraft:block.glass.hit", 1.6, 0.6, "a hand on the bells"),
                      fx(0.1, SHARD, "mouths", count=1, speed=0.03)],
-        "rising_chord": [*[sound(0.2, CHIME, 2.0, pitch(n) * 0.5) for n in (0, 2, 4, 7)],
-                         fx(0.25, RING, "tip", ground=1, ring=1.5, count=24, speed=0.35, note="the chord's ring"),
-                         fx(0.25, GLINT, "mouths", count=2, speed=0.05)],
+        "rising_chord": [*[sound(0.35, CHIME, 2.0, pitch(n) * 0.5) for n in (0, 2, 4, 7)],
+                         fx(0.4, RING, "tip", ground=1, ring=1.5, count=24, speed=0.35, note="the chord's ring"),
+                         fx(0.4, GLINT, "mouths", count=2, speed=0.05)],
         "invert": [x for n in range(BELLS) for x in (
             sound(0.2 * n + 0.7, BELL, 1.4, 0.5, "the Ring's toll, through glass" if n == 0 else None),
             fx(0.2 * n + 0.7, MOTE, f"mouth_{n}", count=2, speed=0.04))],
@@ -361,6 +438,12 @@ def clip_fx() -> dict:
                       fx([0.3, 2.5], MOTE, "tip", every=0.15, count=2, speed=0.03, dir=[0, -1, 0]),
                       sound(2.5, GLASS, 3.0, 1.4, "they ring like glass and shatter"),
                       fx(2.5, SHARD, "tip", count=20, speed=0.25)],
+        "stagger": [sound(0.0, GLASS, 2.0, 0.8, "a bell gone: the ring lurches"), sound(0.1, BELL, 1.6, 0.7),
+                    fx(0.05, GLINT, "mouths", count=1, speed=0.08), fx(0.1, MOTE, "clappers", count=1, speed=0.04)],
+        "split": [sound(0.0, "minecraft:block.glass.hit", 2.0, 0.5, "the band creaks"),
+                  sound(0.55, CLUSTER, 3.0, 0.6, "it splits three ways"),
+                  fx(0.55, SHARD, "heart", count=16, speed=0.2), fx(0.55, GLINT, "facets", count=4, speed=0.1),
+                  fx([0.6, 2.0], SPARK, "key", every=0.2, count=1, speed=0.03)],
         "death": [sound(0.35, CLUSTER, 2.0, 0.7, "the tips crack"), fx(0.45, SHARD, "tip", count=10, speed=0.15),
                   sound(0.9, GLASS, 2.5, 0.6), fx(0.95, SHARD, "facets", count=4, speed=0.1),
                   fx([1.5, 2.4], SPARK, "key", every=0.15, count=2, speed=0.04),

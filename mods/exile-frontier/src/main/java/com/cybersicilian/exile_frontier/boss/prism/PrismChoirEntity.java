@@ -8,6 +8,8 @@ import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.prism.PrismChoirRig.Act;
 import com.cybersicilian.exile_frontier.boss.prism.PrismChoirRig.Bellwise;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -170,7 +172,7 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel)) return;
-        if (anchor == null) anchor = position();
+        if (anchor == null) anchor = aloft(position());
         if (position().distanceToSqr(anchor) > 1.0E-4) setPos(anchor); // anchored: it never drifts off its stone
         setDeltaMovement(Vec3.ZERO);
         if (revealing()) return;
@@ -214,6 +216,20 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level)) return;
         level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_SHARD), at.x, at.y, at.z, 24, 0.5, 0.6, 0.5, 0.12);
         level.sendParticles(PrismChoirRig.fx(PrismChoirRig.P_GLINT), at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.05);
+        if (PrismChoirRig.BELLS.contains(zone)) act(Act.STAGGER); // a bell gone: the ring lurches and rights itself
+    }
+
+    /** Where it hangs: {@code at}, lifted so its lowest point is {@link PrismChoirRig#ALOFT} blocks over the first
+     * solid floor below (searched 16 blocks down), as its clips are drawn; never lowered. */
+    private Vec3 aloft(Vec3 at) {
+        BlockPos.MutableBlockPos pos = BlockPos.containing(at).mutable();
+        for (int i = 0; i < 16; i++, pos.move(0, -1, 0)) {
+            if (!level().getBlockState(pos).getCollisionShape(level(), pos).isEmpty()) {
+                double floor = pos.getY() + level().getBlockState(pos).getCollisionShape(level(), pos).max(Direction.Axis.Y);
+                return new Vec3(at.x, Math.max(at.y, floor + PrismChoirRig.ALOFT), at.z);
+            }
+        }
+        return at;
     }
 
     /** The reveal: it comes down through the oculus, the bells turning upright one by one. */

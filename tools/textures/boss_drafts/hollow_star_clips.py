@@ -28,7 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
-from geo_rig import blip, ramp, sampled, turn, write  # noqa: E402
+from geo_rig import blip, ramp, sampled, settled, turn, write  # noqa: E402
 
 MODEL = "hollow_star"
 FORCES = ("motion", "heat", "current", "light")
@@ -56,6 +56,20 @@ def idle(t: float) -> dict:
             "heart": turn(scale=1.0 + 0.06 * pulse), "heart_core": turn(y=60.0 * t)}
     for n in range(8):
         pose[f"ray_{n}"] = turn(scale=1.0 + 0.06 * math.sin(2 * math.pi * (t / 1.5 - n / 8)))
+    return pose
+
+
+def stagger(t: float) -> dict:
+    """A plate or an emblem broken by the players' hits: the shell rocks back 3 degrees off the blow and jumps 7 px on
+    its stone, rings like a struck bell and settles by 1.3 s; the heart flinches small and the rays gutter."""
+    # It rocks about its heart, so it lifts as it rocks: its lowest corner stays over its stone.
+    knock = back(t / 0.15) * (1 - ramp(t, 0.35, 1.3))
+    ring = 1 - ramp(t, 0.1, 1.2)
+    pose = {"shell": turn(x=-3.0 * knock + shake(t, 0.8 * ring, 9), z=shake(t, 0.5 * ring, 7, 1.0),
+                          move=[0, 7.0 * knock + 3.0 * ring, 0]),
+            "heart": turn(scale=1.0 - 0.15 * blip(t, 0.12, 0.12) + 0.05 * blip(t, 0.4, 0.15))}
+    for n in range(8):
+        pose[f"ray_{n}"] = turn(scale=max(0.01, 1.0 - 0.5 * blip(t, 0.1 + 0.03 * n, 0.12)))
     return pose
 
 
@@ -97,10 +111,12 @@ def lance(t: float) -> dict:
 
 def plate_break(force: str, k: int):
     def pose(t: float) -> dict:
-        out = -16.0 * back(t / 0.25)
-        return {f"face_{force}_plate_{k}": turn(move=[0, -10.0 * ramp(t, 0.3, 1.0) ** 2, out],
-                                                x=-25.0 * ramp(t, 0.2, 1.0),
-                                                scale=max(0.01, 1 - ramp(t, 0.5, 1.0)))}
+        # The crack loosens it in its frame (it shrinks clear of the beams' lips), then it is blown out and tumbles.
+        out = -16.0 * ramp(t, 0.06, 0.28) - 2.0 * blip(t, 0.32, 0.06)
+        loose = 1.0 - 0.15 * ramp(t, 0.0, 0.06)
+        return {f"face_{force}_plate_{k}": turn(move=[0, -10.0 * ramp(t, 0.35, 1.0) ** 2, out],
+                                                x=-25.0 * ramp(t, 0.3, 1.0),
+                                                scale=max(0.01, loose * (1 - ramp(t, 0.5, 1.0))))}
     return pose
 
 
@@ -114,8 +130,11 @@ def emblem_dark(force: str):
 def cracking(t: float) -> dict:
     turns = 180.0 * (ramp(t, 0.4, 2.4) + ramp(t, 3.2, 5.2))
     heavy = 2.0 * (ramp(t, 0.0, 0.4) * (1 - ramp(t, 5.4, 6.0)))
-    pose = {"shell": turn(y=turns + shake(t, heavy, 5), x=shake(t, heavy * 0.6, 7, 1), z=shake(t, heavy * 0.6, 6, 2)),
-            "root": turn(move=[0, -3.0 * blip(t, 2.5, 0.15) - 3.0 * blip(t, 5.3, 0.15), 0])}
+    # Each half-turn ends in a jolt: the shell hops on its plinth and drops back, never into it (it rocks about its
+    # heart, so the hop also lifts the corners clear of the rocking).
+    hop = 2.5 * blip(t, 2.5, 0.15) + 2.5 * blip(t, 5.3, 0.15) + 3.0 * heavy / 2.0
+    pose = {"shell": turn(y=turns + shake(t, heavy, 5), x=shake(t, heavy * 0.6, 7, 1), z=shake(t, heavy * 0.6, 6, 2),
+                          move=[0, hop, 0])}
     for force in FORCES:
         pose[f"face_{force}_slit"] = turn(scale=[1.0 + 2.0 * ramp(t, 4.5, 6.0), 1.0, 1.0])
     return pose
@@ -136,20 +155,38 @@ def opening(t: float) -> dict:
 
 
 def top_lift(t: float) -> dict:
-    up = 40 * BLOCK * ramp(t, 0.3, 2.8)
-    return {f"cap_top_{n}": turn(move=[0, up + 2.0 * math.sin(4 * t + n), 0], y=4.0 * ramp(t, 0.3, 2.8))
+    up = 40 * BLOCK * ramp(t, 0.2, 2.9)
+    return {f"cap_top_{n}": turn(move=[0, up + 2.0 * math.sin(4 * t + n) * ramp(t, 0.0, 0.5), 0], y=4.0 * ramp(t, 0.2, 2.9))
             for n in range(4)}
 
 
 def gaze(n: int):
     def pose(t: float) -> dict:
-        return {"heart_mid": turn(y=-90.0 * n * back(t / 0.8)), "heart_core": turn(scale=1.0 + 0.2 * ramp(t, 0.6, 2.0))}
+        yaw = -90.0 * n if n < 3 else 90.0  # the short way round to the face it looks at
+        return {"heart_mid": turn(y=yaw * ramp(t, 0.0, 0.9) - 0.06 * yaw * blip(t, 1.0, 0.15)),
+                "heart_core": turn(scale=1.0 + 0.2 * ramp(t, 0.6, 2.0))}
     return pose
 
 
 def heart_pulse(t: float) -> dict:
     s = 1.0 - 0.2 * ramp(t, 0.0, 0.45) + 0.5 * ramp(t, 0.45, 0.7) - 0.3 * ramp(t, 0.7, 1.5)
     return {"heart": turn(scale=s)}
+
+
+def wake(t: float) -> dict:
+    """Its summon: the Star wakes in the hoard. Each face's plates seat home in turn (they hang a little proud of the
+    shell, then close with a jolt), its emblem flaring as the face closes, and last the heart's first beat."""
+    pose = {"root": turn(move=[0, 2.0 * blip(t, 3.75, 0.2), 0])}  # the first beat lifts it off its stone
+    for i, force in enumerate(FORCES):
+        t0 = 0.3 + 0.7 * i
+        for k in range(4):
+            seat = ramp(t, t0 + 0.08 * k, t0 + 0.08 * k + 0.45)
+            # Proud of the shell it hangs a little small, so it clears the frame's lips; it swells home as it seats.
+            pose[f"face_{force}_plate_{k}"] = turn(move=[0, 0, -8.0 * (1 - seat) + 0.8 * blip(t, t0 + 0.08 * k + 0.5, 0.06)],
+                                                   scale=1.0 - 0.15 * (1 - ramp(t, t0 + 0.08 * k + 0.35, t0 + 0.08 * k + 0.5)))
+        pose[f"face_{force}_emblem"] = turn(scale=0.85 + 0.15 * ramp(t, t0 + 0.4, t0 + 0.6) + 0.12 * blip(t, t0 + 0.65, 0.1))
+    pose["heart"] = turn(scale=1.0 - 0.15 * ramp(t, 3.2, 3.5) * (1 - ramp(t, 3.5, 3.7)) + 0.2 * blip(t, 3.7, 0.12))
+    return pose
 
 
 def last_star(t: float) -> dict:
@@ -187,7 +224,11 @@ def star_free(t: float) -> dict:
             "star_core": turn(scale=1.0 + 0.4 * blip(t, 0.4, 0.2))}
 
 
-def s(length: float, fn, loop=False, step: float = STEP, **extra) -> dict:
+def s(length: float, fn, loop=False, step: float = STEP, into: float = 0.25, out: float = 0.35, **extra) -> dict:
+    """A clip sampled every ``step``. An action clip (not a loop) eases out of the idle's first pose and back into it,
+    or only out of it when it holds (``"hold"``)."""
+    if loop is not True:
+        fn = settled(fn, idle(0.0), length, into, 0.0 if loop == "hold" else out)
     return sampled(length, step, fn, loop, **extra)
 
 
@@ -202,16 +243,18 @@ def clips() -> dict:
         "opening": s(8.0, opening, "hold", marks=[{"t": 7.0, "note": "the front face slams: 50% and a knockdown under it"},
                                                   {"t": 8.0, "note": "OPEN = 2: the petals become blocks (tick 160)"}]),
         "top_lift": s(3.0, top_lift, "hold"),
+        "wake": s(4.5, wake, into=0.0, marks=[{"t": 4.5, "note": "the reveal ends"}]),
+        "stagger": s(1.4, stagger, into=0.1),
         "heart_pulse": s(1.5, heart_pulse, marks=[{"t": 0.7, "note": "the pulse goes out"}]),
         "last_star": s(3.0, last_star, "hold"),
-        "death": s(15.0, death, "hold", marks=[{"t": 15.0, "note": "the body is removed (DEATH 300)", "end": True}]),
+        "death": s(15.0, death, "hold", into=0.0, marks=[{"t": 15.0, "note": "the body is removed (DEATH 300)", "end": True}]),
     }
     for force in FORCES:
         length = 3.0 if force == "heat" else 2.5
         out[f"cast_{force}"] = s(length, cast(force))
         out[f"emblem_dark_{force}"] = s(1.0, emblem_dark(force))
         for k in range(4):
-            out[f"plate_break_{force}_{k}"] = s(1.0, plate_break(force, k))
+            out[f"plate_break_{force}_{k}"] = s(1.0, plate_break(force, k), into=0.0, out=0.0)
     for n in range(4):
         out[f"gaze_{n}"] = s(2.0, gaze(n), "hold")
     return out
@@ -286,6 +329,12 @@ def clip_fx() -> dict:
                     fx([6.5, 8.0], GLINT, "heart", every=0.2, count=3, speed=0.1)],
         "top_lift": [sound(0.3, "minecraft:block.beacon.power_select", 3.0, 0.4, "the lid goes up"),
                      fx([0.3, 2.8], SHARD, "heart", every=0.3, count=2, speed=0.05, up=-0.2)],
+        "wake": [*[sound(0.75 + 0.7 * i, "minecraft:block.iron_door.close", 3.0, 0.5 + 0.1 * i,
+                         "a face closes" if i == 0 else None) for i in range(4)],
+                 sound(3.7, "minecraft:block.respawn_anchor.charge", 3.0, 0.4, "its first beat"),
+                 fx(3.7, GLINT, "heart", count=24, speed=0.3)],
+        "stagger": [sound(0.0, "minecraft:block.anvil.land", 2.0, 0.6, "the shell rings, struck"),
+                    fx(0.05, SPARK, "seams", count=4, speed=0.12), fx(0.1, GLINT, "rays", count=1, speed=0.05)],
         "heart_pulse": [sound(0.45, "minecraft:block.respawn_anchor.charge", 2.5, 0.5, "the heart pulses"),
                         fx(0.7, GLINT, "heart", count=16, speed=0.3)],
         "last_star": [sound(0.0, "minecraft:block.beacon.deactivate", 3.0, 0.6, "the heart collapses"),
@@ -326,7 +375,7 @@ def star() -> tuple[dict, dict]:
     """The loose star's own clips (``hoard_star.geo.json``): bosses.py bakes each model's choreography on its own."""
     choreo = {"_doc": "A loose star's clips (the Hollow Star's hoard), written by hollow_star_clips.py.",
               "model": "hoard_star", "fps": 20,
-              "clips": {"star_spin": s(2.0, star_spin, True), "star_free": s(2.0, star_free)}}
+              "clips": {"star_spin": sampled(4.0, STEP, star_spin, True), "star_free": sampled(2.0, STEP, star_free)}}
     fx_ = {"_doc": "What a loose star throws off, written by hollow_star_clips.py.",
            "points": {"star": {"star": [0, 0, 0]}},
            "clips": {"star_free": [sound(0.0, CHIME, 2.0, 1.6, "a star comes loose"),

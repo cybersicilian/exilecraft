@@ -122,6 +122,39 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<SelenarchSlab>> SELENARCH_SLAB = ENTITIES.register("selenarch_slab",
             () -> EntityType.Builder.<SelenarchSlab>of(SelenarchSlab::new, MobCategory.MISC)
                     .sized(1.2F, 0.6F).fireImmune().clientTrackingRange(10).updateInterval(5).build(ExileFrontier.MOD_ID + ":selenarch_slab"));
+    // The Prism Choir, Blinding Hymn (the Prism's Reach boss, docs/bosses/19-prism-choir.md): eight crystal bells on a
+    // hoop round a hanging prism heart; its box is the heart's, the bells are parts.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity>> PRISM_CHOIR =
+            ENTITIES.register("prism_choir", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity>of(
+                    com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity::new, MobCategory.MONSTER)
+                    .sized(1.5F, 2.25F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":prism_choir"));
+    // The Hollow Star, Starving Sun (the Dark Realm's boss, docs/bosses/20-hollow-star.md): a 24-block Nullium cube with
+    // a face for each force; its plates, emblems and heart are parts.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity>> HOLLOW_STAR =
+            ENTITIES.register("hollow_star", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity>of(
+                    com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity::new, MobCategory.MONSTER)
+                    .sized(24.0F, 24.0F).fireImmune().clientTrackingRange(24).build(ExileFrontier.MOD_ID + ":hollow_star"));
+    // The Echoes (Afterlight, docs/bosses/21-echoes.md): the Remembered Fall, the Broken Chord and the First Voice, one
+    // class (boss/echoes/EchoEntity) by its EchoesRig.Echo.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.EchoEntity>> REMEMBERED_FALL =
+            echo(com.cybersicilian.exile_frontier.boss.echoes.EchoesRig.Echo.FALL);
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.EchoEntity>> BROKEN_CHORD =
+            echo(com.cybersicilian.exile_frontier.boss.echoes.EchoesRig.Echo.CHORD);
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.EchoEntity>> FIRST_VOICE =
+            echo(com.cybersicilian.exile_frontier.boss.echoes.EchoesRig.Echo.VOICE);
+    // The Archon, Eternal (Afterlight's last, docs/bosses/22-archon.md): 2.75 blocks of coat and breather under the
+    // pod's shell and the Count's lamps; the shell, its wings and the breather are parts.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.archon.ArchonEntity>> ARCHON =
+            ENTITIES.register("archon", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.archon.ArchonEntity>of(
+                    com.cybersicilian.exile_frontier.boss.archon.ArchonEntity::new, MobCategory.MONSTER)
+                    .sized(1.2F, 2.75F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":archon"));
+
+    private static DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.EchoEntity>> echo(
+            com.cybersicilian.exile_frontier.boss.echoes.EchoesRig.Echo echo) {
+        return ENTITIES.register(echo.model, () -> EntityType.Builder.of(
+                        com.cybersicilian.exile_frontier.boss.echoes.EchoEntity.factory(echo), MobCategory.MONSTER)
+                .sized(echo.width, echo.height).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":" + echo.model));
+    }
     // The Gleam Consort, Jilted Bride (Act 9, docs/bosses/12-gleam-consort.md, #3025): an enamel-veiled gel
     // cube 4.5 blocks across, its plates, doors and crown carried as parts, and the crystal shards it fans.
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity>> GLEAM_CONSORT =
@@ -685,6 +718,10 @@ public final class FrontierRegistries {
                 out.accept(BossOmenBlock.stack(ESCAPEMENT.get())); // the Escapement's (#3103)
                 out.accept(BossOmenBlock.stack(CRUCIBLE_WYRM.get())); // the Crucible Wyrm's (#3104)
                 out.accept(BossOmenBlock.stack(ARC_TYRANT.get())); // the Arc Tyrant's (#3105)
+                out.accept(BossOmenBlock.stack(PRISM_CHOIR.get())); // the Prism Choir's descend
+                out.accept(BossOmenBlock.stack(HOLLOW_STAR.get())); // the Hollow Star's heart pulse
+                List.of(REMEMBERED_FALL, BROKEN_CHORD, FIRST_VOICE).forEach(b -> out.accept(BossOmenBlock.stack(b.get()))); // the Echoes' rise
+                out.accept(BossOmenBlock.stack(ARCHON.get())); // the Archon's wake
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
                 GEODE_ITEMS.forEach(i -> out.accept(i.get()));
                 WORKS_ITEMS.forEach(i -> out.accept(i.get()));

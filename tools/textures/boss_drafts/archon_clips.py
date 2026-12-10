@@ -6,11 +6,14 @@ stands as drawn: its sizes are the plan's). Run:
     python3 tools/textures/boss_drafts/archon_clips.py
 
 The Java side (``boss/archon/ArchonRig``) names the same clips, events from 70 in the plan's order. The Count's lamps
-are not posed here: the model dims them by the synced count. Signs, in the model file's axes: an arm comes forward by
-``+x``; the right arm swings out by ``-z`` (the left by ``+z``); the left wing opens by ``+y`` (the right by ``-y``).
+are not posed here: the model dims them by the synced count. Signs, in the model file's axes (he faces -z): a hanging
+limb swings forward by ``-x`` (``hold`` takes forward as positive and turns it), a shin folds back by ``+x``, the body
+and head lean forward by ``+x``; the right arm swings out by ``-z`` (the left by ``+z``); the left wing opens by ``+y``
+(the right by ``-y``).
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 import sys
@@ -18,7 +21,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
-from geo_rig import blip, ramp, sampled, turn, write  # noqa: E402
+from geo_rig import blip, extent, ramp, sampled, settled, turn, write  # noqa: E402
+
+with open(os.path.join(HERE, "archon.geo.json")) as _f:
+    GEO = json.load(_f)["minecraft:geometry"][0]
+REST_LOW = extent(GEO, {})[0]
+from kneel import apply as kneeling  # noqa: E402  (his broken legs: #2093)
 
 STEP = 0.05
 LAMPS = 15
@@ -31,7 +39,11 @@ def wave(t: float, period: float, ph: float = 0.0) -> float:
     return math.sin(2 * math.pi * t / period + ph)
 
 
-def s(length: float, fn, loop=False, **extra) -> dict:
+def s(length: float, fn, loop=False, into: float = 0.25, out: float = 0.35, **extra) -> dict:
+    """A clip sampled every STEP. An action clip (not a loop) eases out of the idle's first pose and back into it, or
+    only out of it when it holds (death) or hands on (``out=0``), so nothing pops on or stops dead."""
+    if loop is not True:
+        fn = settled(fn, idle(0.0), length, into, 0.0 if loop == "hold" else out)
     return sampled(length, STEP, fn, loop, **extra)
 
 
@@ -40,98 +52,141 @@ def wings(open_: float, breathe: float = 0.0) -> dict:
 
 
 def hold(rx: float = 0.0, rz: float = -8.0, fx: float = 0.0, lx: float = 0.0, lz: float = 0.0, lfx: float = 0.0) -> dict:
-    """The arms: the right holds the Long Fork (its arm, forearm and the fork's own tilt), the left is free."""
-    return {"right_arm": turn(x=rx, z=rz), "right_forearm": turn(x=fx), "left_arm": turn(x=lx, z=lz),
-            "left_forearm": turn(x=lfx)}
+    """The arms, forward and up as positive degrees: the right holds the Long Fork, the left is free; ``fx`` and
+    ``lfx`` bend the elbows (forward)."""
+    return {"right_arm": turn(x=-rx, z=rz), "right_forearm": turn(x=-fx), "left_arm": turn(x=-lx, z=lz),
+            "left_forearm": turn(x=-lfx)}
+
+
+def kneel(k: float) -> dict:
+    """Down on both knees by ``k`` (0 standing, 1 knelt): thighs a little forward, shins folded back under him, the
+    body leaning over them. The clip is grounded, so the root drops by what the fold takes."""
+    return {"left_leg": turn(x=-12 * k), "right_leg": turn(x=-12 * k), "left_shin": turn(x=100 * k),
+            "right_shin": turn(x=100 * k), "left_boot": turn(x=-10 * k), "right_boot": turn(x=-10 * k),
+            "body": turn(x=8 * k)}
+
+
+IDLE_LEN = 6.0
+# The walk: legs 20 px (1.25 blocks) from hip to floor; a 32 degree swing over a 0.9 s cycle covers
+# 4 * 1.25 * sin(32) / 0.9 = 2.94 blocks a second, his ground speed at a MOVEMENT_SPEED of 0.26 (a mob's walk input
+# is its speed, so it goes about 44 * speed^2 blocks a second: 2.98), so the planted foot doesn't slide.
+WALK_LEN, SWING = 0.9, 32.0
 
 
 def idle(t: float) -> dict:
-    return {**wings(0, 2.0 * wave(t, 3.0)), **hold(4 * wave(t, 3.0), -8), "head": turn(y=10 * wave(t, 6.0)),
+    """Six seconds, two breaths (3 s each, as the other man-sized bosses breathe) and one look round, all whole
+    periods so the loop has no seam."""
+    return {**wings(0, 2.0 * wave(t, 3.0)), **hold(4 * wave(t, 3.0), -8), "head": turn(y=10 * wave(t, IDLE_LEN)),
             "body": turn(x=1.0 * wave(t, 3.0))}
 
 
 def walk(t: float) -> dict:
-    sw = 28 * wave(t, 1.5)
-    return {"left_leg": turn(x=sw), "right_leg": turn(x=-sw), **hold(-6 - 6 * wave(t, 1.5), -8, 0, -sw * 0.6),
-            "coat_tail": turn(x=10 + 4 * wave(t, 0.75)), "body": turn(y=4 * wave(t, 1.5)), **wings(0, 1.5 * wave(t, 0.75))}
+    sw = SWING * wave(t, WALK_LEN)
+    # The knee bends (the shin folds back) as each leg swings through, forward (its x falling), never while it bears
+    # weight; the free arm swings against the leg on its side.
+    lk = 35 * max(0.0, -math.cos(2 * math.pi * t / WALK_LEN)) ** 2
+    rk = 35 * max(0.0, math.cos(2 * math.pi * t / WALK_LEN)) ** 2
+    return {"left_leg": turn(x=sw), "right_leg": turn(x=-sw), "left_shin": turn(x=lk), "right_shin": turn(x=rk),
+            **hold(4 + 4 * wave(t, WALK_LEN), -8, 0, sw * 0.6), "coat_tail": turn(x=10 + 4 * wave(t, WALK_LEN / 2, -1.0)),
+            "body": turn(x=3, y=4 * wave(t, WALK_LEN)), **wings(0, 1.5 * wave(t, WALK_LEN / 2, -1.0))}
 
 
 def stroke(direction: float):
-    """Draw the fork across to one shoulder (the tines brighten), sweep 210 degrees flat at the waist, recover."""
+    """Draw the fork across to one shoulder (the tines brighten, 0.9 s of wind-up), sweep 210 degrees flat at the
+    waist, carry through past the line, settle."""
     def pose(t: float) -> dict:
         draw = ramp(t, 0.0, 0.9)
         sweep = ramp(t, 0.9, 1.2)
-        back = ramp(t, 1.2, 1.7)
-        yaw = direction * (-60 * draw + 210 * sweep) * (1 - back)
-        return {**hold(80 * (draw - back * draw), -8 + direction * 30 * draw * (1 - sweep), 0),
+        carry = blip(t, 1.25, 0.12)
+        back = ramp(t, 1.25, 1.7)
+        yaw = direction * ((-60 * draw + 210 * sweep) * (1 - back) + 12 * carry)
+        return {**hold(80 * draw * (1 - back), -8 + direction * 30 * draw * (1 - sweep), 0),
                 "body": turn(y=yaw * 0.35), "fork": turn(z=direction * 90 * draw * (1 - back)),
-                "fork_tines": turn(scale=1.0 + 0.15 * draw * (1 - back)), **wings(10 * sweep * (1 - back))}
+                "left_arm": turn(x=20 * draw * (1 - back), z=-direction * 20 * sweep * (1 - back)),
+                "fork_tines": turn(scale=1.0 + 0.15 * draw * (1 - back)), **wings(10 * sweep * (1 - back)),
+                "left_leg": turn(x=-8 * draw * (1 - back)), "right_leg": turn(x=8 * draw * (1 - back))}
     return pose
 
 
 def ring_down(t: float) -> dict:
-    up = ramp(t, 0.0, 1.0)
-    strike = ramp(t, 1.0, 1.2)
-    rec = ramp(t, 1.6, 2.0)
-    return {**hold(160 * up * (1 - strike) + 40 * strike * (1 - rec), -8, -30 * up * (1 - strike)),
-            "body": turn(x=-8 * up * (1 - strike) + 10 * strike * (1 - rec)),
-            "fork": turn(z=4 * math.sin(60 * t) * strike * (1 - rec)), "root": turn(move=[0, -2 * blip(t, 1.2, 0.08), 0])}
+    up = ramp(t, 0.0, 0.95)
+    strike = ramp(t, 0.95, 1.25)
+    rec = ramp(t, 1.6, 2.2)
+    # The fork stays upright in his fist (its turn undoes the arm's and the elbow's) as he lifts it to head height,
+    # tines up, then drives its pommel down into the floor before him.
+    arm = 110 * up * (1 - strike) + 25 * strike * (1 - rec)
+    elbow = 40 * up * (1 - strike) + 10 * strike * (1 - rec)
+    return {**hold(arm, -8, elbow), "body": turn(x=-8 * up * (1 - strike) + 10 * strike * (1 - rec)),
+            "fork": turn(x=arm + elbow, z=4 * math.sin(60 * t) * strike * (1 - rec)),
+            "root": turn(move=[0, -2 * blip(t, 1.22, 0.1), 0])}
 
 
 def vent_call(t: float) -> dict:
-    u = ramp(t, 0.0, 0.4)
+    u = ramp(t, 0.0, 0.45)
     return {**hold(0, -8, 0, 100 * u, 15 * u, 10 * u), "head": turn(y=-15 * u)}
 
 
 def take(t: float) -> dict:
-    return {**hold(0, -8, 0, 100, 15, 10 + 40 * ramp(t, 0.0, 0.2)), "left_hand": turn(scale=1.0 - 0.2 * ramp(t, 0.0, 0.2))}
+    """The lamp flares and his raised fist closes (0.4 s up, the close, held, then lowered by the settle)."""
+    up = ramp(t, 0.0, 0.35)
+    close = ramp(t, 0.32, 0.5)
+    return {**hold(0, -8, 0, 100 * up, 15 * up, 10 * up + 40 * close), "left_hand": turn(scale=1.0 - 0.2 * close)}
 
 
 def put_back(t: float) -> dict:
-    return {**hold(0, -8, 0, 100 * (1 - ramp(t, 0.1, 0.3)), 15, 50 * (1 - ramp(t, 0.0, 0.3))),
-            "left_hand": turn(scale=0.8 + 0.2 * ramp(t, 0.0, 0.1))}
+    """The raised fist opens: the Put back."""
+    up = ramp(t, 0.0, 0.35)
+    opened = ramp(t, 0.35, 0.55)
+    return {**hold(0, -8, 0, 100 * up, 15 * up, 50 * up - 40 * opened), "left_hand": turn(scale=0.8 + 0.2 * opened)}
 
 
 def seal_draw(t: float) -> dict:
-    a = 2 * math.pi * ramp(t, 0.2, 1.3)
-    return {**hold(0, -8, 0, 80 + 20 * math.sin(a), 10 + 20 * math.cos(a), 20), "head": turn(x=-5 * ramp(t, 0.0, 0.3))}
+    up = ramp(t, 0.0, 0.35)
+    a = 2 * math.pi * ramp(t, 0.35, 1.3)
+    return {**hold(0, -8, 0, up * (80 + 20 * math.sin(a)), up * (10 + 20 * math.cos(a) - 20), 20 * up),
+            "head": turn(x=-5 * up)}
 
 
 def long_step(t: float) -> dict:
-    crouch = ramp(t, 0.0, 0.7) * (1 - ramp(t, 0.7, 0.8))
-    air = ramp(t, 0.7, 1.3)
-    land = blip(t, 1.35, 0.1)
-    h = 64 * math.sin(math.pi * air) if 0 < air < 1 else 0.0
-    return {**hold(40 * crouch, -8), **wings(80 * ramp(t, 0.2, 0.7) * (1 - ramp(t, 1.3, 1.6))),
-            "root": turn(move=[0, -4 * crouch + h - 3 * land, 0]), "body": turn(x=15 * crouch + 10 * land),
-            "left_leg": turn(x=-40 * crouch), "right_leg": turn(x=-40 * crouch)}
+    """Crouch on the planted fork with the wings flared (0.7 s), a ballistic vault (0.6 s in the air, so a
+    1.5-block arc, as a body falls), land into a deep knee, rise."""
+    crouch = ramp(t, 0.0, 0.7) * (1 - ramp(t, 0.66, 0.72))
+    u = (t - 0.7) / 0.6
+    h = 24 * 4 * u * (1 - u) if 0 < u < 1 else 0.0
+    land = ramp(t, 1.28, 1.42) * (1 - ramp(t, 1.45, 1.85))
+    tuck = math.sin(math.pi * u) if 0 < u < 1 else 0.0
+    pose = {**hold(40 * crouch + 20 * tuck, -8), **wings(80 * ramp(t, 0.2, 0.7) * (1 - ramp(t, 1.3, 1.7))),
+            **kneel(0.45 * crouch + 0.2 * tuck + 0.5 * land)}
+    # Not grounded (he leaves the floor on purpose): the crouch's drop is measured on the model, the arc added to it.
+    return {**pose, "root": turn(move=[0, h + REST_LOW - extent(GEO, pose)[0], 0])}
 
 
 def point_cradle(t: float) -> dict:
     u = ramp(t, 0.0, 0.5)
-    return {**hold(90 * u, -8, 0), "fork": turn(x=-90 * u), "head": turn(x=5 * u)}
+    # He levels the fork like a lance: the arm forward, the fork turned in his grip till its tines point ahead.
+    return {**hold(40 * u, -8, 0), "fork": turn(x=130 * u), "head": turn(x=5 * u),
+            "right_leg": turn(x=10 * u), "left_leg": turn(x=-10 * u)}
 
 
 def iteration_one(t: float) -> dict:
     """Falls to his knees and drops the fork; the cradle takes him in; the pod cycles; he steps out without the shell."""
-    kneel = ramp(t, 0.0, 0.8)
+    k = ramp(t, 0.0, 0.8) * (1 - ramp(t, 5.0, 6.0))
     gone = ramp(t, 2.0, 3.0) * (1 - ramp(t, 5.0, 6.0))
     shell = 1 - ramp(t, 3.5, 4.5)
-    return {"root": turn(move=[0, -8 * kneel * (1 - ramp(t, 5.0, 6.0)), 0], scale=max(0.01, 1 - 0.99 * gone)),
-            "left_leg": turn(x=-80 * kneel * (1 - ramp(t, 5.0, 6.0))), "right_leg": turn(x=-80 * kneel * (1 - ramp(t, 5.0, 6.0))),
-            "fork": turn(z=-80 * ramp(t, 0.6, 1.0), move=[0, -10 * ramp(t, 0.6, 1.0), 0]),
-            "shell": turn(scale=max(0.01, shell)), **hold(-20 * kneel, -8)}
+    return {"root": turn(scale=max(0.01, 1 - 0.99 * gone)),
+            "fork": turn(z=-80 * ramp(t, 0.6, 1.0) * (1 - ramp(t, 5.0, 6.0))),
+            "shell": turn(scale=max(0.01, shell)), **hold(20 * k, -8), **kneel(k)}
 
 
 def starfall(t: float) -> dict:
-    up = ramp(t, 0.0, 0.5)
+    up = ramp(t, 0.0, 0.6) * (1 - ramp(t, 1.45, 2.1))
     return {**hold(170 * up, -8, 0, 170 * up, 0), "fork": turn(z=90 * up),
             "fork_tines": turn(scale=1.0 + 0.2 * (blip(t, 0.7, 0.08) + blip(t, 1.0, 0.08) + blip(t, 1.3, 0.08))),
-            **wings(30 * up)}
+            **wings(30 * up), "body": turn(x=-6 * up)}
 
 
 def over_again(t: float) -> dict:
-    out = {**hold(0, -8), "body": turn(z=2 * math.sin(30 * t) * ramp(t, 0.0, 0.3))}
+    out = {**hold(0, -8), "body": turn(z=2 * math.sin(30 * t) * ramp(t, 0.0, 0.3) * (1 - ramp(t, 1.6, 2.0)))}
     for n in range(LAMPS):
         down = 0.1 + 0.06 * (LAMPS - 1 - n)
         up = 1.0 + 0.06 * n
@@ -141,15 +196,14 @@ def over_again(t: float) -> dict:
 
 def wake(t: float) -> dict:
     u = ramp(t, 0.5, 3.0)
-    return {"root": turn(move=[0, 0, 24 * (1 - u)]), **wings(60 * (1 - ramp(t, 2.5, 3.5))), **hold(-10 * (1 - u), -8),
+    return {"root": turn(move=[0, 0, 24 * (1 - u)]), **wings(60 * (1 - ramp(t, 2.5, 3.5))), **hold(10 * (1 - u), -8),
             "head": turn(x=20 * (1 - ramp(t, 3.0, 3.6))), "visor": turn(scale=0.2 + 0.8 * ramp(t, 3.0, 3.3))}
 
 
 def death(t: float) -> dict:
-    kneel = ramp(t, 0.3, 1.2)
+    k = ramp(t, 0.3, 1.2)
     set_ = ramp(t, 1.2, 2.2)
-    out = {"root": turn(move=[0, -8 * kneel, 0]), "left_leg": turn(x=-80 * kneel), "right_leg": turn(x=-80 * kneel),
-           **hold(40 * kneel * (1 - set_) + 50 * set_, -8), "fork": turn(z=-15 * set_, move=[0, -8 * set_, 0]),
+    out = {**kneel(k), **hold(40 * k * (1 - set_) + 50 * set_, -8), "fork": turn(z=-15 * set_, move=[0, -8 * set_, 0]),
            "fork_tines": turn(scale=1.0 + 0.1 * abs(math.sin(25 * t)) * ramp(t, 2.2, 2.4) * (1 - ramp(t, 5.0, 6.0))),
            "head": turn(x=20 * ramp(t, 2.0, 3.0)), "visor": turn(scale=max(0.01, 1 - ramp(t, 5.0, 5.8)))}
     for n in range(LAMPS):
@@ -157,25 +211,39 @@ def death(t: float) -> dict:
     return out
 
 
+def flinch(t: float) -> dict:
+    """Hurt: a blow lands (a part breaks, a limb goes): he rocks back off it, the head snapping up, the free hand
+    thrown out for balance and the fork's tines ringing, then settles forward onto his feet."""
+    hit = ramp(t, 0.0, 0.12) * (1 - ramp(t, 0.2, 0.75))
+    return {"body": turn(x=-12 * hit, z=4 * hit), "head": turn(x=-15 * hit), **hold(-10 * hit, -8 - 6 * hit, 0, 25 * hit, 30 * hit),
+            "fork_tines": turn(scale=1.0 + 0.08 * abs(math.sin(30 * t)) * hit), **wings(8 * hit),
+            "left_leg": turn(x=8 * hit), "right_leg": turn(x=-6 * hit)}
+
+
 def counted_out(t: float) -> dict:
     """The finisher: he raises the left hand to the pods and counts; at zero it closes."""
-    return {**hold(0, -8, 0, 100 * ramp(t, 0.0, 0.4), 15, 50 * ramp(t, 2.8, 3.0)), "head": turn(x=-8 * ramp(t, 0.0, 0.5))}
+    return {**hold(0, -8, 0, 100 * ramp(t, 0.0, 0.4), 15 * ramp(t, 0.0, 0.4), 50 * ramp(t, 2.6, 2.85)),
+            "head": turn(x=-8 * ramp(t, 0.0, 0.5))}
 
 
 def clips() -> dict:
     return {
-        "idle": s(3.0, idle, True), "walk": s(1.5, walk, True),
-        "wake": s(4.0, wake, marks=[{"t": 4.0, "note": "the reveal ends (WAKE_TICKS 80)"}]),
-        "tuning_stroke": s(1.7, stroke(1.0), marks=[{"t": 0.9, "note": "the sweep: 210 degrees at the waist"}]),
-        "stroke_return": s(1.6, stroke(-1.0), ground=True, marks=[{"t": 0.9, "note": "the sweep back"}]),
-        "ring_down": s(2.0, ring_down, ground=True, marks=[{"t": 1.2, "note": "the pommel strikes: the ring goes out"}]),
-        "vent_call": s(0.6, vent_call), "take": s(0.4, take), "put_back": s(0.3, put_back),
-        "seal_draw": s(1.5, seal_draw), "long_step": s(1.6, long_step, marks=[{"t": 1.35, "note": "he lands"}]),
-        "point_cradle": s(1.2, point_cradle),
+        "idle": s(IDLE_LEN, idle, True), "walk": s(WALK_LEN, walk, True, ground=True),
+        "wake": s(4.0, wake, into=0.0, marks=[{"t": 4.0, "note": "the reveal ends (WAKE_TICKS 80)"}]),
+        "tuning_stroke": s(1.8, stroke(1.0), ground=True, marks=[{"t": 0.9, "note": "the sweep: 210 degrees at the waist"}]),
+        "stroke_return": s(1.8, stroke(-1.0), ground=True, marks=[{"t": 0.9, "note": "the sweep back"}]),
+        "ring_down": s(2.4, ring_down, ground=True, marks=[{"t": 1.2, "note": "the pommel strikes: the ring goes out"}]),
+        "vent_call": s(1.0, vent_call), "take": s(0.9, take, marks=[{"t": 0.4, "note": "the fist closes: the Take"}]),
+        "put_back": s(0.9, put_back, marks=[{"t": 0.4, "note": "the fist opens: the Put back"}]),
+        "seal_draw": s(1.7, seal_draw),
+        "long_step": s(2.0, long_step,
+                       marks=[{"t": 1.3, "note": "he lands"}]),
+        "point_cradle": s(1.6, point_cradle, ground=True),
         "iteration_one": s(7.0, iteration_one, ground=True, marks=[{"t": 6.0, "note": "he steps out without the shell"}]),
-        "starfall": s(1.5, starfall), "over_again": s(2.0, over_again),
-        "counted_out": s(3.0, counted_out, marks=[{"t": 1.0, "note": "seized (COUNTED_SEIZE 20)"},
-                                                  {"t": 2.9, "note": "zero: put back to nothing"}]),
+        "starfall": s(2.2, starfall), "over_again": s(2.0, over_again),
+        "flinch": s(0.9, flinch, into=0.08, ground=True),
+        "counted_out": s(3.2, counted_out, marks=[{"t": 1.0, "note": "seized (COUNTED_SEIZE 20)"},
+                                                  {"t": 2.8, "note": "zero: put back to nothing"}]),
         "death": s(6.0, death, "hold", ground=True, marks=[{"t": 6.0, "note": "removed (DEATH_TICKS 120)", "end": True}]),
     }
 
@@ -194,7 +262,8 @@ def fx(t, particle: str, src: str, **kw) -> dict:
 def effects() -> dict:
     points = {"tines": {"fork_tines": [0, 20, 0]}, "pommel": {"fork_pommel": [0, 0, 0]},
               "hand": {"left_hand": [0, -2, 0]}, "collar": {"collar": [0, 0, 0]}, "feet": {"root": [0, 0, 0]},
-              "lamps": {f"lamp_{n}": [0, 0, 0] for n in range(LAMPS)}, "shell": {"shell": [0, 17, 2]}}
+              "lamps": {f"lamp_{n}": [0, 0, 0] for n in range(LAMPS)}, "shell": {"shell": [0, 17, 2]},
+              **{f"lamp_{n}": {f"lamp_{n}": [0, 0, 0]} for n in range(LAMPS)}}
     clips_ = {
         "idle": [fx([0.0, 3.0], RIME, "collar", every=0.75, count=1, speed=0.01)],
         "wake": [sound(0.0, "minecraft:block.iron_door.open", 2.5, 0.5, "the pod opens"),
@@ -222,6 +291,8 @@ def effects() -> dict:
                           sound(5.5, "minecraft:block.iron_door.open", 3.0, 0.5, "he steps out")],
         "starfall": [*[sound(0.7 + 0.3 * k, CHIME, 3.0, 0.5 + 0.25 * k, "the tines ring" if k == 0 else None)
                        for k in range(3)], fx([0.7, 1.3], TONE, "tines", every=0.1, count=3, speed=0.1)],
+        "flinch": [sound(0.0, "minecraft:entity.iron_golem.hurt", 2.0, 0.6, "he rocks back"),
+                   fx(0.05, RIME, "collar", count=6, speed=0.06)],
         "over_again": [sound(0.0, "minecraft:block.beacon.deactivate", 2.0, 2.0, "the lamps run backward"),
                        fx([0.1, 1.9], LAMP, "lamps", every=0.3, count=1, speed=0.02)],
         "counted_out": [{**sound([0.5, 2.8], "minecraft:block.note_block.hat", 2.0, 0.8), "every": 0.15},
@@ -236,10 +307,21 @@ def effects() -> dict:
             "points": points, "clips": clips_}
 
 
+def upright_fork(choreo: dict) -> dict:
+    """kneel.py poses only his arms: in its kneel strike the Long Fork is turned in his fist to stay upright (tines up)
+    as the arm lifts it and drives the pommel down, as in his ring_down."""
+    for k in choreo["clips"]["kneel_strike"]["keys"]:
+        pose = k["pose"]
+        if pose:
+            pose["fork"] = [-(pose["right_arm"][0] + pose["right_forearm"][0]), 0, 0]
+    return choreo
+
+
 def main() -> None:
-    write(HERE, {"archon.choreo.json": {"_doc": "The Archon's clips as key poses (anim.py), written by archon_clips.py.",
-                                        "model": "archon", "fps": 20, "clips": clips()},
-                 "archon.effects.json": effects()})
+    choreo = {"_doc": "The Archon's clips as key poses (anim.py), written by archon_clips.py; his knee clips (kneel, "
+                      "drag, kneel_strike, kneel/hobble/brace/crutch per side) by kneel.py.",
+              "model": "archon", "fps": 20, "clips": clips()}
+    write(HERE, {"archon.choreo.json": upright_fork(kneeling(choreo, "archon")), "archon.effects.json": effects()})
 
 
 if __name__ == "__main__":

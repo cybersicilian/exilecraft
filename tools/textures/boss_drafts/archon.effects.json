@@ -119,6 +119,111 @@
     17,
     2
    ]
+  },
+  "lamp_0": {
+   "lamp_0": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_1": {
+   "lamp_1": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_2": {
+   "lamp_2": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_3": {
+   "lamp_3": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_4": {
+   "lamp_4": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_5": {
+   "lamp_5": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_6": {
+   "lamp_6": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_7": {
+   "lamp_7": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_8": {
+   "lamp_8": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_9": {
+   "lamp_9": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_10": {
+   "lamp_10": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_11": {
+   "lamp_11": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_12": {
+   "lamp_12": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_13": {
+   "lamp_13": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lamp_14": {
+   "lamp_14": [
+    0,
+    0,
+    0
+   ]
   }
  },
  "clips": {
@@ -367,6 +472,22 @@
     "every": 0.1,
     "count": 3,
     "speed": 0.1
+   }
+  ],
+  "flinch": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.iron_golem.hurt",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "he rocks back"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:archon/rime_flake",
+    "from": "collar",
+    "count": 6,
+    "speed": 0.06
    }
   ],
   "over_again": [

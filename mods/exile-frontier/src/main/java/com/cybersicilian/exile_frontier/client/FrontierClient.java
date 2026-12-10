@@ -61,6 +61,22 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.MOSSBACK_ENGINE.get(), c -> new BossGeoRenderer<>(c, new MossbackEngineGeoModel(), 2.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH.get(), c -> new BossGeoRenderer<>(c, new SelenarchGeoModel(), 3.0F));
         event.registerEntityRenderer(FrontierRegistries.SELENARCH_SLAB.get(), c -> new BossShotRenderer<>(c, "selenarch_slab"));
+        event.registerEntityRenderer(FrontierRegistries.PRISM_CHOIR.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.PrismChoirGeoModel(), 3.0F));
+        event.registerEntityRenderer(FrontierRegistries.HOLLOW_STAR.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.HollowStarGeoModel(), 0.0F)
+                .withScale(2.0F)); // built at 12 blocks, drawn at its 24
+        for (var echo : com.cybersicilian.exile_frontier.boss.echoes.EchoesRig.Echo.values()) {
+            var type = switch (echo) {
+                case FALL -> FrontierRegistries.REMEMBERED_FALL.get();
+                case CHORD -> FrontierRegistries.BROKEN_CHORD.get();
+                case VOICE -> FrontierRegistries.FIRST_VOICE.get();
+            };
+            event.registerEntityRenderer(type, c -> new BossGeoRenderer<>(c,
+                    new com.cybersicilian.exile_frontier.client.model.EchoGeoModel(echo), echo.width * 0.6F));
+        }
+        event.registerEntityRenderer(FrontierRegistries.ARCHON.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.ArchonGeoModel(), 0.8F));
         event.registerEntityRenderer(FrontierRegistries.GLEAM_CONSORT.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.GleamConsortGeoModel(), 2.6F));
         event.registerEntityRenderer(FrontierRegistries.GLEAM_SHARD.get(), c -> new BossShotRenderer<>(c, "gleam_shard"));

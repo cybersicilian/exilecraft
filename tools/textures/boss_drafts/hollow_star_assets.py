@@ -39,6 +39,12 @@ def lend(pipeline: bool = True) -> None:
     import bosses
     bosses.BOSSES.setdefault(MODEL, MODELS)
     bosses.CRACKS.setdefault(MODEL, CRACKS)
+    # The frame's beams turn about the heart, so the self-collision pass would swing a whole edge of the shell to clear
+    # a face hinged on it or a plate seated in it (a one-frame jolt). The faces hinge on the frame's edge and the plates
+    # sit in its window by design: the clips that open, seat or blow them out stay as drafted.
+    bosses.UNCLIP_SKIP.setdefault(MODEL, set()).update(
+        {"opening", "wake", "death"} | {f"plate_break_{f}_{k}" for f in ("motion", "heat", "current", "light")
+                                         for k in range(4)})
     import boss_checks
     boss_checks.NOT_LIMBS.setdefault(MODEL, NOT_LIMBS)
 

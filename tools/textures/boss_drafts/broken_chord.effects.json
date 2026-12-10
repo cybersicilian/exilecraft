@@ -85,7 +85,7 @@
     "speed": 0.25
    }
   ],
-  "set_in_sky": [
+  "death": [
    {
     "t": 0.0,
     "sound": "minecraft:block.beacon.deactivate",

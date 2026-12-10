@@ -227,17 +227,18 @@ public class HollowStarEntity extends PartedBoss implements GeoEntity {
         level.sendParticles(HollowStarRig.fx(HollowStarRig.P_SHARD), at.x, at.y, at.z, 30, 1.0, 1.0, 1.0, 0.15);
         level.sendParticles(HollowStarRig.fx(HollowStarRig.P_GLINT), at.x, at.y, at.z, 12, 0.6, 0.6, 0.6, 0.05);
         BossSound.play(level, at, HollowStarRig.S_STAR_FREE, 3.0F, 1.2F);
+        if (source != null) act(Act.STAGGER); // broken by a hit (not by the fight's own pops): it rocks back and rings
     }
 
     /** The reveal: the heart pulses once through the seams and the dust starts to stream in. */
     @Override
     protected void onReveal(int ticks) {
-        act(Act.HEART_PULSE);
+        act(Act.WAKE); // its faces seat home one by one, then the heart's first beat
     }
 
     @Override
     public boolean playSummon() {
-        handleEntityEvent(Act.HEART_PULSE.event);
+        handleEntityEvent(Act.WAKE.event);
         return true;
     }
 

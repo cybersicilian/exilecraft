@@ -38,7 +38,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <p>Slice 1 (this class): the body, his parts (the shell, its glass wings, the breather), the synced Count (one lamp
  * out every second, the Take at five, the Put back at zero, then it lights again), his three phases by health (65%,
  * 30%; Iteration One takes the shell off), his wake as summon and omen, his death and flag, and his finisher (Counted
- * Out, {@link ArchonFinisher}). The patterns (frost outlines of each player and the put-back), the pods and their
+ * Out, {@link ArchonFinisher}), his limbs ({@link ArchonRig#LIMBS}: the left forearm and the Long Fork break, a shin
+ * brought down at the knee keeps him on it). The patterns (frost outlines of each player and the put-back), the pods and their
  * vents, the attacks and their scheduler, and Dissonant's Over Again are slice 2: they call {@link #act}.
  */
 public class ArchonEntity extends PartedBoss implements GeoEntity {
@@ -143,6 +144,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
         if (!(level() instanceof ServerLevel level)) return;
+        if (!ArchonRig.SHELL.equals(zone)) act(Act.FLINCH); // he rocks back off the blow (the shell goes by script)
         level.sendParticles(ArchonRig.fx(ArchonRig.P_RIME), at.x, at.y, at.z, 20, 0.4, 0.5, 0.4, 0.08);
         level.sendParticles(ArchonRig.fx(ArchonRig.P_DUST), at.x, at.y, at.z, 16, 0.4, 0.5, 0.4, 0.06);
     }

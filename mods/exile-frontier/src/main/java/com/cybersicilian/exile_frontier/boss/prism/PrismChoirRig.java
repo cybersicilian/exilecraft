@@ -62,7 +62,11 @@ public final class PrismChoirRig {
     // ---- clips (animation.prism_choir.<clip>) ----
     static final String IDLE = "idle", DESCEND = "descend", UNVOICED = "unvoiced", RISING_CHORD = "rising_chord",
             INVERT = "invert", OCTAVE = "octave", SHATTER = "shatter", KEYNOTE = "keynote", KEYNOTE_REEL = "keynote_reel",
-            FLARE = "flare", SWEEP = "sweep", SWEEP_TWIN = "sweep_twin", HELD_NOTE = "held_note", DEATH = "death";
+            FLARE = "flare", SWEEP = "sweep", SWEEP_TWIN = "sweep_twin", HELD_NOTE = "held_note", DEATH = "death",
+            STAGGER = "stagger", SPLIT = "split";
+    /** Blocks its lowest point hangs over the floor below its anchor (prism_choir_clips.py FLOOR, the choreo's "aloft"):
+     * the Unvoiced droop and the hoop's fall reach the floor and no further. */
+    static final double ALOFT = 4.0;
     /** The descend clip's length: the reveal holds it this long (the plan's 100 ticks). */
     static final int DESCEND_TICKS = 100;
     /** Ticks of each per-bell clip, and of the shared ones the fight times its blows by. */
@@ -96,7 +100,11 @@ public final class PrismChoirRig {
         DESCEND(PrismChoirRig.DESCEND, 70), UNVOICED(PrismChoirRig.UNVOICED, 71), RISING_CHORD(PrismChoirRig.RISING_CHORD, 72),
         INVERT(PrismChoirRig.INVERT, 73), OCTAVE(PrismChoirRig.OCTAVE, 74), SHATTER(PrismChoirRig.SHATTER, 75),
         KEYNOTE(PrismChoirRig.KEYNOTE, 76), KEYNOTE_REEL(PrismChoirRig.KEYNOTE_REEL, 77), FLARE(PrismChoirRig.FLARE, 78),
-        SWEEP(PrismChoirRig.SWEEP, 79), HELD_NOTE(PrismChoirRig.HELD_NOTE, 80), SWEEP_TWIN(PrismChoirRig.SWEEP_TWIN, 81);
+        SWEEP(PrismChoirRig.SWEEP, 79), HELD_NOTE(PrismChoirRig.HELD_NOTE, 80), SWEEP_TWIN(PrismChoirRig.SWEEP_TWIN, 81),
+        /** A bell shattered: the ring lurches and rights itself. */
+        STAGGER(PrismChoirRig.STAGGER, 90),
+        /** (Dissonant, slice 2) the heart splits three ways and stays split. */
+        SPLIT(PrismChoirRig.SPLIT, 91);
 
         final String clip;
         final byte event;
@@ -172,7 +180,7 @@ public final class PrismChoirRig {
         controllers.add(new WorldClockController<>(choir, "move", 5, state -> state.setAndContinue(LOOP_IDLE)));
         AnimationController<PrismChoirEntity> action = new AnimationController<>(choir, "action", 0, state -> PlayState.STOP);
         for (Act act : Act.values()) {
-            RawAnimation raw = act == Act.UNVOICED || act == Act.SHATTER
+            RawAnimation raw = act == Act.UNVOICED || act == Act.SHATTER || act == Act.SPLIT
                     ? RawAnimation.begin().thenPlayAndHold(anim(act.clip)) : RawAnimation.begin().thenPlay(anim(act.clip));
             action.triggerableAnim(act.clip, raw);
         }

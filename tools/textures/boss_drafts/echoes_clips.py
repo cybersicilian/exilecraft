@@ -6,20 +6,21 @@ model). Run after ``echoes_rig.py``:
     python3 tools/textures/boss_drafts/echoes_clips.py
 
 The Java side (``boss/echoes/EchoesRig.Echo``) lists each Echo's clips in event order. Every Echo has ``idle``, ``rise``
-(its summon: it climbs out of its shard) and ``set_in_sky`` (its death: the shell drifts off, the core rises). Signs,
+(its summon: it climbs out of its shard) and ``death`` (set in the sky: the shell drifts off, the core rises). Signs,
 in the model files' axes: the Fall's left shell opens by ``+y`` (the right by ``-y``), its tail lifts by ``+x``; the
 Voice's arms come forward by ``-x``.
 """
 from __future__ import annotations
 
 import math
+from functools import partial
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
-from geo_rig import blip, ramp, sampled, turn, write  # noqa: E402
+from geo_rig import blip, ramp, sampled, settled, turn, write  # noqa: E402
 
 STEP = 0.05
 TAIL = 6
@@ -33,7 +34,12 @@ def wave(t: float, period: float, ph: float = 0.0) -> float:
     return math.sin(2 * math.pi * (t / period) + ph)
 
 
-def s(length: float, fn, loop=False, **extra) -> dict:
+def s(length: float, fn, loop=False, rest=None, into: float = 0.25, out: float = 0.35, **extra) -> dict:
+    """A clip sampled every STEP. An action clip (not a loop) eases out of its Echo's idle (``rest``, the idle's pose
+    function) and back into it, or only out of it when it holds (``"hold"``) or hands on (``out=0``); a clip chained
+    from a held one starts where that one stopped (``into=0``)."""
+    if loop is not True and rest is not None:
+        fn = settled(fn, rest(0.0), length, into, 0.0 if loop == "hold" else out)
     return sampled(length, STEP, fn, loop, **extra)
 
 
@@ -85,7 +91,7 @@ def dive_rise(t: float) -> dict:
 
 
 def dive(t: float) -> dict:
-    land = ramp(t, 0.45, 0.55)
+    land = ramp(t, 0.3, 0.52)
     splay = 20.0 * blip(t, 0.6, 0.2) + 12.0 * ramp(t, 0.8, 1.2) * (1 - ramp(t, 1.8, 2.0))
     return {**plates(splay), **tail(t, 2.0 + 6 * land, 60 * (1 - land)),
             "root": turn(x=-40 + 40 * land, move=[0, 16 * (1 - land) - 2.0 * blip(t, 0.55, 0.06), 0])}
@@ -96,20 +102,37 @@ def tail_coil(t: float) -> dict:
 
 
 def tail_spin(t: float) -> dict:
-    return {**plates(), **tail(t, 1.0), "root": turn(y=270.0 * ramp(t, 0.0, 0.6) ** 0.8)}
+    """From the coil (the tail wound 90 degrees round, tail_coil's end): a whole turn, fastest as the tail passes at
+    0.55 s, unwinding the coil as it goes, and a little sway as it stops."""
+    spin = ramp(t, 0.15, 1.0)
+    return {**plates(), **tail(t, 1.0, 0, 90.0 * (1 - spin) - 15.0 * blip(t, 1.0, 0.12)), "root": turn(y=360.0 * spin)}
 
 
 def shell_open(t: float) -> dict:
-    o = 40.0 * ramp(t, 0.0, 0.5) * (1 - ramp(t, 0.75, 0.85))
+    o = 40.0 * ramp(t, 0.0, 0.5) * (1 - ramp(t, 0.72, 1.0))
     return {**plates(o), **tail(t), "fall_core": turn(scale=1.0 + 0.15 * blip(t, 0.6, 0.15))}
 
 
-def trail(t: float) -> dict:
+def fall_stagger(t: float) -> dict:
+    """Hurt: a plate cracks off; the cage lurches back from the blow, the shell flinching open, the tail whipping."""
+    hit = ramp(t, 0.0, 0.12) * (1 - ramp(t, 0.25, 0.8))
+    return {**plates(14 * hit), **tail(t, 8.0 + 6.0 * hit, -20 * hit),
+            "root": turn(x=-14 * hit, z=6 * hit, move=[0, 3 * hit, 0]), "fall_core": turn(scale=1.0 + 0.15 * hit)}
+
+
+def trail(t: float) -> dict:  # a 3 s loop: two of the tail's 1.5 s waves
     return {**plates(), **tail(t, 4.0), "root": turn(x=15.0)}
 
 
+def fly(t: float) -> dict:
+    """Its way of moving (a 3 s loop): nose down 10 degrees into the flight, the tail streaming out behind on two of its
+    1.5 s waves, the cage banking a little side to side, the shell plates trimmed shut."""
+    return {**plates(0, 0.5 * max(0.0, wave(t, 3.0))), **tail(t, 3.0),
+            "root": turn(x=10.0, z=3.0 * math.sin(2 * math.pi * t / 3.0))}
+
+
 def wedge_slam(t: float) -> dict:
-    up = ramp(t, 0.0, 0.9) * (1 - ramp(t, 1.0, 1.08))
+    up = ramp(t, 0.0, 0.9) * (1 - ramp(t, 0.96, 1.1))
     return {**plates(10 * blip(t, 1.1, 0.15)), **tail(t, 2.0, -50 * ramp(t, 0.0, 0.9)),
             "root": turn(move=[0, 4.0 * up - 2.0 * blip(t, 1.08, 0.05), 0], x=-10 * up)}
 
@@ -145,8 +168,19 @@ def chord_plates(d: float) -> dict:
     return {p: turn(move=[c * d for c in OUT[p]]) for p in CHORD_PLATES}
 
 
+CHORD_IDLE = 10.0  # one slow turn of the heart a loop, so it has no seam
+
+
 def chord_idle(t: float) -> dict:
-    return {**chord_plates(0.5 + 0.5 * wave(t, 2.0)), "chord_heart": turn(y=18.0 * t, move=[0, wave(t, 2.0), 0])}
+    return {**chord_plates(0.5 + 0.5 * wave(t, 2.0)),
+            "chord_heart": turn(y=360.0 * t / CHORD_IDLE, move=[0, wave(t, 2.0), 0])}
+
+
+def drift(t: float) -> dict:
+    """Its way of moving (one slow turn of the heart, as the idle, so the two blend): the cube leans 8 degrees into its
+    drift and its plates trail half a pixel looser on the back, humming as they go."""
+    return {**chord_plates(1.0 + 0.5 * wave(t, 2.0)),
+            "chord_heart": turn(y=360.0 * t / CHORD_IDLE, x=8.0, move=[0, wave(t, 2.0), 0])}
 
 
 def call(t: float) -> dict:
@@ -159,7 +193,7 @@ def arpeggio(t: float) -> dict:
 
 
 def chord_sweep(t: float) -> dict:
-    return {**chord_plates(2.0), "chord_heart": turn(y=360.0 * t / 2.0, move=[0, 4.0 * ramp(t, 0.0, 1.5), 0])}
+    return {**chord_plates(2.0), "chord_heart": turn(y=1080.0 * ramp(t, 0.0, 6.0), move=[0, 4.0 * ramp(t, 0.0, 1.5) * (1 - ramp(t, 5.0, 6.0)), 0])}
 
 
 def stagger(t: float) -> dict:
@@ -179,7 +213,7 @@ def note_spin(t: float) -> dict:
 
 
 def note_strike(t: float) -> dict:
-    return {"note_shaft": turn(x=-30.0 * ramp(t, 0.0, 0.3) + 30.0 * ramp(t, 0.35, 0.45), y=720.0 * ramp(t, 0.0, 0.4)),
+    return {"note_shaft": turn(x=-30.0 * ramp(t, 0.0, 0.32) + 30.0 * ramp(t, 0.32, 0.5), y=360.0 * ramp(t, 0.0, 0.85)),
             "note_pip": turn(scale=1.0 + 0.6 * blip(t, 0.45, 0.1))}
 
 
@@ -193,9 +227,19 @@ def rods(t: float, swing: float = 3.0, back: float = 0.0) -> dict:
     return {f"voice_rod_{i}": turn(x=back + swing * wave(t, 3.0, 0.6 * i)) for i in range(6)}
 
 
+VOICE_IDLE = 12.0  # one turn of the head a loop, four breaths
+
+
 def voice_idle(t: float) -> dict:
-    return {**rods(t), **arms(2 * wave(t, 3.0), 2 * wave(t, 3.0, 1.0)), "voice_head": turn(y=30.0 * t),
+    return {**rods(t), **arms(2 * wave(t, 3.0), 2 * wave(t, 3.0, 1.0)), "voice_head": turn(y=360.0 * t / VOICE_IDLE),
             "root": turn(move=[0, 2.0 * wave(t, 3.0), 0])}
+
+
+def voice_stagger(t: float) -> dict:
+    """Hurt: a plate cracks; the robe reels back, the arms thrown out, the star of its head dimming and flaring."""
+    hit = ramp(t, 0.0, 0.12) * (1 - ramp(t, 0.25, 0.8))
+    return {**rods(t, 3.0, -25 * hit), **arms(30 * hit, 30 * hit, 35 * hit, -35 * hit),
+            "voice_body": turn(x=-12 * hit), "voice_head": turn(scale=1.0 - 0.2 * hit + 0.3 * blip(t, 0.5, 0.1))}
 
 
 def voice(t: float) -> dict:
@@ -203,13 +247,14 @@ def voice(t: float) -> dict:
 
 
 def clap(t: float) -> dict:
-    back_ = ramp(t, 0.0, 1.0) * (1 - ramp(t, 1.0, 1.1))
-    shut = ramp(t, 1.0, 1.1) * (1 - ramp(t, 1.4, 1.2 + 0.6))
-    return {**rods(t), **arms(50 * back_ - 60 * shut, 50 * back_ - 60 * shut, 40 * shut, -40 * shut)}
+    back_ = ramp(t, 0.0, 0.9) * (1 - ramp(t, 0.86, 1.08))
+    shut = ramp(t, 0.86, 1.08) * (1 - ramp(t, 1.3, 1.8))
+    # The hands meet before the chest, clear of the mantle (closer, they would press into its trim).
+    return {**rods(t), **arms(50 * back_ - 66 * shut, 50 * back_ - 66 * shut, 30 * shut, -30 * shut)}
 
 
 def rod_fling(t: float) -> dict:
-    return {**rods(t, 0, 50 * ramp(t, 0.0, 0.45) - 110 * ramp(t, 0.45, 0.6)), "voice_body": turn(x=-6 * blip(t, 0.55, 0.1))}
+    return {**rods(t, 0, 50 * ramp(t, 0.0, 0.45) - 110 * ramp(t, 0.42, 0.64) + 60 * ramp(t, 0.7, 1.0)), "voice_body": turn(x=-6 * blip(t, 0.55, 0.1))}
 
 
 def sing_line(t: float) -> dict:
@@ -232,34 +277,44 @@ VOICE_SHELLS = ["voice_left_plate", "voice_right_plate", "voice_hem_front_0", "v
 
 
 def clips() -> dict[str, dict]:
+    fell = partial(s, rest=fall_idle)
+    chord = partial(s, rest=chord_idle)
+    note = partial(s, rest=note_spin)
+    voice_ = partial(s, rest=voice_idle)
     return {
         "remembered_fall": {
-            "idle": s(3.0, fall_idle, True), "rise": s(4.0, rise("fall_core")),
-            "dive_rise": s(1.0, dive_rise, marks=[{"t": 1.0, "note": "it dives (the ghost landed here 60 ticks ago)"}]),
-            "dive": s(2.0, dive, marks=[{"t": 0.5, "note": "it lands"}]),
-            "tail_coil": s(1.0, tail_coil), "tail_spin": s(0.6, tail_spin, marks=[{"t": 0.3, "note": "the tail passes"}]),
-            "shell_open": s(1.25, shell_open, marks=[{"t": 0.6, "note": "the core is open for 10 ticks"}]),
-            "trail": s(2.0, trail, True),
-            "wedge_slam": s(1.5, wedge_slam, marks=[{"t": 1.08, "note": "the slam"}]),
-            "fall_climb": s(3.0, fall_climb, "hold"), "fall": s(5.0, fall, marks=[{"t": 4.7, "note": "it lands"}]),
-            "crater_dive": s(2.5, crater_dive, marks=[{"t": 2.35, "note": "the crater"}]),
-            "set_in_sky": s(5.0, set_in_sky("fall_core", FALL_SHELLS), "hold"),
+            "idle": fell(3.0, fall_idle, True), "rise": fell(4.0, rise("fall_core"), into=0.0),
+            "dive_rise": fell(1.0, dive_rise, out=0.0,
+                              marks=[{"t": 1.0, "note": "it dives (the ghost landed here 60 ticks ago)"}]),
+            "dive": fell(2.0, dive, into=0.0, marks=[{"t": 0.5, "note": "it lands"}]),
+            "tail_coil": fell(1.0, tail_coil, out=0.0),
+            "tail_spin": fell(1.3, tail_spin, into=0.0, marks=[{"t": 0.58, "note": "the tail passes"}]),
+            "shell_open": fell(1.25, shell_open, marks=[{"t": 0.6, "note": "the core is open for 10 ticks"}]),
+            "trail": fell(3.0, trail, True), "fly": fell(3.0, fly, True), "stagger": fell(1.0, fall_stagger, into=0.08),
+            "wedge_slam": fell(1.5, wedge_slam, marks=[{"t": 1.08, "note": "the slam"}]),
+            "fall_climb": fell(3.0, fall_climb, "hold"),
+            "fall": fell(5.0, fall, into=0.0, marks=[{"t": 4.7, "note": "it lands"}]),
+            "crater_dive": fell(2.5, crater_dive, marks=[{"t": 2.35, "note": "the crater"}]),
+            "death": fell(5.0, set_in_sky("fall_core", FALL_SHELLS), "hold"),
         },
         "broken_chord": {
-            "idle": s(2.0, chord_idle, True), "rise": s(4.0, rise("chord_heart", 32.0)),
-            "call": s(1.0, call, marks=[{"t": 0.4, "note": "a note snaps out of orbit"}]),
-            "arpeggio": s(2.45, arpeggio), "sweep": s(6.0, chord_sweep), "stagger": s(2.0, stagger),
-            "hold_the_chord": s(15.0, hold_the_chord, marks=[{"t": 15.0, "note": "the chord holds or breaks"}]),
-            "set_in_sky": s(5.0, set_in_sky("chord_heart", CHORD_PLATES), "hold"),
+            "idle": chord(CHORD_IDLE, chord_idle, True), "drift": chord(CHORD_IDLE, drift, True), "rise": chord(4.0, rise("chord_heart", 32.0), into=0.0),
+            "call": chord(1.0, call, marks=[{"t": 0.4, "note": "a note snaps out of orbit"}]),
+            "arpeggio": chord(2.45, arpeggio), "sweep": chord(6.0, chord_sweep), "stagger": chord(2.0, stagger),
+            "hold_the_chord": chord(15.0, hold_the_chord, out=2.0,
+                                    marks=[{"t": 15.0, "note": "the chord holds or breaks"}]),
+            "death": chord(5.0, set_in_sky("chord_heart", CHORD_PLATES), "hold"),
         },
-        "chord_note": {"idle": s(2.0, note_spin, True), "strike": s(1.0, note_strike)},
+        "chord_note": {"idle": note(2.0, note_spin, True), "strike": note(1.0, note_strike)},
         "first_voice": {
-            "idle": s(3.0, voice_idle, True), "rise": s(4.0, rise("voice_head")),
-            "voice": s(0.2, voice), "clap": s(1.2, clap, marks=[{"t": 1.0, "note": "the clap"}]),
-            "rod_fling": s(1.0, rod_fling, marks=[{"t": 0.55, "note": "the rods fly"}]),
-            "sing_line": s(1.75, sing_line, marks=[{"t": 1.25, "note": "the line sounds"}]),
-            "fold": s(1.0, fold, "hold"), "glide": s(3.0, glide, True),
-            "set_in_sky": s(5.0, set_in_sky("voice_head", VOICE_SHELLS), "hold"),
+            "idle": voice_(VOICE_IDLE, voice_idle, True), "rise": voice_(4.0, rise("voice_head"), into=0.0),
+            "voice": voice_(0.6, voice, into=0.1, out=0.2),
+            "clap": voice_(1.6, clap, marks=[{"t": 1.0, "note": "the clap"}]),
+            "rod_fling": voice_(1.3, rod_fling, marks=[{"t": 0.55, "note": "the rods fly"}]),
+            "sing_line": voice_(1.9, sing_line, marks=[{"t": 1.25, "note": "the line sounds"}]),
+            "fold": voice_(1.0, fold, "hold"), "glide": voice_(3.0, glide, True),
+            "stagger": voice_(1.0, voice_stagger, into=0.08),
+            "death": voice_(5.0, set_in_sky("voice_head", VOICE_SHELLS), "hold"),
         },
     }
 
@@ -290,12 +345,15 @@ def effects() -> dict[str, dict]:
             "points": {"core": {"fall_core": [0, 0, 0]}, "shell": {b: [0, 0, 0] for b in FALL_SHELLS},
                        "tail": {f"fall_tail_{i}": [0, 0, 12] for i in range(TAIL)}},
             "clips": {"idle": [fx([0.0, 3.0], STARFIRE, "tail", every=0.25, count=1, speed=0.02, up=0.02)],
-                      "rise": rise_, "set_in_sky": death,
+                      "fly": [fx([0.0, 3.0], STARFIRE, "tail", every=0.1, count=1, speed=0.04, up=0.0)],
+                      "rise": rise_, "death": death,
                       "dive_rise": [sound(0.0, "minecraft:entity.phantom.flap", 2.5, 0.5, "it rears up")],
                       "dive": [sound(0.5, "minecraft:entity.generic.explode", 2.5, 0.8, "it lands"),
                                fx(0.5, SHARD, "core", ground=1, ring=2.0, count=24, speed=0.25, up=0.15)],
-                      "tail_spin": [sound(0.1, "minecraft:entity.player.attack.sweep", 2.5, 0.5),
-                                    fx([0.1, 0.5], STARFIRE, "tail", every=0.05, count=1, speed=0.1)],
+                      "tail_spin": [sound(0.45, "minecraft:entity.player.attack.sweep", 2.5, 0.5),
+                                    fx([0.3, 0.8], STARFIRE, "tail", every=0.05, count=1, speed=0.1)],
+                      "stagger": [sound(0.0, "minecraft:block.amethyst_cluster.break", 2.5, 0.6, "it reels"),
+                                  fx(0.05, STARFIRE, "core", count=8, speed=0.12)],
                       "shell_open": [sound(0.0, "minecraft:block.iron_trapdoor.open", 2.0, 0.6),
                                      fx(0.6, STARFIRE, "core", count=12, speed=0.15)],
                       "wedge_slam": [sound(1.08, "minecraft:block.anvil.land", 2.5, 0.5),
@@ -308,7 +366,7 @@ def effects() -> dict[str, dict]:
         "broken_chord": {
             "points": {"core": {"chord_heart": [0, 0, 0]}, "shell": {b: [0, 0, 0] for b in CHORD_PLATES}},
             "clips": {"idle": [fx([0.0, 2.0], MOTE, "core", every=0.5, count=1, speed=0.02)], "rise": rise_,
-                      "set_in_sky": death,
+                      "death": death,
                       "call": [sound(0.0, CHIME, 2.0, 1.2, "a seam flares"), fx(0.4, SPARK, "core", count=8, speed=0.15)],
                       "stagger": [sound(0.0, "minecraft:block.amethyst_cluster.break", 2.5, 0.5, "it drops"),
                                   fx(0.5, SHARD, "core", ground=1, ring=1.0, count=16, speed=0.15)],
@@ -320,15 +378,22 @@ def effects() -> dict[str, dict]:
         "first_voice": {
             "points": {"core": {"voice_head": [0, 0, 0]}, "shell": {b: [0, 0, 0] for b in VOICE_SHELLS},
                        "feet": {"root": [0, 0, 0]}, "hands": {"voice_left_plate": [0, 0, 0], "voice_right_plate": [0, 0, 0]}},
-            "clips": {"rise": rise_, "set_in_sky": death,
+            "clips": {"rise": rise_, "death": death,
                       "voice": [sound(0.0, CHIME, 2.0, 0.8, "it speaks"), fx(0.05, RING, "feet", ground=1, ring=1.0,
                                                                             count=20, speed=0.3)],
                       "clap": [sound(1.0, "minecraft:block.bell.use", 3.0, 1.4, "the clap"),
                                fx(1.0, STARFIRE, "hands", count=12, speed=0.2)],
                       "rod_fling": [sound(0.55, "minecraft:block.chain.break", 2.5, 1.2)],
+                      "stagger": [sound(0.0, "minecraft:block.amethyst_block.break", 2.5, 1.4, "it reels"),
+                                  fx(0.5, STARFIRE, "hands", count=6, speed=0.1)],
                       "sing_line": [sound(1.25, "minecraft:block.amethyst_block.resonate", 2.5, 1.0, "the line")],
                       "fold": [sound(0.0, "minecraft:block.beacon.deactivate", 2.0, 1.5)]}},
     }
+
+
+# Model px each Echo's lowest point hovers over the floor at rest (slice 2's flight holds it; #3111): its slams, its
+# stagger and the Voice's fold come down that far and meet the floor, never under it (anim_audit.py reads "aloft").
+ALOFT = {"remembered_fall": 48.0, "broken_chord": 24.0, "first_voice": 24.0}
 
 
 def main() -> None:
@@ -336,7 +401,7 @@ def main() -> None:
     for model, clip_set in clips().items():
         files[f"{model}.choreo.json"] = {"_doc": f"The {model.replace('_', ' ')}'s clips as key poses (anim.py), "
                                                  "written by echoes_clips.py.", "model": model, "fps": 20,
-                                         "clips": clip_set}
+                                         "clips": clip_set, **({"aloft": ALOFT[model]} if model in ALOFT else {})}
     for model, eff in effects().items():
         files[f"{model}.effects.json"] = {"_doc": f"What each {model.replace('_', ' ')} clip throws off, written by "
                                                   "echoes_clips.py. Its own particles, exile_frontier:echoes/<name>; "

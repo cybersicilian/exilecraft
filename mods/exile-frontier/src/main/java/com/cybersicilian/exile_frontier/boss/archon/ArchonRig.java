@@ -4,6 +4,10 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Gait;
+import com.cybersicilian.exile_frontier.boss.parts.Kneel;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
+import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -31,7 +35,8 @@ public final class ArchonRig {
     static final String MODEL = "archon";
     public static final int LAMPS = 15;
     public static final String SHELL = "shell", LEFT_WING = "left_wing", RIGHT_WING = "right_wing", HEAD = "head",
-            FORK_TINES = "fork_tines", VISOR = "visor", PANEL_DIGIT = "panel_digit";
+            FORK_TINES = "fork_tines", VISOR = "visor", PANEL_DIGIT = "panel_digit", BODY = "body", FORK = "fork",
+            LEFT_FOREARM = "left_forearm", LEFT_SHIN = "left_shin", RIGHT_SHIN = "right_shin";
 
     public static String lamp(int n) {
         return "lamp_" + n;
@@ -44,12 +49,13 @@ public final class ArchonRig {
     /** The Count: a lamp goes out every {@link #COUNT_STEP} ticks; the Take at {@link #TAKE_AT} lamps, the Put back at 0. */
     static final int COUNT_STEP = 20, TAKE_AT = 5;
 
-    /** His clips by entity event (70 on, in the plan's order; 82 and 83 are the wake and the finisher). */
+    /** His clips by entity event (70 on, in the plan's order; 82 the wake, 83 the finisher, 84 his hurt flinch, 85
+     * the fork's ring from his knees once a shin is gone). */
     enum Act {
         TUNING_STROKE("tuning_stroke"), STROKE_RETURN("stroke_return"), RING_DOWN("ring_down"), VENT_CALL("vent_call"),
         TAKE("take"), PUT_BACK("put_back"), SEAL_DRAW("seal_draw"), LONG_STEP("long_step"), POINT_CRADLE("point_cradle"),
         ITERATION_ONE("iteration_one"), STARFALL("starfall"), OVER_AGAIN("over_again"), WAKE("wake"),
-        COUNTED_OUT(ArchonRig.COUNTED_OUT);
+        COUNTED_OUT(ArchonRig.COUNTED_OUT), FLINCH("flinch"), KNEEL_STRIKE(Kneel.STRIKE);
 
         final String clip;
         final byte event;
@@ -61,15 +67,38 @@ public final class ArchonRig {
     }
 
     // ---- zones ----
-    /** The shell takes blows for his back and comes off in Iteration One; the wings crack; the breather is weak. */
+    static final float LEG_SHARE = 0.06F, LEG_SLOW = 0.45F;
+    /**
+     * The shell takes blows for his back and comes off in Iteration One (by script, never by damage); its glass wings
+     * crack off; the breather is weak. His left forearm breaks to a stump, the Long Fork snaps in his fist, and a shin
+     * broken at the knee brings him down on it.
+     */
     static final BossParts.Spec PARTS = new BossParts.Spec(ExileFrontier.id(MODEL), 1.0F,
-            List.of(BossParts.Hitbox.of(SHELL), BossParts.Hitbox.of(LEFT_WING), BossParts.Hitbox.of(RIGHT_WING),
-                    BossParts.Hitbox.of(HEAD)),
+            List.of(BossParts.Hitbox.of(BODY), BossParts.Hitbox.of(HEAD), BossParts.Hitbox.of(SHELL),
+                    BossParts.Hitbox.of(LEFT_WING), BossParts.Hitbox.of(RIGHT_WING), BossParts.Hitbox.of(LEFT_FOREARM),
+                    BossParts.Hitbox.of(FORK), BossParts.Hitbox.of(LEFT_SHIN), BossParts.Hitbox.of(RIGHT_SHIN)),
             List.of(BossParts.Zone.breaks(SHELL, 0.8F, 0.0F, 0.0F), BossParts.Zone.breaks(LEFT_WING, 1.0F, 0.08F, 0.0F)
                             .chips(Blocks.GLASS.defaultBlockState()),
                     BossParts.Zone.breaks(RIGHT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),
-                    BossParts.Zone.weak(HEAD, 1.3F)),
+                    BossParts.Zone.weak(HEAD, 1.3F),
+                    BossParts.Zone.breaks(LEFT_FOREARM, 1.0F, 0.07F, 0.0F),
+                    BossParts.Zone.breaks(FORK, 0.9F, 0.08F, 0.0F).chips(Blocks.CHAIN.defaultBlockState()),
+                    BossParts.Zone.breaks(LEFT_SHIN, 0.9F, LEG_SHARE, 0.0F),
+                    BossParts.Zone.breaks(RIGHT_SHIN, 0.9F, LEG_SHARE, 0.0F)),
             Blocks.POLISHED_DEEPSLATE.defaultBlockState(), SoundEvents.CHAIN_HIT, SoundEvents.GLASS_BREAK);
+
+    /**
+     * What his limbs make (Limbs): the left hand calls the vents and draws the seal (the Count's Take and Put back are
+     * the pods', never his hand's); the Long Fork makes every stroke, the ring, the vault, the cradle point and
+     * Starfall. A shin broken at the knee brings him down on it (Kneel): no vault from a knee. Both lost, he stays on
+     * both knees and drags himself (he doesn't fall: the shell on his back holds him upright).
+     */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            .arm(LEFT_FOREARM, Act.VENT_CALL.clip, Act.SEAL_DRAW.clip)
+            .held(FORK, Act.TUNING_STROKE.clip, Act.STROKE_RETURN.clip, Act.RING_DOWN.clip, Act.LONG_STEP.clip,
+                    Act.POINT_CRADLE.clip, Act.STARFALL.clip, Kneel.STRIKE)
+            .kneels(LEG_SLOW, LEFT_SHIN, RIGHT_SHIN, Act.LONG_STEP.clip)
+            .build());
 
     // ---- sounds (exile_frontier:boss.archon.<name>; vanilla stand-ins until his own are recorded) ----
 
@@ -102,14 +131,19 @@ public final class ArchonRig {
     private static final RawAnimation LOOP_IDLE = RawAnimation.begin().thenLoop(anim(IDLE));
     private static final RawAnimation LOOP_WALK = RawAnimation.begin().thenLoop(anim(WALK));
 
-    /** His idle or walk on "move", and one action clip at a time by entity event, with no blend. */
+    /**
+     * His idle or walk on "move" (on a knee, his arm braces and crutches: Gait.base), one action clip at a time by
+     * entity event with no blend, and last his legs' controller, so a lost shin keeps him on that knee whatever he does
+     * above it (Kneel, #2093).
+     */
     static void register(ArchonEntity archon, AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(archon, "move", 5,
-                state -> state.setAndContinue(state.isMoving() ? LOOP_WALK : LOOP_IDLE)));
+        controllers.add(new WorldClockController<>(archon, "move", 5, state -> state.setAndContinue(
+                Gait.base(archon, MODEL, state, LOOP_IDLE, archon.revealing() ? LOOP_IDLE : LOOP_WALK))));
         AnimationController<ArchonEntity> action = new AnimationController<>(archon, "action", 0, state -> PlayState.STOP);
         for (Act act : Act.values()) action.triggerableAnim(act.clip, RawAnimation.begin().thenPlay(anim(act.clip)));
         action.triggerableAnim(DEATH, RawAnimation.begin().thenPlayAndHold(anim(DEATH)));
         controllers.add(BossFx.on(action)); // tones, rime, lamp sparks, the seal: boss_drafts/archon.effects.json
+        controllers.add(Kneel.controller(archon, MODEL));
     }
 
     static boolean play(ArchonEntity archon, byte id) {

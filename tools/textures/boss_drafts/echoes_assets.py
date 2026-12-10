@@ -27,6 +27,8 @@ CRACKS = {
     "broken_chord": {"zones": ["chord_plate_n", "chord_plate_s", "chord_plate_e", "chord_plate_w", "chord_plate_up",
                                "chord_plate_down", "chord_heart"], "origins": ["chord_plate_n", "chord_plate_e"]},
     "first_voice": {"zones": ["voice_left_plate", "voice_right_plate", "voice_head"], "origins": ["voice_body"]},
+    # A note of the Chord shatters when struck back at it (Hold the Chord, slice 2's ChordNoteEntity).
+    "chord_note": {"zones": ["note_shaft"], "origins": ["note_shaft"]},
 }
 NOT_LIMBS: dict[str, str] = {}
 # Nullium's light: the shell dark and calm, the stars bright.
@@ -69,7 +71,7 @@ def main() -> int:
         return run(bosses.__doc__, bosses.outputs)
     if what == "check":
         import boss_checks
-        sys.argv = [sys.argv[0], "--only", MODEL, *sys.argv[2:]]
+        sys.argv = [sys.argv[0], *[a for m in MODELS for a in ("--only", m)], *sys.argv[2:]]
         return boss_checks.main()
     if what == "particles":
         import boss_particles

@@ -142,6 +142,14 @@ public final class ExileFrontier {
                 com.cybersicilian.exile_frontier.boss.wyrm.CrucibleWyrmEntity.createAttributes().build());
         event.put(FrontierRegistries.ARC_TYRANT.get(),
                 com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity.createAttributes().build());
+        event.put(FrontierRegistries.PRISM_CHOIR.get(),
+                com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity.createAttributes().build());
+        event.put(FrontierRegistries.HOLLOW_STAR.get(),
+                com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity.createAttributes().build());
+        for (var echo : java.util.List.of(FrontierRegistries.REMEMBERED_FALL, FrontierRegistries.BROKEN_CHORD, FrontierRegistries.FIRST_VOICE)) {
+            event.put(echo.get(), com.cybersicilian.exile_frontier.boss.echoes.EchoEntity.createAttributes().build());
+        }
+        event.put(FrontierRegistries.ARCHON.get(), com.cybersicilian.exile_frontier.boss.archon.ArchonEntity.createAttributes().build());
         event.put(FrontierRegistries.KAPLAN.get(),
                 com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity.createAttributes().build());
         event.put(FrontierRegistries.CARETAKER.get(), CaretakerEntity.createAttributes().build());

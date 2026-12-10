@@ -51,6 +51,29 @@ export const EXTRA = {
       ...SHINS.map((k) => `w_leg_${k}_shin`)] },
   splinterling: { zones: ['crystal', ...['l', 'r'].flatMap((s) => range(`leg_${s}`, 5).slice(1))],
     cracks: ['crystal', ...['l', 'r'].flatMap((s) => range(`leg_${s}`, 5).slice(1))] },
+  // PrismChoirRig.PARTS: eight bells (shattered by script as returned beams crack them) and the heart; the hoop hides
+  // once the heart hangs free (PrismChoirGeoModel), shown here always.
+  prism_choir: { zones: range('bell_', 8), hitboxes: [...range('bell_', 8), 'heart'],
+    cracks: [...range('bell_', 8), 'heart'] },
+  // HollowStarRig.PARTS: four plates and an emblem on each of the four faces, and the heart inside.
+  hollow_star: { zones: ['motion', 'heat', 'current', 'light'].flatMap((f) => [...range(`face_${f}_plate_`, 4), `face_${f}_emblem`]),
+    hitboxes: [...['motion', 'heat', 'current', 'light'].flatMap((f) => [...range(`face_${f}_plate_`, 4), `face_${f}_emblem`]), 'heart'],
+    cracks: [...['motion', 'heat', 'current', 'light'].flatMap((f) => [...range(`face_${f}_plate_`, 4), `face_${f}_emblem`]), 'heart'] },
+  // EchoesRig.Echo: each Echo's shell plates break off its core.
+  remembered_fall: { zones: ['fall_shell_top', 'fall_shell_bottom', 'fall_shell_left', 'fall_shell_right'],
+    hitboxes: ['fall_shell_top', 'fall_shell_bottom', 'fall_shell_left', 'fall_shell_right', 'fall_core'],
+    cracks: ['fall_shell_top', 'fall_shell_bottom', 'fall_shell_left', 'fall_shell_right', 'fall_core'] },
+  broken_chord: { zones: ['n', 's', 'e', 'w', 'up', 'down'].map((k) => `chord_plate_${k}`),
+    hitboxes: [...['n', 's', 'e', 'w', 'up', 'down'].map((k) => `chord_plate_${k}`), 'chord_heart'],
+    cracks: [...['n', 's', 'e', 'w', 'up', 'down'].map((k) => `chord_plate_${k}`), 'chord_heart'] },
+  first_voice: { zones: ['voice_left_plate', 'voice_right_plate'],
+    hitboxes: ['voice_left_plate', 'voice_right_plate', 'voice_head'],
+    cracks: ['voice_left_plate', 'voice_right_plate', 'voice_head'] },
+  // ArchonRig.PARTS: the glass wings, the left forearm, the Long Fork and each shin break (the shell comes off by
+  // script in Iteration One); the breather is weak.
+  archon: { zones: ['left_wing', 'right_wing', 'left_forearm', 'fork', 'left_shin', 'right_shin'],
+    hitboxes: ['body', 'head', 'shell', 'left_wing', 'right_wing', 'left_forearm', 'fork', 'left_shin', 'right_shin'],
+    cracks: ['shell', 'left_wing', 'right_wing', 'head', 'left_forearm', 'fork', 'left_shin', 'right_shin'] },
   // ConsortRig.PARTS (#3025): the doors, side, back and top plates and the centre spike break off the gel; the gel is
   // the body zone. The core glows by script (GleamConsortGeoModel), shown lit here.
   gleam_consort: { zones: [...CONSORT_PLATES, 'spike_c'], hitboxes: ['gel', ...CONSORT_PLATES, 'spike_c'],

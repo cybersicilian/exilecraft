@@ -377,14 +377,14 @@
     "spread": 0.2
    },
    {
-    "t": 2.25,
+    "t": 2.65,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 1.4,
     "pitch": 0.5,
     "note": "bell 0 rights"
    },
    {
-    "t": 2.25,
+    "t": 2.65,
     "particle": "exile_frontier:prism_choir/light_mote",
     "from": "clapper_0",
     "count": 3,
@@ -392,14 +392,14 @@
     "up": 0.02
    },
    {
-    "t": 2.55,
+    "t": 2.9499999999999997,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 1.4,
     "pitch": 0.561,
     "note": "bell 1 rights"
    },
    {
-    "t": 2.55,
+    "t": 2.9499999999999997,
     "particle": "exile_frontier:prism_choir/light_mote",
     "from": "clapper_1",
     "count": 3,
@@ -407,14 +407,14 @@
     "up": 0.02
    },
    {
-    "t": 2.85,
+    "t": 3.25,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 1.4,
     "pitch": 0.63,
     "note": "bell 2 rights"
    },
    {
-    "t": 2.85,
+    "t": 3.25,
     "particle": "exile_frontier:prism_choir/light_mote",
     "from": "clapper_2",
     "count": 3,
@@ -422,14 +422,14 @@
     "up": 0.02
    },
    {
-    "t": 3.15,
+    "t": 3.55,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 1.4,
     "pitch": 0.667,
     "note": "bell 3 rights"
    },
    {
-    "t": 3.15,
+    "t": 3.55,
     "particle": "exile_frontier:prism_choir/light_mote",
     "from": "clapper_3",
     "count": 3,
@@ -437,14 +437,14 @@
     "up": 0.02
    },
    {
-    "t": 3.45,
+    "t": 3.8499999999999996,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 1.4,
     "pitch": 0.749,
     "note": "bell 4 rights"
    },
    {
-    "t": 3.45,
+    "t": 3.8499999999999996,
     "particle": "exile_frontier:prism_choir/light_mote",
     "from": "clapper_4",
     "count": 3,
@@ -452,14 +452,14 @@
     "up": 0.02
    },
    {
-    "t": 3.75,
+    "t": 4.15,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 1.4,
     "pitch": 0.841,
     "note": "bell 5 rights"
    },
    {
-    "t": 3.75,
+    "t": 4.15,
     "particle": "exile_frontier:prism_choir/light_mote",
     "from": "clapper_5",
     "count": 3,
@@ -467,14 +467,14 @@
     "up": 0.02
    },
    {
-    "t": 4.05,
+    "t": 4.449999999999999,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 1.4,
     "pitch": 0.944,
     "note": "bell 6 rights"
    },
    {
-    "t": 4.05,
+    "t": 4.449999999999999,
     "particle": "exile_frontier:prism_choir/light_mote",
     "from": "clapper_6",
     "count": 3,
@@ -482,14 +482,14 @@
     "up": 0.02
    },
    {
-    "t": 4.35,
+    "t": 4.75,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 1.4,
     "pitch": 1.0,
     "note": "bell 7 rights"
    },
    {
-    "t": 4.35,
+    "t": 4.75,
     "particle": "exile_frontier:prism_choir/light_mote",
     "from": "clapper_7",
     "count": 3,
@@ -497,14 +497,14 @@
     "up": 0.02
    },
    {
-    "t": 4.6,
+    "t": 4.85,
     "sound": "minecraft:block.bell.use",
     "volume": 1.2,
     "pitch": 1.6,
     "note": "it settles, ringing"
    },
    {
-    "t": 4.6,
+    "t": 4.85,
     "particle": "exile_frontier:prism_choir/key_spark",
     "from": "key",
     "count": 6,
@@ -529,31 +529,31 @@
   ],
   "rising_chord": [
    {
-    "t": 0.2,
+    "t": 0.35,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 2.0,
     "pitch": 0.25
    },
    {
-    "t": 0.2,
+    "t": 0.35,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 2.0,
     "pitch": 0.315
    },
    {
-    "t": 0.2,
+    "t": 0.35,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 2.0,
     "pitch": 0.3745
    },
    {
-    "t": 0.2,
+    "t": 0.35,
     "sound": "minecraft:block.amethyst_block.chime",
     "volume": 2.0,
     "pitch": 0.5
    },
    {
-    "t": 0.25,
+    "t": 0.4,
     "particle": "exile_frontier:prism_choir/chord_ring",
     "from": "tip",
     "ground": 1,
@@ -563,7 +563,7 @@
     "note": "the chord's ring"
    },
    {
-    "t": 0.25,
+    "t": 0.4,
     "particle": "exile_frontier:prism_choir/prism_glint",
     "from": "mouths",
     "count": 2,
@@ -1132,6 +1132,76 @@
     "from": "tip",
     "count": 20,
     "speed": 0.25
+   }
+  ],
+  "stagger": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.glass.break",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "a bell gone: the ring lurches"
+   },
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.bell.use",
+    "volume": 1.6,
+    "pitch": 0.7
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:prism_choir/prism_glint",
+    "from": "mouths",
+    "count": 1,
+    "speed": 0.08
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:prism_choir/light_mote",
+    "from": "clappers",
+    "count": 1,
+    "speed": 0.04
+   }
+  ],
+  "split": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.glass.hit",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the band creaks"
+   },
+   {
+    "t": 0.55,
+    "sound": "minecraft:block.amethyst_cluster.break",
+    "volume": 3.0,
+    "pitch": 0.6,
+    "note": "it splits three ways"
+   },
+   {
+    "t": 0.55,
+    "particle": "exile_frontier:prism_choir/glass_shard",
+    "from": "heart",
+    "count": 16,
+    "speed": 0.2
+   },
+   {
+    "t": 0.55,
+    "particle": "exile_frontier:prism_choir/prism_glint",
+    "from": "facets",
+    "count": 4,
+    "speed": 0.1
+   },
+   {
+    "t": [
+     0.6,
+     2.0
+    ],
+    "particle": "exile_frontier:prism_choir/key_spark",
+    "from": "key",
+    "every": 0.2,
+    "count": 1,
+    "speed": 0.03
    }
   ],
   "death": [

@@ -105,6 +105,29 @@ def turn(x: float = 0.0, y: float = 0.0, z: float = 0.0, move=None, scale=None) 
     return out
 
 
+def settled(pose_at, rest: Pose, length: float, into: float = 0.25, out: float = 0.35):
+    """``pose_at`` eased out of ``rest`` (the idle's first pose) over its first ``into`` seconds and back into it over
+    its last ``out`` (0 for a clip that holds or hands on), so an action clip neither pops on nor stops dead."""
+    def at(t: float) -> Pose:
+        w = max(1.0 - ramp(t, 0.0, into) if into > 0 else 0.0, ramp(t, length - out, length) if out > 0 else 0.0)
+        pose = pose_at(t)
+        if w <= 0.0:
+            return pose
+        blended: Pose = {}
+        for name in set(pose) | set(rest):
+            a, b = pose.get(name, {}), rest.get(name, {})
+            chans = {}
+            for k in set(a) | set(b):
+                unit = [1.0] * 3 if k == "scale" else [0.0] * 3
+                va, vb = a.get(k, unit), b.get(k, unit)
+                if k == "rotation":  # a spun part settles to the nearest whole turn, never unwinds
+                    vb = [y + 360.0 * round((x - y) / 360.0) for x, y in zip(va, vb)]
+                chans[k] = r3([x + (y - x) * w for x, y in zip(va, vb)])
+            blended[name] = chans
+        return blended
+    return at
+
+
 # -- limbs ----------------------------------------------------------------------------------------------------------
 
 def two_bone(l1: float, l2: float, reach: float, rise: float, bend: int = 1) -> tuple[float, float]:

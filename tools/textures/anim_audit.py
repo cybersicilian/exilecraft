@@ -29,7 +29,8 @@ not scored. Per clip:
   limb end's top speed) comes before 0.3 s, whose striking limb is not drawn back first, that carries on through the
   impact (no sharp stop or hold), or that ends within 0.2 s of it or freezes there (stops dead).
 - **ground**: sinks more than 4 px (``boss_audit.UNDER`` clips go under on purpose), or floats over 4 px most of a clip
-  that is not ``AERIAL``. **joint**: a knee or elbow (``JOINT`` names) bent past straight the wrong way by over 10
+  that is not ``AERIAL`` (a choreo's ``aloft`` puts a hanging or flying boss's floor that far under its rest pose, and
+  it never floats). **joint**: a knee or elbow (``JOINT`` names) bent past straight the wrong way by over 10
   degrees, or folded past 170. **balance**: the centre of mass (cube volumes) more than 2 px outside the hull of what
   touches the floor for 0.3 s or more, in a clip that is not a fall or a lunge (0.5 s and 4 px in a walk), for a model
   that stands balanced at rest.
@@ -565,7 +566,7 @@ def body(m: Model, p: Posed, name: str, loop: bool, rest_off: float) -> list[Fin
     if not boss_audit.UNDER.search(name) and low.min() < -4:
         i = int(np.argmin(low))
         out.append(Finding("ground", "sink", float(p.ts[i]), "", round(-float(low.min()), 1), "below the floor"))
-    if m.kind != "shot" and m.ends and not AERIAL.search(name) and (low > 4).mean() > 0.6:
+    if m.kind != "shot" and m.ends and not AERIAL.search(name) and not m.choreo.get("aloft") and (low > 4).mean() > 0.6:
         out.append(Finding("ground", "float", float(p.ts[int(np.argmax(low))]), "", round(float(np.median(low)), 1),
                            f"off the floor {100 * (low > 4).mean():.0f}% of the clip"))
     for b in p.turn:
@@ -719,6 +720,9 @@ def audit_model(stem: str, kind: str, geo_path: Path, anim_path: Path, hidden: s
     m = load(stem, kind, geo, clips, hidden)
     cp = DRAFTS / f"{stem}.choreo.json"
     m.choreo = json.loads(cp.read_text()) if cp.exists() else {}
+    # A boss that hangs or flies names in its choreo the px its lowest point is held over the floor at rest ("aloft"):
+    # its floor lies that far under its rest pose, not at it.
+    m.floor -= float(m.choreo.get("aloft", 0.0))
     if speed:
         m.speed = 44.05 * speed[0] ** 2 * 16.0 / speed[1]  # Mob.setSpeed feeds zza = speed: 2.2 x speed² a tick
     short = {k.split(".")[-1]: v for k, v in clips.items()}

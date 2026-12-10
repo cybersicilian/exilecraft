@@ -104,6 +104,16 @@ BIPEDS: dict[str, Biped] = {
                 "trunk": [-10, 0, 0], "hood": [-6, 0, 0]},
         struck={**_both("left_upper_arm", "right_upper_arm", [-62, 0, -6]), **_both("left_forearm", "right_forearm", [-10, 0, 0]),
                 "trunk": [24, 0, 0], "hood": [10, 0, 0]}, speed=1.0),
+    # The Archon (#3112): the Long Fork lifted upright to his head in the right fist (archon_clips.py keeps it upright)
+    # and its pommel driven into the floor before his knees, his left hand raised to the pods and brought down with it;
+    # down on a knee he crutches on the fork's pommel (right) or his left fist.
+    "archon": Biped(
+        ("left_leg", "right_leg"), ("left_shin", "right_shin"), ("left_boot", "right_boot"),
+        (gait.Arm("left_arm", "left_forearm", "left_hand", -8.0), gait.Arm("right_arm", "right_forearm", "fork_pommel", 8.0)),
+        raised={"right_arm": [-110, 0, -8], "right_forearm": [-40, 0, 0], "left_arm": [-120, 0, 15],
+                "left_forearm": [-20, 0, 0], "body": [-8, 0, 0], "head": [-6, 0, 0]},
+        struck={"right_arm": [-30, 0, -8], "right_forearm": [-10, 0, 0], "left_arm": [-40, 0, 10],
+                "left_forearm": [-10, 0, 0], "body": [18, 0, 0], "head": [8, 0, 0]}, speed=1.0),
 }
 
 

@@ -141,9 +141,9 @@ bell hitboxes and beams match the model); `HEART_FREE`.
 | --- | --- | --- | --- |
 | idle | always | 360 loop | The hoop turns once per 360 ticks (the Ring's 180, halved); clappers bob 1 px in a ripple, a beat apart |
 | descend | event 70 | 100 | It drops through the oculus as the bells turn upright one by one |
-| hymn_aim | `SINGING` bit set | 50 (P1) / 45 | The hoop turns the singer onto the target's bearing; the bell tilts 20° toward it; its clapper rises 2 px and its band glows |
-| hymn_fire | event 71 | 30 | The singer's lip flares (scale 1.1) and the bell shivers ±3° |
-| crack | event 72 | 10 | The struck bell jolts back 15° and springs upright; a crack overlay step |
+| hymn_aim_0, …, hymn_aim_7 (one per bell) | `SINGING` bit set | 50 (P1) / 45 | The hoop turns the singer onto the target's bearing; the bell tilts 20° toward it; its clapper rises 2 px and its band glows |
+| hymn_fire_0, …, hymn_fire_7 | event 71 | 30 | The singer's lip flares (scale 1.1) and the bell shivers ±3° |
+| crack_0, …, crack_7 | event 72 | 10 | The struck bell jolts back 15° and springs upright; a crack overlay step |
 | unvoiced | `UNVOICED_UNTIL` | 15 in, then held | It sinks until the hoop is 2.5 blocks above the floor; the bells droop 30° outward and the clappers dim |
 | rising_chord | event 73 | 20 | The bells snap upright together and it rises back to its height |
 | keynote | event 74 | 40 + 30 | Phase 3: one facet slides out toward the target mirror and glows, the key brightens; on fire the heart shivers ±2°; returned, it reels (tips 20° and drops 1 block) for the stagger |
@@ -153,6 +153,7 @@ bell hitboxes and beams match the model); `HEART_FREE`.
 | flare | event 77 | 40 | The heart's facets slide out 2 px; the core goes from translucent to white |
 | sweep | synced, 120 | 120 | The heart turns on y with the beam; facets lit on the beam side |
 | split | event 78 | 40 | (Dissonant) the heart cracks along the band into three parts that drift 3 blocks apart |
+| stagger | a bell broken by hits (event 90) | 30 | The ring lurches: it tips 8° and drops 6 px, every bell swings in its cradle and rings down, the heart shivers; upright by 28 |
 | death | vanilla 3 + 60 | 60 | The heart cracks from the tips inward; the key slides out of the core and drops, ringing |
 
 ## Attacks

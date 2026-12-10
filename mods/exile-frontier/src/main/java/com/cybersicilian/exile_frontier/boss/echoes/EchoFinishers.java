@@ -24,11 +24,11 @@ public final class EchoFinishers {
     }
 
     public static final BossFinisher.Spec FORESEEN = spec(EchoesRig.Echo.FALL, 3.0, 0.0, BossFinisher.Grip.at(0.0, 0.0),
-            "dive_rise", 20, "dive", 30, "shell_open");
+            "dive_rise", 20, "dive", 10, EchoesRig.STAGGER); // the dive lands 10 ticks in (echoes_clips.py)
     public static final BossFinisher.Spec UNISON = spec(EchoesRig.Echo.CHORD, 4.0, 0.0, BossFinisher.Grip.at(2.0, 1.5),
             "call", 10, "hold_the_chord", 60, "stagger");
     public static final BossFinisher.Spec LAST_WORD = spec(EchoesRig.Echo.VOICE, 2.5, 2.0, BossFinisher.Grip.at(2.0, 1.0),
-            "voice", 4, "sing_line", 25, "fold");
+            "voice", 4, "sing_line", 25, EchoesRig.STAGGER);
 
     private static BossFinisher.Spec spec(EchoesRig.Echo echo, double ring, double forward, BossFinisher.Grip grip,
             String seize, int seizeAt, String kill, int killAt, String flinch) {

@@ -120,6 +120,7 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
         level.sendParticles(EchoesRig.fx(EchoesRig.P_SHARD), at.x, at.y, at.z, 24, 0.5, 0.5, 0.5, 0.12);
         level.sendParticles(EchoesRig.fx(EchoesRig.P_STARFIRE), at.x, at.y, at.z, 10, 0.3, 0.3, 0.3, 0.05);
         BossSound.play(level, at, echo.sound("crack"), 2.5F, 1.0F);
+        act(EchoesRig.STAGGER); // every Echo reels from a broken plate (its hurt clip)
     }
 
     /** The reveal: it climbs out of its shard of the Star's shell. */
@@ -178,7 +179,9 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         RawAnimation idle = RawAnimation.begin().thenLoop(anim(EchoesRig.IDLE));
-        controllers.add(new AnimationController<>(this, "move", 5, state -> state.setAndContinue(idle)));
+        RawAnimation move = RawAnimation.begin().thenLoop(anim(echo.move));
+        controllers.add(new AnimationController<>(this, "move", 5,
+                state -> state.setAndContinue(state.isMoving() ? move : idle))); // its flight, or the hover held still
         AnimationController<EchoEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         for (String clip : echo.clips) action.triggerableAnim(clip, RawAnimation.begin().thenPlay(anim(clip)));
         action.triggerableAnim(EchoesRig.RISE, RawAnimation.begin().thenPlay(anim(EchoesRig.RISE)));

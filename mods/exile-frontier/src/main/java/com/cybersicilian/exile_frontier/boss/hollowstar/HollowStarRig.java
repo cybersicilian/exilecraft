@@ -102,13 +102,16 @@ public final class HollowStarRig {
                 Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.NETHERITE_BLOCK_HIT, SoundEvents.ANVIL_BREAK);
     }
 
-    /** The clips every client plays by entity event, one at a time on its "action" controller (events 70 to 81). */
+    /** The clips every client plays by entity event, one at a time on its "action" controller (events 70 to 81; 90 its
+     * wake, the summon). */
     enum Act {
         TURN_TELL(HollowStarRig.TURN_TELL, 70), CAST_MOTION("cast_motion", 71), CAST_HEAT("cast_heat", 72),
         CAST_CURRENT("cast_current", 73), CAST_LIGHT("cast_light", 74), LANCE(HollowStarRig.LANCE, 75),
         TURN(HollowStarRig.TURN, 76), CRACKING(HollowStarRig.CRACKING, 77), OPENING(HollowStarRig.OPENING, 78),
         TOP_LIFT(HollowStarRig.TOP_LIFT, 79), HEART_PULSE(HollowStarRig.HEART_PULSE, 80),
-        LAST_STAR(HollowStarRig.LAST_STAR, 81);
+        LAST_STAR(HollowStarRig.LAST_STAR, 81), WAKE("wake", 90),
+        /** A plate or emblem broken by the players' hits: the shell rocks back and rings. */
+        STAGGER("stagger", 91);
 
         final String clip;
         final byte event;

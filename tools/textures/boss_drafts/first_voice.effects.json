@@ -101,7 +101,7 @@
     "speed": 0.25
    }
   ],
-  "set_in_sky": [
+  "death": [
    {
     "t": 0.0,
     "sound": "minecraft:block.beacon.deactivate",
@@ -180,6 +180,22 @@
     "sound": "minecraft:block.chain.break",
     "volume": 2.5,
     "pitch": 1.2
+   }
+  ],
+  "stagger": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_block.break",
+    "volume": 2.5,
+    "pitch": 1.4,
+    "note": "it reels"
+   },
+   {
+    "t": 0.5,
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "hands",
+    "count": 6,
+    "speed": 0.1
    }
   ],
   "sing_line": [

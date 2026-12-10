@@ -20,13 +20,18 @@ sys.path.insert(0, HERE)
 
 MODEL = "archon"
 MODELS = ["archon"]
-# The shell (the twelfth pod's inner casing) comes off in Iteration One; its glass wings crack under blows; the
-# breather is his head's weak plate. His limbs go to Exile Core's limbs, not to breaks.
-CRACKS = {"zones": ["shell", "left_wing", "right_wing", "head"], "origins": ["shell", "body"]}
-NOT_LIMBS = {"left_arm": "his arms are Exile Core limbs: struck, never broken off",
-             "right_arm": "his arms are Exile Core limbs: struck, never broken off",
-             "left_leg": "a leg is a limb he walks on; it is struck, never broken off",
-             "right_leg": "a leg is a limb he walks on; it is struck, never broken off"}
+# The shell (the twelfth pod's inner casing) comes off in Iteration One; its glass wings crack off under blows; the
+# breather is his head's weak plate. His left forearm breaks to a stump, the Long Fork snaps in his fist, and each shin
+# breaks at the knee (kneel.py's clips take him down on it). His upper arms, thighs and fork arm are struck, never
+# broken off: what breaks below them is the limb.
+CRACKS = {"zones": ["shell", "left_wing", "right_wing", "head", "left_forearm", "fork", "left_shin", "right_shin"],
+          "origins": ["shell", "body"]}
+NOT_LIMBS = {"left_arm": "his upper arm is struck, never broken off: his left forearm breaks below it",
+             "right_arm": "his fork arm is struck, never broken off: the Long Fork it holds breaks instead",
+             "right_forearm": "his fork arm is struck, never broken off: the Long Fork it holds breaks instead",
+             "right_hand": "his fork hand holds the Long Fork, which breaks instead",
+             "left_leg": "a thigh is struck, never broken off: the shin below breaks at the knee",
+             "right_leg": "a thigh is struck, never broken off: the shin below breaks at the knee"}
 BASE = {"coat_black": 0.45, "coat_lining": 0.5, "rime": 0.75}
 CALM = {"coat_black": 0.5}
 SWATCH = {"coat_black": "soot_wool", "coat_lining": "felted_wool", "rime": "storm_glass"}
@@ -42,6 +47,10 @@ def lend(pipeline: bool = True) -> None:
     import bosses
     bosses.BOSSES.setdefault(MODEL, MODELS)
     bosses.CRACKS.setdefault(MODEL, CRACKS)
+    # His knee clips are solved onto the floor (kneel.py), as the other bipeds' are: a limb turned clear would lift a
+    # crutch hand or slide a planted one.
+    bosses.UNCLIP_SKIP.setdefault(MODEL, set()).update(
+        f"{c}_{s}" for c in ("kneel", "hobble", "brace", "crutch") for s in ("left", "right"))
     import boss_checks
     boss_checks.NOT_LIMBS.setdefault(MODEL, NOT_LIMBS)
 

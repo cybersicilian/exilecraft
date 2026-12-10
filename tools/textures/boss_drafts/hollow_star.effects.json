@@ -627,6 +627,70 @@
     "up": -0.2
    }
   ],
+  "wake": [
+   {
+    "t": 0.75,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 3.0,
+    "pitch": 0.5,
+    "note": "a face closes"
+   },
+   {
+    "t": 1.45,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 3.0,
+    "pitch": 0.6
+   },
+   {
+    "t": 2.15,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 3.0,
+    "pitch": 0.7
+   },
+   {
+    "t": 2.8499999999999996,
+    "sound": "minecraft:block.iron_door.close",
+    "volume": 3.0,
+    "pitch": 0.8
+   },
+   {
+    "t": 3.7,
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "volume": 3.0,
+    "pitch": 0.4,
+    "note": "its first beat"
+   },
+   {
+    "t": 3.7,
+    "particle": "exile_frontier:hollow_star/star_glint",
+    "from": "heart",
+    "count": 24,
+    "speed": 0.3
+   }
+  ],
+  "stagger": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the shell rings, struck"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:hollow_star/seam_spark",
+    "from": "seams",
+    "count": 4,
+    "speed": 0.12
+   },
+   {
+    "t": 0.1,
+    "particle": "exile_frontier:hollow_star/star_glint",
+    "from": "rays",
+    "count": 1,
+    "speed": 0.05
+   }
+  ],
   "heart_pulse": [
    {
     "t": 0.45,

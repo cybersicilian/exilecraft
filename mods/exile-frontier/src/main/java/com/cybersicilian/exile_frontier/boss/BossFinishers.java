@@ -100,6 +100,16 @@ final class BossFinishers {
 
     /** The late bosses' finishers (Map.of takes ten pairs, and BY_TYPE has them). */
     private static final Map<String, Spec> LATE = Map.of(
+            // Held Note: one held note under the heart until they shatter; a beam returned to its bell frees them.
+            "prism_choir", com.cybersicilian.exile_frontier.boss.prism.PrismChoirFinisher.SPEC,
+            // Drawn In: the Draw pulls them into the awake face; a star carried home during it breaks the draw.
+            "hollow_star", com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarFinisher.SPEC,
+            // Foreseen, Unison, Last Word: the three Echoes', each freed by its own verb.
+            "remembered_fall", com.cybersicilian.exile_frontier.boss.echoes.EchoFinishers.FORESEEN,
+            "broken_chord", com.cybersicilian.exile_frontier.boss.echoes.EchoFinishers.UNISON,
+            "first_voice", com.cybersicilian.exile_frontier.boss.echoes.EchoFinishers.LAST_WORD,
+            // Counted Out: he counts them down and the pods put them back to nothing; stand on their mark to undo it.
+            "archon", com.cybersicilian.exile_frontier.boss.archon.ArchonFinisher.SPEC,
             // Fired: coiled in kiln-glass beads and fired white; breaking a coil bead from its back lets go (#3104).
             "crucible_wyrm", com.cybersicilian.exile_frontier.boss.wyrm.WyrmFinisher.SPEC,
             // Earthed: lifted as its lightning rod for the stroke; breaking either claw's forearm drops them (#3105).

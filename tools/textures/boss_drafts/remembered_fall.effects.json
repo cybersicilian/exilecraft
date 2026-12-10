@@ -78,6 +78,20 @@
     "up": 0.02
    }
   ],
+  "fly": [
+   {
+    "t": [
+     0.0,
+     3.0
+    ],
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "tail",
+    "every": 0.1,
+    "count": 1,
+    "speed": 0.04,
+    "up": 0.0
+   }
+  ],
   "rise": [
    {
     "t": 0.2,
@@ -108,7 +122,7 @@
     "speed": 0.25
    }
   ],
-  "set_in_sky": [
+  "death": [
    {
     "t": 0.0,
     "sound": "minecraft:block.beacon.deactivate",
@@ -177,21 +191,37 @@
   ],
   "tail_spin": [
    {
-    "t": 0.1,
+    "t": 0.45,
     "sound": "minecraft:entity.player.attack.sweep",
     "volume": 2.5,
     "pitch": 0.5
    },
    {
     "t": [
-     0.1,
-     0.5
+     0.3,
+     0.8
     ],
     "particle": "exile_frontier:echoes/starfire",
     "from": "tail",
     "every": 0.05,
     "count": 1,
     "speed": 0.1
+   }
+  ],
+  "stagger": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.amethyst_cluster.break",
+    "volume": 2.5,
+    "pitch": 0.6,
+    "note": "it reels"
+   },
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:echoes/starfire",
+    "from": "core",
+    "count": 8,
+    "speed": 0.12
    }
   ],
   "shell_open": [
