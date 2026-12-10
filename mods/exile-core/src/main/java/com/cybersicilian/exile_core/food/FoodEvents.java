@@ -74,6 +74,7 @@ public final class FoodEvents {
     public void onEat(LivingEntityUseItemEvent.Finish event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ItemStack eaten = event.getItem();
+        com.cybersicilian.exile_core.body.MetalLoad.eat(player, GrownWhere.load(eaten));   // mercury and arsenic (#981)
         Food food = FoodStacks.food(eaten);
         if (food == null) return;
         // Farmer's Delight dishes apply these in their food components, independently of its soup config.

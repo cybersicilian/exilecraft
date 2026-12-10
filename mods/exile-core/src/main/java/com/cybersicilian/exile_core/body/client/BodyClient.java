@@ -57,8 +57,8 @@ public final class BodyClient {
 
     public static volatile Function<Player, Status> status = p -> Status.NONE;
 
-    /** Food poisoning green, lung sickness grey, infection red, Resonance sickness blue, radiation yellow, pressure violet. */
-    static final int[] SICK_COLOURS = {0x7AA040, 0x9A9A90, 0xB04030, 0x4A80D0, 0xC8C030, 0x6A5AA0};
+    /** Food poisoning green, lung sickness grey, infection red, Resonance sickness blue, radiation yellow, pressure violet, metal poisoning teal. */
+    static final int[] SICK_COLOURS = {0x7AA040, 0x9A9A90, 0xB04030, 0x4A80D0, 0xC8C030, 0x6A5AA0, 0x5FA8A0};
 
     /** The armour slot that covers each part, in {@link BodyPart} order (boots count for the legs too). */
     private static final EquipmentSlot[] COVER = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.CHEST,

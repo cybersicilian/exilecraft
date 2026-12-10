@@ -24,13 +24,18 @@ public enum Sickness {
     /** The Deep's pressure (#1170): long under deep water, worse in the dark; and the Welkin's thin air (#1608), worse
      *  each hundred blocks above y 600. Cured by sleeping in a sealed room (homes; the diving bell's recompression),
      *  not by any brew. Slows you and drains stamina. */
-    PRESSURE_SICKNESS(Source.DEPTH, Cure.SEALED_ROOM_BED, false, true, true, false);
+    PRESSURE_SICKNESS(Source.DEPTH, Cure.SEALED_ROOM_BED, false, true, true, false),
+    /** Mercury and arsenic eaten in food from polluted chunks (#981, {@code Toxins.Body}): it sets in once the body
+     *  holds enough and stays while it does. Cured by activated charcoal, the charcoal draught (Alchemy). Drains
+     *  stamina, a tremor that slows you, and turns the stomach. */
+    METAL_POISONING(Source.MEALS, Cure.CHARCOAL_DRAUGHT, false, true, true, true);
 
     /** Where a sickness comes from. */
     public enum Source { MEALS, POLLUTION, WOUNDS, RESONANCE, RADIATION, DEPTH }
 
     /** What cures it; every sickness has a cure from a different system than its source. */
-    public enum Cure { RESTORATIVE_FLASK, GOOD_HOME_BED, MEDICINAL_DISH, TOWN_HEALER, IODINE_DRAUGHT, SEALED_ROOM_BED }
+    public enum Cure { RESTORATIVE_FLASK, GOOD_HOME_BED, MEDICINAL_DISH, TOWN_HEALER, IODINE_DRAUGHT, SEALED_ROOM_BED,
+        CHARCOAL_DRAUGHT }
 
     public final Source source;
     public final Cure cure;

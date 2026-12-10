@@ -137,9 +137,15 @@ Fields near a factory get slower and poison the cook. Moving the farm away works
 - GameTest `GrownWhereGameTest`: ripe potatoes in an open field drop tainted under heavy smog and clean in clean air.
   The sealed, filtered room is covered in `ToxinsTest`; an in-world greenhouse GameTest needs Create's encased fan in
   the test run.
-- #981 reads `ExileFood.TOXINS` (or `GrownWhere.load(stack)`) when food is eaten and adds it to the body with
-  `Toxins.Load.plus`; the tooltip, the tell and the charcoal cure are its own. Cooked dishes do not yet inherit their
-  ingredients' load; that is #981's too.
+- The body's side (#981, `body/MetalLoad`): eating a stack hands its `ExileFood.TOXINS` load to the body
+  (`BodyData.metals`, `Toxins.Load.plus`). At `Toxins.Body.sickensAt` (20 units of the two together, *draft*: five
+  meals just past the taint line, two at full smog) metal poisoning sets in (`Sickness.METAL_POISONING`: stamina,
+  slowness, nausea) and comes back while the body still holds that much; the body sheds one unit of each metal a day
+  (`clearSeconds` 1200, *draft*). The cure is activated charcoal, the charcoal draught (Act 0): while it lasts, metals
+  eaten pass through, the body's load clears and metal poisoning lifts (`Sickness.Cure.CHARCOAL_DRAUGHT`).
+- The tell (`food/client/TaintClient`): a tainted stack's icon takes a sickly olive wash, stronger the more it
+  carries, with a speck in its corner; its tooltip says "Tainted", and with Shift held (the assay) the units of each
+  metal. Dishes, kegs and stations already carry their ingredients' load (#2456, #2811).
 
 ## Act 8: the End (a new place, no new rule)
 

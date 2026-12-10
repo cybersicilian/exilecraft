@@ -117,4 +117,16 @@ class ToxinsTest {
         org.junit.jupiter.api.Assertions.assertEquals(Toxins.Spec.METAL_SHARE_AT_FULL, new Toxins.Spec(0.25, 6, 4, -1).metalShareAtFull(),
                 "a share of 0 or less takes the draft");
     }
+
+    @org.junit.jupiter.api.Test
+    void aBodySickensAtItsLineAndClearsSlowly() {
+        Toxins.Body body = Toxins.Body.DEFAULT;
+        Load held = Load.NONE;
+        for (int meal = 0; meal < 4; meal++) held = held.plus(Toxins.harvest(0.26, false, SPEC));
+        assertFalse(body.sickens(held), "four meals just past the line: 16 units");
+        held = held.plus(Toxins.harvest(0.26, false, SPEC));
+        assertTrue(body.sickens(held), "the fifth: 20");
+        assertEquals(new Load(9, 9), held.less(1));
+        assertEquals(Load.NONE, new Load(1, 0).less(3), "never below none");
+    }
 }

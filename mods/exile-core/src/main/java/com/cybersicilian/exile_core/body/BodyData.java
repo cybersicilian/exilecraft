@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile.rules.Toxins;
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.BodyPenalties;
@@ -17,6 +18,8 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
 public final class BodyData implements INBTSerializable<CompoundTag> {
     final Wounds wounds = new Wounds();
     final Sicknesses sicknesses = new Sicknesses();
+    /** Mercury and arsenic the body holds from what it ate (#981, {@link MetalLoad}). */
+    Toxins.Load metals = Toxins.Load.NONE;
     /** Game time of the last hit, for rest. Not saved: a fresh login counts as rested. */
     long lastHurtTick = Long.MIN_VALUE / 2;
     /** Last second's reading, to spot which part was hit. Not saved. */
@@ -31,6 +34,8 @@ public final class BodyData implements INBTSerializable<CompoundTag> {
     public Sicknesses sicknesses() { return sicknesses; }
 
     public BodyPenalties penalties() { return penalties; }
+
+    public Toxins.Load metals() { return metals; }
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
@@ -53,6 +58,12 @@ public final class BodyData implements INBTSerializable<CompoundTag> {
             sick.put(s.id(), t);
         }
         tag.put("sickness", sick);
+        if (!metals.clean()) {
+            CompoundTag m = new CompoundTag();
+            m.putInt("mercury", metals.mercury());
+            m.putInt("arsenic", metals.arsenic());
+            tag.put("metals", m);
+        }
         return tag;
     }
 
@@ -70,5 +81,7 @@ public final class BodyData implements INBTSerializable<CompoundTag> {
             CompoundTag t = sick.getCompound(s.id());
             sicknesses.restore(s, t.getDouble("exposure"), t.getDouble("remaining"));
         }
+        CompoundTag m = tag.getCompound("metals");
+        metals = new Toxins.Load(m.getInt("mercury"), m.getInt("arsenic"));
     }
 }

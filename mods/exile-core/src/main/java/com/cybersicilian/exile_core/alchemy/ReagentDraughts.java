@@ -33,7 +33,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li>phosphor (phosphorus): while it lasts, the drinker's footsteps glow, a trail anyone near can follow back.</li>
  *   <li>charcoal: turned food doesn't sicken the drinker ({@link FoodPoisoningEvent}; the purging draught cures what
- *       this prevents).</li>
+ *       this prevents), and as activated charcoal it binds metals: what is eaten passes through, the body's load clears
+ *       and metal poisoning lifts ({@code body/MetalLoad}, #981).</li>
  *   <li>slide (penguin feather): crouched on snow or ice, the drinker belly-slides the way they face.</li>
  *   <li>cool (mint and agave): the sun in hot lands doesn't sap the drinker ({@link #cool}, read by the character
  *       verbs' overheating).</li>
@@ -57,6 +58,9 @@ public final class ReagentDraughts {
     /** Each phosphor drinker's glowing footsteps, oldest first. */
     private static final Map<UUID, Deque<BlockPos>> TRAILS = new ConcurrentHashMap<>();
 
+    /** Whether activated charcoal binds what {@code p} eats (the charcoal draught): metals pass through (#981). */
+    static boolean charcoal(ServerPlayer p) { return AlchemyEffects.level(p, CHARCOAL) > 0; }
+
     /** Whether the sun in hot lands spares {@code p} (the cool draught). */
     public static boolean cool(Player p) {
         return p instanceof ServerPlayer sp && AlchemyEffects.level(sp, COOL) > 0;
@@ -64,7 +68,7 @@ public final class ReagentDraughts {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onPoisoning(FoodPoisoningEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && AlchemyEffects.level(p, CHARCOAL) > 0) e.setCanceled(true);
+        if (e.getEntity() instanceof ServerPlayer p && charcoal(p)) e.setCanceled(true);
     }
 
     @SubscribeEvent

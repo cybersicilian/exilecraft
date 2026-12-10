@@ -28,6 +28,7 @@ public final class Alchemy {
         NeoForge.EVENT_BUS.register(new WildVerbs());
         NeoForge.EVENT_BUS.register(new FieldVerbs());
         NeoForge.EVENT_BUS.register(new ReagentDraughts());
+        com.cybersicilian.exile_core.body.MetalLoad.binder(ReagentDraughts::charcoal);   // activated charcoal binds metals (#981)
         NeoForge.EVENT_BUS.register(new WardVerbs());
         ReagentBrews.init();
         ReagentOils.init();

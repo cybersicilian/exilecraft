@@ -200,6 +200,7 @@ final class BodyPage {
             case TOWN_HEALER -> Items.BELL;
             case IODINE_DRAUGHT -> Items.HONEY_BOTTLE;
             case SEALED_ROOM_BED -> Items.IRON_DOOR;
+            case CHARCOAL_DRAUGHT -> Items.CHARCOAL;
         };
     }
 

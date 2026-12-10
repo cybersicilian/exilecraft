@@ -38,6 +38,7 @@ public final class FoodClient {
         HudPlate.vital(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
         KeepsTooltip.init();   // where food in an open container keeps (#2923)
+        TaintClient.init(modBus);   // the tell on food carrying mercury or arsenic (#981)
         modBus.addListener(FoodClient::drinkFluids);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, VesselRenderer::register);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, LarderRenderer::register);

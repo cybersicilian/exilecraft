@@ -249,6 +249,7 @@ class BodyTest {
             case TOWN_HEALER -> "SETTLEMENTS";
             case IODINE_DRAUGHT -> "ALCHEMY";
             case SEALED_ROOM_BED -> "HOMES";
+            case CHARCOAL_DRAUGHT -> "ALCHEMY";
         };
     }
 }

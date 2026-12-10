@@ -36,6 +36,9 @@ public final class Toxins {
         /** Two loads together: what eating adds to a body (#981). */
         public Load plus(Load o) { return new Load(mercury + o.mercury, arsenic + o.arsenic); }
 
+        /** {@code units} of each metal gone (a body clearing it slowly, #981); never below none. */
+        public Load less(int units) { return new Load(mercury - units, arsenic - units); }
+
         /**
          * A dish made from tainted ingredients (#2456): their loads added up (one per ingredient item) and shared over
          * the {@code dishes} the recipe makes, rounded up, so cooking never washes metal out.
@@ -87,6 +90,27 @@ public final class Toxins {
         public Spec(double taintLine, int mercuryAtFull, int arsenicAtFull) {
             this(taintLine, mercuryAtFull, arsenicAtFull, METAL_SHARE_AT_FULL);
         }
+    }
+
+    /**
+     * How a body holds the metals it eats (#981). Eating adds a food's load to the body's ({@link Load#plus}); at
+     * {@code sickensAt} units of the two together metal poisoning sets in, and stays while the body holds that much.
+     * Every {@code clearSeconds} the body sheds one unit of each metal on its own; activated charcoal clears it at once.
+     *
+     * @param sickensAt    total units (mercury and arsenic) at which metal poisoning sets in
+     * @param clearSeconds seconds for the body to shed one unit of each metal unaided
+     */
+    public record Body(int sickensAt, int clearSeconds) {
+        /** Drafts: 20 units (five meals just past the taint line, two at full smog); one unit of each a day (20 min). */
+        public static final Body DEFAULT = new Body(20, 1200);
+
+        public Body {
+            sickensAt = Math.max(1, sickensAt);
+            clearSeconds = Math.max(1, clearSeconds);
+        }
+
+        /** Whether a body holding {@code held} is sick with it. */
+        public boolean sickens(Load held) { return held.total() >= sickensAt; }
     }
 
     /** Is air at this pressure past the taint line? */
