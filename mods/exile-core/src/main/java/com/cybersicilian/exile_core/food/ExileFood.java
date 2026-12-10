@@ -78,6 +78,14 @@ public final class ExileFood {
                     .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE)));
 
     /**
+     * A meat or sausage rubbed with spice mix at a smoking station ({@link Spicing}, #1402): it flavours the dish it goes
+     * into like a savoury ingredient ({@link Cooking#withFlavor}).
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.util.Unit>> SPICED =
+            COMPONENTS.registerComponentType("spiced", b -> b.persistent(com.mojang.serialization.Codec.unit(net.minecraft.util.Unit.INSTANCE))
+                    .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE)));
+
+    /**
      * The mercury and arsenic a food carries out of smog ({@link GrownWhere}, #2385). Read by #981 for the body, the tell
      * and the cure; tainted stacks merge keeping the worse load ({@link FoodStacks}).
      */
@@ -162,6 +170,7 @@ public final class ExileFood {
         game.register(new TautLine());
         game.register(new TableVerbs());   // the cuisine table effects (#2191)
         game.register(new Vessels());
+        game.register(new Spicing());   // spice mix rubbed in at the smoking station (#1402)
         game.register(new StoredFood());   // containers age food at the room's rate and merge stacks (#84)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(KitchenRecipes.INSTANCE);

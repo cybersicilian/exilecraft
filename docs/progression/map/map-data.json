@@ -32826,9 +32826,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25422,
+   "rows": 25423,
    "byChange": {
-    "keep": 12102,
+    "keep": 12103,
     "loot": 537,
     "cut": 5870,
     "hide": 2471,
@@ -32857,7 +32857,7 @@
     "2": {
      "loot": 68,
      "merge": 100,
-     "keep": 1205,
+     "keep": 1206,
      "recipe": 123,
      "hide": 63,
      "worldgen": 19,

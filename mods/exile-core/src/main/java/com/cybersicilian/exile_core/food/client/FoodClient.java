@@ -61,6 +61,8 @@ public final class FoodClient {
         Minecraft mc = Minecraft.getInstance();
         if (event.getItemStack().has(ExileFood.SAVOURY.get()))   // a savoury crop (#1014)
             event.getToolTip().add(Component.translatable("exile_core.food.savoury").withStyle(ChatFormatting.GOLD));
+        if (event.getItemStack().has(ExileFood.SPICED.get()))   // rubbed at the smoking station (#1402)
+            event.getToolTip().add(Component.translatable("exile_core.food.spiced").withStyle(ChatFormatting.GOLD));
         if (stamp == null || mc.level == null) return;
         Spoilage.Stage stage = stamp.stage(FoodStacks.today(mc.level));
         ChatFormatting colour = switch (stage) {

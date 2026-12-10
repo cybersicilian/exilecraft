@@ -11452,3 +11452,14 @@ The way in is an antechamber round the arrival hollow, a tunnel and a ladder wel
 stacks are 3 high with the damper on top (in reach, as the built flues read it), not the plan's 7-high stacks with
 side wheels. Options were: (a) under the roof hollow; (b) on the first floor below it. Default applied: (a), since it
 is where a player arrives.
+
+## Spiced at the smokehouse (#1402, 2026-12-09)
+
+1. **Spicing is a rub, not new items.** Let's Do Smoker's smoking station only flavours a food with wood; it turns no item
+   into another. So spice mix used on the station marks the meat or sausage batch it holds `exile_core:spiced` (the food
+   slot, or the resting result when that is empty); smoked, it comes out a spiced smoked meat. Every meat and sausage
+   gets its spiced form at once (no partial family), with no new sprites. The unspiced early ones stay as they are.
+2. **What spiced does:** a spiced ingredient grades its dish up like a savoury one (`Cooking.withFlavor`). One spice mix
+   seasons one batch.
+3. **Act 2, Cooking 10** (the spice mix's act and level; the smokehouse is the Act 1 smoking station, so "Act 5" in #1373
+   is stale).

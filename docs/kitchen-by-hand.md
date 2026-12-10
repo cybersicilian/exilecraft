@@ -31,7 +31,7 @@ of appliances you can see and use.
 | Stir and mix, butter | Farm & Charm crafting bowl | Let's Do | Joins the kitchen as `prep`; fit in #579 |
 | Make cheese | Expanded Delight's cheese cask | Expanded Delight | The kitchen's `dairy`: milk in, a wheel out by hand; the one cheese maker (DESIGN-CALLS food item 4 cut Meadow's cheese form for it; #1384) |
 | Cure meat with salt | **Larder** | Core | Built (#706, [food-systems.md](food-systems.md) § The slice): salted cuts hang on four hooks and cure after three cool days |
-| Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579 |
+| Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579. Spice mix used on it rubs the meat or sausage it holds: smoked, it comes out spiced (`food/Spicing`, #1402) |
 | Dry | Twilight Forest drying rack | Twilight Forest | In-world already; Cooking XP (#169) |
 | Stew, soup, pot dishes | Farmer's Delight cooking pot | Farmer's Delight | Menu: goes in-world by the vessel rule |
 | Ferment, brew, tea | Brewin' and Chewin' keg, Vinery barrel, HerbalBrews kettle | Those mods | By hand, no menus (#498, #2561) |

@@ -11242,6 +11242,7 @@
 ["food","culturaldelights:smoked_cut_eggplant","Smoked Cut Eggplant","item",3,"Smoking station","keep","cooking","1","smoker:smoking_station",""],
 ["food","culturaldelights:smoked_tomato","Smoked Tomato","item",1,"Smoking station","keep","cooking","1","smoker:smoking_station",""],
 ["food","culturaldelights:cooked_sausage","Cooked Sausage","item",2,"Campfire or Furnace or Smoker","keep","cooking","10","minecraft:campfire",""],
+["food","mechanic:exile_core:spicing","Spicing at the smoking station","mechanic",2,"Spice mix used on a smoking station holding a meat or sausage rubs the batch; smoked, it comes out spiced","keep","cooking","10","smoker:smoking_station",""],
 ["food","culturaldelights:popcorn","Popcorn","item",0,"Campfire or Furnace or Smoker","keep","cooking","1","minecraft:campfire",""],
 ["food","culturaldelights:tortilla","Tortilla","item",2,"Campfire or Furnace or Smoker","keep","cooking","10","minecraft:campfire",""],
 ["food","culturaldelights:tortilla_chips","Tortilla Chips","item",2,"Assembled from parts or Cutting board","keep","cooking","10","exile:kitchen",""],

@@ -45,14 +45,15 @@ public final class Cooking {
 
     /**
      * A rolled grade with the flavor of the ingredients that went in (#1014): one grade more when at least half of them
-     * are savoury ({@link ExileFood#SAVOURY}, {@link Cuisine#flavorGrades}), never past the top grade.
+     * are savoury ({@link ExileFood#SAVOURY}, {@link Cuisine#flavorGrades}) or spiced ({@link ExileFood#SPICED}, #1402),
+     * never past the top grade.
      */
     public static int withFlavor(int grade, java.util.List<ItemStack> used) {
         int savoury = 0, all = 0;
         for (ItemStack s : used) {
             if (s.isEmpty()) continue;
             all += s.getCount();
-            if (s.has(ExileFood.SAVOURY.get())) savoury += s.getCount();
+            if (s.has(ExileFood.SAVOURY.get()) || s.has(ExileFood.SPICED.get())) savoury += s.getCount();
         }
         return Cuisine.withFlavor(grade, savoury, all, ExileFood.CFG);
     }

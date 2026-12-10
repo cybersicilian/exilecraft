@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "smoker:smoking_station",
+      "required": false
+    }
+  ]
+}
