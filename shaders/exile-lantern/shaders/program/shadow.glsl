@@ -15,7 +15,7 @@ flat out int mat;
 void main() {
     texUV = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
     glColor = gl_Color;
-    mat = int(mc_Entity.x + 0.5);
+    mat = terrainMat(int(mc_Entity.x + 0.5)); // a Glow Coat's flag off (#1596), so painted leaves still sway
     vec4 shadowView = gl_ModelViewMatrix * gl_Vertex;
     vec3 playerPos = (shadowModelViewInverse * shadowView).xyz;
     playerPos += windOffset(playerPos + cameraPosition, mat, texUV.y < mc_midTexCoord.y);

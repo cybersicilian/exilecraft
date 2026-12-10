@@ -16,6 +16,7 @@ out vec4 glColor;
 out vec3 viewNormal;
 out vec3 playerPos;
 flat out int mat;
+flat out float paintGlow; // Glow Coat paint (#1596)
 
 void main() {
     texUV = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
@@ -24,7 +25,9 @@ void main() {
     viewNormal = safeNormalize(gl_NormalMatrix * gl_Normal, vec3(0.0, 0.0, 1.0));
     vec4 viewPos = gl_ModelViewMatrix * gl_Vertex;
     playerPos = (gbufferModelViewInverse * viewPos).xyz;
-    mat = int(mc_Entity.x + 0.5);
+    int id = int(mc_Entity.x + 0.5);
+    mat = terrainMat(id);
+    paintGlow = paintGlowOf(id);
     gl_Position = gl_ProjectionMatrix * viewPos;
 }
 #endif
@@ -38,6 +41,7 @@ in vec4 glColor;
 in vec3 viewNormal;
 in vec3 playerPos;
 flat in int mat;
+flat in float paintGlow;
 
 /* RENDERTARGETS: 4,1,2 */
 layout(location = 0) out vec4 outLayer;
@@ -78,6 +82,7 @@ void main() {
     s.viewNormal = n; s.playerPos = playerPos; s.lm = lmUV; s.mat = mat; s.ao = 1.0; s.screen = gl_FragCoord.xy;
     plainSurface(s);
     s.smoothness = 0.9; s.f0 = vec3(0.04); // glass and ice catch the sun
+    s.mapEmission = paintGlow * PAINT_GLOW_EMISSION; // a Glow Coat glows like glowstone
     vec3 lit = shadeSurface(s, ds, pl);
     float a = tex.a;
     outLayer = vec4(lit * a, a);
