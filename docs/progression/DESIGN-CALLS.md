@@ -11464,3 +11464,11 @@ is where a player arrives.
    seasons one batch.
 3. **Act 2, Cooking 10** (the spice mix's act and level; the smokehouse is the Act 1 smoking station, so "Act 5" in #1373
    is stale).
+
+## Monster Expansion sounds carry the distance their file states (2026-12-09, agent default, #2724)
+
+Monster Expansion's `sounds.json` set `attenuation_distance` on each event, where Minecraft ignores it, so all 103
+sounds were heard at the default 16 blocks. The key now sits on each sound entry with the value the file already
+gave (64; one event 128), so roars, part breaks and boss themes carry four times as far as before, which changes
+how the fights sound in multiplayer. Options were: (a) honour the file's 64; (b) drop the dead key and keep 16.
+Default applied: (a); if play shows the fights too loud across a town, drop the entries back to 16.
