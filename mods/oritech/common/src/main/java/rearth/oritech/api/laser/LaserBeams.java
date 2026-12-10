@@ -1,6 +1,7 @@
 package rearth.oritech.api.laser;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import rearth.oritech.block.blocks.laser.LaserMirrorBlock;
 import rearth.oritech.init.TagContent;
 
 import java.util.ArrayList;
@@ -19,6 +21,7 @@ import java.util.function.Consumer;
  * A beam's path (pack change 13, #1104). The Enderic Laser aims at its first block; while that block is a laser
  * mirror ({@code #oritech:laser_mirrors}), the beam leaves through the mirror's FACING side and goes on to the first
  * block in that line it can't pass (air, fluids and {@code #oritech:laser_passthrough}, glass among them, let it by).
+ * A powered Laser Mirror sends it out of its switched face instead ({@link #face}, #1346).
  */
 public final class LaserBeams {
     private LaserBeams() {}
@@ -36,6 +39,16 @@ public final class LaserBeams {
         return state.is(TagContent.LASER_MIRRORS) && state.hasProperty(BlockStateProperties.FACING);
     }
 
+    /**
+     * The side a mirror sends its beam out of: the Laser Mirror's switched face while a signal holds it (#1346), else
+     * FACING. Other blocks in {@code #oritech:laser_mirrors} have only FACING.
+     */
+    public static Direction face(BlockState state) {
+        if (state.hasProperty(LaserMirrorBlock.SWITCHED) && state.getValue(LaserMirrorBlock.POWERED))
+            return state.getValue(LaserMirrorBlock.SWITCHED);
+        return state.getValue(BlockStateProperties.FACING);
+    }
+    
     public static Path trace(Level level, BlockPos first, int range, int maxHops) {
         var bounces = new ArrayList<Bounce>();
         var at = first;
@@ -43,7 +56,7 @@ public final class LaserBeams {
             var state = level.getBlockState(at);
             if (!isMirror(state)) return new Path(at, bounces);
             if (bounces.size() >= maxHops) return new Path(null, bounces);
-            var next = nextSolid(level, at, state.getValue(BlockStateProperties.FACING).getNormal(), range);
+            var next = nextSolid(level, at, face(state).getNormal(), range);
             bounces.add(new Bounce(at, next));
             at = next;
         }
@@ -76,7 +89,7 @@ public final class LaserBeams {
             }
             var state = level.getBlockState(bounce.mirror());
             if (isMirror(state))
-                points.add(Vec3.atCenterOf(bounce.mirror()).add(Vec3.atLowerCornerOf(state.getValue(BlockStateProperties.FACING).getNormal()).scale(range)));
+                points.add(Vec3.atCenterOf(bounce.mirror()).add(Vec3.atLowerCornerOf(face(state).getNormal()).scale(range)));
         }
         return points;
     }

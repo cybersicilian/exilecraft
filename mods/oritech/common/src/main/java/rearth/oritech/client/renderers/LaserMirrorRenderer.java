@@ -5,15 +5,15 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+import rearth.oritech.api.laser.LaserBeams;
 import rearth.oritech.block.entity.laser.LaserMirrorBlockEntity;
 import rearth.oritech.client.renderers.util.BeamRenderer;
 
 /**
  * Draws a lit Laser Mirror's outgoing beam (pack change 13, #1104), in the laser arm's colours, from the mirror's
- * centre to the block it reaches, or 16 blocks out of its face when it reaches nothing. Its render bounds are
- * infinite through the NeoForge mixin {@code ExtendMachineRenderBounds}.
+ * centre to the block it reaches, or 16 blocks out of the face in use (#1346) when it reaches nothing. Its render
+ * bounds are infinite through the NeoForge mixin {@code ExtendMachineRenderBounds}.
  */
 public class LaserMirrorRenderer implements BlockEntityRenderer<LaserMirrorBlockEntity> {
 
@@ -30,7 +30,7 @@ public class LaserMirrorRenderer implements BlockEntityRenderer<LaserMirrorBlock
         if (to != null) {
             delta = Vec3.atLowerCornerOf(to.subtract(mirror.getBlockPos()));
         } else {
-            var facing = mirror.getBlockState().getValue(BlockStateProperties.FACING);
+            var facing = LaserBeams.face(mirror.getBlockState());
             delta = Vec3.atLowerCornerOf(facing.getNormal()).scale(OPEN_AIR);
         }
 

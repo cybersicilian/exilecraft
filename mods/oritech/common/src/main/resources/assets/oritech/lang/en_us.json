@@ -1263,6 +1263,6 @@
   "tag.item.oritech.recyclable.string": "Recyclable String",
   "block.oritech.laser_mirror": "Laser Mirror",
   "block.oritech.laser_receiver": "Laser Receiver",
-  "tooltip.oritech.laser_mirror": "A beam that strikes it leaves by its silvered face. Turn it with a wrench.",
+  "tooltip.oritech.laser_mirror": "A beam that strikes it leaves by its silvered face. A redstone signal swings it to a second face. A wrench turns the face in use.",
   "tooltip.oritech.laser_receiver": "Takes a beam on any face and gives three quarters of it to the wires beside it."
 }

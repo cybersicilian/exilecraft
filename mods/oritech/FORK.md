@@ -128,6 +128,10 @@ The fork only changes what data cannot:
    reflection). Numbers mirror exile-rules `units/LaserPower`. Textures: `tools/textures/laser_grid.py`. The tags and
    loot tables are written by hand into `common/src/main/generated` and also added to `BlockTagGenerator`, so a
    datagen run keeps them. Not yet: an in-world look (#632's boot).
+   The mirror is also switched (#1346, design-calls-power-tiers call 4): a second face (`SWITCHED`) it uses while a
+   redstone or wiring signal reaches it (`POWERED`, `LaserBeams.face`); the wrench turns the face in use, both start
+   as the side clicked, and the blockstate is a multipart on whichever face is in use. One beam still goes to one
+   target. GameTest `LaserGridGameTest.aSignalSwingsTheMirrorBetweenItsFaces`.
 14. **The powered furnace answers the replacement rule (#1347).** Its own `serverTick` skipped `disabledViaRedstone`,
    so the Redstone Addon never stopped it; it now stops like every other machine. Its item-in port cores asked
    `acceptsInput` against the assembler's recipes (its `getOwnRecipeType` placeholder); it now accepts what a smelting

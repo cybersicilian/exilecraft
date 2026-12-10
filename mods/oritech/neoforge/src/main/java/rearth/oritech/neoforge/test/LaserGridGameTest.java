@@ -10,6 +10,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import rearth.oritech.Oritech;
+import rearth.oritech.block.blocks.laser.LaserMirrorBlock;
 import rearth.oritech.block.entity.accelerator.AcceleratorMotorBlockEntity;
 import rearth.oritech.block.entity.interaction.LaserArmBlockEntity;
 import rearth.oritech.block.entity.laser.LaserMirrorBlockEntity;
@@ -21,7 +22,8 @@ import static rearth.oritech.block.base.block.MultiblockMachine.ASSEMBLED;
 
 /**
  * The laser grid (pack change 13, #1104): a beam bends off a mirror into a receiver, which keeps 75% and gives it only
- * to wires; a block in the path stops it; an ordinary battery gets nothing; the accelerator's motor takes only a beam.
+ * to wires; a block in the path stops it; an ordinary battery gets nothing; the accelerator's motor takes only a beam;
+ * a signal swings a mirror's beam to its second face and back (#1346).
  * Run: {@code ./gradlew :neoforge:runGameTestServer} (through tools/game-slot).
  */
 @GameTestHolder(Oritech.MOD_ID)
@@ -136,5 +138,57 @@ public final class LaserGridGameTest {
             h.assertTrue(be.getEnergyStorage(null).getAmount() > 0, "the motor got nothing from the beam" + state(h, probe));
             h.succeed();
         });
+    }
+    
+    /** The switched mirror (#1346): a redstone block moves the beam from receiver A to receiver B; taking it away moves it back. */
+    @GameTest(template = "laser_room", timeoutTicks = 200)
+    public static void aSignalSwingsTheMirrorBetweenItsFaces(GameTestHelper h) {
+        var probe = laser(h);
+        var mirror = ahead(h, probe, 6);
+        var a = mirror.east(4);
+        var b = mirror.south(4);
+        var signal = mirror.above();
+        h.setBlock(mirror, BlockContent.LASER_MIRROR.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST)
+          .setValue(LaserMirrorBlock.SWITCHED, Direction.SOUTH));
+        h.setBlock(a, BlockContent.LASER_RECEIVER);
+        h.setBlock(b, BlockContent.LASER_RECEIVER);
+        aim(h, probe, mirror);
+        var heldA = new long[1];
+        
+        h.startSequence()
+          .thenIdle(TICKS)
+          .thenExecute(() -> {
+              h.assertValueEqual(beamTo(h, mirror), h.absolutePos(a), "an unpowered mirror's beam ends at A");
+              h.assertTrue(stored(h, a) > 0, "A got nothing" + state(h, probe));
+              h.assertValueEqual(stored(h, b), 0L, "B's energy before the signal");
+              h.setBlock(signal, Blocks.REDSTONE_BLOCK);
+          })
+          .thenIdle(5)
+          .thenExecute(() -> {
+              h.assertTrue(h.getBlockState(mirror).getValue(LaserMirrorBlock.POWERED), "the signal never reached the mirror");
+              heldA[0] = stored(h, a);
+          })
+          .thenIdle(TICKS)
+          .thenExecute(() -> {
+              h.assertValueEqual(beamTo(h, mirror), h.absolutePos(b), "a powered mirror's beam ends at B");
+              h.assertTrue(stored(h, b) > 0, "B got nothing" + state(h, probe));
+              h.assertValueEqual(stored(h, a), heldA[0], "A's energy while the beam went to B");
+              h.setBlock(signal, Blocks.AIR);
+          })
+          .thenIdle(TICKS)
+          .thenExecute(() -> {
+              h.assertFalse(h.getBlockState(mirror).getValue(LaserMirrorBlock.POWERED), "the mirror stayed powered");
+              h.assertValueEqual(beamTo(h, mirror), h.absolutePos(a), "the beam went back to A");
+              h.assertTrue(stored(h, a) > heldA[0], "A got nothing after the signal went");
+          })
+          .thenSucceed();
+    }
+    
+    private static long stored(GameTestHelper h, BlockPos receiver) {
+        return ((LaserReceiverBlockEntity) h.getBlockEntity(receiver)).getStored();
+    }
+    
+    private static BlockPos beamTo(GameTestHelper h, BlockPos mirror) {
+        return ((LaserMirrorBlockEntity) h.getBlockEntity(mirror)).beamTo();
     }
 }

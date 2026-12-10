@@ -1,27 +1,122 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "oritech:block/laser_mirror"
+  "multipart": [
+    {
+      "when": {
+        "powered": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror"
+      }
     },
-    "facing=east": {
-      "model": "oritech:block/laser_mirror",
-      "y": 90
+    {
+      "when": {
+        "powered": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "y": 90
+      }
     },
-    "facing=south": {
-      "model": "oritech:block/laser_mirror",
-      "y": 180
+    {
+      "when": {
+        "powered": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "y": 180
+      }
     },
-    "facing=west": {
-      "model": "oritech:block/laser_mirror",
-      "y": 270
+    {
+      "when": {
+        "powered": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "y": 270
+      }
     },
-    "facing=up": {
-      "model": "oritech:block/laser_mirror",
-      "x": 270
+    {
+      "when": {
+        "powered": "false",
+        "facing": "up"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "x": 270
+      }
     },
-    "facing=down": {
-      "model": "oritech:block/laser_mirror",
-      "x": 90
+    {
+      "when": {
+        "powered": "false",
+        "facing": "down"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "powered": "true",
+        "switched": "north"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror"
+      }
+    },
+    {
+      "when": {
+        "powered": "true",
+        "switched": "east"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "powered": "true",
+        "switched": "south"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "powered": "true",
+        "switched": "west"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "powered": "true",
+        "switched": "up"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "powered": "true",
+        "switched": "down"
+      },
+      "apply": {
+        "model": "oritech:block/laser_mirror",
+        "x": 90
+      }
     }
-  }
+  ]
 }

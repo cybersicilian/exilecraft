@@ -62,7 +62,7 @@ None of these get a laser form: a beam doesn't hold, place or carry things.
 | **Move goods far** | Packages and frogports (Act 4), trains (Act 5) | A pantograph on the same train runs it from catenary (Act 7; step 2) | AE2's quantum link, beam-charged (Act 9) | built |
 | **Move fluids** | Mechanical pump | Electric pump (Act 3; step 1) | The quantum link (Act 9) | built |
 | **Move blocks** | Bearings, pistons, gantries, pulleys | The servo motor turns a set angle (Act 5); the portable energy interface powers contraptions | Spatial IO moves a whole volume (Act 9) | built |
-| **Switch and route power** | Clutch, gearshift, sequenced gearshift | Fuses, breakers, switches, wiring gates, computers | **Switched mirror**: a wiring signal flips a mirror between two faces (Act 7) | new (call 4) |
+| **Switch and route power** | Clutch, gearshift, sequenced gearshift | Fuses, breakers, switches, wiring gates, computers | **Switched mirror**: a wiring signal flips a mirror between two faces (Act 7) | built (call 4; #1346) |
 | **Store energy** | Kinetic battery (Act 2) | Accumulator (3), HV battery (4), Oritech large storage (8) | none by design: store FE before the emitter | built |
 | **Defend** | Big Cannons | Electric fence (Act 3) | A beam across a doorway burns whatever crosses (laser call 5) | built |
 
