@@ -383,3 +383,13 @@ keep storage balanced like in eco and limited; and have it be visual". Astikor h
 - **A how-to card** stands by a drawn vehicle the first time the crosshair rests on one (new hint trigger
   `look_entity`, `processes.json` `drawn_vehicle`).
 - Not yet seen in a client: [#2246](https://github.com/cybersicilian/exilecraft/issues/2246).
+
+## Gate signal fires (2026-12-09, #1489)
+
+Verb: *light a beacon fire* (design-calls-vanilla-systems.md, item 13). When a town's road gets its signpost, a
+signal campfire is set on a hay bale beside it, away from the road, lit and fed. Its tall smoke marks the town's end
+of the road from far off, so a traveller steers by it before the signpost is in view. The town keeps the fire: on each
+road pass (Exile Commons `RoadWorks`, once a minute while that end is loaded) a gate fire that burnt down, or that rain
+put out, is fed and lit again once the rain stops (`GateFires`). Players can put it out or take it away, and a gate
+fire, once gone, is not set again. Any player's own campfire on hay smokes the same way, for their own waypoints.
+Roads whose signposts went up before this keep no gate fire. Ledger: `mechanic:via_romana:signal_fire`.

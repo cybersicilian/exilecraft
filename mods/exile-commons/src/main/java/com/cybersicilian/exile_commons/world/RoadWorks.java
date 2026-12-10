@@ -33,8 +33,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * as {@link Transport} lays a road, this paves the route three blocks wide in the chunks that are loaded (gaps fill
  * when their chunks next load), with plank bridges over water; a finished road is charted on the {@link #network}
  * with a signpost at each town; and a road a player charted between two towns makes their link a road at once, with
- * our signpost (a coach stop) put up at each town end as it loads. A trail, before any road, wears a footpath one
- * block wide along its route (#2699): so a steading or hamlet in reach of a town has a way to it you can see. Each
+ * our signpost (a coach stop) put up at each town end as it loads, a signal fire on hay beside it ({@link GateFires},
+ * #1489). A trail, before any road, wears a footpath one block wide along its route (#2699): so a steading or hamlet
+ * in reach of a town has a way to it you can see. Each
  * route is read for open sea as it is planned ({@link RoutePlanner#crossesSea}, #1950): a link across the sea is a sea
  * lane, which boats carry and nobody paves.
  * Runs from {@link DailyTick} once a minute and after each day.
@@ -90,6 +91,8 @@ public final class RoadWorks {
         } else if (link.charted && (link.signA == Transport.Link.NO_SIGN || link.signB == Transport.Link.NO_SIGN)) {
             signposts(level, link, a, b); // a player charted it: only ours are charted with both signposts up
         }
+        if (link.signA != Transport.Link.NO_SIGN) GateFires.tend(level, BlockPos.of(link.signA)); // the towns keep their gate fires
+        if (link.signB != Transport.Link.NO_SIGN) GateFires.tend(level, BlockPos.of(link.signB));
         return paved;
     }
 
@@ -284,12 +287,14 @@ public final class RoadWorks {
         Route r = link.route;
         int last = r.size() - 1;
         if (link.signA == Transport.Link.NO_SIGN && loaded(level, r.x(0), r.z(0))) {
-            link.signA = signpost(level, new BlockPos(r.x(0), ground(level, r.x(0), r.z(0)), r.z(0)), a.settlement.name)
-                    .map(BlockPos::asLong).orElse(Transport.Link.NO_SIGN);
+            BlockPos end = new BlockPos(r.x(0), ground(level, r.x(0), r.z(0)), r.z(0));
+            link.signA = signpost(level, end, a.settlement.name).map(BlockPos::asLong).orElse(Transport.Link.NO_SIGN);
+            if (link.signA != Transport.Link.NO_SIGN) GateFires.raise(level, BlockPos.of(link.signA), end); // #1489
         }
         if (link.signB == Transport.Link.NO_SIGN && loaded(level, r.x(last), r.z(last))) {
-            link.signB = signpost(level, new BlockPos(r.x(last), ground(level, r.x(last), r.z(last)), r.z(last)),
-                    b.settlement.name).map(BlockPos::asLong).orElse(Transport.Link.NO_SIGN);
+            BlockPos end = new BlockPos(r.x(last), ground(level, r.x(last), r.z(last)), r.z(last));
+            link.signB = signpost(level, end, b.settlement.name).map(BlockPos::asLong).orElse(Transport.Link.NO_SIGN);
+            if (link.signB != Transport.Link.NO_SIGN) GateFires.raise(level, BlockPos.of(link.signB), end);
         }
     }
 
