@@ -77,6 +77,14 @@
     {"kind": "flow", "carrier": "items", "from": "ae2", "to": "neovitae", "how": "AE2 pattern providers feed the blood altar (magic seam 4, checked in game).", "issue": "#558"}
   ],
   "seams": [["create", "createaddition"], ["create", "tfmg"], ["create", "createdieselgenerators"], ["createdieselgenerators", "oritech"], ["create", "oritech"], ["create", "ae2"], ["createaddition", "oritech"], ["oritech", "ae2"], ["oritech", "celestech"], ["ae2", "celestech"]],
+  "shell_handoffs": [
+    {"act": "1", "shell": "Tinkers smeltery, TFMG coke oven", "adds": "Drains and ducts read as ports (one grammar, #449). Heat still comes from fuel."},
+    {"act": "3", "shell": "Complicated Bees mellarium", "adds": "Its climate units are already a role grammar; it only gets the port tag."},
+    {"act": "4-6", "shell": "Tinkers foundry, IE blast furnace and coke oven (#329)", "adds": "Ports (IE wire connectors and feedthrough are power ports). Heat still comes from fuel."},
+    {"act": "7", "shell": "Oritech foundry and processing multiblocks", "adds": "Port cores with a wrench-set role. AE2 processors need a clean room (#450)."},
+    {"act": "8-9", "shell": "CelesTech multiblocks, implants", "adds": "Ports; implants need a clean room (#450)."},
+    {"act": "10", "shell": "The four Reach gates (#461-#464)", "adds": "Mega shells. Pyrrhium coils (#448) give fuel-free heat: the Mega Foundry reaches Starfire on star matter, then runs on coils."}
+  ],
   "open_calls": [
     "Oritech's multiblocks at Act 3-4: the design document's Multiblocks table puts the pulverizer and foundry at Act 3 and the centrifuge and assembler at Act 4, but the ledger holds all of Oritech at Act 7 (nickel). Default kept: Act 7, with Immersive Engineering (#329) filling Acts 4-6."
   ]

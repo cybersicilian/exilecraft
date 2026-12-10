@@ -175,6 +175,11 @@ def main(argv):
         lines.append(f"- {industry[cm]} ← {industry[sm]}: " + ", ".join(f"`{l}`" for l in sorted(labels)[:6]))
     if magic:
         lines += magic_seams(w, spec, industry, magic, status_of)
+    if spec.get("shell_handoffs"):
+        lines += ["", "## Shell hand-offs (#447)", "",
+                  "What the shell rule (`libs/exile-rules` `Shell`, tests in `ShellTest`) and its room type (`CleanRoom`) give each act's multiblocks.", "",
+                  "| Act | Multiblock | What it gets |", "| --- | --- | --- |"]
+        lines += [f"| {h['act']} | {h['shell']} | {h['adds']} |" for h in spec["shell_handoffs"]]
     lines += ["", "## Open calls", ""] + [f"- {c}" for c in spec.get("open_calls", [])]
     text = "\n".join(lines) + "\n"
     # split into parts past the size limit, as the committed report is (split_report.py); --check writes nothing (#1069)

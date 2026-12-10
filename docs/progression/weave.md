@@ -98,7 +98,7 @@ Recipes whose output belongs to the row's mod and that take at least one part of
 | Crafts & Additions | 17 | · |  |  |  |  |  |  |  |  |
 | TFMG | 9 |  | · |  |  |  |  |  |  |  |
 | Diesel Generators | 21 | 1 | 6 | · | 5 |  |  |  |  |  |
-| Oritech | 41 | 16 | 4 |  | · | 11 | 1 |  |  |  |
+| Oritech | 41 | 16 | 4 |  | · | 9 | 1 |  |  |  |
 | AE2 | 8 | 4 |  |  | 26 | · | 1 |  |  |  |
 | CelesTech | 6 |  | 2 |  | 103 | 16 | · | 2 |  |  |
 | Cosmonautics | 12 |  |  |  |  | 2 | 4 | · |  |  |
@@ -167,6 +167,19 @@ Recipes of the magic mod that take an industry part, recipes of an industry mod 
 - Neo Vitae ← AE2: `#c:gems/certus_quartz`
 - Neo Vitae ← Create: `#c:ingots/brass`
 - Neo Vitae ← Oritech: `#c:ingots/prometheum`
+
+## Shell hand-offs (#447)
+
+What the shell rule (`libs/exile-rules` `Shell`, tests in `ShellTest`) and its room type (`CleanRoom`) give each act's multiblocks.
+
+| Act | Multiblock | What it gets |
+| --- | --- | --- |
+| 1 | Tinkers smeltery, TFMG coke oven | Drains and ducts read as ports (one grammar, #449). Heat still comes from fuel. |
+| 3 | Complicated Bees mellarium | Its climate units are already a role grammar; it only gets the port tag. |
+| 4-6 | Tinkers foundry, IE blast furnace and coke oven (#329) | Ports (IE wire connectors and feedthrough are power ports). Heat still comes from fuel. |
+| 7 | Oritech foundry and processing multiblocks | Port cores with a wrench-set role. AE2 processors need a clean room (#450). |
+| 8-9 | CelesTech multiblocks, implants | Ports; implants need a clean room (#450). |
+| 10 | The four Reach gates (#461-#464) | Mega shells. Pyrrhium coils (#448) give fuel-free heat: the Mega Foundry reaches Starfire on star matter, then runs on coils. |
 
 ## Open calls
 
