@@ -165,6 +165,8 @@ def classify(text: str, first: bool, known: Known) -> Word:
         if text[0].isupper() and not (first and lexeme(low)):  # a capitalised word nobody knows is a name, even
             # first, unless it opens the sentence and is an English word ("Nothing was old.")
             w.pos.add("name")
+            if low.endswith(("'s", "s'")):  # "Einhar's oak": a name owns in the genitive too (Urun Einharun ruk)
+                w.feats.add("gen")
             return w
         _unknown(w)
     if text[0].isupper() and not first and "name" not in w.pos and "pron" not in w.pos and low != "i":

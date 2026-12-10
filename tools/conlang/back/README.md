@@ -131,7 +131,7 @@ Pass means the round trip is exact.
 | Varr `[examples]` (verb agreement, dropped subject pronouns, SXOV) | 12/12 | practice |
 | Sarn `[examples]` (complement clauses inside a verb-last main clause, closed by *ke*; two deep) | 8/8 | practice |
 | Osvtest `[examples]` (OSXV, head-final, tense and negation prefixes, base-8 numbers joined with "-") | 18/18 | practice: four misses fixed on 2026-12-04: stacked prefixes; hyphen-joined numbers; a pronoun recipient said as "gave her the gold"; and "hezesha", which spells both he-zesha (planted) and hezes-ha (build-LOC), now reads as the one whose endings fit the root (case on a noun, tense on a verb), the same on every run |
-| Urun `tools/urun/wsp/cases/practice*.txt` | 32/35 | practice |
+| Urun `tools/urun/wsp/cases/practice*.txt` | 32/35 (2026-12-10; "Einhar's oak" now *Einharun ruk*) | practice |
 | Urun `tools/urun/tests/fixtures.json` | 20/22 | practice |
 | **Urun `cases/heldout-urun.txt`** | **11/12** | held out: frozen before any weight was written (sha256 `5d06df5a…`), scored once on the frozen weights (`fbd20ebc…`) |
 | **Tazhri `cases/heldout-tazhri.txt`** | **8/8** | held out: frozen the same way (sha256 `04099779…`, weights `eee773b0…`) |
@@ -153,7 +153,6 @@ These are tracked in [#2158](https://github.com/cybersicilian/exilecraft/issues/
 - **Reported speech without a complementizer**, participle phrases ("bells not yet cast", "left the cant uncut"),
   infinitives, and "Here lies X, …" with apposition.
 - **"There is a grave under the oak"**: a subject after a place in a verbless clause.
-- **A name as an owner without a genitive ending** (Urun "Einhar ruk", Einhar's oak).
 - **Coordinated noun phrases with one shared case.** A bare "X and Y" takes one role (Varr "Har ta hrein", the
   king and the queen), but with a case only on the last conjunct, the words come back right only when the round
   trip doesn't depend on the case. A coordinated subject in the present doesn't yet take plural agreement.

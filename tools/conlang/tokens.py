@@ -83,15 +83,20 @@ def sentences(V: Vocab, text: str) -> list[list[Token]]:
     """English text to token rows, a BOS first in each; the language's fixed names become slots."""
     s = V.spec
     names: list[str] = []
+    owners: set[int] = set()  # "the Order's hall": a fixed name with 's owns, in the genitive
 
     def hold(m: re.Match) -> str:
-        names.append(s.names[m.group(0)])
+        names.append(s.names[m.group(1)])
+        if m.group(2):
+            owners.add(len(names) - 1)
         return f"\u0001{len(names) - 1}\u0001"
 
     keys = sorted(s.names, key=len, reverse=True)
     if keys:
-        text = re.sub("|".join(r"\b" + re.escape(k) + r"\b" for k in keys), hold, text)
-    return [_sentence(V, x.strip(), names) for x in re.split(r"(?<=[.!?;:])\s+|\n+", text.strip()) if x.strip()]
+        alts = "|".join(r"\b" + re.escape(k) + r"\b" for k in keys)
+        text = re.sub(f"({alts})('s\\b|(?<=s)'(?![A-Za-z]))?", hold, text)
+    return [_sentence(V, x.strip(), names, owners) for x in re.split(r"(?<=[.!?;:])\s+|\n+", text.strip())
+            if x.strip()]
 
 
 def comma_relatives(ws: list[Word]) -> list[Word]:
@@ -110,14 +115,15 @@ def comma_relatives(ws: list[Word]) -> list[Word]:
     return out
 
 
-def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
+def _sentence(V: Vocab, sent: str, names: list[str], owners: set[int] | frozenset[int] = frozenset()) -> list[Token]:
     s = V.spec
     known = lambda sec, w: s.known(sec, w) or (sec in CLOSED and w in CLOSED[sec] and sec != "adverbs")  # noqa: E731
     raw = TOKEN.findall(sent)
     ws: list[Word] = []
     for i, t in enumerate(raw):
         if t.startswith("\u0001"):
-            ws.append(Word(t, t, t, {"name"}, name=names[int(t.strip("\u0001"))]))
+            k = int(t.strip("\u0001"))
+            ws.append(Word(t, t, t, {"name"}, {"gen"} if k in owners else set(), name=names[k]))
         elif re.match(r"[A-Za-z\d]", t):
             prev = raw[i - 1] if i else ""
             ws.append(classify(t, i == 0 or prev in '"“(—-', known))
@@ -182,7 +188,7 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
             lx.add("slotword")
             if "name" in pos or w.name:
                 lx.add("name")
-                t.slot_text = w.name or w.text.removesuffix("'s")
+                t.slot_text = w.name or w.text.removesuffix("'s").removesuffix("'")
             elif "num" in pos and w.value is not None:
                 t.slot_text = W.number(s, w.value)
             elif "ord" in w.feats and w.value is not None:

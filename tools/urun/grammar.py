@@ -79,6 +79,8 @@ class Translator:
         if not w.pos:
             if text[0].isupper() and not (first and low in self.u.coined):  # a coined word may open a sentence
                 w.pos.add("name")
+                if low.endswith(("'s", "s'")):  # "Einhar's oak": a name owns in the genitive (Einharun ruk)
+                    w.feats.add("gen")
                 self.unknown.discard(low)
                 return w
             elif low.endswith("ly"):
