@@ -16,7 +16,6 @@
   "farming.terracing": "no terrace cut that holds paddy water yet (#2421)",
   "farming.mutation_sense": "the Ledger has no Breeding page to list mutation conditions on yet; it opens one more condition there (#1012)",
   "farming.seed_vault": "seeds don't spoil anywhere yet and there is no seed vault block; seed packets already keep a line (#3036)",
-  "farming.geneweaver": "genomes carry no gene lock yet, and Breeding.offspring has nothing to pass one through; animals wait on livestock genomes (#3037, #316)",
   "farming.smudge_pots": "fruit trees are Dynamic Trees species; flowering, shaking and topworking hook compat/TreeWork (#1818)",
   "farming.topworking": "fruit trees are Dynamic Trees species; flowering, shaking and topworking hook compat/TreeWork (#1818)",
   "farming.twin_graft": "fruit trees are Dynamic Trees species; flowering, shaking and topworking hook compat/TreeWork (#1818)",

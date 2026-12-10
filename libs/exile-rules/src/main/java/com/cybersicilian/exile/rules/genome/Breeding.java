@@ -40,7 +40,9 @@ public final class Breeding {
 
     /**
      * One child of the cross. It is the mother's species; a named line passes on only when both parents are of it
-     * (a line crossed with an outsider is a new, unnamed line). Selfing is {@code offspring(set, g, g, r)}.
+     * (a line crossed with an outsider is a new, unnamed line). Selfing is {@code offspring(set, g, g, r)}. A locked
+     * gene (Geneweaver, #3037) passes on unchanged: the child takes the locking parent's pair for it, the mother's
+     * lock first, and keeps the lock.
      */
     public static Genome offspring(GeneSet set, Genome mother, Genome father, RandomGenerator random) {
         Objects.requireNonNull(random, "random");
@@ -52,7 +54,10 @@ public final class Breeding {
             String fromFather = random.nextBoolean() ? f.first() : f.second();
             child.put(g.id(), AllelePair.of(fromMother, fromFather));
         }
+        Genome locker = mother.locked().isPresent() ? mother : father;
+        java.util.Optional<String> lock = locker.locked();
+        for (Gene g : set.genes()) if (lock.isPresent() && g.id().equals(lock.get())) child.put(g.id(), set.pair(locker, g));
         boolean sameLine = mother.line().isPresent() && mother.line().equals(father.line());
-        return new Genome(mother.species(), child, sameLine ? mother.line() : java.util.Optional.empty());
+        return new Genome(mother.species(), child, sameLine ? mother.line() : java.util.Optional.empty(), lock);
     }
 }

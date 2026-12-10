@@ -32,12 +32,19 @@ public final class BreedersLoupe extends Item {
         super(properties.stacksTo(1));
     }
 
+    /** Geneweaver (#3037): crouch and use the loupe on a planted crop to lock one gene, the next each time. */
+    static final String GENEWEAVER = "farming.geneweaver";
+
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         BlockState state = ctx.getLevel().getBlockState(ctx.getClickedPos());
         if (!CropGenetics.bred(ctx.getLevel(), state)) return InteractionResult.PASS;
         if (ctx.getLevel() instanceof ServerLevel level && ctx.getPlayer() instanceof ServerPlayer p) {
             Optional<Genome> g = CropGenetics.genomeAt(level, ctx.getClickedPos(), state);
+            if (p.isShiftKeyDown() && ExileSkills.has(p, GENEWEAVER) && com.cybersicilian.exile_core.event.NicheActs.real(p)) {
+                CropGenetics.set(level).ifPresent(set -> g.ifPresent(genome -> lockNext(level, ctx, p, set, genome)));
+                return InteractionResult.SUCCESS;
+            }
             CropGenetics.set(level).ifPresent(set -> g.ifPresent(genome -> tell(p, set, genome, state.getBlock().getName())));
         }
         return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
@@ -58,6 +65,16 @@ public final class BreedersLoupe extends Item {
         if (player instanceof ServerPlayer p)
             CropGenetics.set(level).ifPresent(set -> tell(p, set, g.get(), other.getHoverName()));
         return InteractionResultHolder.sidedSuccess(loupe, level.isClientSide);
+    }
+
+    /** Locks the gene after the one locked now, in the set's order; past the last, the crop is unlocked. */
+    private static void lockNext(ServerLevel level, UseOnContext ctx, ServerPlayer p, GeneSet set, Genome genome) {
+        List<String> ids = set.genes().stream().map(com.cybersicilian.exile.rules.genome.Gene::id).toList();
+        int at = genome.locked().map(ids::indexOf).orElse(-1);
+        String next = at + 1 < ids.size() ? ids.get(at + 1) : null;
+        PlantedGenes.put(level, ctx.getClickedPos(), genome.lock(next));
+        Cue.read(p, List.of(next == null ? Component.translatable("exile_genomics.loupe.unlocked")
+                : Component.translatable("exile_genomics.loupe.locked", Component.translatable("exile_genomics.gene." + next))));
     }
 
     static void tell(ServerPlayer p, GeneSet set, Genome genome, Component what) {

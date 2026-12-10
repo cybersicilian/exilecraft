@@ -1,6 +1,8 @@
 {
   "item.exile_genomics.breeders_loupe": "Breeder's Loupe",
   "exile_genomics.loupe.reading": "Through the loupe: %s",
+  "exile_genomics.loupe.locked": "Locked: %s. Every cross of this plant keeps it.",
+  "exile_genomics.loupe.unlocked": "No gene locked.",
   "exile_genomics.line": "Line: %s",
   "exile_genomics.carries": " (carries %s)",
   "exile_genomics.true_bred": "True-bred: its own seed comes up the same",

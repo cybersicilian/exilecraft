@@ -132,4 +132,22 @@ class GenomeTest {
         assertThrows(IllegalArgumentException.class, () -> new Gene("g", List.of(Allele.plain("a", 0), Allele.plain("a", 1))));
         assertThrows(IllegalArgumentException.class, () -> new GeneSet("k", List.of(YIELD, YIELD), Map.of()));
     }
+
+    @Test
+    void aLockedGenePassesOnUnchanged() {
+        // #3037 Geneweaver: a hybrid locked on yield always gives its own yield pair, whatever the other parent.
+        Genome locked = new Genome("minecraft:wheat", Map.of("yield", AllelePair.of("bountiful", "meagre"),
+                "growth", AllelePair.of("brisk", "steady"))).lock("yield");
+        Genome other = line("fair", "steady", "tender");
+        SplittableRandom r = new SplittableRandom(7);
+        for (int i = 0; i < 200; i++) {
+            Genome kid = Breeding.offspring(CROPS, locked, other, r);
+            assertEquals(AllelePair.of("bountiful", "meagre"), CROPS.pair(kid, YIELD));
+            assertEquals(Optional.of("yield"), kid.locked());
+            Genome back = Breeding.offspring(CROPS, other, locked, r);   // the father's lock holds too
+            assertEquals(AllelePair.of("bountiful", "meagre"), CROPS.pair(back, YIELD));
+        }
+        assertEquals(Optional.empty(), locked.lock(null).locked());
+        assertEquals(Optional.empty(), CROPS.clean(locked.lock("no_such_gene")).locked());
+    }
 }

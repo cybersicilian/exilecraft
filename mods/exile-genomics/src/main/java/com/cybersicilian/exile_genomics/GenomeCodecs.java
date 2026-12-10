@@ -28,7 +28,8 @@ public final class GenomeCodecs {
     public static final Codec<Genome> GENOME = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("species").forGetter(Genome::species),
             Codec.unboundedMap(Codec.STRING, PAIR).fieldOf("genes").forGetter(Genome::genes),
-            Codec.STRING.optionalFieldOf("line").forGetter(Genome::line)
+            Codec.STRING.optionalFieldOf("line").forGetter(Genome::line),
+            Codec.STRING.optionalFieldOf("locked").forGetter(Genome::locked)   // Geneweaver's lock (#3037)
     ).apply(i, Genome::new));
 
     public static final StreamCodec<ByteBuf, Genome> GENOME_STREAM = ByteBufCodecs.fromCodec(GENOME);

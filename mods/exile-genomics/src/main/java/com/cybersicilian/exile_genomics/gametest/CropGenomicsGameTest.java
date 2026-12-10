@@ -123,6 +123,32 @@ public final class CropGenomicsGameTest {
         h.succeed();
     }
 
+    /** Geneweaver (#3037): a crop locked on yield, beside another line, gives seed that keeps its own yield and lock. */
+    @GameTest(template = "empty")
+    public static void aLockedGeneSurvivesTheCross(GameTestHelper h) {
+        Genome locked = new Genome("minecraft:wheat", Map.of("yield", AllelePair.of("bountiful", "meagre"),
+                "growth", AllelePair.twice("steady"), "hardiness", AllelePair.twice("tender"),
+                "flavor", AllelePair.twice("bland"))).lock("yield");
+        BlockPos a = ripe(h, new BlockPos(1, 2, 1), Blocks.WHEAT, locked);
+        ripe(h, new BlockPos(2, 2, 1), Blocks.WHEAT, line("minecraft:wheat", "fair", "brisk", "frost_hardy"));
+        int seeds = 0;
+        for (int tries = 0; tries < 10 && seeds == 0; tries++) {
+            PlantedGenes.put(h.getLevel(), a, locked);
+            for (ItemStack s : drops(h, a)) {
+                if (!s.is(Items.WHEAT_SEEDS)) continue;
+                seeds += s.getCount();
+                Optional<Genome> g = CropGenetics.seedGenome(s);
+                if (g.isEmpty() || !AllelePair.of("bountiful", "meagre").equals(g.get().genes().get("yield"))
+                        || !g.get().locked().equals(Optional.of("yield"))) {
+                    h.fail("each seed should keep the locked yield pair and its lock, got " + g);
+                    return;
+                }
+            }
+        }
+        if (seeds == 0) h.fail("ripe wheat dropped no seed in ten harvests");
+        else h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void aClonalCropComesUpAsItself(GameTestHelper h) {
         Genome spud = line("minecraft:potatoes", "bountiful", "brisk", "tender");

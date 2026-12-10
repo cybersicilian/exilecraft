@@ -76,6 +76,6 @@ public record GeneSet(String kind, List<Gene> genes, Map<String, Double> vigor) 
     public Genome clean(Genome genome) {
         Map<String, AllelePair> m = new HashMap<>();
         for (Gene g : genes) m.put(g.id(), pair(genome, g));
-        return new Genome(genome.species(), m, genome.line());
+        return new Genome(genome.species(), m, genome.line(), genome.locked().filter(l -> genes.stream().anyMatch(g -> g.id().equals(l))));
     }
 }
