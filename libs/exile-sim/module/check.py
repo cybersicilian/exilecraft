@@ -1,5 +1,6 @@
 """Holds a running module (./local.sh) to what #1755 asks of it: a world's history and sites, a season turned, a deed
-that counts once, a rewind, and worlds no one else can see. The history must be the golden one, event by event."""
+that counts once, a rewind, and worlds no one else can see. The history must be the golden one, event by event. Then
+the sim core's promises (#2327): the contract it publishes and speaks, and a season turned on the economy's towns."""
 import gzip, json, os, time, urllib.error, urllib.request
 
 URL, DB = os.environ["EXILE_SIM_URL"], os.environ["EXILE_SIM_DB"]
@@ -53,6 +54,20 @@ with gzip.open(GOLDEN, "rt") as f:
 spec = {"config": start["config"], "lands": start["world"]["lands"], "quotas": start["quotas"], "gap": 3,
         "turns": len(golden), "starfall": None}
 a, b = Caller(), Caller()
+
+# The contract with the game (docs/spacetime.md § The contract): one row, and `speak` refuses a game it does not serve.
+contract = a.rows("sim_contract")
+assert len(contract) == 1, contract
+newest, oldest = contract[0]["contract"], contract[0]["oldest"]
+systems = {s["name"]: s for s in json.loads(contract[0]["systems"])}
+assert {"history", "realm", "seasons", "economy", "factory"} <= systems.keys(), sorted(systems)
+assert "turn" in systems["realm"]["calls"] and "econ_push" in systems["economy"]["calls"], systems
+a.ok("speak", newest)
+a.ok("speak", oldest)
+assert "update the database" in a.refused("speak", newest + 1)
+if oldest > 0:
+    assert "update the game" in a.refused("speak", oldest - 1)
+print(f"the contract: {newest}, serving games from {oldest}, {len(systems)} systems")
 
 t = time.time()
 a.ok("create_world", "wake", json.dumps(spec))
@@ -112,6 +127,34 @@ print("too old a save:", a.refused("open", wid, n))
 print("a save ahead of the ledger:", a.refused("open", wid, n + 99))
 a.ok("open", wid, n + 5)
 
+# A season on the economy's towns (#1845): the sample economy's towns all stand in one land, and that land's seat then
+# holds the economy's people. The land is one with no realm town when there is one (the seat is then the economy's
+# own); otherwise the one whose seat differs most from the economy, so the check tells the two apart.
+sample = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "view", "economy-sample.json")).read()
+economy = json.loads(sample)
+people = sum(t["population"] for t in economy["towns"])
+towns = json.loads(a.rows("my_ledgers")[0]["view"])["towns"]
+seats = {}
+for t in towns:  # a land's seat is its largest town, the lowest id on a tie (`realm_towns::overlay`)
+    s = seats.get(t["land"]["v"])
+    if s is None or (t["population"], -t["id"]["v"]) > (s["population"], -s["id"]["v"]):
+        seats[t["land"]["v"]] = t
+land = min((l["id"]["v"] for l in spec["lands"]),
+           key=lambda l: (l in seats, -abs(seats[l]["population"] - people) if l in seats else 0))
+seat = seats[land]["id"]["v"] if land in seats else max(t["id"]["v"] for t in towns) + 1
+a.ok("econ_push", "realm-economy", sample)
+on_economy = json.dumps({"economy": "realm-economy", "lands": {t["id"]: land for t in economy["towns"]}})
+a.ok("turn", wid, n + 6, on_economy)
+assert a.rows("my_worlds")[0]["turn"] == n + 6
+ours = [w["id"] for w in a.rows("econ_world") if w["name"] == "realm-economy"]
+assert len(ours) == 1, ours
+held = sum(t["population"] for t in a.rows("econ_town") if t["world"] == ours[0])
+town = next((t for t in json.loads(a.rows("my_ledgers")[0]["view"])["towns"] if t["id"]["v"] == seat), None)
+assert town is not None, f"land {land}'s seat {seat} is not in the view after the season (sacked?)"
+# The season moves the seat a little after the overlay (growth, its dead, a flood), and the economy bears the same.
+assert abs(town["population"] - held) <= 3 + held // 10, (town, held)
+print(f"a season on the economy: land {land}'s seat {seat} holds {town['population']} (the economy's towns: {held})")
+
 # Someone else sees nothing and changes nothing.
 assert b.rows("my_worlds") == b.rows("my_ledgers") == b.rows("my_seasons") == []
 for reducer, *args in [("turn", wid, n + 6, ""), ("open", wid, n), ("look", wid, 1, 2), ("do_deed", wid, "x", order)]:
@@ -137,7 +180,6 @@ assert any(w["name"] == "gated" for w in d.rows("my_worlds"))
 print("the gate: refused without the key, let in with it")
 
 # The economy lives in the same database (one per server) and its new worlds pass the same gate.
-sample = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "view", "economy-sample.json")).read()
 name = json.loads(sample)["world"]
 e = Caller()
 assert "not admitted" in e.refused("econ_push", name, sample)
