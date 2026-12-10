@@ -45,6 +45,7 @@
     "CookingPotMealMixin",
     "StoveMealMixin",
     "StockpotBotchMixin",
+    "PotOilBottleMixin",
     "FluidStackBatchMixin",
     "FluidTankBatchMixin",
     "CreateEmptyingBatchMixin",

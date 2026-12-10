@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "culturaldelights:cooking_oil",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:oil",
+      "required": false
+    }
+  ]
+}
