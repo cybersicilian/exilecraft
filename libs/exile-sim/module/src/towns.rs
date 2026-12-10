@@ -29,16 +29,11 @@ pub fn on_economy(report: &str) -> bool {
     report.trim_start().starts_with('{') && report.contains("\"economy\"")
 }
 
-/// The economy's towns that stand in a land, as the realm reads them. The economy is the caller's world of that name,
-/// or the only one of that name (the economy's rows are public); none, or several and none the caller's, is refused.
+/// The economy's towns that stand in a land, as the realm reads them. The economy is the caller's own world of that
+/// name: a world has one identity for its history and its economy (#2320), so no other identity's economy is read.
 pub fn held(ctx: &ReducerContext, r: &EconomyReport) -> Result<Vec<Held>, String> {
-    let named: Vec<_> = ctx.db.econ_world().iter().filter(|w| w.name == r.economy).collect();
-    let w = match named.iter().find(|w| w.owner == ctx.sender()) {
-        Some(w) => w,
-        None if named.len() == 1 => &named[0],
-        None if named.is_empty() => return Err(format!("no economy named {}: push it first", r.economy)),
-        None => return Err(format!("{} economies are named {}; push it as this identity", named.len(), r.economy)),
-    };
+    let w = ctx.db.econ_world().key().find(crate::econ::key(ctx, &r.economy))
+        .ok_or_else(|| format!("no economy named {} for this world: push it first", r.economy))?;
     let food: BTreeSet<String> = ctx.db.econ_good().world().filter(w.id).filter(|g| g.food).map(|g| g.good).collect();
     let mut stores: BTreeMap<String, f64> = BTreeMap::new();
     for m in ctx.db.econ_market().world().filter(w.id).filter(|m| food.contains(&m.good)) {

@@ -33,6 +33,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 public final class SimSetup {
     private static final long RETRY_MS = 1_000;
+    /** How long a link waits for the world's identity to be made before trying again on its next round. */
+    private static final long IDENTITY_WAIT_MS = 20_000;
     /** The key file in the game directory: never in config/ or the pack. */
     public static final String KEY_FILE = "exile-sim.key";
     private static final ModConfigSpec.ConfigValue<String> URL;
@@ -48,7 +50,7 @@ public final class SimSetup {
         SPEC = b.build();
     }
 
-    private static SimClient live;
+    private static volatile SimClient live;
 
     private SimSetup() {
     }
@@ -98,6 +100,17 @@ public final class SimSetup {
         DATABASE.set(t.database());
         SPEC.save();
         start(server);
+    }
+
+    /**
+     * The world's one identity in its database (#2320): the realm's token, kept in the overworld's save, which the
+     * economy (Commons {@code EconomyLink}) and the factory lines (Compat {@code ManifoldKeeper}) speak as too, so the
+     * database joins the world's rows by owner. Made now when the world has none. Blocks: never on the server thread.
+     * Blank with no database, or while it is out of reach.
+     */
+    public static String identity() {
+        SimClient l = live;
+        return l == null ? "" : l.identity(IDENTITY_WAIT_MS);
     }
 
     /** Whether the history link is running on this server. */

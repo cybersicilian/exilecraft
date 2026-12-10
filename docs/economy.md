@@ -167,12 +167,16 @@ redraws as their rows change, every five seconds while the clock runs.
   - `econ_driver`, `econ_road`, `econ_caravan` (on the road, and arrived today);
   - `econ_price`: 60 days of prices for the lines over time.
 
-  Only the identity that pushed a world shapes it; only the clock runs it.
+  Only the identity that pushed a world shapes it; only the clock runs it. That identity is the world's one identity,
+  the realm's history's too (#2320): Exile Core's `SimSetup.identity()` hands its token to the economy and the factory
+  lines, so the realm reads its economy by owner.
 - **Reducers.**
   - `econ_push(name, snapshot)`: the game's shape of its world.
   - `econ_beat(name, time)`: the game's clock.
   - `econ_sync(name, deltas)`: what players changed.
   - `econ_forget(name)`.
+  - `econ_rekey(name, to)`: moves the caller's world, whole, to identity `to`; once, for an economy pushed under its
+    own identity before #2320.
   - `econ_tick`: the scheduled clock.
 
 The page is `libs/exile-sim/view/economy.html`. It needs no build: its link, `js/economy-live.js`, is built from

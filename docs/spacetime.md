@@ -167,8 +167,8 @@ empty report: the game says only which land each town stands in (`RealmTrade.lan
 module reads each town's people, treasury, mood, how well its people were fed and the days its food stores last from
 the economy's rows, lays them over each land's seat town (`simcore::realm_towns::overlay`: summed per land, by head
 for shares; a land with a Commons town and no realm town gets one), and runs the season as the history does, so lands
-without a Commons town keep growing by the history's rules. An economy not in the database turns on the stand-ins, as
-before, rather than stall the realm. The other way (the realm's losses reaching the economy's towns) is #2321.
+without a Commons town keep growing by the history's rules. The economy is the caller's own world of that name (one identity per world, #2320). An economy not in the database
+turns on the stand-ins, as before, rather than stall the realm. The other way (the realm's losses reaching the economy's towns) is #2321.
 
 ### Inventory and migration order
 
@@ -194,8 +194,10 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | Via Romana travellers | Legends `RoadsManager` | daily plan, walkers near players | the walkers | no | not yet: the plan could ride with #2326 |
 | Weather hazards, pollution emitters, raids, invasions, wanderers, vermin, toll posts, hamlet raising | Core, Legends | ticks | **yes**: they place blocks and entities near players | no | stay in the sandbox; at most their slow ledgers (pollution decay, herd pressure) move |
 
-Foundations still open: one identity per world across systems (#2320, which
-#2322 needs), live module checks (#2327), the JSON WebSocket transport (#1755).
+One identity per world (#2320): Exile Core's `SimSetup.identity()` hands every system of a world the realm's token
+(made on first ask, kept in the overworld's save), so the economy and factory lines are owned by the same identity as
+the history and the realm finds its economy by key, not by name; an economy pushed under its own identity before that
+moves once with `econ_rekey`. Foundations still open: live module checks (#2327), the JSON WebSocket transport (#1755).
 
 ## Phases
 

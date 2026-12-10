@@ -50,7 +50,7 @@ pub const SYSTEMS: &[System] = &[
         reads: &["my_ledgers", "my_seasons"], rules: "realm::turn",
     },
     System {
-        name: "economy", driver: Driver::Clock, every: 100, calls: &["econ_push", "econ_beat", "econ_sync", "econ_forget"],
+        name: "economy", driver: Driver::Clock, every: 100, calls: &["econ_push", "econ_beat", "econ_sync", "econ_forget", "econ_rekey"],
         reads: &["econ_world", "econ_town", "econ_market", "econ_person", "econ_caravan", "econ_price"],
         rules: "econ::life",
     },

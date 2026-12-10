@@ -17,7 +17,7 @@ use exile_sim_rules::simcore::clock::{Move, Pace, TICKS_PER_SECOND};
 use factory::factory_line;
 use rows::*;
 use serde::Deserialize;
-use spacetimedb::{ReducerContext, ScheduleAt, Table, TimeDuration, reducer};
+use spacetimedb::{Identity, ReducerContext, ScheduleAt, Table, TimeDuration, reducer};
 use std::collections::BTreeMap;
 
 /// How the economy's time follows the game's: the sim core's one clock model (`simcore::clock`), tested there.
@@ -37,8 +37,14 @@ fn start_clock(ctx: &ReducerContext) {
     }
 }
 
-fn key(ctx: &ReducerContext, name: &str) -> String {
-    format!("{}:{name}", ctx.sender().to_hex())
+/// A world's key: its owner's identity (hex) and its name. One identity per world (#2320): the realm's history and
+/// its economy are the same caller's, so the realm finds its economy by this key.
+pub(crate) fn key(ctx: &ReducerContext, name: &str) -> String {
+    owned(ctx.sender(), name)
+}
+
+fn owned(owner: Identity, name: &str) -> String {
+    format!("{}:{name}", owner.to_hex())
 }
 
 /// The game's world as it stands (Exile Commons `EconomyView` JSON, version 1): its shape, and its clock. A world new
@@ -133,6 +139,22 @@ pub fn econ_lose(ctx: &ReducerContext, name: String, caravan: u64, cargo: f64) -
     if !c.arrived {
         ctx.db.econ_caravan().id().update(EconCaravan { cargo: life::lose(c.cargo, cargo), ..c });
     }
+    Ok(())
+}
+
+/// Hands the caller's world of that name, whole, to the identity `to` (hex): its towns, people, caravans and factory
+/// lines go with it, keyed by the world's id. One identity per world (#2320): a game whose economy had an identity of
+/// its own calls this once, as that old identity, to move the world under the world's one identity. Refused when `to`
+/// already has a world of that name.
+#[reducer]
+pub fn econ_rekey(ctx: &ReducerContext, name: String, to: String) -> Result<(), String> {
+    let w = ctx.db.econ_world().key().find(key(ctx, &name)).ok_or("no such world")?;
+    let to = Identity::from_hex(to.trim()).map_err(|e| format!("not an identity: {e}"))?;
+    let key = owned(to, &name);
+    if ctx.db.econ_world().key().find(&key).is_some() {
+        return Err(format!("{to} already has a world named {name}"));
+    }
+    ctx.db.econ_world().id().update(EconWorld { key, owner: to, ..w });
     Ok(())
 }
 

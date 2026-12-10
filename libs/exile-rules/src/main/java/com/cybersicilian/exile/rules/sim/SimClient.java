@@ -110,6 +110,8 @@ public final class SimClient implements SimService, AutoCloseable {
      * the ask is kept here until a sleep sees it.
      */
     private boolean poked;
+    /** Someone asked for the world's identity ({@link #identity}): the wire opens for it even with no world asked for. */
+    private boolean wanted;
 
     // The worker's own.
     private SimWire wire;
@@ -210,6 +212,28 @@ public final class SimClient implements SimService, AutoCloseable {
         return new Save(token, taken, outbox);
     }
 
+    /**
+     * The world's one identity in its database (#2320): the token its realm speaks as, which every other system of the
+     * world (the economy, the factory lines) uses too, so the database can join a world's rows by owner. Made now when
+     * the world has none yet. Blocks up to {@code waitMs}, so never on a game thread; blank when the database stayed
+     * out of reach. A secret, like the save's: never logged.
+     */
+    public synchronized String identity(long waitMs) {
+        if (token.isEmpty()) {
+            wanted = true;
+            poke();
+        }
+        long end = System.nanoTime() + waitMs * 1_000_000L;
+        try {
+            for (long left = waitMs; token.isEmpty() && !closed && left > 0; left = (end - System.nanoTime()) / 1_000_000L) {
+                wait(left);
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return token;
+    }
+
     @Override
     public void close() {
         synchronized (this) {
@@ -307,12 +331,13 @@ public final class SimClient implements SimService, AutoCloseable {
         if (wire == null) {
             String t;
             synchronized (this) {
-                if (token.isEmpty() && spec == null) return Long.MAX_VALUE;
+                if (token.isEmpty() && spec == null && !wanted) return Long.MAX_VALUE;
                 t = token;
             }
             wire = wires.open(t);
             synchronized (this) {
                 token = wire.token();
+                notifyAll();   // whoever waits on identity()
             }
         }
         if (!spoken) {

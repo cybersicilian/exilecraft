@@ -127,6 +127,20 @@ class SimClientTest {
     }
 
     @Test
+    void theWorldsIdentityIsMadeForWhoeverAsksBeforeAnyHistory() {
+        SimClient c = client(Save.NEW);
+        assertEquals("secret", c.identity(20_000), "the economy's link asks before the realm makes a world (#2320)");
+        assertEquals(new Save("secret", -1, List.of()), c.save(), "kept in the save, for every system of the world");
+        assertEquals(0, ledger.worlds);
+    }
+
+    @Test
+    void anIdentityOutOfReachIsBlank() {
+        cut.set(true);
+        assertEquals("", client(Save.NEW).identity(50));
+    }
+
+    @Test
     void aWorldIsMadeAndItsSeasonsTurn() {
         SimClient c = made();
         assertEquals("secret", c.save().token());

@@ -45,9 +45,11 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  *
  * <p>The database is the server's own world database, {@code exile-<uuid>}, which also holds its worlds' history: Exile
  * Core's {@link SimSetup#target()} names it, and with none named the economy runs here. A world new to it needs the
- * server's key ({@link SimSetup#key()}), shown with {@code admit} once a link is made. Each world keeps
- * {@code <world>/exile/economy-link.json}: {@code live} (true; false stops it) and the identity's token, made on the
- * first push. Whoever has the token writes that world.
+ * server's key ({@link SimSetup#key()}), shown with {@code admit} once a link is made. The economy speaks as the
+ * world's one identity, the realm's ({@link SimSetup#identity()}, #2320), so the database joins the world's realm,
+ * economy and factory rows by owner; whoever has the world's save writes that world. Each world keeps
+ * {@code <world>/exile/economy-link.json}: {@code live} (true; false stops it), and {@code token}, the economy's own
+ * identity from before #2320, whose world moves to the world's identity on the first link ({@code econ_rekey}).
  */
 @EventBusSubscriber(modid = ExileCommons.MOD_ID)
 public final class EconomyLink {
@@ -81,6 +83,7 @@ public final class EconomyLink {
     /** What {@code economy-link.json} holds. */
     static final class Settings {
         boolean live = true;
+        /** The economy's own identity from before #2320; blank once its world has moved to the world's identity. */
         String token = "";
     }
 
@@ -156,7 +159,7 @@ public final class EconomyLink {
                 shape.remove("time");
                 int hash = shape.toString().hashCode();
                 String json = snapshot.toString();
-                SpacetimeLink l = link(at, s, file);
+                SpacetimeLink l = link(at, s, file, name);
                 if (!caughtUp) onLink(server, l, key(l.token(), name));
                 if (!deltas.equals("{}")) l.call("econ_sync", List.of(name, deltas));
                 String refused = hash != lastSent ? l.call("econ_push", List.of(name, json)).refusal()
@@ -256,11 +259,16 @@ public final class EconomyLink {
 
     /** The world's key in the database: the identity's hex (from the token's claims) and the world's name. */
     static String key(String token, String name) {
+        return hex(token) + ":" + name;
+    }
+
+    /** The identity a token stands for, as lower-case hex (from the token's claims). */
+    static String hex(String token) {
         String[] parts = token.split("\\.");
         if (parts.length < 2) throw new IllegalStateException("not a SpacetimeDB token");
         String claims = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
         JsonObject o = GSON.fromJson(claims, JsonObject.class);
-        return o.get("hex_identity").getAsString().toLowerCase(Locale.ROOT) + ":" + name;
+        return o.get("hex_identity").getAsString().toLowerCase(Locale.ROOT);
     }
 
     private static Settings settings(Path file) throws IOException {
@@ -275,14 +283,12 @@ public final class EconomyLink {
         return s;
     }
 
-    private static SpacetimeLink link(SimSetup.Target at, Settings s, Path file) throws IOException {
+    private static SpacetimeLink link(SimSetup.Target at, Settings s, Path file, String name) throws IOException {
         SpacetimeLink l = link;
         if (l != null) return l;
-        l = new SpacetimeLink(at.url(), at.database(), s.token == null ? "" : s.token);
-        if (!l.token().equals(s.token)) {
-            s.token = l.token();
-            save(file, s);
-        }
+        String token = SimSetup.identity();
+        if (token.isEmpty()) throw new IOException("the world has no identity in its database yet");
+        l = new SpacetimeLink(at.url(), at.database(), token);
         Optional<String> no = SimContract.speak(l);   // once a link: a refusal stands the economy down here (#2319)
         if (no.isPresent()) {
             refused = no.get();
@@ -294,8 +300,30 @@ public final class EconomyLink {
             String gate = l.call("admit", List.of(key)).refusal();
             if (!gate.isEmpty()) throw new IOException("the database refused the server's key: " + gate);
         }
+        try {
+            rekey(at, s, file, name, token);
+        } catch (IOException | RuntimeException e) {
+            l.close();
+            throw e;
+        }
         link = l;
         return l;
+    }
+
+    /**
+     * Once (#2320): a world pushed under the economy's own identity, from before the world had one identity, moves whole
+     * to the world's ({@code econ_rekey}, called as the old identity), its people, stores, caravans and factory lines
+     * with it. A database too old to move it forgets it instead, and the next push brings the world in again from the
+     * game's figures. One never pushed has nothing to move.
+     */
+    private static void rekey(SimSetup.Target at, Settings s, Path file, String name, String token) throws IOException {
+        if (s.token == null || s.token.isBlank() || s.token.equals(token)) return;
+        try (SpacetimeLink old = new SpacetimeLink(at.url(), at.database(), s.token)) {
+            if (!old.call("econ_rekey", List.of(name, hex(token))).done()) old.call("econ_forget", List.of(name));
+        }
+        ExileCommons.LOG.info("Economy link: the world's economy now speaks as the world's identity");
+        s.token = "";
+        save(file, s);
     }
 
     private static void save(Path file, Settings s) throws IOException {

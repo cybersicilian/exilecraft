@@ -15,14 +15,11 @@ import io.github.stainlessstasis.manifold.rules.FactoryLine;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTestServer;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.level.storage.LevelResource;
 
 import java.io.IOException;
 import java.net.ConnectException;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
@@ -36,8 +33,8 @@ import org.slf4j.Logger;
 /**
  * Manifold's lines nobody is near, run in the server's SpacetimeDB database (#2216, #1757, docs/spacetime.md
  * § Automation's edge): the {@link LineHandOff.Keeper} that calls {@code factory_hand} and {@code factory_take} in the
- * same world the economy pushes ({@code EconomyLink} in Exile Commons, whose identity's token, in
- * {@code <world>/exile/economy-link.json}, it shares), and reads a taken line's {@code factory_store} rows back.
+ * same world the economy pushes ({@code EconomyLink} in Exile Commons), as the world's one identity
+ * ({@link SimSetup#identity()}, #2320), and reads a taken line's {@code factory_store} rows back.
  * Off the server thread, one call at a time; answers come back on the server thread. Installed while a server with a
  * database runs; GameTest servers keep their lines.
  */
@@ -148,7 +145,7 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
         return belt;
     }
 
-    /** Thrown when there is no identity yet: the economy has not pushed this world. */
+    /** Thrown when nothing was sent: the world has no identity yet, or the database refused the game's contract. */
     private static final class NoLink extends IOException {
         NoLink(String why) {
             super(why);
@@ -158,11 +155,9 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
     private SpacetimeLink link() throws IOException {
         if (link != null) return link;
         if (refused != null) throw new NoLink(refused);
-        Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
-        if (!Files.exists(file)) throw new NoLink("the economy has not linked this world yet");
-        JsonObject settings = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), JsonObject.class);
-        if (settings == null || !settings.has("token") || settings.get("token").isJsonNull()) throw new NoLink("no identity yet");
-        SpacetimeLink l = new SpacetimeLink(at.url(), at.database(), settings.get("token").getAsString());
+        String token = SimSetup.identity();
+        if (token.isEmpty()) throw new NoLink("the world has no identity in its database yet");
+        SpacetimeLink l = new SpacetimeLink(at.url(), at.database(), token);
         Optional<String> no = SimContract.speak(l);   // once a link (#2319)
         if (no.isPresent()) {
             refused = "the database does not serve this game: " + no.get();
