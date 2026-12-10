@@ -181,7 +181,13 @@ Refined by Ian's cards (2026-12-03):
   gone and she can't shoot web (`MatriarchBody.fangless`, `dry`).
 - **Drops and reveal (#2050):** Splinter Core, Shardglass 5 to 7 (it fills `c:gems/shardglass`, so the Tinkers
   material works) and the Fang at 20%; the reveal scene `splinter_matriarch_reveal` on her arrive clip's 120 ticks.
-  Every kill drops the repeat amounts for now (no first-kill table yet); Unbinding waits on Exile Tinkers.
+  First-kill and repeat tables (2026-12-09, #2050): Shardglass 9 / 5 to 7, the Fang 1 / 20%, a chipped Apotheosis gem
+  (`splinter_matriarch_gems`) 1 / 50%, coins 12 silver / 8 to 10 silver, all keyed on `boss/splinter_matriarch`
+  (`exile_frontier:first_kill`). Shardglass is now a Tinkers binding and plating material too (Act 2 plating: armour
+  2 / 5 / 4 / 1.5, no toughness), its trait **Unbinding** (`exile_tinkers:unbinding`, data): double damage to
+  `#exile_tinkers:tethers` (the Tolling Ring's bells, the Orrery's planets) and cobweb (`#exile_tinkers:silk`) cut at
+  once. Still to do: her pegs (plain entities, so a Tinkers damage module can't see them) and leashed mobs, and the
+  armour half (halving holds on the wearer), all code.
 - **Pluck, restring and ridges (#2048, 2026-12-09, uncompiled):** `MatriarchStrands`. *Pluck* (on her web, both
   phases; tried before a volley 40% of the time): she hooks the standing strand whose shadow passes within 8 blocks of
   her target; for 30 ticks it glows from her end outward, glitter falls under it and lies along its shadow, and its
@@ -196,7 +202,7 @@ Refined by Ian's cards (2026-12-03):
   within 48 blocks crumbles (it looks every 100 ticks), so the hollow clears after the fight. Drawn with vanilla
   amethyst for now, as her pegs are. Acts add PLUCK and RESTRING (events 83 and 84). GameTest:
   `snappedStrandLaysARidge`.
-- **Not yet:** arena rules, reset and Resonance modes (#2049); the peg's own model, the Dissonant gem and coins (#2050);
+- **Not yet:** arena rules, reset and Resonance modes (#2049); the peg's own model and the rest of Unbinding (#2050);
   phase three (Dissonant). Until #13 she is called by her egg or `/summon` and strings her web where she stands.
 
 ## Animations

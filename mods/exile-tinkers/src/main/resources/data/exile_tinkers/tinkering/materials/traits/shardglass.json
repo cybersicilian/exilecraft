@@ -1,4 +1,10 @@
 {
+  "default": [
+    {
+      "level": 1,
+      "name": "exile_tinkers:unbinding"
+    }
+  ],
   "perStat": {
     "exile_tinkers:crystal": [
       {

@@ -1,5 +1,30 @@
 {
   "stats": {
+    "tconstruct:binding": {},
+    "tconstruct:plating_boots": {
+      "armor": 1.5,
+      "durability": 210,
+      "toughness": 0.0
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 5.0,
+      "durability": 270,
+      "toughness": 0.0
+    },
+    "tconstruct:plating_helmet": {
+      "armor": 2.0,
+      "durability": 180,
+      "toughness": 0.0
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 4.0,
+      "durability": 250,
+      "toughness": 0.0
+    },
+    "tconstruct:plating_shield": {
+      "durability": 300,
+      "toughness": 0.0
+    },
     "exile_tinkers:crystal": {
       "capacity": 4,
       "draw": 1,

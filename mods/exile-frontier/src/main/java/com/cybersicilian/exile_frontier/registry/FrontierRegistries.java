@@ -595,7 +595,7 @@ public final class FrontierRegistries {
     /** Her boss core: it hums, and it opens the Harmonizer and the Shardglass parts. */
     public static final DeferredItem<Item> SPLINTER_CORE = ITEMS.registerItem("splinter_core", LoreItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
-    /** Shardglass, Act 2's Tinkers material ({@code c:gems/shardglass}); its Unbinding trait waits on Exile Tinkers. */
+    /** Shardglass, Act 2's Tinkers material ({@code c:gems/shardglass}): binding, plating and focus crystal; its trait is Exile Tinkers' Unbinding. */
     public static final DeferredItem<Item> SHARDGLASS = ITEMS.registerItem("shardglass", LoreItem::new, new Item.Properties());
     /** Her fang (the trophy): a Shardglass small-blade part with its own model, once Exile Tinkers takes it. */
     public static final DeferredItem<Item> SPLINTER_FANG = ITEMS.registerItem("splinter_fang", LoreItem::new,

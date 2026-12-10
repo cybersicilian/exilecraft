@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "exile_frontier:tolling_bell",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:orrery_planet",
+      "required": false
+    }
+  ]
+}

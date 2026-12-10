@@ -2,6 +2,7 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "name": "core",
       "rolls": 1,
       "entries": [
         {
@@ -11,7 +12,42 @@
       ]
     },
     {
+      "name": "shardglass_first",
       "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/splinter_matriarch"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:shardglass",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:constant",
+                "value": 9
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shardglass_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/splinter_matriarch"
+          }
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -30,8 +66,32 @@
       ]
     },
     {
+      "name": "fang_first",
       "rolls": 1,
       "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/splinter_matriarch"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:splinter_fang"
+        }
+      ]
+    },
+    {
+      "name": "fang_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/splinter_matriarch"
+          }
+        },
         {
           "condition": "minecraft:random_chance",
           "chance": 0.2
@@ -41,6 +101,87 @@
         {
           "type": "minecraft:item",
           "name": "exile_frontier:splinter_fang"
+        }
+      ]
+    },
+    {
+      "name": "gem_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/splinter_matriarch"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/splinter_matriarch_gems"
+        }
+      ]
+    },
+    {
+      "name": "gem_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/splinter_matriarch"
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/splinter_matriarch_gems"
+        }
+      ]
+    },
+    {
+      "name": "exile_coins",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/splinter_matriarch"
+        }
+      ],
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:constant",
+            "value": 1200
+          }
+        }
+      ]
+    },
+    {
+      "name": "exile_coins_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/splinter_matriarch"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 800,
+            "max": 1000
+          }
         }
       ]
     }
