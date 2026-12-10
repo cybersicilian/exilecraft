@@ -1,0 +1,16 @@
+[package]
+name = "annald"
+description = "The Annal daemon: one process per world, holding its log and answering calls over a local socket."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 6
+may = ["annal-det", "annal-store", "annal-proto"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }
+annal-proto = { path = "../annal-proto" }

@@ -174,7 +174,8 @@ laws it must tag. Tick boxes as you land work.
 ### U2 Daemon, protocol, Java client; dual-run ([#3166](https://github.com/cybersicilian/exilecraft/issues/3166), H, 4 weeks)
 - [x] `annal-proto` (`libs/annal/crates/annal-proto`): frames of canonical values with a 4-byte tag, 16 MiB limit refused before the body; calls, streamed parts in order, replies, cancel; a decoder for any cutting of the stream. It knows no socket.
 - [ ] The sockets themselves (Unix-domain, loopback TCP fallback) belong to `annald` and the clients.
-- [ ] `annald`: one process per world, runs today's rules (`libs/exile-sim/rules`) natively; sidecar mode started and stopped by the game or server.
+- [x] `annald` (`libs/annal/crates/annald`): one process per world, serving its log over a Unix socket (append, seal, head, streamed rows, snapshot, branch, checkout, audit, stop), a thread per connection, with a Rust client. Tested end to end: two clients, a re-roll over the wire, a restart.
+- [ ] Still to come in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): batched appends (each append waits for the disk, ~27 ms under load), the rules (`libs/exile-sim/rules`, needs Ian's word to build), sidecar start and stop, loopback TCP, reads by segment.
 - [ ] `annal-jvm`: the Java client, plus the in-process engine (Chicory) as fallback.
 - [ ] Identity: a signing key per world in the save; signed deed batches; owner token sees all, players nothing by default.
 - [ ] Migration step 1: export every SpacetimeDB table to an import bundle; the import makes a branch whose first events assert the imported state, with provenance.
@@ -270,7 +271,7 @@ campaign runs with no Exilecraft content.
 
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the O(change) snapshot update ([#3183](https://github.com/cybersicilian/exilecraft/issues/3183)), the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: belts, fluids and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), medium), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
-- Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2: `annald` serving the kernel over a Unix socket, then the Java client. Medium. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
+- Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): batched appends first, then the Java client. Medium. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
 - Blocked: U4 on U1-U3; everything after on U4.
@@ -279,6 +280,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: `annald` landed: the kernel over a Unix socket with a client; end-to-end test passes (1 test, 27 s: one disk sync per append).
 - 2026-12-10: U0's speed measured back to back at load ~20: about 4x-5x, stop rule not tripped. `annal-proto` landed (4 tests pass).
 - 2026-12-10: U1 retention landed: compaction with culling, audit, sweep, draft laws K9-K14. `cargo test -p annal-store`: 18 passed. The in-JVM digest was not re-run for this commit (the fixture's bytes are unchanged: its pinned digest still passes natively).
 - 2026-12-10: U3's Rust half landed: `manifold-core` with the fixed-point step, next-event stepping, the hand-over and fifty shared vectors. `cargo test`: 32 passed across the workspace. Built and run.

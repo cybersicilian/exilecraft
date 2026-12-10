@@ -32,6 +32,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "annald"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-proto",
+ "annal-store",
+]
+
+[[package]]
 name = "arrayvec"
 version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -49,3 +49,9 @@ Run one `cargo` at a time on the machine, once per task at the end (Ian, 2026-12
 that keeps one owner per line (`handover.rs`). `vectors/lines.txt` holds fifty lines before and after a run for any
 other implementation to reproduce; after a deliberate change of rules, rewrite it with
 `ANNAL_BLESS=1 cargo test -p manifold-core`.
+
+## The daemon
+
+`crates/annald` is one process per world: `annald LOG_FOLDER SOCKET_PATH` serves that world's log on a Unix socket
+until a client calls `daemon.stop`. The calls are listed at the top of `crates/annald/src/lib.rs`; the wire is
+`crates/annal-proto`. Keep the socket outside the log folder.
