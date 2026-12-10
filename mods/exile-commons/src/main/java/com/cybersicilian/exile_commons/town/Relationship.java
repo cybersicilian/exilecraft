@@ -20,9 +20,11 @@ public final class Relationship {
         /**
          * RAPPORT: a word only someone of the player's kind or calling could say (a dialogue tag's ask, once each).
          * IMPRESSED: saw the player work a skill at 99, with Overachiever's Humblebrag (once a day each, #2104).
+         * ATTENDED: saw the player stand with the town at a wedding or a funeral (once a gathering, #1902), a
+         * courting walk's worth.
          */
         TRADE(1), COURTED(3), RAPPORT(3), WORK_ORDER_DONE(8), LIKED_GIFT(5), DEFENDED_TOWN(10), RELIEF(12), DAILY_DRIFT(0),
-        BROKEN_ORDER(-10), THEFT(-25), PARTED(-30), HARMED(-40), TOWN_STARVED(-3), IMPRESSED(1);
+        BROKEN_ORDER(-10), THEFT(-25), PARTED(-30), HARMED(-40), TOWN_STARVED(-3), IMPRESSED(1), ATTENDED(3);
 
         public final int delta;
 

@@ -228,4 +228,38 @@ class FamilyRulesTest {
         assertFalse(tree.get(gran).orElseThrow().alive());
         assertEquals(List.of(kid, sib), tree.children(mum));
     }
+
+    @Test
+    void aCoupleOfThirtyDaysWedsOnceAndOnlyThen() {
+        Settlement s = fedTown();
+        Townsperson a = resident(s), b = resident(s);
+        Map<UUID, Folk> folk = new HashMap<>();
+        Folk fa = new Folk(a.id, s.id, "Mara Reed"), fb = new Folk(b.id, s.id, "Tobin Reed");
+        folk.put(a.id, fa);
+        folk.put(b.id, fb);
+        FolkRules.tie(fa, fb, Tie.Kind.COUPLE, Tie.Kind.COUPLE, 5);
+        FamilyTree tree = new FamilyTree();
+        tree.member(a.id, fa.name, false);
+        tree.member(b.id, fb.name, false);
+        assertTrue(FamilyRules.weddings(s, folk, tree, 5 + FamilyRules.WED_AFTER_DAYS - 1).isEmpty(), "not yet");
+        List<FamilyRules.Wedding> wed = FamilyRules.weddings(s, folk, tree, 5 + FamilyRules.WED_AFTER_DAYS);
+        assertEquals(1, wed.size(), "each pair once");
+        assertEquals(Set.of(a.id, b.id), Set.of(wed.get(0).a(), wed.get(0).b()));
+        tree.marry(a.id, b.id);
+        assertTrue(FamilyRules.weddings(s, folk, tree, 60).isEmpty(), "a married couple doesn't wed again");
+    }
+
+    @Test
+    void mournersAreTheGrievingAndTheKinNotTheTown() {
+        Settlement s = fedTown();
+        UUID dead = UUID.randomUUID();
+        Folk friend = new Folk(UUID.randomUUID(), s.id, "Ana Reed"), son = new Folk(UUID.randomUUID(), s.id, "Tobin Reed"),
+                stranger = new Folk(UUID.randomUUID(), s.id, "Ana Saltmarsh");
+        FamilyTree tree = new FamilyTree();
+        tree.member(dead, "Mara Reed", false);
+        tree.born(son.id, son.name, List.of(dead), 0);
+        friend.ties.put(dead, new Tie(dead, Tie.Kind.FRIEND, 0));
+        FolkRules.grieve(dead, "Mara Reed", List.of(friend, son, stranger), 10);
+        assertEquals(Set.of(friend.id, son.id), FamilyRules.mourners(dead, List.of(friend, son, stranger), tree, 11));
+    }
 }

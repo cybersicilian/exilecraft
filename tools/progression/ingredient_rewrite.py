@@ -4,7 +4,8 @@
 After recipes and tags load, Core walks every recipe's ingredient slots. A slot that asks only for a cut part (the swap
 tables, data/*/exile/ingredient_swaps/*.json) takes its replacement; failing that, a slot an ingredient role stands for
 (data/*/exile/ingredient_roles/*.json), in a recipe the role covers, takes the role's tag. One-ingredient recipes hand
-Core a copy of their list, so nothing lands there (#1624). Rewriter.recipe() does the same to recipe JSON, so every tool
+Core a copy of their list: vanilla's stonecutting and cooking recipes are re-pointed on their field instead
+(SingleItemRecipeAccess, AbstractCookingRecipeAccess), and other mods' copies take nothing (#1624). Rewriter.recipe() does the same to recipe JSON, so every tool
 that reads world.load (or act_audit) sees the recipes the game plays, and check_roles.py reports what it did.
 
 A slot is an ingredient object ({"item": ...} or {"tag": ...}, no custom "type") under an input key, or a list of them
@@ -20,16 +21,18 @@ import recipe_rules
 # altar lists: Ars' pedestal items, Botania's catalysts, Hexalia's offerings, CelesTech's entradas)
 SLOT_LISTS = {"ingredients", "inputs", "input_items", "items", "additions", "pedestalItems", "catalysts", "offerings",
               "entradas"}
-# recipe types that hand out a copy of their one ingredient: nothing re-points them in game (#1624)
-COPYING_TYPES = {"minecraft:stonecutting", "minecraft:smelting", "minecraft:blasting", "minecraft:smoking",
-                 "minecraft:campfire_cooking"}
+# recipe types that hand out a copy of their one ingredient: Core re-points them on their field instead (#1624)
+# (IngredientSwaps.put through SingleItemRecipeAccess and AbstractCookingRecipeAccess)
+FIELD_SET_TYPES = {"minecraft:stonecutting", "minecraft:smelting", "minecraft:blasting", "minecraft:smoking",
+                   "minecraft:campfire_cooking"}
 
 
 def copies_ingredients(j):
-    """True when Core's rewrite can't reach this recipe's slots: a cooking or stonecutting recipe, or another with one
-    `ingredient` and no list or pattern (their getIngredients() is built fresh on every call, #1624)."""
-    if j.get("type") in COPYING_TYPES:
-        return True
+    """True when Core's rewrite can't reach this recipe's slots: a recipe of another mod's type with one `ingredient`
+    and no list or pattern (its getIngredients() is built fresh on every call, #1624). Vanilla's stonecutting and
+    cooking recipes copy too, but Core sets their field (FIELD_SET_TYPES)."""
+    if j.get("type") in FIELD_SET_TYPES:
+        return False
     return "ingredient" in j and not any(k in j for k in ("ingredients", "key", "pattern"))
 
 

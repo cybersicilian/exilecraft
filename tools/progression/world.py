@@ -4,9 +4,12 @@
 load(idxdir) reads every jar's content index (index_jars.py), our mods' items and tags, the data pack's tags and
 recipes (disabled ones removed, replaced ones swapped in, then re-pointed as Exile Core does at load: cut parts swapped
 and ingredient roles applied, ingredient_rewrite.py) and the ledger, and returns a World:
-  items, tags, recipes (as the game plays them), touched (recipes the data pack adds or replaces), disabled, mods
+  items (registered: item models, block states, our registrations; a lang name alone is not an item, #1624),
+  tags, recipes (as the game plays them), touched (recipes the data pack adds or replaces), disabled, mods
   (loaded mod ids), original (rewritten recipes as their files have them), rewrites (ingredient_rewrite.Entry list),
   roles,
+  fluid_transfer and fluid_effects (Mantle's item-fluid transfers and Tinkers' fluid effects by id, ours over the
+  jars'), touched_transfer (the data pack's transfers),
   resolve(tag) -> item ids, last (id -> its winning ledger row), cut (id -> family), nsfam (namespace -> family),
   enabled(recipe) -> True when every load condition is known to hold; possible(recipe) -> True unless one is known to fail.
 """
@@ -66,17 +69,21 @@ def unified_tags(resolve):
 
 def load(idxdir):
     items, tags, recipes = set(), defaultdict(set), {}
+    named = set()   # ids only a lang key names: a name is no registration (a phantom molten_uranium, #1624)
+    transfer, effects = {}, {}   # Mantle's fluid transfers and Tinkers' fluid effects (index_jars.py, #1624)
     def walk(d):
         for i in d.get("items", []) + d.get("blocks", []):
             items.add(i)
         for k in d.get("lang", {}):
             p = k.split(".")
             if p[0] in ("item", "block") and len(p) == 3:
-                items.add(p[1] + ":" + p[2])
+                named.add(p[1] + ":" + p[2])
         for t, v in d.get("tags", {}).items():
             tags[t] |= set(_entry(x) for x in v)
         for r, j in d.get("recipes", {}).items():
             recipes[r] = j
+        transfer.update(d.get("fluid_transfer", {}))
+        effects.update(d.get("fluid_effects", {}))
         for sub in d.get("jarjar", {}).values():
             walk(sub)
     # our own mods' resources (index files *_src_main_resources.json) load last: their recipes override the jars' (#936)
@@ -86,9 +93,8 @@ def load(idxdir):
         except Exception:
             pass
     idx = build.load_index(idxdir)
-    for ids in idx["ids"].values():
-        items |= ids
-    # our mods: item models, block states and names, so a mod the index doesn't hold yet (a fork, #1348) still counts
+    # our mods: item models and block states, so a mod the index doesn't hold yet (a fork, #1348) still counts; their
+    # names are only names, as a jar's are
     for root in our_resources():
         for p in glob.glob(os.path.join(root, "assets/*/models/item/*.json")):
             items.add(p.split(os.sep)[-4] + ":" + os.path.basename(p)[:-5])
@@ -102,7 +108,11 @@ def load(idxdir):
             for k in keys:
                 q = k.split(".")
                 if q[0] in ("item", "block") and len(q) == 3:
-                    items.add(q[1] + ":" + q[2])
+                    named.add(q[1] + ":" + q[2])
+    # load_index counts lang names as ids: only those a model, block state or registration backs stay (a jar with no
+    # names, vanilla's server jar, gave its ids from its data, which stand)
+    for ids in idx["ids"].values():
+        items |= ids - named
     for java in glob.glob(os.path.join(ROOT, "mods/*/src/main/java/**/*.java"), recursive=True):
         txt = open(java, errors="replace").read()
         m = re.search(r'MODID\s*=\s*"([a-z_]+)"', txt)
@@ -158,6 +168,19 @@ def load(idxdir):
         else:
             recipes[r] = j
             touched[r] = j
+    # our fluid transfers and fluid effects over the jars' (a data pack file replaces the jar's at its id); a transfer
+    # makes and takes items as a recipe does, so the data pack's count as touched (check_holes.py)
+    touched_transfer = {}
+    for base in [DP] + glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data")):
+        for kind, into in (("mantle/fluid_transfer", transfer), ("tinkering/fluid_effects", effects)):
+            for p in glob.glob(os.path.join(base, f"*/{kind}/**/*.json"), recursive=True):
+                try:
+                    j = json.load(open(p))
+                except Exception:
+                    continue
+                into[rid_from(p, base, kind)] = j
+                if base == DP and into is transfer:
+                    touched_transfer[rid_from(p, base, kind)] = j
     rules = recipe_rules.load()
     # removed by a rule, whether or not the index knows the recipe; a keep wins, as it does in Core's RecipeRules
     disabled |= {r for r in rules.remove.exact if not rules.keep.matches(r)}
@@ -251,6 +274,7 @@ def load(idxdir):
 
     merged = {i: r for i, r in last.items() if r["change"] == "merge"}
     return SimpleNamespace(items=items, tags=tags, recipes=recipes, touched=touched, disabled=disabled, mods=mods,
+                           fluid_transfer=transfer, touched_transfer=touched_transfer, fluid_effects=effects,
                            original=original, rewrites=rewrites, roles=rewriter.roles, resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
                            possible=possible, merged=merged, unified=unified_tags(resolve))
 

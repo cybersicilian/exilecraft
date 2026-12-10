@@ -115,6 +115,10 @@ def index(z, out, src):
                 out.setdefault("data_maps", {})[rid] = loadjson(z, n)
             else:
                 out.setdefault("other_data", []).append(kind + "/" + rid)
+                # Mantle's item-fluid transfers make and take items as recipes do, and Tinkers' fluid effects give a
+                # fluid a use: both kept whole, by id without their folder, for world.py (#1624)
+                if len(p) >= 5 and (kind, p[3]) in (("mantle", "fluid_transfer"), ("tinkering", "fluid_effects")):
+                    out.setdefault(p[3], {})[ns + ":" + "/".join(p[4:])[:-5]] = loadjson(z, n)
         elif len(p) >= 4 and p[0] == "data" and p[2] in ("structure", "structures") and n.endswith(".nbt"):
             out.setdefault("structures_nbt", []).append(p[1] + ":" + "/".join(p[3:])[:-4])
 

@@ -13,9 +13,12 @@ ones. Reports, per family (by recipe namespace):
   cut-used     an enabled recipe needs an item the ledger cuts (it can never be made)
   merge-made   a recipe still makes an item the ledger merges into another, and Almost Unified does not unify it
   merge-used   an enabled recipe needs such an item (the ledger offers only its owner)
-A swap (Exile Core's IngredientSwaps) answers cut-used and merge-used, except on stonecutting, smelting and the other
-single-ingredient recipes, whose ingredient list is a copy the swap cannot reach: those need an override file. A
-recipe that turns a merged item into its own owner is a conversion and no hole.
+  cut-loot     a chest, barrel, archaeology, pot or vault table rolls an item the ledger cuts (a leak through loot)
+Mantle's fluid transfers (filling and emptying an item) are read as recipes too, ids prefixed `fluid_transfer/`.
+A swap (Exile Core's IngredientSwaps) answers cut-used and merge-used, also on vanilla's stonecutting and cooking
+recipes (Core sets their one ingredient on its field), except on another mod's single-ingredient recipe, whose
+ingredient list is a copy the swap cannot reach: those need an override file. A recipe that turns a merged item into
+its own owner is a conversion and no hole.
 Only recipes the data pack touched are checked for empty-tag and missing-item, unless --all. A fluid ingredient or
 result (under a fluid key, or a stack with an amount) is checked against fluid tags, never as an item, and a tag may be
 written with or without its leading '#' (Brewin' and Chewin's keg: {"tag": "#c:water"}).
@@ -23,7 +26,7 @@ written with or without its leading '#' (Brewin' and Chewin's keg: {"tag": "#c:w
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
-import os, re, sys
+import glob, json, os, re, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ingredient_rewrite, world
@@ -42,8 +45,10 @@ ID_RESULT = re.compile(r"tconstruct:.*(modifier|material)")
 # Cut items Exile Core's IngredientSwaps re-points at load (data/*/exile/ingredient_swaps/*.json): world.load already
 # swapped them, and a recipe it could not rewrite still gets its replacement in game unless it copies its ingredient list
 SWAPPED = set(ingredient_rewrite.load_swaps())
-# recipe types that hand out a copy of their one ingredient: IngredientSwaps cannot re-point them (#1624)
-NO_SWAP = ingredient_rewrite.COPYING_TYPES
+# a recipe that hands out a copy of its one ingredient, of a type Core can't set on its field: no swap lands (#1624)
+NO_SWAP = ingredient_rewrite.copies_ingredients
+# loot tables a player opens: what they roll is found loot (structure_loot.py rewrites cut items out of these)
+CONTAINER = re.compile(r"chest|barrel|archaeolog|(^|/|_)pots?(/|_|$)|vault|supply|crate|reward")
 
 
 def main(argv):
@@ -91,12 +96,15 @@ def main(argv):
         elif isinstance(o, str) and not fluid and key in ("result", "output") and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", o):
             out_ids.append((o, "item"))
 
-    for rid, j in recipes.items():
+    flows = [(rid, j) for rid, j in recipes.items()] + \
+        [("fluid_transfer/" + rid, j) for rid, j in w.fluid_transfer.items()]
+    touched = set(touched) | {"fluid_transfer/" + rid for rid in w.touched_transfer}
+    for rid, j in flows:
         if not isinstance(j, dict):
             continue
         if not w.enabled(j):
             continue
-        ns = rid.split(":")[0]
+        ns = rid.split(":")[0].split("/")[-1]
         fam = nsfam.get(ns, "?")
         if fam_only and fam != fam_only:
             continue
@@ -107,7 +115,7 @@ def main(argv):
         for o, _ in outs:
             if o in cut:
                 problems[fam].append(f"cut-made {rid} -> {o} (cut by {cut[o]})")
-        swaps = set() if j.get("type") in NO_SWAP else SWAPPED
+        swaps = set() if NO_SWAP(j) else SWAPPED
         for i, kind in ins:
             if kind == "item" and i in cut and i not in swaps:
                 problems[fam].append(f"cut-used {rid} needs {i} (cut by {cut[i]})")
@@ -130,6 +138,15 @@ def main(argv):
             for o, _ in outs:
                 if o not in items and not o.startswith("minecraft:"):
                     problems[fam].append(f"missing-item {rid} makes {o}")
+    for tid, table in sorted(loot_tables(idxdir).items()):
+        ns, path = tid.split(":", 1)
+        if path.startswith(("blocks/", "entities/", "equipment/")) or not CONTAINER.search(path):
+            continue
+        fam = nsfam.get(ns, "?")
+        if fam_only and fam != fam_only:
+            continue
+        for i in sorted(rolled(table) & set(cut)):
+            problems[fam].append(f"cut-loot {tid} rolls {i} (cut by {cut[i]})")
     out = []
     for fam in sorted(problems):
         ps = sorted(set(problems[fam]))
@@ -145,6 +162,42 @@ def main(argv):
     if "--check" in argv and out:   # regen.sh --check: a new hole fails (TIGHTENING phase 0, #1403)
         print(f"{sum(1 for l in out if not l.startswith('## '))} holes: python3 tools/progression/check_holes.py --out FILE lists them")
         sys.exit(1)
+
+def loot_tables(idxdir):
+    """Loot table id -> JSON as the game loads it: every indexed jar's, then our data packs' and mods' over them."""
+    tables = {}
+    def walk(d):
+        tables.update(d.get("loot_tables") or {})
+        for sub in (d.get("jarjar") or {}).values():
+            walk(sub)
+    for f in glob.glob(os.path.join(idxdir, "*.json")):
+        try:
+            walk(json.load(open(f, encoding="utf-8")))
+        except (OSError, ValueError):
+            pass
+    for base in glob.glob(os.path.join(world.ROOT, "datapacks/*/data")) + \
+            glob.glob(os.path.join(world.ROOT, "mods/*/src/main/resources/data")):
+        for p in glob.glob(os.path.join(base, "*/loot_table/**/*.json"), recursive=True):
+            try:
+                tables[world.rid_from(p, base, "loot_table")] = json.load(open(p, encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
+    return tables
+
+
+def rolled(o):
+    """Item ids a loot table's item entries name (a table it rolls in turn is checked on its own)."""
+    out = set()
+    if isinstance(o, dict):
+        if o.get("type") in ("minecraft:item", "item") and isinstance(o.get("name"), str):
+            out.add(o["name"])
+        for v in o.values():
+            out |= rolled(v)
+    elif isinstance(o, list):
+        for v in o:
+            out |= rolled(v)
+    return out
+
 
 if __name__ == "__main__":
     main(sys.argv[1:])
