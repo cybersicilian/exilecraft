@@ -99,12 +99,13 @@ gaps:
 
 ## Hooks needed (each can become an issue)
 
-1. **Bestiary entries for Twilight Forest mobs and bosses**
+1. **Bestiary entries for Twilight Forest mobs and bosses** (done, #961: 54 entries under `data/twilightforest/exile/bestiary`;
+   the adherent has no natural spawn, the cubes are hidden and the plateau boss is a placeholder, so none of them gets a page)
    - What: give the 49 mob rows and 9 boss rows bestiary entries in Core's format, each with its level band.
    - Why: design rule "no mob without a bestiary entry".
    - Where: Exile Core #19 (bestiary); the rows are `mob:twilightforest:*` in `ledger/twilight.csv`.
    - Done when: every one of those rows has an entry.
-2. **Scale Twilight Forest mobs to the act level bands**
+2. **Scale Twilight Forest mobs to the act level bands** (done, #961: every mob row carries its act's band, 22-30 to 46-55)
    - What: TF mobs and bosses take the bands 22-55 through Core's monster scaling.
    - Why: TF's stats are tuned for vanilla diamond gear.
    - Where: Exile Core monster scaling.
@@ -119,11 +120,12 @@ gaps:
    - Why: one prospecting tool.
    - Where: #19 (survey tools).
    - Done when: the theodolite exists and the ore meter row is `cut`.
-5. **Settle the traveller's gear**
-   - What: the six Curios accessories and their modifiers either fold into the magic accessories, draughts and Tailoring perks, or stay as TF's Act 5 accessory line.
-   - Why: their verbs (double jump, glide, water walk, night vision) overlap other pack systems.
-   - Where: `twilightforest:travellers_*` rows, `magic.md`.
-   - Done when: Ian answers design call 4 and the rows change from `hook`.
+5. **Settle the traveller's gear** (done, #961)
+   - Folded by design call 4: the six Curios accessories and the modifier mechanic are `cut`, so ledger_cuts removes
+     every recipe that makes them (the gear's own and each `add_modifier_to_travellers_gear` recipe). Each row's
+     replaced_by names where its verbs live: the Paraglider (glide), Botania's Cirrus Amulet (double jump), the roll
+     (dodge, side step), Neo Vitae's frost sigil (water walk), Exile Core flasks (haste, night vision), the Stealth skill,
+     Tinkers' slime boots (fall bounce). The hotbar swap and the goggles' item display are let go.
 6. **Optional: magic tree cores at Act 7**
    - What: Core re-enables a core's function only for players past Act 7.
    - Why: TF's config is global, so it cannot gate by act.

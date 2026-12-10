@@ -778,8 +778,9 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
 3. **The magic tree cores.** Options: keep them; off; off until Act 7 through a Core hook. **Applied: all four off.** Recommend
    leaving them off. If one comes back, the time core at Act 7 is the least harmful.
 4. **The traveller's gear.** Options: keep it as an Act 5 accessory line; fold it into the magic accessories, draughts and perks.
-   **Applied: kept as a hook**, with the XP-bottle repair removed. Recommend folding it in, since its verbs (double jump, glide,
-   water walk, night vision) already belong to other pack systems.
+   **Applied: folded (#961, 2026-12-09)**: the six pieces and their modifiers are cut, every recipe making them goes by
+   output, and each ledger row's replaced_by names the system that keeps its verb (Paraglider, Cirrus Amulet, the roll,
+   Neo Vitae's frost sigil, flasks, Stealth, Tinkers' slime boots).
 5. **The charms of life against the totem of undying.** **Applied: the charms are cut** in favour of the totem. If the vanilla family cuts the
    totem, the charm of life is the better-themed one to keep.
 6. **Hollow hill ore stalactites.** Options: remove them all, under a strict one ore table; keep them as finite structure treasure.
@@ -2325,7 +2326,7 @@ cut or moved rows in the ledger; check_holes adds no hole.
 5. **Void a fluid.** Ars' Evaporate glyph (Act 3) is the one; Neo Vitae's void sigil is cut. The Sigil of Suppression
    takes the Evaporate glyph on its pedestal where the void sigil was.
 6. **Traveller's gear.** Settled by twilight call 4 (fold its verbs into the magic accessories, draughts and perks);
-   the ledger rows stay hooks until #126 does it.
+   done in #961: the rows are cut, each naming the system that keeps its verb.
 7. **Item-vault skins.** Design n Decor's containers stay (many D&D recipes take them); Create Deco's 16 shipping
    containers are cut: their crafting, vault-dyeing, dye-blowing and wash recipes are off.
 8. **Train-car pieces.** Windows: Train Parts' sliding window; Bells and Whistles' metro window is cut. Steps: Train

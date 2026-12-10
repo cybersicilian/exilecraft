@@ -5763,51 +5763,33 @@
     },
     {
       "id": "twilightforest:travellers_belt",
-      "act": 5,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 30,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:travellers_boots",
-      "act": 5,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 30,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:travellers_gloves",
-      "act": 5,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 30,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:travellers_goggles",
-      "act": 5,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 30,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:travellers_vest",
-      "act": 5,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 30,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:travellers_wings",
-      "act": 5,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 30,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:treated_leather",

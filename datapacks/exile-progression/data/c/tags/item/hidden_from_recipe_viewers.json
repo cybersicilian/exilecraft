@@ -62130,6 +62130,30 @@
       "required": false
     },
     {
+      "id": "twilightforest:travellers_belt",
+      "required": false
+    },
+    {
+      "id": "twilightforest:travellers_boots",
+      "required": false
+    },
+    {
+      "id": "twilightforest:travellers_gloves",
+      "required": false
+    },
+    {
+      "id": "twilightforest:travellers_goggles",
+      "required": false
+    },
+    {
+      "id": "twilightforest:travellers_vest",
+      "required": false
+    },
+    {
+      "id": "twilightforest:travellers_wings",
+      "required": false
+    },
+    {
       "id": "twilightforest:triple_bow",
       "required": false
     },
