@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ingots/tungsten"
+    }
+  ],
+  "processing_time": 300,
+  "results": [
+    {
+      "id": "chemlib:tungsten_dust"
+    }
+  ],
+  "type": "create:crushing"
+}

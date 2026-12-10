@@ -114,7 +114,7 @@ chemlib,chemlib:tin_nugget,,item,1,made from tin (Act 1),,,,keep,none,,canonical
 chemlib,chemlib:tin_plate,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:tin_metal_block,,block,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:tungsten,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:tungsten_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:tungsten_dust,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:tungsten_ingot,no source: hidden (wave 3)
+chemlib,chemlib:tungsten_dust,,item,9,crushed from a tungsten ingot (Act 9),create:crushing_wheel,,,keep,datapack,,"canonical #c:dusts/tungsten (Superb Warfare's powder unifies to it): crushing wheels grind #c:ingots/tungsten to it (create/recipe/crushing/tungsten_ingot.json), feeding raw cemented carbide powder (#1371)"
 chemlib,chemlib:tungsten_ingot,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:tungsten_nugget,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:tungsten_plate,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:tungsten_ingot,no source: hidden (wave 3)

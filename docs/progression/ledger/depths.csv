@@ -307,7 +307,7 @@ alexscaves,alexscaves:sulfur_dust,Sulfur Dust,item,8,sulfur clusters,,,,merge,co
 alexscaves,alexscaves:toxic_paste,Toxic Paste,item,8,Gammaroaches,,,,keep,none,,"radrock, unrefined waste"
 alexscaves,alexscaves:unrefined_waste,Unrefined Waste,block,8,the nuclear furnace's by-product; toxic paste,,,,keep,none,,smelts to a uranium nugget
 alexscaves,alexscaves:waste_drum,Waste Drum,block,8,a metal barrel filled with waste,,,,keep,none,,radiation storage
-alexscaves,alexscaves:radon_bottle,Bottle of Radon,item,8,bottled over geothermal vents,,,,keep,none,,"radon lamps, siren light"
+alexscaves,alexscaves:radon_bottle,Bottle of Radon,item,8,bottled over geothermal vents,,,,keep,none,,"verb: glows: radon lamps, siren light; radon's world form (material-roles.md Radon, #1371)"
 alexscaves,alexscaves:polymer_plate,Polymer Plate,item,-,removed: a second plastic,,,,cut,datapack,#c:plates/plastic (oritech:plastic_sheet),recipe off; hazmat blocks and the detonator take plastic plates
 alexscaves,alexscaves:charred_remnant,Charred Remnant,item,8,Brainiacs,,,,keep,none,,"nuclear furnace component, siren"
 alexscaves,alexscaves:fissile_core,Fissile Core,item,8,Nucleepers,,,,keep,none,,the nuke and the remote detonator

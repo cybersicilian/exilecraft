@@ -4625,7 +4625,7 @@
     {
       "id": "chemlib:tungsten_dust",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chemlib:tungsten_ingot",

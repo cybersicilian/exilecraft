@@ -12102,10 +12102,6 @@
       "required": false
     },
     {
-      "id": "chemlib:tungsten_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:tungsten_plate",
       "required": false
     },

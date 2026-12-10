@@ -18784,7 +18784,7 @@
 ["materials","chemlib:tin_plate","","item",1,"made from tin (Act 1)","keep","","","",""],
 ["materials","chemlib:tin_metal_block","","block",1,"made from tin (Act 1)","keep","","","",""],
 ["materials","chemlib:tungsten","","item",9,"no recipe makes it in this pack","hide","","","","chemlib:tungsten_ingot"],
-["materials","chemlib:tungsten_dust","","item",9,"no recipe makes it in this pack","hide","","","","chemlib:tungsten_ingot"],
+["materials","chemlib:tungsten_dust","","item",9,"crushed from a tungsten ingot (Act 9)","keep","","","create:crushing_wheel",""],
 ["materials","chemlib:tungsten_ingot","","item",9,"made from tungsten (Act 9)","keep","","","",""],
 ["materials","chemlib:tungsten_nugget","","item",9,"made from tungsten (Act 9)","keep","","","",""],
 ["materials","chemlib:tungsten_plate","","item",9,"no recipe makes it in this pack","hide","","","","chemlib:tungsten_ingot"],
