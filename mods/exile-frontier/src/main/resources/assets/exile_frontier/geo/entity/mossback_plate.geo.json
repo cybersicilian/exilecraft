@@ -1,0 +1,187 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.mossback_plate",
+    "texture_width": 256,
+    "texture_height": 256,
+    "visible_bounds_width": 3.6,
+    "visible_bounds_height": 1.2,
+    "visible_bounds_offset": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "plate",
+     "pivot": [
+      0.0,
+      7.0,
+      0.0
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "plate_l",
+     "pivot": [
+      0.0,
+      14.0,
+      0.0
+     ],
+     "parent": "plate",
+     "cubes": [
+      {
+       "origin": [
+        0.0,
+        0.0,
+        -7.0
+       ],
+       "size": [
+        26.0,
+        8.0,
+        14.0
+       ],
+       "uv": [
+        32,
+        0
+       ]
+      },
+      {
+       "origin": [
+        0.0,
+        8.0,
+        -6.75
+       ],
+       "size": [
+        24.0,
+        1.0,
+        13.5
+       ],
+       "uv": [
+        132,
+        29
+       ],
+       "inflate": 0.12
+      },
+      {
+       "origin": [
+        0.0,
+        8.0,
+        -6.5
+       ],
+       "size": [
+        20.0,
+        6.0,
+        13.0
+       ],
+       "uv": [
+        0,
+        29
+       ],
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "plate_r",
+     "pivot": [
+      0.0,
+      14.0,
+      0.0
+     ],
+     "parent": "plate",
+     "cubes": [
+      {
+       "origin": [
+        -26.0,
+        0.0,
+        -7.0
+       ],
+       "size": [
+        26.0,
+        8.0,
+        14.0
+       ],
+       "uv": [
+        112,
+        0
+       ],
+       "inflate": 0.06
+      },
+      {
+       "origin": [
+        -24.0,
+        8.0,
+        -6.75
+       ],
+       "size": [
+        24.0,
+        1.0,
+        13.5
+       ],
+       "uv": [
+        0,
+        48
+       ],
+       "inflate": 0.18
+      },
+      {
+       "origin": [
+        -20.0,
+        8.0,
+        -6.5
+       ],
+       "size": [
+        20.0,
+        6.0,
+        13.0
+       ],
+       "uv": [
+        66,
+        29
+       ]
+      }
+     ]
+    },
+    {
+     "name": "plate_seam",
+     "pivot": [
+      0.0,
+      7.0,
+      0.0
+     ],
+     "parent": "plate",
+     "cubes": [
+      {
+       "origin": [
+        -0.75,
+        -0.25,
+        -7.25
+       ],
+       "size": [
+        1.5,
+        14.5,
+        14.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

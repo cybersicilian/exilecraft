@@ -40,7 +40,7 @@ ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main",
 # boss: the models its draft holds (the boss's own first), sharing its materials and animation file.
 BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"],
           "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
-          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"], "mossback_engine": ["mossback_engine"],
+          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"], "mossback_engine": ["mossback_engine", "mossback_plate"],
           "siege_loom": ["siege_loom"],
           "cannon_walker": ["cannon_walker"], "drill_abbot": ["drill_abbot", "lay_brother"]}
 BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]

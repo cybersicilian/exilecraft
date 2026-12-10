@@ -12,7 +12,7 @@ the plinth (a harmless marked lane, `MossbackBurrow.approach`), Hollow's arch wa
 (`MossbackGuard`), with three more GameTests. #2653 finished the anti-cheese: blasts spare the arena as breaking
 does (`MossbackGuard.onDetonate`), and vines sprout on whoever stays dug in or on a pier top (`MossbackLinger`), with
 three more GameTests. A spawn egg still wakes one anywhere (no guard, no vents). The rolling
-plates are #2052; the cog's model, the plinth's and tile's art and the sounds are #2648 (the cog and the Selenarch's
+plates' entity is #3100 (their model is built, #2052); the cog's model, the plinth's and tile's art and the sounds are #2648 (the cog and the Selenarch's
 slab fly placeholder cubes until then).
 **Signature verb:** lead its burrow: aim the Engine's tunnelling charge so it ploughs the cogvines out by the root and
 breaks itself on the footings of the shrine's piers.
@@ -278,9 +278,14 @@ is the other squeeze: front and back are both closed, but the two flanks, about 
 
 None in Standard. The fight is the Engine, the vines and the arena.
 
-**Dissonant: rolling plates** (cap 2 alive). When it sheds plates 1 and 5, each becomes a rolling plate (32 health;
-its model is not built yet, #2052: a shed shell is a 52 px brass band, so it rolls on edge as a hoop or tumbles end
-over end). A plate rolls a straight lane three times: a 10-tick wobble, then a 20-tick dust lane and a smaller click.
+**Dissonant: rolling plates** (cap 2 alive). When it sheds plates 1 and 5, each becomes a rolling plate (32 health).
+Its model is built (#2052, 2026-12-09): `mossback_plate` (rig `boss_drafts/rolling_plate_rig.py`, the Engine's
+materials plus `mossback_plate.materials.json`) is the shed shell itself, its brass-casing lower band (52 px), the lip
+and the upper band, moss gone, in two halves either side of a glowing ember seam. Of the two shapes it takes the
+tumble: the band turns end over end about its long axis like a log, so its lane is 3.25 blocks wide and 0.9 high.
+Clips: `wobble` (10 ticks, its tell, rocking on its face), `roll` (looped, two tumbles a half second), `topple` (it
+slams flat and bites 4 px into the tile, held), `crack` (the halves sag and the seam flares, held) and `death` (it
+breaks in two and sinks, held). The entity that rolls it is #3100. A plate rolls a straight lane three times: a 10-tick wobble, then a 20-tick dust lane and a smaller click.
 It rolls at 0.7 blocks a tick for 15% a hit. Then it topples flat as a 3.5×0.6×0.75 block slab, which bites into the
 tile and stops the Engine's burrow (one flip) and then cracks. Killing a plate early also topples it where it stands.
 
@@ -364,7 +369,7 @@ the whistles. Its particles are already its own (see Model).
 - Client: GeckoLib on the shared `BossGeoRenderer`. The model, skin, glow mask, cracks and every clip are built (see
   Model). Still to write: a `MossbackEngineGeoModel` that hides the moss and shows the seams and whistle mouths in
   phase 2 and lowers `root` 3 px for curled poses without moss, a controller per stance plus `whirr`'s own, and the
-  rolling plate (#2052).
+  rolling plate's entity (#3100; its model is built).
 
 **Attributes (before Exile Core's level multiplier):** health solo base 222 (720 for four, 1385 for eight, from
 ×(1 + 0.75 × (players − 1)) counted at the wake), armor 8, knockback resistance 1.0, walk speed 0.24 (0.3 in phase 2),

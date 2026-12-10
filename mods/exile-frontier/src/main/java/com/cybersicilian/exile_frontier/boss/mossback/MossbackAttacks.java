@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
  * Both phases: the <b>Cog Toss</b> ({@link MossbackCogToss}), one cog, two from phase 2. Dissonant's phase 3, "Thrown
  * gear": hot burrows every {@link #THROWN_EVERY} and the <b>Gyre</b> ({@link MossbackGyre}).
  * Phase 2 on, beside the rest: the <b>Vent Cycle</b> ({@link MossbackVents}). Not yet: Dissonant's rolling plates
- * (#2052).
+ * (#3100; their model, {@code mossback_plate}, is built).
  */
 final class MossbackAttacks {
     static final int BURROW_EVERY = 200, HOT_EVERY = 180, STAMP_EVERY = 240, STAMP_AFTER_BURROW = 120, SLAM_COOLDOWN = 60,
