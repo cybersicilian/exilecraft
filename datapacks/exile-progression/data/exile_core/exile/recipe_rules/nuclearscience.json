@@ -10,6 +10,7 @@
     "nuclearscience:fluiditem2gas/nuclear_boiler/*",
     "nuclearscience:fluiditem2item/msr_fuel_preprocessor/*",
     "nuclearscience:item2item/fuel_reprocessor/*",
-    "nuclearscience:item2item/fission_reactor/*"
+    "nuclearscience:item2item/fission_reactor/*",
+    "nuclearscience:cellempty_clearglass"
   ]
 }

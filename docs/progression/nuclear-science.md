@@ -61,12 +61,21 @@ Oritech machine, so no Voltaic wire, transformer or generator is ever needed.
 `pack/config/voltaic-common.toml` turns Voltaic's radiation system and ore radiation off (Exile Core's dose owns
 radiation) and the guidebook off.
 
+## Recipes on pack materials
+
+The kept machines' crafting recipes are overridden in `datapacks/exile-progression/data/nuclearscience/recipe/` on
+the pack's Act 8 parts: steel, lead plate, Oritech's motor and processing unit, Create's fluid tank (no Electrodynamics
+circuits, motors, heat coils or vanadium steel). The empty cell is glass and lead; the lead-lined block is lead plate
+and bricks (Electrodynamics' ceramic plate is hidden); the clear-glass cell recipe is removed. The iodine tablet is
+potassium iodide made at the Chemist's lab, iodine dust (kelp ash) and potash in the tub over a fire
+(`workshop_recipes/lab/radiochemistry.json`); Nuclear Science's iodine solution is cut with the crystalliser.
+
 ## Open ([#2889](https://github.com/cybersicilian/exilecraft/issues/2889))
 
-- Their own recipes rewritten to pack materials (no Electrodynamics circuits or motors).
-- Check that nothing of Nuclear Science's radiation survives `radiationSystemEnabled = false` (its fallout, irradiated
-  items in hand). Grass to irradiated grass comes from the contamination field (code).
+- Decontamination foam: Nuclear Science gives it no bucket item, so the lab cannot make it; it needs a fluid road
+  (Create's heated mixer, or a bucket) and its reagents (ammonia, potassium chloride) are hidden ChemLib compounds today.
+- The iodine tablet's dose hook in Exile Core (eaten, it cuts the dose taken in `SicknessSources` for a while).
+- Contamination lays irradiated grass, soil and petrified wood past a threshold (code); check nothing of Nuclear
+  Science's own radiation survives `radiationSystemEnabled = false`.
 - Boot check: an FE cable from an Oritech generator feeds each bridged machine, and it runs.
-- The iodine tablet's dose hook in `RadiationDose`; the Chemist's-lab recipes for iodine solution and decontamination
-  foam; Electrodynamics' worldgen config.
 - Re-run `tools/progression/build.py` so the ledger rows reach `ledger_cuts.json` and the recipe-viewer hide tag.

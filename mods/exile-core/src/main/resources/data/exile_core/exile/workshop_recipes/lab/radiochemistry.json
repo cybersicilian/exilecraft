@@ -1,0 +1,18 @@
+{
+  "_note": "Nuclear Science's chemist's-side items made at the Chemist's lab (#2889, docs/progression/nuclear-science.md), not on Electrodynamics' hidden mixer and crystallizer. Skipped while Nuclear Science is not installed.",
+  "exile_core:lab/iodine_tablet": {
+    "_note": "Potassium iodide: iodine (from kelp ash, exile_core:lab/iodine) dissolved with potash in the tub's water and dried over the fire. KI blocks the body's uptake of radioiodine. Replaces Nuclear Science's iodine solution and crystalliser.",
+    "result": { "item": "nuclearscience:iodinetablet", "count": 4 },
+    "ingredients": [
+      { "item": "chemlib:iodine_dust" },
+      { "item": "chemlib:potassium_carbonate_dust" }
+    ],
+    "needs": [ "tub", "heat" ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 10,
+    "first_xp": 60,
+    "perks": { "chemistry.quick_leach": "half_time" },
+    "xp": 6
+  }
+}
