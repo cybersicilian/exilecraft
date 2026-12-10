@@ -368,7 +368,9 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
    aren't in this checkout, so the lit-portal method names can't be checked: read them from the pack jars first. The
    pack has no biter-world mod, so there is no burrow gate to convert; the Outlands burrows are Exile's own (`Descents`).
 
-#1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does. Their GameTests are written but not yet run. Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
+#1573, #1574 and #1575 use plain teleports; the Rising's lower mouths and crossings (#1576) still need implementation.
+See-through seams and the Rising remain to be integrated and verified. Their GameTests are written but not yet run.
+Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
 
 ## Calls
 

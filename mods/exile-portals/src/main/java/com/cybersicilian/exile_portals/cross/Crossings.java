@@ -5,6 +5,7 @@ import com.cybersicilian.exile_portals.net.Payloads;
 import com.cybersicilian.exile_portals.window.TurnMath;
 import com.cybersicilian.exile_portals.window.Window;
 import com.cybersicilian.exile_portals.window.Windows;
+import java.util.List;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,8 +48,9 @@ public final class Crossings {
             if (windows.all().isEmpty()) continue;
             for (Window w : windows.all()) {
                 if (!w.crosses()) continue;
-                for (ServerPlayer p : level.players()) {
-                    if (p.isSpectator() || p.distanceToSqr(w.center()) > 36) continue;
+                // Crossing dimensions removes the player from this level's player list during this loop.
+                for (ServerPlayer p : List.copyOf(level.players())) {
+                    if (p.isSpectator()) continue;
                     Vec3 eye = p.getEyePosition(), last = new Vec3(p.xo, p.yo + p.getEyeHeight(), p.zo);
                     if (eye.distanceToSqr(last) > MAX_STEP * MAX_STEP || !w.passes(last, eye, EYE_MARGIN)) continue;
                     if (PortalGates.allows(w.tag(), p)) cross(server, w, p, eye.subtract(last));
