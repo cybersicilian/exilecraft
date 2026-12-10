@@ -29,8 +29,10 @@ Tables:
   pays Getting Lost (`exile_core:get_lost`) by distance off every map carried (`skills/ChartPerks.lost`: no carried
   filled map has the pixel underfoot drawn, #3014), and `NicheActs.campOut` Bushcraft (`exile_core:camp_out`) for a
   night slept on a `#exile_core:bedrolls` block (Let's Do Camping's sleeping bags) 64+ blocks from any found home
-  (`HouseData.homeNear`) or town (`ExileServices.townsNear`, installed by Commons' `world/NightWatch`, #3015). Still
-  without a hook: Property (#1008).
+  (`HouseData.homeNear`) or town (`ExileServices.townsNear`, installed by Commons' `world/NightWatch`, #3015).
+  Property (`exile_core:property`, #3016): `house/BedBuilders` (saved data) keeps the character who placed each bed,
+  as the house's builder, until it is broken; Commons' `FolkDay` calls `BedBuilders.movedIn` when a townsperson takes
+  a bed, which pays the builder if they are awake, once a day per tenant.
   `event/CrimeActs` names the five crime acts that need no law (#1501, `act_xp/crime.json`) and `crime/` fires them
   and their unlocks and perks: `loot_body` (`crime/Looting`: a
   `#exile_core:niche/searchable` kill, a boss or a raider kept until searched, then a held sneak-use by it; it rolls

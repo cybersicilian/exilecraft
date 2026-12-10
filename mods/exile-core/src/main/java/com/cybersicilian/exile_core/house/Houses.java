@@ -81,6 +81,7 @@ public final class Houses {
 
     public static void init() {
         OthersBeds.init();
+        BedBuilders.init();   // who built a house, for Property (#3016)
         NeoForge.EVENT_BUS.addListener(Houses::onSetSpawn);
         NeoForge.EVENT_BUS.addListener((BlockEvent.EntityPlaceEvent e) -> changed(e.getLevel(), e.getPos()));
         NeoForge.EVENT_BUS.addListener((BlockEvent.BreakEvent e) -> changed(e.getLevel(), e.getPos()));

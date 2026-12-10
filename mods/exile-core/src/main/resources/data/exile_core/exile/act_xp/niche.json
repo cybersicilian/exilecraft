@@ -66,6 +66,7 @@
   "exile_core:garden": { "skill": "gardening", "xp": 3 },
   "exile_core:freeload": { "skill": "freeloading", "xp": 4 },
   "exile_core:host": { "skill": "hosting", "xp": 5 },
+  "exile_core:property": { "skill": "property", "xp": 15 },
   "exile_core:cut_stone": { "skill": "masonry", "xp": 2, "per_level": 0.5 },
   "exile_core:dye": { "skill": "dyeing", "xp": 3 },
   "exile_core:read": { "skill": "reading", "xp": 6 },

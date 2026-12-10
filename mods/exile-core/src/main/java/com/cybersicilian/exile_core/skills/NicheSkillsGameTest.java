@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.event.NicheTicks;
 import com.cybersicilian.exile_core.gametest.Arena;
 import java.util.List;
 import com.cybersicilian.exile_core.cue.Talk;
+import com.cybersicilian.exile_core.house.BedBuilders;
 import com.cybersicilian.exile_core.house.HomeCollections;
 import java.util.Map;
 import net.minecraft.network.chat.Component;
@@ -481,6 +482,25 @@ public final class NicheSkillsGameTest {
             MockPlayers.leave(p);
             if (!calm || spotted) helper.fail("disguised: calm " + calm + ", spotted " + spotted);
             else helper.succeed();
+        });
+    }
+
+    // ---- #1008 follow-ups: Property (#3016) -----------------------------------------------------------------------
+
+    @GameTest(template = "empty")
+    public static void aTenantInABedYouBuiltTrainsProperty(GameTestHelper helper) {
+        BlockPos foot = new BlockPos(1, 2, 1);
+        net.minecraft.world.level.block.state.BlockState bed = Blocks.RED_BED.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.BedBlock.FACING, Direction.EAST);
+        helper.setBlock(foot, bed);
+        helper.setBlock(foot.east(), bed.setValue(net.minecraft.world.level.block.BedBlock.PART,
+                net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        Cow tenant = helper.spawn(EntityType.COW, new BlockPos(2, 2, 2));
+        gains(helper, "nk_property", skill("property"), 1, p -> {
+            NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent(
+                    net.neoforged.neoforge.common.util.BlockSnapshot.create(helper.getLevel().dimension(), helper.getLevel(),
+                            helper.absolutePos(foot)), Blocks.STONE.defaultBlockState(), p));
+            BedBuilders.movedIn(helper.getLevel(), helper.absolutePos(foot.east()), tenant);
         });
     }
 }

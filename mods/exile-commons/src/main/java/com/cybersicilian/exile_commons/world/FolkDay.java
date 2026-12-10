@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.DayPlan;
+import com.cybersicilian.exile_core.house.BedBuilders;
 import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.house.OthersBeds;
 import java.util.Optional;
@@ -146,7 +147,10 @@ final class FolkDay {
         }
         if (bed == null) {
             bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> !Houses.isHomeBed(level, p), person.home(), search).orElse(null);
-            if (bed != null) person.setBed(bed);
+            if (bed != null) {
+                person.setBed(bed);
+                BedBuilders.movedIn(level, bed, person);   // a house a player built: its builder trains Property (#3016)
+            }
         }
         return Optional.ofNullable(bed);
     }
