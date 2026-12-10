@@ -15,6 +15,7 @@ public final class LawInit {
         com.cybersicilian.exile_commons.law.fence.Fences.init(modBus);       // fences and the stores' side of stolen goods
         com.cybersicilian.exile_commons.law.contraband.DeadDrops.init();     // Dead Drop and Smuggler's Cove (#2720)
         LawPerks.init();                                                     // Lying's and Fencing's perks (#2629)
+        YardTheft.init(modBus);                                              // a town's yard carts are the town's (#1860)
         com.cybersicilian.exile_commons.law.talk.LawTalk.init(modBus);       // talking to witnesses and townsfolk
     }
 }

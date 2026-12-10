@@ -34,10 +34,11 @@ import net.minecraft.world.phys.Vec3;
  * gone, and only growing a tier brings the next ones. <b>The work:</b> a townsperson whose trade names a vehicle
  * ({@link Workplaces}' {@code "vehicle"}, the wheelbarrow) fetches the nearest free one from a yard at the work hour,
  * pushes it to work, and wheels it back after; a barrow left out near them is wheeled home too. Townsfolk only take
- * yard vehicles ({@link #YARD} on the entity), never a player's. Vehicles come from {@link Vehicles}, so with no
- * vehicle mod loaded none of this does anything.
+ * yard vehicles ({@link #YARD} on the entity), never a player's. <b>Theft:</b> breaking a yard vehicle, or drawing one
+ * off the town's ground, is theft from the town (#1860, Commons {@code law/YardTheft}, through {@link #townOf} and
+ * {@link #unyard}). Vehicles come from {@link Vehicles}, so with no vehicle mod loaded none of this does anything.
  */
-final class TownVehicles {
+public final class TownVehicles {
     /** On a yard vehicle: where it was parked, as a packed block position. */
     static final String YARD = "exile_commons:yard";
     /** On a yard vehicle: the town it belongs to. */
@@ -92,9 +93,7 @@ final class TownVehicles {
                 float yaw = (float) Math.toDegrees(Math.atan2(at.x - town.center.getX() - 0.5, town.center.getZ() + 0.5 - at.z)); // nose to the centre
                 Optional<Entity> parked = Vehicles.park(level, kind, wood(level, BlockPos.containing(at)), at, yaw);
                 if (parked.isEmpty()) continue;
-                CompoundTag data = parked.get().getPersistentData();
-                data.putLong(YARD, BlockPos.containing(at).asLong());
-                data.putUUID(TOWN, town.settlement.id);
+                markYard(parked.get(), town.settlement.id, BlockPos.containing(at));
                 yards.count(town.settlement.id, kind);
             }
         }
@@ -161,6 +160,24 @@ final class TownVehicles {
                         e -> kind.entity.equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())) && yard(e).isPresent()
                                 && Vehicles.parked(e) && also.test(e))
                 .stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(person)));
+    }
+
+    /** Marks {@code vehicle} as {@code town}'s, parked in its yard at {@code yard}. */
+    public static void markYard(Entity vehicle, UUID town, BlockPos yard) {
+        CompoundTag data = vehicle.getPersistentData();
+        data.putLong(YARD, yard.asLong());
+        data.putUUID(TOWN, town);
+    }
+
+    /** The town a yard vehicle belongs to; empty for anything no yard parked (a player's own cart) or one stolen. */
+    public static Optional<UUID> townOf(Entity vehicle) {
+        CompoundTag data = vehicle.getPersistentData();
+        return data.contains(YARD) && data.hasUUID(TOWN) ? Optional.of(data.getUUID(TOWN)) : Optional.empty();
+    }
+
+    /** Takes a stolen vehicle off its yard: townsfolk no longer fetch it, and it is stolen only once. */
+    public static void unyard(Entity vehicle) {
+        vehicle.getPersistentData().remove(YARD);
     }
 
     private static Optional<BlockPos> yard(Entity vehicle) {

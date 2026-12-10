@@ -57,6 +57,10 @@ lock is never touched. Any other owned door or container gets Core's derived nig
 3. It reports one `THEFT` (offender: `Characters.id`, victim: the owner, value: the goods' worth) with everyone who
    saw the opening or the closing (`Sight.witnesses`, 16 blocks; players never count) to `Witnesses.report`.
 4. A container opened by picking its lock is found by what the player looks at, so picked chests count the same.
+5. A town's yard carts and barrows are the town's (#1860, `law/YardTheft`): drawing one about town is helping;
+   drawing it off the town's ground (checked once a second, on foot or from a ridden animal) or breaking it after a
+   blow is one `THEFT` from the town at the vehicle item's worth, seen as above. A cart drawn off is taken off the
+   yard's books (`TownVehicles.unyard`), so it is stolen once. A player's own cart carries no town.
 
 ## Flow 3: a crime seen
 

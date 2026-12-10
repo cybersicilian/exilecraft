@@ -156,7 +156,7 @@ final class Theft {
     }
 
     /** Who sees the thief now: every non-player {@code Sight} names, nearer inside a room with Burglary's bonus. */
-    private static Set<UUID> seen(ServerLevel level, ServerPlayer p, boolean inside) {
+    static Set<UUID> seen(ServerLevel level, ServerPlayer p, boolean inside) {
         double radius = LawRules.THEFT_WITNESS_RADIUS
                 * (inside ? 1 - Math.min(1, ExileSkills.bonus(p, "burglary.detection_range_inside")) : 1);
         Set<UUID> out = new LinkedHashSet<>();
