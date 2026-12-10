@@ -25,7 +25,8 @@
     "client.ArmorLookLayerMixin",
     "client.ModifierIconManagerAccessor",
     "client.TinkerStationLayoutsMixin",
-    "client.SlotButtonHoverMixin"
+    "client.SlotButtonHoverMixin",
+    "client.HeldHeatGlowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge.client;
 
 import com.cybersicilian.exile.rules.knapping.PixelMask;
+import com.cybersicilian.exile_core.render.client.TintingConsumer;
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.Heat;
 import com.cybersicilian.exile_tinkers.forge.WorkpieceBlock;
@@ -9,11 +10,13 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.IItemDecorator;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
@@ -22,7 +25,9 @@ import org.joml.Matrix4f;
 /**
  * Hot metal glows its heat's colour (#300): dull red where it starts to show, through cherry and orange to yellow-white,
  * stronger the hotter. On the anvil the colour washes over the metal's own pixels; in a slot (hotbar, inventory) over
- * the icon, so a piece in hand reads hot at a glance (icons before words). Nothing below {@link WorkpieceBlock#GLOW_AT}.
+ * the icon, so a piece in hand reads hot at a glance (icons before words); in the hand, first and third person (#2852),
+ * the held model is tinted the heat's colour and drawn at full light ({@link #held}). Nothing below
+ * {@link WorkpieceBlock#GLOW_AT}.
  */
 public final class HeatGlow implements IItemDecorator {
     /** The colour stops, °C and RGB: the smith's heat colours. */
@@ -30,6 +35,8 @@ public final class HeatGlow implements IItemDecorator {
     private static final int[] RGB = {0x7A1404, 0xC8280A, 0xF26A12, 0xFFB43C, 0xFFF0B4};
     /** Alpha from the first stop to the last. */
     private static final int ALPHA_MIN = 70, ALPHA_MAX = 150;
+    /** How far a held model's colour goes toward the heat's at the hottest (a multiply: 1 would be the glow's own colour). */
+    private static final double HELD_TINT = 0.8;
 
     private HeatGlow() {
     }
@@ -62,6 +69,38 @@ public final class HeatGlow implements IItemDecorator {
         int g = mix(RGB[i] >> 8 & 0xFF, RGB[i + 1] >> 8 & 0xFF, f);
         int b = mix(RGB[i] & 0xFF, RGB[i + 1] & 0xFF, f);
         return alpha << 24 | r << 16 | g << 8 | b;
+    }
+
+    /**
+     * The buffers a held piece is drawn through so it glows (#2852): every vertex multiplied toward the heat's colour,
+     * harder the hotter, or {@code null} when {@code stack} is not in a hand or too cool to show. Drawn with
+     * {@link LightTexture#FULL_BRIGHT}, as the anvil draws it, so the piece lights itself in the dark.
+     */
+    public static MultiBufferSource held(ItemStack stack, ItemDisplayContext context, MultiBufferSource buffers) {
+        if (!inHand(context) || !stack.has(Forge.HEAT.get())) {
+            return null;
+        }
+        var level = Minecraft.getInstance().level;
+        if (level == null) {
+            return null;
+        }
+        int argb = colour(Heat.of(stack, level.getGameTime()));
+        if (argb == 0) {
+            return null;
+        }
+        double k = HELD_TINT * Math.min(1.0, (argb >>> 24) / (double) ALPHA_MAX);
+        int tint = toward(argb >> 16 & 0xFF, k) << 16 | toward(argb >> 8 & 0xFF, k) << 8 | toward(argb & 0xFF, k);
+        return type -> new TintingConsumer().multiply(buffers.getBuffer(type), tint, TintingConsumer.KEEP_LIGHT);
+    }
+
+    private static boolean inHand(ItemDisplayContext context) {
+        return context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
+                || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+    }
+
+    /** One channel of the multiply: white moved {@code k} of the way to {@code c}. */
+    private static int toward(int c, double k) {
+        return (int) Math.round(255 - (255 - c) * k);
     }
 
     private static int mix(int a, int b, double f) {
