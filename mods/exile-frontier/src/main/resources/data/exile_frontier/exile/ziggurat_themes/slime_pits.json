@@ -41,6 +41,9 @@
       "entity": "minecraft:magma_cube"
     },
     {
+      "entity": "alexscaves:ferrouslime"
+    },
+    {
       "entity": "deeperdarker:sludge",
       "min_floor": 18
     }
