@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "exile_core:twig_arborix_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:twig_bald_eagle_nest",
       "required": false
     },

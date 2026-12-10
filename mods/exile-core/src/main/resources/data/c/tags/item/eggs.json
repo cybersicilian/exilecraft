@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "exile_core:arborix_egg",
+      "required": false
+    },
+    {
       "id": "exile_core:bald_eagle_egg",
       "required": false
     },

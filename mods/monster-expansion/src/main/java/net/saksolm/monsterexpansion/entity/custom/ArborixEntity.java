@@ -517,12 +517,20 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
 
    public void refreshGoals() {
       if (!this.level().isClientSide) {
+         // Goals other mods gave it (Exile Core's nest goal, #1788) are kept: registerGoals only rebuilds this mod's own.
+         List<WrappedGoal> foreign = this.goalSelector.getAvailableGoals().stream().filter(ArborixEntity::foreignGoal).collect(Collectors.toList());
          List<Goal> goalsToRemove = this.goalSelector.getAvailableGoals().stream().<Goal>map(WrappedGoal::getGoal).collect(Collectors.toList());
          goalsToRemove.forEach(this.goalSelector::removeGoal);
          List<Goal> targetersToRemove = this.targetSelector.getAvailableGoals().stream().<Goal>map(WrappedGoal::getGoal).collect(Collectors.toList());
          targetersToRemove.forEach(this.targetSelector::removeGoal);
          this.registerGoals();
+         foreign.forEach(wrapped -> this.goalSelector.addGoal(wrapped.getPriority(), wrapped.getGoal()));
       }
+   }
+
+   private static boolean foreignGoal(WrappedGoal wrapped) {
+      String name = wrapped.getGoal().getClass().getName();
+      return !name.startsWith("net.minecraft.") && !name.startsWith("net.saksolm.monsterexpansion.");
    }
 
    protected void defineSynchedData(SynchedEntityData.Builder builder) {

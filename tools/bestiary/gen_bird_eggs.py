@@ -51,8 +51,9 @@ EXISTING = {
 }
 # Birds whose own mod already hatches them some other way; a nest would be a second road to the same job.
 HATCHED_ELSEWHERE = {"aether:moa": "Aether's Incubator hatches moas from its moa eggs (ledger aether.csv)",
-                    "monsterexpansion:arborix": "no egg drawn yet: a tameable bird, so #1788 owes it one",
-                    "monsterexpansion:ignathos": "a large monster (AbstractLargeMonster), not an animal that could take the nest goal"}
+                    "monsterexpansion:ignathos": "a large monster (AbstractLargeMonster), not an animal that could take the nest goal",
+                    "exile_frontier:gale_rider": "a hostile storm-bird (PartedMob), not an animal that could take the nest goal",
+                    "iceandfire:stymphalian_bird": "a Monster in its jar (StymphalianBirdEntity), not an animal that could take the nest goal"}
 # Eggs Incubation nests itself (its chicken, Environmental's duck and Autumnity's turkey nests).
 INCUBATION_NESTS = {"minecraft:egg", "environmental:duck_egg", "autumnity:turkey_egg"}
 # A common name where the entity's path is not one.
@@ -96,6 +97,8 @@ SHELLS = {
     "heron": ("#9cc9c4", None, "plain", "large"),
     "crane": ("#b3a27a", "#6a4f3a", "blotched", "large"),
     "quail": ("#e2d3a8", "#4c3626", "blotched", "small"),
+    # a running, leaping mount bird (#1788): a big ratite egg, lichen-green with bark-brown speckle
+    "arborix": ("#b9c79a", "#4f5a33", "speckled", "large"),
     # Nest-only textures for eggs other mods draw, matched to their item art.
     "alexsmobs_emu": ("#139ead", "#077082", "plain", "large"),
     "duckling_duck": ("#b99a72", "#665046", "speckled", "normal"),
@@ -140,8 +143,12 @@ def birds():
     for f in sorted((TAX / "species").glob("*.json")):
         for path, name in json.loads(f.read_text()).items():
             genus = name.split()[0]
-            if genus in genera and genera[genus][1] == "Aves" and f"{f.stem}:{path}" not in HATCHED_ELSEWHERE:
-                out[f"{f.stem}:{path}"] = " ".join(name.split()[:2])
+            entity = f"{f.stem}:{path}"
+            # an excluded body's pieces (ignathos_part, ignathos_tail) share its name and go with it
+            if entity in HATCHED_ELSEWHERE or any(entity.startswith(x + "_") for x in HATCHED_ELSEWHERE):
+                continue
+            if genus in genera and genera[genus][1] == "Aves":
+                out[entity] = " ".join(name.split()[:2])
     return out
 
 

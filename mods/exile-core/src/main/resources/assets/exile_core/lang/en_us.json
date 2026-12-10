@@ -7814,5 +7814,8 @@
   "exile_core.water.rate.dew": "Dew: %s mB a day",
   "exile_core.water.rate.well": "Aquifer: recharges %s mB a day",
   "exile_core.water.holds": "%s of %s mB. ",
-  "exile_core.water.table": " (water table %s%%)"
+  "exile_core.water.table": " (water table %s%%)",
+  "item.exile_core.arborix_egg": "Arborix Egg",
+  "block.exile_core.hay_arborix_nest": "Hay Nest of Arborix Eggs",
+  "block.exile_core.twig_arborix_nest": "Twig Nest of Arborix Eggs"
 }

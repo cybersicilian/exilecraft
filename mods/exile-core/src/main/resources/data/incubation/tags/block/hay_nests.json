@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "exile_core:hay_arborix_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:hay_bald_eagle_nest",
       "required": false
     },
