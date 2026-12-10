@@ -813,8 +813,10 @@ Species, flaws and feats carry the same `effects` object, combined per character
 The Ledger's Body page draws each species' plate from its form in the look kit (ears, horns, back, tail and hair, and
 its build when it has no plan of its own), so the figure wears what the body in the world wears: after
 `tools/skins/sleepers.py`, run `tools/gui/body_plates.py` (`--check` fails on a stale plate, a form it can't find or a
-part it has no drawing for). A plan there is only for a body a build can't describe (coils, tentacles, a scale of its
-own). Name any parts that aren't a person's (`exile_core.body.part.<part>.<species>`).
+part it has no drawing for). The same run shrinks each plate's body to the HUD's 16 x 27 limb figure
+(`hud_figures.json`, read by `body/client/HudFigure`, #1759), so the HUD draws each species in its own shape, limbs over
+wings and tails so every part shows its health; `--check` also fails on a species with no HUD figure. A plan there is
+only for a body a build can't describe (coils, tentacles, a scale of its own). Name any parts that aren't a person's (`exile_core.body.part.<part>.<species>`).
 
 A species also takes `kin` (an Exile Legends faction id) and `regard` (`{"townsfolk": -25, "<faction id>": 10}`)
 (§ Prejudice), and `recommended` (background ids, § Backgrounds); all optional.

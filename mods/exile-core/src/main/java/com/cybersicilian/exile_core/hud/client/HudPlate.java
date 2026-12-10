@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.hud.client;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.client.BodyClient;
+import com.cybersicilian.exile_core.body.client.HudFigure;
 import com.cybersicilian.exile_core.ledger.client.LedgerHud;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.ledger.client.SkillRows;
@@ -351,10 +352,24 @@ public final class HudPlate {
     /** The body, when something is wrong with it: the hurt limbs, the sickness drops, the downed countdown. */
     static void body(GuiGraphics g, LocalPlayer p, int x, int y, long now) {
         BodyClient.Readout b = BodyClient.readout(p);
-        if (hurt(b)) figure(g, x, y, b);
-        else if (BodyClient.status.apply(p).downed() >= 0f) figure(g, x, y, b);
+        if (hurt(b) || BodyClient.status.apply(p).downed() >= 0f) figure(g, x, y, b, HudFigure.of(p));
         BodyClient.downed(g, x, y, now);
         BodyClient.sickness(g, x - CrownLayout.DROP_W, y, now);
+    }
+
+    /** Whether an empty pixel of the figure lies against the body: the outline. */
+    private static boolean touches(HudFigure f, int i, int j) {
+        for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (f.part(i + dx, j + dy) != HudFigure.NONE) return true;
+        return false;
+    }
+
+    /** Whether a part's pixel meets a part that comes before it: one dark seam between two parts, on the later one. */
+    private static boolean seam(HudFigure f, int i, int j, int p) {
+        for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+            int q = f.part(i + d[0], j + d[1]);
+            if (q != HudFigure.NONE && q < p) return true;
+        }
+        return false;
     }
 
     static boolean hurt(BodyClient.Readout b) {
@@ -362,13 +377,33 @@ public final class HudPlate {
         return false;
     }
 
-    static void figure(GuiGraphics g, int x, int y, BodyClient.Readout b) {
+    /**
+     * The limb figure in the species' shape ({@link HudFigure}): each part's pixels in its health's tint, a dark line
+     * round the body and a darker seam where a part meets the one before it, then the marks across each part's box.
+     */
+    static void figure(GuiGraphics g, int x, int y, BodyClient.Readout b, HudFigure f) {
+        int edge = DuskArt.argb(Dusk.EDGE, 210);
+        int[] tint = new int[b.health().length];
+        for (int i = 0; i < tint.length; i++) tint[i] = Bezel.mix(WHOLE, HURT, 1 - b.health()[i]);
+        for (int j = 0; j < HudFigure.H; j++) {
+            for (int i = 0; i < HudFigure.W; i++) {
+                int p = f.part(i, j), c;
+                if (p == HudFigure.NONE) {
+                    if (!touches(f, i, j)) continue;
+                    c = edge;
+                } else {
+                    c = seam(f, i, j, p) ? Bezel.mix(tint[p], DuskArt.opaque(Dusk.EDGE), 0.45f) : tint[p];
+                }
+                g.fill(x + i, y + j, x + i + 1, y + j + 1, c);
+            }
+        }
         for (int i = 0; i < b.health().length; i++) {
-            int[] box = BodyClient.box(i);
+            int[] box = f.box(i);
             int px = x + box[0], py = y + box[1], w = box[2], h = box[3];
-            g.fill(px, py, px + w, py + h, DuskArt.argb(Dusk.EDGE, 210));
-            g.fill(px + 1, py + 1, px + w - 1, py + h - 1, Bezel.mix(WHOLE, HURT, 1 - b.health()[i]));
-            if (b.armoured(i)) g.fill(px + 1, py + 1, px + w - 1, py + 2, DuskArt.opaque(Dusk.GILT));
+            if (w == 0) continue;
+            if (b.armoured(i)) {   // a gilt rim along the part's top
+                for (int k = 0; k < w; k++) if (f.part(box[0] + k, box[1]) == i) g.fill(px + k, py, px + k + 1, py + 1, DuskArt.opaque(Dusk.GILT));
+            }
             if (b.broken(i)) {
                 line(g, px, py, px + w - 1, py + h - 1, DuskArt.opaque(Dusk.EDGE));
                 line(g, px + w - 1, py, px, py + h - 1, DuskArt.opaque(Dusk.EDGE));

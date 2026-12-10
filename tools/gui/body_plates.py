@@ -11,8 +11,11 @@ to back, so a tail covers the legs and wings the arms.
 
     python3 tools/gui/body_plates.py [--check | --sheet out.png]
 
-Writes textures/ledger/body/<species>.png and body_plates.json (each part's box and the point its label points at).
---check exits 1 if any is stale; a species with no form, or a part with no drawing, stops it.
+Writes textures/ledger/body/<species>.png and body_plates.json (each part's box and the point its label points at),
+and hud_figures.json: the same body shrunk to the HUD's 16 x 27 figure (#1759), one row string per line, each pixel
+the BodyPart index it shows (0 to 5) or '.', so the HUD draws each species in its own shape from the one drawing.
+--check exits 1 if any is stale or a species has no HUD figure; a species with no form, or a part with no drawing,
+stops it.
 """
 from __future__ import annotations
 
@@ -29,10 +32,12 @@ CORE = ROOT / "mods/exile-core/src/main/resources"
 ASSETS = CORE / "assets/exile_core"
 OUT = ASSETS / "textures/ledger/body"
 TABLE = ASSETS / "body_plates.json"
+HUD_TABLE = ASSETS / "hud_figures.json"
 SPECIES = CORE / "data/exile_core/exile/characters/species.json"
 LOOKS = ASSETS / "exile_appearance/sleepers.json"
 
 W, H, FEET, NECK = 112, 192, 185, 41
+HUD_W, HUD_H, HUD_FILL = 16, 27, 0.3   # the HUD figure's pixels, and how much of one a body must cover to show
 PARTS = ["head", "torso", "left_arm", "right_arm", "left_leg", "right_leg"]
 WASH, PEN = (246, 243, 232), (58, 36, 20)
 Y, X = np.mgrid[0:H, 0:W]
@@ -180,6 +185,19 @@ class Body:
         cell[..., :3] = PEN
         cell[..., 3] = ink
         return Image.fromarray(out, "RGBA")
+
+    def hud(self) -> list[str]:
+        """The HUD's figure: each pixel the part covering most of it, the limbs laid over what stands on them so a
+        wing or a back never hides an arm's health; '.' where the body covers less than HUD_FILL."""
+        masks = {p: np.zeros((H, W), bool) for p in PARTS}
+        taken = np.zeros((H, W), bool)
+        for part, m in self.base + self.shapes:
+            masks[part] |= m & ~taken
+            taken |= m
+        cover = np.stack([np.asarray(Image.fromarray(masks[p].astype(np.uint8) * 255).resize((HUD_W, HUD_H), Image.BOX),
+                                     float) / 255 for p in PARTS])
+        shown = np.where(cover.sum(0) >= HUD_FILL, cover.argmax(0), -1)
+        return ["".join("." if v < 0 else str(v) for v in row) for row in shown]
 
     def table(self) -> dict[str, list[int]]:
         """Each part's box (x, y, w, h) and the point in it its label points at."""
@@ -507,20 +525,22 @@ def species() -> list[str]:
     return [s["id"] for s in json.loads(SPECIES.read_text(encoding="utf-8"))["species"]]
 
 
-def outputs() -> tuple[dict[Path, Image.Image], str]:
-    images, table = {}, {}
+def outputs() -> tuple[dict[Path, Image.Image], str, str]:
+    images, table, hud = {}, {}, {}
     for k in species():
         if k != "human" and k not in FORMS:
             raise SystemExit(f"body_plates.py: {k} has no form in the look kit (tools/skins/forms.py, then sleepers.py)")
         b = dress(k, PLANS[k]() if k in PLANS else plain(k))
         images[OUT / f"{k}.png"] = b.image()
         table[k] = b.table()
+        hud[k] = b.hud()
     rows = ",\n".join(f'  "{k}": {json.dumps(v)}' for k, v in table.items())
-    return images, "{\n" + rows + "\n}\n"
+    figures = ",\n".join(f'  "{k}": [\n' + ",\n".join(f'    "{r}"' for r in v) + "\n  ]" for k, v in hud.items())
+    return images, "{\n" + rows + "\n}\n", "{\n" + figures + "\n}\n"
 
 
 def sheet(path: str) -> None:
-    images, _ = outputs()
+    images, _, _ = outputs()
     cols = 8
     out = Image.new("RGBA", (cols * W, -(-len(images) // cols) * (H + 10)), (234, 220, 184, 255))
     pen = ImageDraw.Draw(out)
@@ -540,7 +560,7 @@ def main() -> int:
     if "--sheet" in sys.argv:
         sheet(sys.argv[sys.argv.index("--sheet") + 1])
         return 0
-    images, table = outputs()
+    images, table, hud = outputs()
     bad = [f"{s}: a plan, but no such species" for s in sorted(set(PLANS) - set(species()))]
     if "--check" in sys.argv:
         for p, im in images.items():
@@ -548,12 +568,17 @@ def main() -> int:
                 bad.append(f"{p.name}: stale")
         if not TABLE.exists() or TABLE.read_text() != table:
             bad.append(f"{TABLE.name}: stale")
+        drawn = json.loads(HUD_TABLE.read_text()) if HUD_TABLE.exists() else {}
+        bad += [f"{k}: no HUD figure ({HUD_TABLE.name})" for k in species() if k not in drawn]
+        if HUD_TABLE.exists() and HUD_TABLE.read_text() != hud:
+            bad.append(f"{HUD_TABLE.name}: stale")
         bad += [f"{p.name}: nothing draws it" for p in sorted(OUT.glob("*.png")) if p not in images]
     else:
         OUT.mkdir(parents=True, exist_ok=True)
         for p, im in images.items():
             im.save(p, optimize=True)
         TABLE.write_text(table)
+        HUD_TABLE.write_text(hud)
     print("\n".join(bad) or f"{len(images)} body plates")
     return 1 if bad else 0
 

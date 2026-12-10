@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 /**
  * The body on the HUD (Design tab: The UI kit, HUD; The body). The HUD plate ({@code hud/client/HudPlate}) draws the
- * limb figure from {@link #readout} in its face's material (chalk, enamel or amber) and the sickness drops from
+ * limb figure, in the species' shape ({@link HudFigure}), from {@link #readout} in its face's material (chalk, enamel or amber) and the sickness drops from
  * {@link #sickness}; this class's own layer only darkens the edges of the view while the head is hurt. No screen: the
  * Ledger's Body page names parts, sicknesses and cures.
  *
@@ -38,6 +38,7 @@ public final class BodyClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, BodyClient::render));
+        HudFigure.init(modBus);
         SprintGate.add(p -> BodyClientState.get().noSprint());
         // The Geiger counter's needle (#2769): its model overrides read the dial's reading in units.
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> ItemProperties.register(
@@ -58,16 +59,6 @@ public final class BodyClient {
 
     /** Food poisoning green, lung sickness grey, infection red, Resonance sickness blue, radiation yellow, pressure violet. */
     static final int[] SICK_COLOURS = {0x7AA040, 0x9A9A90, 0xB04030, 0x4A80D0, 0xC8C030, 0x6A5AA0};
-
-    /** x, y, width, height of each part in the 16 x 27 figure, in {@link BodyPart} order (seen from behind). */
-    private static final int[][] BOXES = {
-            {5, 0, 6, 6},    // head
-            {5, 7, 6, 9},    // torso
-            {1, 7, 3, 9},    // left arm
-            {12, 7, 3, 9},   // right arm
-            {5, 17, 3, 10},  // left leg
-            {8, 17, 3, 10},  // right leg
-    };
 
     /** The armour slot that covers each part, in {@link BodyPart} order (boots count for the legs too). */
     private static final EquipmentSlot[] COVER = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.CHEST,
@@ -109,11 +100,6 @@ public final class BodyClient {
         return new Readout(health, armoured, s.bandaged(), s.splinted());
     }
 
-    /** x, y, width, height of a part in the 16 x 27 figure (seen from behind). */
-    public static int[] box(int part) {
-        return BOXES[part];
-    }
-
     /**
      * One small coloured drop per active sickness, stacked down from x, y and pulsing slowly (no names on the HUD;
      * the Ledger's Body page names them and their cures).
@@ -153,7 +139,7 @@ public final class BodyClient {
         Player p = Minecraft.getInstance().player;
         float left = p == null ? -1f : status.apply(p).downed();
         if (left < 0f) return;
-        int[] b = BOXES[BodyPart.TORSO.ordinal()];
+        int[] b = HudFigure.of(p).box(BodyPart.TORSO.ordinal());
         int bx = x + b[0], by = y + b[1], bw = b[2], bh = b[3];
         float period = 450f + 900f * left;   // a slowing heart: fast when little is left
         float beat = (float) Math.pow(Math.max(0, Math.sin(now / period * Math.PI * 2)), 6);
