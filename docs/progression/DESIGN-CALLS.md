@@ -11551,3 +11551,20 @@ level up too." This supersedes the 2026-12-04 draft rule (one stat raise every l
 Options were: (a) Paraglider's existing vessels plus one new Mana Crystal, and affixes for gear; (b) three new crystal
 items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystals'
 sprites (#3108); vanilla max-health sources that reach no limb (#3109).
+
+## Psi and ChromatiCraft: mechanics, not mods (2026-12-09, agent defaults, #2393)
+
+Ian, 2026-12-05: "PSI and chromaticraft are further inspirations for the magic system." Each mechanic is settled in
+spellcraft.md § 2b (Psi) and magic-roots.md § Borrowed from ChromatiCraft.
+
+1. **Neither mod comes in.** Psi has a NeoForge 1.21.1 release (1.21.1-110), but its grid is a second composer beside
+   Ars and its energy a second bar beside Resonance. ChromatiCraft is 1.7.10 and All Rights Reserved: never ported.
+2. **Nearly everything merges into an owner already there**: the grid's selectors into logic-card tests, the CAD into
+   Tinkers wand parts, loopcasting into Repeat, sixteen colour energies into chemistry's element dopes, repeaters into
+   Botania's spreaders, the seen-gated lexicon into the Ledger's study rule, the tiered casting table into the Arcana
+   bench ladder.
+3. **Cut:** Psi's operators (no numbers in a deck), its exosuit sensors, ChromatiCraft's pylons as a free Draw source
+   (finite early), its lumens and its dimension.
+4. **The one open option is Psi's sensors.** Options were: (a) cut, as Ars' reactive enchantment is; (b) a Contingency
+   trinket holding one card that casts itself on a short event list (struck, falling, set alight, low health), Act 7.
+   Default applied: (a). (b) is a small add on the deck runtime if Ian wants it.

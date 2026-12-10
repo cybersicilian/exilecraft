@@ -3,8 +3,8 @@
 Ian, 2026-11-29: "I want magic to have a spellcrafting vibe to it. Skyrim, Terraria, and DnD are all source material
 for magic." On the first pass: "OK, I want to go *deep* on spells though." Then: "ooh, and bring Noita into the
 system." And on 2026-12-05: "PSI and chromaticraft are further inspirations for the magic system." Psi's spells
-programmed on a grid and ChromatiCraft's colour energies on pylon networks are sources like the rest: what the pack
-takes from them is settled in #2393.
+programmed on a grid and ChromatiCraft's colour energies on pylon networks are sources like the rest: Psi's calls are
+§ 2b, ChromatiCraft's are in magic-roots.md § Borrowed from ChromatiCraft (#2393).
 
 This is a layer on [The Resonant Art](magic-roots.md) and the Magic tab
 ([archive](../handoff/design-doc/07-magic.txt)): Resonance, the one mana bar, the stations, the act ladder, foci as
@@ -174,6 +174,31 @@ the world (hit or crosshair, `#minecraft:undead` and `#minecraft:arthropod`, hea
 crops, fluids) and plays the cards, and `LogicCardItem` is the card, its check in the `exile_core:logic_card` component.
 A Repeat stops when its test fails, its mark is gone, it reaches its count, or one of its plays fizzles. Found cards'
 charges are spent once per cast, as for every deck.
+
+## 2b. What Psi lends (#2393)
+
+Psi (Vazkii) programs a spell on a grid of pieces: selectors read the world, operators do maths, tricks act. The
+program is compiled onto a bullet and fired from a CAD whose parts set its limits. Its one deep verb, a spell that
+reads the world before it acts, is already here as logic cards (§ 2a), so the pack takes the rest by merging it into
+owners it has.
+
+| Psi mechanic | Call | Where it lands |
+| --- | --- | --- |
+| The grid of pieces, a second composer | Merge | Ars' spell book stays the one composer. Tricks are its glyphs; selectors are the logic cards' tests and Seek |
+| Operators: maths, vectors, stored values | Cut | No numbers or variables in a deck (DESIGN-CALLS § "Logic cards, not Hex Casting"); that depth is CC: Tweaked's |
+| Compiling onto a bullet | Merge | The sentence card (§ 2) |
+| The CAD, whose assembly, core, socket and battery set its limits | Merge | Tinkers wands and staves: their parts set draw, capacity and recharge (§ 4). No battery: wands hold no mana of their own |
+| Psi energy, its own bar, overspending into your health | Merge | The one bar. Spending past it is overreach (§ 7), not a second pool |
+| Loopcasting, a spell that repeats while held | Merge | The Repeat logic card (Act 7) and staff charge |
+| Levels that unlock groups of pieces | Merge | Circles, from Channeling and Arcana (§ 3) |
+| Colorizers | Merge | A spell's colour is its crystal's dope (chemistry-early.md) |
+| Exosuit sensors that cast when something happens to you | Cut | Ars' reactive enchantment is cut for the same reason; sentries and Rune traps cast without a hand (DESIGN-CALLS § "Psi and ChromatiCraft") |
+| Programs that tell a construct what to do | Merge | The construct core holds one card (§ 4) |
+| The programmer block, Psimetal, ebony and ivory | Cut | The Arcana bench writes cards; metals are Tinkers materials |
+
+**Psi itself is not adopted.** It has a NeoForge 1.21.1 release (`1.21.1-110`, 2026-09-01 on Modrinth; Psi License;
+needs Patchouli), so a port is not needed, but it would bring a second composer and a second bar. Adopting it later is a
+new call for Ian.
 
 ## 3. Circles (D&D spell levels, worked out)
 

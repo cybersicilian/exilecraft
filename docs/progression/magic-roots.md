@@ -10,7 +10,8 @@ schools open with places, gear is Tinkers, and nothing is infinite before Act 7 
 2026-12-05: liquid XP is harvested and made from Act 3; README rule 5). Tracked in #382; the act-by-act pass of
 Iron's Spells is [magic-by-act.md](magic-by-act.md) (#368). How a mage makes their own spells (Skyrim, Terraria and D&D
 as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian. Where magic meets the late industry mods (Acts 4-10) is [magic-industry.md](magic-industry.md) (#558). Psi and ChromatiCraft are further sources (Ian, 2026-12-05):
-mechanics to borrow, not mods to add, in #2393.
+mechanics to borrow, not mods to add; what each lends is settled below (§ Borrowed from ChromatiCraft) and in
+spellcraft.md § 2b (Psi), #2393.
 
 ## The idea in one paragraph
 
@@ -161,6 +162,23 @@ optional, and loads only when its mod is present.
 
 Each adapter has its own issue under #382: the body bar is #383, the fluid faces are #384, and XP is #99. The one-name lang work is #385. Until it lands, the duplicate it replaces stays as a stand-in, and its
 ledger row says `hook`.
+
+## Borrowed from ChromatiCraft (#2393)
+
+ChromatiCraft (Reika) is 1.7.10 only and All Rights Reserved, so it is never ported or shipped; only its mechanics are
+read. Each one is settled by the README's rules: one owner per verb, finite early, verbs not numbers.
+
+| ChromatiCraft mechanic | Call | Where it lands |
+| --- | --- | --- |
+| Sixteen colour-coded elemental energies | Merge | There is one substance, Resonance. Colour and element come from chemistry: the element a Shardglass crystal is doped with gives it its colour and school (chemistry-early.md, the element table; #1120-#1127). No second currency |
+| Crystal pylons, found towers you draw energy from | Cut as a source | Draw keeps its owners above, each with a cost. A tower that refills for free breaks finite early (rule 5). Found places stay what opens a school (the tuning towers, Act 1, #43) |
+| Repeater networks carrying energy over distance | Merge | Botania's mana spreader is the one wireless carrier: bursts of light along a line of sight, from Act 3 (§ Hold). No relay block of its own |
+| Found structures that teach | Merge | Sanctums (spellcraft.md § 9) and the places that open each school |
+| A lexicon gated by what you have seen | Merge | The Ledger's study rule (a page fills in when you first see or make its thing, as the Herbarium's Latin and the brew map's fog do). No second guide book; Ars' notebook stays only until the Ledger holds it (#45) |
+| The casting table, tiered by the multiblock built round it | Merge | The Arcana bench's station ladder (`exile/station_ladders/arcana.json`) |
+| Abilities bought with energy | Merge | Mastery ranks and Sanctum boons (spellcraft.md § 6, § 9) |
+| Lumens and crystal lamps giving area effects | Cut | Botania's functional flowers and Core alchemy own standing area effects |
+| Its own dimension | Cut | The pack's places are its own (Undergarden, Welkin, the Core) |
 
 ## Which builds
 
