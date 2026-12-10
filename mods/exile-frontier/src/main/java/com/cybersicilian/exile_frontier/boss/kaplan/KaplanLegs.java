@@ -9,9 +9,8 @@ import org.joml.Vector3f;
  * Kaplan's legs on his feet (docs/bosses/23-kaplan.md, How he stands; #2836): each foot stands where the server's
  * stride has it ({@link KaplanEntity#feet()}), a leg is solved in two bones to its foot, splayed out to it sideways,
  * a foot moving between bays is lifted, and a straddle wider than his legs reach lowers his hips until they do. The
- * server stands his leg hitboxes on this solve ({@link #solver}), so a blow at a drawn shin lands on his legs. It is
- * the same solve as {@code KaplanGeoModel.stride} draws, line for line, and the two must move together until the model
- * calls {@link #stand} itself (#3136).
+ * server stands his leg hitboxes on this solve ({@link #solver}), so a blow at a drawn shin lands on his legs. The
+ * client draws the same solve: {@code KaplanGeoModel.stride} calls {@link #stand} (#3136), so the two can't drift.
  *
  * <p>Rig pixels, in his own frame: x to his left, y up from his soles, z ahead; {@link #PX} of them to a block.
  */
