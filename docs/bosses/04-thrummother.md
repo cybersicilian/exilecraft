@@ -103,8 +103,8 @@ baseline); z is negative toward the head.
 | `mandible_l`, `_r` | head | 3 × 2 × 5 | head front, ±4 |
 | `antenna_l`, `_r` | head | base 1 × 1 × 7, rising forward | head top, ±3 |
 | `antenna_tip_l`, `_r` | antenna | 1 × 1 × 8, elbowed 70° down-forward; tip texel glows | end of base |
-| `forewing_l`, `_r` | thorax | 34 × 0 × 14 (zero-thick, like vanilla's bee) | (±8, 26, -4) |
-| `hindwing_l`, `_r` | thorax | 22 × 0 × 9 | (±8, 26, 2) |
+| `forewing_l`, `_r` | thorax | 34 × 0 × 14 (zero-thick, like vanilla's bee) | (±8, 31, 6) |
+| `hindwing_l`, `_r` | thorax | 22 × 0 × 9 | (±8, 30.5, 9) |
 | `leg_{front,mid,hind}_{l,r}` | thorax | femur 3 × 8 × 3, angled 40° out | (±9, 8, -6 / 0 / 6) |
 | `tibia_*` | femur | 2 × 9 × 2; the hind tibia is 3 × 11 × 2 with a 4 × 4 × 3 pollen load | femur end |
 | `abdomen_1` | thorax | 22 × 19 × 12, from 6 to 25 up | (0, 16, 10) |
@@ -115,7 +115,13 @@ baseline); z is negative toward the head.
 
 - **The abdomen is a chain.** Each segment pivots on the one before it, so the waggle swings all of it and each
   segment turns 1.4 times as far as the one ahead.
-- **At rest** the wings fold back over the abdomen (yRot ±70°).
+- **At rest** the wings sweep back over the abdomen, out past the body and tipped up: forewings yaw 60° back and
+  roll 12° up, hindwings 66° and 8°, the forewing over the hindwing (`thrummother_build.WING_REST`). Redone
+  2026-12-09 (Ian: "and the wings on the thrummother"): they had hinged at y 26 inside the comb and lain buried in
+  it, the left wing crossed the midline, and spreading turned each wing across to the other side, so in flight the
+  forewings pointed forward. The hinges moved to the back of the thorax under the comb's rim, the pane lost its
+  own bind turn, and `thrummother_clips.wings()` spreads by turning the yaw back to 0 and beats on the roll.
+  Swarming holds them up and spread instead of sweeping them down and snapping them back.
 - **Texture:** 256 × 128, Box UV, every box at 1/16 texel. No part is scaled.
 - **Palette:** Acts 1 to 3 look.
   - chitin: umber `#3B2A1E`, dark bands `#241912`;

@@ -27,6 +27,12 @@ def cube(x, y, z, w, h, d):
     return {"origin": [x, y, z], "size": [w, h, d], "uv": [0, 0]}
 
 
+# Wing hinges (y, z) on the thorax's back under the comb's rim, and their rest turns for the left side (yaw back,
+# roll up; the right mirrors them). thrummother_clips.py reads these to spread and beat the wings.
+WING_HINGE = {"forewing": (31, 6), "hindwing": (30.5, 9)}
+WING_REST = {"forewing": (0, -60, -12), "hindwing": (0, -66, -8)}
+
+
 def bone(bones, name, parent, pivot, cubes=(), material=None, finish=(),
          rotation=None, wounds=False):
     b = {"name": name, "pivot": list(pivot)}
@@ -209,21 +215,24 @@ def queen():
     bone(b, "shard_glow", "shard", (-4, 38, 4), [
         cube(-4, 42, 4, .5, .5, .5)], "resonance", ("glow",))
 
-    for kind, depth, length, z in (("forewing", 14, 34, -4), ("hindwing", 9, 22, 2)):
-        pair(b, kind+"_l", "thorax", (8, 26, z), rotation=(0, 70, 0))
-        # Preserve the specified game-code hook angle. The project's GeckoLib
-        # yaw convention sends +X toward -Z at +70; this mesh bind supplies the
-        # opposite fold, so four wings actually lie over the posterior abdomen.
-        # With ALL rest rotations zero the mesh still spreads to exactly 84 px.
-        pair(b, kind+"_mesh_l", kind+"_l", (8, 26, z), [
-            cube(8, 26, z, length-4, .5, depth),
-            cube(8+length-4, 26, z+2, 3, .5, depth-4),
-            cube(8+length-1, 26, z+4, 1, .5, depth-8)],
-             "glass", ("frost",), rotation=(0, -140, 0))
-        pair(b, kind+"_veins_l", kind+"_mesh_l", (8, 26, z), [
-            cube(8, 26.5, z+2, length-4, .5, .5),
-            cube(16, 26.5, z+2.5, .5, .5, depth-3),
-            cube(26 if kind == "forewing" else 22, 26.5, z+2.5, .5, .5, depth-5)],
+    # The wings (2026-12-09, Ian: "and the wings on the thrummother"): they had lain flat at y 26 inside the comb,
+    # crossed the midline, and spread and beat to the wrong side. Each now hinges at the back of the thorax under the
+    # comb's rim (WING_HINGE) and rests swept back over the abdomen, out past the body and tipped up (WING_REST: yaw
+    # back, roll up), the forewing over the hindwing, as the concept sheet holds them. The pane has no bind turn of its
+    # own; its chord starts a little ahead of the hinge. thrummother_clips.wings() spreads them by turning the yaw back
+    # to 0 and beats them on the roll.
+    for kind, depth, length in (("forewing", 14, 34), ("hindwing", 9, 22)):
+        y, z = WING_HINGE[kind]
+        pair(b, kind+"_l", "thorax", (8, y, z), rotation=WING_REST[kind])
+        pair(b, kind+"_mesh_l", kind+"_l", (8, y, z), [
+            cube(8, y, z-4, length-4, .5, depth),
+            cube(8+length-4, y, z-2, 3, .5, depth-4),
+            cube(8+length-1, y, z, 1, .5, depth-8)],
+             "glass", ("frost",))
+        pair(b, kind+"_veins_l", kind+"_mesh_l", (8, y, z), [
+            cube(8, y+.5, z-2, length-4, .5, .5),
+            cube(16, y+.5, z-1.5, .5, .5, depth-3),
+            cube(26 if kind == "forewing" else 22, y+.5, z-1.5, .5, .5, depth-5)],
              "bee_chitin", ("seams",))
 
     # Raised knees, downward tibias, level tarsi. Local zero-pose cubes stay on
@@ -369,8 +378,8 @@ def validate(q, d, materials):
                                  ("antenna", "head", [3*s, 21, -10]),
                                  ("antenna_tip", "antenna_"+side, [3*s, 21, -17]),
                                  ("antenna_glow", "antenna_tip_"+side, [3*s, 21, -24]),
-                                 ("forewing", "thorax", [8*s, 26, -4]),
-                                 ("hindwing", "thorax", [8*s, 26, 2])):
+                                 ("forewing", "thorax", [8*s, *WING_HINGE["forewing"]]),
+                                 ("hindwing", "thorax", [8*s, *WING_HINGE["hindwing"]])):
             expected[name+"_"+side] = (parent, p)
         for kind, z in (("front", -6), ("mid", 0), ("hind", 6)):
             leg, tibia, foot = (part+kind+"_"+side for part in ("leg_", "tibia_", "tarsus_"))
@@ -386,8 +395,9 @@ def validate(q, d, materials):
         assert names[name]["pivot"] == pivot, name+" pivot"
     for side, sign in (("l", 1), ("r", -1)):
         assert names["antenna_tip_"+side]["rotation"] == [70, 0, 0]
-        for wing in ("forewing_", "hindwing_"):
-            assert names[wing+side]["rotation"] == [0, 70*sign, 0]
+        for wing in ("forewing", "hindwing"):
+            x, y, z = WING_REST[wing]
+            assert names[wing+"_"+side]["rotation"] == [x, y*sign, z*sign]
     assert names["shard"]["rotation"] == [-15, 0, 15]
     for name in ("root", "body", "head", "abdomen", "stinger", "wing_l", "wing_r", "legs"):
         assert "drone_"+name in {b["name"] for b in db}

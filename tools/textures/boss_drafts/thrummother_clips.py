@@ -3,9 +3,9 @@
 § Animations). Writes ``thrummother.choreo.json`` and ``thrummother_drone.choreo.json`` beside this file; then
 ``bosses.py --only thrummother`` bakes them into the mod.
 
-Signs (``geo_preview.rot``, GeckoLib's view): +x tips a bone's front down; a wing folded at rest (y +-70) spreads by
-turning y back toward 0 (left -, right +) and flaps on z (side s: z = s x a); a leg on side s (+1 left) lifts with
-z = s x a off its rest splay and swings forward with y = -s x a. The abdomen is a chain: each segment turns 1.4 times
+Signs (``geo_preview.rot``, GeckoLib's view): +x tips a bone's front down; a wing folded at rest
+(``thrummother_build.WING_REST``) spreads by turning y back toward 0 (left +, right -) and beats on z (side s lifts
+with z = -s x a); a leg on side s (+1 left) lifts with z = s x a off its rest splay and swings forward with y = -s x a. The abdomen is a chain: each segment turns 1.4 times
 as far as the one ahead, so a waggle of 25 degrees at segment 4 starts at 9 at segment 1.
 
 Clips: ``idle`` (2 s), ``walk`` (1 s), ``fly`` (0.2 s blur), ``summon`` (she crawls out of the royal comb, 2 s),
@@ -20,6 +20,8 @@ import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+from thrummother_build import WING_REST  # noqa: E402  (beside this file)
+
 SIDES = {"l": 1, "r": -1}
 LEGS = ("front", "mid", "hind")
 SEG = (9.1, 12.8, 17.9, 25.0)  # waggle per abdomen segment, degrees, out to 25 at the fourth
@@ -45,11 +47,13 @@ def merge(*poses: dict) -> dict:
 
 
 def wings(spread: float, flap: float = 0.0, hind_lag: float = 0.6) -> dict:
-    """``spread`` 0 folded, 1 out flat; ``flap`` degrees up (+) or down."""
+    """``spread`` 0 folded back over the abdomen (thrummother_build.WING_REST), 1 straight out to the side; ``flap``
+    degrees up (+) or down. A left wing turns out with +y and lifts with -z; the right mirrors it."""
     pose = {}
     for s, k in SIDES.items():
-        pose[f"forewing_{s}"] = [0.0, round(-k * 70 * spread, 3), round(k * flap, 3)]
-        pose[f"hindwing_{s}"] = [0.0, round(-k * 70 * spread, 3), round(k * flap * hind_lag, 3)]
+        for kind, lag in (("forewing", 1.0), ("hindwing", hind_lag)):
+            fold = -WING_REST[kind][1]
+            pose[f"{kind}_{s}"] = [0.0, round(k * fold * spread, 3), round(-k * flap * lag, 3)]
     return pose
 
 
@@ -165,9 +169,11 @@ def queen() -> dict:
         key(0.0, {}),
         key(0.6, merge(rise(6, -40), {"head": [-30, 0, 0]}, antennae(-40), curl(-20), wings(0.6, 20))),
         key(1.0, merge(rise(7, -42), {"head": [-30, 0, 0]}, antennae(-40), curl(-22), wings(1.0, 40))),
-        key(1.95, merge(rise(7, -42), curl(-22), wings(1.0, -40), cells_up)),
-        key(2.0, merge(rise(7, -42), curl(-22), wings(1.0, 40), cracked), "linear"),
-        key(4.0, merge(rise(6, -38), curl(-18), wings(1.0, -40), cracked)),
+        # The wings stay up and spread over the pour; they had swept down over a second and snapped back up in a
+        # frame at 1.95 s (80 degrees, the animation audit), which read as a twitch, not a beat.
+        key(1.95, merge(rise(7, -42), curl(-22), wings(1.0, 30), cells_up)),
+        key(2.0, merge(rise(7, -42), curl(-22), wings(1.0, 30), cracked), "linear"),
+        key(4.0, merge(rise(6, -38), curl(-18), wings(1.0, 20), cracked)),
         key(5.0, merge(cracked, wings(0.3)))], loop="hold")
     clips["death"] = clip(3.0, [
         key(0.0, {}),
