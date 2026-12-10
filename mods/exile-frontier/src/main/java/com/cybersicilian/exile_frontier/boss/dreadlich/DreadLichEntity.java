@@ -1,0 +1,481 @@
+package com.cybersicilian.exile_frontier.boss.dreadlich;
+
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.BossArena;
+import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.GroundTell;
+import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichRig.Act;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+/**
+ * The Dread Lich (docs/bosses/28-dread-lich.md): an Act 6 side boss in a Dread Land's Sepulchre, the graveyard's sexton
+ * who kept the roll of its dead and would not leave it. His verb is the group's: <b>shut the graves</b>. Nine graves
+ * ring the court ({@link GraveSet}); in phase one he is ×{@link #OPEN_HIT} while any lid is open; when he dissolves the
+ * ghost fire runs over the graves, nine, then three, then one lit, and he re-forms at the last: whole and healed if its
+ * lid is open, <b>Unmade</b> (stunned, ×{@link #UNMADE_HIT}) if it is shut.
+ *
+ * <p>Phases: the Register (to {@link #ROLL}), the Roll (the ribs crack off; a dissolve at its start; to
+ * {@link #LAST_PAGE}), the Last Page (the right arm breaks; dissolves at its start and at {@link #SECOND_DISSOLVE}, the
+ * Roll Call at {@link #ROLL_CALL}); Dissonant's fourth at {@link #DISSONANT}. Attacks in {@link DreadLichAttacks}; his
+ * rig in {@link DreadLichRig}; his finisher, Entomb ({@link DreadLichFinisher}), is freed by shutting any lid.
+ *
+ * <p>Slice 1 (#2536): the boss call or a spawn egg brings him where it is used and he digs his nine graves there. The
+ * Sepulchre, the Sexton's Register, Raise the Shallow's dead and Borrowed Lids are the next slice (#3106).
+ */
+public class DreadLichEntity extends PartedBoss implements GeoEntity {
+    public static final String FLAG = "boss/dread_lich";
+    static final float ROLL = 0.65F, LAST_PAGE = 0.30F, ROLL_CALL = 0.20F, SECOND_DISSOLVE = 0.12F, DISSONANT = 0.10F;
+    static final float OPEN_HIT = 0.5F, UNMADE_HIT = 2.5F, REFORM_HEAL = 0.08F, WRAITH_HEAL = 0.01F;
+    static final int UNMADE_CLOSED = 6;
+    static final double LEASH = 22.0, SEAL = 20.0, PRESENT = 30.0;
+    static final int RESET = 300;
+    /** The dissolve's clock: all nine lit, three lit at {@link #THREE_LIT} (solo {@link #THREE_LIT_SOLO}), one at {@link #ONE_LIT}. */
+    static final int THREE_LIT = 60, THREE_LIT_SOLO = 80, ONE_LIT = 100;
+    private static final float TURN = 6.0F;
+    private static final double APPROACH = 6.0;
+
+    enum Blow {
+        COLD_SKULL, CHILL, OSSUARY, WAIL;
+
+        final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
+                ExileFrontier.id("dread_lich_" + name().toLowerCase(Locale.ROOT)));
+    }
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private final BossArena arena = new BossArena(LEASH);
+    private final GraveSet graves = new GraveSet();
+    private final DreadLichAttacks attacks = new DreadLichAttacks(this);
+    private int empty;
+    private int unmade;
+    /** A dissolve running: ticks into it, or -1; the graves lit at its three-second mark, and the last lit. */
+    private int dissolve = -1;
+    private final List<Integer> lit = new ArrayList<>();
+    private boolean secondDissolveDone;
+    /** The Roll Call running: ticks into it, or -1. */
+    private int rollCall = -1;
+    private boolean rollCallDone;
+
+    public DreadLichEntity(EntityType<? extends DreadLichEntity> type, Level level) {
+        super(type, level, BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
+    }
+
+    /** Level 48, an Act 6 side boss. His attack damage is Wail of Names, the unit his other blows are weighed in. */
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 2600.0)
+                .add(Attributes.ARMOR, 10.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
+                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.18)
+                .add(Attributes.FOLLOW_RANGE, 40.0)
+                .add(Attributes.STEP_HEIGHT, 1.0);
+    }
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return DreadLichRig.PARTS;
+    }
+
+    @Override
+    protected void registerGoals() {
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    }
+
+    // ---- what his attacks ask ----
+
+    boolean busy() {
+        return windingUp() || dissolve >= 0 || unmade > 0 || rollCall >= 0;
+    }
+
+    void face(Vec3 at) {
+        double dx = at.x - getX(), dz = at.z - getZ();
+        if (dx * dx + dz * dz < 1.0E-4) return;
+        float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+    }
+
+    /** The lantern on his staff's crook, where the Cold Skull leaves him: up and off his right side. */
+    Vec3 lanternAt() {
+        Vec3 right = Vec3.directionFromRotation(0.0F, getYRot() + 90.0F);
+        return position().add(right.scale(0.75)).add(Vec3.directionFromRotation(0.0F, getYRot()).scale(0.4)).add(0.0, 5.3, 0.0);
+    }
+
+    /** Nothing solid between his chest and {@code p}: a headstone is cover. */
+    boolean clearTo(Player p) {
+        Vec3 from = position().add(0.0, 2.8, 0.0);
+        return level().clip(new ClipContext(from, p.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this))
+                .getType() == HitResult.Type.MISS;
+    }
+
+    void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
+        windup(ticks, mark, land);
+    }
+
+    void act(Act act) {
+        level().broadcastEntityEvent(this, act.event);
+        parts().play(act.clip);
+    }
+
+    List<Player> players(double radius) {
+        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(radius, 8.0, radius),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+    }
+
+    float damage(float weight) {
+        return (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight;
+    }
+
+    boolean strike(LivingEntity victim, Blow blow, float weight, Vec3 away, double strength) {
+        DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(blow.type), this);
+        if (!victim.hurt(source, damage(weight))) return false;
+        Vec3 flat = new Vec3(away.x, 0.0, away.z);
+        if (strength > 0.0 && flat.lengthSqr() > 1.0E-4) {
+            victim.knockback(strength, -flat.x, -flat.z);
+            victim.hurtMarked = true;
+        }
+        return true;
+    }
+
+    public void setCentre(BlockPos centre) {
+        arena.setCentre(centre);
+    }
+
+    // ---- blows on him ----
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (level().isClientSide) return super.hurt(source, amount);
+        if (dissolve >= 0) return false; // ash: nothing to strike
+        if (phase() == 1 && graves.anyOpen()) amount *= OPEN_HIT;
+        if (unmade > 0) amount *= UNMADE_HIT;
+        return super.hurt(source, amount);
+    }
+
+    // ---- his fight ----
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (!graves.placed()) graves.dig(level, arena.centre().equals(BlockPos.ZERO) ? blockPosition() : arena.centre());
+        graves.read(level, shut -> lidShut(level, shut));
+        attacks.tickHazards(level);
+        if (unmade > 0 && --unmade == 0) act(Act.REFORM);
+        if (dissolve >= 0) {
+            tickDissolve(level);
+            return;
+        }
+        if (rollCall >= 0) {
+            tickRollCall(level);
+            return;
+        }
+        if (resetIfEmpty(level)) return;
+        if (busy()) return;
+        phases(level);
+        if (dissolve >= 0 || rollCall >= 0) return;
+        if (arena.pullHome(this)) return;
+        LivingEntity target = getTarget();
+        if (target != null && target.isAlive()) approach(target);
+        attacks.tick(level);
+    }
+
+    private void approach(LivingEntity target) {
+        float want = (float) (Mth.atan2(target.getZ() - getZ(), target.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        float yaw = Mth.approachDegrees(getYRot(), want, TURN);
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+        if (distanceTo(target) <= APPROACH) getNavigation().stop();
+        else if (tickCount % 10 == 0) getNavigation().moveTo(target, 0.8);
+    }
+
+    private void phases(ServerLevel level) {
+        float share = getHealth() / getMaxHealth();
+        if (phase() < 2 && share <= ROLL) {
+            setPhase(2);
+            beginDissolve(level);
+        } else if (phase() < 3 && share <= LAST_PAGE) {
+            setPhase(3);
+            beginDissolve(level);
+        } else if (phase() >= 3 && !rollCallDone && share <= ROLL_CALL) {
+            beginRollCall(level);
+        } else if (phase() >= 3 && !secondDissolveDone && share <= SECOND_DISSOLVE) {
+            secondDissolveDone = true;
+            beginDissolve(level);
+        } else if (phase() < 4 && share <= DISSONANT && Resonance.dissonant(level.getServer())) {
+            setPhase(4);
+        }
+    }
+
+    /** Each phase's beat: the Roll cracks the ribs off; the Last Page breaks the right arm (Cold Skull ends). */
+    @Override
+    protected void phaseBeat(int from, int to) {
+        if (!(level() instanceof ServerLevel level)) return;
+        level.sendParticles(DreadLichRig.fx(DreadLichRig.P_FIRE), getX(), getY() + 3.0, getZ(), 30, 0.6, 0.8, 0.6, 0.04);
+        BossImpact.shake(level, position(), 24.0, 0.4F, 16);
+        switch (to) {
+            case 2 -> parts().shatter(DreadLichRig.RIBS, false);
+            case 3 -> {
+                if (!parts().broken(DreadLichRig.ARM_R)) parts().shatter(DreadLichRig.ARM_R, false);
+            }
+            default -> reel(30);
+        }
+    }
+
+    // ---- the dissolve ----
+
+    private void beginDissolve(ServerLevel level) {
+        dropBlows();
+        dissolve = 0;
+        lit.clear();
+        act(Act.DISSOLVE);
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
+    }
+
+    /**
+     * The ghost fire over the graves: all nine, then three, then one (the second dissolve of the Last Page: two, then
+     * one more). The lit graves are drawn, never hidden; he re-forms at the end at the last lit, Unmade if every lit
+     * grave's lid is shut by then.
+     */
+    private void tickDissolve(ServerLevel level) {
+        dissolve++;
+        boolean second = secondDissolveDone && phase() >= 3;
+        int three = players(PRESENT).size() <= 1 ? THREE_LIT_SOLO : THREE_LIT;
+        if (dissolve == three) {
+            List<Integer> first = pick(second ? 2 : 3, false);
+            lit.clear();
+            lit.addAll(first);
+        } else if (dissolve == ONE_LIT) {
+            List<Integer> last = pick(1, second);
+            if (!second) lit.clear();
+            lit.addAll(last);
+        }
+        if (dissolve % 4 == 0) {
+            for (int g = 0; g < graves.size(); g++) {
+                if (dissolve >= three && !lit.contains(g)) continue;
+                Vec3 at = graves.at(g);
+                level.sendParticles(DreadLichRig.fx(DreadLichRig.P_FIRE), at.x, at.y + 0.2, at.z, 3, 0.3, 0.2, 0.3, 0.01);
+            }
+        }
+        if (dissolve < ONE_LIT + DreadLichRig.DISSOLVE_TICKS) return;
+        reform(level);
+    }
+
+    /**
+     * {@code n} graves at random, without repeats: from those lit now ({@code fresh} false; every grave when none is), or
+     * from those not lit ({@code fresh} true: the Last Page's one more).
+     */
+    private List<Integer> pick(int n, boolean fresh) {
+        List<Integer> from = new ArrayList<>();
+        for (int g = 0; g < graves.size(); g++) {
+            if (fresh ? !lit.contains(g) : lit.isEmpty() || lit.contains(g)) from.add(g);
+        }
+        List<Integer> out = new ArrayList<>(n);
+        while (out.size() < n && !from.isEmpty()) out.add(from.remove(getRandom().nextInt(from.size())));
+        return out;
+    }
+
+    private void reform(ServerLevel level) {
+        dissolve = -1;
+        int at = lit.isEmpty() ? graves.nearest(position()) : lit.get(lit.size() - 1);
+        if (at >= 0) {
+            Vec3 to = graves.at(at);
+            teleportTo(to.x, to.y, to.z);
+        }
+        boolean allShut = !lit.isEmpty();
+        for (int g : lit) allShut &= !graves.open(g);
+        lit.clear();
+        if (allShut) unmake(level);
+        else {
+            act(Act.REFORM);
+            heal(getMaxHealth() * REFORM_HEAL);
+            level.playSound(null, getX(), getY(), getZ(), SoundEvents.SKELETON_AMBIENT, SoundSource.HOSTILE, 3.0F, 0.5F);
+        }
+    }
+
+    private void unmake(ServerLevel level) {
+        act(Act.UNMADE);
+        unmade = DreadLichRig.UNMADE_TICKS;
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.SKELETON_DEATH, SoundSource.HOSTILE, 3.0F, 0.5F);
+        BossImpact.shake(level, position(), 20.0, 0.5F, 14);
+    }
+
+    // ---- the Roll Call ----
+
+    /**
+     * The Roll Call, once, at {@link #ROLL_CALL}: he reads, and on each of nine drum beats a lid slams open and a wraith
+     * drifts to him. The drum is the tell. At the end each grave still open heals him {@link #WRAITH_HEAL}; with
+     * {@link #UNMADE_CLOSED} or more shut he is Unmade.
+     */
+    private void beginRollCall(ServerLevel level) {
+        rollCallDone = true;
+        dropBlows();
+        rollCall = 0;
+        act(Act.ROLLCALL);
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 3.0F, 0.5F);
+    }
+
+    private void tickRollCall(ServerLevel level) {
+        rollCall++;
+        int t = rollCall - DreadLichRig.ROLL_FIRST;
+        if (t >= 0 && t % DreadLichRig.ROLL_BEAT == 0 && t / DreadLichRig.ROLL_BEAT < Math.min(DreadLichRig.ROLL_BEATS, graves.size())) {
+            int g = t / DreadLichRig.ROLL_BEAT;
+            graves.unseal(level, g);
+            Vec3 at = graves.at(g);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.HOSTILE, 2.0F, 0.5F);
+        }
+        if (rollCall % 3 == 0) { // the wraiths drifting from each open grave to him
+            for (int g = 0; g < graves.size(); g++) {
+                if (!graves.open(g)) continue;
+                Vec3 from = graves.at(g), to = position().add(0.0, 2.5, 0.0);
+                Vec3 p = from.lerp(to, (rollCall % 40) / 40.0);
+                level.sendParticles(DreadLichRig.fx(DreadLichRig.P_WISP), p.x, p.y + 0.5, p.z, 1, 0.1, 0.1, 0.1, 0.0);
+            }
+        }
+        int end = DreadLichRig.ROLL_FIRST + DreadLichRig.ROLL_BEAT * DreadLichRig.ROLL_BEATS + 40;
+        if (rollCall < end) return;
+        rollCall = -1;
+        int closed = graves.closedCount();
+        if (closed >= UNMADE_CLOSED) unmake(level);
+        else heal(getMaxHealth() * WRAITH_HEAL * (graves.size() - closed));
+    }
+
+    /** A lid shut: whoever Entomb holds is thrown out of their grave (any lid will do but the one they are under). */
+    private void lidShut(ServerLevel level, int grave) {
+        finisher().free();
+        Vec3 at = graves.at(grave);
+        level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), at.x, at.y + 0.1, at.z, 10, 0.4, 0.1, 0.4, 0.03);
+    }
+
+    private boolean resetIfEmpty(ServerLevel level) {
+        empty = players(PRESENT).isEmpty() ? empty + 1 : 0;
+        if (empty < RESET) return false;
+        graves.fill(level);
+        attacks.reset();
+        discard();
+        return true;
+    }
+
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (!(level() instanceof ServerLevel level)) return;
+        level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), at.x, at.y, at.z, 24, 0.4, 0.4, 0.4, 0.06);
+        switch (zone) {
+            case DreadLichRig.RIBS, DreadLichRig.STAFF -> level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK,
+                    SoundSource.HOSTILE, 2.5F, 0.6F);
+            case DreadLichRig.ARM_R -> level.playSound(null, at.x, at.y, at.z, SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 2.5F, 0.5F);
+            default -> level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOL_BREAK, SoundSource.HOSTILE, 2.0F, 0.6F);
+        }
+    }
+
+    /** The reveal: he stands up out of the central grave over the rise clip's 80 ticks. */
+    @Override
+    protected void onReveal(int ticks) {
+        act(Act.RISE);
+        if (level() instanceof ServerLevel level) {
+            level.playSound(null, getX(), getY(), getZ(), SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 3.0F, 0.4F);
+        }
+        if (ticks < DreadLichRig.RISE_TICKS) windup(DreadLichRig.RISE_TICKS, null, () -> {});
+    }
+
+    @Override
+    public boolean playSummon() {
+        handleEntityEvent(Act.RISE.event);
+        return true;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof ServerLevel server) {
+            graves.fill(server);
+            FoundryData.get(server.getServer()).setFlag(FLAG);
+            Resonance.bossFell(server.getServer());
+            server.getServer().getPlayerList().broadcastSystemMessage(
+                    Component.translatable("exile_frontier.boss.dread_lich.defeated"), false);
+        }
+    }
+
+    @Override
+    protected int deathTicks() {
+        return DreadLichRig.DEATH_TICKS;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!DreadLichRig.play(this, id)) super.handleEntityEvent(id);
+    }
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(1.5, 1.5, 1.5);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        arena.save(tag);
+        graves.save(tag);
+        tag.putBoolean("LichRollCalled", rollCallDone);
+        tag.putBoolean("LichSecondDissolve", secondDissolveDone);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        arena.load(tag);
+        if (level() instanceof ServerLevel level) graves.load(level, tag);
+        rollCallDone = tag.getBoolean("LichRollCalled");
+        secondDissolveDone = tag.getBoolean("LichSecondDissolve");
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        DreadLichRig.register(this, controllers);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+}

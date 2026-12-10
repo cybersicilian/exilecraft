@@ -1,0 +1,44 @@
+{
+ "_doc": "The Dread Lich's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): his cold grave fire, guttering in the lantern and the ribs and gathering for the Cold Skull; bone dust off his robe, his dissolving and his re-forming; and the cold wisp of his Chill and Wail of Names. Each is exile_frontier:dread_lich/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/dread_lich/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/dread_lich.particles.txt and written by tools/textures/boss_particles.py. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "dread_lich"
+ ],
+ "particles": {
+  "grave_fire": {
+   "_doc": "A tongue of cold blue fire: it rises slowly, burns white at its heart and gutters out.",
+   "frames": 4,
+   "pick": "age",
+   "life": [12, 22],
+   "size": [0.08, 0.16],
+   "alpha": [1, 1, 0.8, 0],
+   "gravity": -0.003,
+   "friction": 0.9,
+   "glow": true,
+   "far": true
+  },
+  "bone_dust": {
+   "_doc": "Grit of old bone: it falls and settles, pale against the dread stone floor.",
+   "frames": 3,
+   "pick": "random",
+   "life": [20, 36],
+   "size": [0.06, 0.11],
+   "alpha": [1, 1, 0.9, 0],
+   "gravity": 0.01,
+   "friction": 0.94,
+   "collide": true,
+   "far": true
+  },
+  "cold_wisp": {
+   "_doc": "A breath of grave cold: a pale wisp that drifts out along the ground and thins away, the Chill's fan and the Wail's ring.",
+   "frames": 3,
+   "pick": "age",
+   "life": [16, 28],
+   "size": [0.12, 0.22],
+   "alpha": [0.8, 0.8, 0.5, 0],
+   "gravity": 0.0,
+   "friction": 0.92,
+   "glow": true,
+   "far": true
+  }
+ }
+}

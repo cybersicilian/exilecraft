@@ -1,0 +1,249 @@
+{
+ "body": {
+  "material": "funeral_linen",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "ribs": {
+  "material": "blackened_iron",
+  "finish": [
+   "rust",
+   "rivets",
+   "chipped"
+  ]
+ },
+ "ribs_fire": {
+  "material": "grave_flame",
+  "finish": [
+   "glow"
+  ]
+ },
+ "robe": {
+  "material": "funeral_linen",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "robe_mid": {
+  "material": "funeral_linen",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "robe_hem": {
+  "material": "funeral_linen",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "neck": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "head": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "hood_hollow": {
+  "material": "ink",
+  "finish": []
+ },
+ "hood": {
+  "material": "funeral_linen",
+  "finish": [
+   "soot"
+  ]
+ },
+ "flame": {
+  "material": "grave_flame",
+  "finish": [
+   "glow"
+  ]
+ },
+ "arm_l": {
+  "material": "funeral_linen",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "arm_r": {
+  "material": "funeral_linen",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "forearm_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "forearm_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "hand_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "hand_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "wrist_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_0_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_1_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_2_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_3_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "thumb_l": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "wrist_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_0_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_1_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_2_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "finger_3_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "thumb_r": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "staff": {
+  "material": "blackened_iron",
+  "finish": [
+   "rust",
+   "rivets"
+  ]
+ },
+ "lantern": {
+  "material": "blackened_iron",
+  "finish": [
+   "rust",
+   "rivets"
+  ]
+ },
+ "lantern_fire": {
+  "material": "grave_flame",
+  "finish": [
+   "glow"
+  ]
+ },
+ "keys": {
+  "material": "blackened_iron",
+  "finish": [
+   "rust",
+   "chipped"
+  ]
+ },
+ "key_tags": {
+  "material": "parchment",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "belt": {
+  "material": "leather",
+  "finish": [
+   "seams"
+  ]
+ },
+ "register": {
+  "material": "leather",
+  "finish": [
+   "seams",
+   "rivets"
+  ]
+ },
+ "register_pages": {
+  "material": "parchment",
+  "finish": []
+ },
+ "register_clasp": {
+  "material": "blackened_iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "mantle": {
+  "material": "funeral_linen",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound"
+ }
+}

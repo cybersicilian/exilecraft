@@ -1,0 +1,589 @@
+{
+ "_doc": "What each of the Dread Lich's clips throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx plays it). His own particles, exile_frontier:dread_lich/<name> (boss_particles/dread_lich.json). Written by dread_lich_clips.py. Seconds; points are model pixels from each bone's pivot, in the bone's frame.",
+ "points": {
+  "lantern": {
+   "lantern_fire": [
+    0,
+    0,
+    0
+   ]
+  },
+  "face": {
+   "flame": [
+    0,
+    2,
+    -1
+   ]
+  },
+  "ribs": {
+   "ribs_fire": [
+    0,
+    0,
+    0
+   ]
+  },
+  "foot": {
+   "staff": [
+    0,
+    -30,
+    0
+   ]
+  },
+  "hands": {
+   "hand_l": [
+    0,
+    -4,
+    0
+   ],
+   "hand_r": [
+    0,
+    -4,
+    0
+   ]
+  },
+  "hand_l": {
+   "hand_l": [
+    0,
+    -4,
+    0
+   ]
+  },
+  "hem": {
+   "robe_hem": [
+    0,
+    -12,
+    0
+   ]
+  },
+  "register": {
+   "register": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": [
+     0.0,
+     2.8
+    ],
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "every": 0.4,
+    "from": "lantern",
+    "count": 1,
+    "spread": 0.05,
+    "up": 0.01
+   },
+   {
+    "t": [
+     0.0,
+     2.7
+    ],
+    "particle": "exile_frontier:dread_lich/cold_wisp",
+    "every": 0.9,
+    "from": "face",
+    "count": 1,
+    "spread": 0.1,
+    "up": 0.01
+   }
+  ],
+  "walk": [
+   {
+    "t": [
+     0.0,
+     1.8
+    ],
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "every": 0.3,
+    "from": "hem",
+    "count": 2,
+    "spread": 0.3,
+    "speed": 0.01
+   },
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.bone_block.step",
+    "volume": 1.5,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:entity.skeleton.step",
+    "volume": 1.2,
+    "pitch": 0.5
+   }
+  ],
+  "rise": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.stone.break",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": [
+     0.0,
+     2.8
+    ],
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "every": 0.2,
+    "bone": "root",
+    "ground": 1,
+    "ring": 1.4,
+    "count": 6,
+    "speed": 0.04,
+    "up": 0.05
+   },
+   {
+    "t": 3.3,
+    "sound": "minecraft:entity.skeleton.ambient",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 3.3,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "face",
+    "count": 10,
+    "spread": 0.2,
+    "up": 0.04
+   }
+  ],
+  "skull_windup": [
+   {
+    "t": [
+     0.1,
+     0.9
+    ],
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "every": 0.1,
+    "from": "lantern",
+    "count": 3,
+    "spread": 0.15,
+    "speed": -0.02
+   },
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.soul_fire.ambient",
+    "volume": 2.5,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:entity.wither.shoot",
+    "volume": 1.5,
+    "pitch": 1.4
+   },
+   {
+    "t": 1.0,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "lantern",
+    "count": 14,
+    "spread": 0.2,
+    "speed": 0.1
+   }
+  ],
+  "chill": [
+   {
+    "t": [
+     0.3,
+     0.9
+    ],
+    "particle": "exile_frontier:dread_lich/cold_wisp",
+    "every": 0.1,
+    "from": "hands",
+    "count": 2,
+    "spread": 0.2,
+    "speed": -0.02
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.powder_snow.break",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.2,
+    "particle": "exile_frontier:dread_lich/cold_wisp",
+    "bone": "root",
+    "ground": 1,
+    "ring": 2.0,
+    "count": 40,
+    "speed": 0.18,
+    "up": 0.02
+   }
+  ],
+  "raise": [
+   {
+    "t": 0.4,
+    "sound": "minecraft:entity.skeleton.ambient",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.3,
+    "sound": "minecraft:block.bone_block.break",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.3,
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "from": "foot",
+    "ground": 1,
+    "ring": 1.0,
+    "count": 24,
+    "speed": 0.14,
+    "up": 0.06
+   },
+   {
+    "t": 1.3,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "lantern",
+    "count": 8,
+    "spread": 0.2,
+    "speed": 0.06
+   }
+  ],
+  "ossuary": [
+   {
+    "t": [
+     0.2,
+     1.0
+    ],
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "every": 0.1,
+    "from": "lantern",
+    "count": 2,
+    "spread": 0.2,
+    "up": 0.04
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:entity.skeleton.hurt",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.5,
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "from": "hands",
+    "count": 16,
+    "spread": 0.4,
+    "up": 0.1
+   }
+  ],
+  "wail": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:entity.vex.charge",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     0.3,
+     0.9
+    ],
+    "particle": "exile_frontier:dread_lich/cold_wisp",
+    "every": 0.1,
+    "from": "face",
+    "count": 2,
+    "spread": 0.1,
+    "speed": -0.02
+   },
+   {
+    "t": 1.4,
+    "sound": "minecraft:entity.ghast.scream",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": 1.4,
+    "particle": "exile_frontier:dread_lich/cold_wisp",
+    "bone": "root",
+    "ground": 1,
+    "ring": 1.6,
+    "count": 50,
+    "speed": 0.22,
+    "up": 0.03
+   }
+  ],
+  "dissolve": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:block.soul_sand.break",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": [
+     0.2,
+     1.5
+    ],
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "every": 0.1,
+    "bone": "root",
+    "ground": 1,
+    "ring": 1.2,
+    "count": 10,
+    "speed": 0.08,
+    "up": 0.04
+   },
+   {
+    "t": [
+     0.2,
+     1.5
+    ],
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "every": 0.15,
+    "from": "ribs",
+    "count": 4,
+    "spread": 0.4,
+    "up": 0.03
+   }
+  ],
+  "reform": [
+   {
+    "t": [
+     0.0,
+     1.4
+    ],
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "every": 0.1,
+    "bone": "root",
+    "ground": 1,
+    "ring": -1.6,
+    "count": 8,
+    "speed": 0.08,
+    "up": 0.06
+   },
+   {
+    "t": 1.4,
+    "sound": "minecraft:entity.skeleton.ambient",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 2.0,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "face",
+    "count": 10,
+    "spread": 0.2,
+    "up": 0.04
+   }
+  ],
+  "unmade": [
+   {
+    "t": 0.9,
+    "sound": "minecraft:entity.skeleton.death",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.5,
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "bone": "root",
+    "ground": 1,
+    "ring": 1.2,
+    "count": 30,
+    "speed": 0.12,
+    "up": 0.08
+   }
+  ],
+  "rollcall": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:item.book.page_turn",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.0,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.0,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 2.3,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 2.3,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 3.6,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 3.6,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 4.9,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 4.9,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 6.2,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 6.2,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 7.5,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 7.5,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 8.8,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 8.8,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 10.1,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 10.1,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 11.4,
+    "sound": "minecraft:block.note_block.basedrum",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 11.4,
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "from": "register",
+    "count": 4,
+    "spread": 0.1,
+    "up": 0.05
+   }
+  ],
+  "entomb": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.soul_fire.ambient",
+    "volume": 2.0,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.0,
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "from": "foot",
+    "ground": 1,
+    "ring": 0.8,
+    "count": 12,
+    "speed": 0.08
+   }
+  ],
+  "death": [
+   {
+    "t": 0.0,
+    "sound": "minecraft:entity.skeleton.death",
+    "volume": 3.0,
+    "pitch": 0.4
+   },
+   {
+    "t": [
+     0.0,
+     1.2
+    ],
+    "particle": "exile_frontier:dread_lich/grave_fire",
+    "every": 0.1,
+    "from": "face",
+    "count": 2,
+    "spread": 0.1,
+    "up": 0.05
+   },
+   {
+    "t": 2.4,
+    "sound": "minecraft:block.wool.fall",
+    "volume": 3.0,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     2.4,
+     4.8
+    ],
+    "particle": "exile_frontier:dread_lich/bone_dust",
+    "every": 0.3,
+    "bone": "root",
+    "ground": 1,
+    "ring": 1.4,
+    "count": 6,
+    "speed": 0.04,
+    "up": 0.05
+   }
+  ]
+ }
+}

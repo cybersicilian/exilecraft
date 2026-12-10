@@ -1,0 +1,26 @@
+{
+ "skull_cranium": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "skull_jaw": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "skull_sockets": {
+  "material": "grave_flame",
+  "finish": [
+   "glow"
+  ]
+ },
+ "skull_fire": {
+  "material": "grave_flame",
+  "finish": [
+   "glow"
+  ]
+ }
+}
