@@ -3,24 +3,58 @@ package com.cybersicilian.exile_core.progress.client;
 import com.seibel.distanthorizons.api.DhApi;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfig;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue;
+import com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent;
+import com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiCancelableEventParam;
+import com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiFogRenderParam;
+import com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiMutableFogRenderParam;
 
 /**
- * Distant Horizons under the act fog ({@link ActFogClient}). The act fog closes in short of the vanilla render
- * distance, and DH draws only past its overdraw edge, so while the fog is in nothing DH draws should be seen. Left on,
- * its dithered fade-in showed over a band of solid fog and its far terrain stood sharp beyond it. So DH's drawing is
- * switched off through its API (an override, never saved: the player's own setting comes back when it is cleared).
- * Only loaded when DH is.
+ * Distant Horizons under the act fog ({@link ActFogClient}, #3153). The act fog spans DH's whole view: each frame,
+ * DH's own far fog (the player's settings) is drawn nearer by {@link ActFogClient#dhFogScale}, and made opaque at
+ * its end, so Act 0 sees a bit over half of DH's distance and Act 5 sees DH as the player set it. DH's fog distances
+ * are fractions of its LOD distance (its fog shader divides by {@code lodChunkRenderDistanceRadius * 16}), so
+ * scaling both ends moves the fog's edge to the act's edge in blocks. While the act fog is in, DH's fog is held on
+ * through its API (an override, never saved), so a player who turned it off can't see past the act's edge. With a
+ * shader pack on, the pack may draw DH's fog itself. Only loaded when DH is.
  */
 final class ActFogDh {
     private ActFogDh() {}
 
-    /** Hides or restores DH's far terrain; false while DH's config isn't up yet, so the caller tries again. */
-    static boolean hideFarTerrain(boolean hide) {
+    private static boolean bound;
+
+    /** DH's LOD distance in blocks while it draws, else 0. */
+    static int lodBlocks() {
+        IDhApiConfig configs = DhApi.Delayed.configs;
+        if (configs == null || !Boolean.TRUE.equals(configs.graphics().renderingEnabled().getValue())) return 0;
+        Integer chunks = configs.graphics().chunkRenderDistance().getValue();
+        return chunks == null ? 0 : chunks * 16;
+    }
+
+    /** Holds DH's fog on, or gives the player's setting back; false while DH isn't up yet, so the caller retries. */
+    static boolean forceFog(boolean on) {
         IDhApiConfig configs = DhApi.Delayed.configs;
         if (configs == null) return false;
-        IDhApiConfigValue<Boolean> rendering = configs.graphics().renderingEnabled();
-        if (hide) rendering.setValue(false);
-        else rendering.clearValue();
+        if (!bound) {
+            DhApi.events.bind(DhApiBeforeFogRenderEvent.class, new ActFog());
+            bound = true;
+        }
+        IDhApiConfigValue<Boolean> fog = configs.graphics().fog().enableDhFog();
+        if (on) fog.setValue(true);
+        else fog.clearValue();
         return true;
+    }
+
+    /** Draws DH's far fog nearer, by the act's share. */
+    private static final class ActFog extends DhApiBeforeFogRenderEvent {
+        @Override
+        public void beforeRender(DhApiCancelableEventParam<EventParam> event) {
+            float scale = ActFogClient.dhFogScale();
+            if (scale >= 1.0F) return;
+            DhApiFogRenderParam own = event.value.getOriginalFogRenderParam();
+            DhApiMutableFogRenderParam fog = event.value.getFogRenderParam();
+            fog.setFarFogStartPercent(own.getFarFogStartPercent() * scale);
+            fog.setFarFogEndPercent(own.getFarFogEndPercent() * scale);
+            fog.setFarFogMaxThickness(1.0F);
+        }
     }
 }
