@@ -230,8 +230,10 @@ none (one stranger is not another). A form that fights or lives in its own way (
 a page.
 
 Left out on purpose: what is cut or hidden in the ledger (Ars familiars, Immersive Engineering's gunners), what nothing in
-the pack spawns (the zombie horse, Twilight Forest's Adherent, cubes and plateau placeholder), and things with a body
-that are not creatures (`NOT_MOBS` in `gen_systema.py`).
+the pack spawns (the zombie horse, Twilight Forest's Adherent, cubes and plateau placeholder, NTGL's example brahmin and
+raider, Iron's Artifice's gunslinger, Celestisynth's scrapped Veilguard), Ars Nouveau's Lily and Nook (dogs only its
+Patreon supporters can summon), and things with a body that are not creatures (`NOT_MOBS` in `gen_systema.py`). Each
+pageless creature the ledger keeps is in `PAGELESS` with its reason.
 
 ## Which creatures a world shows
 

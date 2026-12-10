@@ -93,6 +93,13 @@ PAGELESS = {
     "twilightforest:adherent": "nothing in the pack spawns it",
     "twilightforest:plateau_boss": "a placeholder Twilight Forest never fills",
     "minecraft:zombie_horse": "unused in survival",
+    # #2723, read from the jars and our port: nothing in the pack spawns these
+    "ntgl:brahmin": "NTGL's library example (com.nukateam.example): registered, but no spawn egg, spawn rule or spawner",
+    "ntgl:raider": "NTGL's library example (com.nukateam.example): registered, but no spawn egg, spawn rule or spawner",
+    "irons_artifice:gunslinger": "no spawn egg, raid wave or spawn rule in its jar; the Illificer is the mod's gunner",
+    "celestisynth:veilguard": "Celestisynth's scrapped boss: no spawn, empty loot table (families/celestial.md leaves it out)",
+    "ars_nouveau:lily": "an Ars Nouveau Patreon supporter's dog, summoned from the Worn Notebook's settings, hurt only by players",
+    "ars_nouveau:nook": "an Ars Nouveau Patreon supporter's dog, summoned from the Worn Notebook's settings, hurt only by players",
 }
 LEDGERS = ROOT / "docs/progression/ledger"
 # Exile Core's bestiary logs every non-MISC entity type without a page in one line at each reload.

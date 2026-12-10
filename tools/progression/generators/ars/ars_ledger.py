@@ -398,8 +398,10 @@ for s in ("guardian", "hunter", "stalker"):
 for wk in ("blazing", "cascading", "flourishing", "vexing"):
     r(f"mob:ars_nouveau:{wk}_weald_walker", f"{wk.title()} Weald Walker", "mob", 5, "Ritual of awakening on an archwood tree", "keep", mech="none",
       notes="verb: guard: woken by the Ritual of Awakening, guards its home and casts its school's spell")
-r("mob:ars_nouveau:lily", "Lily", "mob", 5, "Ars' pet critter", "keep", mech="none")
-r("mob:ars_nouveau:nook", "Nook", "mob", 5, "Ars' pet critter", "keep", mech="none")
+r("mob:ars_nouveau:lily", "Lily", "mob", 5, "Ars Patreon supporters only: summoned from the Worn Notebook's settings", "keep", mech="none",
+  notes="A supporter's cosmetic dog, hurt only by players; no bestiary page (PAGELESS, #2723)")
+r("mob:ars_nouveau:nook", "Nook", "mob", 5, "Ars Patreon supporters only: summoned from the Worn Notebook's settings", "keep", mech="none",
+  notes="A supporter's cosmetic dog, hurt only by players; no bestiary page (PAGELESS, #2723)")
 r("loot:ars_nouveau:dispel_witch", "Dispelled witch", "loot", 3, "Dispel a witch below half health", "keep", mech="none",
   notes="Gives wixie shards for the Wixie's charm (#1155)")
 cut("recipe:ars_nouveau:dispel_entity/blaze_powder", "Dispel a burning blaze", "recipe", "killing blazes", "Mob drops without a kill before Act 7")
