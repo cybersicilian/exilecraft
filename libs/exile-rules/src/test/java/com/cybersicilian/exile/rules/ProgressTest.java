@@ -228,10 +228,10 @@ class ProgressTest {
     }
 
     @Test
-    void focusPicksGrowTheOneBar() {
+    void manaCrystalsGrowTheOneBar() {
         Progress p = new Progress();
         assertEquals(0, p.focusCapacity());
-        p.restoreAttribute(Attribute.FOCUS, 3);
+        for (int i = 0; i < 3; i++) assertTrue(p.raise(Attribute.FOCUS));
         p.restoreAttribute(Attribute.STAMINA, 2);
         assertEquals(3 * (Attribute.FOCUS.mana + Attribute.FOCUS.resonance), p.focusCapacity());
         assertEquals(p.manaBonus() + p.resonanceBonus(), p.focusCapacity());

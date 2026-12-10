@@ -149,10 +149,10 @@ public final class Stamina {
         return !exempt(player) && player.serverLevel().getGameRules().getBoolean(RULE);
     }
 
-    /** Effective maximum: Ledger attribute picks, then the body's combined injury/sickness multiplier. */
+    /** Effective maximum: base plus Stamina Vessels and gear ({@code Vitals}), then the body's injury/sickness multiplier. */
     public static float max(Player player) {
         if (player.level().isClientSide) return ClientState.get().max();
-        float base = BASE + (player instanceof ServerPlayer sp ? ExileXp.of(sp).progress().staminaBonus() : 0);
+        float base = BASE + com.cybersicilian.exile_core.vitals.Vitals.staminaBonus(player);
         return Math.max(0.0F, base * (float) ExileBody.penalties(player).stamina());
     }
 

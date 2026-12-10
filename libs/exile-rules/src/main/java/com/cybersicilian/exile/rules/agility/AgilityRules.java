@@ -1,6 +1,5 @@
 package com.cybersicilian.exile.rules.agility;
 
-import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.body.BodyPenalties;
 import java.util.Locale;
 import java.util.Map;
@@ -54,9 +53,12 @@ public final class AgilityRules {
         return Verdict.ALLOWED;
     }
 
-    /** The bar's size: base plus Stamina picks, shrunk by a hurt torso and stamina-draining sickness. */
-    public static double maxStamina(int staminaPicks, BodyPenalties body, AgilityConfig cfg) {
-        double raw = cfg.baseStamina() + Attribute.worth(staminaPicks) * Attribute.STAMINA.stamina * cfg.staminaPerPoint();
+    /**
+     * The bar's size: base plus {@code bonus} (what Stamina Vessels and gear give, Exile Core's {@code Vitals}), shrunk
+     * by a hurt torso and stamina-draining sickness.
+     */
+    public static double maxStamina(int bonus, BodyPenalties body, AgilityConfig cfg) {
+        double raw = cfg.baseStamina() + bonus * cfg.staminaPerPoint();
         return raw * Math.max(0, body.stamina());
     }
 

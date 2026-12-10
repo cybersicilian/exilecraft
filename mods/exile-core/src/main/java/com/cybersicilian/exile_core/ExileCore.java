@@ -125,9 +125,9 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemTextClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemSubtitles.init();
-        // Vitality picks (character level) give +1 health to every limb.
-        com.cybersicilian.exile_core.body.ExileBody.setVitalitySource(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
-                ? com.cybersicilian.exile_core.data.ExileXp.of(sp).progress().attribute(com.cybersicilian.exile.rules.Attribute.VITALITY) : 0);
+        // Health, stamina and mana grow from vessels and gear, never from levels (Ian, 2026-12-09).
+        com.cybersicilian.exile_core.vitals.Vitals.init(modBus);
+        com.cybersicilian.exile_core.body.ExileBody.setLimbBonusSource(com.cybersicilian.exile_core.vitals.Vitals::limbBonus);
         ExileCompat.init(modBus);
         com.cybersicilian.exile_core.spellcraft.Spellcraft.init(modBus);
         com.cybersicilian.exile_core.skills.Fishing.init(modBus);

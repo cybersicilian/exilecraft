@@ -11485,3 +11485,29 @@ sounds were heard at the default 16 blocks. The key now sits on each sound entry
 gave (64; one event 128), so roars, part breaks and boss themes carry four times as far as before, which changes
 how the fights sound in multiplayer. Options were: (a) honour the file's 64; (b) drop the dead key and keep 16.
 Default applied: (a); if play shows the fights too loud across a town, drop the entries back to 16.
+
+## Pools from things: health, stamina and mana grow from items and gear, never from levels (2026-12-09, Ian's call and agent defaults, #3107)
+
+Ian: "Let's make health increases, stamina increases, and mana increases not done through level ups, but through
+items, static improvements, etc. (like life crystals or armor bonuses). Get rid of that bonus altogether please on
+level up too." This supersedes the 2026-12-04 draft rule (one stat raise every level).
+
+1. **A level gives one perk, feat or knack**, kept from up to three dealt; no stat cards (`Draft.STATS = 0`,
+   `PICKS = 1`). Keeping one card a level holds the old perk rate (at most one perk a level before). A level with
+   nothing eligible waits, banked, until something is.
+2. **Vessels, the "life crystals":** Paraglider's Heart Containers (+1 health on every limb) and Stamina Vessels
+   (+10 stamina), both bought with Spirit Orbs at Goddess Statues (Stamina Vessels re-enabled), and the **Mana
+   Crystal** (+10 mana, +5 Resonance): one fallen star in 20 lands as one, and it fades at dawn like a star. Each pool
+   takes at most 20 crystals per character (`Attribute.MOST`); Paraglider keeps its own cap of 10 on hearts and
+   vessels. Raises still tell less as they stack (`Attribute.worth`).
+3. **Gear and implants, the static improvements:** the player attributes `exile_core:limb_health` and
+   `exile_core:max_stamina` (mana is Iron's max mana), so anything that grants attributes grants pools with data
+   alone. Three Apotheosis affixes: **Vital** (+1 to +5 health per limb; helmet, chestplate, leggings), **Enduring**
+   (+5 to +50 stamina; chestplate, leggings, boots), **Attuned** (+10 to +80 mana; helmet, chestplate, accessories).
+4. **Old saves:** level raises go, and each level that gave only stats comes back as a perk offer
+   (`Progress.dropLevelRaises`).
+5. **Stamina's "+5 carry" dropped:** it was shown but never applied.
+
+Options were: (a) Paraglider's existing vessels plus one new Mana Crystal, and affixes for gear; (b) three new crystal
+items of our own. Default applied: (a), the leanest that plugs into systems already in the pack. Open: the crystal's
+sprite (#3108); vanilla max-health sources that reach no limb (#3109).

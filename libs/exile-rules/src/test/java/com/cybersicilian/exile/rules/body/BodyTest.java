@@ -14,7 +14,7 @@ class BodyTest {
     static final BodyConfig CFG = BodyConfig.DEFAULTS;
 
     @Test
-    void sixPartsAndVitalityAddsOnePerPick() {
+    void sixPartsAndTheBonusAddsToEach() {
         assertEquals(6, BodyPart.values().length);
         BodyHealth b = BodyHealth.full(0, CFG);
         assertEquals(4, b.max(BodyPart.HEAD));

@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.compat.irons;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
-import com.cybersicilian.exile_core.data.ExileXp;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import net.minecraft.resources.ResourceLocation;
@@ -15,9 +14,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The Resonance pool on Iron's Spells' mana bar (#284), server side: {@link ResonancePool}'s body is the player's
- * {@link MagicData} mana (Iron's syncs each change), its capacity Iron's max-mana attribute. Focus picks raise that
- * capacity by {@link com.cybersicilian.exile.rules.Progress#focusCapacity} through one attribute modifier, refreshed
- * every two seconds so a pick shows without a relog. Loaded only when Iron's Spells is.
+ * {@link MagicData} mana (Iron's syncs each change), its capacity Iron's max-mana attribute. Mana Crystals raise that
+ * capacity by {@link com.cybersicilian.exile_core.vitals.Vitals#focusBonus} through one attribute modifier, refreshed
+ * every two seconds so a crystal shows without a relog; gear adds to the same attribute itself. Loaded only when
+ * Iron's Spells is.
  */
 public final class IronsResonance {
     static final ResourceLocation FOCUS = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "focus_capacity");
@@ -49,11 +49,11 @@ public final class IronsResonance {
         if (e.getEntity() instanceof ServerPlayer sp && sp.tickCount % REFRESH_TICKS == 0) applyFocus(sp);
     }
 
-    /** Sets the Focus modifier on the player's max mana to what their picks give now. */
+    /** Sets the Focus modifier on the player's max mana to what their Mana Crystals give now. */
     static void applyFocus(ServerPlayer sp) {
         AttributeInstance max = sp.getAttribute(AttributeRegistry.MAX_MANA);
         if (max == null) return;
-        int bonus = ExileXp.of(sp).progress().focusCapacity();
+        int bonus = com.cybersicilian.exile_core.vitals.Vitals.focusBonus(sp);
         AttributeModifier now = max.getModifier(FOCUS);
         if (now != null && now.amount() == bonus) return;
         max.removeModifier(FOCUS);

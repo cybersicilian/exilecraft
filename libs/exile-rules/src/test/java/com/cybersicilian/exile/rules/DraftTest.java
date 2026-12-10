@@ -42,48 +42,46 @@ class DraftTest {
     }
 
     @Test
-    void anOfferIsThreeStatsAndUpToThreeEligibleCards() {
+    void anOfferIsUpToThreeEligibleCardsAndNoStats() {
         Progress p = atLevel(2);
         p.restoreXp(Skill.MINING, XpCurve.xpForLevel(15));
         p.pinCharacterXp(CharacterLevel.xpForLevel(2));
         assertEquals(1, p.draftsPending());
         assertTrue(p.needsDeal());
         List<String> offer = p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1));
-        assertEquals(6, offer.size(), "three stats and the three first nodes");
-        for (Attribute a : Attribute.values()) assertTrue(offer.contains(Draft.Card.of(a).key()));
+        assertEquals(3, offer.size(), "the three first nodes; levels raise no stat");
+        assertTrue(offer.stream().noneMatch(Draft::isStat));
         assertTrue(offer.containsAll(List.of(perk("mining.p1"), perk("mining.d1"), perk("mining.h1"))));
-        assertEquals(Set.of(perk("mining.p1"), perk("mining.d1"), perk("mining.h1")), p.seen(), "stat cards are not 'seen'");
+        assertEquals(Set.of(perk("mining.p1"), perk("mining.d1"), perk("mining.h1")), p.seen());
         assertEquals(offer, p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(2)), "no re-deal");
     }
 
     @Test
-    void fewerThanThreeEligibleDealsFewerAndNoneStillDealsTheStats() {
+    void nothingEligibleDealsAnEmptyOffer() {
         Progress p = atLevel(2);
-        assertEquals(3, p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1)).size());
+        assertTrue(p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1)).isEmpty());
     }
 
     @Test
-    void keepingTwoAppliesThemAndClearsTheTable() {
+    void keepingOneTakesItAndClearsTheTable() {
         Progress p = atLevel(3);
         p.restoreXp(Skill.MINING, XpCurve.xpForLevel(15));
         p.pinCharacterXp(CharacterLevel.xpForLevel(3));
         p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1));
         String vit = Draft.Card.of(Attribute.VITALITY).key();
-        assertEquals(Draft.ChooseResult.WRONG_COUNT, p.choose(List.of(vit)));
-        assertEquals(Draft.ChooseResult.DUPLICATE, p.choose(List.of(perk("mining.p1"), perk("mining.p1"))));
-        assertEquals(Draft.ChooseResult.NOT_OFFERED, p.choose(List.of(vit, perk("mining.p2"))));
-        assertEquals(Draft.ChooseResult.OK, p.choose(List.of(vit, perk("mining.p1"))));
-        assertEquals(1, p.attribute(Attribute.VITALITY));
+        assertEquals(Draft.ChooseResult.WRONG_COUNT, p.choose(List.of(perk("mining.p1"), perk("mining.d1"))));
+        assertEquals(Draft.ChooseResult.NOT_OFFERED, p.choose(List.of(vit)), "no stat card is dealt");
+        assertEquals(Draft.ChooseResult.NOT_OFFERED, p.choose(List.of(perk("mining.p2"))));
+        assertEquals(Draft.ChooseResult.OK, p.choose(List.of(perk("mining.p1"))));
+        assertEquals(0, p.attribute(Attribute.VITALITY), "a level raises no stat");
         assertTrue(p.has("mining.p1"));
         assertTrue(p.offer().isEmpty());
         assertEquals(1, p.draftsPending(), "level 3 earned two offers");
         List<String> next = p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(3));
         assertFalse(next.contains(perk("mining.p1")));
         assertFalse(next.contains(perk("mining.p2")), "Mining 15 is too low for p2");
-        String stam = Draft.Card.of(Attribute.STAMINA).key(), focus = Draft.Card.of(Attribute.FOCUS).key();
-        assertEquals(Draft.ChooseResult.OK, p.choose(List.of(stam, stam)), "the same stat may be raised twice");
-        assertEquals(2, p.attribute(Attribute.STAMINA));
-        assertEquals(Draft.ChooseResult.NOTHING_PENDING, p.choose(List.of(stam, focus)));
+        assertEquals(Draft.ChooseResult.OK, p.choose(List.of(next.get(0))));
+        assertEquals(Draft.ChooseResult.NOTHING_PENDING, p.choose(List.of(perk("mining.h1"))));
         assertEquals(0, p.draftsPending());
     }
 
@@ -112,12 +110,12 @@ class DraftTest {
         assertEquals(List.of(new Draft.Card(Draft.Kind.FEAT, "mudlark")), p.knacks(knacks), "untaken knacks");
         Progress q = atLevel(3);
         List<String> offer = q.deal(List.of(), all, knacks, Set.of(), new SplittableRandom(4));
-        assertEquals(6, offer.size(), "three stats and three feats; no knack while feats fill the slots");
+        assertEquals(3, offer.size(), "three feats; no knack while feats fill the slots");
         assertTrue(offer.stream().noneMatch(k -> k.endsWith("ember_soles") || k.endsWith("mudlark")));
         Progress r = atLevel(3);
         r.restoreFeat("night_eyes");
         List<String> filled = r.deal(List.of(), all, knacks, Set.of(), new SplittableRandom(4));
-        assertEquals(5, filled.size(), "three stats and both knacks");
+        assertEquals(2, filled.size(), "both knacks");
         assertTrue(filled.contains("feat:ember_soles") && filled.contains("feat:mudlark"));
     }
 
@@ -163,7 +161,7 @@ class DraftTest {
         double charXp = p.characterXp();
         assertTrue(p.makeLegendary(Skill.MINING, MINING));
         assertEquals(15, p.level(Skill.MINING));
-        assertEquals(2, p.draftsPending(), "three perks back as two offers");
+        assertEquals(3, p.draftsPending(), "three perks back as three offers");
         assertTrue(p.hasFeat("iron_stomach"));
         assertEquals(charXp, p.characterXp());
         assertFalse(p.makeLegendary(Skill.MINING, MINING));
@@ -182,7 +180,7 @@ class DraftTest {
         assertEquals(20, p.level(Skill.MINING));
         assertTrue(p.has("mining.p2"), "Encore keeps it");
         assertFalse(p.has("mining.p1"));
-        assertEquals(1, p.draftsPending(), "the two others back as one offer; the kept one is not refunded");
+        assertEquals(2, p.draftsPending(), "the two others back as two offers; the kept one is not refunded");
     }
 
     @Test
@@ -212,28 +210,45 @@ class DraftTest {
         p.restoreFeat("night_eyes");
         p.restoreDraftsFromPoints();
         assertFalse(p.has("mining.root"), "roots are gone");
-        assertEquals(3, p.draftsDone(), "six picks spent: three offers");
+        assertEquals(0, p.attribute(Attribute.VITALITY), "attribute points came from levels and go");
+        assertEquals(3, p.draftsDone(), "three picks spent: three offers");
         assertEquals(8, p.draftsPending());
         assertEquals(new HashSet<>(List.of(perk("mining.p1"), perk("mining.d1"), "feat:night_eyes")), p.seen());
     }
 
     @Test
-    void oneStatThenAnotherStatOrOnePerkOrFeat() {
-        List<String> offer = List.of("attribute:vitality", "attribute:stamina", "attribute:focus", perk("mining.p1"),
-                perk("mining.p2"), "feat:night_eyes");
-        assertEquals(Draft.ChooseResult.OK, Draft.check(offer, List.of("attribute:vitality", "attribute:focus")));
-        assertEquals(Draft.ChooseResult.OK, Draft.check(offer, List.of(perk("mining.p2"), "attribute:stamina")));
-        assertEquals(Draft.ChooseResult.ONE_PERK, Draft.check(offer, List.of(perk("mining.p1"), perk("mining.p2"))));
-        assertEquals(Draft.ChooseResult.ONE_PERK, Draft.check(offer, List.of(perk("mining.p1"), "feat:night_eyes")));
+    void oneCardIsKeptAndOldStatCardsAreDroppedFromASavedOffer() {
+        List<String> offer = List.of(perk("mining.p1"), perk("mining.p2"), "feat:night_eyes");
+        assertEquals(Draft.ChooseResult.OK, Draft.check(offer, List.of(perk("mining.p2"))));
+        assertEquals(Draft.ChooseResult.WRONG_COUNT, Draft.check(offer, List.of(perk("mining.p1"), "feat:night_eyes")));
         assertTrue(Draft.isStat("attribute:focus") && !Draft.isStat("feat:night_eyes") && !Draft.isStat("junk"));
+        Progress p = atLevel(2);
+        p.restoreOffer(List.of("attribute:vitality", "attribute:focus", perk("mining.p1")));
+        assertEquals(List.of(perk("mining.p1")), p.offer());
     }
 
     @Test
-    void thereIsNoStatCapSoEveryOfferHoldsTheStats() {
-        Progress p = atLevel(999);
-        p.restoreAttribute(Attribute.VITALITY, 900);
-        List<String> offer = p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1));
-        assertEquals(3, offer.stream().filter(Draft::isStat).count(), "900 raises in and the stats still come");
+    void levelRaisesFromAnOldSaveGoAndTheirOffersComeBack() {
+        Progress p = atLevel(6);
+        p.restoreAttribute(Attribute.VITALITY, 6);
+        p.restoreAttribute(Attribute.STAMINA, 2);
+        p.restorePerk("mining.p1");
+        p.restoreFeat("night_eyes");
+        p.restoreDrafts(5, 0);
+        assertEquals(0, p.draftsPending());
+        assertEquals(3, p.dropLevelRaises(), "five offers, two of them gave a perk or feat");
+        assertEquals(0, p.attribute(Attribute.VITALITY));
+        assertEquals(0, p.attribute(Attribute.STAMINA));
+        assertEquals(3, p.draftsPending());
+    }
+
+    @Test
+    void itemsRaiseAPoolUpToTheMost() {
+        Progress p = new Progress();
+        for (int i = 0; i < Attribute.MOST; i++) assertTrue(p.raise(Attribute.FOCUS));
+        assertFalse(p.raise(Attribute.FOCUS), "the crystal is kept at the most");
+        assertEquals(Attribute.MOST, p.attribute(Attribute.FOCUS));
+        assertEquals(0, p.attribute(Attribute.VITALITY));
     }
 
     @Test

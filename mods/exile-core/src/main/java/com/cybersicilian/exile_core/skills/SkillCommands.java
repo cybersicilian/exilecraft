@@ -26,7 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Typing is one of the pack's allowed interfaces, so everything the Ledger does can be typed too, and shows no more
  * than the Ledger does: {@code /exile skill <skill>} (a skill you have found: its level, bonuses and perks taken),
- * {@code /exile draft} (the level-up offer on the table) and {@code /exile draft keep <card> <card>},
+ * {@code /exile draft} (the level-up offer on the table) and {@code /exile draft keep <card>},
  * {@code /exile background [id]}, {@code /exile legendary <skill>} and {@code /exile flaw}.
  */
 public final class SkillCommands {
@@ -47,9 +47,8 @@ public final class SkillCommands {
                         .executes(SkillCommands::showSkill)))
                 .then(Commands.literal("draft").executes(SkillCommands::showDraft)
                         .then(Commands.literal("keep")
-                                .then(Commands.argument("first", StringArgumentType.string()).suggests(OFFER)
-                                        .then(Commands.argument("second", StringArgumentType.string()).suggests(OFFER)
-                                                .executes(SkillCommands::keep)))))
+                                .then(Commands.argument("card", StringArgumentType.string()).suggests(OFFER)
+                                        .executes(SkillCommands::keep))))
                 .then(Commands.literal("background").executes(SkillCommands::listBackgrounds)
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(BACKGROUNDS)
                                 .executes(SkillCommands::chooseBackground)))
@@ -107,8 +106,7 @@ public final class SkillCommands {
 
     static int keep(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
-        Draft.ChooseResult r = SkillDraft.choose(p, List.of(StringArgumentType.getString(c, "first"),
-                StringArgumentType.getString(c, "second")));
+        Draft.ChooseResult r = SkillDraft.choose(p, List.of(StringArgumentType.getString(c, "card")));
         say(c, "exile_core.draft." + r.name().toLowerCase(Locale.ROOT));
         return r == Draft.ChooseResult.OK ? 1 : 0;
     }

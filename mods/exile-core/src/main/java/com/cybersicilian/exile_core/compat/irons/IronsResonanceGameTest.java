@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The Resonance pool is Iron's mana bar (#284): Focus picks grow it, and it fills and spends in whole R. */
+/** The Resonance pool is Iron's mana bar (#284): Mana Crystals grow it, and it fills and spends in whole R. */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class IronsResonanceGameTest {

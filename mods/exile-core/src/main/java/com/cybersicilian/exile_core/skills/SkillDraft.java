@@ -15,7 +15,8 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Exile Core's side of the level-up {@link Draft}: deals a player's next offer from the skills and feats tables (a form's tree only while in the form; knacks
  * fill what perks and feats leave empty) and
- * the world's {@link PerkCensus}, and keeps two cards of it. The Ledger and {@code /exile draft} both come here.
+ * the world's {@link PerkCensus}, and keeps one card of it (levels raise no stat: {@code vitals/Vitals}). The Ledger and
+ * {@code /exile draft} both come here.
  */
 public final class SkillDraft {
     private SkillDraft() {}
@@ -39,7 +40,7 @@ public final class SkillDraft {
                 new SplittableRandom(player.getRandom().nextLong()));
     }
 
-    /** Keeps two cards of the offer on the table, one a stat raise; the perks and feats among them join the world's census. */
+    /** Keeps {@link Draft#PICKS} cards of the offer on the table; the perks and feats among them join the world's census. */
     public static Draft.ChooseResult choose(ServerPlayer player, List<String> keys) {
         dealIfNeeded(player);
         Progress p = ExileXp.of(player).progress();

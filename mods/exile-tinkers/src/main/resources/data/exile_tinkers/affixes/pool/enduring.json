@@ -1,0 +1,45 @@
+{
+  "type": "apotheosis:attribute",
+  "attribute": "exile_core:max_stamina",
+  "categories": [
+    "apotheosis:chestplate",
+    "apotheosis:leggings",
+    "apotheosis:boots"
+  ],
+  "definition": {
+    "affix_type": "stat",
+    "exclusive_set": [],
+    "weights": {
+      "quality": 0.1,
+      "weight": 20
+    }
+  },
+  "operation": "add_value",
+  "values": {
+    "apotheosis:common": {
+      "min": 5,
+      "max": 10,
+      "step": 5
+    },
+    "apotheosis:uncommon": {
+      "min": 10,
+      "max": 15,
+      "step": 5
+    },
+    "apotheosis:rare": {
+      "min": 15,
+      "max": 25,
+      "step": 5
+    },
+    "apotheosis:epic": {
+      "min": 20,
+      "max": 35,
+      "step": 5
+    },
+    "apotheosis:mythic": {
+      "min": 30,
+      "max": 50,
+      "step": 5
+    }
+  }
+}

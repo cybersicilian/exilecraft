@@ -1,11 +1,11 @@
 package com.cybersicilian.exile.rules.body;
 
-import com.cybersicilian.exile.rules.Attribute;
 import java.util.Arrays;
 
 /**
- * Health of the six parts (Design tab: The body). Each part's maximum is its base plus Vitality's +1 per pick
- * ({@link Attribute#VITALITY}). A part at zero is broken; the torso at zero is death.
+ * Health of the six parts (Design tab: The body). Each part's maximum is its base plus one flat bonus every part
+ * shares: what Heart Containers and gear give (Exile Core's {@code Vitals}). A part at zero is broken; the torso at
+ * zero is death.
  */
 public final class BodyHealth {
     private static final BodyPart[] PARTS = BodyPart.values();
@@ -13,25 +13,25 @@ public final class BodyHealth {
     private final double[] current = new double[PARTS.length];
     private final int[] max = new int[PARTS.length];
 
-    /** A healthy body for a character with {@code vitalityPicks} Vitality picks. */
-    public static BodyHealth full(int vitalityPicks, BodyConfig cfg) {
+    /** A healthy body with {@code bonus} extra health on every part. */
+    public static BodyHealth full(int bonus, BodyConfig cfg) {
         BodyHealth b = new BodyHealth();
         for (BodyPart p : PARTS) {
-            b.max[p.ordinal()] = maxHealth(p, vitalityPicks, cfg);
+            b.max[p.ordinal()] = maxHealth(p, bonus, cfg);
             b.current[p.ordinal()] = b.max[p.ordinal()];
         }
         return b;
     }
 
-    /** Base health of a part plus what the Vitality raises are worth (+1 each, less as they stack: {@link Attribute#worth}). */
-    public static int maxHealth(BodyPart part, int vitalityPicks, BodyConfig cfg) {
+    /** Base health of a part plus {@code bonus}, never below 1. */
+    public static int maxHealth(BodyPart part, int bonus, BodyConfig cfg) {
         int base = switch (part.kind) {
             case HEAD -> cfg.headHealth();
             case TORSO -> cfg.torsoHealth();
             case ARM -> cfg.armHealth();
             case LEG -> cfg.legHealth();
         };
-        return base + Attribute.points(vitalityPicks, Attribute.VITALITY.limbHealth);
+        return Math.max(1, base + bonus);
     }
 
     public double health(BodyPart p) { return current[p.ordinal()]; }

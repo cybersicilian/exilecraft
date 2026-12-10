@@ -170,12 +170,13 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         c.putDouble("to", CharacterLevel.xpForLevel(level + 1, p.characterTotal()));
         c.putInt("drafts", p.draftsPending());
         int[] attrs = new int[Attribute.values().length];
-        for (Attribute a : Attribute.values()) attrs[a.ordinal()] = p.attribute(a);
+        // The vessels taken in, and what they and gear give together (Vitals): levels raise no stat.
+        for (Attribute a : Attribute.values()) attrs[a.ordinal()] = com.cybersicilian.exile_core.vitals.Vitals.raises(player, a);
         c.putIntArray("attrs", attrs);
-        c.putInt("limb", p.limbHealthBonus());
-        c.putInt("stamina", p.staminaBonus());
-        c.putInt("carry", p.carryBonus());
-        c.putInt("mana", p.manaBonus());
+        c.putInt("limb", com.cybersicilian.exile_core.vitals.Vitals.limbBonus(player));
+        c.putInt("stamina", com.cybersicilian.exile_core.vitals.Vitals.staminaBonus(player));
+        c.putInt("carry", 0);
+        c.putInt("mana", com.cybersicilian.exile_core.vitals.Vitals.focusBonus(player));
         Background bg = p.background() == null ? null : SkillTable.backgrounds().get(p.background());
         if (bg != null) {
             c.putString("bg", bg.name());

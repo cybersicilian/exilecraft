@@ -10,36 +10,35 @@ import java.util.random.RandomGenerator;
 
 /**
  * The level-up draft (Ian, 2026-11-29). Nobody sees the skill list or the perk trees: each character level past the
- * first deals one offer of up to {@link #STATS} stat boosts (attributes) and up to {@link #PERKS} perks and feats
- * the character is eligible for (always that many when that many are eligible), and the player keeps
- * {@link #PICKS} of them: one stat raise, then another stat raise or a single perk or feat (Ian, 2026-12-04), so
- * every level raises a stat and none takes two perks. The two raises may be the same stat (Ian, 2026-12-04). A raise counts for less the more of one stat there are
- * ({@link Attribute#worth}); there is no cap. The perk and feat cards are drawn by weight, so the draft leans toward discovery: a card no
- * player in the world has ever picked weighs {@link #WORLD_NEW_WEIGHT}x, one this player has never been dealt
- * {@link #UNSEEN_WEIGHT}x, both together multiply. Knacks fill the perk and feat slots too few perks and feats leave
- * empty ({@link Feats}). Pure rules: the caller supplies the eligible cards, the world's
- * picked set, the player's seen set and the random source.
+ * first deals one offer of up to {@link #PERKS} perks and feats the character is eligible for (always that many when
+ * that many are eligible), and the player keeps {@link #PICKS} of them. A level raises no stat (Ian, 2026-12-09:
+ * health, stamina and mana grow from items and gear, {@link Attribute}); {@link #STATS} is zero, and a stat card
+ * left in an old save's offer is dropped on load. The cards are drawn by weight, so the draft leans toward discovery:
+ * a card no player in the world has ever picked weighs {@link #WORLD_NEW_WEIGHT}x, one this player has never been
+ * dealt {@link #UNSEEN_WEIGHT}x, both together multiply. Knacks fill the slots too few perks and feats leave empty
+ * ({@link Feats}). Pure rules: the caller supplies the eligible cards, the world's picked set, the player's seen set
+ * and the random source.
  */
 public final class Draft {
-    /** Stat boosts dealt per offer (all of them while there are only three attributes). */
-    public static final int STATS = 3;
+    /** Stat boosts dealt per offer: none since 2026-12-09, when the pools moved to items. */
+    public static final int STATS = 0;
     /** Perk and feat cards dealt per offer, when that many are eligible. */
     public static final int PERKS = 3;
-    /** Cards kept from each offer. */
-    public static final int PICKS = 2;
+    /** Cards kept from each offer: one perk, feat or knack a level. */
+    public static final int PICKS = 1;
     /** Weight of a card no player in the world has picked yet. */
     public static final double WORLD_NEW_WEIGHT = 4.0;
     /** Weight of a card this player has never been dealt. */
     public static final double UNSEEN_WEIGHT = 2.0;
-    /** Buying off a background's flaw spends this many whole offers (both picks of each). */
+    /** Buying off a background's flaw spends this many whole offers. */
     public static final int FLAW_BUYOFF_DRAFTS = 1;
 
-    /** Perk and feat cards one offer lets the player keep; the rest of {@link #PICKS} are stat raises. */
+    /** Perk and feat cards one offer lets the player keep. */
     public static final int PERK_PICKS = 1;
 
     private Draft() {}
 
-    /** Whether a card key ("attribute:vitality") is a stat raise rather than a perk or feat. */
+    /** Whether a card key ("attribute:vitality") is a stat raise: an old save's card, never dealt now. */
     public static boolean isStat(String key) {
         return Card.parse(key).map(c -> c.kind() == Kind.ATTRIBUTE).orElse(false);
     }

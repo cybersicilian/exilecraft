@@ -85,7 +85,7 @@ public final class MovementAndSicknessGameTest {
         helper.assertTrue(Agility.allowed(p, Move.WALL_RUN) == Verdict.LOCKED, "wall runs wait for level 20");
         ExileXp.of(p).progress().addXp(Skill.AGILITY, XpCurve.xpForLevel(Agility.cfg().wallRunLevel()));
         helper.assertTrue(Agility.allowed(p, Move.WALL_RUN) == Verdict.ALLOWED, "wall runs at 20");
-        helper.assertTrue(Agility.maxStamina(p) == Agility.cfg().baseStamina(), "no Stamina picks: the base bar");
+        helper.assertTrue(Agility.maxStamina(p) == Agility.cfg().baseStamina(), "no Stamina Vessels: the base bar");
         helper.succeed();
     }
 

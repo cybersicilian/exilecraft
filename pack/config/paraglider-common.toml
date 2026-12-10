@@ -2,6 +2,7 @@
 # glider"). Only the keys the pack changes.
 
 [features]
-	# The Ledger's STAMINA picks are the one way the stamina bar grows (rule 1), so the Goddess Statue trades orbs for
-	# Heart Containers only. The bar itself is Exile Core's (compat/movement).
-	staminaVessels = false
+	# Levels raise no stat (Ian, 2026-12-09): the Goddess Statue trades orbs for Heart Containers (+1 health on every
+	# limb) and Stamina Vessels (+10 stamina), read into Exile Core's pools (vitals/Vitals). The bar itself is Exile
+	# Core's (compat/movement).
+	staminaVessels = true

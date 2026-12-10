@@ -4,15 +4,18 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * The attribute pick every character level gives (Skills and perks tab). Attributes are only health, stamina, carry
- * weight, mana and Resonance capacity; damage, crit and armour come from combat skills, never from attributes.
+ * The three pools a character grows: limb health, stamina and mana (with Resonance capacity). They grow from things,
+ * never from levels (Ian, 2026-12-09: "health increases, stamina increases, and mana increases not done through level
+ * ups, but through items, static improvements, etc. (like life crystals or armor bonuses)"). A raise is one vessel
+ * taken in: a Heart Container, a Stamina Vessel, a Mana Crystal. Gear adds flat points on top through the pool
+ * attributes (Exile Core's {@code Vitals}). Damage, crit and armour come from combat skills, never from attributes.
  */
 public enum Attribute {
-    /** +1 health to every limb. */
+    /** +1 health to every limb a raise (a Heart Container). */
     VITALITY(1, 0, 0, 0, 0),
-    /** +10 stamina and +5 carry weight. */
-    STAMINA(0, 10, 5, 0, 0),
-    /** +10 mana and a little more Resonance capacity. */
+    /** +10 stamina a raise (a Stamina Vessel). Carry weight grows from what you carry in, not from vessels. */
+    STAMINA(0, 10, 0, 0, 0),
+    /** +10 mana and a little more Resonance capacity a raise (a Mana Crystal). */
     FOCUS(0, 0, 0, 10, 5);
 
     public final int limbHealth;
@@ -28,6 +31,9 @@ public enum Attribute {
         this.mana = mana;
         this.resonance = resonance;
     }
+
+    /** The most raises of one attribute a character takes from its own items ({@code Progress#raise}). */
+    public static final int MOST = 20;
 
     /**
      * Where raises of one attribute start to tell less (Ian, 2026-12-04: "diminishing returns, but still sufficient

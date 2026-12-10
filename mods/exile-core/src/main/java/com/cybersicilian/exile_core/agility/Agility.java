@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.agility;
 
-import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.FlatBonus;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.agility.AgilityConfig;
@@ -52,10 +51,9 @@ public final class Agility {
         return AgilityRules.allowed(move, ExileXp.of(player).level(Skill.AGILITY), ExileBody.penalties(player), cfg());
     }
 
-    /** The stamina bar's size: base, Stamina picks, the torso and sickness. */
+    /** The stamina bar's size: base, Stamina Vessels and gear ({@code Vitals}), the torso and sickness. */
     public static double maxStamina(ServerPlayer player) {
-        int picks = ExileXp.of(player).progress().attribute(Attribute.STAMINA);
-        return AgilityRules.maxStamina(picks, ExileBody.penalties(player), cfg());
+        return AgilityRules.maxStamina(com.cybersicilian.exile_core.vitals.Vitals.staminaBonus(player), ExileBody.penalties(player), cfg());
     }
 
     /** What a move whose own cost is {@code base} costs this player: more in armour, less with Agility's bonus. */

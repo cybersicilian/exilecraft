@@ -1,0 +1,45 @@
+{
+  "type": "apotheosis:attribute",
+  "attribute": "irons_spellbooks:max_mana",
+  "categories": [
+    "apotheosis:helmet",
+    "apotheosis:chestplate",
+    "exile_tinkers:accessory"
+  ],
+  "definition": {
+    "affix_type": "stat",
+    "exclusive_set": [],
+    "weights": {
+      "quality": 0.1,
+      "weight": 20
+    }
+  },
+  "operation": "add_value",
+  "values": {
+    "apotheosis:common": {
+      "min": 10,
+      "max": 15,
+      "step": 5
+    },
+    "apotheosis:uncommon": {
+      "min": 15,
+      "max": 25,
+      "step": 5
+    },
+    "apotheosis:rare": {
+      "min": 25,
+      "max": 40,
+      "step": 5
+    },
+    "apotheosis:epic": {
+      "min": 35,
+      "max": 55,
+      "step": 5
+    },
+    "apotheosis:mythic": {
+      "min": 50,
+      "max": 80,
+      "step": 5
+    }
+  }
+}

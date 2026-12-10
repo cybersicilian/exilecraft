@@ -37,7 +37,7 @@ import org.joml.Vector3f;
 
 /**
  * The Self page: who you are on the left (your portrait beside your species, background and level, then what you are as
- * a table of traits), and what you have made of yourself on the right: the attribute picks, your best skills, the body's
+ * a table of traits), and what you have made of yourself on the right: the vessels taken in, your best skills, the body's
  * Resonance and the purse at the foot (#1503: tables, not prose; Ian, 2026-12-02: "need some love").
  */
 final class SelfPage {

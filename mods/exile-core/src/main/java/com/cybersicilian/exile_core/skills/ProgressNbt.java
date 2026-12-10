@@ -22,6 +22,9 @@ import net.minecraft.nbt.Tag;
 public final class ProgressNbt {
     private ProgressNbt() {}
 
+    /** Where the raises taken in from items are saved. */
+    private static final String VESSELS = "vessels";
+
     public static CompoundTag write(Progress p) {
         CompoundTag t = new CompoundTag();
         CompoundTag xp = new CompoundTag();
@@ -38,7 +41,7 @@ public final class ProgressNbt {
         t.put("starts", starts);
         CompoundTag attrs = new CompoundTag();
         for (Attribute a : Attribute.values()) if (p.attribute(a) > 0) attrs.putInt(a.id(), p.attribute(a));
-        t.put("attributes", attrs);
+        t.put(VESSELS, attrs);
         CompoundTag perks = new CompoundTag();
         for (String id : p.perks()) perks.putInt(id, 1);
         t.put("perks", perks);
@@ -78,7 +81,10 @@ public final class ProgressNbt {
         legs.forEach(p::restoreLegendary);
         CompoundTag starts = t.getCompound("starts");
         for (String k : starts.getAllKeys()) Skill.migrated(k).ifPresent(s -> p.restoreStart(s, starts.getInt(k)));
-        CompoundTag attrs = t.getCompound("attributes");
+        // Raises from items live under "vessels". The old "attributes" held raises from levels (before 2026-12-09):
+        // they are not read, and the offers spent on them are dealt again as perk offers (dropLevelRaises).
+        boolean levelRaises = !t.contains(VESSELS) && !t.getCompound("attributes").isEmpty();
+        CompoundTag attrs = t.getCompound(VESSELS);
         for (Attribute a : Attribute.values()) if (attrs.contains(a.id())) p.restoreAttribute(a, attrs.getInt(a.id()));
         CompoundTag perks = t.getCompound("perks");
         int refunded = 0;
@@ -96,13 +102,15 @@ public final class ProgressNbt {
         for (int i = 0; i < firsts.size(); i++) p.restoreFirst(firsts.getString(i));
         p.restoreBackground(t.contains("background") ? t.getString("background") : null, t.getBoolean("flaw_off"));
         if (t.contains("drafts_done")) {
-            p.restoreDrafts(t.getInt("drafts_done"), t.getInt("draft_credit") + (refunded + 1) / 2);
+            int picks = com.cybersicilian.exile.rules.Draft.PICKS;
+            p.restoreDrafts(t.getInt("drafts_done"), t.getInt("draft_credit") + (refunded + picks - 1) / picks);
             ListTag seen = t.getList("seen", Tag.TAG_STRING);
             for (int i = 0; i < seen.size(); i++) p.restoreSeen(seen.getString(i));
             ListTag offer = t.getList("offer", Tag.TAG_STRING);
             java.util.List<String> keys = new java.util.ArrayList<>();
             for (int i = 0; i < offer.size(); i++) keys.add(offer.getString(i));
             p.restoreOffer(keys);
+            if (levelRaises) p.dropLevelRaises();
         } else {
             p.restoreDraftsFromPoints();
         }

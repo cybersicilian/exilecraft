@@ -46,7 +46,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Trial loadouts (docs/bosses/trials.md): a character's combat power as a file a person or an assistant can read and
- * write: skill levels, perks, attribute picks, feats and every item in the inventory, worn and held. A loadout replaces
+ * write: skill levels, perks, vessel raises, feats and every item in the inventory, worn and held. A loadout replaces
  * all of these when loaded; the character's own state is kept first ({@link #backupOnce}) and comes back with
  * {@link #restore}. Background, firsts and everything else outside combat power stay as they are.
  */

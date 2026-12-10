@@ -92,9 +92,9 @@ public final class BodyEvents {
         long now = player.level().getGameTime();
         BodyHealth body = ExileBody.backend.read(player);
         if (body != null) {
-            int picks = ExileBody.vitality(player);
+            int bonus = ExileBody.limbBonus(player);
             for (BodyPart p : BodyPart.values()) {
-                int want = BodyHealth.maxHealth(p, picks, ExileBody.cfg());
+                int want = BodyHealth.maxHealth(p, bonus, ExileBody.cfg());
                 if (body.max(p) != want) {
                     ExileBody.backend.setMax(player, p, want);
                     body.setMax(p, want);

@@ -14,8 +14,9 @@ import java.util.random.RandomGenerator;
 
 /**
  * A character's progress (Skills and perks tab): skill XP on the RuneScape curve, the one character level fed by
- * skill level-ups, perks taken, attributes, feats, the background, Legendary skills and firsts. Every character
- * level past the first deals one {@link Draft} offer (three stat boosts and up to three perks or feats; keep two).
+ * skill level-ups, perks taken, attribute raises from items, feats, the background, Legendary skills and firsts. Every
+ * character level past the first deals one {@link Draft} offer (up to three perks or feats; keep one). Levels raise no
+ * stat: an {@link Attribute} rises only when an item is taken in ({@link #raise}, Ian, 2026-12-09).
  * Skills stay unknown to the player until they first gain XP ({@link #discovered}). Nothing temporarily
  * boosts a skill level (third draft: dishes carry table effects, flasks carry combat verbs). Pure state and rules;
  * Exile Core keeps one per player and saves it.
@@ -30,6 +31,7 @@ public final class Progress {
     private final Map<Skill, Integer> legendary = new HashMap<>();
     /** XP saved under a skill id no table defines now (a niche skill's file removed): kept and saved back, unused. */
     private final Map<String, Long> shelvedXp = new java.util.TreeMap<>();
+    /** Raises taken in from items (a Mana Crystal), by attribute; never from levels. */
     private final EnumMap<Attribute, Integer> attributes = new EnumMap<>(Attribute.class);
     private final Set<String> perks = new LinkedHashSet<>();
     private final Set<String> feats = new LinkedHashSet<>();
@@ -143,7 +145,7 @@ public final class Progress {
     /** Offers earned: one per character level past the first, plus any credit (a reset refunds picks as offers). */
     public int draftsEarned() { return characterLevel() - 1 + draftCredit; }
 
-    /** Offers already resolved (two cards kept, or spent on the flaw). */
+    /** Offers already resolved (a card kept, or spent on the flaw). */
     public int draftsDone() { return draftsDone; }
 
     public int draftCredit() { return draftCredit; }
@@ -200,21 +202,21 @@ public final class Progress {
 
     /**
      * {@link #deal} where knacks ({@code knackIds}, {@link Feats}) fill the slots too few perks and feats leave empty.
-     * Every offer holds the stat raises, so there is always a stat to keep (Ian, 2026-12-04: no cap, {@link Attribute#worth}).
+     * No stat cards: the pools grow from items ({@link #raise}).
      */
     public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> knackIds,
                              Set<String> worldPicked, RandomGenerator rng) {
         if (!needsDeal()) return offer();
         List<Draft.Card> eligible = eligible(trees, featIds, knackIds);
         List<Draft.Card> filler = eligible.size() < Draft.PERKS ? knacks(knackIds) : List.of();
-        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), Draft.STATS, eligible, filler, worldPicked, seen, rng)) {
+        for (Draft.Card c : Draft.deal(List.of(), Draft.STATS, eligible, filler, worldPicked, seen, rng)) {
             offer.add(c.key());
-            if (c.kind() != Draft.Kind.ATTRIBUTE) seen.add(c.key());
+            seen.add(c.key());
         }
         return offer();
     }
 
-    /** Keeps {@link Draft#PICKS} cards of the offer on the table: an attribute rises one, a perk or feat is taken. */
+    /** Keeps {@link Draft#PICKS} cards of the offer on the table: a perk or feat is taken. */
     public Draft.ChooseResult choose(List<String> keys) {
         if (draftsPending() <= 0) return Draft.ChooseResult.NOTHING_PENDING;
         Draft.ChooseResult r = Draft.check(offer, keys);
@@ -222,7 +224,7 @@ public final class Progress {
         for (String k : keys) {
             Draft.Card c = Draft.Card.parse(k).orElseThrow();
             switch (c.kind()) {
-                case ATTRIBUTE -> Attribute.byId(c.id()).ifPresent(a -> attributes.merge(a, 1, Integer::sum));
+                case ATTRIBUTE -> { }   // never dealt since 2026-12-09; restoreOffer drops old ones
                 case PERK -> perks.add(c.id());
                 case FEAT -> feats.add(c.id());
             }
@@ -232,7 +234,15 @@ public final class Progress {
         return r;
     }
 
+    /** Raises of {@code a} taken in from items. */
     public int attribute(Attribute a) { return attributes.getOrDefault(a, 0); }
+
+    /** Takes in one raise of {@code a} from an item (a Mana Crystal); false at {@link Attribute#MOST}, when the item is kept. */
+    public boolean raise(Attribute a) {
+        if (attribute(a) >= Attribute.MOST) return false;
+        attributes.merge(a, 1, Integer::sum);
+        return true;
+    }
 
     public boolean hasFeat(String id) { return feats.contains(id) || boons.contains(id); }
 
@@ -392,18 +402,31 @@ public final class Progress {
     public void restoreSeen(String key) { seen.add(key); }
     public void restoreOffer(List<String> keys) {
         offer.clear();
-        for (String k : keys) if (Draft.Card.parse(k).isPresent() && !offer.contains(k)) offer.add(k);
+        for (String k : keys) if (Draft.Card.parse(k).isPresent() && !Draft.isStat(k) && !offer.contains(k)) offer.add(k);
+    }
+
+    /**
+     * For a save from when levels raised stats (before 2026-12-09): the raises it holds came from levels, so they go,
+     * and every offer that gave only stats is dealt again as a perk offer. An old offer gave at most one perk or feat,
+     * so the offers without one are those done less the perks, draft feats and a bought-off flaw. Returns the offers
+     * refunded.
+     */
+    public int dropLevelRaises() {
+        attributes.clear();
+        int refunded = Math.max(0, draftsDone - perks.size() - feats.size() - (flawBoughtOff ? Draft.FLAW_BUYOFF_DRAFTS : 0));
+        draftCredit += refunded;
+        return refunded;
     }
     public void restoreDrafts(int done, int credit) { draftsDone = Math.max(0, done); draftCredit = Math.max(0, credit); }
 
     /**
-     * For a save from before the draft: the offers its spent points stand for (perks, attribute picks, feats and a
-     * bought-off flaw's three points, two picks to an offer, rounded up), never more than were earned. Everything
-     * it took counts as seen.
+     * For a save from before the draft: the offers its spent points stand for (perks, feats and a bought-off flaw's
+     * three points, one pick to an offer), never more than were earned. Its attribute points came from levels and go
+     * ({@link #dropLevelRaises}). Everything it took counts as seen.
      */
     public void restoreDraftsFromPoints() {
         int spent = perks.size() + feats.size() + (flawBoughtOff ? 3 : 0);
-        for (int v : attributes.values()) spent += v;
+        attributes.clear();
         draftsDone = Math.min(Math.max(0, characterLevel() - 1), (spent + Draft.PICKS - 1) / Draft.PICKS);
         for (String id : perks) seen.add(new Draft.Card(Draft.Kind.PERK, id).key());
         for (String id : feats) seen.add(new Draft.Card(Draft.Kind.FEAT, id).key());

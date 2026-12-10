@@ -45,9 +45,9 @@ class AgilityRulesTest {
     }
 
     @Test
-    void staminaGrowsWithPicksAndCostsGrowWithArmour() {
+    void staminaGrowsWithTheBonusAndCostsGrowWithArmour() {
         assertEquals(100, AgilityRules.maxStamina(0, BodyPenalties.NONE, CFG), 1e-9);
-        assertEquals(149.4, AgilityRules.maxStamina(5, BodyPenalties.NONE, CFG), 0.05, "five raises, each a little less");
+        assertEquals(150, AgilityRules.maxStamina(50, BodyPenalties.NONE, CFG), 1e-9, "vessels and gear add flat points");
         assertEquals(10, AgilityRules.staminaCost(10, 0, 0, CFG), 1e-9);
         assertEquals(14, AgilityRules.staminaCost(10, 20, 0, CFG), 1e-9);
         assertEquals(7, AgilityRules.staminaCost(10, 0, 0.3, CFG), 1e-9);

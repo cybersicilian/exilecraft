@@ -15,7 +15,7 @@ import tictim.paraglider.api.stamina.StaminaPlugin;
  * it loads only with Paraglider. Its own wheel is hidden: Exile's bar is the one the player watches. Paraglider still
  * runs its default logic, which takes stamina while gliding or riding an updraft; here that becomes a spend on the
  * server. Exile's meter regenerates on its own, so a give is refused, and Paraglider's sync is never needed.
- * <p>Stamina Vessels are off in the pack (paraglider-common.toml): Ledger STAMINA picks are the one way the bar grows.
+ * <p>Stamina Vessels from the Goddess Statue grow the bar through {@link ParagliderVessels} (levels raise no stat).
  */
 @ParagliderPlugin
 public final class ParagliderStamina implements StaminaPlugin {

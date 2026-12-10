@@ -85,7 +85,7 @@ final class LoadoutsTab implements TrialScreen.Tab {
             boolean hover = TrialUi.row(c, x, ry, w - 4, i);
             c.g().drawString(c.font(), n, x + 2, ry + 2, hover ? TrialUi.GILT_HI : TrialUi.TEXT, false);
             c.spots().add(x, ry, w - 120, TrialUi.ROW, () -> TrialScreen.act(Verb.LOAD, n, 0), null,
-                    TrialUi.tip("Load " + n, "Replaces skills, perks, attribute picks and the inventory."));
+                    TrialUi.tip("Load " + n, "Replaces skills, perks, vessel raises and the inventory."));
             String del = "delete:" + n, over = "over:" + n;
             int ax = x + w - 4;
             String dl = sure(del) ? "Sure?" : "Delete", ol = sure(over) ? "Sure?" : "Save over";

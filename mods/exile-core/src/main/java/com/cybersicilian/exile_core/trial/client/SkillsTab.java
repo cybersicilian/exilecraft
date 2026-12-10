@@ -16,8 +16,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
 /**
- * Skills and attribute picks: one row per skill with its level stepper and its perks (taken of those its level
- * allows), the whole set's levels in one click, and the attribute picks.
+ * Skills and vessel raises: one row per skill with its level stepper and its perks (taken of those its level
+ * allows), the whole set's levels in one click, and the vessel raises.
  */
 final class SkillsTab implements TrialScreen.Tab {
     private static final int[] PRESETS = {1, 10, 25, 50, 75, 99};

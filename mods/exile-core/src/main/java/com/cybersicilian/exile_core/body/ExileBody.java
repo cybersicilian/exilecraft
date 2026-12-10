@@ -30,7 +30,7 @@ public final class ExileBody {
             new com.cybersicilian.exile_core.config.RecordConfig<>(BodyConfig.class, BodyConfig.DEFAULTS, "exile_core-body.toml", "body");
 
     static BodyBackend backend = BodyBackend.NONE;
-    private static ToIntFunction<Player> vitality = p -> 0;
+    private static ToIntFunction<Player> limbBonus = p -> 0;
     private static boolean knitting;
 
     private ExileBody() {}
@@ -43,10 +43,10 @@ public final class ExileBody {
     /** Whether part health exists (First Aid New is loaded). */
     public static boolean present() { return backend.present(); }
 
-    /** The character system tells the body how many Vitality picks a player has (+1 health per limb each). */
-    public static void setVitalitySource(ToIntFunction<Player> source) { vitality = source; }
+    /** The character system tells the body how much health every limb gains (Heart Containers and gear: {@code Vitals}). */
+    public static void setLimbBonusSource(ToIntFunction<Player> source) { limbBonus = source; }
 
-    static int vitality(Player player) { return Math.max(0, vitality.applyAsInt(player)); }
+    static int limbBonus(Player player) { return Math.max(0, limbBonus.applyAsInt(player)); }
 
     /** The six parts now, or null without First Aid. */
     public static BodyHealth health(ServerPlayer player) { return backend.read(player); }

@@ -64,8 +64,8 @@ final class GrowthPage {
     boolean scrolled(double mx, double my, double dy) { return scroll.scrolled(mx, my, dy); }
 
     /**
-     * Picks or unpicks a card. A perk or feat toggles and takes the place of the one picked before it (one stat raise
-     * is always kept). A stat cycles once, twice (the same stat may fill both mounts), then back to none.
+     * Picks or unpicks a card. A perk or feat toggles and takes the place of the one picked before it. A stat card
+     * (an old save's, never dealt now) cycles once, twice, then back to none.
      */
     private void toggle(String key) {
         if (Draft.isStat(key)) {
