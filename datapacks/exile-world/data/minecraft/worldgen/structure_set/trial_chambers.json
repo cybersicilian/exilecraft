@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 343.2 attempts on the ball at spacing 34: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (switched off): its fight (waves, a key each, a vault) is the delves' rising, folded in (Ian, 2026-12-10; docs/emergent-dungeons.md). Rerun the script to change it; don't edit by hand.",
   "structures": [
     {
       "structure": "minecraft:trial_chambers",
@@ -7,11 +7,11 @@
     }
   ],
   "placement": {
-    "type": "exile_wilderness:globe_spread",
+    "type": "minecraft:random_spread",
     "salt": 94251327,
     "spacing": 34,
     "separation": 12,
-    "globe": "minecraft:overworld"
+    "frequency": 0.0
   },
   "_original": {
     "source": "jar:1.21.1.jar",

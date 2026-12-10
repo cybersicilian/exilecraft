@@ -122,8 +122,10 @@ REMOVED_SETS = {"minecraft:strongholds", "betterstrongholds:stronghold"}  # an e
 # set -> why nothing of it generates: written as its own random spread at frequency 0, so it stays valid (#2698)
 SETTLED = "the generated settlements (exile_command:settlement_*) stand instead (#131, #2698)"
 STRAY = "its houses hold vanilla villagers, each of whom would found a stray Commons town; towns are the settlements (#2743)"
+DELVED = "its fight (waves, a key each, a vault) is the delves' rising, folded in (Ian, 2026-12-10; docs/emergent-dungeons.md)"
 SWITCHED_OFF = {"minecraft:villages": SETTLED, "terralith:rare_village": SETTLED,
-                "additionalstructures:villager_structures": STRAY, "explorify:dark_forest_settlements": STRAY}
+                "additionalstructures:villager_structures": STRAY, "explorify:dark_forest_settlements": STRAY,
+                "minecraft:trial_chambers": DELVED}
 SPREAD_FIELDS = {"type", "salt", "spacing", "separation", "spread_type", "config", "min_distance_from_world_origin",
                  *KEPT_FIELDS}
 

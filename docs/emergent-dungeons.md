@@ -9,8 +9,9 @@ every quest objective inside it is met in a room the plan names.
 
 Status (2026-12-05): the pure rules run end to end and are tested. The game now plans every delve at world creation,
 keeps it with the world, and builds its interior in its own dimension on first entry (Exile Legends `delve`: a trapdoor
-at the site, or `/legends delve enter <site>`). Questlines are not played yet, the shell above ground and the Exile
-Portals window are not built, and the risen dead are planned but not placed: those links are filed below. Grave
+at the site, or `/legends delve enter <site>`). Questlines are not played yet, and the shell above ground and the Exile
+Portals window are not built: those links are filed below. The risen dead rise in play, the trial chambers' fight
+folded in (2026-12-10, § The rising), written but not yet built or booted. Grave
 goods and the hoard are placed (#2329, 2026-12-10). Epics: Exile AI [#1649](https://github.com/cybersicilian/exilecraft/issues/1649), places from lore
 [#1677](https://github.com/cybersicilian/exilecraft/issues/1677).
 
@@ -128,6 +129,28 @@ left, 16 razed by one, 2 asked for by a friend's letter):
 - **Entered at the site.** A trapdoor stands at the site's spot when its chunk loads; using it goes in, and sneak-using
   the entrance inside comes back out. Ops have `/legends delve list|info|enter|leave`.
 
+## The rising: trial chambers folded in
+
+Ian, 2026-12-10 ([#3155](https://github.com/cybersicilian/exilecraft/issues/3155)): "let's get rid of trial chambers altogether and work it into our dungeon system". Vanilla trial
+chambers no longer generate (`tools/worldgen/structure_spread.py` `SWITCHED_OFF`, frequency 0, as the vanilla villages
+are). What they did well is how a delve's restless dead (#2346) fight now: `story/delve/Rising` (pure, tested by
+`StoryRisingTest`) and Exile Legends `DelveRising` / `DelveRisings`.
+
+| Trial chamber | In the delve |
+|---|---|
+| A trial spawner wakes when a player comes near | A burial room's dead rise the first time a player (not creative or spectating) stands in it: each named dead out of their own grave, named as the headstone is |
+| More mobs per extra player | Each player in the delve past the first brings `Rising.nameless` nameless dead of the place (half the named again, at least one); the named dead are never doubled |
+| Mobs from a spawn table | The body comes from the death and the years (`Rising.body`): flood dead rise drowned, plague dead in an old place as bogged, the rest as zombies while the place is fresh or worn and skeletons once it is old. Uneasy dead are slowed, vengeful ones get speed and strength. No armour, nothing they hold drops (rule 7) |
+| Waves reset every 30 minutes (we had already capped them, #2504) | A room rises once and stays laid (rule 5) |
+| A trial key per player who fought | When the room's last dead lies down, one Grave Key drops per player who stood in the delve during the rising; a key opens only its own delve's strongbox |
+| A vault each player opens once | The strongbox: a vault the builder sets in the hoard (else the deepest room whose dead rise), sharing out `exile_legends:delve/goods/gear/act_<n>` at one act above the band's first (`Rising.strongboxGrade`). No strongbox where nothing rises |
+| Ominous trials, breezes | Not carried over: no ominous rising. The breeze keeps its homes in Dungeons and Taverns' Lone Citadel and combat shrines; wind charges and breeze rods also come from Goety's Hurricane and the Aether's wind dungeons |
+
+Mob levels come from Core's `MobLevels` as for any trial-spawner spawn (`MobSpawnType.TRIAL_SPAWNER`). The other road
+of #2346, laying the dead to rest without the fight, is still open. Our trial-chamber loot overrides stay in
+`datapacks/exile-progression` (harmless with nothing placing them, and other structures' trial spawners may roll the
+spawner and equipment tables).
+
 ## The story in Skald
 
 Ian, 2026-12-05: "we can use our quest writing dialect as well to help flesh out a story, narrative, characters, etc. in
@@ -180,7 +203,10 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
   shell, contents placed).
 - [#2344](https://github.com/cybersicilian/exilecraft/issues/2344) Interiors in their own dimension through Exile
   Portals windows, laid quasi-procedurally from the plan.
-- [#2346](https://github.com/cybersicilian/exilecraft/issues/2346) A delve with no beast is held by its own dead.
+- [#3155](https://github.com/cybersicilian/exilecraft/issues/3155) The rising (trial chambers folded in): build it and
+  see it in game.
+- [#2346](https://github.com/cybersicilian/exilecraft/issues/2346) A delve with no beast is held by its own dead: the rising
+  is written (§ The rising); laying them to rest and a GameTest remain.
 - [#2328](https://github.com/cybersicilian/exilecraft/issues/2328) A place that falls in play becomes its delve in
   place.
 - [#1660](https://github.com/cybersicilian/exilecraft/issues/1660) Undertakings in play: objectives tested by the

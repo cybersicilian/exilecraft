@@ -11795,3 +11795,23 @@ one act (rule 10, don't block on balance); the ledger's act won wherever its rec
 
 Options were: (a) move the stations later and the parts with them; (b) move the ladders and docs to the ledger.
 Default applied: (b). Ian can overrule any row.
+
+## Trial chambers folded into the delves (2026-12-10, Ian's ask, agent defaults, #3155)
+
+Ian: "let's get rid of trial chambers altogether and work it into our dungeon system". `minecraft:trial_chambers` is
+switched off (frequency 0, `tools/worldgen/structure_spread.py` `SWITCHED_OFF`). Its mechanics move into the delve's
+rising (docs/emergent-dungeons.md § The rising), as defaults Ian can overrule:
+
+1. **The fight is the restless dead's (#2346).** A burial room rises the first time a player stands in it; each named
+   dead rises once from their own grave. A spawner block would cite no event; the graves do.
+2. **Party scaling as a trial spawner's.** Each player past the first adds half the room's named dead again (at least
+   one) as nameless dead of the place. Named dead are never doubled: each is one ledger person.
+3. **Bodies by death and decay**, never a spawn table: flood dead drowned, plague dead in an old place bogged, others
+   zombies while fresh or worn and skeletons once old. Vengeful dead get speed and strength, uneasy ones are slowed.
+4. **Once.** A room rises once and stays laid (rule 5, as #2504 capped trial spawners).
+5. **Keys and the vault.** The last death drops one Grave Key (a trial key, renamed, tied to its delve) per player who
+   stood in the delve during the rising. The strongbox is a vanilla vault in the hoard, else the deepest risen room,
+   sharing out delve gear one act above the band's first, once per player. No strongbox where nothing rises.
+6. **Left behind:** ominous trials (no ominous rising) and the chambers themselves. The breeze stays where Dungeons and
+   Taverns places it (Lone Citadel, combat shrines); its bestiary habitat now says so. Our trial-chamber loot overrides
+   stay, unused, since other structures' trial spawners may roll the spawner and equipment tables.

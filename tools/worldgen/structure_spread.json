@@ -53,9 +53,9 @@
   },
   "minecraft:overworld": {
    "convert": 4,
-   "off": 3,
+   "off": 4,
    "skip": 118,
-   "thin": 263
+   "thin": 262
   },
   "minecraft:the_end": {
    "keep": 41,
@@ -603,7 +603,7 @@
   {"set": "minecraft:strongholds", "source": "datapacks/exile-world/data/minecraft/worldgen/structure_set/strongholds.json", "placement": "minecraft:random_spread", "spacing": 64, "separation": 32, "frequency": 0.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 0.0, "decision": "skip", "reason": "a stronghold set: strongholds are being removed"},
   {"set": "minecraft:swamp_huts", "source": "mods/exile-wilderness/src/main/resources/data/minecraft/worldgen/structure_set/swamp_huts.json", "placement": "minecraft:random_spread", "spacing": 32, "separation": 8, "frequency": 0.0, "dimension": "minecraft:overworld", "annulus": [1200, 10019], "attempts": 0.0, "decision": "skip", "reason": "switched off (frequency 0)"},
   {"set": "minecraft:trail_ruins", "source": "jar:1.21.1.jar", "placement": "minecraft:random_spread", "spacing": 34, "separation": 8, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 426.34, "decision": "thin", "reason": "426.3 attempts on the ball at spacing 34: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/minecraft/worldgen/structure_set/trail_ruins.json"},
-  {"set": "minecraft:trial_chambers", "source": "jar:1.21.1.jar", "placement": "minecraft:random_spread", "spacing": 34, "separation": 12, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [3000, 10019], "attempts": 343.18, "decision": "thin", "reason": "343.2 attempts on the ball at spacing 34: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/minecraft/worldgen/structure_set/trial_chambers.json"},
+  {"set": "minecraft:trial_chambers", "source": "jar:1.21.1.jar", "placement": "minecraft:random_spread", "spacing": 34, "separation": 12, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [3000, 10019], "attempts": 343.18, "decision": "off", "reason": "switched off: its fight (waves, a key each, a vault) is the delves' rising, folded in (Ian, 2026-12-10; docs/emergent-dungeons.md)", "file": "datapacks/exile-world/data/minecraft/worldgen/structure_set/trial_chambers.json"},
   {"set": "minecraft:villages", "source": "datapacks/exile-world/data/minecraft/worldgen/structure_set/villages.json", "placement": "minecraft:random_spread", "spacing": 44, "separation": 14, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 254.57, "decision": "off", "reason": "switched off: the generated settlements (exile_command:settlement_*) stand instead (#131, #2698)", "file": "datapacks/exile-world/data/minecraft/worldgen/structure_set/villages.json"},
   {"set": "minecraft:woodland_mansions", "source": "mods/exile-wilderness/src/main/resources/data/minecraft/worldgen/structure_set/woodland_mansions.json", "placement": "minecraft:random_spread", "spacing": 80, "separation": 20, "frequency": 0.0, "dimension": "minecraft:overworld", "annulus": [1200, 10019], "attempts": 0.0, "decision": "skip", "reason": "switched off (frequency 0)"},
   {"set": "mobs_of_mythology:automaton_structure", "source": "jar:mobs_of_mythology-neoforge-1.21.1-3.1.0.jar", "placement": "minecraft:random_spread", "spacing": 50, "separation": 20, "frequency": 0.1, "dimension": "minecraft:overworld", "annulus": [724, 10019], "attempts": 19.71, "decision": "thin", "reason": "19.7 attempts on the ball at spacing 50: thinned to stand evenly on it (globe_spread keeps a candidate with probability k)", "file": "datapacks/exile-world/data/mobs_of_mythology/worldgen/structure_set/automaton_structure.json"},

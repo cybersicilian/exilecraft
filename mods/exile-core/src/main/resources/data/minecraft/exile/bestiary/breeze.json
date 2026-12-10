@@ -3,7 +3,7 @@
   "kind": "monster",
   "act": 3,
   "habitat": [
-    "minecraft:trial_chambers"
+    "nova_structures:lone_citadel"
   ],
   "drops": "minecraft:entities/breeze",
   "resistances": [

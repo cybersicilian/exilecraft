@@ -4,8 +4,7 @@
   "act": 3,
   "habitat": [
     "minecraft:mangrove_swamp",
-    "minecraft:swamp",
-    "minecraft:trial_chambers"
+    "minecraft:swamp"
   ],
   "drops": "minecraft:entities/bogged",
   "lore": "exile_core.bestiary.minecraft.bogged.lore",

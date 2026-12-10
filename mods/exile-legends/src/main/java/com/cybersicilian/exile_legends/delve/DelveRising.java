@@ -1,0 +1,275 @@
+package com.cybersicilian.exile_legends.delve;
+
+import com.cybersicilian.exile.rules.story.delve.Delve;
+import com.cybersicilian.exile.rules.story.delve.DelveLayout;
+import com.cybersicilian.exile.rules.story.delve.Restless;
+import com.cybersicilian.exile.rules.story.delve.Rising;
+import com.cybersicilian.exile_legends.ExileLegends;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.VaultBlock;
+import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
+import net.minecraft.world.level.block.entity.vault.VaultConfig;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalInt;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * A delve's dead rise when the living come in ({@link Rising}, #2346): the trial chambers' fight, folded into the delve
+ * (Ian, 2026-12-10; vanilla trial chambers are switched off). The first time a player stands in a burial room whose dead
+ * are restless, each named dead climbs out of their own grave, in the body their death and the years give them, named
+ * as their headstone is; a party brings nameless dead besides. When the last of them lies down, every player who stood
+ * in the delve meanwhile gets a grave key, and the delve's strongbox (a vault, in the hoard or the deepest risen room)
+ * opens once for each of them, with goods of the delve's band. A room rises once; laid, it stays laid.
+ */
+public final class DelveRising {
+    /** Persistent int array {site, room} on a risen dead. */
+    static final String TAG = "exile_legends:delve_rising";
+    /** Custom-data key on a grave key: the site whose strongbox it opens. */
+    static final String KEY = "exile_grave_key";
+    private static final int EVERY = 10;
+    private static final double OPENS = 4.0, CLOSES = 4.5;   // vanilla vault ranges
+
+    private DelveRising() {
+    }
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> {
+            if (e.getLevel() instanceof ServerLevel level && DelvePlots.inside(level) && level.getGameTime() % EVERY == 0) {
+                look(level);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener(DelveRising::fell);
+    }
+
+    /** Wakes rooms players have stepped into, and counts everyone in a delve toward its risings under way. */
+    private static void look(ServerLevel level) {
+        Map<Integer, List<ServerPlayer>> bySite = new HashMap<>();
+        Map<DelveRisings.At, List<ServerPlayer>> byRoom = new HashMap<>();
+        for (ServerPlayer p : level.players()) {
+            if (p.isSpectator() || p.isCreative()) continue;
+            Optional<DelvePlots.InRoom> in = DelvePlots.at(level, p.blockPosition());
+            OptionalInt site = in.isPresent() ? OptionalInt.of(in.get().site()) : DelvePlots.siteAt(level, p.blockPosition());
+            if (site.isEmpty()) continue;
+            bySite.computeIfAbsent(site.getAsInt(), k -> new ArrayList<>()).add(p);
+            in.ifPresent(r -> byRoom.computeIfAbsent(new DelveRisings.At(r.site(), r.room()), k -> new ArrayList<>()).add(p));
+        }
+        if (bySite.isEmpty()) return;
+        DelveRisings state = DelveRisings.get(level.getServer());
+        bySite.forEach((site, ps) -> state.stood(site, ps.stream().map(ServerPlayer::getUUID).toList()));
+        byRoom.forEach((at, ps) -> {
+            if (state.untouched(at)) wake(level, state, at, bySite.get(at.site()));
+        });
+    }
+
+    /** The room's dead rise before the party in the delve, if they are restless. */
+    private static void wake(ServerLevel level, DelveRisings state, DelveRisings.At at, List<ServerPlayer> party) {
+        MinecraftServer server = level.getServer();
+        Optional<DelvePlanned> planned = DelveData.get(server).delve(at.site());
+        Optional<Rising.Wave> wave = planned.flatMap(p -> Rising.wave(p.risen(), at.room()));
+        Optional<DelveLayout> layout = DelvePlots.layout(server, at.site());
+        Optional<BlockPos> origin = DelvePlots.origin(server, at.site());
+        if (wave.isEmpty() || layout.isEmpty() || origin.isEmpty()) return;
+        List<Restless.Risen> named = wave.get().named();
+        int walking = 0;
+        for (Restless.Risen r : named) {
+            if (rise(level, origin.get(), planned.get(), layout.get(), at, r, true)) walking++;
+        }
+        int nameless = Rising.nameless(named.size(), party.size());
+        for (int i = 0; i < nameless; i++) {
+            if (rise(level, origin.get(), planned.get(), layout.get(), at, named.get(i % named.size()), false)) walking++;
+        }
+        state.rose(at, walking, party.stream().map(ServerPlayer::getUUID).toList());
+    }
+
+    /** One dead out of their grave (or, nameless, out of the earth beside it); false when there was no room to stand. */
+    private static boolean rise(ServerLevel level, BlockPos origin, DelvePlanned planned, DelveLayout layout,
+                                DelveRisings.At at, Restless.Risen r, boolean named) {
+        Optional<BlockPos> stand = graveOf(planned, layout, r).flatMap(g -> beside(level, origin, layout, g, named ? 0 : 1));
+        if (stand.isEmpty()) return false;
+        Mob mob = body(Rising.body(r.death(), planned.delve().decay())).create(level);
+        if (mob == null) return false;
+        BlockPos p = stand.get();
+        mob.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, level.getRandom().nextFloat() * 360F, 0F);
+        if (!level.noCollision(mob)) return false;
+        EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(p), MobSpawnType.TRIAL_SPAWNER, null);
+        bare(mob);
+        if (named) {
+            String name = planned.names().get((long) r.dead().v());
+            if (name != null && !name.isBlank()) mob.setCustomName(Component.literal(name.strip()));
+            wrath(mob, r.wrath());
+        }
+        mob.getPersistentData().putIntArray(TAG, new int[] {at.site(), at.room()});
+        level.addFreshEntity(mob);
+        BlockPos earth = p.below();
+        level.levelEvent(2001, earth, Block.getId(level.getBlockState(earth)));   // the earth breaks open
+        level.playSound(null, p, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 1.0F, 0.7F);
+        return true;
+    }
+
+    private static EntityType<? extends Mob> body(Rising.Body b) {
+        return switch (b) {
+            case FLESH -> EntityType.ZOMBIE;
+            case BONES -> EntityType.SKELETON;
+            case MOULDERED -> EntityType.BOGGED;
+            case DROWNED -> EntityType.DROWNED;
+        };
+    }
+
+    /** The dead keep what they hold to fight with, never armour, and drop none of it (no vanilla gear, rule 7). */
+    private static void bare(Mob mob) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) mob.setItemSlot(slot, ItemStack.EMPTY);
+            mob.setDropChance(slot, 0F);
+        }
+        mob.setCanPickUpLoot(false);
+        mob.setPersistenceRequired();
+    }
+
+    /** Uneasy dead are slow to it; vengeful ones hunt fast and hit hard. */
+    private static void wrath(Mob mob, Restless.Wrath wrath) {
+        switch (wrath) {
+            case UNEASY -> mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, -1, 0, false, false));
+            case RESTLESS -> { }
+            case VENGEFUL -> {
+                mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, -1, 0, false, false));
+                mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, -1, 0, false, false));
+            }
+        }
+    }
+
+    /** The cell of a risen dead's headstone. */
+    private static Optional<DelveLayout.Cell> graveOf(DelvePlanned planned, DelveLayout layout, Restless.Risen r) {
+        Optional<Delve.Room> room = planned.delve().room(r.room());
+        if (room.isEmpty()) return Optional.empty();
+        List<Delve.Content> contents = room.get().contents();
+        return layout.things().stream()
+                .filter(t -> t.room() == r.room() && t.index() >= 0 && t.index() < contents.size()
+                        && contents.get(t.index()).equals(r.grave()))
+                .map(DelveLayout.Thing::at).findFirst();
+    }
+
+    /** A free cell beside a grave, two blocks of air on a floor, {@code skip} free cells in (so the nameless stand apart). */
+    private static Optional<BlockPos> beside(ServerLevel level, BlockPos origin, DelveLayout layout, DelveLayout.Cell g,
+                                             int skip) {
+        Optional<DelveLayout.Box> box = layout.roomAt(g);
+        int seen = 0;
+        for (int ring = 1; ring <= 3; ring++) {
+            for (int dx = -ring; dx <= ring; dx++) {
+                for (int dz = -ring; dz <= ring; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
+                    DelveLayout.Cell c = new DelveLayout.Cell(g.x() + dx, g.y(), g.z() + dz);
+                    if (box.isPresent() && !box.get().contains(c)) continue;
+                    BlockPos p = origin.offset(c.x(), c.y(), c.z());
+                    if (!level.isEmptyBlock(p) || !level.isEmptyBlock(p.above())
+                            || level.getBlockState(p.below()).isAir()) continue;
+                    if (seen++ >= skip) return Optional.of(p);
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** The last of a room's dead lies down: a grave key for each player who stood in the delve meanwhile. */
+    private static void fell(LivingDeathEvent e) {
+        if (!(e.getEntity().level() instanceof ServerLevel level)) return;
+        CompoundTag data = e.getEntity().getPersistentData();
+        if (!data.contains(TAG, Tag.TAG_INT_ARRAY)) return;
+        int[] a = data.getIntArray(TAG);
+        if (a.length != 2) return;
+        Set<UUID> owed = DelveRisings.get(level.getServer()).fell(new DelveRisings.At(a[0], a[1]));
+        if (owed.isEmpty()) return;
+        BlockPos at = e.getEntity().blockPosition();
+        for (int i = 0; i < owed.size(); i++) {
+            ItemEntity drop = new ItemEntity(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, key(a[0]));
+            drop.setDefaultPickUpDelay();
+            level.addFreshEntity(drop);
+        }
+        level.playSound(null, at, SoundEvents.TRIAL_SPAWNER_EJECT_ITEM, SoundSource.BLOCKS, 1.0F, 0.8F);
+    }
+
+    /** A grave key: it opens only its own delve's strongbox. */
+    static ItemStack key(int site) {
+        ItemStack s = new ItemStack(Items.TRIAL_KEY);
+        s.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_legends.grave_key"));
+        CustomData.update(DataComponents.CUSTOM_DATA, s, t -> t.putInt(KEY, site));
+        return s;
+    }
+
+    /**
+     * The delve's strongbox, set down by the builder: a vault in the hoard or the deepest room whose dead rise, keyed to
+     * this delve's grave keys, sharing out the delve's gear of its band ({@link Rising#strongboxGrade}). None in a delve
+     * whose dead lie still.
+     */
+    static void strongbox(ServerLevel level, BlockPos origin, DelvePlanned planned, DelveLayout layout) {
+        OptionalInt room = Rising.strongbox(planned.delve(), planned.risen());
+        if (room.isEmpty()) return;
+        Optional<DelveLayout.Box> box = layout.box(room.getAsInt());
+        Optional<ResourceKey<LootTable>> table = share(level.getServer(), Rising.strongboxGrade(planned.delve()));
+        if (box.isEmpty() || table.isEmpty()) return;
+        DelveLayout.Box b = box.get();
+        int cx = (b.min().x() + b.max().x()) / 2, cz = (b.min().z() + b.max().z()) / 2;
+        List<DelveLayout.Cell> cells = new ArrayList<>();
+        for (int x = b.min().x() + 1; x < b.max().x(); x++) {
+            for (int z = b.min().z() + 1; z < b.max().z(); z++) cells.add(new DelveLayout.Cell(x, b.min().y(), z));
+        }
+        cells.sort(Comparator.comparingInt(c -> Math.abs(c.x() - cx) + Math.abs(c.z() - cz)));
+        for (DelveLayout.Cell c : cells) {
+            BlockPos p = origin.offset(c.x(), c.y(), c.z());
+            if (!level.isEmptyBlock(p) || !level.isEmptyBlock(p.above()) || level.getBlockState(p.below()).isAir()) continue;
+            // faces the way in: +z runs inward, so its front looks back along -z
+            level.setBlock(p, Blocks.VAULT.defaultBlockState().setValue(VaultBlock.FACING, Direction.NORTH), Block.UPDATE_CLIENTS);
+            if (level.getBlockEntity(p) instanceof VaultBlockEntity vault) {
+                vault.setConfig(new VaultConfig(table.get(), OPENS, CLOSES, key(planned.site()), Optional.empty()));
+                vault.setChanged();
+            }
+            return;
+        }
+    }
+
+    /** The nearest delve gear table at or below {@code grade}. */
+    private static Optional<ResourceKey<LootTable>> share(MinecraftServer server, int grade) {
+        for (int act = Math.max(0, grade); act >= 0; act--) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "delve/goods/gear/act_" + act);
+            ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, id);
+            if (server.reloadableRegistries().getLootTable(key) != LootTable.EMPTY) return Optional.of(key);
+        }
+        return Optional.empty();
+    }
+}

@@ -107,6 +107,7 @@ public final class DelveBuilder {
         for (Thing t : layout.things()) scar(t);
         for (Box b : layout.rooms()) light(b);
         for (Thing t : layout.things()) place(t);
+        DelveRising.strongbox(level, origin, planned, layout);   // the trial chambers' vault, folded in
     }
 
     private void reserve() {

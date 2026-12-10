@@ -16,6 +16,7 @@ public final class DelveInit {
 
     public static void init() {
         RadiantPlaces.init();   // camps and delves for radiant errands (#2726)
+        DelveRising.init();     // the dead rise when the living come in (#2346), the trial chambers folded in
         NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> {
             if (e.getLevel() instanceof ServerLevel level && level == level.getServer().overworld()) DelveMouths.look(level);
         });
