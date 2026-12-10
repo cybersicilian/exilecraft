@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.work.CrankInventory;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
@@ -33,8 +34,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The crank stamp mill's mortar box and tray ({@link CrankStampMillBlock}). Slot 0 holds the raw ore waiting in the box,
@@ -45,59 +44,28 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 @KeepsState.Exempt("Its ore and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
 public final class CrankStampMillBlockEntity extends BlockEntity implements Workable.Station, Tell {
-    static final int TRAY_SLOTS = 4;
     /** Calories an ore costs a player at the crank: less than at the anvil, the cam does the lifting. */
     static final double CALORIES = 2;
     static final double XP = 1;
     private int turns;
-    private final ItemStackHandler items = new ItemStackHandler(1 + TRAY_SLOTS) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            if (slot == 0) showLoad();
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return slot != 0 || level instanceof ServerLevel sl && OreDressing.breaks(sl, stack);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return slot == 0 ? Dressing.CRANK_STAMP_MILL.batch() : 64;
-        }
-    };
-
-    /** What hoppers and Create see: ore goes into the box only, and only the tray comes out. */
-    private final IItemHandler access = new IItemHandler() {
-        @Override public int getSlots() { return items.getSlots(); }
-        @Override public ItemStack getStackInSlot(int slot) { return items.getStackInSlot(slot); }
-        @Override public int getSlotLimit(int slot) { return items.getSlotLimit(slot); }
-        @Override public boolean isItemValid(int slot, ItemStack stack) { return items.isItemValid(slot, stack); }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot == 0 ? items.insertItem(0, stack, simulate) : stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return slot == 0 ? ItemStack.EMPTY : items.extractItem(slot, amount, simulate);
-        }
-    };
+    private final CrankInventory inventory = new CrankInventory(Dressing.CRANK_STAMP_MILL.batch(),
+            stack -> level instanceof ServerLevel sl && OreDressing.breaks(sl, stack), slot -> {
+                setChanged();
+                if (slot == 0) showLoad();
+            });
 
     public CrankStampMillBlockEntity(BlockPos pos, BlockState state) {
         super(DressingRegistry.CRANK_STAMP_MILL_BE.get(), pos, state);
     }
 
-    public IItemHandler access() { return access; }
+    public IItemHandler access() { return inventory.access(); }
 
-    boolean hasOre() { return !items.getStackInSlot(0).isEmpty(); }
+    boolean hasOre() { return !inventory.input().isEmpty(); }
 
     @Override
     public Step next() {
-        Optional<ItemStack> out = trayStack();
-        if (out.isPresent() && (!hasOre() || !roomFor(items.getStackInSlot(0)))) return new Step.Take(out.get());
+        Optional<ItemStack> out = inventory.firstOutput();
+        if (out.isPresent() && (!hasOre() || !roomFor(inventory.input()))) return new Step.Take(out.get());
         if (!hasOre()) return Step.Load.batchOf("raw ore", OreDressing::isRaw, Dressing.CRANK_STAMP_MILL.batch(), new ItemStack(Items.RAW_IRON)).oneKind();   // a box-load of one ore a haul (#2818, #2827)
         return Step.Stroke.bareHanded();
     }
@@ -105,7 +73,7 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
     @Override
     public boolean offer(Worker who, ItemStack held) {
         ItemStack in = who.spends() ? held : held.copy();
-        ItemStack left = items.insertItem(0, in.copy(), false);
+        ItemStack left = inventory.feed(in.copy());
         int taken = in.getCount() - left.getCount();
         if (taken <= 0) return false;
         if (who.spends()) held.shrink(taken);
@@ -117,7 +85,7 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
     @Override
     public boolean stroke(Worker who, ItemStack tool) {
         if (!(level instanceof ServerLevel sl) || !hasOre()) return false;
-        ItemStack ore = items.getStackInSlot(0);
+        ItemStack ore = inventory.input();
         if (!roomFor(ore)) {
             who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
             return false;
@@ -142,7 +110,7 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
             return true;
         }
         turns = 0;
-        items.extractItem(0, 1, false);
+        inventory.consumeInput();
         for (ItemStack made : made(crushed)) intoTray(made);
         Cue.done(sl, worldPosition);
         player.ifPresent(p -> ExileXp.award(p, Skill.MINING, XP));
@@ -152,11 +120,7 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
     /** Takes the tray's first stack, for a worker. */
     @Override
     public ItemStack take(Worker who) {
-        for (int i = 1; i <= TRAY_SLOTS; i++) {
-            ItemStack s = items.extractItem(i, 64, false);
-            if (!s.isEmpty()) return s;
-        }
-        return ItemStack.EMPTY;
+        return inventory.take();
     }
 
     /** Hands a player everything in the tray; false when it is empty. */
@@ -173,11 +137,6 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
 
     @Override public int strokeTicks() { return 12; }
 
-    private Optional<ItemStack> trayStack() {
-        for (int i = 1; i <= TRAY_SLOTS; i++) if (!items.getStackInSlot(i).isEmpty()) return Optional.of(items.getStackInSlot(i).copy());
-        return Optional.empty();
-    }
-
     private static List<ItemStack> made(ItemStack crushed) {
         List<ItemStack> out = new ArrayList<>(List.of(crushed));
         ItemStack gravel = OreDressing.gangue(Dressing.CRANK_STAMP_MILL.byproducts());
@@ -188,17 +147,11 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
     /** Whether the tray takes all one more ore gives. */
     private boolean roomFor(ItemStack ore) {
         if (!(level instanceof ServerLevel sl)) return false;
-        ItemStackHandler trial = new ItemStackHandler(TRAY_SLOTS);
-        for (int i = 0; i < TRAY_SLOTS; i++) trial.setStackInSlot(i, items.getStackInSlot(i + 1).copy());
-        for (ItemStack made : made(OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL))) {
-            if (!ItemHandlerHelper.insertItemStacked(trial, made, false).isEmpty()) return false;
-        }
-        return true;
+        return inventory.canFit(made(OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL)));
     }
 
     private void intoTray(ItemStack stack) {
-        ItemStack left = stack;
-        for (int i = 1; i <= TRAY_SLOTS && !left.isEmpty(); i++) left = items.insertItem(i, left, false);
+        ItemStack left = inventory.storeOutput(stack);
         if (!left.isEmpty()) Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, left);
     }
 
@@ -214,31 +167,28 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
     /** Drops everything when the mill is broken. */
     void spill() {
         if (level == null) return;
-        for (int i = 0; i < items.getSlots(); i++) {
-            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
-                    items.getStackInSlot(i).copy());
-            items.setStackInSlot(i, ItemStack.EMPTY);
-        }
+        inventory.spill(stack -> Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, stack));
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.put("items", items.serializeNBT(registries));
+        inventory.save(tag, registries);
         tag.putInt("turns", turns);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("items")) items.deserializeNBT(registries, tag.getCompound("items"));
+        inventory.load(tag, registries);
         turns = tag.getInt("turns");
     }
 
     /** The sneak-look slip: turns of the crank against the turns an ore takes. */
     @Override
     public List<Tell.Figure> figures() {
-        ItemStack ore = items.getStackInSlot(0);
+        ItemStack ore = inventory.input();
         if (ore.isEmpty()) return List.of();
         return List.of(new Tell.Figure(Tell.Figure.COUNT, ore.copyWithCount(1),
                 Component.literal(turns + "/" + Dressing.CRANK_STAMP_MILL.strokes())));
@@ -247,7 +197,7 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
     /** Read at rest, while a player looks. */
     @Override
     public @Nullable Tell.Dial dial() {
-        ItemStack ore = items.getStackInSlot(0);
+        ItemStack ore = inventory.input();
         if (ore.isEmpty() || !(level instanceof ServerLevel sl)) return null;
         return Tell.Dial.of(Cue.Gauge.PROGRESS, Dressing.CRANK_STAMP_MILL.progress(turns), OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL));
     }

@@ -1,22 +1,20 @@
 package com.cybersicilian.exile_core.geo.bore;
 
-import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
+import com.cybersicilian.exile_core.gametest.TestMultiblocks;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
-import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -24,9 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -53,8 +48,7 @@ public final class DeepBoreGameTest {
         Optional<MultiblockPattern> pattern = MultiblockTable.INSTANCE.get(DeepBore.ID).map(d -> d.pattern());
         Optional<ItemStack> hammer = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
                 .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
-        boolean present = pattern.isPresent() && pattern.get().keys().values().stream()
-                .allMatch(ms -> ms.isEmpty() || isOpen(ms) || block(ms).isPresent());
+        boolean present = pattern.isPresent() && TestMultiblocks.canBuild(pattern.get());
         ItemStack hematite = GemStacks.stack("apotheosis:core/ballast");
         if (!present || hammer.isEmpty() || hematite.isEmpty()) {
             ExileCore.LOGGER.warn("Deep Bore GameTest skipped: definition {}, a hammer, a frame block or Apotheosis's gems missing", DeepBore.ID);
@@ -65,7 +59,7 @@ public final class DeepBoreGameTest {
         MultiblockPattern.Bounds b = p.bounds(0);
         BlockPos controller = h.absolutePos(new BlockPos(1 - b.minX(), 1 - b.minY(), 1 - b.minZ()));
         try {
-            build(level, p, controller);
+            TestMultiblocks.build(level, p, controller);
             BlockPos roof = controller.offset(1, 0, 0);
             Player player = h.makeMockPlayer(GameType.SURVIVAL);
             h.assertTrue(FormService.strike(level, roof, player, hammer.get()) == FormService.Outcome.FORMED, "the bore didn't form");
@@ -131,25 +125,5 @@ public final class DeepBoreGameTest {
         int n = 0;
         for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(item)) n += h.getStackInSlot(i).getCount();
         return n;
-    }
-
-    private static boolean isOpen(List<BlockMatcher> ms) {
-        for (BlockMatcher m : ms) if (m.kind() == BlockMatcher.Kind.AIR || m.kind() == BlockMatcher.Kind.ANY) return true;
-        return false;
-    }
-
-    private static Optional<Block> block(List<BlockMatcher> ms) {
-        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(ms.get(0).value()));
-    }
-
-    private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
-        level.setBlockAndUpdate(controller, state(pattern.keys().get(pattern.controller())));
-        for (MultiblockPattern.Cell c : pattern.cells(0))
-            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), state(pattern.keys().get(c.key())));
-    }
-
-    private static BlockState state(List<BlockMatcher> ms) {
-        if (isOpen(ms)) return Blocks.AIR.defaultBlockState();
-        return block(ms).orElse(Blocks.AIR).defaultBlockState();
     }
 }

@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-10 crank and test cleanup:** stamp mill, sawmill and drawing bench share their feed slot, tray and inventory save code. Eight machine GameTests use one multiblock fixture builder. Added a sawmill legacy-save and full-tray regression. Changed Java files pass targeted javac; full build and GameTests remain under [#2489](https://github.com/cybersicilian/exilecraft/issues/2489).
+
 **2026-12-09 pack staging:** export, install, play and both boot checks now stage the same local JARs and tracked datapacks. The Tide build restores the prior Stonecutter target after failure. Fixture tests cover parity, readiness and failure; full pack boot remains on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489).
 
 **2026-12-08, what is true now.** `main` carries a large amount of code landed **unbuilt and unbooted** under the monolith rule (AGENTS.md: no Gradle builds unless Ian asks). Every play check from these passes is a line on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489); compile errors are expected on the first build and are the first job when Ian asks for one.

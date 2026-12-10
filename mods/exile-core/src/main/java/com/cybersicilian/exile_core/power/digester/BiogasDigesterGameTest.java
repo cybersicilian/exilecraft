@@ -1,30 +1,25 @@
 package com.cybersicilian.exile_core.power.digester;
 
-import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.gametest.TestMultiblocks;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
-import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -52,8 +47,7 @@ public final class BiogasDigesterGameTest {
         Optional<MultiblockPattern> pattern = MultiblockTable.INSTANCE.get(BiogasDigester.ID).map(d -> d.pattern());
         Optional<ItemStack> hammer = BuiltInRegistries.ITEM.getTag(FormRegistry.FORMING_HAMMERS)
                 .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
-        boolean present = pattern.isPresent() && pattern.get().keys().values().stream()
-                .allMatch(ms -> ms.isEmpty() || isOpen(ms) || block(ms).isPresent());
+        boolean present = pattern.isPresent() && TestMultiblocks.canBuild(pattern.get());
         if (!present || hammer.isEmpty() || DigesterFeed.Spec.of(BiogasDigester.ID).gas(1).isEmpty()) {
             ExileCore.LOGGER.warn("Biogas digester GameTest skipped: definition {}, a hammer, a frame block or the gas missing", BiogasDigester.ID);
             h.succeed();
@@ -63,7 +57,7 @@ public final class BiogasDigesterGameTest {
         MultiblockPattern.Bounds b = p.bounds(0);
         BlockPos controller = h.absolutePos(new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ()));
         try {
-            build(level, p, controller);
+            TestMultiblocks.build(level, p, controller);
             BlockPos shell = controller.offset(-1, 0, 0);
             Player player = h.makeMockPlayer(GameType.SURVIVAL);
             h.assertTrue(FormService.strike(level, shell, player, hammer.get()) == FormService.Outcome.FORMED, "the tank didn't form");
@@ -109,25 +103,5 @@ public final class BiogasDigesterGameTest {
                     controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
             h.killAllEntitiesOfClass(ItemEntity.class);
         }
-    }
-
-    private static boolean isOpen(List<BlockMatcher> ms) {
-        for (BlockMatcher m : ms) if (m.kind() == BlockMatcher.Kind.AIR || m.kind() == BlockMatcher.Kind.ANY) return true;
-        return false;
-    }
-
-    private static Optional<Block> block(List<BlockMatcher> ms) {
-        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(ms.get(0).value()));
-    }
-
-    private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
-        level.setBlockAndUpdate(controller, state(pattern.keys().get(pattern.controller())));
-        for (MultiblockPattern.Cell c : pattern.cells(0))
-            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), state(pattern.keys().get(c.key())));
-    }
-
-    private static BlockState state(List<BlockMatcher> ms) {
-        if (isOpen(ms)) return Blocks.AIR.defaultBlockState();
-        return block(ms).orElse(Blocks.AIR).defaultBlockState();
     }
 }

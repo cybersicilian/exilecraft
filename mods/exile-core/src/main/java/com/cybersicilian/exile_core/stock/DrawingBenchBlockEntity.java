@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.work.CrankInventory;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
@@ -31,8 +32,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The crank drawing bench's feed and tray ({@link DrawingBenchBlock}). Slot 0 holds the stock waiting at the rolls, up
@@ -43,54 +42,23 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 @KeepsState.Exempt("Its stock and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
 public final class DrawingBenchBlockEntity extends BlockEntity implements Workable.Station, Tell {
-    static final int TRAY_SLOTS = 4;
     /** Calories a piece costs a player at the crank: less than by hand, the crank does the pulling. */
     static final double CALORIES = 1.5;
     static final double XP = 1.0;
     private int turns;
-    private final ItemStackHandler items = new ItemStackHandler(1 + TRAY_SLOTS) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            if (slot == 0) showLoad();
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return slot != 0 || level instanceof ServerLevel sl && !made(sl, stack).isEmpty();
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return slot == 0 ? Stock.CRANK_BENCH.batch() : 64;
-        }
-    };
-
-    /** What hoppers and Create see: stock goes to the rolls only, and only the tray comes out. */
-    private final IItemHandler access = new IItemHandler() {
-        @Override public int getSlots() { return items.getSlots(); }
-        @Override public ItemStack getStackInSlot(int slot) { return items.getStackInSlot(slot); }
-        @Override public int getSlotLimit(int slot) { return items.getSlotLimit(slot); }
-        @Override public boolean isItemValid(int slot, ItemStack stack) { return items.isItemValid(slot, stack); }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot == 0 ? items.insertItem(0, stack, simulate) : stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return slot == 0 ? ItemStack.EMPTY : items.extractItem(slot, amount, simulate);
-        }
-    };
+    private final CrankInventory inventory = new CrankInventory(Stock.CRANK_BENCH.batch(),
+            stack -> level instanceof ServerLevel sl && !made(sl, stack).isEmpty(), slot -> {
+                setChanged();
+                if (slot == 0) showLoad();
+            });
 
     public DrawingBenchBlockEntity(BlockPos pos, BlockState state) {
         super(StockRegistry.DRAWING_BENCH_BE.get(), pos, state);
     }
 
-    public IItemHandler access() { return access; }
+    public IItemHandler access() { return inventory.access(); }
 
-    boolean hasStock() { return !items.getStackInSlot(0).isEmpty(); }
+    boolean hasStock() { return !inventory.input().isEmpty(); }
 
     /** What one piece gives on the bench: an ingot rolls to a plate, a plate draws to wire; empty when neither. */
     static ItemStack made(ServerLevel level, ItemStack piece) {
@@ -101,8 +69,8 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
 
     @Override
     public Step next() {
-        Optional<ItemStack> out = trayStack();
-        if (out.isPresent() && (!hasStock() || !roomFor(items.getStackInSlot(0)))) return new Step.Take(out.get());
+        Optional<ItemStack> out = inventory.firstOutput();
+        if (out.isPresent() && (!hasStock() || !roomFor(inventory.input()))) return new Step.Take(out.get());
         if (!hasStock()) {
             return Step.Load.batchOf("ingots or plates", s -> level instanceof ServerLevel sl && !made(sl, s).isEmpty(),   // a stack a haul (#2818)
                     Stock.CRANK_BENCH.batch(), MetalStock.ingotSample()).oneKind();   // one metal a haul (#2827)
@@ -113,7 +81,7 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
     @Override
     public boolean offer(Worker who, ItemStack held) {
         ItemStack in = who.spends() ? held : held.copy();
-        ItemStack left = items.insertItem(0, in.copy(), false);
+        ItemStack left = inventory.feed(in.copy());
         int taken = in.getCount() - left.getCount();
         if (taken <= 0) return false;
         if (who.spends()) held.shrink(taken);
@@ -125,7 +93,7 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
     @Override
     public boolean stroke(Worker who, ItemStack tool) {
         if (!(level instanceof ServerLevel sl) || !hasStock()) return false;
-        ItemStack piece = items.getStackInSlot(0);
+        ItemStack piece = inventory.input();
         if (!roomFor(piece)) {
             who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
             return false;
@@ -149,7 +117,7 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
             return true;
         }
         turns = 0;
-        items.extractItem(0, 1, false);
+        inventory.consumeInput();
         intoTray(out);
         Cue.done(sl, worldPosition);
         player.ifPresent(p -> ExileXp.award(p, Skill.SMITHING, XP));
@@ -159,11 +127,7 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
     /** Takes the tray's first stack, for a worker. */
     @Override
     public ItemStack take(Worker who) {
-        for (int i = 1; i <= TRAY_SLOTS; i++) {
-            ItemStack s = items.extractItem(i, 64, false);
-            if (!s.isEmpty()) return s;
-        }
-        return ItemStack.EMPTY;
+        return inventory.take();
     }
 
     /** Hands a player everything in the tray; false when it is empty. */
@@ -180,24 +144,16 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
 
     @Override public int strokeTicks() { return 12; }
 
-    private Optional<ItemStack> trayStack() {
-        for (int i = 1; i <= TRAY_SLOTS; i++) if (!items.getStackInSlot(i).isEmpty()) return Optional.of(items.getStackInSlot(i).copy());
-        return Optional.empty();
-    }
-
     /** Whether the tray takes all one more piece gives. */
     private boolean roomFor(ItemStack piece) {
         if (!(level instanceof ServerLevel sl)) return false;
         ItemStack out = made(sl, piece);
         if (out.isEmpty()) return false;
-        ItemStackHandler trial = new ItemStackHandler(TRAY_SLOTS);
-        for (int i = 0; i < TRAY_SLOTS; i++) trial.setStackInSlot(i, items.getStackInSlot(i + 1).copy());
-        return ItemHandlerHelper.insertItemStacked(trial, out, false).isEmpty();
+        return inventory.canFit(List.of(out));
     }
 
     private void intoTray(ItemStack stack) {
-        ItemStack left = stack;
-        for (int i = 1; i <= TRAY_SLOTS && !left.isEmpty(); i++) left = items.insertItem(i, left, false);
+        ItemStack left = inventory.storeOutput(stack);
         if (!left.isEmpty()) Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, left);
     }
 
@@ -213,31 +169,28 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
     /** Drops everything when the bench is broken. */
     void spill() {
         if (level == null) return;
-        for (int i = 0; i < items.getSlots(); i++) {
-            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
-                    items.getStackInSlot(i).copy());
-            items.setStackInSlot(i, ItemStack.EMPTY);
-        }
+        inventory.spill(stack -> Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, stack));
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.put("items", items.serializeNBT(registries));
+        inventory.save(tag, registries);
         tag.putInt("turns", turns);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("items")) items.deserializeNBT(registries, tag.getCompound("items"));
+        inventory.load(tag, registries);
         turns = tag.getInt("turns");
     }
 
     /** The sneak-look slip (layer 4): turns of the crank against the turns a piece takes. */
     @Override
     public List<Tell.Figure> figures() {
-        ItemStack piece = items.getStackInSlot(0);
+        ItemStack piece = inventory.input();
         if (piece.isEmpty()) return List.of();
         return List.of(new Tell.Figure(Tell.Figure.COUNT, piece.copyWithCount(1),
                 Component.literal(turns + "/" + Stock.CRANK_BENCH.strokes())));
@@ -246,7 +199,7 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
     /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
     @Override
     public @Nullable Tell.Dial dial() {
-        ItemStack piece = items.getStackInSlot(0);
+        ItemStack piece = inventory.input();
         if (piece.isEmpty() || !(level instanceof ServerLevel sl)) return null;
         return Tell.Dial.of(Cue.Gauge.PROGRESS, Stock.CRANK_BENCH.progress(turns), made(sl, piece));
     }

@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
@@ -19,6 +20,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The wood ladder's first rungs (docs/progression/processing-ladders.md): a log on the sawhorse saws into six oak
@@ -90,6 +92,43 @@ public final class LumberGameTest {
         }
         helper.assertTrue(planks == 12, "twelve planks from two logs, got " + planks);
         helper.assertTrue(!helper.getBlockState(AT).getValue(CrankSawmillBlock.LOADED), "the carriage is bare again");
+        helper.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void crankSawmillKeepsLegacyTrayAndTurns(GameTestHelper helper) {
+        helper.setBlock(AT, LumberRegistry.CRANK_SAWMILL.get().defaultBlockState());
+        CrankSawmillBlockEntity mill = (CrankSawmillBlockEntity) helper.getBlockEntity(AT);
+        var registries = helper.getLevel().registryAccess();
+        ItemStackHandler legacyItems = new ItemStackHandler(5);
+        legacyItems.setStackInSlot(0, new ItemStack(Items.SPRUCE_LOG, 2));
+        for (int slot = 1; slot < 5; slot++) legacyItems.setStackInSlot(slot, new ItemStack(Items.COBBLESTONE, 64));
+        CompoundTag legacy = new CompoundTag();
+        legacy.put("items", legacyItems.serializeNBT(registries));
+        legacy.putInt("turns", 1);
+        mill.loadWithComponents(legacy, registries);
+
+        IItemHandler port = mill.access();
+        helper.assertTrue(port.getSlots() == 5 && port.getSlotLimit(0) == Lumber.CRANK_SAWMILL.batch(), "legacy port layout");
+        helper.assertTrue(port.extractItem(0, 1, false).isEmpty(), "automation cannot take the feed");
+        helper.assertTrue(port.insertItem(0, new ItemStack(Items.SPRUCE_LOG), true).isEmpty(), "automation can simulate feeding");
+        helper.assertTrue(port.getStackInSlot(0).getCount() == 2, "simulation does not feed the mill");
+        helper.assertTrue(port.insertItem(1, new ItemStack(Items.SPRUCE_LOG), false).getCount() == 1, "automation cannot feed the tray");
+
+        Worker who = worker(helper, new ArrayList<>());
+        helper.assertFalse(mill.stroke(who, ItemStack.EMPTY), "a full tray blocks a stroke");
+        CompoundTag saved = mill.saveWithoutMetadata(registries);
+        helper.assertTrue(saved.getInt("turns") == 1 && saved.getCompound("items").equals(legacy.getCompound("items")),
+                "a blocked stroke preserves the legacy slots and in-progress turn");
+        for (int slot = 1; slot < 5; slot++) {
+            helper.assertTrue(port.extractItem(slot, 64, false).getCount() == 64, "automation can clear tray slot " + slot);
+        }
+        for (int turn = 1; turn < Lumber.CRANK_SAWMILL.strokes(); turn++) {
+            helper.assertTrue(mill.stroke(who, ItemStack.EMPTY), "resume turn " + turn);
+        }
+        helper.assertTrue(port.getStackInSlot(0).getCount() == 1, "one log is consumed after finishing the saved turns");
+        ItemStack planks = mill.take(who);
+        helper.assertTrue(planks.is(Items.SPRUCE_PLANKS) && planks.getCount() == 6, "output is in the first tray slot");
         helper.succeed();
     }
 }

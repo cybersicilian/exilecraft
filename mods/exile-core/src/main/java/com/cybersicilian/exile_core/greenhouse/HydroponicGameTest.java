@@ -1,8 +1,8 @@
 package com.cybersicilian.exile_core.greenhouse;
 
-import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.gametest.TestMultiblocks;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
@@ -57,8 +57,7 @@ public final class HydroponicGameTest {
                 .flatMap(set -> set.stream().findFirst()).map(item -> new ItemStack(item.value()));
         Optional<Item> fertiliser = BuiltInRegistries.ITEM.getTag(HydroponicTrays.NUTRIENTS).flatMap(set -> set.stream().findFirst()).map(i -> i.value());
         Optional<Block> tank = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("create", "fluid_tank"));
-        boolean present = pattern.isPresent() && pattern.get().keys().values().stream()
-                .allMatch(ms -> ms.isEmpty() || isOpen(ms) || block(ms).isPresent());
+        boolean present = pattern.isPresent() && TestMultiblocks.canBuild(pattern.get());
         if (!present || hammer.isEmpty() || fertiliser.isEmpty() || tank.isEmpty()) {
             ExileCore.LOGGER.warn("Hydroponic GameTest skipped: {}, a hammer, Create's tank or a fertiliser missing", HOUSE);
             h.succeed();
@@ -68,9 +67,9 @@ public final class HydroponicGameTest {
         MultiblockPattern.Bounds b = p.bounds(0);
         BlockPos controller = h.absolutePos(new BlockPos(1 - b.minX(), 1 - b.minY(), 1 - b.minZ()));
         try {
-            build(level, p, controller);
-            int floor = p.cells(0).stream().filter(c -> isOpen(p.keys().get(c.key()))).mapToInt(MultiblockPattern.Cell::dy).min().orElse(0);
-            List<BlockPos> beds = p.cells(0).stream().filter(c -> isOpen(p.keys().get(c.key())) && c.dy() == floor)
+            TestMultiblocks.build(level, p, controller);
+            int floor = p.cells(0).stream().filter(c -> TestMultiblocks.isOpen(p.keys().get(c.key()))).mapToInt(MultiblockPattern.Cell::dy).min().orElse(0);
+            List<BlockPos> beds = p.cells(0).stream().filter(c -> TestMultiblocks.isOpen(p.keys().get(c.key())) && c.dy() == floor)
                     .map(c -> controller.offset(c.dx(), c.dy(), c.dz())).toList();
             BlockPos trayAt = beds.get(0), tankAt = beds.get(1), barrelAt = beds.get(2);
             level.setBlockAndUpdate(trayAt, HydroponicTrays.TRAY.get().defaultBlockState());
@@ -116,25 +115,5 @@ public final class HydroponicGameTest {
                     controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
             h.killAllEntitiesOfClass(ItemEntity.class);
         }
-    }
-
-    private static boolean isOpen(List<BlockMatcher> ms) {
-        for (BlockMatcher m : ms) if (m.kind() == BlockMatcher.Kind.AIR || m.kind() == BlockMatcher.Kind.ANY) return true;
-        return false;
-    }
-
-    private static Optional<Block> block(List<BlockMatcher> ms) {
-        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(ms.get(0).value()));
-    }
-
-    private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
-        level.setBlockAndUpdate(controller, state(pattern.keys().get(pattern.controller())));
-        for (MultiblockPattern.Cell c : pattern.cells(0))
-            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), state(pattern.keys().get(c.key())));
-    }
-
-    private static BlockState state(List<BlockMatcher> ms) {
-        if (isOpen(ms)) return Blocks.AIR.defaultBlockState();
-        return block(ms).orElse(Blocks.AIR).defaultBlockState();
     }
 }
