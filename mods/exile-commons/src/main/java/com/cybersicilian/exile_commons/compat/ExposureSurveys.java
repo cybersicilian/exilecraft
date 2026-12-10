@@ -7,6 +7,8 @@ import java.util.LinkedHashSet;
 import io.github.mortuusars.exposure.neoforge.api.event.FrameAddedEvent;
 import com.cybersicilian.exile_core.event.NicheMods;
 import com.cybersicilian.exile_commons.commission.Commissions;
+import com.cybersicilian.exile_commons.commission.PhotoSubjects;
+import io.github.mortuusars.exposure.world.camera.frame.EntityInFrame;
 import com.cybersicilian.exile_commons.commission.Survey;
 import io.github.mortuusars.exposure.Exposure;
 import io.github.mortuusars.exposure.neoforge.api.event.ModifyFrameExtraDataEvent;
@@ -29,7 +31,8 @@ import net.neoforged.neoforge.common.util.FakePlayer;
  * Exposure's side of survey photos (#459). When a frame is taken, the room the photographer stands in is scanned and
  * stamped into the frame's extra data; Exposure carries that through developing, printing, copying and ageing. A
  * photograph handed to a builder is read back from its frame. The first photograph taken in each biome and each
- * structure pays Exploration once (#626 hook 3). Loaded only when Exposure is.
+ * structure pays Exploration once (#626 hook 3). A print's creatures (Exposure keeps them in the frame) are read for
+ * {@link PhotoSubjects}, so a reeve takes a print of a bounty's beast as proof (#3137). Loaded only when Exposure is.
  */
 public final class ExposureSurveys {
     static final String KEY = "exile_commons:survey";
@@ -44,6 +47,7 @@ public final class ExposureSurveys {
         NeoForge.EVENT_BUS.addListener(ExposureSurveys::firstPhoto);
         NeoForge.EVENT_BUS.addListener(ExposureSurveys::subjects);
         Commissions.setPhotoReader(ExposureSurveys::read);
+        PhotoSubjects.setReader(ExposureSurveys::creatures);
     }
 
     private static void stamp(ModifyFrameExtraDataEvent e) {
@@ -78,6 +82,15 @@ public final class ExposureSurveys {
         for (var s : level.structureManager().getAllStructuresAt(at).keySet())
             structures.getResourceKey(s).ifPresent(k -> seen.add("structure:" + k.location()));
         NicheMods.photographed(p, seen);
+    }
+
+    /** The entity type ids of the creatures in {@code stack}'s photograph frame. */
+    static Set<String> creatures(ItemStack stack) {
+        Frame frame = stack.get(Exposure.DataComponents.PHOTOGRAPH_FRAME);
+        if (frame == null) return Set.of();
+        Set<String> ids = new LinkedHashSet<>();
+        for (EntityInFrame e : frame.entitiesInFrame()) ids.add(e.id().toString());
+        return ids;
     }
 
     static Optional<Survey> read(ItemStack stack) {

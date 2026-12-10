@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.reeve;
 
+import com.cybersicilian.exile_commons.commission.PhotoSubjects;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -58,7 +59,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
  * with a reeve posts a bounty, up to {@link #MAX}, on each kind of dangerous beast ({@link #QUARRY}) seen within
  * {@link #RANGE} blocks of it, while its treasury can cover every bounty standing; the bounty is worth the beast's
  * health ({@link #copper}). Proof pays it from the treasury (coins move, none are made) and warms the town to the hunter:
- * a kill within twice the range, or the beast brought to the board alive in a jar or cage (sneak-pick its card). The
+ * a kill within twice the range, or the beast brought to the board alive in a jar or cage (sneak-pick its card); a
+ * photograph of its kind handed in the same way pays half ({@link #handIn}). The
  * Hunting perk Bounty ({@link #PERK}) shows every bounty on the board (others see the first), and taking one on puts
  * where its beast was last seen on the compass bar.
  */
@@ -166,10 +168,15 @@ public final class Bounties implements TownEvents.Listener {
         return false;
     }
 
-    /** The bounty is proven by {@code hunter}: paid from the treasury, the town warmed to them, and taken down. */
+    /** The bounty is proven by {@code hunter}: paid in full from the treasury, the town warmed to them, and taken down. */
     static void pay(MinecraftServer server, SettlementData.Town town, Bounty b, ServerPlayer hunter) {
+        pay(server, town, b, hunter, b.copper);
+    }
+
+    /** As {@link #pay(MinecraftServer, SettlementData.Town, Bounty, ServerPlayer)}, for {@code owed} copper. */
+    static void pay(MinecraftServer server, SettlementData.Town town, Bounty b, ServerPlayer hunter, long owed) {
         Settlement s = town.settlement;
-        long paid = Math.min(b.copper, s.market.treasury());
+        long paid = Math.min(owed, s.market.treasury());
         if (paid > 0) {
             s.market.addTreasury(-paid);
             Purse.add(hunter, paid);
@@ -200,8 +207,13 @@ public final class Bounties implements TownEvents.Listener {
         if (b.seen != null && ExileSkills.has(player, PERK)) NavigationPerks.lead(player, b.seen, LEAD_TICKS);
     }
 
-    /** The first jar or cage {@code player} carries holding the bounty's beast: kept, the container given back. */
-    private static boolean handIn(ServerLevel level, BlockPos pos, ServerPlayer player, SettlementData.Town town, Bounty b) {
+    /**
+     * Proof handed in at the board: the first jar or cage {@code player} carries holding the bounty's beast (kept, the
+     * container given back) pays in full; failing that, a photograph showing its kind ({@link PhotoSubjects}, an
+     * Exposure print) is kept and pays half, the stealth road (#3137). Prints alone stand for the sketch: the pack has
+     * no sketch item, and a print is the same proof by sight.
+     */
+    static boolean handIn(ServerLevel level, BlockPos pos, ServerPlayer player, SettlementData.Town town, Bounty b) {
         Inventory inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack st = inv.getItem(i);
@@ -212,7 +224,19 @@ public final class Bounties implements TownEvents.Listener {
             pay(level.getServer(), town, b, player);
             return true;
         }
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack st = inv.getItem(i);
+            if (!PhotoSubjects.shows(st, b.species)) continue;
+            st.shrink(1);
+            pay(level.getServer(), town, b, player, printPay(b.copper));
+            return true;
+        }
         return false;
+    }
+
+    /** What a print of the beast pays: half the bounty, rounded down. */
+    public static long printPay(long copper) {
+        return copper / 2;
     }
 
     /**
