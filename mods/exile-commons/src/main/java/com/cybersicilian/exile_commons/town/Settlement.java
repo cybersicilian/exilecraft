@@ -41,6 +41,8 @@ public final class Settlement {
     public final Map<RoomType, Integer> rooms = new EnumMap<>(RoomType.class);
     /** Bedrooms nobody lives in yet. */
     public int freeBedrooms;
+    /** Derelict houses and open plots a builder works through to make bedrooms (#469). */
+    public final Rebuilding rebuilding = new Rebuilding();
     /** Core trades whose work site stands in town (a composter for the farmer...), reported by the world glue. */
     public final Set<String> workSites = new java.util.TreeSet<>();
     /** Biome tags at the town centre ("minecraft:is_ocean"), reported by the world glue, for townsfolk's likes. */
@@ -213,6 +215,7 @@ public final class Settlement {
         drift();
         settleSafety();
         comeOfAge();
+        rebuilding.workDay(this);
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
         Optional<UUID> migrant = pickMigrant();
         Tier before = tier;
