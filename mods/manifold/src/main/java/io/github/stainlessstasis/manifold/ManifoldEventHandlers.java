@@ -7,6 +7,8 @@ import io.github.stainlessstasis.manifold.item.power_link.PowerLinkItem;
 import io.github.stainlessstasis.manifold.kind.ManifoldMachineKinds;
 import io.github.stainlessstasis.manifold.recipe.ManifoldGeneratorFuels;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
+import io.github.stainlessstasis.manifold.research.ManifoldTechnologies;
+import io.github.stainlessstasis.manifold.research.ResearchCommands;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -47,6 +49,7 @@ public class ManifoldEventHandlers {
         var dispatcher = event.getDispatcher();
         FactoryCommands.register(dispatcher);
         PowerDebugCommands.register(dispatcher);
+        ResearchCommands.register(dispatcher);
     }
 
     @SubscribeEvent
@@ -54,6 +57,7 @@ public class ManifoldEventHandlers {
         event.addListener(new ManifoldMachineRecipes());
         event.addListener(new ManifoldGeneratorFuels());
         event.addListener(new ManifoldMachineKinds());
+        event.addListener(new ManifoldTechnologies());
     }
 
     @SubscribeEvent

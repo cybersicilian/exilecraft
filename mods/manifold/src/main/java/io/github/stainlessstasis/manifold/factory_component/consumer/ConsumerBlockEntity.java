@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 public class ConsumerBlockEntity extends FactoryBlockEntity<Consumer> {
     private static final int CAPACITY = 8;
     private static final int PROCESS_TIME_TICKS = 0;
+    /** A lab holds a few kits and spends a second on each (#1145). */
+    private static final int LAB_CAPACITY = 4, LAB_TICKS = 20;
 
     private Consumer consumer;
 
@@ -32,7 +34,10 @@ public class ConsumerBlockEntity extends FactoryBlockEntity<Consumer> {
         if (!(level instanceof ServerLevel serverLevel)) return;
 
         FactoryNetwork network = FactoryNetwork.get(serverLevel);
-        consumer = network.getOrCreateConsumer(GlobalPos.of(serverLevel.dimension(), getBlockPos()), () -> new Consumer(CAPACITY, PROCESS_TIME_TICKS));
+        boolean lab = getBlockState().getBlock() instanceof LabBlock;
+        consumer = network.getOrCreateConsumer(GlobalPos.of(serverLevel.dimension(), getBlockPos()),
+                () -> lab ? new Consumer(LAB_CAPACITY, LAB_TICKS, true) : new Consumer(CAPACITY, PROCESS_TIME_TICKS));
+        consumer.setLab(lab);
         consumer.setInputDirection(getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING));
 
         FactoryLinking.relinkNeighbors(serverLevel, getBlockPos());

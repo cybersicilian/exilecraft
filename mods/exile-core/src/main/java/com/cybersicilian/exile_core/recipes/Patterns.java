@@ -105,7 +105,19 @@ public final class Patterns {
 
     /** Whether {@code character} knows {@code recipe}'s pattern (or it needs none). */
     public static boolean knows(MinecraftServer server, UUID character, ResourceLocation recipe) {
-        return rule(recipe).crafts() <= 0 || Data.get(server).known(character).contains(recipe.toString());
+        if (rule(recipe).crafts() <= 0) return true;
+        Data data = Data.get(server);
+        String id = recipe.toString();
+        return data.world.contains(id) || data.known(character).contains(id);
+    }
+
+    /**
+     * Every character knows {@code recipe}'s pattern from now on: the world researched it (Manifold's research on the
+     * engine, #1145, through exile-compat).
+     */
+    public static void learnWorld(MinecraftServer server, ResourceLocation recipe) {
+        Data data = Data.get(server);
+        if (data.world.add(recipe.toString())) data.setDirty();
     }
 
     /** Hand crafts {@code p} still needs for {@code recipe}'s pattern at their skill now; 0 once known. */
@@ -298,6 +310,8 @@ public final class Patterns {
         private static final String NAME = "exile_core_patterns";
         final Map<UUID, Set<String>> known = new HashMap<>();
         final Map<UUID, Map<String, Integer>> counts = new HashMap<>();
+        /** Patterns the whole world knows, from research. */
+        final Set<String> world = new LinkedHashSet<>();
 
         static Data get(MinecraftServer server) {
             return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Data::new, Data::load, null), NAME);
@@ -326,11 +340,15 @@ public final class Patterns {
                 all.put(id.toString(), t);
             }
             tag.put("characters", all);
+            ListTag world = new ListTag();
+            this.world.forEach(r -> world.add(StringTag.valueOf(r)));
+            tag.put("world", world);
             return tag;
         }
 
         private static Data load(CompoundTag tag, HolderLookup.Provider registries) {
             Data d = new Data();
+            tag.getList("world", Tag.TAG_STRING).forEach(s -> d.world.add(s.getAsString()));
             CompoundTag all = tag.getCompound("characters");
             for (String key : all.getAllKeys()) {
                 UUID id = UUID.fromString(key);

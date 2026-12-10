@@ -5,6 +5,7 @@ import io.github.stainlessstasis.manifold.factory_component.power_producer.Power
 import io.github.stainlessstasis.manifold.factory_power.grid_interface.GridInterfaceBlock;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockFillerBlock;
 import io.github.stainlessstasis.manifold.factory_component.consumer.ConsumerBlock;
+import io.github.stainlessstasis.manifold.factory_component.consumer.LabBlock;
 import io.github.stainlessstasis.manifold.factory_component.container.ContainerBlock;
 import io.github.stainlessstasis.manifold.factory_component.machine.MachineBlock;
 import io.github.stainlessstasis.manifold.factory_component.merger.MergerBlock;
@@ -33,6 +34,10 @@ public class ManifoldBlocks {
 
     public static final DeferredBlock<ConsumerBlock> CONSUMER = BLOCKS.registerBlock("consumer",
             ConsumerBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+
+    public static final DeferredBlock<LabBlock> LAB = BLOCKS.registerBlock("lab",
+            LabBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<MachineBlock> MACHINE = BLOCKS.registerBlock("machine",

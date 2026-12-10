@@ -187,6 +187,12 @@ Each phase is an issue under the epic #1139; done means the check in the issue p
 5. **Adapters**: Create first (the mechanical press and crafter), then Oritech, IE, Crafts & Additions (#1144).
    *Built 2026-11-30 for any mod behind the container and grid interface edges (item 5 above); the JUnit tests, the
    100-line budget test and the Create press GameTest are written and compile, not yet run.*
-6. **Pollution and research** on the engine; MineTorio's kept systems (#1145).
+6. **Pollution and research** on the engine; MineTorio's kept systems (#1145). *Research engine landed (2026-12-10, uncompiled): `manifold:lab`
+   (a consumer marked lab, takes only kits a queued technology costs, runs unloaded and in replays),
+   `research/ManifoldTechnologies` (MineTorio's format from `data/<ns>/technology/`, MineTorio's own namespace
+   skipped), `ManifoldResearch` (one world-wide queue and kit bank, saved with the overworld, `/manifold research`),
+   and exile-compat's `ManifoldResearchUnlocks` (unlocks become world-wide learned patterns, `Patterns.learnWorld`).
+   Still to do: the eight act kits and their line recipes, the pack's technology files, the lab's own art and recipe,
+   and a Ledger research page.*
 7. **Flywheel visuals** for lanes, items on lanes and miners (#1147). *Compile wiring done (Flywheel from
    Create's jar-in-jar, as `exile-compat` does); no visuals yet.*

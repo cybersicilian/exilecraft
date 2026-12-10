@@ -978,7 +978,8 @@ public class FactoryNetwork extends SavedData {
             Consumer consumer = entry.getValue();
             persistedConsumers.add(new Persisted.Consumer(
                     pos, consumer.getCapacity(), consumer.getProcessTime(), consumer.getBufferedItemIds(),
-                    Optional.ofNullable(consumer.getProcessingItemId()), consumer.getProcessStartTick(), consumer.getConsumedCount())
+                    Optional.ofNullable(consumer.getProcessingItemId()), consumer.getProcessStartTick(), consumer.getConsumedCount(),
+                    consumer.isLab())
             );
         }
 
@@ -1113,6 +1114,7 @@ public class FactoryNetwork extends SavedData {
                     consumerData.capacity(), consumerData.processTime(), consumerData.bufferedItemIds(),
                     consumerData.processingItemId().orElse(null), consumerData.processStartTick(), consumerData.consumedCount()
             );
+            consumer.setLab(consumerData.lab());
             network.consumers.put(consumerData.pos(), consumer);
         }
 

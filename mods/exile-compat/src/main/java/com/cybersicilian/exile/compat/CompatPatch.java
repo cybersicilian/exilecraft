@@ -104,6 +104,11 @@ public enum CompatPatch {
      */
     MANIFOLD_PACE(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
     /**
+     * Manifold's research unlocks become patterns the whole world knows ({@code manifold.ManifoldResearchUnlocks},
+     * #1145). No mixin: the bridge installs Manifold's unlock sink.
+     */
+    MANIFOLD_RESEARCH(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
+    /**
      * Satiscraftory's resource scanner reads richness from Mining 45, Act 6's prospecting, and presence only before
      * ({@code satiscraftory.ScannerReading}, #2370). No mixin: the bridge installs the scanner's reading rule.
      */

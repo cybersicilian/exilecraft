@@ -173,7 +173,10 @@ final class LineExport {
                 for (Store st : startingWith(byId, "consumer:" + at + ":")) {
                     for (int i = 0; i < whole(st); i++) buffered.add(ResourceLocation.parse(st.good));
                 }
-                int consumed = startingWith(byId, "consumed:" + at + ":").stream().mapToInt(LineExport::whole).sum();
+                Map<ResourceLocation, Integer> consumed = new LinkedHashMap<>();
+                for (Store st : startingWith(byId, "consumed:" + at + ":")) {
+                    consumed.merge(ResourceLocation.parse(st.good), whole(st), Integer::sum);
+                }
                 k.restoreBuffer(buffered, consumed);
             }
             Generator g = v.generators().get(p);

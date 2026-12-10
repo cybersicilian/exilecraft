@@ -5,6 +5,7 @@ import io.github.stainlessstasis.manifold.factory_component.FactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
 import io.github.stainlessstasis.manifold.factory_component.Steppable;
+import io.github.stainlessstasis.manifold.research.ManifoldResearch;
 import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -14,8 +15,13 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.Map;
 
 
+/**
+ * Eats what reaches it. A lab (#1145) is a consumer that takes only kits some queued technology costs and hands each
+ * kit it finishes to the world's research ({@link ManifoldResearch}), loaded or not.
+ */
 public class Consumer implements Port, FactoryComponent, Steppable {
     private final int capacity;
     private final int processTime;
@@ -25,14 +31,29 @@ public class Consumer implements Port, FactoryComponent, Steppable {
     private long processStartTick = -1;
     private int consumedCount = 0;
     private int measuredWindow = 0;
+    private boolean lab = false;
 
     public Consumer(int capacity, int processTime) {
         this.capacity = capacity;
         this.processTime = processTime;
     }
 
+    public Consumer(int capacity, int processTime, boolean lab) {
+        this(capacity, processTime);
+        this.lab = lab;
+    }
+
+    public boolean isLab() {
+        return lab;
+    }
+
+    public void setLab(boolean lab) {
+        this.lab = lab;
+    }
+
     @Override
     public boolean canAccept(Payload payload) {
+        if (lab && !ManifoldResearch.wants(payload.itemId())) return false;
         return buffer.size() < capacity + ClockSettings.perWindow(measuredWindow, processTime + 1L);
     }
 
@@ -67,6 +88,7 @@ public class Consumer implements Port, FactoryComponent, Steppable {
             long done = Math.max(processStartTick + processTime, tick);
             if (done > currentTick) return;
             consumedCount++;
+            if (lab) ManifoldResearch.fed(processing.itemId(), 1);
             processing = null;
             tick = done + 1;
         }
@@ -115,13 +137,20 @@ public class Consumer implements Port, FactoryComponent, Steppable {
         return processStartTick;
     }
 
-    /** Sets the buffer to what a line replayed elsewhere left, and counts what it consumed there (#2215). */
-    public void restoreBuffer(List<ResourceLocation> buffered, int consumedThere) {
+    /**
+     * Sets the buffer to what a line replayed elsewhere left, and counts what it consumed there by item (#2215); a lab
+     * hands those kits to the research.
+     */
+    public void restoreBuffer(List<ResourceLocation> buffered, Map<ResourceLocation, Integer> consumedThere) {
         buffer.clear();
         processing = null;
         processStartTick = -1;
         for (ResourceLocation id : buffered) if (buffer.size() < capacity) buffer.add(new Payload(id));
-        consumedCount += Math.max(0, consumedThere);
+        consumedThere.forEach((id, n) -> {
+            if (n <= 0) return;
+            consumedCount += n;
+            if (lab) ManifoldResearch.fed(id, n);
+        });
     }
 
     public static Consumer restore(

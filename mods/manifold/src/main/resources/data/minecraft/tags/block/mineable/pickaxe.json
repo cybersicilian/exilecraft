@@ -5,6 +5,7 @@
     "manifold:power_producer",
     "manifold:grid_interface",
     "manifold:consumer",
+    "manifold:lab",
     "manifold:machine",
     "manifold:container",
     "manifold:splitter",

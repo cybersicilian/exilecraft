@@ -19,6 +19,8 @@ public class ManifoldItems {
             ITEMS.registerSimpleBlockItem("grid_interface", ManifoldBlocks.GRID_INTERFACE);
     public static final DeferredItem<BlockItem> CONSUMER =
             ITEMS.registerSimpleBlockItem("consumer", ManifoldBlocks.CONSUMER);
+    public static final DeferredItem<BlockItem> LAB =
+            ITEMS.registerSimpleBlockItem("lab", ManifoldBlocks.LAB);
     public static final DeferredItem<BlockItem> MACHINE =
             ITEMS.registerSimpleBlockItem("machine", ManifoldBlocks.MACHINE);
     public static final DeferredItem<BlockItem> CONTAINER =

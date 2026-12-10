@@ -56,7 +56,7 @@ final class Persisted {
     }
 
     record Consumer(GlobalPos pos, int capacity, int processTime, List<ResourceLocation> bufferedItemIds,
-                    Optional<ResourceLocation> processingItemId, long processStartTick, int consumedCount) {
+                    Optional<ResourceLocation> processingItemId, long processStartTick, int consumedCount, boolean lab) {
         static final Codec<Consumer> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Consumer::pos),
                 Codec.INT.fieldOf("capacity").forGetter(Consumer::capacity),
@@ -64,7 +64,8 @@ final class Persisted {
                 ResourceLocation.CODEC.listOf().fieldOf("bufferedItemIds").forGetter(Consumer::bufferedItemIds),
                 ResourceLocation.CODEC.optionalFieldOf("processingItemId").forGetter(Consumer::processingItemId),
                 Codec.LONG.fieldOf("processStartTick").forGetter(Consumer::processStartTick),
-                Codec.INT.fieldOf("consumedCount").forGetter(Consumer::consumedCount)
+                Codec.INT.fieldOf("consumedCount").forGetter(Consumer::consumedCount),
+                Codec.BOOL.optionalFieldOf("lab", false).forGetter(Consumer::lab)
         ).apply(i, Consumer::new));
     }
 
