@@ -164,9 +164,10 @@ laws it must tag. Tick boxes as you land work.
 - [x] Branches and rollback: `branch(name, at_seq)` shares whole segments, `checkout`; a re-roll is the two together. Tested: the re-rolled rows fold to the very root the snapshot recorded; canon is untouched.
 - [x] Seeded fault injection (`fault.rs`): 10,000 crashes on one branch and 3,000 across branches, snapshots and checkouts; every acknowledged row survives, every branch opens. A failed write poisons the log until reopened.
 - [x] `WAIST.md` (the written description) and the Python reference reader.
-- [ ] Four retention levels (hot, warm sealed, cold compacted, digests), cull only at zero references, compaction preserves results, audit: [#3184](https://github.com/cybersicilian/exilecraft/issues/3184).
-- [ ] The bundled decoder as WebAssembly, declared limits for every buffer, schema upcasters: [#3184](https://github.com/cybersicilian/exilecraft/issues/3184).
-- [ ] Laws for U1 in `laws/T1` (atomic manifest, snapshot round trip, branch isolation, cull at zero references) and their tags.
+- [x] Retention (`retain.rs`): hot tail, warm sealed, cold compacted (`Log::compact` merges a run of segments into one and keeps the chain through a `closes` id). Culling reduces a row to its place and time (kind 4294967295), never one a later row names as a cause. Other branches keep the segments they share.
+- [x] `Log::audit` walks every branch (chain, tails, snapshots, chunks; reports rows citing culled rows and loose files); `Log::sweep` removes loose files.
+- [ ] Still open on [#3184](https://github.com/cybersicilian/exilecraft/issues/3184): digest rows are the higher tier's to write (T2 schema, U5) and the kernel does not check one exists before a cull; an audit of a 3,000-year soak archive (needs U5); the bundled decoder as WebAssembly; schema upcasters; a declared limit for every buffer (rows have theirs).
+- [x] Draft laws K9-K14 in `laws/T1/LAWS.curve` (atomic manifest, snapshot round trip, branch isolation, cull at zero references, compaction preserves results, sweep), each tagged with the test that holds it. None proven in Curve yet; none accepted.
 - [ ] Freeze the waist (event row, segment file, canonical encoding) at the end; record the freeze on #3163.
 - **Done when:** a re-roll restores the exact state root in a second; 10,000 crash runs clean. Crash runs: **passed**. Re-roll root: **passed** for exactness; the time is printed by `a_reroll_restores_the_exact_state_root` and not yet measured at world size.
 
@@ -266,7 +267,7 @@ campaign runs with no Exilecraft content.
 
 ## Triage
 
-- Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: retention and compaction ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), the O(change) snapshot update ([#3183](https://github.com/cybersicilian/exilecraft/issues/3183)), U1's laws, then the waist freeze. Medium.
+- Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the O(change) snapshot update ([#3183](https://github.com/cybersicilian/exilecraft/issues/3183)), the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: belts, fluids and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), medium), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
 - Agents, quiet machine: re-run U0's benchmark ([#3164](https://github.com/cybersicilian/exilecraft/issues/3164)); small. Done when native and in-JVM times are taken with the machine idle and written on the issue.
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
@@ -277,6 +278,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: U1 retention landed: compaction with culling, audit, sweep, draft laws K9-K14. `cargo test -p annal-store`: 18 passed. The in-JVM digest was not re-run for this commit (the fixture's bytes are unchanged: its pinned digest still passes natively).
 - 2026-12-10: U3's Rust half landed: `manifold-core` with the fixed-point step, next-event stepping, the hand-over and fifty shared vectors. `cargo test`: 32 passed across the workspace. Built and run.
 - 2026-12-10: U1 slice landed: manifest v1 with branches and snapshots, prolly-tree snapshots, re-roll, crash fuzzing (13,000 seeded crashes), `WAIST.md`, the Python reader. `cargo test`: 24 passed. Built and run.
 - 2026-12-10: U0 landed (`0e7b62f5`, `60b2162c`): `libs/annal/` with `annal-det`, `annal-store`, `annal-wasm`, T1 draft laws. Native and in-JVM bytes equal. In-JVM speed not settled (loaded machine).

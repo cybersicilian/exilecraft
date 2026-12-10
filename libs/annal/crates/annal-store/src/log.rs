@@ -19,6 +19,8 @@ pub struct SegRef {
     pub id: Hash,
     pub first_seq: u64,
     pub count: u64,
+    /// For a compacted segment: the chain id of the last segment it stands for, so later segments still link.
+    pub closes: Option<Hash>,
 }
 
 impl SegRef {
@@ -26,7 +28,12 @@ impl SegRef {
         format!("seg-{:016x}-{}", self.first_seq, &self.id.hex()[..16])
     }
 
-    fn end(&self) -> u64 {
+    /// What the next segment's `prev` must be.
+    pub fn chain(&self) -> Hash {
+        self.closes.unwrap_or(self.id)
+    }
+
+    pub(crate) fn end(&self) -> u64 {
         self.first_seq + self.count
     }
 }
@@ -65,7 +72,11 @@ impl Manifest {
     pub fn encode(&self) -> Vec<u8> {
         let int = |n: u64| Value::Int(n as i64);
         let branches = self.branches.iter().map(|(name, branch)| {
-            let segments = branch.segments.iter().map(|s| Value::List(vec![Value::Bytes(s.id.0.to_vec()), int(s.first_seq), int(s.count)]));
+            let segments = branch.segments.iter().map(|s| {
+                let mut fields = vec![Value::Bytes(s.id.0.to_vec()), int(s.first_seq), int(s.count)];
+                fields.extend(s.closes.map(|c| Value::Bytes(c.0.to_vec())));
+                Value::List(fields)
+            });
             let snapshots = branch.snapshots.iter().map(|s| Value::List(vec![int(s.seq), Value::Bytes(s.root.0.to_vec())]));
             (Value::Text(name.clone()), Value::List(vec![Value::List(segments.collect()), Value::List(snapshots.collect())]))
         });
@@ -95,8 +106,13 @@ impl Manifest {
             let mut branch = Branch::default();
             for entry in segments {
                 let Value::List(f) = entry else { return Err(bad()) };
-                let [id, first, count] = f.as_slice() else { return Err(bad()) };
-                branch.segments.push(SegRef { id: hash(id)?, first_seq: num(first)?, count: num(count)? });
+                let [id, first, count, rest @ ..] = f.as_slice() else { return Err(bad()) };
+                let closes = match rest {
+                    [] => None,
+                    [closes] => Some(hash(closes)?),
+                    _ => return Err(bad()),
+                };
+                branch.segments.push(SegRef { id: hash(id)?, first_seq: num(first)?, count: num(count)?, closes });
             }
             for entry in snapshots {
                 let Value::List(f) = entry else { return Err(bad()) };
@@ -116,9 +132,9 @@ impl Manifest {
 }
 
 pub struct Log<D: Dir> {
-    dir: D,
-    manifest: Manifest,
-    hot: Vec<Row>,
+    pub(crate) dir: D,
+    pub(crate) manifest: Manifest,
+    pub(crate) hot: Vec<Row>,
     next_seq: u64,
     /// Set when a write failed: what is on disk is no longer known, so the log refuses writes until reopened.
     poisoned: bool,
@@ -150,7 +166,7 @@ impl<D: Dir> Log<D> {
                 return Err(StoreError::Chain { at });
             }
             next_seq = seg.end();
-            head = seg.id;
+            head = seg.chain();
         }
         let tail_name = tail_file(&manifest.current);
         let stored = dir.read(&tail_name)?.unwrap_or_default();
@@ -175,7 +191,7 @@ impl<D: Dir> Log<D> {
         &self.manifest.branches[&self.manifest.current]
     }
 
-    fn write_manifest(&mut self) -> Res<()> {
+    pub(crate) fn write_manifest(&mut self) -> Res<()> {
         let wrote = self.dir.write_atomic(MANIFEST, &self.manifest.encode());
         self.guard(wrote)
     }
@@ -183,6 +199,9 @@ impl<D: Dir> Log<D> {
     /// Appends one event and returns its sequence number. The row is in the tail before this returns.
     pub fn append(&mut self, kind: u32, time: u32, precision: u8, roles: Vec<(u32, u64)>, causes: Vec<u64>, payload: Vec<u8>) -> Res<u64> {
         self.usable()?;
+        if kind == crate::retain::CULLED {
+            return Err(StoreError::Row("a reserved kind"));
+        }
         let row = Row { seq: self.next_seq, kind, time, precision, roles, causes, payload };
         row.check()?;
         let wrote = self.dir.append(&tail_file(&self.manifest.current), &tail::frame(&row));
@@ -200,7 +219,7 @@ impl<D: Dir> Log<D> {
             return Ok(None);
         }
         let bytes = segment::seal(self.head(), &self.hot)?;
-        let seg = SegRef { id: Hash::of(&bytes), first_seq: self.hot[0].seq, count: self.hot.len() as u64 };
+        let seg = SegRef { id: Hash::of(&bytes), first_seq: self.hot[0].seq, count: self.hot.len() as u64, closes: None };
         let wrote = self.dir.write_atomic(&seg.file(), &bytes);
         self.guard(wrote)?;
         let current = self.manifest.current.clone();
@@ -212,18 +231,18 @@ impl<D: Dir> Log<D> {
         Ok(Some(seg.id))
     }
 
-    fn usable(&self) -> Res<()> {
+    pub(crate) fn usable(&self) -> Res<()> {
         if self.poisoned { Err(StoreError::Io("a write failed; reopen the log".into())) } else { Ok(()) }
     }
 
-    fn guard(&mut self, wrote: Res<()>) -> Res<()> {
+    pub(crate) fn guard(&mut self, wrote: Res<()>) -> Res<()> {
         self.poisoned |= wrote.is_err();
         wrote
     }
 
     /// The id of the last sealed segment: it vouches for every sealed row.
     pub fn head(&self) -> Hash {
-        self.branch_now().segments.last().map_or(Hash::ZERO, |s| s.id)
+        self.branch_now().segments.last().map_or(Hash::ZERO, SegRef::chain)
     }
 
     pub fn next_seq(&self) -> u64 {

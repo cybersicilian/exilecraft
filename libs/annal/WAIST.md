@@ -47,7 +47,9 @@ Nesting is at most 64 deep.
 - **`MANIFEST`**: the canonical encoding of `["annal-manifest-1", current, branches]`. `current` is the name of the
   branch in use. `branches` is a map from a branch's name (1 to 32 of `a-z`, `0-9`, `-`) to
   `[segments, snapshots]`: `segments` lists `[id bytes, first_seq, count]` for each sealed segment of that branch,
-  oldest first; `snapshots` lists `[seq, root bytes]`, the root of the state after every row below `seq`, ascending.
+  oldest first, and a compacted segment adds a fourth field, `closes`: the chain id of the last segment it stands
+  for. A segment's chain id is `closes` if it has one, else its id, and each segment's `prev` is the chain id of
+  the one before. `snapshots` lists `[seq, root bytes]`, the root of the state after every row below `seq`, ascending.
   The first branch is `canon`. Branches share the segments they have in common. The file is replaced whole, never
   edited.
 - **`seg-<first_seq as 16 hex digits>-<first 16 hex digits of id>`**: one sealed segment. Its id is the hash of its
@@ -56,6 +58,9 @@ Nesting is at most 64 deep.
   of the row's bytes. Reading stops at the first frame that is cut short or does not match its tag; rows already in
   a segment are ignored.
 - **`c-<id as 64 hex digits>`**: one chunk of a snapshot (below). Its id is the hash of its bytes.
+
+A row of kind 4294967295 is a culled row: compaction kept its place and time and dropped its roles, causes and
+payload. No event is appended with that kind.
 
 ## Snapshot
 

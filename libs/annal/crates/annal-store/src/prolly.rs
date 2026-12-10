@@ -201,6 +201,24 @@ pub fn diff<D: Dir>(dir: &D, a: Hash, b: Hash) -> Res<Vec<Change>> {
 }
 
 /// Opens each node in `open`: leaves go to `leaves`, and the children of the rest are returned to open next.
+/// Every chunk the snapshots at `roots` are made of. Fails if one is missing or is not what its name says.
+pub fn reach<D: Dir>(dir: &D, roots: impl IntoIterator<Item = Hash>) -> Res<BTreeSet<Hash>> {
+    let mut seen = BTreeSet::new();
+    let mut open: Vec<Hash> = roots.into_iter().filter(|root| *root != Hash::ZERO).collect();
+    while let Some(id) = open.pop() {
+        if !seen.insert(id) {
+            continue;
+        }
+        let node = load(dir, &id)?;
+        if node.level > 0 {
+            for (_, value) in &node.entries {
+                open.push(child(value)?);
+            }
+        }
+    }
+    Ok(seen)
+}
+
 fn descend<D: Dir>(dir: &D, open: BTreeSet<Hash>, leaves: &mut BTreeMap<Hash, Vec<Entry>>) -> Res<BTreeSet<Hash>> {
     let mut next = BTreeSet::new();
     for id in open {

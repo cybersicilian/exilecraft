@@ -31,6 +31,8 @@ pub trait Dir {
     fn append(&mut self, name: &str, bytes: &[u8]) -> Res<()>;
     /// File names, sorted.
     fn list(&self) -> Res<Vec<String>>;
+    /// Removes the file; not an error if it is not there.
+    fn remove(&mut self, name: &str) -> Res<()>;
     fn exists(&self, name: &str) -> Res<bool> {
         Ok(self.read(name)?.is_some())
     }
@@ -63,6 +65,11 @@ impl Dir for MemDir {
 
     fn exists(&self, name: &str) -> Res<bool> {
         Ok(self.files.contains_key(name))
+    }
+
+    fn remove(&mut self, name: &str) -> Res<()> {
+        self.files.remove(name);
+        Ok(())
     }
 }
 
@@ -115,6 +122,13 @@ mod fs {
             let mut f = io(OpenOptions::new().create(true).append(true).open(self.root.join(name)))?;
             io(f.write_all(bytes))?;
             io(f.sync_data())
+        }
+
+        fn remove(&mut self, name: &str) -> Res<()> {
+            match fs::remove_file(self.root.join(name)) {
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(StoreError::Io(e.to_string())),
+                _ => Ok(()),
+            }
         }
 
         fn list(&self) -> Res<Vec<String>> {

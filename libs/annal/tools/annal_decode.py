@@ -149,7 +149,10 @@ def read_log(folder, branch=None):
             raise Bad("unknown manifest")
         name = branch or current
         entries, _snapshots = dict(branches["map"])[name]
-        for seg_id, first, count in entries:
+        for entry in entries:
+            seg_id, first, count = entry[:3]
+            # A compacted segment names the chain id it stands for as a fourth field.
+            closes = entry[3] if len(entry) > 3 else seg_id
             buf = (folder / f"seg-{first:016x}-{seg_id.hex()[:16]}").read_bytes()
             if blake3 and blake3(buf).digest() != seg_id:
                 raise Bad(f"segment at {first} does not match its id")
@@ -157,7 +160,7 @@ def read_log(folder, branch=None):
             if prev != head or first != len(rows) or count != len(seg_rows):
                 raise Bad(f"segment at {first} breaks the chain")
             rows += seg_rows
-            head, segments = seg_id, segments + 1
+            head, segments = closes, segments + 1
     tail = folder / f"tail-{name}.wal"
     if tail.exists():
         r = Reader(tail.read_bytes())

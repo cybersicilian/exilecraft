@@ -14,8 +14,13 @@ import ./model.curve as M
 # K6 A torn tail keeps every whole row and loses only the torn one.                               [conformed: a_torn_tail_keeps_every_whole_row]
 # K7 References point backward: no row names a cause at or after itself.                          [conformed: Row::check]
 # K8 Same seed, same bytes, native and WebAssembly.                                               [conformed: U0 fixture digest]
-# Still to state (U1): atomic manifest, snapshot round trip, cull only at zero references,
-# compaction preserves results, branch isolation.
+# K9  Atomic manifest: after a crash at any write, the log opens to every acknowledged row on every branch.  [conformed: ten_thousand_crashes_lose_no_acknowledged_row, crashes_across_branches_keep_every_line_whole]
+# K10 Snapshot round trip: the same entries make the same root however reached; a re-roll's rows fold to the
+#     root the snapshot recorded.                                                                              [conformed: the_same_entries_make_the_same_root_however_reached, a_reroll_restores_the_exact_state_root]
+# K11 Branch isolation: nothing done on one branch changes what another reads.                                [conformed: a_branch_at_any_point_holds_exactly_the_rows_before_it, compaction_culls_only_the_unreferenced_and_changes_nothing_else]
+# K12 Cull only at zero references: a row a later row names as a cause is never culled.                       [conformed: compaction_culls_only_the_unreferenced_and_changes_nothing_else; guarded: Log::audit cites_culled]
+# K13 Compaction preserves results: every row not culled reads back byte for byte, in the same place.         [conformed: same test]
+# K14 A sweep removes only files nothing refers to.                                                           [conformed: a_sweep_removes_only_what_nothing_needs]
 
 law fold_snoc:
   for xs: List<Nat>

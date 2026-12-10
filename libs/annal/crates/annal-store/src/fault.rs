@@ -77,6 +77,13 @@ impl Dir for FaultDir {
     fn list(&self) -> Res<Vec<String>> {
         if self.crashed { Err(Self::down()) } else { self.disk.borrow().list() }
     }
+
+    fn remove(&mut self, name: &str) -> Res<()> {
+        if self.strikes()? {
+            return Err(Self::down());
+        }
+        self.disk.borrow_mut().remove(name)
+    }
 }
 
 #[cfg(test)]
