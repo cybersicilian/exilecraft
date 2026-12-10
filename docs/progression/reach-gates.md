@@ -52,6 +52,17 @@ Only the test is decided here.
   3. *Tech: burn star matter.* Star matter in the foundry's fuel port (`celestech:stellar`), which holds the hearth at
      Starfire. Pyrrhium coils (#448) do the same with no fuel once Pyrrhium is found.
 
+- **Lasting job (#462): the Starfire furnace.** After the Kiln opens, the Mega Foundry takes only Starfire-rung
+  recipes (a recipe's `heat` is Starfire). It alloys the four Reach exotics into the Reach materials: Tensium to
+  spring steel, Fulgurium to charged copper, Prismium to starlit crystal, and Pyrrhium to kiln glass. Star matter
+  in the fuel port holds Starfire; Pyrrhium coils (#448) hold it with the port empty.
+- **No second copy of a recipe.** CelesTech's stellar foundry and forge (Act 9) keep their own Act 9 recipes
+  (stellar alloys from star matter, `celestech:fundicion/*`). A recipe lives in one of the two: Starfire in the Mega
+  Foundry, everything below it in the stellar foundry. A pack check should fail on an output made in both.
+- **Shell:** ports, coils and lining follow the shell rule (#447; roles #449, coils #448); stellar alloy is the coil
+  and lining material. Size stays near 15 blocks across; check its block-entity count against #443 and #324 before
+  the build. The build waits on #2286.
+
 ## The Discharge Tower (the Stormwire, #463)
 
 - **Quantity:** energy (FE) delivered into the capacitor layers, released as one pulse.
