@@ -57,12 +57,15 @@ public final class AlchemyTables {
     /** One effect of the roster. Exactly the mechanisms its JSON names apply. */
     public record EffectSpec(String id, BrewKind kind, int act, double seconds, int charges, int hits, String mobEffect,
                              int amplifierBonus, AttributeSpec attribute, boolean custom, String instant,
-                             double heal, double mana, OnHit onHit, boolean sludge, List<String> ingredients) {}
+                             double heal, double mana, OnHit onHit, boolean sludge, List<String> ingredients,
+                             List<String> wards) {}
 
     private static final Map<String, MapEntry> MAPS = new LinkedHashMap<>();
     private static final Map<String, Ingredient> INGREDIENTS = new LinkedHashMap<>();
     private static final Map<String, Salt> SALTS = new LinkedHashMap<>();
     private static final Map<String, EffectSpec> EFFECTS = new HashMap<>();
+    /** The effects that keep mob effects off their drinker while they last ({@code wards}, #1473). */
+    private static List<EffectSpec> warding = List.of();
     private static final Map<AlchemyFinish, List<String>> FINISHES = new LinkedHashMap<>();
 
     public static final Listener MAPS_LISTENER = new Listener("exile/alchemy_maps", AlchemyTables::loadMaps);
@@ -111,6 +114,9 @@ public final class AlchemyTables {
     public static EffectSpec effect(String id) { return EFFECTS.get(id); }
 
     public static Collection<EffectSpec> effects() { return List.copyOf(EFFECTS.values()); }
+
+    /** The effects whose {@code wards} list mob effects they clear and keep off ({@link WardVerbs}). */
+    public static List<EffectSpec> warding() { return warding; }
 
     public static Salt salt(String id) { return SALTS.get(id); }
 
@@ -259,12 +265,13 @@ public final class AlchemyTables {
                             GsonHelper.getAsBoolean(o, "custom", false),
                             o.has("instant") ? GsonHelper.getAsString(o, "instant") : null,
                             GsonHelper.getAsDouble(o, "heal", 0), GsonHelper.getAsDouble(o, "mana", 0), hit,
-                            GsonHelper.getAsBoolean(o, "sludge", false), strings(o, "ingredients")));
+                            GsonHelper.getAsBoolean(o, "sludge", false), strings(o, "ingredients"), strings(o, "wards")));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad alchemy effects {}: {}", file, ex.getMessage());
             }
         });
+        warding = EFFECTS.values().stream().filter(s -> !s.wards().isEmpty()).toList();
         ExileCore.LOGGER.info("Exile Core: {} alchemy effects", EFFECTS.size());
     }
 

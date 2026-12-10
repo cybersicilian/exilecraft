@@ -16,7 +16,7 @@ Monster Hunter-style large monsters, plus the systems for fighting them:
 - **Elements.** Ice and fire, weak or resistant per part. Monster armor inherits its monster's resistances.
 - **Telegraphed attacks, stagger and stun.** Heavy blows break or bypass shields. Repeated hits stun the player, and
   roars discombobulate. Bleeding, Flarevein (cleared by moving fast or rolling) and Frostvein (no remedy upstream;
-  #1473) all stack.
+  the Frostward draught here, #1473) all stack.
 - **A dodge roll** on its own key.
 - **Seven creatures:**
 
@@ -51,7 +51,11 @@ Monster Hunter-style large monsters, plus the systems for fighting them:
   Arborix cosmetics are pet gear, not player gear, so rule 6 does not apply.
 - **The guidebook is hidden** (rule 4). Monstereology pages go to the Ledger bestiary, and the hunt quests become
   bounties (#1472).
-- **Organs** are prefab cores now, and Alchemy reagents later (#1473).
+- **Organs** are prefab cores, and each keys one Alchemy brew against its own monster's trick (#1473,
+  `alchemy_ingredients/monsterexpansion.json`, `mods/exile-core/tools/alchemy_organs.py`): the Stillear draught
+  (fold: roars don't daze you), Flareward (crop: Flarevein clears and can't take hold), Stoneskin (core: blows don't
+  stun you), Frostward (gland: the same for Frostvein) and the Cloaking draught (gleam core: Monster Expansion's own
+  cloak). The four remedies are `wards` in the effect roster (`WardVerbs`).
 - **The roll is the pack's one dodge** (Ian). Adrenaline's dash folds into it: a full meter makes the next roll an invulnerable burst. It trains Dodging (#1474).
 - **Each anchor spawns its monster once**, persistently. Repeat hunts come from bounties (#1472).
 

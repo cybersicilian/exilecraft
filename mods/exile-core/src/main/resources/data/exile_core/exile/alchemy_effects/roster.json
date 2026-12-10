@@ -2194,6 +2194,69 @@
         "sugar"
       ]
     },
+    "stillear_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "wards": [
+        "monsterexpansion:discombobulated"
+      ],
+      "act": 2,
+      "ingredients": [
+        "vocal_resonance_fold",
+        "meadowsweet",
+        "mercury"
+      ]
+    },
+    "flareward_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "wards": [
+        "monsterexpansion:flarevein"
+      ],
+      "act": 3,
+      "ingredients": [
+        "catalytic_ignition_crop",
+        "rainleaf",
+        "magnetite_dust"
+      ]
+    },
+    "stoneskin_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "wards": [
+        "monsterexpansion:stunned"
+      ],
+      "act": 4,
+      "ingredients": [
+        "bedrock_core",
+        "armadillo_scute",
+        "arsenic"
+      ]
+    },
+    "frostward_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "wards": [
+        "monsterexpansion:frostvein"
+      ],
+      "act": 5,
+      "ingredients": [
+        "deepfreeze_gland",
+        "polar_bear_fat",
+        "shardglass_dust"
+      ]
+    },
+    "cloaking_draught": {
+      "kind": "draught",
+      "seconds": 30,
+      "mob_effect": "monsterexpansion:cloaked",
+      "act": 8,
+      "ingredients": [
+        "rhyza_gleam_core",
+        "nightlace",
+        "magnetite_dust"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

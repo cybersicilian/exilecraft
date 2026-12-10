@@ -666,6 +666,15 @@
       "xp": 9
     },
     {
+      "id": "stillear_draught",
+      "kind": "draught",
+      "x": -4.91,
+      "y": 3.8,
+      "z": -4.5,
+      "radius": 1.5,
+      "xp": 12
+    },
+    {
       "id": "life_flask_3",
       "kind": "flask",
       "x": 3.42,
@@ -1042,6 +1051,42 @@
       "z": -3.5,
       "radius": 1.5,
       "xp": 21
+    },
+    {
+      "id": "flareward_draught",
+      "kind": "draught",
+      "x": -5.26,
+      "y": 5.31,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 15
+    },
+    {
+      "id": "stoneskin_draught",
+      "kind": "draught",
+      "x": 0.69,
+      "y": -5.5,
+      "z": -3.0,
+      "radius": 1.5,
+      "xp": 18
+    },
+    {
+      "id": "frostward_draught",
+      "kind": "draught",
+      "x": -4.77,
+      "y": 5.77,
+      "z": 3.0,
+      "radius": 1.5,
+      "xp": 21
+    },
+    {
+      "id": "cloaking_draught",
+      "kind": "draught",
+      "x": 6.75,
+      "y": 4.38,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 30
     }
   ],
   "curdles": [

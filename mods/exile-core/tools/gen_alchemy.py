@@ -22,6 +22,7 @@ import alchemy_more  # noqa: E402  the second wave of brews and the extra bases
 import alchemy_hexalia  # noqa: E402  Hexalia's herbs and its brews' effects (wave 1201-c)
 import alchemy_place  # noqa: E402  3D placement and the route checks
 import alchemy_reagents  # noqa: E402  a brew for every Act 0-2 reagent (#2190)
+import alchemy_organs  # noqa: E402  Monster Expansion's rare organs and their remedies (#1473)
 
 OUT = sys.argv[1]  # mods/exile-core/src/main/resources
 DATA = os.path.join(OUT, "data/exile_core/exile")
@@ -294,6 +295,8 @@ SETTLED = set(E)  # every node placed before the Hexalia wave keeps its spot; th
 alchemy_hexalia.add(eff, ING, set(E))
 HEXALIA = set(E)  # the Hexalia wave keeps its spots too; the reagent wave (#2190) settles around it
 alchemy_reagents.add(eff, ING, set(E))
+REAGENTS = set(E)  # the reagent wave keeps its spots too; the organ wave (#1473) settles around it
+alchemy_organs.add(eff, ING, set(E))
 BASES = alchemy_more.BASES
 
 # ---------------------------------------------------------------- positions (in 3D; alchemy_place.py)
@@ -407,7 +410,7 @@ def curdles_for(m):
 
 
 pos, chosen = {}, {}
-order = sorted(E, key=lambda i: (i not in SETTLED, i not in HEXALIA, E[i]["act"], list(E).index(i)))
+order = sorted(E, key=lambda i: (i not in SETTLED, i not in HEXALIA, i not in REAGENTS, E[i]["act"], list(E).index(i)))
 groups = {"inner": [i for i in order if map_of(i) in ("water", "tincture", "resonant")],
           "oil": [i for i in order if map_of(i) == "oil"], **{b: [i for i in order if map_of(i) == b] for b in BASES}}
 for ids in groups.values():
@@ -533,7 +536,7 @@ for i in E:
 
 ings = {}
 for i, (items, legs, el, name) in ING.items():
-    if i in alchemy_reagents.SIDE:  # defined by its own side file in alchemy_ingredients/
+    if i in alchemy_reagents.SIDE or i in alchemy_organs.INGREDIENTS:  # defined by its own side file
         continue
     o = dict(items=items, path=roster_path(i))
     if el:
@@ -548,6 +551,9 @@ write("alchemy_ingredients/roster.json", dict(
         "saltpeter": dict(items=["#c:dusts/saltpeter"], degrees=45),
         "alum": dict(items=["exile_core:alum"], degrees=-45),
     }))
+
+write(alchemy_organs.SIDE_FILE, dict(_comment=alchemy_organs.COMMENT, ingredients={
+    i: dict(items=ING[i][0], path=roster_path(i)) for i in alchemy_organs.INGREDIENTS}))
 
 effects = {}
 for i, e in E.items():

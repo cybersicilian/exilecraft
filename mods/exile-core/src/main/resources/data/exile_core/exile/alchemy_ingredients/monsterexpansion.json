@@ -1,0 +1,80 @@
+{
+  "_comment": "Monster Expansion's rare organs on the Alchemy map (#1473), by mods/exile-core/tools/gen_alchemy.py (alchemy_organs.py): each keys one brew against its monster's own trick.",
+  "ingredients": {
+    "vocal_resonance_fold": {
+      "items": [
+        "monsterexpansion:vocal_resonance_fold"
+      ],
+      "path": [
+        [
+          -1,
+          1
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    "catalytic_ignition_crop": {
+      "items": [
+        "monsterexpansion:catalytic_ignition_crop"
+      ],
+      "path": [
+        [
+          -2,
+          -1
+        ],
+        [
+          -0.5,
+          -1
+        ]
+      ]
+    },
+    "bedrock_core": {
+      "items": [
+        "monsterexpansion:bedrock_core"
+      ],
+      "path": [
+        [
+          0.5,
+          -1.5
+        ],
+        [
+          0,
+          -1.5
+        ]
+      ]
+    },
+    "deepfreeze_gland": {
+      "items": [
+        "monsterexpansion:deepfreeze_gland"
+      ],
+      "path": [
+        [
+          -1.5,
+          2
+        ],
+        [
+          -0.5,
+          1
+        ]
+      ]
+    },
+    "rhyza_gleam_core": {
+      "items": [
+        "monsterexpansion:rhyza_gleam_core"
+      ],
+      "path": [
+        [
+          1.5,
+          1.5
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  }
+}
