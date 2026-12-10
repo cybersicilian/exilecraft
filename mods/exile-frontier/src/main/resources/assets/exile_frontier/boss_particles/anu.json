@@ -1,0 +1,53 @@
+{
+ "_doc": "Anu's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): sunlight off his disc gathering into the Sun Bolt, the feather of Ma'at drifting down, grave ash with a soul fleck in it shed off his wrappings and thrown up in the Ash of Ages, and embalming resin stringing off the Canopic heart. Each is exile_frontier:anu/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/anu/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/anu.particles.txt and written by tools/textures/boss_particles.py. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": [
+  "anu"
+ ],
+ "particles": {
+  "sun_bolt": {
+   "_doc": "A mote of the disc's light: a gold star that swells, flashes soul-teal at its heart and closes. It gathers on the disc in the wind-up and streams along the bolt.",
+   "frames": 4,
+   "pick": "age",
+   "life": [10, 18],
+   "size": [0.1, 0.2],
+   "alpha": [1, 1, 0.8, 0],
+   "gravity": 0.0,
+   "friction": 0.9,
+   "glow": true,
+   "far": true
+  },
+  "feather_down": {
+   "_doc": "The feather of Ma'at: a white plume that rocks as it falls, slowly, as a feather does. It drops over a player set on the scale and off the pans as they settle.",
+   "frames": 2,
+   "pick": "random",
+   "life": [40, 70],
+   "size": [0.12, 0.18],
+   "alpha": [1, 1, 1, 0],
+   "gravity": 0.002,
+   "friction": 0.92,
+   "far": true
+  },
+  "soul_ash": {
+   "_doc": "Grave ash off his wrappings, some flakes with a soul fleck in them: it trails his hem, rises in the Ash of Ages' rings and sinks where he sinks.",
+   "frames": 3,
+   "pick": "random",
+   "life": [20, 40],
+   "size": [0.08, 0.14],
+   "alpha": [0.9, 0.9, 0.6, 0],
+   "gravity": -0.002,
+   "friction": 0.94,
+   "far": true
+  },
+  "resin_thread": {
+   "_doc": "Embalming resin stringing off the heart: an amber drip that stretches and falls.",
+   "frames": 3,
+   "pick": "age",
+   "life": [14, 22],
+   "size": [0.06, 0.1],
+   "alpha": [1, 1, 1, 0.6],
+   "gravity": 0.02,
+   "friction": 0.98,
+   "collide": true
+  }
+ }
+}

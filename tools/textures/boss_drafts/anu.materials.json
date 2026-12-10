@@ -1,0 +1,397 @@
+{
+ "body": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching",
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "ribs": {
+  "material": "bone",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "shroud": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching",
+   "soot"
+  ]
+ },
+ "shroud_tip": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching",
+   "soot"
+  ]
+ },
+ "shroud_tatters": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "soot"
+  ]
+ },
+ "shroud_tip_tatters": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "soot"
+  ]
+ },
+ "neck": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching"
+  ],
+  "cracks": "wound"
+ },
+ "face": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped",
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "face_eyes": {
+  "material": "soul_glow",
+  "finish": [
+   "glow"
+  ]
+ },
+ "mask": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped",
+   "rivets"
+  ]
+ },
+ "nostrils": {
+  "material": "ink",
+  "finish": []
+ },
+ "mask_eyes": {
+  "material": "soul_glow",
+  "finish": [
+   "glow"
+  ]
+ },
+ "tusk_l": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "tusk_r": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "lappets": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "soot"
+  ]
+ },
+ "lappet_l": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "soot"
+  ]
+ },
+ "lappet_stripes_l": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "lappet_r": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "soot"
+  ]
+ },
+ "lappet_stripes_r": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "lappet_back": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "soot"
+  ]
+ },
+ "lappet_back_stripes": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "disc": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "beam": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped",
+   "rivets",
+   "soot"
+  ]
+ },
+ "finial_l": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped",
+   "rivets"
+  ]
+ },
+ "finial_r": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped",
+   "rivets"
+  ]
+ },
+ "chain_l": {
+  "material": "gold",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "chain_r": {
+  "material": "gold",
+  "finish": [
+   "chipped"
+  ]
+ },
+ "pan_l": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped",
+   "rivets",
+   "soot"
+  ]
+ },
+ "pan_r": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped",
+   "rivets",
+   "soot"
+  ]
+ },
+ "heart": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching"
+  ]
+ },
+ "heart_resin": {
+  "material": "rope",
+  "finish": [
+   "seams"
+  ]
+ },
+ "heart_glow": {
+  "material": "soul_glow",
+  "finish": [
+   "glow"
+  ]
+ },
+ "feather": {
+  "material": "linen",
+  "finish": [
+   "seams"
+  ]
+ },
+ "feather_quill": {
+  "material": "mummy_hide",
+  "finish": []
+ },
+ "arm_l": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching",
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "arm_r": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching",
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "forearm_l": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching",
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "forearm_r": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching",
+   "soot"
+  ],
+  "cracks": "wound"
+ },
+ "wrist_l": {
+  "material": "beaten_gold",
+  "finish": [
+   "rivets",
+   "chipped"
+  ]
+ },
+ "wrist_r": {
+  "material": "beaten_gold",
+  "finish": [
+   "rivets",
+   "chipped"
+  ]
+ },
+ "hand_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "hand_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "nails_l": {
+  "material": "ink",
+  "finish": []
+ },
+ "finger_0_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_0_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_1_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_1_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_2_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_2_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_3_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "finger_3_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "thumb_l": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "thumb_r": {
+  "material": "mummy_hide",
+  "finish": [
+   "chipped"
+  ],
+  "cracks": "wound"
+ },
+ "nails_r": {
+  "material": "ink",
+  "finish": []
+ },
+ "rib_hollow": {
+  "material": "ink",
+  "finish": []
+ },
+ "head": {
+  "material": "tar_linen",
+  "finish": [
+   "seams",
+   "stitching"
+  ]
+ },
+ "disc_rim": {
+  "material": "beaten_gold",
+  "finish": [
+   "chipped",
+   "soot",
+   "rivets"
+  ]
+ },
+ "disc_boss": {
+  "material": "gold",
+  "finish": [
+   "chipped"
+  ]
+ }
+}
