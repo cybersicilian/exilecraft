@@ -14,6 +14,8 @@ import com.cybersicilian.exile_core.alchemy.AlchemyComponents;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.alchemy.AlchemyTables;
+import com.cybersicilian.exile_core.alchemy.client.SchemeChart;
+import com.cybersicilian.exile_core.alchemy.client.SchemeSheet;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.Things;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -27,8 +29,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Alchemy (Alchemy tab): one page per effect on each base's map, drawn on the same chart paper the cauldron's
- * scheme uses, with the effect inked where it sits and the route its key ingredients take from the centre. The clay
+ * Alchemy (Alchemy tab): one page per effect on each base's map, drawn as the cauldron's scheme is (#2108): the drawn
+ * sheet ({@link SchemeSheet}: parchment, rim, fog), curdle blots at their nearest drawn size, a brass pin for each other
+ * effect on the map, the effect's medallion where it sits, and the route its key ingredients take from the centre in
+ * ink, ending in the scheme's cross; all at their own size in whole pixels ({@link SchemeChart}). The clay
  * cauldron reaches only the water map's middle (its {@link AlchemistCauldronBlock#CLAY} vessel), so a page names
  * which cauldrons can brew it. Finishes, added at the Alchemy bench, get a page each.
  */
@@ -36,10 +40,8 @@ final class AlchemyPages {
     private AlchemyPages() {}
 
     private static final String DIR = "textures/alchemy/";
-    private static final ResourceLocation PAPER = Paper.id(DIR + "chart_paper.png");
-    private static final ResourceLocation BLOT = Paper.id(DIR + "curdle.png");
-    private static final ResourceLocation NIB = Paper.id(DIR + "nib.png");
-    private static final int CHART = 64;
+    /** The chart's side, and its effect medallion's (drawn at its own size, never scaled). */
+    private static final int CHART = 64, ICON = 16;
 
     /** A brewed effect on one map. */
     static final class Brew extends Page {
@@ -50,6 +52,8 @@ final class AlchemyPages {
         private final Things base;
         private final Things output;
         private final boolean clay;
+        /** Map units clear of fog: out past the route and the effect, so what the page is about shows. */
+        private final double clear;
         private final Component name, vessel;
         private static final int LINE = 150 - (CHART + 10) - 4;
 
@@ -71,6 +75,9 @@ final class AlchemyPages {
                     route.add(at);
                 }
             }
+            double reach = node.pos().flat().length() + node.catchRadius();
+            for (Vec2 q : route) reach = Math.max(reach, q.length());
+            this.clear = reach + node.catchRadius();
             AlchemistCauldronBlock.Vessel v = AlchemistCauldronBlock.CLAY;
             this.clay = v.bases().contains(map.map().base()) && node.pos().flat().length() <= v.reach();
             this.output = brew(map.map().id(), node, spec);
@@ -104,41 +111,42 @@ final class AlchemyPages {
         }
 
         private void chart(GuiGraphics g) {
+            AlchemyMap m = map.map();
+            int radius = SchemeChart.radiusFor(CHART);
+            float k = (float) (radius / Math.max(1e-3, m.outerRadius()));
+            SchemeChart.Plot p = new SchemeChart.Plot(CHART / 2, CHART / 2, k);
             RenderSystem.enableBlend();
-            g.blit(PAPER, 0, 0, CHART, CHART, 0f, 0f, 128, 128, 128, 128);
-            ResourceLocation wash = Paper.id(DIR + "chart_wash_" + map.map().base() + ".png");
-            if (Minecraft.getInstance().getResourceManager().getResource(wash).isPresent()) {
-                g.blit(wash, 0, 0, CHART, CHART, 0f, 0f, 128, 128, 128, 128);
+            SchemeSheet.draw(g, 0, 0, radius, Math.min(radius, Math.round((float) clear * k)),
+                    m.outerRadius() > m.innerRadius() + 0.01 ? Math.round((float) m.innerRadius() * k) : 0);
+            for (AlchemyMap.Curdle cu : m.curdles()) {
+                SchemeChart.blot(g, p.x((float) cu.centre().x()), p.y((float) cu.centre().y()), Math.round((float) cu.radius() * 2 * k));
             }
-            float r = CHART / 2f - 2, c = CHART / 2f;
-            float scale = (float) (r / Math.max(1e-3, map.map().outerRadius()));
-            for (AlchemyMap.Curdle cu : map.map().curdles()) {
-                int size = Math.max(4, Math.round((float) cu.radius() * scale * 2));
-                blit(g, BLOT, c + (float) cu.centre().x() * scale, c - (float) cu.centre().y() * scale, size);
+            for (AlchemyMap.Node other : m.nodes()) {   // the map's other effects: something there, not what
+                if (!other.id().equals(node.id())) {
+                    SchemeChart.mark(g, SchemeChart.PIN, p.x((float) other.pos().x()), p.y((float) other.pos().y()), SchemeChart.PIN_SIZE);
+                }
             }
             // the clay cauldron's reach, pencilled in on the water map
             AlchemistCauldronBlock.Vessel v = AlchemistCauldronBlock.CLAY;
-            if (v.bases().contains(map.map().base())) circle(g, c, c, (float) v.reach() * scale, 0x603B2414);
-            // the route from the centre, in ink, with the nib at its end
+            if (v.bases().contains(m.base())) SchemeChart.ring(g, p.cx(), p.cy(), Math.round((float) v.reach() * k), SchemeChart.INK_FAINT, 2);
+            // the route from the centre in ink, as the scheme queues a path
             for (int i = 1; i < route.size(); i++) {
                 Vec2 a = route.get(i - 1), b = route.get(i);
-                line(g, c + (float) a.x() * scale, c - (float) a.y() * scale, c + (float) b.x() * scale, c - (float) b.y() * scale, 0xFF3B2414);
+                SchemeChart.line(g, p.x((float) a.x()), p.y((float) a.y()), p.x((float) b.x()), p.y((float) b.y()),
+                        (x, y) -> SchemeChart.INK, 1);
             }
-            if (route.size() > 1) {
-                Vec2 end = route.get(route.size() - 1);
-                blit(g, NIB, c + (float) end.x() * scale, c - (float) end.y() * scale, 5);
-                // where the keys stop short of the node, the rest is steering with herbs: pencilled in (#1219)
-                Vec2 at = node.pos().flat();
-                if (end.distance(at) > node.catchRadius()) {
-                    dashed(g, c + (float) end.x() * scale, c - (float) end.y() * scale, c + (float) at.x() * scale,
-                            c - (float) at.y() * scale, 0x803B2414);
-                }
+            Vec2 end = route.get(route.size() - 1), at = node.pos().flat();
+            // where the keys stop short of the node, the rest is steering with herbs: pencilled in (#1219)
+            if (route.size() > 1 && end.distance(at) > node.catchRadius()) {
+                SchemeChart.line(g, p.x((float) end.x()), p.y((float) end.y()), p.x((float) at.x()), p.y((float) at.y()),
+                        (x, y) -> SchemeChart.INK_FAINT, 2);
             }
             ResourceLocation icon = Paper.id(DIR + "effect/" + node.id() + ".png");
             if (Minecraft.getInstance().getResourceManager().getResource(icon).isEmpty()) {
                 icon = Paper.id(DIR + "frame_" + node.kind().id() + ".png");
             }
-            blit(g, icon, c + (float) node.pos().x() * scale, c - (float) node.pos().y() * scale, 8);
+            SchemeChart.mark(g, icon, p.x((float) at.x()), p.y((float) at.y()), ICON);
+            if (route.size() > 1) SchemeChart.mark(g, SchemeChart.CROSS, p.x((float) end.x()), p.y((float) end.y()), SchemeChart.CROSS_SIZE);
             RenderSystem.disableBlend();
         }
     }
@@ -275,10 +283,6 @@ final class AlchemyPages {
         return Things.of(stack);
     }
 
-    private static void blit(GuiGraphics g, ResourceLocation tex, float x, float y, int size) {
-        g.blit(tex, Math.round(x - size / 2f), Math.round(y - size / 2f), size, size, 0f, 0f, 16, 16, 16, 16);
-    }
-
     private static void circle(GuiGraphics g, float cx, float cy, float r, int argb) {
         int steps = Math.max(24, Math.round(r * 2.2f));
         for (int i = 0; i < steps; i += 2) {
@@ -290,14 +294,6 @@ final class AlchemyPages {
     private static void line(GuiGraphics g, float ax, float ay, float bx, float by, int argb) {
         int steps = Math.max(1, Math.round((float) Math.hypot(bx - ax, by - ay)));
         for (int i = 0; i <= steps; i++) {
-            float t = i / (float) steps;
-            dot(g, ax + (bx - ax) * t, ay + (by - ay) * t, argb);
-        }
-    }
-
-    private static void dashed(GuiGraphics g, float ax, float ay, float bx, float by, int argb) {
-        int steps = Math.max(1, Math.round((float) Math.hypot(bx - ax, by - ay)));
-        for (int i = 0; i <= steps; i += 2) {
             float t = i / (float) steps;
             dot(g, ax + (bx - ax) * t, ay + (by - ay) * t, argb);
         }

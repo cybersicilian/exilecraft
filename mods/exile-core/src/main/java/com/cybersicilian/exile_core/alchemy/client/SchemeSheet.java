@@ -6,7 +6,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -18,11 +20,14 @@ import net.minecraft.resources.ResourceLocation;
  * I would expect in my UI"; mock-up {@code docs/media/gui/alchemy-scheme/scheme-fine.png}, art from
  * {@code tools/gui/alchemy_scheme/}): the parchment cut to size (corners kept, edges and middle tiled, never stretched), the
  * fog outside what you've learned as one bank of chart clouds with a single puffy edge toward the clear, the map's rim
- * as a double ring with a tick every 15 degrees, and the compass rose in the corner. It changes only with the window and
- * the fog, so it is baked into one texture and drawn as one quad.
+ * as a double ring with a tick every 15 degrees, and the compass rose in the corner (on a sheet big enough for it). It
+ * changes only with the window and the fog, so each size and fog is baked into one texture and drawn as one quad; the
+ * last few are kept, so the cauldron's scheme and the Ledger's brew charts (#2108) each keep their own.
  */
-final class SchemeSheet {
-    private static final ResourceLocation BASE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy_scheme_sheet");
+public final class SchemeSheet {
+    private static final String BASE = "alchemy_scheme_sheet/";
+    /** Baked sheets kept at once: the cauldron's, and a Ledger screen's worth of brew charts. */
+    private static final int KEEP = 12;
     private static final String ART = "textures/alchemy/scheme/";
     private static final String[] CLOUDS = {"cloud_wide", "cloud_round", "cloud_low"};
     /** Paper kept whole at each corner of the drawn sheet; the rest tiles. */
@@ -30,21 +35,37 @@ final class SchemeSheet {
     /** Cloud spacing, and how far past the clear they start (their puffs spill back over it). */
     private static final int STEP = 15, SPILL = 9, WASHED = 14;
     private static final int WASH = 0xFFBEC1C4, EDGE = 0xFF6F7378, RIM_OUTER = 0x783B2414, TICK = 0xA03B2414;
-    private static int bakedRadius = -1, bakedClear = -1, bakedInner = -1;
+    private record Key(int radius, int clear, int inner) {}
+
+    private static final Map<Key, ResourceLocation> BAKED = new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Key, ResourceLocation> eldest) {
+            if (size() <= KEEP) return false;
+            Minecraft.getInstance().getTextureManager().release(eldest.getValue());
+            return true;
+        }
+    };
 
     private SchemeSheet() {}
 
-    /** The sheet, top-left at x0, y0. */
-    static void draw(GuiGraphics g, int x0, int y0, int radius, int clear, int inner) {
-        if (radius != bakedRadius || clear != bakedClear || inner != bakedInner) bake(radius, clear, inner);
+    /**
+     * The sheet, top-left at x0, y0: a rim of {@code radius} GUI pixels, clear of fog out to {@code clear} (the rim's
+     * radius or more for none), and the inner map's dashed ring at {@code inner} (0 for none).
+     */
+    public static void draw(GuiGraphics g, int x0, int y0, int radius, int clear, int inner) {
+        ResourceLocation tex = BAKED.computeIfAbsent(new Key(radius, Math.max(0, clear), Math.max(0, inner)), SchemeSheet::bake);
         int s = SchemeChart.size(radius);
-        g.blit(BASE, x0, y0, 0f, 0f, s, s, s, s);
+        g.blit(tex, x0, y0, 0f, 0f, s, s, s, s);
     }
 
-    /** Forget the baked sheet, so a resource reload draws it again from the new art. */
-    static void invalidate() { bakedRadius = -1; }
+    /** Forget the baked sheets, so a resource reload draws them again from the new art. */
+    static void invalidate() {
+        for (ResourceLocation tex : BAKED.values()) Minecraft.getInstance().getTextureManager().release(tex);
+        BAKED.clear();
+    }
 
-    private static void bake(int radius, int clear, int inner) {
+    private static ResourceLocation bake(Key key) {
+        int radius = key.radius(), clear = key.clear(), inner = key.inner();
         int size = SchemeChart.size(radius), c = size / 2;
         NativeImage img = new NativeImage(NativeImage.Format.RGBA, size, size, true);
         try (NativeImage paper = read("paper")) {
@@ -61,12 +82,11 @@ final class SchemeSheet {
             }
         }
         try (NativeImage rose = read("compass")) {
-            if (rose != null) stamp(img, rose, 4, 4);
+            if (rose != null && size >= 4 * rose.getWidth()) stamp(img, rose, 4, 4);   // a Ledger chart has no room for it
         }
-        Minecraft.getInstance().getTextureManager().register(BASE, new DynamicTexture(img));   // closes the last one
-        bakedRadius = radius;
-        bakedClear = clear;
-        bakedInner = inner;
+        ResourceLocation tex = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, BASE + radius + "_" + clear + "_" + inner);
+        Minecraft.getInstance().getTextureManager().register(tex, new DynamicTexture(img));
+        return tex;
     }
 
     /**

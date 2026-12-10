@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Alchemy art: the brine, milk and gravewater chart washes (#719) and every effect's icon (#719, #1066).
+"""Alchemy art: every effect's icon (#719, #1066). The chart washes it once drew are gone with the old chart paper:
+the Ledger's brew charts draw the scheme's own sheet (#2108, alchemy/client/SchemeSheet).
 
 The chart set (textures/alchemy/, c2e57938) is ink on parchment. An effect icon is its kind's frame
 (frame_draught/flask/coating.png, kept as drawn) with a 7x6 pictogram inked in the middle, one per effect, saying
 what it does (a stair for goatstep, an anchor for the anchor draught). A tiered effect (life and mana flasks, the
 fortune draught) shares its pictogram across tiers and counts its tier in pips beneath it. Every roster effect has
-an icon from here, and no two effects share one (the script exits 1 otherwise). A wash is the base's liquid soaked into the
-paper: a translucent disc (alpha 33, as the four first washes) that darkens toward its tide line, mottled, never
-an outline. Gravewater's stain gathers in the north, where its curdles sit.
+an icon from here, and no two effects share one (the script exits 1 otherwise).
 
     python3 tools/textures/alchemy_chart.py                   # write what is missing or ours
-    python3 tools/textures/alchemy_chart.py --sheet <png>     # also a sheet of every icon at 5x and the washes
+    python3 tools/textures/alchemy_chart.py --sheet <png>     # also a sheet of every icon at 5x
     python3 tools/textures/alchemy_chart.py --check           # exit 1 if any output is stale
 """
 from __future__ import annotations
@@ -208,48 +207,11 @@ def effect_icons(roster: dict) -> dict[str, Image.Image]:
     return out
 
 
-# ---------------------------------------------------------------- washes
-
-WASHES: dict[str, dict] = {
-    "brine": {"centre": (206, 226, 220), "rim": (104, 138, 132), "seed": 7191, "salt": True},
-    "milk": {"centre": (255, 252, 238), "rim": (222, 210, 182), "seed": 7192},
-    "gravewater": {"centre": (204, 208, 192), "rim": (92, 98, 84), "seed": 7193, "north": True},
-}
-SIZE, RADIUS, ALPHA = 128, 58.0, 33
-
-
-def blur(f: np.ndarray, passes: int) -> np.ndarray:
-    for _ in range(passes):
-        f = (f * 2 + np.roll(f, 1, 0) + np.roll(f, -1, 0) + np.roll(f, 1, 1) + np.roll(f, -1, 1)) / 6
-    return f
-
-
-def wash(centre: tuple[int, int, int], rim: tuple[int, int, int], seed: int, salt: bool = False,
-         north: bool = False) -> Image.Image:
-    yy, xx = np.mgrid[0:SIZE, 0:SIZE] + 0.5
-    rng = np.random.default_rng(seed)
-    wob = blur(rng.random((SIZE, SIZE)), 6) - 0.5
-    r = np.hypot(xx - SIZE / 2, yy - SIZE / 2) + wob * 6
-    t = np.clip((r - 28) / (RADIUS - 28), 0, 1) ** 2  # pale in the middle, darkening to the tide line
-    if north:  # the stain gathers where the curdles sit
-        t = np.clip(t + np.clip((SIZE / 2 - yy) / SIZE, 0, 1) * 0.5, 0, 1)
-    t = np.clip(t + blur(rng.random((SIZE, SIZE)), 3) * 0.25 - 0.125, 0, 1)  # mottling
-    rgb = np.array(centre)[None, None] * (1 - t[..., None]) + np.array(rim)[None, None] * t[..., None]
-    alpha = np.where(r <= RADIUS, ALPHA, np.clip(ALPHA * (RADIUS + 3 - r) / 3, 0, ALPHA))
-    if salt:  # salt crusted at the tide line, a few white grains
-        grains = (rng.random((SIZE, SIZE)) < 0.05) & (r > RADIUS - 6) & (r <= RADIUS)
-        rgb[grains] = (246, 244, 236)
-    out = np.dstack([np.round(rgb), np.round(alpha)]).astype(np.uint8)
-    return Image.fromarray(out, "RGBA")
-
-
 # ---------------------------------------------------------------- build
 
 def outputs() -> dict[str, Image.Image]:
     roster = json.loads(ROSTER.read_text())["effects"]
-    out = {f"effect/{k}.png": im for k, im in effect_icons(roster).items()}
-    out.update({f"chart_wash_{b}.png": wash(**spec) for b, spec in WASHES.items()})
-    return out
+    return {f"effect/{k}.png": im for k, im in effect_icons(roster).items()}
 
 
 def png(im: Image.Image) -> bytes:
@@ -260,20 +222,14 @@ def png(im: Image.Image) -> bytes:
 
 def sheet(imgs: dict[str, Image.Image], path: Path) -> None:
     icons = [(n, im) for n, im in imgs.items() if n.startswith("effect/")]
-    washes = [im for n, im in imgs.items() if n.startswith("chart_wash")]
     cell, cols = 16 * 5 + 6, 12
     rows = (len(icons) + cols - 1) // cols
-    out = Image.new("RGBA", (cols * cell, rows * (cell + 10) + 140), (244, 227, 180, 255))
+    out = Image.new("RGBA", (cols * cell, rows * (cell + 10)), (244, 227, 180, 255))
     d = ImageDraw.Draw(out)
     for i, (n, im) in enumerate(icons):
         x, y = (i % cols) * cell, (i // cols) * (cell + 10)
         out.alpha_composite(im.resize((80, 80), Image.NEAREST), (x + 3, y + 3))
         d.text((x + 2, y + cell - 1), n[7:-4][:14], fill=(79, 49, 34, 255))
-    paper = Image.open(ALC / "chart_paper.png").convert("RGBA")
-    for i, w in enumerate(washes):
-        p = paper.copy()
-        p.alpha_composite(w)
-        out.paste(p, (8 + i * 136, rows * (cell + 10) + 6))
     out.save(path)
 
 

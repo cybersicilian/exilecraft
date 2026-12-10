@@ -21,7 +21,10 @@ in my UI"; shown the drawn mock-up ([scheme-fine.png](media/gui/alchemy-scheme/s
 | Depth | glass tube with a brass band at the target's depth and an ember bead for the brew | `SchemeDepth` |
 | Tool strip | under the sheet, a slot per thing the pot takes as its own item (fire, an ingredient, a salt, paddle, ladle, bellows, the vessel this brew needs, paper); greyed when it would do nothing, brass frame on what you hold, pulsing ember frame on the next step, one plain line saying what the held thing does or what to pick up | `SchemeTools` |
 
-The Ledger draws the same effect icons.
+The Ledger's brew pages draw the same map in the same art (#2108, `recipes/page/AlchemyPages`): a 64 px sheet from
+`SchemeSheet` (no compass at that size), clear out past the brew's route and its effect, curdle blots, a pin for each
+other effect, the effect's medallion, and the route in ink ending in the cross. The old chart paper, washes, blot and nib
+textures are gone.
 
 **Size and place** (Ian, 2026-12-06: "a bit small and needs to be made more usable"): the scheme stands at the right,
 centred on the screen's height, about two thirds of it tall. It is zoomed by a whole number of screen pixels per chart
@@ -66,5 +69,4 @@ fear face (too close to a famous painting).
 
 ## Open
 
-- Ledger pages in the same drawn look: [#2108](https://github.com/cybersicilian/exilecraft/issues/2108).
 - Not yet seen in a client; fog density and icon scale want a look by eye.

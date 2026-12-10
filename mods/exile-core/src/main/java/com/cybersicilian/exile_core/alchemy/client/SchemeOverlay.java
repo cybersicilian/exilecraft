@@ -45,19 +45,12 @@ public final class SchemeOverlay {
     public static final ResourceLocation LAYER = id("alchemy_scheme");
     private static final String DIR = "textures/alchemy/";
     private static final ResourceLocation SEAL = id(DIR + "seal_small.png"), TAG = id(DIR + "scheme/tag.png");
-    private static final ResourceLocation PIN = id(DIR + "scheme/pin.png"), CROSS = id(DIR + "scheme/cross.png");
-    /** Curdle blots, drawn at these sizes; each curdle takes the nearest to its true one. */
-    private static final int[] BLOTS = {6, 8, 10, 12, 14, 16, 20, 24, 28, 32};
-    private static final ResourceLocation[] BLOT = new ResourceLocation[BLOTS.length];
-    static {
-        for (int i = 0; i < BLOTS.length; i++) BLOT[i] = id(DIR + "scheme/curdle_" + BLOTS[i] + ".png");
-    }
     /** Brew kinds in ordinal order, then the blank mark for a node still in fog. */
     private static final String[] KINDS = {"flask", "draught", "coating", "unknown"};
     private static final int ICON = 16, SLUDGE = 0xFF6A3A1A, ASH = 0xFF9A8A6E, ASH_LIT = 0xFFB8AA8E;
     /** The tag sprite (tools/gui/alchemy_scheme/fit.py): its size and the deckled end kept whole each side. */
     static final int TAG_H = 18;
-    private static final int TAG_W = 40, TAG_END = 6, PIN_SIZE = 4, CROSS_SIZE = 7;
+    private static final int TAG_W = 40, TAG_END = 6;
     /** The chart's room: share of the screen's height and width, radius bounds in chart pixels, and the margin. */
     private static final double ROOM_H = 0.66, ROOM_W = 0.42;
     private static final int MIN_R = 80, MAX_R = 140, MARGIN = 6;
@@ -182,7 +175,7 @@ public final class SchemeOverlay {
                 ghost[0] = SchemeHand.draw(g, v, p, curdles, mc.player);
             }
         });
-        if (queued[0]) g.blit(CROSS, end[0] - CROSS_SIZE / 2, end[1] - CROSS_SIZE / 2, 0f, 0f, CROSS_SIZE, CROSS_SIZE, CROSS_SIZE, CROSS_SIZE);
+        if (queued[0]) SchemeChart.mark(g, SchemeChart.CROSS, end[0], end[1], SchemeChart.CROSS_SIZE);
         icons(g, v, p, remembered, steering);
         return new Brew(label, labelKind, steerZ, ghost[0]);
     }
@@ -237,12 +230,9 @@ public final class SchemeOverlay {
     private static void curdles(GuiGraphics g, CauldronView v, SchemeChart.Plot p) {
         int[] c = v.curdles();
         for (int i = 0; i + CauldronView.CURDLE - 1 < c.length; i += CauldronView.CURDLE) {
-            int across = Math.round(2 * c[i + 3] / 100f * p.k()), b = 0;
-            for (int j = 1; j < BLOTS.length; j++) if (Math.abs(BLOTS[j] - across) < Math.abs(BLOTS[b] - across)) b = j;
-            int n = BLOTS[b];
             boolean live = c[i + 4] != 0;
             if (!live) RenderSystem.setShaderColor(1f, 1f, 1f, 0.35f);
-            g.blit(BLOT[b], p.x(c[i] / 100f) - n / 2, p.y(c[i + 1] / 100f) - n / 2, 0f, 0f, n, n, n, n);
+            SchemeChart.blot(g, p.x(c[i] / 100f), p.y(c[i + 1] / 100f), Math.round(2 * c[i + 3] / 100f * p.k()));
             if (!live) RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         }
     }
@@ -265,8 +255,7 @@ public final class SchemeOverlay {
         String[] ids = v.nodeIds();
         for (int i = 0, k = 0; i + CauldronView.NODE - 1 < n.length; i += CauldronView.NODE, k++) {
             if (k < ids.length && !ids[k].isEmpty()) continue;
-            g.blit(PIN, p.x(n[i] / 100f) - PIN_SIZE / 2, p.y(n[i + 1] / 100f) - PIN_SIZE / 2, 0f, 0f,
-                    PIN_SIZE, PIN_SIZE, PIN_SIZE, PIN_SIZE);
+            SchemeChart.mark(g, SchemeChart.PIN, p.x(n[i] / 100f), p.y(n[i + 1] / 100f), SchemeChart.PIN_SIZE);
         }
     }
 
