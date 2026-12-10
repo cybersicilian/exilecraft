@@ -24,6 +24,7 @@ or adds a row in the same shape.
 | 5 | The Slag Regent | **Molten Tyrant** (Ian) | Overseer Banked in Its Own Furnace | A walking blast furnace |
 | 5 | The Gale Orrery | **Howling Heavens** | Star-Clock of the Order, Wound by Storms | An armillary of the sky, full of wind |
 | 5 *side* | Anu | **Exhumed Pharaoh** | none | A piglin god-king dug up and cultured back to life; a title, so the bar's name is the bare name (2026-12-07) |
+| 5 *side* | The Mother | **Buried Heart** | none | Vampirism's Mother: the heart under the vampire forest that every sanguinare bite traces back to (2026-12-10, #3061) |
 | 6 | The Warden | **Listening Dark** | none (vanilla) | Blind; hunts the loudest sound |
 | 6 *side* | The Dread Lich | **Withered Conjurer** | none | A sexton gone to bone who raises the dead by their names (2026-12-06) |
 | 6 *side* | The Dread Queen | **Pallid Majesty** | none | A seneschal who took the crown, pale, with a court that rides when told (2026-12-06) |

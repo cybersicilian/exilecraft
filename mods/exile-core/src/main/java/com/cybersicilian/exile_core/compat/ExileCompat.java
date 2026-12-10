@@ -110,6 +110,7 @@ public final class ExileCompat {
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // the lich form: no bodily needs (#669) and its tree (forms/)
         if (mods.isLoaded("vampirism")) {   // the vampire and werewolf forms kept by the mods, levelled by our skills (#3056)
             com.cybersicilian.exile_core.compat.vampirism.VampirismForms.init(mods.isLoaded("werewolves"));
+            com.cybersicilian.exile_core.compat.vampirism.MotherReveal.init();   // the Mother's intro reveal (#3061)
         }
         if (mods.isLoaded(PARCOOL)) {
             com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);

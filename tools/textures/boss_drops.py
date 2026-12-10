@@ -47,7 +47,8 @@ MAY_BE_NONE = {"artefact"}
 IN_LOOT = ("material", "trophy")  # what a built loot table must drop once the manifest names it
 # A plan whose bosses aren't named by its file (one plan, several bosses). Others: 26-selenarch.md -> selenarch.
 PLAN_BOSSES = {"21-echoes": ["echo_fall", "echo_chord", "echo_voice"],
-               "aether-side-bosses": ["slider", "valkyrie_queen", "sun_spirit"]}
+               "aether-side-bosses": ["slider", "valkyrie_queen", "sun_spirit"],
+               "31-mother": ["vulnerable_remains_dummy"]}  # Vampirism's Mother: the creature her bar and fight read by
 # A boss whose loot table is not named for it: entities/<file>.json.
 LOOT_FILE = {"wither": "the_wither"}
 ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9/._-]+")

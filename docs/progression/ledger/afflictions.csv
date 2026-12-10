@@ -22,7 +22,6 @@ vampirism,mechanic:vampirism:looks,"Fangs, eyes, the beast on every body",mechan
 vampirism,mechanic:vampirism:keys,"Suck blood, actions, bite",mechanic,2,Contextual keys (exile_keys),,,,keep,core-hook,,landed: crouch + empty hand on a living creature routes to Vampirism's bite; the action key stays; Vampirism Menu and Skill Screen unbound (the Ledger) (#3056). verb: bite
 vampirism,mechanic:vampirism:oils,Oils on weapons and armour,mechanic,-,Not offered,,,,cut,datapack,exile_core:coating,rule 1
 vampirism,mechanic:vampirism:advancements,Advancements,mechanic,-,Stripped with every mod's,,,,cut,datapack,act and trade tabs,docs/progression/advancements.md
-vampirism,mob:vampirism:vulnerable_remains_dummy,The Mother (Ancient Remains),boss,5,The Mother's root chamber in the vampire forest (Act 5 ring),,,,hook,datapack,,"hook: boss pass (epithet, intro bar, own material, fair tells); drops mother_core. Open call: keep as an Act 5 overworld boss (#3061)"
 vampirism,mob:vampirism:remains_defender,Ancient Crystal,mob,5,Guards the Mother,,,,keep,none,,Scientific name Custos radicis; folds under the Mother's page
 vampirism,mob:vampirism:ghost,Cryptwraith,mob,5,Crypts and the Mother; level band 420,,,,keep,none,,Scientific name Umbra cryptarum
 vampirism,mob:vampirism:vampire,Vampire,mob,5,Vampire forest and spooky biomes at night; level band 420,,,,worldgen,datapack,,has_spawn/vampire narrowed to #vampirism:has_faction/vampire and #c:is_spooky; bite passes Sanguinare. Scientific name Nosferatus sanguisugus
