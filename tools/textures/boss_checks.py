@@ -69,8 +69,8 @@ LATER: dict[str, dict[str, str]] = {}
 NO_STUMP: dict[str, dict[str, str]] = {}
 # model: the Java sources holding its BossParts.Spec and its Limbs, for a boss whose fight exists.
 FIGHTS = {
-    "slag_regent": ["SlagRegentEntity.java"], "gale_orrery": ["GaleOrreryEntity.java", "OrreryRings.java"],
-    "tolling_ring": ["TollingRingEntity.java"], "foundry_keeper": ["FoundryKeeperEntity.java"],
+    "slag_regent": ["SlagRegentEntity.java"], "gale_orrery": ["GaleOrreryEntity.java", "OrreryRings.java", "OrreryBody.java"],
+    "tolling_ring": ["TollingRingEntity.java", "TollingRingFrame.java"], "foundry_keeper": ["FoundryKeeperEntity.java"],
     "splinter_matriarch": ["matriarch/MatriarchBody.java", "matriarch/SplinterMatriarchEntity.java"],
     "splinterling": ["matriarch/SplinterlingParts.java"], "vohr_ym_terat": ["vohr/VohrBody.java"],
     "gleam_consort": ["consort/ConsortRig.java"], "escapement": ["escapement/EscapementRig.java"],
