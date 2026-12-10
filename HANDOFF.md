@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 15:33 MST, by local-agent-mode-eng-journal: These boss slice 2s are written and landed but not compiled, because Ian paused Gradle builds and play checks: Tolling Ring, Prism Choir, Hollow Star, the Mossback rolling plates, Dread Lich, Archon patterns (part 1) an… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 15:38 MST, by me: Reviewed #1496; its sweep tracker omitted most acceptance checks, now captured in #3203. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-10 Hexalia checks:** #1496 was closed during a sweep; its remaining world checks and design decisions are tracked in [#3203](https://github.com/cybersicilian/exilecraft/issues/3203).
 
 **2026-12-10 boss slice 2s, written and not compiled** (Ian, by way of the coordinator: resolve the boss issues to zero; "No doing play checks or gradle builds right now"; keep landing code, and leave the issues that need a compile open). Landed:
 - Tolling Ring (506707b2, #3097).
@@ -222,6 +224,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-10 15:38 MST** · me · `ej/20261210-153623-5f04ab` at `630b565`, no commits · `h-905204` — Reviewed #1496; its sweep tracker omitted most acceptance checks, now captured in #3203. **Next:** #3203: complete Hexalia world checks, design decisions, and full-pack food validation. **Issues:** opened #3203.
 - **2026-12-10 15:33 MST** · local-agent-mode-eng-journal · `main` `880e104`→`8531a70` (50 commits) · `h-8c863c` — These boss slice 2s are written and landed but not compiled, because Ian paused Gradle builds and play checks: Tolling Ring, Prism Choir, Hollow Star, the Mossback rolling plates, Dread Lich, Archon patterns (part 1) and Dread Queen Command (part 1). The finisher clips are drafted and landed. A shared boss/RaisedAdds helper was added. Every touched issue is left open with a comment, because each needs a compile. **Next:** 1. Compile :exile-frontier and run these GameTests: DreadLichGameTest, MossbackGameTest toppledPlateFlipsIt, PrismBeamGameTest. 2. Land each finisher's Java row together with its bake once the bake queues finish (#3148, #3157). 3. Continue the slice 2s: the rest of #3112 and #3113, then #3111, #3099 and #3144–#3147. 4. Do the overhauls #3093–#3096. **Decided:** - Issues stay open until their code is compiled, per Ian's no-build rule. - Plates and thralls use the existing primitives. - I left the Lich's Hollow counter for Ian to rule on in #3201, because as worded in the plan it helps the group. - The Archon's patterns are drawn as particles until the frost model exists. **Issues:** opened #3199, #3200, #3201.
 - **2026-12-10 15:16 MST** · codex-mcp-client · `ej/20261210-151303-83298c` `56ed46e`→`661e87c` (1 commit) · `h-bd10ba` — Verified #1498 species files and genera already exist and all six animals classify from taxonomy; added regression test. **Next:** None for taxonomy acceptance; close #1498 after landing. **Decided:** Discarded unrelated Wildernature lion output drift from local content index.
 - **2026-12-10 14:10 MST** · me · `ej/20261210-140807-5322e6` at `6fd83cf`, no commits · `h-527a66` — Partial #1523: corrected remaining legacy loot IDs and the garnet station tag; regenerated bead icons. **Next:** #1523: run Commons and rules tests and compile Core and Commons when the build queue is accessible; inspect beads, piles and purse in game.
@@ -237,7 +240,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-09 17:13 MST** · codex-mcp-client · `h-91f1a1` — Five read-only workers and the installed client logs identified specific work in Creative tab callbacks, Ledger search and layout, preview/upload and save-list I/O, machine plates, chunk replay, town growth, and portal prep. **Next:** Prioritize the narrow Every Compat tab guard and Chisels & Bits metadata reuse, then Ledger append-only layout/search and machine-plate visibility. **Issues:** opened #3079, #3080, #3081, #3082, #3083, #3084, #3085, #3086, #3087, #3088, #3089, #3090.
 - **2026-12-09 17:09 MST** · local-agent-mode-eng-journal · `h-e22969` — Planned the Hundredcar, Endless Burrower (1667e03f, 59672077): an Act 7 side boss, the artificers' hundred-car boring train (150 blocks) that swims through natural ground in open country, after Ian asked for a Destroyer-like worm. **Next:** Ian: confirm placement (Act 7 side vs Act 8) and the no-core drop on #3078. **Issues:** opened #3078.
 - **2026-12-09 17:07 MST** · codex-mcp-client · `h-964ed1` — Implemented three UI stall reductions. **Next:** Build Exile Core and test an 8 GiB disposable client when requested. **Issues:** opened #3073, #3074, #3075, #3076, #3077.
-- **2026-12-09 16:59 MST** · local-agent-mode-eng-journal · `h-73254d` — Late delta: Ian chose to drop Confluence: Otherworld. **Next:** One boot of the pack to confirm Terra Curio 1.1.1 loads alone with the accessories combos; then #3070 regen.sh drops the stale terra_curio 1.3 and confluence entries from the generated outputs. **Late for:** `h-508d6c`. **Issues:** closed #3063, #3064, #3065.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
