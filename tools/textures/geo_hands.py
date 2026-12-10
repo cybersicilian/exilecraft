@@ -319,6 +319,10 @@ def posed(geo: dict, clips: dict, spec: Spec) -> dict:
         written: dict[tuple[str, str], dict[str, list[float]]] = {}
         clip_name = name.split(".")[-1]
         for hand in spec.hands:
+            # A clip that moves nothing of this arm (the legs' kneel, lie and trail, a shadow's wisps) plays on a
+            # controller of its own; keyed here it would override the arm's own clip, its prop and grip with it (#2736).
+            if hand.palm not in tracks and not any(b in bones for b in rig.chain(hand.palm)[-3:]):
+                continue
             track = tracks.get(hand.palm) or [(0.0, spec.default.get(hand.palm, "rest"))]
             follow = None if hand.palm in tracks else spec.follow.get(hand.palm)
             if follow is not None and bones.get(follow.bone, {}).get("rotation") is None:

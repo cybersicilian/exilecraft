@@ -6,7 +6,8 @@ parts and removing them really should affect how it moves").
 
 Each biped's shins are breakable zones (``bosses.CRACKS``, its Java ``BossParts.Spec``). Losing one brings it down on
 that knee (``Limbs.Stance.KNEEL``, ``boss/parts/Kneel.java``); a biped that falls (``gait.py``) topples and crawls once it
-has lost both, and one that doesn't (Vohr) goes down on both knees. The clips, named by the knee that is down:
+has lost both (Vohr hauls herself by her scythe's hook, ``hook_haul.py``), and one that doesn't (the Escapement, the
+Archon) goes down on both knees. The clips, named by the knee that is down:
 
 - ``kneel_<side>`` and ``hobble_<side>`` are loops on the legs' own late controller (``Kneel.controller``): the stump's
   knee on the floor, the good foot planted before it, knee up. The hobble pushes off that foot: it stays where it was

@@ -59,7 +59,10 @@ final class VohrBody {
      * stays in her shadow ({@link #canPierce}); Limbs' moves list
      * a move as gone only once every limb that makes it is, so neither names it here. A shin broken at the knee brings
      * her to her knees (Kneel, #2093): the long step, the pirouette, the fouettés, the arabesque and the Turning, all
-     * danced on pointe, are gone, and up close she chops the scythe down before her ({@link #KNEEL_STRIKE}).
+     * danced on pointe, are gone, and up close she chops the scythe down before her ({@link #KNEEL_STRIKE}). Both broken,
+     * she topples forward onto the haft, its point biting into the floor ahead, and hauls herself by the hook, both
+     * hands on the haft (Gait, #2736; tools/textures/hook_haul.py): her only blow is the sweep along the floor
+     * ({@link #PRONE_STRIKE}).
      */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
             .held("blade")
@@ -67,9 +70,15 @@ final class VohrBody {
             .arm("left_forearm")
             .kneels(LEG_SLOW, "left_shin", "right_shin", Act.LONG_STEP.clip, Act.PIROUETTE.clip, Act.FOUETTE.clip,
                     Act.SWEEP_HELD.clip, Act.TURNING.clip)
+            .falls()
             .build());
     /** Her blow from her knees: the scythe brought down over her head into the floor before her, its long reach kept. */
     static final Kneel.Strike KNEEL_STRIKE = new Kneel.Strike(3.6, 2.0, 0.8F);
+    /**
+     * Her blow from the floor: the blade worked free, swung out to her right and swept across the floor before her,
+     * edge leading; it comes through the front, where the blade's hitbox is on the clip's blow frame, in a wide ring.
+     */
+    static final Kneel.Strike PRONE_STRIKE = new Kneel.Strike(3.8, 2.6, 0.8F);
 
     /** Whether she can still throw the spike: it is whole and so is the hand that throws and catches it. */
     static boolean canPierce(VohrYmTeratEntity her) {
@@ -98,9 +107,12 @@ final class VohrBody {
      * breath on a controller of their own, under everything she does.
      */
     static void register(VohrYmTeratEntity her, AnimatableManager.ControllerRegistrar controllers) {
-        // On one knee her arms brace and crutch on the scythe's butt (Kneel.base, Gait); on both she drags as before.
+        // On one knee her arms brace and crutch on the scythe's butt (Kneel.base, Gait); fallen, she props on the haft
+        // and hauls herself by its hook.
         controllers.add(new WorldClockController<>(her, "move", 5, state -> state.setAndContinue(
                 Gait.base(her, "vohr_ym_terat", state, IDLE, her.revealing() ? IDLE : WALK))));
+        // Both shins gone, she topples onto the haft, lies downed and pushes herself up on it, under what she does after.
+        controllers.add(Gait.fall(her, "vohr_ym_terat"));
         AnimationController<VohrYmTeratEntity> action = new AnimationController<>(her, "action", 0, state -> PlayState.STOP);
         for (Act act : Act.values()) {
             action.triggerableAnim(act.clip, RawAnimation.begin().thenPlay("animation.vohr_ym_terat." + act.clip));
@@ -110,6 +122,12 @@ final class VohrBody {
         controllers.add(BossFx.on(new AnimationController<>(her, "shade", 0, state -> state.setAndContinue(SHADE))));
         // Last, so her legs win: on her knees once a shin is lost, whatever she dances above them (Kneel, #2093).
         controllers.add(Kneel.controller(her, "vohr_ym_terat"));
+        controllers.add(Gait.legs(her, "vohr_ym_terat")); // fallen, her stumps lie out behind and drag
+    }
+
+    /** Whether {@code act}'s clip plays now: fallen, her body lies on the floor, so only her sweep from there does. */
+    static boolean shows(VohrYmTeratEntity her, Act act) {
+        return !her.gait().prone() || act == Act.PRONE_STRIKE;
     }
 
     /** Client: plays the clip entity event {@code id} names. True when the event was one of her acts. */
@@ -118,11 +136,11 @@ final class VohrBody {
             if (id == act.event()) {
                 if (act == Act.PIERCE) her.pierceAt = her.tickCount;
                 if (act == Act.UNPAID) her.unpaidAt = her.tickCount;
-                her.triggerAnim("action", act.clip);
+                if (shows(her, act)) her.triggerAnim("action", act.clip);
                 return true;
             }
         }
-        if (id == EntityEvent.DEATH) her.triggerAnim("action", "death");
+        if (id == EntityEvent.DEATH && !her.gait().prone()) her.triggerAnim("action", "death"); // fallen, she dies where she lies
         return false;
     }
 }

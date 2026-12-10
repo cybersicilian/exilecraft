@@ -206,7 +206,7 @@ public final class Gait {
         return standing.scale(1.0F, height / standing.height()).withEyeHeight(height * 0.8F);
     }
 
-    /** Whether it walks as it always has: standing, or with no stride worked out for how it is (Vohr on both knees). */
+    /** Whether it walks as it always has: standing, or with no stride worked out for how it is (a biped on both knees). */
     public @Nullable Fall.Stride stride() {
         Fall shape = shape();
         if (shape == null) return null;

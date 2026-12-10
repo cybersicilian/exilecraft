@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
+import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrShadow.Lane;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.Act;
@@ -83,7 +84,7 @@ final class VohrAttacks {
     static final double TURN_INNER = 1.5, TURN_OUTER = 5.0, TURN_HALF = 70.0, PIROUETTE_OUTER = 5.0;
     static final double STEP_REACH = 12.0, STEP_RING = 2.0, PIERCE_REACH = 16.0, PIERCE_HALF = 1.0, GREAT_RADIUS = 12.0;
     private static final ParticleOptions TELL = new DustParticleOptions(new Vector3f(0.95F, 0.95F, 1.0F), 1.4F);
-    private static final ParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.8F, 0.3F), 1.4F);
+    static final ParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.8F, 0.3F), 1.4F);
 
     private final VohrYmTeratEntity her;
     private final VohrCombos combos;
@@ -133,6 +134,11 @@ final class VohrAttacks {
         }
         LivingEntity target = her.getTarget();
         if (target == null || !target.isAlive() || her.busy()) return;
+        // Fallen on the haft (Gait, #2736): no dance is left, only the sweep along the floor at whoever lies before her.
+        if (her.gait().prone()) {
+            if (her.sweepFromFloor(target)) cooldown = Gait.STRIKE_TELL + 10;
+            return;
+        }
         // On her knees, she chops at whoever is in reach every other turn, and dances what she still can between.
         kneelNext = !kneelNext;
         if (kneelNext && Kneel.kneeling(her) && VohrBody.KNEEL_STRIKE.reaches(her, target)

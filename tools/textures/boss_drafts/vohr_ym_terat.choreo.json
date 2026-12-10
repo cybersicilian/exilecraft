@@ -17,6 +17,14 @@
    "except": [
     "death",
     "lights_out",
+    "topple",
+    "downed",
+    "push_up",
+    "prone",
+    "crawl",
+    "lie",
+    "trail",
+    "prone_strike",
     "kneel",
     "drag",
     "kneel_left",
@@ -43,6 +51,14 @@
    "except": [
     "death",
     "lights_out",
+    "topple",
+    "downed",
+    "push_up",
+    "prone",
+    "crawl",
+    "lie",
+    "trail",
+    "prone_strike",
     "kneel",
     "drag",
     "kneel_left",
@@ -69,6 +85,14 @@
    "except": [
     "death",
     "lights_out",
+    "topple",
+    "downed",
+    "push_up",
+    "prone",
+    "crawl",
+    "lie",
+    "trail",
+    "prone_strike",
     "kneel",
     "drag",
     "kneel_left",
@@ -93,6 +117,14 @@
     1
    ],
    "except": [
+    "topple",
+    "downed",
+    "push_up",
+    "prone",
+    "crawl",
+    "lie",
+    "trail",
+    "prone_strike",
     "kneel",
     "drag",
     "kneel_left",
@@ -118,6 +150,14 @@
    ],
    "except": [
     "death",
+    "topple",
+    "downed",
+    "push_up",
+    "prone",
+    "crawl",
+    "lie",
+    "trail",
+    "prone_strike",
     "kneel",
     "drag",
     "kneel_left",
@@ -143,6 +183,14 @@
    ],
    "except": [
     "death",
+    "topple",
+    "downed",
+    "push_up",
+    "prone",
+    "crawl",
+    "lie",
+    "trail",
+    "prone_strike",
     "kneel",
     "drag",
     "kneel_left",
@@ -168,6 +216,14 @@
    ],
    "except": [
     "death",
+    "topple",
+    "downed",
+    "push_up",
+    "prone",
+    "crawl",
+    "lie",
+    "trail",
+    "prone_strike",
     "kneel",
     "drag",
     "kneel_left",
@@ -192,6 +248,14 @@
     "unpaid",
     "death",
     "shade",
+    "topple",
+    "downed",
+    "push_up",
+    "prone",
+    "crawl",
+    "lie",
+    "trail",
+    "prone_strike",
     "kneel",
     "drag",
     "kneel_left",
@@ -29425,6 +29489,8917 @@
        26
       ]
      }
+    }
+   ]
+  },
+  "topple": {
+   "length": 1.8,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        3.1848591783596216,
+        8.151953632350008,
+        -41.58304132933859
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -115.51226629167766,
+        5.518246687080454,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        82.80914362510461,
+        -44.34078972568078,
+        36.563995777015705
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.0712,
+        -52.5119,
+        0.0773
+       ],
+       "position": [
+        -0.5483,
+        4.034,
+        -0.0161
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.87060257358428,
+        3.1822782499346416,
+        -123.1910996577277
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -61.73741438413684,
+        55.78868195629827,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -5.178690893155954,
+        31.47697971115668,
+        -7.1358784617781055
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -0.661,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        3.185,
+        8.152,
+        -41.583
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -115.512,
+        5.518,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        82.809,
+        -44.341,
+        36.564
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.071,
+        -52.512,
+        0.077
+       ],
+       "position": [
+        -0.5483,
+        4.034,
+        -0.0161
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.871,
+        3.182,
+        -123.191
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -61.737,
+        55.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -5.179,
+        31.477,
+        -7.136
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -2.489,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        3.185,
+        8.152,
+        -41.583
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -115.512,
+        5.518,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        82.809,
+        -44.341,
+        36.564
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.071,
+        -52.512,
+        0.077
+       ],
+       "position": [
+        -0.5483,
+        4.034,
+        -0.0161
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.871,
+        3.182,
+        -123.191
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -61.737,
+        55.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -5.179,
+        31.477,
+        -7.136
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -5.25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        3.185,
+        8.152,
+        -41.583
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -115.512,
+        5.518,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        82.809,
+        -44.341,
+        36.564
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.071,
+        -52.512,
+        0.077
+       ],
+       "position": [
+        -0.5483,
+        4.034,
+        -0.0161
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.871,
+        3.182,
+        -123.191
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -61.737,
+        55.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -5.179,
+        31.477,
+        -7.136
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -8.711,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        3.185,
+        8.152,
+        -41.583
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -115.512,
+        5.518,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        82.809,
+        -44.341,
+        36.564
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.071,
+        -52.512,
+        0.077
+       ],
+       "position": [
+        -0.5483,
+        4.034,
+        -0.0161
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.871,
+        3.182,
+        -123.191
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -61.737,
+        55.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -5.179,
+        31.477,
+        -7.136
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -12.639,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        3.112,
+        8.037,
+        -41.883
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -117.127,
+        5.354,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        83.33,
+        -45.27,
+        36.961
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.216,
+        -54.187,
+        0.071
+       ],
+       "position": [
+        -0.6478,
+        4.1601,
+        0.0255
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.906,
+        2.88,
+        -122.727
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -62.078,
+        55.702,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -5.351,
+        31.458,
+        -7.005
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -16.8,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        1.196,
+        6.368,
+        -44.922
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -132.098,
+        3.275,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        88.246,
+        -57.607,
+        40.827
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.066,
+        -69.119,
+        0.149
+       ],
+       "position": [
+        -0.5557,
+        4.1068,
+        -0.0102
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.255,
+        -6.722,
+        -114.269
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -80.99,
+        57.308,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        2.967,
+        33.575,
+        -2.178
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -20.961,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -15.457,
+        -0.728,
+        -53.499
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -150.0,
+        -3.265,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        89.894,
+        -90.0,
+        45.207
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.329,
+        -96.094,
+        0.353
+       ],
+       "position": [
+        -1.2013,
+        4.5328,
+        -0.0382
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.956,
+        -20.84,
+        -99.125
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -105.459,
+        56.646,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        10.668,
+        33.9,
+        5.705
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -24.889,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -92.172,
+        44.063,
+        18.384
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -150.0,
+        -25.797,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -60.046,
+        -24.922,
+        -46.816
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        1.634,
+        -142.023,
+        -2.302
+       ],
+       "position": [
+        -1.2216,
+        2.8031,
+        -0.6086
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.33,
+        -33.748,
+        -76.696
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -124.019,
+        48.103,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        3.466,
+        32.095,
+        14.215
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.9,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -28.35,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -105.942,
+        64.855,
+        12.092
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -130.525,
+        -0.291,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -88.882,
+        -13.206,
+        -55.087
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.054,
+        -184.423,
+        -0.011
+       ],
+       "position": [
+        -0.5715,
+        4.0024,
+        -0.0361
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.963,
+        -38.419,
+        -52.491
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -125.35,
+        30.58,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -26.247,
+        25.5,
+        21.78
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.111,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -111.895,
+        78.521,
+        14.936
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -100.3,
+        9.475,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -29.491,
+        -77.765
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        5.217,
+        -230.914,
+        4.049
+       ],
+       "position": [
+        -0.5561,
+        3.9735,
+        0.1331
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -140.824,
+        -39.235,
+        -38.243
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -111.604,
+        16.053,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.646,
+        19.563,
+        31.109
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -32.939,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.305,
+        86.313,
+        19.337
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -72.513,
+        14.11,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -46.555,
+        -86.743
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        2.977,
+        -250.442,
+        2.8
+       ],
+       "position": [
+        -0.5564,
+        3.9807,
+        0.0404
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -147.48,
+        -40.979,
+        -31.668
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -94.243,
+        8.269,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -68.007,
+        20.875,
+        39.664
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -33.6,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -119.836,
+        89.103,
+        21.495
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60.291,
+        15.927,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -53.607,
+        -88.331
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        1.423,
+        -254.778,
+        1.21
+       ],
+       "position": [
+        -0.559,
+        4.2128,
+        0.0056
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -151.041,
+        -42.028,
+        -29.587
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.782,
+        5.793,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.038,
+        23.122,
+        43.081
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -33.6,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -119.235,
+        80.927,
+        21.717
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60.42,
+        9.854,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -87.769,
+        -55.055,
+        -86.495
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.281,
+        -252.348,
+        -0.317
+       ],
+       "position": [
+        -0.5294,
+        3.9262,
+        0.0546
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -144.557,
+        -42.759,
+        -31.921
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.537,
+        11.326,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.437,
+        22.498,
+        42.594
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -33.6,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -119.235,
+        80.927,
+        21.717
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60.42,
+        9.854,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -87.769,
+        -55.055,
+        -86.495
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.757,
+        -252.346,
+        -0.817
+       ],
+       "position": [
+        -0.6143,
+        3.9543,
+        -0.1972
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -144.557,
+        -42.759,
+        -31.921
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.537,
+        11.326,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.437,
+        22.498,
+        42.594
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -33.6,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -119.945,
+        86.285,
+        21.481
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -60.004,
+        13.84,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.268,
+        -54.42,
+        -87.792
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.21,
+        -253.962,
+        0.206
+       ],
+       "position": [
+        -0.5706,
+        4.0386,
+        -0.0372
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -148.36,
+        -42.366,
+        -30.492
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.27,
+        7.889,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.493,
+        22.785,
+        42.7
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -120.1,
+        88.937,
+        21.446
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.704,
+        15.797,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.971,
+        -54.22,
+        -88.402
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.584,
+        -254.765,
+        0.589
+       ],
+       "position": [
+        -0.5999,
+        4.1121,
+        -0.1271
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.731,
+        -42.062,
+        -29.705
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.159,
+        5.925,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.791,
+        23.037,
+        42.933
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.7,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -120.1,
+        88.937,
+        21.446
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.704,
+        15.797,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.971,
+        -54.22,
+        -88.402
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.584,
+        -254.765,
+        0.589
+       ],
+       "position": [
+        -0.5999,
+        4.1121,
+        -0.1271
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.731,
+        -42.062,
+        -29.705
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.159,
+        5.925,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.791,
+        23.037,
+        42.933
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -120.1,
+        88.937,
+        21.446
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.704,
+        15.797,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.971,
+        -54.22,
+        -88.402
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.584,
+        -254.765,
+        0.589
+       ],
+       "position": [
+        -0.5999,
+        4.1121,
+        -0.1271
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.731,
+        -42.062,
+        -29.705
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.159,
+        5.925,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.791,
+        23.037,
+        42.933
+       ]
+      }
+     },
+     "ease": "linear"
+    }
+   ]
+  },
+  "downed": {
+   "length": 3.0,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -161.34203348456177,
+        -11.588745284003013,
+        -10.912280984077048
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.17092233760952,
+        -0.7221187306001517,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.60679520924985,
+        -49.751759616601014,
+        -100.21701862838161
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.0064,
+        -175.6741,
+        -0.0167
+       ],
+       "position": [
+        -0.5842,
+        4.0665,
+        -0.0052
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.95554861807253,
+        -29.529869687121494,
+        -28.960266710960486
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.58847763009798,
+        9.510100224333577,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.69490610548101,
+        30.05311457950915,
+        42.89524061361084
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.086,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -161.342,
+        -11.589,
+        -10.912
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.171,
+        -0.722,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.607,
+        -49.752,
+        -100.217
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.013,
+        -175.674,
+        0.07
+       ],
+       "position": [
+        -0.5126,
+        4.0727,
+        -0.0106
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.956,
+        -29.53,
+        -28.96
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.588,
+        9.51,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.695,
+        30.053,
+        42.895
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.331,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -161.342,
+        -11.589,
+        -10.912
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.171,
+        -0.722,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.607,
+        -49.752,
+        -100.217
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.031,
+        -175.674,
+        0.315
+       ],
+       "position": [
+        -0.3104,
+        4.0896,
+        -0.0259
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.956,
+        -29.53,
+        -28.96
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.588,
+        9.51,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.695,
+        30.053,
+        42.895
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.691,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160.868,
+        -11.612,
+        -10.959
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.933,
+        -0.659,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.592,
+        -49.749,
+        -100.204
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.035,
+        -175.542,
+        -0.028
+       ],
+       "position": [
+        -0.389,
+        4.0301,
+        -0.0386
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.618,
+        -29.517,
+        -29.023
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.416,
+        9.631,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.725,
+        29.947,
+        42.888
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.105,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160.429,
+        -11.639,
+        -11.02
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.769,
+        -0.588,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.582,
+        -49.809,
+        -100.198
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.024,
+        -175.407,
+        -0.147
+       ],
+       "position": [
+        -0.3759,
+        3.9947,
+        -0.0403
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.266,
+        -29.506,
+        -29.121
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.273,
+        9.779,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.762,
+        29.834,
+        42.882
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.5,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -159.995,
+        -11.668,
+        -11.081
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.643,
+        -0.516,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.576,
+        -49.901,
+        -100.197
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.014,
+        -175.273,
+        -0.209
+       ],
+       "position": [
+        -0.3629,
+        3.9671,
+        -0.0395
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -149.908,
+        -29.492,
+        -29.228
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.154,
+        9.935,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.795,
+        29.718,
+        42.874
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.809,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -159.614,
+        -11.696,
+        -11.136
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.562,
+        -0.45,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.575,
+        -50.012,
+        -100.201
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.004,
+        -175.152,
+        -0.241
+       ],
+       "position": [
+        -0.3737,
+        3.9469,
+        -0.0348
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -149.588,
+        -29.478,
+        -29.33
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.069,
+        10.078,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.821,
+        29.614,
+        42.864
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.978,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -159.343,
+        -11.718,
+        -11.177
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.536,
+        -0.4,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.578,
+        -50.129,
+        -100.21
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.006,
+        -175.062,
+        -0.244
+       ],
+       "position": [
+        -0.4121,
+        3.9361,
+        -0.0253
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -149.588,
+        -29.478,
+        -29.33
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.069,
+        10.078,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.821,
+        29.614,
+        42.864
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.978,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -159.343,
+        -11.718,
+        -11.177
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.536,
+        -0.4,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.578,
+        -50.129,
+        -100.21
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.006,
+        -175.062,
+        -0.244
+       ],
+       "position": [
+        -0.4121,
+        3.9361,
+        -0.0253
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -149.588,
+        -29.478,
+        -29.33
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.069,
+        10.078,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.821,
+        29.614,
+        42.864
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.809,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -159.343,
+        -11.718,
+        -11.177
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.536,
+        -0.4,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.578,
+        -50.129,
+        -100.21
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.021,
+        -175.062,
+        -0.414
+       ],
+       "position": [
+        -0.5518,
+        3.9231,
+        -0.0132
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -149.588,
+        -29.478,
+        -29.33
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.069,
+        10.078,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.821,
+        29.614,
+        42.864
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.5,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -159.465,
+        -11.719,
+        -11.175
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.622,
+        -0.408,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.584,
+        -50.183,
+        -100.218
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.052,
+        -175.083,
+        -0.465
+       ],
+       "position": [
+        -0.7006,
+        3.928,
+        0.0158
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -149.588,
+        -29.478,
+        -29.33
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.069,
+        10.078,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.821,
+        29.614,
+        42.864
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.105,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -159.888,
+        -11.708,
+        -11.126
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.839,
+        -0.462,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.604,
+        -50.271,
+        -100.24
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.043,
+        -175.188,
+        -0.141
+       ],
+       "position": [
+        -0.6877,
+        3.977,
+        0.029
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -149.588,
+        -29.478,
+        -29.33
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.069,
+        10.078,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.821,
+        29.614,
+        42.864
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.691,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160.305,
+        -11.689,
+        -11.066
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.988,
+        -0.525,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.616,
+        -50.281,
+        -100.251
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.026,
+        -175.303,
+        0.012
+       ],
+       "position": [
+        -0.7161,
+        4.0089,
+        0.0318
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.024,
+        -29.517,
+        -29.278
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.276,
+        9.951,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.794,
+        29.767,
+        42.885
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.331,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -160.704,
+        -11.665,
+        -11.009
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.087,
+        -0.589,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.622,
+        -50.243,
+        -100.255
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.013,
+        -175.418,
+        0.104
+       ],
+       "position": [
+        -0.728,
+        4.0325,
+        0.0298
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.385,
+        -29.537,
+        -29.178
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.409,
+        9.805,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.757,
+        29.892,
+        42.893
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.086,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -161.027,
+        -11.642,
+        -10.962
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.13,
+        -0.642,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.622,
+        -50.178,
+        -100.252
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.0,
+        -175.513,
+        0.153
+       ],
+       "position": [
+        -0.7107,
+        4.0468,
+        0.0231
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.504,
+        -29.543,
+        -29.148
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.45,
+        9.758,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.747,
+        29.932,
+        42.897
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -161.027,
+        -11.642,
+        -10.962
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.13,
+        -0.642,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.622,
+        -50.178,
+        -100.252
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.007,
+        -175.513,
+        0.066
+       ],
+       "position": [
+        -0.7822,
+        4.0407,
+        0.0287
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.613,
+        -29.548,
+        -29.117
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.484,
+        9.713,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.737,
+        29.969,
+        42.9
+       ]
+      }
+     },
+     "ease": "linear"
+    }
+   ]
+  },
+  "push_up": {
+   "length": 1.0,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.0,
+        18.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -120.10021064572548,
+        88.93727187383647,
+        21.44593574850007
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.70377324559098,
+        15.7965912781093,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.97148592849817,
+        -54.219688234193704,
+        -88.40185555951126
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.5844,
+        -254.7653,
+        0.589
+       ],
+       "position": [
+        -0.5999,
+        4.1121,
+        -0.1271
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.73137349004563,
+        -42.061974286979115,
+        -29.705253395487063
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.15898497822401,
+        5.925100681429122,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.79069796896917,
+        23.037440294534576,
+        42.93253810535156
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -21.305,
+        17.496,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -120.08,
+        91.88,
+        21.426
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -59.325,
+        17.534,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -53.543,
+        -91.971
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        3.116,
+        -257.478,
+        3.04
+       ],
+       "position": [
+        -0.5574,
+        3.9693,
+        0.0165
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -153.338,
+        -40.646,
+        -29.56
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.133,
+        3.428,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.999,
+        21.791,
+        42.687
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -22.134,
+        16.128,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -119.156,
+        92.523,
+        20.585
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -62.922,
+        17.061,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -50.892,
+        -97.364
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        3.934,
+        -261.534,
+        3.904
+       ],
+       "position": [
+        -0.5562,
+        3.9459,
+        0.0233
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -154.994,
+        -38.452,
+        -30.579
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.642,
+        1.402,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -72.345,
+        18.894,
+        41.534
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -23.354,
+        14.112,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.845,
+        91.731,
+        19.297
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -68.489,
+        14.803,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -47.658,
+        -103.479
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        12.823,
+        -266.83,
+        12.815
+       ],
+       "position": [
+        -0.5564,
+        3.9425,
+        0.0301
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -155.314,
+        -35.677,
+        -32.641
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -88.685,
+        -0.106,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -69.657,
+        14.419,
+        38.973
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -24.837,
+        11.664,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -116.381,
+        90.269,
+        17.898
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -74.579,
+        11.1,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -44.998,
+        -110.318
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -10.577,
+        -273.773,
+        -10.548
+       ],
+       "position": [
+        -0.5562,
+        3.9555,
+        0.0304
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -154.833,
+        -32.971,
+        -34.985
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -90.612,
+        -1.18,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -66.226,
+        9.869,
+        36.031
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -26.45,
+        9.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.878,
+        88.333,
+        16.619
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -80.4,
+        6.219,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -43.358,
+        -116.769
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -3.532,
+        -280.89,
+        -3.462
+       ],
+       "position": [
+        -0.5565,
+        3.9563,
+        0.0297
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -153.585,
+        -30.331,
+        -37.397
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -92.352,
+        -1.927,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -62.43,
+        5.499,
+        32.95
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -28.063,
+        6.336,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -113.299,
+        87.351,
+        15.632
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -85.588,
+        -0.621,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -43.238,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -5.321,
+        -288.029,
+        -5.054
+       ],
+       "position": [
+        -0.5565,
+        3.9558,
+        0.0735
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -151.478,
+        -27.797,
+        -39.731
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -93.997,
+        -2.325,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -58.819,
+        1.559,
+        30.003
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -29.546,
+        3.888,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -112.064,
+        87.914,
+        15.126
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -89.897,
+        -9.324,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -44.378,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -6.291,
+        -295.181,
+        -5.692
+       ],
+       "position": [
+        -0.5562,
+        3.9533,
+        0.1188
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -148.52,
+        -25.419,
+        -41.925
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -95.702,
+        -2.32,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -55.835,
+        -1.787,
+        27.396
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -30.766,
+        1.872,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -111.405,
+        87.845,
+        15.015
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -93.234,
+        -17.66,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -44.971,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -3.808,
+        -300.97,
+        -3.26
+       ],
+       "position": [
+        -0.5568,
+        3.9565,
+        0.0873
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -144.907,
+        -23.334,
+        -43.932
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -97.553,
+        -1.843,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -53.741,
+        -4.39,
+        25.303
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.9,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.595,
+        0.504,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -110.734,
+        85.084,
+        14.82
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -95.304,
+        -23.647,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -43.857,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -1.314,
+        -302.63,
+        -1.0
+       ],
+       "position": [
+        -0.6072,
+        3.8963,
+        0.0602
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -140.769,
+        -21.785,
+        -45.775
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -99.625,
+        -0.709,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.685,
+        -6.091,
+        23.904
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -109.986,
+        82.187,
+        14.721
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -96.643,
+        -28.214,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -88.956,
+        -41.618,
+        -119.195
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.103,
+        -302.854,
+        0.236
+       ],
+       "position": [
+        -0.6184,
+        3.9369,
+        0.0576
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.108,
+        -21.196,
+        -47.296
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -101.001,
+        0.971,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.909,
+        -6.585,
+        23.505
+       ]
+      }
+     },
+     "ease": "linear"
+    }
+   ]
+  },
+  "prone": {
+   "length": 4.0,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.900000000000002,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.76105306161435,
+        -6.493692576733127,
+        -13.774231659216056
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.31444422080487,
+        2.9295323337269683,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.422069707181755,
+        0.3289183093228355
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.6089,
+        -77.3106,
+        21.0564
+       ],
+       "position": [
+        -0.7889,
+        5.5153,
+        -0.1379
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.73971654380168,
+        -11.535823660776806,
+        -42.22076716167829
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.79171793135326,
+        8.661912396356584,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -50.90826643687245,
+        -1.0862910197555338,
+        21.211860595809316
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.061,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.641,
+        -6.569,
+        -13.787
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.471,
+        2.965,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.389,
+        0.359
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.01,
+        -77.232,
+        20.457
+       ],
+       "position": [
+        -0.7951,
+        5.5572,
+        -0.1267
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.74,
+        -11.536,
+        -42.221
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.792,
+        8.662,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -50.908,
+        -1.086,
+        21.212
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.239,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.423,
+        -6.572,
+        -13.813
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.47,
+        2.98,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.384,
+        0.345
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.153,
+        -77.201,
+        20.594
+       ],
+       "position": [
+        -0.7973,
+        5.5713,
+        -0.128
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.74,
+        -11.536,
+        -42.221
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.792,
+        8.662,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -50.908,
+        -1.086,
+        21.212
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.515,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.086,
+        -6.577,
+        -13.854
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.468,
+        3.003,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.376,
+        0.323
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.376,
+        -77.152,
+        20.808
+       ],
+       "position": [
+        -0.8007,
+        5.5931,
+        -0.13
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.529,
+        -11.492,
+        -42.244
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.623,
+        8.676,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -51.082,
+        -1.131,
+        21.206
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.864,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -116.661,
+        -6.583,
+        -13.905
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.464,
+        3.032,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.367,
+        0.295
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.655,
+        -77.091,
+        21.076
+       ],
+       "position": [
+        -0.805,
+        5.6208,
+        -0.1324
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.282,
+        -11.425,
+        -42.287
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.479,
+        8.691,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -51.264,
+        -1.199,
+        21.182
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -116.191,
+        -6.589,
+        -13.962
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.457,
+        3.064,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.356,
+        0.264
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.964,
+        -77.022,
+        21.371
+       ],
+       "position": [
+        -0.8097,
+        5.6516,
+        -0.1351
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.993,
+        -11.339,
+        -42.34
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.352,
+        8.709,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -51.449,
+        -1.284,
+        21.144
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.636,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -115.723,
+        -6.594,
+        -14.02
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.45,
+        3.096,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.344,
+        0.233
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.271,
+        -76.953,
+        21.666
+       ],
+       "position": [
+        -0.8145,
+        5.6825,
+        -0.1377
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.469,
+        -11.2,
+        -42.436
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.188,
+        8.753,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -51.908,
+        -1.415,
+        21.113
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.985,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -115.301,
+        -6.599,
+        -14.072
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.441,
+        3.126,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.334,
+        0.205
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.547,
+        -76.891,
+        21.93
+       ],
+       "position": [
+        -0.8188,
+        5.7104,
+        -0.14
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.238,
+        -11.137,
+        -42.468
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.116,
+        8.765,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.051,
+        -1.478,
+        21.086
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.261,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.968,
+        -6.602,
+        -14.113
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.433,
+        3.149,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.326,
+        0.182
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.766,
+        -76.841,
+        22.139
+       ],
+       "position": [
+        -0.8223,
+        5.7327,
+        -0.1418
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.996,
+        -11.068,
+        -42.507
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.054,
+        8.78,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.193,
+        -1.546,
+        21.055
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.439,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.754,
+        -6.604,
+        -14.14
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.428,
+        3.164,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.321,
+        0.167
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.906,
+        -76.809,
+        22.273
+       ],
+       "position": [
+        -0.8245,
+        5.747,
+        -0.143
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.917,
+        -11.045,
+        -42.519
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.033,
+        8.784,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.233,
+        -1.569,
+        21.043
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.5,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.68,
+        -6.605,
+        -14.149
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.426,
+        3.17,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.319,
+        0.162
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.954,
+        -76.798,
+        22.319
+       ],
+       "position": [
+        -0.8253,
+        5.7519,
+        -0.1433
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.842,
+        -11.024,
+        -42.532
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.015,
+        8.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.273,
+        -1.59,
+        21.033
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.439,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.754,
+        -6.604,
+        -14.14
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.428,
+        3.164,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.321,
+        0.167
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.906,
+        -76.809,
+        22.273
+       ],
+       "position": [
+        -0.8245,
+        5.747,
+        -0.143
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.842,
+        -11.024,
+        -42.532
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.015,
+        8.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.273,
+        -1.59,
+        21.033
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.261,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.968,
+        -6.602,
+        -14.113
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.433,
+        3.149,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.326,
+        0.182
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.766,
+        -76.841,
+        22.139
+       ],
+       "position": [
+        -0.8223,
+        5.7327,
+        -0.1418
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.842,
+        -11.024,
+        -42.532
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.015,
+        8.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.273,
+        -1.59,
+        21.033
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.985,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -115.301,
+        -6.599,
+        -14.072
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.441,
+        3.126,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.334,
+        0.205
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.547,
+        -76.891,
+        21.93
+       ],
+       "position": [
+        -0.8188,
+        5.7104,
+        -0.14
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.842,
+        -11.024,
+        -42.532
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.015,
+        8.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.273,
+        -1.59,
+        21.033
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.636,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -115.723,
+        -6.594,
+        -14.02
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.45,
+        3.096,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.344,
+        0.233
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -22.271,
+        -76.953,
+        21.666
+       ],
+       "position": [
+        -0.8145,
+        5.6825,
+        -0.1377
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -135.842,
+        -11.024,
+        -42.532
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.015,
+        8.789,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.273,
+        -1.59,
+        21.033
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.25,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -116.191,
+        -6.589,
+        -13.962
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.457,
+        3.064,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.356,
+        0.264
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.964,
+        -77.022,
+        21.371
+       ],
+       "position": [
+        -0.8097,
+        5.6516,
+        -0.1351
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.012,
+        -11.081,
+        -42.524
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.103,
+        8.8,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.32,
+        -1.524,
+        21.091
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.864,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -116.661,
+        -6.583,
+        -13.905
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.464,
+        3.032,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.367,
+        0.295
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.655,
+        -77.091,
+        21.076
+       ],
+       "position": [
+        -0.805,
+        5.6208,
+        -0.1324
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.463,
+        -11.255,
+        -42.426
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.242,
+        8.787,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.367,
+        -1.338,
+        21.243
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.515,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.086,
+        -6.577,
+        -13.854
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.468,
+        3.003,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.376,
+        0.323
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.376,
+        -77.152,
+        20.808
+       ],
+       "position": [
+        -0.8007,
+        5.5931,
+        -0.13
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.819,
+        -11.388,
+        -42.324
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.282,
+        8.757,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.352,
+        -1.198,
+        21.352
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.239,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.423,
+        -6.572,
+        -13.813
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.47,
+        2.98,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.384,
+        0.345
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.153,
+        -77.201,
+        20.594
+       ],
+       "position": [
+        -0.7973,
+        5.5713,
+        -0.128
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -136.938,
+        -11.429,
+        -42.297
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.297,
+        8.749,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.344,
+        -1.153,
+        21.385
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.061,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.641,
+        -6.569,
+        -13.787
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.471,
+        2.965,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.389,
+        0.359
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -21.01,
+        -77.232,
+        20.457
+       ],
+       "position": [
+        -0.7951,
+        5.5572,
+        -0.1267
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.063,
+        -11.472,
+        -42.268
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.312,
+        8.74,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.333,
+        -1.107,
+        21.419
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 4.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.716,
+        -6.567,
+        -13.778
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.472,
+        2.96,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        8.391,
+        0.364
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -20.961,
+        -77.243,
+        20.41
+       ],
+       "position": [
+        -0.7944,
+        5.5524,
+        -0.1263
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.173,
+        -11.51,
+        -42.24
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.317,
+        8.73,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.318,
+        -1.068,
+        21.448
+       ]
+      }
+     },
+     "ease": "linear"
+    }
+   ]
+  },
+  "crawl": {
+   "length": 3.4,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.900000000000002,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -122.47532855811859,
+        -5.806513248047156,
+        -15.63011461162522
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -47.36957253492836,
+        3.1675768487051195,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -56.37703425589591,
+        -93.14399928425311
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        1.2401,
+        -169.2771,
+        -0.2759
+       ],
+       "position": [
+        -0.555,
+        3.9912,
+        0.0375
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -120.76109234917166,
+        -22.74494317241533,
+        -42.021699718700276
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -81.04493064716317,
+        18.01924472840146,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -82.03604740258112,
+        11.955596608388259,
+        35.26664579101456
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.502,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -122.1,
+        -5.791,
+        -15.612
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -47.304,
+        3.171,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -56.269,
+        -93.667
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.639,
+        -169.495,
+        -0.06
+       ],
+       "position": [
+        -0.5211,
+        3.8392,
+        -0.0378
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -120.761,
+        -22.745,
+        -42.022
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -81.045,
+        18.019,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -82.036,
+        11.956,
+        35.267
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.989,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -121.061,
+        -5.538,
+        -15.618
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -49.423,
+        3.088,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -54.381,
+        -94.213
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.185,
+        -170.097,
+        0.144
+       ],
+       "position": [
+        -0.5135,
+        3.6444,
+        0.0249
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -120.894,
+        -22.34,
+        -42.214
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -81.165,
+        17.941,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -82.112,
+        11.56,
+        35.239
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.449,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -118.758,
+        -5.091,
+        -15.378
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -55.42,
+        2.728,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -49.532,
+        -94.342
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.073,
+        -171.273,
+        0.119
+       ],
+       "position": [
+        -0.5243,
+        3.7557,
+        0.0163
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -121.498,
+        -21.12,
+        -42.152
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -82.808,
+        17.064,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -81.011,
+        9.644,
+        34.602
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.868,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -116.647,
+        -4.601,
+        -15.143
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -61.835,
+        2.328,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -43.927,
+        -94.407
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.068,
+        -172.506,
+        0.121
+       ],
+       "position": [
+        -0.5246,
+        3.7846,
+        0.0139
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -121.958,
+        -19.853,
+        -41.89
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.491,
+        16.083,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -78.005,
+        7.144,
+        33.278
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.234,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.744,
+        -4.067,
+        -14.929
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -68.691,
+        1.905,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -37.526,
+        -94.539
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.118,
+        -173.84,
+        0.118
+       ],
+       "position": [
+        -0.5249,
+        3.8092,
+        0.0136
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -122.985,
+        -18.524,
+        -41.719
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -89.947,
+        14.965,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -74.723,
+        4.665,
+        31.876
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.537,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -113.246,
+        -3.526,
+        -14.757
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -75.663,
+        1.492,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -30.497,
+        -94.827
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.206,
+        -175.259,
+        0.109
+       ],
+       "position": [
+        -0.5265,
+        3.8344,
+        0.0146
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -124.642,
+        -17.083,
+        -41.646
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -93.29,
+        13.689,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -70.82,
+        2.098,
+        30.296
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.769,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -112.332,
+        -3.048,
+        -14.643
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -82.481,
+        1.134,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -22.98,
+        -95.334
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.352,
+        -176.725,
+        0.1
+       ],
+       "position": [
+        -0.5287,
+        3.8556,
+        0.0176
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -127.008,
+        -15.585,
+        -41.693
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -96.335,
+        12.296,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -66.291,
+        -0.44,
+        28.581
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.923,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -112.036,
+        -2.764,
+        -14.605
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -88.952,
+        0.906,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -15.174,
+        -96.064
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.582,
+        -178.077,
+        0.096
+       ],
+       "position": [
+        -0.531,
+        3.8715,
+        0.0234
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -130.03,
+        -14.102,
+        -41.897
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -98.884,
+        10.893,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -61.278,
+        -2.802,
+        26.813
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.9,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.995,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -112.346,
+        -3.264,
+        -14.708
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -95.244,
+        1.1,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -6.82,
+        -97.189
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.664,
+        -178.769,
+        0.003
+       ],
+       "position": [
+        -0.5548,
+        3.9553,
+        0.0275
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -133.645,
+        -12.694,
+        -42.252
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -100.8,
+        9.537,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -55.975,
+        -4.893,
+        25.067
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.982,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -113.532,
+        -4.431,
+        -14.813
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -100.639,
+        1.549,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        1.402,
+        -97.895
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.661,
+        -178.318,
+        -0.003
+       ],
+       "position": [
+        -0.5551,
+        3.9562,
+        0.0279
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.813,
+        -11.406,
+        -42.707
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -101.977,
+        8.241,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -50.595,
+        -6.661,
+        23.4
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.885,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -115.415,
+        -5.679,
+        -14.815
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -105.392,
+        1.92,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        9.562,
+        -97.975
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.61,
+        -177.245,
+        -0.011
+       ],
+       "position": [
+        -0.5549,
+        3.956,
+        0.0252
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -142.322,
+        -10.281,
+        -43.243
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.41,
+        7.07,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -45.395,
+        -8.078,
+        21.866
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.708,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -117.817,
+        -6.381,
+        -14.726
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -109.291,
+        1.938,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        17.114,
+        -97.748
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.697,
+        -176.52,
+        0.068
+       ],
+       "position": [
+        -0.5381,
+        3.9023,
+        0.0251
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -146.922,
+        -9.347,
+        -43.831
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.185,
+        6.07,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -40.597,
+        -9.157,
+        20.5
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.453,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -120.621,
+        -7.119,
+        -14.592
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -112.688,
+        1.914,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        24.485,
+        -97.285
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.54,
+        -175.545,
+        0.066
+       ],
+       "position": [
+        -0.5384,
+        3.9049,
+        0.0204
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -151.405,
+        -8.607,
+        -44.435
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -101.432,
+        5.252,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -36.364,
+        -9.938,
+        19.323
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -2.13,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -123.578,
+        -7.453,
+        -14.456
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -114.903,
+        1.687,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        30.303,
+        -96.913
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.48,
+        -175.102,
+        0.374
+       ],
+       "position": [
+        -0.4982,
+        3.7335,
+        0.0201
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -155.697,
+        -8.047,
+        -44.985
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -100.228,
+        4.577,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -32.786,
+        -10.472,
+        18.354
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.747,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -126.676,
+        -7.721,
+        -14.315
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -116.916,
+        1.423,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        36.13,
+        -96.508
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.394,
+        -174.696,
+        0.384
+       ],
+       "position": [
+        -0.4904,
+        3.7305,
+        0.0194
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -159.527,
+        -7.659,
+        -45.487
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -98.825,
+        4.075,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -29.92,
+        -10.818,
+        17.595
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -1.315,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -129.586,
+        -7.914,
+        -14.178
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -118.429,
+        1.157,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        41.077,
+        -96.137
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.29,
+        -174.395,
+        0.336
+       ],
+       "position": [
+        -0.495,
+        3.7618,
+        0.0163
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -162.325,
+        -7.438,
+        -45.823
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -97.702,
+        3.754,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -28.23,
+        -10.989,
+        17.157
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.7,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.845,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -132.071,
+        -8.044,
+        -14.059
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -119.453,
+        0.921,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        44.853,
+        -95.837
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.203,
+        -174.202,
+        0.264
+       ],
+       "position": [
+        -0.506,
+        3.8059,
+        0.0126
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -164.846,
+        -7.327,
+        -46.153
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -96.523,
+        3.554,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -26.686,
+        -11.1,
+        16.807
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        -0.352,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -133.565,
+        -8.111,
+        -13.982
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -119.823,
+        0.778,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        46.442,
+        -95.681
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.165,
+        -174.134,
+        0.432
+       ],
+       "position": [
+        -0.5141,
+        3.6976,
+        0.0148
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -166.643,
+        -7.329,
+        -46.384
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -95.644,
+        3.488,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -25.654,
+        -11.133,
+        16.633
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.9,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -136.326,
+        -8.145,
+        -13.793
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -119.159,
+        0.457,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        48.545,
+        -95.479
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.115,
+        -174.305,
+        0.137
+       ],
+       "position": [
+        -0.558,
+        3.8754,
+        0.0074
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -168.481,
+        -7.272,
+        -46.086
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -94.37,
+        3.235,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -25.242,
+        -11.056,
+        16.781
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -140.856,
+        -8.08,
+        -13.416
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -115.372,
+        -0.114,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        49.067,
+        -95.334
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.068,
+        -175.054,
+        -0.021
+       ],
+       "position": [
+        -0.6647,
+        3.9435,
+        0.0014
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -172.037,
+        -6.987,
+        -44.639
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -90.065,
+        2.412,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -26.716,
+        -10.712,
+        17.876
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -143.944,
+        -8.051,
+        -13.096
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -111.031,
+        -0.462,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.981,
+        47.184,
+        -95.3
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.006,
+        -175.709,
+        -0.192
+       ],
+       "position": [
+        -0.7192,
+        4.0266,
+        -0.0067
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -173.987,
+        -6.803,
+        -43.096
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.535,
+        1.863,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -29.397,
+        -10.203,
+        19.335
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -145.554,
+        -8.049,
+        -12.863
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -106.613,
+        -0.617,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.84,
+        43.345,
+        -95.381
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.019,
+        -176.279,
+        -0.321
+       ],
+       "position": [
+        -0.7579,
+        4.0858,
+        -0.0112
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -174.47,
+        -6.72,
+        -41.571
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -84.04,
+        1.544,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -32.687,
+        -9.521,
+        20.959
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -145.845,
+        -8.103,
+        -12.712
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.35,
+        -0.596,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.563,
+        38.015,
+        -95.54
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.029,
+        -176.712,
+        -0.407
+       ],
+       "position": [
+        -0.7791,
+        4.1293,
+        -0.0144
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -173.48,
+        -6.754,
+        -40.136
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -82.755,
+        1.438,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -36.333,
+        -8.673,
+        22.632
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -145.218,
+        -8.202,
+        -12.654
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -97.427,
+        -0.418,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.088,
+        30.501,
+        -95.805
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.009,
+        -177.048,
+        -0.097
+       ],
+       "position": [
+        -0.612,
+        4.007,
+        -0.0039
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -171.283,
+        -6.9,
+        -38.95
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -82.93,
+        1.531,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -39.21,
+        -7.869,
+        23.957
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.5,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -143.422,
+        -8.329,
+        -12.673
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -94.149,
+        -0.13,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -88.64,
+        23.966,
+        -96.054
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.038,
+        -177.112,
+        -0.44
+       ],
+       "position": [
+        -0.7526,
+        4.1694,
+        -0.0152
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -167.766,
+        -7.21,
+        -37.827
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -83.731,
+        1.832,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -43.023,
+        -6.813,
+        25.533
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -141.104,
+        -8.483,
+        -12.806
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -89.477,
+        0.317,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -87.951,
+        14.768,
+        -96.426
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.011,
+        -177.01,
+        -0.108
+       ],
+       "position": [
+        -0.6142,
+        4.0238,
+        -0.0043
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -162.538,
+        -7.729,
+        -36.713
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -85.082,
+        2.4,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -48.599,
+        -5.258,
+        27.602
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.7,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -138.252,
+        -8.654,
+        -13.016
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -85.298,
+        0.87,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -87.282,
+        5.834,
+        -96.797
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.011,
+        -176.602,
+        -0.101
+       ],
+       "position": [
+        -0.6075,
+        4.0272,
+        -0.0039
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -156.817,
+        -8.447,
+        -35.925
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.616,
+        3.266,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -53.499,
+        -3.661,
+        29.42
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -135.193,
+        -8.844,
+        -13.314
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -80.788,
+        1.538,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -86.608,
+        -3.573,
+        -97.192
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.012,
+        -175.868,
+        -0.107
+       ],
+       "position": [
+        -0.608,
+        4.0407,
+        -0.004
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -150.513,
+        -9.431,
+        -35.357
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -87.935,
+        4.518,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -58.577,
+        -1.774,
+        31.334
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.9,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -132.156,
+        -9.056,
+        -13.707
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -75.782,
+        2.32,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.98,
+        -13.334,
+        -97.61
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.013,
+        -174.76,
+        -0.114
+       ],
+       "position": [
+        -0.6086,
+        4.0591,
+        -0.0042
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -143.999,
+        -10.738,
+        -35.052
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -88.569,
+        6.233,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -63.765,
+        0.516,
+        33.402
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -129.471,
+        -9.289,
+        -14.198
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -70.183,
+        3.186,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.457,
+        -23.146,
+        -98.045
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.013,
+        -173.282,
+        -0.121
+       ],
+       "position": [
+        -0.6088,
+        4.0834,
+        -0.005
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.824,
+        -12.355,
+        -35.064
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -88.174,
+        8.394,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -68.731,
+        3.245,
+        35.571
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -127.231,
+        -9.535,
+        -14.797
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -64.142,
+        4.126,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.095,
+        -32.69,
+        -98.501
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.012,
+        -171.449,
+        -0.127
+       ],
+       "position": [
+        -0.6068,
+        4.1124,
+        -0.0067
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -132.351,
+        -14.171,
+        -35.49
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -86.744,
+        10.942,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -73.06,
+        6.323,
+        37.688
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -125.398,
+        -9.771,
+        -15.503
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -58.021,
+        5.119,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -84.935,
+        -41.564,
+        -98.98
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.01,
+        -169.348,
+        -0.127
+       ],
+       "position": [
+        -0.6011,
+        4.141,
+        -0.0096
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -127.785,
+        -15.945,
+        -36.38
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -84.545,
+        13.727,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -76.398,
+        9.491,
+        39.539
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -123.814,
+        -9.948,
+        -16.273
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -52.454,
+        6.113,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -84.982,
+        -49.228,
+        -99.475
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.007,
+        -167.183,
+        -0.116
+       ],
+       "position": [
+        -0.5904,
+        4.1544,
+        -0.013
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -124.175,
+        -17.372,
+        -37.662
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -82.082,
+        16.501,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -78.581,
+        12.339,
+        40.929
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 3.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "chest": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -122.142,
+        -10.002,
+        -16.998
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -48.409,
+        7.011,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -85.192,
+        -55.021,
+        -99.953
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.005,
+        -165.311,
+        -0.085
+       ],
+       "position": [
+        -0.5753,
+        4.124,
+        -0.0135
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -121.342,
+        -18.051,
+        -39.049
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -80.578,
+        18.861,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -79.261,
+        14.089,
+        41.532
+       ]
+      }
+     },
+     "ease": "linear"
+    }
+   ]
+  },
+  "lie": {
+   "length": 1.0,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "left_leg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "right_leg": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "left_leg": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "right_leg": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "ease": "linear"
+    }
+   ]
+  },
+  "trail": {
+   "length": 3.4,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -2.0,
+       0.0,
+       -0.0
+      ],
+      "right_leg": [
+       -2.0,
+       0.0,
+       -0.0
+      ]
+     }
+    },
+    {
+     "t": 0.85,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -2.0,
+       0.0,
+       -4.0
+      ],
+      "right_leg": [
+       -2.0,
+       0.0,
+       -4.0
+      ]
+     }
+    },
+    {
+     "t": 1.7,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -2.0,
+       0.0,
+       -4.898587196589413e-16
+      ],
+      "right_leg": [
+       -2.0,
+       0.0,
+       -4.898587196589413e-16
+      ]
+     }
+    },
+    {
+     "t": 2.55,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -2.0,
+       0.0,
+       4.0
+      ],
+      "right_leg": [
+       -2.0,
+       0.0,
+       4.0
+      ]
+     }
+    },
+    {
+     "t": 3.4,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -2.0,
+       0.0,
+       9.797174393178826e-16
+      ],
+      "right_leg": [
+       -2.0,
+       0.0,
+       9.797174393178826e-16
+      ]
+     }
+    }
+   ]
+  },
+  "prone_strike": {
+   "length": 2.0,
+   "loop": false,
+   "marks": {
+    "ring": [
+     1.0,
+     2.6
+    ]
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.900000000000002,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -109.98609821792863,
+        82.18728634376812,
+        14.720716864920325
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -96.64349620440687,
+        -28.213755787554977,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -88.95586771701285,
+        -41.61772953391797,
+        -119.19478605443109
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.1029,
+        -302.8542,
+        0.2356
+       ],
+       "position": [
+        -0.6184,
+        3.9369,
+        0.0576
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -137.1084168747738,
+        -21.196389292666122,
+        -47.29588897515468
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -101.00142599935792,
+        0.9707267929747714,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -52.908508138044716,
+        -6.584882654701056,
+        23.50462318690719
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -110.618,
+        83.017,
+        15.39
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -96.432,
+        -28.749,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -89.025,
+        -38.061,
+        -119.195
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.089,
+        -307.393,
+        0.529
+       ],
+       "position": [
+        -0.732,
+        3.7785,
+        0.0638
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -134.087,
+        -21.083,
+        -46.531
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -106.429,
+        1.35,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -54.982,
+        -6.265,
+        23.781
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -112.565,
+        86.463,
+        17.484
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -98.101,
+        -31.364,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -24.898,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -1.214,
+        -326.58,
+        -0.628
+       ],
+       "position": [
+        -0.5635,
+        3.8903,
+        0.0048
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -127.194,
+        -20.928,
+        -43.935
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -117.857,
+        1.639,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -63.452,
+        -4.984,
+        24.98
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -112.155,
+        79.487,
+        17.325
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -99.956,
+        -25.309,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        -0.973,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -4.351,
+        -343.774,
+        -1.187
+       ],
+       "position": [
+        -0.5529,
+        3.9361,
+        0.178
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -114.801,
+        -20.656,
+        -38.693
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -129.385,
+        1.311,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -84.944,
+        -2.247,
+        27.173
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -112.894,
+        74.399,
+        17.789
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -101.677,
+        -21.627,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        22.344,
+        -115.985
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -1.463,
+        -361.517,
+        0.067
+       ],
+       "position": [
+        -0.5528,
+        3.9505,
+        0.0627
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -107.886,
+        34.158,
+        -16.45
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -132.886,
+        -10.698,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -90.0,
+        -28.038,
+        -28.809
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.412,
+        74.889,
+        19.288
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.415,
+        -21.698,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        36.081,
+        -114.615
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -1.109,
+        -373.901,
+        0.435
+       ],
+       "position": [
+        -0.5004,
+        3.8866,
+        0.0584
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -105.19,
+        32.048,
+        -10.826
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -131.273,
+        -17.952,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -81.693,
+        -47.729,
+        -25.662
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -115.031,
+        74.886,
+        19.885
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.54,
+        -21.614,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        40.912,
+        -114.008
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.602,
+        -376.918,
+        0.453
+       ],
+       "position": [
+        -0.458,
+        3.8427,
+        0.0472
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -104.745,
+        31.351,
+        -8.929
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -129.979,
+        -20.125,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -79.003,
+        -54.313,
+        -24.505
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -115.031,
+        74.886,
+        19.885
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.54,
+        -21.614,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        40.912,
+        -114.008
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.602,
+        -376.918,
+        0.453
+       ],
+       "position": [
+        -0.458,
+        3.8427,
+        0.0472
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -104.745,
+        31.351,
+        -8.929
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -129.979,
+        -20.125,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -79.003,
+        -54.313,
+        -24.505
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -115.031,
+        74.886,
+        19.885
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.54,
+        -21.614,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        40.912,
+        -114.008
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.602,
+        -376.918,
+        0.453
+       ],
+       "position": [
+        -0.458,
+        3.8427,
+        0.0472
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -104.745,
+        31.351,
+        -8.929
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -129.979,
+        -20.125,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -79.003,
+        -54.313,
+        -24.505
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 0.9,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -110.324,
+        64.682,
+        20.919
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -102.801,
+        -32.965,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -90.0,
+        41.686,
+        -112.037
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.715,
+        -386.017,
+        0.447
+       ],
+       "position": [
+        -0.6004,
+        3.8733,
+        0.1073
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -94.001,
+        32.192,
+        -8.886
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -129.76,
+        -26.287,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -78.836,
+        -55.362,
+        -24.559
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -100.092,
+        41.57,
+        31.033
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -75.457,
+        -59.446,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -79.596,
+        6.895,
+        -115.817
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.084,
+        -420.511,
+        -0.148
+       ],
+       "position": [
+        -0.6191,
+        4.0204,
+        -0.0124
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -74.151,
+        51.814,
+        -6.686
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -115.536,
+        -47.557,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -90.0,
+        -56.497,
+        -48.178
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.1,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -102.268,
+        43.741,
+        34.946
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -74.529,
+        -63.231,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -69.737,
+        -2.328,
+        -117.68
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.123,
+        -424.334,
+        -0.206
+       ],
+       "position": [
+        -0.6108,
+        4.0439,
+        -0.0029
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -74.941,
+        65.998,
+        0.114
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -113.401,
+        -55.307,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -90.0,
+        -69.915,
+        -63.022
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.2,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -104.588,
+        46.052,
+        39.31
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -73.94,
+        -67.664,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -59.068,
+        -9.528,
+        -118.668
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.129,
+        -428.39,
+        -0.188
+       ],
+       "position": [
+        -0.5964,
+        4.0318,
+        0.0133
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -77.1,
+        75.058,
+        4.627
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -107.229,
+        -60.73,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -89.967,
+        -90.0,
+        -70.15
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.3,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -106.825,
+        48.399,
+        43.475
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -74.664,
+        -72.055,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -48.229,
+        -14.238,
+        -118.129
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        0.881,
+        -431.216,
+        -0.997
+       ],
+       "position": [
+        -0.6593,
+        4.1407,
+        0.1193
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -92.65,
+        -13.771,
+        -72.342
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -95.819,
+        14.16,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -44.25,
+        0.748,
+        32.136
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -109.02,
+        50.401,
+        47.74
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -75.086,
+        -76.674,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -36.685,
+        -17.788,
+        -116.46
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        1.007,
+        -433.463,
+        -1.041
+       ],
+       "position": [
+        -0.6573,
+        4.0818,
+        0.1532
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -100.578,
+        -10.951,
+        -70.544
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -82.597,
+        9.744,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -38.256,
+        -2.862,
+        27.245
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -110.039,
+        51.818,
+        49.359
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -76.0,
+        -78.463,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -31.951,
+        -19.062,
+        -115.662
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        2.217,
+        -432.493,
+        -2.228
+       ],
+       "position": [
+        -0.5659,
+        3.9527,
+        0.189
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -104.211,
+        -10.243,
+        -69.423
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -77.127,
+        7.553,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -35.413,
+        -4.31,
+        24.972
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.6,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -110.616,
+        60.939,
+        46.315
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -83.691,
+        -75.342,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -37.149,
+        -19.006,
+        -118.401
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.094,
+        -422.752,
+        0.135
+       ],
+       "position": [
+        -0.5141,
+        3.8954,
+        -0.053
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -107.045,
+        -13.249,
+        -68.163
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -84.861,
+        6.83,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -34.867,
+        -3.4,
+        25.926
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.7,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -113.66,
+        84.428,
+        44.708
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -96.342,
+        -69.943,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -49.421,
+        -23.723,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.534,
+        -407.155,
+        -0.035
+       ],
+       "position": [
+        -0.5609,
+        3.9472,
+        0.006
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -116.589,
+        -19.052,
+        -62.987
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -97.834,
+        1.822,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -33.866,
+        -2.293,
+        26.959
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.8,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.821,
+        106.634,
+        46.195
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -98.565,
+        -70.379,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -55.378,
+        -37.706,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.629,
+        -389.545,
+        -0.077
+       ],
+       "position": [
+        -0.5591,
+        3.9616,
+        0.0258
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -130.136,
+        -22.184,
+        -56.937
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.268,
+        -6.318,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -38.263,
+        -2.207,
+        27.966
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 1.9,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.684,
+        110.828,
+        45.44
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -96.944,
+        -73.756,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -59.635,
+        -43.459,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.473,
+        -375.531,
+        -0.16
+       ],
+       "position": [
+        -0.5434,
+        3.986,
+        0.0249
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -133.759,
+        -21.33,
+        -55.487
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -102.767,
+        -9.173,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -45.932,
+        -2.626,
+        28.783
+       ]
+      }
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 2.0,
+     "pose": {
+      "shade": {
+       "rotation": [
+        -31.9,
+        0.0,
+        0.0
+       ]
+      },
+      "right_arm": {
+       "rotation": [
+        -114.493,
+        110.936,
+        44.737
+       ]
+      },
+      "right_forearm": {
+       "rotation": [
+        -96.515,
+        -75.118,
+        0.0
+       ]
+      },
+      "right_hand": {
+       "rotation": [
+        -61.397,
+        -44.168,
+        -120.0
+       ]
+      },
+      "scythe": {
+       "rotation": [
+        -0.61,
+        -371.24,
+        -0.216
+       ],
+       "position": [
+        -0.5412,
+        4.0515,
+        -0.0115
+       ]
+      },
+      "left_arm": {
+       "rotation": [
+        -133.898,
+        -20.674,
+        -55.498
+       ]
+      },
+      "left_forearm": {
+       "rotation": [
+        -103.121,
+        -9.645,
+        0.0
+       ]
+      },
+      "left_hand": {
+       "rotation": [
+        -49.049,
+        -2.815,
+        29.062
+       ]
+      }
+     },
+     "ease": "linear"
     }
    ]
   }

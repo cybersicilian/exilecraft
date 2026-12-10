@@ -105,11 +105,17 @@ Part tree, model pixels, y up from the floor, front at -z, her left at +x. Bones
   **blade** breaks at 6% and her sweeps lose their reach (the bare haft); the **left forearm**, the hand that throws
   and catches the spike, breaks at the elbow at 5% and also ends Pierce, leaving a stump in the cuff (#2095); each
   **shin** (5%) breaks at the knee and brings her to her knees (#2093, `Kneel`; one shin: down on that knee, hobbling
-  on her good foot with the scythe's butt as her crutch, 1.6 blocks/s; both: on both knees, dragging; she never falls,
-  [#2736](https://github.com/cybersicilian/exilecraft/issues/2736)): 40% slower a shin, no long step,
+  on her good foot with the scythe's butt as her crutch, 1.6 blocks/s): 40% slower a shin, no long step,
   pirouette, fouettés, arabesque or Turning, and every other turn, if you are within 5.6 blocks, she brings the scythe
-  down over her head into the floor before her (`kneel_strike`, 20 ticks, a 2-block ring 3.6 out); the costume
-  cracks with her health.
+  down over her head into the floor before her (`kneel_strike`, 20 ticks, a 2-block ring 3.6 out). With **both**
+  shins gone she topples forward onto the haft (`Gait`, #2736, `tools/textures/hook_haul.py`): the haft swung down
+  like a pick as she goes over, its point biting into the floor ahead at the impact, her length marked on the floor in
+  ink from the break. She lies downed, then pushes herself up on the haft and crawls by its hook, both hands on the
+  haft in every frame: she hauls her body up to the bitten point, works it free, swings the blade forward and bites
+  again, one long lurch a hook (30 px, 0.55 blocks/s). Her only blow there is the sweep from the floor
+  (`prone_strike`, 20 ticks): the blade swung out to her right and raised, then swept across the floor before her,
+  edge leading, through a 2.6-block ring where it passes the front; nothing else she dances plays while she lies. The
+  costume cracks with her health.
 - **Particles (her own, #2061):** `boss_particles/vohr_ym_terat.json`, sprites in
   `boss_drafts/vohr_ym_terat.particles.txt`: **ink** her shadow sheds, **mote** of shadow on the ground, **glint** off
   gold and steel, **reap** (the scythe's crescent), white motley **ash** off her hems, grave-mist **pall** where she
@@ -378,7 +384,8 @@ GameTests `vohrShadowFallsFromTheLight`, `vohrUnpaidStaggers`, `vohrGreatReapSpa
 
 **To build:** the Masque Stage and the obol's place at the Vigil (#2068); her own sounds and theme B23 (#2070); the
 obol's sprite (#2071); the clips' last limb crossings (#2161); the Curtain Call finisher, her relic, the kneel strike's
-effects and a client check of the whole fight (#2069).
+effects and a client check of the whole fight (#2069). The fallen crawl was solved and checked offline only
+(`gait.py vohr_ym_terat`: nothing under the floor, both fists on the haft); it wants a look in game.
 
 **Shared:** `VohrShadow`'s key-light search is general ("where does the brightest light near X come from"); if a
 second boss reads light, move it to `boss/`.

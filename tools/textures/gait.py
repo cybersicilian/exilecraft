@@ -29,6 +29,9 @@ The clips pose the limbs inside that turned body, solved against the floor so no
 - ``prone_strike`` (2.0 s, one-shot move): one arm (the striker) raised high off the floor and brought down far ahead
   at ``LANDS`` while the other props the weight.
 
+A biped with a pole arm too long to crawl over (a :class:`Faller` with a :class:`Hook`, Vohr's scythe) writes the same
+clips by ``hook_haul.py`` instead: it falls onto the haft and hauls itself by the blade hooked into the floor (#2736).
+
 ``apply(choreo, model)`` adds these clips (``kneel.apply`` calls it for a biped that falls) and writes the gait file.
 """
 from __future__ import annotations
@@ -43,6 +46,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from geo_grip import Grip, Joint, Prop  # noqa: E402
 from geo_preview import affine, rot  # noqa: E402
 
 DRAFTS = os.path.join(HERE, "boss_drafts")
@@ -72,10 +76,36 @@ class Arm:
 
 
 @dataclass(frozen=True)
+class Hook:
+    """The pole arm a fallen biped hauls itself by (``hook_haul.py``): its haft (``prop``: the bone, its foot, its axis
+    toward the head and the way the blade curves out from it, ``face``), the bones whose corners bite the floor
+    (``bite``), the fists (``grips``, left then right; ``carrier`` holds it, the other is solved onto it), where along
+    the haft each grips (``hold``, px from the foot, left then right), the line it runs along beside the body
+    (``lateral``, model x, out on the carrying side clear of the head and shoulder), the joints each arm may turn
+    (left then right), and bones never drawn while it lies (``hidden``: stumps, a prop held in another move)."""
+    prop: Prop
+    bite: tuple[str, ...]
+    grips: tuple[Grip, Grip]
+    carrier: str
+    hold: tuple[float, float]
+    lateral: float
+    joints: tuple[tuple[Joint, ...], tuple[Joint, ...]]
+    hidden: tuple[str, ...] = ()
+
+
+def arm_joints(upper: str, fore: str, hand: str) -> tuple[Joint, ...]:
+    """A shoulder turning freely (a little past straight overhead: lying flat, a body reaches out along the floor), an
+    elbow that bends (and twists a little), a wrist."""
+    return (Joint(upper, low=(-215.0, -180.0, -180.0)), Joint(fore, (1, 1, 0), (-150, -90, 0), (10, 90, 0)),
+            Joint(hand, (1, 1, 1), (-90, -90, -120), (90, 90, 120)))
+
+
+@dataclass(frozen=True)
 class Faller:
     """A biped that falls: its legs (left, right), arms (left, right), the bones its head and torso are, how far it
     pitches lying flat and propped on its arms (degrees from upright), which arm strikes from the ground, and how fast
-    it crawls (blocks a second, both arms whole)."""
+    it crawls (blocks a second, both arms whole). One with a ``hook`` (a pole arm too long to crawl over) hauls itself
+    by it instead of arm over arm (``hook_haul.py``)."""
     thighs: tuple[str, str]
     shins: tuple[str, str]
     left: Arm
@@ -87,6 +117,7 @@ class Faller:
     striker: str
     speed: float
     haul: float = 28.0
+    hook: Hook | None = None
 
 
 FALLERS: dict[str, Faller] = {
@@ -99,6 +130,20 @@ FALLERS: dict[str, Faller] = {
                              Arm("left_arm", "left_forearm", "left_tongs", -10.0),
                              Arm("right_arm", "right_forearm", "right_tongs", 10.0),
                              "torso", "head", flat=86.0, propped=66.0, striker="left", speed=0.9, haul=26.0),
+    # Vohr goes down on the scythe's haft and hauls herself by its hook (#2736): both hands on the haft, the right
+    # holding it near the foot, the left further up; it runs along her right side, clear of her pauldron and mask.
+    "vohr_ym_terat": Faller(("left_leg", "right_leg"), ("left_shin", "right_shin"),
+                            Arm("left_arm", "left_forearm", "left_hand", -8.0),
+                            Arm("right_arm", "right_forearm", "right_hand", 8.0),
+                            "chest", "shade", flat=84.0, propped=58.0, striker="right", speed=0.55, haul=30.0,
+                            hook=Hook(Prop("scythe", (-9.5, 2.0, 0.0), (0.0, 1.0, 0.0), (-1.0, 0.0, 0.0)),
+                                      ("blade", "blade_spine", "blade_edge"),
+                                      (Grip("left_hand", (9.5, 28.0, 0.0), (0.139, 0.990, 0.0)),
+                                       Grip("right_hand", (-9.5, 28.0, 0.0), (-0.139, 0.990, 0.0))),
+                                      "right", (8.0, 22.0), -12.0,
+                                      (arm_joints("left_arm", "left_forearm", "left_hand"),
+                                       arm_joints("right_arm", "right_forearm", "right_hand")),
+                                      ("held_spike", "blade_stump", "mask_stump", "spike_stump"))),
 }
 
 
@@ -135,9 +180,15 @@ class Model:
         return out
 
     def local(self, name: str, turn) -> np.ndarray:
+        """A bone's matrix turned by ``turn``: a rotation, or a key with ``rotation`` and ``position`` (a prop placed in
+        a fist, ``hook_haul.py``)."""
         b = self.bones[name]
         r0 = b.get("rotation", [0, 0, 0])
-        return affine(b.get("pivot", [0, 0, 0]), rot(*(a + d for a, d in zip(r0, turn or (0, 0, 0)))))
+        move = None
+        if isinstance(turn, dict):
+            move = np.array(turn.get("position", (0, 0, 0)), dtype=float)
+            turn = turn.get("rotation")
+        return affine(b.get("pivot", [0, 0, 0]), rot(*(a + d for a, d in zip(r0, turn or (0, 0, 0)))), move)
 
     def pose(self, pose: dict) -> dict[str, np.ndarray]:
         """Every bone's model matrix in ``pose`` (rotations by bone, rest-relative)."""
@@ -324,6 +375,9 @@ class Built:
 
 def build(model_name: str, geo: dict) -> Built:
     f = FALLERS[model_name]
+    if f.hook is not None:  # it hauls itself by its pole arm
+        import hook_haul
+        return hook_haul.build(model_name, geo)
     m = Model(geo)
     fall = Fall(m, f)
     s = Solver(m, fall)
@@ -448,12 +502,21 @@ def build(model_name: str, geo: dict) -> Built:
 
 
 def check(model_name: str, geo: dict, clips: dict) -> list[str]:
-    """Every key of the prone clips with no corner more than a pixel under the floor, at the pitch it plays at."""
+    """Every key of the prone clips with no corner more than a pixel under the floor, at the pitch it plays at; and, for
+    one that hauls by a hook, both fists on the haft in every key."""
     f, m = FALLERS[model_name], Model(geo)
     fall = Fall(m, f)
-    hidden = set().union(*(m.under(n) for n in f.shins))
+    hidden = set().union(*(m.under(n) for n in f.shins + (f.hook.hidden if f.hook else ())))
     names = [n for n in m.bones if n not in hidden]
     out = []
+    if f.hook is not None:
+        import hook_haul
+        haul = hook_haul.Haul(geo, f)
+        for clip in (PRONE, CRAWL, STRIKE, DOWNED, PUSH_UP, TOPPLE):
+            for key in clips[clip]["keys"]:
+                miss = haul.miss({b: (v if isinstance(v, dict) else {"rotation": v}) for b, v in key["pose"].items()})
+                if miss > hook_haul.GRIP_MISS:
+                    out.append(f"{model_name} {clip} at {key['t']}s: a fist {miss:.1f} px off the haft")
     for clip in (PRONE, CRAWL, STRIKE, DOWNED, PUSH_UP, TOPPLE):
         for key in clips[clip]["keys"]:
             t = key["t"] / TICK

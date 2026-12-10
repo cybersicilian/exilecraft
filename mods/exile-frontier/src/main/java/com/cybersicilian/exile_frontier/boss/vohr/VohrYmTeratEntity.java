@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Gait;
 import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -82,7 +83,7 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         SUMMON("summon"), REAP("shadow_reap"), SWEEP("sweep"), SWEEP2("sweep2"), TURNING("turning"),
         LONG_STEP("long_step"), PIERCE("pierce"), LIGHTS_OUT("lights_out"), UNPAID("unpaid"), STAMP("stamp"),
         SWEEP_BACK("sweep_back"), SWEEP_HELD("sweep_held"), PIROUETTE("pirouette"), FEINT("feint"), BOW("bow"),
-        FOUETTE("fouette"), KNEEL_STRIKE(Kneel.STRIKE);
+        FOUETTE("fouette"), KNEEL_STRIKE(Kneel.STRIKE), PRONE_STRIKE(Gait.STRIKE);
 
         final String clip;
 
@@ -181,10 +182,26 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         windup(ticks, mark, land);
     }
 
-    /** Plays one of her clips everywhere: on every client by its event, and on her hitboxes here. */
+    /** Plays one of her clips everywhere: on every client by its event, and on her hitboxes here (fallen, only her sweep). */
     void act(Act act) {
         level().broadcastEntityEvent(this, act.event());
-        parts().play(act.clip);
+        if (VohrBody.shows(this, act)) parts().play(act.clip);
+    }
+
+    /**
+     * Fallen and up on the haft (Gait, #2736): the blade swept along the floor before her, through the ring marked
+     * where it comes through the front ({@link PartedBoss#strikeFromFloor}); with the blade broken, the bare haft's
+     * shorter reach. True when it started.
+     */
+    boolean sweepFromFloor(LivingEntity target) {
+        return strikeFromFloor(target, "blade", VohrBody.PRONE_STRIKE, () -> act(Act.PRONE_STRIKE),
+                VohrAttacks.GOLD, VohrShadow.FX.get("ink"));
+    }
+
+    /** Where her body will land when she falls: her own ink, not stone dust. */
+    @Override
+    protected net.minecraft.core.particles.ParticleOptions fallTell() {
+        return VohrShadow.FX.get("ink");
     }
 
     /** The long step's stride: she crosses to {@code to} over {@code ticks} ticks. */
