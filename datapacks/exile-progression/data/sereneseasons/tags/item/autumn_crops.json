@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "createcafe:coffee_seeds",
+      "id": "createcafe:coffee_beans",
       "required": false
     },
     {
@@ -22,7 +22,7 @@
       "required": false
     },
     {
-      "id": "garnished:nut_sapling",
+      "id": "exile_core:nut_seed",
       "required": false
     },
     {
