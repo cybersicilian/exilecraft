@@ -34,6 +34,8 @@ use std::collections::BTreeMap;
 pub const YEAR_DAYS: u32 = 4 * 42;
 /// The tale property: the year a burning happened.
 pub const BURNED_IN: u32 = 1;
+/// The property a deed's tale tells: the year it was done.
+pub const DONE_IN: u32 = 2;
 /// The year the faith is founded.
 pub const FAITH_YEAR: u32 = 30;
 /// Years a tale keeps spreading.
@@ -60,12 +62,14 @@ pub const WORKS: u64 = 9;
 pub const CULTURES: u64 = 10;
 pub const POLITIES: u64 = 11;
 pub const ARMIES: u64 = 12;
+pub const DEEDS: u64 = 13;
 
 /// The goods the slice's markets trade.
 pub const GRAIN: u32 = 1;
 pub const TOOLS: u32 = 2;
 
 mod polity;
+mod deeds;
 mod spread;
 pub use spread::Outbreak;
 
@@ -114,6 +118,8 @@ pub struct Heard {
     pub value: i64,
     /// Places the tale passed through to get here: zero where it happened.
     pub hops: u8,
+    /// What the tale says the value of: the year of a burning, or of a deed.
+    pub property: u32,
 }
 
 /// A burning, as a tale: the thing talked about, where and when it happened.
@@ -296,7 +302,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
         r.burnings.push((named, destroyed, year));
         let record = tales::witness(schema, &mut lane, time, named, BURNED_IN, Value::Int(i64::from(year)), destroyed).expect(KNOWN);
         let claim = tales::tell(schema, &mut lane, time, named, people.cohort, BURNED_IN, Value::Int(i64::from(year)), record).expect(KNOWN);
-        r.tales.insert(named, Heard { claim, value: i64::from(year), hops: 0 });
+        r.tales.insert(named, Heard { claim, value: i64::from(year), hops: 0, property: BURNED_IN });
         r.born_tales.push(Tale { named, origin: r.index, year, places: vec![r.index] });
         let (born, died) = natural(people.pool.count, s.child(5), y);
         people.census(schema, &mut lane, time, born, died + hungry + people.pool.count / 3, vec![destroyed]).expect(KNOWN);
@@ -331,7 +337,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
         let (&named, &heard) = r.tales.iter().nth(s.child(8).below(y, r.tales.len() as u64) as usize).expect("in range");
         if let Some((singer, _)) = people.promote(schema, &mut lane, time, SINGER, vec![heard.claim]).expect(KNOWN) {
             let sung = tales::retell(&Value::Int(heard.value), &[Distortion::Shift(12)], ratio(35, 100), s.child(9), y);
-            let claim = tales::tell(schema, &mut lane, time, named, singer, BURNED_IN, sung, heard.claim).expect(KNOWN);
+            let claim = tales::tell(schema, &mut lane, time, named, singer, heard.property, sung, heard.claim).expect(KNOWN);
             r.next += 1;
             tales::make(schema, &mut lane, time, own(WORKS, r.index) + r.next, singer, r.place, BALLAD, vec![claim]).expect(KNOWN);
         }
@@ -374,6 +380,9 @@ pub struct World {
     pub campaigns: Vec<annal_std_conflict::Campaign>,
     /// Armies mustered so far, for their entities.
     pub armies: u64,
+    /// Deeds waiting for their year (U12), and each deed tale's actor.
+    pub outbox: annal_std_deeds::Outbox,
+    pub deed_of: BTreeMap<u64, u64>,
     pub supply: Option<Box<SupplyHook>>,
 }
 
@@ -387,6 +396,7 @@ pub fn schema() -> Schema {
     kinds.extend(econ::kinds());
     kinds.extend(annal_std_kin_polity::kinds());
     kinds.extend(annal_std_conflict::kinds());
+    kinds.extend(annal_std_deeds::kinds());
     Schema::new(kinds).expect("the packs' kinds do not collide")
 }
 
@@ -399,7 +409,7 @@ impl World {
     /// A world over a given graph (a planet plan's regions, say); `cfg.regions` is taken from it.
     pub fn on(mut cfg: Config, graph: Graph) -> Res<World> {
         cfg.regions = graph.len() as u32;
-        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None, realm: Realm::default(), loans: Vec::new(), campaigns: Vec::new(), armies: 0, supply: None })
+        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None, realm: Realm::default(), loans: Vec::new(), campaigns: Vec::new(), armies: 0, outbox: Default::default(), deed_of: BTreeMap::new(), supply: None })
     }
 
     /// Runs every year of the configuration over a given graph.
@@ -440,6 +450,7 @@ impl World {
         let lanes = self.spread(year)?;
         self.write(lanes)?;
         self.polities(year)?;
+        self.deeds(year)?;
         if (year + 1) % self.cfg.seal_every.max(1) == 0 {
             self.log.seal()?;
         }

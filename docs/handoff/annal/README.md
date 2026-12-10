@@ -303,14 +303,39 @@ patterns in 1 ms per slice; era metrics in band.
 - [ ] Intrigue as a mechanic (it is a pattern and a preset only), quest conditions on Lorelog in Java, and the
       Lorelog laws as drafts: [#3208](https://github.com/cybersicilian/exilecraft/issues/3208).
 
-### U11 Full generation, compaction, archive ([#3176](https://github.com/cybersicilian/exilecraft/issues/3176), W, 4 weeks)
+### U11 Full generation, compaction, archive ([#3176](https://github.com/cybersicilian/exilecraft/issues/3176), W, 4 weeks) — **check passed 2026-12-10 (Rust)**
 Generation tiers (Standard default, Full by choice, Archive on dedicated servers; decision 25), compaction, archive
 packaging, soak. **Done when:** a full world within 300 MB and 1.5 GB peak; the bundled decoder reads it.
 
-### U12 Deeds to fame; import/export; tabletop ([#3177](https://github.com/cybersicilian/exilecraft/issues/3177), W, 5 weeks)
+- [x] `annal-archive` (T2): `digest_eras` (an `archive.era` row a century counting the bulk rows before they are
+      culled), `compact_all` (runs of segments merged into cold segments of up to 65,536 rows, culling what a policy
+      picks; rows a later row cites stay whole), `package` (the log's files, the schema as text, `WAIST.md`, the Python
+      decoder and optionally the wasm decoder, and a fixity list) and `verify`.
+- [x] Tiers in `annal-history::tier`: Standard 500 years, bulk detail (prices, supplies, census) older than the last
+      century culled after its era digest; Full and Archive 1,000 years whole. `--example generate SEED TIER OUT`.
+- [x] The check: the overworld (seed 2027, 401 regions), Full tier, 1,000 years: 1,515,955 rows, 334 segments
+      compacted to 25, **53 MB on disk, 413 MB peak resident** (`/usr/bin/time -l`), fixity verified, and
+      `tools/annal_decode.py` reads all 1,515,955 rows. 34 s of CPU, 769 s wall at load about 60.
+- Gotcha: most census rows are cited by later rows, so Standard's cull is small (on the test world 1,896 culled,
+  9,486 kept for a reference). A bigger saving needs the demotion of #3196.
+
+### U12 Deeds to fame; import/export; tabletop ([#3177](https://github.com/cybersicilian/exilecraft/issues/3177), W, 5 weeks) — **check passed 2026-12-10 (Rust)**
 Player deeds become tales and fame; vault import and export; `annal-gm` (advance a season, record a session's events
 as deeds, ask what a village believes, export linked notes); public release. **Done when:** a demonstration
 campaign runs with no Exilecraft content.
+
+- [x] `annal-std-deeds` (T4): `Deed`, an `Outbox` that takes each id once, `deeds.done` rows, fame as the places
+      that have heard of an actor's deeds. Vectors native and in the JVM.
+- [x] The slice's deeds phase (`World::take_deed`, `fame`, `beliefs`): a deed is recorded in its place's lane and,
+      where people live, witnessed and told as a tale that spreads like the rest. Tales now carry what they tell
+      (`Heard.property`), so a deed's tale is not mistaken for a burning.
+- [x] `annal-gm` (T7): `new`, `advance`, `deed`, `ask`, `fame`, `export` (a vault of linked notes: index, places,
+      actors, deeds) and `import` (a vault's campaign plus `- deed ACTOR PLACE ACT` lines in `Session*.md`). The
+      campaign file holds only the seed, size, year and deeds: the world is rebuilt by replay.
+- [x] The check (`crates/annal-gm/tests/campaign.rs`): three sessions on a generic 24-place world, no Exilecraft
+      content: the party's fame grows from 1 place to 11, a repeated deed id is taken once, the world is the same on
+      one thread or four, and the vault exports, takes a new session's deed on import and plays on.
+- [ ] Public release is Ian's call (licences, a repository of its own); not done.
 
 ## Seams with other work
 
@@ -337,7 +362,7 @@ campaign runs with no Exilecraft content.
 - Agents: [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) U1, the rest: the wasm decoder and upcasters ([#3184](https://github.com/cybersicilian/exilecraft/issues/3184)), then the waist freeze (Ian reads `libs/annal/WAIST.md` first: it is permanent). Small-medium.
 - Agents: [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) U3, the rest in Rust: the Create belt adapter, fluid and power records ([#3187](https://github.com/cybersicilian/exilecraft/issues/3187), small-medium; the belt itself landed), next-event stepping for bottlenecked lines ([#3186](https://github.com/cybersicilian/exilecraft/issues/3186), small-medium).
 - Agents: [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) U2, next in the daemon ([#3189](https://github.com/cybersicilian/exilecraft/issues/3189)): loopback TCP, sidecar start and stop, identity. Small-medium each. The rules (`libs/exile-sim/rules`) and the dual-run need Ian's word (cargo outside `libs/annal`, Maincloud).
-- Agents: [#3176](https://github.com/cybersicilian/exilecraft/issues/3176) U11 (generation tiers, compaction, archive), then [#3177](https://github.com/cybersicilian/exilecraft/issues/3177) U12. [#3208](https://github.com/cybersicilian/exilecraft/issues/3208) (U10's leftovers: intrigue, quest conditions, draft laws). [#3196](https://github.com/cybersicilian/exilecraft/issues/3196) (steady the soak, small).
+- Agents: [#3208](https://github.com/cybersicilian/exilecraft/issues/3208) (U10's leftovers: intrigue, quest conditions, draft laws). [#3196](https://github.com/cybersicilian/exilecraft/issues/3196) (steady the soak, small).
 - Human (Ian): a Gradle build and a game run so Java Manifold can be held to the shared vectors ([#3185](https://github.com/cybersicilian/exilecraft/issues/3185)).
 - Human (Ian): Open questions 2 (how to present laws) and 4 (the in-JVM fallback, once measured).
 - Blocked: U4's cut-over on U2's dual-run (Ian); U5 onward on U4, by the plan's order.
@@ -346,6 +371,7 @@ campaign runs with no Exilecraft content.
 
 Newest first. One line per landed piece: date, issue, what landed, whether it was built.
 
+- 2026-12-10: U11 (#3176) and U12 (#3177) in Rust: `annal-archive`, generation tiers, `annal-std-deeds`, the deeds phase, `annal-gm`. Full overworld 1,000 years: 53 MB, 413 MB peak, decoder reads it. Demonstration campaign passes. Whole-workspace `cargo test`, `deps_check.py`, `jvm/packs.sh` (11 packs).
 - 2026-12-10: U10 (#3175) in Rust: `annal-lorelog`, `annal-std-sifting`, `annal-std-conflict`; campaigns, secession and border wars in the slice. Whole-workspace `cargo test`: all passed; `jvm/packs.sh`: 10 packs; `deps_check.py`: 23 crates, 0 findings. Soak: sifting 8-17 µs a year; wars in every century. Leftovers #3208.
 - 2026-12-10: U9 (#3174) in Rust: economy and kin-polity packs, F3 by exact rationals, `manifold-annal`, markets and the polity phase in the slice. Whole-workspace `cargo test`: all passed; `jvm/packs.sh`: 8 packs; `deps_check.py`: 20 crates, 0 findings. Decision 20 measured: F3 misses 50 ms past about 25 stages.
 - 2026-12-10: #3197's Annal half: `annal-history` (seats, fates and roads from the pre-history over the plan's graph; `annal-seats 1` text). The slice runs on any graph (`World::on`); tales now travel at most four places (`TALE_HOPS`) and each tale keeps the places that heard it. Overworld, seed 2027, 1,000 years: 401 regions, 1,422,260 rows, 352 living, 49 ruins, 919 roads; 29 s of CPU (477 s wall at load 70). `cargo test -p annal-slice -p annal-history` passed.

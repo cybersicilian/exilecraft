@@ -1,0 +1,15 @@
+[package]
+name = "annal-gm"
+description = "The tabletop adapter: a game master's command-line tool over an Annal world. Advance the years, record a session's events as deeds, ask what a place believes, see who is famous, and export or import a vault of linked notes. Uses no game and no setting: it proves nothing below the adapters needs one."
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 7
+may = ["annal-det", "annal-store", "annal-model", "annal-slice", "annal-std-deeds"]
+
+[dependencies]
+annal-slice = { path = "../annal-slice" }
+annal-std-deeds = { path = "../annal-std-deeds" }

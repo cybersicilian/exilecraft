@@ -24,6 +24,9 @@ A crate imports only tiers at or below its own. `python3 tools/deps_check.py` ch
 | `annal-std-economy` | T4 | Markets priced by stock against want (Commons' curves in integers), supplies from outside, loans repaid or defaulted |
 | `annal-std-kin-polity` | T4 | Polities: places and treasury, war for a cause, conquest, peace |
 | `annal-lorelog` | T2 | Lorelog: a Datalog over the record with as-of, why and three-valued answers; standing aggregates by deltas |
+| `annal-archive` | T2 | Era digests, compaction into cold segments, and archives with fixity, schema, encoding and decoders |
+| `annal-std-deeds` | T4 | Deeds taken once through an outbox, recorded with actor and place; fame |
+| `annal-gm` | T7 | The tabletop adapter: advance, deeds, beliefs, fame, vault export and import |
 | `annal-std-conflict` | T4 | Campaigns: muster, march along the region graph, battle, supply and exhaustion |
 | `annal-std-sifting` | T4 | Story sifting: patterns matched incrementally as rows arrive; temperament presets |
 | `manifold-annal` | T5 | The factory coupling: a line's output over a span (F3 steady state or F2 events) as supplies to a world's markets |

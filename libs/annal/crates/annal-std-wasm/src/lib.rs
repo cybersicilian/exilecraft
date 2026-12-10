@@ -8,7 +8,7 @@
 use annal_det::Hash;
 
 /// The packs, in dependency order, by the number the module takes.
-pub const PACKS: [&str; 10] = ["geo", "ecology", "demography", "culture", "faith-tales", "artifacts", "economy", "kin-polity", "conflict", "sifting"];
+pub const PACKS: [&str; 11] = ["geo", "ecology", "demography", "culture", "faith-tales", "artifacts", "economy", "kin-polity", "conflict", "sifting", "deeds"];
 
 /// Pack `n`'s vectors digest, or `None` past the last pack.
 pub fn digest(n: u32) -> Option<Hash> {
@@ -23,6 +23,7 @@ pub fn digest(n: u32) -> Option<Hash> {
         7 => annal_std_kin_polity::vectors_digest(),
         8 => annal_std_conflict::vectors_digest(),
         9 => annal_std_sifting::vectors_digest(),
+        10 => annal_std_deeds::vectors_digest(),
         _ => return None,
     })
 }

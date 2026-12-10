@@ -113,6 +113,11 @@ impl Schema {
         self.kinds.get(&id).ok_or(SchemaError::UnknownKind(id))
     }
 
+    /// Every kind, by id.
+    pub fn kinds(&self) -> impl Iterator<Item = &Kind> {
+        self.kinds.values()
+    }
+
     pub fn named(&self, name: &str) -> Option<&Kind> {
         self.names.get(name).and_then(|id| self.kinds.get(id))
     }

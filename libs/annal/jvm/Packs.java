@@ -7,7 +7,7 @@ import java.util.HexFormat;
 public final class Packs {
     public static void main(String[] args) throws Exception {
         Instance wasm = Instance.builder(Parser.parse(Path.of(args[0]))).build();
-        String[] names = {"geo", "ecology", "demography", "culture", "faith-tales", "artifacts", "economy", "kin-polity", "conflict", "sifting"};
+        String[] names = {"geo", "ecology", "demography", "culture", "faith-tales", "artifacts", "economy", "kin-polity", "conflict", "sifting", "deeds"};
         int out = (int) wasm.export("annal_alloc").apply(32)[0];
         for (int n = 0; n < names.length; n++) {
             if (wasm.export("annal_pack_digest").apply(n, out)[0] != 0) {

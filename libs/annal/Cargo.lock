@@ -3,6 +3,16 @@
 version = 4
 
 [[package]]
+name = "annal-archive"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-lorelog",
+ "annal-model",
+ "annal-store",
+]
+
+[[package]]
 name = "annal-det"
 version = "0.0.1"
 dependencies = [
@@ -10,14 +20,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "annal-gm"
+version = "0.0.1"
+dependencies = [
+ "annal-slice",
+ "annal-std-deeds",
+]
+
+[[package]]
 name = "annal-history"
 version = "0.0.1"
 dependencies = [
+ "annal-archive",
  "annal-det",
  "annal-model",
  "annal-sim",
  "annal-slice",
+ "annal-std-demography",
+ "annal-std-economy",
  "annal-std-geo",
+ "annal-store",
 ]
 
 [[package]]
@@ -63,6 +85,7 @@ dependencies = [
  "annal-std-artifacts",
  "annal-std-conflict",
  "annal-std-culture",
+ "annal-std-deeds",
  "annal-std-demography",
  "annal-std-ecology",
  "annal-std-economy",
@@ -94,6 +117,16 @@ dependencies = [
 
 [[package]]
 name = "annal-std-culture"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-sim",
+ "annal-store",
+]
+
+[[package]]
+name = "annal-std-deeds"
 version = "0.0.1"
 dependencies = [
  "annal-det",
@@ -180,6 +213,7 @@ dependencies = [
  "annal-std-artifacts",
  "annal-std-conflict",
  "annal-std-culture",
+ "annal-std-deeds",
  "annal-std-demography",
  "annal-std-ecology",
  "annal-std-economy",

@@ -8,6 +8,8 @@
 //! the region has any. The plan knows no sea: the game still checks the block it lands on is dry and nudges it.
 #![forbid(unsafe_code)]
 
+pub mod tier;
+
 use annal_model::ModelError;
 use annal_sim::spread::Graph;
 use annal_slice::{Config, World};

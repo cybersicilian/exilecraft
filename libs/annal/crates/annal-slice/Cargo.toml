@@ -8,7 +8,7 @@ publish.workspace = true
 
 [package.metadata.annal]
 tier = 4
-may = ["annal-det", "annal-store", "annal-model", "annal-sim", "annal-std-ecology", "annal-std-demography", "annal-std-culture", "annal-std-faith-tales", "annal-std-artifacts", "annal-std-economy", "annal-std-kin-polity", "annal-std-conflict", "annal-std-sifting", "annal-lorelog"]
+may = ["annal-det", "annal-store", "annal-model", "annal-sim", "annal-std-ecology", "annal-std-demography", "annal-std-culture", "annal-std-faith-tales", "annal-std-artifacts", "annal-std-economy", "annal-std-kin-polity", "annal-std-conflict", "annal-std-deeds", "annal-std-sifting", "annal-lorelog"]
 
 [dependencies]
 annal-det = { path = "../annal-det" }
@@ -23,6 +23,7 @@ annal-std-artifacts = { path = "../annal-std-artifacts" }
 annal-std-economy = { path = "../annal-std-economy" }
 annal-std-kin-polity = { path = "../annal-std-kin-polity" }
 annal-std-conflict = { path = "../annal-std-conflict" }
+annal-std-deeds = { path = "../annal-std-deeds" }
 
 [dev-dependencies]
 annal-std-sifting = { path = "../annal-std-sifting" }

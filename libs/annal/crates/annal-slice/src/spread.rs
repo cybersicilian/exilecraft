@@ -3,7 +3,7 @@
 //! then and spreads for a few years; settlers leave crowded places for empty or ruined neighbours, carrying their
 //! culture; neighbouring cultures pull toward each other.
 
-use crate::{ent, own, ratio, Heard, Region, World, BURNED_IN, COHORTS, FAITHS, FIGURES, SITES, STRATA, TALE_HOPS, TALE_LIFE, YEAR_DAYS};
+use crate::{ent, own, ratio, Heard, Region, World, COHORTS, FAITHS, FIGURES, SITES, STRATA, TALE_HOPS, TALE_LIFE, YEAR_DAYS};
 use annal_det::{Stream, Value};
 use annal_model::ModelError;
 use annal_sim::proposal::{Cause, Lane};
@@ -68,8 +68,8 @@ impl World {
                 let (true, Some(cohort)) = (r.living(), r.people.as_ref().map(|p| p.cohort)) else { continue };
                 let value = tales::retell(&Value::Int(heard.value), &[Distortion::Shift(8)], ratio(1, 4), s.child(u64::from(place)), y);
                 let Value::Int(n) = value else { unreachable!("a year stays a number") };
-                let claim = tales::tell(schema, &mut lanes[to], time, tale.named, cohort, BURNED_IN, value, heard.claim)?;
-                r.tales.insert(tale.named, Heard { claim, value: n, hops: heard.hops + 1 });
+                let claim = tales::tell(schema, &mut lanes[to], time, tale.named, cohort, heard.property, value, heard.claim)?;
+                r.tales.insert(tale.named, Heard { claim, value: n, hops: heard.hops + 1, property: heard.property });
                 tale.places.push(place);
             }
         }
