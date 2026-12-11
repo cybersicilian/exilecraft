@@ -377,7 +377,7 @@ System,Performance,45,Your build,Rerun memory tour and boot under -Xmx8G; update
 System,Performance,45,Your build,Run perf.json with JFR against the bd1bc15d baseline,#3091
 System,Ponder (the pack's way of showing),55,Antigravity,Scenes for the skills no station trains (135 left),#3238
 System,Ponder (the pack's way of showing),55,Antigravity,"Scenes for remaining how-to cards: storage, defence, town, frontier",#3239
-System,Ponder (the pack's way of showing),55,Antigravity,Rerun gen_form_ponder and gen_room_ponder for 12-11 rooms and frames,
+System,Ponder (the pack's way of showing),55,Antigravity,DONE 868c4653 Rerun gen_form_ponder and gen_room_ponder for 12-11 rooms and frames (74/74 rooms; checks in CI),
 System,Ponder (the pack's way of showing),55,Your build,"Boot-check the Ponder scenes: frames, rooms and six process cards",#3230
 System,"Power, factories, Create, wiring and research",48,Your call,"Settle one belt and pylon roles across CelesTech, Oritech, IE",#2369
 System,"Power, factories, Create, wiring and research",48,Your call,Decide whether HBM slices 5-8 are cut,#2527
