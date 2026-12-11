@@ -11,6 +11,10 @@ card says. A beat with a why-mark adds one line after its step's: the mark's two
     gen_ponder.py --lang out.json      also write the lang lines to out.json
     gen_ponder.py --check              exit non-zero if a scene's beats don't match its card or a schematic is stale
 
+Two more scene files sit beside scenes.json, written from data: forms.json (gen_form_ponder.py, every formed frame)
+and rooms.json (gen_room_ponder.py, every Commons room type). Their scenes have no card: a "title" and each beat's
+"say" line are their words, and a beat with no say line is shown without any.
+
 Stdlib only; run from anywhere.
 """
 from __future__ import annotations
@@ -28,6 +32,7 @@ import gzip  # noqa: E402
 
 ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
 SCENES = ASSETS / "ponder" / "scenes.json"
+SCENE_FILES = [SCENES, ASSETS / "ponder" / "forms.json", ASSETS / "ponder" / "rooms.json"]
 LANG = ASSETS / "lang" / "en_us.json"
 PROCESSES = ASSETS / "exile_processes"
 
@@ -46,6 +51,8 @@ TAGS = {
     "town": ("Town", "Trade, accounts and memorials"),
     "land": ("The land", "Crops, critters and woodland"),
     "looks": ("Cloth and paint", "Weaving, dyeing and painting"),
+    "frames": ("Frames", "Structures built course by course and struck with a hammer"),
+    "rooms": ("Rooms", "Rooms walled in and furnished for the town's work"),
 }
 
 
@@ -56,6 +63,19 @@ def parse_state(text: str) -> tuple[str, dict[str, str]]:
     name, rest = text.split("[", 1)
     props = dict(kv.split("=", 1) for kv in rest.rstrip("]").split(",") if kv)
     return name, props
+
+
+def dump_scenes(doc: dict) -> str:
+    """A scene file in the house layout: a scene's header fields on one line, one line per beat."""
+    one = lambda v: json.dumps(v, ensure_ascii=False)  # noqa: E731
+    out = ['{', '  "_doc": [', ",\n".join(f"    {one(line)}" for line in doc["_doc"]), '  ],', '  "scenes": {']
+    items = list(doc["scenes"].items())
+    for i, (sid, scene) in enumerate(items):
+        head = ", ".join(f"{one(k)}: {one(v)}" for k, v in scene.items() if k != "beats")
+        beats = ",\n".join(f"        {one(b)}" for b in scene["beats"])
+        out += [f"    {one(sid)}: {{", f"      {head},", '      "beats": [', beats, "      ]",
+                "    }" + ("," if i < len(items) - 1 else "")]
+    return "\n".join([*out, "  }", "}"]) + "\n"
 
 
 def cells(entry: dict) -> list[Pos]:
@@ -113,12 +133,15 @@ def problems(scenes: dict, lang: dict) -> list[str]:
     steps, bad = card_steps(), []
     for sid, scene in scenes.items():
         proc = scene.get("process", sid)
-        if proc not in steps:
+        if "title" in scene:   # a frame or a room: no card to match
+            if not any(b.get("say") for b in scene["beats"]):
+                bad.append(f"{sid}: a scene with no card says nothing")
+        elif proc not in steps:
             bad.append(f"{sid}: no process {proc}")
         elif len(scene["beats"]) != steps[proc]:
             bad.append(f"{sid}: {len(scene['beats'])} beats, its card has {steps[proc]} steps")
         for n in range(1, len(scene["beats"]) + 1):
-            if f"exile_core.process.{proc}.step.{n}" not in lang:
+            if "title" not in scene and f"exile_core.process.{proc}.step.{n}" not in lang:
                 bad.append(f"{sid}: no card line for step {n}")
         plate, shown, ground = scene["plate"], claims(scene), len(scene["ground"])
         for state in [*scene["ground"], *(e["id"] for b in scene["beats"] for k in ("show", "set") for e in b.get(k, []))]:
@@ -159,11 +182,15 @@ def lang_lines(scenes: dict, lang: dict) -> dict[str, str]:
     out = {}
     for sid, scene in scenes.items():
         proc = scene.get("process", sid)
-        out[f"exile_core.ponder.{sid}.header"] = lang.get(f"exile_core.process.{proc}", sid)
+        own = "title" in scene
+        out[f"exile_core.ponder.{sid}.header"] = scene["title"] if own else lang.get(f"exile_core.process.{proc}", sid)
         text = 0
         for n, beat in enumerate(scene["beats"], 1):
+            line = beat.get("say") if own else lang.get(f"exile_core.process.{proc}.step.{n}", "")
+            if own and not line:   # a wordless beat shows no text, so it takes no line number (ProcessScene.play)
+                continue
             text += 1
-            out[f"exile_core.ponder.{sid}.text_{text}"] = lang.get(f"exile_core.process.{proc}.step.{n}", "")
+            out[f"exile_core.ponder.{sid}.text_{text}"] = line
             if beat.get("why"):  # the why-mark's line follows its step's, in the order ProcessScene shows them
                 text += 1
                 mark = lang.get(f"exile_core.why.{beat['why']['mark']}", beat["why"]["mark"])
@@ -180,7 +207,10 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--lang", type=Path)
     args = ap.parse_args()
-    scenes = json.load(open(SCENES))["scenes"]
+    scenes: dict = {}
+    for path in SCENE_FILES:
+        if path.exists():
+            scenes.update(json.load(open(path))["scenes"])
     lang = json.load(open(LANG, encoding="utf-8"))
     if args.check:
         bad = problems(scenes, lang)

@@ -467,6 +467,57 @@
         {"show": [{"id": "minecraft:stone", "from": [1, 1, 0], "to": [3, 3, 0]}], "hide": [1], "dig": [[2, 2, 0], [2, 1, 0], [1, 2, 0]], "focus": [2, 2, 0], "item": "exile_core:powder_bomb", "smoke": true},
         {"set": [{"id": "minecraft:coarse_dirt", "at": [3, 0, 3]}], "focus": [3, 0, 3], "item": "exile_core:powder_bomb", "sneak": true}
       ]
+    },
+    "quench": {
+      "family": "metal", "components": ["tconstruct:pick_head", "exile_tinkers:iron_anvil"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_tinkers:iron_anvil[facing=south]", "at": [2, 1, 2]}, {"id": "exile_tinkers:workpiece", "at": [2, 2, 2]}], "sneak": true, "focus": [2, 2, 2]},
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [0, 1, 2]}], "set": [{"id": "minecraft:air", "at": [2, 2, 2]}], "item": "tconstruct:pick_head", "smoke": true, "focus": [0, 1, 2]},
+        {"show": [{"id": "minecraft:water_cauldron[level=3]", "at": [4, 1, 2]}], "item": "tconstruct:pick_head", "smoke": true, "why": {"mark": "heat", "at": [4, 1, 2], "say": "quenched cold it stays soft: heat it first."}, "focus": [4, 1, 2]}
+      ]
+    },
+    "gem_setting": {
+      "family": "metal", "components": ["exile_tinkers:gunsmith_vise", "apotheosis:sigil_of_socketing"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [2, 1, 2]}], "item": "exile_tinkers:throwing_knife", "focus": [2, 1, 2]},
+        {"item": "apotheosis:gem", "focus": [2, 1, 2]},
+        {"item": "minecraft:flint", "left": true, "focus": [2, 1, 2]},
+        {"item": "apotheosis:sigil_of_socketing", "focus": [2, 1, 2]}
+      ]
+    },
+    "celestech_structures": {
+      "family": "power", "requires": "celestech", "components": ["celestech:structure_loader", "celestech:structure_assembler"], "plate": 5, "ground": ["minecraft:smooth_stone"],
+      "beats": [
+        {"show": [{"id": "celestech:structure_loader", "at": [2, 1, 2]}], "focus": [2, 1, 2]},
+        {"item": "celestech:structure_assembler", "focus": [2, 1, 2]},
+        {"item": "celestech:structure_assembler", "sneak": true, "focus": [2, 1, 2]},
+        {"item": "celestech:structure_assembler", "focus": [2, 1, 0]}
+      ]
+    },
+    "specimen_case": {
+      "family": "land", "components": ["exile_core:specimen_case", "exile_core:netted_critter"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:poppy", "at": [1, 1, 1]}, {"id": "minecraft:dandelion", "at": [3, 1, 1]}], "item": "butterflies:butterfly_net", "left": true, "focus": [1, 1, 1]},
+        {"show": [{"id": "exile_core:specimen_case[facing=north]", "at": [2, 1, 3]}], "item": "exile_core:netted_critter", "focus": [2, 1, 3]},
+        {"item": "exile_core:netted_critter", "why": {"mark": "full", "at": [2, 1, 3], "say": "one family to a case; start another case for the next."}, "focus": [2, 1, 3]}
+      ]
+    },
+    "joinery": {
+      "family": "hand", "requires": "create", "components": ["exile_core:workbench", "exile_core:engineering_bench", "exile_core:grand_assembly_table"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:workbench[facing=south]", "at": [2, 1, 1]}], "item": "minecraft:oak_planks", "focus": [2, 1, 1]},
+        {"show": [{"id": "chipped:carpenters_table", "at": [0, 1, 1]}], "item": "chipped:carpenters_table", "focus": [0, 1, 1]},
+        {"set": [{"id": "exile_core:engineering_bench[facing=south]", "at": [2, 1, 1]}], "item": "exile_core:engineering_bench", "focus": [2, 1, 1]},
+        {"show": [{"id": "minecraft:iron_block", "at": [1, 1, 3]}, {"id": "exile_core:grand_assembly_table", "at": [2, 1, 3]}, {"id": "minecraft:iron_block", "at": [3, 1, 3]}, {"id": "create:mechanical_press", "at": [1, 2, 3]}, {"id": "create:deployer", "at": [3, 2, 3]}], "item": "minecraft:flint", "smoke": true, "focus": [2, 1, 3]}
+      ]
+    },
+    "mortar": {
+      "family": "science", "components": ["exile_core:mortar_and_pestle"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [2, 1, 2]}, {"id": "exile_core:cauldron", "at": [2, 2, 2]}], "item": "exile_core:mortar_and_pestle", "focus": [2, 2, 2]},
+        {"item": "exile_core:mortar_and_pestle", "focus": [2, 2, 2]},
+        {"item": "minecraft:sugar", "smoke": true, "focus": [2, 2, 2]}
+      ]
     }
   }
 }

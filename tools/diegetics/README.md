@@ -71,3 +71,19 @@ it; from then on the bench's cards list that brew, and a pick brews it in a fres
 makings off the chest. Hold a bottled brew at the bench with nothing in your off hand to pick a finish from the chest.
 `cooks_kitchen`: use the Cook's Table to stand up the dishes the kitchen can make (bread, cookies, roasts, stews); a
 pick cooks it from the chest. Break a part and use the hub again to see what changes.
+
+## Ponder scenes
+
+Every diegetic process card has a Ponder scene (hold W on its item, H on its block), written by hand in
+`assets/exile_core/ponder/scenes.json`. Two more files beside it are written from data, never by hand:
+
+```bash
+python3 tools/diegetics/gen_form_ponder.py    # forms.json: every formed frame, built course by course and struck
+python3 tools/diegetics/gen_room_ponder.py    # rooms.json: every Commons room type, walled in and furnished
+python3 tools/diegetics/gen_ponder.py --lang /tmp/ponder_lang.json   # schematics for all three, and their lang lines
+python3 tools/diegetics/gen_ponder.py --check
+```
+
+A new multiblock or room type gets its scene by rerunning the first two. A room need no block can show (a new work
+fragment or furniture category) is printed as "left out": add it to `WORK`, `TRAITS` or `PREFER` in
+`gen_room_ponder.py`. The rooms whose needs live in Java (`RoomTypeNeeds`) are mirrored in its `ENUM_ROOMS`.

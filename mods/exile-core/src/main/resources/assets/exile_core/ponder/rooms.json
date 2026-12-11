@@ -1,0 +1,578 @@
+{
+  "_doc": [
+    "Ponder scenes for the Commons room types, WRITTEN by tools/diegetics/gen_room_ponder.py from",
+    "exile_commons room_types.json and the furniture data: edit those or the generator, never this file. Same",
+    "format as scenes.json, with a title and per-beat say lines in place of a process card."
+  ],
+  "scenes": {
+    "room_bedroom": {
+      "family": "rooms", "requires": "exile_commons", "title": "Bedroom", "components": ["minecraft:red_bed"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a bed", "show": [{"id": "minecraft:red_bed[part=head,facing=north]", "at": [1, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [1, 1, 2]}], "item": "minecraft:red_bed"},
+        {"focus": [3, 1, 3], "say": "Bedroom."}
+      ]
+    },
+    "room_kitchen": {
+      "family": "rooms", "requires": "exile_commons", "title": "Kitchen", "components": ["farmersdelight:stove", "handcrafted:oak_counter"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a stove, smoker or cook's table", "show": [{"id": "farmersdelight:stove", "at": [1, 1, 1]}], "item": "farmersdelight:stove"},
+        {"focus": [2, 1, 1], "say": "a counter", "show": [{"id": "handcrafted:oak_counter", "at": [2, 1, 1]}], "item": "handcrafted:oak_counter"},
+        {"focus": [3, 1, 3], "say": "Kitchen."}
+      ]
+    },
+    "room_tavern": {
+      "family": "rooms", "requires": "exile_commons", "title": "Tavern", "components": ["brewery:bar_counter", "handcrafted:oak_table"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a bar", "show": [{"id": "brewery:bar_counter", "at": [1, 1, 1]}], "item": "brewery:bar_counter"},
+        {"focus": [2, 1, 1], "say": "a table", "show": [{"id": "handcrafted:oak_table", "at": [2, 1, 1]}], "item": "handcrafted:oak_table"},
+        {"focus": [3, 1, 1], "say": "four seats", "show": [{"id": "handcrafted:oak_chair", "at": [3, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [4, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [5, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [1, 1, 2]}], "item": "handcrafted:oak_chair"},
+        {"focus": [3, 1, 3], "say": "Tavern."}
+      ]
+    },
+    "room_workshop": {
+      "family": "rooms", "requires": "exile_commons", "title": "Workshop", "components": ["exile_core:workbench"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a workbench or anvil", "show": [{"id": "exile_core:workbench", "at": [1, 1, 1]}], "item": "exile_core:workbench"},
+        {"focus": [3, 1, 3], "say": "Workshop."}
+      ]
+    },
+    "room_storehouse": {
+      "family": "rooms", "requires": "exile_commons", "title": "Storehouse", "components": ["minecraft:spruce_planks"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "three chests, barrels or crates", "show": [{"id": "minecraft:chest", "at": [1, 1, 1]}, {"id": "minecraft:chest", "at": [2, 1, 1]}, {"id": "minecraft:chest", "at": [3, 1, 1]}], "item": "minecraft:chest"},
+        {"focus": [3, 1, 3], "say": "Storehouse."}
+      ]
+    },
+    "room_study": {
+      "family": "rooms", "requires": "exile_commons", "title": "Study", "components": ["handcrafted:oak_desk", "handcrafted:oak_shelf"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a desk or lectern", "show": [{"id": "handcrafted:oak_desk", "at": [1, 1, 1]}], "item": "handcrafted:oak_desk"},
+        {"focus": [2, 1, 1], "say": "a shelf", "show": [{"id": "handcrafted:oak_shelf", "at": [2, 1, 1]}], "item": "handcrafted:oak_shelf"},
+        {"focus": [3, 1, 3], "say": "Study."}
+      ]
+    },
+    "room_shrine": {
+      "family": "rooms", "requires": "exile_commons", "title": "Shrine", "components": ["exile_core:shrine_altar"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "an altar", "show": [{"id": "exile_core:shrine_altar", "at": [1, 1, 1]}], "item": "exile_core:shrine_altar"},
+        {"focus": [3, 1, 3], "say": "Shrine."}
+      ]
+    },
+    "room_clinic": {
+      "family": "rooms", "requires": "exile_commons", "title": "Clinic", "components": ["exile_core:brew_shelf", "minecraft:red_bed"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a basin or flask shelf", "show": [{"id": "exile_core:brew_shelf", "at": [1, 1, 1]}], "item": "exile_core:brew_shelf"},
+        {"focus": [2, 1, 1], "say": "a bed", "show": [{"id": "minecraft:red_bed[part=head,facing=north]", "at": [2, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [2, 1, 2]}], "item": "minecraft:red_bed"},
+        {"focus": [3, 1, 3], "say": "Clinic."}
+      ]
+    },
+    "room_guardhouse": {
+      "family": "rooms", "requires": "exile_commons", "title": "Guardhouse", "components": ["exile_core:weapon_rack", "exile_core:armour_rack"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a weapon rack", "show": [{"id": "exile_core:weapon_rack", "at": [1, 1, 1]}], "item": "exile_core:weapon_rack"},
+        {"focus": [2, 1, 1], "say": "an armour stand", "show": [{"id": "exile_core:armour_rack", "at": [2, 1, 1]}], "item": "exile_core:armour_rack"},
+        {"focus": [3, 1, 3], "say": "Guardhouse."}
+      ]
+    },
+    "room_town_hall": {
+      "family": "rooms", "requires": "exile_commons", "title": "Town Hall", "components": ["exile_commons:town_ledger", "minecraft:bell"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "the town ledger", "show": [{"id": "exile_commons:town_ledger", "at": [1, 1, 1]}], "item": "exile_commons:town_ledger"},
+        {"focus": [2, 1, 1], "say": "a meeting table", "show": [{"id": "minecraft:bell", "at": [2, 1, 1]}], "item": "minecraft:bell"},
+        {"focus": [3, 1, 3], "say": "Town Hall."}
+      ]
+    },
+    "room_grave": {
+      "family": "rooms", "requires": "exile_commons", "title": "Grave", "components": ["exile_legends:coffin", "exile_legends:headstone"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a coffin", "show": [{"id": "exile_legends:coffin", "at": [1, 1, 1]}], "item": "exile_legends:coffin"},
+        {"focus": [2, 1, 1], "say": "a headstone", "show": [{"id": "exile_legends:headstone", "at": [2, 1, 1]}], "item": "exile_legends:headstone"},
+        {"focus": [3, 1, 3], "say": "Grave."}
+      ]
+    },
+    "room_smithy": {
+      "family": "rooms", "requires": "exile_commons", "title": "Smithy", "components": ["exile_tinkers:iron_anvil"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "an anvil or vise of the smithy", "show": [{"id": "exile_tinkers:iron_anvil", "at": [1, 1, 1]}], "item": "exile_tinkers:iron_anvil"},
+        {"focus": [3, 1, 3], "say": "Smithy."}
+      ]
+    },
+    "room_joinery": {
+      "family": "rooms", "requires": "exile_commons", "title": "Joinery", "components": ["exile_core:workbench"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a joinery bench", "show": [{"id": "exile_core:workbench", "at": [1, 1, 1]}], "item": "exile_core:workbench"},
+        {"focus": [3, 1, 3], "say": "Joinery."}
+      ]
+    },
+    "room_apothecary": {
+      "family": "rooms", "requires": "exile_commons", "title": "Apothecary", "components": ["exile_core:alchemy_bench"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "an alchemy bench, cauldron or drying rack", "show": [{"id": "exile_core:alchemy_bench", "at": [1, 1, 1]}], "item": "exile_core:alchemy_bench"},
+        {"focus": [3, 1, 3], "say": "Apothecary."}
+      ]
+    },
+    "room_laboratory": {
+      "family": "rooms", "requires": "exile_commons", "title": "Laboratory", "components": ["exile_core:chemists_bench"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a chemist's bench or tub", "show": [{"id": "exile_core:chemists_bench", "at": [1, 1, 1]}], "item": "exile_core:chemists_bench"},
+        {"focus": [3, 1, 3], "say": "Laboratory."}
+      ]
+    },
+    "room_weaving_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Weaving Room", "components": ["chipped:loom_table"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a loom table, dye vat or sewing kit", "show": [{"id": "chipped:loom_table", "at": [1, 1, 1]}], "item": "chipped:loom_table"},
+        {"focus": [3, 1, 3], "say": "Weaving Room."}
+      ]
+    },
+    "room_dining_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Dining Room", "components": ["handcrafted:oak_table", "handcrafted:oak_chair"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a table", "show": [{"id": "handcrafted:oak_table", "at": [1, 1, 1]}], "item": "handcrafted:oak_table"},
+        {"focus": [2, 1, 1], "say": "two seats", "show": [{"id": "handcrafted:oak_chair", "at": [2, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [3, 1, 1]}], "item": "handcrafted:oak_chair"},
+        {"focus": [3, 1, 3], "say": "Dining Room."}
+      ]
+    },
+    "room_library": {
+      "family": "rooms", "requires": "exile_commons", "title": "Library", "components": ["handcrafted:oak_shelf", "handcrafted:oak_chair"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "shelf 4", "show": [{"id": "handcrafted:oak_shelf", "at": [1, 1, 1]}, {"id": "handcrafted:oak_shelf", "at": [2, 1, 1]}, {"id": "handcrafted:oak_shelf", "at": [3, 1, 1]}, {"id": "handcrafted:oak_shelf", "at": [4, 1, 1]}], "item": "handcrafted:oak_shelf"},
+        {"focus": [5, 1, 1], "say": "a seat", "show": [{"id": "handcrafted:oak_chair", "at": [5, 1, 1]}], "item": "handcrafted:oak_chair"},
+        {"focus": [3, 1, 3], "say": "Library."}
+      ]
+    },
+    "room_bunkroom": {
+      "family": "rooms", "requires": "exile_commons", "title": "Bunkroom", "components": ["minecraft:red_bed"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "three beds", "show": [{"id": "minecraft:red_bed[part=head,facing=north]", "at": [1, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [1, 1, 2]}, {"id": "minecraft:red_bed[part=head,facing=north]", "at": [2, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [2, 1, 2]}, {"id": "minecraft:red_bed[part=head,facing=north]", "at": [3, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [3, 1, 2]}], "item": "minecraft:red_bed"},
+        {"focus": [3, 1, 3], "say": "Bunkroom. Hands: Take In Hands."}
+      ]
+    },
+    "room_parlour": {
+      "family": "rooms", "requires": "exile_commons", "title": "Parlour", "components": ["handcrafted:oak_chair", "farmersdelight:canvas_rug"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "two seats", "show": [{"id": "handcrafted:oak_chair", "at": [1, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [2, 1, 1]}], "item": "handcrafted:oak_chair"},
+        {"focus": [3, 1, 1], "say": "a rug, picture or plant", "show": [{"id": "farmersdelight:canvas_rug", "at": [3, 1, 1]}], "item": "farmersdelight:canvas_rug"},
+        {"focus": [3, 1, 3], "say": "Parlour. Town: Pay Calls."}
+      ]
+    },
+    "room_dressing_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Dressing Room", "components": ["furniture:oak_wardrobe"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "two wardrobes", "show": [{"id": "furniture:oak_wardrobe", "at": [1, 1, 1]}, {"id": "furniture:oak_wardrobe", "at": [2, 1, 1]}], "item": "furniture:oak_wardrobe"},
+        {"focus": [3, 1, 3], "say": "Dressing Room. Tailor: Fit Festival Dress."}
+      ]
+    },
+    "room_pantry": {
+      "family": "rooms", "requires": "exile_commons", "title": "Pantry", "components": ["farmersdelight:oak_cabinet"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "two kitchen cabinets", "show": [{"id": "farmersdelight:oak_cabinet", "at": [1, 1, 1]}, {"id": "farmersdelight:oak_cabinet", "at": [2, 1, 1]}], "item": "farmersdelight:oak_cabinet"},
+        {"focus": [3, 1, 3], "say": "Pantry. Cook: Pack Meals."}
+      ]
+    },
+    "room_kiln_house": {
+      "family": "rooms", "requires": "exile_commons", "title": "Kiln House", "components": ["exile_core:kiln_hatch"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a pit kiln or kiln hatch", "show": [{"id": "exile_core:kiln_hatch", "at": [1, 1, 1]}], "item": "exile_core:kiln_hatch"},
+        {"focus": [3, 1, 3], "say": "Kiln House. Collier: Char Timber. Glassblower: Fire Wares."}
+      ]
+    },
+    "room_smeltery": {
+      "family": "rooms", "requires": "exile_commons", "title": "Smeltery", "components": ["exile_core:crucible"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a crucible, blast furnace, smeltery or mould", "show": [{"id": "exile_core:crucible", "at": [1, 1, 1]}], "item": "exile_core:crucible"},
+        {"focus": [3, 1, 3], "say": "Smeltery. Smith: Cast Ingots. Armorer: Pour Plate."}
+      ]
+    },
+    "room_sawmill": {
+      "family": "rooms", "requires": "exile_commons", "title": "Sawmill", "components": ["exile_core:crank_sawmill"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a sawmill, sawhorse or mechanical saw", "show": [{"id": "exile_core:crank_sawmill", "at": [1, 1, 1]}], "item": "exile_core:crank_sawmill"},
+        {"focus": [3, 1, 3], "say": "Sawmill. Woodcutter: Mill Boards."}
+      ]
+    },
+    "room_masonry": {
+      "family": "rooms", "requires": "exile_commons", "title": "Masonry", "components": ["chipped:mason_table"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a mason table or stone saw", "show": [{"id": "chipped:mason_table", "at": [1, 1, 1]}], "item": "chipped:mason_table"},
+        {"focus": [3, 1, 3], "say": "Masonry. Mason: Dress Stone."}
+      ]
+    },
+    "room_stamp_mill": {
+      "family": "rooms", "requires": "exile_commons", "title": "Stamp Mill", "components": ["exile_core:crank_stamp_mill"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a stamp mill, rocker box or crushing wheels", "show": [{"id": "exile_core:crank_stamp_mill", "at": [1, 1, 1]}], "item": "exile_core:crank_stamp_mill"},
+        {"focus": [3, 1, 3], "say": "Stamp Mill. Miner: Crush Ore."}
+      ]
+    },
+    "room_gristmill": {
+      "family": "rooms", "requires": "exile_commons", "title": "Gristmill", "components": ["create:millstone"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a millstone", "show": [{"id": "create:millstone", "at": [1, 1, 1]}], "item": "create:millstone"},
+        {"focus": [3, 1, 3], "say": "Gristmill. Farmer: Grind Flour."}
+      ]
+    },
+    "room_fletchery": {
+      "family": "rooms", "requires": "exile_commons", "title": "Fletchery", "components": ["exile_core:arrow_rack"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "an arrow rack", "show": [{"id": "exile_core:arrow_rack", "at": [1, 1, 1]}], "item": "exile_core:arrow_rack"},
+        {"focus": [3, 1, 3], "say": "Fletchery. Fletcher: Fletch To Order. Hunter: Fletch To Order."}
+      ]
+    },
+    "room_glassworks": {
+      "family": "rooms", "requires": "exile_commons", "title": "Glassworks", "components": ["chipped:glassblower"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a glassblower", "show": [{"id": "chipped:glassblower", "at": [1, 1, 1]}], "item": "chipped:glassblower"},
+        {"focus": [3, 1, 3], "say": "Glassworks. Glassblower: Blow Glass."}
+      ]
+    },
+    "room_brewhouse": {
+      "family": "rooms", "requires": "exile_commons", "title": "Brewhouse", "components": ["brewinandchewin:keg"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a keg or fermentation barrel", "show": [{"id": "brewinandchewin:keg", "at": [1, 1, 1]}], "item": "brewinandchewin:keg"},
+        {"focus": [3, 1, 3], "say": "Brewhouse. Brewer: Lay Down Casks."}
+      ]
+    },
+    "room_smokehouse": {
+      "family": "rooms", "requires": "exile_commons", "title": "Smokehouse", "components": ["minecraft:smoker"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a smoker or smoking station", "show": [{"id": "minecraft:smoker", "at": [1, 1, 1]}], "item": "minecraft:smoker"},
+        {"focus": [3, 1, 3], "say": "Smokehouse. Butcher: Cure Meat."}
+      ]
+    },
+    "room_saltery": {
+      "family": "rooms", "requires": "exile_commons", "title": "Saltery", "components": ["exile_core:salt_pan"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a salt pan, pickling crock or brine", "show": [{"id": "exile_core:salt_pan", "at": [1, 1, 1]}], "item": "exile_core:salt_pan"},
+        {"focus": [3, 1, 3], "say": "Saltery. Salter: Brine and Pickle."}
+      ]
+    },
+    "room_darkroom": {
+      "family": "rooms", "requires": "exile_commons", "title": "Darkroom", "components": ["exposure:lightroom"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a lightroom", "show": [{"id": "exposure:lightroom", "at": [1, 1, 1]}], "item": "exposure:lightroom"},
+        {"focus": [3, 1, 3], "say": "Darkroom. Builder: Print Photographs."}
+      ]
+    },
+    "room_map_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Map Room", "components": ["dustydecorations:globe"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a globe or a drawing bench", "show": [{"id": "dustydecorations:globe", "at": [1, 1, 1]}], "item": "dustydecorations:globe"},
+        {"focus": [3, 1, 3], "say": "Map Room. Cartographer: Chart Roads."}
+      ]
+    },
+    "room_drafting_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Drafting Room", "components": ["create:schematic_table"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a schematic table or schematicannon", "show": [{"id": "create:schematic_table", "at": [1, 1, 1]}], "item": "create:schematic_table"},
+        {"focus": [3, 1, 3], "say": "Drafting Room. Builder: Draw Plans."}
+      ]
+    },
+    "room_observatory": {
+      "family": "rooms", "requires": "exile_commons", "title": "Observatory", "components": ["exile_core:arcana_bench", "ars_nouveau:ritual_brazier"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "an Arcana bench", "show": [{"id": "exile_core:arcana_bench", "at": [1, 1, 1]}], "item": "exile_core:arcana_bench"},
+        {"focus": [2, 1, 1], "say": "a ritual brazier", "show": [{"id": "ars_nouveau:ritual_brazier", "at": [2, 1, 1]}], "item": "ars_nouveau:ritual_brazier"},
+        {"focus": [0, 2, 1], "say": "eight panes of glass", "set": [{"id": "minecraft:glass_pane", "at": [0, 2, 1]}, {"id": "minecraft:glass_pane", "at": [0, 2, 2]}, {"id": "minecraft:glass_pane", "at": [0, 2, 3]}, {"id": "minecraft:glass_pane", "at": [0, 2, 4]}, {"id": "minecraft:glass_pane", "at": [0, 2, 5]}, {"id": "minecraft:glass_pane", "at": [1, 2, 0]}, {"id": "minecraft:glass_pane", "at": [1, 2, 6]}, {"id": "minecraft:glass_pane", "at": [2, 2, 0]}], "item": "minecraft:glass_pane"},
+        {"focus": [3, 1, 3], "say": "Observatory. Arcanist: Read The Sky."}
+      ]
+    },
+    "room_ritual_chamber": {
+      "family": "rooms", "requires": "exile_commons", "title": "Ritual Chamber", "components": ["ars_nouveau:ritual_brazier"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a ritual brazier, imbuement chamber or enchanting apparatus", "show": [{"id": "ars_nouveau:ritual_brazier", "at": [1, 1, 1]}], "item": "ars_nouveau:ritual_brazier"},
+        {"focus": [3, 1, 3], "say": "Ritual Chamber. Arcanist: Hold Rites."}
+      ]
+    },
+    "room_engine_house": {
+      "family": "rooms", "requires": "exile_commons", "title": "Engine House", "components": ["create:steam_engine"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a steam engine or generator", "show": [{"id": "create:steam_engine", "at": [1, 1, 1]}], "item": "create:steam_engine"},
+        {"focus": [3, 1, 3], "say": "Engine House. Mechanic: Stoke The Engine."}
+      ]
+    },
+    "room_factory_floor": {
+      "family": "rooms", "requires": "exile_commons", "title": "Factory Floor", "components": ["exile_core:factory_controller"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a factory controller", "show": [{"id": "exile_core:factory_controller", "at": [1, 1, 1]}], "item": "exile_core:factory_controller"},
+        {"focus": [3, 1, 3], "say": "Factory Floor. Mechanic: Run A Line. Mechanist: Run A Line."}
+      ]
+    },
+    "room_computer_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Computer Room", "components": ["computercraft:computer_normal"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a computer", "show": [{"id": "computercraft:computer_normal", "at": [1, 1, 1]}], "item": "computercraft:computer_normal"},
+        {"focus": [3, 1, 3], "say": "Computer Room. Mechanist: Program Turtles."}
+      ]
+    },
+    "room_armoury": {
+      "family": "rooms", "requires": "exile_commons", "title": "Armoury", "components": ["exile_core:munitions_rack"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a munitions rack or ammo crate", "show": [{"id": "exile_core:munitions_rack", "at": [1, 1, 1]}], "item": "exile_core:munitions_rack"},
+        {"focus": [3, 1, 3], "say": "Armoury. Watch: Arm The Watch. Gunsmith: Arm The Watch."}
+      ]
+    },
+    "room_barracks": {
+      "family": "rooms", "requires": "exile_commons", "title": "Barracks", "components": ["minecraft:red_bed", "exile_core:weapon_rack"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "three beds", "show": [{"id": "minecraft:red_bed[part=head,facing=north]", "at": [1, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [1, 1, 2]}, {"id": "minecraft:red_bed[part=head,facing=north]", "at": [2, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [2, 1, 2]}, {"id": "minecraft:red_bed[part=head,facing=north]", "at": [3, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [3, 1, 2]}], "item": "minecraft:red_bed"},
+        {"focus": [4, 1, 1], "say": "a weapon rack, armour stand or munitions rack", "show": [{"id": "exile_core:weapon_rack", "at": [4, 1, 1]}], "item": "exile_core:weapon_rack"},
+        {"focus": [3, 1, 3], "say": "Barracks. Watch: Muster."}
+      ]
+    },
+    "room_schoolhouse": {
+      "family": "rooms", "requires": "exile_commons", "title": "Schoolhouse", "components": ["handcrafted:oak_desk"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "three desks", "show": [{"id": "handcrafted:oak_desk", "at": [1, 1, 1]}, {"id": "handcrafted:oak_desk", "at": [2, 1, 1]}, {"id": "handcrafted:oak_desk", "at": [3, 1, 1]}], "item": "handcrafted:oak_desk"},
+        {"focus": [3, 1, 3], "say": "Schoolhouse. Scribe: Teach Letters."}
+      ]
+    },
+    "room_post_house": {
+      "family": "rooms", "requires": "exile_commons", "title": "Post House", "components": ["supplementaries:notice_board"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a notice board", "show": [{"id": "supplementaries:notice_board", "at": [1, 1, 1]}], "item": "supplementaries:notice_board"},
+        {"focus": [3, 1, 3], "say": "Post House. Town: Post Errands."}
+      ]
+    },
+    "room_toll_house": {
+      "family": "rooms", "requires": "exile_commons", "title": "Toll House", "components": ["exile_legends:toll_post"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a toll post or toll bar", "show": [{"id": "exile_legends:toll_post", "at": [1, 1, 1]}], "item": "exile_legends:toll_post"},
+        {"focus": [3, 1, 3], "say": "Toll House. Watch: Take Tolls."}
+      ]
+    },
+    "room_well_house": {
+      "family": "rooms", "requires": "exile_commons", "title": "Well House", "components": ["exile_core:well"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a well or rain cistern", "show": [{"id": "exile_core:well", "at": [1, 1, 1]}], "item": "exile_core:well"},
+        {"focus": [3, 1, 3], "say": "Well House. Farmer: Draw Water. Gardener: Draw Water."}
+      ]
+    },
+    "room_feast_hall": {
+      "family": "rooms", "requires": "exile_commons", "title": "Feast Hall", "components": ["handcrafted:oak_table", "handcrafted:oak_chair"], "plate": 9, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [4, 1, 8]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [4, 2, 8]}, {"id": "minecraft:lantern", "at": [1, 1, 7]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [7, 3, 7]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [8, 3, 8]}], "item": "minecraft:spruce_planks", "focus": [4, 2, 8]},
+        {"focus": [1, 1, 1], "say": "three tables", "show": [{"id": "handcrafted:oak_table", "at": [1, 1, 1]}, {"id": "handcrafted:oak_table", "at": [2, 1, 1]}, {"id": "handcrafted:oak_table", "at": [3, 1, 1]}], "item": "handcrafted:oak_table"},
+        {"focus": [4, 1, 1], "say": "eight seats", "show": [{"id": "handcrafted:oak_chair", "at": [4, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [5, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [6, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [7, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [1, 1, 2]}, {"id": "handcrafted:oak_chair", "at": [2, 1, 2]}, {"id": "handcrafted:oak_chair", "at": [3, 1, 2]}, {"id": "handcrafted:oak_chair", "at": [4, 1, 2]}], "item": "handcrafted:oak_chair"},
+        {"focus": [4, 1, 4], "say": "a hall of 120 blocks or more"},
+        {"focus": [4, 1, 4], "say": "Feast Hall. Cook: Hold Feasts."}
+      ]
+    },
+    "room_music_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Music Room", "components": ["minecraft:jukebox"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a jukebox or note block", "show": [{"id": "minecraft:jukebox", "at": [1, 1, 1]}], "item": "minecraft:jukebox"},
+        {"focus": [3, 1, 3], "say": "Music Room. Town: Play Music."}
+      ]
+    },
+    "room_dance_hall": {
+      "family": "rooms", "requires": "exile_commons", "title": "Dance Hall", "components": ["exile_legends:disco_ball"], "plate": 9, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [4, 1, 8]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [4, 2, 8]}, {"id": "minecraft:lantern", "at": [1, 1, 7]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [7, 3, 7]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [8, 3, 8]}], "item": "minecraft:spruce_planks", "focus": [4, 2, 8]},
+        {"focus": [1, 1, 1], "say": "a disco ball", "show": [{"id": "exile_legends:disco_ball", "at": [1, 1, 1]}], "item": "exile_legends:disco_ball"},
+        {"focus": [4, 1, 4], "say": "a floor of 80 blocks or more"},
+        {"focus": [4, 1, 4], "say": "Dance Hall. Town: Hold Dances."}
+      ]
+    },
+    "room_gallery": {
+      "family": "rooms", "requires": "exile_commons", "title": "Gallery", "components": ["minecraft:painting"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "four paintings", "show": [{"id": "minecraft:painting", "at": [1, 1, 1]}, {"id": "minecraft:painting", "at": [2, 1, 1]}, {"id": "minecraft:painting", "at": [3, 1, 1]}, {"id": "minecraft:painting", "at": [4, 1, 1]}], "item": "minecraft:painting"},
+        {"focus": [3, 1, 3], "say": "Gallery. Realtor: Hang Paintings."}
+      ]
+    },
+    "room_menagerie": {
+      "family": "rooms", "requires": "exile_commons", "title": "Menagerie", "components": ["supplementaries:cage"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a cage", "show": [{"id": "supplementaries:cage", "at": [1, 1, 1]}], "item": "supplementaries:cage"},
+        {"focus": [3, 1, 3], "say": "Menagerie. Zoologist: Keep Critters."}
+      ]
+    },
+    "room_strongroom": {
+      "family": "rooms", "requires": "exile_commons", "title": "Strongroom", "components": ["minecraft:spruce_planks"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [3, 1, 6], "say": "an iron door", "set": [{"id": "minecraft:iron_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:iron_door[half=upper,facing=south]", "at": [3, 2, 6]}], "item": "minecraft:iron_door"},
+        {"focus": [1, 1, 1], "say": "two chests, barrels or crates", "show": [{"id": "minecraft:chest", "at": [1, 1, 1]}, {"id": "minecraft:chest", "at": [2, 1, 1]}], "item": "minecraft:chest"},
+        {"focus": [3, 1, 3], "say": "Strongroom. Town: Lock The Treasury."}
+      ]
+    },
+    "room_tackle_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Tackle Room", "components": ["exile_core:rod_holder"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a rod holder", "show": [{"id": "exile_core:rod_holder", "at": [1, 1, 1]}], "item": "exile_core:rod_holder"},
+        {"focus": [3, 1, 3], "say": "Tackle Room. Angler: Tie Tackle. Fisher: Tie Tackle."}
+      ]
+    },
+    "room_chapel": {
+      "family": "rooms", "requires": "exile_commons", "title": "Chapel", "components": ["exile_core:shrine_altar", "handcrafted:oak_chair"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "an altar", "show": [{"id": "exile_core:shrine_altar", "at": [1, 1, 1]}], "item": "exile_core:shrine_altar"},
+        {"focus": [2, 1, 1], "say": "four seats", "show": [{"id": "handcrafted:oak_chair", "at": [2, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [3, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [4, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [5, 1, 1]}], "item": "handcrafted:oak_chair"},
+        {"focus": [3, 1, 3], "say": "Chapel. Cleric: Hold Services."}
+      ]
+    },
+    "room_ossuary": {
+      "family": "rooms", "requires": "exile_commons", "title": "Ossuary", "components": ["goety:dark_altar"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a dark altar", "show": [{"id": "goety:dark_altar", "at": [1, 1, 1]}], "item": "goety:dark_altar"},
+        {"focus": [3, 1, 3], "say": "Ossuary. Hexer: Raise Sentries."}
+      ]
+    },
+    "room_mortuary": {
+      "family": "rooms", "requires": "exile_commons", "title": "Mortuary", "components": ["exile_legends:coffin", "handcrafted:oak_table"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a coffin", "show": [{"id": "exile_legends:coffin", "at": [1, 1, 1]}], "item": "exile_legends:coffin"},
+        {"focus": [2, 1, 1], "say": "a table", "show": [{"id": "handcrafted:oak_table", "at": [2, 1, 1]}], "item": "handcrafted:oak_table"},
+        {"focus": [3, 1, 3], "say": "Mortuary. Cleric: Lay Out The Dead."}
+      ]
+    },
+    "room_granary": {
+      "family": "rooms", "requires": "exile_commons", "title": "Granary", "components": ["exile_core:basket"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a basket or storage jar", "show": [{"id": "exile_core:basket", "at": [1, 1, 1]}], "item": "exile_core:basket"},
+        {"focus": [3, 1, 3], "say": "Granary. Farmer: Keep Seed."}
+      ]
+    },
+    "room_tool_shed": {
+      "family": "rooms", "requires": "exile_commons", "title": "Tool Shed", "components": ["create:brown_toolbox"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "two tool racks or toolboxes", "show": [{"id": "create:brown_toolbox", "at": [1, 1, 1]}, {"id": "create:brown_toolbox", "at": [2, 1, 1]}], "item": "create:brown_toolbox"},
+        {"focus": [3, 1, 3], "say": "Tool Shed. Hands: Lend Tools."}
+      ]
+    },
+    "room_drive_room": {
+      "family": "rooms", "requires": "exile_commons", "title": "Drive Room", "components": ["ae2:drive"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "an ME drive or controller", "show": [{"id": "ae2:drive", "at": [1, 1, 1]}], "item": "ae2:drive"},
+        {"focus": [3, 1, 3], "say": "Drive Room. Hands: File Goods."}
+      ]
+    },
+    "room_hayloft": {
+      "family": "rooms", "requires": "exile_commons", "title": "Hayloft", "components": ["minecraft:hay_block"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "four hay bales or troughs", "show": [{"id": "minecraft:hay_block", "at": [1, 1, 1]}, {"id": "minecraft:hay_block", "at": [2, 1, 1]}, {"id": "minecraft:hay_block", "at": [3, 1, 1]}, {"id": "minecraft:hay_block", "at": [4, 1, 1]}], "item": "minecraft:hay_block"},
+        {"focus": [3, 1, 3], "say": "Hayloft. Butcher: Winter The Herd. Shepherd: Winter The Herd."}
+      ]
+    },
+    "room_potting_shed": {
+      "family": "rooms", "requires": "exile_commons", "title": "Potting Shed", "components": ["minecraft:flower_pot", "minecraft:composter"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "three potted plants", "show": [{"id": "minecraft:flower_pot", "at": [1, 1, 1]}, {"id": "minecraft:flower_pot", "at": [2, 1, 1]}, {"id": "minecraft:flower_pot", "at": [3, 1, 1]}], "item": "minecraft:flower_pot"},
+        {"focus": [4, 1, 1], "say": "a composter", "show": [{"id": "minecraft:composter", "at": [4, 1, 1]}], "item": "minecraft:composter"},
+        {"focus": [3, 1, 3], "say": "Potting Shed. Gardener: Raise Seedlings. Herbalist: Raise Seedlings."}
+      ]
+    },
+    "room_bakery": {
+      "family": "rooms", "requires": "exile_commons", "title": "Bakery", "components": ["bakery:baker_station"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a baking station or bread oven", "show": [{"id": "bakery:baker_station", "at": [1, 1, 1]}], "item": "bakery:baker_station"},
+        {"focus": [3, 1, 3], "say": "Bakery. Cook: Bake For The Town. Farmer: Bake For The Town."}
+      ]
+    },
+    "room_tannery": {
+      "family": "rooms", "requires": "exile_commons", "title": "Tannery", "components": ["twilightforest:oak_drying_rack", "exile_core:hide_sack"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a drying rack", "show": [{"id": "twilightforest:oak_drying_rack", "at": [1, 1, 1]}], "item": "twilightforest:oak_drying_rack"},
+        {"focus": [2, 1, 1], "say": "a hide sack or a soaking cauldron", "show": [{"id": "exile_core:hide_sack", "at": [2, 1, 1]}], "item": "exile_core:hide_sack"},
+        {"focus": [3, 1, 3], "say": "Tannery. Tailor: Tan Hides. Hunter: Tan Hides."}
+      ]
+    },
+    "room_dye_works": {
+      "family": "rooms", "requires": "exile_commons", "title": "Dye Works", "components": ["amendments:dye_cauldron"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a dye vat", "show": [{"id": "amendments:dye_cauldron", "at": [1, 1, 1]}], "item": "amendments:dye_cauldron"},
+        {"focus": [3, 1, 3], "say": "Dye Works. Tailor: Dye Cloth."}
+      ]
+    },
+    "room_bathhouse": {
+      "family": "rooms", "requires": "exile_commons", "title": "Bathhouse", "components": ["decocraft:bathtub_aqua"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "two baths", "show": [{"id": "decocraft:bathtub_aqua", "at": [1, 1, 1]}, {"id": "decocraft:bathtub_aqua", "at": [2, 1, 1]}], "item": "decocraft:bathtub_aqua"},
+        {"focus": [3, 1, 3], "say": "Bathhouse. Town: Take The Baths."}
+      ]
+    },
+    "room_prayer_hall": {
+      "family": "rooms", "requires": "exile_commons", "title": "Prayer Hall", "components": ["farmersdelight:canvas_rug"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "eight prayer rugs or carpets", "show": [{"id": "farmersdelight:canvas_rug", "at": [1, 1, 1]}, {"id": "farmersdelight:canvas_rug", "at": [2, 1, 1]}, {"id": "farmersdelight:canvas_rug", "at": [3, 1, 1]}, {"id": "farmersdelight:canvas_rug", "at": [4, 1, 1]}, {"id": "farmersdelight:canvas_rug", "at": [5, 1, 1]}, {"id": "farmersdelight:canvas_rug", "at": [1, 1, 2]}, {"id": "farmersdelight:canvas_rug", "at": [2, 1, 2]}, {"id": "farmersdelight:canvas_rug", "at": [3, 1, 2]}], "item": "farmersdelight:canvas_rug"},
+        {"focus": [3, 1, 3], "say": "room for a congregation (60 blocks)"},
+        {"focus": [3, 1, 3], "say": "Prayer Hall. Cleric: Call To Prayer."}
+      ]
+    },
+    "room_prison_block": {
+      "family": "rooms", "requires": "exile_commons", "title": "Prison Block", "components": ["minecraft:red_bed"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [0, 2, 1], "say": "six iron bars in the walls", "set": [{"id": "minecraft:iron_bars", "at": [0, 2, 1]}, {"id": "minecraft:iron_bars", "at": [0, 2, 2]}, {"id": "minecraft:iron_bars", "at": [0, 2, 3]}, {"id": "minecraft:iron_bars", "at": [0, 2, 4]}, {"id": "minecraft:iron_bars", "at": [0, 2, 5]}, {"id": "minecraft:iron_bars", "at": [1, 2, 0]}], "item": "minecraft:iron_bars"},
+        {"focus": [1, 1, 1], "say": "three beds", "show": [{"id": "minecraft:red_bed[part=head,facing=north]", "at": [1, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [1, 1, 2]}, {"id": "minecraft:red_bed[part=head,facing=north]", "at": [2, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [2, 1, 2]}, {"id": "minecraft:red_bed[part=head,facing=north]", "at": [3, 1, 1]}, {"id": "minecraft:red_bed[part=foot,facing=north]", "at": [3, 1, 2]}], "item": "minecraft:red_bed"},
+        {"focus": [3, 1, 3], "say": "more room than one cell (41 blocks)"},
+        {"focus": [3, 1, 3], "say": "Prison Block. Watch: Hold Prisoners."}
+      ]
+    }
+  }
+}

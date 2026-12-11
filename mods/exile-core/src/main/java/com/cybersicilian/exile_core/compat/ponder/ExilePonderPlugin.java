@@ -29,11 +29,13 @@ import net.neoforged.fml.ModList;
  * Ponder scenes for the diegetic processes (#2544, docs/diegetic-tells.md layer 5): hold W on a process's item and its
  * scene plays the card's steps in a small world; hold H on its block in the world does the same ({@link HowToKey}). Client only; {@code client/ExileClient} adds it when Ponder is loaded
  * (Create ships it). Scenes come from assets/exile_core/ponder/scenes.json ({@link ProcessScene}), each tagged with its
- * process family, so Ponder's index groups them as the Ledger does. A scene whose mod is missing, or an item that
- * isn't there, is left out.
+ * process family, so Ponder's index groups them as the Ledger does. Two more files are written from data by
+ * tools/diegetics: forms.json, every formed frame (data/exile_core/exile/multiblocks) built course by course and struck,
+ * and rooms.json, every Commons room type walled in and furnished. A scene whose mod is missing, or an item that isn't
+ * there, is left out.
  */
 public final class ExilePonderPlugin implements PonderPlugin {
-    private static final String PATH = "/assets/exile_core/ponder/scenes.json";
+    private static final List<String> PATHS = List.of("scenes", "forms", "rooms");
 
     private final List<ProcessScene> scenes;
 
@@ -104,8 +106,13 @@ public final class ExilePonderPlugin implements PonderPlugin {
 
     private static List<ProcessScene> load() {
         List<ProcessScene> out = new ArrayList<>();
-        try (InputStream in = ExilePonderPlugin.class.getResourceAsStream(PATH)) {
-            if (in == null) throw new IllegalStateException("missing " + PATH);
+        for (String name : PATHS) read("/assets/exile_core/ponder/" + name + ".json", out);
+        return List.copyOf(out);
+    }
+
+    private static void read(String path, List<ProcessScene> out) {
+        try (InputStream in = ExilePonderPlugin.class.getResourceAsStream(path)) {
+            if (in == null) throw new IllegalStateException("missing " + path);
             JsonObject all = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject()
                     .getAsJsonObject("scenes");
             for (Map.Entry<String, com.google.gson.JsonElement> e : all.entrySet()) {
@@ -113,8 +120,7 @@ public final class ExilePonderPlugin implements PonderPlugin {
                 if (s.requires() == null || ModList.get().isLoaded(s.requires())) out.add(s);
             }
         } catch (Exception e) {
-            ExileCore.LOGGER.error("Ponder scenes not read from {}", PATH, e);
+            ExileCore.LOGGER.error("Ponder scenes not read from {}", path, e);
         }
-        return List.copyOf(out);
     }
 }

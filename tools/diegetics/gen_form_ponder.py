@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Writes a Ponder scene for every formed frame (data/exile_core/exile/multiblocks) into ponder/forms.json.
+
+A frame is shown the way it is built: its courses go up one beat each, bottom first, with the course's main block in
+the hand and no words, then it is struck with a hammer and forms (the one line it says). Frames that come in sizes
+(the kiln, bloomery, greenhouse, silo, gantry, evaporation tower) show their smallest; the others form the same way.
+Every key's first matcher is an exact block id (the multiblock files promise it, so GameTests can build them), and
+that is the block shown; "any" and "air" cells stay empty. A frame drawn from a controller block of its own (the
+factory hall, the storehouse) is no struck frame and has its own process scene.
+
+Ponder hangs a scene on items: a frame's are its kept and controller blocks that are not common building stock, so
+holding W on a kiln hatch, an encased fan or a cauldron shows the frames it belongs to.
+
+    gen_form_ponder.py           write forms.json (then run gen_ponder.py for the schematics and lang)
+    gen_form_ponder.py --check   exit non-zero if forms.json is stale
+
+Stdlib only.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gen_ponder import dump_scenes  # noqa: E402
+MULTIBLOCKS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "data" / "exile_core" / "exile" / "multiblocks"
+ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
+OUT = ASSETS / "ponder" / "forms.json"
+LANG = ASSETS / "lang" / "en_us.json"
+
+# Building stock: never what a frame's scene hangs on (W on a brick would list every brick frame).
+COMMON = {"minecraft:bricks", "minecraft:stone_bricks", "minecraft:mud_bricks", "minecraft:nether_bricks",
+          "minecraft:cobblestone", "minecraft:glass", "minecraft:iron_block", "minecraft:oak_log", "minecraft:oak_planks",
+          "minecraft:oak_door", "minecraft:oak_trapdoor", "minecraft:campfire", "minecraft:iron_bars", "minecraft:chain",
+          "minecraft:water", "minecraft:stone", "minecraft:smooth_stone", "create:shaft", "create:cogwheel",
+          "create:andesite_casing", "create:brass_casing", "create:copper_casing"}
+# Vanilla blocks that are work stations in their own right, worth a W on them.
+STATIONS = {"minecraft:smoker", "minecraft:water_cauldron", "minecraft:cauldron", "minecraft:stonecutter",
+            "minecraft:composter", "minecraft:lectern", "minecraft:beacon"}
+# Blocks with no item of the same id: the hand holds this instead.
+ITEM = {"minecraft:water_cauldron": "minecraft:cauldron", "minecraft:water": "minecraft:water_bucket",
+        "minecraft:lava": "minecraft:lava_bucket"}
+SIZED = re.compile(r"_(\d+|\d+x\d+)(_mirrored)?$")
+DOC = ["Ponder scenes for the formed frames, WRITTEN by tools/diegetics/gen_form_ponder.py from",
+       "data/exile_core/exile/multiblocks: edit the multiblock or the generator, never this file. Same format as",
+       "scenes.json, with a title and per-beat say lines in place of a process card (compat/ponder/ProcessScene)."]
+
+
+def first(matchers: str | list[str]) -> str | None:
+    """The block a key shows: its first matcher when that is an exact block, else none."""
+    m = matchers if isinstance(matchers, str) else matchers[0]
+    return None if m in ("any", "air") or m.startswith("#") else m
+
+
+def group(name: str, data: dict) -> str:
+    return data.get("form", {}).get("group") or SIZED.sub("", name)
+
+
+def size_key(name: str, data: dict) -> tuple[int, int, str]:
+    layers = data["layers"]
+    volume = len(layers) * len(layers[0]) * max(len(r) for layer in layers for r in layer)
+    return "_mirrored" in name, volume, name
+
+
+def cells(data: dict) -> list[tuple[int, int, int, str]]:
+    """(x, y, z, block) for each shown cell: layers bottom up, rows north to south, columns west to east."""
+    out = []
+    for y, layer in enumerate(data["layers"]):
+        for z, row in enumerate(layer):
+            for x, ch in enumerate(row):
+                if ch == " " or ch not in data["keys"]:
+                    continue
+                block = first(data["keys"][ch])
+                if block:
+                    out.append((x, y, z, block))
+    return out
+
+
+def stateful(cs: list[tuple[int, int, int, str]]) -> list[tuple[int, int, int, str]]:
+    """Doors as their two halves; every other block in its default state."""
+    at = {(x, y, z): b for x, y, z, b in cs}
+    out = []
+    for x, y, z, b in cs:
+        if b.endswith("_door"):
+            b += "[half=upper]" if at.get((x, y - 1, z)) == b else "[half=lower]"
+        out.append((x, y, z, b))
+    return out
+
+
+def scene(name: str, data: dict, lang: dict, sizes: int) -> dict | None:
+    cs = stateful(cells(data))
+    if not cs:
+        return None
+    width = max(max(len(r) for r in layer) for layer in data["layers"])
+    depth = len(data["layers"][0])
+    plate = max(width, depth) + 2
+    ox, oz = (plate - width) // 2, (plate - depth) // 2
+    ctl = data["controller"]
+    keep = set(data.get("form", {}).get("keep") or [])
+    beats, ctl_at = [], None
+    for y in range(len(data["layers"])):
+        course = [(x + ox, y + 1, z + oz, b) for x, yy, z, b in cs if yy == y]
+        if not course:
+            continue
+        main = Counter(b.split("[")[0] for *_, b in course).most_common(1)[0][0]
+        mid = sorted(course)[len(course) // 2]
+        beats.append({"show": [{"id": b, "at": [x, y, z]} for x, y, z, b in course],
+                      "item": ITEM.get(main, main), "focus": list(mid[:3])})
+    for y, layer in enumerate(data["layers"]):
+        for z, row in enumerate(layer):
+            if ctl in row:
+                ctl_at = [row.index(ctl) + ox, y + 1, z + oz]
+    act = data.get("upgrades", {}).get("act", 0)
+    strike = {"item": "tconstruct:sledge_hammer" if act >= 5 else "minecraft:flint", "smoke": True,
+              "focus": ctl_at or beats[-1]["focus"], "say": "Strike it with a hammer: it forms."}
+    if sizes > 1:
+        strike["say"] = "Strike it with a hammer: it forms. Built bigger, it forms the same way."
+    beats.append(strike)
+    hang = [first(data["keys"][k]) for k in [*sorted(keep), ctl] if k in data["keys"]]
+    shown = list(dict.fromkeys(b.split("[")[0] for *_, b in cs))
+    components = [b for b in dict.fromkeys([*hang, *shown]) if b and not b.startswith("minecraft:") and b not in COMMON]
+    components += [ITEM.get(b, b) for b in dict.fromkeys([*hang, *shown]) if b in STATIONS]
+    if not components:   # all vanilla stock: hang it on its controller block alone
+        components = [ITEM.get(b, b) for b in hang[-1:] if b]
+    components = list(dict.fromkeys(components))[:3]
+    if not components:
+        return None
+    foreign = sorted({b.split(":")[0] for *_, b in cs} - {"minecraft"} - {n for n in (b.split(":")[0] for *_, b in cs) if n.startswith("exile_")})
+    out = {"family": "frames", "title": lang.get(f"exile_core.multiblock.{name}", name.replace("_", " ").title()),
+           "components": components, "plate": plate, "ground": ["minecraft:stone_bricks"], "beats": beats}
+    if foreign:
+        out["requires"] = foreign[0]
+    return out
+
+
+def build() -> dict:
+    lang = json.load(open(LANG, encoding="utf-8"))
+    frames: dict[str, list[tuple[str, dict]]] = {}
+    for path in sorted(glob.glob(str(MULTIBLOCKS / "*.json"))):
+        data = json.load(open(path))
+        if "form" not in data:   # a controller-block structure (factory hall, storehouse): its own process scene
+            continue
+        name = Path(path).stem
+        frames.setdefault(group(name, data), []).append((name, data))
+    scenes = {}
+    for key, members in sorted(frames.items()):
+        name, data = min(members, key=lambda m: size_key(*m))
+        s = scene(name, data, lang, len({n for n, _ in members if "_mirrored" not in n}))
+        if s:
+            scenes[f"frame_{key}"] = s
+    return {"_doc": DOC, "scenes": scenes}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args()
+    text = dump_scenes(build())
+    if args.check:
+        stale = not OUT.exists() or OUT.read_text(encoding="utf-8") != text
+        print(f"{OUT.name} is stale; run gen_form_ponder.py" if stale else f"{OUT.name} is up to date")
+        return 1 if stale else 0
+    OUT.write_text(text, encoding="utf-8")
+    print(f"{len(json.loads(text)['scenes'])} frame scenes -> {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
