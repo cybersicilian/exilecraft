@@ -39,6 +39,7 @@ public final class TownRooms {
 
         List<BlockPos> doors = new ArrayList<>();
         Set<String> features = new HashSet<>();   // tier features standing on town ground (#29)
+        BlockPos petBed = null;   // the first pet bed found, where a stray comes to (#1181)
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int cx = minX >> 4; cx <= maxX >> 4; cx++) {
             for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++) {
@@ -54,12 +55,16 @@ public final class TownRooms {
                                 if (state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER
                                         && town.contains(level, at)) doors.add(at.immutable());
                                 String feature = TownFeatures.of(state);
-                                if (feature != null && town.contains(level, at) && TownFeatures.sited(level, at, feature)) features.add(feature);
+                                if (feature != null && town.contains(level, at) && TownFeatures.sited(level, at, feature)) {
+                                    features.add(feature);
+                                    if (feature.equals(com.cybersicilian.exile_commons.town.Strays.BED) && petBed == null) petBed = at.immutable();
+                                }
                             }
                 }
             }
         }
         TownFeatures.report(town.settlement.features, features);
+        town.petBed = petBed;
         doors.sort(Comparator.comparingLong(BlockPos::asLong));
         var counts = new java.util.EnumMap<RoomType, Integer>(RoomType.class);
         List<Bedroom> bedrooms = new ArrayList<>();   // in the order spare homes are handed out

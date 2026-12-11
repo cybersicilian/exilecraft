@@ -72,6 +72,10 @@ public final class SettlementData extends SavedData {
         @javax.annotation.Nullable public BlockPos marketHall;
         /** A spot inside the town's tavern, as the last room survey found it, or null. */
         @javax.annotation.Nullable public BlockPos tavern;
+        /** A pet bed on the town's ground, as the last room survey found it, or null: where a stray comes to (#1181). */
+        @javax.annotation.Nullable public BlockPos petBed;
+        /** The town's pet, a stray that moved in ({@link TownPets}), or null. Saved. */
+        @javax.annotation.Nullable public UUID pet;
         /** The districts painted from the Command Post (#2442). */
         public final com.cybersicilian.exile.rules.district.Districts districts = new com.cybersicilian.exile.rules.district.Districts();
         /**
@@ -486,6 +490,7 @@ public final class SettlementData extends SavedData {
         CompoundTag returns = new CompoundTag();
         t.specialistReturnDay.forEach(returns::putLong);
         tag.put("specialistReturns", returns);
+        if (t.pet != null) tag.putUUID("pet", t.pet);
         if (!t.lastDay.isEmpty()) {
             CompoundTag last = new CompoundTag();
             t.lastDay.forEach(last::putLong);
@@ -591,6 +596,7 @@ public final class SettlementData extends SavedData {
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");
         for (String k : returns.getAllKeys()) t.specialistReturnDay.put(k, returns.getLong(k));
+        if (tag.hasUUID("pet")) t.pet = tag.getUUID("pet");
         CompoundTag last = tag.getCompound("lastDay");
         for (String k : last.getAllKeys()) t.lastDay.put(k, last.getLong(k));
         CompoundTag sold = tag.getCompound("waresSold");

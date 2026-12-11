@@ -73,6 +73,7 @@ public final class ExileCommons {
                 event.addListener(new com.cybersicilian.exile_commons.world.ProfessionWares()));   // the Scribe's stock (#549)
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
+        com.cybersicilian.exile_commons.world.TownPets.init();   // town pets (#1181)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 event.addListener(com.cybersicilian.exile_commons.world.RoadSurfaces.INSTANCE)); // the shared road surface table (#1465)
