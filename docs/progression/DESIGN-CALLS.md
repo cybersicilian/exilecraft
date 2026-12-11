@@ -12868,3 +12868,20 @@ star chart: "the Starfall craters, the Reaches' entrances once found"):
    dimension's band, a HUD badge) stays Ian's call on #2843.
 3. **The star chart charts every crater on the spread**, found or not (the sky saw them fall); a crater the ground
    refused can be charted and found empty. The Reaches' entrances wait on the Frontier recording a found rift (#3352).
+
+## Living world lane (2026-12-11, agent defaults)
+
+- **Artefact verb overlaps (#2599): the issue's recommendations, 1b 2a 3a 4a 5a.** Ian has not answered the options
+  card; each option carried a recommendation, so the lane applied them and Ian can overrule by number.
+  1b: the Ashen Sling anchors instead of forbidding: its shot leaves an ash mark where it hits a foe, and for 10 s a
+  teleport (ender or chorus) lands that foe back on the mark (`Act7Verbs.anchor`, uncompiled). It no longer copies
+  Tinkers' Enderference. 2a, 3a: Mirror Bow and Bounce, Magnetise and the Vibration Bow, Count Staff and Deadeye,
+  Regolith Dome and the Frostmaw field all stay; their texts already name different jobs. 4a: Unplate, Disarm and
+  Sunder; Shared Stone and Lifeline; Caged Star and Storm of Blades stay, each text already says its own line.
+  5a: all six temporary summons stay, on their stand-ins (Wyrmling as a Phantom, the Wyrm Bead serpent as an
+  Endermite) until their own models are drawn (art issue filed).
+- **Who owns folk lives, family, the reeve, relief and the dead (#2325): the Rust sim core, once ported.** Annal
+  decision 17 already leans: the Rust rules and the economy database are the authority and the Java realm rules
+  retire. Until each hook's port lands with its Java parity fixture, Exile Legends' Java (`folk/`, `family/`,
+  `reeve/`, `relief/`, `dead/`) stays the live rule and keeps getting fixes. The port is the Annal / sim-core
+  thread's work (#2324, #2325), not the Legends lane's.

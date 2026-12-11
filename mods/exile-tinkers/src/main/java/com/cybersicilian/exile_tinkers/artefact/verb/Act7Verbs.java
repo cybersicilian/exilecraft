@@ -50,7 +50,7 @@ final class Act7Verbs {
     static final double SKULL_RANGE = 16.0;
     static final float SKULL_DAMAGE = 6.0F;
     static final int SKULL_WITHER = 100;
-    /** Ashen Sling: how long an ash-bound foe can't teleport. */
+    /** Ashen Sling: how long an ash mark holds its foe (#2599 1b: a foe that teleports is pulled back onto the mark). */
     static final int ASH_TICKS = 200;
     /** Caged-Star Knives: the most that hang, how long, how far they are sent, and how fast. */
     static final int MOST_HANGING = 8, HANG_TICKS = 1200;
@@ -84,7 +84,7 @@ final class Act7Verbs {
 
     private static final Map<LivingEntity, LivingEntity> LAST_STRUCK = new WeakHashMap<>();
     private static final Map<LivingEntity, Yoke> YOKES = new WeakHashMap<>();
-    private static final Map<LivingEntity, Long> ASHEN = new WeakHashMap<>();
+    private static final Map<LivingEntity, Ash> ASHEN = new WeakHashMap<>();
     private static final Map<ThrownTool, Long> HANGING = new WeakHashMap<>();
     private static final List<Wall> WALLS = new ArrayList<>();
     private static final Map<LivingEntity, Long> SKULLS = new WeakHashMap<>();
@@ -96,6 +96,8 @@ final class Act7Verbs {
     private record Wall(ServerLevel level, Vec3 at, Vec3 normal, LivingEntity owner, long until) {}
 
     private record Grave(Vec3 at, long when) {}
+    /** Ashen Sling: where the shot struck its foe, and until when the mark holds. */
+    private record Ash(Vec3 mark, long until) {}
 
     private Act7Verbs() {}
 
@@ -174,7 +176,7 @@ final class Act7Verbs {
         }
     }
 
-    /** Yoked harm passes on; a Three-Skull kill looses a skull; Ashen shot binds; Brand Staff brands. */
+    /** Yoked harm passes on; a Three-Skull kill looses a skull; an Ashen shot marks; Brand Staff brands. */
     private static void onDamaged(LivingDamageEvent.Post e) {
         LivingEntity target = e.getEntity();
         DamageSource src = e.getSource();
@@ -193,7 +195,7 @@ final class Act7Verbs {
         LivingEntity by = src.getEntity() instanceof LivingEntity l ? l : null;
         if (by != null && target.isDeadOrDying() && ArtefactVerbs.stamped(src.getDirectEntity(), SKULL_SHOT)) skull(level, target, by);
         if (ArtefactVerbs.stamped(src.getDirectEntity(), ASH_BOUND)) {
-            ASHEN.put(target, level.getGameTime() + ASH_TICKS);
+            ASHEN.put(target, new Ash(target.position(), level.getGameTime() + ASH_TICKS));
             level.sendParticles(ParticleTypes.ASH, target.getX(), target.getY(0.5), target.getZ(), 20, 0.3, 0.5, 0.3, 0);
         }
         if (by instanceof ServerPlayer p && ArtefactVerbs.spellHit(src, p, BRAND)) brand(p, target);
@@ -225,18 +227,30 @@ final class Act7Verbs {
         return false;
     }
 
-    /** Whether {@code who} is ash-bound now. */
-    static boolean ashen(LivingEntity who) {
-        Long until = ASHEN.get(who);
-        return until != null && until > who.level().getGameTime();
+    /** The ash mark that holds {@code who} now, or null: where an Ashen Sling shot struck it, for 10 seconds. */
+    static Vec3 ashMark(LivingEntity who) {
+        Ash a = ASHEN.get(who);
+        return a != null && a.until() > who.level().getGameTime() ? a.mark() : null;
+    }
+
+    /** Ashen Sling anchors, it doesn't forbid: a marked foe's teleport lands it back on its ash mark. */
+    private static void anchor(EntityTeleportEvent e, LivingEntity who) {
+        Vec3 mark = ashMark(who);
+        if (mark == null) return;
+        e.setTargetX(mark.x);
+        e.setTargetY(mark.y);
+        e.setTargetZ(mark.z);
+        if (who.level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.ASH, mark.x, mark.y + 0.5, mark.z, 30, 0.3, 0.6, 0.3, 0);
+        }
     }
 
     private static void onTeleport(EntityTeleportEvent.EnderEntity e) {
-        if (ashen(e.getEntityLiving())) e.setCanceled(true);
+        anchor(e, e.getEntityLiving());
     }
 
     private static void onChorus(EntityTeleportEvent.ChorusFruit e) {
-        if (ashen(e.getEntityLiving())) e.setCanceled(true);
+        anchor(e, e.getEntityLiving());
     }
 
     /** Caged-Star Knives: a knife that strikes a block stops and hangs there. */

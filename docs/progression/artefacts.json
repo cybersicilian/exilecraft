@@ -146,7 +146,7 @@
     "soulhew": ["soul_ward", "Soul Ward", "A soul between you", "A kill wraps you in its soul: 2 hearts of absorption for 30 seconds; more kills while it lasts raise it to 4, then 6, and fill it."],
     "yoke_mace": ["yoke", "Yoke", "Two under one yoke", "A hit yokes the foe to the last foe you struck with it, within 16 blocks: for 10 seconds, harm to one is dealt to the other too."],
     "three_skull_crossbow": ["skull_shot", "Skull Shot", "The dead fire back", "A bolt that kills looses a skull from the body at the nearest other foe within 16 blocks: it strikes for 6 and withers it for 5 seconds."],
-    "ashen_sling": ["ash_bound", "Ash-Bound", "Ash holds it", "A foe its shot hits can't teleport for 10 seconds: endermen, shulkers and the like stay put."],
+    "ashen_sling": ["ash_bound", "Ash-Bound", "Ash holds it", "Its shot leaves an ash mark where it hits a foe: for 10 seconds, if that foe teleports, it lands back on the mark."],
     "caged_star_knives": ["caged_star", "Caged Star", "Held in the air", "A knife that strikes a block hangs in the air there instead, up to 8; sneak-use a knife to send them all at the foe you face within 24 blocks."],
     "brand_staff": ["brand", "Brand", "Burn it into them", "Its spell hit moves one harmful effect from you onto the target."],
     "tithe_ward_wand": ["tithe_ward", "Tithe-Ward", "I'll carry it", "Use it on another player or your summon to take all their harmful effects onto yourself."],
@@ -362,7 +362,7 @@
       ],
       "ranged": [
         ["three_skull_crossbow", "Three-Skull Crossbow", "crossbow", "A bolt that kills looses a skull from the body at the next foe."],
-        ["ashen_sling", "Ashen Sling", "sling", "A foe its shot hits can't teleport for 10 seconds."],
+        ["ashen_sling", "Ashen Sling", "sling", "Its shot marks a foe with ash: for 10 seconds, a teleport puts it back on the mark."],
         ["caged_star_knives", "Caged-Star Knives", "throwing_knife", "Knives that strike a block hang in the air; sneak-use sends them at the foe."]
       ],
       "magic": [
