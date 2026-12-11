@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 01:33 MST, by me: Investigated #1692: current stream_area is 8, but no seed 2027 terrain cache was found in the checkout; existing census was at 12. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 02:45 MST, by claude-code: #1663 built (not compiled, not booted): nine palette-only biomes for the Frontier, Hardlands and Outlands, landed on main as 548e52f9 and pushed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -105,7 +105,7 @@ Entries of 4–5 December and earlier summaries: [December history](docs/handoff
 
 ## Triage
 
-- Agents (Ian's build, game slot): [#1661](https://github.com/cybersicilian/exilecraft/issues/1661) and [#1663](https://github.com/cybersicilian/exilecraft/issues/1663) small: build exile-wilderness (the new `hedge` landform shape), boot a server, export the world map and run `tools/worldgen/biome_audit.py --check`; done when all seventeen new biomes show in the export, a Hedgerow Country field has joined hedges and a tepui stand and a lava skylight stand where they should.
+- Agents (Ian's build, game slot): [#1661](https://github.com/cybersicilian/exilecraft/issues/1661) and [#1663](https://github.com/cybersicilian/exilecraft/issues/1663) small: build exile-wilderness, boot, export the world map, run `tools/worldgen/biome_audit.py --check`; done when all seventeen new biomes show and the hedges join.
 - Agents (Ian's build, one client): [#3265](https://github.com/cybersicilian/exilecraft/issues/3265) small: boot the Terramity S4/S5 port (gnomes, Gob, Trial Spire) and play each fight; then S6 sniffers [#3261](https://github.com/cybersicilian/exilecraft/issues/3261) (medium, from `mods/terramity/specs/sniffers.md`).
 - Agents (Ian's build, game slot): [#3259](https://github.com/cybersicilian/exilecraft/issues/3259) small: build Monster Expansion, Core and Compat, run the three OneDodge GameTests, then roll in a dev client (about 15 stamina, no hunger; empty bar refuses).
 - Agents (Ian's build, game slot): [#1145](https://github.com/cybersicilian/exilecraft/issues/1145) small: run `ManifoldResearchGameTest`, then a brass-kit line into a lab in a dev world.
@@ -228,12 +228,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-11 02:45 MST** · claude-code (after codex-mcp-client) · `h-96dc37` — #1663 built (not compiled, not booted): nine palette-only biomes for the Frontier, Hardlands and Outlands, landed on main as 548e52f9 and pushed. **Next:** Build exile-wilderness, boot, export the world map and run tools/worldgen/biome_audit.py --check. **Issues:** opened #3269, #3270, #3271, #3272, #3273, #3274, #3275.
 - **2026-12-11 01:33 MST** · me · `h-2afe4d` — Investigated #1692: current stream_area is 8, but no seed 2027 terrain cache was found in the checkout; existing census was at 12. **Next:** Run a seed 2027 real-ground Watercourses census inside the border, update stream and river densities while retaining the tour river contribution, then verify #1692.
 - **2026-12-11 01:00 MST** · claude-code · `h-296c54` — #1661 built (not compiled, not booted): eight palette-only ring biomes. **Next:** Build exile-wilderness, boot, export the world map and run biome_audit.py --check: all eight must show, and a Hedgerow field must have joined hedges. **Issues:** opened #3266, #3267, #3268.
 - **2026-12-11 00:15 MST** · claude-code (after codex-mcp-client) · `h-011ae3` — #1512 gem finds: citrine rough (exile_core:rough_citrine) baked from an amethyst shard in a furnace; lapis ore's heart gives a lapis lazuli more; the Gemcutter's new exile_commons:buy_gems verb buys a held cut gem from the treasury by purity (VerbRules.gemPri… **Next:** #3260: compile Core/Commons/Frontier, run GemFindsGameTest and SpecialistVerbsTest, check the Gemcutter's Sell gem button and ring wares in a dev world, redraw the citrine sprite, add a kiln recipe i… **Issues:** opened #3260.
 - **2026-12-11 00:12 MST** · claude-code (after codex-mcp-client) · `h-581bf1` — #325 reconciled with #1474: Monster Expansion's roll (the one dodge) is gated by Agility (rollLevel, hurt leg) and refused on an empty stamina bar at HIGHEST priority, before the Adrenaline burst is spent; at LOWEST it pays Core stamina (Stamina.ROLL_COST 15,… **Next:** #3259: build monster-expansion, exile-core, exile-compat; run the three OneDodge GameTests with -PwithMonsterExpansion; dev-client roll check (≈15 stamina, no hunger; empty bar refuses; hurt leg mess… **Issues:** opened #3259.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-10 23:13 MST** · claude-code · `h-7034e7` — #1145 pack half: lab item edge (Create funnel feeds it), eight act kits in Exile Core made only by Create sequenced assembly, 78 technologies (one per act and ledger family) and kit recipes from tools/progression/generators/research, lab recipe, ledger rows,… **Next:** Build Manifold, Exile Core, Exile Compat; run ManifoldResearchGameTest -PwithManifold; dev-world brass-kit line into a lab with exile:act1/create_core queued (#1145). **Issues:** opened #3255, #3256, #3257, #3258.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
