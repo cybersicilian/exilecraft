@@ -6509,7 +6509,7 @@
   "exile_core.ponder.tag.hand.description": "Work done with your hands, clay and a fire",
   "exile_core.ponder.tag.metal": "Metalwork",
   "exile_core.ponder.tag.metal.description": "Smelting ore and working metal",
-  "hint.exile_core.card.again_watch": "again · hold to watch",
+  "hint.exile_core.card.again_watch": "again · hold ▶",
   "exile_core.machine.unit.mb": "mB",
   "exile_core.greenhouse.panel.gauge.trays": "Trays dosed",
   "exile_core.greenhouse.panel.gauge.tray_water": "Water for the trays",

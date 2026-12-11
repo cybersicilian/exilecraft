@@ -202,6 +202,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Known issues and gotchas
 
+- Default Options writes the pack's keys (`pack/config/defaultoptions/keybindings.txt`) only on an instance's first start: an older instance keeps the mods' defaults, and on 2026-12-11 H still opened Accessories and cut the how-to hold short. The how-to key now claims H in the world (exile_keys/pack.json); applying the plan to old instances is #3319.
 - `mods/terramity/tools/port_assets.py` rewrites everything it wrote last time except keep.json `owned` paths (chest loot, redrawn sprites). Add a path there before another tool or a person takes over a file it ported.
 - **ChatGPT drafts out of quota until 2026-12-15 06:06 (2026-12-11).** `tools/textures/block_drafts/draft.sh` (codex image generation) fails with a usage limit until then. Block textures can still be Python designs (tools/textures/README.md; the Create palette stones were drawn that way, `designs_palette.py`). Item sprites can't: they need drafts (docs/sprite-style.md), so they wait.
 - Recent asset and checkout gotchas (Z-fighting, packwiz cache, loading-screen mouse, lang values and stale working copies): [details](docs/handoff/gotchas.md#recent-asset-language-and-checkout-gotchas-910-december-2026).
