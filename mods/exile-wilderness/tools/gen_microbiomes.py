@@ -115,6 +115,31 @@ MICRO = {
                 [f"{NS}:obsidian_flows", "terralith:volcanic_crater", "terralith:volcanic_peaks",
                  "terralith:ashen_savanna", "#c:is_badlands"],
                 "a dark crude-oil seep (Oritech crude oil) by the Obsidian Flows and Outlands volcanic edges"),
+    # The second wave (#1671, docs/biome-expansion.md 3g): the rows the existing shapes can make. The rest (sea stack,
+    # sea cave, beaver dam, natural arch, painted shelter, bird cliff, fairy ring, bee tree, frozen waterfall, cut bank,
+    # quicksand flat) need a new shape or placement and are #1671's still.
+    "pingo": ("cone", (6, 9), (6, 10), 0, mix(coarse_dirt=3, dirt=2, gravel=1), one("minecraft:packed_ice"), None,
+              one("minecraft:snow"), 0.5, 0, False, 120, "hardlands", "local_modifications",
+              ["#c:is_snowy_plains", f"{NS}:polygon_tundra", f"{NS}:lichen_woodland", f"{NS}:outwash_plain"],
+              "a frost mound with an ice core to dig out in summer for cold storage"),
+    "hoodoos": ("column", (5, 8), (6, 12), 0, mix(red_sandstone=3, terracotta=2, orange_terracotta=1),
+                one("minecraft:sandstone"), None, None, 0, 0.25, False, 110, "frontier", "local_modifications",
+                ["#c:is_badlands", "#c:is_desert", f"{NS}:banded_scarps", f"{NS}:stormglass_erg"],
+                "stone spires capped with harder rock, specimens in the caps"),
+    "mud_pots": ("vents", (5, 8), 1, 0, mix(mud=3, packed_mud=1, clay=1), mix(clay=2, mud=1), None, None, 0, 0.15,
+                 False, 70, "settling", "local_modifications",
+                 ["terralith:yellowstone", "terralith:volcanic_crater", f"{NS}:smokewater_hollows", "#c:is_swamp"],
+                 "bubbling mud over fine clay slip for the potter"),
+    "tufa_towers": ("column", (5, 8), (4, 9), 0, mix(calcite=4, dripstone_block=2, diorite=1), one("minecraft:calcite"),
+                    None, None, 0, 0.2, False, 100, "frontier", "local_modifications",
+                    [f"{NS}:saltcrust_flats", "terralith:salt_flats", "#c:is_desert"],
+                    "towers of tufa, a light porous stone for masonry, risen from old salt lakes"),
+    "whale_fall": ("log", (5, 8), 2, 0, one("minecraft:bone_block"), one("minecraft:bone_block"), None, None, 0, 0,
+                   False, 220, None, "local_modifications", ["#c:is_beach", "minecraft:stony_shore"],
+                   "the bones of a whale washed up: bone for meal and carving"),
+    "driftwood_strand": ("log", (3, 6), 1, 0, mix(stripped_oak_log=3, stripped_spruce_log=2, stripped_birch_log=1),
+                         mix(stripped_oak_log=1), None, one("minecraft:dead_bush"), 0.1, 0, False, 14, None,
+                         "vegetal_decoration", ["#c:is_beach"], "pale driftwood to build with on the first day"),
 }
 # Microbiomes whose fluid or block comes from an optional mod: guard their features and biome modifiers with mod_loaded.
 MODS = {"tar_pit": "oritech"}
@@ -144,12 +169,14 @@ EXTRA = {
     "deadfall": {"critters": ["crittersandcompanions:stag_beetle"], "critter_chance": 0.3},
     "redwood_deadfall": {"critters": ["alexsmobs:banana_slug", "crittersandcompanions:stag_beetle"],
                          "critter_chance": 0.35},
+    # Hoodoo caps hold what the badlands' rockhound finds (#1671).
+    "hoodoos": {"specimens": {"minecraft:sandstone": [f"{CORE}:geode_nodule"]}, "specimen_chance": 0.04},
 }
 
 
 # Each microbiome but these is a named place (#1038): the configured feature records its site, and a player who walks
 # onto it finds it by the name voices.json gives its kind ("Hazelwynd Tor"). A fallen log is not a place.
-UNNAMED = {"deadfall", "redwood_deadfall"}
+UNNAMED = {"deadfall", "redwood_deadfall", "driftwood_strand"}
 
 
 LIMESTONES = [{"id": b, "required": False} for b in (

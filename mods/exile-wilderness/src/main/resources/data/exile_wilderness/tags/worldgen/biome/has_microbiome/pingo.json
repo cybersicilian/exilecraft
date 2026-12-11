@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#c:is_snowy_plains",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:polygon_tundra",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:lichen_woodland",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:outwash_plain",
+      "required": false
+    }
+  ]
+}

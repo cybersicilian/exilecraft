@@ -10,14 +10,14 @@ hamlets and steadings that Exile Commons runs, joined by paths and roads. Docs: 
 `mods/exile-wilderness/tools/`, audits in `tools/worldgen/` and `tools/structures/`. Loot in structures belongs to the
 loot rework (another thread); the Annal's history seats (#3197), townsfolk talk and the atlas have their own lanes.
 
-Status 2026-12-11: about 52% at the start of this lane (plan-100). Nothing of the 12-01 to 12-11 biome batches has
+Status 2026-12-11: 52% at the start of this lane (plan-100), about 58% at its end. Nothing of the 12-01 to 12-11 biome batches has
 been booted or exported; compiled and seen in game is the last 20% and is Ian's build.
 
 ## 100% means
 
 | # | Outcome | Status |
 | --- | --- | --- |
-| 1 | The biome catalogue is built as data (#1648's children): the ten drafted (#1659), Wake and Settling (#1661), far rings (#1663), altitude bands (#1668), sea and coast (#1667), cave biomes by depth (#1669), sub-biomes (#1670), microbiomes second wave (#1671) | Land and altitude done (uncompiled); #1667, #1669, #1670, #1671 open |
+| 1 | The biome catalogue is built as data (#1648's children): the ten drafted (#1659), Wake and Settling (#1661), far rings (#1663), altitude bands (#1668), sea and coast (#1667), cave biomes by depth (#1669), sub-biomes (#1670), microbiomes second wave (#1671) | Land, altitude and sea and coast (#1667, this lane: nine biomes, verbs #3347-#3351) built as data, uncompiled; microbiomes 23 of 30 (#1671: six rows added by this lane; the other eleven need an arch shape or sea and cliff placements); cave biomes #1669 (a volume-band audit landed 12-11) and sub-biomes #1670 (Biolith's sub-biome data or a blob field in `RingBiomeSource`) not started |
 | 2 | Each new biome's endemic verb exists (#3266-#3275) | Antigravity landed #3266-#3271, #3273-#3275 on 12-11; sprites #3315 (art); #3272 waits on the gems (#1509) |
 | 3 | A fresh world-map export passes `tools/worldgen/biome_audit.py --check`: every new biome present, no ghosts | Ian's build: boot, `/exile_wilderness worldmap`, audit (#1661, #1663, #1648) |
 | 4 | Vanilla structures rebuilt as landmarks with our look, names and ring placement (#157) | Land kinds done; left: jungle temple, ocean-floor kinds, buried kinds, Nether/End after their reworks. Desert pyramid #1196 (retheme YUNG's), Sunken Foundry #1198 (Antigravity), traps #1878 (Ian's call) |

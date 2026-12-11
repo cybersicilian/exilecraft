@@ -1,0 +1,25 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "log",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 5,
+      "max_inclusive": 8
+    },
+    "height": 2,
+    "body": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:bone_block"
+      }
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:bone_block"
+      }
+    },
+    "site": "whale_fall"
+  }
+}

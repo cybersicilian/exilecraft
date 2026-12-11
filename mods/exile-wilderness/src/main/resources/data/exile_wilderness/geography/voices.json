@@ -61,7 +61,12 @@
         "tepui": ["%s Table", "%s Tepui", "%s Mesa"],
         "lava_skylight": ["%s Skylight", "%s Eye", "%s Vent"],
         "titan_bones": ["%s Bones", "%s Ribs", "%s Ossuary"],
-        "tar_pit": ["%s Pits", "%s Tar", "%s Pitchwell"]
+        "tar_pit": ["%s Pits", "%s Tar", "%s Pitchwell"],
+        "pingo": ["%s Pingo", "%s Hummock", "%s Icemound"],
+        "hoodoos": ["%s Hoodoos", "%s Chimneys", "%s Spires"],
+        "mud_pots": ["%s Pots", "%s Boils", "%s Mudsprings"],
+        "tufa_towers": ["%s Towers", "%s Tufa", "%s Pinnacles"],
+        "whale_fall": ["%s Bones", "%s Whalebone", "%s Ribs"]
       }
     },
     "starwatch": {

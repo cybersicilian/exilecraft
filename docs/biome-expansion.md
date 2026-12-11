@@ -259,6 +259,12 @@ take ours, else by a fine blob field in the ring layer. Each is in `own_slot`.
 
 ### 3g. Microbiomes, second wave (#1671)
 
+**Six built (#1671, 2026-12-11, uncompiled):** pingo, hoodoos, mud pots, tufa towers, whale fall and the driftwood
+strand, rows of `gen_microbiomes.py` on the shapes that exist (biomes.md § Microbiomes). 23 of 30. The other eleven
+need an arch shape (natural arch), placement in the sea or on cliffs (sea stack, sea cave, bird cliff, painted
+shelter), on streams (beaver dam, cut bank), or something the landform does not place yet (fairy ring's circle, the
+bee tree's hive, the frozen waterfall on a cliff face, quicksand).
+
 The landform feature has 12 microbiomes. This wave brings it to 30. Each is a row on the existing feature, named and
 toured like the first wave (biomes.md § Microbiomes). Two new shapes are needed: an arch and a column.
 

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "exile_wilderness:saltcrust_flats",
+      "required": false
+    },
+    {
+      "id": "terralith:salt_flats",
+      "required": false
+    },
+    {
+      "id": "#c:is_desert",
+      "required": false
+    }
+  ]
+}

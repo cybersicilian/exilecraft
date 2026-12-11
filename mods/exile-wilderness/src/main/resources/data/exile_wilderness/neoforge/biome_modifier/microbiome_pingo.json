@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/pingo",
+  "features": "exile_wilderness:pingo",
+  "step": "local_modifications"
+}

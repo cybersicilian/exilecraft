@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:is_beach",
+      "required": false
+    },
+    {
+      "id": "minecraft:stony_shore",
+      "required": false
+    }
+  ]
+}

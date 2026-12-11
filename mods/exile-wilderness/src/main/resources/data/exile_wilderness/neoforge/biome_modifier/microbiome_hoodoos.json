@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/hoodoos",
+  "features": "exile_wilderness:hoodoos",
+  "step": "local_modifications"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/driftwood_strand",
+  "features": "exile_wilderness:driftwood_strand",
+  "step": "vegetal_decoration"
+}

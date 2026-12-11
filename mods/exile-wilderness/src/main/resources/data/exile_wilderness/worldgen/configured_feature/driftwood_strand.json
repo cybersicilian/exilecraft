@@ -1,0 +1,48 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "log",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 6
+    },
+    "height": 1,
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:stripped_oak_log"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:stripped_spruce_log"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:stripped_birch_log"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:stripped_oak_log"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dead_bush"
+      }
+    },
+    "dressing_chance": 0.1
+  }
+}

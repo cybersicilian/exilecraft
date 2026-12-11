@@ -403,6 +403,144 @@
           ]
         }
       ]
+    },
+    {
+      "name": "pingo",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4520 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 4520 100 1800 run place feature exile_wilderness:pingo"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 4544 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hoodoos",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4680 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 4680 100 1800 run place feature exile_wilderness:hoodoos"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 4704 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mud-pots",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4840 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 4840 100 1800 run place feature exile_wilderness:mud_pots"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 4864 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tufa-towers",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 5000 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 5000 100 1800 run place feature exile_wilderness:tufa_towers"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 5024 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "whale-fall",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 5160 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 5160 100 1800 run place feature exile_wilderness:whale_fall"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 5184 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "driftwood-strand",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 5320 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 5320 100 1800 run place feature exile_wilderness:driftwood_strand"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 5344 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
     }
   ]
 }

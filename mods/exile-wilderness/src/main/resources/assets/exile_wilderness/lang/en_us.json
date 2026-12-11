@@ -800,5 +800,10 @@
   "biome.exile_wilderness.sargasso": "Sargasso",
   "biome.exile_wilderness.salt_marsh": "Salt Marsh",
   "biome.exile_wilderness.tidal_flats": "Tidal Flats",
-  "biome.exile_wilderness.black_sand_coast": "Black Sand Coast"
+  "biome.exile_wilderness.black_sand_coast": "Black Sand Coast",
+  "exile_wilderness.site.pingo": "Pingo",
+  "exile_wilderness.site.hoodoos": "Hoodoos",
+  "exile_wilderness.site.mud_pots": "Mud pots",
+  "exile_wilderness.site.tufa_towers": "Tufa towers",
+  "exile_wilderness.site.whale_fall": "Whale fall"
 }

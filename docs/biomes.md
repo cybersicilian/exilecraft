@@ -302,6 +302,12 @@ counts as a place the Lens can tour.
 | **Basalt causeway** (#1783) | Beaches and stony shores, every ring | A stand of stepped basalt columns walking out into the sea (the column shape, #1671's) | Basalt on the coast, and a way out over the water | Masonry, fishing |
 | **Flowstone** (#1783) | Caves under limestone, travertine or chalk, y 8 to 90, every ring | Calcite curtains and columns, and pools with cave pearls (dripstone nubs) | Calcite and dripstone; a named cave | Masonry, named geography (#485) |
 | **Tar pit** (#3273) | Obsidian Flows and Outlands volcanic/badlands edges, Outlands ring | A dark blackstone and basalt bowl rimmed with bones, filled with Oritech crude oil | Surface crude oil seeps (`oritech:still_oil_block`, the `#c:crude_oil` Act 7 refines) | Act 7 oil refining (Oritech) |
+| **Pingo** (#1671) | Cold plains, Polygon Tundra, Lichen Woodland, Outwash Plain; Hardlands outward | A frost mound of dirt and gravel over a packed-ice core | Ice dug out of the core in summer | Ice, cold storage |
+| **Hoodoos** (#1671) | Badlands, deserts, Banded Scarps, Stormglass Erg; Frontier outward | Red sandstone and terracotta spires (the column shape), harder sandstone caps | Geode nodules in the caps | Rockhounding (#315) |
+| **Mud pots** (#1671) | Yellowstone, volcanic crater, Smokewater Hollows, swamps; Settling outward | Bubbling ground of mud with clay vents (the vents shape) | Fine clay slip | Pottery |
+| **Tufa towers** (#1671) | Saltcrust Flats, salt flats, deserts; Frontier outward | Pale calcite and dripstone towers (the column shape) | Tufa, a light porous stone | Masonry |
+| **Whale fall** (#1671) | Beaches and stony shores, every ring | A whale's spine of bone blocks washed up (the log shape) | Bone for meal and carving | Bone, alchemy |
+| **Driftwood strand** (#1671) | Beaches, every ring (unnamed, like the deadfall) | Pale stripped logs lying on the sand | Wood for Act 0 building on a treeless coast | Building |
 
 **Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
 (`world/landform/`), shapes (cone, bowl, shaft, boulders, log, vents; since #1783 terraces, column and flowstone, in
