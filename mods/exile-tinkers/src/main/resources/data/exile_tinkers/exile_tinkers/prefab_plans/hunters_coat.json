@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:hunters_coat",
+  "act": 2,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "c:leathers"
+    },
+    {
+      "tag": "c:ingots/silver"
+    }
+  ]
+}

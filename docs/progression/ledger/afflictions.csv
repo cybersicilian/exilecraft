@@ -115,10 +115,10 @@ vampirism,vampirism:injection_*,Injections,item,-,Not offered,,,,cut,datapack,ex
 werewolves,werewolves:injection_un_werewolf,Strange Injection,item,-,Not offered,,,,cut,datapack,exile_core:flask (Wolfsbane draught),
 vampirism,vampirism:sunscreen,Sunscreen,item,0,Not offered,,,,hide,datapack,vampirism:fog_diffuser,
 vampirism,vampirism:umbrella,Umbrella,item,0,Off (umbrella false),,,,hide,config,a hat (the sun burns the bareheaded),
-vampirism,vampirism:stake,Stake,item,-,Becomes a prefab,,,,cut,datapack,exile_core:coating,"usable only by player hunters, a faction closed to players; silver oil and Tinkers blades kill the afflicted. A Hunter's Stake prefab is the hook"
-vampirism,vampirism:heart_seeker_*,Heartseeker,item,0,Becomes a prefab,,,,hook,datapack,exile_tinkers:heartseeker,"hook: prefab for vampires; verb: fills with blood from feeding, a charged hit spends it (#3060; the prefab is #3310)"
-vampirism,vampirism:heart_striker_*,Heartstriker,item,0,Merged,,,,merge,datapack,exile_tinkers:heartseeker,a heavier copy
-vampirism,vampirism:hunter_coat_*,Hunter Coat,item,0,Becomes a prefab,,,,hook,datapack,exile_tinkers:hunters_coat,hook: prefab set; verb: bite-proof (bites can't pass the curse) (#3060; the prefab is #3310)
+vampirism,vampirism:stake,Stake,item,-,Replaced by prefab,,,,cut,datapack,exile_tinkers:hunters_stake,"usable only by player hunters; replaced by exile_tinkers:hunters_stake prefab (Act 2, finishes a weakened vampire or werewolf, #3310)"
+vampirism,vampirism:heart_seeker_*,Heartseeker,item,5,Replaced by prefab,,,,cut,datapack,exile_tinkers:heartseeker,"replaced by exile_tinkers:heartseeker prefab (Act 5; fills with blood from feeding, charged hit spends it, #3310)"
+vampirism,vampirism:heart_striker_*,Heartstriker,item,5,Merged,,,,merge,datapack,exile_tinkers:heartseeker,a heavier copy
+vampirism,vampirism:hunter_coat_*,Hunter Coat,item,2,Replaced by prefab,,,,cut,datapack,exile_tinkers:hunters_coat,"replaced by exile_tinkers:hunters_coat prefab (Act 2; bite-proof, blocks Sanguinare and Lupus Sanguinem, #3310)"
 vampirism,vampirism:hunter_hat_head_*,Hunter Hat,item,-,Cut as an item,,,,cut,datapack,look kit garment,hook: cosmetic in the clothes page
 vampirism,vampirism:armor_of_swiftness_*,Armor of Swiftness,item,-,Gear rule,,,,cut,datapack,Tinkers armour (gear family),stat-only
 vampirism,vampirism:obsidian_armor_*,Obsidian Armor of Hell,item,-,Gear rule,,,,cut,datapack,Tinkers armour (gear family),
@@ -142,7 +142,7 @@ werewolves,werewolves:silver_chestplate,Silver Chestplate,item,-,Gear rule,,,,cu
 werewolves,werewolves:silver_leggings,Silver Leggings,item,-,Gear rule,,,,cut,datapack,Tinkers armour (gear family),
 werewolves,werewolves:silver_boots,Silver Boots,item,-,Gear rule,,,,cut,datapack,Tinkers armour (gear family),
 werewolves,werewolves:crossbow_arrow_silver_bolt,Silver Bolt,item,-,Gear rule,,,,cut,datapack,Tinkers bolts with silver oil,
-werewolves,werewolves:*pelt_*,Pelt armour (12) and pelt hats,item,-,Gear rule,,,,cut,datapack,exile_tinkers:fur_chestplate,hook: fur prefabs stay on in beast form
+werewolves,werewolves:*pelt_*,Pelt armour (12) and pelt hats,item,-,Gear rule,,,,cut,datapack,exile_tinkers:fur_chestplate,"fur prefabs stay worn in beast form (#exile_tinkers:beast_form_armor + werewolves tags + AfflictionGear restore, #3310)"
 werewolves,werewolves:white_pelt_upgrade_smithing_template,Smithing Template,item,-,Not offered,,,,cut,datapack,exile_tinkers:fur_chestplate,
 werewolves,werewolves:*pelt,Pelts,item,2,Werewolves' drop,,,,retag,datapack,,joins #exile_tinkers:furs (fur prefabs)
 werewolves,werewolves:liver,Liver,item,2,Werewolves' and lycanthropes' drop,,,,loot,datapack,,the rite's reagent; villager inject off
