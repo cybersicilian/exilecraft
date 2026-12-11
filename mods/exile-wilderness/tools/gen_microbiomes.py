@@ -42,6 +42,7 @@ def span(lo, hi):
 
 
 WATER = {"Name": "minecraft:water", "Properties": {"level": "0"}}
+CRUDE_OIL = {"Name": "oritech:still_oil_block", "Properties": {"level": "0"}}
 
 # The warm spring runs in top_layer_modification, after vanilla's snow and ice pass, so its thaw and open water last.
 # name: (shape, radius, height, rim, body, inner, fluid, dressing, dressing_chance, inner_chance, thaw,
@@ -106,7 +107,17 @@ MICRO = {
     "flowstone": ("flowstone", (5, 7), (8, 10), 0, mix(calcite=5, dripstone_block=2), one("minecraft:dripstone_block"),
                   WATER, None, 0, 0.06, False, 6, None, "underground_decoration", ["#minecraft:is_overworld"],
                   "curtains, columns and pearl pools in limestone caves"),
+    # Act 7 crude oil seeps by the Obsidian Flows (#3273): a dark blackstone/basalt bowl filled with Oritech's crude oil
+    # (the canonical #c:crude_oil Act 7 refines), scattered bones caught along the rim.
+    "tar_pit": ("bowl", (6, 10), (3, 5), (1, 2), mix(blackstone=4, basalt=3, smooth_basalt=2, soul_soil=1),
+                mix(blackstone=3, mud=2, soul_soil=1), CRUDE_OIL, one("minecraft:bone_block"), 0.06, 0, False, 36,
+                "outlands", "local_modifications",
+                [f"{NS}:obsidian_flows", "terralith:volcanic_crater", "terralith:volcanic_peaks",
+                 "terralith:ashen_savanna", "#c:is_badlands"],
+                "a dark crude-oil seep (Oritech crude oil) by the Obsidian Flows and Outlands volcanic edges"),
 }
+# Microbiomes whose fluid or block comes from an optional mod: guard their features and biome modifiers with mod_loaded.
+MODS = {"tar_pit": "oritech"}
 # Pools placed from the drainage plan (#1580, #1582; Ian's rule that every water joins the Boundary Seas), not by chance:
 # exile_wilderness:plan_water gives each headwater's spring a few blocks up the slope from where its stream rises (a
 # spring head at every named stream's source; in cold country past the Settling a warm pool on it, one source in the
@@ -172,7 +183,8 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
         config["site"] = name
     if name in PLAN:
         config["anchored"] = True
-    w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": f"{NS}:landform", "config": config})
+    cond = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": MODS[name]}]} if name in MODS else {}
+    w(f"data/{NS}/worldgen/configured_feature/{name}.json", {**cond, "type": f"{NS}:landform", "config": config})
     placement = [{"type": "minecraft:rarity_filter", "chance": rarity}] if rarity else []
     if name in CAVE:
         _, lo, hi, tries = CAVE[name]
@@ -184,11 +196,11 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
                        "target_condition": {"type": "minecraft:solid"},
                        "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
                       {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1}, {"type": "minecraft:biome"}]
-        w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": f"{NS}:landform", "config": config})
-        w(f"data/{NS}/worldgen/placed_feature/{name}.json", {"feature": f"{NS}:{name}", "placement": placement})
+        w(f"data/{NS}/worldgen/configured_feature/{name}.json", {**cond, "type": f"{NS}:landform", "config": config})
+        w(f"data/{NS}/worldgen/placed_feature/{name}.json", {**cond, "feature": f"{NS}:{name}", "placement": placement})
         w(f"data/{NS}/tags/worldgen/biome/has_microbiome/{name}.json", {"values": [tag_value(b) for b in biomes]})
         w(f"data/{NS}/neoforge/biome_modifier/microbiome_{name}.json", {
-            "type": "neoforge:add_features", "biomes": f"#{NS}:has_microbiome/{name}",
+            **cond, "type": "neoforge:add_features", "biomes": f"#{NS}:has_microbiome/{name}",
             "features": f"{NS}:{name}", "step": step})
         continue
     if name in PLAN:
@@ -204,10 +216,10 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
                   {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0}, {"type": "minecraft:biome"}]
     if ring:
         placement.append({"type": f"{NS}:ring", "from": ring})
-    w(f"data/{NS}/worldgen/placed_feature/{name}.json", {"feature": f"{NS}:{name}", "placement": placement})
+    w(f"data/{NS}/worldgen/placed_feature/{name}.json", {**cond, "feature": f"{NS}:{name}", "placement": placement})
     w(f"data/{NS}/tags/worldgen/biome/has_microbiome/{name}.json", {"values": [tag_value(b) for b in biomes]})
     w(f"data/{NS}/neoforge/biome_modifier/microbiome_{name}.json", {
-        "type": "neoforge:add_features", "biomes": f"#{NS}:has_microbiome/{name}",
+        **cond, "type": "neoforge:add_features", "biomes": f"#{NS}:has_microbiome/{name}",
         "features": f"{NS}:{name}", "step": step})
 
 # The fumarole vent: a block of its own (FumaroleBlock), cut with a pickaxe; its crust breaks into sulphur.

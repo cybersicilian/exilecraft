@@ -380,6 +380,29 @@
           ]
         }
       ]
+    },
+    {
+      "name": "tar-pit",
+      "phases": [
+        {
+          "commands": [
+            "tp @s 4360 200 1800"
+          ],
+          "wait_ticks": 200
+        },
+        {
+          "commands": [
+            "execute positioned 4360 100 1800 run place feature exile_wilderness:tar_pit"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s 4384 200 1824",
+            "@ground 18 135 30"
+          ]
+        }
+      ]
     }
   ]
 }
