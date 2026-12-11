@@ -8,6 +8,7 @@
   "boss": "exile_frontier:foundry_keeper",
   "part": "tconstruct:bow_limb",
   "material": "exile_tinkers:keepers_mould",
+  "trait": "exile_tinkers:burrowing",
   "archetype": "ranged",
   "rung": 4
 }

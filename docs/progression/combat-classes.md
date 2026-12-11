@@ -142,9 +142,15 @@ ice crystal), Grave bell 5 (blood), Storm coil 7 (Oritech power).
 
 ### After the Hollow Star (Act 10, Afterlight): the Starforge transfer
 
-The Archon's Starforge is the top Tinkers tier. Its verb: lift one trophy part's modifier onto any tool of another
-archetype, once per tool. A Sentinel can carry the Gale limb's gust on a shield, or a Bard the Slag maw's slag on a
-lash. It's the ladder's one hybrid step, and it needs no new item.
+The Archon's Starforge is the top Tinkers tier: set the Archon's **Starforge Plate** on a gunsmith's vise to make it
+the Starforge, and spend one **Echo Glass** (from the Echoes) per transfer. Its verb: lift (copy) one trophy part's
+modifier onto any tool of another archetype as a free upgrade, once per tool (marked `exile_tinkers:starforged`; the
+trophy part keeps its own verb). A Sentinel can carry the Gale limb's gust on a shield, or a Bard the Slag maw's slag
+on a lash. It is the ladder's one hybrid step.
+
+**Built (#2987, uncompiled):** `trophy/StarforgeTransfer` (`exile_tinkers:starforge_plate`, `exile_tinkers:echo_glass`,
+vise upgrade on `vise/ViseBlockEntity`, item tags `#exile_tinkers:archetype/*`, modifier tags
+`tinkering/tags/modifiers/trophy/*`), tested by `trophy/StarforgeGameTest`.
 
 ## Trophy parts by boss
 

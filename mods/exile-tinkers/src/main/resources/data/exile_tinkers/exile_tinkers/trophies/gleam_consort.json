@@ -8,6 +8,7 @@
   "boss": "exile_frontier:gleam_consort",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:gleam_gel",
+  "trait": "exile_tinkers:marking",
   "archetype": "summoning",
   "rung": 9
 }

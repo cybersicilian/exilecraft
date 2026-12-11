@@ -8,6 +8,7 @@
   "boss": "minecraft:warden",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:sculk_tine",
+  "trait": "exile_tinkers:echolocation",
   "archetype": "summoning",
   "rung": 6
 }

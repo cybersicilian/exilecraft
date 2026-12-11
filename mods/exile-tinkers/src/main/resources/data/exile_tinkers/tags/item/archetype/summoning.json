@@ -1,0 +1,11 @@
+{
+  "values": [
+    { "id": "#exile_core:weapons/whips", "required": false },
+    { "id": "exile_tinkers:whip", "required": false },
+    { "id": "exile_tinkers:brass_horn", "required": false },
+    { "id": "exile_tinkers:lute", "required": false },
+    { "id": "#exile_tinkers:artefacts/whip", "required": false },
+    { "id": "#exile_tinkers:artefacts/brass_horn", "required": false },
+    { "id": "#exile_tinkers:artefacts/lute", "required": false }
+  ]
+}

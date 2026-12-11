@@ -8,6 +8,7 @@
   "boss": "exile_frontier:echo_fall",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:echo_of_the_fall",
+  "trait": "exile_tinkers:hallowed",
   "archetype": "magic",
   "rung": 10
 }

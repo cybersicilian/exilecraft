@@ -8,6 +8,7 @@
   "boss": "exile_frontier:echo_chord",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:echo_of_the_chord",
+  "trait": "exile_tinkers:unstable",
   "archetype": "magic",
   "rung": 10
 }

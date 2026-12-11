@@ -507,6 +507,161 @@
       "value": {
         "pressure": 1
       }
+    },
+    "vinery:straw_hat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "vinery"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "candlelight:dress": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "candlelight"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "candlelight:formal_shirt": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "candlelight"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "candlelight:shirt": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "candlelight"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "candlelight:trousers_and_vest": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "candlelight"
+        }
+      ],
+      "value": {
+        "cold": 1
+      }
+    },
+    "alexsmobs:sombrero": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "alexsmobs:frontier_cap": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "cold": 2,
+        "fire": -1
+      }
+    },
+    "alexsmobs:fedora": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "artifacts:snowshoes": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "artifacts"
+        }
+      ],
+      "value": {
+        "cold": 1
+      }
+    },
+    "artifacts:kitty_slippers": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "artifacts"
+        }
+      ],
+      "value": {
+        "cold": 1
+      }
+    },
+    "artifacts:villager_hat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "artifacts"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "artifacts:anglers_hat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "artifacts"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "artifacts:cowboy_hat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "artifacts"
+        }
+      ],
+      "value": {
+        "fire": 1
+      }
+    },
+    "crittersandcompanions:acorn_hat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "crittersandcompanions"
+        }
+      ],
+      "value": {
+        "cold": 1
+      }
     }
   }
 }

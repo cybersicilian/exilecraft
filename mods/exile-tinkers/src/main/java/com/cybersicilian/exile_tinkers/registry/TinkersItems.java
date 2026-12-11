@@ -79,6 +79,19 @@ public final class TinkersItems {
      */
     public static final DeferredItem<Item> STARSTEEL_INGOT = ITEMS.registerSimpleItem("starsteel_ingot");
 
+    /**
+     * The Archon's Starforge Plate (Act 11, #2987; docs/bosses/22-archon.md): set on a gunsmith's vise to make it
+     * the Starforge, lifting one trophy part's modifier onto a tool of another archetype, once per tool.
+     */
+    public static final DeferredItem<Item> STARFORGE_PLATE = ITEMS.registerSimpleItem("starforge_plate",
+            new Item.Properties().stacksTo(1));
+
+    /**
+     * Echo Glass (Act 11, #2987; docs/bosses/21-echoes.md): dropped by the three Echoes, the Starforge's fuel (one
+     * glass per trophy modifier transfer).
+     */
+    public static final DeferredItem<Item> ECHO_GLASS = ITEMS.registerSimpleItem("echo_glass");
+
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_tinkers"))
             .icon(() -> ToolBuildHandler.buildToolForRendering(WARHAMMER.get(), WARHAMMER_DEFINITION))
@@ -87,6 +100,8 @@ public final class TinkersItems {
                 com.cybersicilian.exile_tinkers.vessel.Vessels.fillTab(out::accept);   // wands and staves (#736)
                 out.accept(WING_MEMBRANE.get());
                 out.accept(STARSTEEL_INGOT.get());
+                out.accept(STARFORGE_PLATE.get());
+                out.accept(ECHO_GLASS.get());
                 com.cybersicilian.exile_tinkers.molten.MoltenMetals.ALL.forEach(out::accept);
             })
             .build());

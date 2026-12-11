@@ -8,6 +8,7 @@
   "boss": "exile_frontier:thrummother",
   "part": "tconstruct:bow_limb",
   "material": "exile_tinkers:royal_stinger",
+  "trait": "exile_tinkers:thornshot",
   "archetype": "ranged",
   "rung": 2
 }

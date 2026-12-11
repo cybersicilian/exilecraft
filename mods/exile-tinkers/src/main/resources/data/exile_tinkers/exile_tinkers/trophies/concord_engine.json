@@ -8,6 +8,7 @@
   "boss": "exile_frontier:concord_engine",
   "part": "tconstruct:hammer_head",
   "material": "exile_tinkers:concord_bronze",
+  "trait": "exile_tinkers:smash",
   "archetype": "melee",
   "rung": 9
 }

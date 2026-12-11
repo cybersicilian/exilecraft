@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "exile_frontier:block/shardglass_cluster"
+    },
+    "facing=down": {
+      "model": "exile_frontier:block/shardglass_cluster",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "exile_frontier:block/shardglass_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "exile_frontier:block/shardglass_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "exile_frontier:block/shardglass_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "exile_frontier:block/shardglass_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

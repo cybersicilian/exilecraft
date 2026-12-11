@@ -8,6 +8,7 @@
   "boss": "exile_frontier:crane_foreman",
   "part": "tconstruct:hammer_head",
   "material": "exile_tinkers:wrecking_iron",
+  "trait": "exile_tinkers:wrecking",
   "archetype": "melee",
   "rung": 9
 }

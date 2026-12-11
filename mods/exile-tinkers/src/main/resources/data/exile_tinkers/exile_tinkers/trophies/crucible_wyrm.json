@@ -8,6 +8,7 @@
   "boss": "exile_frontier:crucible_wyrm",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:wyrm_core",
+  "trait": "exile_tinkers:marking",
   "archetype": "summoning",
   "rung": 10
 }

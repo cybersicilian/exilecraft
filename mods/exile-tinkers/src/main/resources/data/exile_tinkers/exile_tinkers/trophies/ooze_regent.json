@@ -8,6 +8,7 @@
   "boss": "exile_frontier:ooze_regent",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:regents_gel",
+  "trait": "exile_tinkers:breakwater",
   "archetype": "magic",
   "rung": 1
 }

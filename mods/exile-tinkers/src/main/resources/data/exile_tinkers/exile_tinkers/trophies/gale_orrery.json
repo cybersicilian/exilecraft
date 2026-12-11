@@ -8,6 +8,7 @@
   "boss": "exile_frontier:gale_orrery",
   "part": "tconstruct:bow_limb",
   "material": "exile_tinkers:gale_brass",
+  "trait": "exile_tinkers:displace",
   "archetype": "ranged",
   "rung": 5
 }

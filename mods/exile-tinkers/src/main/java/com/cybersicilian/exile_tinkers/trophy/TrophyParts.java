@@ -21,13 +21,15 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import org.jetbrains.annotations.Nullable;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 
 /**
  * The bosses' trophy parts as data (docs/progression/combat-classes.md § Trophy parts by boss, #2984), one file per
  * boss in {@code data/<ns>/exile_tinkers/trophies/<boss>.json}:
  *
  * <pre>{@code {"boss": "exile_frontier:tolling_ring", "part": "tconstruct:hammer_head",
- *  "material": "exile_tinkers:tolling_bell", "archetype": "melee", "rung": 1}}</pre>
+ *  "material": "exile_tinkers:tolling_bell", "trait": "exile_tinkers:tolling", "archetype": "melee", "rung": 1}}</pre>
  *
  * A trophy is a Tinkers part of the boss's own trophy material: a material no table, cast or part builder makes
  * ({@code craftable: false}, no fluid), so the part only comes from the boss, and its trait is the trophy's verb (what
@@ -38,8 +40,8 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 public final class TrophyParts extends SimpleJsonResourceReloadListener {
     public static final TrophyParts INSTANCE = new TrophyParts();
 
-    /** A trophy part: a Tinkers part item in one material. */
-    public record Part(ResourceLocation item, String material) {
+    /** A trophy part: a Tinkers part item in one material, and the trophy modifier its Starforge transfer lifts. */
+    public record Part(ResourceLocation item, String material, @Nullable ModifierId trait) {
         /** One of this part, or empty when it can't be made. */
         public ItemStack stack() { return TinkersParts.part(item, material); }
 
@@ -86,7 +88,9 @@ public final class TrophyParts extends SimpleJsonResourceReloadListener {
     }
 
     private static Optional<Trophy<Part>> parse(ResourceLocation id, JsonObject json) {
-        Part part = new Part(ResourceLocation.parse(json.get("part").getAsString()), json.get("material").getAsString());
+        ResourceLocation traitId = json.has("trait") ? ResourceLocation.tryParse(json.get("trait").getAsString()) : null;
+        ModifierId trait = traitId == null ? null : new ModifierId(traitId);
+        Part part = new Part(ResourceLocation.parse(json.get("part").getAsString()), json.get("material").getAsString(), trait);
         Optional<FightArchetype> archetype = FightArchetype.byId(json.get("archetype").getAsString());
         if (archetype.isEmpty()) {   // the part itself is checked when used: Tinkers' materials may load after this
             ExileTinkers.LOGGER.warn("Trophy {} skipped: no archetype {}", id, json.get("archetype"));

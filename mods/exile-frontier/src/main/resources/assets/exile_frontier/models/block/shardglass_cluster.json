@@ -1,0 +1,8 @@
+{
+  "__comment": "Placeholder amethyst cluster texture (same convention as shard_ridge.json) until Shardglass cluster art (#2050).",
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "minecraft:block/amethyst_cluster"
+  }
+}

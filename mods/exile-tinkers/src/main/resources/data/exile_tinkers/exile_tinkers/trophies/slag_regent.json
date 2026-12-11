@@ -8,6 +8,7 @@
   "boss": "exile_frontier:slag_regent",
   "part": "tconstruct:broad_axe_head",
   "material": "exile_tinkers:slag_maw",
+  "trait": "tconstruct:scorching",
   "archetype": "melee",
   "rung": 5
 }

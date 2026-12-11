@@ -1,0 +1,8 @@
+{
+  "values": [
+    { "id": "exile_tinkers:wand", "required": false },
+    { "id": "exile_tinkers:staff", "required": false },
+    { "id": "#exile_tinkers:artefacts/wand", "required": false },
+    { "id": "#exile_tinkers:artefacts/staff", "required": false }
+  ]
+}

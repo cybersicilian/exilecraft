@@ -12,6 +12,7 @@
   "boss": "aether:sun_spirit",
   "part": "exile_tinkers:focus_crystal",
   "material": "exile_tinkers:sunfire_glass",
+  "trait": "exile_tinkers:heatsink",
   "archetype": "magic",
   "rung": 7
 }

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.dissonance;
 
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,9 +12,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * How the Dissonance spreads (#3003; problems.json {@code dissonance-front}, Ian kept contact spread in #1183): by
- * contact only. A random tick of a sour block, with the {@link SourGround#SPREAD} game rule's chance, looks at one face
- * neighbour and sours it when all of these hold:
+ * How the Dissonance spreads (#3003, #3296; problems.json {@code dissonance-front}, Ian kept contact spread in #1183):
+ * by contact only. A random tick of a sour block, with the {@link SourGround#SPREAD} game rule's chance (multiplied by
+ * {@link #SEAL_MULT} once the Act 8 Seal breaks, {@link #SEAL_FLAG}), looks at one face neighbour and sours it when all
+ * of these hold:
  * <ul>
  *   <li>it has a sour form in the {@link SourGround#SOURS_TO} data map (soil and natural stone, never a built block);</li>
  *   <li>it shows a face to open air or a plant, so the front crawls over the land's skin and a cave's walls and does
@@ -25,12 +28,30 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link Harmonizers#tune}.
  */
 public final class SourSpread {
+    /** The Act 8 Seal-broken flag (same flag read by {@link Shardlings} and variant rules). */
+    static final String SEAL_FLAG = "killed/minecraft:ender_dragon";
+    /** Spread multiplier once the Seal breaks (problems.json dissonance-front, #3296). */
+    static final int SEAL_MULT = 3;
+
     private SourSpread() {
+    }
+
+    /** Whether the Act 8 Seal has broken in this world. */
+    public static boolean sealBroken(ServerLevel level) {
+        var server = level.getServer();
+        return FoundryData.get(server).hasFlag(SEAL_FLAG) || SettlementData.get(server).hasFlag(SEAL_FLAG);
+    }
+
+    /** Effective spread chance in 0..100: base game rule, scaled by {@link #SEAL_MULT} after the Seal breaks. */
+    public static int effectiveChance(ServerLevel level) {
+        int base = level.getGameRules().getInt(SourGround.SPREAD);
+        if (base <= 0) return 0;
+        return sealBroken(level) ? Math.min(100, base * SEAL_MULT) : Math.min(100, base);
     }
 
     /** One random tick of the sour block at {@code from}. Returns whether it soured a neighbour. */
     public static boolean from(ServerLevel level, BlockPos from, RandomSource random) {
-        int chance = level.getGameRules().getInt(SourGround.SPREAD);
+        int chance = effectiveChance(level);
         if (chance <= 0 || random.nextInt(100) >= chance) return false;
         BlockPos to = from.relative(Direction.getRandom(random));
         if (!level.isLoaded(to)) return false;
