@@ -10,7 +10,7 @@ Docs: [emergent-dungeons.md](../emergent-dungeons.md), [exile-scp.md](../exile-s
 Code: `libs/exile-rules` `story/delve` (`Delves`, `Layouts`, `Halls`, `Rising`, `Anchors`); Exile Legends `delve/`;
 `mods/exile-scp`; `mods/exile-portals` with Exile Core's `compat/portals/SeeThroughPortals`.
 
-Status 2026-12-11: about 45% (everything below is written and landed
+Status 2026-12-11: about 45% when this lane began, about 55% after its day (everything below is written and landed
 unless it says otherwise; nothing in the delves or the 12-09 to 12-11 SCP batches has been compiled or seen in game).
 The last 20% is Ian's build and play check.
 
@@ -25,9 +25,9 @@ The last 20% is Ian's build and play check.
 | 5 | A place that falls in play becomes its delve in place | Not built, #2328 (Claude lane, large) |
 | 6 | The puzzle gate before the hoard | Ian's call, #3158 (is a gate wanted, or are traps, the lord and the way back enough?) |
 | 7 | Haunts, set-piece vaults, haunt foes, each delve's story as a Skald quest | Antigravity: #3240, #3241, #3242, #2391 |
-| 8 | All five SCP specimens Ian chose (#522) built: pest, power leech, gem crab, stalker, glowbulb | Pest, leech, gem crab and stalker written (#1056, #1057, #1060, #1058 on 2026-12-11); glowbulb #1059 not built (a plant, not a creature); art #3281 (after Dec 15) |
+| 8 | All five SCP specimens Ian chose (#522) built: pest, power leech, gem crab, stalker, glowbulb | All five written: pest, leech, gem crab (#1056, #1057, #1060), stalker and glowbulb (#1058, #1059, 2026-12-11); build and art remain; art #3281 (after Dec 15) |
 | 9 | Realm gates on Exile Portals, and crossing without the Iris freeze | Ziggurat Egress and the Twilight pool done (#1577, rest open); the freeze is Ian's call, #1611 |
-| 10 | Compiled and seen in game: Legends delves, `DelveRisingGameTest`, `:exile-scp` with `GemCrabGameTest`, `StalkerGameTest`, pest and leech tests | Ian's build: #3155, #2346, #1060 |
+| 10 | Compiled and seen in game: Legends delves, `DelveRisingGameTest`, `:exile-scp` with `GemCrabGameTest`, `StalkerGameTest`, `GlowbulbGameTest`, pest and leech tests | Ian's build: #3155, #2346, #1060 |
 
 ## Waiting on
 
@@ -36,4 +36,4 @@ The last 20% is Ian's build and play check.
 - **Ian's build:** #3155, #2346, #1060 (and the delve window's first look, #2344).
 - **Art (after Dec 15):** #3281 (gem crab, pest and power leech textures; the stalker's own model, it borrows the zombie frame with a dark placeholder skin).
 - **Antigravity:** #3240, #3241, #3242, #2391.
-- **Claude lane, next:** #2328 (live falls), #1059 (glowbulb), #2344's shell template, #1577's other gates.
+- **Claude lane, next:** #2328 (live falls), glowbulbs beside overworld breaches (#1059 follow-up), #2344's shell template, #1577's other gates.

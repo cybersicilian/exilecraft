@@ -45,7 +45,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "exile_scp:glowbulb_patch"
+    ],
     []
   ]
 }

@@ -16,6 +16,16 @@ Each one is a horror specimen in the spirit of Abiotic Factor's flora and fauna.
 | EX-005 | Gem crab (*Gemmicancer insidians*, #1060) | A crab that lies on the floor of a dark, still pool (water the sky can't see, below y 50) with its crust of rough gem showing. Whatever wades within reach in the water is clamped: dragged down and toward it, and pinched every second, until it drowns or something strikes the crab (a blow prises the claw open). Ashore it can only crawl, so the safe way to take one is a fishing rod: reel it out and clean it for its gem, rock crystal (Exile Core's quartz point). The opaline form (*opalescens*, Stonewood Barrens) carries rough opal too. | `GemCrabRules`: 14 HP, reach 2, pinch 2.0 every 20 ticks, slips past 3.5 |
 | EX-006 | Stalker (*Umbrasequax liminaris*, #1058) | The thing in the ruins that follows you and is only seen at the edge of the light. It follows its prey through the dark below y 40 at a distance and never stays on lit ground (block light 8 or more): light falling on it, or a second of being looked at squarely, sends it slipping to dark ground nearby, or out of the world when there is none. It strikes only prey standing in the dark with its back turned, one heavy blow, then hangs back five seconds. A torch kept lit around you keeps it off. No footfalls, no ambient sound, no drops. | `StalkerRules`: 26 HP, strike 6.0, keeps off 10, lit at 8, watched after 20 ticks, slips within 16 |
 
+## Glowbulb (#1059)
+
+A plant from the echo worlds, wild in the Quiet's soil: a light grown, not crafted (Abiotic Factor's antelight). The
+plant ripens through four ages, glowing more as the bulb swells (light 0, 3, 6, 9), in the dark as in the sun. Its
+verb is the harvest: use a ripe plant and one or two bulbs pop out, and it grows again from age 1. Set a bulb on soil
+and it is planted; set it anywhere else and it is a light (14) with no fuel that wilts a stage about a day (11, 7, 3)
+and is gone on the fourth, so a home lit by glowbulbs keeps a bed of them. Code: `glowbulb/` (`GlowbulbRules`,
+`GlowbulbBushBlock`, `GlowbulbBlock`, `GlowbulbItem`); worldgen `glowbulb_patch` in `the_quiet`. Placeholder textures
+until #3281.
+
 **Containment by feeding (#823).** Feed a carbuncle raw meat and it settles. It stays put, never grabs a player
 again, and takes only monsters. A settled carbuncle keeps that in a Supplementaries cage. Let it go anywhere and it
 climbs to the nearest ceiling within `REGRIP`, becoming a living ward over a door.
@@ -46,5 +56,5 @@ have four-high ones it can. Every lot is drawn from the chunk's own random, so t
 ## Tests
 
 GameTests: `MutationTriggerGameTest`, `CarbuncleGameTest`, `CarbuncleWardGameTest`, `PestGameTest`,
-`PowerLeechGameTest`, `GemCrabGameTest`, `StalkerGameTest`. JUnit: `MutationTest`,
+`PowerLeechGameTest`, `GemCrabGameTest`, `StalkerGameTest`, `GlowbulbGameTest`. JUnit: `MutationTest`,
 `CarbuncleRulesTest`, `StalkerRulesTest`.

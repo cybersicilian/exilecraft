@@ -5,6 +5,10 @@ import com.cybersicilian.exile_scp.composer.ComposerEntity;
 import com.cybersicilian.exile_scp.composer.ComposerRules;
 import com.cybersicilian.exile_scp.gemcrab.GemCrabEntity;
 import com.cybersicilian.exile_scp.gemcrab.GemCrabRules;
+import com.cybersicilian.exile_scp.glowbulb.GlowbulbBlock;
+import com.cybersicilian.exile_scp.glowbulb.GlowbulbBushBlock;
+import com.cybersicilian.exile_scp.glowbulb.GlowbulbItem;
+import com.cybersicilian.exile_scp.glowbulb.GlowbulbRules;
 import com.cybersicilian.exile_scp.leech.LeechRules;
 import com.cybersicilian.exile_scp.leech.PowerLeechEntity;
 import com.cybersicilian.exile_scp.pest.PestEntity;
@@ -98,6 +102,20 @@ public final class ScpRegistry {
     public static final DeferredItem<Item> STALKER_SPAWN_EGG = ITEMS.register("stalker_spawn_egg",
             () -> new DeferredSpawnEggItem(STALKER, 0x14141A, 0xBFC4C9, new Item.Properties()));
 
+    /** The glowbulb plant (#1059): ripens through four ages, glowing as the bulb swells; picked, it grows again. */
+    public static final DeferredBlock<GlowbulbBushBlock> GLOWBULB_BUSH = BLOCKS.registerBlock("glowbulb_plant",
+            GlowbulbBushBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak()
+                    .randomTicks().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.DESTROY)
+                    .lightLevel(s -> GlowbulbRules.bushLight(s.getValue(GlowbulbBushBlock.AGE))));
+    /** A picked bulb set down as a light that wilts over a few days. */
+    public static final DeferredBlock<GlowbulbBlock> GLOWBULB_LAMP = BLOCKS.registerBlock("glowbulb", GlowbulbBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).noCollission().instabreak().randomTicks()
+                    .sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY)
+                    .lightLevel(s -> GlowbulbRules.bulbLight(s.getValue(GlowbulbBlock.WILT))));
+    /** A picked glowbulb: planted on soil it grows a plant, set down elsewhere it is a light. */
+    public static final DeferredItem<GlowbulbItem> GLOWBULB = ITEMS.register("glowbulb",
+            () -> new GlowbulbItem(GLOWBULB_LAMP.get(), new Item.Properties()));
+
     /** A breach into the Quiet: found, never crafted; unbreakable like a portal frame. */
     public static final DeferredBlock<BreachBlock> BREACH = BLOCKS.registerBlock("breach", BreachBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noCollission()
@@ -151,6 +169,7 @@ public final class ScpRegistry {
                 e.accept(PORCELAIN_SHARD.get());
                 e.accept(COMPOSER_ORGAN.get());
             }
+            if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) e.accept(GLOWBULB.get());
             if (e.getTabKey() == CreativeModeTabs.OP_BLOCKS && e.hasPermissions()) e.accept(BREACH_ITEM.get());
             if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
                 e.accept(RAW_CARBUNCLE.get());

@@ -12779,3 +12779,16 @@ kind of its own (option c).
    with it (`Implants.framePool` sets them from the frame flag). Declined: cutting the frame's slot verb (option d).
    Ian can overrule on #2968; only the constant, or the call in `Implants.framePool`, changes.
 
+## Exile: SCP's glowbulb (2026-12-11, #1059, agent defaults)
+
+1. **A plant and a bulb, one item.** The glowbulb plant ripens through four ages (light 0, 3, 6, 9) on any soil,
+   lit or dark; using a ripe plant picks one or two bulbs and sets it back to age 1. A bulb set on soil is planted;
+   set anywhere else it is a light (14) that wilts a stage about a day (11, 7, 3) and is gone on the fourth day, so a
+   home lit by glowbulbs keeps a bed of them (Abiotic Factor's antelight: no fuel, kept up by farming).
+2. **Broken fresh, the bulb comes back; wilted, nothing.** The plant always gives a bulb, two when ripe.
+3. **Wild in the Quiet** (the echo map), in patches on its soil. Beside the overworld's breaches is left for later
+   (a breach is a lone block column; #1059's follow-up).
+4. **Not a specimen.** No entity, no bestiary page: it is a plant, and the issue's "one verb" is the harvest. The
+   GameTest picks a ripe plant.
+5. **Placeholder textures** (a stalk and a pale bulb by stage) until the art pass (#3281).
+
