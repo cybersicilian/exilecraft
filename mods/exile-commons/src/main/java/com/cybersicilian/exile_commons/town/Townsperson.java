@@ -25,6 +25,8 @@ public final class Townsperson {
     public boolean bilingual() {
         return !birthTongue.isEmpty() && commonFluency >= com.cybersicilian.exile.rules.names.TownTongue.BILINGUAL;
     }
+    /** Serialised {@code TownVoice.Voice} profile (temperament, register, talkativeness, idioms; #2278); empty until drawn. */
+    public String voice = "";
     public final Map<String, Long> skillXp = new HashMap<>();
     public final Map<UUID, Integer> relationships = new HashMap<>();
     public final Needs needs = new Needs();

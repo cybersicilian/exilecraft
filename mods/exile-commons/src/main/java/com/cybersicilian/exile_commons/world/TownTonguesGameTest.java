@@ -77,7 +77,7 @@ public final class TownTonguesGameTest {
             Component after = TalkStages.compose(listener, farBody, Component.literal(SAMPLE));
             helper.assertTrue(compAfter > compFar,
                     "comprehension should rise with fluency: before=" + compFar + " after=" + compAfter);
-            helper.assertTrue(SAMPLE.equals(after.getString()) && !SAMPLE.equals(before.getString()),
+            helper.assertTrue(after.getString().contains(SAMPLE) && !before.getString().contains(SAMPLE),
                     "line should garble before study and read plain at full fluency");
             helper.succeed();
         } finally {

@@ -642,6 +642,7 @@ public final class SettlementData extends SavedData {
         if (p.profession != null) pt.putString("profession", p.profession);
         if (p.birthTongue != null && !p.birthTongue.isEmpty()) pt.putString("birthTongue", p.birthTongue);
         if (p.commonFluency >= 0) pt.putDouble("commonFluency", p.commonFluency);
+        if (p.voice != null && !p.voice.isEmpty()) pt.putString("voice", p.voice);
         pt.putBoolean("spawnPending", p.spawnPending);
         pt.putBoolean("housed", p.housed);
         if (p.founder) pt.putBoolean("founder", true);
@@ -673,6 +674,7 @@ public final class SettlementData extends SavedData {
         p.profession = pt.contains("profession") ? com.cybersicilian.exile_commons.town.Profession.renamed(pt.getString("profession")) : null;
         p.birthTongue = pt.getString("birthTongue");
         p.commonFluency = pt.contains("commonFluency") ? pt.getDouble("commonFluency") : -1.0;
+        p.voice = pt.getString("voice");
         p.spawnPending = pt.getBoolean("spawnPending");
         p.housed = pt.getBoolean("housed");
         p.founder = pt.getBoolean("founder");
