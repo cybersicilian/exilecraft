@@ -32,12 +32,54 @@
         },
         {
           "type": "minecraft:item",
-          "name": "vampirism:holy_water_splash_bottle_enhanced",
+          "name": "exile_core:draught",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exile_core:alchemy_brew": {
+                  "kind": "draught",
+                  "map": "water",
+                  "effects": [
+                    {
+                      "id": "holy_water",
+                      "grade": 2,
+                      "accuracy": 0.8
+                    }
+                  ],
+                  "finishes": [
+                    "splash"
+                  ]
+                }
+              }
+            }
+          ],
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "vampirism:holy_water_splash_bottle_ultimate"
+          "name": "exile_core:draught",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exile_core:alchemy_brew": {
+                  "kind": "draught",
+                  "map": "water",
+                  "effects": [
+                    {
+                      "id": "holy_water",
+                      "grade": 3,
+                      "accuracy": 0.8
+                    }
+                  ],
+                  "finishes": [
+                    "splash"
+                  ]
+                }
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
