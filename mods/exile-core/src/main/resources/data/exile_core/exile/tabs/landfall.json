@@ -73,7 +73,8 @@
     "exile_core:landfall/route_gear_up",
     "exile_core:landfall/route_alloy",
     "exile_core:landfall/route_wheel",
-    "exile_core:landfall/route_flour"
+    "exile_core:landfall/route_flour",
+    "exile_core:landfall/barrow"
   ],
   "required": [
     "exile_core:landfall/turning",

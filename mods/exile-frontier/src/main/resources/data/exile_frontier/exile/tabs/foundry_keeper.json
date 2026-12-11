@@ -37,6 +37,9 @@
     "exile_frontier:foundry_keeper/steel_plate",
     "exile_frontier:foundry_keeper/foundry",
     "exile_frontier:foundry_keeper/keeper_call",
+    "exile_frontier:foundry_keeper/gleaning",
+    "exile_frontier:foundry_keeper/drowned_muster",
+    "exile_frontier:foundry_keeper/wreckers",
     "exile_frontier:foundry_keeper/route_heart",
     "exile_frontier:foundry_keeper/route_steel",
     "exile_frontier:foundry_keeper/route_forge",
@@ -58,9 +61,7 @@
     "exile_frontier:foundry_keeper/route_stair",
     "exile_frontier:foundry_keeper/route_call",
     "exile_frontier:foundry_keeper/route_keeper",
-    "exile_frontier:foundry_keeper/gleaning",
-    "exile_frontier:foundry_keeper/drowned_muster",
-    "exile_frontier:foundry_keeper/wreckers"
+    "exile_frontier:foundry_keeper/excavator"
   ],
   "required": [
     "exile_frontier:foundry_keeper/frogport",
