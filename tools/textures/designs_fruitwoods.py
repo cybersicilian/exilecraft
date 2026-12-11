@@ -301,7 +301,8 @@ def planks(t: "Wood", seed: int) -> Canvas:
         if t.grain == "sap" and b % 2 == 0:
             c.set(np.isin(np.arange(N), [y0])[:, None] & ALL, 4, "peach_sap")
         c.idx[y0 + 3] = 3
-        faces[y0 + 3] = False
+        c.idx[y0 + 3, j % N] = 1  # the gap where the butt joint meets the seam: a fifth shade, which Every Compat's
+        faces[y0 + 3] = False      # drawer trim needs from the planks (#3043)
         c.idx[y0:y0 + 3, j % N] = 3
         c.idx[y0:y0 + 3, (j + 1) % N] = base + 1
         faces[y0:y0 + 3, j % N] = False
