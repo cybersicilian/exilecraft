@@ -6,12 +6,14 @@
   ],
   "scenes": {
     "skill_alchemy": {
-      "family": "skills", "title": "Alchemy", "components": ["minecraft:campfire", "exile_core:alchemy_bench"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Alchemy", "components": ["minecraft:campfire", "exile_core:alchemy_bench", "exile_core:brew_shelf"], "plate": 7, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Alchemy cauldron: Steers a brew across the map on its liquid to an effect, then bottles it.", "item": "minecraft:water_bucket"},
         {"show": [{"id": "exile_core:alchemy_bench", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Apothecary room: Rebrews remembered brews in the room's cauldrons and finishes vials.", "item": "minecraft:potion"},
-        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Mortar and pestle: Grinds an alchemy ingredient finer, so its path runs further on the cauldron's chart.", "item": "exile_core:mortar_and_pestle"},
-        {"focus": [2, 1, 2], "say": "Alchemy grows with steering new brews at the cauldron, repeating recipe cards by hand, and finishing brews."}
+        {"show": [{"id": "minecraft:campfire[lit=true]", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Mortar and pestle: Grinds an alchemy ingredient finer, so its path runs further on the cauldron's chart.", "item": "exile_core:mortar_and_pestle"},
+        {"show": [{"id": "exile_core:brew_shelf", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Brew Shelf", "item": "exile_core:flask"},
+        {"show": [{"id": "exile_core:sunwort", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "Keystone Herbs"},
+        {"focus": [3, 1, 3], "say": "Alchemy grows with steering new brews at the cauldron, repeating recipe cards by hand, and finishing brews."}
       ]
     },
     "skill_arcana": {
@@ -25,15 +27,75 @@
       "family": "skills", "title": "Archery", "components": ["exile_core:arrow_rack"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_core:arrow_rack[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Ammo stores: Refills your worn ammo; turrets draw from neighbours.", "item": "minecraft:arrow"},
+        {"show": [{"id": "exile_core:arrow_rack", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Ammo Stores", "item": "minecraft:arrow"},
         {"focus": [2, 1, 2], "say": "Archery grows with fighting with bows and crossbows."}
       ]
     },
+    "skill_bounty_hunting": {
+      "family": "skills", "title": "Bounty Hunting", "components": ["exile_legends:notice_board"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_legends:notice_board", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Notice Board", "item": "minecraft:paper"},
+        {"focus": [2, 1, 2], "say": "Bounty Hunting grows with killing named raid leaders, and claiming their bounties."}
+      ]
+    },
+    "skill_bravery": {
+      "family": "skills", "title": "Bravery", "components": ["exile_frontier:resonance_panel"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:resonance_panel", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Resonance Panel"},
+        {"focus": [2, 1, 2], "say": "Bravery grows with hitting bosses and hostiles with at least twice your health, or any hostile while three or more hunt you."}
+      ]
+    },
+    "skill_burglary": {
+      "family": "skills", "title": "Burglary", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Locked Doors and Chests", "item": "exile_core:lockpick"},
+        {"focus": [2, 1, 2], "say": "Burglary grows with taking owned items from owned rooms unseen."}
+      ]
+    },
+    "skill_bushcraft": {
+      "family": "skills", "title": "Bushcraft", "components": ["minecraft:campfire"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:campfire[lit=false]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Snuffed Flame", "item": "minecraft:flint_and_steel"},
+        {"focus": [2, 1, 2], "say": "Bushcraft grows with sleeping in a camp you pitched more than 64 blocks from any home or town."}
+      ]
+    },
+    "skill_caravaneering": {
+      "family": "skills", "title": "Caravaneering", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Drawn Vehicles", "item": "minecraft:cobblestone"},
+        {"focus": [2, 1, 2], "say": "Caravaneering grows with travelling with a caravan until it arrives."}
+      ]
+    },
     "skill_chemistry": {
-      "family": "skills", "title": "Chemistry", "components": ["exile_core:roasting_hearth", "exile_core:chemists_bench"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Chemistry", "components": ["exile_core:roasting_hearth", "exile_core:chemists_bench", "exile_core:retort"], "plate": 7, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_core:roasting_hearth[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Flame test: Names an element by the colour of its flame.", "item": "minecraft:flint_and_steel"},
         {"show": [{"id": "exile_core:chemists_bench", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Chemist's lab: Makes potash, sulfur, silver, saltpetre and ink from raw stuff.", "item": "minecraft:flint_and_steel"},
-        {"focus": [2, 1, 2], "say": "Chemistry grows with leaching, roasting, distilling and cupelling at the Chemist's bench."}
+        {"show": [{"id": "exile_core:chemists_bench", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Chemist's Bench"},
+        {"show": [{"id": "exile_core:retort", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Lab Appliances", "item": "exile_core:bellows"},
+        {"show": [{"id": "hbm:purex", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "PUREX Reprocessing", "item": "hbm:rbmk_fuel_ueu"},
+        {"focus": [3, 1, 3], "say": "Chemistry grows with leaching, roasting, distilling and cupelling at the Chemist's bench."}
+      ]
+    },
+    "skill_collector": {
+      "family": "skills", "title": "Collector", "components": ["exile_legends:display_case"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_legends:display_case", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Display Case", "item": "minecraft:amethyst_shard"},
+        {"focus": [2, 1, 2], "say": "Collector grows with training any skill under it."}
+      ]
+    },
+    "skill_combat": {
+      "family": "skills", "title": "Combat", "components": ["exile_frontier:keeper_seal"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:keeper_seal", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Keeper Seal"},
+        {"focus": [2, 1, 2], "say": "Combat grows with training any skill under it."}
+      ]
+    },
+    "skill_commanding": {
+      "family": "skills", "title": "Commanding", "components": ["exile_command:alarm_bell"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_command:alarm_bell", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Alarm Bell", "item": "minecraft:arrow"},
+        {"focus": [2, 1, 2], "say": "Commanding grows with foes that fall to units under your orders, blocks your builders raise from plans you drew, and battles you see out at the town's Command Post."}
       ]
     },
     "skill_construction": {
@@ -55,6 +117,7 @@
         {"show": [{"id": "minecraft:campfire[lit=true]", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Tea kettle: Steeps tea and coffee over heat.", "item": "herbalbrews:tea_kettle"},
         {"show": [{"id": "farm_and_charm:stove", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "Stove: Bakes bread, pies and cakes on its own fire.", "item": "minecraft:charcoal"},
         {"show": [{"id": "exile_core:cooks_table[facing=south]", "at": [5, 1, 3]}], "focus": [5, 1, 3], "say": "Cook's Table kitchen: A kitchen room: every dish its appliances can make, cooked from your chests.", "item": "farmersdelight:cooking_pot"},
+        {"show": [{"id": "minecraft:stone_bricks", "at": [1, 1, 5]}], "focus": [1, 1, 5], "say": "Curing Chamber", "item": "minecraft:porkchop"},
         {"focus": [3, 1, 3], "say": "Cooking grows with cooking at any kitchen, by hand or with Create."}
       ]
     },
@@ -66,18 +129,48 @@
       ]
     },
     "skill_engineering": {
-      "family": "skills", "title": "Engineering", "components": ["exile_core:breaker", "exile_core:factory_controller", "celestech:structure_loader"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Engineering", "components": ["exile_core:breaker", "exile_core:factory_controller", "celestech:structure_loader"], "plate": 11, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_core:breaker[facing=west]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Energy wiring: Carries power in four colours; a breaker trips on overload.", "item": "exile_core:red_wire"},
         {"show": [{"id": "exile_core:factory_controller[facing=south,formed=false]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Factory building: A 7x7 shell that runs machines inside as one building.", "item": "minecraft:stone_bricks"},
-        {"show": [{"id": "celestech:structure_loader", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Space-age machines: The Structure Loader packs a CelesTech machine from its materials; the Structure Assembler sets it down whole.", "item": "celestech:structure_assembler"},
-        {"focus": [2, 1, 2], "say": "Engineering grows with building machines, running each recipe for the first time, wiring, driving machines and wrenching broken ones back."}
+        {"show": [{"id": "celestech:structure_loader", "at": [5, 1, 1]}], "focus": [5, 1, 1], "say": "Space-age machines: The Structure Loader packs a CelesTech machine from its materials; the Structure Assembler sets it down whole.", "item": "celestech:structure_assembler"},
+        {"show": [{"id": "exile_core:listening_shelf", "at": [7, 1, 1]}], "focus": [7, 1, 1], "say": "Listening Shelf", "item": "minecraft:iron_ingot"},
+        {"show": [{"id": "exile_core:arrow_turret", "at": [9, 1, 1]}], "focus": [9, 1, 1], "say": "Arrow Turret", "item": "minecraft:arrow"},
+        {"show": [{"id": "exile_core:coin_turret", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Coin Turret", "item": "minecraft:gold_nugget"},
+        {"show": [{"id": "create:elevator_pulley", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "Hub Lift"},
+        {"show": [{"id": "hbm:waste_drum", "at": [5, 1, 3]}], "focus": [5, 1, 3], "say": "Waste Drum", "item": "hbm:nuclear_waste"},
+        {"show": [{"id": "hbm:pile_channel", "at": [7, 1, 3]}], "focus": [7, 1, 3], "say": "Graphite Pile", "item": "hbm:pile_control_rod"},
+        {"show": [{"id": "hbm:rtg", "at": [9, 1, 3]}], "focus": [9, 1, 3], "say": "RTG", "item": "hbm:rtg_pellet"},
+        {"show": [{"id": "hbm:rbmk_console", "at": [1, 1, 5]}], "focus": [1, 1, 5], "say": "RBMK Console", "item": "hbm:rbmk_fuel_ueu"},
+        {"show": [{"id": "hbm:rbmk_lever", "at": [3, 1, 5]}], "focus": [3, 1, 5], "say": "RBMK Rod Lever"},
+        {"show": [{"id": "hbm:rbmk_fuel", "at": [5, 1, 5]}], "focus": [5, 1, 5], "say": "RBMK Column Lid", "item": "hbm:rbmk_fuel_ueu"},
+        {"show": [{"id": "hbm:rbmk_fuel", "at": [7, 1, 5]}], "focus": [7, 1, 5], "say": "RBMK Breeder Rod", "item": "hbm:rbmk_fuel_ueu"},
+        {"show": [{"id": "draconicevolution:crafting_core", "at": [9, 1, 5]}], "focus": [9, 1, 5], "say": "Fusion Crafting Core", "item": "minecraft:diamond"},
+        {"show": [{"id": "draconicevolution:basic_crafting_injector", "at": [1, 1, 7]}], "focus": [1, 1, 7], "say": "Fusion Crafting Injector", "item": "minecraft:diamond"},
+        {"show": [{"id": "draconicevolution:energy_core", "at": [3, 1, 7]}], "focus": [3, 1, 7], "say": "Draconic Energy Core"},
+        {"show": [{"id": "draconicevolution:energy_pylon", "at": [5, 1, 7]}], "focus": [5, 1, 7], "say": "Energy Pylon"},
+        {"show": [{"id": "draconicevolution:basic_relay_crystal", "at": [7, 1, 7]}], "focus": [7, 1, 7], "say": "Energy Crystals"},
+        {"show": [{"id": "draconicevolution:reactor_core", "at": [9, 1, 7]}], "focus": [9, 1, 7], "say": "Draconic Reactor", "item": "draconicevolution:awakened_draconium_ingot"},
+        {"show": [{"id": "avaritia:neutron_compressor", "at": [1, 1, 9]}], "focus": [1, 1, 9], "say": "Neutronium Compressor", "item": "minecraft:iron_ingot"},
+        {"show": [{"id": "avaritia:neutron_collector", "at": [3, 1, 9]}], "focus": [3, 1, 9], "say": "Neutron Collector"},
+        {"show": [{"id": "avaritia:sculk_crafting_table", "at": [5, 1, 9]}], "focus": [5, 1, 9], "say": "Extreme Crafting Tables"},
+        {"focus": [5, 1, 5], "say": "Engineering grows with building machines, running each recipe for the first time, wiring, driving machines and wrenching broken ones back."}
+      ]
+    },
+    "skill_exploration": {
+      "family": "skills", "title": "Exploration", "components": ["exile_frontier:descent_gate", "exile_frontier:ascent_gate", "exile_frontier:egress_stone"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:descent_gate", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Descent Gate"},
+        {"show": [{"id": "exile_frontier:ascent_gate", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Ascent Gate"},
+        {"show": [{"id": "exile_frontier:egress_stone", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Egress Stone"},
+        {"focus": [2, 1, 2], "say": "Exploration grows with surveying, studying creatures, clearing maps and dungeons, and beating bosses."}
       ]
     },
     "skill_farming": {
-      "family": "skills", "title": "Farming", "components": ["minecraft:wheat"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Farming", "components": ["minecraft:wheat", "exile_core:toilet"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "minecraft:wheat[age=0]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Seed breeding: Breeds crops and bees into named lines with better traits.", "item": "exile_genomics:breeders_loupe"},
+        {"show": [{"id": "exile_core:toilet", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Toilet"},
         {"focus": [2, 1, 2], "say": "Farming grows with planting in a crop's climate, harvesting, and breeding crops and trees."}
       ]
     },
@@ -104,10 +197,19 @@
       ]
     },
     "skill_foraging": {
-      "family": "skills", "title": "Foraging", "components": ["exile_wilderness:spore_paper"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Foraging", "components": ["exile_wilderness:spore_paper", "exile_wilderness:wild_garden", "exile_wilderness:chanterelle"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_wilderness:spore_paper", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Spore Print", "item": "exile_wilderness:chanterelle"},
+        {"show": [{"id": "exile_wilderness:wild_garden", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Wild Garden"},
+        {"show": [{"id": "exile_wilderness:chanterelle", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Wild Mushrooms"},
         {"focus": [2, 1, 2], "say": "Foraging grows with picking wild plants, herbs, mushrooms and berries, and netting critters."}
+      ]
+    },
+    "skill_gardening": {
+      "family": "skills", "title": "Gardening", "components": ["minecraft:farmland"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:farmland", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Grow Room"},
+        {"focus": [2, 1, 2], "say": "Gardening grows with planting flowers, shrubs and hedges at home, and clipping them with shears."}
       ]
     },
     "skill_gemcutting": {
@@ -117,11 +219,40 @@
         {"focus": [2, 1, 2], "say": "Gemcutting grows with cutting gems, setting and lifting sockets, combining accessories, and collecting geodes and fossils."}
       ]
     },
+    "skill_gunnery": {
+      "family": "skills", "title": "Gunnery", "components": ["exile_core:fire_control"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:fire_control", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Fire Control", "item": "minecraft:gunpowder"},
+        {"focus": [2, 1, 2], "say": "Gunnery grows with fighting with guns."}
+      ]
+    },
     "skill_gunsmithing": {
-      "family": "skills", "title": "Gunsmithing", "components": ["exile_tinkers:gunsmith_vise"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "family": "skills", "title": "Gunsmithing", "components": ["exile_tinkers:gunsmith_vise", "exile_core:musket_turret"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Gunsmith's vise: Fits gems, sigils and fittings to guns and gear; repairs, modifies, swaps parts on and names Tinkers pieces; strips or extracts their modifiers.", "item": "exile_tinkers:throwing_knife"},
+        {"show": [{"id": "exile_core:musket_turret", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Musket Turret", "item": "minecraft:iron_nugget"},
         {"focus": [2, 1, 2], "say": "Gunsmithing grows with drawing gun plans, fitting parts, casting barrels, making rounds and repairing guns."}
+      ]
+    },
+    "skill_husbandry": {
+      "family": "skills", "title": "Husbandry", "components": ["animal_feeding_trough:feeding_trough"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "animal_feeding_trough:feeding_trough", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Feeding Trough", "item": "minecraft:wheat"},
+        {"focus": [2, 1, 2], "say": "Husbandry grows with herding, breeding, milking and shearing livestock, and keeping bees."}
+      ]
+    },
+    "skill_industrialist": {
+      "family": "skills", "title": "Industrialist", "components": ["exile_core:work_crate"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:work_crate", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Work Crate", "item": "minecraft:iron_ingot"},
+        {"focus": [2, 1, 2], "say": "Industrialist grows with training any skill under it."}
+      ]
+    },
+    "skill_lockpicking": {
+      "family": "skills", "title": "Lockpicking", "components": ["minecraft:chest"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:chest", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Lockpick", "item": "exile_core:lockpick"},
+        {"focus": [2, 1, 2], "say": "Lockpicking grows with picking townsfolk's locks, more for harder ones."}
       ]
     },
     "skill_logging": {
@@ -152,6 +283,13 @@
         {"focus": [2, 1, 2], "say": "Masonry grows with cutting stone at the stonecutter and other masonry stations."}
       ]
     },
+    "skill_middle_management": {
+      "family": "skills", "title": "Middle Management", "components": ["exile_command:command_post"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_command:command_post", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Command Post", "item": "minecraft:gold_nugget"},
+        {"focus": [2, 1, 2], "say": "Middle Management grows with paying hired workers, and keeping them at their stations."}
+      ]
+    },
     "skill_mining": {
       "family": "skills", "title": "Mining", "components": ["exile_core:spalling_stone", "exile_core:rocker_box", "exile_core:crank_stamp_mill"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -161,12 +299,20 @@
         {"focus": [2, 1, 2], "say": "Mining grows with breaking ore and stone by hand, and prospecting."}
       ]
     },
+    "skill_pest_control": {
+      "family": "skills", "title": "Pest Control", "components": ["exile_legends:rat_trap"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_legends:rat_trap", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Rat Trap"},
+        {"focus": [2, 1, 2], "say": "Pest Control grows with killing vermin: silverfish, endermites, ants and cave spiders."}
+      ]
+    },
     "skill_pottery": {
       "family": "skills", "title": "Pottery", "components": ["minecraft:oak_log", "exile_core:kiln_hatch", "exile_core:clay_forming"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "minecraft:oak_log[axis=y]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Charcoal pit: Chars a sealed log pile into charcoal.", "item": "minecraft:oak_log"},
         {"show": [{"id": "exile_core:kiln_hatch[facing=south,lit=false]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Built kiln: Fires bricks and glass, and coal into coke, in a chamber you build.", "item": "exile_core:unfired_bricks"},
         {"show": [{"id": "exile_core:clay_forming", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Clay forming: Shapes clay into pots, moulds, a crucible and cauldrons to fire.", "item": "minecraft:clay_ball"},
+        {"show": [{"id": "exile_core:storage_jar", "at": [3, 1, 3]}], "focus": [3, 1, 3], "say": "Storage Jar", "item": "minecraft:apple"},
         {"focus": [2, 1, 2], "say": "Pottery grows with forming, firing and glazing clay."}
       ]
     },
@@ -176,6 +322,13 @@
         {"show": [{"id": "exile_core:crock", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Pickling crock: Keeps vegetables, eggs and fish six times as long.", "item": "minecraft:potion"},
         {"show": [{"id": "exile_core:oak_crafting_stump[facing=south]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Larder and curing: Cures salted cuts and cheese in a cool room.", "item": "exile_core:sea_salt"},
         {"focus": [2, 1, 2], "say": "Preserving grows with smoking and drying food."}
+      ]
+    },
+    "skill_property": {
+      "family": "skills", "title": "Property", "components": ["exile_core:bound_chest"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:bound_chest", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Bound Chest", "item": "minecraft:diamond"},
+        {"focus": [2, 1, 2], "say": "Property grows with townsfolk moving into houses you built, and staying."}
       ]
     },
     "skill_sentinel": {
@@ -208,6 +361,20 @@
         {"focus": [2, 1, 2], "say": "Smuggling grows with selling banned goods past a town's guards."}
       ]
     },
+    "skill_social": {
+      "family": "skills", "title": "Social", "components": ["exile_legends:census_board"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_legends:census_board", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Census Board"},
+        {"focus": [2, 1, 2], "say": "Social grows with any skill XP you earn with a party member near; a tenth of it trains Social."}
+      ]
+    },
+    "skill_spelunking": {
+      "family": "skills", "title": "Spelunking", "components": ["exile_frontier:cast_lock"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:cast_lock", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Cast Lock", "item": "exile_frontier:cast_key"},
+        {"focus": [2, 1, 2], "say": "Spelunking grows with moving through pitch-dark caves."}
+      ]
+    },
     "skill_tailoring": {
       "family": "skills", "title": "Tailoring", "components": ["minecraft:oak_log", "chipped:loom_table"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -224,6 +391,13 @@
         {"focus": [2, 1, 2], "say": "Trade grows with buying, selling and haggling with townsfolk, and finishing their requests."}
       ]
     },
+    "skill_undertaking": {
+      "family": "skills", "title": "Undertaking", "components": ["exile_legends:coffin"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_legends:coffin", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Burial"},
+        {"focus": [2, 1, 2], "say": "Undertaking grows with recovering a fallen friend's belongings from their grave."}
+      ]
+    },
     "skill_warding": {
       "family": "skills", "title": "Warding", "components": ["minecraft:oak_sapling"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
@@ -236,6 +410,20 @@
       "beats": [
         {"show": [{"id": "exile_core:scrubber", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Scrubbers and landfill: Cleans pollution and buries waste.", "item": "exile_core:scrubber"},
         {"focus": [2, 1, 2], "say": "Waste Management grows with burying garbage in landfills."}
+      ]
+    },
+    "skill_watchkeeping": {
+      "family": "skills", "title": "Watchkeeping", "components": ["exile_core:listening_drum"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:listening_drum", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Listening Drum"},
+        {"focus": [2, 1, 2], "say": "Watchkeeping grows with standing watch at night on walls, towers and roofs near a town."}
+      ]
+    },
+    "skill_wayfarer": {
+      "family": "skills", "title": "Wayfarer", "components": ["exile_frontier:cryopod"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_frontier:cryopod", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Cryopod"},
+        {"focus": [2, 1, 2], "say": "Wayfarer grows with training any skill under it."}
       ]
     }
   }
