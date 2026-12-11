@@ -1479,6 +1479,21 @@
     {"exile_core:item/empty_slot_ore_bag": ["steam"]},
     {"exile_core:item/empty_slot_hod": ["steam", "firefly_wing"]}
   ]},
+  "alchemy_stock": {"grid": [3, 3], "cells": [
+    {},
+    {},
+    {"exile_core:item/yarrow": ["bone_white", "foliage", "tint_lemon"]},
+    {"exile_core:item/meadowsweet": ["linen", "foliage", "wood"]},
+    {"exile_core:item/chime_lily": ["tint_sky", "tint_pearl", "foliage"]},
+    {"exile_core:item/copperleaf": ["copper", "foliage"]},
+    {"exile_core:item/cogvine_sprig": ["foliage", "copper"]},
+    {"exile_core:item/steam_toad_oil": ["amber_lamp", "glass", "wood", "steam"]},
+    {"exile_core:item/crater_beetle_shell": ["gunmetal", "starglass"]}
+  ]},
+  "alchemy_stock2": {"grid": [2, 1], "cells": [
+    {"exile_core:item/sculk_bloom": ["chord_teal", "soul_glow", "deepslate"]},
+    {"exile_core:item/salmon_roe": ["safety_orange", "tint_peach", "foliage"]}
+  ]},
   "sweep_e": {"grid": [2, 1], "cells": [
     {"exile_core:item/ruby_rod": ["ruby_lens", "salt", "starfish_red"]},
     {"exile_frontier:item/gilded_critter_frame": ["gold", "foliage", "bone"]}

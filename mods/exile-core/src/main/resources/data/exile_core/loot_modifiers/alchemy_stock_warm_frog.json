@@ -1,0 +1,20 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:entities/frog"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type_specific": {
+          "type": "minecraft:frog",
+          "variant": "minecraft:warm"
+        }
+      }
+    }
+  ],
+  "table": "exile_core:gameplay/alchemy_stock_warm_frog"
+}

@@ -219,7 +219,7 @@
     },
     "yarrow": {
       "items": [
-        "minecraft:oxeye_daisy"
+        "exile_core:yarrow"
       ],
       "path": [
         [
@@ -234,7 +234,7 @@
     },
     "meadowsweet": {
       "items": [
-        "minecraft:lily_of_the_valley"
+        "exile_core:meadowsweet"
       ],
       "path": [
         [
@@ -298,7 +298,7 @@
     },
     "cogvine": {
       "items": [
-        "minecraft:twisting_vines"
+        "exile_core:cogvine_sprig"
       ],
       "path": [
         [
@@ -313,7 +313,7 @@
     },
     "steam_toad_oil": {
       "items": [
-        "minecraft:pearlescent_froglight"
+        "exile_core:steam_toad_oil"
       ],
       "path": [
         [
@@ -385,7 +385,7 @@
     },
     "salmon_roe": {
       "items": [
-        "minecraft:salmon"
+        "exile_core:salmon_roe"
       ],
       "path": [
         [
@@ -515,7 +515,7 @@
     },
     "copperleaf": {
       "items": [
-        "minecraft:small_dripleaf"
+        "exile_core:copperleaf"
       ],
       "path": [
         [
@@ -582,7 +582,7 @@
     },
     "chime_lily": {
       "items": [
-        "minecraft:allium"
+        "exile_core:chime_lily"
       ],
       "path": [
         [
@@ -593,7 +593,7 @@
     },
     "sculk_bloom": {
       "items": [
-        "minecraft:sculk"
+        "exile_core:sculk_bloom"
       ],
       "path": [
         [
@@ -640,7 +640,7 @@
     },
     "crater_beetle_shell": {
       "items": [
-        "minecraft:flint"
+        "exile_core:crater_beetle_shell"
       ],
       "path": [
         [
@@ -979,7 +979,7 @@
     },
     "resonium_reagent": {
       "items": [
-        "minecraft:amethyst_shard"
+        "exile_core:resonium_dust"
       ],
       "path": [
         [

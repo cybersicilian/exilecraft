@@ -12,6 +12,11 @@
     "exile_core:grown_where",
     "exile_core:hot_harvest",
     "exile_core:wild_in_season",
-    "exile_core:earthworms_after_rain"
+    "exile_core:earthworms_after_rain",
+    "exile_core:alchemy_stock_flowers",
+    "exile_core:alchemy_stock_sculk",
+    "exile_core:alchemy_stock_sky_stone",
+    "exile_core:alchemy_stock_salmon",
+    "exile_core:alchemy_stock_warm_frog"
   ]
 }
