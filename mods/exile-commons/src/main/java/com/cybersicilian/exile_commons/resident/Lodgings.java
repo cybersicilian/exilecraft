@@ -215,8 +215,6 @@ public final class Lodgings extends SavedData {
         lodge.done.add(id);
         lodge.setDirty();
         Cue.say(lodger, Component.translatable("exile_commons.lodging.sets_out", town.get().settlement.name));
-        player.displayClientMessage(Component.translatable("exile_commons.lodging.placed", def.name(),
-                town.get().settlement.name), true);
         lodger.discard(); // they turn up at the town's centre, where the daily step spawns its newcomers
     }
 

@@ -181,8 +181,8 @@ public final class CoreFactionHooks {
         boolean rose = CoreStandingData.get(player.server).award(Characters.id(player), f.get(), rank);
         if (rose) {
             int held = CoreStandingData.get(player.server).rules().rank(Characters.id(player), f.get());
-            if (held > 0) player.displayClientMessage(Component.translatable(KEY + "ranked", name(f.get()),
-                    Component.translatable(f.get().rank(held).title())), false);
+            if (held > 0) com.cybersicilian.exile_core.cue.Words.letter(player, name(f.get()).getString(), name(f.get()).getString(),
+                    Component.translatable(KEY + "ranked", name(f.get()), Component.translatable(f.get().rank(held).title())));
         }
         return rose;
     }
@@ -192,7 +192,7 @@ public final class CoreFactionHooks {
         CoreStandingData d = CoreStandingData.get(player.server);
         UUID id = Characters.id(player);
         if (d.rules().spared(id, f) || !d.swear(id, f, way)) return false;
-        player.displayClientMessage(Component.translatable(KEY + "sworn", name(f)), false);
+        com.cybersicilian.exile_core.cue.Words.letter(player, name(f).getString(), name(f).getString(), Component.translatable(KEY + "sworn", name(f)));
         return true;
     }
 

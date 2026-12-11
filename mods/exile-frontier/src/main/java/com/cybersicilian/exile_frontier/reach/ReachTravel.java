@@ -113,7 +113,7 @@ public final class ReachTravel {
         if (Math.abs(x) <= BOUND && Math.abs(z) <= BOUND) return;
         double edge = BOUND - 4;
         player.teleportTo(Mth.clamp(x, -edge, edge), player.getY(), Mth.clamp(z, -edge, edge));
-        player.displayClientMessage(Component.translatable("exile_frontier.reach.edge"), true);
+        com.cybersicilian.exile_core.cue.Cue.no(player, com.cybersicilian.exile_core.cue.Why.PLACE);   // the Reach's edge
     }
 
     static void flash(ServerLevel level, BlockPos at) {

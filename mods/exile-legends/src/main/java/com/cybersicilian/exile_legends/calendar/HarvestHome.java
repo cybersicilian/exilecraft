@@ -72,7 +72,6 @@ public final class HarvestHome {
         if (town.isEmpty() || !Festivals.canHold(town.get().settlement, DailyTick.goods)) return;
         if (!Festivals.bellReady(town.get().lastDay.get(Festivals.LAST), Towns.day(level.getServer()))) return;
         hold(level.getServer(), town.get(), "festival");
-        player.displayClientMessage(Component.translatable("exile_legends.festival.called", town.get().settlement.name), true);
     }
 
     /**
