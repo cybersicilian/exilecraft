@@ -173,6 +173,15 @@ public final class IronsArms implements GunAdapter, ItemFitter {
         return gun.getItem() instanceof GunItem;
     }
 
+    /** An Iron's bullet carries the shot it was fired as, and the shot its gun (gun perks, #609). */
+    @Override
+    public ItemStack firedFrom(net.minecraft.world.entity.Entity round) {
+        if (round instanceof io.redspace.irons_artifice.entity.Bullet bullet && bullet.getProfile() != null) {
+            return bullet.getProfile().itemStack();
+        }
+        return ItemStack.EMPTY;
+    }
+
     @Override
     public boolean fits(ItemStack held, ItemStack fitting) {
         return freeSlot(new GunContainer(held), fitting) >= 0;

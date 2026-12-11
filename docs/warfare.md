@@ -101,6 +101,42 @@ modifier, the perk is that one; the rest are new, made by Exile Tinkers and seat
 | Phase Penetrating, BEAST | Cut: shooting through walls is unfair; BEAST is a joke item | |
 | Eager Edge | Cut: dashing is ParCool's | |
 
+### How perks are built (#609)
+
+- **One item per perk, data on the gun.** A perk is an Exile Tinkers item (`gunsmith/GunPerk`, `GunPerks`), not an
+  Iron's `ModifierItem` or an NTGL attachment. Its id goes on the gun's custom data (`exile_tinkers_perks`). This means
+  one perk works on Iron's Arms and Create: Gunsmithing guns alike, and neither mod's own slots are taken.
+  - It is seated at the gunsmith's vise, or in the field with Field Strip: `GunPerks` is one more `ItemFitter`, and it
+    handles any gun a `GunAdapter` handles.
+  - There is one perk of each kind per gun (ammo, function, damage), as in Superb Warfare.
+  - The vise takes a gun's own fittings out before its perks.
+- **Where a perk acts.** A round's damage is changed where it lands, on `LivingIncomingDamageEvent`.
+  - The round is the damage source's direct entity. `Gunsmith.firedFrom(round)` asks each adapter for the gun it came
+    from: Iron's `Bullet.getProfile().itemStack()`, or NTGL's `ProjectileEntity.getWeapon()`.
+  - Then each perk on that gun multiplies the hit by `GunPerk.damage`.
+  - Built so far: Silver Round, JHP Round, Monster Hunter.
+- **Create: Gunsmithing side.** Nothing per mod is needed beyond `firedFrom`, so NTGL's config override and attachments
+  are left alone.
+  - Perks that change the gun rather than the hit (fire rate, reload, magazine) go through the same per-shot path the
+    forms use: Iron's `ComposeShotEvent` and NTGL's round-join hook in `NtglGuns.perShot`.
+  - A new adapter method `perShot(shooter, gun)` returns the perks' changes, with no new hook per mod.
+- **Headshots and body shots** (Head Seeker, Brain Storm, Gutshot Straight, Fourth Time's the Charm, Firefly): judge
+  the round's height where it hits.
+  - In the damage event, the round's Y is compared with the target's box. A hit at or above `eyeY - 0.25` is a
+    headshot; one between 30% and 70% of the box height is a gut shot.
+  - This works the same for both mods, because both rounds are entities at the impact point.
+  - NTGL's own headshot flag is not used, since Iron's has none.
+- **On-kill perks** (Kill Clip, Killing Tally, Desperado, Magnificent Howl, Subsistence, Heal Clip):
+  - A `LivingDeathEvent` whose source's direct entity is a round gives the gun through `firedFrom`, and the killer is
+    the source's entity.
+  - Short-lived states (Kill Clip's damage window, Killing Tally's stacks) live on the shooter in `ShotMemory`, which
+    already holds per-shooter timing for the forms. They are read back in the damage event, or at per-shot for rate
+    and reload.
+  - Refills use `GunAdapter.refill`, which the Bandolier already uses.
+- **Not perks:** Turbocharger and Powerful Cooler touch only CGS's gatling and blazegun, so they are NTGL config
+  overrides written at seat time. Cast No Shadows and One-Two Punch need the bayonet's melee hit, which is
+  `LivingIncomingDamageEvent` with the gun in the main hand and no round. Both are left for the perks that need them.
+
 ## Config (`pack/config/superbwarfare-server.toml`)
 
 - Explosions break no blocks (`explosion_destroy` false, `allow_projectile_destroy_blocks` false), and vehicles crush

@@ -127,6 +127,12 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         return gun.getItem() instanceof WeaponItem;
     }
 
+    /** An NTGL round keeps the gun it left (gun perks, #609). */
+    @Override
+    public ItemStack firedFrom(net.minecraft.world.entity.Entity round) {
+        return round instanceof ProjectileEntity p ? p.getWeapon() : ItemStack.EMPTY;
+    }
+
     /** The Bandolier's kill (#494): NTGL's magazine set to its full count. */
     @Override
     public boolean refill(LivingEntity shooter, ItemStack gun) {

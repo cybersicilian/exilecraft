@@ -2155,5 +2155,14 @@
   "item.exile_tinkers.circlet": "Circlet",
   "tooltip.exile_tinkers.jewel.grade": "Grade: %s",
   "tooltip.exile_tinkers.jewel.silver_ward": "Silver Ward: Undead attackers take silver's bane",
-  "tooltip.exile_tinkers.jewel.electrum_resonant": "Resonant: Conducts spell gems"
+  "tooltip.exile_tinkers.jewel.electrum_resonant": "Resonant: Conducts spell gems",
+  "item.exile_tinkers.silver_round": "Silver Round",
+  "item.exile_tinkers.silver_round.description": "Gun perk: the undead take half again as much.",
+  "item.exile_tinkers.jhp_round": "JHP Round",
+  "item.exile_tinkers.jhp_round.description": "Gun perk: up to half again against bare flesh, less as armour thickens.",
+  "item.exile_tinkers.monster_hunter": "Monster Hunter",
+  "item.exile_tinkers.monster_hunter.description": "Gun perk: a fifth more against anything hostile.",
+  "exile_tinkers.gun_perk.kind.ammo": "Ammo perk: seat it in a gun at the vise; one per gun",
+  "exile_tinkers.gun_perk.kind.function": "Function perk: seat it in a gun at the vise; one per gun",
+  "exile_tinkers.gun_perk.kind.damage": "Damage perk: seat it in a gun at the vise; one per gun"
 }

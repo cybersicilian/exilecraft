@@ -82,6 +82,7 @@ public final class Gunsmith {
         });
         ShotMemory.register();
         GunsmithPerks.init();
+        GunPerks.register(modBus);
         com.cybersicilian.exile_tinkers.modifier.GunHats.register();
         Salvage.register(modBus);
         if (ModList.get().isLoaded("irons_artifice")) {
@@ -99,6 +100,17 @@ public final class Gunsmith {
 
     public static Optional<GunAdapter> adapter(ItemStack gun) {
         return ADAPTERS.stream().filter(a -> a.handles(gun)).findFirst();
+    }
+
+    /** The gun a round was fired from, asked of every adapter; empty when no gun mod's round it is (#609). */
+    public static ItemStack firedFrom(net.minecraft.world.entity.Entity round) {
+        for (GunAdapter a : ADAPTERS) {
+            ItemStack gun = a.firedFrom(round);
+            if (!gun.isEmpty()) {
+                return gun;
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     /**

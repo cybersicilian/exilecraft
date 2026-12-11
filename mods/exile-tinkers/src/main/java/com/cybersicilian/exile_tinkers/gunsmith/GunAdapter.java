@@ -27,4 +27,12 @@ public interface GunAdapter {
     default boolean refill(LivingEntity shooter, ItemStack gun) {
         return false;
     }
+
+    /**
+     * The gun a round of this mod was fired from, or {@link ItemStack#EMPTY} when the entity is not one of its rounds
+     * (gun perks scale a hit by the gun's perks, #609).
+     */
+    default ItemStack firedFrom(net.minecraft.world.entity.Entity round) {
+        return ItemStack.EMPTY;
+    }
 }
