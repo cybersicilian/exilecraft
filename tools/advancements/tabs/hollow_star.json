@@ -199,9 +199,9 @@
       "exists": [
         "exile_frontier:starlit_lens"
       ],
-      "icon": "minecraft:amethyst_shard",
+      "icon": "exile_frontier:starlit_lens",
       "title": "The Cannon's Lens",
-      "description": "Alloy Prismium from the Prism at Starfire heat, in a furnace ringed with Pyrrhium coils, and grind it in a clean room into the lens the Cannon's crown is missing.",
+      "description": "Alloy Prismium from the Long Noon at Starfire heat, then grind it on an inscriber in a clean room between Tensium and Fulgurium dust: the lens the Cannon's crown is missing.",
       "criteria": [
         {
           "kind": "have",
@@ -766,6 +766,134 @@
         }
       ],
       "required": false
+    },
+    "rift_stabilizer": {
+      "pillar": "build",
+      "required": false,
+      "icon": "minecraft:crying_obsidian",
+      "title": "Hold the tear open",
+      "description": "Build a rift stabilizer round a rift: a 7x7 iron footing, four crying-obsidian anchors round a window, an iron lintel with a laser port, struck with any hammer. Feed it a laser and use its plate to step through.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:rift_stabilizer",
+          "say": "Use a formed rift stabilizer"
+        }
+      ]
+    },
+    "reach_stillwork": {
+      "pillar": "explore",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:clock",
+      "title": "The Stillwork, Reach of the Hour",
+      "description": "Step through a stabilized rift into the Stillwork, a plain of stopped clockwork where the great wheels move one tooth an hour. Only rotation works well here.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "say": "Cross into The Stillwork",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:stillwork"
+          }
+        }
+      ]
+    },
+    "reach_glassmelt": {
+      "pillar": "explore",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:magma_block",
+      "title": "The Glassmelt, Reach of the Hearth",
+      "description": "Step through a stabilized rift into the Glassmelt, a crust of dark glass over a molten floor. Heat is free here; cooling is the cost.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "say": "Cross into The Glassmelt",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:glassmelt"
+          }
+        }
+      ]
+    },
+    "reach_strikefields": {
+      "pillar": "explore",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:lightning_rod",
+      "title": "The Strikefields, Reach of the Word",
+      "description": "Step through a stabilized rift into the Strikefields, copper country under a storm that never ends. Current comes only from the sky.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "say": "Cross into The Strikefields",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:strikefields"
+          }
+        }
+      ]
+    },
+    "reach_long_noon": {
+      "pillar": "explore",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:smooth_quartz",
+      "title": "The Long Noon, Reach of the Way",
+      "description": "Step through a stabilized rift into the Long Noon, a salt flat where the sun stands at noon. Power travels only as light.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "say": "Cross into The Long Noon",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:long_noon"
+          }
+        }
+      ]
+    },
+    "prismium": {
+      "pillar": "make",
+      "after": [
+        "reach_long_noon"
+      ],
+      "required": false,
+      "icon": "exile_frontier:prismium_ingot",
+      "title": "Prismium",
+      "description": "Mine Prismium ore in the Long Noon's crust and alloy four raw Prismium with Pyrrhium dust at a roasting hearth standing at Starfire heat: only a closed ring of Pyrrhium coils gives it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:prismium_ingot",
+          "say": "Prismium"
+        }
+      ]
+    },
+    "reach_residents": {
+      "pillar": "settle",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:clock",
+      "title": "Stranded Iterations",
+      "description": "Each Reach holds one Iteration who fell with its star: the Horologist, the Glassblower, the Lineman and the Lens-grinder. Once the Reach's keeper falls, talk to them and they come home to a town.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:reach_rescued",
+          "say": "Free a Reach's resident"
+        }
+      ]
     }
   }
 }
