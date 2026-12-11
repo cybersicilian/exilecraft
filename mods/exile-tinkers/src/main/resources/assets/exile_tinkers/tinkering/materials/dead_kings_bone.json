@@ -1,0 +1,23 @@
+{
+  "color": "FFB8AE96",
+  "fallbacks": [
+    "bone"
+  ],
+  "generator": {
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF1A1512",
+          "063": "FF3B2F2A",
+          "102": "FF5E4E44",
+          "140": "FF877563",
+          "178": "FFAE9C82",
+          "216": "FF8A2A2A",
+          "255": "FFDCD2B8"
+        }
+      }
+    }
+  }
+}

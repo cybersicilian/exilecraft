@@ -1,0 +1,10 @@
+{
+  "stats": {
+    "tconstruct:head": {
+      "durability": 780,
+      "melee_attack": 3.0,
+      "mining_speed": 6.5,
+      "mining_tier": "minecraft:diamond"
+    }
+  }
+}

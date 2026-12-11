@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_frontier:dead_king_core"
+  },
+  "material": "exile_tinkers:dead_kings_bone",
+  "needed": 1,
+  "value": 8
+}
