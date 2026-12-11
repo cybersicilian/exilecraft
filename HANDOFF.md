@@ -251,7 +251,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-10 20:50 MST** · claude-code · `h-9f2e59` — Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). **Next:** Compile Core and try the mirror in a dev client (#2967), then worn-on-body rendering; regen.sh for ledger.json/master list; art #2071; Ian's calls #2968 (frame slots) and #2969 (placeholder implants).
 <!-- /composite:deltas -->
 
