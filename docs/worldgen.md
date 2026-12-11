@@ -327,11 +327,14 @@ nothing regrows, so a geode gives a handful of raw ore and a wall of building st
 not a mine. Deposits stay the miners' road. Fortune adds to a crystal; Silk Touch keeps it whole as decor. The druse
 mines to itself (the metal's own tool tier). Amethyst geodes are vanilla's, unchanged.
 
-**How ores look (2026-12-09).** Every placed ore is drawn as its real mineral, one overlay per ore on a clear ground
-(`designs_ores.py`): coal in glossy bedded lenses, iron in rusty nodules, copper as native copper twigs with
-malachite, gold as flakes in a milky quartz stringer, redstone as sharp rhombs, lapis as mottled lazurite with pyrite,
-diamond as octahedra in a dark kimberlite rind, emerald as prisms in calcite, zinc as amber sphalerite tetrahedra,
-nickel as bronze pentlandite grains, Nether quartz as white prisms, Nether gold as loose grains. Seamless Ores
+**How ores look (2026-12-09, redrawn 2026-12-10).** Every placed ore is drawn as its real mineral, one overlay per ore on a clear ground
+(`designs_ores.py`), in vanilla's ore grammar (`ore_grains.py`): six to nine small rounded grains spread evenly, lit
+from the top-left inside each grain and sunk by its own dark lower rim, with no outline or cast shadow, so it sits in
+any host rock. The first pass (big stamped shapes with a shadow) read as stickers in game. The mineral shows in the
+colour and a companion speckled through the grains: coal in bedded lenses, iron as siderite with rust, copper with
+malachite patina, gold with quartz, redstone as cinnabar, lapis with pyrite, diamond and emerald (upright prisms) with
+glints, zinc as amber sphalerite, nickel as bronze pentlandite with pyrrhotite, Nether quartz and Nether gold as small
+grains in netherrack. Seamless Ores
 already draws each ore as host rock plus `seamlessores:block/<ore>_overlay`, so the one overlay restyles the ore in
 every country rock; `tools/textures/ore_models.py` gives the base blocks (stone, deepslate and netherrack ores,
 Create's zinc and Oritech's nickel, read from the ore table) the same two layers. Both are in Exile Core's `ore_look`
