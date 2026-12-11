@@ -1,0 +1,218 @@
+# Ticket sweep, 2026-12-10
+
+Ian asked to close out every open issue (round 2 of the sweep, five slices across several threads). Everything below landed **uncompiled and unbooted**: builds and play checks were paused by Ian. The checks to run are in [2026-12-10-to-check.md](2026-12-10-to-check.md).
+
+## Closed or landed (94)
+
+- #948 The Starglass shard and Resonium dust have their own icons. (`9f8febfe`, `0cbc5123`) [fixed]
+- #976 Any item with a known makeup can now go in the cauldron: its path follows its compounds (restorative north, stimulant east, toxic south, volatile west). (`bcbe67f0`) [fixed]
+- #983 The assay kit has its own icon. (`9f8febfe`, `0cbc5123`) [fixed]
+- #986 Black powder: bullets and shots follow the powder grade; True Ratio perk wired (`d482c5e0`) [partial]
+- #987 Hypo, the photographic fixer, has its own icon. (`5b59437a`, `8af64cf4`) [fixed]
+- #1173 The charge cell has its own icon. (`5b59437a`) [partial]
+- #1387 Rule 7 leftovers: the large WP shell holds phosphorus through the wp_head (`23ac5066`) [fixed]
+- #1465 The road tamper has its own icon. (`5b59437a`) [fixed]
+- #1532 Dyes umbrella: all seven parts (#1533-#1539) were already on main; the umbrella is closed.  [fixed]
+- #1552 The firebomb and the plunder sack have their own icons. (`9f8febfe`, `0cbc5123`) [fixed]
+- #1640 Round 4 loose ends: every bowl of soup holds 333 mB, one cobbled blackstone, cheese cask pays Cooking, coal and quartz dust unified, Sedgemere's animals, Brewery food rows, vanilla Create Cafe drinks cut, and more. (`168a2b5c`, `74be8a23`) [fixed]
+- #1668 Altitude bands: scree run, snowmelt and alpine herbs as brew ingredients (`7246d74c`) [partial]
+- #1677 Ledger sites as structures is now tracked by its three split-out issues.  [consolidated]
+- #1686 Capitals: a faction capital heads its region road tree (`c8a9ea3b`) [partial]
+- #1727 Alex's Mobs' Devils Hole pupfish is gone: it never spawns, its locator is cut, and its chunk search no longer runs on the server thread. (`44341c15`) [fixed]
+- #1766 The bestiary check runs clean again and the Warped Cow is listed in Act 4. (`56ed46e6`) [partial]
+- #2160 Crane Foreman rebaked: the ball no longer kicks its legs aside (`4a9cea4c`) [fixed]
+- #2276 The disco ball reads as a mirror ball from every side. (`6389e974`, `2492e159`) [fixed]
+- #2300 Power loom: the textile room's tier 4 is a formed multiblock that weaves yarn on Create rotation (`9fb55bdf`) [fixed]
+- #2302 Great cauldron: the apothecary's tier 4 is a formed multiblock whose vat bottles three batches (`9fb55bdf`) [fixed]
+- #2303 Observatory: the Arcana bench's tier 4 is a formed plinth, telescope and orrery that reads the night sky (`71ae406e`) [fixed]
+- #2340 Gas-wash plant: raw ore washed with oxygen gives x3, and x4 with acid at the plant's Act 7 grade (`fdde0f41`) [fixed]
+- #2342 Fusion reactor and daylight breeder: a second Act 9 power road, laser-lit plasma fed by tritium bred from lithium by the local sun (`84869862`) [fixed]
+- #2343 Dissolving plant: Moon wolframite and bauxite dissolve one for one into tungsten powder and aluminium dust (`71ae406e`) [fixed]
+- #2426 Selenarch icons drawn. (`88616934`) [partial]
+- #2428 U9 #3174  [superseded]
+- #2434 U10 #3175  [superseded]
+- #2435 U10 #3175  [superseded]
+- #2436 U10 #3175  [superseded]
+- #2438 #3182, U4 #3168  [superseded]
+- #2439 #3182  [superseded]
+- #2511 Every Artefact has a sprite of its own instead of its form's Tinkers parts. (`9f8febfe`, `0cbc5123`) [fixed]
+- #2531 Fossils: relic scrap and tablets in brushing loot; fossil specimens (`b163e1ab`) [partial]
+- #2532 Fossils: revived animals eat at the troughs; mammoth DNA unhidden at Act 5 (`ee2211e9`) [partial]
+- #2616 The larder has smoked-timber posts and iron hooks of its own. (`6389e974`, `2492e159`) [fixed]
+- #2632 The gene swab has its own icon. (`9f8febfe`) [partial]
+- #2647 Hook ledger leftovers settled: Stratling trades in coins, cut gear stripped from frames, stands and chests, travel spells off, Iron's lore books in the Ledger (`50b4936a`) [landed]
+- #2656 The Uncapping Knife has its own icon. (`9f8febfe`) [partial]
+- #2761 HBM's fuel-cycle items have real sprites. (`9f8febfe`) [fixed]
+- #2783 HBM's back-of-cycle machines and items have real art. (`9f8febfe`, `6389e974`) [fixed]
+- #2788 White, light grey and yellow leather now read as their colour. (`9f8febfe`) [fixed]
+- #2819 The ore bag and hod slots show drawn hints. (`5b59437a`) [fixed]
+- #2890 The transmission tower has its own icon, apart from the power pole's. (`9f8febfe`, `0cbc5123`) [fixed]
+- #2908 Every alchemy brew has its own symbol on the scheme. (`9f8febfe`) [fixed]
+- #2925 Lore books show a cover for their kind: journal, field notes or treatise. (`9f8febfe`) [fixed]
+- #2926 84 more treatises across the acts, found in their act's chests (`16ccacb1`) [closed]
+- #2934 Memorial stones, plaques and the display case have their own textures. (`6389e974`, `2492e159`) [fixed]
+- #2959 The Davy lamp shows its own brass-and-gauze sprite, with a blue flame in firedamp and a low one in blackdamp. (`9f8febfe`, `0cbc5123`) [fixed]
+- #2963 Slag Regent's death, gutter, jump smash and summon no longer fold its legs into its belly (`a99470a3`) [closed-done]
+- #2970 The six Mowzie's and Iron's boss cores are complete with their own art. (`9f8febfe`) [fixed]
+- #2977 Town land grows with the town's tier (96 blocks a hamlet, up to 192 a city) (`091101e2`) [closed]
+- #2979 Loose ore samples show their ore's specks and have their own icons. (`9f8febfe`, `0cbc5123`, `6389e974`, `2492e159`) [fixed]
+- #2980 Pitch arrows and cinder pitch have their own icons. (`9f8febfe`, `0cbc5123`) [fixed]
+- #2983 The spotter's glass has its own icon. (`9f8febfe`) [fixed]
+- #2985 The four class accessories have their own icons. (`9f8febfe`) [fixed]
+- #2989 The Ritual of Cleansing tablet has its own icon. (`9f8febfe`) [fixed]
+- #3035 The Sigils of Cleansing and Mending have their own icons. (`9f8febfe`, `0cbc5123`) [fixed]
+- #3037 Geneweaver: lock one gene of a crop with the Breeder's Loupe; crosses keep it (`aedbcf54`) [closed]
+- #3044 The six new boss cores each look like their boss. (`9f8febfe`) [fixed]
+- #3054 Room cards show a drawn emblem for each of the 32 room types. (`9f8febfe`) [fixed]
+- #3061 The Mother's boss pass is tracked on one issue (#3161) instead of two.  [consolidated]
+- #3062 Vampire forest and werewolf forest in their act rings, affliction structures held to their rings, Vampirism chests rebuilt, Systema names and bestiary pages (`800f17fd`) [landed]
+- #3069 The Sift held to Act 6: Singer barter, loot, soil, Soulwater rename, rift and elytra recipes, names and pages; entrance split to #3202 (`8531a700`) [landed]
+- #3107 Health, stamina and mana grow from world crystals and gear, not level-ups (`350bb6bb`) [closed]
+- #3109 Vanilla max health (Hearty, species hearts, Vigor flask) now reaches the limbs (`f28f19dc`) [landed]
+- #3110 A house leader picks the succession law and names an heir on the Ledger's Company page; the realm report sends both (`28f96a0e`) [landed]
+- #3115 Early desert scenery (Additional Structures' sphinx, pyramid, pillars and statues; Trek's small desert ruins) no longer places an Act 2 gold block, and Create LTAB's cave rig no longer places five Act 1 drills. (`46cd03ea`) [fixed]
+- #3116 MineTorio's plasma bladder, nest horn and biter carapace walk shorter, so they no longer shortcut brews outside their own oils. (`cff2d2d2`) [fixed]
+- #3117 The ledger keeps one cut row per mod that left the pack (ten mods, 543 item rows collapsed), and the README family table lists only mods in the pack; generated outputs wait for the full regen (#3070). (`ba63f7e3`) [fixed]
+- #3119 Three chest tables that still rolled the cut anvil or Iron's invisibility elixir were rebuilt, and recipes that needed cut or merged inputs (Tinkers meltings of cut blocks, CelesTech pipes, Twilight traveller's-gear modifiers, two merge leftovers) are removed. (`d785e4ab`) [fixed]
+- #3131 The Drop the Meat generator now keeps to game animals (no summons, boss parts, familiars, mounts or Goety beasts), never writes over an existing loot table, and its re-run adds 11 more animals' butchery cuts. (`0570cdf0`) [fixed]
+- #3134 The Bellwood billet and Kaplan's Beard have their own icons. (`9f8febfe`, `0cbc5123`) [fixed]
+- #3136 Kaplan's drawn legs and his leg hitboxes now come from one solve. (`ff117368`) [fixed]
+- #3137 Bounties: a print of the beast pays half at the board (`c24e9841`) [partial]
+- #3138 The Ooze Regent no longer dips its puddle through the floor when it leans. (`b27febe3`) [partial]
+- #3139 Conlang: relative clause with a complement clause reads and writes right (`99721ba2`) [closed]
+- #3140 Root cause found: #2312 changed every golden history and the fixtures were never rewritten; regenerating them needs a Gradle run (EXILE_GOLDEN=write :exile-rules:test).  [needs_build]
+- #3141 Verdigris alloy now has a Mystical Agriculture crop (grade 3, fine grist, Act 3), with its grist recipe, tags, names, Farming XP and ledger rows; four older pack crops also got their missing names. (`1d12a520`) [fixed]
+- #3142 The Discord Heart has its own block texture. (`6389e974`, `2492e159`) [fixed]
+- #3143 The scrapped Veilguard is no longer registered by the Celestisynth port; its classes, model, textures, loot table and Systema name are gone. (`ac237392`) [fixed]
+- #3156 export.sh and install-instance.sh now run packwiz one at a time on the machine, and a damaged packwiz cache index is rebuilt from the cached files before each run. (`cd4c3ce9`) [fixed]
+- #3159 Vampirism's and Werewolves' keys no longer sit on the spell wheel (R), the hotbar (1-3) or crawl (C): the vampire's action wheel is Alt+B, vampire vision is comma, and both bites are the crouching empty-hand bite. (`1df348e2`) [fixed]
+- #3160 The Beam Face has its own icon. (`9f8febfe`) [partial]
+- #3173 Annal U8: ecology, culture, migration, epidemics, 3,000-year soak (`880e1043`) [fixed]
+- #3174 Annal U9: economy and polity packs, exact factory steady state, factory goods priced in towns, defaults cause wars (`10839b03`) [fixed]
+- #3175 U10: Lorelog, sifting, standing aggregates, campaigns (`f4fc83af`) [fixed]
+- #3176 U11: tiers, era digests, compaction, archive packaging (`06f08963`) [fixed]
+- #3177 U12: deeds, fame, annal-gm tabletop tool (`06f08963`) [fixed]
+- #3179 The Lumen Lens has its own faces: lens front, socket back, ports on the sides. (`6389e974`, `2492e159`) [fixed]
+- #3180 Smoke and soil values read from what an item is made of (`9f4cbe29`) [closed]
+- #3181 Dyes: model-drawn Accessories pieces show their dye (`d5c99e8f`) [partial]
+- #3188 Command Post: copy a building players raised into a town template (C in the tray, two corners) (`3e46eff7`) [closed]
+- #3190 The RBMK fuel crane has its own look; it runs without power by design call. (`6389e974`, `2492e159`) [fixed]
+- #3191 A hung war banner shows its foes' weaknesses in the bestiary within 16 blocks (`adfd10a2`) [landed]
+- #3129 Tin stone in granite, diorite and andesite looks like its rock with cassiterite in it (`dfefb4d4`) [closed]
+
+## Left open (112)
+
+Each has a sweep comment saying what it waits on (a build, a booted client, art, or Ian's call).
+
+- #260 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #623 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #682 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #683 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #684 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #735 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #753 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #768 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #907 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #935 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #943 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #982 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1056 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1057 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1058 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1059 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1060 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1080 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1108 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1175 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1196 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1198 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1399 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1420 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1428 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1454 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1470 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1472 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1478 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1509 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1511 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1512 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1513 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1515 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1562 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1576 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1656 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1660 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1661 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1663 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1667 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1669 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1670 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1671 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1674 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1694 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1699 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1721 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1837 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1859 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1880 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1898 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1899 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1915 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1916 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1917 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1918 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1919 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1927 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1942 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1961 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1962 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #1970 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2056 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2062 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2094 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2138 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2202 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2223 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2231 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2232 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2239 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2240 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2242 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2268 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2277 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2278 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2280 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2281 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2291 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2310 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2314 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2316 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2324 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2328 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2331 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2337 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2344 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2346 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2391 Unbuilt feature or blocked; left open for Ian's call (no landed work to close it on).
+- #2507 Thaumcraft ideas: four pieces plus a warp call
+- #2684 Seed library: needs the packet code on main, art and a board
+- #2866 Measured work; waits for builds and boots
+- #2867 Measured work; waits for builds and boots
+- #2949 Second-wave instrument HUD rows: nine synced readouts
+- #2962 geo_unclip smoothing tried twice more; neither lowers jerk without adding pairs
+- #2967 Implants mirror: needs art and a client
+- #2993 Portals follow-ups: client rendering, needs a booted client
+- #3003 Dissonance biome: needs art and a worldgen check
+- #3010 Measured work; waits for builds and boots
+- #3071 Vehicle work heads: needs builds and a dev world
+- #3074 Measured work; waits for builds and boots
+- #3097 The Tolling Ring's loose bells ring with each toll (Sympathy), it falters when the last one falls, and Dissonant draws chords between bells
+- #3100 Mossback rolling plates: shed, three lanes, topple stalls the burrow (uncompiled)
+- #3101 Prism Choir slice 2: mirrors, beam rules, song, Octave, Heart (uncompiled)
+- #3102 Hollow Star slice 2: stars as the bar, Draw, casts, Opened Star (uncompiled)
+- #3106 Dread Lich slice 2: Raise the Shallow, Borrowed Lids, crowd graves, GameTests (uncompiled)
+- #3112 Archon slice 2 part 1: the Count's patterns and Put back (uncompiled)
+- #3113 Dread Queen slice 2 part 1: Command's thralls on shared RaisedAdds (uncompiled)
+- #3149 Vohr's last item checked: the hand turns are real, not an Euler re-read; fix it in geo_hands
+- #3153 DH under the act fog: code on main; needs Ian's design call and a boot
+- #3158 Needs Ian's call: puzzle gate wanted or not
