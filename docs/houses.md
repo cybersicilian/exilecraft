@@ -27,7 +27,7 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
   `HomeScore.homeMultiplier` (1.0 to 3.0).
 - **A piece of two blocks counts once** (a bed's foot, a tall piece's top): `LevelBlockGrid.furniture`.
 - **Room kinds**: the full list, with what each needs, what rules it out and what it opens for townsfolk, is
-  [rooms.md](rooms.md) (76 kinds; 44 of them written as data in `room_types.json`, 2026-12-10).
+  [rooms.md](rooms.md) (88 kinds; 56 of them written as data in `room_types.json`, 2026-12-11).
 - **Room kinds** come through `RoomTyper` (one interface). Exile Commons installs `CommonsRoomTyper` in
   `ExileServices.installRoomTyper`: its `RoomTypeRules` first, and on a close call one cached judge (Jev) call with up to
   three pictures of the room (#60). Without Commons, `RoomTyper.HINTS` uses the furniture table's room hints.

@@ -54,7 +54,7 @@ final class RoomOffers {
         SettlementData.Town town = e.talkTown(level).orElse(null);
         if (offer.isEmpty() || person == null || town == null) return Component.translatable("exile_commons.talk.offer_room_gone");
         boolean atHome = person.livesAtHome(town.settlement.day);
-        if (!atHome && person.housed && e.bed() != null && offer.get().value() < person.homeValue * WORSE) {
+        if (turnsDown(atHome, person.housed, e.bed() != null, offer.get().value(), person.homeValue)) {
             Cue.no(player, e, Why.TURNED);
             return Component.translatable("exile_commons.talk.offer_room_worse");
         }
@@ -70,6 +70,14 @@ final class RoomOffers {
         Law.roomsChanged(town.settlement.id);
         SettlementData.get(level.getServer()).setDirty();
         return Component.translatable(atHome ? "exile_commons.talk.offer_room_moved_out" : "exile_commons.talk.offer_room_done");
+    }
+
+    /**
+     * Whether a townsperson turns an offered room down: a grown child still at home takes any, and so does one with no
+     * room of their own; anyone else refuses a room worth less than {@link #WORSE} of the one they have.
+     */
+    static boolean turnsDown(boolean atHome, boolean housed, boolean hasBed, double offered, double current) {
+        return !atHome && housed && hasBed && offered < current * WORSE;
     }
 
     private static Optional<Offer> offer(ServerPlayer player, TownspersonEntity e) {

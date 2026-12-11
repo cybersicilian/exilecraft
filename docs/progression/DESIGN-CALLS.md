@@ -12505,3 +12505,15 @@ data room in `room_types.json` with one verb through the room-verb table (#3198)
    recipes. Applied: (a). The perk already splints, settles and warms, so curing the wound's infection is the same verb
    (mend), Cooking keeps the cure (another system than the wound, as every sickness's cure is), and no second list of
    dishes appears. `CookingPerks.mend` calls `ExileBody.cure(MEDICINAL_DISH)`; `RemedyDishGameTest` covers it.
+
+## The room card's defaults (2026-12-11, #2454, agent defaults)
+
+Recorded from the issue's own recommendation (1a, 2a, 3b), which is what `RoomPanelConfig` already ships; Ian may
+overrule any line on #2454, and only the config's defaults change.
+
+1. **The card stands top left**, with Jade's look-at box moved under it when they would overlap (`LookAtFit`).
+   Declined: under the location banner (a client setting, `placement = UNDER_BANNER`).
+2. **After 7 s the card folds to its name, icons and figures and stays.** Declined: vanishing until the next room
+   (`folded = VANISH`).
+3. **The ~27 drawn 16 px glyphs come with the next sprite batch**, not as a sheet of their own; the stand-in item icons
+   serve until then.

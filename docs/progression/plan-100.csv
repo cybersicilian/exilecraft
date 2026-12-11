@@ -319,7 +319,7 @@ System,Houses and rooms,62,Your call,"Settle the room panel: the room you stand 
 System,Houses and rooms,62,Your call,Decide the Realtor's verdict through Jev and the better Home page,#1751
 System,Houses and rooms,62,Antigravity,"Have the economy database apply room keep, yield, make and coin",#3305
 System,Houses and rooms,62,Antigravity,Profile room and house rescan in a generated hub; cache by dirty chunk,
-System,Houses and rooms,62,Claude lane,Map room types for themes structures show that none reads,#3217
+System,Houses and rooms,62,Claude lane,DONE f880019c Map room types for themes structures show that none reads,#3217
 System,Houses and rooms,62,Your build,"Compile Core and Commons, run RoomCatalogTest and exile-rules tests; client list: card, outline, Ledger Rooms table",#3091
 System,Houses and rooms,62,Your build,Build and GameTest townsfolk owning rooms and one bed each,#3249
 System,Houses and rooms,62,Your build,Verify the Town Hall room and grounded Town Ledger in generated villages,#3284
