@@ -31,6 +31,8 @@
   "exile_legends.ages.unreachable": "The simulation is out of reach; waiting for it",
   "exile_legends.arrival.faction": "the town in good standing with %s",
   "exile_legends.arrival.faction_missing": "a faction this world doesn't have (%s)",
+  "exile_legends.arrival.core_faction": "a character holding rank with %s",
+  "exile_legends.arrival.core_faction_missing": "a core faction this world doesn't have (%s)",
   "exile_legends.recruit.enough": "%s has enough of us already.",
   "exile_legends.recruit.joined": "We stand with %s.",
   "exile_legends.recruit.leaves_standing": "Your town is no friend of ours now. We go home.",

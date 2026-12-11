@@ -1,5 +1,5 @@
 {
-  "_comment": "The living Vigil: found, not joined; members pass as townsfolk with a hidden mark. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made.",
+  "_comment": "The living Vigil: found, not joined; members pass as townsfolk with a hidden mark. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112, #3307).",
   "ranks": [
     {
       "title": "exile_legends.core_faction.vigil.rank1",
@@ -22,6 +22,18 @@
       "standing": 70
     }
   ],
-  "stock": [],
+  "stock": [
+    { "item": "minecraft:candle", "rank": 1 },
+    { "item": "exile_tinkers:bogshade_boots", "rank": 1 },
+    { "item": "minecraft:writable_book", "rank": 2 },
+    { "item": "exile_tinkers:ghostveil", "rank": 2 },
+    { "item": "minecraft:bell", "rank": 3 },
+    { "item": "exile_tinkers:bloomwrap_hat", "rank": 3 },
+    { "item": "exile_tinkers:bloomwrap_robes", "rank": 3 },
+    { "item": "exile_tinkers:bloomwrap_leggings", "rank": 3 },
+    { "item": "exile_tinkers:bloomwrap_boots", "rank": 3 },
+    { "item": "exile_tinkers:ghost_sword", "rank": 4 },
+    { "item": "exile_tinkers:dread_sword", "rank": 4 }
+  ],
   "hidden": true
 }

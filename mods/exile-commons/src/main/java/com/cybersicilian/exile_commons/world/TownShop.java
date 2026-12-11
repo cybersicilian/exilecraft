@@ -87,8 +87,20 @@ public final class TownShop {
         void sold(ServerLevel level, SettlementData.Town town, Townsperson person, @Nullable Player customer);
     }
 
+    /**
+     * A content mod's per-buyer gate on one of a specialist's wares (#3307): e.g. a core faction quartermaster hides
+     * wares whose rank exceeds the buyer's held rank. When {@code customer} is null, return true to hide buyer-gated
+     * wares from a buyerless display.
+     */
+    @FunctionalInterface
+    public interface WareGate {
+        boolean hidden(ServerLevel level, SettlementData.Town town, Townsperson person, @Nullable Player customer,
+                       ResidentDefinition.Ware ware);
+    }
+
     private static final List<Closure> CLOSURES = new java.util.concurrent.CopyOnWriteArrayList<>();
     private static final List<SaleListener> SALES = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static final List<WareGate> WARE_GATES = new java.util.concurrent.CopyOnWriteArrayList<>();
 
     private TownShop() {
     }
@@ -103,9 +115,17 @@ public final class TownShop {
 
     public static void onSale(SaleListener listener) { SALES.add(java.util.Objects.requireNonNull(listener)); }
 
+    public static void hideWareWhen(WareGate gate) { WARE_GATES.add(java.util.Objects.requireNonNull(gate)); }
+
     /** Whether a content mod has shut this person's shop: it offers nothing, to a trade window or a Trading Post. */
     public static boolean closed(ServerLevel level, SettlementData.Town town, Townsperson person) {
         for (Closure c : CLOSURES) if (c.closed(level, town, person)) return true;
+        return false;
+    }
+
+    static boolean hiddenFor(ServerLevel level, SettlementData.Town town, Townsperson person, @Nullable Player customer,
+                             ResidentDefinition.Ware ware) {
+        for (WareGate g : WARE_GATES) if (g.hidden(level, town, person, customer, ware)) return true;
         return false;
     }
 
@@ -130,7 +150,7 @@ public final class TownShop {
         // Exact Change (Precision, #2141): this customer's prices round their way, never the shopkeeper's
         boolean exact = customer != null && com.cybersicilian.exile_core.skills.Precision.exactChange(customer);
         TownStock.refresh(level, town.get());   // the stores count toward the stock; never below them (2026-12-11)
-        if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup, exact);
+        if (p.isSpecialist()) specialistShop(level, town.get(), p, customer, stall, markup, exact);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job != null) {
             // What they make they sell, whatever the town's size: a hamlet's smith still sells their ingots (2026-12-11).
@@ -247,8 +267,8 @@ public final class TownShop {
      * opened by its progression flag and restocked at dawn, then the rewards of the commissions the town has done for
      * them. {@code price} is this customer's markup with the seller's mood already in it; {@code exact}, their Exact Change.
      */
-    private static void specialistShop(ServerLevel level, SettlementData.Town town, Townsperson p, Stall stall,
-                                       double price, boolean exact) {
+    private static void specialistShop(ServerLevel level, SettlementData.Town town, Townsperson p, @Nullable Player customer,
+                                       Stall stall, double price, boolean exact) {
         ResourceLocation id = ResourceLocation.tryParse(p.specialist);
         ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
         if (def == null) return;
@@ -258,7 +278,7 @@ public final class TownShop {
         List<ResidentDefinition.Ware> wares = def.wares();
         for (int i = 0; i < wares.size(); i++) {
             ResidentDefinition.Ware ware = wares.get(i);
-            if (!carries(level, town, ware)) continue;
+            if (!carries(level, town, ware) || hiddenFor(level, town, p, customer, ware)) continue;
             sellWare(stall, town, Wares.stack(level, ware), p.specialist + "#" + i, ware.perDay(), ware.copper(), price, exact);
         }
         // Rewards of the commissions this town has done for them, one a day (#486).

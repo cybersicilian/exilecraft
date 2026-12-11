@@ -1,0 +1,31 @@
+{
+  "_comment": "The Crown's quartermaster (#3307): moves in once a character holds rank with the Crown. Sells Crown banners, lanterns, and Warrior/Heavy/Divine Tinkers prefab armour, gated per buyer by CoreStandings.stock (legends/core_factions/crown.json).",
+  "name": "Crown Quartermaster",
+  "order": 95,
+  "arrival": {
+    "kind": "core_faction",
+    "flag": "crown"
+  },
+  "room": "bedroom",
+  "goods": [],
+  "wares": [
+    { "item": "minecraft:white_banner", "count": 1, "copper": 15, "per_day": 4 },
+    { "item": "exile_tinkers:warrior_helmet", "count": 1, "copper": 220, "per_day": 1 },
+    { "item": "exile_tinkers:warrior_boots", "count": 1, "copper": 200, "per_day": 1 },
+    { "item": "minecraft:lantern", "count": 2, "copper": 25, "per_day": 4 },
+    { "item": "exile_tinkers:warrior_chestplate", "count": 1, "copper": 320, "per_day": 1 },
+    { "item": "exile_tinkers:warrior_leggings", "count": 1, "copper": 280, "per_day": 1 },
+    { "item": "exile_tinkers:heavy_helmet", "count": 1, "copper": 420, "per_day": 1 },
+    { "item": "exile_tinkers:heavy_chestplate", "count": 1, "copper": 560, "per_day": 1 },
+    { "item": "exile_tinkers:heavy_leggings", "count": 1, "copper": 500, "per_day": 1 },
+    { "item": "exile_tinkers:heavy_boots", "count": 1, "copper": 380, "per_day": 1 },
+    { "item": "exile_tinkers:divine_helmet", "count": 1, "copper": 750, "per_day": 1 },
+    { "item": "exile_tinkers:divine_chestplate", "count": 1, "copper": 980, "per_day": 1 },
+    { "item": "exile_tinkers:divine_leggings", "count": 1, "copper": 880, "per_day": 1 },
+    { "item": "exile_tinkers:divine_boots", "count": 1, "copper": 700, "per_day": 1 }
+  ],
+  "likes": [
+    "guard",
+    "smith"
+  ]
+}

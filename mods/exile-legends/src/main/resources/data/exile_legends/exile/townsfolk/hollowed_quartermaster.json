@@ -1,0 +1,29 @@
+{
+  "_comment": "The Hollowed's quartermaster (#3307): moves in once a character swears to the Hollowed. Sells war-banners, muster bells, and Bone/Athame/Wither/Duskrend/Shattercry Tinkers prefabs, gated per buyer by CoreStandings.stock (legends/core_factions/hollowed.json).",
+  "name": "Hollowed Quartermaster",
+  "order": 97,
+  "arrival": {
+    "kind": "core_faction",
+    "flag": "hollowed"
+  },
+  "room": "bedroom",
+  "goods": [],
+  "wares": [
+    { "item": "minecraft:black_banner", "count": 1, "copper": 15, "per_day": 4 },
+    { "item": "exile_tinkers:bone_helmet", "count": 1, "copper": 220, "per_day": 1 },
+    { "item": "exile_tinkers:bone_boots", "count": 1, "copper": 200, "per_day": 1 },
+    { "item": "minecraft:bell", "count": 1, "copper": 45, "per_day": 2 },
+    { "item": "exile_tinkers:bone_chestplate", "count": 1, "copper": 320, "per_day": 1 },
+    { "item": "exile_tinkers:bone_leggings", "count": 1, "copper": 280, "per_day": 1 },
+    { "item": "exile_tinkers:athame", "count": 1, "copper": 360, "per_day": 1 },
+    { "item": "exile_tinkers:wither_helmet", "count": 1, "copper": 460, "per_day": 1 },
+    { "item": "exile_tinkers:wither_chestplate", "count": 1, "copper": 620, "per_day": 1 },
+    { "item": "exile_tinkers:wither_leggings", "count": 1, "copper": 540, "per_day": 1 },
+    { "item": "exile_tinkers:wither_boots", "count": 1, "copper": 420, "per_day": 1 },
+    { "item": "exile_tinkers:duskrend", "count": 1, "copper": 920, "per_day": 1 },
+    { "item": "exile_tinkers:horn_of_the_shattercry", "count": 1, "copper": 960, "per_day": 1 }
+  ],
+  "likes": [
+    "smith"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "The Crown (Settlers): live without the Star. Seat Ashford; the realm ledger's kingdom in the Settling ring leads it. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112). Stock is empty until the faction's prefab gear is made.",
+  "_comment": "The Crown (Settlers): live without the Star. Seat Ashford; the realm ledger's kingdom in the Settling ring leads it. Ranks and powers: docs/factions.md \u00a7 Joining and ranks (#2112, #3307).",
   "ranks": [
     {
       "title": "exile_legends.core_faction.crown.rank1",
@@ -22,5 +22,20 @@
       "standing": 70
     }
   ],
-  "stock": []
+  "stock": [
+    { "item": "minecraft:white_banner", "rank": 1 },
+    { "item": "exile_tinkers:warrior_helmet", "rank": 1 },
+    { "item": "exile_tinkers:warrior_boots", "rank": 1 },
+    { "item": "minecraft:lantern", "rank": 2 },
+    { "item": "exile_tinkers:warrior_chestplate", "rank": 2 },
+    { "item": "exile_tinkers:warrior_leggings", "rank": 2 },
+    { "item": "exile_tinkers:heavy_helmet", "rank": 3 },
+    { "item": "exile_tinkers:heavy_chestplate", "rank": 3 },
+    { "item": "exile_tinkers:heavy_leggings", "rank": 3 },
+    { "item": "exile_tinkers:heavy_boots", "rank": 3 },
+    { "item": "exile_tinkers:divine_helmet", "rank": 4 },
+    { "item": "exile_tinkers:divine_chestplate", "rank": 4 },
+    { "item": "exile_tinkers:divine_leggings", "rank": 4 },
+    { "item": "exile_tinkers:divine_boots", "rank": 4 }
+  ]
 }

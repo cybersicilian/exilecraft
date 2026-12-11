@@ -12522,3 +12522,16 @@ data room in `room_types.json` with one verb through the room-verb table (#3198)
   dispatches (`RealmRumours.mailCell`); `ringer_books` (3) delivers daily sealed copies of unheard `story.page`
   records (`RealmRumours.mailRingerBook`, ready to include Maserrinth's books `#1964`); `ringer` (4) removes the reach
   cap on Vigil cell dispatches.
+
+## Core faction quartermasters and per-buyer shop gate (2026-12-11, #3307, agent defaults)
+
+- **One shop, per-buyer ware gate.** `TownShop.hideWareWhen(WareGate)` filters specialist wares per buyer without
+  adding a second shop. `CoreFactionHooks` hooks it for `exile_legends:<id>_quartermaster` specialists against
+  `CoreStandings.stock(character, faction)`, hiding rank-gated wares from buyerless stalls (`customer == null`) and
+  from buyers whose held rank is too low.
+- **Arrival kind `core_faction`.** Each quartermaster moves into a town once any character holds rank 1+ with that
+  faction (`SpecialistArrivals.registerKind("core_faction", ...)`).
+- **Existing Tinkers prefabs (Rule 1).** Rather than duplicate armor sets, each core faction's `stock` maps its four
+  ranks onto existing `exile_tinkers` Tinkers prefabs plus faction non-gear supplies (Crown: banners, lanterns,
+  Warrior/Heavy/Divine; Starwatch: spyglasses, clocks, Robe/Moonweave/Silkweave; Hollowed: black banners, bells,
+  Bone/Athame/Wither/Duskrend/Shattercry; Vigil: candles, cipher books, bells, Bogshade/Ghostveil/Bloomwrap/Ghost/Dread).

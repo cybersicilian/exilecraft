@@ -2,6 +2,9 @@ package com.cybersicilian.exile_legends.factions;
 
 import com.cybersicilian.exile.rules.order.CoreFaction;
 import com.cybersicilian.exile.rules.story.Reward;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.ExileLegends;
@@ -10,6 +13,7 @@ import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -137,6 +141,34 @@ public final class CoreFactionGameTest {
         }
 
         MockPlayers.leave(player);
+        h.succeed();
+    }
+
+    /** #3307: a Friend of the Crown sees rank-1 quartermaster goods and not rank-2 ones; Warden opens rank-2 goods. */
+    @GameTest(template = "empty")
+    public static void aFriendOfTheCrownSeesRankOneQuartermasterGoodsOnly(GameTestHelper h) {
+        SettlementData.Town town = SettlementData.get(h.getLevel().getServer())
+                .found(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)), "AshfordKeep");
+        Townsperson qm = new Townsperson(UUID.randomUUID(), "exile_legends:crown_quartermaster");
+        town.settlement.people.add(qm);
+
+        ServerPlayer buyer = MockPlayers.join(h, "crown_buyer");
+        if (!TownShop.open(h.getLevel(), qm.id, buyer).offers().isEmpty()) {
+            h.fail("an unranked visitor should see no rank-gated Crown quartermaster wares"); return;
+        }
+        CoreFactionHooks.title(buyer, "crown", Reward.Title.Rank.FRIEND);
+        var rank1 = TownShop.open(h.getLevel(), qm.id, buyer).offers();
+        boolean hasBanner = rank1.stream().anyMatch(o -> o.getResult().is(Items.WHITE_BANNER));
+        boolean hasLantern = rank1.stream().anyMatch(o -> o.getResult().is(Items.LANTERN));
+        if (!hasBanner || hasLantern) {
+            h.fail("Friend of the Crown should see rank-1 wares (white_banner) and not rank-2 (lantern)"); return;
+        }
+        CoreFactionHooks.title(buyer, "crown", Reward.Title.Rank.WARDEN);
+        var rank2 = TownShop.open(h.getLevel(), qm.id, buyer).offers();
+        if (rank2.stream().noneMatch(o -> o.getResult().is(Items.LANTERN))) {
+            h.fail("Warden of a Road should unlock rank-2 wares (lantern)"); return;
+        }
+        MockPlayers.leave(buyer);
         h.succeed();
     }
 }

@@ -3,6 +3,11 @@ package com.cybersicilian.exile_legends.factions;
 import com.cybersicilian.exile.rules.order.CoreFaction;
 import com.cybersicilian.exile.rules.order.CoreStandings;
 import com.cybersicilian.exile.rules.story.Reward;
+import com.cybersicilian.exile_commons.resident.ResidentDefinition;
+import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -13,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -35,11 +41,12 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * The core factions in the world (#2112, #3306, docs/factions.md § Joining and ranks): loads {@link CoreFactions},
- * swears a character to a faction locked to towns (the Hollowed), lets its bands spare the sworn ({@link #sworn}, read
- * by {@link FactionHooks}'s kin rule), takes standing from a sworn character who kills one of their own, gives an order
- * line's titles their rank and standing ({@link #title}), checks rank powers ({@link #has}), rallies and enlists
- * Hollowed bands for Raider/Captain/Warlord's Hand, delivers Starwatch and Vigil dispatches by letter, and writes each
+ * The core factions in the world (#2112, #3306, #3307, docs/factions.md § Joining and ranks): loads
+ * {@link CoreFactions}, swears a character to a faction locked to towns (the Hollowed), lets its bands spare the sworn
+ * ({@link #sworn}, read by {@link FactionHooks}'s kin rule), takes standing from a sworn character who kills one of
+ * their own, gives an order line's titles their rank and standing ({@link #title}), checks rank powers ({@link #has}),
+ * rallies and enlists Hollowed bands for Raider/Captain/Warlord's Hand, delivers Starwatch and Vigil dispatches by
+ * letter, gates each faction quartermaster's wares in {@link TownShop} by the buyer's held rank, and writes each
  * standing and rank in the Ledger's Diary.
  *
  * <p>Swearing, until the Hollow Spire stands: sneak and use a member of the people with an empty hand while kin of them
@@ -68,6 +75,8 @@ public final class CoreFactionHooks {
             RINGER = "ringer";
 
     private static final String KEY = "exile_legends.core_faction.";
+    private static final String QM_PREFIX = "exile_legends:";
+    private static final String QM_SUFFIX = "_quartermaster";
     private static final String MAIL_RUMOUR_DAY = "exile_legends.mail_rumour_day";
     private static final String MAIL_CELL_DAY = "exile_legends.mail_cell_day";
     private static final String MAIL_RINGER_DAY = "exile_legends.mail_ringer_day";
@@ -84,6 +93,8 @@ public final class CoreFactionHooks {
         game.addListener(CoreFactionHooks::onDeath);
         game.addListener(CoreFactionHooks::onDamage);
         game.addListener(CoreFactionHooks::onTick);
+        SpecialistArrivals.registerKind("core_faction", CoreFactionHooks::quartermasterNeed);
+        TownShop.hideWareWhen(CoreFactionHooks::hideQuartermasterWare);
         LedgerNotes.source(CoreFactionHooks::notes);
     }
 
@@ -318,6 +329,46 @@ public final class CoreFactionHooks {
                 data.putLong(MAIL_RINGER_DAY, today);
             }
         }
+    }
+
+    // --- quartermasters (#3307) ---
+
+    /** The core faction whose quartermaster {@code person} is ({@code exile_legends:<id>_quartermaster}), if any. */
+    static Optional<CoreFaction> quartermasterOf(Townsperson person) {
+        String id = person.specialist;
+        if (id == null || !id.startsWith(QM_PREFIX) || !id.endsWith(QM_SUFFIX)) return Optional.empty();
+        String coreId = id.substring(QM_PREFIX.length(), id.length() - QM_SUFFIX.length());
+        return CoreFactions.INSTANCE.get(coreId);
+    }
+
+    /** Arrival kind {@code core_faction}: ready once any character holds rank 1+ with the named core faction. */
+    static SpecialistArrivals.Need quartermasterNeed(ServerLevel level, SettlementData.Town town,
+                                                     ResidentDefinition.Arrival arrival) {
+        Optional<CoreFaction> f = arrival.flag().flatMap(CoreFactions.INSTANCE::get);
+        if (f.isEmpty()) {
+            return new SpecialistArrivals.Need(Component.translatable("exile_legends.arrival.core_faction_missing",
+                    arrival.flag().orElse("?")), false);
+        }
+        CoreStandings rules = CoreStandingData.get(level.getServer()).rules();
+        boolean met = rules.entries().stream()
+                .anyMatch(r -> r.faction().equals(f.get().id()) && rules.rank(r.character(), f.get()) >= 1);
+        return new SpecialistArrivals.Need(Component.translatable("exile_legends.arrival.core_faction", name(f.get())), met);
+    }
+
+    /**
+     * Per-buyer gate for {@link TownShop}: hides any core-faction quartermaster ware listed in the faction's
+     * {@code stock} unless {@code customer} holds the rank that opens it ({@link CoreStandings#stock}).
+     */
+    static boolean hideQuartermasterWare(ServerLevel level, SettlementData.Town town, Townsperson person,
+                                         @Nullable Player customer, ResidentDefinition.Ware ware) {
+        Optional<CoreFaction> core = quartermasterOf(person);
+        if (core.isEmpty()) return false;
+        String itemId = ware.item().toString();
+        boolean rankGated = core.get().stock().stream().anyMatch(s -> s.item().equals(itemId));
+        if (!rankGated) return false;
+        if (customer == null) return true;
+        List<String> open = CoreStandingData.get(level.getServer()).rules().stock(Characters.id(customer), core.get());
+        return !open.contains(itemId);
     }
 
     // --- the Ledger ---
