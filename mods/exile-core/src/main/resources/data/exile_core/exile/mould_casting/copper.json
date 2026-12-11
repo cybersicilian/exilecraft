@@ -48,6 +48,16 @@
       "result": {
         "tag": "c:ingots/tin"
       }
+    },
+    {
+      "mould": "exile_core:jewel_band_mould",
+      "fluid": "#c:molten_copper",
+      "amount": 90,
+      "cool_ticks": 300,
+      "result": {
+        "item": "exile_tinkers:jewel_band",
+        "material": "tconstruct:copper"
+      }
     }
   ]
 }

@@ -26,7 +26,7 @@ ARMS = ["sword", "hand_axe"]   # a war dead's arms; both MWW (head, then two woo
 KEEPSAKES = ["minecraft:heart_pottery_sherd", "minecraft:friend_pottery_sherd", "minecraft:mourner_pottery_sherd",
              "minecraft:heartbreak_pottery_sherd", "minecraft:skull_pottery_sherd", "minecraft:candle"]
 # An heirloom by its realm form (Artifact.Form); the blade is built per act below. Named in code by its title.
-REGALIA = {"crown": "simplehats:crown", "ring": "exile_legends:betrothal_ring", "relic": "supplementaries:goblet",
+REGALIA = {"crown": "simplehats:crown", "ring": "exile_tinkers:ring", "relic": "supplementaries:goblet",
            "banner": "minecraft:white_banner"}
 
 

@@ -1,0 +1,9 @@
+{
+  "output": "exile_tinkers:pendant",
+  "parts": [
+    "exile_tinkers:jewel_chain",
+    "exile_tinkers:jewel_setting"
+  ],
+  "settings": 1,
+  "act": 2
+}

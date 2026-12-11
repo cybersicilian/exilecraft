@@ -1,0 +1,11 @@
+{
+  "output": "exile_tinkers:circlet",
+  "parts": [
+    "exile_tinkers:jewel_band",
+    "exile_tinkers:jewel_setting",
+    "exile_tinkers:jewel_setting",
+    "exile_tinkers:jewel_setting"
+  ],
+  "settings": 3,
+  "act": 4
+}

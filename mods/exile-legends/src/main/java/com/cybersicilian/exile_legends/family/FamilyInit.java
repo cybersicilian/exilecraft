@@ -20,21 +20,15 @@ public final class FamilyInit {
 
     /**
      * Any ring in this tag asks a devoted townsperson to marry you. Rings belong to Gemcutting and Jewelry (#684):
-     * the jewel ring (band and set gem on the assembly bench) joins the tag, and the stand-in below goes when it lands.
+     * {@code exile_tinkers:ring} (band and set gem on the assembly bench) is in {@link #PROPOSAL_RINGS}.
      */
     public static final TagKey<Item> PROPOSAL_RINGS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "proposal_rings"));
-
-    /** Stand-in until the jewel ring exists (#684): gold and an amethyst shard. */
-    public static final DeferredItem<Item> RING = ITEMS.registerSimpleItem("betrothal_ring", new Item.Properties().stacksTo(1));
 
     private FamilyInit() {}
 
     public static void init(IEventBus modBus) {
         ITEMS.register(modBus);
-        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(RING.get());
-        });
         TownEvents.register(FamilyHooks.INSTANCE);
         // A townsperson's regard for the player they married never fades (#682).
         com.cybersicilian.exile_commons.town.Relationship.bond = (person, player) -> com.cybersicilian.exile_legends.folk.Towns

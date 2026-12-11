@@ -90,6 +90,7 @@ public final class PotteryRegistry {
     public static final DeferredBlock<MouldBlock> AXE_HEAD_MOULD = BLOCKS.registerBlock("axe_head_mould", MouldBlock::new, fired().noLootTable());
     public static final DeferredBlock<MouldBlock> BLADE_MOULD = BLOCKS.registerBlock("blade_mould", MouldBlock::new, fired().noLootTable());
     public static final DeferredBlock<MouldBlock> INGOT_MOULD = BLOCKS.registerBlock("ingot_mould", MouldBlock::new, fired().noLootTable());
+    public static final DeferredBlock<MouldBlock> JEWEL_BAND_MOULD = BLOCKS.registerBlock("jewel_band_mould", MouldBlock::new, fired().noLootTable());
 
     /** The built kiln's door (Act 1, iron hinges): docs/progression/vanilla-rework.md, section 1. */
     public static final DeferredBlock<KilnHatchBlock> KILN_HATCH = BLOCKS.registerBlock("kiln_hatch",
@@ -116,7 +117,8 @@ public final class PotteryRegistry {
             () -> BlockEntityType.Builder.of(KilnHatchBlockEntity::new, KILN_HATCH.get()).build(null));
     public static final Supplier<BlockEntityType<MouldBlockEntity>> MOULD_BE = BLOCK_ENTITIES.register("mould",
             () -> BlockEntityType.Builder.of(MouldBlockEntity::new,
-                    PICK_HEAD_MOULD.get(), AXE_HEAD_MOULD.get(), BLADE_MOULD.get(), INGOT_MOULD.get()).build(null));
+                    PICK_HEAD_MOULD.get(), AXE_HEAD_MOULD.get(), BLADE_MOULD.get(), INGOT_MOULD.get(),
+                    JEWEL_BAND_MOULD.get()).build(null));
 
     // --- items: unfired forms (what the clay forming table makes) ---
     public static final DeferredItem<Item> UNFIRED_BOWL = unfired("unfired_bowl");
@@ -134,6 +136,7 @@ public final class PotteryRegistry {
     public static final DeferredItem<Item> UNFIRED_AXE_HEAD_MOULD = unfired("unfired_axe_head_mould");
     public static final DeferredItem<Item> UNFIRED_BLADE_MOULD = unfired("unfired_blade_mould");
     public static final DeferredItem<Item> UNFIRED_INGOT_MOULD = unfired("unfired_ingot_mould");
+    public static final DeferredItem<Item> UNFIRED_JEWEL_BAND_MOULD = unfired("unfired_jewel_band_mould");
 
     private static DeferredItem<Item> unfired(String name) {
         return ITEMS.registerSimpleItem(name, new Item.Properties().stacksTo(16));
@@ -150,6 +153,7 @@ public final class PotteryRegistry {
     public static final DeferredItem<BlockItem> AXE_HEAD_MOULD_ITEM = ITEMS.registerSimpleBlockItem(AXE_HEAD_MOULD);
     public static final DeferredItem<BlockItem> BLADE_MOULD_ITEM = ITEMS.registerSimpleBlockItem(BLADE_MOULD);
     public static final DeferredItem<BlockItem> INGOT_MOULD_ITEM = ITEMS.registerSimpleBlockItem(INGOT_MOULD);
+    public static final DeferredItem<BlockItem> JEWEL_BAND_MOULD_ITEM = ITEMS.registerSimpleBlockItem(JEWEL_BAND_MOULD);
     public static final DeferredItem<BlockItem> CHARCOAL_PILE_ITEM = ITEMS.registerSimpleBlockItem(CHARCOAL_PILE);
     public static final DeferredItem<BlockItem> KILN_HATCH_ITEM = ITEMS.registerSimpleBlockItem(KILN_HATCH);
 

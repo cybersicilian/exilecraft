@@ -10245,5 +10245,8 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "Make the netherite spell book, the last and largest.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "A netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "block.exile_core.jewel_band_mould": "Jewel Band Mould",
+  "item.exile_core.jewel_band_mould": "Jewel Band Mould",
+  "item.exile_core.unfired_jewel_band_mould": "Unfired Jewel Band Mould"
 }

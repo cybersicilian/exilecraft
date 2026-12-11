@@ -2156,7 +2156,7 @@ exile_legends,exile_legends:notice_board,Notice Board,block,0,"Planks, paper and
 exile_legends,exile_legends:coffin,Coffin,block,0,Planks,,,,keep,none,,Burial: the dead rest and their shade stays quiet (#682)
 exile_legends,exile_legends:headstone,Headstone,block,0,Stone bricks and cobblestone,,,,keep,none,,Marks a grave (GRAVE and TOMB rooms) (#682)
 exile_legends,exile_legends:rat_trap,Rat Trap,block,1,"Iron nuggets, string and wooden slabs",,,,keep,none,,Catches vermin at the stores (#177; the recipe is a placeholder) (#682)
-exile_legends,exile_legends:betrothal_ring,Betrothal Ring,item,2,A gold ingot and an amethyst shard,,,,keep,none,,verb: used in hand (code); Marriage to a townsperson (#674) (#682)
+exile_legends,exile_legends:betrothal_ring,Betrothal Ring,item,-,Cut: stand-in retired when the jewel ring landed (#684),,,,cut,none,exile_tinkers:ring,Replaced by exile_tinkers:ring in #exile_legends:proposal_rings (#674 #684)
 exile_legends,exile_legends:raider_trophy,Raider Trophy,item,1,Dropped by raid leaders,,,,keep,none,,"verb: given by code: the raid's trophy; A beaten raid's proof, hung in town (#682)"
 exile_legends,exile_legends:wet_stone,Wet Stone,block,0,"World generation, y 8 to 56",,,,keep,none,,"Damp stone around seeps (gen_ores row, only with Exile Legends) (#682)"
 exile_legends,exile_legends:seep,Seep,block,0,World generation,,,,keep,none,,Water that floods a tunnel dug into it (#177) (#682)
