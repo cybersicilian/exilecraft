@@ -41,7 +41,8 @@ public record AtlasContents(List<Sheet> maps, int scale) {
         }
 
         public boolean covers(String dim, double bx, double bz) {
-            return dimension.equals(dim) && Math.abs(bx - x) < half() && Math.abs(bz - z) < half();
+            return dimension.equals(dim) && bx >= x - half() && bx < x + half()
+                    && bz >= z - half() && bz < z + half();
         }
     }
 

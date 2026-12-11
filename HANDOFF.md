@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 20:50 MST, by claude-code: Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 21:35 MST, by codex-mcp-client: Fix atlas sheet edge coverage and sync carried atlas sheets for the Ledger (#520). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-10 atlas continuity (#520, open):** Atlas sheet coverage now uses half-open boundaries so adjacent sheets cover their common edge once, and the carried atlas sends distant sheets to the Ledger even from its inventory or Curios slot. A boundary regression test is written; neither it nor the Java changes were compiled. Dev-client acceptance and per-pixel saved survey detail remain open on #520. The game-slot guard refused status because this sandbox cannot inspect processes.
 
 **2026-12-11 endgame mods (Ian):** Draconic Evolution 1.21.1-3.1.4.633 (with Brandon's Core, CodeChicken Lib) and Re:Avaritia 1.4.5 are in `pack/mods` (packwiz, commit 2a7da7ae) and placed in a new `endgame` family: DE at Acts 8-10 (End draconium only, fusion crafting, Energy Core, Chaos Guardian as an optional Act 9 hunt, the reactor at 10; its gear cut), Re:Avaritia's compressor makes the 40 pack metals' singularities (#1114) and its catalyst is the Starseed, fused at a chaotic core; the rest cut. MC Endgame is Fabric only: its loop is being rebuilt as **Haunts** on our delves, with DCSS-style set pieces (Ian, card and chat). Data, ledger, recipe rules, advancements and map written; nothing booted or built. Calls: `docs/progression/design-calls-endgame-1211.md`; check #3247; build #3240-#3246.
 
@@ -245,7 +247,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-10 21:35 MST** · codex-mcp-client · `h-068dd2` — Fix atlas sheet edge coverage and sync carried atlas sheets for the Ledger (#520). **Next:** Implement persistent per-pixel survey detail and verify map ink, atlas continuation, minimap and shared skill redraw in a dev client; run the new boundary test.
 - **2026-12-10 20:50 MST** · claude-code · `h-9f2e59` — Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). **Next:** Compile Core and try the mirror in a dev client (#2967), then worn-on-body rendering; regen.sh for ledger.json/master list; art #2071; Ian's calls #2968 (frame slots) and #2969 (placeholder implants).
+- **2026-12-10 20:31 MST** · claude-code · `h-c43eff` — #268: tools/textures/oritech_machines.py repaints the GeckoLib sheets of the six Act 7 machines, the refinery module and five generators in brass, cast iron, steel, iron, glass, copper and amber lamps (models and animations unchanged); six machines register g… **Next:** Boot a dev client (game slot) and look at the Act 7 machines working (animation and glow); add the remaining GeckoLib machines to MACHINES in oritech_machines.py; cables and pipes need a flat-texture…
+- **2026-12-10 20:28 MST** · me · `h-1bdbdc` — Audited #265: existing perk-granted Curios slots and GameTests are present; dev-world verification remains. **Next:** Run KindSlotGameTest and verify perk unlock, item filtering and slot presentation in a dev world when game-slot process inspection works; close #265 only after acceptance.
+- **2026-12-10 20:20 MST** · claude-code · `h-fee3da` — #300 forging feel pass, done headless. **Next:** Play check of forging in a client: the #300 line on #2489. **Issues:** closed #300.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -112,7 +112,7 @@ public final class AtlasTicker {
             }
         }
         if (player.tickCount % 10 == 3) {
-            sendHeld(player, level, dim);
+            sendAtlas(player, level, dim, atlas);
         }
         if (player.tickCount % 20 == 13) {
             gather(player, atlas);
@@ -154,23 +154,19 @@ public final class AtlasTicker {
         }
     }
 
-    /** Maps a held (open) atlas sends each pass, nearest first, so a big atlas fills in over a few seconds. */
+    /** Maps a carried atlas sends each pass, nearest first, so a big atlas fills in over a few seconds. */
     private static final int READING_BUDGET = 8;
     /** Maps a pass looks at (letters and compares) at most: a 512-map atlas comes round in about 16 seconds. */
     private static final int VISITS = 16;
 
     /**
-     * While an atlas is in hand (open or about to be), every map it holds in this dimension goes to the client, not
-     * only those round you, lettered first: the atlas screen shows them all. Maps not yet sent go first, nearest
+     * Every map in the carried atlas in this dimension goes to the client, not only those round you: the Ledger page
+     * can show distant maps even when the atlas is in its Curios slot. Maps not yet sent go first, nearest
      * first; then a pass takes the next few in turn, for what changed.
      */
-    private static void sendHeld(ServerPlayer player, ServerLevel level, String dim) {
-        ItemStack held = player.getMainHandItem().getItem() instanceof AtlasItem ? player.getMainHandItem() : player.getOffhandItem();
-        if (!(held.getItem() instanceof AtlasItem)) {
-            return;
-        }
+    private static void sendAtlas(ServerPlayer player, ServerLevel level, String dim, ItemStack atlas) {
         List<AtlasContents.Sheet> sheets = new ArrayList<>();
-        for (AtlasContents.Sheet s : AtlasItem.contents(held).maps()) {
+        for (AtlasContents.Sheet s : AtlasItem.contents(atlas).maps()) {
             if (s.dimension().equals(dim)) {
                 sheets.add(s);
             }
