@@ -68,6 +68,15 @@ public final class KnapGrid {
         return nicks(chips, pattern) < BREAK_AT;
     }
 
+    /**
+     * Whether the stone shows its crack: one nick short of {@link #BREAK_AT}, so the next chip the pattern keeps breaks
+     * it. The build-up a player can see before the break (#2677): the surface draws a crack and the strike that opens it
+     * sounds deeper.
+     */
+    public static boolean cracked(long chips, long pattern) {
+        return pattern != 0 && nicks(chips, pattern) == BREAK_AT - 1;
+    }
+
     /** Whether no chip outside the pattern is left (the piece may be nicked). */
     public static boolean done(long chips, long pattern) {
         return (chips & ~pattern) == 0;

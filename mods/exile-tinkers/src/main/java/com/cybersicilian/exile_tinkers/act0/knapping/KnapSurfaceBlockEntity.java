@@ -150,10 +150,18 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                 return false;
             }
             case CHIPPED -> {
+                boolean opened = !KnapGrid.cracked(chips, chosen.mask()) && KnapGrid.cracked(strike.chips(), chosen.mask());
                 chips = strike.chips();
                 play(look.getSoundType().getHitSound(), 0.7F, 0.9F + server.random.nextFloat() * 0.4F);
                 server.sendParticles(dust, cx, cy, cz, 5, 0.03, 0.02, 0.03, 0.05);
                 crack(server, dust, look, cx, cy, cz);
+                if (opened) {
+                    // One nick from breaking (#2677): a deep split through the stone and grit from its middle; the
+                    // renderer draws the crack across the bed until the piece is done or broken.
+                    play(look.getSoundType().getBreakSound(), 0.9F, 0.55F);
+                    server.sendParticles(dust, worldPosition.getX() + 0.5, cy, worldPosition.getZ() + 0.5, 10,
+                            0.2, 0.02, 0.2, 0.02);
+                }
                 sync();
             }
             case RUINED -> {

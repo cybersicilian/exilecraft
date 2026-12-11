@@ -79,6 +79,21 @@ class KnapGridTest {
     }
 
     @Test
+    void theStoneCracksOneNickBeforeItBreaks() {
+        assertFalse(KnapGrid.cracked(KnapGrid.FULL, BLADE));
+        assertFalse(KnapGrid.cracked(KnapGrid.FULL, 0L));
+        long chips = KnapGrid.FULL;
+        for (int y = 0; y < KnapGrid.BREAK_AT - 1; y++) {
+            assertFalse(KnapGrid.cracked(chips, BLADE));
+            chips = KnapGrid.strike(chips, BLADE, 3, y).chips();
+        }
+        assertTrue(KnapGrid.cracked(chips, BLADE));
+        // chips outside the pattern never crack it
+        assertFalse(KnapGrid.cracked(KnapGrid.remove(KnapGrid.FULL, 0, 0), BLADE));
+        assertEquals(KnapGrid.Outcome.RUINED, KnapGrid.strike(chips, BLADE, 4, 0).outcome());
+    }
+
+    @Test
     void theStoneBreaksAtTheSameNickAWhittledPieceSplits() {
         assertEquals(CarveGrid.SPLIT_AT, KnapGrid.BREAK_AT);
         long chips = KnapGrid.FULL;

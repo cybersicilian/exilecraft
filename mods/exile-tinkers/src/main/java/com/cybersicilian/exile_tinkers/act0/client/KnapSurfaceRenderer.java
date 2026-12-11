@@ -87,8 +87,12 @@ public class KnapSurfaceRenderer implements BlockEntityRenderer<KnapSurfaceBlock
 
         long mask = surface.patternMask();
         if (mask != 0) {
-            outline(pose, buffers.getBuffer(RenderType.lines()), mask, BED + CHIP + 0.004F,
-                    PixelCells.inkFor(surface.display()));
+            int ink = PixelCells.inkFor(surface.display());
+            VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+            outline(pose, lines, mask, BED + CHIP + 0.004F, ink);
+            if (KnapGrid.cracked(chips, mask)) {
+                crack(pose, lines, mask, BED + CHIP + 0.006F, ink);
+            }
         }
         if (surface.getLevel() != null) {
             TargetGhost.render(surface.target(), surface.headName(), surface.getBlockPos(), BED + CHIP, partialTick,
@@ -149,6 +153,26 @@ public class KnapSurfaceRenderer implements BlockEntityRenderer<KnapSurfaceBlock
         pose.translate(-0.5F, -0.5F, -0.5F);
         blocks.renderSingleBlock(look, pose, buffers, light, overlay);
         pose.popPose();
+    }
+
+    /**
+     * The crack a stone shows one nick before it breaks ({@link KnapGrid#cracked}, #2677): a jagged line across the
+     * stone from edge to edge, the same for the same head so it does not crawl from frame to frame.
+     */
+    private static void crack(PoseStack pose, VertexConsumer lines, long mask, float h, int ink) {
+        PoseStack.Pose last = pose.last();
+        long seed = mask * 0x9E3779B97F4A7C15L;
+        int steps = 6;
+        float x = 0.15F + ((seed >>> 8) & 0xFF) / 255.0F * 0.2F;
+        float z = 0.0F;
+        for (int i = 1; i <= steps; i++) {
+            float nz = (float) i / steps;
+            float jag = (((seed >>> (i * 7)) & 0x7F) / 127.0F - 0.5F) * 0.22F;
+            float nx = Math.max(0.05F, Math.min(0.95F, 0.25F + 0.5F * nz + jag));
+            PixelCells.line(lines, last, ink, x, h, z, nx, h, nz);
+            x = nx;
+            z = nz;
+        }
     }
 
     /** Lines along every edge between a kept cell and a struck one (or the grid's border). */
