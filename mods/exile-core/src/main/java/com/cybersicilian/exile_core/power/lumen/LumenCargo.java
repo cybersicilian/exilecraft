@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
  * so the server sends it once and the client draws it moving with no further packets.
  */
 public record LumenCargo(ItemStack item, FluidStack fluid, double from, long since) {
-    static LumenCargo ofItem(ItemStack stack, double at, long now) {
+    public static LumenCargo ofItem(ItemStack stack, double at, long now) {
         return new LumenCargo(stack, FluidStack.EMPTY, at, now);
     }
 

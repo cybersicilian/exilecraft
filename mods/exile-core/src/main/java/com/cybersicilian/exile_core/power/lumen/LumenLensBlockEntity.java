@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_core.power.lumen;
 
 import com.cybersicilian.exile.rules.belt.Lumen;
+import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -53,6 +55,8 @@ public class LumenLensBlockEntity extends BlockEntity {
     static final String DROPPED = "exile_core:lumen_dropped";
     /** Pull toward the channel's axis, per tick, of a carried creature's offset. */
     private static final double CENTRE = 0.25;
+    /** Lenses whose cargo is with the factory engine now (#3178): they hold still while loaded on their own. */
+    private static volatile Predicate<LumenLensBlockEntity> held = be -> false;
 
     private LumenPath path;
     private boolean retrace = true;
@@ -61,6 +65,8 @@ public class LumenLensBlockEntity extends BlockEntity {
     private long lastLit = -1;
     private Lumen.Phase phase = Lumen.Phase.OUT;
     private boolean reversed;
+    /** The emitter the beam's last shot came from (the fork's {@code BeamSinks.source()}); null when none was seen. */
+    private @Nullable BlockPos from;
     /** Set on load: the beam gets its 2-second warning to land again before a reloaded lumen goes out. */
     private boolean waking = true;
     private final List<LumenCargo> cargo = new ArrayList<>();
@@ -89,7 +95,36 @@ public class LumenLensBlockEntity extends BlockEntity {
         return cargo;
     }
 
-    Direction facing() {
+    /** The emitter the beam's last shot came from, or null (#3178: the factory engine bills the lumen to its store). */
+    public @Nullable BlockPos beamFrom() {
+        return from;
+    }
+
+    /** The tick the beam last lit the lens (negative: never). */
+    public long lastLit() {
+        return lastLit;
+    }
+
+    /**
+     * Installs the test of whether a lens holds still (#3178): Exile Compat's {@code ManifoldLumens} holds a lens whose
+     * cargo went with a Manifold line, so nothing runs in two places. Server side only.
+     */
+    public static void holdWith(Predicate<LumenLensBlockEntity> test) {
+        held = test;
+    }
+
+    /**
+     * The factory engine's cargo back on the lens (#3178): what was in transit is replaced by {@code back}. A lit lens gets
+     * the beam's 2-second warning afresh, as on a load.
+     */
+    public void putBack(List<LumenCargo> back) {
+        cargo.clear();
+        for (LumenCargo c : back) if (cargo.size() < MAX_CARGO) cargo.add(c);
+        waking = true;
+        sync();
+    }
+
+    public Direction facing() {
         return getBlockState().getValue(LumenLens.FACING);
     }
 
@@ -97,6 +132,8 @@ public class LumenLensBlockEntity extends BlockEntity {
     long take(long fe, long now) {
         landed = now;
         shot = fe;
+        BlockPos source = BeamCharge.source();
+        if (source != null) from = source;
         return fe >= Lumen.BEAM_FE_PER_TICK ? Lumen.BEAM_FE_PER_TICK : 0;
     }
 
@@ -118,6 +155,7 @@ public class LumenLensBlockEntity extends BlockEntity {
     }
 
     private void tick(Level level, BlockPos pos) {
+        if (held.test(this)) return; // its cargo is with the factory engine (#3178)
         long now = level.getGameTime();
         if (waking) {
             waking = false;
@@ -338,7 +376,7 @@ public class LumenLensBlockEntity extends BlockEntity {
 
     /** Whether the sides may feed it now: lit, running outward, with a lumen, and room at the lens. */
     private boolean feeds() {
-        return level != null && phase == Lumen.Phase.LIT && !reversed && !path.isEmpty() && cargo.size() < MAX_CARGO
+        return level != null && !held.test(this) && phase == Lumen.Phase.LIT && !reversed && !path.isEmpty() && cargo.size() < MAX_CARGO
                 && clear(0, level.getGameTime());
     }
 
@@ -379,6 +417,7 @@ public class LumenLensBlockEntity extends BlockEntity {
         tag.putLong("LastLit", lastLit);
         tag.putInt("Phase", phase.ordinal());
         tag.putBoolean("Reversed", reversed);
+        if (from != null) tag.putLong("From", from.asLong());
         ListTag list = new ListTag();
         for (LumenCargo c : cargo) list.add(c.save(registries));
         tag.put("Cargo", list);
@@ -393,6 +432,7 @@ public class LumenLensBlockEntity extends BlockEntity {
         Lumen.Phase[] phases = Lumen.Phase.values();
         phase = phases[Math.floorMod(tag.getInt("Phase"), phases.length)];
         reversed = tag.getBoolean("Reversed");
+        from = tag.contains("From") ? BlockPos.of(tag.getLong("From")) : null;
         cargo.clear();
         for (Tag t : tag.getList("Cargo", Tag.TAG_COMPOUND)) {
             LumenCargo c = LumenCargo.load((CompoundTag) t, registries);

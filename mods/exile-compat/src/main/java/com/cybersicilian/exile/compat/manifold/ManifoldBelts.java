@@ -53,7 +53,7 @@ import java.util.function.Predicate;
  * full speed, and the line's energy store at the pulley (a wire's network touching it), from which it draws unattended;
  * with no energy store there it stays here, held as it stood. A belt run by the beam pulley (#2386) goes as its
  * {@code beam} drive, drawing from the line's energy store at the emitter its last shot came from; with none there (or
- * no shot seen) it stays here as it stood. The Lumen adds its own here when its block lands.
+ * no shot seen) it stays here as it stood. A Lumen Lens goes as the engine's {@code lens} drive ({@link ManifoldLumens}, #3178).
  *
  * <p>#2626: every belt seen (loaded or frozen) is a {@link LineBelts.Link} between the places at its two ends, so the
  * lines a belt joins are one line and it goes with them; an empty belt goes with its head store's good; a handed belt
@@ -85,6 +85,7 @@ public final class ManifoldBelts implements LineBelts.Gauge {
         if (installed) return;
         installed = true;
         LineBelts.install(new ManifoldBelts());
+        ManifoldLumens.install();
         BeltHolds.install(b -> {
             ManifoldBeltsData d = data();
             return d != null && b.getLevel() != null && d.handed.containsKey(GlobalPos.of(b.getLevel().dimension(), b.getBlockPos()));
@@ -153,13 +154,18 @@ public final class ManifoldBelts implements LineBelts.Gauge {
      * {@code SPACING}). A stack closer than that joins the one ahead, so the count is kept.
      */
     static List<FactoryBelt.Parcel> spaced(List<FactoryBelt.Parcel> carried, int length) {
+        return spaced(carried, length, 1);
+    }
+
+    /** {@link #spaced} with the drive's own gap between stacks (a lumen's is shorter, {@code Drive::spacing}). */
+    static List<FactoryBelt.Parcel> spaced(List<FactoryBelt.Parcel> carried, int length, double gap) {
         List<FactoryBelt.Parcel> sorted = new ArrayList<>(carried);
         sorted.sort(Comparator.comparingDouble((FactoryBelt.Parcel p) -> p.at).reversed());
         List<FactoryBelt.Parcel> out = new ArrayList<>();
         for (FactoryBelt.Parcel p : sorted) {
             FactoryBelt.Parcel ahead = out.isEmpty() ? null : out.getLast();
             double at = Math.min(p.at, length);
-            if (ahead != null && at > ahead.at - 1) at = ahead.at - 1;
+            if (ahead != null && at > ahead.at - gap) at = ahead.at - gap;
             if (ahead != null && at < 0) ahead.count += p.count;
             else out.add(new FactoryBelt.Parcel(p.count, at));
         }
@@ -192,10 +198,12 @@ public final class ManifoldBelts implements LineBelts.Gauge {
             d.handed.put(f.controller(), lineId);
             d.setDirty();
         }
+        ManifoldLumens.measure(lineId, dim, line, stores, loaded);
     }
 
     @Override
     public void release(String lineId) {
+        ManifoldLumens.release(lineId);
         ManifoldBeltsData d = data();
         if (d != null && d.handed.values().removeIf(lineId::equals)) d.setDirty();
     }
@@ -219,6 +227,7 @@ public final class ManifoldBelts implements LineBelts.Gauge {
             }
             out.add(new LineBelts.Link(beside(at.dimension(), e.getValue().head()), beside(at.dimension(), e.getValue().tail())));
         }
+        out.addAll(ManifoldLumens.links());
         return out;
     }
 
@@ -269,7 +278,11 @@ public final class ManifoldBelts implements LineBelts.Gauge {
         ManifoldBeltsData d = data();
         if (server == null || d == null) return;
         for (FactoryBelt belt : taken.belts) {
-            if (belt.drive == null || belt.drive.isLens() || belt.id == null || !belt.id.startsWith(PREFIX)) continue;
+            if (belt.drive != null && belt.drive.isLens()) {
+                ManifoldLumens.restore(belt, taken);
+                continue;
+            }
+            if (belt.drive == null || belt.id == null || !belt.id.startsWith(PREFIX)) continue;
             int at = belt.id.lastIndexOf('@'), colon = belt.id.lastIndexOf(':');
             if (at < 0 || colon < at) continue;
             ResourceLocation dim = ResourceLocation.tryParse(belt.id.substring(PREFIX.length(), at));

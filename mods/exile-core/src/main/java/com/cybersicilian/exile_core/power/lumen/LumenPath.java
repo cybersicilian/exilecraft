@@ -117,6 +117,13 @@ public final class LumenPath {
         return cells.size();
     }
 
+    /** How many times a mirror turns the lumen (the engine's {@code hops}, #3178). */
+    public int turns() {
+        int n = 0;
+        for (int i = 1; i < cells.size(); i++) if (dir(i) != dir(i - 1)) n++;
+        return n;
+    }
+
     public boolean isEmpty() {
         return cells.isEmpty();
     }
