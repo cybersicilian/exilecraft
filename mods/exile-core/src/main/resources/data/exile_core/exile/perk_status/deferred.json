@@ -304,7 +304,7 @@
   "spellshock.return_to_sender": "a spell bolt's near miss needs a spell-projectile tag and an impact hook (#1837)",
   "deep_breaths.smoke_sight": "seeing through smoke is client rendering (fog and smoke particles) (#1837)",
   "deep_breaths.fan_it_out": "smoke and gas aren't blocks or entities a swing can move; needs a gas cloud to push (#1837)",
-  "jumping.ledge_vault": "ParCool's vault already opens from Agility's Vault; one perk per action until Ian rules either-perk or re-aims it (#1837)",
-  "jumping.wall_kick": "ParCool's wall jump already opens from Agility's Kick Off; one perk per action until Ian rules either-perk or re-aims it (#1837)",
+  "jumping.ledge_vault": "ParCool's vault already opens from Agility's Vault; one perk per action until Ian rules (#3334)",
+  "jumping.wall_kick": "ParCool's wall jump already opens from Agility's Kick Off; one perk per action until Ian rules (#3334)",
   "sprinting.corner": "turning without losing a sprint is client movement ParCool doesn't offer (#1837)"
 }
