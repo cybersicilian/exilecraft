@@ -1,0 +1,30 @@
+# Performance
+
+Status page for one system (Ian, 2026-12-11: one lane per system, aimed at 100%). Design and measurements live in
+[performance.md](../performance.md) (graphics profiles, the perf.json tour, results, chunk generation) and
+[memory-budget.md](../memory-budget.md) (the 8 GB budget and what keeps the pack inside it). Calls are in
+DESIGN-CALLS § "Performance defaults" and § "The 8 GB client budget". The roadmap rows are
+`docs/progression/plan-100.csv` (Kind=System, Item "Performance").
+
+## What the system is
+
+The pack runs at #36's budget (60 fps with shaders, 90 without, at 12 chunks, on a mid-range laptop) inside 8 GB of
+heap for client and integrated server together. Players pick one graphics profile (Auto, Low to Ultra; Exile Core
+`client/perf/`, rules in `libs/exile-rules/.../rules/perf/`). The pack's optimization mods (ModernFix, FerriteCore,
+Lithium, Sodium, EntityCulling, ImmediatelyFast, MoreCulling, Cull Leaves) carry pinned configs. Our own code is
+held to the same budget: costs found by JFR passes are fixed in the mod that owns them. Exile Lens's `perf.json` and
+`memory.json` tours, `tools/perf/jfr_hot.py` and the block-state census are how it is measured.
+
+## 100% means
+
+| # | Outcome (checkable) | Status |
+| --- | --- | --- |
+| 1 | Graphics profiles: Auto detection, fps step-down, pins, Video Settings page, `/graphics` | Done in code (performance.md "Graphics profiles"); seen in game in the 30 Nov runs |
+| 2 | Memory: the client and integrated server fit 8 GB, live set under 5 GB, recorded in memory-budget.md | Measured 29-30 Nov (4.1 GB fresh, played saves #1358); a rerun on current main under `-Xmx8G` waits on Ian's build (plan row "Your build") |
+| 3 | FPS: perf.json with JFR on current main against the bd1bc15d baseline, table in performance.md | Waits on Ian's build (#3091) |
+| 4 | Known client costs fixed: Ledger catalogue off the client thread (#3074), townsfolk/bench/HUD render costs (#1880), Every Compat precompute (#2866), Amendments wall lantern heap (#2873), DH under the act fog (#3153) | Antigravity lane (plan rows) |
+| 5 | Punchy's resource reload stops parsing every model JSON (a 30 s frame on 9 Dec) | Open, #3079: a mixin into Punchy's `ResourcePackGeoRegistry`; needs a build to check |
+| 6 | Optimization-mod choices settled (#1397): Cull Leaves, Clumps, EntityCulling vehicle tick whitelist, Weather2 storm density | Cull Leaves settled (DESIGN-CALLS: one leaf culler); Clumps and the whitelist: see below; Weather2 density is Ian's call |
+| 7 | Asset weight (#2725): shockwave particle shrunk, GeckoLib keyframe thinning in the boss pipeline, boss skin size | Shockwave and thinning: this lane; boss skins 2048 vs 1024 is Ian's call |
+| 8 | Docs current: performance.md, memory-budget.md, this page | Current 2026-12-11 |
+| 9 | Compiled and seen in game | Waits on Ian's build |
