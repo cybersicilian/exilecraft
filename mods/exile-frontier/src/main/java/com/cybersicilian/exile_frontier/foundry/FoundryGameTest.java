@@ -241,7 +241,8 @@ public final class FoundryGameTest {
     }
 
     /**
-     * Gepetto sits by the library door on a new world, carrying his table, and that table loads and holds an atlas.
+     * Gepetto sits by the library door on a new world, his rag doll in his lap, carrying his table, and that table
+     * loads and holds an atlas.
      * The roll is checked only where the atlas and the table's other items exist (the full pack, not every dev run).
      */
     @GameTest(template = "empty", timeoutTicks = 100)
@@ -254,6 +255,8 @@ public final class FoundryGameTest {
                 "no Gepetto at " + at + ", but " + level.getBlockState(at));
         helper.assertTrue(level.getBlockEntity(at) instanceof com.cybersicilian.exile_frontier.corpse.LootedCorpseBlockEntity
                 corpse && WakeLibrary.DOOR_CORPSE.equals(corpse.lootTable()), "Gepetto at " + at + " carries nothing");
+        var gepetto = (com.cybersicilian.exile_frontier.corpse.LootedCorpseBlockEntity) level.getBlockEntity(at);
+        helper.assertTrue(gepetto.keepsake() == FrontierRegistries.RAG_DOLL.get(), "no rag doll in Gepetto's lap");
         var mods = net.neoforged.fml.ModList.get();
         if (mods.isLoaded("exile_wilderness") && mods.isLoaded("farmersdelight")) {
             var table = level.getServer().reloadableRegistries().getLootTable(WakeLibrary.DOOR_CORPSE);

@@ -51,10 +51,20 @@ public class LootedCorpseBlock extends BaseEntityBlock implements Tell.Source {
 
     /** Lays a corpse at {@code at} facing {@code facing}, carrying a roll of {@code table} for each player. */
     public static void place(ServerLevel level, BlockPos at, Direction facing, ResourceKey<LootTable> table) {
+        place(level, at, facing, table, null);
+    }
+
+    /**
+     * The same, holding {@code keepsake} where it can be seen (in its lap) until each player takes it from their own
+     * share; {@code table} should roll it.
+     */
+    public static void place(ServerLevel level, BlockPos at, Direction facing, ResourceKey<LootTable> table,
+                             @Nullable net.minecraft.world.item.Item keepsake) {
         level.setBlock(at, com.cybersicilian.exile_frontier.registry.FrontierRegistries.LOOTED_CORPSE.get()
                 .defaultBlockState().setValue(FACING, facing), Block.UPDATE_ALL);
         if (level.getBlockEntity(at) instanceof LootedCorpseBlockEntity corpse) {
             corpse.setLootTable(table);
+            corpse.setKeepsake(keepsake);
         }
     }
 
