@@ -12938,7 +12938,9 @@ Defaults under README rule 10; Ian can overrule any.
 ## Optimization mods: Clumps cut, vehicles keep ticking off screen (#1397, 2026-12-11, agent defaults)
 
 From the 1 Dec FPS pass (#1333); the issue and its 9 Dec triage leaned one way on these two, so the perf lane applied
-them. Weather2's storm density (#1397 part 1) changes what players see and stays Ian's.
+them. Weather2's storm density (#1397 part 1) changes what players see, so it was Ian's. **Ian, 2026-12-11:**
+"Default density; keep the cuts": Weather2 keeps its current particle and cloud settings (`Particle.toml`,
+`Misc.toml` unchanged), and the two cuts below stand.
 
 1. **Clumps is cut.** It merges experience orbs, and in this pack no orb ever exists: `VanillaXpRemoval` cancels every
    orb as it joins the level (what it carried goes to a nearby Experience Lantern). Clumps was a jar on both sides that
