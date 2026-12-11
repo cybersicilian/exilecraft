@@ -117,13 +117,7 @@ final class ProcessesPage {
             }
             y += 12;
         }
-        if (HowToKey.hasScene(p.id()) && y < c.bottom() - 32) {   // its Ponder scene (#2631)
-            Component watch = tr("processes.watch");
-            c.g().drawString(c.font(), "▶ " + watch.getString(), x, y, RED_INK, false);
-            c.hot().add(x, y - 1, c.font().width("▶ " + watch.getString()), 10, () -> HowToKey.openScene(p.id()),
-                    List.of(watch, tr("processes.watch_tip")));
-            y += 12;
-        }
+        if (y < c.bottom() - 32) y = WatchMark.draw(c, p.id(), x, y);   // its Ponder scene (#2631)
         c.wrap(seen ? tr("processes.seen") : tr("processes.unseen"), x, Math.max(y, c.bottom() - 20), seen ? TICK : FADED);
     }
 

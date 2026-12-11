@@ -518,6 +518,102 @@
         {"item": "exile_core:mortar_and_pestle", "focus": [2, 2, 2]},
         {"item": "minecraft:sugar", "smoke": true, "focus": [2, 2, 2]}
       ]
+    },
+    "sawhorse": {
+      "family": "hand", "skill": "logging", "title": "Sawhorse", "card": "exile_core.hint.process.sawhorse", "components": ["exile_core:sawhorse"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:sawhorse[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:oak_log", "focus": [2, 1, 2], "say": "Use a log on it to lay it across."},
+        {"item": "exile_tinkers:saw", "focus": [2, 1, 2], "say": "Use a saw on it five times to cut it into planks."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to lift the log back off."}
+      ]
+    },
+    "crank_sawmill": {
+      "family": "hand", "skill": "logging", "title": "Crank Sawmill", "card": "exile_core.hint.process.crank_sawmill", "components": ["exile_core:crank_sawmill"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_core:crank_sawmill[facing=south,loaded=false]", "at": [2, 1, 2]}], "set": [{"id": "exile_core:crank_sawmill[facing=south,loaded=true]", "at": [2, 1, 2]}], "item": "minecraft:oak_log", "focus": [2, 1, 2], "say": "Use logs on it to load a stack."},
+        {"focus": [2, 1, 2], "say": "Use the crank with an empty hand to saw, four turns a log."},
+        {"set": [{"id": "exile_core:crank_sawmill[facing=south,loaded=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use the tray at the front with an empty hand to take the planks and sawdust."}
+      ]
+    },
+    "crank_stone_saw": {
+      "family": "hand", "skill": "masonry", "title": "Crank Stone Saw", "card": "exile_core.hint.process.crank_stone_saw", "components": ["exile_core:crank_stone_saw"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:crank_stone_saw", "at": [2, 1, 2]}], "item": "minecraft:stone", "focus": [2, 1, 2], "say": "Use stone blocks on it to load a stack, sand to fill its grit box and a water bucket to fill its trough."},
+        {"focus": [2, 1, 2], "say": "Use the crank with an empty hand to cut, three turns a block."},
+        {"focus": [2, 1, 2], "say": "Use the fence on the left to switch between slabs and tiles."},
+        {"focus": [2, 1, 2], "say": "Use the tray at the front with an empty hand to take the cut stone and gravel."}
+      ]
+    },
+    "mason_table_chisel": {
+      "family": "hand", "skill": "masonry", "title": "Mason Table", "card": "exile_core.hint.process.mason_table_chisel", "components": ["chipped:mason_table", "exile_tinkers:chisel"], "plate": 5, "ground": ["minecraft:stone_bricks"], "requires": "chipped",
+      "beats": [
+        {"show": [{"id": "chipped:mason_table", "at": [2, 1, 2]}], "item": "minecraft:stone", "focus": [2, 1, 2], "say": "Use a stone block on the top to lay it there."},
+        {"item": "exile_tinkers:chisel", "focus": [2, 1, 2], "say": "Use a chisel on it six times to dress it."},
+        {"item": "exile_tinkers:chisel", "sneak": true, "focus": [2, 1, 2], "say": "Sneak and use the chisel to switch the face between ashlar, brick and carved."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to lift the block back off."}
+      ]
+    },
+    "spalling_stone": {
+      "family": "metal", "skill": "mining", "title": "Spalling Stone", "card": "exile_core.hint.process.spalling_stone", "components": ["exile_core:spalling_stone"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:spalling_stone[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:raw_iron", "focus": [2, 1, 2], "say": "Use a raw ore on it to lay it down."},
+        {"item": "minecraft:flint", "focus": [2, 1, 2], "say": "Strike it with a hammer four times to break it into crushed ore and gravel."},
+        {"focus": [2, 1, 2], "say": "Use it with an empty hand to lift the ore back off."}
+      ]
+    },
+    "rocker_box": {
+      "family": "metal", "skill": "mining", "title": "Rocker Box", "card": "exile_core.hint.process.rocker_box", "components": ["exile_core:rocker_box"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "minecraft:water", "at": [1, 1, 2]}, {"id": "exile_core:rocker_box[facing=south]", "at": [2, 1, 2]}], "item": "exile_core:rocker_box", "focus": [2, 1, 2], "say": "Set it beside water."},
+        {"item": "create:crushed_raw_iron", "focus": [2, 1, 2], "say": "Use a crushed ore on it to tip it in."},
+        {"focus": [2, 1, 2], "say": "Rock it with an empty hand six times to wash the rock out and keep the metal."}
+      ]
+    },
+    "crank_stamp_mill": {
+      "family": "metal", "skill": "mining", "title": "Crank Stamp Mill", "card": "exile_core.hint.process.crank_stamp_mill", "components": ["exile_core:crank_stamp_mill"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:crank_stamp_mill[facing=south,loaded=false]", "at": [2, 1, 2]}], "set": [{"id": "exile_core:crank_stamp_mill[facing=south,loaded=true]", "at": [2, 1, 2]}], "item": "minecraft:raw_iron", "focus": [2, 1, 2], "say": "Use raw ore on it to load a stack."},
+        {"focus": [2, 1, 2], "say": "Use the crank with an empty hand to stamp, three turns an ore."},
+        {"set": [{"id": "exile_core:crank_stamp_mill[facing=south,loaded=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use the tray at the front with an empty hand to take the crushed ore and gravel."}
+      ]
+    },
+    "bench_vise": {
+      "family": "metal", "skill": "smithing", "title": "Bench Vise", "card": "exile_core.hint.process.bench_vise", "components": ["exile_core:bench_vise"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:bench_vise[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Use an ingot or a plate on it to clamp it at the draw plate, then use the draw plate on its side with an empty hand to pull it through, five pulls: an ingot gives rods, a plate gives wire."},
+        {"item": "exile_tinkers:file", "focus": [2, 1, 2], "say": "Clamp a metal rod and use a file on it, four strokes, for screws."},
+        {"focus": [2, 1, 2], "say": "Use the jaws with an empty hand to take the piece back."}
+      ]
+    },
+    "drawing_bench": {
+      "family": "metal", "skill": "smithing", "title": "Crank Drawing Bench", "card": "exile_core.hint.process.drawing_bench", "components": ["exile_core:drawing_bench"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_core:drawing_bench[facing=south,loaded=false]", "at": [2, 1, 2]}], "set": [{"id": "exile_core:drawing_bench[facing=south,loaded=true]", "at": [2, 1, 2]}], "item": "minecraft:iron_ingot", "focus": [2, 1, 2], "say": "Use ingots or plates on it to load a stack."},
+        {"focus": [2, 1, 2], "say": "Use the crank with an empty hand, three turns a piece: ingots roll into plates, plates draw into wire."},
+        {"set": [{"id": "exile_core:drawing_bench[facing=south,loaded=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use the tray at the front with an empty hand to take them."}
+      ]
+    },
+    "mould": {
+      "family": "metal", "skill": "smithing", "title": "Moulds", "card": "exile_core.hint.process.mould", "components": ["exile_core:ingot_mould", "exile_core:pick_head_mould", "exile_core:axe_head_mould", "exile_core:blade_mould"], "plate": 5, "ground": ["minecraft:coarse_dirt"],
+      "beats": [
+        {"show": [{"id": "exile_core:ingot_mould", "at": [2, 1, 2]}], "item": "exile_core:crucible", "smoke": true, "focus": [2, 1, 2], "say": "Use a crucible of molten metal on it to pour: two ingots' worth for a head or blade, one for an ingot."},
+        {"focus": [2, 1, 2], "say": "When it stops smoking, use it with an empty hand to break it open and take the casting."}
+      ]
+    },
+    "rubber_log": {
+      "family": "land", "skill": "logging", "title": "Rubber Tree", "card": "exile_wilderness.hint.process.rubber_log", "components": ["exile_wilderness:rubber_log"], "plate": 5, "ground": ["minecraft:grass_block"],
+      "beats": [
+        {"show": [{"id": "exile_wilderness:rubber_log[axis=y,weeping=false]", "at": [2, 1, 2]}, {"id": "exile_wilderness:rubber_log[axis=y,weeping=false]", "at": [2, 2, 2]}], "set": [{"id": "exile_wilderness:rubber_log[axis=y,weeping=true]", "at": [2, 1, 2]}], "item": "minecraft:bowl", "focus": [2, 1, 2], "say": "When the cut in the bark shows white latex, use a bowl on it to fill the bowl."},
+        {"set": [{"id": "exile_wilderness:rubber_log[axis=y,weeping=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "The log weeps again after a while."}
+      ]
+    },
+    "spore_paper": {
+      "family": "land", "skill": "foraging", "title": "Spore Print", "card": "exile_wilderness.hint.process.spore_paper", "components": ["exile_wilderness:spore_paper"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "exile_wilderness:spore_paper", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Leave it out through a night."},
+        {"focus": [2, 1, 2], "say": "Use it the next day to lift the cap, named by its print."},
+        {"item": "exile_wilderness:chanterelle", "focus": [2, 1, 2], "say": "To lay one, hold a cap in your main hand and paper in the other and use the top of a block."}
+      ]
     }
   }
 }

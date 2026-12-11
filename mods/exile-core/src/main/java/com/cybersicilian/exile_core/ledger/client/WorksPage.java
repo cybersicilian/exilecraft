@@ -10,6 +10,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 import com.cybersicilian.exile_core.geo.GeoText;
 import com.cybersicilian.exile_core.ledger.LedgerPlaces;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
+import com.cybersicilian.exile_core.hints.client.HowToKey;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.works.Works;
@@ -152,9 +153,12 @@ final class WorksPage {
         int ink = marked ? GOLD : r.live() ? INK : FADED;
         c.g().drawString(c.font(), c.font().plainSubstrByWidth(r.name().getString(), nameW()), x + 9, y, ink, false);
         String place = place(r);
-        c.g().drawString(c.font(), c.font().plainSubstrByWidth(place, wide - 26 - nameW()), x + 12 + nameW(), y, FADED, false);
+        String scene = HowToKey.sceneTitled(r.name().getString());   // how the frame is built and worked (Ponder)
+        c.g().drawString(c.font(), c.font().plainSubstrByWidth(place, wide - (scene == null ? 26 : 34) - nameW()), x + 12 + nameW(), y, FADED, false);
         item(c, r.making(), x + wide - 11, y - 1);
-        c.hot().add(x, y - 1, wide, ROW - 1, () -> primary(r, reach), tip(r, place, marked, reach));
+        if (scene != null) WatchMark.mark(c, scene, x + wide - 21, y);
+        c.hot().add(x, y - 1, scene == null ? wide : wide - 22, ROW - 1, () -> primary(r, reach), tip(r, place, marked, reach));
+        if (scene != null) c.hot().add(x + wide - 12, y - 1, 12, ROW - 1, () -> primary(r, reach), tip(r, place, marked, reach));
         // the right page: what it reads
         LedgerInk.right(c.g(), c.font(), r.live() ? rate(r.rate()) : "—", rx + 38, y, r.rate() > 0 ? INK : FADED);
         lacks(c, r, rx + 44, y, wide - 92);

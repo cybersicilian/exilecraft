@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -32,7 +33,7 @@ import gzip  # noqa: E402
 
 ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
 SCENES = ASSETS / "ponder" / "scenes.json"
-SCENE_FILES = [SCENES, ASSETS / "ponder" / "forms.json", ASSETS / "ponder" / "rooms.json"]
+SCENE_FILES = [SCENES, *(ASSETS / "ponder" / f"{n}.json" for n in ("forms", "rooms", "skills"))]
 LANG = ASSETS / "lang" / "en_us.json"
 PROCESSES = ASSETS / "exile_processes"
 
@@ -53,6 +54,7 @@ TAGS = {
     "looks": ("Cloth and paint", "Weaving, dyeing and painting"),
     "frames": ("Frames", "Structures built course by course and struck with a hammer"),
     "rooms": ("Rooms", "Rooms walled in and furnished for the town's work"),
+    "skills": ("Skills", "Where each skill is worked"),
 }
 
 
@@ -63,6 +65,36 @@ def parse_state(text: str) -> tuple[str, dict[str, str]]:
     name, rest = text.split("[", 1)
     props = dict(kv.split("=", 1) for kv in rest.rstrip("]").split(",") if kv)
     return name, props
+
+
+def all_lang() -> dict[str, str]:
+    """Every mod's English, for the how-to cards a scene tells (they live in each mod's own lang)."""
+    out: dict[str, str] = {}
+    for path in sorted(glob.glob(str(ROOT / "mods" / "*" / "src" / "main" / "resources" / "assets" / "*" / "lang" / "en_us.json"))):
+        out.update(json.load(open(path, encoding="utf-8")))
+    return out
+
+
+def card_lines(text: str) -> list[str]:
+    """A how-to card's sentences, one a beat: the card's own words, in its order."""
+    return [t for t in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text.strip()) if t]
+
+
+def fill_cards(scenes: dict, lang: dict) -> list[str]:
+    """Copies each card's sentences into the "say" of its scene's card beats (all beats, or those from "card_from",
+    counted from 1); returns the scenes whose card and beats disagree in number."""
+    bad = []
+    for sid, scene in scenes.items():
+        if "card" not in scene:
+            continue
+        lines = card_lines(lang.get(scene["card"], ""))
+        beats = scene["beats"][scene.get("card_from", 1) - 1:]
+        if len(lines) != len(beats):
+            bad.append(f"{sid}: its card {scene['card']} has {len(lines)} sentences for {len(beats)} beats")
+            continue
+        for beat, line in zip(beats, lines):
+            beat["say"] = line
+    return bad
 
 
 def dump_scenes(doc: dict) -> str:
@@ -211,13 +243,27 @@ def main() -> int:
     for path in SCENE_FILES:
         if path.exists():
             scenes.update(json.load(open(path))["scenes"])
-    lang = json.load(open(LANG, encoding="utf-8"))
+    lang = {**all_lang(), **json.load(open(LANG, encoding="utf-8"))}
+    before = json.dumps(scenes, sort_keys=True)
+    card_bad = fill_cards(scenes, lang)
     if args.check:
-        bad = problems(scenes, lang)
+        bad = card_bad + problems(scenes, lang)
+        if json.dumps(scenes, sort_keys=True) != before:
+            bad.append("a card's words changed: run gen_ponder.py to copy them into the scenes")
         print("\n".join(bad) if bad else f"{len(scenes)} ponder scenes match their cards")
         return 1 if bad else 0
+    if card_bad:
+        print("\n".join(card_bad))
+        return 1
+    hand = json.load(open(SCENES))
+    for sid in hand["scenes"]:
+        hand["scenes"][sid] = scenes[sid]
+    SCENES.write_text(dump_scenes(hand), encoding="utf-8")
     for sid, scene in scenes.items():
-        write_template(SCENES.parent / f"{sid}.nbt", size(scene), blocks(scene))
+        nbt = SCENES.parent / f"{sid}.nbt"
+        want = dump(template(size(scene), blocks(scene)))
+        if not nbt.exists() or gzip.decompress(nbt.read_bytes()) != want:   # unchanged ones keep their bytes
+            write_template(nbt, size(scene), blocks(scene))
     lines = lang_lines(scenes, lang)
     if args.lang:
         args.lang.write_text(json.dumps(lines, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

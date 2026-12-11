@@ -28,7 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_ponder import dump_scenes  # noqa: E402
+from gen_ponder import all_lang, card_lines, dump_scenes  # noqa: E402
+import fnmatch  # noqa: E402
 MULTIBLOCKS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "data" / "exile_core" / "exile" / "multiblocks"
 ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
 OUT = ASSETS / "ponder" / "forms.json"
@@ -93,7 +94,7 @@ def stateful(cs: list[tuple[int, int, int, str]]) -> list[tuple[int, int, int, s
     return out
 
 
-def scene(name: str, data: dict, lang: dict, sizes: int) -> dict | None:
+def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None) -> dict | None:
     cs = stateful(cells(data))
     if not cs:
         return None
@@ -122,6 +123,8 @@ def scene(name: str, data: dict, lang: dict, sizes: int) -> dict | None:
     if sizes > 1:
         strike["say"] = "Strike it with a hammer: it forms. Built bigger, it forms the same way."
     beats.append(strike)
+    for line in card_lines(lang.get(card, "")) if card else []:   # then how it is worked: its how-to card, a sentence a beat
+        beats.append({"focus": strike["focus"], "say": line})
     hang = [first(data["keys"][k]) for k in [*sorted(keep), ctl] if k in data["keys"]]
     shown = list(dict.fromkeys(b.split("[")[0] for *_, b in cs))
     components = [b for b in dict.fromkeys([*hang, *shown]) if b and not b.startswith("minecraft:") and b not in COMMON]
@@ -139,8 +142,23 @@ def scene(name: str, data: dict, lang: dict, sizes: int) -> dict | None:
     return out
 
 
+def cards() -> dict[str, str]:
+    """The how-to cards of formed frames: their match ("formed:exile_core:kiln_*") and text key."""
+    out = {}
+    for path in glob.glob(str(ROOT / "mods" / "*" / "src" / "main" / "resources" / "data" / "*" / "exile" / "hints" / "*.json")):
+        for v in json.load(open(path)).values():
+            if isinstance(v, dict) and v.get("tooltip") and str(v.get("match", "")).startswith("formed:"):
+                out[v["match"].split(":", 1)[1]] = v["text"]
+    return out
+
+
+def card_for(name: str, known: dict[str, str]) -> str | None:
+    return next((t for pat, t in known.items() if fnmatch.fnmatch(f"exile_core:{name}", pat)), None)
+
+
 def build() -> dict:
-    lang = json.load(open(LANG, encoding="utf-8"))
+    lang = {**all_lang(), **json.load(open(LANG, encoding="utf-8"))}
+    known = cards()
     frames: dict[str, list[tuple[str, dict]]] = {}
     for path in sorted(glob.glob(str(MULTIBLOCKS / "*.json"))):
         data = json.load(open(path))
@@ -151,7 +169,7 @@ def build() -> dict:
     scenes = {}
     for key, members in sorted(frames.items()):
         name, data = min(members, key=lambda m: size_key(*m))
-        s = scene(name, data, lang, len({n for n, _ in members if "_mirrored" not in n}))
+        s = scene(name, data, lang, len({n for n, _ in members if "_mirrored" not in n}), card_for(name, known))
         if s:
             scenes[f"frame_{key}"] = s
     return {"_doc": DOC, "scenes": scenes}

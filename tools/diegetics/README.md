@@ -74,16 +74,25 @@ pick cooks it from the chest. Break a part and use the hub again to see what cha
 
 ## Ponder scenes
 
-Every diegetic process card has a Ponder scene (hold W on its item, H on its block), written by hand in
-`assets/exile_core/ponder/scenes.json`. Two more files beside it are written from data, never by hand:
+Ponder is how the pack shows how a thing is done. Every diegetic process card has a scene, written by hand in
+`assets/exile_core/ponder/scenes.json`; so does every how-to card for a crafting station (sawhorse, crank saws, stamp
+mill, rocker box, spalling stone, mason table, vises, moulds): such a scene names its `card`, and each beat says
+that card's sentence in turn, copied in by `gen_ponder.py`, so the scene and the card never disagree. A card scene
+names the `skill` it trains. Three more files beside it are written from data, never by hand:
 
 ```bash
 python3 tools/diegetics/gen_form_ponder.py    # forms.json: every formed frame, built course by course and struck
 python3 tools/diegetics/gen_room_ponder.py    # rooms.json: every Commons room type, walled in and furnished
+python3 tools/diegetics/gen_skill_ponder.py   # skills.json: every skill something placeable trains, station by station
 python3 tools/diegetics/gen_ponder.py --lang /tmp/ponder_lang.json   # schematics for all three, and their lang lines
 python3 tools/diegetics/gen_ponder.py --check
 ```
 
-A new multiblock or room type gets its scene by rerunning the first two. A room need no block can show (a new work
+A frame with a how-to card ("formed:..." match) goes on to tell the card after it is struck. A new multiblock, room
+type, card scene or process gets its scenes by rerunning the generators (skills last: it reads the others).
+`gen_skill_ponder.py --untold` lists the skills nothing placeable trains yet.
+
+The journal plays them: a ▶ beside a process (Processes), a skill (its page), a room (Home), a machine (Works) and
+on a recipe kind's stations (Recipes) opens that scene first (`ledger/client/WatchMark`, `HowToKey`). A room need no block can show (a new work
 fragment or furniture category) is printed as "left out": add it to `WORK`, `TRAITS` or `PREFER` in
 `gen_room_ponder.py`. The rooms whose needs live in Java (`RoomTypeNeeds`) are mirrored in its `ENUM_ROOMS`.

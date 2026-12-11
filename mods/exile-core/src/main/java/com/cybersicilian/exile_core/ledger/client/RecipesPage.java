@@ -5,6 +5,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 
+import com.cybersicilian.exile_core.hints.client.HowToKey;
 import com.cybersicilian.exile_core.recipes.Jotter;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
@@ -177,6 +178,13 @@ final class RecipesPage extends ThingPage {
         for (Things m : RecipeBook.makers(k)) {
             if (x + 16 > c.rx() + LedgerCtx.w()) break;
             thing(c, m.shown(), x, c.top() + HEAD, List.of());
+            net.minecraft.world.item.ItemStack at = m.shown().stack();
+            if (HowToKey.hasItemScene(at)) {   // the station has Ponder scenes: a ▶ on its corner plays them
+                c.g().drawString(c.font(), "▶", x + 11, c.top() + HEAD + 9, LedgerScreen.RED_INK, false);
+                c.hot().add(x + 10, c.top() + HEAD + 8, 7, 9, () -> HowToKey.openItemScene(at),
+                        List.of(Component.translatable("exile_core.ledger.processes.watch"),
+                                Component.translatable("exile_core.ledger.processes.watch_tip")));
+            }
             x += CELL;
         }
     }

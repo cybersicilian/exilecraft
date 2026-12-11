@@ -31,7 +31,10 @@
         {"show": [{"id": "minecraft:bricks", "at": [2, 2, 1]}, {"id": "minecraft:bricks", "at": [1, 2, 2]}, {"id": "minecraft:bricks", "at": [3, 2, 2]}, {"id": "minecraft:bricks", "at": [2, 2, 3]}], "item": "minecraft:bricks", "focus": [2, 2, 3]},
         {"show": [{"id": "minecraft:bricks", "at": [2, 3, 1]}, {"id": "minecraft:bricks", "at": [1, 3, 2]}, {"id": "minecraft:bricks", "at": [3, 3, 2]}, {"id": "minecraft:bricks", "at": [2, 3, 3]}], "item": "minecraft:bricks", "focus": [2, 3, 3]},
         {"show": [{"id": "minecraft:bricks", "at": [2, 4, 1]}, {"id": "minecraft:bricks", "at": [1, 4, 2]}, {"id": "minecraft:bricks", "at": [3, 4, 2]}, {"id": "minecraft:bricks", "at": [2, 4, 3]}], "item": "minecraft:bricks", "focus": [2, 4, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 1], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 1], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."},
+        {"focus": [2, 2, 1], "say": "Use ore or fuel on the top ring to charge it."},
+        {"focus": [2, 2, 1], "say": "Use bellows on the lowest ring to pump it hot."},
+        {"focus": [2, 2, 1], "say": "Tap it at the hearth."}
       ]
     },
     "frame_cloning_vat": {
@@ -50,7 +53,10 @@
         {"show": [{"id": "minecraft:mud_bricks", "at": [1, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [2, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [3, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [4, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 1]}, {"id": "minecraft:mud_bricks", "at": [1, 2, 2]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 2]}, {"id": "minecraft:mud_bricks", "at": [1, 2, 3]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 3]}, {"id": "minecraft:mud_bricks", "at": [1, 2, 4]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 4]}, {"id": "minecraft:mud_bricks", "at": [1, 2, 5]}, {"id": "minecraft:mud_bricks", "at": [2, 2, 5]}, {"id": "minecraft:spruce_door[half=upper]", "at": [3, 2, 5]}, {"id": "minecraft:mud_bricks", "at": [4, 2, 5]}, {"id": "minecraft:mud_bricks", "at": [5, 2, 5]}], "item": "minecraft:mud_bricks", "focus": [3, 2, 5]},
         {"show": [{"id": "minecraft:mud_bricks", "at": [1, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [2, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [3, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [4, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 1]}, {"id": "minecraft:mud_bricks", "at": [1, 3, 2]}, {"id": "minecraft:chain", "at": [2, 3, 2]}, {"id": "minecraft:chain", "at": [3, 3, 2]}, {"id": "minecraft:chain", "at": [4, 3, 2]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 2]}, {"id": "minecraft:mud_bricks", "at": [1, 3, 3]}, {"id": "minecraft:chain", "at": [2, 3, 3]}, {"id": "minecraft:chain", "at": [3, 3, 3]}, {"id": "minecraft:chain", "at": [4, 3, 3]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 3]}, {"id": "minecraft:mud_bricks", "at": [1, 3, 4]}, {"id": "minecraft:chain", "at": [2, 3, 4]}, {"id": "minecraft:chain", "at": [3, 3, 4]}, {"id": "minecraft:chain", "at": [4, 3, 4]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 4]}, {"id": "minecraft:mud_bricks", "at": [1, 3, 5]}, {"id": "minecraft:mud_bricks", "at": [2, 3, 5]}, {"id": "minecraft:mud_bricks", "at": [3, 3, 5]}, {"id": "minecraft:mud_bricks", "at": [4, 3, 5]}, {"id": "minecraft:mud_bricks", "at": [5, 3, 5]}], "item": "minecraft:mud_bricks", "focus": [3, 3, 3]},
         {"show": [{"id": "minecraft:spruce_planks", "at": [1, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 1]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 2]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 3]}, {"id": "minecraft:spruce_log", "at": [3, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 3]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 4]}, {"id": "minecraft:spruce_planks", "at": [1, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [2, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [3, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [4, 4, 5]}, {"id": "minecraft:spruce_planks", "at": [5, 4, 5]}], "item": "minecraft:spruce_planks", "focus": [3, 4, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [3, 4, 3], "say": "Strike it with a hammer: it forms."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [3, 4, 3], "say": "Strike it with a hammer: it forms."},
+        {"focus": [3, 4, 3], "say": "Hang salted cuts or cheese wheels on the chains, four to a chain."},
+        {"focus": [3, 4, 3], "say": "The chamber doesn't chill: like a larder, it cures only on cool days, so build it in a cellar or icehouse."},
+        {"focus": [3, 4, 3], "say": "Use a chain with an empty hand to take down its most-cured cut."}
       ]
     },
     "frame_daylight_breeder": {
@@ -155,7 +161,9 @@
         {"show": [{"id": "minecraft:oak_log", "at": [1, 2, 1]}, {"id": "minecraft:glass", "at": [2, 2, 1]}, {"id": "minecraft:glass", "at": [3, 2, 1]}, {"id": "minecraft:glass", "at": [4, 2, 1]}, {"id": "minecraft:oak_log", "at": [5, 2, 1]}, {"id": "minecraft:glass", "at": [1, 2, 2]}, {"id": "minecraft:glass", "at": [5, 2, 2]}, {"id": "minecraft:glass", "at": [1, 2, 3]}, {"id": "minecraft:glass", "at": [5, 2, 3]}, {"id": "minecraft:glass", "at": [1, 2, 4]}, {"id": "minecraft:glass", "at": [5, 2, 4]}, {"id": "minecraft:oak_log", "at": [1, 2, 5]}, {"id": "minecraft:smoker", "at": [2, 2, 5]}, {"id": "minecraft:oak_door[half=lower]", "at": [3, 2, 5]}, {"id": "minecraft:water_cauldron", "at": [4, 2, 5]}, {"id": "minecraft:oak_log", "at": [5, 2, 5]}], "item": "minecraft:glass", "focus": [3, 2, 5]},
         {"show": [{"id": "minecraft:oak_log", "at": [1, 3, 1]}, {"id": "minecraft:glass", "at": [2, 3, 1]}, {"id": "minecraft:glass", "at": [3, 3, 1]}, {"id": "minecraft:glass", "at": [4, 3, 1]}, {"id": "minecraft:oak_log", "at": [5, 3, 1]}, {"id": "minecraft:glass", "at": [1, 3, 2]}, {"id": "minecraft:glass", "at": [5, 3, 2]}, {"id": "minecraft:glass", "at": [1, 3, 3]}, {"id": "minecraft:glass", "at": [5, 3, 3]}, {"id": "minecraft:glass", "at": [1, 3, 4]}, {"id": "minecraft:glass", "at": [5, 3, 4]}, {"id": "minecraft:oak_log", "at": [1, 3, 5]}, {"id": "minecraft:glass", "at": [2, 3, 5]}, {"id": "minecraft:oak_door[half=upper]", "at": [3, 3, 5]}, {"id": "minecraft:glass", "at": [4, 3, 5]}, {"id": "minecraft:oak_log", "at": [5, 3, 5]}], "item": "minecraft:glass", "focus": [3, 3, 5]},
         {"show": [{"id": "minecraft:glass", "at": [1, 4, 1]}, {"id": "minecraft:glass", "at": [2, 4, 1]}, {"id": "minecraft:glass", "at": [3, 4, 1]}, {"id": "minecraft:glass", "at": [4, 4, 1]}, {"id": "minecraft:glass", "at": [5, 4, 1]}, {"id": "minecraft:glass", "at": [1, 4, 2]}, {"id": "minecraft:glass", "at": [2, 4, 2]}, {"id": "minecraft:glass", "at": [3, 4, 2]}, {"id": "minecraft:glass", "at": [4, 4, 2]}, {"id": "minecraft:glass", "at": [5, 4, 2]}, {"id": "minecraft:glass", "at": [1, 4, 3]}, {"id": "minecraft:glass", "at": [2, 4, 3]}, {"id": "minecraft:oak_trapdoor", "at": [3, 4, 3]}, {"id": "minecraft:glass", "at": [4, 4, 3]}, {"id": "minecraft:glass", "at": [5, 4, 3]}, {"id": "minecraft:glass", "at": [1, 4, 4]}, {"id": "minecraft:glass", "at": [2, 4, 4]}, {"id": "minecraft:glass", "at": [3, 4, 4]}, {"id": "minecraft:glass", "at": [4, 4, 4]}, {"id": "minecraft:glass", "at": [5, 4, 4]}, {"id": "minecraft:glass", "at": [1, 4, 5]}, {"id": "minecraft:glass", "at": [2, 4, 5]}, {"id": "minecraft:glass", "at": [3, 4, 5]}, {"id": "minecraft:glass", "at": [4, 4, 5]}, {"id": "minecraft:glass", "at": [5, 4, 5]}], "item": "minecraft:glass", "focus": [3, 4, 3]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 5], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 2, 5], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."},
+        {"focus": [2, 2, 5], "say": "Use fuel on the stove to keep the house warm."},
+        {"focus": [2, 2, 5], "say": "Crops inside grow out of season and are safe from frost."}
       ]
     },
     "frame_kiln": {
@@ -164,7 +172,10 @@
         {"show": [{"id": "minecraft:bricks", "at": [2, 1, 2]}], "item": "minecraft:bricks", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:bricks", "at": [2, 2, 1]}, {"id": "minecraft:bricks", "at": [1, 2, 2]}, {"id": "minecraft:bricks", "at": [3, 2, 2]}, {"id": "exile_core:kiln_hatch", "at": [2, 2, 3]}], "item": "minecraft:bricks", "focus": [2, 2, 3]},
         {"show": [{"id": "minecraft:bricks", "at": [2, 3, 2]}], "item": "minecraft:bricks", "focus": [2, 3, 2]},
-        {"item": "minecraft:flint", "smoke": true, "focus": [2, 3, 2], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."}
+        {"item": "minecraft:flint", "smoke": true, "focus": [2, 3, 2], "say": "Strike it with a hammer: it forms. Built bigger, it forms the same way."},
+        {"focus": [2, 3, 2], "say": "Load and empty the kiln at its hatch."},
+        {"focus": [2, 3, 2], "say": "Use fuel, then something to light it, on the floor."},
+        {"focus": [2, 3, 2], "say": "While it burns, use the roof with an empty hand to see how far the firing has come."}
       ]
     },
     "frame_latex_works": {
@@ -239,7 +250,9 @@
         {"show": [{"id": "create:encased_fan", "at": [1, 1, 1]}, {"id": "minecraft:campfire", "at": [2, 1, 1]}, {"id": "minecraft:iron_block", "at": [3, 1, 1]}], "item": "create:encased_fan", "focus": [2, 1, 1]},
         {"show": [{"id": "minecraft:iron_block", "at": [1, 2, 1]}, {"id": "create:shaft", "at": [2, 2, 1]}, {"id": "minecraft:iron_block", "at": [3, 2, 1]}], "item": "minecraft:iron_block", "focus": [2, 2, 1]},
         {"show": [{"id": "minecraft:iron_block", "at": [1, 3, 1]}, {"id": "minecraft:iron_block", "at": [2, 3, 1]}, {"id": "minecraft:iron_block", "at": [3, 3, 1]}], "item": "minecraft:iron_block", "focus": [2, 3, 1]},
-        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 2, 1], "say": "Strike it with a hammer: it forms."}
+        {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [2, 2, 1], "say": "Strike it with a hammer: it forms."},
+        {"focus": [2, 2, 1], "say": "Use metal on the hearth to heat it; use the hearth or the fan to see its heat."},
+        {"focus": [2, 2, 1], "say": "Lay the piece on the anvil in front: while the shaft turns, the hammer strikes it if you stand within 5 blocks."}
       ]
     },
     "frame_windmill": {

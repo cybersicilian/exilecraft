@@ -271,6 +271,7 @@ final class SkillPages {
         if (!p.stations().isEmpty() && !p.stations().equalsIgnoreCase("none")) {
             y = LedgerInk.wrap(c.g(), c.font(), tr("stations", p.stations()), x, y, w(), FADED);
         }
+        y = WatchMark.draw(c, "skill_" + p.skill().id(), x, y + 2) - 2;   // where it is worked, as a Ponder scene
         return bonuses(c, p.bonuses(), x, y + 2);
     }
 

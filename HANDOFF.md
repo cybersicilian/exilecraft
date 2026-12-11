@@ -120,7 +120,7 @@ Entries of 4–5 December and earlier summaries: [December history](docs/handoff
 
 **Waiting on Ian:** the perk-tree draft ([#547](https://github.com/cybersicilian/exilecraft/issues/547)); the sickness cures ([#80](https://github.com/cybersicilian/exilecraft/issues/80) item 2, board card c-ac62c3). The rest of #80 is on main: First Aid's config, its wounds key unbound, sprint blocking inside vanilla's check (`client/SprintGate`), hit location left to First Aid (DESIGN-CALLS § Body follow-ups, #80); its medicines go to Core draughts in [#1796](https://github.com/cybersicilian/exilecraft/issues/1796).
 
-- **Ponder everywhere (2026-12-10):** Ponder scenes now cover every formed frame (28, `ponder/forms.json` from the multiblock data by `tools/diegetics/gen_form_ponder.py`), every Commons room type (68, `ponder/rooms.json` by `gen_room_ponder.py`) and the last six process cards, 155 scenes in all, with Frames and Rooms tags in the Ponder index. Not compiled or booted: #3230. Opening scenes from EMI: #3231.
+- **Ponder everywhere (2026-12-10):** 195 Ponder scenes: every process card, every crafting how-to card (told sentence by sentence from the card), every formed frame (built, struck, then its card), every Commons room type and every skill something placeable trains (28 of 163; `gen_skill_ponder.py --untold` lists the rest). The Ledger plays them from the Processes, Skills, Home, Works and Recipes pages. Generators and rules in tools/diegetics/README.md § Ponder scenes. Not compiled or booted: #3230. Next: skills no station trains #3238, the remaining how-to cards #3239.
 
 ## Triage
 

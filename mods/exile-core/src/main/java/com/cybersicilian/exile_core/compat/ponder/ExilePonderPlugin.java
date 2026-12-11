@@ -8,6 +8,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +18,9 @@ import net.createmod.ponder.api.registration.MultiTagBuilder;
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
+import net.createmod.ponder.api.registration.StoryBoardEntry;
 import net.createmod.ponder.foundation.PonderIndex;
+import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.ui.PonderUI;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -35,7 +38,7 @@ import net.neoforged.fml.ModList;
  * there, is left out.
  */
 public final class ExilePonderPlugin implements PonderPlugin {
-    private static final List<String> PATHS = List.of("scenes", "forms", "rooms");
+    private static final List<String> PATHS = List.of("scenes", "forms", "rooms", "skills");
 
     private final List<ProcessScene> scenes;
 
@@ -54,10 +57,54 @@ public final class ExilePonderPlugin implements PonderPlugin {
 
         @Override
         public boolean open(@Nullable String process, BlockState at) {
+            if (process != null && openFirst(process)) return true;
             ResourceLocation item = process == null ? null : sceneItem(process);
             if (item == null) item = BuiltInRegistries.ITEM.getKey(at.getBlock().asItem());
             if (!PonderIndex.getSceneAccess().doScenesExistForId(item)) return false;
             ScreenOpener.transitionTo(PonderUI.of(new ItemStack(BuiltInRegistries.ITEM.get(item))));
+            return true;
+        }
+
+        @Override
+        public boolean hasItem(ItemStack stack) {
+            return PonderIndex.getSceneAccess().doScenesExistForId(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        }
+
+        @Override
+        public boolean openItem(ItemStack stack) {
+            if (!hasItem(stack)) return false;
+            ScreenOpener.transitionTo(PonderUI.of(stack.copyWithCount(1)));
+            return true;
+        }
+
+        @Override
+        @Nullable
+        public String titled(String title) {
+            for (ProcessScene s : scenes) {
+                if (title.equals(s.title()) && s.id().startsWith("frame_") && present(s.components()).length > 0) return s.id();
+            }
+            return null;
+        }
+
+        /**
+         * Opens {@code process}'s own scene first, then the other scenes of the item it hangs on, so a journal link to a
+         * skill, a room or a frame plays that scene and not whichever of the item's scenes was registered first.
+         */
+        private boolean openFirst(String process) {
+            Collection<Map.Entry<ResourceLocation, StoryBoardEntry>> all = PonderIndex.getSceneAccess().getRegisteredEntries();
+            StoryBoardEntry wanted = null;
+            for (Map.Entry<ResourceLocation, StoryBoardEntry> e : all) {
+                if (e.getValue().getBoard() instanceof ProcessScene p && p.process().equals(process)) {
+                    wanted = e.getValue();
+                    break;
+                }
+            }
+            if (wanted == null) return false;
+            List<StoryBoardEntry> play = new ArrayList<>(List.of(wanted));
+            for (Map.Entry<ResourceLocation, StoryBoardEntry> e : all) {
+                if (e.getValue() != wanted && e.getValue().getComponent().equals(wanted.getComponent())) play.add(e.getValue());
+            }
+            ScreenOpener.transitionTo(new Opened(PonderIndex.getSceneAccess().compile(play)));
             return true;
         }
 
@@ -69,6 +116,11 @@ public final class ExilePonderPlugin implements PonderPlugin {
             }
             return null;
         }
+    }
+
+    /** Ponder's screen on a list of scenes we chose and ordered (its constructor is protected). */
+    private static final class Opened extends PonderUI {
+        Opened(List<PonderScene> scenes) { super(scenes); }
     }
 
     @Override

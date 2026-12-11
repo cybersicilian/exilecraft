@@ -39,6 +39,15 @@ public final class HowToKey {
 
         /** Opens the scene for {@code process}, or else for the block itself; false when there is none. */
         boolean open(@Nullable String process, BlockState at);
+
+        /** Whether an item has scenes of its own (a station, a frame's block, a room's furniture). */
+        boolean hasItem(net.minecraft.world.item.ItemStack stack);
+
+        /** Opens every scene an item has; false when it has none. */
+        boolean openItem(net.minecraft.world.item.ItemStack stack);
+
+        /** The scene titled {@code title} (a frame, as the Works page names a machine), or null. */
+        @Nullable String titled(String title);
     }
 
     @Nullable private static Watch watch;
@@ -90,6 +99,16 @@ public final class HowToKey {
 
     /** Whether {@code process} has a scene to watch (the Ledger's Processes page marks them). */
     public static boolean hasScene(String process) { return watch != null && watch.has(process); }
+
+    /** Whether {@code stack} has scenes to watch (the Ledger's recipe pages mark the stations that do). */
+    public static boolean hasItemScene(net.minecraft.world.item.ItemStack stack) { return watch != null && !stack.isEmpty() && watch.hasItem(stack); }
+
+    /** Opens {@code stack}'s scenes; false when it has none. */
+    public static boolean openItemScene(net.minecraft.world.item.ItemStack stack) { return hasItemScene(stack) && watch.openItem(stack); }
+
+    /** The id of the scene titled {@code title}, or null (the Works page finds a machine's frame by its name). */
+    @Nullable
+    public static String sceneTitled(String title) { return watch == null ? null : watch.titled(title); }
 
     /** Opens {@code process}'s scene; false when it has none. */
     public static boolean openScene(String process) {

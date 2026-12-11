@@ -67,7 +67,9 @@ final class HomeRoomPage {
         RoomReading read = r.reading();
         int x = c.rx(), y = c.top();
         c.header(title(r), x);
-        c.hot().add(x, y, w() - 5 * (HEARTH + 1) - 16, 13, null, about(hr));
+        int named = Math.round(c.font().width(title(r)) * 1.25f) + 6;   // headers are drawn at 1.25 (LedgerInk.header)
+        c.hot().add(x, y, Math.min(named - 4, w() - 5 * (HEARTH + 1) - 16), 13, null, about(hr));
+        WatchMark.mark(c, "room_" + r.type().toLowerCase(java.util.Locale.ROOT), x + named, y + 2);   // how such a room is made
         HomePage.hearths(c.g(), hr.tier(), x + w() - 5 * (HEARTH + 1), y + 2, HEARTH);
         dispute(c, index, r, x + w() - 5 * (HEARTH + 1) - 12, y + 2);
         y += 19;
