@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "terramity:block/stygian_bud",
+    "particle": "terramity:block/stygian_bud"
+  },
+  "render_type": "cutout"
+}

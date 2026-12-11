@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "terramity:ancient_outcrop",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 44337822,
+    "spacing": 45,
+    "separation": 40
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "terramity:block/guardians_padlock"
+    },
+    "facing=east": {
+      "model": "terramity:block/guardians_padlock",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "terramity:block/guardians_padlock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "terramity:block/guardians_padlock",
+      "y": 270
+    }
+  }
+}

@@ -23,6 +23,12 @@ public final class PortEffects {
 
     public static final DeferredHolder<MobEffect, MobEffect> TREMBLING = EFFECTS.register("trembling", Shaking::new);
     public static final DeferredHolder<MobEffect, MobEffect> TREMOR = EFFECTS.register("tremor", Shaking::new);
+    /** The Trial Spire's curse: when it runs out a player loses half their health (see {@link Hexed}). */
+    public static final DeferredHolder<MobEffect, MobEffect> HEXED = EFFECTS.register("hexed",
+            () -> new Plain(MobEffectCategory.HARMFUL, 0xFF6666));
+    /** Charged spikes: a zap of 2 every 10 ticks while it lasts. */
+    public static final DeferredHolder<MobEffect, MobEffect> ELECTRIC_SHOCK = EFFECTS.register("electric_shock_effect",
+            ElectricShock::new);
 
     private PortEffects() {}
 
@@ -39,6 +45,36 @@ public final class PortEffects {
     static final class Shaking extends MobEffect {
         Shaking() {
             super(MobEffectCategory.NEUTRAL, 0x000000);
+        }
+    }
+
+    static final class Plain extends MobEffect {
+        Plain(MobEffectCategory category, int colour) {
+            super(category, colour);
+        }
+    }
+
+    static final class ElectricShock extends MobEffect {
+        ElectricShock() {
+            super(MobEffectCategory.HARMFUL, 0xFFCC33);
+        }
+
+        @Override
+        public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+            return duration % 10 == 0;
+        }
+
+        @Override
+        public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+            if (entity.level() instanceof net.minecraft.server.level.ServerLevel level) {
+                level.playSound(null, entity.blockPosition(), PortSounds.get("electric_shock"),
+                        net.minecraft.sounds.SoundSource.HOSTILE, 1F, 0.85F + entity.getRandom().nextFloat() * 0.3F);
+                entity.hurt(PortDamage.of(level, PortDamage.ELECTRIC_SHOCK, null), 2F);
+                entity.invulnerableTime = 4;
+                level.sendParticles(PortParticles.Kind.electric_shock_particle.type(), entity.getX(), entity.getY(0.5),
+                        entity.getZ(), 2, 0.2, 0.3, 0.2, 0.05);
+            }
+            return true;
         }
     }
 }

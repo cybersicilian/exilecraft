@@ -30,6 +30,15 @@ public final class PortItems {
             egg("royal_gnome_spawn_egg", PortEntities.ROYAL_GNOME, 0x006600, 0x0099FF);
     public static final DeferredItem<DeferredSpawnEggItem> GOB_EGG = egg("gob_spawn_egg", PortEntities.GOB, 0xCCCC00, 0x336600);
 
+    /** Opens a spire keyhole's door group, or calls the Trial Guardian at its padlock; spent either way. */
+    public static final DeferredItem<Item> SPIRE_KEY = ITEMS.registerSimpleItem("spire_key", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<DeferredSpawnEggItem> TRIAL_GUARDIAN_EGG =
+            egg("trial_guardian_spawn_egg", PortEntities.TRIAL_GUARDIAN, 0x00CCCC, 0x999999);
+    public static final DeferredItem<DeferredSpawnEggItem> DUNGEON_EFFIGY_EGG =
+            egg("dungeon_effigy_spawn_egg", PortEntities.DUNGEON_EFFIGY, 0xCCCCCC, 0x00FFFF);
+    public static final DeferredItem<DeferredSpawnEggItem> DUNGEON_SENTRY_EGG =
+            egg("dungeon_sentry_spawn_egg", PortEntities.DUNGEON_SENTRY, 0xCCCCCC, 0x00CCCC);
+
     private PortItems() {
     }
 

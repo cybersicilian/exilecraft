@@ -24,7 +24,7 @@ git. Mod and registry ids stay `terramity:*`, so the structure files keep workin
 | Moondrill Cannon and battery (moonstone's only source) | To port | S1b |
 | Fairies (pink, blue, green) and the Fairy Fountain; fairy dust and fairystone | Ported (`entity/FairyEntity`, one class for three colours). Ours: glow berries fed by hand keep a fairy a day; it follows its keeper and lights where it hovers (pink brightest), and Exile Core's `critters/FairySenses` gives the blue one's ore glint and the green one's hidden-creature shimmer (#1176) | S3 |
 | Gnomes, Royal Gnome, Gob, Court of Gnomes and the gnome statue | Ported, unbooted (`entity/GnomeEntity`, `entity/boss/GobEntity`, `GobSummon`); the shared boss base (`entity/boss/PortBoss`, `Shockwave`, `util/Delayed`, `MobAnims`, `PortParticles`, `PortEffects`) serves S5-S7 | S4 |
-| Trial Spire, spire keys, padlock and keyhole, Trial Guardian and its hand, the dungeon effigy and sentry | To port | S5 |
+| Trial Spire, spire keys, padlock and keyhole, Trial Guardian, the dungeon effigy and sentry, stygian souls, spikes and battery, stygian blood and bud | Ported, unbooted (`entity/spire/*`, `block/SpireBlocks`, `block/StygianBlood`); the Guardian's hand is cut | S5 |
 | Super Sniffer and Ultra Sniffer, with their beams | To port | S6 |
 | Chthonic dungeon and cathedral, its mobs (Conjurling, Gatmancer, Thunker, cave gnome), stygian blood and bud, the slot machine | To port | S7 |
 | Sword shrine (embedded sword) | To port | S7 |
@@ -65,6 +65,17 @@ has its own).
   facing; soulshots spare their shooter. No vanilla XP and no multiplayer health scaling (the pack has its own).
   The soulshot draws only its flame trail (upstream's was a hand-written Java model). Trembling shakes the camera on
   the client.
+- **The Trial Spire (S5).** Every move, number and timeline of specs/trial-spire.md, with its fixes: the Guardian
+  faces its target level (upstream pitched it at y 0), its teleport lands on the nearest player (not any entity),
+  a padlock calls no second Guardian while one stands within 48 blocks, Hexed lands once (half a player's health),
+  stygian souls hunt players only, and its blast honours mobGriefing (upstream's TNT blast ignored it). The beam
+  tests its 144 samples against the living near the beam once a tick and draws every third particle. Spikes follow
+  the block under them when it changes instead of re-ticking every 3 ticks; the blood's sparks are client-side.
+  Cut: the Guardian's hand (only the cut Guardian Grimoire made one), the Perish Staff and decayed bedrock, the
+  stygian safety talisman, and every gear, curio and music-sheet drop. The Guardian drops a spire key (the fight
+  can be repeated); effigies and sentries drop one 2 times in 15; the pack's datapack adds coins. Its Tinkers
+  material is S8. The spire's chest table (`blocks/trial_spire_chest_loot`) still carries vanilla diamond armour
+  and XP bottles until `tools/progression/structure_loot.py` takes it in (S8).
 - **The asset tool leaves owned paths alone.** keep.json `owned` lists resources another tool or a person keeps
   (chest loot, rebuilt by `tools/progression/structure_loot.py`; redrawn sprites); `port_assets.py` neither writes
   nor deletes them.

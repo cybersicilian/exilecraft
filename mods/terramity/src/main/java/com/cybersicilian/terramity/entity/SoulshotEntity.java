@@ -27,14 +27,14 @@ public class SoulshotEntity extends AbstractArrow {
         this.pickup = Pickup.DISALLOWED;
     }
 
-    /** Fired by {@code owner} from {@code from}, upstream's base damage 15 for Gob. */
-    public static SoulshotEntity fire(LivingEntity owner, Vec3 from, Vec3 look, float inaccuracy, double damage) {
+    /** Fired by {@code owner} from {@code from}: Gob's at velocity 1 and base damage 15, the effigy's straight up. */
+    public static SoulshotEntity fire(LivingEntity owner, Vec3 from, Vec3 look, float velocity, float inaccuracy, double damage) {
         SoulshotEntity shot = new SoulshotEntity(PortEntities.SOULSHOT.get(), owner.level());
         shot.setOwner(owner);
         shot.setPos(from);
         shot.setBaseDamage(damage);
         shot.setSilent(true);
-        shot.shoot(look.x, look.y, look.z, 1F, inaccuracy);
+        shot.shoot(look.x, look.y, look.z, velocity, inaccuracy);
         owner.level().addFreshEntity(shot);
         return shot;
     }

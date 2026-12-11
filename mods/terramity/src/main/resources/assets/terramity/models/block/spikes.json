@@ -1,0 +1,9 @@
+{
+  "parent": "terramity:custom/spikes",
+  "textures": {
+    "all": "terramity:block/spikes",
+    "particle": "terramity:block/spikes",
+    "0": "terramity:block/spikes"
+  },
+  "render_type": "solid"
+}

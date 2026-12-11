@@ -4,6 +4,7 @@ import com.cybersicilian.terramity.Terramity;
 import com.cybersicilian.terramity.entity.MobAnims;
 import com.cybersicilian.terramity.util.Delayed;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerBossEvent;
@@ -51,15 +52,17 @@ public abstract class PortBoss extends Monster implements GeoEntity {
     public static final double DESPAWN_RADIUS = 24;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    /** Null for a minion that fights like a boss but shows no bar (the dungeon effigy). */
+    @Nullable
     private final ServerBossEvent bar;
     private final MobAnims anims;
     private final int deathTicks;
     private long busyUntil;
 
-    protected PortBoss(EntityType<? extends PortBoss> type, Level level, BossEvent.BossBarColor colour,
+    protected PortBoss(EntityType<? extends PortBoss> type, Level level, @Nullable BossEvent.BossBarColor colour,
                        BossEvent.BossBarOverlay overlay, MobAnims anims, int deathTicks) {
         super(type, level);
-        this.bar = new ServerBossEvent(getDisplayName(), colour, overlay);
+        this.bar = colour == null ? null : new ServerBossEvent(getDisplayName(), colour, overlay);
         this.anims = anims;
         this.deathTicks = deathTicks;
         this.xpReward = 0;
@@ -87,7 +90,7 @@ public abstract class PortBoss extends Monster implements GeoEntity {
             if (busy() && !speed.hasModifier(ROOTED.id())) speed.addTransientModifier(ROOTED);
             else if (!busy() && speed.hasModifier(ROOTED.id())) speed.removeModifier(ROOTED.id());
         }
-        bar.setProgress(getHealth() / getMaxHealth());
+        if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
     }
 
     // ---- moves
@@ -138,19 +141,23 @@ public abstract class PortBoss extends Monster implements GeoEntity {
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
-        bar.addPlayer(player);
+        if (bar != null) bar.addPlayer(player);
     }
 
     @Override
     public void stopSeenByPlayer(ServerPlayer player) {
         super.stopSeenByPlayer(player);
-        bar.removePlayer(player);
+        if (bar != null) bar.removePlayer(player);
     }
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.FALL) || source.is(DamageTypeTags.IS_DROWNING)) return false;
-        return super.hurt(source, amount);
+        return !immuneTo(source) && super.hurt(source, amount);
+    }
+
+    /** Damage this fighter ignores; every one ignores falls and drowning, subclasses add their own. */
+    protected boolean immuneTo(DamageSource source) {
+        return source.is(DamageTypes.FALL) || source.is(DamageTypeTags.IS_DROWNING);
     }
 
     @Override
@@ -171,6 +178,11 @@ public abstract class PortBoss extends Monster implements GeoEntity {
         }
     }
 
+    /** Bosses leave when a player dies near them; minions stay. */
+    protected boolean leavesOnPlayerDeath() {
+        return bar != null;
+    }
+
     /** The boss leaves in a cloud: its death, and its despawn when a player falls near it. */
     protected void vanish(Vec3 at) {
         if (level() instanceof ServerLevel sl) {
@@ -179,11 +191,21 @@ public abstract class PortBoss extends Monster implements GeoEntity {
         }
     }
 
+    /** The spire's dead go in soul fire and souls with their own sound (upstream's shared Duskrok death). */
+    protected void vanishAs(Vec3 at, SoundEvent sound) {
+        if (level() instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y, at.z, 75, 1, 1, 1, 0.1);
+            sl.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 75, 1, 1, 1, 0.1);
+            sl.playSound(null, at.x, at.y, at.z, sound, SoundSource.NEUTRAL, 1F, 1F);
+        }
+    }
+
     @SubscribeEvent
     static void playerDied(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Vec3 at = player.position();
-        for (PortBoss boss : player.level().getEntitiesOfClass(PortBoss.class, player.getBoundingBox().inflate(DESPAWN_RADIUS))) {
+        for (PortBoss boss : player.level().getEntitiesOfClass(PortBoss.class, player.getBoundingBox().inflate(DESPAWN_RADIUS),
+                PortBoss::leavesOnPlayerDeath)) {
             Delayed.after(20, () -> boss.isAlive() && !boss.isRemoved() && player.getHealth() <= 0, () -> {
                 boss.vanish(at);
                 boss.discard();

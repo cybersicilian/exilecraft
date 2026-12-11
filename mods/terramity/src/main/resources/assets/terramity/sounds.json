@@ -50,5 +50,113 @@
         "stream": false
       }
     ]
+  },
+  "stone_slide": {
+    "sounds": [
+      {
+        "name": "terramity:stone_slide",
+        "stream": false
+      }
+    ]
+  },
+  "trail_guardian_laser": {
+    "sounds": [
+      {
+        "name": "terramity:trial_guardian_laser",
+        "stream": false
+      }
+    ]
+  },
+  "trial_guardian_alarm": {
+    "sounds": [
+      {
+        "name": "terramity:explode_alarm",
+        "stream": false
+      }
+    ]
+  },
+  "trial_guardian_scream": {
+    "sounds": [
+      {
+        "name": "terramity:trial_guardian_scream",
+        "stream": false
+      }
+    ]
+  },
+  "trial_guardian_knuckles": {
+    "sounds": [
+      {
+        "name": "terramity:pop_knuckles",
+        "stream": false
+      }
+    ]
+  },
+  "clap": {
+    "sounds": [
+      {
+        "name": "terramity:clap",
+        "stream": false
+      }
+    ]
+  },
+  "ascendedbottom": {
+    "subtitle": "subtitles.ascendedbottom",
+    "sounds": [
+      {
+        "name": "terramity:ascendedbottom",
+        "stream": false
+      }
+    ]
+  },
+  "unlock": {
+    "sounds": [
+      {
+        "name": "terramity:unlock",
+        "stream": false
+      }
+    ]
+  },
+  "buzz": {
+    "subtitle": "subtitles.buzz",
+    "sounds": [
+      {
+        "name": "terramity:buzz",
+        "stream": false
+      }
+    ]
+  },
+  "electric_shock": {
+    "subtitle": "subtitles.electric_shock",
+    "sounds": [
+      {
+        "name": "terramity:electric_shock",
+        "stream": false
+      }
+    ]
+  },
+  "laser": {
+    "sounds": [
+      {
+        "name": "terramity:laser",
+        "stream": false
+      }
+    ]
+  },
+  "turret_start": {
+    "sounds": [
+      {
+        "name": "terramity:turret_start",
+        "stream": false
+      }
+    ]
+  },
+  "ting": {
+    "subtitle": "subtitles.ting",
+    "sounds": [
+      {
+        "name": "terramity:ting",
+        "stream": false
+      }
+    ]
   }
 }

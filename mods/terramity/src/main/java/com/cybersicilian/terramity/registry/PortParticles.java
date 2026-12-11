@@ -35,7 +35,11 @@ public final class PortParticles {
         galick_gun_particle(16, 1.2F, 0F, 1F, true, false),
         blue_energy_smoke(64, 6F, -0.12F, 0.05F, true, true),
         purple_energy_smoke(64, 6F, -0.12F, 0.05F, true, true),
-        laser(12, 5F, 0F, 1F, true, false);
+        laser(12, 5F, 0F, 1F, true, false),
+        // The Trial Spire's (S5). The specs give no numbers for these three: short, full-bright, weightless.
+        stygian_particle(20, 1F, 0F, 1F, true, false),
+        soul_laser(10, 2F, 0F, 1F, true, false),
+        electric_shock_particle(8, 1F, 0F, 1F, true, false);
 
         public final int lifetime;
         public final float size, gravity, speed;

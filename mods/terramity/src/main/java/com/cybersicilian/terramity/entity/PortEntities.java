@@ -2,6 +2,11 @@ package com.cybersicilian.terramity.entity;
 
 import com.cybersicilian.terramity.Terramity;
 import com.cybersicilian.terramity.entity.boss.GobEntity;
+import com.cybersicilian.terramity.entity.spire.DungeonEffigyEntity;
+import com.cybersicilian.terramity.entity.spire.DungeonSentryEntity;
+import com.cybersicilian.terramity.entity.spire.SoulLaserEntity;
+import com.cybersicilian.terramity.entity.spire.StygianSoulEntity;
+import com.cybersicilian.terramity.entity.spire.TrialGuardianEntity;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -47,6 +52,25 @@ public final class PortEntities {
                 .build(id));
     }
 
+    // S5: the Trial Spire (specs/trial-spire.md). The guardian's hand is cut: only the cut grimoire made one.
+    public static final DeferredHolder<EntityType<?>, EntityType<TrialGuardianEntity>> TRIAL_GUARDIAN = TYPES.register("trial_guardian", () ->
+            EntityType.Builder.of(TrialGuardianEntity::new, MobCategory.MONSTER).fireImmune()
+                    .sized(2.1F * TrialGuardianEntity.SCALE, 2.6F * TrialGuardianEntity.SCALE).eyeHeight(2.5F)
+                    .clientTrackingRange(6).updateInterval(3).build("trial_guardian"));
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonEffigyEntity>> DUNGEON_EFFIGY = TYPES.register("dungeon_effigy", () ->
+            EntityType.Builder.of(DungeonEffigyEntity::new, MobCategory.MONSTER).fireImmune()
+                    .sized(1.1F * DungeonEffigyEntity.SCALE, 1.8F * DungeonEffigyEntity.SCALE)
+                    .clientTrackingRange(8).updateInterval(3).build("dungeon_effigy"));
+    public static final DeferredHolder<EntityType<?>, EntityType<DungeonSentryEntity>> DUNGEON_SENTRY = TYPES.register("dungeon_sentry", () ->
+            EntityType.Builder.of(DungeonSentryEntity::new, MobCategory.MISC).sized(0.9F, 1.0F).eyeHeight(1.0F)
+                    .clientTrackingRange(4).updateInterval(3).build("dungeon_sentry"));
+    public static final DeferredHolder<EntityType<?>, EntityType<StygianSoulEntity>> STYGIAN_SOUL = TYPES.register("stygian_soul", () ->
+            EntityType.Builder.of(StygianSoulEntity::new, MobCategory.MONSTER).sized(0.7F, 0.7F)
+                    .clientTrackingRange(6).updateInterval(2).build("stygian_soul"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulLaserEntity>> SOUL_LASER = TYPES.register("soul_laser_projectile", () ->
+            EntityType.Builder.<SoulLaserEntity>of(SoulLaserEntity::new, MobCategory.MISC).sized(0.5F, 0.5F)
+                    .clientTrackingRange(4).updateInterval(1).build("soul_laser_projectile"));
+
     private static DeferredHolder<EntityType<?>, EntityType<GnomeEntity>> gnome(String id, GnomeEntity.Kind kind) {
         return TYPES.register(id, () -> EntityType.Builder.<GnomeEntity>of((t, level) -> new GnomeEntity(t, level, kind),
                         MobCategory.AMBIENT)
@@ -64,6 +88,10 @@ public final class PortEntities {
         event.put(CAVE_GNOME.get(), GnomeEntity.attributes(GnomeEntity.Kind.cave).build());
         event.put(ROYAL_GNOME.get(), GnomeEntity.attributes(GnomeEntity.Kind.royal).build());
         event.put(GOB.get(), GobEntity.attributes().build());
+        event.put(TRIAL_GUARDIAN.get(), TrialGuardianEntity.attributes().build());
+        event.put(DUNGEON_EFFIGY.get(), DungeonEffigyEntity.attributes().build());
+        event.put(DUNGEON_SENTRY.get(), DungeonSentryEntity.attributes().build());
+        event.put(STYGIAN_SOUL.get(), StygianSoulEntity.attributes().build());
     }
 
     private static void spawnPlacements(RegisterSpawnPlacementsEvent event) {

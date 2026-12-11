@@ -1,0 +1,9 @@
+{
+  "parent": "terramity:custom/spikes_charged",
+  "textures": {
+    "all": "terramity:block/spikes_charged",
+    "particle": "terramity:block/spikes",
+    "0": "terramity:block/spikes_charged"
+  },
+  "render_type": "solid"
+}

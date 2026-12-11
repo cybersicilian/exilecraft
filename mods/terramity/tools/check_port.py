@@ -53,7 +53,7 @@ def main():
     table = load(RES / 'terramity/port/blocks.json')
     keep = load(Path(__file__).resolve().parent / 'keep.json')
     blocks = [r['id'] for r in table['blocks']] + keep.get('blocks', [])
-    registered = set(blocks) | set(keep.get('items', [])) | set(keep.get('entities', []))
+    registered = set(blocks) | set(keep.get('items', [])) | set(keep.get('entities', [])) | set(keep.get('fluids', []))
     seen = set()
     for b in blocks:
         bs = A / 'blockstates' / f'{b}.json'

@@ -215,7 +215,7 @@ TAG_BY_SHAPE = {'slab': ['minecraft:slabs'], 'stairs': ['minecraft:stairs'], 'wa
                 'pressure_plate': ['minecraft:pressure_plates', 'minecraft:stone_pressure_plates']}
 
 
-def write_block_tags(w, table):
+def write_block_tags(w, table, mineable=()):
     tags = {}
     presets = table['presets']
     for row in table['blocks']:
@@ -227,6 +227,7 @@ def write_block_tags(w, table):
             tags.setdefault('minecraft:mineable/pickaxe', []).append(full)
             if p['strength'] >= 30 or p.get('tier') == 'diamond':
                 tags.setdefault('minecraft:needs_diamond_tool', []).append(full)
+    tags.setdefault('minecraft:mineable/pickaxe', []).extend(f'{NS}:{b}' for b in mineable)
     for tag, values in tags.items():
         ns, path = tag.split(':')
         w.json(f'data/{ns}/tags/block/{path}.json', {'replace': False, 'values': values})
@@ -276,8 +277,8 @@ def main():
     port_lang(jar, w, blocks, items, entities, keep.get('lang', []) + subtitles)
     port_recipes(jar, w, blocks + items)
     port_block_loot(jar, w, blocks, set(blocks + items))
-    write_block_tags(w, table)
-    structures.port(jar, w, keep.get('structures', {}), set(blocks), set(entities))
+    write_block_tags(w, table, keep.get('mineable', []))
+    structures.port(jar, w, keep.get('structures', {}), set(blocks) | set(keep.get('fluids', [])), set(entities))
     port_sounds(jar, w, keep.get('sounds', []))
     port_particles(jar, w, keep.get('particles', []))
     for prefix in keep.get('files', []):

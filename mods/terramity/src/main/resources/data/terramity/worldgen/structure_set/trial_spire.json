@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "terramity:trial_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular",
+    "salt": 33383232,
+    "spacing": 70,
+    "separation": 18
+  }
+}

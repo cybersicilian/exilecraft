@@ -40,6 +40,8 @@ public final class Terramity {
 
     public Terramity(IEventBus modBus) {
         PortBlocks.register(modBus);
+        com.cybersicilian.terramity.block.SpireBlocks.init();
+        com.cybersicilian.terramity.block.StygianBlood.register(modBus);
         PortItems.register(modBus);
         PortSounds.register(modBus);
         PortEntities.register(modBus);

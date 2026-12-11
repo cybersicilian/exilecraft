@@ -1,0 +1,9 @@
+{
+  "parent": "terramity:custom/guardians_padlock",
+  "textures": {
+    "all": "terramity:block/guardians_padlock",
+    "particle": "terramity:block/guardians_padlock",
+    "0": "terramity:block/guardians_padlock"
+  },
+  "render_type": "cutout"
+}

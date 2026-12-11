@@ -76,6 +76,11 @@
     "terramity:amethyst_block",
     "terramity:grate",
     "terramity:gnome_statue",
-    "terramity:golden_gnome_statue"
+    "terramity:golden_gnome_statue",
+    "terramity:spire_keyhole",
+    "terramity:guardians_padlock",
+    "terramity:battery",
+    "terramity:spikes",
+    "terramity:stygian_bud"
   ]
 }

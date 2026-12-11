@@ -1,13 +1,22 @@
 {
   "_doc": "What the port keeps from Terramity 0.9.8, beyond the plain blocks in src/main/resources/terramity/port/blocks.json. Each slice of #668 adds its ids here and reruns port_assets.py. Ids are Terramity's.",
   "_doc_files": "files: asset paths under assets/terramity/ copied as they are (prefix match), for entity geo, animations and textures whose names differ from the entity id.",
-  "blocks": [],
+  "blocks": [
+    "battery",
+    "spikes",
+    "stygian_bud"
+  ],
   "items": [
     "fairy_dust",
     "red_gnome_hat_helmet",
     "cave_gnome_spawn_egg",
     "royal_gnome_spawn_egg",
-    "gob_spawn_egg"
+    "gob_spawn_egg",
+    "spire_key",
+    "trial_guardian_spawn_egg",
+    "dungeon_effigy_spawn_egg",
+    "dungeon_sentry_spawn_egg",
+    "stygian_blood_bucket"
   ],
   "entities": [
     "pink_fairy",
@@ -16,7 +25,12 @@
     "cave_gnome",
     "royal_gnome",
     "gob",
-    "soulshot_projectile_projectile"
+    "soulshot_projectile_projectile",
+    "trial_guardian",
+    "dungeon_effigy",
+    "dungeon_sentry",
+    "stygian_soul",
+    "soul_laser_projectile"
   ],
   "sounds": [
     "fairyambient",
@@ -24,7 +38,20 @@
     "poof",
     "massive_thud",
     "bottlepop",
-    "hexed"
+    "hexed",
+    "stone_slide",
+    "trail_guardian_laser",
+    "trial_guardian_alarm",
+    "trial_guardian_scream",
+    "trial_guardian_knuckles",
+    "clap",
+    "ascendedbottom",
+    "unlock",
+    "buzz",
+    "electric_shock",
+    "laser",
+    "turret_start",
+    "ting"
   ],
   "files": [
     "geo/bluefairy.",
@@ -34,11 +61,31 @@
     "animations/gnome.",
     "textures/entities/gnome",
     "textures/entities/forest_gnome.png",
-    "textures/mob_effect/trembling.png"
+    "textures/mob_effect/trembling.png",
+    "textures/block/stygian_blood_",
+    "textures/stygian_blood_overlay.png",
+    "textures/mob_effect/hexed.png",
+    "textures/mob_effect/electric_shock_effect.png",
+    "blockstates/stygian_blood.json",
+    "models/block/stygian_blood.json"
   ],
   "lang": [
     "effect.terramity.trembling",
-    "effect.terramity.tremor"
+    "effect.terramity.tremor",
+    "effect.terramity.hexed",
+    "effect.terramity.electric_shock_effect",
+    "fluid.terramity.stygian_blood",
+    "block.terramity.battery.description_0",
+    "death.attack.energy",
+    "death.attack.energy.player",
+    "death.attack.energy.item",
+    "death.attack.blood_boiling",
+    "death.attack.blood_boiling.player",
+    "death.attack.blood_boiling.item",
+    "death.attack.electric_shock",
+    "death.attack.electric_shock.player",
+    "death.attack.electric_shock.item",
+    "block.terramity.stygian_blood"
   ],
   "structures": {
     "keep": [
@@ -85,7 +132,10 @@
     "replace_entities": {
       "terramity:hellrok": "minecraft:magma_cube"
     },
-    "loot_items": []
+    "loot_items": [
+      "spire_key",
+      "battery"
+    ]
   },
   "particles": [
     "shiny_glint",
@@ -98,12 +148,25 @@
     "galick_gun_particle",
     "blue_energy_smoke",
     "purple_energy_smoke",
-    "laser"
+    "laser",
+    "stygian_particle",
+    "soul_laser",
+    "electric_shock_particle"
   ],
   "_doc_particles": "particles: particle ids whose particles/<id>.json and every sprite it lists are copied; registry/PortParticles must list the same.",
   "_doc_owned": "owned: resource paths (prefix match) the port no longer writes or deletes, because another tool or a person keeps them: chest loot is rebuilt by tools/progression/structure_loot.py, and redrawn sprites follow docs/sprite-style.md.",
   "owned": [
     "data/terramity/loot_table/chests/",
     "assets/terramity/textures/item/grateitem.png"
-  ]
+  ],
+  "mineable": [
+    "battery",
+    "spikes",
+    "stygian_bud"
+  ],
+  "_doc_mineable": "mineable: Java blocks (not in the block table) that join minecraft:mineable/pickaxe.",
+  "fluids": [
+    "stygian_blood"
+  ],
+  "_doc_fluids": "fluids: fluid blocks (Java, block/StygianBlood) that structures may hold; their blockstate and model come through files."
 }

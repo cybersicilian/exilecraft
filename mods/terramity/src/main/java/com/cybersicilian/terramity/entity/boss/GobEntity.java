@@ -123,7 +123,7 @@ public class GobEntity extends PortBoss {
             Vec3 hit = Vec3.atLowerCornerOf(BlockPos.containing(aimPoint(3)));
             around(hit, 2, false).forEach(e -> e.hurt(damageSources().mobAttack(this), 32F));
             Vec3 from = new Vec3(getX(), getEyeY() - 0.1, getZ());
-            for (int i = 0; i < 5; i++) SoulshotEntity.fire(this, from, getLookAngle(), 25F, 15);
+            for (int i = 0; i < 5; i++) SoulshotEntity.fire(this, from, getLookAngle(), 1F, 25F, 15);
         });
     }
 

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "terramity:block/battery_bottom",
+    "up": "terramity:block/battery_top",
+    "north": "terramity:block/battery_side_marked",
+    "east": "terramity:block/battery_side",
+    "south": "terramity:block/battery_side",
+    "west": "terramity:block/battery_side_alt",
+    "particle": "terramity:block/battery_bottom"
+  },
+  "render_type": "solid"
+}
