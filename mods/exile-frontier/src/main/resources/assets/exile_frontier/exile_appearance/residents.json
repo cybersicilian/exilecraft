@@ -224,6 +224,21 @@
    "species": [
     "townsfolk"
    ]
+  },
+  {
+   "id": "kiln_glassblower",
+   "name": "Kiln glassblower",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/kiln_glassblower.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/kiln_glassblower_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
   }
  ]
 }

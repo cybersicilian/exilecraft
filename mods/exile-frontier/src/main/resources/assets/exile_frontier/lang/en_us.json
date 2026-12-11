@@ -3438,5 +3438,14 @@
   "exile_frontier.bestiary.glint_hunter.lore": "A tall pale stalker adapted to perpetual noon. Sunlight passes cleanly off its crystal ribs instead of burning it.",
   "exile_frontier.bestiary.glint_hunter.behaviour": "Hunts across open flats without burning at noon; drops raw prismium and prismium dust.",
   "exile_frontier.bestiary.mirror_raider.lore": "A winged shard-spirit drawn to focused sunbeams, swarming any mirror array raised in the Long Noon.",
-  "exile_frontier.bestiary.mirror_raider.behaviour": "Fliers that target optical lines and beam sinks; drops prismium dust and quartz."
+  "exile_frontier.bestiary.mirror_raider.behaviour": "Fliers that target optical lines and beam sinks; drops prismium dust and quartz.",
+  "entity.exile_frontier.slagshell": "Slagshell",
+  "entity.exile_frontier.kiln_stalker": "Kiln Stalker",
+  "entity.exile_frontier.slag_raider": "Slag Raider",
+  "exile_frontier.bestiary.slagshell.lore": "A thick-shelled basalt walker that wades across the Glassmelt's cooling slag lakes. Its crust flakes off rich in pyrrhium.",
+  "exile_frontier.bestiary.slagshell.behaviour": "Fire-immune and steady over lava and slag; yields pyrrhium dust and magma cream.",
+  "exile_frontier.bestiary.kiln_stalker.lore": "A molten cube of slag and kiln ash that bounds across glass basins, drawn to anything cooler than the ground.",
+  "exile_frontier.bestiary.kiln_stalker.behaviour": "Leaps relentlessly in open heat and shrugs off fire; drops pyrrhium dust and blaze powder.",
+  "exile_frontier.bestiary.slag_raider.lore": "A cinder-clad scavenger that stalks cooled alcoves, ice chests, and water pipes raised inside the Glassmelt.",
+  "exile_frontier.bestiary.slag_raider.behaviour": "Raids cooled kiln bases in packs; drops pyrrhium dust and basalt."
 }

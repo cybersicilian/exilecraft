@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/pyrrhium"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:pyrrhium_dust",
+      "count": 4
+    },
+    {
+      "id": "exile_core:pyrrhium_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:basalt",
+      "chance": 0.12
+    }
+  ]
+}

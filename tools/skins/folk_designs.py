@@ -485,6 +485,17 @@ def lens_grinder(L: Layer, s: int):
     boots(L, "leather", s + 3, height=4)
 
 
+def kiln_glassblower(L: Layer, s: int):
+    """Heavy heat-shield apron over crimson shirt, long furnace gloves, and kiln soot (#3301)."""
+    trousers(L, "soot", s, knees=True)
+    shirt(L, "madder", s + 1, sleeves="rolled", collar="open")
+    apron(L, "dark_leather", s + 2, top=1, to=9, pocket=True)
+    gloves(L, "leather", s + 3, rows=5)
+    belt(L, "dark_leather", row=8, pouches="leather", buckle="iron")
+    boots(L, "dark_leather", s + 4, height=5)
+    grime(L, s + 5, amount=8)
+
+
 # Weights are (female, male): how often each sex wears it.
 BOTH = (1, 1)
 
@@ -512,4 +523,4 @@ OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerk
 SPECIALISTS = {"mender": mender, "mechanist": mechanist, "peddler": shopkeeper, "wayfinder": wayfinder,
                "archivist": archivist, "builder": master_builder, "angler": angler, "arcanist": arcanist,
                "gunsmith": gunsmith, "herbalist": herbalist, "hexer": hexer, "sapper": sapper, "zoologist": zoologist,
-               "lineman": lineman, "lens_grinder": lens_grinder}
+               "lineman": lineman, "lens_grinder": lens_grinder, "glassblower": kiln_glassblower}

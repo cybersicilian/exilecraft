@@ -764,6 +764,39 @@
      }
     ]
    }
+  },
+  "exile_frontier:glassblower": {
+   "look": {
+    "tone": "tan",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "braid",
+      "colour": "chestnut"
+     },
+     "hide": {
+      "part": "freckles"
+     },
+     "scar": {
+      "part": "burn"
+     },
+     "outfit": {
+      "part": "kiln_glassblower"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/goggles",
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/goggles.png"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }
