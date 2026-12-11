@@ -16,7 +16,8 @@ public final class PortSounds {
 
     private static final String[] NAMES = { "fairyambient", "sword_sharpen", "poof", "massive_thud", "bottlepop", "hexed",
             "stone_slide", "trail_guardian_laser", "trial_guardian_alarm", "trial_guardian_scream", "trial_guardian_knuckles",
-            "clap", "ascendedbottom", "unlock", "buzz", "electric_shock", "laser", "turret_start", "ting" };
+            "clap", "ascendedbottom", "unlock", "buzz", "electric_shock", "laser", "turret_start", "ting",
+            "moondrill_cannon", "moon_exploding" };
 
     static {
         for (String name : NAMES) {

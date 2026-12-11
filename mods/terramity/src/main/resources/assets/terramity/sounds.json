@@ -158,5 +158,23 @@
         "stream": false
       }
     ]
+  },
+  "moondrill_cannon": {
+    "subtitle": "subtitles.moondrill_cannon",
+    "sounds": [
+      {
+        "name": "terramity:moondrill_cannon",
+        "stream": false
+      }
+    ]
+  },
+  "moon_exploding": {
+    "subtitle": "subtitles.moon_exploding",
+    "sounds": [
+      {
+        "name": "terramity:moon_exploding",
+        "stream": false
+      }
+    ]
   }
 }

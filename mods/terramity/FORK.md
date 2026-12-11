@@ -21,7 +21,7 @@ git. Mod and registry ids stay `terramity:*`, so the structure files keep workin
 | Moonstone, igneostone, reinforced blackstone, dungeon and stone tile block families; lamps; one-way stones; grate | Ported, table-driven (`block/PortBlocks`) | S1 |
 | Scorched Caves: igneostone blobs and lava deltas, placed through TerraBlender | Ported (data plus `world/ScorchedCavesRegion`) | S2 |
 | Fire lookout tower, mud hut, snow fort, mausoleum; the Chthonian breach | Ported; cut blocks and items swapped by `tools/structures.py` | S2 |
-| Moondrill Cannon and battery (moonstone's only source) | To port | S1b |
+| Moondrill Cannon and battery (moonstone's only source) | Ported, unbooted (`block/MoondrillCannon`; reuses S5's `terramity:battery`, plus `item/PortItems.MOONSTONE_ROCK`) | S1b |
 | Fairies (pink, blue, green) and the Fairy Fountain; fairy dust and fairystone | Ported (`entity/FairyEntity`, one class for three colours). Ours: glow berries fed by hand keep a fairy a day; it follows its keeper and lights where it hovers (pink brightest), and Exile Core's `critters/FairySenses` gives the blue one's ore glint and the green one's hidden-creature shimmer (#1176) | S3 |
 | Gnomes, Royal Gnome, Gob, Court of Gnomes and the gnome statue | Ported, unbooted (`entity/GnomeEntity`, `entity/boss/GobEntity`, `GobSummon`); the shared boss base (`entity/boss/PortBoss`, `Shockwave`, `util/Delayed`, `MobAnims`, `PortParticles`, `PortEffects`) serves S5-S7 | S4 |
 | Trial Spire, spire keys, padlock and keyhole, Trial Guardian, the dungeon effigy and sentry, stygian souls, spikes and battery, stygian blood and bud | Ported, unbooted (`entity/spire/*`, `block/SpireBlocks`, `block/StygianBlood`); the Guardian's hand is cut | S5 |
@@ -79,6 +79,13 @@ has its own).
 - **The asset tool leaves owned paths alone.** keep.json `owned` lists resources another tool or a person keeps
   (chest loot, rebuilt by `tools/progression/structure_loot.py`; redrawn sprites); `port_assets.py` neither writes
   nor deletes them.
+- **The Moondrill Cannon (S1b).** Reuses S5's `terramity:battery` (upstream has only one battery block). Charges on a
+  redstone pulse when a battery sits beneath it, fires an upward electric beam on the next pulse (respecting
+  `mobGriefing` and skipping unbreakable blocks and block entities), and rains `terramity:moonstone` falling blocks and
+  `terramity:moonstone_rock` 70 ticks later when fired at Overworld midnight (`17500 < dayTime % 24000 < 18500`). Uses a
+  scheduled block tick for its 60-second cooldown instead of a ticking BlockEntity, spawns entities directly instead of
+  `/summon`, and omits cut `opaline_moonstone`. Pack recipes for the cannon and battery live in
+  `datapacks/exile-progression` (`specs/moondrill-cannon.md`, #3263).
 - **Recipes** survive only when every ingredient is kept. The lamps, chthonic crystal block and one-way stones lost
   theirs to cut souls and crystals; they are structure-only until #668's wiring slice gives them pack recipes.
 

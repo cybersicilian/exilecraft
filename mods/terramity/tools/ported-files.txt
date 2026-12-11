@@ -47,6 +47,7 @@ assets/terramity/blockstates/igneostone_tile_slab.json
 assets/terramity/blockstates/igneostone_tile_stairs.json
 assets/terramity/blockstates/igneostone_tiles.json
 assets/terramity/blockstates/igneostone_wall.json
+assets/terramity/blockstates/moondrill_cannon.json
 assets/terramity/blockstates/moonstone.json
 assets/terramity/blockstates/moonstone_brick_slab.json
 assets/terramity/blockstates/moonstone_brick_stairs.json
@@ -113,6 +114,7 @@ assets/terramity/models/block/chiseled_igneostone.json
 assets/terramity/models/block/chiseled_reinforced_blackstone.json
 assets/terramity/models/block/chthonic_crystal_block.json
 assets/terramity/models/block/chthonic_lamp.json
+assets/terramity/models/block/conductite_block.json
 assets/terramity/models/block/cracked_dungeon_bricks.json
 assets/terramity/models/block/cracked_dungeon_tiles.json
 assets/terramity/models/block/crumbled_dungeon_bricks.json
@@ -178,6 +180,9 @@ assets/terramity/models/block/igneostone_wall.json
 assets/terramity/models/block/igneostone_wall_inventory.json
 assets/terramity/models/block/igneostone_wall_post.json
 assets/terramity/models/block/igneostone_wall_side_tall.json
+assets/terramity/models/block/moondrill_cannon.json
+assets/terramity/models/block/moondrill_cannon_blockstates_blockstate_0.json
+assets/terramity/models/block/moondrill_cannon_blockstates_blockstate_1.json
 assets/terramity/models/block/moonstone.json
 assets/terramity/models/block/moonstone_brick_slab.json
 assets/terramity/models/block/moonstone_brick_slab_full.json
@@ -328,12 +333,14 @@ assets/terramity/models/item/igneostone_tile_slab.json
 assets/terramity/models/item/igneostone_tile_stairs.json
 assets/terramity/models/item/igneostone_tiles.json
 assets/terramity/models/item/igneostone_wall.json
+assets/terramity/models/item/moondrill_cannon.json
 assets/terramity/models/item/moonstone.json
 assets/terramity/models/item/moonstone_brick_slab.json
 assets/terramity/models/item/moonstone_brick_stairs.json
 assets/terramity/models/item/moonstone_brick_wall.json
 assets/terramity/models/item/moonstone_bricks.json
 assets/terramity/models/item/moonstone_pillar.json
+assets/terramity/models/item/moonstone_rock.json
 assets/terramity/models/item/moonstone_slab.json
 assets/terramity/models/item/moonstone_stairs.json
 assets/terramity/models/item/moonstone_tile_slab.json
@@ -403,6 +410,8 @@ assets/terramity/sounds/fairyambient.ogg
 assets/terramity/sounds/hexed.ogg
 assets/terramity/sounds/laser.ogg
 assets/terramity/sounds/massive_thud.ogg
+assets/terramity/sounds/moon_exploding.ogg
+assets/terramity/sounds/moondrill_cannon.ogg
 assets/terramity/sounds/poof.ogg
 assets/terramity/sounds/pop_knuckles.ogg
 assets/terramity/sounds/stone_slide.ogg
@@ -418,9 +427,15 @@ assets/terramity/textures/block/battery_side_alt.png
 assets/terramity/textures/block/battery_side_marked.png
 assets/terramity/textures/block/battery_top.png
 assets/terramity/textures/block/block_of_amethyst.png
+assets/terramity/textures/block/conductite_block.png
 assets/terramity/textures/block/cthonic_crystal_block.png
 assets/terramity/textures/block/cthonic_lamp.png
 assets/terramity/textures/block/dungeon_keyhole.png
+assets/terramity/textures/block/moondrill_cannon_side.png
+assets/terramity/textures/block/moondrill_cannon_side.png.mcmeta
+assets/terramity/textures/block/moondrill_cannon_side_cool.png
+assets/terramity/textures/block/moondrill_cannon_side_off.png
+assets/terramity/textures/block/moondrill_cannon_top.png
 assets/terramity/textures/block/one_way_glass.png
 assets/terramity/textures/block/one_way_hard.png
 assets/terramity/textures/block/polished_igneostone_tiles.png
@@ -450,6 +465,7 @@ assets/terramity/textures/entities/trial_guardian.png
 assets/terramity/textures/entities/trial_guardian_2.png
 assets/terramity/textures/entities/trial_guardian_2_e.png
 assets/terramity/textures/entities/trial_guardian_e.png
+assets/terramity/textures/item/moonstone_rock.png
 assets/terramity/textures/item/red_gnome_hat.png
 assets/terramity/textures/mob_effect/electric_shock_effect.png
 assets/terramity/textures/mob_effect/hexed.png
@@ -594,6 +610,7 @@ data/terramity/loot_table/blocks/igneostone_tile_slab.json
 data/terramity/loot_table/blocks/igneostone_tile_stairs.json
 data/terramity/loot_table/blocks/igneostone_tiles.json
 data/terramity/loot_table/blocks/igneostone_wall.json
+data/terramity/loot_table/blocks/moondrill_cannon.json
 data/terramity/loot_table/blocks/moonstone.json
 data/terramity/loot_table/blocks/moonstone_brick_slab.json
 data/terramity/loot_table/blocks/moonstone_brick_stairs.json
@@ -659,6 +676,7 @@ data/terramity/recipe/igneostone_to_polished.json
 data/terramity/recipe/igneostone_wall_recipe.json
 data/terramity/recipe/moonstone_bricks_recipe.json
 data/terramity/recipe/moonstone_pillar_recipe.json
+data/terramity/recipe/moonstone_recipe.json
 data/terramity/recipe/moonstone_recipe_1.json
 data/terramity/recipe/moonstone_recipe_10.json
 data/terramity/recipe/moonstone_recipe_11.json

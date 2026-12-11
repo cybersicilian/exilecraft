@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "terramity:block/conductite_block",
+    "particle": "terramity:block/conductite_block"
+  },
+  "render_type": "solid"
+}
