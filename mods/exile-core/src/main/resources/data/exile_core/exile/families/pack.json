@@ -10808,10 +10808,10 @@
               "item": "minecraft:cooked_beef"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
               "item": "twilightforest:beef_jerky"
@@ -10858,10 +10858,10 @@
               "item": "minecraft:cooked_chicken"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
               "item": "twilightforest:chicken_jerky"
@@ -10883,10 +10883,10 @@
               "item": "minecraft:cooked_mutton"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
               "item": "twilightforest:mutton_jerky"
@@ -10908,10 +10908,10 @@
               "item": "minecraft:cooked_rabbit"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
               "item": "twilightforest:rabbit_jerky"
@@ -10933,10 +10933,10 @@
               "item": "minecraft:cooked_cod"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "jerky_or_salted": {
               "item": "twilightforest:cod_jerky"
@@ -10958,10 +10958,10 @@
               "item": "minecraft:cooked_salmon"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "jerky_or_salted": {
               "item": "twilightforest:salmon_jerky"
@@ -10983,10 +10983,10 @@
               "item": "crabbersdelight:cooked_tropical_fish"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "jerky_or_salted": {
               "item": "twilightforest:tropical_fish_jerky"
@@ -11005,13 +11005,13 @@
               "item": "minecraft:pufferfish"
             },
             "cooked": {
-              "open": "#3127"
+              "cut": "cut: a pufferfish is a poison and a brewing ingredient, not a meal; cooking does not take its poison out, so a cooked pufferfish would be a second, worse raw one (rule 11)"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "jerky_or_salted": {
               "item": "twilightforest:fugu_jerky"
@@ -11033,10 +11033,10 @@
               "item": "naturalist:cooked_venison"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
               "item": "twilightforest:venison_jerky"
@@ -11058,13 +11058,13 @@
               "item": "meadow:cooked_buffalo_meat"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
@@ -11083,19 +11083,19 @@
               "item": "dropthemeat:cooked_goat"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
             },
             "bestiary_drop": {
-              "open": "#3127"
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/goat.json"
             }
           }
         },
@@ -11108,13 +11108,13 @@
               "item": "alpinewhispers:cooked_reindeer"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
@@ -11133,13 +11133,13 @@
               "item": "naturalist:cooked_mammoth_meat"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
@@ -11158,13 +11158,13 @@
               "item": "alexsmobs:cooked_kangaroo_meat"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
@@ -11183,13 +11183,13 @@
               "item": "wildernature:cooked_cassowary_meat"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
@@ -11208,13 +11208,13 @@
               "item": "garnished:cooked_polar_bear_meat"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
@@ -11233,13 +11233,13 @@
               "item": "naturalist:cooked_bass"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
@@ -11258,13 +11258,13 @@
               "item": "alexsmobs:cooked_catfish"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
@@ -11283,13 +11283,13 @@
               "item": "spawn:cooked_tuna_chunk"
             },
             "cured": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "smoked": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "jerky_or_salted": {
-              "open": "#3127"
+              "cut": "cut: the pack keeps fish fresh and eats it cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked fish would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
             },
             "stock": {
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "farm_and_charm:drying",
+  "ingredient": {
+    "item": "alexsmobs:kangaroo_meat"
+  },
+  "recipe_type": "MEAT",
+  "result": {
+    "id": "wok_and_bowl:cured_meat",
+    "count": 1
+  }
+}

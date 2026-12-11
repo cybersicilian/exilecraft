@@ -11652,6 +11652,21 @@ spellcraft.md § 2b (Psi) and magic-roots.md § Borrowed from ChromatiCraft.
    trinket holding one card that casts itself on a short event list (struck, falling, set alight, low health), Act 7.
    Default applied: (a). (b) is a small add on the deck runtime if Ian wants it.
 
+## Meat and fish: one cure for every meat (2026-12-10, agent defaults, #3127)
+
+- **Cured is merged:** Wok and Bowl's cured meat is the one cured cut. Every land meat (beef, chicken, mutton, rabbit,
+  venison, buffalo, goat, reindeer, mammoth, kangaroo, cassowary, polar bear) dries into it on Farm & Charm's drying
+  rack (`farm_and_charm/recipe/drying/exile/cured_*`). A cured cut per animal would differ only in its name (rules 2
+  and 11), as stock does.
+- **Smoked is merged into cured:** the rack's cure is the one way to keep meat. Pork keeps Farmer's Delight's smoked
+  ham, which is a ham, not a second cure.
+- **Jerky past Twilight Forest's is the cured cut** for the same reason.
+- **Fish are not cured, smoked or salted:** the pack eats fish fresh and cooked, and has no brine or salt-fish verb.
+  Revisit if a brine or smokehouse verb lands.
+- **No cooked pufferfish:** cooking doesn't take the poison out, so it would be a worse raw one.
+- Still open on #3127: the shellfish, squid, bushmeat, monster and dimension meats, and Tide's catch, each to fill from
+  the content index or cut.
+
 ## Ore geodes and how ores look (2026-12-09, agent defaults)
 
 Ian: "let's have ore geodes and make ores look nicer; to help make things more aesthetic." Built in

@@ -1,0 +1,11 @@
+{
+  "type": "farm_and_charm:drying",
+  "ingredient": {
+    "item": "minecraft:mutton"
+  },
+  "recipe_type": "MEAT",
+  "result": {
+    "id": "wok_and_bowl:cured_meat",
+    "count": 1
+  }
+}
