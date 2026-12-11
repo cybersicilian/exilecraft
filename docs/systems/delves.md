@@ -25,15 +25,15 @@ The last 20% is Ian's build and play check.
 | 5 | A place that falls in play becomes its delve in place | Not built, #2328 (Claude lane, large) |
 | 6 | The puzzle gate before the hoard | Ian's call, #3158 (is a gate wanted, or are traps, the lord and the way back enough?) |
 | 7 | Haunts, set-piece vaults, haunt foes, each delve's story as a Skald quest | Antigravity: #3240, #3241, #3242, #2391 |
-| 8 | All five SCP specimens Ian chose (#522) built: pest, power leech, gem crab, stalker, glowbulb | Pest, leech, gem crab written (#1056, #1057, #1060); stalker #1058 and glowbulb #1059 not built; art #3281 (after Dec 15) |
+| 8 | All five SCP specimens Ian chose (#522) built: pest, power leech, gem crab, stalker, glowbulb | Pest, leech, gem crab and stalker written (#1056, #1057, #1060, #1058 on 2026-12-11); glowbulb #1059 not built (a plant, not a creature); art #3281 (after Dec 15) |
 | 9 | Realm gates on Exile Portals, and crossing without the Iris freeze | Ziggurat Egress and the Twilight pool done (#1577, rest open); the freeze is Ian's call, #1611 |
-| 10 | Compiled and seen in game: Legends delves, `DelveRisingGameTest`, `:exile-scp` with `GemCrabGameTest`, pest and leech tests | Ian's build: #3155, #2346, #1060 |
+| 10 | Compiled and seen in game: Legends delves, `DelveRisingGameTest`, `:exile-scp` with `GemCrabGameTest`, `StalkerGameTest`, pest and leech tests | Ian's build: #3155, #2346, #1060 |
 
 ## Waiting on
 
 - **Ian's calls:** #3158 (puzzle gate: yes or no), #1611 (keep the globe's Iris pipelines with a mixin, or keep portals
   overworld-only; the delve window crosses dimensions, so it freezes 2-3 s under shaders like the teleport it replaces).
 - **Ian's build:** #3155, #2346, #1060 (and the delve window's first look, #2344).
-- **Art (after Dec 15):** #3281 (gem crab, pest and power leech textures).
+- **Art (after Dec 15):** #3281 (gem crab, pest and power leech textures; the stalker's own model, it borrows the zombie frame with a dark placeholder skin).
 - **Antigravity:** #3240, #3241, #3242, #2391.
-- **Claude lane, next:** #2328 (live falls), #1058 (stalker), #1059 (glowbulb), #2344's shell template, #1577's other gates.
+- **Claude lane, next:** #2328 (live falls), #1059 (glowbulb), #2344's shell template, #1577's other gates.

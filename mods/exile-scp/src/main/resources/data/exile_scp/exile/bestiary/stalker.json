@@ -1,0 +1,16 @@
+{
+  "entity": "exile_scp:stalker",
+  "kind": "monster",
+  "act": 2,
+  "level": 250,
+  "habitat": [
+    "#minecraft:is_overworld"
+  ],
+  "drops": "exile_scp:entities/stalker",
+  "weaknesses": [],
+  "prey": [
+    "minecraft:player"
+  ],
+  "lore": "bestiary.exile_scp.stalker.lore",
+  "behaviour": "bestiary.exile_scp.stalker.behaviour"
+}

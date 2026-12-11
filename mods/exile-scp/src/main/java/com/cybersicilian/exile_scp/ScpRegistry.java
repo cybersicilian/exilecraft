@@ -11,6 +11,8 @@ import com.cybersicilian.exile_scp.pest.PestEntity;
 import com.cybersicilian.exile_scp.pest.PestRules;
 import com.cybersicilian.exile_scp.quiet.BreachBlock;
 import com.cybersicilian.exile_scp.quiet.QuietTownFeature;
+import com.cybersicilian.exile_scp.stalker.StalkerEntity;
+import com.cybersicilian.exile_scp.stalker.StalkerRules;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -89,6 +91,13 @@ public final class ScpRegistry {
     public static final DeferredItem<Item> GEM_CRAB_SPAWN_EGG = ITEMS.register("gem_crab_spawn_egg",
             () -> new DeferredSpawnEggItem(GEM_CRAB, 0x3B4A52, 0xB8E6F0, new Item.Properties()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<StalkerEntity>> STALKER = ENTITIES.register("stalker",
+            () -> EntityType.Builder.<StalkerEntity>of(StalkerEntity::new, MobCategory.MONSTER)
+                    .sized(StalkerRules.WIDTH, StalkerRules.HEIGHT).eyeHeight(2.0F).clientTrackingRange(10)
+                    .build(ExileScp.MOD_ID + ":stalker"));
+    public static final DeferredItem<Item> STALKER_SPAWN_EGG = ITEMS.register("stalker_spawn_egg",
+            () -> new DeferredSpawnEggItem(STALKER, 0x14141A, 0xBFC4C9, new Item.Properties()));
+
     /** A breach into the Quiet: found, never crafted; unbreakable like a portal frame. */
     public static final DeferredBlock<BreachBlock> BREACH = BLOCKS.registerBlock("breach", BreachBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noCollission()
@@ -109,6 +118,7 @@ public final class ScpRegistry {
             e.put(PEST.get(), PestEntity.createAttributes().build());
             e.put(POWER_LEECH.get(), PowerLeechEntity.createAttributes().build());
             e.put(GEM_CRAB.get(), GemCrabEntity.createAttributes().build());
+            e.put(STALKER.get(), StalkerEntity.createAttributes().build());
         });
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(CARBUNCLE.get(),
                 SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CarbuncleEntity::checkSpawn,
@@ -125,6 +135,9 @@ public final class ScpRegistry {
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(GEM_CRAB.get(),
                 SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, GemCrabEntity::checkSpawn,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(STALKER.get(),
+                SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, StalkerEntity::checkSpawn,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
                 e.accept(CARBUNCLE_SPAWN_EGG.get());
@@ -132,6 +145,7 @@ public final class ScpRegistry {
                 e.accept(PEST_SPAWN_EGG.get());
                 e.accept(POWER_LEECH_SPAWN_EGG.get());
                 e.accept(GEM_CRAB_SPAWN_EGG.get());
+                e.accept(STALKER_SPAWN_EGG.get());
             }
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(PORCELAIN_SHARD.get());

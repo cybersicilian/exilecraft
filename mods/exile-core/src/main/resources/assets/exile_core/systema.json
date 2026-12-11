@@ -3187,6 +3187,12 @@
       "Spectrales",
       "Umbridae"
     ],
+    "Umbrasequax": [
+      "Sidera",
+      "Astrozoa",
+      "Umbrasequaciformes",
+      "Umbrasequacidae"
+    ],
     "Ursus": [
       "Animalia",
       "Mammalia",
@@ -3980,6 +3986,7 @@
     "exile_scp:gem_crab": "Gemmicancer insidians",
     "exile_scp:pest": "Muristella ruderalis",
     "exile_scp:power_leech": "Fulgurisuga sitiens",
+    "exile_scp:stalker": "Umbrasequax liminaris",
     "exile_wilderness:cicada": "Lyristes plebejus",
     "exile_wilderness:crane": "Grus grus",
     "exile_wilderness:cricket": "Gryllus campestris",

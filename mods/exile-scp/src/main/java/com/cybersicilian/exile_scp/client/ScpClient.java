@@ -29,6 +29,7 @@ public final class ScpClient {
         event.registerEntityRenderer(ScpRegistry.PEST.get(), PestRenderer::new);
         event.registerEntityRenderer(ScpRegistry.POWER_LEECH.get(), PowerLeechRenderer::new);
         event.registerEntityRenderer(ScpRegistry.GEM_CRAB.get(), GemCrabRenderer::new);
+        event.registerEntityRenderer(ScpRegistry.STALKER.get(), StalkerRenderer::new);
     }
 
     @SubscribeEvent

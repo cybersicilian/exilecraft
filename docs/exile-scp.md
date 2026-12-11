@@ -14,6 +14,7 @@ Each one is a horror specimen in the spirit of Abiotic Factor's flora and fauna.
 | EX-003 | Pest (*Muristella ruderalis*, #1056) | A rodent that runs in packs of 3 to 5 through the dark below y 50, never in a village (it is not the settlement rat). It swarms: the moment one takes prey (it sees a player, or something hurts it), every pest within 12 blocks with no prey takes the same. The volatile form (*displodens*: dripstone caves and the badlands) bursts when it dies, a blast that breaks no blocks. | `PestRules`: 6 HP, bite 1.5, sight 20, rally 12 |
 | EX-004 | Power leech (*Fulgurisuga sitiens*, #1057) | A slug that eats electricity. It smells a block that holds FE (any block offering NeoForge's energy capability: Oritech machines, Voltaic, powered Create belts) within 8 blocks, crawls to it, latches on and draws 40 FE a tick, mending 1 health per 400 FE, so the base goes dim until it is hunted down. It sparks and glows while feeding. A blow knocks it loose, and it lets go of a flat battery. It bites only what hurts it. | `LeechRules`: 8 HP, seek 8, drain 40 FE/t |
 | EX-005 | Gem crab (*Gemmicancer insidians*, #1060) | A crab that lies on the floor of a dark, still pool (water the sky can't see, below y 50) with its crust of rough gem showing. Whatever wades within reach in the water is clamped: dragged down and toward it, and pinched every second, until it drowns or something strikes the crab (a blow prises the claw open). Ashore it can only crawl, so the safe way to take one is a fishing rod: reel it out and clean it for its gem, rock crystal (Exile Core's quartz point). The opaline form (*opalescens*, Stonewood Barrens) carries rough opal too. | `GemCrabRules`: 14 HP, reach 2, pinch 2.0 every 20 ticks, slips past 3.5 |
+| EX-006 | Stalker (*Umbrasequax liminaris*, #1058) | The thing in the ruins that follows you and is only seen at the edge of the light. It follows its prey through the dark below y 40 at a distance and never stays on lit ground (block light 8 or more): light falling on it, or a second of being looked at squarely, sends it slipping to dark ground nearby, or out of the world when there is none. It strikes only prey standing in the dark with its back turned, one heavy blow, then hangs back five seconds. A torch kept lit around you keeps it off. No footfalls, no ambient sound, no drops. | `StalkerRules`: 26 HP, strike 6.0, keeps off 10, lit at 8, watched after 20 ticks, slips within 16 |
 
 **Containment by feeding (#823).** Feed a carbuncle raw meat and it settles. It stays put, never grabs a player
 again, and takes only monsters. A settled carbuncle keeps that in a Supplementaries cage. Let it go anywhere and it
@@ -45,5 +46,5 @@ have four-high ones it can. Every lot is drawn from the chunk's own random, so t
 ## Tests
 
 GameTests: `MutationTriggerGameTest`, `CarbuncleGameTest`, `CarbuncleWardGameTest`, `PestGameTest`,
-`PowerLeechGameTest`, `GemCrabGameTest`. JUnit: `MutationTest`,
-`CarbuncleRulesTest`.
+`PowerLeechGameTest`, `GemCrabGameTest`, `StalkerGameTest`. JUnit: `MutationTest`,
+`CarbuncleRulesTest`, `StalkerRulesTest`.

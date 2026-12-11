@@ -12736,3 +12736,15 @@ Defaults under README rule 10; Ian can overrule any.
   town outright instead.
 - **The mark is a faint soul flame** over each member within 24 blocks, sent only to a player who sees the Vigil's mark
   (`CoreFactionHooks.seesMark`). Nobody else sees anything.
+
+## Exile: SCP's stalker (2026-12-11, #1058, agent defaults)
+
+1. **The verb is the stalk, kept by light.** It follows at a distance (10) and strikes only prey in the dark (block
+   light under 8) with its back turned (looking within about 25 degrees of it counts as watching). Light at its feet,
+   or a second of being watched, makes it slip to dark ground within 16 blocks out of sight, else it is gone. No
+   invisibility shader: the dark does the hiding.
+2. **No drops and no XP** (rule: no XP); the lore is the reward, a bestiary page of what the keepers saw.
+3. **Spawns** below y 40 in the overworld's dark, weight 2, alone. Act 2, level 250, as the doc's band (2 to 4).
+4. **Placeholder look:** the zombie frame stretched tall and thin with a near-black skin and two pale eyes, until its
+   own model in the art pass (#3281).
+
