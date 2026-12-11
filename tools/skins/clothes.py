@@ -145,7 +145,7 @@ def clothes() -> dict[Path, bytes]:
                     out[tex / f"{ident}{kind}{suffix}.png"] = png(img)
                     has[kind] = True
         textures, icon = {}, set()
-        for kind, img in zip(KINDS, clothes_fit.split(ident, SECONDS.get(ident, ("", ""))[1])):
+        for kind, img in zip(KINDS, clothes_fit.split(ident, SECONDS.get(ident, ("", ""))[1], clothes_fit.CLOTH_ICON.get(ident, ""))):
             if img.getbbox():
                 out[CORE / f"textures/item/clothes/{ident}{kind}.png"] = png(img)
                 textures[f"layer{len(textures)}"] = f"exile_core:item/clothes/{ident}{kind}"

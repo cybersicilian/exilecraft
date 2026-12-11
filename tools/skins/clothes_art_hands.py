@@ -123,8 +123,9 @@ def _belt(L: Layer, mat: str, row: int = 10):
 
 
 def belt(L, S, s):
-    _belt(L, "leather")
-    ring(S, 9.8, 1, 0.75, "leather", s, shades=(2, 3), weights=(2, 1))
+    # its strap is cloth, undyed leather brown, so a belt made from dyed leather shows its colour (#2792)
+    _belt(L, "cloth")
+    ring(S, 9.8, 1, 0.75, "cloth", s, shades=(2, 3), weights=(2, 1))
     S.cube("body", (-1, 9.4, -3.1), (2, 2, 1), "brass", s + 1, **METAL, paint=lambda l, b: l.erase(b.face("front")[0] + 1, b.face("front")[1] + 1))
 
 
@@ -236,7 +237,7 @@ HANDS = {
     "lace_cuffs": ("f4f0e8", lace_cuffs), "archers_glove": ("", archers_glove),
 }
 WAIST = {
-    "belt": ("", belt), "sash": ("9a2a34", sash), "rope_belt": ("", rope_belt), "tool_belt": ("", tool_belt),
+    "belt": ("7a5234", belt), "sash": ("9a2a34", sash), "rope_belt": ("", rope_belt), "tool_belt": ("", tool_belt),
     "pouch_belt": ("", pouch_belt), "coin_purse": ("6a4a3a", coin_purse), "chain_belt": ("", chain_belt),
     "corset_belt": ("3a2a34", corset_belt), "obi": ("2e4a6a", obi), "hip_scarf": ("7a3a6a", hip_scarf), "key_ring": ("", key_ring),
     "powder_horn": ("", powder_horn), "satchel": ("8a6a48", satchel),

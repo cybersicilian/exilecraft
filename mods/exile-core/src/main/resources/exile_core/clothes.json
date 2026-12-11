@@ -853,7 +853,8 @@
     {
       "id": "belt",
       "place": "waist",
-      "cloth": false,
+      "natural": "#7a5234",
+      "cloth": true,
       "trim": true
     },
     {

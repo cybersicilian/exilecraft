@@ -57,6 +57,8 @@ RAMPS = json.loads((HERE.parents[1] / "textures/palette.json").read_text())["ram
 TRIM = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)]
                  for h in RAMPS["brass"] + RAMPS["leather"] + RAMPS["parchment"][3:] + RAMPS["sapphire"]], float)
 TRIM_RAMPS = ("brass", "leather", "parchment", "sapphire")
+# Pieces whose icon draws their cloth in a trim ramp: those texels become the tinted cloth (split). A belt is leather (#2792).
+CLOTH_ICON = {"belt": "leather"}
 
 
 def snapped(c: np.ndarray) -> np.ndarray:
@@ -175,25 +177,40 @@ def ramp_of(rgb: np.ndarray) -> np.ndarray:
     return np.array(names, object)[near]
 
 
-def split(ident: str, second: str = "") -> tuple[Image.Image, Image.Image, Image.Image]:
+def _greyed(px: np.ndarray) -> np.ndarray:
+    """Texels of a trim ramp greyed to the cloth ramp by their lightness, to be tinted."""
+    lit = px[..., :3].astype(float) @ np.array([0.3, 0.59, 0.11])
+    ramp = np.array(CLOTH_SHADES[1:], float)
+    on = px[..., 3] > 0
+    lo, hi = lit[on].min(initial=0), lit[on].max(initial=1)
+    shade = ramp[np.clip(((lit - lo) / max(hi - lo, 1) * (len(ramp) - 1)).round().astype(int), 0, len(ramp) - 1)]
+    out = px.copy()
+    out[..., :3] = shade[..., None].astype(np.uint8)
+    out[~on] = 0
+    return out
+
+
+def split(ident: str, second: str = "", as_cloth: str = "") -> tuple[Image.Image, Image.Image, Image.Image]:
     """The cloth, the second cloth and the trim of a piece's icon, from the atlas. With a second cloth whose icon shows it
     (clothes.SECONDS), the trim of that ramp (`second`, one of TRIM_RAMPS) is it, greyed to the cloth ramp by its
-    lightness, to be tinted."""
+    lightness, to be tinted. `as_cloth` names a trim ramp drawn as the cloth itself (clothes.CLOTH_ICON: a belt's
+    leather strap), greyed the same way into the cloth layer."""
     x, y = place(ident)
     a = np.array(Image.open(ATLAS).convert("RGBA").crop((x, y, x + SIZE, y + SIZE)))
     grey = (a[..., 0] == a[..., 1]) & (a[..., 1] == a[..., 2])
     cloth, trim = a.copy(), a.copy()
     cloth[~grey], trim[grey] = 0, 0
+    if as_cloth:
+        mine = (trim[..., 3] > 0) & (ramp_of(trim[..., :3]) == as_cloth)
+        moved = np.zeros_like(a)
+        moved[mine], trim[mine] = trim[mine], 0
+        moved = _greyed(moved)
+        cloth[mine] = moved[mine]
     sec = np.zeros_like(a)
     if second:
         mine = (trim[..., 3] > 0) & (ramp_of(trim[..., :3]) == second)
         sec[mine], trim[mine] = trim[mine], 0
-        lit = sec[..., :3].astype(float) @ np.array([0.3, 0.59, 0.11])
-        ramp = np.array(CLOTH_SHADES[1:], float)
-        lo, hi = lit[sec[..., 3] > 0].min(initial=0), lit[sec[..., 3] > 0].max(initial=1)
-        shade = ramp[np.clip(((lit - lo) / max(hi - lo, 1) * (len(ramp) - 1)).round().astype(int), 0, len(ramp) - 1)]
-        sec[..., :3] = shade[..., None].astype(np.uint8)
-        sec[sec[..., 3] == 0] = 0
+        sec = _greyed(sec)
     return Image.fromarray(cloth, "RGBA"), Image.fromarray(sec, "RGBA"), Image.fromarray(trim, "RGBA")
 
 
@@ -202,7 +219,7 @@ def review(naturals: dict[str, str], out: Path) -> None:
     cell = 84
     img = Image.new("RGBA", (12 * cell, -(-len(PIECES) // 12) * cell), (24, 18, 14, 255))
     for i, ident in enumerate(PIECES):
-        cloth, _, trim = (np.array(c).astype(float) for c in split(ident))
+        cloth, _, trim = (np.array(c).astype(float) for c in split(ident, as_cloth=CLOTH_ICON.get(ident, "")))
         tint = naturals[ident]
         if tint:
             cloth[..., :3] *= np.array([int(tint[j:j + 2], 16) for j in (0, 2, 4)]) / 255
