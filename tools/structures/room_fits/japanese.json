@@ -1302,9 +1302,9 @@
  },
  "bath": {
   "want": {
-   "bathhouse": "bathroom"
+   "bathhouse": "bathhouse"
   },
-  "why": "The bathhouse: washbasins by the pools and two privies make it a bathroom; magma under the pools replaces the campfires (they read as a kitchen), and doors close the front and back.",
+  "why": "The onsen, read as a bathhouse (Ian, 2026-12-11, #3217): magma under the pools makes them hot springs and replaces the campfires (they read as a kitchen); washbasins by the pools and two privies, and doors close the front and back.",
   "edits": [
    {
     "file": "a_6",

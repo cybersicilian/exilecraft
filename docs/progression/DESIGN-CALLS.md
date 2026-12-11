@@ -12407,6 +12407,25 @@ veto any; the spec says what each veto changes.
 - **Left for Ian on #3217:** treasury, council hall, mess hall, hamam and onsen, distillery, fisher's hut, early
   observatory, ossuary pits, aquarium and butterfly house. Each needs a new furniture category or a seats-only rule that
   risks misreading halls; rejected as a default for that reason.
+- **Ian's pick (2026-12-11):** the mess hall, fisher's hut and hamam/onsen are built (next section); the rest were
+  not picked, and #3217 closes with these three.
+
+## Room themes: Ian's pick (2026-12-11, #3217, Ian)
+
+Ian chose three of the themes left over: the mess hall, the fisher's hut and the bathhouse as a hamam or onsen, each a
+data room in `room_types.json` with one verb through the room-verb table (#3198), on blocks the pack already has.
+
+- **Mess Hall** (act 0, counts as Dining Room): a stove or a cooking pot, two tables and six seats; ruled out by a bar
+  or a bed. It must cook where it seats, so tables and chairs alone stay a Dining Room, and a home kitchen with one
+  table stays a Kitchen. **Cook For The Hands** (cook): each cook makes 1 meal a day from 0.5 grain and 0.25 meat.
+  Default: a stove or pot, not a hearth (a fire needs a pot over it to cook, as for the Kitchen).
+- **Fisher's Hut** (act 0, counts as Farmhouse): Crabber's Delight's crab trap (act 0) or Create Integrated Farming's
+  fishing net (act 3); ruled out by a bed or a stove. **Hang The Catch** (fisher): fish spoils at half its rate. Default:
+  the rod holder stays the Tackle Room's (act 9); the decorative nets and Lili's fish trap (cut) are not fixtures.
+- **Bathhouse, as a hamam or onsen:** the existing Bathhouse reads two baths, or a hot pool (two magma blocks under its
+  water) with two washbasins. Default: one room, not a new type for each; a magma floor with no basins is no bath. The
+  Seljuk hamam gets magma under each chamber's pool and the Japanese bath (magma already under its pools) now read as
+  Bathhouses (`room_fits/seljuk.json`, `japanese.json`).
 
 ## Monster Expansion's weapons as prefabs; the Foundry retired (2026-12-11, #1470, agent defaults)
 

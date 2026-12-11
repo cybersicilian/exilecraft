@@ -1998,9 +1998,19 @@
     "bonus": 5.0,
     "requires": [
       {
-        "need": "bath_2",
+        "need": "hot_bath",
         "furniture": {
           "bath": 2
+        },
+        "materials": {
+          "magma_block": 2
+        }
+      },
+      {
+        "need": "basins_2",
+        "furniture": {
+          "bath": 2,
+          "sink": 2
         }
       }
     ],
@@ -2014,7 +2024,7 @@
     "weights": {
       "furniture": {
         "bath": 4.0,
-        "sink": 1.0,
+        "sink": 1.5,
         "seat": 0.25,
         "toilet": 0.5
       }
@@ -2290,6 +2300,101 @@
         "from": {
           "produce": 1
         }
+      }
+    ]
+  },
+  "mess_hall": {
+    "act": 0,
+    "group": "civic",
+    "bonus": 4.0,
+    "requires": [
+      {
+        "need": "cooking_station",
+        "furniture": {
+          "stove": 1,
+          "pot": 1
+        }
+      },
+      {
+        "need": "table_2",
+        "furniture": {
+          "table": 2
+        }
+      },
+      {
+        "need": "seat_6",
+        "furniture": {
+          "seat": 6
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bar": 1,
+        "bed": 1
+      }
+    },
+    "weights": {
+      "furniture": {
+        "seat": 1.0,
+        "table": 2.0,
+        "stove": 2.0,
+        "pot": 2.0,
+        "tableware": 1.0,
+        "food_storage": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "cook",
+        "verb": "Cook For The Hands",
+        "does": "make",
+        "good": "meals",
+        "amount": 1,
+        "from": {
+          "grain": 0.5,
+          "meat": 0.25
+        }
+      }
+    ]
+  },
+  "fishers_hut": {
+    "act": 0,
+    "group": "farm",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "crab_trap",
+        "work": [
+          "crab_trap",
+          "create_integrated_farming:fishing_net"
+        ]
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "crab_trap": 4.0,
+        "create_integrated_farming:fishing_net": 4.0
+      },
+      "furniture": {
+        "barrel": 0.5,
+        "food_storage": 0.5,
+        "fish_mount": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "fisher",
+        "verb": "Hang The Catch",
+        "does": "keep",
+        "good": "fish",
+        "amount": 0.5
       }
     ]
   }

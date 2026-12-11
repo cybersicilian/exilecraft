@@ -42,7 +42,7 @@ class RoomCatalogTest {
         try (var in = RoomCatalogTest.class.getResourceAsStream("/assets/exile_commons/lang/en_us.json")) {
             lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }
-        assertEquals(54, RoomCatalog.types().size());
+        assertEquals(56, RoomCatalog.types().size());
         RoomSummary empty = room(Map.of(), Set.of());
         Set<String> names = new HashSet<>();
         for (RoomType t : RoomCatalog.types()) {
@@ -132,6 +132,26 @@ class RoomCatalogTest {
                 "a scribe's table makes a room of desks a scriptorium, not a schoolhouse");
         assertEquals(RoomType.PRESS_HOUSE, best(room(Map.of("barrel", 2), Set.of("vinery:apple_press"))));
         assertEquals(0, RoomCatalog.get(RoomType.PRESS_HOUSE).score(room(Map.of(), Set.of("minecraft:stone_pressure_plate"))));
+    }
+
+    /** Ian's #3217 pick: a mess hall cooks where it seats, a fisher's hut keeps the traps, a bathhouse can be a hot pool. */
+    @Test
+    void messHallFishersHutAndHotBaths() {
+        assertEquals(RoomType.MESS_HALL, best(room(Map.of("table", 2, "seat", 6, "stove", 1), Set.of())));
+        assertEquals(RoomType.MESS_HALL, best(room(Map.of("table", 3, "seat", 8, "pot", 1, "tableware", 2), Set.of())));
+        assertEquals(RoomType.DINING_ROOM, RoomType.MESS_HALL.parent());
+        assertEquals(RoomType.DINING_ROOM, best(room(Map.of("table", 2, "seat", 6, "tableware", 2), Set.of())),
+                "seats alone make no mess hall: it needs a cooking station");
+        assertEquals(RoomType.KITCHEN, best(room(Map.of("table", 1, "seat", 2, "stove", 1, "counter", 2), Set.of())),
+                "a kitchen with a table and two chairs stays a kitchen");
+        assertEquals(0, RoomCatalog.get(RoomType.MESS_HALL).score(room(Map.of("table", 2, "seat", 6, "stove", 1, "bar", 1), Set.of())));
+        assertEquals(RoomType.FISHERS_HUT, best(room(Map.of("fish_mount", 1), Set.of("crabbersdelight:crab_trap"))));
+        assertEquals(RoomType.FARMHOUSE, RoomType.FISHERS_HUT.parent());
+        assertEquals(0, RoomCatalog.get(RoomType.FISHERS_HUT).score(room(Map.of("bed", 1), Set.of("crabbersdelight:crab_trap"))));
+        RoomSummary onsen = room(Map.of("sink", 2), Set.of(), Map.of("magma_block", 2, "cobblestone", 60), 2, Map.of());
+        assertEquals(RoomType.BATHHOUSE, best(onsen), "basins by a pool over magma: a hamam or onsen");
+        RoomSummary forge = room(Map.of("anvil", 1), Set.of(), Map.of("magma_block", 4, "cobblestone", 60), 2, Map.of());
+        assertEquals(0, RoomCatalog.get(RoomType.BATHHOUSE).score(forge), "a magma floor with no basins is no bath");
     }
 
     /** Live critters kept among plants (#1181): three kept and a plant make a terrarium; a big room stays a menagerie. */

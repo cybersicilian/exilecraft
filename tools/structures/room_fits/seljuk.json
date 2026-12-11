@@ -2,10 +2,10 @@
  "_note": "Seljuk room fits (#3198, docs/rooms.md). Most Seljuk workshops (armoury, toolsmith, kitchen, weaver, mill, farms) work in open courts or roof terraces, so only their sleeping rooms close; those are left as they are.",
  "hamambath": {
   "want": {
-   "north bath chamber [1,1,1,16,10,7]": "bathroom",
-   "south bath chamber [1,1,13,16,10,19]": "bathroom"
+   "north bath chamber [1,1,1,16,10,7]": "bathhouse",
+   "south bath chamber [1,1,13,16,10,19]": "bathhouse"
   },
-  "why": "A hamam: each closed bath chamber gets two brass wash basins (kurnas) against the back wall, flanking the alcove. Decocraft's basins, because every mud/stone kitchen sink hints Kitchen and outscores Bathroom.",
+  "why": "A hamam, read as a bathhouse (Ian, 2026-12-11, #3217): each closed bath chamber gets two brass wash basins (kurnas) against the back wall, flanking the alcove, and its floor pool is heated by magma laid under it. Decocraft's basins, because every mud/stone kitchen sink hints Kitchen and outscores Bathroom.",
   "edits": [
    {
     "file": "a_3",
@@ -54,6 +54,42 @@
     "props": {
      "facing": "north"
     }
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     16,
+     1,
+     3
+    ],
+    "block": "minecraft:magma_block"
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     16,
+     1,
+     4
+    ],
+    "block": "minecraft:magma_block"
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     16,
+     1,
+     16
+    ],
+    "block": "minecraft:magma_block"
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     16,
+     1,
+     17
+    ],
+    "block": "minecraft:magma_block"
    }
   ]
  },

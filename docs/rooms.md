@@ -2,7 +2,7 @@
 
 Ian, 2026-12-10: "We need a long list of rooms to flesh out room options." Towns are freeform; the rules name each
 room from what stands in it ([houses.md](houses.md)). This is the list: 32 rooms the rules already weighed in code and
-54 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
+56 more written as data in `mods/exile-commons/src/main/resources/data/exile_commons/exile/room_types.json`, read by
 `room/RoomCatalog` and scored by `RoomTypeRules` beside the rest.
 
 ## How a data room is judged
@@ -134,7 +134,7 @@ These came out of fitting the town blueprints and the world's structures to thei
 | Bakery | 0 | Kitchen | a baking station or bread oven | bed, bar | **Bake For The Town** (Cook, Farmer): bread and pastry for the town's tables |
 | Tannery | 0 | Weaving Room | a drying rack; a hide sack or a soaking cauldron | bed, stove, food storage, alchemy bench | **Tan Hides** (Tailor, Hunter): the hunters' hides are tanned to leather |
 | Dye Works | 1 | Weaving Room | a dye vat | bed, stove | **Dye Cloth** (Tailor): cloth and wool are dyed to order |
-| Bathhouse | 1 | Bathroom | two baths | bed, stove, bar | **Take The Baths** (Town): townsfolk bathe here and come away rested |
+| Bathhouse | 1 | Bathroom | two baths, or a hot pool (magma under the water); two washbasins or two baths | bed, stove, bar | **Take The Baths** (Town): townsfolk bathe here and come away rested |
 | Prayer Hall | 0 | Shrine | eight prayer rugs or carpets; room for a congregation (60 blocks) | bed, altar, stove, bar, three seats, table, tableware, wardrobe, three shelves, three candles, two desks, any craft station | **Call To Prayer** (Cleric): prayers kept at their hours, without an altar |
 | Prison Block | 1 | Cell | six iron bars in the walls; three beds; more room than one cell (41 blocks) | stove, bar, wardrobe | **Hold Prisoners** (Watch): the Watch holds more prisoners than one cell can |
 
@@ -143,13 +143,24 @@ Baths are their own furniture category (`bath`) now, not seats; a Bathroom count
 ### Three more (2026-12-11, #3217)
 
 Themes the structure upgrade met with no room to read as. The default pick (DESIGN-CALLS § Room verbs) is the three
-whose fixture the pack already has as a block of its own; the rest of #3217's list waits on Ian.
+whose fixture the pack already has as a block of its own.
 
 | Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
 | --- | --- | --- | --- | --- | --- |
 | Bell Tower | 0 |  | a bell | bed, stove, bar | **Ring The Hours** (Town): the hours rung over town lift Community |
 | Scriptorium | 3 | Study | a scribe's table (Ars Nouveau) | bed, stove | **Copy Books** (Scribe): scribes copy the town's paper into books |
 | Press House | 1 | Farmhouse | a fruit or olive press (Vinery's apple press) | bed, stove | **Press Fruit** (Gardener): the gardener's produce is pressed into drink |
+
+Ian's pick from the rest (2026-12-11, #3217): the mess hall, the fisher's hut and the bathhouse as a hamam or onsen.
+
+| Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
+| --- | --- | --- | --- | --- | --- |
+| Mess Hall | 0 | Dining Room | a stove or a cooking pot; two tables; six seats | bar, bed | **Cook For The Hands** (Cook): the cook feeds the hands where they sit |
+| Fisher's Hut | 0 | Farmhouse | a crab trap (Crabber's Delight) or fishing net (Create Integrated Farming) | bed, stove | **Hang The Catch** (Fisher): the catch hung and dried keeps longer |
+
+A mess hall must cook where it seats: tables and chairs alone stay a Dining Room, a home kitchen with one table stays a
+Kitchen. The Bathhouse above reads a hamam or onsen as well as tubs: washbasins by a pool with magma laid under it (the
+Seljuk hamam and the Japanese bath are fitted to it); a magma floor with no basins is no bath.
 
 A holding cell needs no room of its own: a bedless room with an iron door and bars reads as a Cell since #3216, and a
 fire with no pot over it is a hearth, not a stove, so a council fire is no kitchen.
@@ -249,6 +260,8 @@ Per-room kinds count at most three rooms of a kind. A town the economy's databas
 | Bell tower | **Ring The Hours** (town) | `community` | Community need +2 |
 | Scriptorium | **Copy Books** (scribe) | `make` | each scribe (two a room) makes 0.25 books a day from 2 paper a unit |
 | Press house | **Press Fruit** (gardener) | `make` | each gardener (two a room) makes 0.5 drink a day from 1 produce a unit |
+| Mess hall | **Cook For The Hands** (cook) | `make` | each cook (two a room) makes 1 meals a day from 0.5 grain and 0.25 meat a unit |
+| Fisher's hut | **Hang The Catch** (fisher) | `keep` | fish spoils at 0.5 of its rate |
 
 ## Misreads fixed (2026-12-11, #3216)
 
