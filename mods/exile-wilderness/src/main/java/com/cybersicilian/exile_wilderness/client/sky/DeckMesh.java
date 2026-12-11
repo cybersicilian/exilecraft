@@ -18,6 +18,11 @@ final class DeckMesh {
     private static final float THICK = 0.72f, THIN = 0.92f;
     /** Blocks the underside rises where the cloud thins out, so the layer's edges curl up into it. */
     private static final float CURL = 6f;
+    /**
+     * The share of the radius over which the underside fades out at its rim, so the sheet never ends in a hard line
+     * across the sky (Ian, 2026-12-11, bands low in the sky).
+     */
+    private static final float RIM = 0.35f;
     /** The shader discards fragments fainter than this: a cell this faint all round is left out. */
     private static final float FAINT = 0.1f;
     /** The grid's points, one frame's: height, red, green, blue, alpha (render thread only). */
@@ -67,7 +72,8 @@ final class DeckMesh {
     /**
      * The overworld's layer seen from below, relative to (ox, 0, oz): a grid of {@code radius} round that point at
      * {@code base}, as much cloud as {@code cover} says at each point, darker where it is thick and curling up where it
-     * thins, faded by {@code alpha}. Cells of open sky all round are left out.
+     * thins, faded by {@code alpha} and, over the last {@link #RIM} of the radius, to nothing at a circle round the
+     * origin. Cells of open sky all round are left out.
      */
     static void underside(VertexConsumer b, double ox, double oz, double drift, Vec3 c, float radius, int base,
             float alpha, Cover cover) {
@@ -78,10 +84,22 @@ final class DeckMesh {
                 float k = cover.at(ox - radius + i * cell, oz - radius + j * cell);
                 float shade = lerp(THIN, THICK, k);
                 set((i * n + j) * 5, base + CURL * (1 - k), (float) c.x * shade, (float) c.y * shade,
-                        (float) c.z * shade, k * alpha);
+                        (float) c.z * shade, k * alpha * rim(i * cell - radius, j * cell - radius, radius));
             }
         }
         quads(b, ox, oz, drift, radius, -1, true);
+    }
+
+    /** 1 inside the rim, easing to 0 at {@code radius} from the origin and beyond. */
+    static float rim(float x, float z, float radius) {
+        float t = (radius - (float) Math.sqrt(x * x + z * z)) / (radius * RIM);
+        if (t <= 0f) {
+            return 0f;
+        }
+        if (t >= 1f) {
+            return 1f;
+        }
+        return t * t * (3f - 2f * t);
     }
 
     private static void set(int k, float y, float r, float g, float bl, float a) {
