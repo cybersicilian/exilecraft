@@ -231,7 +231,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Disguise | 4 | 50% | less distance hostiles notice you from while you wear a mob's head | unseen | noticed later |
 | Disguise | 4 | 45% | damage to a foe that isn't after you, while you wear a mob's head | edge | more damage |
 | Dodging | 3 | 20% | longer untouchable roll | own | its system |
-| Dodging | 3 | 40% | less hunger per roll | stamina | its system |
+| Dodging | 3 | 40% | less stamina per roll | stamina | its system |
 | Doing time | 5 | 30% | less sentence length | own | its system |
 | Doing time | 5 | 100% | digging speed without a proper tool | work | dig speed |
 | Dyeing | 4 | 40% | chance a dyeing craft hands back one ingredient | save | ingredient back |

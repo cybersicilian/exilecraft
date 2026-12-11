@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 23:40 MST, by Claude (Opus 5.5): the pack's scenes, falls, vistas, arrivals, S2/S3/S5/S6 and credits written, uncompiled (#1257). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 00:12 MST, by claude-code: #325 reconciled with #1474: Monster Expansion's roll (the one dodge) is gated by Agility (rollLevel, hurt leg) and refused on an empty stamina bar at HIGHEST priority, before the Adrenaline burst is spent; at LOWEST it… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 **2026-12-11 gem finds (#1512, open until its GameTests run):** every road that today's gems allow is in: rockhounding rows per home (already there) and a lapis heart (a lapis lazuli more; its gem waits on #1509); citrine rough (`exile_core:rough_citrine`) baked from an amethyst shard in a furnace; the Gemcutter buys a held cut gem by purity (`exile_commons:buy_gems`, `VerbRules.gemPrice`) and sells the rough of its town's ring (resident wares gained an optional `ring`). `GemFindsGameTest` checks every home and the furnace. Not compiled or booted; compile, GameTests, dev-world trade, sprite and kiln are #3260.
+
+**2026-12-11 the roll's gate and stamina (#325, folded into #1474):** Monster Expansion's roll, the one dodge, is gated by Agility (`rollLevel`, a hurt leg) and refused on an empty stamina bar before anything else sees it (so the Adrenaline burst is kept), and costs Core stamina (`Stamina.ROLL_COST` 15, scaled by Dodging's `stamina_dodge` and Roll With It through `PlayerRollEvent.Start#costShare`) instead of food (`OneDodge.gate`/`pay`). GameTest `aRollCostsStaminaAndAnEmptyBarRefusesIt` added. Not compiled; build and test on #3259.
 
 **2026-12-10 research kits (#1145, open):** lab fed by a Create funnel; eight act kits (sequenced assembly); 78 technologies from `tools/progression/generators/research`. Uncompiled. Left: #3255-#3258.
 
@@ -138,6 +140,7 @@ Entries of 4–5 December and earlier summaries: [December history](docs/handoff
 
 ## Triage
 
+- Agents (Ian's build, game slot): [#3259](https://github.com/cybersicilian/exilecraft/issues/3259) small: build Monster Expansion, Core and Compat, run the three OneDodge GameTests, then roll in a dev client (about 15 stamina, no hunger; empty bar refuses).
 - Agents (Ian's build, game slot): [#1145](https://github.com/cybersicilian/exilecraft/issues/1145) small: run `ManifoldResearchGameTest`, then a brass-kit line into a lab in a dev world.
 - Agents (`cargo test` on `libs/annal/` allowed, Ian 2026-12-10): Annal (epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163)), master plan and cold-start hand-off **[docs/handoff/annal/README.md](docs/handoff/annal/README.md)**. Landed in `libs/annal/` (eight crates and a plain-Java client, built and tested): U0 [#3164](https://github.com/cybersicilian/exilecraft/issues/3164) passed, in-JVM about 4-5x slower than native so its stop rule is not tripped; U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) branches, snapshots, re-roll, crash fuzzing, compaction, audit; U3 [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) `manifold-core`; U2 [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) `annal-proto`, `annald` over a Unix socket, the Java client; U4 [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) the schedule with the seven-day switch (`annal-sim`); U5 [#3169](https://github.com/cybersicilian/exilecraft/issues/3169) indexes (entity, kind, time, cause, pack-declared keys, intervals), the schema of kinds with upcasters, claims with three-valued answers, and the legends-page query (2.2 ms from files on a 60,000-row log) (`annal-model`); belts in `manifold-core`, one daemon per world folder, the daemon's owner token, declared kernel limits and the bundled WebAssembly decoder also landed. Next for agents: the Create belt adapter, fluid and power records [#3187](https://github.com/cybersicilian/exilecraft/issues/3187), the daemon's sidecar start [#3189](https://github.com/cybersicilian/exilecraft/issues/3189), the wasm decoder and upcasters [#3184](https://github.com/cybersicilian/exilecraft/issues/3184), more of U5. Needs Ian: cargo on `libs/exile-sim/rules` so the daemon runs the rules, the Maincloud dual-run (U2), a Gradle build and a game for [#3185](https://github.com/cybersicilian/exilecraft/issues/3185), a read of `libs/annal/WAIST.md` before the waist is frozen, how he wants the draft laws (K1-K14, S1-S3) put to him, and the factory rule change on [#3186](https://github.com/cybersicilian/exilecraft/issues/3186).
 - Agents (Ian's build, game slot): [#3155](https://github.com/cybersicilian/exilecraft/issues/3155) small: build exile-rules (`StoryRisingTest`) and Exile Legends, then enter a beastless delve and see its dead rise, the Grave Keys drop and the strongbox open once per key.
@@ -253,7 +256,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-11 00:12 MST** · claude-code (after codex-mcp-client) · `h-581bf1` — #325 reconciled with #1474: Monster Expansion's roll (the one dodge) is gated by Agility (rollLevel, hurt leg) and refused on an empty stamina bar at HIGHEST priority, before the Adrenaline burst is spent; at LOWEST it pays Core stamina (Stamina.ROLL_COST 15,… **Next:** #3259: build monster-expansion, exile-core, exile-compat; run the three OneDodge GameTests with -PwithMonsterExpansion; dev-client roll check (≈15 stamina, no hunger; empty bar refuses; hurt leg mess… **Issues:** opened #3259.
 - **2026-12-10 23:13 MST** · claude-code · `h-7034e7` — #1145 pack half: lab item edge (Create funnel feeds it), eight act kits in Exile Core made only by Create sequenced assembly, 78 technologies (one per act and ledger family) and kit recipes from tools/progression/generators/research, lab recipe, ledger rows,… **Next:** Build Manifold, Exile Core, Exile Compat; run ManifoldResearchGameTest -PwithManifold; dev-world brass-kit line into a lab with exile:act1/create_core queued (#1145). **Issues:** opened #3255, #3256, #3257, #3258.
+- **2026-12-10 21:35 MST** · codex-mcp-client · `h-068dd2` — Fix atlas sheet edge coverage and sync carried atlas sheets for the Ledger (#520). **Next:** Implement persistent per-pixel survey detail and verify map ink, atlas continuation, minimap and shared skill redraw in a dev client; run the new boundary test.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

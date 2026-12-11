@@ -1,9 +1,17 @@
 package com.cybersicilian.exile.compat.monsterexpansion;
 
+import com.cybersicilian.exile.rules.agility.AgilityRules;
+import com.cybersicilian.exile.rules.agility.AgilityRules.Move;
+import com.cybersicilian.exile.rules.agility.AgilityRules.Verdict;
 import com.cybersicilian.exile_core.adrenaline.Adrenaline;
+import com.cybersicilian.exile_core.agility.Agility;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.stamina.Stamina;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.saksolm.monsterexpansion.api.PlayerRollEvent;
 
@@ -13,6 +21,12 @@ import net.saksolm.monsterexpansion.api.PlayerRollEvent;
  * then goes further and is invulnerable for {@link Adrenaline#BURST_TICKS}. Dodging widens every roll's invulnerable
  * window ({@code dodging.dodge_window}) and cheapens it ({@code dodging.stamina_dodge}), and a hit the roll evades
  * trains Dodging.
+ *
+ * <p>Agility gates the roll and Core's stamina pays for it (#325, folded into #1474): {@link #gate} refuses a roll before
+ * anything else sees it (so a refused roll spends no burst and costs nothing) when Agility is below
+ * {@code rollLevel} in {@code exile_core-agility.toml}, a leg is too hurt, or the stamina bar is empty. {@link #pay},
+ * after every other listener, charges {@link Stamina#ROLL_COST} scaled by what they left of the roll's cost
+ * ({@code stamina_dodge}, Roll With It) instead of Monster Expansion's food exhaustion.
  */
 public final class OneDodge {
     /** A burst roll travels this much further than a plain one. */
@@ -21,7 +35,9 @@ public final class OneDodge {
     private OneDodge() {}
 
     public static void install() {
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, OneDodge::gate);
         NeoForge.EVENT_BUS.addListener(OneDodge::start);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, OneDodge::pay);
         NeoForge.EVENT_BUS.addListener(OneDodge::evaded);
     }
 
@@ -35,6 +51,27 @@ public final class OneDodge {
             e.setSpeed(e.speed() * BURST_SPEED);
             e.setIframeTicks(Math.max(e.iframeTicks(), Adrenaline.BURST_TICKS));
         }
+    }
+
+    /** Agility's gate and an empty bar: refuse the roll before it bursts or costs anything. */
+    static void gate(PlayerRollEvent.Start e) {
+        ServerPlayer p = e.getEntity();
+        Verdict v = Agility.allowed(p, Move.ROLL);
+        if (v != Verdict.ALLOWED) {
+            e.setCanceled(true);
+            p.displayClientMessage(Component.literal(v == Verdict.INJURED ? "Your legs are too hurt to roll."
+                    : "You can roll from Agility " + AgilityRules.unlockLevel(Move.ROLL, Agility.cfg()) + "."), true);
+        } else if (Stamina.get(p) <= 0.0F) {
+            e.setCanceled(true);
+            Stamina.spend(p, Stamina.ROLL_COST);   // empty: changes nothing, shudders the bar
+        }
+    }
+
+    /** The roll's price in stamina, after every discount; it no longer costs food. */
+    static void pay(PlayerRollEvent.Start e) {
+        float share = e.costShare();
+        e.setExhaustion(0.0F);
+        if (share > 0.0F) Stamina.spend(e.getEntity(), Stamina.ROLL_COST * share);
     }
 
     static void evaded(PlayerRollEvent.Evaded e) {

@@ -8,8 +8,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The one dodge (#1474): a full Adrenaline meter bursts the next roll and empties, and a hit a roll evades trains
- * Dodging. Run with {@code ./gradlew :exile-compat:runGameTestServer -PwithMonsterExpansion}; without Monster Expansion
+ * The one dodge (#1474): a full Adrenaline meter bursts the next roll and empties, a hit a roll evades trains
+ * Dodging, and a roll costs Core stamina and is refused on an empty bar (#325). Run with {@code ./gradlew :exile-compat:runGameTestServer -PwithMonsterExpansion}; without Monster Expansion
  * and Exile Core these pass as skipped and the bodies ({@link OneDodgeChecks}, which name their classes) never load.
  */
 @GameTestHolder(ExileCompat.MOD_ID)
@@ -31,5 +31,10 @@ public final class OneDodgeGameTest {
     @GameTest(template = "empty")
     public static void aRollThatEvadesAHitTrainsDodging(GameTestHelper helper) {
         if (!skipped(helper)) OneDodgeChecks.aRollThatEvadesAHitTrainsDodging(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aRollCostsStaminaAndAnEmptyBarRefusesIt(GameTestHelper helper) {
+        if (!skipped(helper)) OneDodgeChecks.aRollCostsStaminaAndAnEmptyBarRefusesIt(helper);
     }
 }

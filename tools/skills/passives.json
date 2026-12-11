@@ -510,7 +510,7 @@
    {
     "stat": "dodging.stamina_dodge",
     "at99": 0.4,
-    "text": "less hunger per roll",
+    "text": "less stamina per roll",
     "kind": "custom",
     "family": "stamina"
    }
