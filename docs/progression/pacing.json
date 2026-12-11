@@ -375,7 +375,7 @@
         {"family": "immersive-engineering", "item": "^immersiveengineering:(redstone_breaker|reinforced_window|steel_slope)$"},
         {"family": "letsdo", "item": "^alpinewhispers:arolla_pine_smoker$"},
         {"family": "magic", "item": "^hexalia:heartseed$"},
-        {"family": "materials", "item": "^chemlib:(lead_oxide_dust|sulfur_dust)$"},
+        {"family": "materials", "item": "^chemlib:sulfur_dust$"},
         {"family": "nature", "item": "^exile_wilderness:.*_hanging_sign$"},
         {"family": "quark", "item": "^(quark:(clear_shard|paper_lantern)|supplementaries:flute)$"},
         {"family": "storage", "item": "^(extendedae:(ex_interface|ex_pattern_provider|machine_frame|precise_export_bus)|megacells:bulk_cell_component)$"},

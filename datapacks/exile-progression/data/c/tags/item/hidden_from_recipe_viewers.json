@@ -5366,11 +5366,39 @@
       "required": false
     },
     {
-      "id": "avaritia:blaze_cube",
+      "id": "avaritia:blaze_axe",
       "required": false
     },
     {
-      "id": "avaritia:blaze_cube_block",
+      "id": "avaritia:blaze_bow",
+      "required": false
+    },
+    {
+      "id": "avaritia:blaze_bow_pulling_0",
+      "required": false
+    },
+    {
+      "id": "avaritia:blaze_bow_pulling_1",
+      "required": false
+    },
+    {
+      "id": "avaritia:blaze_bow_pulling_2",
+      "required": false
+    },
+    {
+      "id": "avaritia:blaze_hoe",
+      "required": false
+    },
+    {
+      "id": "avaritia:blaze_pickaxe",
+      "required": false
+    },
+    {
+      "id": "avaritia:blaze_shovel",
+      "required": false
+    },
+    {
+      "id": "avaritia:blaze_sword",
       "required": false
     },
     {
@@ -5382,47 +5410,39 @@
       "required": false
     },
     {
-      "id": "avaritia:cosmic_meatballs",
+      "id": "avaritia:crystal_axe",
       "required": false
     },
     {
-      "id": "avaritia:crystal_matrix",
+      "id": "avaritia:crystal_bow",
       "required": false
     },
     {
-      "id": "avaritia:crystal_matrix_ingot",
+      "id": "avaritia:crystal_bow_pulling_0",
       "required": false
     },
     {
-      "id": "avaritia:dense_neutron_collector",
+      "id": "avaritia:crystal_bow_pulling_1",
       "required": false
     },
     {
-      "id": "avaritia:dense_neutron_compressor",
+      "id": "avaritia:crystal_bow_pulling_2",
       "required": false
     },
     {
-      "id": "avaritia:denser_neutron_collector",
+      "id": "avaritia:crystal_hoe",
       "required": false
     },
     {
-      "id": "avaritia:denser_neutron_compressor",
+      "id": "avaritia:crystal_pickaxe",
       "required": false
     },
     {
-      "id": "avaritia:densest_neutron_collector",
+      "id": "avaritia:crystal_shovel",
       "required": false
     },
     {
-      "id": "avaritia:densest_neutron_compressor",
-      "required": false
-    },
-    {
-      "id": "avaritia:diamond_lattice",
-      "required": false
-    },
-    {
-      "id": "avaritia:diamond_lattice_block",
+      "id": "avaritia:crystal_sword",
       "required": false
     },
     {
@@ -5430,43 +5450,63 @@
       "required": false
     },
     {
-      "id": "avaritia:end_crafting_table",
-      "required": false
-    },
-    {
-      "id": "avaritia:endest_pearl",
-      "required": false
-    },
-    {
-      "id": "avaritia:endless_cake",
-      "required": false
-    },
-    {
-      "id": "avaritia:enhancement_core",
-      "required": false
-    },
-    {
       "id": "avaritia:eternal_singularity",
       "required": false
     },
     {
-      "id": "avaritia:extreme_anvil",
+      "id": "avaritia:fake_bedrock",
       "required": false
     },
     {
-      "id": "avaritia:extreme_crafting_table",
+      "id": "avaritia:fake_end_portal",
       "required": false
     },
     {
-      "id": "avaritia:extreme_smithing_table",
+      "id": "avaritia:fake_end_portal_frame",
       "required": false
     },
     {
-      "id": "avaritia:full_matter_cluster",
+      "id": "avaritia:forge_energy",
       "required": false
     },
     {
-      "id": "avaritia:infinity",
+      "id": "avaritia:infinity_axe",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_boots",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_bow",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_bow_idle",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_bow_pulling_0",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_bow_pulling_1",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_bow_pulling_2",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_bow_tracing_0",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_bow_tracing_1",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_bow_tracing_2",
       "required": false
     },
     {
@@ -5474,47 +5514,147 @@
       "required": false
     },
     {
-      "id": "avaritia:infinity_nugget",
+      "id": "avaritia:infinity_chestplate",
       "required": false
     },
     {
-      "id": "avaritia:infinity_upgrade",
+      "id": "avaritia:infinity_clock_up",
       "required": false
     },
     {
-      "id": "avaritia:matter_cluster",
+      "id": "avaritia:infinity_crossbow",
       "required": false
     },
     {
-      "id": "avaritia:nether_crafting_table",
+      "id": "avaritia:infinity_crossbow_pulling_0",
       "required": false
     },
     {
-      "id": "avaritia:neutron",
+      "id": "avaritia:infinity_crossbow_pulling_1",
       "required": false
     },
     {
-      "id": "avaritia:neutron_collector",
+      "id": "avaritia:infinity_crossbow_pulling_2",
       "required": false
     },
     {
-      "id": "avaritia:neutron_gear",
+      "id": "avaritia:infinity_elytra",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_helmet",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_hoe",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_mace",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_pants",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_pickaxe",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_pickaxe_hammer",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_ring",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shield",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shield_blocking",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shield_defending",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shield_defending_blocking",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shield_definite_defending",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shield_definite_defending_blocking",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shield_float",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shield_float_blocking",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shovel",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_shovel_destroyer",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_sword",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_sword_kill",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_totem",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_trident",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_trident_in_hand",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_trident_throwing",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_umbrella_normal",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_umbrella_rain",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_umbrella_storm",
+      "required": false
+    },
+    {
+      "id": "avaritia:infinity_umbrella_sun",
+      "required": false
+    },
+    {
+      "id": "avaritia:matter_cluster_full",
       "required": false
     },
     {
       "id": "avaritia:neutron_horse_armor",
-      "required": false
-    },
-    {
-      "id": "avaritia:neutron_ingot",
-      "required": false
-    },
-    {
-      "id": "avaritia:neutron_nugget",
-      "required": false
-    },
-    {
-      "id": "avaritia:neutron_pile",
       "required": false
     },
     {
@@ -5534,31 +5674,7 @@
       "required": false
     },
     {
-      "id": "avaritia:refined_coal",
-      "required": false
-    },
-    {
-      "id": "avaritia:refined_coal_block",
-      "required": false
-    },
-    {
-      "id": "avaritia:sculk_crafting_table",
-      "required": false
-    },
-    {
-      "id": "avaritia:side_config_card",
-      "required": false
-    },
-    {
       "id": "avaritia:soul_farmland",
-      "required": false
-    },
-    {
-      "id": "avaritia:star_fuel",
-      "required": false
-    },
-    {
-      "id": "avaritia:star_fuel_block",
       "required": false
     },
     {
@@ -5566,11 +5682,7 @@
       "required": false
     },
     {
-      "id": "avaritia:ultimate_stew",
-      "required": false
-    },
-    {
-      "id": "avaritia:upgrade_smithing_template",
+      "id": "avaritia:test_sword",
       "required": false
     },
     {
@@ -7606,7 +7718,243 @@
       "required": false
     },
     {
+      "id": "burnt:arrow_catch_block_2",
+      "required": false
+    },
+    {
+      "id": "burnt:arrow_catch_block_soul",
+      "required": false
+    },
+    {
+      "id": "burnt:arrow_fire_burst",
+      "required": false
+    },
+    {
+      "id": "burnt:arrow_on_fire",
+      "required": false
+    },
+    {
+      "id": "burnt:black_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:black_ice_break",
+      "required": false
+    },
+    {
+      "id": "burnt:blast_4",
+      "required": false
+    },
+    {
+      "id": "burnt:blast_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:blazing_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:blazing_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:blazing_hollow_log",
+      "required": false
+    },
+    {
+      "id": "burnt:blazing_log",
+      "required": false
+    },
+    {
+      "id": "burnt:blazing_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:blazing_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:blazing_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:blazing_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:blue_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:broken_blazing_log",
+      "required": false
+    },
+    {
+      "id": "burnt:broken_blazing_log_2",
+      "required": false
+    },
+    {
+      "id": "burnt:broken_burnt_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:brown_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:burning_cave_vines_plant",
+      "required": false
+    },
+    {
+      "id": "burnt:burning_top",
+      "required": false
+    },
+    {
+      "id": "burnt:burning_top_full",
+      "required": false
+    },
+    {
+      "id": "burnt:burning_top_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:burning_top_slab_full",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_acacia_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_acacia_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_birch_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_birch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_cherry_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_cherry_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_dark_oak_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_dark_oak_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_jungle_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_jungle_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_mangrove_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_mangrove_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_oak_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_oak_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_pale_oak_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_pale_oak_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_spruce_door",
+      "required": false
+    },
+    {
+      "id": "burnt:burnt_spruce_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:copper_fire",
+      "required": false
+    },
+    {
+      "id": "burnt:copper_fire_2",
+      "required": false
+    },
+    {
+      "id": "burnt:copper_fire_3",
+      "required": false
+    },
+    {
+      "id": "burnt:copper_fire_4",
+      "required": false
+    },
+    {
+      "id": "burnt:copper_fire_5",
+      "required": false
+    },
+    {
+      "id": "burnt:copper_fire_6",
+      "required": false
+    },
+    {
+      "id": "burnt:copper_fire_7",
+      "required": false
+    },
+    {
+      "id": "burnt:cracked_terracotta",
+      "required": false
+    },
+    {
       "id": "burnt:cracket_magenta_terracotta",
+      "required": false
+    },
+    {
+      "id": "burnt:creeking_burnt_log",
+      "required": false
+    },
+    {
+      "id": "burnt:creeper_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:custom/flint_bow_active_emissive",
+      "required": false
+    },
+    {
+      "id": "burnt:cyan_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:distant_smoke_sprite",
+      "required": false
+    },
+    {
+      "id": "burnt:double_fallen_burnt_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:double_tall_grass_fire",
       "required": false
     },
     {
@@ -7614,7 +7962,55 @@
       "required": false
     },
     {
+      "id": "burnt:ember_campfire",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_hollow_log",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_log",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_planks",
+      "required": false
+    },
+    {
       "id": "burnt:ember_projectile_item",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:ember_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:erruption_lava_bucket",
       "required": false
     },
     {
@@ -7622,7 +8018,47 @@
       "required": false
     },
     {
+      "id": "burnt:extinguisher_0",
+      "required": false
+    },
+    {
       "id": "burnt:extinguisher_spray",
+      "required": false
+    },
+    {
+      "id": "burnt:fallen_burnt_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:falling_burnt_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:far_smoke_sprite",
+      "required": false
+    },
+    {
+      "id": "burnt:fire_barrel",
+      "required": false
+    },
+    {
+      "id": "burnt:fire_barrel_active",
+      "required": false
+    },
+    {
+      "id": "burnt:fire_barrel_blast_block",
+      "required": false
+    },
+    {
+      "id": "burnt:fire_barrel_start",
+      "required": false
+    },
+    {
+      "id": "burnt:fire_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:fire_set_block",
       "required": false
     },
     {
@@ -7630,11 +8066,603 @@
       "required": false
     },
     {
+      "id": "burnt:firebarrel",
+      "required": false
+    },
+    {
       "id": "burnt:firestarter",
       "required": false
     },
     {
+      "id": "burnt:flint_bow_active_emissive",
+      "required": false
+    },
+    {
       "id": "burnt:flint_spark_item",
+      "required": false
+    },
+    {
+      "id": "burnt:fragile_magma",
+      "required": false
+    },
+    {
+      "id": "burnt:geyser_block_medium",
+      "required": false
+    },
+    {
+      "id": "burnt:geyser_starter_medium",
+      "required": false
+    },
+    {
+      "id": "burnt:glass_bow",
+      "required": false
+    },
+    {
+      "id": "burnt:glass_bow_0",
+      "required": false
+    },
+    {
+      "id": "burnt:grass_flames",
+      "required": false
+    },
+    {
+      "id": "burnt:green_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:grey_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:light_blue_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:light_grey_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:lime_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:magenta_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:near_smoke_sprite",
+      "required": false
+    },
+    {
+      "id": "burnt:near_smoke_sprite_2",
+      "required": false
+    },
+    {
+      "id": "burnt:near_smoke_sprite_3",
+      "required": false
+    },
+    {
+      "id": "burnt:new_fire",
+      "required": false
+    },
+    {
+      "id": "burnt:offering",
+      "required": false
+    },
+    {
+      "id": "burnt:orange_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:pink_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:pirate_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:purple_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:rainbow_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:red_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:semi_burnt_dirt",
+      "required": false
+    },
+    {
+      "id": "burnt:small_burnt_log",
+      "required": false
+    },
+    {
+      "id": "burnt:small_burnt_soul_log",
+      "required": false
+    },
+    {
+      "id": "burnt:small_smoldering_log",
+      "required": false
+    },
+    {
+      "id": "burnt:small_smoldering_log_1",
+      "required": false
+    },
+    {
+      "id": "burnt:small_smoldering_log_2",
+      "required": false
+    },
+    {
+      "id": "burnt:small_smoldering_log_start",
+      "required": false
+    },
+    {
+      "id": "burnt:small_smoldering_soul_log_1",
+      "required": false
+    },
+    {
+      "id": "burnt:small_smoldering_soul_log_2",
+      "required": false
+    },
+    {
+      "id": "burnt:small_smoldering_soul_log_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoke_sprite",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_acacia_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_acacia_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_acacia_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_azalea",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_block",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_fencegate",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_mosaic_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_mosaic_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_mosaic_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_stalk",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_beetroot",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_birch_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_birch_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_birch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_books_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_bookshelf",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_cactus",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_campfire",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_carpet",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_carrots",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_cave_vines",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_cave_vines_plant",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_cherry_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_cherry_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_cherry_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_coal",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_cobweb",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_crops",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_dark_oak_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_dark_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_dark_oak_log",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_dark_oak_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_dark_oak_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_envelope",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_fence_gate_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_fence_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_fencegate",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_fern",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_grass",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_grass_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_grass_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_hay",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_hay_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_high_grass",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_hollow_log",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_jungle_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_jungle_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_jungle_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_leaves_2",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_leaves_3",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_leaves_4",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_leaves_5",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_leaves_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_log",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_log_2",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_log_3",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_log_rotate",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_log_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_mangrove_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_mangrove_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_mangrove_roots",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_mangrove_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_moss",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_moss_carpet",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_moss_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_oak_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_oak_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_pale_oak_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_pale_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_pale_oak_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_planks_2",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_planks_3",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_planks_4",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_planks_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_potatoes",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_sail",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_sail_frame",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_slab_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_soul_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_soul_leaves_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_soul_log_2",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_soul_log_3",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_soul_log_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_spruce_door",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_spruce_leaves",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_spruce_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_stairs_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_stripped_log",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_trapdoor",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_wheat",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_wood_2",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_wood_start",
+      "required": false
+    },
+    {
+      "id": "burnt:smoldering_wool",
       "required": false
     },
     {
@@ -7643,6 +8671,622 @@
     },
     {
       "id": "burnt:soot_block",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_acacia_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_acacia_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_acacia_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_acacia_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_acacia_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_acacia_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_acacia_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_acacia_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_andesite",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_andesite_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_andesite_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_andesite_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_birch_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_birch_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_birch_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_birch_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_birch_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_birch_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_birch_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_birch_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_bookshelf",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_brick_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_brick_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_bricks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cherry_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cherry_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cherry_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cherry_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cherry_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cherry_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cherry_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cherry_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_chiseled_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cobblestone",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cobblestone_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cobblestone_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_cobblestone_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_dark_oak_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_dark_oak_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_dark_oak_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_dark_oak_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_dark_oak_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_dark_oak_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_dark_oak_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_dark_oak_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_diorite",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_diorite_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_diorite_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_diorite_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_granite",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_granite_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_granite_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_granite_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_jungle_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_jungle_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_jungle_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_jungle_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_jungle_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_jungle_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_jungle_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_jungle_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mangrove_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mangrove_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mangrove_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mangrove_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mangrove_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mangrove_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mangrove_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mangrove_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mossy_cobblestone",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mossy_cobblestone_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mossy_cobblestone_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mossy_cobblestone_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mossy_stone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mossy_stone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mossy_stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mossy_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mud_brick_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mud_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mud_brick_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_mud_bricks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_oak_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_oak_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_oak_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_oak_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_oak_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_oak_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_oak_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_oak_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_pale_oak_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_pale_oak_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_pale_oak_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_pale_oak_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_pale_oak_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_pale_oak_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_pale_oak_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_pale_oak_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_small_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_spruce_fence",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_spruce_fence_gate",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_spruce_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_spruce_planks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_spruce_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_spruce_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_spruce_stripped_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_spruce_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stone",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stone_slab",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_acacia_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_birch_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_cherry_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_dark_oak_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_jungle_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_mangrove_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_oak_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_pale_oak_log",
+      "required": false
+    },
+    {
+      "id": "burnt:sooty_stripped_spruce_log",
+      "required": false
+    },
+    {
+      "id": "burnt:soul_arrow_on_fire",
+      "required": false
+    },
+    {
+      "id": "burnt:splash",
+      "required": false
+    },
+    {
+      "id": "burnt:stairs_fire",
+      "required": false
+    },
+    {
+      "id": "burnt:stairs_fire_2",
+      "required": false
+    },
+    {
+      "id": "burnt:stairs_fire_3",
+      "required": false
+    },
+    {
+      "id": "burnt:stairs_fire_4",
+      "required": false
+    },
+    {
+      "id": "burnt:stairs_fire_5",
+      "required": false
+    },
+    {
+      "id": "burnt:stripped_burnt_log",
+      "required": false
+    },
+    {
+      "id": "burnt:stripped_burnt_wood",
+      "required": false
+    },
+    {
+      "id": "burnt:stripped_ember_log",
+      "required": false
+    },
+    {
+      "id": "burnt:tall_flames",
+      "required": false
+    },
+    {
+      "id": "burnt:tall_grass_burnt",
+      "required": false
+    },
+    {
+      "id": "burnt:tall_grass_fire",
+      "required": false
+    },
+    {
+      "id": "burnt:tall_smoke_sprite",
+      "required": false
+    },
+    {
+      "id": "burnt:tall_smoke_sprite_2",
+      "required": false
+    },
+    {
+      "id": "burnt:test_block",
+      "required": false
+    },
+    {
+      "id": "burnt:white_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:wilderness_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:wind_flag",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_burn",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_burn_half",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire_2",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire_3",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire_4",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire_5",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire_6",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire_7",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire_8",
+      "required": false
+    },
+    {
+      "id": "burnt:wood_fire_9",
+      "required": false
+    },
+    {
+      "id": "burnt:yellow_flag",
       "required": false
     },
     {
@@ -21790,6 +23434,290 @@
       "required": false
     },
     {
+      "id": "draconicevolution:item_chaotic_aoe",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_damage",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_energy",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_energy_link",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_flight",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_jump",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_large_shield_capacity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_proj_accuracy",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_proj_damage",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_proj_grav_comp",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_proj_penetration",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_proj_velocity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_shield_capacity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_shield_control",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_shield_recovery",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_speed",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_tree_harvest",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_chaotic_undying",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_aoe",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_auto_feed",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_damage",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_ender_collection",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_energy",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_energy_link",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_flight",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_jump",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_large_shield_capacity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_proj_accuracy",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_proj_anti_immune",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_proj_damage",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_proj_grav_comp",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_proj_penetration",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_proj_velocity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_shield_capacity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_shield_control",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_shield_recovery",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_speed",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_tree_harvest",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconic_undying",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconium_aoe",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconium_auto_feed",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconium_damage",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconium_energy",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconium_jump",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_draconium_speed",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_aoe",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_aqua_adapt",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_auto_feed",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_auto_fire",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_damage",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_ender_collection",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_energy",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_energy_link",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_flight",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_hill_step",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_jump",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_junk_filter",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_large_shield_capacity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_mining_stability",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_night_vision",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_proj_accuracy",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_proj_damage",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_proj_grav_comp",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_proj_penetration",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_proj_velocity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_shield_capacity",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_shield_control",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_shield_recovery",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_speed",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_tree_harvest",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:item_wyvern_undying",
+      "required": false
+    },
+    {
       "id": "draconicevolution:magnet",
       "required": false
     },
@@ -22310,6 +24238,2882 @@
       "required": false
     },
     {
+      "id": "electrodynamics:advancedcompressor",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:advanceddecompressor",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:advanceddowngradetransformer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:advancedsolarpanel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:advancedthermoelectricmanipulator",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:advancedupgradetransformer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:battery",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:batterybox",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:canisterreinforced",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:carbynebattery",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:carbynebatterybox",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ceramiccooked",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ceramicfuse",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ceramicplate",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ceramicwet",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chargerhv",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chargerlv",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chargermv",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chemicalcrystallizer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chemicalmixer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chemicalreactor",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chemicalreactorextramiddle",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chemicalreactorextratop",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chromotographycardargon",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chromotographycardcarbondioxide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chromotographycardnitrogen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chromotographycardoxygen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:chromotographycardsulfurdioxide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:circuitadvanced",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:circuitbasic",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:circuitbreaker",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:circuitelite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:circuitmonitor",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:circuitultimate",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:coalcoke",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:coalgenerator",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:coil",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:combatarmorboots",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:combatarmorchestplate",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:combatarmorhelmet",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:combatarmorleggings",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:combustionchamber",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compositearmorboots",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compositearmorchestplate",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compositearmorhelmet",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compositearmorleggings",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compositeplating",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compositeplatingraw",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compressor",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compressoraddontank",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:compressorside",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:coolantresavoir",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:creativefluidsource",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:creativegassource",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:creativepowersource",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalaluminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalchromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalcopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalgold",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalhalite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystaliron",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystallead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystallithium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalmolybdenum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalnetherite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalpotassiumchloride",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalsilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystaltin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystaltitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:crystalvanadium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:currentregulator",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:decompressor",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateorealuminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateorechromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateorefluorite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateorelead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateorelithium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoremolybdenum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoremonazite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoreniter",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoresalt",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoresilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoresulfur",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoresylvite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateorethorium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoretin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoretitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateoreuranium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:deepslateorevanadium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:downgradetransformer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:drillheadhslasteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:drillheadstainlesssteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:drillheadsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:drillheadtitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:drillheadtitaniumcarbide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustaluminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustbronze",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustchromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustcopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustendereye",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustgold",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustiron",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustlead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustlithium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustmolybdenum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustnetherite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustniter",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustobsidian",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustsalt",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustsilica",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustsilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:duststeel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustsulfur",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustsuperconductive",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dusttin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dusttitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustvanadium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricarcfurnace",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricarcfurnacedouble",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricarcfurnacetriple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricbaton",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricbatonon",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricchainsaw",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricchainsawon",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricdrill",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricdrillon",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricfurnace",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricfurnacedouble",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricfurnacetriple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electricpump",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electrolosischamber",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:electrolyticseparator",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:energizedalloyer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:fermentationplant",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:fiberglasssheet",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:fluidpipefilter",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:fluidpipepump",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:fluidvalve",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:fluidvoid",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:frame",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:framecorner",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gascollector",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gaspipefilter",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gaspipepump",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gaspipeuninsulatedcopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gaspipeuninsulatedplastic",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gaspipeuninsulatedsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gastankhsla",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gastankreinforced",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gastanksteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gasvalve",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gasvent",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gearbronze",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gearcopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:geariron",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:gearsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:geartin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:glassaluminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:glassclear",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:hammer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:hydraulicboots",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:hydroelectricgenerator",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustaluminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustchromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustcopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustgold",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustiron",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustlead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustlithium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustmolybdenum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustnetherite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustsilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredusttin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredusttitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:impuredustvanadium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotaluminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotbronze",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotchromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingothslasteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotlead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotlithium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotmolybdenum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotsilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotstainlesssteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotsuperconductive",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingottin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingottitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingottitaniumcarbide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotvanadium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:ingotvanadiumsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:insulation",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:insulationceramic",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:itemcanister",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:jetpack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:laminatedcoil",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:lathe",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:lithiumbattery",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:lithiumbatterybox",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:logisticalmanager",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mechanicalvalve",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mechanizedcrossbow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mineralcrusher",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mineralcrusherdouble",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mineralcrushertriple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mineralgrinder",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mineralgrinderdouble",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mineralgrindertriple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:mineralwasher",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:molybdenumfertilizer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:motor",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:motorcomplex",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:multimeter",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:multimeterblock",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nightvisiongoggles",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nuggetcopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nuggethslasteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nuggetsilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nuggetstainlesssteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nuggetsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nuggetsuperconductive",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nuggettin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:nuggettitaniumcarbide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:orealuminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:orechromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:orefluorite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:orelead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:orelithium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oremolybdenum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oremonazite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oreniter",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oresalt",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oresilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oresulfur",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oresylvite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:orethorium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oretin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oretitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oreuranium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:orevanadium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidationfurnace",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidecalciumcarbonate",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidechromite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidechromiumdisilicide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidedisulfur",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidedititanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidesodiumcarbonate",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidesulfurdichloride",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidethionylchloride",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidetrisulfur",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:oxidevanadium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:pipecopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:pipesteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:plasticfibers",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platealuminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platebronze",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platecopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platehslasteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:plateiron",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platelead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platelithium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platestainlesssteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platesteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platetitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platetitaniumcarbide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:platevanadiumsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:portablecylinder",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:potentiometer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:pressuregauge",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:quarry",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:railgunkinetic",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:railgunplasma",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworeblockchromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworeblocklead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworeblocksilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworeblockthorium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworeblocktin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworeblocktitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworeblockuranium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworechromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworefluorite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworelead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworelepidolite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworesilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworethorium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworetin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworetitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworeuranium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworevanadinite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:reinforcedalloyer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:relay",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblockaluminum",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblockbronze",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblockchromium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblockhslasteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblocklead",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblocksilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblockstainlesssteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblocksteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblocktin",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblocktitanium",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblocktitaniumcarbide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:resourceblockvanadiumsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:rodhslasteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:rodstainlesssteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:rodsteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:rodtitaniumcarbide",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:rotaryunifier",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:rubberboots",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:seismicmarker",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:seismicrelay",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:seismicscanner",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:servoleggings",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:sheetplastic",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:slag",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:solarpanel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:solarpanelplate",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:steelscaffold",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:tankhsla",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:tankreinforced",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:tanksteel",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:thermoelectricgenerator",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:thermoelectricmanipulator",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:titaniumheatcoil",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:upgradetransformer",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:windmill",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcoppercyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcoppergray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcoppergreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcoppermagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedcopperyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldcyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldgreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedgoldyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironcyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedirongray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedirongreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedironyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilvercyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilvergray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilvergreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilvermagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilverwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsilveryellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductiveblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductiveblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivebrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivecyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivegray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivegreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivelightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivelightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivelime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivemagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductiveorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivepink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivepurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivered",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductivewhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedsuperconductiveyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtincyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtingray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtingreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireceramicinsulatedtinyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirecopper",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wiregold",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcoppercyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcoppergray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcoppergreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcoppermagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedcopperyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldcyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldgreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedgoldyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironcyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedirongray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedirongreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedironyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilvercyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilvergray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilvergreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilvermagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilverwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsilveryellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductiveblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductiveblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivebrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivecyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivegray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivegreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivelightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivelightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivelime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivemagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductiveorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivepink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivepurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivered",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductivewhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedsuperconductiveyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtincyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtingray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtingreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirehighlyinsulatedtinyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcoppercyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcoppergray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcoppergreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcoppermagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedcopperyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldcyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldgreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedgoldyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironcyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedirongray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedirongreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedironyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilvercyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilvergray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilvergreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilvermagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilverwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsilveryellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductiveblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductiveblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivebrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivecyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivegray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivegreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivelightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivelightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivelime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivemagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductiveorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivepink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivepurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivered",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductivewhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedsuperconductiveyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtincyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtingray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtingreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireinsulatedtinyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wireiron",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticscoppergreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticscopperyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldgreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsgoldyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsirongreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticsironyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilvergreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilverwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssilveryellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductiveblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductiveblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductivebrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductivegreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductivered",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductivewhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticssuperconductiveyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinblack",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinbrown",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticstingreen",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinred",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinwhite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticstinyellow",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecoppercyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecoppergray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecoppermagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswirecopperpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldcyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiregoldpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironcyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireirongray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswireironpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilvercyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilvergray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilvermagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresilverpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivecyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivegray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivelightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivelightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivelime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivemagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductiveorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivepink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiresuperconductivepurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretincyan",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretingray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinlightblue",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinlightgray",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinlime",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinmagenta",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinorange",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinpink",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wirelogisticswiretinpurple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wiremill",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wiremilldouble",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wiremilltriple",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wiresilver",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wiresuperconductive",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:wiretin",
+      "required": false
+    },
+    {
       "id": "endermanoverhaul:ancient_pearl",
       "required": false
     },
@@ -22662,10 +27466,6 @@
       "required": false
     },
     {
-      "id": "exile_core:goety_pine_branch",
-      "required": false
-    },
-    {
       "id": "exile_core:golden_oak_branch",
       "required": false
     },
@@ -22683,6 +27483,10 @@
     },
     {
       "id": "exile_core:grongle_root",
+      "required": false
+    },
+    {
+      "id": "exile_core:guava_branch",
       "required": false
     },
     {
@@ -22746,11 +27550,19 @@
       "required": false
     },
     {
+      "id": "exile_core:olive_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:optic_lens",
       "required": false
     },
     {
       "id": "exile_core:palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:pawpaw_branch",
       "required": false
     },
     {
@@ -22846,6 +27658,10 @@
       "required": false
     },
     {
+      "id": "exile_core:starfruit_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_arolla_pine_branch",
       "required": false
     },
@@ -22930,10 +27746,6 @@
       "required": false
     },
     {
-      "id": "exile_core:stripped_goety_pine_branch",
-      "required": false
-    },
-    {
       "id": "exile_core:stripped_golden_oak_branch",
       "required": false
     },
@@ -22947,6 +27759,10 @@
     },
     {
       "id": "exile_core:stripped_grongle_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_guava_branch",
       "required": false
     },
     {
@@ -22986,7 +27802,15 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_olive_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_pawpaw_branch",
       "required": false
     },
     {
@@ -23027,6 +27851,10 @@
     },
     {
       "id": "exile_core:stripped_smogstem_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_starfruit_branch",
       "required": false
     },
     {
@@ -24782,6 +29610,286 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:ancient_axe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_axe_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_hoe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_hoe_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_pickaxe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_pickaxe_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_shovel",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_shovel_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_sword",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ancient_sword_artifact",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:ankylosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:anu_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:brachiosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_diamond_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_golden_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_iron_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_netherite_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_scarab_gem_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_stone_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:broken_wooden_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:carnotaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:compsognathus_spawn_egg",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:cooked_dodo",
       "required": false
     },
@@ -24794,11 +29902,47 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:cryolophosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:diamond_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:dilophosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:dimetrodon_spawn_egg",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:dodo_dna",
       "required": false
     },
     {
       "id": "fossilslegacy:dodo_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:dodo_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:failuresaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:futabasaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:gallimimus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:golden_javelin",
       "required": false
     },
     {
@@ -24810,11 +29954,43 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:iron_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:mammoth_spawn_egg",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:moa_dna",
       "required": false
     },
     {
       "id": "fossilslegacy:moa_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:moa_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:mosasaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:nautilus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:netherite_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:pachycephalosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:pteranodon_spawn_egg",
       "required": false
     },
     {
@@ -24827,6 +30003,250 @@
     },
     {
       "id": "fossilslegacy:raw_moa",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_axe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_hoe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_pickaxe",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_shovel",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_sword",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:smilodon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:spinosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:stegosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:stone_javelin",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:therizinosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:triceratops_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:tyrannosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:velociraptor_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:wooden_javelin",
       "required": false
     },
     {
@@ -46162,7 +51582,171 @@
       "required": false
     },
     {
+      "id": "nuclearscience:actinium225",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:actiniumoxide",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:antidote",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:atomicassembler",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:canisterlead",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:cellantimatterlarge",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:cellantimattersmall",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:cellantimatterverylarge",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:celldarkmatter",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:cellelectromagnetic",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:celltritium",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:chunkloader",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:cloudchamber",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:controlrodmodule",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:electromagnet",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:electromagneticbooster",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:electromagneticdiode",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:electromagneticgateway",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:electromagneticglass",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:electromagneticswitch",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fissiledust",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fissilesalt",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fissioncontrolrod",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fissioninterface",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fissionreactorcore",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:flinak",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:freezeplug",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:frequencycard",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fuelheuo2",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fuelleuo2",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fuelplutonium",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fuelreprocessor",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fuelspent",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fusioninterface",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:fusionreactorcore",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:gascentrifuge",
+      "required": false
+    },
+    {
       "id": "nuclearscience:geigercounter",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:hazmatboots",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:hazmathelmet",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:hazmatlegs",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:hazmatplate",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:heatexchanger",
       "required": false
     },
     {
@@ -46170,7 +51754,135 @@
       "required": false
     },
     {
+      "id": "nuclearscience:lifthf4uf4",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:logisticscablebase",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:logisticscontroller",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:meltedreactor",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:moltensaltpipevanadiumsteelceramic",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:moltensaltsupplier",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:monitormodule",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:mscontrolrod",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:msinterface",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:msreactorcore",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:msrfuelpreprocessor",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:nuclearboiler",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:particleinjector",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:plasma",
+      "required": false
+    },
+    {
       "id": "nuclearscience:plutonium239",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:plutoniumoxide",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:polonium210",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:polonium210chunk",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:quantumcapacitor",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:radioactiveair",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:radioisotopegenerator",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:reinforcedhazmatboots",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:reinforcedhazmathelmet",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:reinforcedhazmatlegs",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:reinforcedhazmatplate",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:siren",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:steamfunnel",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:supplymodule",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:teleporter",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:thermometermodule",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:turbine",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:uranium235",
+      "required": false
+    },
+    {
+      "id": "nuclearscience:uranium238",
       "required": false
     },
     {
@@ -56346,11 +62058,19 @@
       "required": false
     },
     {
+      "id": "terramity:dungeon_effigy_spawn_egg",
+      "required": false
+    },
+    {
       "id": "terramity:dungeon_glass",
       "required": false
     },
     {
       "id": "terramity:dungeon_pillar",
+      "required": false
+    },
+    {
+      "id": "terramity:dungeon_sentry_spawn_egg",
       "required": false
     },
     {
@@ -58214,7 +63934,23 @@
       "required": false
     },
     {
+      "id": "the_sift:blub_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "the_sift:dark_sniffer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "the_sift:echo_golem_spawn_egg",
+      "required": false
+    },
+    {
       "id": "the_sift:ichor_cauldron",
+      "required": false
+    },
+    {
+      "id": "the_sift:monarch_spawn_egg",
       "required": false
     },
     {
@@ -58222,11 +63958,255 @@
       "required": false
     },
     {
+      "id": "the_sift:nester_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "the_sift:nuzzle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "the_sift:pollinator_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "the_sift:reinforced_siftslate",
+      "required": false
+    },
+    {
+      "id": "the_sift:reinforced_soulshale",
+      "required": false
+    },
+    {
+      "id": "the_sift:scavenger_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "the_sift:seedling_spawn_egg",
+      "required": false
+    },
+    {
       "id": "the_sift:sift_portal",
       "required": false
     },
     {
+      "id": "the_sift:siftite_axe",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_hoe",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_shovel",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftite_sword",
+      "required": false
+    },
+    {
       "id": "the_sift:siftite_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "the_sift:siftslate_emerald_ore",
+      "required": false
+    },
+    {
+      "id": "the_sift:singer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "the_sift:slabber_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "the_sift:soulshale_emerald_ore",
+      "required": false
+    },
+    {
+      "id": "the_sift:stalker_spawn_egg",
       "required": false
     },
     {
@@ -61738,6 +67718,14 @@
       "required": false
     },
     {
+      "id": "vampirism:advanced_vampire_hunter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "vampirism:advanced_vampire_spawn_egg",
+      "required": false
+    },
+    {
       "id": "vampirism:alchemical_cauldron",
       "required": false
     },
@@ -61754,7 +67742,119 @@
       "required": false
     },
     {
+      "id": "vampirism:armor_of_swiftness_chest",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_chest_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_chest_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_chest_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_feet",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_feet_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_feet_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_feet_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_head",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_head_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_head_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_head_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_legs",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_legs_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_legs_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:armor_of_swiftness_legs_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:basic_crossbow",
+      "required": false
+    },
+    {
+      "id": "vampirism:basic_crossbow_unloaded",
+      "required": false
+    },
+    {
+      "id": "vampirism:basic_double_crossbow",
+      "required": false
+    },
+    {
+      "id": "vampirism:basic_double_crossbow_unloaded",
+      "required": false
+    },
+    {
+      "id": "vampirism:basic_tech_crossbow",
+      "required": false
+    },
+    {
+      "id": "vampirism:basic_tech_crossbow_unloaded",
+      "required": false
+    },
+    {
+      "id": "vampirism:blood_infused_enhanced_iron_block",
+      "required": false
+    },
+    {
+      "id": "vampirism:blood_infused_enhanced_iron_ingot",
+      "required": false
+    },
+    {
+      "id": "vampirism:blood_infused_iron_block",
+      "required": false
+    },
+    {
+      "id": "vampirism:blood_infused_iron_ingot",
+      "required": false
+    },
+    {
       "id": "vampirism:blood_pedestal",
+      "required": false
+    },
+    {
+      "id": "vampirism:blood_potion",
+      "required": false
+    },
+    {
+      "id": "vampirism:blood_potion_table",
       "required": false
     },
     {
@@ -61762,7 +67862,79 @@
       "required": false
     },
     {
+      "id": "vampirism:crossbow",
+      "required": false
+    },
+    {
+      "id": "vampirism:crossbow_arrow",
+      "required": false
+    },
+    {
+      "id": "vampirism:crossbow_arrow_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:crossbow_arrow_spitfire",
+      "required": false
+    },
+    {
+      "id": "vampirism:crossbow_arrow_teleport",
+      "required": false
+    },
+    {
+      "id": "vampirism:crossbow_arrow_vampire_killer",
+      "required": false
+    },
+    {
+      "id": "vampirism:crossbow_unloaded",
+      "required": false
+    },
+    {
+      "id": "vampirism:crucifix_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:crucifix_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:crucifix_ultimate",
+      "required": false
+    },
+    {
       "id": "vampirism:cure_apple",
+      "required": false
+    },
+    {
+      "id": "vampirism:double_crossbow",
+      "required": false
+    },
+    {
+      "id": "vampirism:double_crossbow_unloaded",
+      "required": false
+    },
+    {
+      "id": "vampirism:enhanced_crossbow",
+      "required": false
+    },
+    {
+      "id": "vampirism:enhanced_crossbow_unloaded",
+      "required": false
+    },
+    {
+      "id": "vampirism:enhanced_double_crossbow",
+      "required": false
+    },
+    {
+      "id": "vampirism:enhanced_double_crossbow_unloaded",
+      "required": false
+    },
+    {
+      "id": "vampirism:enhanced_tech_crossbow",
+      "required": false
+    },
+    {
+      "id": "vampirism:enhanced_tech_crossbow_unloaded",
       "required": false
     },
     {
@@ -61790,11 +67962,119 @@
       "required": false
     },
     {
+      "id": "vampirism:heart_striker_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_striker_model",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_striker_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_striker_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_bottle",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_bottle_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_bottle_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_bottle_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_splash_bottle",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_splash_bottle_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_splash_bottle_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:holy_water_splash_bottle_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_axe",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_axe_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_axe_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_axe_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_hat_head_0",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_hat_head_1",
+      "required": false
+    },
+    {
       "id": "vampirism:hunter_intel",
       "required": false
     },
     {
+      "id": "vampirism:hunter_minion_equipment",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_minion_upgrade_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_minion_upgrade_simple",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_minion_upgrade_special",
+      "required": false
+    },
+    {
       "id": "vampirism:hunter_table",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_trainer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "vampirism:injection_empty",
+      "required": false
+    },
+    {
+      "id": "vampirism:injection_garlic",
+      "required": false
+    },
+    {
+      "id": "vampirism:injection_sanguinare",
+      "required": false
+    },
+    {
+      "id": "vampirism:injection_zombie_blood",
       "required": false
     },
     {
@@ -61810,7 +68090,19 @@
       "required": false
     },
     {
+      "id": "vampirism:item_tent",
+      "required": false
+    },
+    {
+      "id": "vampirism:item_tent_spawner",
+      "required": false
+    },
+    {
       "id": "vampirism:med_chair",
+      "required": false
+    },
+    {
+      "id": "vampirism:minion_name_tag",
       "required": false
     },
     {
@@ -61819,6 +68111,22 @@
     },
     {
       "id": "vampirism:oblivion_potion",
+      "required": false
+    },
+    {
+      "id": "vampirism:obsidian_armor_chest",
+      "required": false
+    },
+    {
+      "id": "vampirism:obsidian_armor_feet",
+      "required": false
+    },
+    {
+      "id": "vampirism:obsidian_armor_head",
+      "required": false
+    },
+    {
+      "id": "vampirism:obsidian_armor_legs",
       "required": false
     },
     {
@@ -61850,7 +68158,23 @@
       "required": false
     },
     {
+      "id": "vampirism:tech_crossbow",
+      "required": false
+    },
+    {
       "id": "vampirism:tech_crossbow_ammo_package",
+      "required": false
+    },
+    {
+      "id": "vampirism:tech_crossbow_unloaded",
+      "required": false
+    },
+    {
+      "id": "vampirism:tent",
+      "required": false
+    },
+    {
+      "id": "vampirism:tent_main",
       "required": false
     },
     {
@@ -61858,7 +68182,99 @@
       "required": false
     },
     {
+      "id": "vampirism:totem_base",
+      "required": false
+    },
+    {
+      "id": "vampirism:totem_top",
+      "required": false
+    },
+    {
+      "id": "vampirism:totem_top_crafted",
+      "required": false
+    },
+    {
+      "id": "vampirism:totem_top_vampirism_hunter",
+      "required": false
+    },
+    {
+      "id": "vampirism:totem_top_vampirism_hunter_crafted",
+      "required": false
+    },
+    {
+      "id": "vampirism:totem_top_vampirism_vampire",
+      "required": false
+    },
+    {
+      "id": "vampirism:totem_top_vampirism_vampire_crafted",
+      "required": false
+    },
+    {
       "id": "vampirism:umbrella",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_baron_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_cloak_black_blue",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_cloak_black_red",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_cloak_black_white",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_cloak_red_black",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_cloak_white_black",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_clothing_boots",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_clothing_crown",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_clothing_hat",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_clothing_legs",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_hunter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_minion_binding",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_minion_upgrade_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_minion_upgrade_simple",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_minion_upgrade_special",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_spawn_egg",
       "required": false
     },
     {
@@ -62094,6 +68510,78 @@
       "required": false
     },
     {
+      "id": "voltaic:guidebook",
+      "required": false
+    },
+    {
+      "id": "voltaic:multiblockslave",
+      "required": false
+    },
+    {
+      "id": "voltaic:multisubnode",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradeadvancedcapacity",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradeadvancedspeed",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradebasiccapacity",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradebasicspeed",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradeexperience",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradefortune",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradeimprovedsolarcell",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradeiteminput",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradeitemoutput",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradeitemvoid",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgraderange",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradesilktouch",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradestator",
+      "required": false
+    },
+    {
+      "id": "voltaic:upgradeunbreaking",
+      "required": false
+    },
+    {
+      "id": "voltaic:wrench",
+      "required": false
+    },
+    {
       "id": "weather2:anemometer",
       "required": false
     },
@@ -62134,6 +68622,10 @@
       "required": false
     },
     {
+      "id": "werewolves:alpha_werewolf_spawn_egg",
+      "required": false
+    },
+    {
       "id": "werewolves:bone",
       "required": false
     },
@@ -62150,6 +68642,26 @@
       "required": false
     },
     {
+      "id": "werewolves:dark_pelt_boots",
+      "required": false
+    },
+    {
+      "id": "werewolves:dark_pelt_chestplate",
+      "required": false
+    },
+    {
+      "id": "werewolves:dark_pelt_hat",
+      "required": false
+    },
+    {
+      "id": "werewolves:dark_pelt_helmet",
+      "required": false
+    },
+    {
+      "id": "werewolves:dark_pelt_leggings",
+      "required": false
+    },
+    {
       "id": "werewolves:deepslate_silver_ore",
       "required": false
     },
@@ -62158,11 +68670,47 @@
       "required": false
     },
     {
+      "id": "werewolves:human_werewolf_spawn_egg",
+      "required": false
+    },
+    {
       "id": "werewolves:injection_un_werewolf",
       "required": false
     },
     {
       "id": "werewolves:oil_bottle",
+      "required": false
+    },
+    {
+      "id": "werewolves:pelt_boots",
+      "required": false
+    },
+    {
+      "id": "werewolves:pelt_chestplate",
+      "required": false
+    },
+    {
+      "id": "werewolves:pelt_hat",
+      "required": false
+    },
+    {
+      "id": "werewolves:pelt_helmet",
+      "required": false
+    },
+    {
+      "id": "werewolves:pelt_leggings",
+      "required": false
+    },
+    {
+      "id": "werewolves:raw_silver",
+      "required": false
+    },
+    {
+      "id": "werewolves:raw_silver_block",
+      "required": false
+    },
+    {
+      "id": "werewolves:silver_axe",
       "required": false
     },
     {
@@ -62182,6 +68730,10 @@
       "required": false
     },
     {
+      "id": "werewolves:silver_hoe",
+      "required": false
+    },
+    {
       "id": "werewolves:silver_ingot",
       "required": false
     },
@@ -62195,6 +68747,70 @@
     },
     {
       "id": "werewolves:silver_ore",
+      "required": false
+    },
+    {
+      "id": "werewolves:silver_pickaxe",
+      "required": false
+    },
+    {
+      "id": "werewolves:silver_shovel",
+      "required": false
+    },
+    {
+      "id": "werewolves:silver_sword",
+      "required": false
+    },
+    {
+      "id": "werewolves:totem_top_werewolves_werewolf",
+      "required": false
+    },
+    {
+      "id": "werewolves:totem_top_werewolves_werewolf_crafted",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_beast_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_minion_charm",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_minion_upgrade_enhanced",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_minion_upgrade_simple",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_minion_upgrade_special",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_survivalist_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "werewolves:white_pelt_boots",
+      "required": false
+    },
+    {
+      "id": "werewolves:white_pelt_chestplate",
+      "required": false
+    },
+    {
+      "id": "werewolves:white_pelt_hat",
+      "required": false
+    },
+    {
+      "id": "werewolves:white_pelt_helmet",
+      "required": false
+    },
+    {
+      "id": "werewolves:white_pelt_leggings",
       "required": false
     },
     {

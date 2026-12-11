@@ -12,7 +12,9 @@
     { "blocks": "immersive_weathering:earthen_clay_farmland", "base": [0.5, 0.8, 0.8], "recovery": 0.03, "drainage": 0.5, "ph": 7.2 },
     { "blocks": "#dynamictrees:rooty_soil", "base": [0.7, 0.6, 0.6], "recovery": 0.05, "ph": 6.0 },
     { "blocks": "the_sift:healthy_sculk", "base": [0.85, 0.8, 0.8], "recovery": 0.06, "ph": 6.5 },
-    { "blocks": "the_sift:dry_healthy_sculk", "base": [0.35, 0.35, 0.4], "recovery": 0.03, "drainage": 1.5, "ph": 6.5 }
+    { "blocks": "the_sift:dry_healthy_sculk", "base": [0.35, 0.35, 0.4], "recovery": 0.03, "drainage": 1.5, "ph": 6.5 },
+    { "blocks": ["farmersdelight:rich_soil", "farmersdelight:rich_soil_farmland", "twilightdelight:twilight_rich_soil",
+        "twilightdelight:twilight_rich_soil_farmland"], "base": [0.95, 0.75, 0.75], "recovery": 0.07, "ph": 6.8 }
   ],
   "crops": [
     { "blocks": "minecraft:wheat", "demand": [0.04, 0.02, 0.02] },

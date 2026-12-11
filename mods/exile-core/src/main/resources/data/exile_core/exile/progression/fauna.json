@@ -2262,9 +2262,644 @@
       "change": "keep"
     },
     {
+      "id": "fossilslegacy:analyzer",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:ancient_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_axe_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_boots_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_chestplate_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_helmet_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_hoe_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_leggings_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_pickaxe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_pickaxe_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_shovel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_shovel_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ancient_sword_artifact",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ankylosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:ankylosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:ankylosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:anu_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:archaeology_workbench",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:armadillo_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:armadillo_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:articulated_fossil",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:axolotl_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:axolotlspawn",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:black_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:blue_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:brachiosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:brachiosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:brachiosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:broken_diamond_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:broken_frozen_meat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:broken_golden_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:broken_iron_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:broken_netherite_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:broken_scarab_gem_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:broken_stone_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:broken_wooden_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:brown_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_boat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_button",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_chest_boat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_door",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_fence",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_fence_gate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_hanging_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_leaves",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_planks",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_pressure_plate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_sapling",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_slab",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_stairs",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_trapdoor",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_wall_hanging_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_wall_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:calamites_wood",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:carnotaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:carnotaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:carnotaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:cat_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cat_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:chicken_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:chicken_essence_bottle",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:codex",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:compsognathus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:compsognathus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:compsognathus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:cooked_ankylosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_berry_medley_bucket",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_berry_medley_cauldron",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_brachiosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_carnotaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_chicken_soup_bucket",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_chicken_soup_cauldron",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_compsognathus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_cryolophosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_dilophosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_dimetrodon",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "fossilslegacy:cooked_dodo",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:cooked_futabasaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_gallimimus",
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "fossilslegacy:cooked_mammoth",
@@ -2277,8 +2912,163 @@
       "change": "cut"
     },
     {
+      "id": "fossilslegacy:cooked_mosasaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_pachycephalosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_pteranodon",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_smilodon",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_spinosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_stegosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_therizinosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_triceratops",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_tyrannosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cooked_velociraptor",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:copper_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cow_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cow_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cryolophosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cryolophosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:cryolophosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:cyan_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:debug_baby",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:debug_change_genetics",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:debug_full_grown",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:debug_max_health",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:debug_max_hunger",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:debug_tame",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "fossilslegacy:deepslate_fossil_ore",
       "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:diamond_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:dilophosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:dilophosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:dilophosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:dimetrodon_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:dimetrodon_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:dimetrodon_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:dinopedia",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -2292,8 +3082,163 @@
       "change": "cut"
     },
     {
+      "id": "fossilslegacy:dodo_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:dolphin_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:dolphin_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:donkey_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:donkey_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:drum",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:exposed_copper_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:failuresaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:feeder",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:fossil",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "fossilslegacy:fossil_ore",
       "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:fox_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:fox_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:frog_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:frozen_meat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:futabasaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:futabasaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:futabasaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:gallimimus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:gallimimus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:gallimimus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:gene_modification_table",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:goat_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:goat_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:golden_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:gray_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:green_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:horse_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:horse_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:ice_age_coin",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:iced_stone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:incubated_chicken_egg",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -2307,6 +3252,191 @@
       "change": "cut"
     },
     {
+      "id": "fossilslegacy:incubated_parrot_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:iron_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:iron_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:jade",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:jade_ocelot",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:jade_villager",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:jurassic_fern",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:jurassic_fern_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:jurassic_fern_spores",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:legacy_genetic_code",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_boat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_button",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_chest_boat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_door",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_fence",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_fence_gate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_hanging_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_leaves",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_planks",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_pressure_plate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_sapling",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_slab",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_stairs",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_trapdoor",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_wall_hanging_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_wall_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lepidodendron_wood",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:light_blue_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:light_gray_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:lime_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:llama_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:llama_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:magenta_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:magic_conch",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "fossilslegacy:mammoth_dna",
       "act": 5,
       "change": "keep"
@@ -2314,6 +3444,31 @@
     {
       "id": "fossilslegacy:mammoth_embryo_syringe",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:mammoth_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:mayan_jade_vase",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:mayan_ocelot_vase",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:mayan_vase",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:mayan_villager_vase",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -2327,14 +3482,279 @@
       "change": "cut"
     },
     {
+      "id": "fossilslegacy:moa_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:mosasaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:mosasaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:mosasaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:mule_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:mule_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:nautilus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:nautilus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:nautilus_eggs",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:nautilus_shell",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:nautilus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:netherite_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:ocelot_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:ocelot_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:orange_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:overworld_coin",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:oxidized_copper_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pachycephalosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pachycephalosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pachycephalosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:palaeontology_table",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:panda_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:panda_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:parrot_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "fossilslegacy:permafrost",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pig_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pig_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pink_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:polar_bear_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:polar_bear_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:potted_calamites_sapling",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:potted_lepidodendron_sapling",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:potted_sigillaria_sapling",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:prehistoric_coin",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pteranodon_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pteranodon_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:pteranodon_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:purple_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:quipu",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:rabbit_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:rabbit_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_ankylosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_berry_medley_bucket",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_berry_medley_cauldron",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_brachiosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_carnotaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_chicken_soup_bucket",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_chicken_soup_cauldron",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_compsognathus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_cryolophosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_dilophosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_dimetrodon",
+      "act": 3,
       "change": "keep"
     },
     {
       "id": "fossilslegacy:raw_dodo",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:raw_futabasaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_gallimimus",
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "fossilslegacy:raw_mammoth",
@@ -2347,13 +3767,683 @@
       "change": "cut"
     },
     {
+      "id": "fossilslegacy:raw_mosasaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_pachycephalosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_pteranodon",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_smilodon",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_spinosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_stegosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_therizinosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_triceratops",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_tyrannosaurus",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:raw_velociraptor",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:red_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "fossilslegacy:relic_scrap",
       "act": 2,
       "change": "keep"
     },
     {
+      "id": "fossilslegacy:romantic_concoction_bottle",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_boots_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_chestplate_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_helmet_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_leggings_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_pickaxe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_shovel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:scarab_gem_upgrade_smithing_template",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:sheep_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sheep_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_boat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_button",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_chest_boat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_door",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_fence",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_fence_gate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_hanging_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_leaves",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_planks",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_pressure_plate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_sapling",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_slab",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_stairs",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_trapdoor",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_wall_hanging_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_wall_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sigillaria_wood",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:sio_chiu_le",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:skull_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:skull_lantern_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:skull_stick",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:smilodon_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:smilodon_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:smilodon_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:spinosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:spinosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:spinosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:stegosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stegosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stegosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:stone_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "fossilslegacy:stone_tablet",
       "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stripped_calamites_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stripped_calamites_wood",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stripped_lepidodendron_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stripped_lepidodendron_wood",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stripped_sigillaria_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:stripped_sigillaria_wood",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:therizinosaurus_claws",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:therizinosaurus_claws_gui",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:therizinosaurus_claws_in_hand",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:therizinosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:therizinosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:therizinosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:time_machine",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:tooth_dagger",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:triceratops_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:triceratops_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:triceratops_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:tyrannosaurus_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:tyrannosaurus_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:tyrannosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:tyrannosaurus_tooth",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:velociraptor_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:velociraptor_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:velociraptor_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fossilslegacy:waxed_copper_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:waxed_exposed_copper_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:waxed_oxidized_copper_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:waxed_weathered_copper_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:weathered_copper_llama_statue",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:white_cultivator",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:wolf_dna",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:wolf_embryo_syringe",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fossilslegacy:wooden_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "fossilslegacy:yellow_cultivator",
+      "act": 3,
       "change": "keep"
     },
     {

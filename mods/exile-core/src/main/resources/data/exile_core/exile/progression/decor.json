@@ -140301,12 +140301,22 @@
       "change": "hide"
     },
     {
+      "id": "terramity:dungeon_effigy_spawn_egg",
+      "act": 5,
+      "change": "hide"
+    },
+    {
       "id": "terramity:dungeon_glass",
       "act": 5,
       "change": "hide"
     },
     {
       "id": "terramity:dungeon_pillar",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_sentry_spawn_egg",
       "act": 5,
       "change": "hide"
     },

@@ -19,7 +19,7 @@
     },
     {
       "id": "eternalnether:cobbled_blackstone",
-      "act": -1,
+      "act": 4,
       "change": "merge"
     },
     {

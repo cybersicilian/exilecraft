@@ -151,10 +151,10 @@ def ledger_rows(src, es, price):
              "gate": gate(src, e, price(src, e["act"])),
              "station": "exile_tinkers:assembly" if e["source"] == "craft" else "",
              "skill": SKILL.get(e["archetype"], "smithing") if e["source"] == "craft" else "",
-             "level": "1" if e["source"] == "craft" else "", "change": "hook", "mechanism": "core-hook",
+             "level": "1" if e["source"] == "craft" else "", "change": "keep", "mechanism": "core-hook",
              "notes": f"Artefact (#2486, {e['archetype']}, {e['source']}; sources #2510): a Tinkers "
-                      f"{e['form'].replace('_', ' ')} born with its verb: {e['verb']} The item is #2509; until it is "
-                      "registered its spec, plan and loot table are skipped"} for e in es]
+                      f"{e['form'].replace('_', ' ')} born with its verb: {e['verb']} Registered by "
+                      "artefact/ArtefactItems (#2509), its verb a born trait (#2585-#2587)"} for e in es]
 
 
 def ledger_text(src, es, price):

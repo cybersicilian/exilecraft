@@ -62,6 +62,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:cannon_frame",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:cast_key",
       "act": 1,
       "change": "keep"
@@ -343,11 +348,6 @@
       "change": "hook"
     },
     {
-      "id": "exile_frontier:cannon_frame",
-      "act": 10,
-      "change": "hook"
-    },
-    {
       "id": "exile_frontier:housing_ledger",
       "act": -1,
       "change": "cut"
@@ -458,9 +458,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:prismium_ingot",
+      "act": 10,
+      "change": "keep",
+      "skill": "chemistry"
+    },
+    {
+      "id": "exile_frontier:prismium_ore",
+      "act": 10,
+      "change": "keep",
+      "skill": "mining"
+    },
+    {
       "id": "exile_frontier:queens_pipe",
       "act": 2,
       "change": "loot"
+    },
+    {
+      "id": "exile_frontier:raw_prismium",
+      "act": 10,
+      "change": "keep",
+      "skill": "mining"
     },
     {
       "id": "exile_frontier:reckoning_board",
@@ -481,6 +499,11 @@
       "id": "exile_frontier:resonance_panel",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:rift_stabilizer",
+      "act": 10,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:ringed_horn",
@@ -520,12 +543,12 @@
     {
       "id": "exile_frontier:splinter_core",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_frontier:starlit_lens",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },

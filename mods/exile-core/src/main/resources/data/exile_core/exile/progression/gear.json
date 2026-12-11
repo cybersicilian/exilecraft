@@ -240,6 +240,71 @@
       "change": "keep"
     },
     {
+      "id": "apotheosis:gems/spell/agate",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/amethyst",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/aventurine",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/bloodstone",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/chrysoprase",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/citrine",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/jasper",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/onyx",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/rock_crystal",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/rose_quartz",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/rutilated_quartz",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/smoky_quartz",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/snow_quartz",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/spell_resist",
       "act": 3,
       "change": "hook"
@@ -1411,7 +1476,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/ankle_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/apron",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/archers_glove",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/arm_wraps",
       "act": 0,
       "change": "keep"
     },
@@ -1421,7 +1501,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bandana",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/bandolier",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bangles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bead_necklace",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/belt",
       "act": 0,
       "change": "keep"
     },
@@ -1431,7 +1531,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bicorne",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/blindfold",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/blouse",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bonnet",
       "act": 0,
       "change": "keep"
     },
@@ -1441,12 +1556,67 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bow_tie",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bowler",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bracers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/breeches",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/buckled_shoes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cardigan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cassock",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chain",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chain_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chaperon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chaps",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/choker",
       "act": 0,
       "change": "keep"
     },
@@ -1461,7 +1631,57 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/coif",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/coin_purse",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/coronet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/corset",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/corset_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cravat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/deerstalker",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/doublet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/dress",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/duster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/earrings",
       "act": 0,
       "change": "keep"
     },
@@ -1476,7 +1696,42 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/feathered_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fez",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fingerless_gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/flat_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/flower_crown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/foot_wraps",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fox_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/frock_coat",
       "act": 0,
       "change": "keep"
     },
@@ -1486,7 +1741,67 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/fur_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_collar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_leggings",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/fur_mantle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gambeson",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/goggles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/greatcoat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hair_bow",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/half_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hand_wraps",
       "act": 0,
       "change": "keep"
     },
@@ -1501,7 +1816,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/hip_scarf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hobnail_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/hood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hose",
       "act": 0,
       "change": "keep"
     },
@@ -1521,7 +1851,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/key_ring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/kilt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/lab_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/lace_cuffs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/laurel",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/layered_skirt",
       "act": 0,
       "change": "keep"
     },
@@ -1531,7 +1886,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/leggings",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/locket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/loincloth",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/long_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/long_gloves",
       "act": 0,
       "change": "keep"
     },
@@ -1541,7 +1916,112 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/mittens",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/moccasins",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/monocle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/neckerchief",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/nightcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/nose_ring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/obi",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/oilskin_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/overalls",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/patched_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pattens",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pendant",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/plague_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pleated_skirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pointed_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pointed_shoes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/poncho",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/porcelain_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pouch_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/powder_horn",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/riding_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/rings",
       "act": 0,
       "change": "keep"
     },
@@ -1551,7 +2031,37 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/rope_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/round_shades",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/ruff",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/sandals",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sarong",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sash",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/satchel",
       "act": 0,
       "change": "keep"
     },
@@ -1562,6 +2072,11 @@
     },
     {
       "id": "exile_core:clothes/shawl",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/shell_necklace",
       "act": 0,
       "change": "keep"
     },
@@ -1581,7 +2096,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/shorts",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/skull_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/skullcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sleeveless_tunic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/slippers",
       "act": 0,
       "change": "keep"
     },
@@ -1591,12 +2126,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/spats",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/spectacles",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/straw_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/straw_sandals",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/striped_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sweater",
       "act": 0,
       "change": "keep"
     },
@@ -1616,6 +2171,26 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/tool_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/tooth_necklace",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/toque",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/torc",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/tricorn",
       "act": 0,
       "change": "keep"
@@ -1627,6 +2202,21 @@
     },
     {
       "id": "exile_core:clothes/tunic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/turban",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/veil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wading_boots",
       "act": 0,
       "change": "keep"
     },
@@ -1646,7 +2236,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/wool_socks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/work_gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/work_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wrap_robe",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wrap_skirt",
       "act": 0,
       "change": "keep"
     },
@@ -2764,17 +3374,17 @@
     {
       "id": "exile_tinkers:anvil_lute",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:arc_wand",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:ashen_sling",
       "act": 7,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:assembly",
@@ -2797,7 +3407,7 @@
     {
       "id": "exile_tinkers:beachcomber_maul",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -2805,12 +3415,12 @@
     {
       "id": "exile_tinkers:beadglass_spear",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:bell_rope_lash",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -2818,12 +3428,12 @@
     {
       "id": "exile_tinkers:bellows_crossbow",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:bellwethers_lute",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:bloomwrap_boots",
@@ -2892,7 +3502,7 @@
     {
       "id": "exile_tinkers:bone_horn",
       "act": 7,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:bone_leggings",
@@ -2905,7 +3515,7 @@
     {
       "id": "exile_tinkers:brand_staff",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -2929,7 +3539,7 @@
     {
       "id": "exile_tinkers:brood_lash",
       "act": 2,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -2937,22 +3547,22 @@
     {
       "id": "exile_tinkers:burrowers_horn",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:burrowing_spear",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:caged_star_knives",
       "act": 7,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:carillon_crossbow",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -2973,12 +3583,12 @@
     {
       "id": "exile_tinkers:choir_lute",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:chorus_quarterstaff",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:cinderhew",
@@ -2991,22 +3601,22 @@
     {
       "id": "exile_tinkers:clapper_sword",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:cliffwind_bow",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:clockwork_horn",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:cogwind_wand",
       "act": 3,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3014,17 +3624,17 @@
     {
       "id": "exile_tinkers:combshot_sling",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:conch_horn",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:conch_sling",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3040,37 +3650,37 @@
     {
       "id": "exile_tinkers:count_staff",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:crane_horn",
       "act": 9,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:crucible_mace",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:crystal_keepers_staff",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:damper_crossbow",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:deep_lute",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:disarming_staff",
       "act": 4,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3110,7 +3720,7 @@
     {
       "id": "exile_tinkers:dragon_harpoon",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3118,22 +3728,22 @@
     {
       "id": "exile_tinkers:driftglass_staff",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:driftwood_lyre",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:drill_wand",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:drive_belt_lash",
       "act": 3,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3141,12 +3751,12 @@
     {
       "id": "exile_tinkers:drone_horn",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:echo_blade",
       "act": 6,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3154,12 +3764,12 @@
     {
       "id": "exile_tinkers:echo_wand",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:eye_shard_knives",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:fallen_sticks",
@@ -3169,7 +3779,7 @@
     {
       "id": "exile_tinkers:felling_axe",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:flail",
@@ -3182,22 +3792,22 @@
     {
       "id": "exile_tinkers:flintspark_knife",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:foundry_whistle",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:frostmaw_staff",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:frostmaw_tusk",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3237,7 +3847,7 @@
     {
       "id": "exile_tinkers:gate_wand",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3245,7 +3855,7 @@
     {
       "id": "exile_tinkers:gateway_crossbow",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3253,7 +3863,7 @@
     {
       "id": "exile_tinkers:gearwheel",
       "act": 3,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3261,7 +3871,7 @@
     {
       "id": "exile_tinkers:gelcutter",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:ghostveil",
@@ -3274,17 +3884,17 @@
     {
       "id": "exile_tinkers:gleam_wand",
       "act": 9,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:gong_staff",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:guardians_lash",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3292,7 +3902,7 @@
     {
       "id": "exile_tinkers:gullfeather_darts",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:gun_barrel",
@@ -3339,12 +3949,12 @@
     {
       "id": "exile_tinkers:hanging_bow",
       "act": 9,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:harriers_repeater",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3352,7 +3962,7 @@
     {
       "id": "exile_tinkers:heartbeat_hammer",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:heavy_boots",
@@ -3389,7 +3999,7 @@
     {
       "id": "exile_tinkers:hedge_witch_rod",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3397,7 +4007,7 @@
     {
       "id": "exile_tinkers:herders_lash",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3405,7 +4015,7 @@
     {
       "id": "exile_tinkers:hollow_seal_staff",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3413,17 +4023,17 @@
     {
       "id": "exile_tinkers:hook_chakram",
       "act": 9,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:hushing_staff",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:imp_tamers_lash",
       "act": 4,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3436,7 +4046,7 @@
     {
       "id": "exile_tinkers:keepers_moulded_knives",
       "act": 4,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3457,7 +4067,7 @@
     {
       "id": "exile_tinkers:leeward_bow",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3465,7 +4075,7 @@
     {
       "id": "exile_tinkers:lightning_rod_crossbow",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3544,17 +4154,17 @@
     {
       "id": "exile_tinkers:mask_song_staff",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:mirror_bow",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:mite_lash",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3762,7 +4372,7 @@
     {
       "id": "exile_tinkers:moonwake_lute",
       "act": 9,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:moonweave_bindings",
@@ -3799,32 +4409,32 @@
     {
       "id": "exile_tinkers:mossback_longbow",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:muffle_sling",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:orrery_staff",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:overreach_cleaver",
       "act": 9,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:pendulum_sling",
       "act": 10,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:pier_breaker",
       "act": 3,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3832,7 +4442,7 @@
     {
       "id": "exile_tinkers:piston_crossbow",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:plant_fibre",
@@ -3842,7 +4452,7 @@
     {
       "id": "exile_tinkers:pourers_cleaver",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:prismarine_boots",
@@ -3879,7 +4489,7 @@
     {
       "id": "exile_tinkers:pyrometer_wand",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:quarterstaff",
@@ -3892,12 +4502,12 @@
     {
       "id": "exile_tinkers:queens_wand",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:quenchblade",
       "act": 4,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3905,7 +4515,7 @@
     {
       "id": "exile_tinkers:raptor_horn",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:rawhide_strip",
@@ -3915,7 +4525,7 @@
     {
       "id": "exile_tinkers:regolith_staff",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3931,7 +4541,7 @@
     {
       "id": "exile_tinkers:rewinding_blade",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3939,17 +4549,17 @@
     {
       "id": "exile_tinkers:ricochet_ring",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:rift_axe",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:ring_plate_lash",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -3957,7 +4567,7 @@
     {
       "id": "exile_tinkers:ringcast_chakram",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:robe_boots",
@@ -3994,7 +4604,7 @@
     {
       "id": "exile_tinkers:root_lash",
       "act": 6,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4002,7 +4612,7 @@
     {
       "id": "exile_tinkers:rooted_staff",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:rootshaper",
@@ -4023,12 +4633,12 @@
     {
       "id": "exile_tinkers:sculptors_lute",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:sculptors_wand",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4036,7 +4646,7 @@
     {
       "id": "exile_tinkers:seers_wand",
       "act": 2,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4044,7 +4654,7 @@
     {
       "id": "exile_tinkers:selenarch_horn",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4052,32 +4662,32 @@
     {
       "id": "exile_tinkers:shadow_reap",
       "act": 9,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:shotbell_sling",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:shrieker_horn",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:shriekers_scythe",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:shulker_wand",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:silkstring_lute",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:silkweave_bindings",
@@ -4114,12 +4724,12 @@
     {
       "id": "exile_tinkers:silver_reaping_scythe",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:skull_lash",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4127,7 +4737,7 @@
     {
       "id": "exile_tinkers:slagshot_sling",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:sling",
@@ -4140,12 +4750,12 @@
     {
       "id": "exile_tinkers:sluice_staff",
       "act": 4,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:sonic_staff",
       "act": 6,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4153,12 +4763,12 @@
     {
       "id": "exile_tinkers:soulfire_staff",
       "act": 7,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:soulhew",
       "act": 7,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:spear",
@@ -4171,17 +4781,17 @@
     {
       "id": "exile_tinkers:splinter_prism",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:splinterhew",
       "act": 2,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:starfall_sling",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:starsteel_ingot",
@@ -4197,12 +4807,12 @@
     {
       "id": "exile_tinkers:stillness_staff",
       "act": 6,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:strand_spinner",
       "act": 2,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4210,7 +4820,7 @@
     {
       "id": "exile_tinkers:strandcutter",
       "act": 2,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4218,12 +4828,12 @@
     {
       "id": "exile_tinkers:sun_disc",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:tallow_wand",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:thornbow",
@@ -4236,7 +4846,7 @@
     {
       "id": "exile_tinkers:three_skull_crossbow",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4252,22 +4862,22 @@
     {
       "id": "exile_tinkers:tidal_staff",
       "act": 9,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:tidebreaker_spear",
       "act": 0,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:tithe_bell_lute",
       "act": 7,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:tithe_blade",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4275,12 +4885,12 @@
     {
       "id": "exile_tinkers:tithe_ward_wand",
       "act": 7,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:toll_hammer",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4308,12 +4918,12 @@
     {
       "id": "exile_tinkers:tower_horn",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:tuning_fork_wand",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "arcana",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4321,12 +4931,12 @@
     {
       "id": "exile_tinkers:verdigris_blade",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:vibration_bow",
       "act": 6,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4334,7 +4944,7 @@
     {
       "id": "exile_tinkers:void_lute",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:warhammer",
@@ -4392,7 +5002,7 @@
     {
       "id": "exile_tinkers:wisplight_lute",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:wither_boots",
@@ -4466,12 +5076,12 @@
     {
       "id": "exile_tinkers:wroughtnaut_maul",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:wyrm_bead_lash",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
@@ -4479,17 +5089,17 @@
     {
       "id": "exile_tinkers:wyrmbreath_bow",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:wyrmling_horn",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:yoke_mace",
       "act": 7,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "firstaid:adrenaline_injector",
