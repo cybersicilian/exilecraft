@@ -51,6 +51,14 @@ public final class RiftFinds extends SavedData {
         return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(RiftFinds::new, RiftFinds::load, null), NAME);
     }
 
+    /** All currently open overworld rift positions (#2379). */
+    public static List<BlockPos> openRifts(MinecraftServer server) {
+        RiftFinds f = of(server);
+        List<BlockPos> out = new ArrayList<>(f.open.size());
+        for (long at : f.open.keySet()) out.add(BlockPos.of(at));
+        return List.copyOf(out);
+    }
+
     /** A rift to {@code reach} opened at {@code pos} (overworld only; other levels are ignored). */
     public static void opened(ServerLevel level, BlockPos pos, Reach reach) {
         if (level.dimension() != Level.OVERWORLD) return;
@@ -59,7 +67,7 @@ public final class RiftFinds extends SavedData {
         f.setDirty();
     }
 
-    /** The rift at {@code pos} closed: it leaves the open list and every player's chart. */
+    /** The rift at {@code pos} closed: it leaves the open list and every player's chart, and releases drifted blocks. */
     public static void closed(ServerLevel level, BlockPos pos) {
         if (level.dimension() != Level.OVERWORLD) return;
         RiftFinds f = of(level.getServer());
@@ -72,6 +80,7 @@ public final class RiftFinds extends SavedData {
             if (p != null) f.send(p);
         }
         if (changed) f.setDirty();
+        BrokenWorldGravity.onRiftClosed(level, pos);
     }
 
     @SubscribeEvent
@@ -79,6 +88,9 @@ public final class RiftFinds extends SavedData {
         if (!(e.getEntity() instanceof ServerPlayer player) || player.tickCount % EVERY != 0 || player.isSpectator()) return;
         ServerLevel level = player.serverLevel();
         if (level.dimension() != Level.OVERWORLD) return;
+        if (player.tickCount % 200 == 0) {
+            syncSky(player);
+        }
         RiftFinds f = of(level.getServer());
         if (f.open.isEmpty()) return;
         List<BlockPos> gone = new ArrayList<>();
@@ -103,7 +115,18 @@ public final class RiftFinds extends SavedData {
 
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.getEntity() instanceof ServerPlayer player && player.getServer() != null) of(player.getServer()).send(player);
+        if (e.getEntity() instanceof ServerPlayer player && player.getServer() != null) {
+            of(player.getServer()).send(player);
+            syncSky(player);
+        }
+    }
+
+    /** Sends the current Act 10 broken-sky state to {@code player} (#2379). */
+    public static void syncSky(ServerPlayer player) {
+        if (player.getServer() == null) return;
+        boolean broken = com.cybersicilian.exile_frontier.foundry.FoundryData.get(player.getServer())
+                .hasFlag(com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity.FLAG);
+        PacketDistributor.sendToPlayer(player, new RiftFindsNet.SkyState(broken));
     }
 
     /** Sends the player every rift they have found that is still open. */

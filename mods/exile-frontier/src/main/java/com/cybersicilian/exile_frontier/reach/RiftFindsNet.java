@@ -44,11 +44,26 @@ public final class RiftFindsNet {
         }
     }
 
+    /** Whether Act 10's broken sky (cracks, wrong stars, moving Hollow Star light) is active in the overworld (#2379). */
+    public record SkyState(boolean broken) implements CustomPacketPayload {
+        public static final Type<SkyState> TYPE = new Type<>(ExileFrontier.id("broken_sky"));
+        public static final StreamCodec<ByteBuf, SkyState> CODEC = StreamCodec.composite(
+                ByteBufCodecs.BOOL, SkyState::broken, SkyState::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** Set by the client's startup; a server never sets it. */
     public static volatile Consumer<Shown> onShown = s -> {};
+    public static volatile Consumer<SkyState> onSky = s -> {};
 
     @SubscribeEvent
     static void register(RegisterPayloadHandlersEvent e) {
-        e.registrar("1").playToClient(Shown.TYPE, Shown.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShown.accept(msg)));
+        var reg = e.registrar("1");
+        reg.playToClient(Shown.TYPE, Shown.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShown.accept(msg)));
+        reg.playToClient(SkyState.TYPE, SkyState.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onSky.accept(msg)));
     }
 }
