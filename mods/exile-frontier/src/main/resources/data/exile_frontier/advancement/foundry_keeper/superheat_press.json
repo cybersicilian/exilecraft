@@ -1,0 +1,44 @@
+{
+  "parent": "exile_frontier:foundry_keeper/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_block"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.superheat_press"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.superheat_press.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:diamond_block|minecraft:emerald_block",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/press_goods"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

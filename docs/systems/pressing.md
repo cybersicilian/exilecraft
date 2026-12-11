@@ -40,9 +40,9 @@ Pieces:
 | # | Outcome (checkable) | Status |
 | --- | --- | --- |
 | 1 | Built and landed: generator, 263 compacting recipes, 452 grids removed by id, the press head loop fixed; `pressing.py --check` clean on the current index | Done 8f5d5c0e; `--check` clean 2026-12-11. Uncompiled data |
-| 2 | Wired into the Ledger: an advancement node for pressing goods (Act 1) and for the superheated press (Act 4), the route steps `pack_goods` and `superheat_press` name them (no longer "not in the pack yet"), map and walk checks pass | This lane, 2026-12-11 |
-| 3 | Player text current: the Mechanical Press node says three iron ingots; the Brass node says the burner's coal block is pressed | This lane, 2026-12-11 |
-| 4 | A GameTest that checks the data in the real recipe load | This lane, 2026-12-11 (uncompiled; runs in Ian's build) |
+| 2 | Wired into the Ledger: an advancement node for pressing goods (Act 1) and for the superheated press (Act 4), the route steps `pack_goods` and `superheat_press` name them (no longer "not in the pack yet"), map and walk checks pass | Done 2026-12-11 (route.py, gen.py, walk.py --quiet, stages build.py --check clean). Uncompiled data |
+| 3 | Player text current: the Mechanical Press node says three iron ingots; the Brass node says the burner's coal block is pressed | Done 2026-12-11 |
+| 4 | A GameTest that checks the data in the real recipe load | Done f5ee9c2e (uncompiled; runs in Ian's build, #3229 item 2) |
 | 5 | Ledger CSV rows: the 263 pressed blocks say `create:mechanical_press` and act 1 or 4; Act 0 decor made from a pressed block moves to Act 1; progression JSON regenerated | Antigravity row, #3229 item 1 and 3 |
 | 6 | Fresh index: rerun `pressing.py` after the next `index_pack.sh` so newer mods (Draconic, Avaritia, Terramity) are covered, `--check` clean | Antigravity row, #3229 item 4 (needs a new index from the built pack) |
 | 7 | Boot: press a block at each tier in a world, grids gone in JEI/EMI, a compacting drawer no longer makes blocks; `PressingGameTest` passes | Ian's build, #3229 item 2 |

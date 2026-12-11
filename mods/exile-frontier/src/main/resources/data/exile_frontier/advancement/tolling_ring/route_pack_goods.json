@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_1_pack_goods_pending"
-    }
-  ],
-  "parent": "exile_frontier:tolling_ring/root",
+  "parent": "exile_frontier:tolling_ring/route_press",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:hay_block"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_pack_goods"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:tolling_ring/route_press"
+          "exile_frontier:tolling_ring/press_goods"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

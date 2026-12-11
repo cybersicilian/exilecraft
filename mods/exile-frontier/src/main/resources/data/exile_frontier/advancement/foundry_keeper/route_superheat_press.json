@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_4_superheat_press_pending"
-    }
-  ],
-  "parent": "exile_frontier:foundry_keeper/root",
+  "parent": "exile_frontier:foundry_keeper/route_forge",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:diamond_block"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_superheat_press"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/route_forge"
+          "exile_frontier:foundry_keeper/superheat_press"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

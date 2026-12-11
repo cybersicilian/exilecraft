@@ -166,13 +166,38 @@
       "required": false,
       "icon": "create:mechanical_press",
       "title": "Mechanical Press",
-      "description": "A shaft, an andesite casing and a block of iron, stacked. Turn it from your water wheel and it presses ingots on a depot or basin below into sheets.",
+      "description": "A shaft, an andesite casing and three iron ingots, stacked. Turn it from your water wheel and it presses ingots on a depot below into sheets, and packs goods in a basin below into blocks.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "create:mechanical_press",
           "say": "Place a mechanical press"
+        }
+      ]
+    },
+    "press_goods": {
+      "pillar": "make",
+      "parent": "press",
+      "required": false,
+      "icon": "minecraft:hay_block",
+      "title": "Pressed Goods",
+      "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:hay_block|minecraft:coal_block|minecraft:dried_kelp_block",
+          "say": "A cold-pressed block (hay, coal)"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:redstone_block|minecraft:bone_block|minecraft:lapis_block",
+          "say": "A wet-pressed block (redstone)"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:iron_block|minecraft:copper_block|minecraft:gold_block|minecraft:raw_iron_block|minecraft:raw_copper_block|minecraft:raw_gold_block",
+          "say": "A hot-pressed block (iron, copper)"
         }
       ]
     },
@@ -183,7 +208,7 @@
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Brass",
-      "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc ingot make 3 brass. Zinc ore lies at y -16 to 64.",
+      "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a pressed coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc make 3 brass. Zinc ore lies at y -16 to 64.",
       "criteria": [
         {
           "kind": "hint",
@@ -1063,23 +1088,18 @@
     "route_pack_goods": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:hay_block",
       "title": "Press goods into blocks (cold, wet, hot)",
       "frame": "task",
-      "description": "Core step 10 of 25, not in the pack yet: Press goods into blocks (cold, wet, hot).",
+      "description": "Core step 10 of 25. Any one way does it: Pressed Goods (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:tolling_ring/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:tolling_ring/press_goods",
+          "say": "Any way: Pressed Goods"
         }
       ],
-      "exists": [
-        "exile_core:route_1_pack_goods_pending"
-      ],
-      "after": [
-        "route_press"
-      ]
+      "parent": "route_press"
     },
     "route_crush": {
       "pillar": "make",

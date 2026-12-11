@@ -73,6 +73,23 @@
       ],
       "required": false
     },
+    "superheat_press": {
+      "pillar": "make",
+      "after": [
+        "exile_frontier:tolling_ring/press_goods"
+      ],
+      "required": false,
+      "icon": "minecraft:diamond_block",
+      "title": "Superheated Press",
+      "description": "Gems and crystals sinter into a block only on a superheated basin: feed the blaze burner under it a blaze cake, then press nine diamonds or emeralds.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:diamond_block|minecraft:emerald_block",
+          "say": "A diamond or emerald block"
+        }
+      ]
+    },
     "packager": {
       "pillar": "store",
       "icon": "create:packager",
@@ -731,23 +748,18 @@
     "route_superheat_press": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:diamond_block",
       "title": "Superheat the press for gem blocks",
       "frame": "task",
-      "description": "Core step 4 of 21, not in the pack yet: Superheat the press for gem blocks.",
+      "description": "Core step 4 of 21. Any one way does it: Superheated Press (The Foundry Keeper).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:foundry_keeper/superheat_press",
+          "say": "Any way: Superheated Press"
         }
       ],
-      "exists": [
-        "exile_core:route_4_superheat_press_pending"
-      ],
-      "after": [
-        "route_forge"
-      ]
+      "parent": "route_forge"
     },
     "route_obsidian": {
       "pillar": "make",

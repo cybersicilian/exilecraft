@@ -366,6 +366,9 @@
     "title": "Press goods into blocks (cold, wet, hot)",
     "ways": [
      {
+      "ref": "tolling_ring/press_goods"
+     },
+     {
       "ref": "extra/press_goods"
      }
     ]
@@ -1032,6 +1035,9 @@
     "id": "superheat_press",
     "title": "Superheat the press for gem blocks",
     "ways": [
+     {
+      "ref": "foundry_keeper/superheat_press"
+     },
      {
       "ref": "extra/superheated_press"
      }

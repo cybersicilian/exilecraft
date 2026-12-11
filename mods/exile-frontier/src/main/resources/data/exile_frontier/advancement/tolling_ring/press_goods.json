@@ -1,0 +1,52 @@
+{
+  "parent": "exile_frontier:tolling_ring/press",
+  "display": {
+    "icon": {
+      "id": "minecraft:hay_block"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.press_goods"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.press_goods.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:hay_block|minecraft:coal_block|minecraft:dried_kelp_block",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:redstone_block|minecraft:bone_block|minecraft:lapis_block",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:iron_block|minecraft:copper_block|minecraft:gold_block|minecraft:raw_iron_block|minecraft:raw_copper_block|minecraft:raw_gold_block",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ]
+  ]
+}
