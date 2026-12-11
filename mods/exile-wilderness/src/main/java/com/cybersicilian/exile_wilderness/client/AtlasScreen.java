@@ -215,6 +215,10 @@ public final class AtlasScreen extends Screen {
             page.draw(g, entryBox(), r);
         }
         drawNeatline(g, p);
+        if (mouseX >= p[0] && mouseX < p[2] && mouseY >= p[1] && mouseY < p[3]) { // the theodolite's reading (#1790)
+            SurveyReadingLayer.drawReading(g, font, p, SurveyReadingLayer.reading(minecraft.level.dimension(),
+                    cx + (mouseX - (p[0] + p[2]) / 2.0) / ppb(), cz + (mouseY - (p[1] + p[3]) / 2.0) / ppb()));
+        }
         AtlasFurniture.rose(g, font, p[2] - 20, p[1] + 22);
         AtlasFurniture.scaleBar(g, font, p, ppb());
         drawCartouche(g, p, atlas, contents, sheets.size());

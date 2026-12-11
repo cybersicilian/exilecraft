@@ -48,6 +48,17 @@ public final class SpreadFinder {
         return best;
     }
 
+    /**
+     * The candidate chunk of the spread's grid cell ({@code cellX, cellZ}, in spacings) if it passes the same tests as
+     * {@link #nearest}, else null (the atlas's star chart charts craters by it, #1790).
+     */
+    public static ChunkPos inCell(ServerLevel level, RandomSpreadStructurePlacement spread, Holder<Structure> structure,
+                                  int cellX, int cellZ) {
+        ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
+        ChunkPos c = spread.getPotentialStructureChunk(state.getLevelSeed(), cellX * spread.spacing(), cellZ * spread.spacing());
+        return fits(level, state, spread, structure.value(), c) ? c : null;
+    }
+
     private static boolean fits(ServerLevel level, ChunkGeneratorStructureState state, RandomSpreadStructurePlacement spread,
                                 Structure structure, ChunkPos c) {
         if (structure instanceof LandmarkStructure ls) {

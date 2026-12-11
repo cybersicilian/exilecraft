@@ -31,6 +31,7 @@ public final class WildClient {
     @SubscribeEvent
     static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> WoodSet.all().forEach(w -> Sheets.addWoodType(w.type)));
+        event.enqueueWork(() -> com.cybersicilian.exile_core.map.MapLayers.register(new SurveyReadingLayer())); // #1790
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             PlaceSync.clear();
             FantasySheets.clear();

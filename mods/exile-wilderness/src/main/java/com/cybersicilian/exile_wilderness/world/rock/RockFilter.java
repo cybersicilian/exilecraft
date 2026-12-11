@@ -25,6 +25,11 @@ public final class RockFilter extends PlacementFilter {
         this.rocks = List.copyOf(rocks);
     }
 
+    /** The rocks it holds the feature to (the atlas's theodolite layer reads them, #1790). */
+    public List<ResourceLocation> rocks() {
+        return rocks;
+    }
+
     @Override
     protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
         if (!(context.generator().getBiomeSource() instanceof RingBiomeSource source) || source.layout() == null

@@ -24,6 +24,11 @@ public final class RingFilter extends PlacementFilter {
         this.from = from;
     }
 
+    /** The ring it places from (the atlas's theodolite layer reads it, #1790). */
+    public String from() {
+        return from;
+    }
+
     @Override
     protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
         return !(context.generator().getBiomeSource() instanceof RingBiomeSource source) || source.layout() == null
