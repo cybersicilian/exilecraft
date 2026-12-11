@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "wilt=0": {
+      "model": "exile_scp:block/glowbulb_wilt0"
+    },
+    "wilt=1": {
+      "model": "exile_scp:block/glowbulb_wilt1"
+    },
+    "wilt=2": {
+      "model": "exile_scp:block/glowbulb_wilt2"
+    },
+    "wilt=3": {
+      "model": "exile_scp:block/glowbulb_wilt3"
+    }
+  }
+}
