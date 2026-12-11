@@ -1,0 +1,277 @@
+package com.cybersicilian.exile_core.smelting;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.form.FormedTableFace;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.fluids.FluidUtil;
+
+/**
+ * The formed sintering furnace (#3294, {@code exile/multiblocks/sintering_furnace.json}; design-calls-ages.md A9/A11):
+ * Act 9's Orbital Age multiblock building, uniting the compaction press and plasma arc hearth. Powder loads on the
+ * press controller; each sintering batch spends {@code argon_mb} of argon ({@code #c:argon}) from the gas manifold and
+ * {@code fe} from the power port, and lays the sintered ingots on the cooling output chute
+ * ({@code properties.sintering_furnace.recipes}, first match wins).
+ *
+ * <ul>
+ *   <li><b>Gas manifold</b> ({@code gas}): a bucket or pipe of argon fills it; an empty hand reads it.</li>
+ *   <li><b>Press bay</b> ({@code press}, the controller): sinterable powder loads, one kind at a time; what doesn't
+ *       sinter knocks with {@link Why#WRONG_TOOL}.</li>
+ *   <li><b>Output chute</b> ({@code output}): an empty hand takes the sintered ingots; funnels and hoppers take them
+ *       too.</li>
+ *   <li><b>Power port</b> ({@code power}): an FE port; an empty hand reads the charge.</li>
+ * </ul>
+ * Unformed, the press's powder and the chute's ingots drop; the argon and the charge are lost with the frame.
+ */
+public final class SinteringFurnace implements FormedBehaviour {
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "sintering_furnace");
+    public static final String GAS = "gas", PRESS = "press", OUTPUT = "output", POWER = "power";
+    public static final TagKey<Fluid> ARGON = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "argon"));
+    static final String STOCK = "sinter", GAS_KEY = "argon", CHARGE = "charge", NEXT = "next";
+    static final int DEFAULT_TICKS = 600, CHECK_TICKS = 10;
+    static final int PRESS_CAP = 128, OUTPUT_SLOTS = 6, TANK_MB = 8000;
+    static final int DEFAULT_ARGON = 100, DEFAULT_FE = 48000;
+    public static final SinteringFurnace INSTANCE = new SinteringFurnace();
+
+    /** One sintering recipe from {@code properties.sintering_furnace.recipes}. */
+    public record Recipe(ItemStack output, int inCount, int argonMb, int fe) {}
+
+    private SinteringFurnace() {}
+
+    /** Registers itself and its faces on the mod bus, so {@code ExileCore} needs no line for it. */
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class ModEvents {
+        private ModEvents() {}
+
+        @SubscribeEvent
+        public static void setup(FMLCommonSetupEvent e) {
+            FormBehaviours.register(ID, INSTANCE);
+            FormedFluidFaces.register(INSTANCE, (m, level, part) -> GAS.equals(part) ? gasTank(m) : null);
+            FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? charge(m) : null);
+            FormedItemFaces.register(INSTANCE, (m, level, part) -> OUTPUT.equals(part)
+                    ? new FormedTableFace(() -> stock(m), s -> save(m, s), OUTPUT_SLOTS) : null);
+        }
+    }
+
+    static JsonObject spec() {
+        return MultiblockTable.INSTANCE.get(ID)
+                .map(d -> GsonHelper.getAsJsonObject(d.properties(), "sintering_furnace", new JsonObject()))
+                .orElseGet(JsonObject::new);
+    }
+
+    /** Base ticks between sintering cycles, before speed upgrades. */
+    public static int baseTicks() { return Math.max(20, GsonHelper.getAsInt(spec(), "ticks", DEFAULT_TICKS)); }
+
+    /** Default argon per batch, mB. */
+    public static int defaultArgonMb() { return Math.max(1, GsonHelper.getAsInt(spec(), "argon_mb", DEFAULT_ARGON)); }
+
+    /** Default FE per batch. */
+    public static int defaultFe() { return Math.max(0, GsonHelper.getAsInt(spec(), "fe", DEFAULT_FE)); }
+
+    /** The sintering recipe matching {@code powder}, or empty when it doesn't sinter here. */
+    public static Optional<Recipe> match(ItemStack powder) {
+        if (powder.isEmpty()) return Optional.empty();
+        int fallbackArgon = defaultArgonMb();
+        int fallbackFe = defaultFe();
+        for (JsonElement e : GsonHelper.getAsJsonArray(spec(), "recipes", new JsonArray())) {
+            if (!e.isJsonObject()) continue;
+            JsonObject row = e.getAsJsonObject();
+            String in = GsonHelper.getAsString(row, "in", "");
+            boolean hit = in.startsWith("#")
+                    ? powder.is(TagKey.create(Registries.ITEM, ResourceLocation.parse(in.substring(1))))
+                    : BuiltInRegistries.ITEM.getKey(powder.getItem()).toString().equals(in);
+            if (!hit) continue;
+            Item out = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(row, "out", "minecraft:air")));
+            if (out == Items.AIR) return Optional.empty();
+            int inCount = Math.max(1, GsonHelper.getAsInt(row, "in_count", 1));
+            int outCount = Math.max(1, GsonHelper.getAsInt(row, "out_count", 1));
+            int argonMb = Math.max(1, GsonHelper.getAsInt(row, "argon_mb", fallbackArgon));
+            int fe = Math.max(0, GsonHelper.getAsInt(row, "fe", fallbackFe));
+            return Optional.of(new Recipe(new ItemStack(out, outCount), inCount, argonMb, fe));
+        }
+        return Optional.empty();
+    }
+
+    public static FormedFluidFaces.Tank gasTank(FormedMachine m) {
+        return new FormedFluidFaces.Tank(m, GAS_KEY, TANK_MB, f -> f.defaultFluidState().is(ARGON), FormedFluidFaces.Way.IN);
+    }
+
+    static FormedEnergyFaces.Charge charge(FormedMachine m) {
+        int fe = Math.max(1, defaultFe());
+        return new FormedEnergyFaces.Charge(m, CHARGE, 8 * fe, fe);
+    }
+
+    public static FormedStock stock(FormedMachine m) {
+        return FormedStock.read(m.data(), STOCK, OUTPUT_SLOTS, m.level().registryAccess());
+    }
+
+    static void save(FormedMachine m, FormedStock s) {
+        s.write(m.data(), STOCK, m.level().registryAccess());
+        m.changed();
+    }
+
+    @Override
+    public Tell tell(FormedMachine m, String part) {
+        if (GAS.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, argon(m) / (double) TANK_MB, new ItemStack(Items.BUCKET)));
+        if (POWER.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FUEL, charged(m), new ItemStack(Items.REDSTONE)));
+        if (!OUTPUT.equals(part)) return null;
+        List<ItemStack> out = stock(m).table();
+        return out.isEmpty() ? null : Tell.Reading.of(null, new com.cybersicilian.exile_core.work.Step.Take(out.get(0).copy()));
+    }
+
+    static int argon(FormedMachine m) { return FormedFluidFaces.Tank.held(m, GAS_KEY).getAmount(); }
+
+    static double charged(FormedMachine m) {
+        FormedEnergyFaces.Charge c = charge(m);
+        return FormedEnergyFaces.Charge.stored(m, CHARGE) / (double) Math.max(1, c.capacity());
+    }
+
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (!(m.level() instanceof ServerLevel)) return ItemInteractionResult.SUCCESS;
+        ServerPlayer sp = player instanceof ServerPlayer p ? p : null;
+        BlockPos at = hit.getBlockPos();
+        if (GAS.equals(part)) {
+            if (stack.isEmpty()) {
+                if (sp != null) Cue.glance(sp, at, Cue.Gauge.FILL, argon(m) / (double) TANK_MB, new ItemStack(Items.BUCKET));
+            } else if (!FluidUtil.interactWithFluidHandler(player, hand, gasTank(m)) && sp != null) {
+                Cue.no(sp, at, argon(m) >= TANK_MB ? Why.FULL : Why.WRONG_TOOL);
+            }
+            return ItemInteractionResult.CONSUME;
+        }
+        if (POWER.equals(part)) {
+            if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (sp != null) Cue.glance(sp, at, Cue.Gauge.FUEL, charged(m), new ItemStack(Items.REDSTONE));
+            return ItemInteractionResult.CONSUME;
+        }
+        if (OUTPUT.equals(part)) {
+            if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            FormedStock s = stock(m);
+            List<ItemStack> lifted = s.lift(-1);
+            if (lifted.isEmpty()) {
+                if (sp != null) Cue.no(sp, at, Why.EMPTY);
+                return ItemInteractionResult.CONSUME;
+            }
+            for (ItemStack ingot : lifted) if (!player.getInventory().add(ingot)) player.drop(ingot, false);
+            save(m, s);
+            return ItemInteractionResult.CONSUME;
+        }
+        if (!PRESS.equals(part) || stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        FormedStock s = stock(m);
+        if (load(m, s, stack) == 0 && sp != null) {
+            if (match(stack).isEmpty()) Cue.no(sp, at, Why.WRONG_TOOL);
+            else if (!s.bedTakes(stack)) Cue.no(sp, at, Why.WRONG_TOOL, s.kind().copyWithCount(1));
+            else Cue.no(sp, at, Why.FULL);
+        }
+        return ItemInteractionResult.CONSUME;
+    }
+
+    /** Loads what of {@code stack} the press takes (only sinterable powder); returns how many went in. */
+    public static int load(FormedMachine m, FormedStock s, ItemStack stack) {
+        if (match(stack).isEmpty()) return 0;
+        int moved = s.load(stack, MachinePanels.upgrades(m).stats().scaled(PRESS_CAP));
+        if (moved > 0) save(m, s);
+        return moved;
+    }
+
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
+        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        var ups = MachinePanels.upgrades(m).stats();
+        m.data().putLong(NEXT, now + ups.ticks(baseTicks()));
+        if (MachineSettings.running(m)) sinter(m, ups.jobs());
+    }
+
+    /**
+     * Runs up to {@code jobs} sintering batches off the press, each spending its argon and FE and laying the sintered
+     * output on the chute. Stops at the first batch short of powder, argon, power or output room. Returns items made.
+     */
+    public static int sinter(FormedMachine m, int jobs) {
+        FormedStock s = stock(m);
+        Optional<Recipe> found = match(s.kind());
+        if (found.isEmpty()) return 0;
+        Recipe r = found.get();
+        int made = 0;
+        for (int i = 0; i < Math.max(1, jobs) && s.count() >= r.inCount(); i++) {
+            ItemStack out = r.output().copy();
+            if (argon(m) < r.argonMb() || FormedEnergyFaces.Charge.stored(m, CHARGE) < r.fe() || !s.fits(List.of(out))) break;
+            if (r.fe() > 0 && !FormedEnergyFaces.Charge.spend(m, CHARGE, r.fe())) break;
+            FormedFluidFaces.Tank.use(m, GAS_KEY, r.argonMb());
+            s.use(r.inCount());
+            s.lay(out);
+            made += out.getCount();
+        }
+        if (made == 0) return 0;
+        MachineRecord.add(m, made);
+        save(m, s);
+        m.level().playSound(null, m.controllerPos(), SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.8f, 0.85f);
+        return made;
+    }
+
+    @Override
+    public void formed(FormedMachine m) {
+        save(m, FormedStock.empty(OUTPUT_SLOTS));
+        m.data().putLong(NEXT, m.level().getGameTime() + baseTicks());
+    }
+
+    @Override
+    public void unforming(FormedMachine m) {
+        Level level = m.level();
+        FormedStock s = stock(m);
+        BlockPos at = m.controllerPos();
+        for (ItemStack p : s.clearBed()) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, p);
+        for (ItemStack out : s.lift(-1)) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, out);
+        m.data().remove(STOCK);
+    }
+
+    /** The output chute's first stack, for tests and panels; empty when none. */
+    static Optional<ItemStack> firstOutput(FormedMachine m) {
+        List<ItemStack> t = stock(m).table();
+        return t.isEmpty() ? Optional.empty() : Optional.of(t.get(0).copy());
+    }
+}

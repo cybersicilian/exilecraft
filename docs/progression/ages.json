@@ -161,20 +161,18 @@
       "age": "Orbital",
       "material": "tungsten",
       "verb": "Carbide: every bit that bites rock.",
-      "material_status": "designed",
-      "material_issue": "#1080",
+      "material_status": "built",
       "process": {
         "kind": "sintering",
-        "what": "Make a part from powder without melting it: tungsten dust from the Moon's wolframite, pressed with carbon and fired below its melting point into cemented carbide (Superb Warfare's cemented carbide ingot, today made by blasting; #1080 turns it into sintering).",
-        "station": "a sintering furnace: a large multiblock, the press and the arc furnace's plasma heat in one building (#1080, with the multiblocks work)",
+        "what": "Make a part from powder without melting it: tungsten dust from the Moon's wolframite, pressed with iron and coal dust into raw carbide powder and fired under argon below its melting point into cemented carbide (Superb Warfare's cemented carbide ingot, #1080, #3294).",
+        "station": "the Sintering Furnace (exile_core:sintering_furnace, a 5x5x4 formed multiblock uniting the press bay and plasma hearth under argon, #3294)",
         "multiblock": true,
         "by": [
           "create:processing",
           "celestech:refining"
         ],
-        "status": "designed",
-        "issue": "#1080",
-        "notes": "Strategy ruling (2026-12-05): the carbide is Superb Warfare's existing cemented_carbide_ingot (ledger Act 9), its recipe changed to sintering; the Moon is rocketnautics:moon and its ores are ours (#943). Blocked twice (2026-12-05): the formed-multiblock step (#2298) is unfinished, and nothing in the pack makes tungsten dust until the Moon's ores land (#943; scheelite and wolframite worldgen are off, and the mod's crush routes are removed)."
+        "status": "built",
+        "notes": "Strategy ruling (2026-12-05): the carbide is Superb Warfare's existing cemented_carbide_ingot (ledger Act 9), sintered from tungsten dust (#2343 dissolving plant, #943 Moon ores) pressed in Create's compactor and fired under argon in the formed Sintering Furnace building (#3294; single-block plasma arc furnace route dropped)."
       }
     },
     "10": {

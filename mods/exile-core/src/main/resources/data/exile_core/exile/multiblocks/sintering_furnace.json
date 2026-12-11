@@ -1,0 +1,108 @@
+{
+  "_comment": "The sintering furnace (#3294, follow-up from #1080; docs/progression/design-calls-ages.md A9/A11): Act 9's Orbital Age multiblock building, larger than Act 8's particle accelerator ring, uniting the compaction press and plasma arc hearth in one 5x5x4 structure. Base plinth of refractory masonry (B) round a 3x3 plasma hearth (H); corner steel frame columns (F); front press bay controller (C, where raw carbide powder loads); west copper argon gas manifold (G, fluid face taking #c:argon) beneath a redstone power port (E, FE in); east hopper output chute (O, sintered ingots land there; hand, funnels and hoppers take them); viewing windows (V) looking onto the suspended compaction press ram (P) and the copper arc crown (A) in the roof. Each sintering batch spends properties.sintering_furnace.argon_mb of #c:argon and fe from the power port to fire raw cemented carbide powder into cemented carbide ingots (2 -> 2, 100 mB argon, 48,000 FE, 600 ticks). Formed with any hammer; no model yet. Every key's first matcher is an exact vanilla block id, so a GameTest can build it from the file.",
+  "controller": "C",
+  "layers": [
+    [
+      "BBBBB",
+      "BHHHB",
+      "BHHHB",
+      "BHHHB",
+      "BBBBB"
+    ],
+    [
+      "FVVVF",
+      "B   B",
+      "G   O",
+      "B   B",
+      "FVCVF"
+    ],
+    [
+      "FVVVF",
+      "B   B",
+      "E P B",
+      "B   B",
+      "FVVVF"
+    ],
+    [
+      "FFFFF",
+      "FBBBF",
+      "FBABF",
+      "FBBBF",
+      "FFFFF"
+    ]
+  ],
+  "keys": {
+    "B": [
+      "minecraft:nether_bricks",
+      "minecraft:bricks",
+      "#c:storage_blocks/steel"
+    ],
+    "F": [
+      "minecraft:iron_block",
+      "#c:storage_blocks/steel",
+      "#c:storage_blocks/iron"
+    ],
+    "H": [
+      "minecraft:magma_block",
+      "minecraft:blast_furnace"
+    ],
+    "C": [
+      "minecraft:blast_furnace",
+      "minecraft:iron_block",
+      "#c:storage_blocks/steel"
+    ],
+    "G": [
+      "minecraft:copper_block",
+      "#c:storage_blocks/copper"
+    ],
+    "E": "minecraft:redstone_block",
+    "O": "minecraft:hopper",
+    "V": [
+      "minecraft:glass",
+      "#c:glass_blocks"
+    ],
+    "P": [
+      "minecraft:piston",
+      "create:mechanical_press"
+    ],
+    "A": [
+      "minecraft:copper_block",
+      "#c:storage_blocks/copper"
+    ]
+  },
+  "form": {
+    "parts": {
+      "B": "casing",
+      "F": "frame",
+      "H": "hearth",
+      "C": "press",
+      "G": "gas",
+      "E": "power",
+      "O": "output",
+      "V": "window",
+      "P": "ram",
+      "A": "crown"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 9
+  },
+  "properties": {
+    "sintering_furnace": {
+      "argon_mb": 100,
+      "fe": 48000,
+      "ticks": 600,
+      "recipes": [
+        {
+          "in": "superbwarfare:raw_cemented_carbide_powder",
+          "in_count": 2,
+          "out": "superbwarfare:cemented_carbide_ingot",
+          "out_count": 2,
+          "argon_mb": 100,
+          "fe": 48000
+        }
+      ]
+    }
+  }
+}
