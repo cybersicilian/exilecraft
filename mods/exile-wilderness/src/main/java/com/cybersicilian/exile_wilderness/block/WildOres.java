@@ -28,6 +28,15 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class WildOres {
     public static final DeferredBlock<Block> CASSITERITE_ORE = WildBlocks.BLOCKS.register("cassiterite_ore",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)));
+    /**
+     * Tin stone in the other ore-bearing rocks (#3129): Seamless Ores has no host variants for our own ore, so these
+     * are ours, placed by the ore pack's host targets (gen_ores.py HOSTED, same ids). Each drops the base ore's loot and
+     * reads as it (exile_core SeamlessOres.hosted); none has an item, so none reaches a player.
+     */
+    public static final java.util.Map<String, DeferredBlock<Block>> HOSTED = java.util.Map.of(
+            "granite", hosted("granite_cassiterite_ore", Blocks.GRANITE),
+            "diorite", hosted("diorite_cassiterite_ore", Blocks.DIORITE),
+            "andesite", hosted("andesite_cassiterite_ore", Blocks.ANDESITE));
     public static final DeferredBlock<Block> ECHO_ORE = WildBlocks.BLOCKS.register("echo_ore",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_DIAMOND_ORE)));
     public static final DeferredBlock<Block> ENDERITE_ORE = WildBlocks.BLOCKS.register("enderite_ore",
@@ -78,6 +87,15 @@ public final class WildOres {
         WildBlocks.ITEMS.registerSimpleBlockItem(ENDERITE_ORE);
         WildBlocks.ITEMS.registerSimpleBlockItem(FUMAROLE);
         WildBlocks.ITEMS.registerSimpleBlockItem(RUBBER_LOG);
+    }
+
+    private static DeferredBlock<Block> hosted(String id, Block rock) {
+        return WildBlocks.BLOCKS.register(id, () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE).mapColor(rock.defaultMapColor())));
+    }
+
+    /** Has Exile Core read each host variant of tin stone as tin stone (mining XP, makeup); called at common setup. */
+    public static void readHostedAsBase() {
+        for (DeferredBlock<Block> b : HOSTED.values()) com.cybersicilian.exile_core.compat.SeamlessOres.hosted(b.get(), CASSITERITE_ORE.get());
     }
 
     /** Loads this class, so its blocks join WildBlocks' registers before they are registered. */

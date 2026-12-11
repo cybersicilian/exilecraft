@@ -1,5 +1,8 @@
 {
   "values": [
-    "exile_wilderness:cassiterite_ore"
+    "exile_wilderness:cassiterite_ore",
+    "exile_wilderness:granite_cassiterite_ore",
+    "exile_wilderness:diorite_cassiterite_ore",
+    "exile_wilderness:andesite_cassiterite_ore"
   ]
 }

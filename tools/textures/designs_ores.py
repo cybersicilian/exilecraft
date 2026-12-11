@@ -288,6 +288,24 @@ NETHER_GOLD = [
 ]
 
 # name -> (stamp, seed, mineral ramp, '+' ramp, '-' ramp)
+TIN = [
+    "................",
+    "...#............",
+    "..###.......#...",
+    ".##*##.....###..",
+    "..###.....##*#..",
+    "...#.......###..",
+    "............#...",
+    ".....#..........",
+    "....###.........",
+    "...##*##........",
+    "....###.....#...",
+    ".....#.....###..",
+    "..........##*##.",
+    "..#........###..",
+    ".###........#...",
+    "..#.............",
+]
 OVERLAYS = {
     "coal": (COAL, 401, "coal", None, None),
     "iron": (IRON, 403, "limonite", "ochre_stain", None),
@@ -301,6 +319,7 @@ OVERLAYS = {
     "nickel": (NICKEL, 419, "pentlandite", "pyrrhotite", None),
     "nether_quartz": (NETHER_QUARTZ, 421, "milky_quartz", None, None),
     "nether_gold": (NETHER_GOLD, 423, "gild", None, None),
+    "tin": (TIN, 425, "cassiterite", None, None),   # #3129: tin stone's dark resinous grains, in every host rock
 }
 
 

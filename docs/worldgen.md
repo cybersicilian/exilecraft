@@ -335,8 +335,8 @@ nickel as bronze pentlandite grains, Nether quartz as white prisms, Nether gold 
 already draws each ore as host rock plus `seamlessores:block/<ore>_overlay`, so the one overlay restyles the ore in
 every country rock; `tools/textures/ore_models.py` gives the base blocks (stone, deepslate and netherrack ores,
 Create's zinc and Oritech's nickel, read from the ore table) the same two layers. Both are in Exile Core's `ore_look`
-top pack, above every mod whatever the load order. Tin stone and echo-bearing deepslate keep their own full textures,
-and Seamless has no host variants for them ([#3129](https://github.com/cybersicilian/exilecraft/issues/3129)). Not yet seen in a client: [#3128](https://github.com/cybersicilian/exilecraft/issues/3128).
+top pack, above every mod whatever the load order. Echo-bearing deepslate keeps its own full texture.
+Seamless has no host variants for our tin stone, so it wears a cassiterite overlay too and has its own granite, diorite and andesite blocks, placed by the ore pack's host targets (`gen_ores.py` HOSTED, [#3129](https://github.com/cybersicilian/exilecraft/issues/3129)). Not yet seen in a client: [#3128](https://github.com/cybersicilian/exilecraft/issues/3128).
 
 | Ore | Act | Height (blocks) | Vein size | Veins per chunk | Why there |
 |---|---|---|---|---|---|

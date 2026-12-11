@@ -39,14 +39,23 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 public final class SeamlessOres {
     static final String MODID = "seamlessores";
     private static volatile Map<Block, Block> bases;
+    /** Host variants of our own ores Seamless doesn't cover (#3129), registered by their mod at setup. */
+    private static final Map<Block, Block> HOSTED = new java.util.concurrent.ConcurrentHashMap<>();
 
     private SeamlessOres() {}
 
     /** The base ore a Seamless Ores variant stands for; any other block is its own base. */
     public static Block base(Block block) {
+        Block hosted = HOSTED.get(block);
+        if (hosted != null) return hosted;
         Map<Block, Block> m = bases;
         if (m == null) m = resolve();
         return m.getOrDefault(block, block);
+    }
+
+    /** Reads {@code variant} as {@code base}, as a Seamless variant is: a mod's own host-rock ore (#3129). */
+    public static void hosted(Block variant, Block base) {
+        HOSTED.put(variant, base);
     }
 
     /** As {@link #base(Block)} for a block item: the base ore's item; any other item is its own. */

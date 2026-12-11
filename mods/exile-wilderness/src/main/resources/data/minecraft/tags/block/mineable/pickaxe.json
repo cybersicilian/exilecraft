@@ -53,6 +53,9 @@
     "exile_wilderness:cassiterite_druse",
     "exile_wilderness:cassiterite_cluster",
     "exile_wilderness:smithsonite_druse",
-    "exile_wilderness:sphalerite_cluster"
+    "exile_wilderness:sphalerite_cluster",
+    "exile_wilderness:granite_cassiterite_ore",
+    "exile_wilderness:diorite_cassiterite_ore",
+    "exile_wilderness:andesite_cassiterite_ore"
   ]
 }

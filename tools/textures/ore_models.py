@@ -27,8 +27,10 @@ OVERLAY = {
     "coal": "coal_overlay", "copper": "copper_overlay", "iron": "iron_overlay", "gold": "gold_overlay",
     "redstone": "redstone_overlay", "lapis": "lapis_overlay", "diamond": "diamond_overlay",
     "emerald": "emerald_overlay", "zinc": "zinc_overlay", "nickel": "oritech_nickel_overlay",
-    "nether_quartz": "quartz_overlay", "nether_gold": "nether_gold_overlay",
+    "nether_quartz": "quartz_overlay", "nether_gold": "nether_gold_overlay", "tin": "tin_overlay",
 }
+# Our own ores' host-rock variants Seamless doesn't make (#3129, gen_ores.py HOSTED): block -> (rock texture, overlay)
+HOSTED = {f"exile_wilderness:{r}_cassiterite_ore": (f"minecraft:block/{r}", "tin_overlay") for r in ("granite", "diorite", "andesite")}
 DIRS = ("down", "up", "north", "south", "west", "east")
 
 
@@ -63,6 +65,9 @@ def outputs() -> dict[str, dict]:
         for block in row["blocks"]:
             ns, path = block.split(":")
             out[f"{ROOT}/{ns}/models/block/{path}.json"] = model(host(block, row), ov)
+    for block, (rock, ov) in HOSTED.items():
+        ns, path = block.split(":")
+        out[f"{ROOT}/{ns}/models/block/{path}.json"] = model(rock, ov)
     missing = set(OVERLAY) - {r["name"] for r in rows}
     assert not missing, f"OVERLAY names rows the ore table lacks: {sorted(missing)}"
     return out

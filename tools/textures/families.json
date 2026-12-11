@@ -572,7 +572,8 @@
    {"out": "block/zinc_overlay", "draw": "zinc_overlay"},
    {"out": "block/oritech_nickel_overlay", "draw": "nickel_overlay"},
    {"out": "block/quartz_overlay", "draw": "nether_quartz_overlay", "compare": "block/nether_quartz_ore"},
-   {"out": "block/nether_gold_overlay", "draw": "nether_gold_overlay", "compare": "block/nether_gold_ore"}
+   {"out": "block/nether_gold_overlay", "draw": "nether_gold_overlay", "compare": "block/nether_gold_ore"},
+   {"out": "block/tin_overlay", "draw": "tin_overlay", "compare": "block/iron_ore"}
   ]},
   {"name": "iron_geode", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "_doc": "Kidney ore lining and iron roses: the iron geode. designs_ores.py; placed by datapacks/tools/gen_ores.py (GEODES). The druse mines to itself for building; the crystals give the ore (Silk Touch keeps them).", "blocks": {"loot": "plain", "java": "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/WildOres.java", "tags": ["minecraft:mineable/pickaxe", "minecraft:needs_stone_tool"], "drops": {"hematite_rose": {"item": "minecraft:raw_iron", "min": 1, "max": 2, "fortune": true}}}, "members": [
    {"out": "block/hematite_druse", "block": "hematite_druse", "draw": "hematite_druse", "compare": "block/amethyst_block"},

@@ -156,6 +156,7 @@ public final class ExileWilderness {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(WildBlocks::addSignBlocks);
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
+        event.enqueueWork(com.cybersicilian.exile_wilderness.block.WildOres::readHostedAsBase);   // #3129
         if (ModList.get().isLoaded("terrablender")) {
             // Its own class, so TerraBlender's types only load when TerraBlender is present.
             event.enqueueWork(com.cybersicilian.exile_wilderness.world.TerraBlenderCompat::registerRegions);

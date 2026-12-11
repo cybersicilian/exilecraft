@@ -34,12 +34,27 @@ ORES = [
  ("spodumene",8, "celestech:spodumene_ore", "celestech:deepslate_spodumene_ore", -64, -8, 8, 5, 0.3, "celestech"),
 ]
 
+# Our own ores Seamless Ores has no host variants for (#3129): the block placed in each other ore-bearing rock, so tin
+# stone in granite looks like granite with cassiterite in it. Exile Wilderness registers them (WildOres.HOSTED); their
+# loot is the base ore's.
+HOSTED = {"exile_wilderness:cassiterite_ore": {
+    "minecraft:granite": "exile_wilderness:granite_cassiterite_ore",
+    "minecraft:diorite": "exile_wilderness:diorite_cassiterite_ore",
+    "minecraft:andesite": "exile_wilderness:andesite_cassiterite_ore"}}
+
+
+def hosted_targets(stone):
+    """The host-rock targets for an ore placed in stone, before the stone target (the first that matches wins)."""
+    return [{"target": {"predicate_type": "minecraft:block_match", "block": rock}, "state": {"Name": b}}
+            for rock, b in HOSTED.get(stone, {}).items()]
+
+
 # Ores kept to some biomes; every other ore goes in the whole Overworld.
 ORE_BIOMES = {"emerald": "#c:is_mountain"}
 
 feats = []
 for name, act, stone, deep, lo, hi, size, count, air, cond in ORES:
-    targets = []
+    targets = hosted_targets(stone) if stone else []
     if stone:
         targets.append({"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"}, "state": {"Name": stone}})
     if deep:
@@ -264,7 +279,7 @@ deposits = []
 for name in DEPOSIT_ORES + [n for n, *_ in DEPOSIT_EXTRA]:
     act, stone, deep, lo, hi, cond = deposit_rows[name]
     ring = deposit_ring(act)
-    targets = []
+    targets = hosted_targets(stone) if stone else []
     if stone:
         targets.append({"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"}, "state": {"Name": stone}})
     if deep:
