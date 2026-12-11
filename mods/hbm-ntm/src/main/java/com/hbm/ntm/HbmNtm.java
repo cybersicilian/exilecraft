@@ -27,6 +27,7 @@ public final class HbmNtm {
         NuclearFluids.init(modBus);
         RbmkRegistry.init(modBus);
         CycleRegistry.init(modBus);
+        com.hbm.ntm.nuke.Craters.init();   // slice 5 (#2527): the crater engine
         if (FMLEnvironment.dist == Dist.CLIENT) HbmClient.init(modBus);
     }
 

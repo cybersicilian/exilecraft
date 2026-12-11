@@ -92,6 +92,18 @@ being a square padded with blank columns (DESIGN-CALLS § "RBMK tall columns and
 | `rbmk/sim/RbmkSim.burn`, `Rod.breed` | `ItemRBMKRod.burn` | a breeder's tick: capture heat, no out-flux |
 | `recipe/rbmk/breeder_u238.json`, `breeder_th232.json` | | 4 steel and 2 depleted uranium, or 2 `#c:ingots/thorium` |
 
+### Slice 5a (2026-12-11, #2527): the crater engine
+
+| Here | Upstream | Change |
+| --- | --- | --- |
+| `nuke/Crater` | `ExplosionNukeRayBatched` | rays on a Fibonacci sphere spend a resistance budget (6.5 per block of radius, so stone gives way to the radius) and stop at unbreakable blocks or shielded ground; blocks gathered by chunk, then removed chunk by chunk with no drops, block entities dropped first, no neighbour updates; a scorch ring to 1.5 radii (leaves and plants burn, logs char to basalt, sand glasses, soil to coarse dirt); fallout to three radii into `ContaminationSink` (FALLOUT), falling off with the square of distance |
+| `nuke/Craters` | none | one crater a dimension at a time, 5 ms a tick, the queue saved with the level (`hbm_craters`) and retraced after a restart |
+| `nuke/NukeKind` | `NukeBoy`, `NukeMan`, `NukeMike` radii | gun-type 40, implosion 48, thermonuclear 112 with a fifth of the fallout |
+| `api/StrikeGuard` | none | the claims seam: shields, fallout share, no-go (spawn's 256 blocks until the pack installs its own), the strike record |
+| `nuke/CraterGameTest` | | a radius-4 crater in stone, with one shielded block |
+
+Not yet: the devices (#3400) and the pack's guard, plume, crater biomes and benchmark (#3401).
+
 ### Cut from upstream (plan § 2)
 
 Everything outside the 26 kept pieces, including NTM's own gas centrifuge (merged into a centrifuge the pack has),
