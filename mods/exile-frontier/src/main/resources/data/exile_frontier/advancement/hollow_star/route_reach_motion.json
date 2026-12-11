@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_10_reach_motion_pending"
-    }
-  ],
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_stabilizer",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:clock"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_reach_motion"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:hollow_star/route_stabilizer"
+          "exile_frontier:hollow_star/reach_stillwork"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

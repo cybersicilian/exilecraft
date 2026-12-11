@@ -635,46 +635,38 @@
       ]
     },
     "route_stabilizer": {
-      "pillar": "make",
+      "pillar": "build",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:crying_obsidian",
       "title": "Stabilize a rift",
       "frame": "task",
-      "description": "Core step 7 of 22, not in the pack yet: Rift stabilizer (#2378).",
+      "description": "Core step 7 of 22. Any one way does it: Hold the tear open (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/rift_stabilizer",
+          "say": "Any way: Hold the tear open"
         }
-      ],
-      "exists": [
-        "exile_core:route_10_stabilizer_pending"
       ],
       "after": [
         "route_rifts"
       ]
     },
     "route_reach_motion": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:clock",
       "title": "Enter the Reach of motion",
       "frame": "task",
-      "description": "Core step 8 of 22, not in the pack yet: Reach of motion (#2286).",
+      "description": "Core step 8 of 22. Any one way does it: The Stillwork, Reach of the Hour (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/reach_stillwork",
+          "say": "Any way: The Stillwork, Reach of the Ho…"
         }
       ],
-      "exists": [
-        "exile_core:route_10_reach_motion_pending"
-      ],
-      "after": [
-        "route_stabilizer"
-      ]
+      "parent": "route_stabilizer"
     },
     "route_escapement": {
       "pillar": "fight",
@@ -698,25 +690,20 @@
       ]
     },
     "route_reach_heat": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:magma_block",
       "title": "Enter the Reach of heat",
       "frame": "task",
-      "description": "Core step 10 of 22, not in the pack yet: Reach of heat (#2286).",
+      "description": "Core step 10 of 22. Any one way does it: The Glassmelt, Reach of the Hearth (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/reach_glassmelt",
+          "say": "Any way: The Glassmelt, Reach of the He…"
         }
       ],
-      "exists": [
-        "exile_core:route_10_reach_heat_pending"
-      ],
-      "after": [
-        "route_stabilizer"
-      ]
+      "parent": "route_stabilizer"
     },
     "route_wyrm": {
       "pillar": "fight",
@@ -740,25 +727,20 @@
       ]
     },
     "route_reach_current": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:lightning_rod",
       "title": "Enter the Reach of current",
       "frame": "task",
-      "description": "Core step 12 of 22, not in the pack yet: Reach of current (#2286).",
+      "description": "Core step 12 of 22. Any one way does it: The Strikefields, Reach of the Word (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/reach_strikefields",
+          "say": "Any way: The Strikefields, Reach of the…"
         }
       ],
-      "exists": [
-        "exile_core:route_10_reach_current_pending"
-      ],
-      "after": [
-        "route_stabilizer"
-      ]
+      "parent": "route_stabilizer"
     },
     "route_tyrant": {
       "pillar": "fight",
@@ -782,25 +764,20 @@
       ]
     },
     "route_reach_light": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:smooth_quartz",
       "title": "Enter the Reach of light",
       "frame": "task",
-      "description": "Core step 14 of 22, not in the pack yet: Reach of light (#2286).",
+      "description": "Core step 14 of 22. Any one way does it: The Long Noon, Reach of the Way (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/reach_long_noon",
+          "say": "Any way: The Long Noon, Reach of the Way"
         }
       ],
-      "exists": [
-        "exile_core:route_10_reach_light_pending"
-      ],
-      "after": [
-        "route_stabilizer"
-      ]
+      "parent": "route_stabilizer"
     },
     "route_choir": {
       "pillar": "fight",
@@ -824,21 +801,18 @@
       ]
     },
     "route_residents": {
-      "pillar": "make",
+      "pillar": "settle",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:clock",
       "title": "Bring the Reach residents home",
       "frame": "task",
-      "description": "Core step 16 of 22, not in the pack yet: Reach residents (#1074).",
+      "description": "Core step 16 of 22. Any one way does it: Stranded Iterations (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/reach_residents",
+          "say": "Any way: Stranded Iterations"
         }
-      ],
-      "exists": [
-        "exile_core:route_10_residents_pending"
       ],
       "after": [
         "route_escapement",
@@ -850,19 +824,16 @@
     "route_prismium": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:prismium_ingot",
       "title": "Prismium",
       "frame": "task",
-      "description": "Core step 17 of 22, not in the pack yet: Prismium alloy (#2284).",
+      "description": "Core step 17 of 22. Any one way does it: Prismium (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/prismium",
+          "say": "Any way: Prismium"
         }
-      ],
-      "exists": [
-        "exile_core:route_10_prismium_pending"
       ],
       "after": [
         "route_escapement",

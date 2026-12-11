@@ -2488,7 +2488,7 @@
     "title": "Stabilize a rift",
     "ways": [
      {
-      "new": "Rift stabilizer (#2378)"
+      "ref": "hollow_star/rift_stabilizer"
      }
     ]
    },
@@ -2497,10 +2497,10 @@
     "title": "Enter the Reach of motion",
     "ways": [
      {
-      "ref": "extra/reaches"
+      "ref": "hollow_star/reach_stillwork"
      },
      {
-      "new": "Reach of motion (#2286)"
+      "ref": "extra/reaches"
      }
     ]
    },
@@ -2518,7 +2518,7 @@
     "title": "Enter the Reach of heat",
     "ways": [
      {
-      "new": "Reach of heat (#2286)"
+      "ref": "hollow_star/reach_glassmelt"
      }
     ]
    },
@@ -2536,7 +2536,7 @@
     "title": "Enter the Reach of current",
     "ways": [
      {
-      "new": "Reach of current (#2286)"
+      "ref": "hollow_star/reach_strikefields"
      }
     ]
    },
@@ -2554,7 +2554,7 @@
     "title": "Enter the Reach of light",
     "ways": [
      {
-      "new": "Reach of light (#2286)"
+      "ref": "hollow_star/reach_long_noon"
      }
     ]
    },
@@ -2572,7 +2572,7 @@
     "title": "Bring the Reach residents home",
     "ways": [
      {
-      "new": "Reach residents (#1074)"
+      "ref": "hollow_star/reach_residents"
      }
     ]
    },
@@ -2581,7 +2581,7 @@
     "title": "Prismium",
     "ways": [
      {
-      "new": "Prismium alloy (#2284)"
+      "ref": "hollow_star/prismium"
      }
     ]
    },
