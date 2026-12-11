@@ -34,6 +34,13 @@ public final class DeepCampsGameTest {
         boolean kept = data.campOf(trader).isPresent();
         MerchantOffers cold = DeepCamps.offers(level, 0), warm = DeepCamps.offers(level, 30);
         boolean buysIron = cold.stream().anyMatch(o -> o.getItemCostA().item().value() == Items.RAW_IRON);
+        // The cage holds a canary the mine air hears (#3279), when Naturalist is in the pack.
+        boolean canary = !net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(DeepCamps.CANARY)
+                || cold.stream().map(MerchantOffer::getResult).filter(s -> s.is(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("supplementaries", "cage"))))
+                .anyMatch(s -> s.saveOptional(level.registryAccess()) instanceof net.minecraft.nbt.CompoundTag c
+                        && com.cybersicilian.exile_core.critters.KeptCreatures.find(c,
+                                t -> t.is(com.cybersicilian.exile_core.mine.DeepMine.CANARIES)).isPresent());
         boolean cheaper = false;
         for (int i = 0; i < cold.size(); i++) {
             MerchantOffer c = cold.get(i), w = warm.get(i);
@@ -45,6 +52,7 @@ public final class DeepCampsGameTest {
         else if (!kept) h.fail("the trader should be marked as its camp's");
         else if (!buysIron) h.fail("the trader should buy raw iron");
         else if (!cheaper) h.fail("regard should take something off a price");
+        else if (!canary) h.fail("the cage for sale should hold a canary the mine air hears");
         else h.succeed();
     }
 }

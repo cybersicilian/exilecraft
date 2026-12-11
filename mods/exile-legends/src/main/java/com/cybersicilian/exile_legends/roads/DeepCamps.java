@@ -61,13 +61,30 @@ public final class DeepCamps extends SavedData {
             TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("bettermineshafts", "better_mineshafts")));
 
     /** One thing sold or bought, priced in copper: sold for coins, or bought for them. */
-    record Ware(String item, int count, long copper, boolean sells) {}
+    record Ware(String item, int count, long copper, boolean sells, String components) {
+        Ware(String item, int count, long copper, boolean sells) {
+            this(item, count, copper, sells, "");
+        }
+    }
+
+    /** Naturalist's canary, the bird a deep trader keeps caged for sale (#3279). */
+    static final ResourceLocation CANARY = ResourceLocation.fromNamespaceAndPath("naturalist", "canary");
+
+    /**
+     * A cage with a canary in it (#3279): Supplementaries keeps the caged mob in its {@code mob_holder_content}
+     * component (MobContainerView: the MobHolder's Name, EntityData, Scale and UUID, then the cage's width, height and
+     * aquarium flag, as read from Supplementaries 4.1.4's codec). Exile Core's mine air finds the bird by the saved
+     * entity id (Canaries.holdsCanary); the sizes are a small bird's and only change how it is drawn.
+     */
+    static final String CANARY_CAGE = "{\"supplementaries:mob_holder_content\":{\"MobHolder\":{\"Name\":\"Canary\","
+            + "\"EntityData\":{\"id\":\"naturalist:canary\"},\"Scale\":1.0,\"UUID\":[1129201234,-1515870811,-1650614883,1365798974]},"
+            + "\"width\":0.4,\"height\":0.5,\"aquarium\":false}}";
 
     /** What a deep trader deals in. Items of an absent mod are left out. */
     static final List<Ware> WARES = List.of(
             new Ware("supplementaries:rope", 8, 6, true),
             new Ware("exile_core:davy_lamp", 1, 90, true),
-            new Ware("supplementaries:cage", 1, 60, true),
+            new Ware("supplementaries:cage", 1, 60, true, CANARY_CAGE),
             new Ware("minecraft:raw_iron", 4, 20, false),
             new Ware("minecraft:raw_copper", 4, 10, false),
             new Ware("minecraft:raw_gold", 2, 24, false),
@@ -176,13 +193,27 @@ public final class DeepCamps extends SavedData {
             if (item.isEmpty()) continue;
             if (w.sells()) {
                 out.add(new MerchantOffer(RoadsManager.coinCost(Math.max(1, Math.round(w.copper() * (1 - off)))), Optional.empty(),
-                        new ItemStack(item.get(), w.count()), Integer.MAX_VALUE, 0, 0F));
+                        stack(level, item.get(), w), Integer.MAX_VALUE, 0, 0F));
             } else {
                 ItemCost cost = new ItemCost(item.get(), w.count());
                 out.add(new MerchantOffer(cost, Optional.empty(), MerchantCircuits.coins(w.copper()), Integer.MAX_VALUE, 0, 0F));
             }
         }
         return out;
+    }
+
+    /** A sold ware as an item, with its components; a canary cage stays empty when Naturalist isn't here. */
+    static ItemStack stack(ServerLevel level, Item item, Ware w) {
+        ItemStack stack = new ItemStack(item, w.count());
+        if (w.components().isEmpty() || w.components().equals(CANARY_CAGE) && !BuiltInRegistries.ENTITY_TYPE.containsKey(CANARY)) {
+            return stack;
+        }
+        net.minecraft.core.component.DataComponentPatch.CODEC
+                .parse(net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, level.registryAccess()),
+                        com.google.gson.JsonParser.parseString(w.components()))
+                .resultOrPartial(err -> com.cybersicilian.exile_legends.ExileLegends.LOG.warn("Deep trader ware {}: {}", w.item(), err))
+                .ifPresent(stack::applyComponents);
+        return stack;
     }
 
     Optional<Camp> campOf(net.minecraft.world.entity.Entity e) {
