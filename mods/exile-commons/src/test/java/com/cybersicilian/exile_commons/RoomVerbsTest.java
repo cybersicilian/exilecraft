@@ -148,7 +148,7 @@ class RoomVerbsTest {
         s.rooms.put(RoomType.GRANARY, 1);
         s.rooms.put(RoomType.SAWMILL, 1);
         s.rooms.put(RoomType.STAMP_MILL, 1);
-        s.rooms.put(RoomType.GATEHOUSE, 2);
+        s.rooms.put(RoomType.TOLL_HOUSE, 2);
         JsonObject snap = com.cybersicilian.exile_commons.economy.EconomyView.snapshot(
                 "test", 1, 1.0, GOODS, JOBS,
                 java.util.List.of(new com.cybersicilian.exile_commons.economy.EconomyView.Place(s, "minecraft:overworld", 0, 0)),
@@ -158,7 +158,7 @@ class RoomVerbsTest {
         JsonObject verbs = town.getAsJsonObject("roomVerbs");
         assertEquals(0.25, verbs.getAsJsonObject("keep").get("grain").getAsDouble(), 1e-9);
         assertEquals(1.5, verbs.getAsJsonObject("yield").get("woodcutter").getAsDouble(), 1e-9);
-        assertEquals(12L, verbs.get("coin").getAsLong(), "two gatehouses take 6 copper each");
+        assertEquals(12L, verbs.get("coin").getAsLong(), "two toll houses take 6 copper each");
         JsonObject make = verbs.getAsJsonArray("make").get(0).getAsJsonObject();
         assertEquals("miner", make.get("trade").getAsString());
         assertEquals("gems", make.get("good").getAsString());
