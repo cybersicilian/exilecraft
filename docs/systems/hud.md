@@ -22,7 +22,7 @@ your own crafting ring, the accessory pool (3 growing to 6), back, ammo, shield 
 | --- | --- | --- |
 | 1 | Built and landed: crown HUD, Dusk ink, cards and comparison, look-at panel, inventory screen with perk rows, own grid, pool, back/ammo/shield slots | Done in code, compiled in earlier jars |
 | 2 | The room card settled: owner, facts, machines, Jade under it, placement and fold defaults (#2454) | Done in code; defaults recorded 80c2eaae. Left: Ian's look in a client (#2454) |
-| 3 | The implant frame's accessory slots (#2968): two pool slots while the frame is fitted, capped at six | Landed 2026-12-11 (this lane), uncompiled; `AccessorySlotsTest.theImplantFrameGrowsThePoolButNeverPastItsMost` |
+| 3 | The implant frame's accessory slots (#2968): two pool slots while the frame is fitted, capped at six | Landed d6c136af (2026-12-11), uncompiled; `AccessorySlotsTest.theImplantFrameGrowsThePoolButNeverPastItsMost` |
 | 4 | Instruments' HUD rows for the second wave (fish finder, climate gauge, weather radio, lunar calendar, Terra Curio's five) | Antigravity lane, #2949 |
 | 5 | Single-kind inventory slots from perks (ore bag, hod) | Antigravity lane, #265 |
 | 6 | Readouts other systems ask of the HUD: crop band in Jade and the Ledger (#3309), what killed you on the cryopod panel (#3243) | Antigravity lane |
