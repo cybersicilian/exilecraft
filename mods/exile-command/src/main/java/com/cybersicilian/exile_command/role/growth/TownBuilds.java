@@ -121,6 +121,8 @@ public final class TownBuilds extends SavedData {
          * set once; null until laid. The yard's side is {@link TownFixtures#YARD_SIDE}.
          */
         @Nullable public BlockPos yard, board;
+        /** More yards roped as its stores filled ({@link TownFixtures#MORE_YARDS} at most; #3340), first corners. */
+        public final List<BlockPos> yards = new ArrayList<>();
         /** What the town is known for, from its ground ({@link Specialty}); null until read. */
         @Nullable public String specialty;
         public final Map<String, Site> sites = new LinkedHashMap<>();
@@ -240,6 +242,7 @@ public final class TownBuilds extends SavedData {
             }
             if (t.yard != null) c.putLong("yard", t.yard.asLong());
             if (t.board != null) c.putLong("board", t.board.asLong());
+            if (!t.yards.isEmpty()) c.put("yards", new LongArrayTag(t.yards.stream().mapToLong(BlockPos::asLong).toArray()));
             if (t.specialty != null) c.putString("specialty", t.specialty);
             c.put("growth", saveGrowth(t.growth));
             ListTag sites = new ListTag();
@@ -296,6 +299,7 @@ public final class TownBuilds extends SavedData {
             }
             if (c.contains("yard")) t.yard = BlockPos.of(c.getLong("yard"));
             if (c.contains("board")) t.board = BlockPos.of(c.getLong("board"));
+            for (long l : c.getLongArray("yards")) t.yards.add(BlockPos.of(l));
             if (c.contains("specialty")) t.specialty = c.getString("specialty");
             loadGrowth(t.growth, c.getCompound("growth"));
             for (Tag st : c.getList("sites", Tag.TAG_COMPOUND)) {

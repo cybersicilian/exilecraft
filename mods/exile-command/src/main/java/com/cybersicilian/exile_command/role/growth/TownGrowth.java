@@ -139,6 +139,18 @@ public final class TownGrowth {
         return raised;
     }
 
+    /**
+     * What a town's growth weighs as short: its own needs, its specialty's trades ({@link Specialty}), and storehouses
+     * while its stores are full (Commons' keepers had goods to carry out and no room for them; #3340).
+     */
+    static VillageGrowth.Needs needs(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town) {
+        VillageGrowth.Needs n = Specialty.needs(t, town.needs());
+        if (!CommonsTowns.storesFull(town.id())) return n;
+        java.util.Set<String> trades = new java.util.HashSet<>(n.shortTrades());
+        trades.add(Blueprint.STOREHOUSE);
+        return new VillageGrowth.Needs(n.bedroomsShort(), java.util.Set.copyOf(trades));
+    }
+
     /** One growth choice for a town; true when it started something or its memory changed. */
     static boolean grow(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, long now) {
         Blueprints bps = Blueprints.INSTANCE;
@@ -158,7 +170,7 @@ public final class TownGrowth {
         VillageGrowth.Purse purse = (stage, afterClaims) -> lacking(level, stage, stock.get(), afterClaims ? claims.get() : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getLeastSignificantBits());
         Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.growth(), bps.upTo(town.act()), t.buildings(), t.works.size(),
-                Specialty.needs(t, town.needs()), purse, now, rng);
+                needs(level, t, town), purse, now, rng);
         if (c.isEmpty()) return true; // idle time and the pending project are remembered
         launch(level, book, t, town, c.get(), now);
         return true;

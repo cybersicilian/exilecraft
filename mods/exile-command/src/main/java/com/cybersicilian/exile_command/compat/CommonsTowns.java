@@ -132,6 +132,11 @@ public final class CommonsTowns {
         }));
     }
 
+    /** Whether a town's keepers last found its stores too full for the goods on its books (#3340). */
+    public static boolean storesFull(UUID town) {
+        return com.cybersicilian.exile_commons.world.StoreKeeping.full(town);
+    }
+
     /** The species leading a town's folk (its largest share, drawn now if it has none); empty for no such town (#3339). */
     public static java.util.Optional<String> leadSpecies(ServerLevel level, UUID town) {
         return SettlementData.get(level.getServer()).town(town).flatMap(t -> com.cybersicilian.exile_commons.world.TownFolk
