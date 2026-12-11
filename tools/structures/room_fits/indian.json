@@ -242,7 +242,7 @@
   "want": {
    "puja room [1,1,6,3,4,9]": "shrine"
   },
-  "why": "The pandit's (cleric's) house: the empty side room becomes a puja room, lit diyas (candles) along its back and side walls.",
+  "why": "The pandit's (cleric's) house: the empty side room becomes a puja room, a shrine altar against its back wall and lit diyas (candles) round it.",
   "edits": [
    {
     "file": "a_4",
@@ -335,12 +335,7 @@
      1,
      9
     ],
-    "block": "minecraft:orange_candle",
-    "props": {
-     "candles": "3",
-     "lit": "true",
-     "waterlogged": "false"
-    }
+    "block": "exile_core:shrine_altar"
    },
    {
     "file": "a_4",
@@ -360,9 +355,11 @@
  },
  "fort": {
   "want": {
-   "north-west tower top [2,11,2,6,14,6]": "guardhouse"
+   "north-west tower top [2,11,2,6,14,6]": "guardhouse",
+   "north tower top [12,11,2,16,14,6]": "guardhouse",
+   "north-east tower top [22,11,3,25,14,7]": "guardhouse"
   },
-  "why": "A fort: the empty north-west tower room gets a weapon rack and an armour rack against its north wall, a guard post.",
+  "why": "A fort: the empty north-west, north and north-east tower rooms each get a weapon rack and an armour rack against their north walls, guard posts.",
   "edits": [
    {
     "file": "a_13",
@@ -382,6 +379,54 @@
      5,
      11,
      2
+    ],
+    "block": "exile_core:armour_rack",
+    "props": {
+     "facing": "south"
+    }
+   },
+   {
+    "file": "a_13",
+    "pos": [
+     13,
+     11,
+     2
+    ],
+    "block": "exile_core:weapon_rack",
+    "props": {
+     "facing": "south"
+    }
+   },
+   {
+    "file": "a_13",
+    "pos": [
+     15,
+     11,
+     2
+    ],
+    "block": "exile_core:armour_rack",
+    "props": {
+     "facing": "south"
+    }
+   },
+   {
+    "file": "a_13",
+    "pos": [
+     22,
+     11,
+     3
+    ],
+    "block": "exile_core:weapon_rack",
+    "props": {
+     "facing": "south"
+    }
+   },
+   {
+    "file": "a_13",
+    "pos": [
+     24,
+     11,
+     3
     ],
     "block": "exile_core:armour_rack",
     "props": {

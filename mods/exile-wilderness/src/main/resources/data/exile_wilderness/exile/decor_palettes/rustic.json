@@ -5,7 +5,7 @@
     "chair": ["handcrafted:{wood}_chair", {"block": "candlelight:{wood}_chair", "state": {"half": "lower"}}, {"block": "minecraft:{wood}_stairs", "fallback": true}],
     "bench": ["handcrafted:{wood}_bench", "furniture:{wood}_bench", {"block": "minecraft:{wood}_slab", "fallback": true}],
     "table": ["handcrafted:{wood}_table", "candlelight:{wood}_table", {"block": "minecraft:{wood}_fence", "fallback": true}],
-    "desk": ["handcrafted:{wood}_desk", "furniture:{wood}_desk", {"block": "minecraft:cartography_table", "fallback": true}],
+    "desk": ["handcrafted:{wood}_desk", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
     "shelf": ["handcrafted:{wood}_shelf", "candlelight:{wood}_shelf", {"block": "minecraft:bookshelf", "fallback": true}],
     "cupboard": ["handcrafted:{wood}_cupboard", "furniture:{wood}_cabinet", "farmersdelight:{wood}_cabinet", {"block": "minecraft:barrel", "fallback": true}],
     "bed": [{"block": "handcrafted:{wood}_fancy_bed", "state": {"part": "foot"}}, {"block": "minecraft:brown_bed", "fallback": true}],

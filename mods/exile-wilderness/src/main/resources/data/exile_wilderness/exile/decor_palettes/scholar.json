@@ -3,7 +3,7 @@
   "vars": {"wood": "dark_oak"},
   "roles": {
     "chair": ["furniture:{wood}_desk_chair", "handcrafted:{wood}_chair", {"block": "minecraft:{wood}_stairs", "fallback": true}],
-    "desk": ["handcrafted:{wood}_desk", "furniture:{wood}_desk", {"block": "minecraft:cartography_table", "fallback": true}],
+    "desk": ["handcrafted:{wood}_desk", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
     "shelf": ["mcwfurnitures:{wood}_bookshelf", "handcrafted:{wood}_shelf", "quark:{wood}_bookshelf", {"block": "minecraft:bookshelf", "fallback": true}],
     "books": ["supplementaries:book_pile", "supplementaries:book_pile_horizontal", {"block": "minecraft:air", "fallback": true}],
     "instrument": ["dustydecorations:globe", "dustydecorations:vintage_globe", {"block": "supplementaries:hourglass", "state": {"facing": "up"}}, {"block": "minecraft:air", "fallback": true}],

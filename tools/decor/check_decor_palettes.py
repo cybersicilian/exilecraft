@@ -7,11 +7,11 @@ loader's own mod, so always present), or a standing block (UPRIGHT) names no fac
 fails on ids no jar registers and on state properties the block doesn't have. Every {wood} template is tried over WOODS
 for the ledger check, since builders may pick another wood.
 
-Two checks warn, and fail only with --strict, until the pack's replacements for the vanilla workstations the ledger
-now cuts (cartography table, anvil, grindstone, smoker, loom...) are chosen (#602): fallbacks get the ledger check too
-(a role whose other entries are all missing from the pack places its fallback, and some roles have nothing but a
-fallback), and the structure builders' Java (Exile Wilderness and Exile Frontier, GameTests aside) is read for every
-vanilla block placed as Blocks.X the ledger takes out, unless PLACED_OK says why it may stand.
+Fallbacks get the ledger check too (a role whose other entries are all missing from the pack places its fallback, and
+some roles have nothing but a fallback), and the structure builders' Java (Exile Wilderness and Exile Frontier,
+GameTests aside) is read for every vanilla block placed as Blocks.X the ledger takes out, unless PLACED_OK says why it
+may stand or NOT_PLACED says the line never puts it in the world. Both checks warned until #3215 gave each cut
+workstation its stand-in; they fail now. --strict is kept as a no-op for old callers.
 
 Usage: python3 -I tools/decor/check_decor_palettes.py [--blocks blocks.json] [--strict]
 """
@@ -33,6 +33,14 @@ PLACED_OK = {
     'minecraft:infested_cracked_stone_bricks': 'as above',
     'minecraft:infested_mossy_stone_bricks': 'as above',
     'minecraft:bedrock': 'the layer seams of the globe, worldgen not decor',
+    'minecraft:vault': "a boss's reward vault (BossVault, #1482); the ledger hides it from the creative tab, its loot table is the reward",
+}
+# Vanilla blocks the builders' Java names without placing them in the world: a boss's break particles, a renderer's
+# model (#3215). Keyed by file name and block, so the same block placed elsewhere is still caught.
+NOT_PLACED = {
+    ('FoundryKeeperEntity.java', 'minecraft:anvil'): "the Keeper's armour chips as anvil when struck",
+    ('TyrantRig.java', 'minecraft:copper_bulb'): "the Tyrant's segments chip as copper bulbs",
+    ('SurveyorRenderer.java', 'minecraft:redstone_lamp'): "the Surveyor's lamp, drawn on the entity",
 }
 BUILDERS = ('mods/exile-wilderness/src/main/java', 'mods/exile-frontier/src/main/java')
 WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
@@ -67,7 +75,7 @@ def placed_blocks(gone):
             for n, line in enumerate(open(path), 1):
                 for name in re.findall(r'\bBlocks\.([A-Z0-9_]+)', line):
                     b = 'minecraft:' + name.lower()
-                    if b in gone and b not in PLACED_OK:
+                    if b in gone and b not in PLACED_OK and (os.path.basename(path), b) not in NOT_PLACED:
                         out.append(f'{os.path.relpath(path, ROOT)}:{n}: places {b}, which the ledger cuts, hides or merges')
     return out
 
@@ -105,9 +113,9 @@ def main(argv):
                         for prop in e.get('state', {}):
                             if blocks[b] is not None and prop not in blocks[b]:
                                 errors.append(f'{name}: {role} sets {prop} on {b}, which has {blocks[b]}')
-    warnings += placed_blocks(gone)
-    if '--strict' in argv:
-        errors, warnings = errors + warnings, []
+    errors += placed_blocks(gone)   # strict since #3215: every cut workstation has its stand-in
+    errors += warnings
+    warnings = []
     for w in warnings:
         print('WARN', w)
     for e in errors:

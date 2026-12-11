@@ -1,0 +1,421 @@
+{
+  "_note": "Explore-family world structures fitted to the room each plainly is (#3198, docs/rooms.md). Overrides live in datapacks/exile-world/data/<ns>/structure/.",
+  "explorify:tavern/back/03": {
+    "want": {
+      "lower room [1,1,2,5,3,6]": "dining_room",
+      "upper room [1,5,2,5,7,6]": "dining_room"
+    },
+    "why": "The tavern's two-storey back room seats drinkers round fence-and-pressure-plate tables, which the rules do not count, so it read as a Parlour; each table becomes an oak table set with crockery, making both floors the tavern's Dining Rooms.",
+    "edits": [
+      {
+        "pos": [
+          3,
+          1,
+          2
+        ],
+        "block": "handcrafted:oak_table",
+        "props": {
+          "color": "none",
+          "shape": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          3,
+          2,
+          2
+        ],
+        "block": "handcrafted:wood_crockery_combo",
+        "props": {
+          "facing": "north",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          3,
+          1,
+          6
+        ],
+        "block": "handcrafted:oak_table",
+        "props": {
+          "color": "none",
+          "shape": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          3,
+          2,
+          6
+        ],
+        "block": "handcrafted:wood_crockery_combo",
+        "props": {
+          "facing": "north",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          3,
+          5,
+          2
+        ],
+        "block": "handcrafted:oak_table",
+        "props": {
+          "color": "none",
+          "shape": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          3,
+          6,
+          2
+        ],
+        "block": "handcrafted:wood_crockery_combo",
+        "props": {
+          "facing": "north",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          3,
+          5,
+          6
+        ],
+        "block": "handcrafted:oak_table",
+        "props": {
+          "color": "none",
+          "shape": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          3,
+          6,
+          6
+        ],
+        "block": "handcrafted:wood_crockery_combo",
+        "props": {
+          "facing": "north",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          5,
+          1,
+          4
+        ],
+        "block": "handcrafted:oak_table",
+        "props": {
+          "color": "none",
+          "shape": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          5,
+          2,
+          4
+        ],
+        "block": "handcrafted:wood_crockery_combo",
+        "props": {
+          "facing": "north",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          5,
+          5,
+          4
+        ],
+        "block": "handcrafted:oak_table",
+        "props": {
+          "color": "none",
+          "shape": "single",
+          "waterlogged": "false"
+        }
+      },
+      {
+        "pos": [
+          5,
+          6,
+          4
+        ],
+        "block": "handcrafted:wood_crockery_combo",
+        "props": {
+          "facing": "north",
+          "waterlogged": "false"
+        }
+      }
+    ]
+  },
+  "explorify:mausoleum/whole": {
+    "want": {
+      "crypt [3,2,3,7,9,7]": "tomb"
+    },
+    "why": "A stone mausoleum with a spawner hung over an empty cross-shaped crypt read as a Storehouse (its loot chests); two coffins either side of the cross, a headstone at its head and a lit candle make it the Tomb it is. The spawner and loot stay.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          2,
+          5
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "east"
+        }
+      },
+      {
+        "pos": [
+          6,
+          2,
+          5
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "west"
+        }
+      },
+      {
+        "pos": [
+          5,
+          2,
+          3
+        ],
+        "block": "exile_legends:headstone",
+        "props": {
+          "facing": "south"
+        }
+      },
+      {
+        "pos": [
+          5,
+          2,
+          6
+        ],
+        "block": "minecraft:candle",
+        "props": {
+          "candles": "3",
+          "lit": "true",
+          "waterlogged": "false"
+        }
+      }
+    ]
+  },
+  "explorify:mausoleum/whole_02": {
+    "want": {
+      "crypt [3,2,3,7,6,7]": "tomb"
+    },
+    "why": "The lower mausoleum variant, same crypt: two coffins, a headstone and a lit candle make it a Tomb instead of a Storehouse.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          2,
+          5
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "east"
+        }
+      },
+      {
+        "pos": [
+          6,
+          2,
+          5
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "west"
+        }
+      },
+      {
+        "pos": [
+          5,
+          2,
+          3
+        ],
+        "block": "exile_legends:headstone",
+        "props": {
+          "facing": "south"
+        }
+      },
+      {
+        "pos": [
+          5,
+          2,
+          6
+        ],
+        "block": "minecraft:candle",
+        "props": {
+          "candles": "3",
+          "lit": "true",
+          "waterlogged": "false"
+        }
+      }
+    ]
+  },
+  "bakery:bakery": {
+    "want": {
+      "bed nook [3,2,2,5,6,3]": "bedroom",
+      "bakehouse [3,2,5,11,6,9]": "bakery"
+    },
+    "why": "Let's Do Bakery's bakehouse (baker stations, bread crates, counters) read as a Kitchen because the baker's two beds stand in the same open tower, and a bed rules a Bakery out; a stone-brick partition with a spruce door across the tower closes the bed nook off as the baker's Bedroom and leaves the shop a Bakery.",
+    "edits": [
+      {
+        "pos": [
+          3,
+          2,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          5,
+          2,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          3,
+          3,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          5,
+          3,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          3,
+          4,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          5,
+          4,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          3,
+          5,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          5,
+          5,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          3,
+          6,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          5,
+          6,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          4,
+          4,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          4,
+          5,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          4,
+          6,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          4,
+          7,
+          4
+        ],
+        "block": "minecraft:stone_bricks"
+      },
+      {
+        "pos": [
+          4,
+          2,
+          4
+        ],
+        "block": "minecraft:spruce_door",
+        "props": {
+          "facing": "south",
+          "half": "lower",
+          "hinge": "left",
+          "open": "false",
+          "powered": "false"
+        }
+      },
+      {
+        "pos": [
+          4,
+          3,
+          4
+        ],
+        "block": "minecraft:spruce_door",
+        "props": {
+          "facing": "south",
+          "half": "upper",
+          "hinge": "left",
+          "open": "false",
+          "powered": "false"
+        }
+      }
+    ]
+  }
+}

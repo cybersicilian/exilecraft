@@ -384,7 +384,7 @@ final class LabyrinthRooms {
                 b.set(cx - 4, f + dy, z, Blocks.IRON_BARS);
             }
         }
-        b.set(cx - 6, f + 1, cz - 2, Blocks.SMITHING_TABLE);
+        b.set(cx - 6, f + 1, cz - 2, FoundryBuilder.station("exile_core:bench_vise", "exile_core:bench_vise")); // vanilla's smithing table is cut (#3215)
         furnish.stocked(FoundrySuite.LABORATORY.palette, "barrel", cx - 6, f + 1, cz + 2, Direction.EAST,
                 FoundryLoot.store(Theme.DEEP));
         b.set(cx - 6, f + 2, cz + 2, FoundryBuilder.candles(1));

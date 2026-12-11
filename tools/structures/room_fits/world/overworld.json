@@ -3,7 +3,7 @@
     "want": {
       "nave [5,2,4,22,12,18]": "chapel"
     },
-    "why": "The fortified village church (bell, lectern pulpit, cleric's stand) read as a Study; a stone pedestal behind the pulpit is its altar, and the front pew row becomes benches so the census sees seats (it does not count stair pews).",
+    "why": "The fortified village church (bell, lectern pulpit, cleric's stand) read as a Study; a Shrine Altar behind the pulpit is its altar, and the front pew row becomes benches so the census sees seats (it does not count stair pews).",
     "edits": [
       {
         "pos": [
@@ -11,7 +11,7 @@
           3,
           11
         ],
-        "block": "goety:pedestal_stone"
+        "block": "exile_core:shrine_altar"
       },
       {
         "pos": [
@@ -75,7 +75,7 @@
     "want": {
       "nave [3,2,2,24,13,14]": "chapel"
     },
-    "why": "The desert chapel read as an Apothecary from the cleric's brewing stand on its chancel; a stone pedestal before the chancel step is the altar, and the middle seats of the two front pews become benches (stair pews are not counted; the end seats carry the sign armrests, so they stay).",
+    "why": "The desert chapel read as an Apothecary from the cleric's brewing stand on its chancel; a Shrine Altar before the chancel step is the altar, and the middle seats of the two front pews become benches (stair pews are not counted; the end seats carry the sign armrests, so they stay).",
     "edits": [
       {
         "pos": [
@@ -83,7 +83,7 @@
           2,
           8
         ],
-        "block": "goety:pedestal_stone"
+        "block": "exile_core:shrine_altar"
       },
       {
         "pos": [
@@ -147,7 +147,7 @@
     "want": {
       "nave [5,2,3,16,8,7]": "chapel"
     },
-    "why": "Meadow's chapel already has six pine benches and a lectern but no altar, so it read as a Study; a pedestal behind the lectern makes it a Chapel.",
+    "why": "Meadow's chapel already has six pine benches and a lectern but no altar, so it read as a Study; a Shrine Altar behind the lectern makes it a Chapel.",
     "edits": [
       {
         "pos": [
@@ -155,7 +155,7 @@
           2,
           5
         ],
-        "block": "goety:pedestal"
+        "block": "exile_core:shrine_altar"
       }
     ]
   },
@@ -163,7 +163,7 @@
     "want": {
       "nave [2,1,1,13,8,7]": "chapel"
     },
-    "why": "The pillaged village church (pews, lectern and bookshelves on a raised chancel) read as a Study; a stone pedestal at the back of the chancel is the altar and its twelve stair pews become benches (the census does not count stair pews, and the pulpit's study pull needs every seat to be outweighed). The mob jigsaws (pillagers) are untouched.",
+    "why": "The pillaged village church (pews, lectern and bookshelves on a raised chancel) read as a Study; a Shrine Altar at the back of the chancel is the altar and its twelve stair pews become benches (the census does not count stair pews, and the pulpit's study pull needs every seat to be outweighed). The mob jigsaws (pillagers) are untouched.",
     "edits": [
       {
         "pos": [
@@ -171,7 +171,7 @@
           3,
           4
         ],
-        "block": "goety:pedestal_stone"
+        "block": "exile_core:shrine_altar"
       },
       {
         "pos": [
@@ -347,7 +347,7 @@
     "want": {
       "forge [4,1,3,11,8,13]": "smithy"
     },
-    "why": "The desert weaponsmith's sunken workfloor held only the grindstone (tinker station), a plain Workshop; an anvil each side of it makes it a Smithy.",
+    "why": "The desert weaponsmith's sunken workfloor held only the grindstone (tinker station), a plain Workshop; a gunsmith's vise each side of it makes it a Smithy (the steel anvil first placed here is cut, act 4; a Tinkers' anvil weighs more for Workshop than for Smithy, so vises, act 1, are what read as the weaponsmith's forge).",
     "edits": [
       {
         "pos": [
@@ -355,7 +355,7 @@
           1,
           5
         ],
-        "block": "exile_tinkers:steel_anvil",
+        "block": "exile_tinkers:gunsmith_vise",
         "props": {
           "facing": "north"
         }
@@ -366,7 +366,7 @@
           1,
           5
         ],
-        "block": "exile_tinkers:steel_anvil",
+        "block": "exile_tinkers:gunsmith_vise",
         "props": {
           "facing": "north"
         }
@@ -385,7 +385,7 @@
           7,
           8
         ],
-        "block": "supplementaries:globe",
+        "block": "dustydecorations:globe",
         "props": {
           "facing": "west"
         }
@@ -685,6 +685,464 @@
         "block": "minecraft:soul_wall_torch",
         "props": {
           "facing": "south"
+        }
+      }
+    ]
+  },
+  "additionalstructures:tomb_2": {
+    "want": {
+      "crypt [1,1,1,18,4,9]": "tomb"
+    },
+    "why": "A ruined stone tomb (skulls, cobwebs, three burial cells) read as a Kitchen from its furnace; coffins in its burial cells and a headstone in the hall make it a Tomb. The furnace, cauldrons and loot stay.",
+    "edits": [
+      {
+        "pos": [
+          8,
+          1,
+          8
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          12,
+          1,
+          8
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          16,
+          1,
+          8
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          16,
+          1,
+          6
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "south"
+        }
+      },
+      {
+        "pos": [
+          10,
+          1,
+          2
+        ],
+        "block": "exile_legends:headstone",
+        "props": {
+          "facing": "south"
+        }
+      }
+    ]
+  },
+  "additionalstructures:desert_tomb_1": {
+    "want": {
+      "tomb [1,1,1,18,11,9]": "tomb"
+    },
+    "why": "The torch-lit sandstone tomb hall with burial niches down both walls stood empty; coffins in five niches and a headstone at the west end make it a Tomb.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          1
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "south"
+        }
+      },
+      {
+        "pos": [
+          6,
+          1,
+          1
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "south"
+        }
+      },
+      {
+        "pos": [
+          13,
+          1,
+          1
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "south"
+        }
+      },
+      {
+        "pos": [
+          6,
+          1,
+          9
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          13,
+          1,
+          9
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          1,
+          1,
+          6
+        ],
+        "block": "exile_legends:headstone",
+        "props": {
+          "facing": "east"
+        }
+      }
+    ]
+  },
+  "additionalstructures:pyramid_dungeon": {
+    "want": {
+      "burial chamber [4,1,14,10,3,22]": "tomb"
+    },
+    "why": "The pyramid's candle-lit chamber of skulls and urns read as a Museum (skulls are trophies); two coffins and a headstone make it the burial chamber it is. Its traps, spawner and suspicious sand are untouched.",
+    "edits": [
+      {
+        "pos": [
+          6,
+          1,
+          16
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "south"
+        }
+      },
+      {
+        "pos": [
+          8,
+          1,
+          16
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "south"
+        }
+      },
+      {
+        "pos": [
+          7,
+          1,
+          15
+        ],
+        "block": "exile_legends:headstone",
+        "props": {
+          "facing": "south"
+        }
+      }
+    ]
+  },
+  "terralith:village/fortified/houses/graveyard": {
+    "want": {
+      "crypt [3,1,4,7,6,8]": "grave"
+    },
+    "why": "The fortified village graveyard's soul-lantern crypt under the graves stood empty; a coffin and a headstone make it a Grave.",
+    "edits": [
+      {
+        "pos": [
+          3,
+          1,
+          5
+        ],
+        "block": "exile_legends:coffin",
+        "props": {
+          "facing": "east"
+        }
+      },
+      {
+        "pos": [
+          5,
+          1,
+          5
+        ],
+        "block": "exile_legends:headstone",
+        "props": {
+          "facing": "west"
+        }
+      }
+    ]
+  },
+  "create_ltab:snow_fort": {
+    "want": {
+      "fort [7,1,4,18,13,23]": "barracks"
+    },
+    "why": "The snow fort's bunks (four beds in two stacked pairs) with its forge corner read as a Bunkroom; a weapon rack at the foot of each bunk pair and an armour rack by the forge make it the fort's Barracks.",
+    "edits": [
+      {
+        "pos": [
+          11,
+          8,
+          13
+        ],
+        "block": "exile_core:weapon_rack",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          11,
+          10,
+          13
+        ],
+        "block": "exile_core:weapon_rack",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          13,
+          1,
+          22
+        ],
+        "block": "exile_core:armour_rack",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "create_ltab:spruce/snow_fort": {
+    "want": {
+      "fort [7,1,4,18,13,23]": "barracks"
+    },
+    "why": "The snow fort's bunks (four beds in two stacked pairs) with its forge corner read as a Bunkroom; a weapon rack at the foot of each bunk pair and an armour rack by the forge make it the fort's Barracks.",
+    "edits": [
+      {
+        "pos": [
+          11,
+          8,
+          13
+        ],
+        "block": "exile_core:weapon_rack",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          11,
+          10,
+          13
+        ],
+        "block": "exile_core:weapon_rack",
+        "props": {
+          "facing": "north"
+        }
+      },
+      {
+        "pos": [
+          13,
+          1,
+          22
+        ],
+        "block": "exile_core:armour_rack",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "create_ltab:pillage/houses/plains_small_house_4": {
+    "want": {
+      "nave [2,1,1,13,8,7]": "chapel"
+    },
+    "why": "Block for block the pillaged village church (create_ltab:pillage/houses/church) under another name; it read as a Study the same way, so a Shrine Altar at the back of the chancel makes it a Chapel. Its stair pews count as seats now.",
+    "edits": [
+      {
+        "pos": [
+          13,
+          3,
+          4
+        ],
+        "block": "exile_core:shrine_altar"
+      }
+    ]
+  },
+  "immersiveengineering:village/houses/taiga_electrician": {
+    "want": {
+      "workshop [2,1,2,6,2,5]": "workshop"
+    },
+    "why": "The Immersive Engineering villager's two-storey house: the bedroom is upstairs and the ground floor holds only the trade's IE bench and crates, which read as nothing; a spruce crafting stump beside the crates makes it the Workshop.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "block": "exile_core:spruce_crafting_stump",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "immersiveengineering:village/houses/taiga_engineer": {
+    "want": {
+      "workshop [2,1,2,6,2,5]": "workshop"
+    },
+    "why": "The Immersive Engineering villager's two-storey house: the bedroom is upstairs and the ground floor holds only the trade's IE bench and crates, which read as nothing; a spruce crafting stump beside the crates makes it the Workshop.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "block": "exile_core:spruce_crafting_stump",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "immersiveengineering:village/houses/taiga_gunsmith": {
+    "want": {
+      "workshop [2,1,2,6,2,5]": "workshop"
+    },
+    "why": "The Immersive Engineering villager's two-storey house: the bedroom is upstairs and the ground floor holds only the trade's IE bench and crates, which read as nothing; a spruce crafting stump beside the crates makes it the Workshop.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "block": "exile_core:spruce_crafting_stump",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "immersiveengineering:village/houses/taiga_machinist": {
+    "want": {
+      "workshop [2,1,2,6,2,5]": "workshop"
+    },
+    "why": "The Immersive Engineering villager's two-storey house: the bedroom is upstairs and the ground floor holds only the trade's IE bench and crates, which read as nothing; a spruce crafting stump beside the crates makes it the Workshop.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "block": "exile_core:spruce_crafting_stump",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "immersiveengineering:village/houses/taiga_outfitter": {
+    "want": {
+      "workshop [2,1,2,6,2,5]": "workshop"
+    },
+    "why": "The Immersive Engineering villager's two-storey house: the bedroom is upstairs and the ground floor holds only the trade's IE bench and crates, which read as nothing; a spruce crafting stump beside the crates makes it the Workshop.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "block": "exile_core:spruce_crafting_stump",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "immersiveengineering:villages/houses/cherry_engineer": {
+    "want": {
+      "workshop [2,1,2,6,2,5]": "workshop"
+    },
+    "why": "The Immersive Engineering villager's two-storey house: the bedroom is upstairs and the ground floor holds only the trade's IE bench and crates, which read as nothing; a cherry crafting stump beside the crates makes it the Workshop.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "block": "exile_core:cherry_crafting_stump",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "immersiveengineering:villages/houses/giant_taiga_engineer": {
+    "want": {
+      "workshop [2,1,2,6,2,5]": "workshop"
+    },
+    "why": "The Immersive Engineering villager's two-storey house: the bedroom is upstairs and the ground floor holds only the trade's IE bench and crates, which read as nothing; a spruce crafting stump beside the crates makes it the Workshop.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "block": "exile_core:spruce_crafting_stump",
+        "props": {
+          "facing": "north"
+        }
+      }
+    ]
+  },
+  "immersiveengineering:villages/houses/mountains_engineer": {
+    "want": {
+      "workshop [2,1,2,6,2,5]": "workshop"
+    },
+    "why": "The Immersive Engineering villager's two-storey house: the bedroom is upstairs and the ground floor holds only the trade's IE bench and crates, which read as nothing; a spruce crafting stump beside the crates makes it the Workshop.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "block": "exile_core:spruce_crafting_stump",
+        "props": {
+          "facing": "north"
         }
       }
     ]

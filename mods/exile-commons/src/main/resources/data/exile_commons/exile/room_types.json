@@ -78,9 +78,11 @@
         "create:mechanical_saw",
         "crucible",
         "culturaldelights:oven",
+        "dustydecorations:globe",
         "dye_cauldron",
         "enchanting_apparatus",
         "exile_core:brine",
+        "exile_core:drawing_bench",
         "factory_controller",
         "fermentation_barrel",
         "generator",
@@ -106,8 +108,7 @@
         "smoking_station",
         "stamp_mill",
         "steam_engine",
-        "stone_saw",
-        "supplementaries:globe"
+        "stone_saw"
       ]
     },
     "weights": {
@@ -622,7 +623,8 @@
       {
         "need": "globe",
         "work": [
-          "supplementaries:globe"
+          "dustydecorations:globe",
+          "exile_core:drawing_bench"
         ]
       }
     ],
@@ -633,7 +635,8 @@
     },
     "weights": {
       "work": {
-        "supplementaries:globe": 5.0
+        "dustydecorations:globe": 5.0,
+        "exile_core:drawing_bench": 5.0
       },
       "furniture": {
         "desk": 1.0,
@@ -1509,9 +1512,11 @@
         "create:mechanical_saw",
         "crucible",
         "culturaldelights:oven",
+        "dustydecorations:globe",
         "dye_cauldron",
         "enchanting_apparatus",
         "exile_core:brine",
+        "exile_core:drawing_bench",
         "factory_controller",
         "fermentation_barrel",
         "generator",
@@ -1536,8 +1541,7 @@
         "smoking_station",
         "stamp_mill",
         "steam_engine",
-        "stone_saw",
-        "supplementaries:globe"
+        "stone_saw"
       ]
     },
     "weights": {
@@ -1835,7 +1839,7 @@
       {
         "need": "prayer_rugs",
         "furniture": {
-          "rug": 4
+          "rug": 8
         }
       },
       {
@@ -1858,7 +1862,50 @@
         "shelf": 3,
         "candle": 3,
         "desk": 2
-      }
+      },
+      "work": [
+        "_drying_rack",
+        "_mould",
+        "arrow_rack",
+        "baker_station",
+        "blast_furnace",
+        "cauldron",
+        "computercraft:computer",
+        "create:crushing_wheel",
+        "create:mechanical_saw",
+        "crucible",
+        "culturaldelights:oven",
+        "dustydecorations:globe",
+        "dye_cauldron",
+        "enchanting_apparatus",
+        "exile_core:brine",
+        "exile_core:drawing_bench",
+        "factory_controller",
+        "fermentation_barrel",
+        "generator",
+        "glassblower",
+        "hide_sack",
+        "imbuement_chamber",
+        "keg",
+        "kiln",
+        "lightroom",
+        "mason_table",
+        "millstone",
+        "pickling_crock",
+        "ritual_brazier",
+        "rocker_box",
+        "salt_pan",
+        "sawhorse",
+        "sawmill",
+        "schematic_table",
+        "schematicannon",
+        "smeltery",
+        "smoker",
+        "smoking_station",
+        "stamp_mill",
+        "steam_engine",
+        "stone_saw"
+      ]
     },
     "weights": {
       "furniture": {

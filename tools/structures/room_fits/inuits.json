@@ -3,7 +3,7 @@
   "want": {
    "arms store [1,1,1,6,6,6]": "armoury"
   },
-  "why": "The village armoury (tagged armoury, no one lives in it): its one hall was only chests, so a munitions rack, a weapon rack and an armour rack stand along its walls.",
+  "why": "The village armoury (tagged armoury, no one lives in it): its one hall was only chests and three crafting stumps, which now read as a workshop, so two of the stumps give way to a weapon rack and an armour rack, and a munitions rack, a weapon rack and an armour rack stand along the other walls.",
   "edits": [
    {
     "file": "a_3",
@@ -39,6 +39,30 @@
     "block": "exile_core:armour_rack",
     "props": {
      "facing": "west"
+    }
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     1,
+     1,
+     3
+    ],
+    "block": "exile_core:weapon_rack",
+    "props": {
+     "facing": "east"
+    }
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     1,
+     1,
+     4
+    ],
+    "block": "exile_core:armour_rack",
+    "props": {
+     "facing": "east"
     }
    }
   ]
@@ -198,6 +222,274 @@
      "powered": "false",
      "waterlogged": "false"
     }
+   }
+  ]
+ },
+ "tannery": {
+  "want": {
+   "tanning hall [3,1,2,13,10,8]": "tannery"
+  },
+  "why": "The tailor's tannery hall read as a kitchen from its six fire pits and leaked up its open chimney: the flue is capped in stone brick, the hearth under it holds a clay soaking vat, and the other fire pits give way to two spruce drying racks and three hide sacks (more racks would tip it to Kitchen).",
+  "edits": [
+   {
+    "file": "a_5",
+    "pos": [
+     4,
+     11,
+     8
+    ],
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "file": "a_5",
+    "pos": [
+     9,
+     1,
+     2
+    ],
+    "block": "twilightforest:spruce_drying_rack",
+    "props": {
+     "facing": "south"
+    }
+   },
+   {
+    "file": "a_5",
+    "pos": [
+     10,
+     1,
+     2
+    ],
+    "block": "exile_core:hide_sack"
+   },
+   {
+    "file": "a_5",
+    "pos": [
+     9,
+     1,
+     8
+    ],
+    "block": "twilightforest:spruce_drying_rack",
+    "props": {
+     "facing": "north"
+    }
+   },
+   {
+    "file": "a_5",
+    "pos": [
+     10,
+     1,
+     8
+    ],
+    "block": "exile_core:hide_sack"
+   },
+   {
+    "file": "a_5",
+    "pos": [
+     3,
+     1,
+     2
+    ],
+    "block": "exile_core:hide_sack"
+   },
+   {
+    "file": "a_5",
+    "pos": [
+     4,
+     1,
+     8
+    ],
+    "block": "exile_core:clay_cauldron"
+   }
+  ]
+ },
+ "player_tannery": {
+  "want": {
+   "lodge [1,1,1,7,3,10]": "bunkroom"
+  },
+  "why": "The player's tannery lodge (four beds): its cooking pot was sunk into the floor at the wall, open to the ground outside, so the lodge never closed; the pot now stands on the birch floor.",
+  "edits": [
+   {
+    "file": "a_3",
+    "pos": [
+     1,
+     0,
+     5
+    ],
+    "block": "minecraft:birch_planks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     1,
+     1,
+     5
+    ],
+    "block": "exile_core:clay_cauldron"
+   }
+  ]
+ },
+ "shaman": {
+  "want": {
+   "lodge [1,1,1,7,3,10]": "bunkroom"
+  },
+  "why": "The shaman's lodge (four beds): its dirt floor stopped short under the end bunks, so the room ran out under the walls; the floor is filled in dirt.",
+  "edits": [
+   {
+    "file": "a_1",
+    "pos": [
+     2,
+     0,
+     1
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     3,
+     0,
+     1
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     4,
+     0,
+     1
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     5,
+     0,
+     1
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     6,
+     0,
+     1
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     2,
+     0,
+     10
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     3,
+     0,
+     10
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     4,
+     0,
+     10
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     5,
+     0,
+     10
+    ],
+    "block": "minecraft:dirt"
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     6,
+     0,
+     10
+    ],
+    "block": "minecraft:dirt"
+   }
+  ]
+ },
+ "offering1": {
+  "want": {
+   "offering pit [3,1,3,7,6,11]": "shrine"
+  },
+  "why": "An offering pit: the empty dug chamber round its bone-and-torch post gets a shrine altar at the north wall, so it reads as the shrine it is named for.",
+  "edits": [
+   {
+    "file": "a_1",
+    "pos": [
+     5,
+     1,
+     3
+    ],
+    "block": "exile_core:shrine_altar"
+   }
+  ]
+ },
+ "offering2": {
+  "want": {
+   "offering pit [3,1,3,7,6,11]": "shrine"
+  },
+  "why": "An offering pit: the empty dug chamber round its bone-and-torch post gets a shrine altar at the north wall, so it reads as the shrine it is named for.",
+  "edits": [
+   {
+    "file": "a_2",
+    "pos": [
+     5,
+     1,
+     3
+    ],
+    "block": "exile_core:shrine_altar"
+   }
+  ]
+ },
+ "lake_a_fisherman": {
+  "want": {
+   "hut [2,3,1,5,8,3]": "bunkroom"
+  },
+  "why": "The fisher's stilt hut (three beds): its floor had an open fishing hole and a missing corner plank, so the hut never closed; the hole gets a spruce hatch and the corner a plank.",
+  "edits": [
+   {
+    "file": "a_1",
+    "pos": [
+     3,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_trapdoor",
+    "props": {
+     "facing": "north",
+     "half": "top",
+     "open": "false",
+     "powered": "false",
+     "waterlogged": "false"
+    }
+   },
+   {
+    "file": "a_1",
+    "pos": [
+     2,
+     2,
+     1
+    ],
+    "block": "minecraft:spruce_planks"
    }
   ]
  }

@@ -58,7 +58,7 @@ Room, Apiary, Cold Store, Dining Room, Library, Bathroom, Stable, Mine. Their ru
 | Smokehouse | 0 | Kitchen | a smoker or smoking station | stove, bed, prep table, cook's table | **Cure Meat** (Butcher): the Butcher hangs meat that keeps a season |
 | Saltery | 0 | Kitchen | a salt pan, pickling crock or brine | stove, bed | **Brine and Pickle** (Salter): the Salter puts up pickles and brined fish |
 | Darkroom | 1 |  | a lightroom | light over 7, windows | **Print Photographs** (Builder): film is developed for players; the Builder works from prints |
-| Map Room | 1 | Study | a globe | bed | **Chart Roads** (Cartographer): the Cartographer charts the land around town and draws deeds |
+| Map Room | 1 | Study | a globe or a drawing bench | bed | **Chart Roads** (Cartographer): the Cartographer charts the land around town and draws deeds |
 | Drafting Room | 3 | Workshop | a schematic table or schematicannon | bed | **Draw Plans** (Builder): the Builder takes commissions from a schematic |
 | Observatory | 7 | Study | an Arcana bench; a ritual brazier; eight panes of glass | bed | **Read The Sky** (Arcanist): the Arcanist works the night and moon-phase workings for coin |
 | Ritual Chamber | 3 | Study | a ritual brazier, imbuement chamber or enchanting apparatus | bed, an Arcana bench | **Hold Rites** (Arcanist): the Arcanist keeps rituals going for the town |
@@ -122,7 +122,7 @@ These came out of fitting the town blueprints and the world's structures to thei
 | Tannery | 0 | Weaving Room | a drying rack; a hide sack or a soaking cauldron | bed, stove, food storage, alchemy bench | **Tan Hides** (Tailor, Hunter): the hunters' hides are tanned to leather |
 | Dye Works | 1 | Weaving Room | a dye vat | bed, stove | **Dye Cloth** (Tailor): cloth and wool are dyed to order |
 | Bathhouse | 1 | Bathroom | two baths | bed, stove, bar | **Take The Baths** (Town): townsfolk bathe here and come away rested |
-| Prayer Hall | 0 | Shrine | four prayer rugs or carpets; room for a congregation (60 blocks) | bed, altar, stove, bar, three seats, table, tableware, wardrobe, three shelves, three candles, two desks | **Call To Prayer** (Cleric): prayers kept at their hours, without an altar |
+| Prayer Hall | 0 | Shrine | eight prayer rugs or carpets; room for a congregation (60 blocks) | bed, altar, stove, bar, three seats, table, tableware, wardrobe, three shelves, three candles, two desks, any craft station | **Call To Prayer** (Cleric): prayers kept at their hours, without an altar |
 | Prison Block | 1 | Cell | six iron bars in the walls; three beds; more room than one cell (41 blocks) | stove, bar, wardrobe | **Hold Prisoners** (Watch): the Watch holds more prisoners than one cell can |
 
 Baths are their own furniture category (`bath`) now, not seats; a Bathroom counts them too. The Shrine Altar (`exile_core:shrine_altar`, act 0: cobblestone and a flower) is the plain altar any faith can raise, so an early Chapel or Shrine can be built (#3211).

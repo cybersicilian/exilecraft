@@ -226,6 +226,12 @@ public final class FoundryBuilder {
         level.setBlock(pos, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(state), Block.UPDATE_CLIENTS);   // pack stations, never vanilla work blocks (#2417)
     }
 
+    /** A work block the pack keeps, by id, or the second id when the first mod is absent (#3215). */
+    static Block station(String id, String otherwise) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(net.minecraft.resources.ResourceLocation.parse(id))
+                .orElseGet(() -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(otherwise)));
+    }
+
     void set(int x, int y, int z, Block block) {
         set(x, y, z, block.defaultBlockState());
     }
@@ -453,10 +459,10 @@ public final class FoundryBuilder {
             }
         }
         // The Keeper's casting bench.
-        set(0, f + 1, -12, Blocks.ANVIL);
-        set(-1, f + 1, -12, Blocks.SMITHING_TABLE);
+        set(0, f + 1, -12, station("tconstruct:tinkers_anvil", "exile_core:bench_vise")); // vanilla anvils are cut (#3215)
+        set(-1, f + 1, -12, station("exile_core:bench_vise", "exile_core:bench_vise"));
         set(1, f + 1, -12, SmeltingRegistry.BLAST_FURNACE.get()); // the pack's hearth; vanilla's is cut (#602)
-        set(-2, f + 1, -12, Blocks.GRINDSTONE);
+        set(-2, f + 1, -12, station("exile_core:crank_stone_saw", "exile_core:bench_vise"));
         set(2, f + 1, -12, SmeltingRegistry.BLAST_FURNACE.get());
         // Ingot stacks and scrap.
         for (int[] p : new int[][]{{-9, -5}, {9, 5}, {-9, 5}, {9, -5}}) {

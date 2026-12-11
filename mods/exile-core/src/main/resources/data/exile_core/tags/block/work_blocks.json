@@ -29,6 +29,7 @@
     "exile_core:munitions_rack",
     "exile_core:ammo_crate",
     "exile_core:drawing_bench",
+    {"id": "dustydecorations:globe", "required": false},
     "exile_core:sawhorse",
     "exile_core:crank_sawmill",
     "exile_core:crank_stamp_mill",

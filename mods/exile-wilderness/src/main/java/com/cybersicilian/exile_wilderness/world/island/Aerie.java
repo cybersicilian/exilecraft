@@ -265,7 +265,7 @@ final class Aerie {
     private static void furnish(Placer pl, RandomSource rnd, IslandBuilding.Site site) {
         pl.set(0, 4, 0, Blocks.WEATHERED_COPPER_GRATE.defaultBlockState());
         pl.set(-2, 1, -2, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, pl.turn(Direction.SOUTH)));
-        pl.set(2, 1, 1, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
+        pl.set(2, 1, 1, Placer.modBlock("exile_core:drawing_bench", Blocks.BARREL)); // the cut cartography table's stand-in (#3215)
         pl.set(-2, 1, 1, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         pl.set(-2, 4, 2, Blocks.COBWEB.defaultBlockState());
         pl.set(2, 4, -2, Blocks.COBWEB.defaultBlockState());

@@ -171,7 +171,7 @@ def classify(r):
             s *= .5
         scores.append((typ, s))
     scores += [(typ, catalog_score(typ, r)) for typ in CATALOG]
-    outranked = {PARENT[typ] for typ, s in scores if s > 0 and PARENT.get(typ) and typ in CATALOG}
+    outranked = {PARENT[typ] for typ, s in scores if PARENT.get(typ) and (s > 0 if typ in CATALOG else s >= 4)}  # a child outranks its parent
     scores = [(typ, 0.0 if typ in outranked else s) for typ, s in scores]
     scores.sort(key=lambda x: -x[1])
     return scores

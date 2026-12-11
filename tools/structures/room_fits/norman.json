@@ -4,8 +4,8 @@
     "want": {"workroom [1,1,6,5,6,10]": "smithy", "lodging [1,1,1,5,6,4]": "bunkroom"},
     "why": "The smith's armoury: its hearth-and-anvil room read as a kitchen (the iron anvil is not a smithy anvil), so two steel anvils stand at the west wall.",
     "edits": [
-      {"file": "a_3", "pos": [1, 1, 8], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}},
-      {"file": "a_3", "pos": [1, 1, 10], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}}
+      {"file": "a_3", "pos": [1, 1, 8], "block": "exile_tinkers:gunsmith_vise", "props": {"facing": "east"}},
+      {"file": "a_3", "pos": [1, 1, 10], "block": "exile_tinkers:gunsmith_vise", "props": {"facing": "east"}}
     ]
   },
   "weaverhouse": {
@@ -18,10 +18,11 @@
   },
   "carpenterhouse": {
     "want": {"workroom [3,1,8,6,5,12]": "joinery", "lodging [2,1,2,12,7,6]": "bunkroom"},
-    "why": "The builder's carpentry: its back room held only chests, so a workbench and a carpenter's table stand in its east corners, clear of both doors.",
+    "why": "The builder's carpentry: its back room held only chests, so a workbench and a carpenter's table stand in its east corners, clear of both doors; a second carpenter's table in the north-west corner keeps it a Joinery now that its crafting stump counts as a workbench (386bf985).",
     "edits": [
       {"file": "a_4", "pos": [5, 1, 8], "block": "exile_core:workbench", "props": {"facing": "south"}},
-      {"file": "a_4", "pos": [5, 1, 12], "block": "chipped:carpenters_table", "props": {"facing": "north"}}
+      {"file": "a_4", "pos": [5, 1, 12], "block": "chipped:carpenters_table", "props": {"facing": "north"}},
+      {"file": "a_4", "pos": [3, 1, 8], "block": "chipped:carpenters_table", "props": {"facing": "south"}}
     ]
   },
   "guardhouse": {
@@ -38,6 +39,30 @@
     "why": "The glassblower's shop: its hearth room read as a kitchen, so a glassblower stands at the east wall. room_census.kind() reads any id with 'glass' in it as a window, so the census cannot see chipped:glassblower; the game (c:glass_blocks/panes tags) does.",
     "edits": [
       {"file": "a_5", "pos": [15, 1, 8], "block": "chipped:glassblower", "props": {"facing": "west"}}
+    ]
+  },
+  "farm": {
+    "want": {"house": "bunkroom"},
+    "why": "The farmer's house (variant b) has an empty plank barn beside the bunkroom; a basket and a storage jar against its east wall make it the Granary (reads so in b_4; not in want, since room_fit checks every variant and variant a has no barn).",
+    "edits": [
+      {"file": "b_4", "pos": [12, 1, 12], "block": "exile_core:basket"},
+      {"file": "b_4", "pos": [12, 1, 14], "block": "exile_core:storage_jar"}
+    ]
+  },
+  "watchtower": {
+    "want": {"guard room [2,1,2,6,4,6]": "guardhouse"},
+    "why": "The watchtower (tag patrol) held one chest on its ground floor; a weapon rack and an armour rack in the south corners, clear of the door and the ladder, make it the Guardhouse. The keeper's bedroom above stays.",
+    "edits": [
+      {"file": "a_2", "pos": [2, 1, 6], "block": "exile_core:weapon_rack", "props": {"facing": "east"}},
+      {"file": "a_2", "pos": [6, 1, 6], "block": "exile_core:armour_rack", "props": {"facing": "west"}}
+    ]
+  },
+  "largeorchard": {
+    "want": {"still room [14,1,7,17,5,14]": "brewhouse", "lodging [1,1,8,4,5,14]": "bunkroom"},
+    "why": "The brewer's orchard (tags alembic, childrenorchard): its still room (campfire, clay pot and glass still) read as a kitchen; a keg and a fermentation barrel for the orchard's cider in the north-west corner make it the Brewhouse.",
+    "edits": [
+      {"file": "a_5", "pos": [14, 1, 7], "block": "brewinandchewin:keg", "props": {"facing": "south", "vertical": "false"}},
+      {"file": "a_5", "pos": [15, 1, 7], "block": "vinery:fermentation_barrel", "props": {"facing": "south"}}
     ]
   }
 }

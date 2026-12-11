@@ -5,7 +5,7 @@
     "why": "The cartographer's tower: its top floor (cartography desk, seventeen bookshelves) ran open down the ladder to the bunk floor and the whole tower read as one study; a spruce hatch over the ladder closes it and a globe stands by the desk. It reads as a library: a Map Room (globe) cannot outscore a Library once a room holds more than about nine shelves.",
     "edits": [
       {"pos": [12, 22, 8], "block": "minecraft:spruce_trapdoor", "props": {"facing": "west", "half": "top", "open": "false", "powered": "false", "waterlogged": "false"}},
-      {"pos": [12, 23, 11], "block": "supplementaries:globe", "props": {"facing": "west", "waterlogged": "false"}}
+      {"pos": [12, 23, 11], "block": "dustydecorations:globe", "props": {"facing": "west", "waterlogged": "false"}}
     ]
   },
   "minecraft:stronghold/stronghold_big": {

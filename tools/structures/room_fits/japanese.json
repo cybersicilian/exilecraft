@@ -184,7 +184,7 @@
      2,
      5
     ],
-    "block": "exile_tinkers:steel_anvil",
+    "block": "exile_tinkers:gunsmith_vise",
     "props": {
      "facing": "east"
     }
@@ -196,7 +196,7 @@
      2,
      6
     ],
-    "block": "exile_tinkers:steel_anvil",
+    "block": "exile_tinkers:gunsmith_vise",
     "props": {
      "facing": "west"
     }
@@ -670,7 +670,7 @@
   "want": {
    "sanctum": "shrine"
   },
-  "why": "The pagoda's ground-floor sanctum: white candles before the central pillar make it a shrine; a door in its paper-wall front and hatches over the ladders close it.",
+  "why": "The pagoda's ground-floor sanctum: a shrine altar in the alcove before the central pillar, white candles round it, make it a shrine; a door in its paper-wall front and hatches over the ladders close it.",
   "edits": [
    {
     "file": "a_5",
@@ -1261,6 +1261,24 @@
      "lit": "true",
      "waterlogged": "false"
     }
+   },
+   {
+    "file": "a_5",
+    "pos": [
+     10,
+     2,
+     12
+    ],
+    "block": "exile_core:shrine_altar"
+   },
+   {
+    "file": "b_5",
+    "pos": [
+     10,
+     2,
+     12
+    ],
+    "block": "exile_core:shrine_altar"
    }
   ]
  },
@@ -1687,7 +1705,7 @@
   "want": {
    "net loft": "tackle_room"
   },
-  "why": "The fisher's house: two rod holders make its loft a tackle room; a lantern replaces the open campfire in the wooden loft (it read as a kitchen); doors close its two open doorways and the back passage.",
+  "why": "The fisher's house: two rod holders make its loft a tackle room; a torch replaces the open campfire in the wooden loft (it read as a kitchen); doors close its two open doorways and the back passage.",
   "edits": [
    {
     "file": "a_5",
@@ -1882,10 +1900,666 @@
      3,
      6
     ],
-    "block": "minecraft:lantern",
+    "block": "minecraft:torch"
+   }
+  ]
+ },
+ "japanesecrafter": {
+  "want": {
+   "a: workshop [3,3,3,9,8,9]": "joinery",
+   "b: workshop [3,1,3,8,6,10]": "joinery"
+  },
+  "why": "The builder's house: three workbenches make each variant's floor a joinery (b keeps its doma hearth); a door in a's three-wide front (timber frame either side) and a double door in b's entry close them.",
+  "edits": [
+   {
+    "file": "a_4",
+    "pos": [
+     6,
+     3,
+     2
+    ],
+    "block": "minecraft:spruce_door",
     "props": {
-     "hanging": "false",
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     6,
+     4,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     5,
+     3,
+     2
+    ],
+    "block": "hearth_and_timber:timber_frame"
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     5,
+     4,
+     2
+    ],
+    "block": "hearth_and_timber:timber_frame"
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     7,
+     3,
+     2
+    ],
+    "block": "hearth_and_timber:timber_frame"
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     7,
+     4,
+     2
+    ],
+    "block": "hearth_and_timber:timber_frame"
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     4,
+     3,
+     4
+    ],
+    "block": "exile_core:workbench",
+    "props": {
+     "facing": "east"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     8,
+     3,
+     4
+    ],
+    "block": "exile_core:workbench",
+    "props": {
+     "facing": "west"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     4,
+     3,
+     8
+    ],
+    "block": "exile_core:workbench",
+    "props": {
+     "facing": "east"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     5,
+     1,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     5,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     6,
+     1,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     6,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     4,
+     2,
+     8
+    ],
+    "block": "exile_core:workbench",
+    "props": {
+     "facing": "east"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     4,
+     2,
+     9
+    ],
+    "block": "exile_core:workbench",
+    "props": {
+     "facing": "east"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     7,
+     2,
+     9
+    ],
+    "block": "exile_core:workbench",
+    "props": {
+     "facing": "west"
+    }
+   }
+  ]
+ },
+ "japanesepeasanth": {
+  "want": {
+   "house (a [3,2,3,8,5,7], b [3,1,3,10,5,6], c [6,1,3,10,5,7])": "bedroom"
+  },
+  "why": "The farmer's house: each variant is a one-room home; a double door closes each sunken entry, b and c get the straw bed a already has, and in c shoji (paper walls) close the house off from its open veranda.",
+  "edits": [
+   {
+    "file": "a_4",
+    "pos": [
+     5,
+     1,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     5,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     6,
+     1,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     6,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     3,
+     1,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     3,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     4,
+     1,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     4,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     9,
+     2,
+     4
+    ],
+    "block": "meadow:straw_bed",
+    "props": {
+     "facing": "south",
+     "part": "foot"
+    }
+   },
+   {
+    "file": "b_4",
+    "pos": [
+     9,
+     2,
+     5
+    ],
+    "block": "meadow:straw_bed",
+    "props": {
+     "facing": "south",
+     "part": "head"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     6,
+     1,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     6,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     7,
+     1,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     7,
+     2,
+     2
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     5,
+     2,
+     6
+    ],
+    "block": "quark:paper_wall",
+    "props": {
+     "north": "true",
+     "south": "true",
+     "east": "false",
+     "west": "false",
      "waterlogged": "false"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     5,
+     2,
+     7
+    ],
+    "block": "quark:paper_wall",
+    "props": {
+     "north": "true",
+     "south": "true",
+     "east": "false",
+     "west": "false",
+     "waterlogged": "false"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     5,
+     3,
+     6
+    ],
+    "block": "quark:paper_wall",
+    "props": {
+     "north": "true",
+     "south": "true",
+     "east": "false",
+     "west": "false",
+     "waterlogged": "false"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     5,
+     3,
+     7
+    ],
+    "block": "quark:paper_wall",
+    "props": {
+     "north": "true",
+     "south": "true",
+     "east": "false",
+     "west": "false",
+     "waterlogged": "false"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     10,
+     2,
+     6
+    ],
+    "block": "meadow:straw_bed",
+    "props": {
+     "facing": "south",
+     "part": "foot"
+    }
+   },
+   {
+    "file": "c_4",
+    "pos": [
+     10,
+     2,
+     7
+    ],
+    "block": "meadow:straw_bed",
+    "props": {
+     "facing": "south",
+     "part": "head"
+    }
+   }
+  ]
+ },
+ "sakebrewery": {
+  "want": {
+   "east hall [17,2,3,21,6,10]": "brewhouse",
+   "warehouse [4,1,4,21,10,26]": "storehouse"
+  },
+  "why": "The sake brewery: the north-east hall, with its rice-steaming hearth, gets two kegs and a door to the west hall, so it reads as the brewhouse; a double door at the street entry closes the rest, the chest-lined warehouse.",
+  "edits": [
+   {
+    "file": "a_4",
+    "pos": [
+     12,
+     1,
+     3
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     12,
+     2,
+     3
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     13,
+     1,
+     3
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     13,
+     2,
+     3
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "south",
+     "hinge": "right",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     16,
+     2,
+     7
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "east",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     16,
+     3,
+     7
+    ],
+    "block": "minecraft:spruce_door",
+    "props": {
+     "facing": "east",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     21,
+     2,
+     6
+    ],
+    "block": "brewinandchewin:keg",
+    "props": {
+     "facing": "west",
+     "vertical": "false"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     21,
+     2,
+     8
+    ],
+    "block": "brewinandchewin:keg",
+    "props": {
+     "facing": "west",
+     "vertical": "false"
     }
    }
   ]

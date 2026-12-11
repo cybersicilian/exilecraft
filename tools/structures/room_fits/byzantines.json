@@ -28,18 +28,21 @@
   },
   "farm": {
     "want": {"east store [11,1,13,17,5,17]": "granary", "house [4,1,3,8,6,11]": "bunkroom"},
-    "why": "The farmer's raised east storeroom is where the harvest goes; a basket and a storage jar make it a Granary.",
+    "why": "The farmer's raised east storeroom is where the harvest goes; a basket and a storage jar make it a Granary. Since crafting stumps count as workbenches (386bf985), the three stumps set among its chests as shelving made it a Workshop, so they are barrels now.",
     "edits": [
       {"file": "a_5", "pos": [11, 2, 16], "block": "exile_core:basket"},
-      {"file": "a_5", "pos": [16, 2, 15], "block": "exile_core:storage_jar"}
+      {"file": "a_5", "pos": [16, 2, 15], "block": "exile_core:storage_jar"},
+      {"file": "a_5", "pos": [13, 2, 14], "block": "minecraft:barrel", "props": {"facing": "up"}},
+      {"file": "a_5", "pos": [14, 2, 17], "block": "minecraft:barrel", "props": {"facing": "up"}},
+      {"file": "a_5", "pos": [17, 2, 17], "block": "minecraft:barrel", "props": {"facing": "up"}}
     ]
   },
   "workshop": {
     "want": {"workroom [4,1,2,6,4,6]": "workshop"},
     "why": "The central workshop (tag centralworkshop) was only a chest store; a tinker station and a part builder clear of its four doors make it a Workshop (a crafting station is swapped for a crafting stump at placement).",
     "edits": [
-      {"file": "a_3", "pos": [4, 1, 2], "block": "tconstruct:tinker_station", "props": {"facing": "east"}},
-      {"file": "a_3", "pos": [4, 1, 6], "block": "tconstruct:part_builder", "props": {"facing": "east"}}
+      {"file": "a_3", "pos": [4, 1, 2], "block": "exile_core:oak_crafting_stump"},
+      {"file": "a_3", "pos": [4, 1, 6], "block": "exile_core:oak_crafting_stump"}
     ]
   },
   "inn": {
@@ -68,5 +71,23 @@
     "want": {"hall [3,1,5,16,9,13]": "library"},
     "why": "The archives already read as a Library; listed so a later change that breaks it shows.",
     "edits": []
+  },
+  "church_a_school": {
+    "want": {"classroom [35,5,25,38,9,28]": "schoolhouse"},
+    "why": "The church school (tag school) was a shelf-lined room that read as a Library; four desks in two rows make it the Schoolhouse. Act-0 desks (Let's Do oak; the church's trapdoors are oak) because the spruce desks are act 1.",
+    "edits": [
+      {"file": "a_4", "pos": [36, 5, 27], "block": "furniture:oak_desk", "props": {"facing": "north"}},
+      {"file": "a_4", "pos": [37, 5, 27], "block": "furniture:oak_desk", "props": {"facing": "north"}},
+      {"file": "a_4", "pos": [36, 5, 28], "block": "furniture:oak_desk", "props": {"facing": "north"}},
+      {"file": "a_4", "pos": [37, 5, 28], "block": "furniture:oak_desk", "props": {"facing": "north"}}
+    ]
+  },
+  "windmill": {
+    "want": {"mill room [4,2,3,6,6,6]": "bakery"},
+    "why": "The windmill (tag bakery) kept only a chest in its mill room; a baker's station by the stair (variant a) or beside the door (variant b) makes it the Bakery.",
+    "edits": [
+      {"file": "a_4", "pos": [4, 2, 3], "block": "bakery:baker_station", "props": {"facing": "east"}},
+      {"file": "b_4", "pos": [6, 1, 3], "block": "bakery:baker_station", "props": {"facing": "south"}}
+    ]
   }
 }

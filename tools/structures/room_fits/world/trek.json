@@ -1,50 +1,482 @@
 {
   "_note": "Trek (village houses) fitted to the room each plainly is (docs/rooms.md, #3198). Homes where the job block shares a room with the beds stay bedrooms.",
   "trek:village/plains/houses/plains_fletcher_1": {
-    "want": {"fletcher's hall [2,1,2,10,13,12]": "fletchery"},
+    "want": {
+      "fletcher's hall [2,1,2,10,13,12]": "fletchery"
+    },
     "why": "Three arrow racks each counted as a weapon rack (guardhouse 9) while a fletchery counts its rack once; two spare racks become archery targets.",
     "edits": [
-      {"pos": [6, 10, 7], "block": "minecraft:target"},
-      {"pos": [10, 1, 11], "block": "minecraft:target"}
+      {
+        "pos": [
+          6,
+          10,
+          7
+        ],
+        "block": "minecraft:target"
+      },
+      {
+        "pos": [
+          10,
+          1,
+          11
+        ],
+        "block": "minecraft:target"
+      }
     ]
   },
   "trek:village/taiga/houses/taiga_fletcher_1": {
-    "want": {"fletcher's tower [2,1,2,6,13,6]": "fletchery"},
+    "want": {
+      "fletcher's tower [2,1,2,6,13,6]": "fletchery"
+    },
     "why": "Four arrow racks read as a guardhouse (12); the ground-floor rack stays and the three upper ones become archery targets.",
     "edits": [
-      {"pos": [3, 5, 5], "block": "minecraft:target"},
-      {"pos": [2, 9, 6], "block": "minecraft:target"},
-      {"pos": [6, 9, 2], "block": "minecraft:target"}
+      {
+        "pos": [
+          3,
+          5,
+          5
+        ],
+        "block": "minecraft:target"
+      },
+      {
+        "pos": [
+          2,
+          9,
+          6
+        ],
+        "block": "minecraft:target"
+      },
+      {
+        "pos": [
+          6,
+          9,
+          2
+        ],
+        "block": "minecraft:target"
+      }
     ]
   },
   "trek:village/plains/houses/plains_weaponsmith_1": {
-    "want": {"shop [3,2,7,7,4,10]": "smithy"},
+    "want": {
+      "shop [3,2,7,7,4,10]": "smithy"
+    },
     "why": "The weaponsmith's shop held only the tinker station (a generic workshop); two steel anvils flank it, the forge itself stands outside.",
     "edits": [
-      {"pos": [3, 2, 9], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}},
-      {"pos": [7, 2, 9], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}}
+      {
+        "pos": [
+          3,
+          2,
+          9
+        ],
+        "block": "exile_tinkers:gunsmith_vise",
+        "props": {
+          "facing": "east"
+        }
+      },
+      {
+        "pos": [
+          7,
+          2,
+          9
+        ],
+        "block": "exile_tinkers:gunsmith_vise",
+        "props": {
+          "facing": "east"
+        }
+      }
     ]
   },
   "trek:village/taiga/houses/taiga_weaponsmith_1": {
-    "want": {"shop [4,2,7,8,5,10]": "smithy"},
+    "want": {
+      "shop [4,2,7,8,5,10]": "smithy"
+    },
     "why": "As the plains weaponsmith: two steel anvils beside the tinker station make the shop a smithy.",
     "edits": [
-      {"pos": [5, 2, 9], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}},
-      {"pos": [8, 2, 9], "block": "exile_tinkers:steel_anvil", "props": {"facing": "east"}}
+      {
+        "pos": [
+          5,
+          2,
+          9
+        ],
+        "block": "exile_tinkers:gunsmith_vise",
+        "props": {
+          "facing": "east"
+        }
+      },
+      {
+        "pos": [
+          8,
+          2,
+          9
+        ],
+        "block": "exile_tinkers:gunsmith_vise",
+        "props": {
+          "facing": "east"
+        }
+      }
     ]
   },
   "trek:village/swamp_vanilla/houses/swamp_cartographer_1": {
-    "want": {"chart room [1,4,1,7,13,4]": "map_room"},
+    "want": {
+      "chart room [1,4,1,7,13,4]": "map_room"
+    },
     "why": "The cartographer's bedless room with only a desk read as a weak study; a globe on the desk makes it a map room.",
     "edits": [
-      {"pos": [2, 8, 3], "block": "supplementaries:globe", "props": {"facing": "south"}}
+      {
+        "pos": [
+          2,
+          8,
+          3
+        ],
+        "block": "dustydecorations:globe",
+        "props": {
+          "facing": "south"
+        }
+      }
     ]
   },
   "trek:village/swamp/houses/swamp_cartographer_1": {
-    "want": {"chart room [2,4,4,6,7,10]": "map_room"},
+    "want": {
+      "chart room [2,4,4,6,7,10]": "map_room"
+    },
     "why": "The cartographer's ground floor (desk, chests, no bed) read as a weak study; a globe on the desk makes it a map room.",
     "edits": [
-      {"pos": [4, 5, 7], "block": "supplementaries:globe", "props": {"facing": "south"}}
+      {
+        "pos": [
+          4,
+          5,
+          7
+        ],
+        "block": "dustydecorations:globe",
+        "props": {
+          "facing": "south"
+        }
+      }
+    ]
+  },
+  "trek:village/plains/houses/plains_tannery_1": {
+    "want": {
+      "tannery [2,2,2,8,5,10]": "tannery"
+    },
+    "why": "The tanner's room held only the soaking cauldron (read as an apothecary); an oak drying rack beside it makes it a tannery.",
+    "edits": [
+      {
+        "pos": [
+          7,
+          2,
+          2
+        ],
+        "block": "twilightforest:oak_drying_rack",
+        "props": {
+          "facing": "south"
+        }
+      }
+    ]
+  },
+  "trek:village/snowy/houses/snowy_tannery_1": {
+    "want": {
+      "tannery [2,1,3,4,3,6]": "tannery"
+    },
+    "why": "As the plains tannery: a spruce drying rack beside the cauldron.",
+    "edits": [
+      {
+        "pos": [
+          3,
+          1,
+          3
+        ],
+        "block": "twilightforest:spruce_drying_rack",
+        "props": {
+          "facing": "south"
+        }
+      }
+    ]
+  },
+  "trek:village/cherry/houses/cherry_tannery_1": {
+    "want": {
+      "tannery [3,1,3,7,4,11]": "tannery"
+    },
+    "why": "The cherry tanner's house had no tanning fixture at all (a storehouse); a cherry drying rack and a hide sack in the back corner.",
+    "edits": [
+      {
+        "pos": [
+          7,
+          1,
+          3
+        ],
+        "block": "twilightforest:cherry_drying_rack",
+        "props": {
+          "facing": "west"
+        }
+      },
+      {
+        "pos": [
+          7,
+          1,
+          4
+        ],
+        "block": "exile_core:hide_sack"
+      }
+    ]
+  },
+  "trek:village/plains/houses/plains_church_1": {
+    "want": {
+      "nave [3,1,3,14,7,6]": "chapel"
+    },
+    "why": "The church nave read as an apothecary from the cleric's brewing stands; a shrine altar at the candle-lit east end makes it a chapel.",
+    "edits": [
+      {
+        "pos": [
+          14,
+          2,
+          5
+        ],
+        "block": "exile_core:shrine_altar"
+      }
+    ]
+  },
+  "trek:village/taiga/houses/taiga_church_1": {
+    "want": {
+      "nave [2,1,2,13,8,5]": "chapel"
+    },
+    "why": "As the plains church: a shrine altar before the chancel's brewing stand.",
+    "edits": [
+      {
+        "pos": [
+          12,
+          2,
+          4
+        ],
+        "block": "exile_core:shrine_altar"
+      }
+    ]
+  },
+  "trek:village/savanna/houses/savanna_temple_1": {
+    "want": {
+      "temple [7,4,4,15,12,12]": "chapel"
+    },
+    "why": "The round temple (a ring of stair pews round the cleric's brewing stand) read as an apothecary; a shrine altar beside the stand. Its act-2 gold blocks become honeycomb blocks (same yellow, act 0), as act_leaks.py does elsewhere.",
+    "edits": [
+      {
+        "pos": [
+          12,
+          4,
+          8
+        ],
+        "block": "exile_core:shrine_altar"
+      },
+      {
+        "pos": [
+          11,
+          12,
+          8
+        ],
+        "block": "minecraft:honeycomb_block"
+      }
+    ]
+  },
+  "trek:village/snowy/houses/snowy_temple_1": {
+    "want": {
+      "nave [2,1,2,22,15,12]": "chapel"
+    },
+    "why": "The great snowy temple (44 pews) read as an apothecary from its one brewing stand; a shrine altar on the apse dais beside it. Its act-2 gold blocks become honeycomb blocks (same yellow, act 0), as act_leaks.py does elsewhere.",
+    "edits": [
+      {
+        "pos": [
+          20,
+          3,
+          6
+        ],
+        "block": "exile_core:shrine_altar"
+      },
+      {
+        "pos": [
+          14,
+          17,
+          6
+        ],
+        "block": "minecraft:honeycomb_block"
+      },
+      {
+        "pos": [
+          14,
+          17,
+          8
+        ],
+        "block": "minecraft:honeycomb_block"
+      }
+    ]
+  },
+  "trek:village/desert/houses/desert_temple_1": {
+    "want": {
+      "temple [2,1,1,8,3,3]": "chapel"
+    },
+    "why": "The desert temple's hall (four pews, the brewing stand at the end) gets a shrine altar beside the stand.",
+    "edits": [
+      {
+        "pos": [
+          7,
+          2,
+          2
+        ],
+        "block": "exile_core:shrine_altar"
+      }
+    ]
+  },
+  "trek:village/swamp_vanilla/houses/swamp_temple_1": {
+    "want": {
+      "temple [2,3,2,7,10,4]": "chapel"
+    },
+    "why": "As the desert temple: a shrine altar beside the brewing stand at the end of the pews.",
+    "edits": [
+      {
+        "pos": [
+          6,
+          3,
+          3
+        ],
+        "block": "exile_core:shrine_altar"
+      }
+    ]
+  },
+  "trek:village/plains/houses/plains_cartographer_1": {
+    "want": {
+      "chart room [3,1,3,7,4,5]": "map_room"
+    },
+    "why": "The cartographer's ground floor (shelves, seats, no bed; beds and desks are upstairs) gets a globe and reads as a map room.",
+    "edits": [
+      {
+        "pos": [
+          3,
+          1,
+          3
+        ],
+        "block": "dustydecorations:globe",
+        "props": {
+          "facing": "south"
+        }
+      }
+    ]
+  },
+  "trek:village/taiga/houses/taiga_cartographer_1": {
+    "want": {
+      "chart room [4,1,3,8,5,5]": "map_room"
+    },
+    "why": "The cartographer's bedless ground floor (seats and a chest) gets a globe and reads as a map room.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          3
+        ],
+        "block": "dustydecorations:globe",
+        "props": {
+          "facing": "south"
+        }
+      }
+    ]
+  },
+  "trek:village/taiga/houses/taiga_library_1": {
+    "want": {
+      "book loft [3,4,4,5,6,9]": "library"
+    },
+    "why": "The library's loft held five bookshelves, one short of a library (a storehouse); a sixth beside the chest.",
+    "edits": [
+      {
+        "pos": [
+          5,
+          5,
+          7
+        ],
+        "block": "minecraft:bookshelf"
+      }
+    ]
+  },
+  "trek:village/swamp/houses/swamp_library_1": {
+    "want": {
+      "book loft [7,11,7,9,14,9]": "library"
+    },
+    "why": "The library's upper loft held four bookshelves and a chest (a storehouse); two more make it a library.",
+    "edits": [
+      {
+        "pos": [
+          9,
+          11,
+          7
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          7,
+          12,
+          8
+        ],
+        "block": "minecraft:bookshelf"
+      }
+    ]
+  },
+  "trek:village/swamp_vanilla/houses/swamp_shepherd_1": {
+    "want": {
+      "wool room [2,5,3,4,11,5]": "weaving_room"
+    },
+    "why": "The shepherd's loom room read as a prayer hall from its five wool carpets; a dark oak work table rules that out and it reads as a weaving room.",
+    "edits": [
+      {
+        "pos": [
+          2,
+          5,
+          5
+        ],
+        "block": "handcrafted:dark_oak_table"
+      }
+    ]
+  },
+  "trek:village/snowy/houses/snowy_weaponsmith_1": {
+    "want": {
+      "forge [3,2,3,10,6,13]": "smithy"
+    },
+    "why": "The weaponsmith's forge held a blast furnace and a tinker station but no anvil (a smeltery); two steel anvils along the forge wall make it a smithy, as the plains and taiga weaponsmiths.",
+    "edits": [
+      {
+        "pos": [
+          10,
+          2,
+          9
+        ],
+        "block": "exile_tinkers:gunsmith_vise",
+        "props": {
+          "facing": "east"
+        }
+      },
+      {
+        "pos": [
+          10,
+          2,
+          5
+        ],
+        "block": "exile_tinkers:gunsmith_vise",
+        "props": {
+          "facing": "east"
+        }
+      }
+    ]
+  },
+  "trek:overworld/rare/cottage_island": {
+    "want": {
+      "book nook [29,11,29,32,13,31]": "library"
+    },
+    "why": "The cottage's upstairs book nook held five bookshelves, one short of a library (a storehouse); a sixth in the corner.",
+    "edits": [
+      {
+        "pos": [
+          32,
+          11,
+          30
+        ],
+        "block": "minecraft:bookshelf"
+      }
     ]
   }
 }

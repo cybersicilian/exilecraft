@@ -269,5 +269,181 @@
     }
    }
   ]
+ },
+ "smallmosque": {
+  "want": {
+   "prayer hall [1,2,5,12,8,12]": "prayer_hall"
+  },
+  "why": "The small mosque (tag mosque): its carpeted hall read as a Library because twelve bookshelves stood in its pillar niches; set in the fancy mud brick that already frames them, the hall reads as the Prayer Hall (rugs, no altar, no shelves).",
+  "edits": [
+   {
+    "file": "a_3",
+    "pos": [
+     1,
+     2,
+     6
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     1,
+     3,
+     6
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     4,
+     2,
+     5
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     4,
+     3,
+     5
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     9,
+     2,
+     5
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     9,
+     2,
+     12
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     9,
+     3,
+     5
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     9,
+     3,
+     12
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     12,
+     2,
+     6
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     12,
+     2,
+     11
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     12,
+     3,
+     6
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   },
+   {
+    "file": "a_3",
+    "pos": [
+     12,
+     3,
+     11
+    ],
+    "block": "chipped:fancy_mud_bricks"
+   }
+  ]
+ },
+ "barrackssmall": {
+  "want": {
+   "bunk room [9,1,6,12,3,9]": "bedroom"
+  },
+  "why": "The small barracks (tags training, patrol): a weapon rack and an armour rack in the bunk room's south corners and a third bunk between them. Alone it holds two beds (Bedroom); with its barrackssmall_a_bed0/1 sub-buildings laid over it (they swap the white bed for straw bunks and add one) it holds three and reads as a Barracks, checked by hand since room_fit judges a blueprint's own stages only.",
+  "edits": [
+   {
+    "file": "a_4",
+    "pos": [
+     12,
+     1,
+     8
+    ],
+    "block": "exile_core:weapon_rack",
+    "props": {
+     "facing": "west"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     9,
+     1,
+     8
+    ],
+    "block": "exile_core:armour_rack",
+    "props": {
+     "facing": "east"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     11,
+     1,
+     8
+    ],
+    "block": "minecraft:white_bed",
+    "props": {
+     "facing": "east",
+     "part": "head",
+     "occupied": "false"
+    }
+   },
+   {
+    "file": "a_4",
+    "pos": [
+     10,
+     1,
+     8
+    ],
+    "block": "minecraft:white_bed",
+    "props": {
+     "facing": "east",
+     "part": "foot",
+     "occupied": "false"
+    }
+   }
+  ]
  }
 }

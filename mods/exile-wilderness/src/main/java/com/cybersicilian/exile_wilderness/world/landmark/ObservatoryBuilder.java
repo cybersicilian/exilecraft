@@ -158,7 +158,7 @@ final class ObservatoryBuilder {
         pl.furnish(DecorStyles.SCHOLAR, "books", -4, 2, 1, null, rnd);
         pl.decor(DecorStyles.SCHOLAR, "lamp_table", -3, 0, 2, null, rnd,
                 Blocks.CANDLE.defaultBlockState().setValue(BlockStateProperties.CANDLES, 1 + rnd.nextInt(3)));
-        pl.set(2, 0, 3, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
+        pl.set(2, 0, 3, Placer.modBlock("exile_core:drawing_bench", Blocks.BARREL)); // the chart table (#3215)
         pl.furnish(DecorStyles.SCHOLAR, "chair", 2, 0, 2, Direction.SOUTH, rnd);
         pl.furnish(DecorStyles.SCHOLAR, "instrument", 1, 0, 3, Direction.NORTH, rnd);
         pl.furnish(DecorStyles.SCHOLAR, "rug", 0, 0, 0, null, rnd);

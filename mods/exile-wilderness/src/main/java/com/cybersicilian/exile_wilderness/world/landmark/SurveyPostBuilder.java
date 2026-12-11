@@ -75,7 +75,7 @@ final class SurveyPostBuilder {
         }
         // The chart table and its cold candle, the note, the barrel.
         int tx = -fell;
-        pl.set(tx, 0, -1, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
+        pl.set(tx, 0, -1, Placer.modBlock("exile_core:drawing_bench", Blocks.BARREL)); // the surveyor's chart table (#3215)
         pl.furnish(DecorStyles.RUSTIC, "chair", tx, 0, 0, Direction.NORTH, rnd);
         pl.set(tx, 1, -1, Blocks.CANDLE.defaultBlockState());
         Ruin.lectern(pl, 0, 0, -1, Direction.SOUTH, WaysideLore.surveyNote(piece, RandomSource.create(piece.seed)));

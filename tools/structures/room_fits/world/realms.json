@@ -1,0 +1,424 @@
+{
+  "_note": "Realms-family world structures (alexscaves, deeperdarker, iceandfire, aquamirae, aether, eternalnether, neovitae, ars_additions) fitted to the room each plainly is (#3198, docs/rooms.md). Overrides live in datapacks/exile-world/data/<ns>/structure/.",
+  "iceandfire:village/desert_scriber_1": {
+    "want": {
+      "scriptorium [1,1,1,5,4,15]": "study"
+    },
+    "why": "The scriber's house: a lectern and a podium among his hoard read only weakly as a Study; a birch desk (the house's birch trim) beside the lectern makes it one.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          9
+        ],
+        "block": "handcrafted:birch_desk",
+        "props": {
+          "color": "none",
+          "facing": "west",
+          "waterlogged": "false"
+        }
+      }
+    ]
+  },
+  "iceandfire:village/savanna_scriber_1": {
+    "want": {
+      "scriptorium [5,4,1,8,8,4]": "study"
+    },
+    "why": "The scriber's raised acacia room: lectern and podium only; an acacia desk beside the lectern makes it a sure Study.",
+    "edits": [
+      {
+        "pos": [
+          6,
+          4,
+          1
+        ],
+        "block": "handcrafted:acacia_desk",
+        "props": {
+          "color": "none",
+          "facing": "south",
+          "waterlogged": "false"
+        }
+      }
+    ]
+  },
+  "iceandfire:village/snowy_scriber_1": {
+    "want": {
+      "scriptorium [2,1,1,7,5,6]": "study"
+    },
+    "why": "The snowy scriber's hut (spruce doors): lectern and podium only; a spruce desk beside the lectern makes it a sure Study.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          6
+        ],
+        "block": "handcrafted:spruce_desk",
+        "props": {
+          "color": "none",
+          "facing": "north",
+          "waterlogged": "false"
+        }
+      }
+    ]
+  },
+  "iceandfire:village/taiga_scriber_1": {
+    "want": {
+      "lecture room [2,1,2,11,9,6]": "study"
+    },
+    "why": "The taiga scriber's hall: pews face a lectern; a spruce desk (the house's spruce) beside the lectern makes it a sure Study.",
+    "edits": [
+      {
+        "pos": [
+          9,
+          1,
+          3
+        ],
+        "block": "handcrafted:spruce_desk",
+        "props": {
+          "color": "none",
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      }
+    ]
+  },
+  "alexscaves:forlorn_hut_2": {
+    "want": {
+      "shrine [2,1,2,7,5,7]": "shrine"
+    },
+    "why": "A forlorn hut's candle shrine round a skull: candles alone leave it unsure; a shrine altar in place of the weed among the candles.",
+    "edits": [
+      {
+        "pos": [
+          5,
+          1,
+          6
+        ],
+        "block": "exile_core:shrine_altar"
+      }
+    ]
+  },
+  "alexscaves:forlorn_hut_3": {
+    "want": {
+      "shrine [1,1,2,7,3,8]": "shrine"
+    },
+    "why": "A forlorn hut's candle shrine to its idol: a shrine altar before the idol makes it a sure Shrine.",
+    "edits": [
+      {
+        "pos": [
+          4,
+          1,
+          6
+        ],
+        "block": "exile_core:shrine_altar"
+      }
+    ]
+  },
+  "ars_additions:nexus_tower/purple": {
+    "want": {
+      "mage's study [6,16,6,12,22,12]": "study"
+    },
+    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it the Study it is.",
+    "edits": [
+      {
+        "pos": [
+          12,
+          16,
+          7
+        ],
+        "block": "minecraft:lectern",
+        "props": {
+          "facing": "west",
+          "has_book": "false",
+          "powered": "false"
+        }
+      },
+      {
+        "pos": [
+          6,
+          16,
+          7
+        ],
+        "block": "minecraft:lectern",
+        "props": {
+          "facing": "east",
+          "has_book": "false",
+          "powered": "false"
+        }
+      }
+    ]
+  },
+  "ars_additions:nexus_tower/green": {
+    "want": {
+      "mage's study [6,16,6,12,22,12]": "study"
+    },
+    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it the Study it is.",
+    "edits": [
+      {
+        "pos": [
+          12,
+          16,
+          7
+        ],
+        "block": "minecraft:lectern",
+        "props": {
+          "facing": "west",
+          "has_book": "false",
+          "powered": "false"
+        }
+      },
+      {
+        "pos": [
+          6,
+          16,
+          7
+        ],
+        "block": "minecraft:lectern",
+        "props": {
+          "facing": "east",
+          "has_book": "false",
+          "powered": "false"
+        }
+      }
+    ]
+  },
+  "ars_additions:nexus_tower/blue": {
+    "want": {
+      "mage's study [6,16,6,12,22,12]": "study"
+    },
+    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it the Study it is.",
+    "edits": [
+      {
+        "pos": [
+          12,
+          16,
+          7
+        ],
+        "block": "minecraft:lectern",
+        "props": {
+          "facing": "west",
+          "has_book": "false",
+          "powered": "false"
+        }
+      },
+      {
+        "pos": [
+          6,
+          16,
+          7
+        ],
+        "block": "minecraft:lectern",
+        "props": {
+          "facing": "east",
+          "has_book": "false",
+          "powered": "false"
+        }
+      }
+    ]
+  },
+  "ars_additions:nexus_tower/red": {
+    "want": {
+      "mage's study [6,16,6,12,22,12]": "study"
+    },
+    "why": "The nexus tower's top room is a mage's study (scribe's table, alteration table, scryer's oculus), but Ars stations count as nothing and its rune carpet read as a Prayer Hall; a lectern either side of the room makes it the Study it is.",
+    "edits": [
+      {
+        "pos": [
+          12,
+          16,
+          7
+        ],
+        "block": "minecraft:lectern",
+        "props": {
+          "facing": "west",
+          "has_book": "false",
+          "powered": "false"
+        }
+      },
+      {
+        "pos": [
+          6,
+          16,
+          7
+        ],
+        "block": "minecraft:lectern",
+        "props": {
+          "facing": "east",
+          "has_book": "false",
+          "powered": "false"
+        }
+      }
+    ]
+  },
+  "ars_additions:arcane_library": {
+    "want": {
+      "lower hall [1,2,30,15,7,46]": "library",
+      "gallery [1,9,30,15,12,70]": "library"
+    },
+    "why": "The ruined arcane library: its two reading halls held candles but no shelves (its bookshelves stand in side alcoves the halls don't reach), so they read as Shrines; pairs of bookshelves against the walls make them Libraries.",
+    "edits": [
+      {
+        "pos": [
+          13,
+          2,
+          30
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          13,
+          3,
+          30
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          5,
+          2,
+          34
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          5,
+          3,
+          34
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          11,
+          2,
+          35
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          11,
+          3,
+          35
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          4,
+          2,
+          39
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          4,
+          3,
+          39
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          3,
+          2,
+          42
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          3,
+          3,
+          42
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          12,
+          9,
+          31
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          12,
+          10,
+          31
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          4,
+          10,
+          39
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          4,
+          11,
+          39
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          2,
+          9,
+          44
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          2,
+          10,
+          44
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          2,
+          11,
+          56
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          2,
+          12,
+          56
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          5,
+          9,
+          62
+        ],
+        "block": "minecraft:bookshelf"
+      },
+      {
+        "pos": [
+          5,
+          10,
+          62
+        ],
+        "block": "minecraft:bookshelf"
+      }
+    ]
+  }
+}

@@ -1012,5 +1012,151 @@
     }
    }
   ]
+ },
+ "nova_structures:tavern/tavern_house_snowy": {
+  "want": {
+   "taproom [5,1,3,14,9,16]": "tavern"
+  },
+  "why": "The snowy tavern's taproom round its hearth: the stair bar with the bell read as nothing, so the hay stall's bales made it a Farmhouse; the bar is bar counters.",
+  "edits": [
+   {
+    "pos": [
+     5,
+     1,
+     14
+    ],
+    "block": "brewery:bar_counter",
+    "props": {
+     "facing": "north",
+     "type": "middle"
+    }
+   },
+   {
+    "pos": [
+     6,
+     1,
+     14
+    ],
+    "block": "brewery:bar_counter",
+    "props": {
+     "facing": "north",
+     "type": "middle"
+    }
+   },
+   {
+    "pos": [
+     8,
+     1,
+     14
+    ],
+    "block": "brewery:bar_counter",
+    "props": {
+     "facing": "north",
+     "type": "middle"
+    }
+   },
+   {
+    "pos": [
+     9,
+     1,
+     14
+    ],
+    "block": "brewery:bar_counter",
+    "props": {
+     "facing": "north",
+     "type": "middle"
+    }
+   }
+  ]
+ },
+ "nova_structures:tavern/tavern_house_cherry": {
+  "want": {
+   "taproom [4,1,3,13,4,13]": "tavern"
+  },
+  "why": "The cherry tavern's taproom never closed: its porch doorway had no door, so the room ran outdoors; a cherry door closes it (the porch is not the piece's join face, which is the jigsaw at x 0), and the stair bar with the bell is bar counters.",
+  "edits": [
+   {
+    "pos": [
+     4,
+     3,
+     10
+    ],
+    "block": "minecraft:cherry_door",
+    "props": {
+     "facing": "east",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "lower"
+    }
+   },
+   {
+    "pos": [
+     4,
+     4,
+     10
+    ],
+    "block": "minecraft:cherry_door",
+    "props": {
+     "facing": "east",
+     "hinge": "left",
+     "open": "false",
+     "powered": "false",
+     "half": "upper"
+    }
+   },
+   {
+    "pos": [
+     8,
+     2,
+     9
+    ],
+    "block": "brewery:bar_counter",
+    "props": {
+     "facing": "south",
+     "type": "middle"
+    }
+   },
+   {
+    "pos": [
+     9,
+     2,
+     9
+    ],
+    "block": "brewery:bar_counter",
+    "props": {
+     "facing": "south",
+     "type": "middle"
+    }
+   },
+   {
+    "pos": [
+     10,
+     2,
+     9
+    ],
+    "block": "brewery:bar_counter",
+    "props": {
+     "facing": "south",
+     "type": "middle"
+    }
+   }
+  ]
+ },
+ "nova_structures:remnant/classic_village/church_1": {
+  "want": {
+   "nave [2,2,1,8,5,3]": "shrine"
+  },
+  "why": "The abandoned village's church stood stripped; a Shrine Altar on its raised east end makes it a Shrine again (too small for the four seats of a Chapel).",
+  "edits": [
+   {
+    "pos": [
+     8,
+     3,
+     2
+    ],
+    "block": "exile_core:shrine_altar"
+   }
+  ]
  }
 }

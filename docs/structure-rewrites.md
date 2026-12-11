@@ -47,7 +47,7 @@ leaves the piece's box, and fills the floor under ground cells that would stand 
 | any other furnace | a cooking corner: the stove and a prep table | the stove |
 | `minecraft:brewing_stand` | the apothecary: the Alchemy bench and a cauldron | the bench |
 | `minecraft:smoker` | a kitchen counter around Let's Do Smoker's smoking station, folding in its neighbours; else the station and a cook's table | the smoking station |
-| anvils, `minecraft:smithing_table` | — | `exile_tinkers:steel_anvil` |
+| anvils, `minecraft:smithing_table` | — | `tconstruct:tinkers_anvil` (stations.json) |
 | `minecraft:grindstone` | — | the Tinker Station (a stump without Tinkers) |
 | `minecraft:fletching_table` | — | `exile_core:arrow_rack` |
 | `minecraft:stonecutter`, `minecraft:loom` | — | Chipped's mason table, loom table |

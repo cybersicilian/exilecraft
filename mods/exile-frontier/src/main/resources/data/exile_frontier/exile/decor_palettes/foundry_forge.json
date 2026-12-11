@@ -2,7 +2,7 @@
   "_doc": "The labyrinth's working forge: Create and Tinkers' ironwork, boilers, gears, catwalk and scrap, lit warm (#1198, #602).",
   "vars": {"wood": "dark_oak"},
   "roles": {
-    "anvil": ["tconstruct:tinkers_anvil", {"block": "minecraft:damaged_anvil", "fallback": true}],
+    "anvil": ["tconstruct:tinkers_anvil", {"block": "exile_core:bench_vise", "fallback": true}],
     "barrel": [{"block": "minecraft:barrel", "weight": 3}, "dustydecorations:potato_barrel", "dustydecorations:salmon_barrel", "dustydecorations:empty_barrel", {"block": "minecraft:barrel", "fallback": true}],
     "bell": [{"block": "supplementaries:cracked_bell", "state": {"attachment": "ceiling"}}, {"block": "goety:hook_bell", "state": {"attachment": "ceiling"}}, {"block": "minecraft:bell", "state": {"attachment": "ceiling"}, "fallback": true}],
     "bunk": [{"block": "minecraft:gray_bed", "fallback": true}],
@@ -17,7 +17,7 @@
     "damp": [{"block": "minecraft:moss_carpet", "weight": 4}, "minecraft:brown_mushroom", {"block": "minecraft:moss_carpet", "fallback": true}],
     "desk": ["handcrafted:{wood}_desk", "handcrafted:{wood}_counter", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
     "gauge": ["create:copper_valve_handle", "tconstruct:copper_gauge", "tconstruct:obsidian_gauge", {"block": "create:placard", "state": {"face": "wall"}}, {"block": "minecraft:lever", "state": {"face": "wall"}, "fallback": true}],
-    "gear": [{"block": "create:cogwheel", "weight": 2, "state": {"axis": "y"}}, {"block": "dndecor:black_cogwheel", "state": {"axis": "y"}}, {"block": "dndecor:black_industrial_cogwheel", "state": {"axis": "y"}}, {"block": "bits_n_bobs:small_flanged_cogwheel", "state": {"axis": "y"}}, {"block": "minecraft:grindstone", "state": {"face": "floor"}, "fallback": true}],
+    "gear": [{"block": "create:cogwheel", "weight": 2, "state": {"axis": "y"}}, {"block": "dndecor:black_cogwheel", "state": {"axis": "y"}}, {"block": "dndecor:black_industrial_cogwheel", "state": {"axis": "y"}}, {"block": "bits_n_bobs:small_flanged_cogwheel", "state": {"axis": "y"}}, {"block": "exile_core:crank_stamp_mill", "state": {"face": "floor"}, "fallback": true}],
     "hook": [{"block": "minecraft:chain", "weight": 2, "state": {"axis": "y"}}, {"block": "mcwlights:copper_chain", "state": {"axis": "y"}}, "supplementaries:rope", {"block": "minecraft:chain", "state": {"axis": "y"}, "fallback": true}],
     "instrument": [{"block": "create:desk_bell", "state": {"facing": "up"}},{"block": "supplementaries:hourglass", "state": {"facing": "up"}}, {"block": "minecraft:candle", "state": {"candles": "1", "lit": "true"}, "fallback": true}],
     "ladle": [{"block": "exile_frontier:casting_ladle", "weight": 3}, {"block": "minecraft:lantern", "state": {"hanging": "true"}, "fallback": true}],

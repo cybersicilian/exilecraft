@@ -42,9 +42,9 @@ MAX_VOLUME, MIN_VOLUME = 4096, 24
 REWRITE = {
     "minecraft:crafting_table": "exile_core:oak_crafting_stump", "minecraft:furnace": "farmersdelight:stove",
     "minecraft:blast_furnace": "exile_core:blast_furnace", "minecraft:smoker": "smoker:smoking_station",
-    "minecraft:brewing_stand": "exile_core:alchemy_bench", "minecraft:anvil": "exile_tinkers:steel_anvil",
-    "minecraft:chipped_anvil": "exile_tinkers:steel_anvil", "minecraft:damaged_anvil": "exile_tinkers:steel_anvil",
-    "minecraft:smithing_table": "exile_tinkers:steel_anvil", "minecraft:grindstone": "tconstruct:tinker_station",
+    "minecraft:brewing_stand": "exile_core:alchemy_bench", "minecraft:anvil": "tconstruct:tinkers_anvil",
+    "minecraft:chipped_anvil": "tconstruct:tinkers_anvil", "minecraft:damaged_anvil": "tconstruct:tinkers_anvil",
+    "minecraft:smithing_table": "tconstruct:tinkers_anvil", "minecraft:grindstone": "tconstruct:tinker_station",
     "minecraft:fletching_table": "exile_core:arrow_rack", "minecraft:stonecutter": "chipped:mason_table",
     "minecraft:loom": "chipped:loom_table", "minecraft:cartography_table": "handcrafted:oak_desk",
     "minecraft:enchanting_table": "exile_core:arcana_bench", "minecraft:cauldron": "exile_core:cauldron",
