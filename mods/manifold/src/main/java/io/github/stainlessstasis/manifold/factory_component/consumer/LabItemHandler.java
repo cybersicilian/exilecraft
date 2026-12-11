@@ -1,5 +1,7 @@
 package io.github.stainlessstasis.manifold.factory_component.consumer;
 
+import io.github.stainlessstasis.manifold.adapter.EdgeFlows;
+import io.github.stainlessstasis.manifold.adapter.Flow;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.world.item.ItemStack;
@@ -9,20 +11,26 @@ import org.jetbrains.annotations.NotNull;
 import java.util.function.Supplier;
 
 /**
- * The lab's item edge (#1145): one insert-only slot as {@code Capabilities.ItemHandler.BLOCK}, so a Create funnel, a
- * chute or a hopper at the end of a kit line feeds the lab before the engine's own lanes and containers exist (the lab
- * is Act 1; containers are Act 6). It takes, one payload per item, only what the lab's consumer accepts: kits some
- * queued technology costs, while its buffer has room. Nothing comes back out. Stacks with components are refused, as
- * at the container. It is not an adapter edge (#1144): a replayed line gives only into containers, so a foreign kit
- * line feeds the lab while it runs loaded, and kits banked in the research wait for it (#1145).
+ * The lab's item edge (#1145, #3257): one insert-only slot as {@code Capabilities.ItemHandler.BLOCK}, so a Create
+ * funnel, a chute or a hopper at the end of a kit line feeds the lab before the engine's own lanes and containers exist
+ * (the lab is Act 1; containers are Act 6). It takes, one payload per item, only what the lab's consumer accepts: kits
+ * some queued technology costs, while its buffer has room. Nothing comes back out. Stacks with components are refused,
+ * as at the container. Kits that actually enter are reported to {@link EdgeFlows}, so an adapted line that takes inputs
+ * from the engine can replay into the lab while unloaded (#3257).
  */
 public final class LabItemHandler implements IItemHandler {
     private final Supplier<Consumer> lab;
     private final Runnable changed;
+    private final EdgeFlows flows;
 
     public LabItemHandler(Supplier<Consumer> lab, Runnable changed) {
+        this(lab, changed, EdgeFlows.NONE);
+    }
+
+    public LabItemHandler(Supplier<Consumer> lab, Runnable changed, EdgeFlows flows) {
         this.lab = lab;
         this.changed = changed;
+        this.flows = flows == null ? EdgeFlows.NONE : flows;
     }
 
     @Override
@@ -49,7 +57,10 @@ public final class LabItemHandler implements IItemHandler {
                 consumer.accept(kit);
                 moved++;
             }
-            if (moved > 0) changed.run();
+            if (moved > 0) {
+                changed.run();
+                flows.crossed(Flow.Kind.ITEM, kit.itemId(), moved, true);
+            }
         }
         return moved == 0 ? stack : stack.copyWithCount(stack.getCount() - moved);
     }

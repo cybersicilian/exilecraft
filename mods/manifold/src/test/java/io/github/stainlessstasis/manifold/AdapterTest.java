@@ -260,4 +260,46 @@ class AdapterTest {
             }
         }
     }
+
+    @Test
+    void aKitLineIntoALabReplaysUnloadedAndStopsWhenInputsRunOut() {
+        FactoryNetwork network = FactoryNetwork.create();
+        GlobalPos inPos = at(0, 0), labPos = at(3, 0), soloLabPos = at(32, 0);
+        Container plates = container(network, inPos);
+        plates.put(IRON_INGOT, 200);
+        network.getOrCreateConsumer(labPos, () -> new io.github.stainlessstasis.manifold.factory_component.consumer.Consumer(4, 20, true));
+        network.getOrCreateConsumer(soloLabPos, () -> new io.github.stainlessstasis.manifold.factory_component.consumer.Consumer(4, 20, true));
+        int[] fed = {0};
+        boolean[] wants = {true};
+        ForeignLines adapters = network.getAdapters();
+        adapters.setLabResearch(kit -> wants[0] && kit.equals(CLAY_BALL), (kit, n) -> {
+            if (kit.equals(CLAY_BALL)) fed[0] += n;
+        });
+
+        // A minute loaded: 1 plate out of container and 1 kit into lab every 10 ticks; solo lab takes nothing from the engine.
+        for (long tick = 1; tick <= 1_200; tick++) {
+            if (tick % 10 == 0) {
+                plates.take(IRON_INGOT, 1);
+                adapters.record(inPos, Flow.Kind.ITEM, IRON_INGOT, 1, false, tick);
+                adapters.record(labPos, Flow.Kind.ITEM, CLAY_BALL, 1, true, tick);
+                adapters.record(soloLabPos, Flow.Kind.ITEM, CLAY_BALL, 1, true, tick);
+            }
+            network.tickEngine(tick, NOWHERE, pos -> true);
+        }
+        assertEquals(80, plates.countOf(IRON_INGOT));
+
+        // Unloaded: the container->lab line replays at ~0.1/tick; the solo lab line cannot replay (no engine input).
+        for (long tick = 1_201; tick <= 1_800; tick++) network.tickEngine(tick, NOWHERE, NOWHERE);
+        assertEquals(1, adapters.replayingCount(), "only the line with an engine input replays (no duplication)");
+        assertTrue(fed[0] >= 55 && fed[0] <= 62, "replayed " + fed[0] + " kits in 600 ticks");
+
+        // Runs dry when the remaining 80 plates are spent.
+        for (long tick = 1_801; tick <= 2_400; tick++) network.tickEngine(tick, NOWHERE, NOWHERE);
+        assertEquals(0, plates.countOf(IRON_INGOT), "ran the input plates dry");
+        assertEquals(80, fed[0], "one kit per remaining plate and no more");
+
+        // Removing the lab removes its adapter edge.
+        network.removeConsumer(labPos);
+        assertEquals(2, adapters.edgeCount(), "lab edge removed on block removal");
+    }
 }

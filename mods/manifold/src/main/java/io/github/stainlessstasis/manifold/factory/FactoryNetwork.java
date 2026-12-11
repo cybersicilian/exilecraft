@@ -100,7 +100,7 @@ public class FactoryNetwork extends SavedData {
     private final Map<GlobalPos, Merger> mergers = new HashMap<>();
     private final Map<GlobalPos, Generator> generators = new HashMap<>();
     private final Map<GlobalPos, PowerProducer> powerProducers = new HashMap<>();
-    private final ForeignLines adapters = new ForeignLines(containers::get, this::setDirty, this::markForSave);
+    private final ForeignLines adapters = new ForeignLines(containers::get, consumers::get, this::setDirty, this::markForSave);
 
     private final Map<GlobalPos, GlobalPos> producerOutputPos = new HashMap<>();
     // keyed by lane UUID rather than GlobalPos since a lane isn't a single position
@@ -377,6 +377,7 @@ public class FactoryNetwork extends SavedData {
 
     public void removeConsumer(GlobalPos pos) {
         removeComponent(consumers, null, pos, null);
+        adapters.removeEdge(pos);
     }
 
     public void removeMachine(GlobalPos pos) {
