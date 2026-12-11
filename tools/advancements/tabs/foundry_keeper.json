@@ -538,6 +538,37 @@
         }
       ]
     },
+    "cloggrum": {
+      "pillar": "make",
+      "parent": "undergarden",
+      "icon": "undergarden:cloggrum_ingot",
+      "title": "Cloggrum",
+      "description": "Mine cloggrum ore in the Undergarden's stone and smelt it: the layer's iron, for its buckets, shields and Tinkers parts.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "undergarden:cloggrum_ingot",
+          "say": "A cloggrum ingot"
+        }
+      ],
+      "frame": "goal",
+      "required": false
+    },
+    "utherium": {
+      "pillar": "fight",
+      "parent": "undergarden",
+      "icon": "undergarden:utherium_crystal",
+      "title": "Utherium",
+      "description": "Mine utherium from the Undergarden's red veins. A utherium edge bites the rotspawn the smog breeds, and it corrupts as a catalyst.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "undergarden:utherium_crystal",
+          "say": "A utherium crystal"
+        }
+      ],
+      "required": false
+    },
     "route_heart": {
       "pillar": "fight",
       "required": true,

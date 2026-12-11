@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "parent": "exile_frontier:warden/deep_dark",
+  "display": {
+    "icon": {
+      "id": "the_sift:sonorous_deepslate"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.sift"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.sift.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "dimension": "the_sift:*"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

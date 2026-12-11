@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/route_twilight",
+  "display": {
+    "icon": {
+      "id": "twilightforest:naga_scale"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_naga"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_naga.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/naga"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_tw_metals"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

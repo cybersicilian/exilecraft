@@ -127,7 +127,7 @@ keeper: call gatling
 under: scorch
 under_food: under
 froststeel: under
-nether: scorch 4:obsidian
+nether: under 4:obsidian
 nether_food: nether
 fireproof: nether
 blaze: nether
@@ -138,16 +138,25 @@ netherite: foundry fortress
 apprentice: 3:novice blaze
 dark: nether
 fortress: nether
-twilight: froststeel
+twilight: scorch
+tw_metals: twilight
+naga: twilight tw_metals
+lich: naga
+cloggrum: under
+utherium: under
+catacombs: utherium froststeel
 rails: 4:steel 4:hv
 timetable: rails
 rail_town: timetable
 cobalt_up: cobalt
 kindled: netherite
 regent: kindled
-lens: twilight
+lens: cobalt
 orrery: lens
 [6]
+sift: echo
+siftite: sift
+far_zones: warden 5:lich
 gimbal: 5:orrery
 sample: cinderite
 richness: sample

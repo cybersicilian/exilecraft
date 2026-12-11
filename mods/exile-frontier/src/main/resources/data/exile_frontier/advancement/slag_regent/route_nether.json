@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:slag_regent/route_scorch",
+  "parent": "exile_frontier:slag_regent/route_under",
   "display": {
     "icon": {
       "id": "minecraft:obsidian"

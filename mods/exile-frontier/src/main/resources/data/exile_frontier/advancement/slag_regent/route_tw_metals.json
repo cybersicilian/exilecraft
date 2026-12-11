@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/route_twilight",
+  "display": {
+    "icon": {
+      "id": "twilightforest:ironwood_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_tw_metals"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_tw_metals.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/ironwood"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

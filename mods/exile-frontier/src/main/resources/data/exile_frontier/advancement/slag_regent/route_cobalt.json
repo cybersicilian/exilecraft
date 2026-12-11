@@ -26,9 +26,11 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:slag_regent/cobalt"
+          "exile_frontier:slag_regent/cobalt",
+          "exile_frontier:slag_regent/knightmetal",
+          "exile_frontier:slag_regent/fiery"
         ],
-        "any": false
+        "any": true
       }
     }
   },

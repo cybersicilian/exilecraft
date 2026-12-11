@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "parent": "exile_frontier:warden/sift",
+  "display": {
+    "icon": {
+      "id": "the_sift:charoite"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.charoite"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.charoite.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "the_sift:charoite",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

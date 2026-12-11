@@ -113,7 +113,7 @@
       "required": false,
       "icon": "twilightforest:twilight_oak_sapling",
       "title": "Endless dusk",
-      "description": "Ring a pool of water with flowers and throw in a diamond to open the way to the Twilight Forest, where it is always dusk.",
+      "description": "With the Keeper fallen, ring a pool of water with flowers and throw in a Scorchsteel ingot: the way opens to the Twilight Forest, where it is always dusk.",
       "criteria": [
         {
           "kind": "dimension",
@@ -129,7 +129,6 @@
       "pillar": "fight",
       "parent": "twilight",
       "frame": "challenge",
-      "hidden": true,
       "required": false,
       "icon": "twilightforest:naga_scale",
       "title": "The Naga",
@@ -355,7 +354,6 @@
       "pillar": "fight",
       "frame": "challenge",
       "required": false,
-      "hidden": true,
       "icon": "undergarden:forgotten_ingot",
       "title": "The Forgotten Guardian",
       "description": "In the catacombs under the Undergarden a Forgotten Guardian walks its rounds in old armour. Kill it.",
@@ -558,13 +556,126 @@
         }
       ]
     },
+    "ironwood": {
+      "pillar": "make",
+      "parent": "twilight",
+      "icon": "twilightforest:ironwood_ingot",
+      "title": "Ironwood and steeleaf",
+      "description": "Twilight's first metals: ironwood is smelted from liveroot and iron, steeleaf picked in its woods. Both become Tinkers materials.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "twilightforest:ironwood_ingot|twilightforest:steeleaf_ingot",
+          "say": "Ironwood or steeleaf"
+        }
+      ],
+      "any": true,
+      "required": false
+    },
+    "tf_lich": {
+      "pillar": "fight",
+      "parent": "naga",
+      "icon": "twilightforest:lich_trophy",
+      "title": "The Twilight Lich",
+      "description": "Once the Naga falls, the Lich's tower opens. Break its shields, then kill it. Its fall opens the swamp and the dark forest.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "twilightforest:lich",
+          "say": "Kill the Twilight Lich"
+        }
+      ],
+      "frame": "challenge",
+      "required": false
+    },
+    "knightmetal": {
+      "pillar": "fight",
+      "parent": "tf_lich",
+      "icon": "twilightforest:knightmetal_ingot",
+      "title": "Knightmetal",
+      "description": "Armour shards from the Knight Phantoms' stronghold cast into knightmetal: a Tinkers head that hits harder against armour.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "twilightforest:knightmetal_ingot",
+          "say": "A knightmetal ingot"
+        }
+      ],
+      "frame": "goal",
+      "required": false
+    },
+    "minoshroom": {
+      "pillar": "fight",
+      "parent": "tf_lich",
+      "icon": "twilightforest:minoshroom_trophy",
+      "title": "The Minoshroom",
+      "description": "The labyrinth under the swamp ends in the Minoshroom's hall. Kill it for its axe and the way on.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "twilightforest:minoshroom",
+          "say": "Kill the Minoshroom"
+        }
+      ],
+      "frame": "challenge",
+      "required": false
+    },
+    "hydra": {
+      "pillar": "fight",
+      "parent": "minoshroom",
+      "icon": "twilightforest:hydra_trophy",
+      "title": "The Hydra",
+      "description": "In the fire swamp the Hydra rises from its lair. Cut its heads, then kill it. Its blood makes fiery metal.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "twilightforest:hydra",
+          "say": "Kill the Hydra"
+        }
+      ],
+      "frame": "challenge",
+      "required": false
+    },
+    "fiery": {
+      "pillar": "make",
+      "parent": "hydra",
+      "icon": "twilightforest:fiery_ingot",
+      "title": "Fiery metal",
+      "description": "Fiery blood or tears and iron make a fiery ingot: a Tinkers material that sets what it hits alight.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "twilightforest:fiery_ingot",
+          "say": "A fiery ingot"
+        }
+      ],
+      "frame": "goal",
+      "required": false
+    },
+    "forgotten_ingot": {
+      "pillar": "make",
+      "parent": "forgotten_guardian",
+      "icon": "undergarden:forgotten_ingot",
+      "title": "The forgotten ingot",
+      "description": "The Forgotten Guardian drops the forgotten nugget: the catacombs' metal, the Undergarden's core.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "undergarden:forgotten_ingot|undergarden:forgotten_nugget",
+          "say": "Forgotten metal"
+        }
+      ],
+      "any": true,
+      "frame": "goal",
+      "required": false
+    },
     "route_scorch": {
       "pillar": "fight",
       "required": true,
       "icon": "exile_frontier:scorchsteel_ingot",
       "title": "Scorchsteel and the Crucible",
       "frame": "task",
-      "description": "Core step 1 of 24. Any one way does it: Scorchsteel (Heat and Storm).",
+      "description": "Core step 1 of 30. Any one way does it: Scorchsteel (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -579,7 +690,7 @@
       "icon": "undergarden:depthrock",
       "title": "Into the Undergarden",
       "frame": "task",
-      "description": "Core step 2 of 24. Any one way does it: The Undergarden (The Foundry Keeper).",
+      "description": "Core step 2 of 30. Any one way does it: The Undergarden (The Foundry Keeper).",
       "criteria": [
         {
           "kind": "advancement",
@@ -595,7 +706,7 @@
       "icon": "undergarden:gloomgourd_pie",
       "title": "Eat what grows below",
       "frame": "task",
-      "description": "Core step 3 of 24. Any one way does it: What grows below (The Foundry Keeper), Under the world (Foraging).",
+      "description": "Core step 3 of 30. Any one way does it: What grows below (The Foundry Keeper), Under the world (Foraging).",
       "criteria": [
         {
           "kind": "advancement",
@@ -611,7 +722,7 @@
       "icon": "undergarden:froststeel_ingot",
       "title": "Froststeel",
       "frame": "task",
-      "description": "Core step 4 of 24. Any one way does it: Froststeel (The Foundry Keeper).",
+      "description": "Core step 4 of 30. Any one way does it: Froststeel (The Foundry Keeper).",
       "criteria": [
         {
           "kind": "advancement",
@@ -621,13 +732,64 @@
       ],
       "parent": "route_under"
     },
+    "route_cloggrum": {
+      "pillar": "make",
+      "required": true,
+      "icon": "undergarden:cloggrum_ingot",
+      "title": "Cloggrum, the Undergarden's iron",
+      "frame": "task",
+      "description": "Core step 5 of 30. Any one way does it: Cloggrum (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/cloggrum",
+          "say": "Any way: Cloggrum"
+        }
+      ],
+      "parent": "route_under"
+    },
+    "route_utherium": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "undergarden:utherium_crystal",
+      "title": "Utherium against the rot",
+      "frame": "task",
+      "description": "Core step 6 of 30. Any one way does it: Utherium (The Foundry Keeper).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:foundry_keeper/utherium",
+          "say": "Any way: Utherium"
+        }
+      ],
+      "parent": "route_under"
+    },
+    "route_catacombs": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "undergarden:forgotten_ingot",
+      "title": "The catacombs: the Forgotten Guardian",
+      "frame": "challenge",
+      "description": "Core step 7 of 30. Any one way does it: The Forgotten Guardian (Heat and Storm), The forgotten ingot (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/forgotten_guardian|exile_frontier:slag_regent/forgotten_ingot",
+          "say": "Any way: The Forgotten Guardian / The f…"
+        }
+      ],
+      "parent": "route_utherium",
+      "after": [
+        "route_froststeel"
+      ]
+    },
     "route_nether": {
       "pillar": "explore",
       "required": true,
       "icon": "minecraft:obsidian",
       "title": "Into the Nether",
       "frame": "task",
-      "description": "Core step 5 of 24. Any one way does it: Into the Nether (Heat and Storm).",
+      "description": "Core step 8 of 30. Any one way does it: Into the Nether (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -635,7 +797,7 @@
           "say": "Any way: Into the Nether"
         }
       ],
-      "parent": "route_scorch",
+      "parent": "route_under",
       "after": [
         "exile_frontier:foundry_keeper/route_obsidian"
       ]
@@ -646,7 +808,7 @@
       "icon": "farmersdelight:nether_salad",
       "title": "Eat the Nether",
       "frame": "task",
-      "description": "Core step 6 of 24. Any one way does it: Eating the Nether (Heat and Storm).",
+      "description": "Core step 9 of 30. Any one way does it: Eating the Nether (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -662,7 +824,7 @@
       "icon": "minecraft:crimson_planks",
       "title": "Wood that won't burn",
       "frame": "task",
-      "description": "Core step 7 of 24. Any one way does it: Wood that won't burn (Heat and Storm).",
+      "description": "Core step 10 of 30. Any one way does it: Wood that won't burn (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -678,7 +840,7 @@
       "icon": "create:blaze_cake",
       "title": "Blazing",
       "frame": "task",
-      "description": "Core step 8 of 24. Any one way does it: Blazing (Heat and Storm).",
+      "description": "Core step 11 of 30. Any one way does it: Blazing (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -694,7 +856,7 @@
       "icon": "tconstruct:foundry_controller",
       "title": "Tinkers foundry",
       "frame": "task",
-      "description": "Core step 9 of 24. Any one way does it: A hotter foundry (Heat and Storm).",
+      "description": "Core step 12 of 30. Any one way does it: A hotter foundry (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -711,14 +873,14 @@
       "pillar": "fight",
       "required": true,
       "icon": "tconstruct:cobalt_ingot",
-      "title": "Cobalt",
+      "title": "A fight metal: cobalt, knightmetal or fiery",
       "frame": "task",
-      "description": "Core step 10 of 24. Any one way does it: Cobalt (Heat and Storm).",
+      "description": "Core step 13 of 30. Any one way does it: Cobalt (Heat and Storm), Knightmetal (Heat and Storm), Fiery metal (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:slag_regent/cobalt",
-          "say": "Any way: Cobalt"
+          "match": "exile_frontier:slag_regent/cobalt|exile_frontier:slag_regent/knightmetal|exile_frontier:slag_regent/fiery",
+          "say": "Any way: Cobalt / Knightmetal / Fiery m…"
         }
       ],
       "parent": "route_foundry"
@@ -729,7 +891,7 @@
       "icon": "tconstruct:manyullyn_ingot",
       "title": "Manyullyn",
       "frame": "task",
-      "description": "Core step 11 of 24. Any one way does it: Manyullyn (Heat and Storm).",
+      "description": "Core step 14 of 30. Any one way does it: Manyullyn (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -745,7 +907,7 @@
       "icon": "minecraft:netherite_ingot",
       "title": "Netherite",
       "frame": "task",
-      "description": "Core step 12 of 24. Any one way does it: Netherite (Heat and Storm).",
+      "description": "Core step 15 of 30. Any one way does it: Netherite (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -764,7 +926,7 @@
       "icon": "ars_nouveau:apprentice_spell_book",
       "title": "Apprentice spell book",
       "frame": "task",
-      "description": "Core step 13 of 24. Any one way does it: A longer sentence (Heat and Storm).",
+      "description": "Core step 16 of 30. Any one way does it: A longer sentence (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -783,7 +945,7 @@
       "icon": "goety:dark_wand",
       "title": "The dead, kept",
       "frame": "task",
-      "description": "Core step 14 of 24. Any one way does it: The dead, kept (Heat and Storm), The dark altar (The Dark Arts).",
+      "description": "Core step 17 of 30. Any one way does it: The dead, kept (Heat and Storm), The dark altar (The Dark Arts).",
       "criteria": [
         {
           "kind": "advancement",
@@ -799,7 +961,7 @@
       "icon": "minecraft:nether_bricks",
       "title": "A Nether fortress",
       "frame": "task",
-      "description": "Core step 15 of 24. Any one way does it: Black brick halls (Heat and Storm).",
+      "description": "Core step 18 of 30. Any one way does it: Black brick halls (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -815,7 +977,7 @@
       "icon": "twilightforest:twilight_oak_sapling",
       "title": "The Twilight Forest",
       "frame": "task",
-      "description": "Core step 16 of 24. Any one way does it: Endless dusk (Heat and Storm).",
+      "description": "Core step 19 of 30. Any one way does it: Endless dusk (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -823,7 +985,58 @@
           "say": "Any way: Endless dusk"
         }
       ],
-      "parent": "route_froststeel"
+      "parent": "route_scorch"
+    },
+    "route_tw_metals": {
+      "pillar": "make",
+      "required": true,
+      "icon": "twilightforest:ironwood_ingot",
+      "title": "Ironwood and steeleaf",
+      "frame": "task",
+      "description": "Core step 20 of 30. Any one way does it: Ironwood and steeleaf (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/ironwood",
+          "say": "Any way: Ironwood and steeleaf"
+        }
+      ],
+      "parent": "route_twilight"
+    },
+    "route_naga": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "twilightforest:naga_scale",
+      "title": "The Naga falls",
+      "frame": "challenge",
+      "description": "Core step 21 of 30. Any one way does it: The Naga (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/naga",
+          "say": "Any way: The Naga"
+        }
+      ],
+      "parent": "route_twilight",
+      "after": [
+        "route_tw_metals"
+      ]
+    },
+    "route_lich": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "twilightforest:lich_trophy",
+      "title": "The Twilight Lich falls",
+      "frame": "challenge",
+      "description": "Core step 22 of 30. Any one way does it: The Twilight Lich (Heat and Storm).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:slag_regent/tf_lich",
+          "say": "Any way: The Twilight Lich"
+        }
+      ],
+      "parent": "route_naga"
     },
     "route_rails": {
       "pillar": "move",
@@ -831,7 +1044,7 @@
       "icon": "create:track_station",
       "title": "Running a line",
       "frame": "task",
-      "description": "Core step 17 of 24. Any one way does it: Running a line (Heat and Storm).",
+      "description": "Core step 23 of 30. Any one way does it: Running a line (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -850,7 +1063,7 @@
       "icon": "create:schedule",
       "title": "On a timetable",
       "frame": "challenge",
-      "description": "Core step 18 of 24. Any one way does it: On a timetable (Heat and Storm).",
+      "description": "Core step 24 of 30. Any one way does it: On a timetable (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -866,7 +1079,7 @@
       "icon": "create:track_station",
       "title": "Link two towns by rail",
       "frame": "task",
-      "description": "Core step 19 of 24. Any one way does it: Towns by rail (The Commons).",
+      "description": "Core step 25 of 30. Any one way does it: Towns by rail (The Commons).",
       "criteria": [
         {
           "kind": "advancement",
@@ -882,7 +1095,7 @@
       "icon": "exile_core:cobalt_speed_upgrade",
       "title": "Cobalt machine upgrade",
       "frame": "task",
-      "description": "Core step 20 of 24. Any one way does it: Cobalt upgrades (Engineering).",
+      "description": "Core step 26 of 30. Any one way does it: Cobalt upgrades (Engineering).",
       "criteria": [
         {
           "kind": "advancement",
@@ -898,7 +1111,7 @@
       "icon": "exile_frontier:kindled_crucible",
       "title": "The Kindled Crucible",
       "frame": "task",
-      "description": "Core step 21 of 24. Any one way does it: A kindled crucible (Heat and Storm).",
+      "description": "Core step 27 of 30. Any one way does it: A kindled crucible (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -914,7 +1127,7 @@
       "icon": "exile_frontier:kindled_crucible",
       "title": "The Slag Regent falls",
       "frame": "challenge",
-      "description": "Core step 22 of 24. Any one way does it: The Slag Regent (Heat and Storm).",
+      "description": "Core step 28 of 30. Any one way does it: The Slag Regent (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -930,7 +1143,7 @@
       "icon": "exile_frontier:storm_lens",
       "title": "A storm lens",
       "frame": "task",
-      "description": "Core step 23 of 24. Any one way does it: A storm lens (Heat and Storm).",
+      "description": "Core step 29 of 30. Any one way does it: A storm lens (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",
@@ -938,7 +1151,7 @@
           "say": "Any way: A storm lens"
         }
       ],
-      "parent": "route_twilight"
+      "parent": "route_cobalt"
     },
     "route_orrery": {
       "pillar": "fight",
@@ -946,7 +1159,7 @@
       "icon": "exile_frontier:storm_lens",
       "title": "The Gale Orrery falls",
       "frame": "challenge",
-      "description": "Core step 24 of 24. Any one way does it: The Gale Orrery (Heat and Storm).",
+      "description": "Core step 30 of 30. Any one way does it: The Gale Orrery (Heat and Storm).",
       "criteria": [
         {
           "kind": "advancement",

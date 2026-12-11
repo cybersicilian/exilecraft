@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "parent": "exile_frontier:warden/sift",
+  "display": {
+    "icon": {
+      "id": "the_sift:siftite_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.siftite"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.siftite.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "the_sift:siftite_ingot",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

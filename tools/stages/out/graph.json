@@ -10489,6 +10489,78 @@
    ]
   },
   {
+   "id": "exile_frontier:foundry_keeper/cloggrum",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "cloggrum",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Cloggrum",
+   "description": "Mine cloggrum ore in the Undergarden's stone and smelt it: the layer's iron, for its buckets, shields and Tinkers parts.",
+   "pillar": "make",
+   "criteria": [
+    "A cloggrum ingot"
+   ],
+   "parent": "exile_frontier:foundry_keeper/undergarden",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/cloggrum",
+   "commands": [
+    "# Cloggrum (exile_frontier:foundry_keeper/cloggrum), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/undergarden",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Cloggrum\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/utherium",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "utherium",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Utherium",
+   "description": "Mine utherium from the Undergarden's red veins. A utherium edge bites the rotspawn the smog breeds, and it corrupts as a catalyst.",
+   "pillar": "fight",
+   "criteria": [
+    "A utherium crystal"
+   ],
+   "parent": "exile_frontier:foundry_keeper/undergarden",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/utherium",
+   "commands": [
+    "# Utherium (exile_frontier:foundry_keeper/utherium), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/undergarden",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Utherium\"}]"
+   ]
+  },
+  {
    "id": "exile_core:gemcutting/geode",
    "tab": "gemcutting",
    "tabTitle": "Gemcutting",
@@ -17692,7 +17764,7 @@
    "exists": false,
    "hidden": false,
    "title": "Endless dusk",
-   "description": "Ring a pool of water with flowers and throw in a diamond to open the way to the Twilight Forest, where it is always dusk.",
+   "description": "With the Keeper fallen, ring a pool of water with flowers and throw in a Scorchsteel ingot: the way opens to the Twilight Forest, where it is always dusk.",
    "pillar": "explore",
    "criteria": [
     "Enter the Twilight Forest"
@@ -17730,11 +17802,11 @@
    "tabTitle": "Heat and Storm",
    "node": "naga",
    "act": 5,
-   "route": "side",
+   "route": "alternate",
    "boss": false,
    "challenge": true,
    "exists": false,
-   "hidden": true,
+   "hidden": false,
    "title": "The Naga",
    "description": "The Naga guards a courtyard in the Twilight Forest. Kill it.",
    "pillar": "fight",
@@ -18201,11 +18273,11 @@
    "tabTitle": "Heat and Storm",
    "node": "forgotten_guardian",
    "act": 5,
-   "route": "side",
+   "route": "alternate",
    "boss": false,
    "challenge": true,
    "exists": false,
-   "hidden": true,
+   "hidden": false,
    "title": "The Forgotten Guardian",
    "description": "In the catacombs under the Undergarden a Forgotten Guardian walks its rounds in old armour. Kill it.",
    "pillar": "fight",
@@ -18702,6 +18774,275 @@
     "give @s create:track_station 2",
     "give @s create:controls 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Holding a Course\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/ironwood",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "ironwood",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Ironwood and steeleaf",
+   "description": "Twilight's first metals: ironwood is smelted from liveroot and iron, steeleaf picked in its woods. Both become Tinkers materials.",
+   "pillar": "make",
+   "criteria": [
+    "Ironwood or steeleaf"
+   ],
+   "parent": "exile_frontier:slag_regent/twilight",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/ironwood",
+   "commands": [
+    "# Ironwood and steeleaf (exile_frontier:slag_regent/ironwood), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/twilight",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ironwood and steeleaf\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/tf_lich",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "tf_lich",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Twilight Lich",
+   "description": "Once the Naga falls, the Lich's tower opens. Break its shields, then kill it. Its fall opens the swamp and the dark forest.",
+   "pillar": "fight",
+   "criteria": [
+    "Kill the Twilight Lich"
+   ],
+   "parent": "exile_frontier:slag_regent/naga",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/tf_lich",
+   "commands": [
+    "# The Twilight Lich (exile_frontier:slag_regent/tf_lich), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/naga",
+    "exile trial skill all 30",
+    "summon twilightforest:lich ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Twilight Lich\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/knightmetal",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "knightmetal",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Knightmetal",
+   "description": "Armour shards from the Knight Phantoms' stronghold cast into knightmetal: a Tinkers head that hits harder against armour.",
+   "pillar": "fight",
+   "criteria": [
+    "A knightmetal ingot"
+   ],
+   "parent": "exile_frontier:slag_regent/tf_lich",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/knightmetal",
+   "commands": [
+    "# Knightmetal (exile_frontier:slag_regent/knightmetal), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/tf_lich",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Knightmetal\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/minoshroom",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "minoshroom",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Minoshroom",
+   "description": "The labyrinth under the swamp ends in the Minoshroom's hall. Kill it for its axe and the way on.",
+   "pillar": "fight",
+   "criteria": [
+    "Kill the Minoshroom"
+   ],
+   "parent": "exile_frontier:slag_regent/tf_lich",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/minoshroom",
+   "commands": [
+    "# The Minoshroom (exile_frontier:slag_regent/minoshroom), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/tf_lich",
+    "exile trial skill all 30",
+    "summon twilightforest:minoshroom ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Minoshroom\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/hydra",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "hydra",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Hydra",
+   "description": "In the fire swamp the Hydra rises from its lair. Cut its heads, then kill it. Its blood makes fiery metal.",
+   "pillar": "fight",
+   "criteria": [
+    "Kill the Hydra"
+   ],
+   "parent": "exile_frontier:slag_regent/minoshroom",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/hydra",
+   "commands": [
+    "# The Hydra (exile_frontier:slag_regent/hydra), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/minoshroom",
+    "exile trial skill all 30",
+    "summon twilightforest:hydra ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Hydra\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/fiery",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "fiery",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fiery metal",
+   "description": "Fiery blood or tears and iron make a fiery ingot: a Tinkers material that sets what it hits alight.",
+   "pillar": "make",
+   "criteria": [
+    "A fiery ingot"
+   ],
+   "parent": "exile_frontier:slag_regent/hydra",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/fiery",
+   "commands": [
+    "# Fiery metal (exile_frontier:slag_regent/fiery), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/hydra",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fiery metal\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:slag_regent/forgotten_ingot",
+   "tab": "slag_regent",
+   "tabTitle": "Heat and Storm",
+   "node": "forgotten_ingot",
+   "act": 5,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The forgotten ingot",
+   "description": "The Forgotten Guardian drops the forgotten nugget: the catacombs' metal, the Undergarden's core.",
+   "pillar": "make",
+   "criteria": [
+    "Forgotten metal"
+   ],
+   "parent": "exile_frontier:slag_regent/forgotten_guardian",
+   "after": [],
+   "stage": "/function exile_stage:slag_regent/forgotten_ingot",
+   "commands": [
+    "# The forgotten ingot (exile_frontier:slag_regent/forgotten_ingot), act 5",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s only exile_frontier:slag_regent/root",
+    "advancement grant @s until exile_frontier:slag_regent/forgotten_guardian",
+    "exile trial skill all 30",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The forgotten ingot\"}]"
    ]
   },
   {
@@ -22178,6 +22519,255 @@
    ]
   },
   {
+   "id": "exile_frontier:warden/sift",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "sift",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Sung open",
+   "description": "In an Ancient City's centre, blow a goat horn. A Singer comes: play its song on the Sonorous Deepslate console and the Sift opens.",
+   "pillar": "explore",
+   "criteria": [
+    "Enter the Sift"
+   ],
+   "parent": "exile_frontier:warden/deep_dark",
+   "after": [],
+   "stage": "/function exile_stage:warden/sift",
+   "commands": [
+    "# Sung open (exile_frontier:warden/sift), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/deep_dark",
+    "exile trial skill all 38",
+    "execute in the_sift:* run tp @s ~ 200 ~",
+    "effect give @s minecraft:slow_falling 60",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Sung open\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/siftite",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "siftite",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Siftite",
+   "description": "Mine siftite in the Sift and smelt it. Four ingots, two charoite and two echo shards at the Arcana bench make a Sift Rift: your own way in.",
+   "pillar": "make",
+   "criteria": [
+    "A siftite ingot"
+   ],
+   "parent": "exile_frontier:warden/sift",
+   "after": [],
+   "stage": "/function exile_stage:warden/siftite",
+   "commands": [
+    "# Siftite (exile_frontier:warden/siftite), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/sift",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Siftite\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/charoite",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "charoite",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Charoite",
+   "description": "Mine charoite in the Sift. At the enchanting table it gives Soul Absorption: Soulwater heals a warded chest instead of burning it.",
+   "pillar": "magic",
+   "criteria": [
+    "A charoite"
+   ],
+   "parent": "exile_frontier:warden/sift",
+   "after": [],
+   "stage": "/function exile_stage:warden/charoite",
+   "commands": [
+    "# Charoite (exile_frontier:warden/charoite), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/sift",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Charoite\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/sculkflower",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "sculkflower",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Sculkflower",
+   "description": "Dark Sniffers dig up sculkflower seeds in the Sift. Plant them on sculk: a crop, a dye, and a piece of the Monarch's ritual.",
+   "pillar": "settle",
+   "criteria": [
+    "Sculkflower or seeds"
+   ],
+   "parent": "exile_frontier:warden/sift",
+   "after": [],
+   "stage": "/function exile_stage:warden/sculkflower",
+   "commands": [
+    "# Sculkflower (exile_frontier:warden/sculkflower), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/sift",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Sculkflower\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/monarch",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "monarch",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Monarch",
+   "description": "Royal sculk, sculkflowers, a soulshale totem and a Soul Block call the Monarch. Kill it. Its membranes make the Monarch Elytra later.",
+   "pillar": "fight",
+   "criteria": [
+    "Kill the Monarch"
+   ],
+   "parent": "exile_frontier:warden/sculkflower",
+   "after": [],
+   "stage": "/function exile_stage:warden/monarch",
+   "commands": [
+    "# The Monarch (exile_frontier:warden/monarch), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/sculkflower",
+    "exile trial skill all 38",
+    "summon the_sift:monarch ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Monarch\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:warden/snow_queen",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "snow_queen",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": false,
+   "hidden": false,
+   "title": "The Twilight's far zones",
+   "description": "With the Warden fallen, the Twilight's snowy forest and glacier open. Kill the Alpha Yeti, the Ur-Ghast or the Snow Queen.",
+   "pillar": "fight",
+   "criteria": [
+    "Kill a far-zone boss"
+   ],
+   "parent": "exile_frontier:warden/warden_falls",
+   "after": [],
+   "stage": "/function exile_stage:warden/snow_queen",
+   "commands": [
+    "# The Twilight's far zones (exile_frontier:warden/snow_queen), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/warden_falls",
+    "exile trial skill all 38",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Twilight's far zones\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:wither/heart_of_the_deep",
    "tab": "wither",
    "tabTitle": "The Wither",
@@ -24244,6 +24834,113 @@
      3101
     ]
    }
+  ],
+  "worlds": [
+   {
+    "name": "The Undergarden",
+    "acts": "5",
+    "gate": "Down the Descent once the Foundry Keeper falls (no portal to light).",
+    "why": "The pack's first other world and the road onward: a cavern layer below the deep mine whose floor opens on the Nether. Its hazard is the rot the smog breeds, so it teaches carrying the right edge before it teaches anything else.",
+    "gives": [
+     "Froststeel: an edge that shatters what the cold holds",
+     "Cloggrum: the layer's iron, for buckets, shields and Tinkers parts",
+     "Utherium: bites the rotspawn; a corrupting catalyst",
+     "Regalium: what the Stoneborn take in trade",
+     "Forgotten metal: the catacombs' core, from the Forgotten Guardian"
+    ],
+    "feeds": [
+     "The Nether: you dig down through its floor to get there (core)",
+     "Botania: utherium corrupts and rogdorium purifies under a mana pool",
+     "Trade: the Stoneborn market, the only one underground",
+     "Food: the Undergarden dishes of Act 5's survive step"
+    ],
+    "core": [
+     "5/under",
+     "5/under_food",
+     "5/froststeel",
+     "5/cloggrum",
+     "5/utherium",
+     "5/catacombs",
+     "5/nether"
+    ]
+   },
+   {
+    "name": "The Twilight Forest",
+    "acts": "5 to 6",
+    "gate": "A Scorchsteel ingot thrown into a flower-ringed pool after the Keeper falls; the far zones wait for the Warden.",
+    "why": "A boss ladder that runs beside the acts, Naga to Snow Queen, each boss opening the next zone: the pack's long adventure with its own order, and the source of Act 5's other fight metals.",
+    "gives": [
+     "Ironwood and steeleaf: Act 5 Tinkers materials",
+     "Knightmetal: a head that hits harder against armour",
+     "Fiery metal: sets what it hits alight",
+     "Carminite: runs the Dark Tower's builder blocks",
+     "Trophies for the pedestal"
+    ],
+    "feeds": [
+     "Act 5's fight metal: knightmetal or fiery instead of cobalt (core, any one)",
+     "Tinkers: four materials with their own traits",
+     "Foraging: torchberries, liveroot, mushgloom"
+    ],
+    "core": [
+     "5/twilight",
+     "5/tw_metals",
+     "5/naga",
+     "5/lich",
+     "5/cobalt",
+     "6/far_zones"
+    ]
+   },
+   {
+    "name": "The Aether",
+    "acts": "6",
+    "gate": "A glowstone frame lit with water; it carries only players who killed the Gale Orrery.",
+    "why": "The vertical world: falling off is the hazard, so it teaches movement (the moa's air jump, zanite's cling, gravitite's lift), and its own rules (only ambrosium burns there) make you pack for it.",
+    "gives": [
+     "Zanite: Cling, a pick that holds a cliff",
+     "Gravitite: Uplift, blows that throw foes up (steeped in a mana pool)",
+     "Ambrosium: the only flame that burns there",
+     "Icestone: never melts, chills what stands beside it",
+     "Skyroot: the lightest wood"
+    ],
+    "feeds": [
+     "Cold rooms and larders: icestone keeps food (core)",
+     "Tinkers: zanite and gravitite traits",
+     "Mounts: the moa, hatched in an Incubator",
+     "Side bosses at Acts 6 and 7: the Slider, the Valkyrie Queen, the Sun Spirit"
+    ],
+    "core": [
+     "6/aether",
+     "6/ambrosium",
+     "6/skyroot",
+     "6/cold",
+     "6/zanite",
+     "6/gravitite",
+     "6/moa",
+     "6/slider",
+     "6/queen"
+    ]
+   },
+   {
+    "name": "The Sift",
+    "acts": "6",
+    "gate": "Blow a goat horn in an Ancient City's centre and play the Singer's song on its console; the Otherside opens the same frame at Act 7 with the Heart of the Deep.",
+    "why": "The Warden's city made into a door: a world you sing open, Act 6's second sculk world. Natural rifts are off, so nobody falls into it early.",
+    "gives": [
+     "Siftite: rifting, a placed Sift Rift that is your own way in",
+     "Charoite: Soul Absorption, so Soulwater heals a warded chest",
+     "Sculkflower: a crop of the dark world, a dye, a ritual piece",
+     "The Singer's barter: echo shards and siftite for its old netherite rewards"
+    ],
+    "feeds": [
+     "Act 6's echo shards for the forbidden school and the listening shelves",
+     "Act 7: Soul Absorption armour for the Otherside's Soulwater",
+     "Act 8: the Monarch's membranes make the Monarch Elytra"
+    ],
+    "core": [
+     "6/sift",
+     "6/siftite"
+    ]
+   }
   ]
  },
  "spine": {
@@ -25963,6 +26660,46 @@
     ]
    },
    {
+    "id": "cloggrum",
+    "title": "Cloggrum, the Undergarden's iron",
+    "ways": [
+     {
+      "ref": "foundry_keeper/cloggrum"
+     }
+    ],
+    "needs": [
+     "5/under"
+    ]
+   },
+   {
+    "id": "utherium",
+    "title": "Utherium against the rot",
+    "ways": [
+     {
+      "ref": "foundry_keeper/utherium"
+     }
+    ],
+    "needs": [
+     "5/under"
+    ]
+   },
+   {
+    "id": "catacombs",
+    "title": "The catacombs: the Forgotten Guardian",
+    "ways": [
+     {
+      "ref": "slag_regent/forgotten_guardian"
+     },
+     {
+      "ref": "slag_regent/forgotten_ingot"
+     }
+    ],
+    "needs": [
+     "5/utherium",
+     "5/froststeel"
+    ]
+   },
+   {
     "id": "nether",
     "title": "Into the Nether",
     "ways": [
@@ -25971,7 +26708,7 @@
      }
     ],
     "needs": [
-     "5/scorch",
+     "5/under",
      "4/obsidian"
     ]
    },
@@ -26026,10 +26763,16 @@
    },
    {
     "id": "cobalt",
-    "title": "Cobalt",
+    "title": "A fight metal: cobalt, knightmetal or fiery",
     "ways": [
      {
       "ref": "slag_regent/cobalt"
+     },
+     {
+      "ref": "slag_regent/knightmetal"
+     },
+     {
+      "ref": "slag_regent/fiery"
      }
     ],
     "needs": [
@@ -26110,7 +26853,44 @@
      }
     ],
     "needs": [
-     "5/froststeel"
+     "5/scorch"
+    ]
+   },
+   {
+    "id": "tw_metals",
+    "title": "Ironwood and steeleaf",
+    "ways": [
+     {
+      "ref": "slag_regent/ironwood"
+     }
+    ],
+    "needs": [
+     "5/twilight"
+    ]
+   },
+   {
+    "id": "naga",
+    "title": "The Naga falls",
+    "ways": [
+     {
+      "ref": "slag_regent/naga"
+     }
+    ],
+    "needs": [
+     "5/twilight",
+     "5/tw_metals"
+    ]
+   },
+   {
+    "id": "lich",
+    "title": "The Twilight Lich falls",
+    "ways": [
+     {
+      "ref": "slag_regent/tf_lich"
+     }
+    ],
+    "needs": [
+     "5/naga"
     ]
    },
    {
@@ -26195,7 +26975,7 @@
      }
     ],
     "needs": [
-     "5/twilight"
+     "5/cobalt"
     ]
    },
    {
@@ -26441,6 +27221,33 @@
     ]
    },
    {
+    "id": "sift",
+    "title": "Sing the Sift open",
+    "ways": [
+     {
+      "ref": "warden/sift"
+     }
+    ],
+    "needs": [
+     "6/echo"
+    ]
+   },
+   {
+    "id": "siftite",
+    "title": "Siftite, charoite and your own rift",
+    "ways": [
+     {
+      "ref": "warden/siftite"
+     },
+     {
+      "ref": "warden/charoite"
+     }
+    ],
+    "needs": [
+     "6/sift"
+    ]
+   },
+   {
     "id": "shelf",
     "title": "Shelves that listen",
     "ways": [
@@ -26490,6 +27297,19 @@
     ],
     "needs": [
      "6/bell"
+    ]
+   },
+   {
+    "id": "far_zones",
+    "title": "The Twilight's far zones",
+    "ways": [
+     {
+      "ref": "warden/snow_queen"
+     }
+    ],
+    "needs": [
+     "6/warden",
+     "5/lich"
     ]
    },
    {

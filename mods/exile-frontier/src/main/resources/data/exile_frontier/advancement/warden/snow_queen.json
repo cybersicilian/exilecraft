@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "parent": "exile_frontier:warden/warden_falls",
+  "display": {
+    "icon": {
+      "id": "twilightforest:snow_queen_trophy"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.snow_queen"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.snow_queen.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "twilightforest:alpha_yeti|twilightforest:ur_ghast|twilightforest:snow_queen",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -448,13 +448,107 @@
         }
       ]
     },
+    "sift": {
+      "pillar": "explore",
+      "parent": "deep_dark",
+      "icon": "the_sift:sonorous_deepslate",
+      "title": "Sung open",
+      "description": "In an Ancient City's centre, blow a goat horn. A Singer comes: play its song on the Sonorous Deepslate console and the Sift opens.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "the_sift:*",
+          "say": "Enter the Sift"
+        }
+      ],
+      "frame": "goal",
+      "required": false
+    },
+    "siftite": {
+      "pillar": "make",
+      "parent": "sift",
+      "icon": "the_sift:siftite_ingot",
+      "title": "Siftite",
+      "description": "Mine siftite in the Sift and smelt it. Four ingots, two charoite and two echo shards at the Arcana bench make a Sift Rift: your own way in.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "the_sift:siftite_ingot",
+          "say": "A siftite ingot"
+        }
+      ],
+      "frame": "goal",
+      "required": false
+    },
+    "charoite": {
+      "pillar": "magic",
+      "parent": "sift",
+      "icon": "the_sift:charoite",
+      "title": "Charoite",
+      "description": "Mine charoite in the Sift. At the enchanting table it gives Soul Absorption: Soulwater heals a warded chest instead of burning it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "the_sift:charoite",
+          "say": "A charoite"
+        }
+      ],
+      "required": false
+    },
+    "sculkflower": {
+      "pillar": "settle",
+      "parent": "sift",
+      "icon": "the_sift:sculkflower",
+      "title": "Sculkflower",
+      "description": "Dark Sniffers dig up sculkflower seeds in the Sift. Plant them on sculk: a crop, a dye, and a piece of the Monarch's ritual.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "the_sift:sculkflower*",
+          "say": "Sculkflower or seeds"
+        }
+      ],
+      "required": false
+    },
+    "monarch": {
+      "pillar": "fight",
+      "parent": "sculkflower",
+      "icon": "the_sift:soul_block",
+      "title": "The Monarch",
+      "description": "Royal sculk, sculkflowers, a soulshale totem and a Soul Block call the Monarch. Kill it. Its membranes make the Monarch Elytra later.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "the_sift:monarch",
+          "say": "Kill the Monarch"
+        }
+      ],
+      "frame": "challenge",
+      "required": false
+    },
+    "snow_queen": {
+      "pillar": "fight",
+      "parent": "warden_falls",
+      "icon": "twilightforest:snow_queen_trophy",
+      "title": "The Twilight's far zones",
+      "description": "With the Warden fallen, the Twilight's snowy forest and glacier open. Kill the Alpha Yeti, the Ur-Ghast or the Snow Queen.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "twilightforest:alpha_yeti|twilightforest:ur_ghast|twilightforest:snow_queen",
+          "say": "Kill a far-zone boss"
+        }
+      ],
+      "frame": "challenge",
+      "required": false
+    },
     "route_cinderite": {
       "pillar": "fight",
       "required": true,
       "icon": "exile_frontier:cinderite_ingot",
       "title": "Cinderite",
       "frame": "task",
-      "description": "Core step 1 of 24. Any one way does it: Cinderite (The Warden).",
+      "description": "Core step 1 of 27. Any one way does it: Cinderite (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -469,7 +563,7 @@
       "icon": "exile_frontier:orrery_gimbal",
       "title": "The Orrery's gimbal",
       "frame": "task",
-      "description": "Core step 2 of 24. Any one way does it: The Orrery's gimbal (The Warden).",
+      "description": "Core step 2 of 27. Any one way does it: The Orrery's gimbal (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -487,7 +581,7 @@
       "icon": "immersiveengineering:coresample",
       "title": "A core sample",
       "frame": "task",
-      "description": "Core step 3 of 24. Any one way does it: A core of the ground (The Warden).",
+      "description": "Core step 3 of 27. Any one way does it: A core of the ground (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -503,7 +597,7 @@
       "icon": "satiscraftory:resource_scanner",
       "title": "How much is down there",
       "frame": "task",
-      "description": "Core step 4 of 24. Any one way does it: How much is down there (The Warden).",
+      "description": "Core step 4 of 27. Any one way does it: How much is down there (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -519,7 +613,7 @@
       "icon": "immersiveengineering:bucket_wheel",
       "title": "The bucket wheel",
       "frame": "challenge",
-      "description": "Core step 5 of 24. Any one way does it: The bucket wheel (The Warden).",
+      "description": "Core step 5 of 27. Any one way does it: The bucket wheel (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -538,7 +632,7 @@
       "icon": "minecraft:glowstone",
       "title": "Above the clouds",
       "frame": "task",
-      "description": "Core step 6 of 24. Any one way does it: Above the clouds (The Warden).",
+      "description": "Core step 6 of 27. Any one way does it: Above the clouds (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -554,7 +648,7 @@
       "icon": "aether:ambrosium_torch",
       "title": "The only flame",
       "frame": "task",
-      "description": "Core step 7 of 24. Any one way does it: The only flame (The Warden).",
+      "description": "Core step 7 of 27. Any one way does it: The only flame (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -570,7 +664,7 @@
       "icon": "aether:skyroot_planks",
       "title": "Build in the sky",
       "frame": "task",
-      "description": "Core step 8 of 24. Any one way does it: Building in the sky (The Warden).",
+      "description": "Core step 8 of 27. Any one way does it: Building in the sky (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -586,7 +680,7 @@
       "icon": "aether:icestone",
       "title": "A cold room",
       "frame": "task",
-      "description": "Core step 9 of 24. Any one way does it: A cold room (The Warden).",
+      "description": "Core step 9 of 27. Any one way does it: A cold room (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -602,7 +696,7 @@
       "icon": "aether:zanite_gemstone",
       "title": "Zanite",
       "frame": "task",
-      "description": "Core step 10 of 24. Any one way does it: Zanite (The Warden).",
+      "description": "Core step 10 of 27. Any one way does it: Zanite (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -618,7 +712,7 @@
       "icon": "aether:enchanted_gravitite",
       "title": "Gravitite",
       "frame": "task",
-      "description": "Core step 11 of 24. Any one way does it: Gravitite (The Warden).",
+      "description": "Core step 11 of 27. Any one way does it: Gravitite (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -634,7 +728,7 @@
       "icon": "aether:incubator",
       "title": "Ride a moa",
       "frame": "task",
-      "description": "Core step 12 of 24. Any one way does it: A moa to ride (The Warden).",
+      "description": "Core step 12 of 27. Any one way does it: A moa to ride (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -650,7 +744,7 @@
       "icon": "aether:sentry_stone",
       "title": "The Slider",
       "frame": "challenge",
-      "description": "Core step 13 of 24. Any one way does it: The Slider (The Warden).",
+      "description": "Core step 13 of 27. Any one way does it: The Slider (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -666,7 +760,7 @@
       "icon": "aether:angelic_stone",
       "title": "The Valkyrie Queen",
       "frame": "challenge",
-      "description": "Core step 14 of 24. Any one way does it: The Valkyrie Queen (The Warden).",
+      "description": "Core step 14 of 27. Any one way does it: The Valkyrie Queen (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -682,7 +776,7 @@
       "icon": "botania:terrasteel_ingot",
       "title": "Terrasteel",
       "frame": "task",
-      "description": "Core step 15 of 24. Any one way does it: Terrasteel (Botany).",
+      "description": "Core step 15 of 27. Any one way does it: Terrasteel (Botany).",
       "criteria": [
         {
           "kind": "advancement",
@@ -700,7 +794,7 @@
       "icon": "minecraft:sculk",
       "title": "The Listening Dark",
       "frame": "task",
-      "description": "Core step 16 of 24. Any one way does it: The Listening Dark (The Warden).",
+      "description": "Core step 16 of 27. Any one way does it: The Listening Dark (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -716,7 +810,7 @@
       "icon": "minecraft:echo_shard",
       "title": "Echo shards",
       "frame": "task",
-      "description": "Core step 17 of 24. Any one way does it: Echo shards (The Warden).",
+      "description": "Core step 17 of 27. Any one way does it: Echo shards (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -732,7 +826,7 @@
       "icon": "deeperdarker:soundproof_glass",
       "title": "Build silent",
       "frame": "task",
-      "description": "Core step 18 of 24. Any one way does it: Building silent (The Warden).",
+      "description": "Core step 18 of 27. Any one way does it: Building silent (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -748,7 +842,7 @@
       "icon": "irons_spellbooks:eldritch_manuscript",
       "title": "The forbidden school",
       "frame": "task",
-      "description": "Core step 19 of 24. Any one way does it: The forbidden school (The Warden).",
+      "description": "Core step 19 of 27. Any one way does it: The forbidden school (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -761,13 +855,45 @@
         "exile_frontier:slag_regent/route_apprentice"
       ]
     },
+    "route_sift": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "the_sift:sonorous_deepslate",
+      "title": "Sing the Sift open",
+      "frame": "task",
+      "description": "Core step 20 of 27. Any one way does it: Sung open (The Warden).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:warden/sift",
+          "say": "Any way: Sung open"
+        }
+      ],
+      "parent": "route_echo"
+    },
+    "route_siftite": {
+      "pillar": "make",
+      "required": true,
+      "icon": "the_sift:siftite_ingot",
+      "title": "Siftite, charoite and your own rift",
+      "frame": "task",
+      "description": "Core step 21 of 27. Any one way does it: Siftite (The Warden), Charoite (The Warden).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:warden/siftite|exile_frontier:warden/charoite",
+          "say": "Any way: Siftite / Charoite"
+        }
+      ],
+      "parent": "route_sift"
+    },
     "route_shelf": {
       "pillar": "magic",
       "required": true,
       "icon": "apothic_enchanting:echoing_deepshelf",
       "title": "Shelves that listen",
       "frame": "task",
-      "description": "Core step 20 of 24. Any one way does it: Shelves that listen (The Warden), A shelf that listens (The Warden).",
+      "description": "Core step 22 of 27. Any one way does it: Shelves that listen (The Warden), A shelf that listens (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -783,7 +909,7 @@
       "icon": "create_things_and_misc:vibration_mechanism",
       "title": "Listening back",
       "frame": "task",
-      "description": "Core step 21 of 24. Any one way does it: Listening back (The Warden).",
+      "description": "Core step 23 of 27. Any one way does it: Listening back (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -799,7 +925,7 @@
       "icon": "minecraft:map",
       "title": "The Sculk Tuning Bell",
       "frame": "task",
-      "description": "Core step 22 of 24, not in the pack yet: Sculk Tuning Bell (#2292).",
+      "description": "Core step 24 of 27, not in the pack yet: Sculk Tuning Bell (#2292).",
       "criteria": [
         {
           "kind": "advancement",
@@ -821,7 +947,7 @@
       "icon": "minecraft:sculk_shrieker",
       "title": "The Warden falls",
       "frame": "challenge",
-      "description": "Core step 23 of 24. Any one way does it: The Warden (The Warden).",
+      "description": "Core step 25 of 27. Any one way does it: The Warden (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
@@ -833,13 +959,32 @@
         "route_bell"
       ]
     },
+    "route_far_zones": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "twilightforest:snow_queen_trophy",
+      "title": "The Twilight's far zones",
+      "frame": "challenge",
+      "description": "Core step 26 of 27. Any one way does it: The Twilight's far zones (The Warden).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:warden/snow_queen",
+          "say": "Any way: The Twilight's far zones"
+        }
+      ],
+      "parent": "route_warden",
+      "after": [
+        "exile_frontier:slag_regent/route_lich"
+      ]
+    },
     "route_delver": {
       "pillar": "settle",
       "required": true,
       "icon": "minecraft:filled_map",
       "title": "Free the Delver",
       "frame": "task",
-      "description": "Core step 24 of 24. Any one way does it: The Delver's charts (The Warden).",
+      "description": "Core step 27 of 27. Any one way does it: The Delver's charts (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
