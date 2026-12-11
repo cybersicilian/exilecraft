@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "exile_core:rough_citrine"
+  },
+  "experience": 0,
+  "cookingtime": 200
+}

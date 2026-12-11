@@ -37,4 +37,13 @@ class SpecialistVerbsTest {
         assertEquals(VerbRules.Air.SOURING, VerbRules.air(0.5));
         assertEquals(VerbRules.Air.CHOKED, VerbRules.air(1));
     }
+
+    @Test
+    void gemcutterPaysDoubleForEachPurityStep() {
+        assertEquals(15, VerbRules.gemPrice(15, 0));
+        assertEquals(60, VerbRules.gemPrice(15, 2));
+        assertEquals(480, VerbRules.gemPrice(15, 5));
+        assertEquals(480, VerbRules.gemPrice(15, 9));
+        assertEquals(1, VerbRules.gemPrice(0, 3));
+    }
 }

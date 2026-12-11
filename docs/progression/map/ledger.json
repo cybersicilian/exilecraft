@@ -20397,6 +20397,7 @@
 ["nature","exile_core:beryl_crystal","Beryl Crystal","block",0,"A specimen: Mountain stone above y 64, broken by hand with a pick","keep","mining","1","",""],
 ["nature","exile_core:rough_jet","Rough Jet","block",1,"A specimen: Blackmoss Fen peat, dug by hand with a shovel (1%)","keep","mining","1","",""],
 ["nature","exile_core:rough_opal","Rough Opal","block",7,"A specimen: the heart of a petrified trunk in the Stonewood Barrens, broken with a pick (15%)","keep","mining","1","",""],
+["nature","exile_core:rough_citrine","Rough Citrine","item",3,"Baking: an amethyst shard in a furnace or kiln (heat treatment)","keep","","","minecraft:furnace",""],
 ["nature","exile_core:sunwort","Sunwort","block",0,"Grows wild in plains and floral meadows; bone meal sets a new plant beside one","keep","farming","1","",""],
 ["nature","exile_core:sunwort_bloom","Sunwort Bloom","item",0,"Picked (use) from an open sunwort, which is then spent until its moment comes again; a coaxing draught opens it at any hour","keep","farming","1","",""],
 ["nature","exile_core:nightlace","Nightlace","block",1,"Grows wild in swamps and jungles; bone meal sets a new plant beside one","keep","farming","1","",""],

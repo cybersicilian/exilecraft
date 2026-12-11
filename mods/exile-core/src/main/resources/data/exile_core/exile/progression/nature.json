@@ -10696,6 +10696,12 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:rough_citrine",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:furnace"
+    },
+    {
       "id": "exile_core:rough_jet",
       "act": 1,
       "change": "keep",

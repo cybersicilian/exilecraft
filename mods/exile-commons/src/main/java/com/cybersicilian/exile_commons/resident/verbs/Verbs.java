@@ -31,6 +31,7 @@ public final class Verbs {
         register("exile_commons:read_air", new ReadAir());
         register("exile_commons:buy_critters", new BuyCritters());
         register("exile_commons:appraise", new Appraise());
+        register("exile_commons:buy_gems", new BuyGems());
     }
 
     private Verbs() {

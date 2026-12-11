@@ -31,4 +31,9 @@ public final class Wares {
         Optional<String> tag = ware.nativeTo();
         return tag.isPresent() && townBiomes.contains(tag.get().startsWith("#") ? tag.get().substring(1) : tag.get());
     }
+
+    /** Whether the ware is sold in a town in this ring: any ring, unless it names one (null: a ringless place). */
+    public static boolean inRing(ResidentDefinition.Ware ware, @javax.annotation.Nullable String ring) {
+        return ware.ring().isEmpty() || ware.ring().get().equals(ring);
+    }
 }

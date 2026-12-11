@@ -50,14 +50,18 @@ final class SpecimenModifier extends LootModifier {
                 Beats.beat(player, WorkBeat.EXAMINE, "field");
                 continue;
             }
-            ItemStack find = row.gem() != null ? GemFinds.cut(player, level, pos, row, context.getRandom())
-                    : new ItemStack(BuiltInRegistries.ITEM.get(row.result()));
+            ItemStack find = find(player, level, pos, row, context.getRandom());
             if (find.isEmpty()) continue;   // a gem this game hasn't got
             loot.add(find);
             Specimens.found(player, row);
             Beats.beat(player, WorkBeat.EXAMINE, "field");   // the body's beat (#2884)
         }
         return loot;
+    }
+
+    /** What a row finds here: its gem uncut at a rolled purity, or its rough or specimen; empty for an item this game hasn't got. */
+    static ItemStack find(ServerPlayer player, ServerLevel level, BlockPos pos, SpecimenTable.Row row, net.minecraft.util.RandomSource random) {
+        return row.gem() != null ? GemFinds.cut(player, level, pos, row, random) : new ItemStack(BuiltInRegistries.ITEM.get(row.result()));
     }
 
     @Override

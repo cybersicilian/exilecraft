@@ -1,5 +1,5 @@
 {
-  "_note": "Gem finds (#1512, docs/gemstones.md § Finds; rockhound/SpecimenTable and GemFinds): Apotheosis's own gems whose rough is the uncut gem itself (docs/progression/gems.json rough []), found by breaking their home's rock by hand, at a purity rolled by depth, ring and the finder's Mining and Gemcutting. min_purity is the gem's own floor in Apotheosis 8.9. Rows with heart are Heartstone (Gemcutting 90): a vein's heart (an ore block touching its ore on at least heart faces, set by the vein size in datapacks/tools/gen_ores.py) of each ore gives its own gem one purity up (coal gives jet's rough stone). Gems with a bulk or specimen rough (diamond, emerald, malachite, beryl, opal, jet...) are found as that rough by its own row. The new kinds join with #1509; lapis's heart waits for its gem there.",
+  "_note": "Gem finds (#1512, docs/gemstones.md § Finds; rockhound/SpecimenTable and GemFinds): Apotheosis's own gems whose rough is the uncut gem itself (docs/progression/gems.json rough []), found by breaking their home's rock by hand, at a purity rolled by depth, ring and the finder's Mining and Gemcutting. min_purity is the gem's own floor in Apotheosis 8.9. Rows with heart are Heartstone (Gemcutting 90): a vein's heart (an ore block touching its ore on at least heart faces, set by the vein size in datapacks/tools/gen_ores.py) of each ore gives its own gem one purity up (coal gives jet's rough stone, lapis a lapis lazuli more until its gem comes with #1509). Gems with a bulk or specimen rough (diamond, emerald, malachite, beryl, opal, jet...) are found as that rough by its own row. The new kinds join with #1509. Citrine's rough is baked, not found: recipe/rough_citrine (an amethyst shard in a furnace).",
   "exile_core:gem/hematite": {
     "in": "#c:ores/iron",
     "gem": "apotheosis:core/ballast",
@@ -125,6 +125,11 @@
   "exile_core:rough_jet": {
     "in": "#c:ores/coal",
     "heart": 4,
+    "xp": 40
+  },
+  "minecraft:lapis_lazuli": {
+    "in": "#c:ores/lapis",
+    "heart": 3,
     "xp": 40
   },
   "exile_core:heart/emerald": {
