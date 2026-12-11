@@ -142,7 +142,7 @@
           "text": "food in your storehouse never passes Good",
           "level": 90,
           "needs": "a storehouse",
-          "how": "Works by itself: food in your storehouse never falls below Good."
+          "how": "Works by itself: food in containers inside your home never falls below Good while you keep it there."
         }
       ]
     },

@@ -47,7 +47,7 @@
           "text": "play by a lit campfire with others around, and everyone warms and cheers up",
           "level": 5,
           "needs": "an instrument and a lit campfire",
-          "how": "Play your instrument by a lit campfire with others around; everyone warms and cheers up."
+          "how": "Play an instrument by a lit campfire with another player near; everyone there warms and heals a little. Once every two minutes."
         },
         {
           "id": "serenade",
@@ -71,7 +71,7 @@
           "text": "hear which note a note block plays, and tune one by ear",
           "level": 65,
           "needs": "a note block",
-          "how": "Look at a note block to hear which note it plays; tune it by ear."
+          "how": "Strike or tune a note block to hear its note named; sneak-use it with an empty hand to tune it down a step."
         },
         {
           "id": "town_song",

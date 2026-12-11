@@ -93,6 +93,7 @@ public final class StoredFood {
             else if (c instanceof CompoundContainer both && click != null && click.dim().equals(level.dimension())
                     && click.tick() == level.getGameTime()) halves(level, click.pos(), both, blocks);
         }
+        LarderLord.hold(p, blocks);   // before the ageing: a storehouse keeps its food at Good (#1819)
         for (BlockEntity be : blocks) settle(level, be, (Container) be);
         return blocks;
     }

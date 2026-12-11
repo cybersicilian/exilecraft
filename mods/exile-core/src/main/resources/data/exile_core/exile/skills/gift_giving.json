@@ -71,7 +71,7 @@
           "text": "while an ally carries a token you gave them, they know which way you are",
           "level": 65,
           "needs": "a token",
-          "how": "Give an ally a token; while they carry it, they know which way you are."
+          "how": "Sneak and drop a single item for an ally; while they carry it, your place shows on their compass card."
         },
         {
           "id": "keepsake",

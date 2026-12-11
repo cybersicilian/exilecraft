@@ -71,7 +71,7 @@
           "text": "trim the turned part off spoiling food and keep the rest",
           "level": 65,
           "needs": "a knife",
-          "how": "Trim the turned part off spoiling food to keep the rest."
+          "how": "Hold a knife in your off hand and sneak-use stale or spoiling food: half is cut away and the rest is Good again."
         },
         {
           "id": "siege_stores",

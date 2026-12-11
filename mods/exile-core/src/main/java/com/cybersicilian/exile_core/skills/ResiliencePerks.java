@@ -9,7 +9,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
@@ -17,10 +20,12 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Resilience's hit perks (#2421; Hardiness keeps its passives): Callus. The second of two hits of one kind in a row
- * (one damage type from one kind of attacker) can't poison, burn or slow you. The rest wait in perk_status/deferred.json.
+ * (one damage type from one kind of attacker) can't poison, burn or slow you. Grit (#1821): a hit can't break your
+ * eating, drinking or bandaging ({@link #gritHolds}, asked by the pack's wind-up break, {@code ClassAccessories.interrupt}).
+ * The rest wait in perk_status/deferred.json.
  */
 public final class ResiliencePerks {
-    public static final String CALLUS = "resilience.callus";
+    public static final String CALLUS = "resilience.callus", GRIT = "resilience.grit";
     /** Two hits count as in a row when no other hit came between and the second came within this many ticks. */
     static final int IN_A_ROW = 200;
 
@@ -37,6 +42,15 @@ public final class ResiliencePerks {
         NeoForge.EVENT_BUS.addListener(ResiliencePerks::onHurt);
         NeoForge.EVENT_BUS.addListener(ResiliencePerks::onEffect);
         NeoForge.EVENT_BUS.addListener(ResiliencePerks::onTick);
+    }
+
+    /** Grit: whether a hit must leave this one's eating, drinking or bandaging alone. */
+    public static boolean gritHolds(LivingEntity e) {
+        if (!(e instanceof ServerPlayer p) || !ExileSkills.has(p, GRIT)) return false;
+        ItemStack using = p.getUseItem();
+        UseAnim anim = using.getUseAnimation();
+        return anim == UseAnim.EAT || anim == UseAnim.DRINK
+                || BuiltInRegistries.ITEM.getKey(using.getItem()).getPath().contains("bandage");
     }
 
     /** A hit's kind: its damage type and the attacker's entity type (none for falls, fire and the like). */

@@ -12370,3 +12370,19 @@ veto any; the spec says what each veto changes.
   and its improved core (grade III draught, Alchemy 25). Vampirism fed the garlic in as a fluid; here the brew carries
   it, so wool is the only item.
 - No XP for a steep (the brew paid its XP when brewed or is wasted on it): a default, cheap to change.
+
+## Make and odd-jobs perk verbs, batch 1 (2026-12-11, #1819, #1821, agent defaults)
+
+- **Larder Lord's storehouse** is any container block inside a room of the holder's own home (`Houses.inHome`); no
+  new block. Food there is set back to its last Good day when the holder opens or closes the box, but only food that
+  was still Good when the box was last settled, so a storehouse never mends rot.
+- **Cut Away** keeps half the stack (rounded up) and makes it Good again; needs a knife in the off hand (`c:tools/knife`,
+  the pack's throwing knives, or any item whose id ends in `knife`) and a sneak-use. Rotten food can't be saved.
+- **Token** is any single item the holder drops while sneaking; the carrier sees the giver on the compass card as a
+  Navigation lead while both are awake in one world. It shares the one lead slot with Fencing's Know a Guy.
+- **Jealous / Guard Dog**: a hoard is any container in the owner's home; the owner is told (or their sitting pets
+  rouse) only while they stand in the world their home is in.
+- **Grit** guards against the pack's one hit that breaks a wind-up (`ClassAccessories.interrupt`); vanilla hits never
+  stopped eating, so there was nothing else to turn.
+- **Campfire Song** warms (frost off) and cheers (10 s of Regeneration I) everyone within 8 blocks, once every two
+  minutes, when the musician stands within 4 blocks of a lit campfire with another player near.

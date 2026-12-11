@@ -1,0 +1,19 @@
+package com.cybersicilian.exile_core.skills;
+
+/**
+ * Registers the perk verbs wired for the make and odd-jobs follow-ups (#1819, #1821), so each batch adds its classes
+ * here instead of another line in {@code ExileCore}. Hooks that live inside another system (Larder Lord in
+ * {@code food/StoredFood}, Grit in {@code combat/ClassAccessories}, Campfire Song in {@code event/NicheMods}) are
+ * called from there and need nothing here.
+ */
+public final class PerkHooks {
+    private PerkHooks() {}
+
+    public static void init() {
+        PreservePerks.init();   // Preserving: Cut Away
+        SongPerks.init();       // Musicianship: Perfect Pitch (Campfire Song is called from NicheMods)
+        StarPerks.init();       // Stargazing: Lunar Calendar
+        HoardPerks.init();      // Hoarding: Jealous, Guard Dog
+        GiftPerks.init();       // Gift Giving: Token
+    }
+}

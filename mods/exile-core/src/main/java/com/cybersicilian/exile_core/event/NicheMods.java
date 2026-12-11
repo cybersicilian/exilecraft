@@ -140,6 +140,7 @@ public final class NicheMods {
             SkillActs.foughtSong(p, melody);
             return;
         }
+        com.cybersicilian.exile_core.skills.SongPerks.songStarted(p);   // Campfire Song (#1821)
         boolean fresh = melody != null && NicheMakes.firstTime(p, "songs", melody.toString());
         if (fresh || NicheActs.rationed(p, "song", SONG_GAP)) NicheActs.credit(p, SONG, melody, fresh ? 1 : 0);
     }

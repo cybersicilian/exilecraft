@@ -71,7 +71,7 @@
           "text": "see the moon's phase for the next seven nights",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: you see the moon's phase for the next seven nights."
+          "how": "Works by itself: at each dusk you are told the moon's phase for the next seven nights."
         },
         {
           "id": "star_crossed",

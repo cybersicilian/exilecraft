@@ -917,7 +917,7 @@
  },
  "cooking.larder_lord": {
   "needs": "a storehouse",
-  "how": "Works by itself: food in your storehouse never falls below Good."
+  "how": "Works by itself: food in containers inside your home never falls below Good while you keep it there."
  },
  "cooking.live_cultures": {
   "needs": "a jar",
@@ -1876,7 +1876,7 @@
  },
  "gift_giving.token": {
   "needs": "a token",
-  "how": "Give an ally a token; while they carry it, they know which way you are."
+  "how": "Sneak and drop a single item for an ally; while they carry it, your place shows on their compass card."
  },
  "gliding.barrel_roll": {
   "needs": "wings",
@@ -2184,7 +2184,7 @@
  },
  "hoarding.guard_dog": {
   "needs": "a tamed animal",
-  "how": "Let a tamed animal sleep by your hoard and it bites whoever takes from it."
+  "how": "Leave a tamed animal sitting by a container in your home; when someone takes from it, it gets up and bites them."
  },
  "hoarding.hoard_glare": {
   "needs": "",
@@ -2192,7 +2192,7 @@
  },
  "hoarding.jealous": {
   "needs": "",
-  "how": "Works by itself: you know when anyone takes from your hoard, and who."
+  "how": "Works by itself: when anyone takes from a container in your home, you are told who and what."
  },
  "hoarding.just_in_case": {
   "needs": "",
@@ -2944,7 +2944,7 @@
  },
  "musicianship.campfire_song": {
   "needs": "an instrument and a lit campfire",
-  "how": "Play your instrument by a lit campfire with others around; everyone warms and cheers up."
+  "how": "Play an instrument by a lit campfire with another player near; everyone there warms and heals a little. Once every two minutes."
  },
  "musicianship.encore": {
   "needs": "an instrument",
@@ -2952,7 +2952,7 @@
  },
  "musicianship.perfect_pitch": {
   "needs": "a note block",
-  "how": "Look at a note block to hear which note it plays; tune it by ear."
+  "how": "Strike or tune a note block to hear its note named; sneak-use it with an empty hand to tune it down a step."
  },
  "musicianship.serenade": {
   "needs": "an instrument and a townsfolk's window",
@@ -3280,7 +3280,7 @@
  },
  "preserving.cut_away": {
   "needs": "a knife",
-  "how": "Trim the turned part off spoiling food to keep the rest."
+  "how": "Hold a knife in your off hand and sneak-use stale or spoiling food: half is cut away and the rest is Good again."
  },
  "preserving.jerky": {
   "needs": "a smoker",
@@ -4035,7 +4035,7 @@
  },
  "stargazing.lunar_calendar": {
   "needs": "",
-  "how": "Works by itself: you see the moon's phase for the next seven nights."
+  "how": "Works by itself: at each dusk you are told the moon's phase for the next seven nights."
  },
  "stargazing.make_a_wish": {
   "needs": "a spyglass",

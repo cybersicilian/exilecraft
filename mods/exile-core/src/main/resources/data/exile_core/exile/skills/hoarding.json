@@ -63,7 +63,7 @@
           "text": "a tamed animal that sleeps by your hoard bites whoever takes from it",
           "level": 40,
           "needs": "a tamed animal",
-          "how": "Let a tamed animal sleep by your hoard and it bites whoever takes from it."
+          "how": "Leave a tamed animal sitting by a container in your home; when someone takes from it, it gets up and bites them."
         },
         {
           "id": "jealous",
@@ -71,7 +71,7 @@
           "text": "you know when anyone takes from your hoard, and who",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: you know when anyone takes from your hoard, and who."
+          "how": "Works by itself: when anyone takes from a container in your home, you are told who and what."
         },
         {
           "id": "hoard_glare",

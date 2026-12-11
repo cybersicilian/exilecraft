@@ -106,7 +106,8 @@ public final class ClassAccessories {
      */
     public static boolean interrupt(LivingEntity foe) {
         boolean broke = false;
-        if (foe.isUsingItem() && foe.getUseItem().getUseAnimation() != UseAnim.BLOCK) {
+        if (foe.isUsingItem() && foe.getUseItem().getUseAnimation() != UseAnim.BLOCK
+                && !com.cybersicilian.exile_core.skills.ResiliencePerks.gritHolds(foe)) {
             foe.stopUsingItem();
             broke = true;
         }
