@@ -39,7 +39,8 @@ public enum CompatPatch {
      */
     NUMISMATICS(Set.of("CoinAccessor", "CoinMixin", "SliderStylePriceBehaviourMixin", "AndesiteDepositorBlockMixin",
             "VendorBlockEntityMixin", "AbstractDepositorBlockEntityMixin", "BankAccountMixin", "GlobalBankManagerMixin",
-            "CoinBagSlotMixin", "CoinDisplaySlotMixin"), Set.of(), Mods.NUMISMATICS, Mods.EXILE_CORE, Mods.EXILE_COMMONS),
+            "CoinBagSlotMixin", "CoinDisplaySlotMixin", "ItemSalepointStateAccessor", "SalepointBlockEntityMixin"),
+            Set.of(), Mods.NUMISMATICS, Mods.EXILE_CORE, Mods.EXILE_COMMONS),
     /**
      * Fuzs' Trading Post works only in an Exile Commons Market Hall and trades only with the merchants standing in it
      * (Ian, 2026-11-29; {@code tradingpost.MarketHallPost}).

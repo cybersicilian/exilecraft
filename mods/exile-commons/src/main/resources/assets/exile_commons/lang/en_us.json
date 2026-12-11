@@ -914,7 +914,7 @@
   "betteradvancements.criterion.exile_commons:commons/calling.c0": "Fill an ask on the reeve's board",
   "exile_commons.adv.commons.shop": "A shop",
   "exile_commons.adv.commons.shop.desc": "Place a Salepoint at your door. The town buys from it while you're away.",
-  "betteradvancements.criterion.exile_commons:commons/shop.c0": "Place a salepoint",
+  "betteradvancements.criterion.exile_commons:commons/shop.c0": "Sell something from a Salepoint",
   "betteradvancements.criterion.exile_commons:commons/shop.after": "After: Shards and Steam",
   "exile_commons.adv.commons.deed": "A deed",
   "exile_commons.adv.commons.deed.desc": "A town that counts you a friend sells an outpost deed. Pay it and the town keeps a far place for you.",

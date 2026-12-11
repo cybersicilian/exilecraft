@@ -78,9 +78,8 @@
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "numismatics:salepoint",
-          "say": "Place a salepoint"
+          "trigger": "exile_commons:sell",
+          "say": "Sell something from a Salepoint"
         }
       ]
     },

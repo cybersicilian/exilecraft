@@ -48,4 +48,9 @@ public final class NumismaticsGameTest {
     public static void numismaticsCoinsNeverAppear(GameTestHelper helper) {
         if (!skipped(helper)) NumismaticsChecks.numismaticsCoinsNeverAppear(helper);
     }
+
+    @GameTest(template = "empty")
+    public static void townBuysFromAStockedSalepoint(GameTestHelper helper) {
+        if (!skipped(helper)) NumismaticsChecks.townBuysFromAStockedSalepoint(helper);
+    }
 }

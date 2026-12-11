@@ -7,6 +7,8 @@ import dev.ithundxr.createnumismatics.content.backend.BankAccount;
 import dev.ithundxr.createnumismatics.content.backend.Coin;
 import dev.ithundxr.createnumismatics.content.backend.ReasonHolder;
 import dev.ithundxr.createnumismatics.content.depositor.BrassDepositorBlockEntity;
+import dev.ithundxr.createnumismatics.content.salepoint.SalepointBlockEntity;
+import dev.ithundxr.createnumismatics.content.salepoint.states.SalepointTypes;
 import dev.ithundxr.createnumismatics.content.vendor.VendorBlockEntity;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -14,6 +16,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -131,6 +136,42 @@ final class NumismaticsChecks {
             helper.assertTrue(item.builtInRegistryHolder().is(HIDDEN), coin.getName() + " is hidden from recipe viewers");
         }
         helper.assertTrue(Coin.SPROCKET.getTranslationKey().startsWith("exile_compat."), "denominations named in copper");
+        helper.succeed();
+    }
+
+    /** #3283: a town buys a fairly priced lot from a stocked Salepoint on town ground and pays the owner's Ledger. */
+    static void townBuysFromAStockedSalepoint(GameTestHelper helper) {
+        SettlementData ledger = townLedger(helper);
+        SettlementData.Town town = ledger.towns().iterator().next();
+        town.settlement.market.addTreasury(500);
+        long treasuryBefore = town.settlement.market.treasury();
+        ServerPlayer owner = player(helper);
+
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, block("salepoint").defaultBlockState());
+        SalepointBlockEntity salepoint = (SalepointBlockEntity) helper.getBlockEntity(pos);
+        salepoint.ensureOwned(owner);
+        salepoint.setPrice(Coin.SPUR, 5);
+        CompoundTag stateTag = new CompoundTag();
+        stateTag.putString("id", SalepointTypes.ITEM.getId());
+        stateTag.putUUID("UUID", UUID.randomUUID());
+        stateTag.put("Filter", new ItemStack(Items.WHEAT, 2).save(helper.getLevel().registryAccess()));
+        ListTag bufferTag = new ListTag();
+        bufferTag.add(new ItemStack(Items.WHEAT, 6).save(helper.getLevel().registryAccess()));
+        stateTag.put("Buffer", bufferTag);
+        CompoundTag wrapper = new CompoundTag();
+        wrapper.put("state", stateTag);
+        wrapper.put("pos", NbtUtils.writeBlockPos(BlockPos.ZERO));
+        CompoundTag beTag = salepoint.saveWithoutMetadata(helper.getLevel().registryAccess());
+        beTag.put("SalepointState", wrapper);
+        salepoint.loadWithComponents(beTag, helper.getLevel().registryAccess());
+
+        helper.assertTrue(TownSalepoints.buyOnce(helper.getLevel(), salepoint, owner.getUUID()),
+                "town should buy a fairly priced wheat lot from the Salepoint");
+        helper.assertTrue(LedgerAccounts.balance(ledger, owner.getUUID()) == 5,
+                "owner Ledger account should receive 5 copper, has " + LedgerAccounts.balance(ledger, owner.getUUID()));
+        helper.assertTrue(town.settlement.market.treasury() == treasuryBefore - 5,
+                "town treasury should pay the 5 copper");
         helper.succeed();
     }
 
