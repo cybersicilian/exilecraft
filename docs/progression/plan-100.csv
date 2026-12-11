@@ -269,15 +269,16 @@ System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Give t
 System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Give each townsperson a voice (temperament, register, idioms)",#2278
 System,"Conlang, tongues, names, factions and characters",52,Antigravity,Load .conlang culture registers in game so tongues share the tool's files,
 System,"Conlang, tongues, names, factions and characters",52,Your build,Compile Legends; run CoreFactionGameTest; swear to the Hollowed and see a band spare you,#2112
-System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,Cap the Act 9-10 roster until models exist; pick the families that ship,#2487
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,DONE bc123170 (default: cap at the 10 planned forms) Cap the Act 9-10 roster until models exist; pick the families that ship,#2487
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,"Settle mob-scaling calls (affixes, verb tiers, nemesis)",#2472
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,Finish the remaining guessed bestiary facts and the four out-of-step pages,#1766
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,Fold Monster Expansion hunts into bounties and gear prefabs (weapons done 12-11),#1470
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,"Beasts in game: roster as data, live beasts at their lairs",#1694
-System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,"Regional animal populations thinned by kills, regrown by climate (no issue yet)",
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,"Regional animal populations thinned by kills, regrown by climate",#3341
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Your build,"Run bestiary, fishing, hunt and CropGenomics GameTests; read a page, catch fish, loupe a hybrid seed in a client",#2489
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Your build,"Compile the crystalback; run CrystalbackGameTest, summon one in a Badlands cave",#3282
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Art (after Dec 15),Remodel rats and weak mobs on GeckoLib,#2710
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"DONE 4495101f Livestock on the genome: genes rolled, bred, loupe'd, yield and twins (rest on #316)",#316
 System,"Delves, emergent dungeons, SCP and portals",40,Your call,Decide the delve puzzle gate before the hoard,#3158
 System,"Delves, emergent dungeons, SCP and portals",40,Your call,Decide the Iris recompile freeze fix or keep portals overworld-only,#1611
 System,"Delves, emergent dungeons, SCP and portals",40,Antigravity,Cast each delve's story as a Skald quest,#2391
