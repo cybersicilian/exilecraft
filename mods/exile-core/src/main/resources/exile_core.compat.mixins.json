@@ -182,7 +182,8 @@
     "jei.StartEventObserverHoldMixin",
     "jei.farmersdelight.CuttingRegistrationMixin",
     "jei.farmersdelight.CuttingToolIngredientMixin",
-    "accessories.client.AccessoryDyeMixin"
+    "accessories.client.AccessoryDyeMixin",
+    "punchy.MappedModelBonesMixin"
   ],
   "injectors": {
     "defaultRequire": 1
