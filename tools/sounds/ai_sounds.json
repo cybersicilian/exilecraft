@@ -1,0 +1,1122 @@
+{
+ "exile_frontier:entity.kaplan.vent_cough": {
+  "prompt": "a huge iron furnace vent coughing out a puff of smoke, deep metallic cough",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "574fb1ec-3635-421d-929f-e53799c40950",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/3b0494d0-68dd-4fb8-a79b-c2f15ce5982c/exile-frontier-entity-kaplan-vent-cough.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.breath": {
+  "prompt": "a slow deep bellows breath drawn through an iron furnace, low rumble",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "506bafac-3c29-4d67-95cb-39f74118ae6d",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/ae3e595d-4575-4cb9-8f47-d2fee4dcc4d8/exile-frontier-entity-kaplan-breath.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.vent": {
+  "prompt": "steam hissing hard from an iron vent, then a short cough",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "94ee1cfd-ed75-4604-b2c3-58eeb0f3f4fb",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/5dd03a3b-39ae-4e3c-bf52-17eb243a6105/exile-frontier-entity-kaplan-vent.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.grip": {
+  "prompt": "a giant iron fist tightening on a wooden axe haft, creaking wood and grinding iron",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "0ff33e44-308e-4196-97e0-40c7aceb888a",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/517fe67c-adfb-420b-8bfc-3fc1b7e939cc/exile-frontier-entity-kaplan-grip.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.fingers": {
+  "prompt": "huge iron claws flexing, slow metallic creak of joints",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "23542b72-1111-41ff-96a6-62cf48f6f0cb",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/b4e1f85b-cdd7-4800-818c-2fe6db4cf241/exile-frontier-entity-kaplan-fingers.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.cage_chain": {
+  "prompt": "a heavy iron chain swaying and clinking, a hanging fire cage",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "9cad2450-5551-49d6-8cbe-ad823e987260",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/cd024be7-8710-4810-a699-1adc84048844/exile-frontier-entity-kaplan-cage-chain.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.stamp": {
+  "prompt": "a heavy iron stamp pressed hard onto thick card, a deep dull thunk",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "d1187fe9-85a0-4cda-bac4-a3e1d3244298",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/e796e773-45bc-4cc8-8fcb-3936dd89b11c/exile-frontier-entity-kaplan-stamp.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.plant": {
+  "prompt": "a giant iron foot planted on oak deck planks, heavy thud with wood groan",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "7cd96e58-e395-4965-abbf-f7d82a6f0179",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/55321a47-9160-4e54-923f-697a9a9c8409/exile-frontier-entity-kaplan-plant.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.rise": {
+  "prompt": "heavy timber groaning as something enormous rises, creaking beams",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "dffaf1e2-f7c2-4c5a-9861-b31346ece5cf",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/4deb03c7-d826-4086-9d43-503c6d5503ca/exile-frontier-entity-kaplan-rise.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.climb": {
+  "prompt": "iron claws digging into stone with a grunt, a heavy body hauled up",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "f2ff3bc4-7172-4126-8276-ebbbdf2d0af1",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/0ba18f5d-9477-4688-a924-8e8684dbe232/exile-frontier-entity-kaplan-climb.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.stride": {
+  "prompt": "a giant's heavy footstep on oak planks that rattles hanging chains",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "e933012a-b321-4bc3-b001-42db4ebb94c7",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/b76342e9-0a7d-4e23-9099-216c0b6b8622/exile-frontier-entity-kaplan-stride.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.low": {
+  "prompt": "timber cracking then a heavy iron hood hitting wooden decking with a deep grunt",
+  "seconds": 1.8,
+  "takes": [
+   {
+    "id": "b082395d-63f4-4303-826b-a3bdae9a4311",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/a691d07b-2703-400c-82d2-e017f693bb90/exile-frontier-entity-kaplan-low.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.plunge": {
+  "prompt": "a huge iron body plunging into molten lava, deep heavy splash and sizzle",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "18a93dd1-d690-40e8-93a1-cd610ed355b8",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/51e9ce6f-b2e9-4228-8ddd-bbf6b08d3398/exile-frontier-entity-kaplan-plunge.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.lava_splash": {
+  "prompt": "thick molten lava splashing and sizzling",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "576df9e3-78ac-4c00-87e9-ce0c833787c9",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/15087fdc-4d5e-4de8-b931-36207f10972d/exile-frontier-entity-kaplan-lava-splash.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.clank": {
+  "prompt": "a sword blow glancing off thick iron armour, a dull clank",
+  "seconds": 0.7,
+  "takes": [
+   {
+    "id": "e2785e05-779e-4f43-880f-ebb5a6ba8752",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/24961a25-05e8-4160-8db2-daa5056d2747/exile-frontier-entity-kaplan-clank.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.axe_windup": {
+  "prompt": "a long deep indrawn breath of a giant, raising a heavy axe, a haft creaking",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "5ee206f7-5f22-4100-915e-50ea64799ff4",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/f9131f6b-7262-45e6-b644-084f2bcad6b7/exile-frontier-entity-kaplan-axe-windup.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.axe_bite": {
+  "prompt": "a giant axe biting deep into green oak, heavy wet chop",
+  "seconds": 0.9,
+  "takes": [
+   {
+    "id": "39139b2d-b739-48ab-b68d-fec6cf905c1f",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/f099f2f0-970b-4f2f-a7c6-0ef905406e7f/exile-frontier-entity-kaplan-axe-bite.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.cleave": {
+  "prompt": "a heavy axe bite and then a split running away down wooden planks, cracking wood",
+  "seconds": 1.8,
+  "takes": [
+   {
+    "id": "01719668-6562-47bb-8586-4fc822844a59",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/849fcdf3-99cb-4c53-9764-9c08872b8828/exile-frontier-entity-kaplan-cleave.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.axe_wrench": {
+  "prompt": "a giant axe wrenched free from splintering oak, creak and crack",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "7e4bd2f0-14c2-4f5e-9682-b3238031c82a",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/b390761c-8f5a-4ab0-9742-5ddcb15bdb03/exile-frontier-entity-kaplan-axe-wrench.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.hit": {
+  "prompt": "a hammer striking thick iron armour plate, heavy metallic clang",
+  "seconds": 0.7,
+  "takes": [
+   {
+    "id": "40185729-78dc-403f-a112-c7275b1ae689",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/b4c19b0d-1db3-446d-9ec7-04e2693c9ee3/exile-frontier-entity-kaplan-hit.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.part_break": {
+  "prompt": "a thick iron plate breaking and falling off, metal snapping and clattering",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "9fbae81f-1673-418d-a600-11a24ceaa47e",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/29bf861a-e391-4274-bf87-2d3593bafa74/exile-frontier-entity-kaplan-part-break.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.roar": {
+  "prompt": "a giant furnace demon roaring, deep rumbling metallic roar with fire",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "93a8f71a-573a-4034-be4d-f31ff01df433",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/3469131d-6e24-40ab-865f-7b2789baf26b/exile-frontier-entity-kaplan-roar.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.slab_fall": {
+  "prompt": "a huge slab of earth and stone falling and slamming down",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "427f916b-bd45-44be-a8c2-ebf9527228a3",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/1fb799ff-8488-4f99-a525-37601f8ba7f3/exile-frontier-entity-kaplan-slab-fall.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.slab_crumble": {
+  "prompt": "earth and rock crumbling apart into rubble",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "b72da640-d1ab-4641-b758-dc8a77191d29",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/5cbe2b80-5a2a-4cbc-bd3b-e6acfda4186f/exile-frontier-entity-kaplan-slab-crumble.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.bay_creak": {
+  "prompt": "old heavy timber bridge groaning under strain, long creak",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "c4668a82-d2fc-4887-92fe-217c14456398",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/2d7a42a3-33e4-4c43-9b88-5bc5a2a6562f/exile-frontier-entity-kaplan-bay-creak.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.bay_fall": {
+  "prompt": "a wooden bridge section giving way and collapsing, then lava hissing",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "e2779280-3200-4cc8-89c8-39fd21755aa3",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/c1df662f-b3f0-4b47-b5f7-bf3823ba6752/exile-frontier-entity-kaplan-bay-fall.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.bay_crash": {
+  "prompt": "heavy timber and iron crashing down into lava",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "3c8e4231-d718-4024-a494-5abf404d4de2",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/445e760c-fda2-44a7-9b3f-663440b9ec0c/exile-frontier-entity-kaplan-bay-crash.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.hoist": {
+  "prompt": "a winch hoisting a heavy chain, ratchet clicks and chain rattle",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "5513f5d3-0b11-445c-94fe-9167018bcced",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/9bb95bd9-25b8-4551-b933-b3d46a6ec957/exile-frontier-entity-kaplan-hoist.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.bay_set": {
+  "prompt": "a heavy wooden bridge section set back into place with a solid thunk",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "2b0796ad-99c9-422e-9ed3-55250bfd4e68",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/2c1d9bb5-e0f7-4a7c-a18e-0b36b8569e55/exile-frontier-entity-kaplan-bay-set.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.key_crack": {
+  "prompt": "a big iron key cracking, a sharp metal fracture",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "6d2ffaa0-1725-4ad4-aaed-6bf92bb9ac83",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/87cfa8c6-3c9e-4111-87c5-f869ac4537a3/exile-frontier-entity-kaplan-key-crack.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.kaplan.key_pull": {
+  "prompt": "a heavy iron key pulled from a lock with a grinding scrape",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "ff98b908-28e5-47a4-bc62-a90db080a366",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/f81494ec-4910-4da8-b5ab-e52f20202b99/exile-frontier-entity-kaplan-key-pull.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.step": {
+  "prompt": "a ballet dancer's pointe shoe tapping on wooden stage boards, light",
+  "seconds": 0.5,
+  "takes": [
+   {
+    "id": "dd8956b2-ad2d-4f2a-a226-a19f906f4114",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/6be5d9fd-55ad-48fc-b55b-94d7157f371b/exile-frontier-entity-vohr-ym-terat-step.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.creak": {
+  "prompt": "a large wooden doll's joints turning too far, slow creak",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "ad14408c-8b0c-4cfb-975a-69d0e9df175b",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/a93b99ed-7fdf-4d9c-8c3a-2901b5981d00/exile-frontier-entity-vohr-ym-terat-creak.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.snap": {
+  "prompt": "a wooden doll's elbow joint snapping backwards, sharp crack",
+  "seconds": 0.6,
+  "takes": [
+   {
+    "id": "fba2032a-d0e5-493a-8224-e26b4fb1d10e",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/1da8fed1-59fe-4896-8a50-b63a106e38e2/exile-frontier-entity-vohr-ym-terat-snap.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.reap_windup": {
+  "prompt": "a long eerie indrawn breath",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "8898116b-7b53-426d-9d27-9971e0f0b1e6",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/a5aa53a5-f231-41b2-8f4a-a5784745cf9e/exile-frontier-entity-vohr-ym-terat-reap-windup.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.draw": {
+  "prompt": "a scythe raised, a steel blade sliding with a soft ring",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "fe6c1967-370c-4b46-b6b4-3d617d0750fa",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/15e22c91-a5db-4035-9ed1-a19e5a81c880/exile-frontier-entity-vohr-ym-terat-draw.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.whet": {
+  "prompt": "a whetstone drawn along a long scythe blade",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "31405ffc-af9c-4e42-99ab-10dc05ab0ac8",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/59f54b6d-aa55-4443-92b4-7b42228f6501/exile-frontier-entity-vohr-ym-terat-whet.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.sweep": {
+  "prompt": "a scythe cutting through the air, a fast whoosh with a steel edge",
+  "seconds": 0.7,
+  "takes": [
+   {
+    "id": "ccf6fc8e-3b25-4966-b68f-0ad2b23d6635",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/faee444f-a469-410a-bed8-ce9458e108b0/exile-frontier-entity-vohr-ym-terat-sweep.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.reap": {
+  "prompt": "a heavy scythe cut slamming into a wooden stage floor and ringing",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "db90d898-9749-4f68-80c6-750b5e588f92",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/278812f3-1878-4c50-b5a7-3235f74e9b39/exile-frontier-entity-vohr-ym-terat-reap.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.stomp": {
+  "prompt": "a heavy dancer landing hard on a wooden stage, boom",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "bd5e9bb9-344b-4ff7-b52e-4be35d9f1559",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/0f494ba2-7843-4ebf-bf95-8157478ecade/exile-frontier-entity-vohr-ym-terat-stomp.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.spike_pull": {
+  "prompt": "an iron nail drawn slowly from wood, squeak",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "e03ae43b-17a9-49f9-b8a9-f5300fad3060",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/c86d837b-346a-48d6-9fac-75bb23a0f07e/exile-frontier-entity-vohr-ym-terat-spike-pull.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.spike_throw": {
+  "prompt": "a spear thrown hard, a fast whoosh",
+  "seconds": 0.6,
+  "takes": [
+   {
+    "id": "70c416d8-ba5a-453d-81dd-1932d7b29592",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/0e53162b-d56a-462e-a054-5d9ad08ecc01/exile-frontier-entity-vohr-ym-terat-spike-throw.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.spike_catch": {
+  "prompt": "a thrown iron spike caught in a hand, a clap of metal",
+  "seconds": 0.5,
+  "takes": [
+   {
+    "id": "b36eadce-a9f9-481b-8cf1-8f8a32950e13",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/ca49b9d4-c4b1-4590-9444-995d81cb20d8/exile-frontier-entity-vohr-ym-terat-spike-catch.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.spike_drive": {
+  "prompt": "an iron spike driven home into wood with a mallet",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "91924aaa-ed13-4eb1-8a0b-a7442e4644f6",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/4e63fe66-cf41-4e46-9338-652e45171336/exile-frontier-entity-vohr-ym-terat-spike-drive.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.lights_out": {
+  "prompt": "a theatre falling silent, a hush of an audience, low eerie air",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "4af067d1-b30e-44c9-b712-a650b38ec19d",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/56203f81-6d6d-4a5c-a5e8-6e706c83080e/exile-frontier-entity-vohr-ym-terat-lights-out.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.gutter": {
+  "prompt": "candle flames guttering and flickering out",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "65231c46-b026-49c0-8c2e-bdcd1774e9ae",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/aeff8e25-ecb2-4529-ab0d-0ddb68eea7eb/exile-frontier-entity-vohr-ym-terat-gutter.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.snuff": {
+  "prompt": "many candles snuffed out all at once, a soft whoomp",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "4a11a2a1-3dc1-4a0e-8bbd-da950ce68f59",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/39feeaca-c44c-45f7-9b4d-baabc409fcd4/exile-frontier-entity-vohr-ym-terat-snuff.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.clap": {
+  "prompt": "a single loud hand clap in an empty theatre",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "3e816124-865c-4efb-92d6-ae77cba367b8",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/fca0b436-dc8a-425c-a40a-c1f1b259bf48/exile-frontier-entity-vohr-ym-terat-clap.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.great_reap": {
+  "prompt": "a huge scythe drawn round a full circle, a long ringing sweep that cuts off",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "d2d9dfd7-ce16-4e2e-817d-adc4d4468130",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/6a0b6dd4-a303-43d5-9d71-e4ebc87d132f/exile-frontier-entity-vohr-ym-terat-great-reap.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.great_reap_rush": {
+  "prompt": "air rushing in after a giant blade, a deep whoosh",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "bb77e6fd-a60f-49c1-961d-f91f845a2cc4",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/dba642e2-d099-4e02-9cee-eb41d43dbff8/exile-frontier-entity-vohr-ym-terat-great-reap-rus.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.unpaid": {
+  "prompt": "a music box winding down and stopping, slowing notes",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "ad48af53-727d-4cb1-9663-e84712b851fd",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/a75ce77b-b3e3-4770-bbc6-2dcbea5ffae7/exile-frontier-entity-vohr-ym-terat-unpaid.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.music_box": {
+  "prompt": "a few delicate music box notes, a sad little tune",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "345cc184-7f99-41a1-aae4-4aad706146d1",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/3d79748a-3ce3-4326-a860-f223886cd7fa/exile-frontier-entity-vohr-ym-terat-music-box.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.strings_cut": {
+  "prompt": "puppet strings cut, taut cords snapping and wooden limbs falling",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "4c7ae26f-7a6b-4fa9-a1a3-66ed7f5f1c58",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/9f2a1c2f-a87d-455a-bd34-5d19694e33cb/exile-frontier-entity-vohr-ym-terat-strings-cut.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.toll": {
+  "prompt": "a single deep church bell toll with a long ring",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "4dc438d9-6685-4419-9da0-f941a87faa26",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/1e627ee0-9e3f-4e16-9c93-870d78dfaec2/exile-frontier-entity-vohr-ym-terat-toll.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.fare": {
+  "prompt": "one coin dropped into a metal dish, a bright ring",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "e05f4efe-c6da-406f-aa47-192706a05b67",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/78c502e8-4e8b-4a1d-9567-efc30b21ddf2/exile-frontier-entity-vohr-ym-terat-fare.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.swirl": {
+  "prompt": "a heavy costume swirling, cloth whooshing",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "4393e84b-50f5-463b-962a-7ce9ded47406",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/1b9ed962-c051-4f06-82f2-f86825577cae/exile-frontier-entity-vohr-ym-terat-swirl.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.mask": {
+  "prompt": "a porcelain mask falling and ringing on stone",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "e1de8f63-d021-45da-b465-a0bb92b4b91a",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/7f7fb0b9-5bf9-4ab6-91a9-1dfc3beab171/exile-frontier-entity-vohr-ym-terat-mask.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.spike_snap": {
+  "prompt": "an iron spike snapping in two",
+  "seconds": 0.6,
+  "takes": [
+   {
+    "id": "d3ff4bf3-6e16-46da-bdc8-fdee7164e274",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/9d5ab4a8-a508-41bf-8654-8c98e7171af5/exile-frontier-entity-vohr-ym-terat-spike-snap.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.arm_snap": {
+  "prompt": "a large wooden doll arm splintering",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "a754f9bd-40c3-48ca-9591-02d16d9fc75c",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/aa09100f-687c-4819-9792-440d1846cf4e/exile-frontier-entity-vohr-ym-terat-arm-snap.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.blade_shear": {
+  "prompt": "a steel scythe blade shearing off and clattering",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "901b7e83-6020-41c9-8b81-0d8a6788516f",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/80e961c4-83c8-42c3-abc0-010f0694cb4d/exile-frontier-entity-vohr-ym-terat-blade-shear.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.hit": {
+  "prompt": "porcelain struck hard, a hollow ceramic clink",
+  "seconds": 0.5,
+  "takes": [
+   {
+    "id": "6b97c45c-e1c3-447c-8ca3-1c6d5f417cf2",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/28ea7edb-11af-4c18-b434-d33409123e49/exile-frontier-entity-vohr-ym-terat-hit.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.part_break": {
+  "prompt": "a porcelain piece shattering",
+  "seconds": 0.9,
+  "takes": [
+   {
+    "id": "2e96f8dd-edcc-4533-a892-11d18e237da0",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/09d69f15-7060-4b59-8d00-bb42a7985df6/exile-frontier-entity-vohr-ym-terat-part-break.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.vohr_ym_terat.death": {
+  "prompt": "a heavy stage curtain falling, then a mask ringing on stone",
+  "seconds": 3.0,
+  "takes": [
+   {
+    "id": "137f4045-06ab-4890-97bf-c2052f70cd74",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/92934aee-ecfa-4561-8bbd-7c71ded83ef7/exile-frontier-entity-vohr-ym-terat-death.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.turn": {
+  "prompt": "a giant bee turning in the air, deep wing buzz shifting",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "a75f4748-3be8-4917-85b8-32d1287714c0",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/ae12234a-0130-4445-a50a-c35b76e9bcaf/exile-frontier-boss-thrummother-turn.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.buzz": {
+  "prompt": "a giant queen bee buzzing, deep loud wings",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "48f30a86-43f3-4888-ba36-cd158f2d8d09",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/e29979d7-fd05-4f2e-baed-0d82e16c0c8a/exile-frontier-boss-thrummother-buzz.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.launch": {
+  "prompt": "a swarm of bees taking off all at once, rising buzz",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "79644ff0-4ca9-450e-b8c0-e2da47f139d6",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/fdd57587-5056-4d93-9ea3-be468eebe81c/exile-frontier-boss-thrummother-launch.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.land": {
+  "prompt": "a swarm of bees settling down, buzz fading",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "890c749d-bed0-4a79-8175-71d2d78c0d5f",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/31ec2c7f-ac0e-4adc-b230-5306b63f0541/exile-frontier-boss-thrummother-land.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.charge_windup": {
+  "prompt": "giant insect wings whining higher and higher",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "a1d4c59a-0ccf-4c49-9cbf-9e7393616ec1",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/9cdfc585-68f6-4f1d-963d-63bc971b8bb1/exile-frontier-boss-thrummother-charge-windup.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.charge": {
+  "prompt": "a giant bee charging past, loud buzzing whoosh",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "9734914e-d416-405d-bbed-f20e127892b9",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/72e7d9ad-5b06-4760-8a40-26ec39069724/exile-frontier-boss-thrummother-charge.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.charge_turn": {
+  "prompt": "a giant bee wheeling round in the air, buzz swerving",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "54ef8837-d189-4f0c-a371-b628c497f755",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/973b2cff-7732-4735-9951-f18c6ed22aea/exile-frontier-boss-thrummother-charge-turn.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.thrum_charge": {
+  "prompt": "a deep resonant hum building in a giant hive",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "ca71473a-108b-4f7f-bdc8-a52632e82278",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/915f4e52-1b6d-43f8-9175-5db7101f6150/exile-frontier-boss-thrummother-thrum-charge.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.thrum": {
+  "prompt": "a deep thrumming pulse of a giant hive, low drone",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "32f5c31d-1cb4-40c6-a6a5-452f51a8aa2f",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/39f50d15-6b16-4081-b436-1c864dab006c/exile-frontier-boss-thrummother-thrum.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.pipe": {
+  "prompt": "a single breathy wooden reed pipe note, low and hollow, slightly eerie, like a shepherd's pipe played in a cave, no echo tail",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "3fb9bc08-19e0-415e-8405-4e5d94f04781",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/9e263ddd-cb2b-4f38-a9fb-26b53dc08bc4/exile-thrummother-pipe.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.fan": {
+  "prompt": "bees fanning their wings in unison, steady airy buzz",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "998c8be9-601b-4008-90c4-eedacc59ebb9",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/bf692454-ed95-487f-80c8-49c629952624/exile-frontier-boss-thrummother-fan.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.swarming": {
+  "prompt": "a swarm of angry bees boiling out of a hive",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "8c078051-1d8f-4cab-866d-a1edc2009ad7",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/8e4c1aa9-67b7-417f-9971-a5eba1e31448/exile-frontier-boss-thrummother-swarming.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.wake": {
+  "prompt": "a giant queen bee waking, a rising deep buzz",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "3d587493-2e42-49b3-86a8-f73c8aeb0d84",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/b916961a-6876-438e-96c0-bea41f22b255/exile-frontier-boss-thrummother-wake.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.death": {
+  "prompt": "a giant queen bee dying, a buzz winding down to silence",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "0d995e4c-4cd5-49e0-b900-373b3804351c",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/a5230660-1210-4bdf-8025-4c3985c1ff98/exile-frontier-boss-thrummother-death.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.curtain": {
+  "prompt": "a dense curtain of bees droning steadily",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "5b214105-d7ca-4a4c-a404-605f317515ec",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/2a94a7cc-04bf-458f-9441-e3c1c8c32896/exile-frontier-boss-thrummother-curtain.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.curtain_reverse": {
+  "prompt": "a wall of droning bees stalling and dropping in pitch",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "6e0c5a1e-8f4d-4dbc-82da-8f56cff060fe",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/5f9819f7-eff2-43f8-bb61-1a63df0977ec/exile-frontier-boss-thrummother-curtain-reverse.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.honey": {
+  "prompt": "thick honey pouring and dripping",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "f0567f9c-0cf5-416e-864f-8209de29b890",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/27985b34-5997-49e6-86f9-f901ddf1e4a8/exile-frontier-boss-thrummother-honey.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.uncap": {
+  "prompt": "a knife cutting through wax honeycomb caps",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "58cae0df-1814-413f-85c2-c0ce09264acb",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/c66c643e-75cc-4dc5-ada9-a7100d57046d/exile-frontier-boss-thrummother-uncap.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.royal_comb_wake": {
+  "prompt": "a royal honeycomb humming as bees stir inside",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "7cb9b76f-4a3c-4837-9930-cd4f69d04181",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/0af2fc00-7a46-4331-97ec-c14c5bcc3caf/exile-frontier-boss-thrummother-royal-comb-wake.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.heat_ball": {
+  "prompt": "a hot ball of bees sizzling and buzzing, a crackle of heat",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "b1eec651-d460-46c0-b7fa-380a1f5a5600",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/e5c319f4-8ab9-4e39-9e20-3234794192f6/exile-frontier-boss-thrummother-heat-ball.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.wall_crack": {
+  "prompt": "a wax honeycomb cell cracking",
+  "seconds": 0.6,
+  "takes": [
+   {
+    "id": "88474400-62fc-4ca6-8118-95fdac9df556",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/43d5c3b7-fdb6-4a94-ba7a-0c986f34203f/exile-frontier-boss-thrummother-wall-crack.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.thrummother.heat_ball_hit": {
+  "prompt": "a buzzing ball of bees struck and scattering",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "e7b78f86-0d2d-4a96-bfb0-69269ed43c70",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/076441c0-756c-44dd-b505-d5d059c0b056/exile-frontier-boss-thrummother-heat-ball-hit.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.slag_regent.slag_hiss": {
+  "prompt": "molten slag hissing",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "d4fce506-37bc-4c44-82b9-5c18901ae842",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/f5a17988-b34d-468b-af3a-7b312975d327/exile-frontier-entity-slag-regent-slag-hiss.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.slag_regent.slag_pop": {
+  "prompt": "a bubble of molten slag popping",
+  "seconds": 0.5,
+  "takes": [
+   {
+    "id": "b54013db-6759-4c4d-b983-6b4ec1131ed5",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/eeb48b98-845e-4015-9ba0-60b151340cc4/exile-frontier-entity-slag-regent-slag-pop.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.slag_regent.organ_wheeze": {
+  "prompt": "an old pipe organ wheezing out of air, a dying chord",
+  "seconds": 1.8,
+  "takes": [
+   {
+    "id": "a25b0467-b0b0-4df0-a204-367f391f76bd",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/384ce94a-1952-418b-8070-f85f3b92a1ee/exile-frontier-entity-slag-regent-organ-wheeze.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.slag_regent.crust_crack": {
+  "prompt": "a hard cooled crust of slag cracking open",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "30460189-8772-464b-9b8a-6ac1cf483942",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/a3f896d1-c4c0-41d2-8e6b-a1a8a1e028b0/exile-frontier-entity-slag-regent-crust-crack.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.slag_regent.phase_roar": {
+  "prompt": "a furnace roaring as its doors burst open, huge fire whoosh",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "f4396fe6-f8da-4c1f-82e6-f41d968ace72",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/456faf5a-8881-4d9f-a3e8-391d1f50e37f/exile-frontier-entity-slag-regent-phase-roar.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.gale_orrery.gear_jam": {
+  "prompt": "big brass clockwork gears jamming, grinding to a halt",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "037a36c2-830e-48d8-925a-0118978f6e5f",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/701b9573-47da-4afe-96d0-50019c9fc0f9/exile-frontier-entity-gale-orrery-gear-jam.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.gale_orrery.syzygy_discharge": {
+  "prompt": "a huge electrical discharge through brass, crackling zap",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "fa36ed24-5160-46f7-b802-8b1e82fccd31",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/d303d4b5-e923-45c2-9da7-13e161882f7d/exile-frontier-entity-gale-orrery-syzygy-discharge.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.gale_orrery.planet_thud": {
+  "prompt": "a heavy brass sphere thudding down onto stone",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "02b355ce-194c-400d-864e-6b69c4a88c7f",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/2a8e6d22-f749-4ca9-934e-dafc12edaef7/exile-frontier-entity-gale-orrery-planet-thud.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.gale_orrery.crash": {
+  "prompt": "a giant brass orrery machine crashing down, metal clatter",
+  "seconds": 2.5,
+  "takes": [
+   {
+    "id": "d8f880af-2bbc-4d1b-b534-77d27aa1bac0",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/15f07439-fff3-4413-af97-528266ef654a/exile-frontier-entity-gale-orrery-crash.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.foundry_keeper.vault_land": {
+  "prompt": "a heavy iron golem landing on stone after a leap",
+  "seconds": 0.9,
+  "takes": [
+   {
+    "id": "c7e24139-f1d9-4fc0-be77-9fbe20b903db",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/b4f01e6c-7dd1-4a0a-bed5-717de64fc343/exile-frontier-entity-foundry-keeper-vault-land.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.foundry_keeper.quench": {
+  "prompt": "red hot iron quenched in water, a loud steam hiss",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "a25ca12f-0ec3-43a0-91e6-300d4676e4a1",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/256d5868-7506-437e-aa47-fbabc44eccd1/exile-frontier-entity-foundry-keeper-quench.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.stroke": {
+  "prompt": "a giant tenor bell's single deep stroke, lower than any bell",
+  "seconds": 3.0,
+  "takes": [
+   {
+    "id": "20f99805-68e9-4bc0-9f2e-a9397965e1f9",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/cf32a5ff-8f40-49dd-ac7b-35eaa823484f/exile-frontier-boss-tolling-ring-stroke.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.the_hour": {
+  "prompt": "many great bells striking all at once with a deep tenor bell, huge",
+  "seconds": 4.0,
+  "takes": [
+   {
+    "id": "67f97855-3db1-4c7d-a530-c19fa3453561",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/370a1fe7-0cad-4fa0-8951-e17e6af1c62c/exile-frontier-boss-tolling-ring-the-hour.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.star_fall": {
+  "prompt": "a distant falling whistle and a far thump about three seconds later",
+  "seconds": 4.0,
+  "takes": [
+   {
+    "id": "ebbd13bf-d1e1-450b-96b5-d0fdd3a7fa7c",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/8c2dee3d-2104-4232-8b99-eb478a387ce0/exile-frontier-boss-tolling-ring-star-fall.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.line_contract": {
+  "prompt": "a grinding dissonant metallic chord, bells grinding",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "2d360d64-eb37-42a6-b111-d8e323f0c570",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/06dffbdc-1145-4456-9900-c54c9d58a001/exile-frontier-boss-tolling-ring-line-contract.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.peal": {
+  "prompt": "eight bell notes falling one after another round a ring",
+  "seconds": 4.0,
+  "takes": [
+   {
+    "id": "70c48659-a1da-4d98-8252-a833a4d014c7",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/9b49b64f-eed1-4190-901e-29b96bf58c05/exile-frontier-boss-tolling-ring-peal.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.drop_iron": {
+  "prompt": "a huge iron ring slamming into a stone floor",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "d95dd26d-3c0a-49bd-b22b-67883f4ab715",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/c75bc942-1d31-41de-a522-179ebc7a9ca2/exile-frontier-boss-tolling-ring-drop-iron.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.crash_iron": {
+  "prompt": "a giant iron ring crashing and clattering on stone",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "91a63511-9785-4088-9b7e-ff6aa95b088c",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/a31f217e-60b7-4626-97b1-373e5cd1f890/exile-frontier-boss-tolling-ring-crash-iron.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.hoop_crack": {
+  "prompt": "a great iron hoop cracking with a ring",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "51b2ad51-466e-4b03-8ba2-b4b4f1decdc4",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/561d8017-4e79-4072-bb06-d61dc5bf58f7/exile-frontier-boss-tolling-ring-hoop-crack.wav"
+   }
+  ]
+ },
+ "exile_frontier:boss.tolling_ring.swoop_rush": {
+  "prompt": "a huge iron ring swooping past, a deep rushing whoosh",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "ade91590-df39-4509-b5e9-2d9a4e055cac",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/1d1729fe-8693-4b62-aacf-87cfafa1c0bd/exile-frontier-boss-tolling-ring-swoop-rush.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.selenarch.rise": {
+  "prompt": "stone grinding under hooves and a low animal bleat pitched very low, muffled as if heard through a helmet",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "96815af7-ee3a-42b7-82a3-0eccec6a2e59",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/dd614ba5-a0d7-4c6d-a1c8-a58dfc923264/exile-frontier-entity-selenarch-rise.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.selenarch.charge": {
+  "prompt": "galloping hooves felt through the ground, muffled low thumps, no air",
+  "seconds": 1.5,
+  "takes": [
+   {
+    "id": "0fe66a1b-cf18-4768-bbfd-2d78382be894",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/8daa9928-a0ce-46ab-9130-b458b7c24cda/exile-frontier-entity-selenarch-charge.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.selenarch.skid": {
+  "prompt": "a glassy scrape of hooves skidding on rock, muffled",
+  "seconds": 1.0,
+  "takes": [
+   {
+    "id": "a4f946da-05bb-431b-b2d6-7c8b6ebf8de6",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/d6069b18-ef98-4a00-b4cd-b473f004e329/exile-frontier-entity-selenarch-skid.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.selenarch.fall": {
+  "prompt": "a long fading low groan, muffled",
+  "seconds": 2.0,
+  "takes": [
+   {
+    "id": "7115e478-476e-44ce-b264-18f051a12ef4",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/277cf9f8-7d42-4bbd-b17f-fe96cf99bcf0/exile-frontier-entity-selenarch-fall.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.selenarch.land": {
+  "prompt": "a dull airless heavy thud, muffled",
+  "seconds": 0.8,
+  "takes": [
+   {
+    "id": "2fada1dd-bda7-48fb-a8d5-ef3048f1c45c",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/f40e17a3-3793-47ac-abdf-6ea1078fd980/exile-frontier-entity-selenarch-land.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.selenarch.ring": {
+  "prompt": "a soft gentle chime, muffled",
+  "seconds": 1.2,
+  "takes": [
+   {
+    "id": "cb90a01a-34c4-4f8c-87c3-126ae2301d1e",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/a284fe5e-bd52-4939-951f-da5f5042e0f0/exile-frontier-entity-selenarch-ring.wav"
+   }
+  ]
+ },
+ "exile_frontier:entity.selenarch.death": {
+  "prompt": "a few soft chime notes going out one by one, muffled and low",
+  "seconds": 3.0,
+  "takes": [
+   {
+    "id": "b79c1616-7408-4037-8a2b-a207a9658c62",
+    "url": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/5b207ec8-5f59-489a-a944-39d141137005/2f4b6050-da0f-40d7-82ad-0e1d0b002d28/exile-frontier-entity-selenarch-death.wav"
+   }
+  ]
+ }
+}

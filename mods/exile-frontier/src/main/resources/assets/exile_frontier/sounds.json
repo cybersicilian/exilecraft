@@ -212,57 +212,64 @@
     ]
   },
   "entity.selenarch.rise": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.selenarch.rise",
-    "sounds": ["exile_frontier:entity/selenarch/rise"]
+    "sounds": [{"name": "exile_frontier:entity/selenarch/rise_1"}]
   },
   "entity.selenarch.charge": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.selenarch.charge",
-    "sounds": ["exile_frontier:entity/selenarch/charge"]
+    "sounds": [{"name": "exile_frontier:entity/selenarch/charge_1"}]
   },
   "entity.selenarch.skid": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.selenarch.skid",
-    "sounds": ["exile_frontier:entity/selenarch/skid"]
+    "sounds": [{"name": "exile_frontier:entity/selenarch/skid_1"}]
   },
   "entity.selenarch.fall": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.selenarch.fall",
-    "sounds": ["exile_frontier:entity/selenarch/fall"]
+    "sounds": [{"name": "exile_frontier:entity/selenarch/fall_1"}]
   },
   "entity.selenarch.land": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.selenarch.land",
-    "sounds": ["exile_frontier:entity/selenarch/land"]
+    "sounds": [{"name": "exile_frontier:entity/selenarch/land_1"}]
   },
   "entity.selenarch.ring": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.selenarch.ring",
-    "sounds": ["exile_frontier:entity/selenarch/ring"]
+    "sounds": [{"name": "exile_frontier:entity/selenarch/ring_1"}]
   },
   "entity.selenarch.death": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.selenarch.death",
-    "sounds": ["exile_frontier:entity/selenarch/death"]
+    "sounds": [{"name": "exile_frontier:entity/selenarch/death_1"}]
   },
   "boss.tolling_ring.stroke": {
-    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.stroke",
-    "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 0.5, "volume": 1.0}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/stroke_1"}]
   },
   "boss.tolling_ring.the_hour": {
-    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.the_hour",
-    "sounds": [{"name": "minecraft:block.bell.resonate", "type": "event", "pitch": 0.5, "volume": 1.0}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/the_hour_1"}]
   },
   "boss.tolling_ring.star_fall": {
-    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.star_fall",
-    "sounds": [{"name": "minecraft:entity.firework_rocket.launch", "type": "event", "pitch": 0.5, "volume": 1.0}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/star_fall_1"}]
   },
   "boss.tolling_ring.line_contract": {
-    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.line_contract",
-    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event", "pitch": 0.6, "volume": 1.0}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/line_contract_1"}]
   },
   "boss.tolling_ring.peal": {
-    "_doc": "Vanilla stand-in until the Ring's own sound (#2592 follow-up).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.peal",
-    "sounds": [{"name": "minecraft:block.bell.use", "type": "event", "pitch": 1.4, "volume": 1.0}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/peal_1"}]
   },
   "boss.prism_choir.descend": {"_doc": "Vanilla stand-in until the Choir's own sound.", "subtitle": "subtitles.exile_frontier.boss.prism_choir.descend",
     "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event", "pitch": 0.5}]},
@@ -319,114 +326,114 @@
   "boss.archon.death": {"_doc": "Vanilla stand-in until the Archon's own sound.", "subtitle": "subtitles.exile_frontier.boss.archon.death",
     "sounds": [{"name": "minecraft:block.amethyst_block.resonate", "type": "event", "pitch": 0.8}]},
   "boss.thrummother.turn": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.turn",
-    "sounds": [{"name": "minecraft:entity.bee.pollinate", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/turn_1"}]
   },
   "boss.thrummother.buzz": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.buzz",
-    "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/buzz_1"}]
   },
   "boss.thrummother.launch": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.launch",
-    "sounds": [{"name": "minecraft:block.beehive.exit", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/launch_1"}]
   },
   "boss.thrummother.land": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.land",
-    "sounds": [{"name": "minecraft:block.beehive.enter", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/land_1"}]
   },
   "boss.thrummother.charge_windup": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.charge_windup",
-    "sounds": [{"name": "minecraft:entity.bee.loop", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/charge_windup_1"}]
   },
   "boss.thrummother.charge": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.charge",
-    "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/charge_1"}]
   },
   "boss.thrummother.charge_turn": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.charge_turn",
-    "sounds": [{"name": "minecraft:block.honey_block.slide", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/charge_turn_1"}]
   },
   "boss.thrummother.thrum_charge": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.thrum_charge",
-    "sounds": [{"name": "minecraft:block.beacon.ambient", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/thrum_charge_1"}]
   },
   "boss.thrummother.thrum": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.thrum",
-    "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/thrum_1"}]
   },
   "boss.thrummother.pipe": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.pipe",
-    "sounds": [{"name": "minecraft:block.note_block.flute", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/pipe_1"}]
   },
   "boss.thrummother.fan": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.fan",
-    "sounds": [{"name": "minecraft:item.elytra.flying", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/fan_1"}]
   },
   "boss.thrummother.swarming": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.swarming",
-    "sounds": [{"name": "minecraft:block.beehive.drip", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/swarming_1"}]
   },
   "boss.thrummother.wake": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.wake",
-    "sounds": [{"name": "minecraft:block.beehive.work", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/wake_1"}]
   },
   "boss.thrummother.death": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.death",
-    "sounds": [{"name": "minecraft:entity.bee.death", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/death_1"}]
   },
   "boss.thrummother.curtain": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.curtain",
-    "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/curtain_1"}]
   },
   "boss.thrummother.curtain_reverse": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.curtain_reverse",
-    "sounds": [{"name": "minecraft:entity.bee.loop", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/curtain_reverse_1"}]
   },
   "boss.thrummother.honey": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.honey",
-    "sounds": [{"name": "minecraft:block.honey_block.slide", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/honey_1"}]
   },
   "boss.thrummother.uncap": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.uncap",
-    "sounds": [{"name": "minecraft:item.honeycomb.wax_on", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/uncap_1"}]
   },
   "boss.thrummother.royal_comb_wake": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.royal_comb_wake",
-    "sounds": [{"name": "minecraft:block.beehive.work", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/royal_comb_wake_1"}]
   },
   "boss.thrummother.heat_ball": {
-    "_doc": "Vanilla stand-in until her own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.heat_ball",
-    "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/heat_ball_1"}]
   },
   "boss.thrummother.wall_crack": {
-    "_doc": "Vanilla stand-in until its own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.wall_crack",
-    "sounds": [{"name": "minecraft:item.honeycomb.wax_on", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/wall_crack_1"}]
   },
   "boss.thrummother.heat_ball_hit": {
-    "_doc": "Vanilla stand-in until its own sound (#2652): the pitch is set where it plays.",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.thrummother.heat_ball_hit",
-    "sounds": [{"name": "minecraft:block.beehive.shear", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/thrummother/heat_ball_hit_1"}]
   },
   "entity.guard_drone.buzz": {
     "_doc": "Vanilla stand-in until its own sound (#2652): the pitch is set where it plays.",
@@ -439,319 +446,319 @@
     "sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]
   },
   "entity.vohr_ym_terat.step": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.step",
-    "sounds": [{"name": "minecraft:block.bamboo_wood.step", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/step_1"}]
   },
   "entity.vohr_ym_terat.creak": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.creak",
-    "sounds": [{"name": "minecraft:block.bamboo_wood_door.open", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/creak_1"}]
   },
   "entity.vohr_ym_terat.snap": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.snap",
-    "sounds": [{"name": "minecraft:block.bone_block.break", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/snap_1"}]
   },
   "entity.vohr_ym_terat.reap_windup": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.reap_windup",
-    "sounds": [{"name": "minecraft:entity.player.breath", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/reap_windup_1"}]
   },
   "entity.vohr_ym_terat.draw": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.draw",
-    "sounds": [{"name": "minecraft:item.trident.riptide_1", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/draw_1"}]
   },
   "entity.vohr_ym_terat.whet": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.whet",
-    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/whet_1"}]
   },
   "entity.vohr_ym_terat.sweep": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.sweep",
-    "sounds": [{"name": "minecraft:entity.player.attack.sweep", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/sweep_1"}]
   },
   "entity.vohr_ym_terat.reap": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.reap",
-    "sounds": [{"name": "minecraft:block.bell.use", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/reap_1"}]
   },
   "entity.vohr_ym_terat.stomp": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.stomp",
-    "sounds": [{"name": "minecraft:item.mace.smash_ground", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/stomp_1"}]
   },
   "entity.vohr_ym_terat.spike_pull": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.spike_pull",
-    "sounds": [{"name": "minecraft:item.trident.riptide_1", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/spike_pull_1"}]
   },
   "entity.vohr_ym_terat.spike_throw": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.spike_throw",
-    "sounds": [{"name": "minecraft:item.trident.throw", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/spike_throw_1"}]
   },
   "entity.vohr_ym_terat.spike_catch": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.spike_catch",
-    "sounds": [{"name": "minecraft:item.trident.return", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/spike_catch_1"}]
   },
   "entity.vohr_ym_terat.spike_drive": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.spike_drive",
-    "sounds": [{"name": "minecraft:block.anvil.place", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/spike_drive_1"}]
   },
   "entity.vohr_ym_terat.lights_out": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.lights_out",
-    "sounds": [{"name": "minecraft:ambient.cave", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/lights_out_1"}]
   },
   "entity.vohr_ym_terat.gutter": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.gutter",
-    "sounds": [{"name": "minecraft:block.candle.extinguish", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/gutter_1"}]
   },
   "entity.vohr_ym_terat.snuff": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.snuff",
-    "sounds": [{"name": "minecraft:block.respawn_anchor.deplete", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/snuff_1"}]
   },
   "entity.vohr_ym_terat.clap": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.clap",
-    "sounds": [{"name": "minecraft:entity.player.attack.knockback", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/clap_1"}]
   },
   "entity.vohr_ym_terat.great_reap": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.great_reap",
-    "sounds": [{"name": "minecraft:entity.player.attack.sweep", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/great_reap_1"}]
   },
   "entity.vohr_ym_terat.great_reap_rush": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.great_reap_rush",
-    "sounds": [{"name": "minecraft:entity.wither.shoot", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/great_reap_rush_1"}]
   },
   "entity.vohr_ym_terat.unpaid": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.unpaid",
-    "sounds": [{"name": "minecraft:block.note_block.chime", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/unpaid_1"}]
   },
   "entity.vohr_ym_terat.music_box": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.music_box",
-    "sounds": [{"name": "minecraft:block.note_block.chime", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/music_box_1"}]
   },
   "entity.vohr_ym_terat.strings_cut": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.strings_cut",
-    "sounds": [{"name": "minecraft:block.bamboo_wood.fall", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/strings_cut_1"}]
   },
   "entity.vohr_ym_terat.toll": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.toll",
-    "sounds": [{"name": "minecraft:block.bell.resonate", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/toll_1"}]
   },
   "entity.vohr_ym_terat.fare": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.fare",
-    "sounds": [{"name": "minecraft:block.chain.place", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/fare_1"}]
   },
   "entity.vohr_ym_terat.swirl": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.swirl",
-    "sounds": [{"name": "minecraft:entity.phantom.flap", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/swirl_1"}]
   },
   "entity.vohr_ym_terat.mask": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.mask",
-    "sounds": [{"name": "minecraft:block.bell.use", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/mask_1"}]
   },
   "entity.vohr_ym_terat.spike_snap": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.spike_snap",
-    "sounds": [{"name": "minecraft:block.chain.break", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/spike_snap_1"}]
   },
   "entity.vohr_ym_terat.arm_snap": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.arm_snap",
-    "sounds": [{"name": "minecraft:block.wood.break", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/arm_snap_1"}]
   },
   "entity.vohr_ym_terat.blade_shear": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.blade_shear",
-    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/blade_shear_1"}]
   },
   "entity.vohr_ym_terat.hit": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.hit",
-    "sounds": [{"name": "minecraft:block.calcite.hit", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/hit_1"}]
   },
   "entity.vohr_ym_terat.part_break": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.part_break",
-    "sounds": [{"name": "minecraft:block.amethyst_cluster.break", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/part_break_1"}]
   },
   "entity.vohr_ym_terat.death": {
-    "_doc": "Stand-in until its own .ogg (#2070).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.vohr_ym_terat.death",
-    "sounds": [{"name": "minecraft:block.wool.fall", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/vohr_ym_terat/death_1"}]
   },
   "entity.kaplan.vent_cough": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.vent_cough",
-    "sounds": [{"name": "minecraft:block.lava.pop", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/vent_cough_1"}]
   },
   "entity.kaplan.breath": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.breath",
-    "sounds": [{"name": "minecraft:entity.breeze.inhale", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/breath_1"}]
   },
   "entity.kaplan.vent": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.vent",
-    "sounds": [{"name": "minecraft:block.lava.extinguish", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/vent_1"}]
   },
   "entity.kaplan.grip": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.grip",
-    "sounds": [{"name": "minecraft:item.armor.equip_leather", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/grip_1"}]
   },
   "entity.kaplan.fingers": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.fingers",
-    "sounds": [{"name": "minecraft:block.bone_block.hit", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/fingers_1"}]
   },
   "entity.kaplan.cage_chain": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.cage_chain",
-    "sounds": [{"name": "minecraft:block.bell.resonate", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/cage_chain_1"}]
   },
   "entity.kaplan.stamp": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.stamp",
-    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/stamp_1"}]
   },
   "entity.kaplan.plant": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.plant",
-    "sounds": [{"name": "minecraft:entity.iron_golem.step", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/plant_1"}]
   },
   "entity.kaplan.rise": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.rise",
-    "sounds": [{"name": "minecraft:entity.zombie.break_wooden_door", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/rise_1"}]
   },
   "entity.kaplan.climb": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.climb",
-    "sounds": [{"name": "minecraft:entity.zombie.attack_wooden_door", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/climb_1"}]
   },
   "entity.kaplan.stride": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.stride",
-    "sounds": [{"name": "minecraft:entity.ravager.step", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/stride_1"}]
   },
   "entity.kaplan.low": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.low",
-    "sounds": [{"name": "minecraft:entity.iron_golem.damage", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/low_1"}]
   },
   "entity.kaplan.plunge": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.plunge",
-    "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/plunge_1"}]
   },
   "entity.kaplan.lava_splash": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.lava_splash",
-    "sounds": [{"name": "minecraft:block.lava.pop", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/lava_splash_1"}]
   },
   "entity.kaplan.clank": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.clank",
-    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/clank_1"}]
   },
   "entity.kaplan.axe_windup": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.axe_windup",
-    "sounds": [{"name": "minecraft:entity.ravager.roar", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/axe_windup_1"}]
   },
   "entity.kaplan.axe_bite": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.axe_bite",
-    "sounds": [{"name": "minecraft:entity.zombie.break_wooden_door", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/axe_bite_1"}]
   },
   "entity.kaplan.cleave": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.cleave",
-    "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/cleave_1"}]
   },
   "entity.kaplan.axe_wrench": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.axe_wrench",
-    "sounds": [{"name": "minecraft:entity.zombie.attack_wooden_door", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/axe_wrench_1"}]
   },
   "entity.kaplan.hit": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.hit",
-    "sounds": [{"name": "minecraft:entity.iron_golem.damage", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/hit_1"}]
   },
   "entity.kaplan.part_break": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.part_break",
-    "sounds": [{"name": "minecraft:block.anvil.destroy", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/part_break_1"}]
   },
   "entity.kaplan.roar": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.roar",
-    "sounds": [{"name": "minecraft:entity.ravager.roar", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/roar_1"}]
   },
   "entity.kaplan.slab_fall": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.slab_fall",
-    "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/slab_fall_1"}]
   },
   "entity.kaplan.slab_crumble": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.slab_crumble",
-    "sounds": [{"name": "minecraft:block.gravel.break", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/slab_crumble_1"}]
   },
   "entity.kaplan.bay_creak": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.bay_creak",
-    "sounds": [{"name": "minecraft:block.wood.break", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/bay_creak_1"}]
   },
   "entity.kaplan.bay_fall": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.bay_fall",
-    "sounds": [{"name": "minecraft:entity.zombie.break_wooden_door", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/bay_fall_1"}]
   },
   "entity.kaplan.bay_crash": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.bay_crash",
-    "sounds": [{"name": "minecraft:entity.generic.explode", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/bay_crash_1"}]
   },
   "entity.kaplan.hoist": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.hoist",
-    "sounds": [{"name": "minecraft:block.chain.place", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/hoist_1"}]
   },
   "entity.kaplan.bay_set": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.bay_set",
-    "sounds": [{"name": "minecraft:block.wood.place", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/bay_set_1"}]
   },
   "entity.kaplan.key_crack": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.key_crack",
-    "sounds": [{"name": "minecraft:block.chain.hit", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/key_crack_1"}]
   },
   "entity.kaplan.key_pull": {
-    "_doc": "Stand-in until its own .ogg (#2200).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.kaplan.key_pull",
-    "sounds": [{"name": "minecraft:block.chain.break", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/kaplan/key_pull_1"}]
   },
   "boss.phase_roar": {
     "_doc": "Stand-in until its own .ogg (#2163).",
@@ -759,79 +766,79 @@
     "sounds": [{"name": "minecraft:entity.ravager.roar", "type": "event"}]
   },
   "entity.slag_regent.slag_hiss": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.slag_regent.slag_hiss",
-    "sounds": [{"name": "minecraft:block.lava.extinguish", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/slag_regent/slag_hiss_1"}]
   },
   "entity.slag_regent.slag_pop": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.slag_regent.slag_pop",
-    "sounds": [{"name": "minecraft:block.lava.pop", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/slag_regent/slag_pop_1"}]
   },
   "entity.slag_regent.organ_wheeze": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.slag_regent.organ_wheeze",
-    "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/slag_regent/organ_wheeze_1"}]
   },
   "entity.slag_regent.crust_crack": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.slag_regent.crust_crack",
-    "sounds": [{"name": "minecraft:block.basalt.break", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/slag_regent/crust_crack_1"}]
   },
   "entity.slag_regent.phase_roar": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.slag_regent.phase_roar",
-    "sounds": [{"name": "minecraft:entity.blaze.ambient", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/slag_regent/phase_roar_1"}]
   },
   "entity.gale_orrery.gear_jam": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.gale_orrery.gear_jam",
-    "sounds": [{"name": "minecraft:block.grindstone.use", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/gale_orrery/gear_jam_1"}]
   },
   "entity.gale_orrery.syzygy_discharge": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.gale_orrery.syzygy_discharge",
-    "sounds": [{"name": "minecraft:entity.lightning_bolt.thunder", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/gale_orrery/syzygy_discharge_1"}]
   },
   "entity.gale_orrery.planet_thud": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.gale_orrery.planet_thud",
-    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/gale_orrery/planet_thud_1"}]
   },
   "entity.gale_orrery.crash": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.gale_orrery.crash",
-    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/gale_orrery/crash_1"}]
   },
   "boss.tolling_ring.drop_iron": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.drop_iron",
-    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/drop_iron_1"}]
   },
   "boss.tolling_ring.crash_iron": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.crash_iron",
-    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/crash_iron_1"}]
   },
   "boss.tolling_ring.hoop_crack": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.hoop_crack",
-    "sounds": [{"name": "minecraft:block.anvil.destroy", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/hoop_crack_1"}]
   },
   "boss.tolling_ring.swoop_rush": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.boss.tolling_ring.swoop_rush",
-    "sounds": [{"name": "minecraft:entity.phantom.swoop", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:boss/tolling_ring/swoop_rush_1"}]
   },
   "entity.foundry_keeper.vault_land": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.foundry_keeper.vault_land",
-    "sounds": [{"name": "minecraft:block.anvil.land", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/foundry_keeper/vault_land_1"}]
   },
   "entity.foundry_keeper.quench": {
-    "_doc": "Stand-in until its own .ogg (#2163).",
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
     "subtitle": "subtitles.exile_frontier.entity.foundry_keeper.quench",
-    "sounds": [{"name": "minecraft:block.fire.extinguish", "type": "event"}]
+    "sounds": [{"name": "exile_frontier:entity/foundry_keeper/quench_1"}]
   },
   "boss.sapper_leviathan.rear": {
     "_doc": "Vanilla stand-in until the Leviathan's own sound (docs/bosses/13-sapper-leviathan.md § Sound, #2999).",
