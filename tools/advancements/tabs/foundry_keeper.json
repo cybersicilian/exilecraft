@@ -562,7 +562,7 @@
       "required": false,
       "icon": "tconstruct:plate_chestplate",
       "title": "Steel Plate",
-      "description": "Cast steel plating and maille, and put a full set of plate armour together at the Tinker Station: helmet, chestplate, leggings and boots.",
+      "description": "Cast steel plating and maille and assemble a full set of plate armour on the crafting stump: helmet, chestplate, leggings and boots.",
       "criteria": [
         {
           "kind": "raw",

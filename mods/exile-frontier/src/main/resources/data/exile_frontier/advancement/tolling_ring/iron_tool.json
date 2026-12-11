@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/smeltery",
   "display": {
     "icon": {
-      "id": "tconstruct:tinker_station"
+      "id": "tconstruct:pickaxe"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.iron_tool"
@@ -23,14 +23,6 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "tconstruct:tinker_station",
-        "count": 1
-      }
-    },
-    "c1": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -60,9 +52,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ]
   ]
 }

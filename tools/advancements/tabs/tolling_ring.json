@@ -823,16 +823,10 @@
       "pillar": "make",
       "parent": "smeltery",
       "required": false,
-      "icon": "tconstruct:tinker_station",
-      "title": "Iron at the Station",
-      "description": "Cast iron parts in the smeltery, then put a head on a handle at the Tinker Station. An iron pick breaks what copper can't.",
+      "icon": "tconstruct:pickaxe",
+      "title": "Iron at the Anvil",
+      "description": "Pour iron parts in the smeltery or forge them on an Iron Anvil, then assemble a pick, axe or shovel at the anvil. An iron head breaks what copper can't.",
       "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "tconstruct:tinker_station",
-          "say": "Place a Tinker Station"
-        },
         {
           "kind": "raw",
           "trigger": "minecraft:inventory_changed",
@@ -869,7 +863,7 @@
       "required": false,
       "icon": "tconstruct:sword",
       "title": "An Iron Edge",
-      "description": "Cast an iron blade and put it together at the Tinker Station: a sword, cleaver or dagger. Iron holds an edge copper loses.",
+      "description": "Cast or forge an iron blade and assemble a sword, cleaver or dagger at the anvil. Iron holds an edge copper loses.",
       "criteria": [
         {
           "kind": "raw",
