@@ -31,7 +31,7 @@ Install Java 21, then from the root:
 
 ```sh
 ./gradlew buildMods                       # every mod; jars land in mods/<mod>/dist/<modid>.jar
-./gradlew :exile_core:build               # one mod
+./gradlew :exile-core:build               # one mod
 cd mods/exile-core && ../../gradlew runClient   # a dev client with that mod
 ```
 
