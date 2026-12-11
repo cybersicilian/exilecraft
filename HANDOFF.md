@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 02:45 MST, by claude-code: #1663 built (not compiled, not booted): nine palette-only biomes for the Frontier, Hardlands and Outlands, landed on main as 548e52f9 and pushed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 03:28 MST, by claude-code: #1650 fish-oil half (b76c92c): alexsmobs:fish_oil is a merge row onto wildernature:fish_oil; #alexsmobs:bald_eagle_tameables takes Wilder Nature's oil; Alex's bottle-and-four-blobfish recipe is off (recipe_rules/merges.… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -229,11 +229,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-11 03:28 MST** · claude-code · `h-5b065e` — #1650 fish-oil half (b76c92c): alexsmobs:fish_oil is a merge row onto wildernature:fish_oil; #alexsmobs:bald_eagle_tameables takes Wilder Nature's oil; Alex's bottle-and-four-blobfish recipe is off (recipe_rules/merges.json; Wilder Nature's two-fish press tak… **Next:** Play check: feed Wilder Nature fish oil to a bald eagle and confirm it tames (assumes Alex's taming reads the tag, as the index's tag suggests). **Issues:** closed #1650.
 - **2026-12-11 02:45 MST** · claude-code (after codex-mcp-client) · `h-96dc37` — #1663 built (not compiled, not booted): nine palette-only biomes for the Frontier, Hardlands and Outlands, landed on main as 548e52f9 and pushed. **Next:** Build exile-wilderness, boot, export the world map and run tools/worldgen/biome_audit.py --check. **Issues:** opened #3269, #3270, #3271, #3272, #3273, #3274, #3275.
 - **2026-12-11 01:33 MST** · me · `h-2afe4d` — Investigated #1692: current stream_area is 8, but no seed 2027 terrain cache was found in the checkout; existing census was at 12. **Next:** Run a seed 2027 real-ground Watercourses census inside the border, update stream and river densities while retaining the tour river contribution, then verify #1692.
 - **2026-12-11 01:00 MST** · claude-code · `h-296c54` — #1661 built (not compiled, not booted): eight palette-only ring biomes. **Next:** Build exile-wilderness, boot, export the world map and run biome_audit.py --check: all eight must show, and a Hedgerow field must have joined hedges. **Issues:** opened #3266, #3267, #3268.
 - **2026-12-11 00:15 MST** · claude-code (after codex-mcp-client) · `h-011ae3` — #1512 gem finds: citrine rough (exile_core:rough_citrine) baked from an amethyst shard in a furnace; lapis ore's heart gives a lapis lazuli more; the Gemcutter's new exile_commons:buy_gems verb buys a held cut gem from the treasury by purity (VerbRules.gemPri… **Next:** #3260: compile Core/Commons/Frontier, run GemFindsGameTest and SpecialistVerbsTest, check the Gemcutter's Sell gem button and ring wares in a dev world, redraw the citrine sprite, add a kiln recipe i… **Issues:** opened #3260.
-- **2026-12-11 00:12 MST** · claude-code (after codex-mcp-client) · `h-581bf1` — #325 reconciled with #1474: Monster Expansion's roll (the one dodge) is gated by Agility (rollLevel, hurt leg) and refused on an empty stamina bar at HIGHEST priority, before the Adrenaline burst is spent; at LOWEST it pays Core stamina (Stamina.ROLL_COST 15,… **Next:** #3259: build monster-expansion, exile-core, exile-compat; run the three OneDodge GameTests with -PwithMonsterExpansion; dev-client roll check (≈15 stamina, no hunger; empty bar refuses; hurt leg mess… **Issues:** opened #3259.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
