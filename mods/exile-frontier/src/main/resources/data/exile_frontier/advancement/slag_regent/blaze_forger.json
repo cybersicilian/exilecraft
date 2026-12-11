@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/blazing",
+  "display": {
+    "icon": {
+      "id": "create_enchantment_industry:blaze_forger"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.blaze_forger"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.blaze_forger.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create_enchantment_industry:blaze_forger",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

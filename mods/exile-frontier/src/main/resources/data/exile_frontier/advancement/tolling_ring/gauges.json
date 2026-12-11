@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/press",
+  "display": {
+    "icon": {
+      "id": "create:stressometer"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.gauges"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.gauges.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:stressometer|create:speedometer",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

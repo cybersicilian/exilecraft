@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:sapper_leviathan",
+  "part": "tconstruct:large_plate",
+  "material": "exile_tinkers:sappers_jaw",
+  "archetype": "melee",
+  "rung": 9
+}

@@ -4,7 +4,7 @@
       "model": "exile_core:block/bronze_efficiency_upgrade"
     },
     "addon_used=true": {
-      "model": "exile_core:block/bronze_efficiency_upgrade"
+      "model": "exile_core:block/bronze_efficiency_upgrade_lit"
     }
   }
 }

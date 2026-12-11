@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:echo_voice",
+  "part": "exile_tinkers:focus_crystal",
+  "material": "exile_tinkers:echo_of_the_voice",
+  "archetype": "magic",
+  "rung": 10
+}

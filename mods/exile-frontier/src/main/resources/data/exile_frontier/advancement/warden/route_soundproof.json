@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "deeperdarker"
+    }
+  ],
+  "parent": "exile_frontier:warden/route_echo",
+  "display": {
+    "icon": {
+      "id": "deeperdarker:soundproof_glass"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.route_soundproof"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.route_soundproof.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/soundproof"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

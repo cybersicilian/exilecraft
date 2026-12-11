@@ -182,8 +182,10 @@ the trophy's verb; the boss's loot table drops one for each fighter within 48 bl
 (`exile_frontier:trained_fighters`), first kill always, repeats 10%. The ladder is data
 (`data/exile_tinkers/exile_tinkers/trophies/<boss>.json`); the Tinker-Smith's Swap trophy button
 (`exile_tinkers:trophy_swap`) trades a held part for the next one on its rung, 120 copper a rung. Built so far: the
-Tolling hammer head (`exile_tinkers:tolling_bell`, Tolling, mended with bell shards). The other bosses' parts are
-`todo #2984` in their manifests.
+Tolling hammer head (`exile_tinkers:tolling_bell`, Tolling, mended with bell shards), the Dead King's broad blade
+(made from his core, #3045) and, from one table (`tools/progression/trophies.py`), every other boss above: its
+material, ladder rung and a trophy loot table a loot modifier adds to the boss's own. Their verbs are in
+DESIGN-CALLS § Trophy verbs. Their look is a recolour of Tinkers' sprites until each is drawn.
 
 ## Findings
 

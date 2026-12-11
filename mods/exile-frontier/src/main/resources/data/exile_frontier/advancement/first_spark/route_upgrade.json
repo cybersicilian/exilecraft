@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/route_bronze",
+  "display": {
+    "icon": {
+      "id": "exile_core:bronze_speed_upgrade"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.route_upgrade"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.route_upgrade.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:engineering/bronze_upgrade"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

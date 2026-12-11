@@ -22,7 +22,8 @@ A problem (exit 1):
 - an id the ledger and our mods don't know (`tools/advancements/ids.py`), or one the ledger cuts, merges or hides;
 - a dye that isn't the source `docs/progression/dyes.json` gives this boss, or a todo dye where dyes.json has one;
 - `artefact=none` for a boss an act's found pool names (`docs/progression/artefacts.json`, `find`);
-- a loot table (`exile_frontier:entities/<boss>`) that doesn't drop the material or trophy id its manifest names.
+- a loot table (`exile_frontier:entities/<boss>`, with the tables our loot modifiers add to the boss's table) that
+  doesn't drop the material or trophy id its manifest names.
 A todo slot is listed as `todo`, and so is a built loot table still waiting on a todo material or trophy.
 """
 from __future__ import annotations
@@ -102,9 +103,35 @@ def parse(cell: str) -> tuple[dict[str, str], list[str]]:
     return slots, bad
 
 
-def loot_items(table: str, seen: set[str] | None = None) -> set[str] | None:
-    """Every item an exile_frontier loot table can drop, through the tables it rolls (None: no such table)."""
-    path = os.path.join(LOOT, table + ".json")
+def added_tables(table_id: str) -> list[str]:
+    """The loot tables our mods' loot modifiers add to `table_id` (neoforge:add_table on its loot_table_id), as paths."""
+    out = []
+    for mod in sorted(os.listdir(os.path.join(ROOT, "mods"))):
+        data = os.path.join(ROOT, "mods", mod, "src", "main", "resources", "data")
+        if not os.path.isdir(data):
+            continue
+        for ns in os.listdir(data):
+            folder = os.path.join(data, ns, "loot_modifiers")
+            if not os.path.isdir(folder):
+                continue
+            for name in os.listdir(folder):
+                if not name.endswith(".json"):
+                    continue
+                with open(os.path.join(folder, name), encoding="utf-8") as f:
+                    glm = json.load(f)
+                if glm.get("type") != "neoforge:add_table" or not isinstance(glm.get("table"), str):
+                    continue
+                if any(c.get("loot_table_id") == table_id for c in glm.get("conditions", []) if isinstance(c, dict)):
+                    tns, tpath = glm["table"].split(":", 1)
+                    out.append(os.path.join(ROOT, "mods", mod, "src", "main", "resources", "data", tns, "loot_table",
+                                            tpath + ".json"))
+    return out
+
+
+def loot_items(table: str, seen: set[str] | None = None, path: str | None = None) -> set[str] | None:
+    """Every item an exile_frontier loot table can drop, through the tables it rolls (None: no such table). `path`
+    reads another mod's table file instead."""
+    path = path or os.path.join(LOOT, table + ".json")
     if not os.path.exists(path):
         return None
     seen = set() if seen is None else seen
@@ -210,8 +237,14 @@ def report(only: list[str] | None = None) -> tuple[list[str], list[str]]:
                 problems.append(f"{where}: an act's found Artefacts drop from it (artefacts.json), so its artefact slot can't be none")
             table = "entities/" + LOOT_FILE.get(boss, boss)
             drops = loot_items(table)
+            # what loot modifiers add to the boss's own table counts as its drop (a trophy part, #2984)
+            ns, path = entity.split(":", 1)
+            checked = IN_LOOT if drops is not None else ("trophy",)   # another mod's own table: only what we add
+            for extra in added_tables(f"{ns}:entities/{path}"):
+                more = loot_items("", set(), extra) or set()
+                drops = more if drops is None else drops | more
             if drops is not None:
-                for slot in IN_LOOT:
+                for slot in checked:
                     value = slots.get(slot, "")
                     if ID.fullmatch(value) and value not in drops:
                         problems.append(f"{where}: exile_frontier:{table} doesn't drop its {slot} {value}")

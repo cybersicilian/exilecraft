@@ -4,7 +4,7 @@
       "model": "exile_core:block/brass_speed_upgrade"
     },
     "addon_used=true": {
-      "model": "exile_core:block/brass_speed_upgrade"
+      "model": "exile_core:block/brass_speed_upgrade_lit"
     }
   }
 }

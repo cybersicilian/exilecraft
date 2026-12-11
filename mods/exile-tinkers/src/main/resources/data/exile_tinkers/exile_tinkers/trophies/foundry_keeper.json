@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:foundry_keeper",
+  "part": "tconstruct:bow_limb",
+  "material": "exile_tinkers:keepers_mould",
+  "archetype": "ranged",
+  "rung": 4
+}

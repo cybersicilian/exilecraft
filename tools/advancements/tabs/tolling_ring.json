@@ -23,7 +23,7 @@
         "exile_core:landfall/copper"
       ],
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "tfmg:coal_coke",
       "title": "Coal Coke",
       "description": "Charcoal won't melt iron. Load a pit kiln with a clay piece, sneak-use up to 4 coal in beside it and fire it: the coal comes out as coal coke, the fuel a blast furnace burns.",
@@ -54,7 +54,7 @@
     "smeltery": {
       "pillar": "make",
       "frame": "task",
-      "required": true,
+      "required": false,
       "icon": "tconstruct:smeltery_controller",
       "title": "Smeltery",
       "description": "Fire grout (clay, sand, gravel) into seared bricks, build a melter and heater, and cast a Smeltery Controller from molten copper. Wall it in seared bricks with a lava tank.",
@@ -71,7 +71,7 @@
     "coke": {
       "pillar": "make",
       "parent": "smeltery",
-      "required": true,
+      "required": false,
       "icon": "tfmg:cast_iron_ingot",
       "title": "Cast Iron",
       "description": "Pour 90 mB of molten iron from the smeltery onto coal or charcoal on a Casting Table. Stoves and coke ovens need cast iron.",
@@ -102,7 +102,7 @@
     "blast": {
       "pillar": "power",
       "parent": "heat",
-      "required": true,
+      "required": false,
       "icon": "exile_core:blast_furnace",
       "title": "Blast Furnace",
       "description": "Fire 4 clay balls shaped as bricks in a pit kiln; 4 bricks make a Bricks block. 7 Bricks blocks round a copper ingot make the hearth. Wall a shaft 3-8 tall above it, add raw iron and coke, and pump bellows on it.",
@@ -163,7 +163,7 @@
         "exile_core:landfall/turning"
       ],
       "frame": "task",
-      "required": true,
+      "required": false,
       "icon": "create:mechanical_press",
       "title": "Mechanical Press",
       "description": "A shaft, an andesite casing and a block of iron, stacked. Turn it from your water wheel and it presses ingots on a depot or basin below into sheets.",
@@ -222,7 +222,7 @@
     "wire": {
       "pillar": "make",
       "parent": "press",
-      "required": true,
+      "required": false,
       "icon": "createaddition:copper_wire",
       "title": "Copper Wire",
       "description": "Build a Rolling Mill (iron sheets, shafts, andesite alloy, a casing) and turn it. Press copper ingots into sheets; each sheet rolls into 2 copper wire.",
@@ -260,7 +260,7 @@
     "pipes": {
       "pillar": "store",
       "parent": "press",
-      "required": true,
+      "required": false,
       "icon": "create:mechanical_pump",
       "title": "Pipes and Tanks",
       "description": "Fluid pipes (copper sheets and an ingot), a Mechanical Pump (a cogwheel on a pipe) and a Fluid Tank (copper sheets round a barrel) move and hold liquids.",
@@ -316,7 +316,7 @@
         "exile_core:landfall/turning"
       ],
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "astikorcartsredux:oak_supply_cart",
       "title": "Supply Cart",
       "description": "Make 2 wheels (8 sticks round a plank), then put 3 planks, a chest, 2 string, an iron ingot and the wheels together. Hitch it to a horse to haul loads.",
@@ -495,7 +495,7 @@
         "coke"
       ],
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "farmersdelight:stove",
       "title": "Stove",
       "description": "3 cast iron ingots, 5 bricks and a campfire make a Stove. Set a Cooking Pot on it (2 bricks, a stick, 5 cast iron and a water bucket) to cook stews and soups.",
@@ -515,7 +515,7 @@
     },
     "market": {
       "pillar": "settle",
-      "required": true,
+      "required": false,
       "icon": "exile_commons:garnet_bead",
       "title": "Market Day",
       "description": "Townsfolk who keep a shop buy and sell. Use one and make a trade, in your town or anyone's.",
@@ -529,7 +529,7 @@
     },
     "brew": {
       "pillar": "magic",
-      "required": true,
+      "required": false,
       "icon": "exile_core:draught",
       "title": "Something in the Pot",
       "description": "Set a fired Clay Cauldron on a campfire and fill it with water. Add herbs to steer the brew, then bottle it. Brewing an effect you never brewed before counts.",
@@ -547,7 +547,7 @@
         "exile_core:landfall/turning"
       ],
       "frame": "goal",
-      "required": true,
+      "required": false,
       "any": true,
       "icon": "minecraft:rail",
       "title": "Underground",
@@ -621,7 +621,8 @@
           "say": "A cracked tuning fork"
         }
       ],
-      "parent": "press"
+      "parent": "press",
+      "required": false
     },
     "ring_falls": {
       "pillar": "fight",
@@ -636,6 +637,638 @@
           "match": "exile_frontier:tolling_ring",
           "say": "Kill the Tolling Ring"
         }
+      ],
+      "required": false
+    },
+    "casting": {
+      "pillar": "make",
+      "parent": "smeltery",
+      "required": false,
+      "frame": "task",
+      "icon": "tconstruct:casting_table",
+      "title": "Pouring Metal",
+      "description": "Molten metal waits in the smeltery until it is poured. Set a faucet on the drain over a casting table or basin: the table casts ingots and parts on a cast, the basin casts blocks.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:casting_table|tconstruct:casting_basin",
+          "say": "Place a casting table or basin"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:seared_faucet",
+          "say": "Place a faucet"
+        }
+      ]
+    },
+    "broad_tools": {
+      "pillar": "make",
+      "parent": "smeltery",
+      "required": false,
+      "frame": "task",
+      "icon": "tconstruct:excavator",
+      "title": "A Broad Head",
+      "description": "Big jobs want a broad head. An excavator, a large plate on 2 tool handles, digs 3 by 3; a broad axe fells the whole trunk. Both go together at the Crafting Stump.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:excavator|tconstruct:broad_axe",
+          "say": "An excavator or a broad axe"
+        }
+      ]
+    },
+    "drill": {
+      "pillar": "make",
+      "parent": "press",
+      "required": false,
+      "frame": "task",
+      "icon": "create:mechanical_drill",
+      "title": "Mechanical Drill",
+      "description": "Nobody should dig by hand forever. A mechanical drill (iron, Workbench) breaks whatever block it faces while it turns; put it on a piston or a cart to bore a tunnel.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:mechanical_drill",
+          "say": "Place a mechanical drill"
+        }
+      ]
+    },
+    "saw": {
+      "pillar": "make",
+      "parent": "press",
+      "required": false,
+      "frame": "task",
+      "icon": "create:mechanical_saw",
+      "title": "Mechanical Saw",
+      "description": "A mechanical saw fells a tree in front of it as it turns. Face it up under a belt and it cuts logs into planks and stone into its cut forms instead.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:mechanical_saw",
+          "say": "Place a mechanical saw"
+        }
+      ]
+    },
+    "harvester": {
+      "pillar": "settle",
+      "parent": "press",
+      "required": false,
+      "frame": "task",
+      "icon": "create:mechanical_harvester",
+      "title": "Reaping by Machine",
+      "description": "A big field takes all day to cut. A mechanical harvester moved past ripe crops on a contraption reaps them and leaves them growing again; a plough beside it tills the ground.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:mechanical_harvester|create:mechanical_plough",
+          "say": "Place a harvester or plough"
+        }
+      ]
+    },
+    "contraption": {
+      "pillar": "move",
+      "parent": "press",
+      "required": false,
+      "frame": "task",
+      "icon": "create:super_glue",
+      "title": "Moved Whole",
+      "description": "Blocks glued together move as one. Spread super glue (iron sheet, slime) over them and set them on a mechanical piston, bearing or cart assembler: they slide, spin or ride rails.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:super_glue",
+          "say": "Super glue"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:mechanical_piston|create:mechanical_bearing|create:cart_assembler",
+          "say": "A piston, bearing or cart assembler"
+        }
+      ]
+    },
+    "crushing_wheels": {
+      "pillar": "make",
+      "parent": "crushing",
+      "required": false,
+      "frame": "task",
+      "icon": "create:crushing_wheel",
+      "title": "Crushing Wheels",
+      "description": "Ore yields more when it is broken first. Two crushing wheels side by side, turning toward each other, crush whatever falls between them; crushed ore washes or smelts to extra metal.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:crushing_wheel",
+          "say": "Place a crushing wheel"
+        }
+      ]
+    },
+    "gauges": {
+      "pillar": "power",
+      "parent": "press",
+      "required": false,
+      "frame": "task",
+      "icon": "create:stressometer",
+      "title": "Reading the Shaft",
+      "description": "Every machine draws stress from what turns it, and too much stalls them all. A stressometer on the line shows what is left; a speedometer, how fast it turns.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:stressometer|create:speedometer",
+          "say": "Place a stressometer or speedometer"
+        }
+      ]
+    },
+    "filter": {
+      "pillar": "store",
+      "parent": "press",
+      "required": false,
+      "frame": "task",
+      "icon": "create:filter",
+      "title": "Only What You Want",
+      "description": "A funnel or arm takes everything unless told otherwise. A filter (iron nuggets and wool) set in it lets only what it names through; an attribute filter sorts by kind.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:filter|create:attribute_filter",
+          "say": "A filter"
+        }
+      ]
+    },
+    "chute": {
+      "pillar": "store",
+      "parent": "pipes",
+      "required": false,
+      "frame": "task",
+      "icon": "create:chute",
+      "title": "Chute",
+      "description": "A chute (iron) drops items straight down from floor to floor; an encased fan under one blows them back up instead.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:chute",
+          "say": "Place a chute"
+        }
+      ]
+    },
+    "route_coke": {
+      "pillar": "power",
+      "required": true,
+      "icon": "tfmg:coal_coke",
+      "title": "Coal coke",
+      "frame": "task",
+      "description": "Core step 1 of 25. Any one way does it: Coal Coke (The Tolling Ring), Coke Oven (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/heat|exile_frontier:tolling_ring/coke_oven",
+          "say": "Any way: Coal Coke / Coke Oven"
+        }
+      ],
+      "after": [
+        "exile_core:landfall/route_charcoal"
+      ]
+    },
+    "route_fireclay": {
+      "pillar": "power",
+      "required": true,
+      "icon": "tfmg:fireclay_ball",
+      "title": "Fireclay bricks",
+      "frame": "task",
+      "description": "Core step 2 of 25. Any one way does it: Fireclay (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/fireclay",
+          "say": "Any way: Fireclay"
+        }
+      ],
+      "after": [
+        "exile_core:landfall/route_clay"
+      ]
+    },
+    "route_bloom": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:blast_furnace",
+      "title": "First iron: a bloom or a blast furnace",
+      "frame": "task",
+      "description": "Core step 3 of 25. Any one way does it: The bloomery (Smithing), Blast Furnace (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/bloomery|exile_frontier:tolling_ring/blast",
+          "say": "Any way: The bloomery / Blast Furnace"
+        }
+      ],
+      "parent": "route_coke",
+      "after": [
+        "route_fireclay",
+        "exile_core:landfall/route_bellows"
+      ]
+    },
+    "route_anvil": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:tinkers_anvil",
+      "title": "Work iron on an anvil",
+      "frame": "task",
+      "description": "Core step 4 of 25. Any one way does it: The anvil (Smithing), Heat, shape, quench (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/anvil|exile_core:smithing/quench",
+          "say": "Any way: The anvil / Heat, shape, quench"
+        }
+      ],
+      "parent": "route_bloom"
+    },
+    "route_smeltery": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:smeltery_controller",
+      "title": "The Tinkers smeltery",
+      "frame": "task",
+      "description": "Core step 5 of 25. Any one way does it: Smeltery (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/smeltery",
+          "say": "Any way: Smeltery"
+        }
+      ],
+      "parent": "route_fireclay",
+      "after": [
+        "exile_core:landfall/route_cast_part"
+      ]
+    },
+    "route_cast_iron": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tfmg:cast_iron_ingot",
+      "title": "Cast iron",
+      "frame": "task",
+      "description": "Core step 6 of 25. Any one way does it: Cast Iron (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/coke",
+          "say": "Any way: Cast Iron"
+        }
+      ],
+      "parent": "route_smeltery",
+      "after": [
+        "route_coke",
+        "route_bloom"
+      ]
+    },
+    "route_iron_tool": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "An iron Tinkers tool from the tool station",
+      "frame": "task",
+      "description": "Core step 7 of 25, not in the pack yet: Tool station and an iron tool as a node.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_1_iron_tool_pending"
+      ],
+      "after": [
+        "route_smeltery",
+        "route_anvil"
+      ]
+    },
+    "route_zinc": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:raw_zinc",
+      "title": "Mine zinc and tin",
+      "frame": "task",
+      "description": "Core step 8 of 25. Any one way does it: Zinc (Mining), Iron (Mining).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:mining/zinc|exile_core:mining/iron",
+          "say": "Any way: Zinc / Iron"
+        }
+      ],
+      "after": [
+        "route_iron_tool"
+      ]
+    },
+    "route_press": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:mechanical_press",
+      "title": "Mechanical press",
+      "frame": "task",
+      "description": "Core step 9 of 25. Any one way does it: Mechanical Press (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/press",
+          "say": "Any way: Mechanical Press"
+        }
+      ],
+      "parent": "route_anvil",
+      "after": [
+        "exile_core:landfall/route_wheel"
+      ]
+    },
+    "route_pack_goods": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Press goods into blocks (cold, wet, hot)",
+      "frame": "task",
+      "description": "Core step 10 of 25, not in the pack yet: Press goods into blocks (cold, wet, hot).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_1_pack_goods_pending"
+      ],
+      "after": [
+        "route_press"
+      ]
+    },
+    "route_crush": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:crushed_raw_iron",
+      "title": "Crush ore for more metal",
+      "frame": "task",
+      "description": "Core step 11 of 25. Any one way does it: Crushed Ore (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/crushing",
+          "say": "Any way: Crushed Ore"
+        }
+      ],
+      "parent": "route_press"
+    },
+    "route_brass": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:brass_ingot",
+      "title": "Brass",
+      "frame": "challenge",
+      "description": "Core step 12 of 25. Any one way does it: Brass (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/brass",
+          "say": "Any way: Brass"
+        }
+      ],
+      "parent": "route_crush",
+      "after": [
+        "route_zinc",
+        "route_press"
+      ]
+    },
+    "route_wire": {
+      "pillar": "make",
+      "required": true,
+      "icon": "createaddition:copper_wire",
+      "title": "Copper wire",
+      "frame": "task",
+      "description": "Core step 13 of 25. Any one way does it: Copper Wire (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/wire",
+          "say": "Any way: Copper Wire"
+        }
+      ],
+      "parent": "route_brass"
+    },
+    "route_fluids": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:mechanical_pump",
+      "title": "Pipes and tanks",
+      "frame": "task",
+      "description": "Core step 14 of 25. Any one way does it: Pipes and Tanks (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/pipes",
+          "say": "Any way: Pipes and Tanks"
+        }
+      ],
+      "parent": "route_cast_iron",
+      "after": [
+        "route_press"
+      ]
+    },
+    "route_fan": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:encased_fan",
+      "title": "Encased fan: wash and bulk-smelt",
+      "frame": "task",
+      "description": "Core step 15 of 25. Any one way does it: Encased Fan (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/fan",
+          "say": "Any way: Encased Fan"
+        }
+      ],
+      "parent": "route_press"
+    },
+    "route_road": {
+      "pillar": "move",
+      "required": true,
+      "icon": "astikorcartsredux:oak_supply_cart",
+      "title": "Take to the road with a cart",
+      "frame": "task",
+      "description": "Core step 16 of 25. Any one way does it: Supply Cart (The Tolling Ring), Horsepower (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/cart|exile_frontier:tolling_ring/horse_crank",
+          "say": "Any way: Supply Cart / Horsepower"
+        }
+      ],
+      "parent": "route_anvil"
+    },
+    "route_market": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "exile_commons:garnet_bead",
+      "title": "Trade in town",
+      "frame": "task",
+      "description": "Core step 17 of 25. Any one way does it: Market Day (The Tolling Ring), Beads (The Commons).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/market|exile_commons:commons/town",
+          "say": "Any way: Market Day / Beads"
+        }
+      ],
+      "parent": "route_road"
+    },
+    "route_delve": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:rail",
+      "title": "Go underground",
+      "frame": "task",
+      "description": "Core step 18 of 25. Any one way does it: Underground (The Tolling Ring), Brushed Clean (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/delve|exile_frontier:tolling_ring/brush",
+          "say": "Any way: Underground / Brushed Clean"
+        }
+      ],
+      "after": [
+        "route_iron_tool"
+      ]
+    },
+    "route_arms": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "irons_artifice:flintlock",
+      "title": "Arm yourself: a gun or an iron blade",
+      "frame": "task",
+      "description": "Core step 19 of 25. Any one way does it: Powder and Shot (The Tolling Ring), A flintlock (Gunsmithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/first_gun|exile_core:gunsmithing/flintlock",
+          "say": "Any way: Powder and Shot / A flintlock"
+        }
+      ],
+      "parent": "route_anvil",
+      "after": [
+        "route_cast_iron"
+      ]
+    },
+    "route_socket": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "apotheosis:gem",
+      "title": "Set a gem in a socket",
+      "frame": "task",
+      "description": "Core step 20 of 25. Any one way does it: A Gem in a Socket (The Tolling Ring), Set in a socket (Gemcutting).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/socket|exile_core:gemcutting/socket",
+          "say": "Any way: A Gem in a Socket / Set in a s…"
+        }
+      ],
+      "parent": "route_delve",
+      "after": [
+        "route_anvil"
+      ]
+    },
+    "route_draught": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "exile_core:draught",
+      "title": "Brew a draught",
+      "frame": "task",
+      "description": "Core step 21 of 25. Any one way does it: Something in the Pot (The Tolling Ring), The flask (Alchemy).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/brew|exile_core:alchemy/flask",
+          "say": "Any way: Something in the Pot / The fla…"
+        }
+      ],
+      "parent": "route_market"
+    },
+    "route_survey": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "exile_core:survey_chain",
+      "title": "Survey the ground",
+      "frame": "task",
+      "description": "Core step 22 of 25. Any one way does it: Surveying (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/survey",
+          "say": "Any way: Surveying"
+        }
+      ],
+      "parent": "route_brass"
+    },
+    "route_amethyst": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "minecraft:amethyst_shard",
+      "title": "Find an amethyst shard",
+      "frame": "task",
+      "description": "Core step 23 of 25. Any one way does it: A Shard That Hums (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/hum",
+          "say": "Any way: A Shard That Hums"
+        }
+      ],
+      "parent": "route_delve"
+    },
+    "route_fork": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:cracked_tuning_fork",
+      "title": "Make the Cracked Tuning Fork",
+      "frame": "task",
+      "description": "Core step 24 of 25. Any one way does it: The Tuning Fork (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/night_bells",
+          "say": "Any way: The Tuning Fork"
+        }
+      ],
+      "parent": "route_brass",
+      "after": [
+        "route_amethyst"
+      ]
+    },
+    "route_ring": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:bell_shard",
+      "title": "The Tolling Ring falls",
+      "frame": "challenge",
+      "description": "Core step 25 of 25. Any one way does it: The Ring Falls (The Tolling Ring).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:tolling_ring/ring_falls",
+          "say": "Any way: The Ring Falls"
+        }
+      ],
+      "parent": "route_fork",
+      "after": [
+        "route_arms"
       ]
     }
   }

@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/route_star",
+  "display": {
+    "icon": {
+      "id": "exile_tinkers:starsteel_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.route_starsteel"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.route_starsteel.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:smithing/starsteel"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

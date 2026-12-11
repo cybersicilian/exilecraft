@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/route_packager",
+  "display": {
+    "icon": {
+      "id": "create:package_frogport"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_frogport"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_frogport.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/frogport"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

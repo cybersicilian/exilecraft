@@ -1,0 +1,34 @@
+{
+  "parent": "exile_frontier:warden/route_cinderite",
+  "display": {
+    "icon": {
+      "id": "minecraft:sculk"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.route_deep_dark"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.route_deep_dark.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/deep_dark"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

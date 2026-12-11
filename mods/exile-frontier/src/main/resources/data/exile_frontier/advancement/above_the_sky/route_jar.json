@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_additions"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/route_outer",
+  "display": {
+    "icon": {
+      "id": "ars_additions:ender_source_jar"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.route_jar"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.route_jar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/ender_jar"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

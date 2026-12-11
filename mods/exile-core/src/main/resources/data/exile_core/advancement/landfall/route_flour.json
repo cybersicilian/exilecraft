@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_core:landfall/route_wheel",
+  "display": {
+    "icon": {
+      "id": "create:wheat_flour"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.route_flour"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.route_flour.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/flour",
+          "exile_core:landfall/windmill"
+        ],
+        "any": true
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_wheel",
+          "exile_core:landfall/route_sow"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

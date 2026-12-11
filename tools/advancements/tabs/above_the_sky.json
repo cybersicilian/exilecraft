@@ -28,7 +28,8 @@
           "match": "minecraft:dragon_breath",
           "say": "Dragon's breath"
         }
-      ]
+      ],
+      "required": false
     },
     "outer_end": {
       "pillar": "explore",
@@ -42,7 +43,8 @@
           "match": "minecraft:shulker_shell",
           "say": "A shulker shell"
         }
-      ]
+      ],
+      "required": false
     },
     "ender_chest": {
       "pillar": "store",
@@ -58,7 +60,8 @@
           "match": "minecraft:ender_chest",
           "say": "Place an ender chest"
         }
-      ]
+      ],
+      "required": false
     },
     "shulker": {
       "pillar": "store",
@@ -72,7 +75,8 @@
           "match": "minecraft:shulker_box",
           "say": "A shulker box"
         }
-      ]
+      ],
+      "required": false
     },
     "ender_jar": {
       "pillar": "magic",
@@ -88,7 +92,8 @@
           "match": "ars_additions:ender_source_jar",
           "say": "Place an ender source jar"
         }
-      ]
+      ],
+      "required": false
     },
     "enderite": {
       "pillar": "fight",
@@ -136,7 +141,8 @@
           "match": "rocketnautics:titanium_alloy",
           "say": "Titanium alloy"
         }
-      ]
+      ],
+      "required": false
     },
     "rocket": {
       "pillar": "move",
@@ -152,7 +158,8 @@
           "say": "Place a rocket thruster"
         }
       ],
-      "parent": "titanium_alloy"
+      "parent": "titanium_alloy",
+      "required": true
     },
     "lumen": {
       "pillar": "move",
@@ -203,7 +210,8 @@
           },
           "say": "Reach orbit"
         }
-      ]
+      ],
+      "required": false
     },
     "moon": {
       "pillar": "explore",
@@ -217,7 +225,8 @@
           "match": "rocketnautics:moon",
           "say": "Land on the Moon"
         }
-      ]
+      ],
+      "required": false
     },
     "star_radar": {
       "pillar": "power",
@@ -233,7 +242,8 @@
           "match": "celestech:star_radar",
           "say": "Place a star radar"
         }
-      ]
+      ],
+      "required": false
     },
     "nebula_condenser": {
       "pillar": "power",
@@ -273,7 +283,8 @@
           "match": "ae2:spatial_io_port",
           "say": "Place a spatial IO port"
         }
-      ]
+      ],
+      "required": false
     },
     "quantum_ring": {
       "pillar": "store",
@@ -343,7 +354,8 @@
           "match": "exile_core:factory_controller",
           "say": "Place a factory controller"
         }
-      ]
+      ],
+      "required": false
     },
     "ward_torch": {
       "pillar": "settle",
@@ -392,7 +404,8 @@
           "match": "exile_frontier:sapper_leviathan",
           "say": "Kill the Sapper Leviathan"
         }
-      ]
+      ],
+      "required": false
     },
     "crane_foreman": {
       "pillar": "fight",
@@ -423,7 +436,8 @@
           "match": "exile_frontier:crane_foreman",
           "say": "Kill the Crane Foreman"
         }
-      ]
+      ],
+      "required": false
     },
     "iron_harrier": {
       "pillar": "fight",
@@ -454,7 +468,8 @@
           "match": "exile_frontier:iron_harrier",
           "say": "Kill the Iron Harrier"
         }
-      ]
+      ],
+      "required": false
     },
     "engine_crews": {
       "pillar": "fight",
@@ -473,6 +488,559 @@
           "match": "exile_legends:engine_crews",
           "say": "Repel the Engine Crews"
         }
+      ]
+    },
+    "wireless": {
+      "pillar": "store",
+      "parent": "spatial",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:wireless_terminal",
+      "title": "The Network in Hand",
+      "description": "Walking back to the terminal wastes the day. A wireless access point on the network and a wireless terminal in hand reach it from anywhere in range.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:wireless_access_point",
+          "say": "Place a wireless access point"
+        },
+        {
+          "kind": "have",
+          "match": "ae2:wireless_terminal",
+          "say": "A wireless terminal"
+        }
+      ]
+    },
+    "deep_drawers": {
+      "pillar": "store",
+      "parent": "factory_building",
+      "required": false,
+      "frame": "task",
+      "icon": "storagedrawers:iron_storage_upgrade",
+      "title": "Folded Space",
+      "description": "Prometheum folds space. The iron storage upgrade made with it (and ender pearls) lets a drawer hold 8 times as much.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "storagedrawers:iron_storage_upgrade",
+          "say": "An iron storage upgrade"
+        }
+      ]
+    },
+    "portal_frame": {
+      "pillar": "move",
+      "parent": "outer_end",
+      "required": false,
+      "frame": "task",
+      "icon": "irons_spellbooks:portal_frame",
+      "title": "A Door Between",
+      "description": "A portal frame (Prometheum, electrum, ender pearls, at the arcana bench) links to another: step through one and out of its twin.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:portal_frame",
+          "say": "A portal frame"
+        }
+      ]
+    },
+    "netherite_backpack": {
+      "pillar": "store",
+      "parent": "outer_end",
+      "required": false,
+      "frame": "task",
+      "icon": "sophisticatedbackpacks:netherite_backpack",
+      "title": "The Largest Pack",
+      "description": "Prometheum and ender pearls at the loom make the netherite backpack, the largest there is, with 6 upgrade slots.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "sophisticatedbackpacks:netherite_backpack",
+          "say": "A netherite backpack"
+        }
+      ]
+    },
+    "plasma_arc": {
+      "pillar": "make",
+      "parent": "star_radar",
+      "required": false,
+      "frame": "task",
+      "icon": "celestech:plasma_arc_furnace",
+      "title": "Titanium",
+      "description": "Titanium has one road. The plasma arc furnace reduces ilmenite dust to titanium under argon, and alloys solar alloy from steel and condensed plasma.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "celestech:plasma_arc_furnace",
+          "say": "Place a plasma arc furnace"
+        }
+      ]
+    },
+    "rolling_mill": {
+      "pillar": "make",
+      "parent": "plasma_arc",
+      "required": false,
+      "frame": "task",
+      "icon": "celestech:magnetic_rolling_mill",
+      "title": "Plates No Press Takes",
+      "description": "The star alloys are too hard for a press. A magnetic rolling mill, fed by a superconductor, rolls solar alloy, degenerate matter and iridium alloy into plates.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "celestech:magnetic_rolling_mill",
+          "say": "Place a rolling mill"
+        }
+      ]
+    },
+    "route_breath": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:dragon_breath",
+      "title": "Dragon's breath",
+      "frame": "task",
+      "description": "Core step 1 of 25. Any one way does it: The dragon's breath (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/dragons_breath",
+          "say": "Any way: The dragon's breath"
+        }
+      ],
+      "after": [
+        "exile_frontier:ender_dragon/route_dragon"
+      ]
+    },
+    "route_outer": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:shulker_shell",
+      "title": "The outer islands",
+      "frame": "task",
+      "description": "Core step 2 of 25. Any one way does it: The Outer Islands (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/outer_end",
+          "say": "Any way: The Outer Islands"
+        }
+      ],
+      "parent": "route_breath"
+    },
+    "route_ender_chest": {
+      "pillar": "store",
+      "required": true,
+      "icon": "minecraft:ender_chest",
+      "title": "One chest, everywhere",
+      "frame": "task",
+      "description": "Core step 3 of 25. Any one way does it: One chest, everywhere (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/ender_chest",
+          "say": "Any way: One chest, everywhere"
+        }
+      ],
+      "parent": "route_outer"
+    },
+    "route_shulker": {
+      "pillar": "store",
+      "required": true,
+      "icon": "minecraft:shulker_box",
+      "title": "A shulker box",
+      "frame": "task",
+      "description": "Core step 4 of 25. Any one way does it: A chest that travels full (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/shulker",
+          "say": "Any way: A chest that travels full"
+        }
+      ],
+      "parent": "route_outer"
+    },
+    "route_jar": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "ars_additions:ender_source_jar",
+      "title": "One pool, everywhere",
+      "frame": "task",
+      "description": "Core step 5 of 25. Any one way does it: One pool, everywhere (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/ender_jar",
+          "say": "Any way: One pool, everywhere"
+        }
+      ],
+      "parent": "route_outer"
+    },
+    "route_enderite": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_wilderness:enderite_ingot",
+      "title": "Enderite",
+      "frame": "task",
+      "description": "Core step 6 of 25. Any one way does it: Enderite (Above the Sky), Enderite (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/enderite|exile_core:smithing/enderite",
+          "say": "Any way: Enderite / Enderite"
+        }
+      ],
+      "parent": "route_outer"
+    },
+    "route_titanium": {
+      "pillar": "make",
+      "required": true,
+      "icon": "rocketnautics:titanium_alloy",
+      "title": "A hull for the sky",
+      "frame": "task",
+      "description": "Core step 7 of 25. Any one way does it: A hull for the sky (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/titanium_alloy",
+          "say": "Any way: A hull for the sky"
+        }
+      ],
+      "after": [
+        "exile_frontier:ender_dragon/route_drill"
+      ]
+    },
+    "route_shipyard": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "celestech:rocket_shipyard",
+      "title": "A rocket shipyard",
+      "frame": "task",
+      "description": "Core step 8 of 25. Any one way does it: A shipyard (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/shipyard",
+          "say": "Any way: A shipyard"
+        }
+      ],
+      "parent": "route_titanium"
+    },
+    "route_implant": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "celestech:implant_table",
+      "title": "An implant",
+      "frame": "task",
+      "description": "Core step 9 of 25. Any one way does it: Under the skin (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/implant",
+          "say": "Any way: Under the skin"
+        }
+      ],
+      "parent": "route_titanium"
+    },
+    "route_seal": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "celestech:implante_sellado_hermetico_1",
+      "title": "The hermetic seal",
+      "frame": "task",
+      "description": "Core step 10 of 25. Any one way does it: Sealed from inside (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/hermetic_seal",
+          "say": "Any way: Sealed from inside"
+        }
+      ],
+      "parent": "route_implant"
+    },
+    "route_rocket": {
+      "pillar": "move",
+      "required": true,
+      "icon": "rocketnautics:rocket_thruster",
+      "title": "A crewed rocket",
+      "frame": "challenge",
+      "description": "Core step 11 of 25. Any one way does it: A crewed rocket (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/rocket",
+          "say": "Any way: A crewed rocket"
+        }
+      ],
+      "parent": "route_shipyard",
+      "after": [
+        "route_seal"
+      ]
+    },
+    "route_orbit": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "rocketnautics:rocket_thruster",
+      "title": "Orbit",
+      "frame": "task",
+      "description": "Core step 12 of 25. Any one way does it: Orbit (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/orbit",
+          "say": "Any way: Orbit"
+        }
+      ],
+      "parent": "route_rocket"
+    },
+    "route_radar": {
+      "pillar": "power",
+      "required": true,
+      "icon": "celestech:star_radar",
+      "title": "Listen to the stars",
+      "frame": "task",
+      "description": "Core step 13 of 25. Any one way does it: Listening to Stars (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/star_radar",
+          "say": "Any way: Listening to Stars"
+        }
+      ],
+      "parent": "route_orbit"
+    },
+    "route_spatial": {
+      "pillar": "store",
+      "required": true,
+      "icon": "ae2:spatial_storage_cell_2",
+      "title": "A room in a cell",
+      "frame": "task",
+      "description": "Core step 14 of 25. Any one way does it: A Room in a Cell (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/spatial",
+          "say": "Any way: A Room in a Cell"
+        }
+      ],
+      "parent": "route_orbit",
+      "after": [
+        "exile_frontier:ender_dragon/route_network"
+      ]
+    },
+    "route_moon": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "rocketnautics:lunar_regolith",
+      "title": "The Moon",
+      "frame": "task",
+      "description": "Core step 15 of 25. Any one way does it: The Moon (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/moon",
+          "say": "Any way: The Moon"
+        }
+      ],
+      "parent": "route_orbit"
+    },
+    "route_moon_home": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "A sealed home on the Moon",
+      "frame": "task",
+      "description": "Core step 16 of 25, not in the pack yet: Moon home as a node (#1075 is built).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_9_moon_home_pending"
+      ],
+      "after": [
+        "route_moon"
+      ]
+    },
+    "route_carbide": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Tungsten carbide",
+      "frame": "task",
+      "description": "Core step 17 of 25, not in the pack yet: Carbide (#1080).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_9_carbide_pending"
+      ],
+      "after": [
+        "route_moon"
+      ]
+    },
+    "route_factory": {
+      "pillar": "build",
+      "required": true,
+      "icon": "exile_core:factory_controller",
+      "title": "Bigger on the inside",
+      "frame": "task",
+      "description": "Core step 18 of 25. Any one way does it: Bigger on the inside (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/factory_building",
+          "say": "Any way: Bigger on the inside"
+        }
+      ],
+      "parent": "route_spatial"
+    },
+    "route_ward": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "magnumtorch:diamond_magnum_torch",
+      "title": "A ward over the yard",
+      "frame": "task",
+      "description": "Core step 19 of 25. Any one way does it: A ward over the whole yard (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/ward_torch",
+          "say": "Any way: A ward over the whole yard"
+        }
+      ],
+      "after": [
+        "route_moon_home"
+      ]
+    },
+    "route_leviathan": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:chain",
+      "title": "The Sapper Leviathan falls",
+      "frame": "challenge",
+      "description": "Core step 20 of 25. Any one way does it: The Sapper Leviathan (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/sapper_leviathan",
+          "say": "Any way: The Sapper Leviathan"
+        }
+      ],
+      "exists": [
+        "exile_frontier:leviathan_core"
+      ],
+      "after": [
+        "route_moon"
+      ]
+    },
+    "route_foreman": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:iron_block",
+      "title": "The Crane Foreman falls",
+      "frame": "challenge",
+      "description": "Core step 21 of 25. Any one way does it: The Crane Foreman (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/crane_foreman",
+          "say": "Any way: The Crane Foreman"
+        }
+      ],
+      "exists": [
+        "exile_frontier:foreman_core"
+      ],
+      "after": [
+        "route_moon"
+      ]
+    },
+    "route_harrier": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:feather",
+      "title": "The Iron Harrier falls",
+      "frame": "challenge",
+      "description": "Core step 22 of 25. Any one way does it: The Iron Harrier (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/iron_harrier",
+          "say": "Any way: The Iron Harrier"
+        }
+      ],
+      "exists": [
+        "exile_frontier:harrier_core"
+      ],
+      "after": [
+        "route_moon"
+      ]
+    },
+    "route_crews": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "mobs_of_mythology:gear",
+      "title": "Repel the engine crews",
+      "frame": "challenge",
+      "description": "Core step 23 of 25. Any one way does it: The Engine Crews (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/engine_crews",
+          "say": "Any way: The Engine Crews"
+        }
+      ],
+      "after": [
+        "route_harrier"
+      ]
+    },
+    "route_lure": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "An Air Lure",
+      "frame": "task",
+      "description": "Core step 24 of 25, not in the pack yet: Air Lure as a node.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_9_lure_pending"
+      ],
+      "after": [
+        "route_carbide"
+      ]
+    },
+    "route_selenarch": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "The Selenarch falls",
+      "frame": "task",
+      "description": "Core step 25 of 25, not in the pack yet: The Selenarch falls.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_9_selenarch_pending"
+      ],
+      "after": [
+        "route_lure"
       ]
     }
   }

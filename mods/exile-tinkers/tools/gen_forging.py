@@ -225,7 +225,7 @@ def modifier(boosts: dict, upgrades: int = 0, abilities: int = 0) -> dict:
 
 
 def textures() -> None:
-    from PIL import Image  # placeholder art until #144's own textures
+    from PIL import Image  # gap filler only: tools/textures/wake_hall.py draws the steel anvil
 
     def make(name: str, base: tuple, edge: tuple) -> None:
         out = ASSETS / "textures" / "block" / f"{name}.png"

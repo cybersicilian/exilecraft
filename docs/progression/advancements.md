@@ -13,14 +13,22 @@ entire progression system." His calls (question cards, same day):
   (title card, fog, Tinkers world tiers, spell circles, dimension locks) reads it from them. No new gate reads an
   advancement: soft gates stay skill-based (README rule 12).
 - **A bespoke toast**, top right, with thematic sounds (not vanilla's toast).
-- **Better Advancements** draws the tree (key L; the Ledger's Tree entry opens it too).
+- **Better Advancements** draws the tree (key L; the Ledger's Advancements page links to it too).
+- **In the Ledger** (J, Diary chapter, Ian 2026-12-11: "make sure that advancements are also in the journal"): the
+  Advancements page lists every act and trade begun with how much of it is earned, and the open tab's steps in tree
+  order, earned in ink and the next ones in pencil; a step's title and what to do show under the tabs
+  (`ledger/client/AdvancementsPage`). Tab order comes from `assets/exile_core/progress/tabs.json`, which `gen.py`
+  writes (`ProgressIndex`).
+- **How and why from the other mods** (Ian 2026-12-11): each act tab carries optional nodes for the other mods' content
+  met in that act (Create, Tinkers, Storage Drawers, AE2, Oritech, Big Cannons, CelesTech and the rest), each saying
+  first why the thing is needed, then how to make or use it. They are `required: false`, so they never hold an act.
 
 What went: the Leads quest book (the Ledger's Leads spread, its pinned-lead ribbon, `exile_core/leads`, the rules
 library's `leads` package, `tools/leads`), and every advancement of vanilla and the other mods.
 
 ## What the player sees
 
-- **The tree** (L, or the Ledger's Tree entry): one tab per act reached, one per trade begun. A tab appears when its root
+- **The tree** (L, or the link on the Ledger's Advancements page): one tab per act reached, one per trade begun. A tab appears when its root
   is earned, or when anything in it is earned early. Nodes show the vanilla way: earned ones, and the next two rows
   past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects).
 - **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
@@ -162,7 +170,7 @@ condition, so a missing mod drops the node instead of failing the load.
   `data/<ns>/exile/tabs/<tab>.json`: root, act, required nodes, notes, flags), `Acts` (the act from the act tabs'
   roots; `Acts.of`, `Acts.listen`), `Progress` (`has`, `knows`, `next` for the Wayfinder), `ActCard` and the client's
   `ExileToast`, `ActCardClient`, `ActFogClient`.
-- The Ledger keeps its other spreads; its Tree entry opens the tree.
+- The Ledger keeps its other spreads; its Advancements page shows the tree in the book and links to the whole tree.
 - The Wayfinder's Help (`exile_commons` `Guide`) names the next node of the player's current act (`Progress.next`: a
   required node before an optional one, one whose earlier steps are earned before one still waiting, then the furthest
   along in its own steps (an `after` is readiness, not progress); ties go to tab order; hidden nodes never), reads out

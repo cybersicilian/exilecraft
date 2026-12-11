@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/route_outer",
+  "display": {
+    "icon": {
+      "id": "exile_wilderness:enderite_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.route_enderite"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.route_enderite.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/enderite",
+          "exile_core:smithing/enderite"
+        ],
+        "any": true
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

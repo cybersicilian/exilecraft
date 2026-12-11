@@ -1,0 +1,46 @@
+{
+  "parent": "exile_core:landfall/route_home",
+  "display": {
+    "icon": {
+      "id": "exile_core:basket"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.route_keep"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.route_keep.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/keep"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_home"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

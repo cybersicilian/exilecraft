@@ -1,0 +1,11 @@
+{
+  "stats": {
+    "exile_tinkers:crystal": {
+      "capacity": 2,
+      "draw": 1,
+      "schools": [
+        "eldritch"
+      ]
+    }
+  }
+}

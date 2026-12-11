@@ -1,0 +1,34 @@
+{
+  "parent": "exile_frontier:above_the_sky/route_outer",
+  "display": {
+    "icon": {
+      "id": "minecraft:shulker_box"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.route_shulker"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.route_shulker.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/shulker"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

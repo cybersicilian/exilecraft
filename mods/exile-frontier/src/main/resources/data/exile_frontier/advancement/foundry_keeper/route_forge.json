@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/route_steel",
+  "display": {
+    "icon": {
+      "id": "tconstruct:foundry_controller"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_forge"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_forge.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:smithing/foundry"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "exile_frontier:warden/route_gravitite",
+  "display": {
+    "icon": {
+      "id": "aether:sentry_stone"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.route_slider"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.route_slider.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/aether_dungeons"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

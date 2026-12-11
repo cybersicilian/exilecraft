@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_jetpack"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/route_steel",
+  "display": {
+    "icon": {
+      "id": "create_jetpack:jetpack"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_fly"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_fly.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/hover_pack",
+          "exile_frontier:foundry_keeper/balloon"
+        ],
+        "any": true
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_hv"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

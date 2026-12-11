@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "exile_frontier:wither/current",
+  "display": {
+    "icon": {
+      "id": "ae2:energy_acceptor"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.energy_acceptor"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.energy_acceptor.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "ae2:energy_acceptor",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

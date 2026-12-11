@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:splinter_matriarch",
+  "part": "exile_tinkers:focus_crystal",
+  "material": "exile_tinkers:brood_glass",
+  "archetype": "summoning",
+  "rung": 2
+}

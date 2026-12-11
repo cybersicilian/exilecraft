@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_core:landfall/route_stump",
+  "display": {
+    "icon": {
+      "id": "tconstruct:dagger"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.route_first_tool"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.route_first_tool.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/hafted",
+          "exile_core:landfall/bound",
+          "exile_core:landfall/spear"
+        ],
+        "any": true
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_stump",
+          "exile_core:landfall/route_cordage"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

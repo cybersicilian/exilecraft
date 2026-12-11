@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/route_network",
+  "display": {
+    "icon": {
+      "id": "ae2:molecular_assembler"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.route_autocraft"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.route_autocraft.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/autocraft"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

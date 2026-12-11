@@ -1,0 +1,46 @@
+{
+  "parent": "exile_frontier:foundry_keeper/route_gatling",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:keepers_crucible"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_keeper"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_keeper.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/keeper"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/route_call"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

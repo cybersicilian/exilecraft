@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "boss": "aether:slider",
+  "part": "tconstruct:large_plate",
+  "material": "exile_tinkers:slider_stone",
+  "archetype": "melee",
+  "rung": 5
+}

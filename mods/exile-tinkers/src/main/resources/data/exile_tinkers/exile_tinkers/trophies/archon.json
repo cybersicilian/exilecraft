@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:archon",
+  "part": "tconstruct:small_blade",
+  "material": "exile_tinkers:archons_edge",
+  "archetype": "melee",
+  "rung": 10
+}

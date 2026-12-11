@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:leviathan_core"
+    }
+  ],
+  "parent": "exile_frontier:hollow_star/root",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:leviathan_core"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.route_cores"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.route_cores.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/leviathan_core",
+          "exile_frontier:hollow_star/foreman_core",
+          "exile_frontier:hollow_star/harrier_core"
+        ],
+        "any": true
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_leviathan",
+          "exile_frontier:above_the_sky/route_foreman",
+          "exile_frontier:above_the_sky/route_harrier"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "satiscraftory"
+    }
+  ],
+  "parent": "exile_frontier:warden/route_sample",
+  "display": {
+    "icon": {
+      "id": "satiscraftory:resource_scanner"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.route_richness"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.route_richness.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/rich_ground"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

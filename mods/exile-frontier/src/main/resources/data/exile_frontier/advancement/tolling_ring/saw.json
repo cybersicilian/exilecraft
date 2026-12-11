@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/press",
+  "display": {
+    "icon": {
+      "id": "create:mechanical_saw"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.saw"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.saw.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:mechanical_saw",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}
