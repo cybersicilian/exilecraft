@@ -185,7 +185,14 @@ final class FolkDay {
             bed = null;
         }
         if (bed == null) {
-            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> !Houses.isHomeBed(level, p), person.home(), search).orElse(null);
+            // Moving in, they claim a bed in a room nobody else holds (docs/houses.md § Whose room); only when there
+            // is none do they make do with a spare bed in someone's room. A child sleeps where it can.
+            var town = person.town(level).orElse(null);
+            boolean ownRoom = town != null && town.settlement.person(person.getUUID()).map(t -> t.ownsBedroom).orElse(false);
+            UUID me = person.getUUID();
+            if (ownRoom) bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME),
+                    (h, p) -> !Houses.isHomeBed(level, p) && !TownRooms.othersRoom(town, p, me), person.home(), search).orElse(null);
+            if (bed == null) bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> !Houses.isHomeBed(level, p), person.home(), search).orElse(null);
             if (bed != null) {
                 person.setBed(bed);
                 BedBuilders.movedIn(level, bed, person);   // a house a player built: its builder trains Property (#3016)

@@ -78,8 +78,20 @@ public final class SettlementData extends SavedData {
          */
         public volatile java.util.List<PlacedRoom> placedRooms = java.util.List.of();
 
-        /** A typed room's interior box ({@code min..max}), its type id, and whether it is a bedroom nobody sleeps in. */
-        public record PlacedRoom(String type, BlockPos min, BlockPos max, boolean freeBed) {}
+        /**
+         * A typed room's interior box ({@code min..max}), its type id, whether it is a bedroom nobody sleeps in, and
+         * whose bedroom it is (the townsperson who sleeps there; null for a free bedroom and every room the town
+         * holds in common, docs/houses.md § Whose room).
+         */
+        public record PlacedRoom(String type, BlockPos min, BlockPos max, boolean freeBed, @javax.annotation.Nullable java.util.UUID owner) {
+            public PlacedRoom(String type, BlockPos min, BlockPos max, boolean freeBed) { this(type, min, max, freeBed, null); }
+
+            /** True when {@code pos} lies in the room's box. */
+            public boolean holds(BlockPos pos) {
+                return pos.getX() >= min.getX() && pos.getX() <= max.getX() && pos.getY() >= min.getY() && pos.getY() <= max.getY()
+                        && pos.getZ() >= min.getZ() && pos.getZ() <= max.getZ();
+            }
+        }
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -615,6 +627,7 @@ public final class SettlementData extends SavedData {
         if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
         if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
         if (p.post != null) pt.putLong("post", p.post);
+        if (p.bed != null) pt.putLong("bed", p.bed);
         pt.putDouble("food", p.needs.food);
         pt.putDouble("home", p.needs.home);
         pt.putDouble("work", p.needs.work);
@@ -643,6 +656,7 @@ public final class SettlementData extends SavedData {
         p.grownOn = pt.getLong("grownOn");
         p.ownsBedroom = !pt.getBoolean("sharesRoom");
         p.post = pt.contains("post") ? pt.getLong("post") : null;
+        p.bed = pt.contains("bed") ? pt.getLong("bed") : null;
         p.needs.food = pt.getDouble("food");
         p.needs.home = pt.getDouble("home");
         p.needs.work = pt.getDouble("work");

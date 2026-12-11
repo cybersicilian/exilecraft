@@ -125,6 +125,31 @@ Wilderness's `PlaceDiscovery`; Ian, 2026-12-02).
 - **Limits**: a building with an open doorway isn't enclosed, so only the village, landmark or capital plan names it. A
   player's unlocked building with no claimed bed in a town's ground reads as the town's.
 
+## Whose room (townsfolk's own rooms)
+
+Ian, 2026-12-11: rooms belong to people, not only to the settlement. A bedroom, a smith's forge or a shop is the
+townsperson's who sleeps or works there; the hall, the granary, the market hall, the bell tower and the other shared
+rooms stay the town's. The law already reads it this way (`exile_commons` `law/Ownership`, docs/crime/law.md § Who owns
+what): taking from someone's room is theft from them, bears their mark and sours them on the thief, and whoever they
+name turns you away. What this adds is the room as part of their life:
+
+- **Their bed makes it theirs.** Each townsperson's bed is kept on their town's record (`Townsperson.bed`, saved), so
+  their room stays theirs while their body is unloaded. The room survey (`world/TownRooms`) gives each bedroom to
+  whoever sleeps in it, the grown before children; `PlacedRoom.owner` names them (null for a free bedroom and every
+  shared room). Whoever's bed is unknown takes a spare bedroom in order, as before.
+- **A well-kept room lifts its owner.** A person's home need is what their own room is worth to them
+  (`TownRooms.ownValue`): the house's score counting their bedroom and the rooms the house shares (kitchen, workshop,
+  hall), not the other bedrooms. Furnishing someone's room helps them, not their neighbours. Ask them how they are
+  (Happiness) and they say what they make of their room: none of their own, still in their parents' room, bare, well
+  enough, or a comfort.
+- **Moving in, they claim a free room.** A newcomer takes a bed in a room nobody else holds (`FolkDay`), and makes do
+  with a spare bed in someone's room only when there is none.
+- **You can give them one.** Stand in a free bedroom of their town and talk to them: *This room could be yours*
+  (`world/RoomOffers`). They weigh it against their own and turn it down if it is plainly worse (under 0.9 of it); a
+  grown child still in their parents' room takes any. Taking it, their old room comes free and the owner map is redrawn
+  at once (`Law.roomsChanged`). A bed a player calls home or rents, or a room the survey gave someone else, is never on
+  offer.
+
 ## The room you stand in (room panel)
 
 Ian, 2026-12-06: "that 'interior room' display that tells you what room you're in, what capabilities it has, who owns it".

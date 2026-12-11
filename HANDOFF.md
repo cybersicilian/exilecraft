@@ -161,6 +161,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3249](https://github.com/cybersicilian/exilecraft/issues/3249) — Townsfolk own their rooms: compile, playtest and GameTest (written unbuilt).
 - [#3240](https://github.com/cybersicilian/exilecraft/issues/3240) — Haunts: rekindle a cleared delve as a repeatable, deeper run (MC Endgame's loop, Exile Legends).
 - [#3241](https://github.com/cybersicilian/exilecraft/issues/3241) — Set pieces: DCSS-style vaults spliced into delve layouts.
 - [#3242](https://github.com/cybersicilian/exilecraft/issues/3242), [#3243](https://github.com/cybersicilian/exilecraft/issues/3243) — Haunt foes (Magpies, Former Selves); the last Iteration death recap.
@@ -224,6 +225,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-11 (Ian: rooms owned by people, not just the settlement): a bedroom is its sleeper's, a shop or forge its worker's, shared rooms the town's. Each person's bed is on their town's record; the home need is their own room plus the house's shared rooms; newcomers claim a free room; a player can offer a free bedroom by talking to them there (they refuse a worse one). Written unbuilt, #3249; docs/houses.md § Whose room.
 - 2026-12-11 (Ian): add Draconic Evolution and Re:Avaritia (reverses the 30 Nov call to keep Avaritia out; #1114's singularity calls stand, its machine is now Avaritia's compressor and its cradle is a DE fusion); MC Endgame is rebuilt in our mods, not ported (card), and delves take DCSS vaults as the model for set pieces. Defaults in `docs/progression/design-calls-endgame-1211.md`.
 - **Ores are drawn in vanilla's grammar (2026-12-10).** The 2026-12-09 ore overlays (two or three big stamped shapes with an outline and cast shadow) read as stickers in game. Every ore overlay and Exile Wilderness's tin, echo and enderite ores now use `tools/textures/ore_grains.py`: six to nine small rounded grains lit inside themselves, no outline, so they sit in any host rock. Iron got its own `siderite` ramp so it no longer reads as copper. Sheet: `docs/art/ore-look-vanilla-grammar.png`. Not yet seen in a client (#3128).
 - **Copper fittings stay bright (2026-12-10, #1490).** About 45 copper pieces have no weathered twin. Drawing stages for all of them is a large art job, and cutting them breaks Create Deco's per-metal set. So only copper surfaces patina, and trim, lamps, frames, furniture and rolling stock read as lacquered fittings, as machines already do. Ian can overrule in #3232 (DESIGN-CALLS § the 2026-11-29 wave, call 10).

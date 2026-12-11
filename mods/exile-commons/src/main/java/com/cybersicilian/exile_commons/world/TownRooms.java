@@ -19,7 +19,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
-/** Rebuilds the room ledger from doors in loaded town ground, and the tier features standing on it ({@link TownFeatures}); public for the growth lane's GameTests (#2450). */
+/**
+ * Rebuilds the room ledger from doors in loaded town ground, and the tier features standing on it ({@link TownFeatures});
+ * public for the growth lane's GameTests (#2450). Each bedroom goes to whoever sleeps in it (docs/houses.md § Whose room).
+ */
 public final class TownRooms {
     private TownRooms() {}
 
@@ -59,12 +62,11 @@ public final class TownRooms {
         TownFeatures.report(town.settlement.features, features);
         doors.sort(Comparator.comparingLong(BlockPos::asLong));
         var counts = new java.util.EnumMap<RoomType, Integer>(RoomType.class);
-        List<Double> homes = new ArrayList<>();
+        List<Bedroom> bedrooms = new ArrayList<>();   // in the order spare homes are handed out
         BlockPos tavern = null;
         Set<Pos> visited = new HashSet<>();
         LevelBlockGrid grid = new LevelBlockGrid(level);
         List<SettlementData.Town.PlacedRoom> placed = new ArrayList<>();
-        List<Integer> bedroomAt = new ArrayList<>();   // indexes into placed, in the order homes are handed out
         int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         for (BlockPos door : doors) for (int[] side : sides) {
             Pos seed = new Pos(door.getX() + side[0], door.getY(), door.getZ() + side[1]);
@@ -74,7 +76,8 @@ public final class TownRooms {
             if (!first.enclosed()) continue;
             HouseScan.House house = HouseScan.scan(grid, seed, RoomScan.DEFAULT_MAX_VOLUME);
             List<HomeScore.HouseRoom> scores = new ArrayList<>();
-            int bedrooms = 0;
+            List<RoomScan.Room> kept = new ArrayList<>();
+            List<Integer> at = new ArrayList<>();
             for (RoomScan.Room room : house.rooms()) {
                 visited.addAll(room.interior());
                 if (room.interior().stream().noneMatch(p -> town.contains(level, new BlockPos(p.x(), p.y(), p.z())))) continue;
@@ -87,32 +90,91 @@ public final class TownRooms {
                 for (RoomType t = type; t != null; t = t.parent()) counts.merge(t, 1, Integer::sum);
                 placed.add(box(type.id(), room));
                 if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
-                boolean bed = HomeScore.bedroomProblems(room).isEmpty();
-                if (bed) {
-                    bedrooms++;
-                    bedroomAt.add(placed.size() - 1);
-                }
-                scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0), bed));
+                scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0),
+                        HomeScore.bedroomProblems(room).isEmpty()));
+                kept.add(room);
+                at.add(placed.size() - 1);
             }
-            double score = HomeScore.houseScore(scores);
-            for (int i = 0; i < bedrooms; i++) homes.add(score);
+            for (int j = 0; j < scores.size(); j++) {
+                if (scores.get(j).bed()) bedrooms.add(new Bedroom(at.get(j), kept.get(j).interior(), ownValue(scores, j)));
+            }
         }
         town.tavern = tavern;
         town.settlement.rooms.clear();
         town.settlement.rooms.putAll(counts);
+        // Each bedroom is its sleeper's (docs/houses.md § Whose room): a person's home is the room their bed stands in,
+        // valued as that room and the house's shared rooms. The grown are placed first, so a child in their parents'
+        // room never holds it. Whoever's bed is unknown (or not in a bedroom) takes a spare one in order, as before.
         List<Townsperson> people = new ArrayList<>(town.settlement.people);
-        people.sort(Comparator.comparing(p -> p.id));
-        for (int i = 0; i < people.size(); i++) {
-            Townsperson person = people.get(i);
-            person.housed = i < homes.size();
-            person.homeValue = person.housed ? homes.get(i) : 0;
+        long day = town.settlement.day;
+        people.sort(Comparator.comparing((Townsperson p) -> p.isChild(day)).thenComparing(p -> p.id));
+        java.util.UUID[] owner = new java.util.UUID[bedrooms.size()];
+        List<Townsperson> unplaced = new ArrayList<>();
+        for (Townsperson person : people) {
+            BlockPos bed = bedOf(level, person);
+            int b = bed == null ? -1 : find(bedrooms, bed);
+            if (b < 0) {
+                unplaced.add(person);
+                continue;
+            }
+            person.housed = true;
+            person.homeValue = bedrooms.get(b).value();
+            if (owner[b] == null) owner[b] = person.id;
         }
-        town.settlement.freeBedrooms = Math.max(0, homes.size() - people.size());
-        for (int i = people.size(); i < bedroomAt.size(); i++) {   // homes go to people in order: the rest are free
-            SettlementData.Town.PlacedRoom free = placed.get(bedroomAt.get(i));
-            placed.set(bedroomAt.get(i), new SettlementData.Town.PlacedRoom(free.type(), free.min(), free.max(), true));
+        int next = 0;
+        for (Townsperson person : unplaced) {
+            while (next < bedrooms.size() && owner[next] != null) next++;
+            person.housed = next < bedrooms.size();
+            person.homeValue = person.housed ? bedrooms.get(next).value() : 0;
+            if (person.housed) owner[next] = person.id;
         }
+        int free = 0;
+        for (int i = 0; i < bedrooms.size(); i++) {
+            SettlementData.Town.PlacedRoom room = placed.get(bedrooms.get(i).placed());
+            if (owner[i] == null) free++;
+            placed.set(bedrooms.get(i).placed(), new SettlementData.Town.PlacedRoom(room.type(), room.min(), room.max(),
+                    owner[i] == null, owner[i]));
+        }
+        town.settlement.freeBedrooms = free;
         town.placedRooms = List.copyOf(placed);
+    }
+
+    /** A bedroom found by the survey: its place in the ledger, its cells, and what it is worth to whoever sleeps there. */
+    private record Bedroom(int placed, Set<Pos> interior, double value) {}
+
+    /**
+     * What bedroom {@code j} of a house is worth to its sleeper: the house's score counting that bedroom and the rooms
+     * the house shares (kitchen, hall, workshop...), not the other bedrooms. A well-kept room of one's own lifts its
+     * owner's home need; a neighbour's fine bedroom does nothing for them.
+     */
+    static double ownValue(List<HomeScore.HouseRoom> rooms, int j) {
+        List<HomeScore.HouseRoom> mine = new ArrayList<>();
+        for (int k = 0; k < rooms.size(); k++) if (k == j || !rooms.get(k).bed()) mine.add(rooms.get(k));
+        return HomeScore.houseScore(mine);
+    }
+
+    private static int find(List<Bedroom> bedrooms, BlockPos bed) {
+        Pos p = new Pos(bed.getX(), bed.getY(), bed.getZ());
+        for (int i = 0; i < bedrooms.size(); i++) if (bedrooms.get(i).interior().contains(p)) return i;
+        return -1;
+    }
+
+    /** Where a townsperson sleeps: their body's bed when it is loaded, else the bed their town remembers. */
+    @javax.annotation.Nullable
+    static BlockPos bedOf(ServerLevel level, Townsperson person) {
+        if (level.getEntity(person.id) instanceof TownspersonEntity e && e.bed() != null) return e.bed();
+        return person.bed == null ? null : BlockPos.of(person.bed);
+    }
+
+    /**
+     * True when {@code bed} stands in a bedroom the last survey gave to someone other than {@code who}: a room a
+     * newcomer passes over while a free one is to be had, and one a player can't give away.
+     */
+    static boolean othersRoom(SettlementData.Town town, BlockPos bed, java.util.UUID who) {
+        for (SettlementData.Town.PlacedRoom r : town.placedRooms) {
+            if (r.owner() != null && !r.owner().equals(who) && r.holds(bed)) return true;
+        }
+        return false;
     }
 
     /** A room's interior as a box. */
