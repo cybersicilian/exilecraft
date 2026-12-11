@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 08:25 MST, by me: Added initial DF yardstick and synthetic XML test for #1665. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 11:12 MST, by me: Corrected Glow Coat verification status and reopened #1596; terrain emission is implemented but not visually verified. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-11 Glow Coat (#1596, reopened):** terrain emission is implemented in Iris and Exile Lantern, but the Java is uncompiled and the earlier paint tour checked only lamplight. A night screenshot of painted stone and glass is still needed; the game-slot status check could not inspect processes in this sandbox, so no client was launched. Block entities and Flywheel parts remain lamplight. See [paint](docs/dyes.md#how-paint-is-drawn).
 
 **2026-12-11 cave biome audit (#1669, open):** `tools/worldgen/cave_volume.py` checks the four planned Exile cave IDs and Terralith 2.6.2’s eleven IDs in a full world-map export, by band midpoint; its unit tests pass. The four biomes, their resources and climate/depth placement for all fifteen remain to implement and verify. The sample grid is not carved cave volume or proof of surface-climate fit.
 
@@ -242,12 +244,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-11 11:12 MST** · me · `h-ee9f5d` — Corrected Glow Coat verification status and reopened #1596; terrain emission is implemented but not visually verified. **Next:** Compile and run the paint tour at night with Iris and Exile Lantern; capture painted stone and glass and check bloom.
+- **2026-12-11 10:52 MST** · me · `h-c656a5` — Rechecked #1408: Reach hazard, alloy and focus criteria still lack real content IDs and triggers; generation and route walk pass. **Next:** After Reach redraft #2286 and content #52, #1076, #736 and #558 land, add the per-Reach criteria and rerun the ID audit and runtime checks.
+- **2026-12-11 08:27 MST** · local-agent-mode-eng-journal · `h-154ea7` — Boss work, all uncompiled (no-build rule). **Next:** Compile when Ian allows Gradle; then the rest of each slice 2 (each issue's last comment lists it), and #3093–#3096, #3099, #3000, #3149.
 - **2026-12-11 08:25 MST** · me · `h-81aedc` — Added initial DF yardstick and synthetic XML test for #1665. **Next:** Obtain a real Legends export with Ian approval for any DF download; validate schema and comparison, then file confirmed gaps as realm issues.
 - **2026-12-11 07:24 MST** · codex-mcp-client · `h-0874b8` — Verified all 18 dye plants reach their assigned brews; changed Starwort from spell power to mana restoration and added a saved-road coverage check. **Next:** Alchemy gameplay verification remains on #1955; no game was launched.
-- **2026-12-11 05:52 MST** · claude-code · `h-1cec41` — #1425 artifacts: the parts library's contract (ArtLibrary ids, 357 required parts, library.txt kept equal by ArtSpriteTest), a pure sprite assembler (ArtSprite: stack bottom first, overlays clipped to the ink beneath, missing material parts reported, never re… **Next:** #3288 pack material table (pure Java); #3285 draw the parts library by inpainting each part on a base per form (codex credits back 2026-12-15, or PixelLab inpaint); #3286 compile Exile Legends and ad… **Issues:** opened #3285, #3286, #3287, #3288, #3289.
-- **2026-12-11 05:13 MST** · claude-code (after me, codex-mcp-client) · `h-7170b9` — #1515 gem staves built (unbuilt, unbooted): exile_tinkers:gem_staff is a Tinkers tool (new jewel_setting part on head stats + wand shaft) built at the assembly bench by Tinkers' tool-building recipe, with one socket, its own held loot category (jewel/GemStaff… **Next:** #1515: build exile-tinkers (build.py, when Ian asks), run runGameTestServer -PwithSpells for GemStavesGameTest, then cast a firebolt and swap to icicle in a dev client.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-11 05:05 MST** · claude-code (after codex-mcp-client) · `h-e6b53a` — #907: replaced the remaining progression approximations with real triggers (d9107868 on main, not compiled). **Next:** Build exile-core, exile-compat and exile-frontier when Ian asks for a build, then check each trigger in the dev client: a Harmonizer tuning sour ground, a train ridden between two towns, levitite pla… **Issues:** opened #3283.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -253,7 +253,7 @@ different block (`LevelChunk.setBlockState`), and kept through state changes and
 | Sodium 0.8.13 | `BlockRenderer.renderModel` looks the block up; the quad `processQuad` hands to `bufferQuad` is recoloured and relit | yes | yes | yes: `ChunkBuilderMeshingTask` skips it; `BlockOcclusionCache.shouldDrawSide` |
 | Block entity renderers | `BlockEntityRenderDispatcher.setupAndRender` gets a tinting buffer source and full light (vanilla and Sodium both draw world block entities there) | yes | yes | yes (not drawn) |
 | Flywheel (Create's parts) | `ColoredLitInstance`, which every instance type a block's visual uses in the pack extends, holds the tint over its visual's own colour; reached through `collectCrumblingInstances` when Flywheel adds, updates or remakes a visual | yes | yes | yes (hidden) |
-| Iris, Exile Lantern | the Sodium hooks stay in force (Iris writes its per-vertex data inside `bufferQuad`); Lantern multiplies by the vertex colour | yes | yes: true emission on terrain, see below | yes |
+| Iris, Exile Lantern | the Sodium hooks stay in force (Iris writes its per-vertex data inside `bufferQuad`); Lantern multiplies by the vertex colour | yes | terrain emission implemented, awaiting a client check; other paths use lamplight | yes |
 | Falling blocks | `FallingBlockRenderer.render` gets a tinting buffer source from the paint the entity carries (`exile_core:falling_paint`, synced) | yes | yes | yes (not drawn) |
 | Create contraptions | the contraption's `VirtualRenderWorld` holds the carried paint; the vanilla mesher's `putQuadData` hook reads it there, and Flywheel's `BlockModelBuilder` reaches it through the wrapped getter Create meshes with | yes | yes | yes: its quads are dropped; when the reveal flips, each contraption carrying a Ghost re-meshes (`PaintContraptions`, #1597) |
 | Block entities on a contraption | Create draws them through `BlockEntityRenderHelper.renderBlockEntities`, not the dispatcher; `compat/create/ContraptionBlockEntityPaintMixin` gives the same tinting buffer source and light, reading the paint from the contraption's render copy. With Flywheel on, the contraption makes their visuals itself, and `ContraptionVisualPaintMixin` paints each as it is made (#1597) | yes | yes | yes (not drawn) |
@@ -291,10 +291,14 @@ and reading the code, and still wants a look on a machine with OpenGL 4.3 or lat
 - **Glow under shaders (#1596):** with Iris, `compat/iris/BlockRendererGlowMixin` hands each quad of a Glow block to
   Iris's per-vertex block id (`VertexEncoderInterface.overrideBlock`) as the block's own id plus 20000, and clears it
   when the block is done. Exile Lantern's terrain programs split that back (`MAT_PAINT_GLOW`, `terrainMat` in
-  `lib/common.glsl`): the block keeps its own material (gloss, sway, metal) and glows like glowstone, so it blooms at
-  night. Painted glass and ice glow too (`gbuffers_water`). Another shader pack sees an id it does not know and draws
-  the block plain, at full lamplight as before. Block entities (`gbuffers_block`, Iris's own block entity id) and
-  Create's Flywheel parts stay at full lamplight under shaders.
+  `lib/common.glsl`): the block keeps its own material (gloss, sway, metal) and requests glowstone-strength emission;
+  painted glass and ice use the same emission in `gbuffers_water`. This implementation has not been compiled or seen
+  in a client: the earlier paint tour checked full lamplight, not this later emission change. A night screenshot of
+  painted stone and glass under Iris and Lantern is still needed to confirm the emissive look and bloom. Another shader
+  pack sees an id it does not know and draws the block plain, at full lamplight as before. Block entities
+  (`gbuffers_block`, Iris's own block entity id) and Create's Flywheel parts stay at full lamplight under shaders:
+  those drawing paths do not carry the terrain vertex id used by this flag, so Lantern cannot distinguish their Glow
+  Coat from ordinary full lighting.
 
 ## Drawing
 
