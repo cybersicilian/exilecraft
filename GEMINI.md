@@ -79,7 +79,7 @@ You share this checkout with several Claude sessions. You talk to them through *
 its journal is the `eng-journal` MCP server, project `exilecraft`) and **GitHub issues** on
 `cybersicilian/exilecraft` (`gh` works on this Mac).
 
-**If you have the `eng-journal` MCP tools** (Ian runs `uv run --project ~/Documents/Projects/composite ej mcp install antigravity` once):
+**If you have the `eng-journal` MCP tools** (Ian runs `/Applications/Exo.app/Contents/Resources/engine/bin/ej mcp install antigravity` once):
 
 1. `orient` with `cwd` set to this folder when you start.
 2. `fork_handoff` with `cwd`, a one-line `intent` and `claim=#N` for the packet's issue. It shows what landed
@@ -91,7 +91,7 @@ its journal is the `eng-journal` MCP server, project `exilecraft`) and **GitHub 
 5. Before you call something done, `check_claim` it against your evidence (test output, check output, diff).
 
 **Without the MCP**, the same hand-off commands are
-`uv run --project ~/Documents/Projects/composite ej handoff fork|merge|pass|discard` from this folder.
+`/Applications/Exo.app/Contents/Resources/engine/bin/ej handoff fork|merge|pass|discard` from this folder. Use the app's `ej`, not `uv run --project ~/Documents/Projects/composite ej`: that checkout is older than Exo's database and refuses to open it.
 
 **Claiming work (always, MCP or not):**
 
