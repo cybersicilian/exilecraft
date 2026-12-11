@@ -66,7 +66,7 @@ public final class Hearing {
     /** Whether a character was born to a tongue, by species or its people's culture. */
     public static boolean born(Player p, Tongue t) {
         Species s = Characters.species(p);
-        return s != null && (t.species().contains(s.id()) || t.cultures().contains(s.culture()));
+        return s != null && Tongues.born(s.id(), s.culture()).contains(t);
     }
 
     /** The share of a tongue's words this player knows, by birth, ear and study. */
@@ -98,10 +98,7 @@ public final class Hearing {
     /** How a spoken line reaches this player; hearing it teaches them. */
     public static Heard speech(ServerPlayer p, Entity speaker) {
         Tongue t = Tongues.of(speaker).orElse(null);
-        if (t == null || !NicheActs.real(p)) return Heard.PLAIN;
-        double own = known(p, t), known = withHelp(p, t);
-        if (own < 1 && NicheActs.rationed(p, "tongue:" + t.id(), LESSON_GAP)) learn(p, t, 1, OVERHEAR);
-        return new Heard(t.id(), (float) known, (float) Fluency.guess(level(p)), ExileSkills.has(p, "linguistics.good_ear"));
+        return t == null ? Heard.PLAIN : speech(p, t);
     }
 
     /** How a page in a tongue reaches this player; the first reading of each teaches them. */
@@ -121,15 +118,35 @@ public final class Hearing {
         NicheActs.credit(p, act, null, 0);
     }
 
-    /** Someone near who hasn't noticed this player says one of their people's lines. Public so GameTests can call it. */
+    /**
+     * Someone near who hasn't noticed this player says one of their people's lines. A townsperson or traveller of one
+     * of the playable species mutters in the tongue they were born to, among their own: the player hears it as far as
+     * they know it, like any speaker of it. Public so GameTests can call it.
+     */
     public static boolean mutter(ServerPlayer p) {
         List<Mob> near = p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(MUTTER_RANGE),
-                m -> m.isAlive() && m.getTarget() == null && Tongues.of(m).filter(t -> !t.mutters().isEmpty()).isPresent());
+                m -> m.isAlive() && m.getTarget() == null && muttered(m).filter(t -> !t.mutters().isEmpty()).isPresent());
         if (near.isEmpty()) return false;
         RandomSource r = p.getRandom();
         Mob who = near.get(r.nextInt(near.size()));
-        List<String> lines = Tongues.of(who).orElseThrow().mutters();
-        com.cybersicilian.exile_core.cue.Words.say(who, Component.translatable(lines.get(r.nextInt(lines.size()))));
+        Tongue t = muttered(who).orElseThrow();
+        List<String> lines = t.mutters();
+        Component line = Component.translatable(lines.get(r.nextInt(lines.size())));
+        if (Tongues.of(who).isPresent()) com.cybersicilian.exile_core.cue.Words.say(who, line);
+        else com.cybersicilian.exile_core.cue.Words.overheard(p, who, line, t);   // a townsperson's own tongue
         return true;
+    }
+
+    /** The tongue a speaker mutters in: its type's, or the one it was born to. */
+    private static java.util.Optional<Tongue> muttered(Entity who) {
+        return Tongues.of(who).or(() -> Tongues.birth(who));
+    }
+
+    /** How a line in a tongue the speaker was born to (not its type's) reaches this player; hearing it teaches them. */
+    public static Heard speech(ServerPlayer p, Tongue t) {
+        if (!NicheActs.real(p)) return Heard.PLAIN;
+        double own = known(p, t), known = withHelp(p, t);
+        if (own < 1 && NicheActs.rationed(p, "tongue:" + t.id(), LESSON_GAP)) learn(p, t, 1, OVERHEAR);
+        return new Heard(t.id(), (float) known, (float) Fluency.guess(level(p)), ExileSkills.has(p, "linguistics.good_ear"));
     }
 }

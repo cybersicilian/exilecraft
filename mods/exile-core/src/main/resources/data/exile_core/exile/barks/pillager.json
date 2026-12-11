@@ -1,0 +1,9 @@
+{
+  "entity": "minecraft:pillager",
+  "on": {
+    "sighted": [
+      "exile_core.bark.pillager.sighted.1",
+      "exile_core.bark.pillager.sighted.2"
+    ]
+  }
+}

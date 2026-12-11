@@ -1,0 +1,17 @@
+# name: Tidetongue
+# The grammar of Tidetongue (data/exile_core/exile/tongues/tide.json) for its line files (tongue_lines.py). Verb first, prepositions; tense and 'not' are particles before the verb, a question opens with mai.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: VSOX
+# np: det num N adj owner of
+# adposition: pre
+# case_on: head
+# verb_group: mod cop V
+# past: sha+
+# future: ki+
+# negative: na+
+# question: mai start
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"m": 3, "n": 2, "s": 2, "sh": 2, "w": 2, "k": 2, "t": 1, "l": 2, "h": 1, "ny": 1}, "nuclei": {"a": 4, "i": 3, "o": 2, "u": 2, "ai": 1, "ae": 1}, "codas": {"n": 2, "sh": 2, "m": 1, "l": 1, "k": 1}, "onset_chance": 0.8, "coda_chance": 0.3, "final_coda_chance": 0.5}
+[nouns]
+word = man

@@ -1,0 +1,9 @@
+{
+  "entity": "minecraft:enderman",
+  "on": {
+    "sighted": [
+      "exile_core.bark.enderman.sighted.1",
+      "exile_core.bark.enderman.sighted.2"
+    ]
+  }
+}

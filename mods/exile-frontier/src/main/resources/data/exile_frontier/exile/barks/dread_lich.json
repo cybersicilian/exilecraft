@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:dread_lich",
+  "on": {
+    "below_65": [
+      "exile_frontier.bark.dread_lich.below_65.1"
+    ],
+    "below_30": [
+      "exile_frontier.bark.dread_lich.below_30.1"
+    ]
+  }
+}

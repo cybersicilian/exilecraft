@@ -945,5 +945,11 @@
   "exile_commons.adv.commons.banker": "The blaze banker",
   "exile_commons.adv.commons.banker.desc": "Place a Blaze Banker, a blaze that keeps an account.",
   "betteradvancements.criterion.exile_commons:commons/banker.c0": "Place a blaze banker",
-  "betteradvancements.criterion.exile_commons:commons/banker.after": "After: The Foundry Keeper"
+  "betteradvancements.criterion.exile_commons:commons/banker.after": "After: The Foundry Keeper",
+  "exile_commons.milestone.tier.village": "%s is a village now. The hall keeps the land round it awake, and a deed can hold an outpost. A town wants fifteen of us, a mill and a smithy.",
+  "exile_commons.milestone.tier.town": "%s is a town! The hall keeps more of the land awake. A city wants thirty of us, a train station and a powered workshop.",
+  "exile_commons.milestone.tier.city": "%s is a city. The hall keeps the most land awake it can, and every outpost keeps the land round it too.",
+  "exile_commons.milestone.shrank.hamlet": "%s is only a hamlet again. The hall keeps nothing awake now; outposts lapse. Six of us would make it a village.",
+  "exile_commons.milestone.shrank.village": "%s has shrunk to a village. We lost folk, or the mill or the smithy. The hall keeps less of the land awake.",
+  "exile_commons.milestone.shrank.town": "%s is a town again, not a city. We lost folk, the station or the powered workshop. Outposts keep only their own ground."
 }

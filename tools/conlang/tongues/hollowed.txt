@@ -1,0 +1,16 @@
+# name: Hollowtongue
+# The grammar of Hollowtongue (data/exile_core/exile/tongues/hollowed.json) for its line files (tongue_lines.py). Verb last; orders are bare; 'not' and the past are hard particles after the verb.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: SOVX
+# np: det num N adj owner of
+# adposition: post
+# case_on: phrase_end
+# verb_group: V cop mod
+# past: +vak
+# negative: +nok
+# question: ka end
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"v": 2, "k": 3, "g": 2, "r": 2, "th": 1, "s": 2, "m": 1, "n": 1}, "nuclei": {"a": 3, "o": 3, "u": 2, "e": 1}, "codas": {"k": 2, "r": 2, "th": 1, "n": 1, "x": 1}, "onset_chance": 0.9, "coda_chance": 0.45, "final_coda_chance": 0.6}
+[nouns]
+word = van

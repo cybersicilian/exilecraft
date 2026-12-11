@@ -109,6 +109,14 @@ public final class Words {
         ToClient.send(listener, new Say(speaker.getId(), line, Hearing.speech(listener, speaker)));
     }
 
+    /**
+     * The same, in a tongue the speaker was born to rather than its type's (a townsperson muttering among their own):
+     * understood as far as the listener knows that tongue.
+     */
+    public static void overheard(ServerPlayer listener, Entity speaker, Component line, com.cybersicilian.exile.rules.names.Tongue tongue) {
+        ToClient.send(listener, new Say(speaker.getId(), line, Hearing.speech(listener, tongue)));
+    }
+
     private static void say(Entity speaker, Component line, SoundEvent voice, float volume, float pitch) {
         if (!(speaker.level() instanceof ServerLevel level)) return;
         for (ServerPlayer p : level.players()) {

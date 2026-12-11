@@ -128,9 +128,14 @@ public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.
         Dialogues.choose(player, this, TALK, this, option);
     }
 
-    /** {@code returned}: this character has died and woken again; {@code many}: it has, often. */
+    /**
+     * {@code returned}: this character has died and woken again; {@code many}: it has, often; {@code flag:<name>}: the
+     * world flag is set (a boss's fall, {@code flag:boss/tolling_ring}; wake/BossLadder), so its "what is left" line
+     * points at the next rung still standing.
+     */
     @Override
     public boolean fact(ServerPlayer player, String name) {
+        if (name.startsWith("flag:")) return FoundryData.get(player.getServer()).hasFlag(name.substring("flag:".length()));
         int iteration = iteration(player);
         return switch (name) {
             case "returned" -> iteration > 1;

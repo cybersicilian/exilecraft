@@ -1,0 +1,53 @@
+{
+  "name": "Gloaming",
+  "about": "The under-tongue of Umbrani, Skritchi and Lithari, who live below the light (docs/languages.md).",
+  "people": "",
+  "species": [
+    "duskfolk",
+    "gnawling",
+    "graven"
+  ],
+  "kin": [
+    "warren"
+  ],
+  "sounds": {
+    "kind": "phonetic",
+    "onsets": {
+      "z": 2,
+      "s": 3,
+      "sk": 2,
+      "v": 2,
+      "th": 2,
+      "d": 2,
+      "n": 2,
+      "r": 1,
+      "x": 1
+    },
+    "nuclei": {
+      "i": 3,
+      "e": 3,
+      "y": 2,
+      "ei": 1,
+      "a": 2,
+      "u": 1
+    },
+    "codas": {
+      "s": 2,
+      "z": 2,
+      "th": 1,
+      "x": 1,
+      "rn": 1,
+      "sk": 1
+    },
+    "onset_chance": 0.8,
+    "coda_chance": 0.45,
+    "final_coda_chance": 0.6
+  },
+  "mutters": [
+    "exile_core.mutter.gloam.1",
+    "exile_core.mutter.gloam.2",
+    "exile_core.mutter.gloam.3",
+    "exile_core.mutter.gloam.4",
+    "exile_core.mutter.gloam.5"
+  ]
+}

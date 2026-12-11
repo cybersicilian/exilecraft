@@ -12565,3 +12565,24 @@ rule), based on humidity, etc. (it should be a multiblock)". Agent defaults for 
   120, swamp 270, a river bank 400+, desert 10. An 8,000 mB basin. No speed upgrades (verbs, not numbers): to get more
   water, build more houses or build where it is wet.
 - **Endless, by exception.** It draws on no aquifer, so README rule 5 now names it beside Liquid Resonance.
+
+## Dialogue script and starting tongues (2026-12-11, #3320, #3321, agent defaults)
+
+Ian asked for different starting languages per species and a dialogue script for the core moments (docs/dialogue,
+docs/languages.md). Defaults applied; each is easy to change in data:
+
+- **The Adami speak only the common tongue.** Their verb is one more trait point; every other species has a second
+  tongue (six new ones, grouped by home: hedgerow, grown, coast, marsh, under, hill). Alternative: give the Adami a
+  regional tongue too.
+- **Ankhari read Urun** (dead from before the Fall), and **Ignari, Ifriti, Infernari and Draconi speak Cinderspeech**
+  beside their culture's tongue.
+- **Machines don't talk.** Ring, Engine, Keeper, Regent, Orrery, Warden, Wither, Dragon and the war engines have no
+  lines; the Caretaker's "What is still out there?" points to the next rung standing, once per act. Only thinking bosses
+  bark (Archon, Kaplan, Anu, the Dread Lich and Queen, Vohr Ym Terat), and only tells.
+- **Kaplan speaks.** His plan says nothing explains his story; his barks only call his phases (stokers, the hall's
+  fire, the bare fire). Cut them if he should be silent.
+- **Town milestones are said aloud** by the townsperson nearest the hall, with the next tier's needs in plain words
+  (fifteen folk, a mill, a smithy). Alternative: keep figures for the Ledger only.
+- **Line files keep the tongue's grammar but lose some English nuance** (the translator drops a few small words);
+  a fluent or native listener always hears the original line.
+

@@ -32,7 +32,8 @@ public final class TongueText {
         Script script = written ? TongueScripts.of(t).orElse(null) : null;
         MutableComponent out = heard.plain() ? Component.empty().append(line) : Component.empty();
         if (!heard.plain()) {
-            for (Tongue.Span s : t.hear(line.getString(), heard.known(), heard.guess())) {
+            String said = TongueLines.of(t.id(), line).orElseGet(line::getString);   // the tongue's own line, if it has one
+            for (Tongue.Span s : t.hear(said, heard.known(), heard.guess())) {
                 out.append(switch (s.sense()) {
                     case PLAIN -> Component.literal(s.text());
                     case GUESS -> Component.literal(s.text().stripTrailing() + "?" + " ".repeat(s.text().length() - s.text().stripTrailing().length()))

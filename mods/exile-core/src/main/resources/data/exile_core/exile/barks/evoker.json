@@ -1,0 +1,12 @@
+{
+  "entity": "minecraft:evoker",
+  "on": {
+    "sighted": [
+      "exile_core.bark.evoker.sighted.1",
+      "exile_core.bark.evoker.sighted.2"
+    ],
+    "below_50": [
+      "exile_core.bark.evoker.below_50.1"
+    ]
+  }
+}

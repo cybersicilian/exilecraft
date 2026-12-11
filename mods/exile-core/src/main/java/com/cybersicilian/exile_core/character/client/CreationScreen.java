@@ -337,6 +337,14 @@ final class CreationScreen extends Screen implements CoversWorld {
         }
     }
 
+    /** The tongues a species is born to, after the common tongue everyone speaks. */
+    private static Component tongues(String species, String culture) {
+        List<String> names = new java.util.ArrayList<>();
+        names.add(Component.translatable("exile_core.tongue.common").getString());
+        com.cybersicilian.exile_core.tongue.Tongues.born(species, culture).forEach(t -> names.add(t.name()));
+        return Component.translatable("exile_core.creation.tongues", String.join(", ", names));
+    }
+
     private void entry(String f, List<Component> lines) {
         String kind = f.substring(0, f.indexOf(':')), id = f.substring(f.indexOf(':') + 1);
         switch (kind) {
@@ -344,6 +352,7 @@ final class CreationScreen extends Screen implements CoversWorld {
                 head(lines, s.name(), s.text(), TIP_GOLD);
                 lines.add(Component.translatable("exile_core.creation.verb", s.verb(), s.verbText()));
                 if (!s.price().isEmpty()) lines.add(Component.translatable("exile_core.creation.price", s.price(), s.priceText()));
+                lines.add(tongues(s.id(), s.culture()));   // starting tongues (docs/languages.md § Born to it)
             });
             case "background" -> draft.view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().ifPresent(b -> {
                 var title = Component.literal(b.name()).withStyle(st -> st.withColor(TIP_GOLD));

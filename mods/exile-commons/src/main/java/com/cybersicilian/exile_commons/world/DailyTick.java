@@ -97,6 +97,7 @@ public final class DailyTick {
                 MarketHalls.check(l, data, town);
                 com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);
             });
+            com.cybersicilian.exile_commons.economy.Tier was = town.settlement.tier;
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
                     () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
             world.ifPresent(l -> {
@@ -106,6 +107,7 @@ public final class DailyTick {
             });
             if (report.tierChanged()) {
                 ExileCommons.LOG.info("{} is now a {}", town.settlement.name, report.tier());
+                world.ifPresent(l -> TownCrier.tier(l, town, was, report.tier()));   // someone says so, and what it means
             }
             ensureTownClaim(server, data, town, day);
         }
