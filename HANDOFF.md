@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 12:37 MST, by me: Rechecked MineTorio boss trophy integration and recorded verification limits (#1529) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 12:44 MST, by me: Generated 79 mineral-coloured rough and cut gem sprite pairs and review sheet (#1508) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -251,7 +251,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-11 12:37 MST** · me · `h-a4a413` — Rechecked MineTorio boss trophy integration and recorded verification limits (#1529) **Next:** Run game-slot verification of both drops, recipe-viewer visibility and brewing; resolve shared progression audit failures separately.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-11 12:44 MST** · me · `h-206760` — Generated 79 mineral-coloured rough and cut gem sprite pairs and review sheet (#1508) **Next:** Connect gem models to Apotheosis and the cut property when #683 defines it; review sprites in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
