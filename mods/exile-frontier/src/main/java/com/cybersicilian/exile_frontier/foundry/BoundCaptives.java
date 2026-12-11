@@ -27,8 +27,7 @@ import net.minecraft.world.phys.AABB;
  * <p>The Mechanist is locked in a cell beside the Descent. The Keeper holds the keys; once it falls, talking to
  * her sets {@code rescued/mechanist} and she leaves for town.
  *
- * <p>Other bound captives answer here too: the Delver in the Ancient City ({@link com.cybersicilian.exile_frontier.delver.DelverCaptive})
- * and the Reaches' residents ({@link com.cybersicilian.exile_frontier.reach.ReachResidents}).
+ * <p>Other bound captives answer here too: the Delver in the Ancient City ({@link com.cybersicilian.exile_frontier.delver.DelverCaptive}).
  */
 public final class BoundCaptives {
     public static final String ARCHIVIST = "exile_frontier:archivist";
@@ -49,11 +48,7 @@ public final class BoundCaptives {
             case MECHANIST -> mechanist(level, town, captive, player);
             case com.cybersicilian.exile_frontier.delver.DelverCaptive.ID ->
                     com.cybersicilian.exile_frontier.delver.DelverCaptive.interact(level, town, captive, player);
-            default -> {
-                // The Reaches' residents (#1074) answer for themselves; anyone else turns away.
-                if (!com.cybersicilian.exile_frontier.reach.ReachResidents.interact(level, town, captive, player)
-                        && player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, captive, Why.TURNED);
-            }
+            default -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, captive, Why.TURNED); }
         }
     }
 

@@ -255,74 +255,17 @@
         }
       ]
     },
-    "cannon_frame": {
-      "pillar": "build",
-      "after": [
-        "stellar_cannon"
-      ],
+    "lodestar": {
+      "pillar": "explore",
       "required": false,
-      "frame": "goal",
-      "exists": [
-        "exile_frontier:cannon_frame"
-      ],
-      "icon": "exile_frontier:cannon_frame",
-      "title": "The Cannon's Frame",
-      "description": "Cage the three war engines' cores in tungsten and seat the frame on the Stellar Cannon's crown. It is the gun's firing seat, and the Starlit Lens is set in it.",
+      "icon": "exile_frontier:lodestar",
+      "title": "The Lodestar",
+      "description": "The Selenarch's core: every fighter at its first kill gets one. It points like a compass to the four Reach stars.",
       "criteria": [
         {
-          "kind": "hint",
-          "trigger": "exile_frontier:cannon",
-          "match": "frame",
-          "say": "Seat the frame on the Cannon's crown"
-        }
-      ]
-    },
-    "cannon_charged": {
-      "pillar": "power",
-      "after": [
-        "cannon_frame",
-        "escapement",
-        "crucible_wyrm",
-        "arc_tyrant",
-        "prism_choir"
-      ],
-      "required": false,
-      "frame": "goal",
-      "exists": [
-        "exile_frontier:key_of_motion"
-      ],
-      "icon": "exile_frontier:key_of_light",
-      "title": "Four Keys, Four Chargers",
-      "description": "Wake each of the crown's four chargers with star matter, then set a Reach key in each cradle: Motion, Heat, Current and Light.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_frontier:cannon",
-          "match": "charged",
-          "say": "Set the four keys in the chargers"
-        }
-      ]
-    },
-    "cannon_fired": {
-      "pillar": "fight",
-      "after": [
-        "cannon_charged",
-        "lens"
-      ],
-      "required": false,
-      "frame": "challenge",
-      "exists": [
-        "exile_frontier:cannon_frame"
-      ],
-      "icon": "minecraft:end_rod",
-      "title": "The Stellar Cannon Fires",
-      "description": "With the lens in the frame and the four keys in the chargers, fire the Stellar Cannon from its frame. The shot opens the way to the Hollow Star.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_frontier:cannon_fired",
-          "match": "stellar_cannon",
-          "say": "Fire the Stellar Cannon"
+          "kind": "have",
+          "match": "exile_frontier:lodestar",
+          "say": "The Lodestar"
         }
       ]
     },
@@ -823,23 +766,6 @@
         }
       ],
       "required": false
-    },
-    "pyrrhium_coil": {
-      "pillar": "make",
-      "required": false,
-      "exists": [
-        "exile_core:pyrrhium_coil"
-      ],
-      "icon": "exile_core:pyrrhium_coil",
-      "title": "Heat without fuel",
-      "description": "Wind Pyrrhium dust round a copper spool at the Engineering bench. Close eight coils round one block and every coil of the ring burns at Starfire with nothing to feed it.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_core:pyrrhium_coil",
-          "say": "A Pyrrhium coil"
-        }
-      ]
     }
   }
 }

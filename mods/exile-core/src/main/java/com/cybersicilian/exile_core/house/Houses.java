@@ -307,6 +307,8 @@ public final class Houses {
         for (HouseData.Room r : h.rooms) {   // a typed room, every scan (state, not an event: never count it)
             if (!r.source().equals("pending")) ExileHints.fire(owner, "exile_core:room", r.type());
         }
+        // a home, by its dimension: above_the_sky/moon_home matches rocketnautics:moon (#3228, #1075)
+        if (h.found()) ExileHints.fire(owner, "exile_core:home", h.dimension);
         Ledger.syncHud(owner, false);
         if (h.found()) HomeCollections.review(owner, level, h);   // Hoarding, Curating
         if (!byChange || h.changedAt == null) return;

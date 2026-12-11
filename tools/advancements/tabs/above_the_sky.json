@@ -610,6 +610,37 @@
         }
       ]
     },
+    "moon_home": {
+      "pillar": "settle",
+      "parent": "moon",
+      "required": false,
+      "icon": "minecraft:red_bed",
+      "title": "A Home on the Moon",
+      "description": "On the Moon a room counts only when it is sealed: enclosed, with an airlock of one or two doors. Put a bed in one and make it your home.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:home",
+          "match": "rocketnautics:moon",
+          "say": "Make a sealed home on the Moon"
+        }
+      ]
+    },
+    "air_lure": {
+      "pillar": "fight",
+      "parent": "moon",
+      "required": false,
+      "icon": "exile_frontier:air_lure",
+      "title": "The Air Lure",
+      "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot on the stump. Opened at the Shelf's tether stone, it calls the Selenarch.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:air_lure",
+          "say": "An Air Lure"
+        }
+      ]
+    },
     "route_breath": {
       "pillar": "fight",
       "required": true,

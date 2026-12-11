@@ -607,6 +607,22 @@
         }
       ]
     },
+    "clean_room": {
+      "pillar": "build",
+      "parent": "silicon",
+      "required": false,
+      "icon": "ae2:inscriber",
+      "title": "A Clean Room",
+      "description": "Seal a room with few doors, filter its air, and line it with plastic, concrete, glass or sheet metal. The scan names it a clean room.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:room",
+          "match": "clean_room",
+          "say": "Make a clean room"
+        }
+      ]
+    },
     "route_heart": {
       "pillar": "fight",
       "required": true,

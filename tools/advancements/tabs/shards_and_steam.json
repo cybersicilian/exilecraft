@@ -698,6 +698,34 @@
         }
       ]
     },
+    "boiler": {
+      "pillar": "power",
+      "parent": "precision",
+      "required": false,
+      "icon": "create:fluid_tank",
+      "title": "A Boiler",
+      "description": "A Fluid Tank becomes a boiler with water pumped in and heat under it: a Blaze Burner, or a fire or lava below. Its gauge says what it lacks.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:fluid_tank",
+          "say": "Place a fluid tank"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:mechanical_pump",
+          "say": "Place a pump"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:blaze_burner|#create:passive_boiler_heaters",
+          "say": "Put heat under it"
+        }
+      ]
+    },
     "route_bellbronze": {
       "pillar": "fight",
       "required": true,

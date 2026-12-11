@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/iron_tool",
+  "display": {
+    "icon": {
+      "id": "tconstruct:sword"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.iron_blade"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.iron_blade.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "tconstruct:tool_stack": {
+                "predicate": {
+                  "type": "mantle:and",
+                  "predicates": [
+                    {
+                      "type": "mantle:tag",
+                      "tag": "tconstruct:modifiable/melee/primary"
+                    },
+                    {
+                      "type": "tconstruct:has_material",
+                      "material": "tconstruct:iron"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

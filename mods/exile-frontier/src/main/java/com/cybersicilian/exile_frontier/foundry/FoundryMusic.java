@@ -69,6 +69,9 @@ public final class FoundryMusic {
                 ExileMusic.pop(sp, MusicLayer.PLACE, PLACE);
             } else {
                 ExileMusic.push(sp, MusicLayer.PLACE, PLACE, floor.track);
+                // below the Wake Hall: the foundry_keeper/foundry node (#3228); subject the level reached
+                if (floor != Floor.WAKE_HALL) com.cybersicilian.exile_core.hints.ExileHints.fire(sp,
+                        "exile_frontier:foundry", floor.name().toLowerCase(java.util.Locale.ROOT));
             }
         }
         fight(sp, floor, floor == Floor.KEEPER ? keeper(sp) : null);

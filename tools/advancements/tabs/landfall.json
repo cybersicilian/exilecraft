@@ -1021,6 +1021,21 @@
         }
       ]
     },
+    "samples": {
+      "pillar": "explore",
+      "parent": "hands",
+      "required": false,
+      "icon": "exile_core:loose_copper",
+      "title": "Ore Samples",
+      "description": "Loose stones lie over shallow veins: green-flecked ones over copper. Break one by hand and keep it. Dig down where they lie.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:loose_copper",
+          "say": "A copper sample"
+        }
+      ]
+    },
     "route_awake": {
       "pillar": "survive",
       "required": true,

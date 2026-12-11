@@ -13,9 +13,7 @@
     "exile_frontier:hollow_star/lens",
     "exile_frontier:hollow_star/hollow_star",
     "exile_frontier:hollow_star/nullium_bin",
-    "exile_frontier:hollow_star/cannon_frame",
-    "exile_frontier:hollow_star/cannon_charged",
-    "exile_frontier:hollow_star/cannon_fired",
+    "exile_frontier:hollow_star/lodestar",
     "exile_frontier:hollow_star/route_cores",
     "exile_frontier:hollow_star/route_lodestar",
     "exile_frontier:hollow_star/route_cannon",
@@ -39,8 +37,7 @@
     "exile_frontier:hollow_star/route_landing",
     "exile_frontier:hollow_star/route_star",
     "exile_frontier:hollow_star/draconic_reactor",
-    "exile_frontier:hollow_star/starseed",
-    "exile_frontier:hollow_star/pyrrhium_coil"
+    "exile_frontier:hollow_star/starseed"
   ],
   "required": [
     "exile_frontier:hollow_star/lens",

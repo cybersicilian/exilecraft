@@ -1,0 +1,112 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/steel",
+  "display": {
+    "icon": {
+      "id": "tconstruct:plate_chestplate"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.steel_plate"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.steel_plate.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tconstruct:plate_helmet",
+            "predicates": {
+              "tconstruct:tool_stack": {
+                "predicate": {
+                  "type": "tconstruct:has_material",
+                  "material": "tconstruct:steel"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "c1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tconstruct:plate_chestplate",
+            "predicates": {
+              "tconstruct:tool_stack": {
+                "predicate": {
+                  "type": "tconstruct:has_material",
+                  "material": "tconstruct:steel"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "c2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tconstruct:plate_leggings",
+            "predicates": {
+              "tconstruct:tool_stack": {
+                "predicate": {
+                  "type": "tconstruct:has_material",
+                  "material": "tconstruct:steel"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "c3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tconstruct:plate_boots",
+            "predicates": {
+              "tconstruct:tool_stack": {
+                "predicate": {
+                  "type": "tconstruct:has_material",
+                  "material": "tconstruct:steel"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ]
+  ]
+}

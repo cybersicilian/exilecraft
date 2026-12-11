@@ -705,6 +705,33 @@
         }
       ]
     },
+    "shrine": {
+      "pillar": "explore",
+      "required": false,
+      "icon": "minecraft:mossy_cobblestone",
+      "title": "The Sunken Shrine",
+      "description": "In the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, a mossy shrine sinks into the ground. A great boulder lies curled on it.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "exile_frontier:mossback_shrine"
+                  }
+                }
+              }
+            ]
+          },
+          "say": "Find the Mossback shrine"
+        }
+      ]
+    },
     "route_core": {
       "pillar": "fight",
       "required": true,

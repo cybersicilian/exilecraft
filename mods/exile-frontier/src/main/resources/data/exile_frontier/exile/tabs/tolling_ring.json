@@ -43,6 +43,8 @@
     "exile_frontier:tolling_ring/gauges",
     "exile_frontier:tolling_ring/filter",
     "exile_frontier:tolling_ring/chute",
+    "exile_frontier:tolling_ring/iron_tool",
+    "exile_frontier:tolling_ring/iron_blade",
     "exile_frontier:tolling_ring/route_coke",
     "exile_frontier:tolling_ring/route_fireclay",
     "exile_frontier:tolling_ring/route_bloom",

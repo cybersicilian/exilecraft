@@ -819,6 +819,88 @@
         }
       ]
     },
+    "iron_tool": {
+      "pillar": "make",
+      "parent": "smeltery",
+      "required": false,
+      "icon": "tconstruct:tinker_station",
+      "title": "Iron at the Station",
+      "description": "Cast iron parts in the smeltery, then put a head on a handle at the Tinker Station. An iron pick breaks what copper can't.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:tinker_station",
+          "say": "Place a Tinker Station"
+        },
+        {
+          "kind": "raw",
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "predicates": {
+                  "tconstruct:tool_stack": {
+                    "predicate": {
+                      "type": "mantle:and",
+                      "predicates": [
+                        {
+                          "type": "mantle:tag",
+                          "tag": "tconstruct:modifiable/harvest"
+                        },
+                        {
+                          "type": "tconstruct:has_material",
+                          "material": "tconstruct:iron"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "say": "An iron Tinkers tool"
+        }
+      ]
+    },
+    "iron_blade": {
+      "pillar": "fight",
+      "parent": "iron_tool",
+      "required": false,
+      "icon": "tconstruct:sword",
+      "title": "An Iron Edge",
+      "description": "Cast an iron blade and put it together at the Tinker Station: a sword, cleaver or dagger. Iron holds an edge copper loses.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "predicates": {
+                  "tconstruct:tool_stack": {
+                    "predicate": {
+                      "type": "mantle:and",
+                      "predicates": [
+                        {
+                          "type": "mantle:tag",
+                          "tag": "tconstruct:modifiable/melee/primary"
+                        },
+                        {
+                          "type": "tconstruct:has_material",
+                          "material": "tconstruct:iron"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "say": "An iron Tinkers weapon"
+        }
+      ]
+    },
     "route_coke": {
       "pillar": "power",
       "required": true,
