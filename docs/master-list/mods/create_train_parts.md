@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `create_train_parts:*` Train Parts (steps, slides, sliding win… | block | 5 | Construction 30; Create casings | exile:workbench, construction 30 | none; Casing family (andesite, brass, copper, railway) matches Create's casings | Obtainable from Act 5 at exile:workbench with Construction 30; made of pack materials, no vanilla gear. |
+| `create_train_parts:*` Train Parts (steps, slides, sliding win… | block | 5 | Construction 30; Create casings | exile:workbench, construction 30 | none; Casing family (andesite, brass, copper, railway) matches Create's casings; the copper ones are fittings: stay bright, no patina stages (weathering, #1490 default 2026-12-10) | Obtainable from Act 5 at exile:workbench with Construction 30; made of pack materials, no vanilla gear. |

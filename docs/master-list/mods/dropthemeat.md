@@ -79,7 +79,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:dropthemeat:pack_butchery` Meat from every pack animal | mechanic | 0 | Killed by a player: an animal with no meat drop gives Alex's Mobs Delight's cut for its Systema class and order (game, … |  | datapack; 56 animals (fit_wave_1201_c_meat.py). fowl cut: crittersandcompanions:shima_enaga, duckling:quackling, enderzoology:owl, friendsandfoes:penguin, hybrid_birds:peacock, hybrid_birds:swan, naturalist:bird, spawn:… | Drops only as stated (datapack), not before Act 0. |
+| `mechanic:dropthemeat:pack_butchery` Meat from every pack animal | mechanic | 0 | Killed by a player: an animal with no meat drop gives Alex's Mobs Delight's cut for its Systema class and order (game, … |  | datapack; 67 animals (fit_wave_1201_c_meat.py). fowl cut: aether:cockatrice, aether:moa, crittersandcompanions:shima_enaga, duckling:quackling, enderzoology:owl, friendsandfoes:penguin, hybrid_birds:albatross, hybrid_bi… | Drops only as stated (datapack), not before Act 0. |
 
 ### cut (15)
 

@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `bellsandwhistles:*` Bells and Whistles (pilots, steps, grab… | block | 5 | Construction 30 | exile:workbench, construction 30 | none; Decor. Logical completion gap: metal pieces exist in andesite, brass, copper and iron only (request: tin, zinc, bronze, steel and the other act metals) | Obtainable from Act 5 at exile:workbench with Construction 30; made of pack materials, no vanilla gear. |
+| `bellsandwhistles:*` Bells and Whistles (pilots, steps, grab… | block | 5 | Construction 30 | exile:workbench, construction 30 | none; Decor. Logical completion gap: metal pieces exist in andesite, brass, copper and iron only (request: tin, zinc, bronze, steel and the other act metals); the copper ones are fittings: stay bright, no patina stages … | Obtainable from Act 5 at exile:workbench with Construction 30; made of pack materials, no vanilla gear. |
 
 ### cut (3)
 
