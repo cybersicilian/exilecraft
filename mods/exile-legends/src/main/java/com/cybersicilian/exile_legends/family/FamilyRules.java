@@ -65,6 +65,17 @@ public final class FamilyRules {
         return Optional.empty();
     }
 
+    /**
+     * Why player {@code from} can't wed player {@code to} (#3356), or empty: either is married already, or they are
+     * kin. Regard is not asked: between players, both offering the ring is the consent ({@link RingOffers}).
+     */
+    public static Optional<String> refusesPlayers(UUID from, UUID to, FamilyTree tree) {
+        if (tree.married(from)) return Optional.of("you_are_married");
+        if (tree.married(to)) return Optional.of("taken");
+        if (tree.related(from, to)) return Optional.of("kin");
+        return Optional.empty();
+    }
+
     /** Could this town feed and please one more: Commons' growth test without the free bedroom (a child shares). */
     public static boolean townCanGrow(Settlement s, CommodityRegistry goods) {
         double food = goods.all().stream().filter(Commodity::food).mapToDouble(c -> s.market.stock(c.id())).sum();

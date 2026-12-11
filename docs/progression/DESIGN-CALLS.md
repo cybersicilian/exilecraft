@@ -12885,3 +12885,12 @@ star chart: "the Starfall craters, the Reaches' entrances once found"):
   retire. Until each hook's port lands with its Java parity fixture, Exile Legends' Java (`folk/`, `family/`,
   `reeve/`, `relief/`, `dead/`) stays the live rule and keeps getting fixes. The port is the Annal / sim-core
   thread's work (#2324, #2325), not the Legends lane's.
+
+## Two players wed (2026-12-11, agent default, #3356)
+
+- **Both offer, within a minute; no births.** A Betrothal Ring used on another player is an offer; when that player
+  uses a ring back within a minute, the two characters wed (`family/RingOffers`, `FamilyRules.refusesPlayers`: the
+  married and kin are refused; regard is not asked, the two offers are the consent). The accepting ring is spent.
+  Two players' marriage has no children: a household's births happen in a townsperson spouse's town and draw on its
+  beds and food (`FamilyRules.startFamily`), and a two-player couple has no such spouse. Taking in an orphan or a
+  player-led household would be a new feature for Ian to ask for.

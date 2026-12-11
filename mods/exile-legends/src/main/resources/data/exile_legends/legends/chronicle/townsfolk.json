@@ -19,6 +19,7 @@
   "ask_met": "{who} answered the reeve of {town}: {what}.",
   "ask_expired": "The reeve of {town} asked for {what}, and no one came.",
   "townsfolk_wedding": "{a} and {b} were married in {town}.",
+  "players_wedding": "{a} and {b} were married.",
   "townsfolk_born": "A child, {child}, was born to {a} and {b} in {town}.",
   "townsfolk_came_of_age": "{who} of {town} came of age."
 }

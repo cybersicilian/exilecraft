@@ -334,8 +334,8 @@ System,"Invasions, raids and base defence",45,Antigravity,Command Post building 
 System,"Invasions, raids and base defence",45,Antigravity,Replace vanilla redstone in structure traps with pack parts,#1878
 System,"Invasions, raids and base defence",45,Antigravity,Send siege outcomes back into the realm sim,#1910
 System,"Invasions, raids and base defence",45,Your build,"Run TurretGameTest, TrapGameTest, ListeningDrum, DefenceAnswers, WallSurvey, PostSurvey, Squad, Role GameTests in one pass",
-System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your call,"Settle which system owns folk lives, family, reeve and the dead",#2325
-System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your call,"Rule on artefact verb overlaps (Ashen Sling, Mirror Bow, Count Staff)",#2599
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your call,"DONE 33fcf12e (agent default, decision 17): Settle which system owns folk lives, family, reeve and the dead",#2325
+System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Your call,"DONE 33fcf12e (agent default 1b 2a 3a 4a 5a): Rule on artefact verb overlaps (Ashen Sling, Mirror Bow, Count Staff)",#2599
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Antigravity,Founding Record as the history's last 60 years from the ledger,#3277
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Antigravity,"Ledger text for memorial stones, artifact histories, placed books",#3278
 System,"Living world (Exile Legends: Chronicle, lore, RimWorld layer)",50,Antigravity,Townsfolk pasts as two ledger facts; one hope each; answerable letters,#1721

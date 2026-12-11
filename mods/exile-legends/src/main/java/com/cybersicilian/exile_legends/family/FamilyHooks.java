@@ -16,6 +16,7 @@ import com.cybersicilian.exile_legends.folk.FolkTraits;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Occasions;
 import com.cybersicilian.exile_legends.folk.Towns;
+import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -33,7 +34,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * The world side of {@link FamilyRules} (#674): each town's day (couples wedding, #1902; couples expecting, births,
- * coming of age), deaths into the tree, and the Betrothal Ring used on a townsperson.
+ * coming of age), deaths into the tree, and the Betrothal Ring used on a townsperson or, offered both ways, on another
+ * player (#3356).
  */
 public final class FamilyHooks implements TownEvents.Listener {
     public static final FamilyHooks INSTANCE = new FamilyHooks();
@@ -133,6 +135,12 @@ public final class FamilyHooks implements TownEvents.Listener {
         if (!(e.getEntity() instanceof ServerPlayer player) || !player.getMainHandItem().is(FamilyInit.PROPOSAL_RINGS)) return;
         MinecraftServer server = player.getServer();
         Entity target = e.getTarget();
+        if (target instanceof ServerPlayer other) {
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            e.setCanceled(true);
+            if (server != null) ringPlayer(server, player, other);
+            return;
+        }
         Optional<Towns.Found> found = server == null ? Optional.empty() : Towns.find(server, target.getUUID());
         if (found.isEmpty()) return;
         e.setCancellationResult(InteractionResult.SUCCESS);
@@ -163,5 +171,44 @@ public final class FamilyHooks implements TownEvents.Listener {
         data.setDirty();
         FolkData.get(server).setDirty();
         SettlementData.get(server).setDirty();
+    }
+
+    /** Offers open between players; a minute long, so they live only while the server runs. */
+    private static final RingOffers OFFERS = new RingOffers();
+
+    /**
+     * A ring held out to another player (#3356): an offer until they hold one out back within a minute, then the two
+     * characters wed. The accepting ring is spent. Two players' marriage has no births (DESIGN-CALLS.md § Living world
+     * lane): a household's children are born in a townsperson spouse's town, and here there is none.
+     */
+    private static void ringPlayer(MinecraftServer server, ServerPlayer player, ServerPlayer other) {
+        UUID me = Characters.id(player), them = Characters.id(other);
+        if (me.equals(them)) return;
+        String myName = Characters.name(player), theirName = Characters.name(other);
+        FamilyData data = FamilyData.get(server);
+        data.tree.member(me, myName, true);
+        data.tree.member(them, theirName, true);
+        Optional<String> no = FamilyRules.refusesPlayers(me, them, data.tree);
+        if (no.isPresent()) {
+            player.sendSystemMessage(Component.translatable("exile_legends.family.ring." + no.get(), theirName));
+            return;
+        }
+        long now = server.overworld().getGameTime();
+        OFFERS.expire(now);
+        if (OFFERS.offer(me, them, now) == RingOffers.Answer.OFFERED) {
+            player.sendSystemMessage(Component.translatable("exile_legends.family.ring.offered", theirName));
+            other.sendSystemMessage(Component.translatable("exile_legends.family.ring.asked", myName));
+            return;
+        }
+        data.tree.marry(me, them);
+        if (!player.getAbilities().instabuild) player.getMainHandItem().shrink(1);
+        player.sendSystemMessage(Component.translatable("exile_legends.family.ring.wed", theirName));
+        other.sendSystemMessage(Component.translatable("exile_legends.family.ring.wed", myName));
+        for (ServerPlayer p : List.of(player, other)) {
+            p.serverLevel().sendParticles(ParticleTypes.HEART, p.getX(), p.getEyeY() + 0.4, p.getZ(), 8, 0.4, 0.3, 0.4, 0);
+        }
+        ChronicleData.record(player.serverLevel(), "players_wedding", player.blockPosition(),
+                Map.of("a", theirName, "b", myName), new ArrayList<>(), false);
+        data.setDirty();
     }
 }

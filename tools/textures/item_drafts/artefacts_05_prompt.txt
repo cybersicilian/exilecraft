@@ -9,7 +9,7 @@ Icons, left to right, top to bottom, exactly one per cell:
 6 Soulhew: a hand axe of a legendary make whose look shows what it does (A kill wraps you in its soul, a shield of extra hearts), with one telling detail drawn big.
 7 Yoke Mace: a flanged mace of a legendary make whose look shows what it does (A hit yokes the foe to the next foe you hit: strike one and both take it), with one telling detail drawn big.
 8 Three-Skull Crossbow: a crossbow of a legendary make whose look shows what it does (A bolt that kills looses a skull from the body at the next foe), with one telling detail drawn big.
-9 Ashen Sling: a leather sling with a stone in its pouch of a legendary make whose look shows what it does (A foe its shot hits can't teleport for 10 seconds), with one telling detail drawn big.
+9 Ashen Sling: a leather sling with a stone in its pouch of a legendary make whose look shows what it does (its shot marks a foe with ash, and a teleport puts it back on the mark), with one telling detail drawn big.
 10 Caged-Star Knives: a small throwing knife of a legendary make whose look shows what it does (Knives that strike a block hang in the air; sneak-use sends them at the foe), with one telling detail drawn big.
 11 Brand Staff: a tall staff of a legendary make whose look shows what it does (Its bolt moves a harmful effect from you onto the target), with one telling detail drawn big.
 12 Tithe-Ward Wand: a short wand of a legendary make whose look shows what it does (A tap takes an ally's harmful effects onto you), with one telling detail drawn big.
