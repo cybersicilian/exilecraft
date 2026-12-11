@@ -1264,8 +1264,8 @@ furniture,furniture:chestnut_mirror,Chestnut Mirror,block,2,"Act 2 carpentry ben
 furniture,furniture:chestnut_shutter,Chestnut Shutter,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 furniture,furniture:chestnut_wardrobe,Chestnut Wardrobe,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 furniture,furniture:coffer,Coffer,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
-furniture,furniture:copper_chimney,Copper Chimney,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-furniture,furniture:copper_fish_tank,Copper Fish Tank,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+furniture,furniture:copper_chimney,Copper Chimney,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"copper fitting: stays bright, no patina stages (weathering, #1490 default 2026-12-10: only copper surfaces age; Ian may overrule)"
+furniture,furniture:copper_fish_tank,Copper Fish Tank,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"copper fitting: stays bright, no patina stages (weathering, #1490 default 2026-12-10: only copper surfaces age; Ian may overrule)"
 furniture,furniture:cphs_pride,Music Disc,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 furniture,furniture:curtain_warped,Warped Curtain,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 furniture,furniture:cypress_bench,Cypress Bench,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

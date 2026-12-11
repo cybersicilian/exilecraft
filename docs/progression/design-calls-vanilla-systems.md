@@ -79,7 +79,9 @@ Each call names its owning family (`families/<family>.md`), its verb and its iss
     Create shingles and tiles, D&D floor, Quark vertical slabs, Supplementaries sconces, Tinkers platforms, Friends and
     Foes rods and buttons, Dusty's copper light), Tinkers axes scrape through `stripping`, and WS&T's own bolt clears
     copper too. Copper decor without weathered twins (Create Deco, D&D trim, Macaw's Lights, rolling stock and others)
-    waits on Ian's call: draw stages, cut, or exempt as fittings. Table in `families/weathering.md` § Copper patina.
+    is settled by default (2026-12-10) as fittings that stay bright: only copper surfaces patina
+    (`DESIGN-CALLS.md` § The 2026-11-29 wave, call 10). Drawing stages for the sheet surfaces, or an overrule, is
+    [#3232](https://github.com/cybersicilian/exilecraft/issues/3232). Table in `families/weathering.md` § Copper patina.
 15. **Check the sculk XP gap** (vanilla, depths). The sculk catalyst spreads only when a mob that dies drops vanilla
     XP. If rule 8's removal of XP also stops XP from dropping, ancient cities stop spreading. Done when the cause is
     found and catalysts spread on mob deaths in a test. Issue [#1491](https://github.com/cybersicilian/exilecraft/issues/1491).

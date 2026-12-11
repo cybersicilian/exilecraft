@@ -1491,6 +1491,16 @@ Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Crea
 9. **Glider gusts** (#654). A perked glider gets a gust every half second: a quarter of the wind's speed for each tick
    since the last, capped at 0.45 blocks a tick across the ground (a strong front carries you, a breeze nudges you).
    Tune `GliderGusts.SHARE` and `TOP_SPEED` in Exile Core's `compat/movement`.
+10. **Copper decor with no weathered twin** (weathering, #1490, 2026-12-10). Copper patina is the family's copper verb
+    (age, wax, scrape, clear by lightning), but about 45 copper pieces have no exposed, weathered or oxidized blocks:
+    Create Deco's copper set, Design n' Decor trim, Macaw's copper lights, Create's copper bars, ladder, scaffolding,
+    door and table cloth, IE sheetmetal, TFMG frame and truss, Let's Do's chimney and fish tank, Decocraft piles and the
+    rolling stock.
+    - Options: draw stages for all of them (a large art and code job); cut them (Create Deco loses its copper column);
+      treat them as fittings that stay bright; or fittings, with stages drawn for the flat sheet surfaces only.
+    - Applied: **fittings stay bright.** Only copper surfaces patina; trim, lamps, chains, frames, furniture and rolling
+      stock read as lacquered fittings, as machines and housings already do. Ledger rows carry the note. The sheet
+      surfaces route, or an overrule, is [#3232](https://github.com/cybersicilian/exilecraft/issues/3232).
 
 ## new mods, 2026-11-29: Abridged, Barbeque's Delight, Crabber's Delight, Dusty Decorations (#595, #596, #597, #600)
 
