@@ -1,0 +1,21 @@
+# Original Exilecraft set piece: raised dais for a fallen keep's hoard
+name: keep_hearth_dais
+fit: edge
+weight: 10
+rotate: false
+mirror: true
+shells: keep
+roles: hoard, story
+acts: 0-10
+vary: e = x 3, c 1
+MAP
+..^..
+.e_e.
+.ehe.
+.eee.
+---
+.....
+.p.p.
+.....
+.p.p.
+ENDMAP

@@ -1,0 +1,23 @@
+# Original Exilecraft set piece: central core column in a watchtower room
+name: tower_spiral_plinth
+fit: room
+weight: 11
+rotate: true
+mirror: true
+shells: tower
+roles: story, hoard, threshold
+acts: 0-10
+vary: q = x 3, c 1
+MAP
+.....
+.^q^.
+.qhq.
+.^q^.
+.....
+---
+.....
+..q..
+.q.q.
+..q..
+.....
+ENDMAP

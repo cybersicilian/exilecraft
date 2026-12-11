@@ -1,0 +1,24 @@
+# Original Exilecraft set piece: narrow burial alcoves for a crypt
+name: crypt_columbarium
+fit: room
+weight: 12
+rotate: true
+mirror: true
+shells: crypt
+roles: burial
+acts: 0-10
+vary: a = x 3, c 1
+vary: nsub 2 r = r .
+MAP
+a.g.a
+..r..
+a.g.a
+..r..
+a.l.a
+---
+a...a
+.....
+a...a
+.....
+a...a
+ENDMAP

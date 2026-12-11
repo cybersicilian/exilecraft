@@ -55,10 +55,24 @@ public final class Layouts {
 
     /** The delve laid out in its plot; the same delve and world seed always give an equal layout. */
     public static DelveLayout lay(Delve d, long worldSeed) {
+        return lay(d, worldSeed, List.of(), 0, Set.of());
+    }
+
+    /**
+     * The delve laid out in its plot with matching hand-drawn set pieces spliced into its rooms (#3241), seeded by
+     * {@code (worldSeed, site, depth)} and filtered by {@code activeOmens}.
+     */
+    public static DelveLayout lay(Delve d, long worldSeed, List<SetPiece> library, int depth, Set<String> activeOmens) {
         long seed = Dice.hash(worldSeed, d.site().id().v(), d.rooms().size(), SALT);
         for (int shrink = 0; shrink <= MAX_SHRINK; shrink++) {
             Optional<DelveLayout> l = new Draft(d, seed, shrink).build();
-            if (l.isPresent()) return l.get();
+            if (l.isPresent()) {
+                DelveLayout base = l.get();
+                List<SetPiece.Placement> pieces = SetPieces.match(d, base.rooms(), library, worldSeed, depth, activeOmens);
+                if (pieces.isEmpty()) return base;
+                return new DelveLayout(base.site(), base.entrance(), base.rooms(), base.corridors(),
+                        base.things(), base.halls(), pieces);
+            }
         }
         throw new IllegalStateException("a delve too big for its plot: " + d.site() + ", " + d.rooms().size()
                 + " rooms");

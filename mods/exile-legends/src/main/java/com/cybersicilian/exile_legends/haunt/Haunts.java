@@ -143,7 +143,8 @@ public final class Haunts {
             boolean postGame = groupAct >= HauntRules.MAX_ACT;
             int band = HauntRules.band(Rising.strongboxGrade(planned.delve()), nextDepth, groupAct, postGame);
             long seed = HauntRules.seed(server.overworld().getSeed(), site, nextDepth);
-            layout = Layouts.lay(planned.delve(), seed);
+            layout = Layouts.lay(planned.delve(), seed,
+                    com.cybersicilian.exile_legends.delve.SetPieceTable.all(), nextDepth, Set.copyOf(omens));
             int slot = haunts.allocateSlot();
             int plot = HauntRules.hauntPlot(delves.delves().size(), slot);
             BlockPos origin = DelvePlots.origin(plot);
@@ -451,7 +452,8 @@ public final class Haunts {
 
     /** Deterministic layout for a Haunt run, cached per plot for this session. */
     public static DelveLayout layoutFor(DelvePlanned planned, HauntData.Run run) {
-        return LAYOUTS.computeIfAbsent(run.plot(), k -> Layouts.lay(planned.delve(), run.layoutSeed()));
+        return LAYOUTS.computeIfAbsent(run.plot(), k -> Layouts.lay(planned.delve(), run.layoutSeed(),
+                com.cybersicilian.exile_legends.delve.SetPieceTable.all(), run.depth(), Set.copyOf(run.omens())));
     }
 
     private static OptionalInt plotAt(BlockPos pos) {

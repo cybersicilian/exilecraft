@@ -107,12 +107,66 @@ public final class DelveBuilder {
         for (Corridor c : layout.corridors()) carve(c);
         for (Corridor c : layout.corridors()) stairs(c);
         for (Corridor c : layout.corridors()) doors(c);
+        for (com.cybersicilian.exile.rules.story.delve.SetPiece.Placement p : layout.pieces()) setPiece(p);
         for (Box b : layout.rooms()) dress(b);
         for (Thing t : layout.things()) scar(t);
         for (Box b : layout.rooms()) light(b);
         for (Thing t : layout.things()) place(t);
         DelveHalls.build(level, origin, planned, layout);       // niches, traps, the way back (Halls)
         DelveRising.strongbox(level, origin, planned, layout);   // the trial chambers' vault, folded in
+    }
+
+    /**
+     * Lays one hand-drawn set piece (#3241) into its room using {@link DelvePalette}. Reserved doorway, entrance and
+     * plan-content cells are never blocked, and content role glyphs ({@code g h l b t ? @}) stay clear floor cells so
+     * the plan's own history owns every grave, hoard, telling and beast (lore rule 4).
+     */
+    private void setPiece(com.cybersicilian.exile.rules.story.delve.SetPiece.Placement p) {
+        List<List<String>> layers = p.layers();
+        for (int dy = 0; dy < layers.size(); dy++) {
+            List<String> rows = layers.get(dy);
+            int y = p.y0() + dy;
+            for (int dz = 0; dz < rows.size(); dz++) {
+                String row = rows.get(dz);
+                int z = p.z0() + dz;
+                for (int dx = 0; dx < row.length(); dx++) {
+                    char g = row.charAt(dx);
+                    if (g == ' ') continue;
+                    int x = p.x0() + dx;
+                    Cell cell = new Cell(x, y, z);
+                    Cell floorCell = new Cell(x, p.y0(), z);
+                    if (reserved.contains(cell) || reserved.contains(floorCell)) continue;
+                    switch (g) {
+                        case '.', 'g', 'h', 'l', 'b', 't', '?', '@' -> air(x, y, z);
+                        case 'x', '#' -> set(x, y, z, (dy == 0 ? palette.wall() : palette.upper()).defaultBlockState());
+                        case 'p' -> set(x, y, z, palette.pillar().defaultBlockState());
+                        case 'r' -> {
+                            if (dy == 0) set(x, y, z, palette.rubble().defaultBlockState());
+                        }
+                        case 'c' -> set(x, y, z, DelvePalette.cracked(palette.wall()).defaultBlockState());
+                        case 'm' -> set(x, y, z, DelvePalette.mossy(palette.wall()).defaultBlockState());
+                        case 'w' -> {
+                            if (dy == 0) {
+                                set(x, y - 1, z, palette.floor().defaultBlockState());
+                                set(x, y, z, Blocks.WATER.defaultBlockState());
+                            } else {
+                                air(x, y, z);
+                            }
+                        }
+                        case '^' -> set(x, y, z, palette.stairs().defaultBlockState());
+                        case '+' -> {
+                            if (dy >= 2) set(x, y, z, palette.pillar().defaultBlockState());
+                            else air(x, y, z);
+                        }
+                        case '_' -> {
+                            if (dy == 0) set(x, y - 1, z, DelvePalette.cracked(palette.floor()).defaultBlockState());
+                            air(x, y, z);
+                        }
+                        default -> { }
+                    }
+                }
+            }
+        }
     }
 
     private void reserve() {

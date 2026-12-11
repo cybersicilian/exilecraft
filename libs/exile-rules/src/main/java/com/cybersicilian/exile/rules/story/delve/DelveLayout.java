@@ -19,14 +19,20 @@ import java.util.Optional;
  * @param halls     the architecture around the history's rooms ({@link Halls}): burial niches, traps, the way back
  */
 public record DelveLayout(Ref.SiteRef site, Cell entrance, List<Box> rooms, List<Corridor> corridors,
-                          List<Thing> things, Halls.Dress halls) {
+                          List<Thing> things, Halls.Dress halls, List<SetPiece.Placement> pieces) {
     /** The side of a plot, in blocks; every cell of a layout lies within it, y within {@link #HEIGHT}. */
     public static final int PLOT = 128, HEIGHT = 48;
+
+    public DelveLayout(Ref.SiteRef site, Cell entrance, List<Box> rooms, List<Corridor> corridors,
+                       List<Thing> things, Halls.Dress halls) {
+        this(site, entrance, rooms, corridors, things, halls, List.of());
+    }
 
     public DelveLayout {
         rooms = List.copyOf(rooms);
         corridors = List.copyOf(corridors);
         things = List.copyOf(things);
+        pieces = pieces == null ? List.of() : List.copyOf(pieces);
     }
 
     /** A block cell, local to the plot. */

@@ -1,0 +1,23 @@
+# Original Exilecraft set piece: sunken central nave with corner pillars
+name: crypt_sunken_ossuary
+fit: room
+weight: 9
+rotate: true
+mirror: true
+shells: crypt
+roles: burial, hoard
+acts: 1-10
+vary: s = c 2, m 1
+MAP
+s...s
+.p_p.
+._h_.
+.p_p.
+s...s
+---
+.....
+.p.p.
+.....
+.p.p.
+.....
+ENDMAP

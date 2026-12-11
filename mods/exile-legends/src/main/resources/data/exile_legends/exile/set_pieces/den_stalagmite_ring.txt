@@ -1,0 +1,24 @@
+# Original Exilecraft set piece: rough broken pillars encircling a beast's lair
+name: den_stalagmite_ring
+fit: room
+weight: 12
+rotate: true
+mirror: true
+shells: den
+roles: den
+acts: 0-10
+vary: z = x 2, c 2, r 1
+vary: shuffle = c m
+MAP
+z...z
+..b..
+z.r.z
+.._..
+z...z
+---
+z...z
+.....
+.....
+.....
+z...z
+ENDMAP
