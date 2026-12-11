@@ -12232,3 +12232,16 @@ veto any; the spec says what each veto changes.
 - **The shot** sets the world flag `cannon_fired`, fires the hint trigger `exile_frontier:cannon_fired` for everyone
   within 160 blocks, and posts `StellarCannonFiredEvent`. The rift (#3200), the Vigil's ash (#1961) and S4 (#3251)
   subscribe to that event instead of being built here.
+
+## Pyrrhium coils: a ring of eight (2026-12-11, #448, agent defaults)
+
+- **Keep: `exile_core:pyrrhium_coil`**, verb *heats without fuel* (Pyrrhium's one role, material-roles.md).
+- **The ring is eight coils closed round one centre block on one layer.** Every coil of a closed ring is a heat source
+  at the ring's rung (exile-rules `Shell.heat`, empty fuel), so anything that reads heat off the block it stands on (a
+  forge, a crucible, a workshop appliance's `@heat/starfire`, a shell's hearth) takes Starfire. A broken ring gives no
+  heat: coils never heat alone. Rejected: a single coil as a heat block (cheaper, but then it is a fuel-free blaze, not
+  a built shell part).
+- **Recipe:** four Pyrrhium dust round a Create Crafts & Additions copper spool (the spool is the pack's wound wire),
+  Engineering 75, Act 10. A ring costs 32 dust. No Pyrrhium ingot: the dust is the canonical form (chart.json).
+- **Left:** the Tinkers foundry adapter (a foundry over a ring runs Blazing recipes without a blaze), where Pyrrhium dust
+  drops (the Glassmelt Reach), drawn art, a GameTest (#3297).
