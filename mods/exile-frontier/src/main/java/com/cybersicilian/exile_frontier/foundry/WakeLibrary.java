@@ -168,7 +168,8 @@ final class WakeLibrary {
     }
 
     /**
-     * Gepetto (#2248): his corpse sat against the wall west of the door, facing out, over the open grave he was dug from,
+     * Gepetto (#2248): his corpse sat against the wall west of the door, facing out, his child's rag doll in his lap,
+     * over the open grave he was dug from,
      * its earth heaped beside it; and against the wall at his right hand, his cairn with candles burning on it, carved
  * "Gepetto, Loyal Father" and
      * the same in Urun under it, cut into its dressed stone ({@code cairn_gepetto} in the Grove's inscriptions,
@@ -176,7 +177,9 @@ final class WakeLibrary {
      */
     private void gepetto(int y) {
         int z = SOUTH + 1;
-        com.cybersicilian.exile_frontier.corpse.LootedCorpseBlock.place(level, gepettoAt(y), Direction.SOUTH, DOOR_CORPSE);
+        // his child's rag doll in his lap, drawn for each player until they take it from their share (Ian, 2026-12-11)
+        com.cybersicilian.exile_frontier.corpse.LootedCorpseBlock.place(level, gepettoAt(y), Direction.SOUTH, DOOR_CORPSE,
+                com.cybersicilian.exile_frontier.registry.FrontierRegistries.RAG_DOLL.get());
         for (int dz = 1; dz <= 2; dz++) { // the grave, a body long and a spade deep, loose earth at its bottom
             b.set(-4, y, z + dz, Blocks.AIR);
             b.set(-4, y - 1, z + dz, Blocks.COARSE_DIRT);
