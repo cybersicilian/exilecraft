@@ -17,12 +17,12 @@ Status 2026-12-11: about 62% (was 58%). Everything below is written and landed e
 | # | Outcome | Status |
 | --- | --- | --- |
 | 1 | The atlas: fills itself, binds loose maps, continues sheets, opens on M, lists and finds places, sends its maps without lag spikes, names never overlap | Built; lag pass and name culling wait on Ian's build and a held full atlas, #3154 |
-| 2 | Every survey layer drawn when its tool and level are there, and not without: outline, terrain, sites, graticule (sextant), ore regions and area levels (theodolite), Starfall craters (star chart) | Outline to graticule built (44911261). Theodolite and star chart layers: this lane, see below; play check #1790 |
-| 3 | The star chart shows the Reaches' entrances once found | Needs the Frontier to record a found rift; new issue (see Waiting on) |
-| 4 | A player can see a region's recommended levels in game | On the map: the theodolite layer's reading (design bible: "area monster levels" at Exploration 50). Ledger place entries and dimensions: Ian's call, #2843 |
+| 2 | Every survey layer drawn when its tool and level are there, and not without: outline, terrain, sites, graticule (sextant), ore regions and area levels (theodolite), Starfall craters (star chart) | All built: outline to graticule (44911261); theodolite washes and reading, star chart craters (`world/atlas/SurveyReadings`, `client/SurveyReadingLayer`, 2026-12-11). Play check #1790 |
+| 3 | The star chart shows the Reaches' entrances once found | Needs the Frontier to record a found rift, #3352 |
+| 4 | A player can see a region's recommended levels in game | On the map: built, the theodolite's reading (DESIGN-CALLS § The atlas's theodolite and star chart layers). Ledger place entries, dimensions, a HUD badge: Ian's call, #2843 |
 | 5 | The web atlas and fantasy map drawn for seed 2027 from a real world-map export | Needs a game boot and `/exile_wilderness worldmap quick`, Ian, #3205, #3206 |
 | 6 | An in-game diegetic map in the fantasy map's look (shared drawing rules) | Antigravity, #3207 |
-| 7 | Docs current: worldgen.md § Maps and the atlas says what is built and what is not | This lane |
+| 7 | Docs current: worldgen.md § Maps and the atlas says what is built and what is not | Done 2026-12-11 (survey layers bullet; stale "atlas screen not yet" line dropped) |
 | 8 | Compiled and play-checked: atlas screen, minimap, layers, graticule, theodolite and star chart layers | Ian's build, #3154, #1790 |
 
 ## Waiting on
@@ -31,3 +31,5 @@ Status 2026-12-11: about 62% (was 58%). Everything below is written and landed e
 - **Ian's boot (world-map export):** #3205, #3206.
 - **Ian's call:** #2843 (where else levels show: Ledger place entries, dimensions, a HUD badge).
 - **Antigravity:** #3207.
+- **Another lane (the Frontier/Reaches):** #3352, the Reaches' entrances on the star chart.
+- **Gotcha:** the Curios `atlas` slot data (`curios/slots/atlas.json`) still ships although DESIGN-CALLS § Accessory slots cut it; the accessories lane's to remove.

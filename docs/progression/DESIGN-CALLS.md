@@ -12822,3 +12822,16 @@ The Ground layer is wired (`exile_core/music/GroundMusic`, rules in `data/exile_
    O19. The Event layer leaves the breath after dawn, which suits a night's end.
 4. **Beds wait for the director** (#1256): a bed plays under the music, which the director doesn't do yet.
 
+## The atlas's theodolite and star chart layers (#1790, 2026-12-11)
+
+Agent defaults, from the design bible's survey table (theodolite: "ore regions in surveyed land, area monster levels";
+star chart: "the Starfall craters, the Reaches' entrances once found"):
+
+1. **Ore regions are the country rock's regions.** The theodolite washes each chunk faintly in its rock's own map colour
+   and names, under the cursor, the rock and the rich deposits it holds there (the deposits' own rock and ring holds),
+   so "where is tin" reads as "granite past the Settling". Plain veins form in every rock and are not shown.
+2. **Area levels show on the map with the theodolite** (the map half of #2843): the reading under the cursor ends with
+   the ring's recommended levels. Whether levels also show without a theodolite (the Ledger's place entries, a
+   dimension's band, a HUD badge) stays Ian's call on #2843.
+3. **The star chart charts every crater on the spread**, found or not (the sky saw them fall); a crater the ground
+   refused can be charted and found empty. The Reaches' entrances wait on the Frontier recording a found rift (#3352).

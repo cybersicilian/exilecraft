@@ -1385,6 +1385,15 @@ filled map is the survey map (#239). The plan and what's left is #520.
     map tags and display panels, and the scanner's richness. Each mark is its icon in a coloured ring, named on
     hover. Right-click with a connected spidertron remote in hand sends the spidertron there (Shift adds a stop).
     Voice chat's mute moved to Ctrl+M and Goety's lich night vision to Shift+M to make room.
+  - **Survey layers** (#1790): what the open atlas shows follows the survey ladder (Core's `SurveyRules`, sent to the
+    client by `survey/SurveySync`). The sextant (Exploration 30) adds a graticule, dotted parallels and meridians
+    lettered on the plate's edges (`client/AtlasGraticule`). The theodolite (Exploration 50) washes each chunk faintly
+    in its country rock's map colour and reads the ground under the cursor at the plate's foot: the rock, the rich
+    deposits it holds there (read from each `exile_ores:deposit_*` feature's own rock and ring holds) and the ring's
+    recommended levels. The star chart (Exploration 70) charts the Starfall craters on their spread as marks (a crater
+    the ground refused can be charted and found empty; one that fell live is not charted). The server works these out
+    (`world/atlas/SurveyReadings`, asked at most once a second while the atlas is open); the client layer is
+    `client/SurveyReadingLayer`. The Reaches' entrances once found are #3352.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with
@@ -1395,7 +1404,6 @@ filled map is the survey map (#239). The plan and what's left is #520.
 - **Not yet** (#520):
   - Drawing by the drawer's skill: each pixel remembers its detail, and a more skilled drawer redraws it (the layers
     come from Core's `SurveyRules`, #239).
-  - The atlas screen: all its maps stitched together, to pan and zoom.
   - Merging maps of the same square at a cartography table.
 
 **Not yet** (#485): tuning on the tour, and siting generated villages by fords (#131).
