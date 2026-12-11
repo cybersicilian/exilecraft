@@ -4331,5 +4331,7 @@
   "exile_bestiary.trait.young": "Filial Tether",
   "exile_bestiary.trait.young.meaning": "The young keep close to a parent.",
   "exile_bestiary.trait.panic": "Fugal Response",
-  "exile_bestiary.trait.panic.meaning": "Bolts when it is hurt."
+  "exile_bestiary.trait.panic.meaning": "Bolts when it is hurt.",
+  "exile_bestiary.account.draconicevolution.draconic_guardian": "Far out past the outer islands, where the void opens, a shattered isle hangs around a single crystal, and over it something older than the Dragon sleeps. The Starwatch charts call it the Keeper and mark its isles with a broken ring. Those who woke it describe a dragon made of the crystal's own light, and say the crystal itself was what it guarded, not the island.",
+  "exile_bestiary.account.draconicevolution.guardian_wither": "Not withers as the Nether knows them: pale things the Keeper pulls out of the void when it is hurt."
 }

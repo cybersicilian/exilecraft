@@ -1,6 +1,6 @@
 {
   "item.avaritia.infinity_catalyst": "Starseed",
-  "avaritia.hint.process.compressor": "The Neutronium Compressor. Feed it 4,096 of one metal (by hand, or a hopper or pipe into its side) and it presses a singularity of that metal. Anything else spoils the batch. Use it with an empty hand to see how full the batch is. Sneak-use for its panel, where you set which faces take and give.",
-  "avaritia.hint.process.collector": "A neutron collector. It gathers neutron pile out of nothing, slowly; the denser ones faster. Use it with an empty hand to see how near the next pile is. Pipe it out of a side, or sneak-use for its panel.",
+  "avaritia.hint.process.compressor": "The Neutronium Compressor. Feed it 4,096 of one metal (by hand, or a hopper or pipe into its side) and it presses a singularity of that metal. Anything else spoils the batch. Use it with an empty hand to see how full the batch is. Sneak-use for its panel, where you set which faces take and give. An empty hand on its brass plate opens its panel.",
+  "avaritia.hint.process.collector": "A neutron collector. It gathers neutron pile out of nothing, slowly; the denser ones faster. Use it with an empty hand to see how near the next pile is. Pipe it out of a side, or sneak-use for its panel. An empty hand on its brass plate opens its panel.",
   "avaritia.hint.process.tables": "An Avaritia table: a larger crafting grid. Each table is made on the one before: Sculk (fused at an awakened core), then Nether, End and Extreme. Use it to open its grid."
 }

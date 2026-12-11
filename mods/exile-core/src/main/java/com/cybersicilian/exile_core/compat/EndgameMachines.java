@@ -104,6 +104,7 @@ public final class EndgameMachines {
 
     /** The core's tick: hums while it fuses. */
     public static void fusionTick(BlockEntity core) {
+        EndgamePanels.tick(core);
         if (core.getLevel() == null || !MachineHum.due(core.getLevel(), core.getBlockPos())) return;
         if (Boolean.TRUE.equals(call(core, "isCrafting"))) MachineHum.hum(core.getLevel(), core.getBlockPos(), core.getBlockState());
     }
@@ -131,12 +132,14 @@ public final class EndgameMachines {
 
     /** The core's tick: a lit core hums. */
     public static void energyCoreTick(BlockEntity core) {
+        EndgamePanels.tick(core);
         if (core.getLevel() == null || !MachineHum.due(core.getLevel(), core.getBlockPos())) return;
         if (managedBool(core, "active")) MachineHum.hum(core.getLevel(), core.getBlockPos(), core.getBlockState());
     }
 
     /** The reactor's tick: running, it hums, and its owner's first run pays (returns whether that is settled). */
     public static boolean reactorTick(BlockEntity reactor, boolean paid) {
+        EndgamePanels.tick(reactor);
         if (reactor.getLevel() == null || !MachineHum.due(reactor.getLevel(), reactor.getBlockPos())) return paid;
         Object state = managed(reactor, "reactorState");
         if (!(state instanceof Enum<?> e) || !"RUNNING".equals(e.name())) return paid;
@@ -174,10 +177,12 @@ public final class EndgameMachines {
     /** A compressor finished a singularity: the owner's first one pays; it hums while it presses. */
     public static void compressorMade(BlockEntity tile) {
         MachineRuns.worked(tile);
+        EndgamePanels.of(tile).ifPresent(com.cybersicilian.exile_core.multiblock.panel.MachineHost::refreshPlate);
     }
 
     /** A collector at work: it hums, and the owner's first pile pays (returns whether that is settled). */
     public static boolean collectorWorking(BlockEntity tile, boolean paid) {
+        EndgamePanels.tick(tile);
         if (tile.getLevel() == null || !MachineHum.due(tile.getLevel(), tile.getBlockPos())) return paid;
         MachineHum.hum(tile.getLevel(), tile.getBlockPos(), tile.getBlockState());
         return paid || MachineRuns.worked(tile);
@@ -244,6 +249,28 @@ public final class EndgameMachines {
             if (holder != null) call(holder, "set", new Class<?>[] {boolean.class}, value);
         } catch (ReflectiveOperationException | RuntimeException ignored) {
             // the guide stays as it was
+        }
+    }
+
+    /** A field's value, searched up the class tree, or null. */
+    @Nullable
+    static Object fieldValue(Object target, String name) {
+        try {
+            Field f = field(target.getClass(), name);
+            return f == null ? null : f.get(target);
+        } catch (ReflectiveOperationException | RuntimeException broken) {
+            return null;
+        }
+    }
+
+    /** A static field's value, or null. */
+    @Nullable
+    static Object staticValue(Class<?> type, String name) {
+        try {
+            Field f = field(type, name);
+            return f == null ? null : f.get(null);
+        } catch (ReflectiveOperationException | RuntimeException broken) {
+            return null;
         }
     }
 

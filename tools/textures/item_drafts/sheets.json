@@ -1500,5 +1500,58 @@
   ]},
   "verb_fuel": {"grid": [2, 1], "cells": [
     {"exile_core:cue/verb/fuel": ["steel", "silver", "deepslate", "ink"]}
+  ]},
+  "endgame_01": {"grid": [5, 4], "cells": [
+    {"draconicevolution:item/components/draconium_ingot": ["void_violet"]},
+    {"draconicevolution:item/components/draconium_nugget": ["void_violet"]},
+    {"draconicevolution:item/components/draconium_dust": ["void_violet"]},
+    {"draconicevolution:item/components/awakened_draconium_ingot": ["ember", "gold"]},
+    {"draconicevolution:item/components/awakened_draconium_nugget": ["ember", "gold"]},
+    {"draconicevolution:item/components/awakened_draconium_dust": ["ember"]},
+    {"draconicevolution:item/components/dragon_heart": ["garnet", "ember"]},
+    {"draconicevolution:item/components/draconium_core": ["void_violet", "steel"]},
+    {"draconicevolution:item/components/wyvern_core": ["sapphire", "steel"]},
+    {"draconicevolution:item/components/awakened_core": ["ember", "gold"]},
+    {"draconicevolution:item/components/chaotic_core": ["umbra", "garnet"]},
+    {"draconicevolution:item/components/wyvern_energy_core": ["void_violet", "sapphire", "brass"]},
+    {"draconicevolution:item/components/draconic_energy_core": ["ember", "sapphire", "brass"]},
+    {"draconicevolution:item/components/chaotic_energy_core": ["umbra", "garnet", "brass"]},
+    {"draconicevolution:item/tools/wyvern_capacitor": ["void_violet", "brass"]},
+    {"draconicevolution:item/tools/draconic_capacitor": ["ember", "brass"]},
+    {"draconicevolution:item/tools/chaotic_capacitor": ["umbra", "garnet"]},
+    {"draconicevolution:item/crystal_binder": ["ember", "sapphire"]}
+  ]},
+  "endgame_02": {"grid": [5, 4], "cells": [
+    {"avaritia:item/resource/infinity/infinity_ingot": ["prism_glass", "prism_deep"]},
+    {"avaritia:item/resource/infinity/infinity_nugget": ["prism_glass", "prism_deep"]},
+    {"avaritia:item/resource/infinity/infinity_catalyst": ["prism_glass", "starglass"]},
+    {"avaritia:item/resource/neutron/neutron_pile": ["gunmetal"]},
+    {"avaritia:item/resource/neutron/neutron_nugget": ["gunmetal"]},
+    {"avaritia:item/resource/neutron/neutron_ingot": ["gunmetal"]},
+    {"avaritia:item/resource/neutron/neutron_gear": ["gunmetal"]},
+    {"avaritia:item/resource/crystal/crystal_matrix_ingot": ["chord_teal", "diamond"]},
+    {"avaritia:item/resource/crystal/diamond_lattice": ["diamond"]},
+    {"avaritia:item/resource/blaze/blaze_cube": ["ember", "gold"]},
+    {"avaritia:item/resource/fuel/refined_coal": ["carbon"]},
+    {"avaritia:item/resource/fuel/star_fuel": ["sapphire", "starglass"]},
+    {"avaritia:item/misc/matter_cluster/empty": ["ink", "iron"]},
+    {"avaritia:item/misc/matter_cluster/full_matter_cluster": ["ink", "prism_glass"]},
+    {"avaritia:item/misc/enhancement_core": ["brass", "prism_glass"]},
+    {"avaritia:item/misc/infinity_upgrade": ["gunmetal", "prism_glass"]},
+    {"avaritia:item/misc/upgrade_smithing_template": ["gunmetal", "prism_glass"]},
+    {"avaritia:item/misc/side_config_card": ["circuit", "iron"]},
+    {"avaritia:item/misc/endest_pearl/layer_0": ["ender", "umbra"]},
+    {"avaritia:item/misc/endless_cake": ["parchment", "prism_glass"]}
+  ]},
+  "endgame_03": {"grid": [5, 4], "cells": [
+    {"avaritia:item/misc/infinity_bucket": ["iron", "prism_glass"]},
+    {"avaritia:item/misc/infinity_clock": ["gold", "prism_glass"]},
+    {"avaritia:item/misc/infinity_clock_up": ["gold", "prism_glass"]},
+    {"avaritia:item/misc/infinity_umbrella": ["ink", "chord_teal"]},
+    {"avaritia:item/misc/infinity_umbrella_rain": ["ink", "chord_teal", "sapphire"]},
+    {"avaritia:item/misc/infinity_umbrella_storm": ["ink", "chord_teal", "storm_cloud"]},
+    {"avaritia:item/misc/infinity_umbrella_sun": ["ink", "chord_teal", "gold"]},
+    {"avaritia:item/foods/cosmic_meatballs/layer_0": ["spice", "wood", "prism_glass"]},
+    {"avaritia:item/foods/ultimate_stew/layer_0": ["wood", "spice", "prism_glass"]}
   ]}
 }

@@ -212,7 +212,9 @@ is invented where a system exists.
 | Process cards and the Diary | Fusion core, injectors, Energy Core, pylon, crystals, reactor | Compressor, collectors, the tables | `exile_core/exile/hints/endgame.json`, Exile Compat lang |
 | Skills and acts | `recipe_skills` gates (Engineering), the ledger's acts | `recipe_skills/avaritia*.json` (65 and 75, hard) | § 3 |
 | Advancements | Our tabs only; DE's HUD elements belong to its cut modular gear and never show | Avaritia's own tab is dropped by `AdvancementFilter` like every foreign tab | `tools/advancements/tabs` |
-| Panels and plates | Filed: #3292 | #3292 | |
-| Bestiary, landmarks, sprite style | Chaos Guardian, chaos islands, icons: #3293 | icons: #3293 | |
+| Panels and plates | Brass plate on the fusion core (catalyst in, product out, energy, injectors), Energy Core (stored, tier, flow) and reactor (temperature, saturation, shield, fuel); an empty hand on the plate opens the Dusk panel | Plates on the compressor (metal, fill) and collectors (progress, pile to take) | `compat/EndgamePanels` (`MachinePanels.addHost`) |
+| Bestiary | The Chaos Guardian (boss, Act 9) and its guardian withers; the Guardian is the Act 9 rung of the boss ladder (`boss/chaos_guardian`) | | `data/draconicevolution/exile/bestiary`, `boss_ladder/frontier.json` |
+| Landmarks | Chaos islands are found by walking within 150 blocks of one in the End: a Starwatch name ("Shattered Isle of ..."), the Ledger's Places, discovery credit | | Exile Wilderness `ChaosIslands` |
+| Sprite style | 18 kept DE icons redrawn whole as one sheet set (`endgame_01`) | 29 kept icons (`endgame_02`, `endgame_03`); the halo loader is taken off the kept items' models | `tools/textures/endgame_icons.py`, `item_drafts/draft.sh` |
 
 Not built or booted; checks listed on #3247.

@@ -51,6 +51,7 @@ public final class LandmarkDiscovery {
             return;
         }
         RecordDims.place(player); // records from before #2760 get their dimension, once (#2766)
+        ChaosIslands.tick(player); // Draconic Evolution's isles, found by DE's grid (#3293)
         ServerLevel level = player.serverLevel();
         BlockPos pos = player.blockPosition();
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);

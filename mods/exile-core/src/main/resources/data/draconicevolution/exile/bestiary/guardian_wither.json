@@ -1,0 +1,17 @@
+{
+  "entity": "draconicevolution:guardian_wither",
+  "kind": "monster",
+  "act": 9,
+  "level": 860,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "prey": [
+    "minecraft:player"
+  ],
+  "lore": "exile_core.bestiary.draconicevolution.guardian_wither.lore",
+  "behaviour": "exile_core.bestiary.draconicevolution.guardian_wither.behaviour"
+}

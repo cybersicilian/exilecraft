@@ -16,6 +16,7 @@
     { "act": 9, "entity": "exile_frontier:crane_foreman" },
     { "act": 9, "entity": "exile_frontier:iron_harrier" },
     { "act": 9, "entity": "exile_frontier:selenarch" },
+    { "act": 9, "entity": "draconicevolution:draconic_guardian", "flag": "boss/chaos_guardian" },
     { "act": 10, "entity": "exile_frontier:escapement" },
     { "act": 10, "entity": "exile_frontier:crucible_wyrm" },
     { "act": 10, "entity": "exile_frontier:arc_tyrant" },

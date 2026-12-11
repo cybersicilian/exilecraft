@@ -1,0 +1,21 @@
+{
+  "entity": "draconicevolution:draconic_guardian",
+  "kind": "boss",
+  "act": 9,
+  "level": 900,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "weaknesses": [
+    "piercing"
+  ],
+  "resistances": [
+    "fire",
+    "blades"
+  ],
+  "prey": [
+    "minecraft:player"
+  ],
+  "lore": "exile_core.bestiary.draconicevolution.draconic_guardian.lore",
+  "behaviour": "exile_core.bestiary.draconicevolution.draconic_guardian.behaviour"
+}
