@@ -24,6 +24,23 @@ class ClayFormTest {
     }
 
     @Test
+    void strayClayIsNamedOnceTheLayerIsOtherwiseFull() {
+        ClayForm f = new ClayForm();
+        f.addBall();
+        f.add(SMALL, 0, 0);
+        f.add(SMALL, 5, 5);   // outside the pattern: stray
+        assertEquals(0L, f.strayOnly(SMALL), "the layer still wants clay, so the stray is not yet the only thing wrong");
+        f.add(SMALL, 1, 0);
+        f.add(SMALL, 0, 1);
+        f.add(SMALL, 1, 1);
+        assertEquals(0, f.workingLayer(SMALL), "the stray keeps the work on the bottom layer");
+        assertEquals(ClayPattern.bit(5, 5), f.strayOnly(SMALL));
+        f.pinch(5, 5);
+        assertEquals(1, f.workingLayer(SMALL));
+        assertEquals(0L, f.strayOnly(SMALL));
+    }
+
+    @Test
     void worksBottomLayerFirstAndCompletes() {
         ClayForm f = new ClayForm();
         assertEquals(ClayForm.Add.NEEDS_CLAY, f.add(SMALL, 0, 0));

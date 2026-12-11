@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -141,6 +142,11 @@ public class ClayFormingBlockEntity extends BlockEntity {
             Cue.no(player, worldPosition, Why.CHOOSE);
             return;
         }
+        if (form.strayOnly(pattern) != 0) {
+            // Every cell the layer wants is filled; only stray clay holds the piece back, and more clay won't help.
+            stray(player);
+            return;
+        }
         int y = form.workingLayer(pattern);
         ClayForm.Add r = form.add(pattern, x, z);
         if (r == ClayForm.Add.NEEDS_CLAY) {
@@ -152,7 +158,23 @@ public class ClayFormingBlockEntity extends BlockEntity {
         if (level != null) level.playSound(null, worldPosition, SoundEvents.MUD_PLACE, SoundSource.BLOCKS, 0.5f, 1.4f);
         squish(x, y, z, true);
         if (form.matches(pattern)) finish(player);
-        else changed();
+        else {
+            changed();
+            if (form.strayOnly(pattern) != 0) stray(player);
+        }
+    }
+
+    /**
+     * Points at the first stray voxel of the working layer with the FULL mark (#2677): the rest of the layer matches,
+     * so the stray clay (already throbbing red) is what to pinch off.
+     */
+    private void stray(ServerPlayer player) {
+        long cells = form.strayOnly(pattern);
+        int y = form.workingLayer(pattern);
+        int i = Long.numberOfTrailingZeros(cells);
+        double v = 1.0 / ClayPattern.SIZE;
+        Cue.no(player, new Vec3(worldPosition.getX() + (i % ClayPattern.SIZE + 0.5) * v,
+                worldPosition.getY() + (y + 1) * v + 0.1, worldPosition.getZ() + (i / ClayPattern.SIZE + 0.5) * v), Why.FULL);
     }
 
     /** Pinches away the top voxel of column (x, z). */

@@ -70,6 +70,15 @@ public final class ClayForm {
     /** Clay on the layer the pattern doesn't want: drawn as a mistake to pinch away. */
     public long extra(ClayPattern pattern, int y) { return layer(y) & ~pattern.layer(y); }
 
+    /**
+     * Stray clay on the working layer when every cell the pattern wants there is filled: the piece can't finish, and
+     * no add helps, until it is pinched off (#2677). 0 when the layer still wants clay or holds no stray.
+     */
+    public long strayOnly(ClayPattern pattern) {
+        int y = workingLayer(pattern);
+        return y < 0 || missing(pattern, y) != 0 ? 0L : extra(pattern, y);
+    }
+
     /** Result of an add. */
     public enum Add { ADDED, NEEDS_CLAY, OCCUPIED, OUTSIDE, DONE }
 
