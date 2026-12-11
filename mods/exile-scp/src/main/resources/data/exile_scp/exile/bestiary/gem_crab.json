@@ -1,0 +1,18 @@
+{
+  "entity": "exile_scp:gem_crab",
+  "kind": "monster",
+  "act": 2,
+  "level": 200,
+  "habitat": [
+    "#minecraft:is_overworld"
+  ],
+  "drops": "exile_scp:entities/gem_crab",
+  "weaknesses": [
+    "blunt"
+  ],
+  "prey": [
+    "minecraft:player"
+  ],
+  "lore": "bestiary.exile_scp.gem_crab.lore",
+  "behaviour": "bestiary.exile_scp.gem_crab.behaviour"
+}
