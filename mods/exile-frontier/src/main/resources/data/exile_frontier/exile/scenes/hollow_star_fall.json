@@ -1,0 +1,283 @@
+{
+  "_doc": "S5 The Sky Fills With Stars (docs/score-and-scenes.md; #1257): the Hollow Star's fall, for everyone in its arena; the credits roll for all who watched when it ends (HollowStarEntity.afterFall). Anchored where it died (its 24-block cube), z along its facing. 0: the shell breaks (its own death sound under the scene), the music hard-stops, 3 s of nothing; 3: the hoard streams up and out and the camera rises with it (the death clip, 15 s); from 10 s the camera tilts to the open sky and the stars come back one at a time, a soft bell for each (the Toll's notes), faster as the sky fills; 55-60: fade to black over the whole sky; the credits. F05 goes in as a music cue at t 160 once registered (exile_core:music.f05). The doc's cut to each player at their own pod in the Wake Hall needs the Dark Realm and its way home (not built): the sky here stands in for the Hall's open roof. Always whole.",
+  "length": 1200,
+  "letterbox": {
+    "in": 15,
+    "out": 10
+  },
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        10,
+        8,
+        34
+      ],
+      "look": [
+        0,
+        12,
+        0
+      ],
+      "fov": 1.0
+    },
+    {
+      "t": 60,
+      "pos": [
+        12,
+        10,
+        32
+      ],
+      "look": [
+        0,
+        13,
+        0
+      ],
+      "fov": 1.0
+    },
+    {
+      "t": 200,
+      "pos": [
+        6,
+        24,
+        30
+      ],
+      "look": [
+        0,
+        40,
+        0
+      ],
+      "fov": 1.05
+    },
+    {
+      "t": 420,
+      "pos": [
+        2,
+        30,
+        26
+      ],
+      "look": [
+        0,
+        110,
+        -20
+      ],
+      "fov": 1.1
+    },
+    {
+      "t": 1000,
+      "pos": [
+        0,
+        36,
+        22
+      ],
+      "look": [
+        0,
+        120,
+        -40
+      ],
+      "fov": 1.2
+    },
+    {
+      "t": 1200,
+      "pos": [
+        0,
+        37,
+        21
+      ],
+      "look": [
+        0,
+        120,
+        -44
+      ],
+      "fov": 1.22
+    }
+  ],
+  "black": [
+    {
+      "t": 1100,
+      "from": 0,
+      "to": 1,
+      "length": 100
+    }
+  ],
+  "cues": [
+    {
+      "t": 0,
+      "sound": "minecraft:block.respawn_anchor.deplete",
+      "at": "anchor",
+      "source": "hostile",
+      "volume": 3.0,
+      "pitch": 0.5
+    },
+    {
+      "t": 60,
+      "sound": "minecraft:block.bell.resonate",
+      "volume": 0.7,
+      "pitch": 0.5
+    },
+    {
+      "t": 200,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 200,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.5,
+      "source": "music"
+    },
+    {
+      "t": 256,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 256,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.67,
+      "source": "music"
+    },
+    {
+      "t": 312,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 312,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.75,
+      "source": "music"
+    },
+    {
+      "t": 368,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 368,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.5,
+      "source": "music"
+    },
+    {
+      "t": 424,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 424,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.84,
+      "source": "music"
+    },
+    {
+      "t": 480,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 480,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.67,
+      "source": "music"
+    },
+    {
+      "t": 536,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 536,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 1.0,
+      "source": "music"
+    },
+    {
+      "t": 576,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 576,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.75,
+      "source": "music"
+    },
+    {
+      "t": 616,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 616,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.5,
+      "source": "music"
+    },
+    {
+      "t": 656,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 656,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.84,
+      "source": "music"
+    },
+    {
+      "t": 696,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 696,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.67,
+      "source": "music"
+    },
+    {
+      "t": 736,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 736,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 1.0,
+      "source": "music"
+    },
+    {
+      "t": 776,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 776,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.75,
+      "source": "music"
+    },
+    {
+      "t": 816,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 816,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 0.84,
+      "source": "music"
+    },
+    {
+      "t": 856,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 856,
+      "sound": "minecraft:block.bell.use",
+      "volume": 0.45,
+      "pitch": 1.0,
+      "source": "music"
+    }
+  ]
+}

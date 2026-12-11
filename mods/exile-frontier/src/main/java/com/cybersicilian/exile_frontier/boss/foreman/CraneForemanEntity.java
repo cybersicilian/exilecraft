@@ -588,4 +588,10 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return geoCache;
     }
+
+    /** S3 The Engine Wakes plays first: dust off the hangar roof, its lamps coming on, its eye lighting (#1257). */
+    @Override
+    protected net.minecraft.resources.ResourceLocation preludeScene() {
+        return com.cybersicilian.exile_frontier.boss.BossScenes.ENGINE_WAKES;
+    }
 }

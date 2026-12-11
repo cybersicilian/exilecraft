@@ -1,0 +1,79 @@
+{
+  "_doc": "V6, Act 6's vista (docs/score-and-scenes.md, V; #1257): the act_vista template's rise from over the shoulder, held on the sky quiet, no starfall and no music: the same rise, slower, and the longest hold. Nothing sounds. ActCard plays it when the act opens and stands the act's card in the letterbox. A seen vista is skipped.",
+  "length": 220,
+  "letterbox": {
+    "in": 15,
+    "out": 20
+  },
+  "needs_sky": true,
+  "seen": 0,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    },
+    {
+      "t": 80,
+      "pos": [
+        0.6,
+        5.5,
+        -4.0
+      ],
+      "look": [
+        0,
+        8,
+        12
+      ]
+    },
+    {
+      "t": 140,
+      "pos": [
+        0,
+        12,
+        -7
+      ],
+      "look": [
+        0,
+        40,
+        34
+      ],
+      "fov": 1.05
+    },
+    {
+      "t": 186,
+      "pos": [
+        0,
+        12.6,
+        -7.6
+      ],
+      "look": [
+        0,
+        41,
+        36
+      ],
+      "fov": 1.05
+    },
+    {
+      "t": 220,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "_doc": "V9, Act 9's vista (docs/score-and-scenes.md, V; #1257): the act_vista template's rise from over the shoulder, held on the four Reach stars as faint rings round the Hollow Star: a tight hold high overhead. ActCard plays it when the act opens and stands the act's card in the letterbox. Its music cue, O13's opening section (docs/music.md), goes in as a music cue at t 0 once the track is registered as a sound. A seen vista is skipped.",
+  "length": 200,
+  "letterbox": {
+    "in": 15,
+    "out": 20
+  },
+  "needs_sky": true,
+  "seen": 0,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    },
+    {
+      "t": 70,
+      "pos": [
+        0.6,
+        5.5,
+        -4.0
+      ],
+      "look": [
+        0,
+        10,
+        12
+      ]
+    },
+    {
+      "t": 130,
+      "pos": [
+        0,
+        12,
+        -7
+      ],
+      "look": [
+        0,
+        52,
+        22
+      ],
+      "fov": 0.78
+    },
+    {
+      "t": 172,
+      "pos": [
+        0,
+        12.6,
+        -7.6
+      ],
+      "look": [
+        0,
+        53,
+        24
+      ],
+      "fov": 0.78
+    },
+    {
+      "t": 200,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "_doc": "V1, Act 1's vista (docs/score-and-scenes.md, V; #1257): the act_vista template's rise from over the shoulder, held on the first Starfall night: shards streak over the pod roof. Two short stars cross on the player's bearing at 7 s, and a third after. ActCard plays it when the act opens and stands the act's card in the letterbox. Its music cue, O05's opening section (docs/music.md), goes in as a music cue at t 0 once the track is registered as a sound. A seen vista is skipped.",
+  "length": 200,
+  "letterbox": {
+    "in": 15,
+    "out": 20
+  },
+  "needs_sky": true,
+  "seen": 0,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    },
+    {
+      "t": 70,
+      "pos": [
+        0.6,
+        5.5,
+        -4.0
+      ],
+      "look": [
+        0,
+        8,
+        12
+      ]
+    },
+    {
+      "t": 130,
+      "pos": [
+        0,
+        12,
+        -7
+      ],
+      "look": [
+        0,
+        40,
+        34
+      ],
+      "fov": 1.05
+    },
+    {
+      "t": 172,
+      "pos": [
+        0,
+        12.6,
+        -7.6
+      ],
+      "look": [
+        0,
+        41,
+        36
+      ],
+      "fov": 1.05
+    },
+    {
+      "t": 200,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "t": 140,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 150,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 166,
+      "event": "exile_frontier:star_streak"
+    }
+  ]
+}

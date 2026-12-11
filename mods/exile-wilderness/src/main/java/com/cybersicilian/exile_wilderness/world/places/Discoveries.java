@@ -70,6 +70,23 @@ public final class Discoveries extends SavedData {
         return e.contains("by") ? e.getString("by") : null;
     }
 
+    /** How many places this player was first on the server to find. */
+    public static int firstsBy(MinecraftServer server, java.util.UUID player) {
+        CompoundTag all = of(server).firsts;
+        int n = 0;
+        for (String key : all.getAllKeys()) {
+            CompoundTag e = all.getCompound(key);
+            if (e.hasUUID("uuid") && e.getUUID("uuid").equals(player)) n++;
+        }
+        return n;
+    }
+
+    /** Their line in the credits (#1257): the places they found first, when there are any. */
+    public static java.util.List<Component> credit(ServerPlayer player) {
+        int n = firstsBy(player.server, player.getUUID());
+        return n == 0 ? java.util.List.of() : java.util.List.of(Component.translatable("exile_wilderness.credits.firsts", n));
+    }
+
     /**
      * A player has found a place for the first time themselves. Writes them down if they're first on the server,
      * awards the Exploration XP, and returns the title's line: what the place is, and who discovered it.

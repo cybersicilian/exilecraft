@@ -1,0 +1,86 @@
+{
+  "_doc": "A arrival vista: The Otherside (docs/score-and-scenes.md, A; #1257). The first time a player comes into it, Arrivals plays this when it is safe, anchored on them as they came through: the act vista's rise, held low (there is no open sky), panning across the place, the place's name in the letterbox. Its music cue, the Otherside's ground track's opening section, goes in as a music cue at t 0 once the track is registered as a sound. Once per player.",
+  "length": 200,
+  "letterbox": {
+    "in": 15,
+    "out": 20
+  },
+  "seen": 0,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    },
+    {
+      "t": 60,
+      "pos": [
+        1.4,
+        3.4,
+        -4.5
+      ],
+      "look": [
+        0,
+        2.5,
+        10
+      ]
+    },
+    {
+      "t": 120,
+      "pos": [
+        -1.2,
+        4.5,
+        -6.5
+      ],
+      "look": [
+        -6,
+        2,
+        18
+      ],
+      "fov": 1.06
+    },
+    {
+      "t": 170,
+      "pos": [
+        1.2,
+        4.6,
+        -6.8
+      ],
+      "look": [
+        6,
+        2,
+        18
+      ],
+      "fov": 1.06
+    },
+    {
+      "t": 200,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "t": 40,
+      "card": "exile_wilderness.arrival.deeperdarker_otherside",
+      "under": "exile_wilderness.arrival.deeperdarker_otherside.under",
+      "length": 110
+    }
+  ]
+}

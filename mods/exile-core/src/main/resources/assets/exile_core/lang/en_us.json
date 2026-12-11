@@ -9276,5 +9276,11 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "Make the netherite spell book, the last and largest.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "A netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "exile_core.credits.title": "Exilecraft",
+  "exile_core.credits.group": "The Sleepers",
+  "exile_core.credits.makers": "Made by",
+  "exile_core.credits.maker.0": "cybersicilian",
+  "exile_core.credits.maker.1": "and the agents who built it with him",
+  "exile_core.credits.mods": "With the mods and their makers"
 }

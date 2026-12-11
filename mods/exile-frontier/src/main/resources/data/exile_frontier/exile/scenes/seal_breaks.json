@@ -1,0 +1,124 @@
+{
+  "_doc": "S2 The Seal Breaks (docs/score-and-scenes.md; #1257): the Ender Dragon's fall in place of the kill cam, for everyone in the End within 160 blocks (BossScenes). Anchored on the exit fountain, z toward where the dragon died; vanilla's own death (the dragon rising and breaking into light over 10 s) plays under it. 0-6 s: its fall shot, from the island's edge up at it; 6: in close on the fountain, where the Seal Shard will sit (a crack, then a second: glass sounds until the Seal Shard exists, docs/bosses/11-ender-dragon.md); 10: tilt up as the End's sky splits along the seal's mark, the Draw swelling; 16: the first meteor drops through (a long star streak), its impact on F07's last hit; 20: the letterbox opens. F07 goes in as a music cue at t 0 once registered (exile_core:music.f07). A seen S2 plays its first 3 s.",
+  "length": 400,
+  "letterbox": {
+    "in": 15,
+    "out": 25
+  },
+  "seen": 60,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        -14,
+        4,
+        -10
+      ],
+      "look": [
+        0,
+        40,
+        30
+      ],
+      "fov": 1.05
+    },
+    {
+      "t": 120,
+      "pos": [
+        -10,
+        6,
+        -6
+      ],
+      "look": [
+        0,
+        60,
+        40
+      ],
+      "fov": 1.0
+    },
+    {
+      "t": 130,
+      "pos": [
+        2.5,
+        3,
+        -3
+      ],
+      "look": [
+        0,
+        1.5,
+        0
+      ],
+      "fov": 0.8,
+      "cut": true
+    },
+    {
+      "t": 200,
+      "pos": [
+        2,
+        2.5,
+        -2.5
+      ],
+      "look": [
+        0,
+        1.5,
+        0
+      ],
+      "fov": 0.78
+    },
+    {
+      "t": 320,
+      "pos": [
+        0,
+        4,
+        -8
+      ],
+      "look": [
+        0,
+        80,
+        20
+      ],
+      "fov": 1.12
+    },
+    {
+      "t": 400,
+      "pos": [
+        0,
+        4.5,
+        -9
+      ],
+      "look": [
+        0,
+        70,
+        40
+      ],
+      "fov": 1.12
+    }
+  ],
+  "cues": [
+    {
+      "t": 140,
+      "sound": "minecraft:block.glass.break",
+      "at": "anchor",
+      "source": "blocks",
+      "volume": 1.2,
+      "pitch": 0.6
+    },
+    {
+      "t": 175,
+      "sound": "minecraft:block.glass.break",
+      "at": "anchor",
+      "source": "blocks",
+      "volume": 1.4,
+      "pitch": 0.45
+    },
+    {
+      "t": 200,
+      "sound": "minecraft:block.end_portal.spawn",
+      "volume": 0.6,
+      "pitch": 0.5
+    },
+    {
+      "t": 320,
+      "event": "exile_frontier:star_streak_long"
+    }
+  ]
+}

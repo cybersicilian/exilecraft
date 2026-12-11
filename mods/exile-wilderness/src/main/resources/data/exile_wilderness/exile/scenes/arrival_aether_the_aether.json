@@ -1,0 +1,86 @@
+{
+  "_doc": "A arrival vista: The Aether (docs/score-and-scenes.md, A; #1257). The first time a player comes into it, Arrivals plays this when it is safe, anchored on them as they came through: the act vista's rise to the sky, the place's name in the letterbox. Its music cue, the Aether's ground track's opening section, goes in as a music cue at t 0 once the track is registered as a sound. Once per player.",
+  "length": 200,
+  "letterbox": {
+    "in": 15,
+    "out": 20
+  },
+  "seen": 0,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    },
+    {
+      "t": 60,
+      "pos": [
+        0.8,
+        5,
+        -4.5
+      ],
+      "look": [
+        0,
+        6,
+        14
+      ]
+    },
+    {
+      "t": 120,
+      "pos": [
+        0,
+        10,
+        -7
+      ],
+      "look": [
+        0,
+        14,
+        36
+      ],
+      "fov": 1.08
+    },
+    {
+      "t": 170,
+      "pos": [
+        0,
+        10.5,
+        -7.4
+      ],
+      "look": [
+        0,
+        15,
+        38
+      ],
+      "fov": 1.08
+    },
+    {
+      "t": 200,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "t": 40,
+      "card": "exile_wilderness.arrival.aether_the_aether",
+      "under": "exile_wilderness.arrival.aether_the_aether.under",
+      "length": 110
+    }
+  ]
+}
