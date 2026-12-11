@@ -26,8 +26,8 @@ Gemini Antigravity's.
 |---|---------|--------|
 | 1 | The four core factions load as data, with per-character standing, ranks, the Hollowed oath and Ledger lines | Done in code (5e05c900, ca44a018; #2112), uncompiled. Waits on Ian's build: run `CoreFactionGameTest`, swear to the Hollowed and see a band spare you (#2112) |
 | 2 | Each core faction has an order line of five bands around the Director's crisis | Done in data and tests (#2111, #2113, #2115, #2117, #2119 beats) |
-| 3 | The Adherents are the fifth core faction (Ian's card 2026-12-04): faction file, order line, rank titles, a name voice | Done in data (this lane, 2026-12-11; scope default in DESIGN-CALLS.md § The Adherents in scope): faction file, order line, lang, names, tests. Uncompiled. City, basilica, pardon wiring stay with #2266; powers with the rank-power wiring |
-| 4 | Rank powers, quartermasters and the defector's way are wired | Antigravity's: #3306, #3307, #3308 |
+| 3 | The Adherents are the fifth core faction (Ian's card 2026-12-04): faction file, order line, rank titles, a name voice | Done in data (this lane, 2026-12-11; scope default in DESIGN-CALLS.md § The Adherents in scope): faction file, order line, lang, names, tests. Uncompiled. Confession wired (a Penitent pardoned by a town's cleric for a gold tithe, `AdherentConfession`). Left on #2266: the city, the basilica, the sanctuary/absolve/lens_keeper powers |
+| 4 | Rank powers, quartermasters and the defector's way are wired | Landed on main by Antigravity (67945ad1 #3306, 1347058a #3307, 29053189 #3308), uncompiled; their issues are theirs to close |
 | 5 | The living Vigil in the world: members marked, the letter, rumour tellers, night meetings | Open, #2119 (Legends side) |
 | 6 | Names: every people the world has names in its own voice | Done: Settler, Starwatch, Artificer, Hollowed (#1540) and the Adherent voice (this lane). PeoplesTest updated; waits on a test run |
 | 7 | Characters: creation, species and backgrounds in code | On main; play checks in #2489 and #3126 (Ian). Art: #2995, #3059 |

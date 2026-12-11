@@ -68,6 +68,7 @@ public final class FactionHooks {
         Delvers.register(game);   // #1283: digs the town's real ore
         AfflictionSightings.register(game);   // #3058: townsfolk who see an affliction think the worse of you
         CoreFactionHooks.register(game);   // #2112: core factions, standing per character, the Hollowed oath
+        AdherentConfession.register(game);   // #2266: a Penitent confesses to a cleric and is pardoned
     }
 
     /** Whether the town is friendly or allied with the faction whose bands are {@code force}. */

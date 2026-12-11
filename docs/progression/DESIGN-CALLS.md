@@ -12648,6 +12648,11 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   clergy; 5 in the Settling and Frontier rings' townsfolk weights, where the pilgrim roads run.
 - **Waits for #2266's build:** the capital, the basilica, the pardon wiring and the rank powers (with #3306's
   wiring). The line is not cast in OrderBeatsTest's five-house world until Grand Aester's house is in the ledger.
+- **Confession now, anywhere a cleric is.** The rank-1 power `confession` is wired (Legends
+  `factions/AdherentConfession`): a Penitent who is wanted in a town sneak-uses its cleric with a gold ingot (the
+  tithe, the penance) and the town pardons them (`LawEnds.Clearance.PARDONED`, heat and its courts' warrants), once
+  an in-game day per town. Gold, not coin: the gilding of Grand Aester is gold, and the faith takes it as offering.
+  Move it to the Basilica's confessionals once the city is built, as the Hollowed oath moves to the Spire.
 
 ## Wave 9 perk verbs (2026-12-11, #1837, agent defaults)
 
