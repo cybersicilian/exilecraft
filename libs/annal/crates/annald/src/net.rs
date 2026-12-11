@@ -1,30 +1,98 @@
 //! The socket: a Unix-domain socket the daemon listens on, a thread per connection, and the client's half. A world
-//! answers one call at a time, whoever asks. (A socket path is at most about 100 bytes: keep it short. Loopback TCP
-//! for hosts without Unix sockets is not written yet.)
+//! answers one call at a time, whoever asks. Hosts without Unix sockets use loopback TCP instead ([`Listener`]
+//! covers both). A Unix socket path is at most about 100 bytes: [`socket_for`] gives one that fits for any folder.
 
 use crate::World;
 use annal_det::Value;
 use annal_proto::{Calls, Decoder, Fault, Message};
 use annal_store::dir::Dir;
 use std::io::{self, ErrorKind, Read, Write};
+use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::os::unix::net::{UnixListener, UnixStream};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+/// The longest Unix socket path every host takes (macOS allows 104 bytes with the terminator).
+pub const MAX_SOCKET_PATH: usize = 100;
+
+/// A socket path for the world in `folder`: `<folder>.sock` beside it when that fits, otherwise a name in the
+/// temporary folder made from the folder's path, so each world still has its own.
+pub fn socket_for(folder: &Path) -> PathBuf {
+    let beside = folder.with_extension("sock");
+    if beside.as_os_str().len() <= MAX_SOCKET_PATH {
+        return beside;
+    }
+    let tag = annal_det::Hash::of(folder.as_os_str().as_encoded_bytes()).hex();
+    std::env::temp_dir().join(format!("annald-{}.sock", &tag[..16]))
+}
+
+/// One end of a connection, over a Unix socket or loopback TCP.
+pub trait Stream: Read + Write + Send {
+    fn set_blocking_with_timeout(&self, timeout: Duration) -> io::Result<()>;
+}
+
+impl Stream for UnixStream {
+    fn set_blocking_with_timeout(&self, timeout: Duration) -> io::Result<()> {
+        self.set_nonblocking(false)?;
+        self.set_read_timeout(Some(timeout))
+    }
+}
+
+impl Stream for TcpStream {
+    fn set_blocking_with_timeout(&self, timeout: Duration) -> io::Result<()> {
+        self.set_nonblocking(false)?;
+        self.set_nodelay(true)?;
+        self.set_read_timeout(Some(timeout))
+    }
+}
+
+/// Where the daemon takes connections.
+pub trait Listener {
+    type Conn: Stream;
+    fn set_nonblocking(&self, on: bool) -> io::Result<()>;
+    fn take(&self) -> io::Result<Self::Conn>;
+}
+
+impl Listener for UnixListener {
+    type Conn = UnixStream;
+    fn set_nonblocking(&self, on: bool) -> io::Result<()> {
+        UnixListener::set_nonblocking(self, on)
+    }
+    fn take(&self) -> io::Result<UnixStream> {
+        self.accept().map(|(s, _)| s)
+    }
+}
+
+impl Listener for TcpListener {
+    type Conn = TcpStream;
+    fn set_nonblocking(&self, on: bool) -> io::Result<()> {
+        TcpListener::set_nonblocking(self, on)
+    }
+    fn take(&self) -> io::Result<TcpStream> {
+        self.accept().map(|(s, _)| s)
+    }
+}
+
+/// A loopback TCP listener on `port` (0 for any free one). Only 127.0.0.1: the daemon never listens beyond the
+/// machine.
+pub fn loopback(port: u16) -> io::Result<TcpListener> {
+    TcpListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, port)))
+}
+
 /// Serves `world` on `listener` until a client calls `daemon.stop`, then hands the world back. With an `owner`
 /// token, a connection is answered nothing until it has shown that token with `hello`; with none, every caller is
 /// the owner (a test, or a host that keeps the socket to itself).
-pub fn serve<D: Dir + Send>(world: World<D>, listener: UnixListener, owner: Option<[u8; 32]>) -> io::Result<World<D>> {
+pub fn serve<D: Dir + Send, L: Listener>(world: World<D>, listener: L, owner: Option<[u8; 32]>) -> io::Result<World<D>> {
     listener.set_nonblocking(true)?;
     let world = Mutex::new(world);
     let stop = AtomicBool::new(false);
     std::thread::scope(|scope| -> io::Result<()> {
         let (world, stop) = (&world, &stop);
         while !stop.load(Ordering::SeqCst) {
-            match listener.accept() {
-                Ok((stream, _)) => {
+            match listener.take() {
+                Ok(stream) => {
                     scope.spawn(move || {
                         // A connection that breaks is that client's loss; the daemon goes on.
                         let _ = connection(stream, world, stop, owner);
@@ -42,10 +110,9 @@ pub fn serve<D: Dir + Send>(world: World<D>, listener: UnixListener, owner: Opti
     Ok(world.into_inner().unwrap_or_else(|poisoned| poisoned.into_inner()))
 }
 
-fn connection<D: Dir>(mut stream: UnixStream, world: &Mutex<World<D>>, stop: &AtomicBool, owner: Option<[u8; 32]>) -> io::Result<()> {
+fn connection<D: Dir, S: Stream>(mut stream: S, world: &Mutex<World<D>>, stop: &AtomicBool, owner: Option<[u8; 32]>) -> io::Result<()> {
     let mut known = owner.is_none();
-    stream.set_nonblocking(false)?;
-    stream.set_read_timeout(Some(Duration::from_millis(50)))?;
+    stream.set_blocking_with_timeout(Duration::from_millis(50))?;
     let mut decoder = Decoder::default();
     let mut buf = vec![0u8; 64 * 1024];
     while !stop.load(Ordering::SeqCst) {
@@ -109,14 +176,21 @@ fn connection<D: Dir>(mut stream: UnixStream, world: &Mutex<World<D>>, stop: &At
 
 /// A host's end of the socket.
 pub struct Client {
-    stream: UnixStream,
+    stream: Box<dyn Stream>,
     decoder: Decoder,
     calls: Calls,
 }
 
 impl Client {
     pub fn connect(path: impl AsRef<Path>) -> io::Result<Client> {
-        Ok(Client { stream: UnixStream::connect(path)?, decoder: Decoder::default(), calls: Calls::default() })
+        Ok(Client { stream: Box::new(UnixStream::connect(path)?), decoder: Decoder::default(), calls: Calls::default() })
+    }
+
+    /// Connects over loopback TCP to the daemon on `port`.
+    pub fn connect_tcp(port: u16) -> io::Result<Client> {
+        let stream = TcpStream::connect(SocketAddr::from((Ipv4Addr::LOCALHOST, port)))?;
+        stream.set_nodelay(true)?;
+        Ok(Client { stream: Box::new(stream), decoder: Decoder::default(), calls: Calls::default() })
     }
 
     /// Shows the owner's token, after which the daemon answers this connection's calls.
@@ -235,6 +309,34 @@ mod tests {
         assert_eq!(game.call("daemon.stop", vec![]).unwrap().1, Ok(Value::Nil));
         daemon.join().unwrap();
         std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn loopback_tcp_serves_the_same_calls_and_deep_folders_get_a_short_socket() {
+        let folder = std::env::temp_dir().join(format!("annald-tcp-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&folder);
+        std::fs::create_dir_all(&folder).unwrap();
+        let world = World::open(FsDir::open(folder.join("log")).unwrap()).unwrap();
+        let listener = super::loopback(0).unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let daemon = std::thread::spawn(move || drop(serve(world, listener, None).unwrap()));
+        let mut game = Client::connect_tcp(port).unwrap();
+        let turn: Vec<Value> = (0..200u64).map(|i| Value::List(vec![int(7), int(i), int(0), Value::List(vec![]), Value::List(vec![]), Value::Bytes(vec![9])])).collect();
+        assert_eq!(game.call("log.append_batch", turn).unwrap().1, Ok(int(0)), "the batch's first row");
+        let (parts, count) = game.call("log.rows", vec![int(0), int(200)]).unwrap();
+        assert_eq!(count, Ok(int(200)));
+        assert!(!parts.is_empty());
+        assert_eq!(game.call("daemon.stop", vec![]).unwrap().1, Ok(Value::Nil));
+        daemon.join().unwrap();
+        std::fs::remove_dir_all(&folder).unwrap();
+
+        let short = PathBuf::from("/w/log");
+        assert_eq!(super::socket_for(&short), PathBuf::from("/w/log.sock"));
+        let deep: PathBuf = std::iter::repeat_n("a-rather-long-save-folder-name", 8).collect();
+        let socket = super::socket_for(&deep);
+        assert!(socket.as_os_str().len() <= super::MAX_SOCKET_PATH, "{socket:?}");
+        assert_eq!(socket, super::socket_for(&deep), "the same folder, the same socket");
+        assert_ne!(socket, super::socket_for(&deep.join("other")));
     }
 
     #[test]
