@@ -35,11 +35,13 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * One diegetic process told as a Ponder scene (#2544): its beat N is the process card's step N, and says that step's
- * line ({@code exile_core.ponder.<id>.text_<N>}, copied from the card by tools/diegetics/gen_ponder.py). Read from
+ * line ({@code exile_core.ponder.<id>.text_<N>}, copied from the card by tools/diegetics/gen_ponder.py). A scene with
+ * no card of its own (a formed frame, a room: {@code title} set) says each beat's {@code say} line instead, and a beat
+ * with none is shown without words: the build speaks for itself. Read from
  * assets/exile_core/ponder/scenes.json, whose header gives the format. A cell belongs to the first entry that shows
  * it, and a ground cell a beat shows is held back from the ground; gen_ponder.py builds the schematic by the same rule.
  */
-record ProcessScene(String id, String process, String family, @Nullable String requires,
+record ProcessScene(String id, String process, String family, @Nullable String requires, @Nullable String title,
                     List<ResourceLocation> components, int plate, int ground, List<Beat> beats) implements PonderStoryBoard {
     private static final int TEXT_TICKS = 70, HAND_TICKS = 40;
 
@@ -49,7 +51,7 @@ record ProcessScene(String id, String process, String family, @Nullable String r
     /** One step of the card: what appears, changes and goes, where the eye goes and what the hand does. */
     record Beat(List<Cells> show, List<BlockPos> dig, List<Cells> set, List<Integer> hide, List<Spawn> entity,
                 List<Spawn> drop, BlockPos focus, @Nullable String item, boolean left, boolean sneak, boolean smoke,
-                @Nullable WhyMark why) {}
+                @Nullable WhyMark why, @Nullable String say) {}
 
     /**
      * A thing the step needs that is no block (#2636): a creature ({@code entity}, by entity type id) or an item lying
@@ -65,7 +67,7 @@ record ProcessScene(String id, String process, String family, @Nullable String r
 
     @Override
     public void program(SceneBuilder scene, SceneBuildingUtil util) {
-        scene.title(id, I18n.get("exile_core.process." + process));
+        scene.title(id, title != null ? title : I18n.get("exile_core.process." + process));
         scene.configureBasePlate(0, 0, plate);
         scene.showBasePlate();
         Map<BlockPos, Integer> claims = claims();
@@ -103,9 +105,13 @@ record ProcessScene(String id, String process, String family, @Nullable String r
             for (BlockPos p : c.at()) scene.world().setBlock(p, state, false);
         }
         Vec3 at = util.vector().centerOf(beat.focus());
-        scene.overlay().showText(TEXT_TICKS)
-                .text(I18n.get("exile_core.process." + process + ".step." + n))
-                .pointAt(at).placeNearTarget().attachKeyFrame();
+        String line = title != null ? beat.say() : I18n.get("exile_core.process." + process + ".step." + n);
+        boolean words = line != null && !line.isEmpty();
+        if (words) scene.overlay().showText(TEXT_TICKS).text(line).pointAt(at).placeNearTarget().attachKeyFrame();
+        if (!words && beat.item() == null) {   // a course of a frame going up: the blocks are the step
+            scene.idle(20);
+            return;
+        }
         InputElementBuilder hand = scene.overlay().showControls(util.vector().topOf(beat.focus()), Pointing.DOWN, HAND_TICKS);
         hand = beat.left() ? hand.leftClick() : hand.rightClick();
         ItemStack held = stack(beat.item());
@@ -115,7 +121,7 @@ record ProcessScene(String id, String process, String family, @Nullable String r
             scene.effects().emitParticles(at.add(0, 0.5, 0), scene.effects().simpleParticleEmitter(
                     ParticleTypes.CAMPFIRE_COSY_SMOKE, new Vec3(0, 0.05, 0)), 1f, 30);
         }
-        scene.idle(TEXT_TICKS + 10);
+        scene.idle(words ? TEXT_TICKS + 10 : HAND_TICKS - 10);
         if (beat.why() != null) why(scene, util, beat.why());
     }
 
@@ -191,7 +197,7 @@ record ProcessScene(String id, String process, String family, @Nullable String r
         List<ResourceLocation> components = list(o.getAsJsonArray("components"), e -> ResourceLocation.parse(e.getAsString()));
         List<Beat> beats = list(o.getAsJsonArray("beats"), e -> beat(e.getAsJsonObject()));
         return new ProcessScene(id, str(o, "process", id), str(o, "family", "hand"), str(o, "requires", null),
-                components, o.get("plate").getAsInt(), o.getAsJsonArray("ground").size(), beats);
+                str(o, "title", null), components, o.get("plate").getAsInt(), o.getAsJsonArray("ground").size(), beats);
     }
 
     private static Beat beat(JsonObject o) {
@@ -199,7 +205,7 @@ record ProcessScene(String id, String process, String family, @Nullable String r
                 list(o.getAsJsonArray("hide"), JsonElement::getAsInt), spawns(o, "entity"), spawns(o, "drop"),
                 pos(o.get("focus")), str(o, "item", null),
                 "left".equals(str(o, "click", "right")), bool(o, "sneak"), bool(o, "smoke"),
-                o.has("why") ? whyMark(o.getAsJsonObject("why")) : null);
+                o.has("why") ? whyMark(o.getAsJsonObject("why")) : null, str(o, "say", null));
     }
 
     private static List<Spawn> spawns(JsonObject o, String key) {
