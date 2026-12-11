@@ -57,6 +57,17 @@ public final class DelveRisings extends SavedData {
                 .allMatch(room -> laid.contains(new At(site, room)));
     }
 
+    /** Marks every restless room of {@code site} laid when the dead are laid to rest peacefully (#2391). */
+    void layAll(int site, DelvePlanned planned) {
+        boolean changed = false;
+        for (int room : planned.risen().stream().mapToInt(r -> r.room()).distinct().toArray()) {
+            At at = new At(site, room);
+            if (under.remove(at) != null) changed = true;
+            if (laid.add(at)) changed = true;
+        }
+        if (changed) setDirty();
+    }
+
     /** The room's dead have risen: {@code walking} of them, before {@code players}. */
     void rose(At at, int walking, Collection<UUID> players) {
         Under u = new Under();

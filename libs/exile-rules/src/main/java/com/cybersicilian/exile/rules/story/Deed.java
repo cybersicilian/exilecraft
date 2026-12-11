@@ -20,6 +20,10 @@ public record Deed(Kind kind, Ref subject, Optional<Ref> object) {
         SIDE_TAKEN, PEACE_CARRIED, PACT_OFFERED,
         BARGAIN_KEPT, BARGAIN_REFUSED,
         BEAST_SLAIN,
+        /** A delve's restless dead laid to rest without slaughter (#2391). */
+        DEAD_LAID,
+        /** A delve fought through and its hoard claimed (#2391). */
+        SITE_PLUNDERED,
         /** Not an ending's: a deed that wronged a figure the player was sworn to ({@link Bonds}). */
         OATH_BROKEN
     }

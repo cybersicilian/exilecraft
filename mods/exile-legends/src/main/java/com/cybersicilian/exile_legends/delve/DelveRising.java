@@ -248,6 +248,7 @@ public final class DelveRising {
         if (a.length != 2) return;
         Set<UUID> owed = DelveRisings.get(level.getServer()).fell(new DelveRisings.At(a[0], a[1]));
         if (owed.isEmpty()) return;
+        DelveQuests.onDeadFell(level, a[0], e.getSource().getEntity());
         BlockPos at = e.getEntity().blockPosition();
         for (int i = 0; i < owed.size(); i++) {
             ItemEntity drop = new ItemEntity(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, key(a[0]));

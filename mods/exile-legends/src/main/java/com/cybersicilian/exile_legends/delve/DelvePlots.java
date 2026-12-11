@@ -93,6 +93,7 @@ public final class DelvePlots {
         player.teleportTo(interior, origin.getX() + in.x() + 0.5, origin.getY() + in.y(), origin.getZ() + in.z() + 0.5,
                 Set.<RelativeMovement>of(), 0F, 0F);   // yaw 0 faces +z, inward
         climbed(player);
+        DelveQuests.onEnter(interior, site, player);
         return true;
     }
 

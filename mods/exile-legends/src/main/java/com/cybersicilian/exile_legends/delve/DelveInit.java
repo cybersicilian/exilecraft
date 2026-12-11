@@ -1,25 +1,28 @@
 package com.cybersicilian.exile_legends.delve;
 
 import net.minecraft.server.level.ServerLevel;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
  * The world's delves in play (docs/emergent-dungeons.md, #2344): planned at world creation ({@link DelvePlans}, from the
  * realm's fleshing), kept with the world ({@link DelveData}), their interiors in {@code exile_legends:delves}
- * ({@link DelvePlots}), their mouths on the surface ({@link DelveMouths}), their doorway windows ({@link DelveWindows})
- * and {@code /legends delve} for ops.
+ * ({@link DelvePlots}), their mouths on the surface ({@link DelveMouths}), their doorway windows ({@link DelveWindows}),
+ * their Skald quests ({@link DelveQuests}, #2391) and {@code /legends delve} for ops.
  */
 public final class DelveInit {
     private DelveInit() {}
 
-    public static void init() {
+    public static void init(IEventBus modBus) {
         RadiantPlaces.init();   // camps and delves for radiant errands (#2726)
         DelveRising.init();     // the dead rise when the living come in (#2346), the trial chambers folded in
+        DelveQuests.init();     // each delve's Skald quest cast from its plan (#2391)
+        modBus.addListener((RegisterGameTestsEvent e) -> e.register(DelveQuestGameTest.class));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(SetPieceTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> {
             if (e.getLevel() instanceof ServerLevel level && level == level.getServer().overworld()) {
