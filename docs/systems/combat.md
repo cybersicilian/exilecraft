@@ -39,7 +39,7 @@ Antigravity), Tinkers materials, forging and gems (forging lane), skills' perk t
 | 4 | Ammo slots, ammo stores, charge cells, turrets, fire control, turret cards (#460, #1173, #1924) | Built, not seen. **Ian's build** (#2489) |
 | 5 | Explosives: thirteen charges, casings, black powder, Fuse Lore, Mines, GameTests (#1956, #1957) | Built, not compiled. Left for later: Fuse Sight, Snip, Hot Potato, wired trigger, Defuse/Breaching/Undermine (need raiders' charges) |
 | 6 | Accessories: one pool, kind slots, worn shield, affixes, combinations | Built. Boot log shows Curios "slot type not registered" errors for `curio` and the cut per-kind slots with the Accessories compat layer on (#3317): **Ian's client look** that the pool shows and takes a ring |
-| 7 | Implants: Core slots, frame, mirror, CelesTech on Core's body (#240, #939, #2967) | Built, mirror uncompiled. **Ian's calls**: placeholders keep or cut (#2969), mana implants follow it (#2990). Frame slots (#2968): default applied, see Log. **Ian's build**: fit, read and take off a servo at the mirror (#2967) |
+| 7 | Implants: Core slots, frame, mirror, CelesTech on Core's body (#240, #939, #2967) | Built, mirror uncompiled. **Ian's calls**: placeholders keep or cut (#2969), mana implants follow it (#2990). Frame slots (#2968): the frame adds two pool slots, landed by the HUD lane in c2831026 (uncompiled). **Ian's build**: fit, read and take off a servo at the mirror (#2967) |
 | 8 | The one dodge: roll gated by Agility, costs stamina (#3259) | Landed, not compiled. **Ian's build**: three OneDodge GameTests (#3259) |
 | 9 | Celestisynth's eight weapons as Tinkers prefabs (#1454) | Not started. Agent work, open |
 | 10 | Compiled and seen: Tinkers GameTests pass (#2920), the Shallow Grave boon played (#3291) | **Ian's build/play** |
@@ -55,4 +55,10 @@ The last 20% of every coded outcome is Ian's build: compiled and seen in a game.
 
 ## Log
 
-- 2026-12-11: system doc written.
+- 2026-12-11: system doc written. Fixed the 16 act 2-8 treatises naming retired skills (blades, blunt, polearms ->
+  warrior; defense -> sentinel; #3312's third bullet). Read #3317's Curios errors: the cut per-kind slots are expected
+  noise, but the pool slot `curio` itself is reported unregistered with the Accessories compat layer on; asked for a
+  client look there. #2968 was taken by the HUD lane at the same time (c2831026).
+- Open agent work left in this system: #609 (about 25 Superb Warfare perks as vise modifiers: each needs an Iron's Arms
+  modifier item, a CGS hook and a ledger row) and #1454 (Celestisynth's eight weapons as Tinkers prefabs; the
+  `technique` field on prefab plans is already in `PrefabPlans`). Both are multi-session builds, not started here.
