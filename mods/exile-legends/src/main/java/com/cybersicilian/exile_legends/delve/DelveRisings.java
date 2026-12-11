@@ -46,8 +46,15 @@ public final class DelveRisings extends SavedData {
         return !under.containsKey(at) && !laid.contains(at);
     }
 
-    boolean laid(At at) {
+    public boolean laid(At at) {
         return laid.contains(at);
+    }
+
+    /** True when every restless room of {@code planned} has been laid (or the delve had no restless dead, #3240). */
+    public boolean isCleared(int site, DelvePlanned planned) {
+        if (planned.risen().isEmpty()) return true;
+        return planned.risen().stream().mapToInt(r -> r.room()).distinct()
+                .allMatch(room -> laid.contains(new At(site, room)));
     }
 
     /** The room's dead have risen: {@code walking} of them, before {@code players}. */

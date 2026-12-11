@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "lit=false,omens=0": {
+      "model": "exile_legends:block/haunt_lantern"
+    },
+    "lit=false,omens=1": {
+      "model": "exile_legends:block/haunt_lantern"
+    },
+    "lit=false,omens=2": {
+      "model": "exile_legends:block/haunt_lantern"
+    },
+    "lit=false,omens=3": {
+      "model": "exile_legends:block/haunt_lantern"
+    },
+    "lit=true,omens=0": {
+      "model": "exile_legends:block/haunt_lantern_lit"
+    },
+    "lit=true,omens=1": {
+      "model": "exile_legends:block/haunt_lantern_lit"
+    },
+    "lit=true,omens=2": {
+      "model": "exile_legends:block/haunt_lantern_lit"
+    },
+    "lit=true,omens=3": {
+      "model": "exile_legends:block/haunt_lantern_lit"
+    }
+  }
+}
