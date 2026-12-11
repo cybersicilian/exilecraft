@@ -20,7 +20,7 @@ Most of the market was built before this pass; this doc ties it together and fil
 | Price level | One server-wide multiplier from the money in circulation (inflation); stepped at the economy database's dawn while linked (#2323: the game sends the census its rows lack, `EconomyExport.inflation`, and reads the level back) | `economy/PriceLevel`, `WorldEconomy`; rules crate `econ::price_level` |
 | Production | Each worker makes their trade's product from its inputs, by skill and mood | `town/Settlement.produce`, `exile/economy/defaults.json` professions |
 | Jobs by pay | A newcomer takes the trade that pays best at today's prices | `Settlement.pay`, `work/Wages` |
-| Shops | A working townsperson sells their product and buys their inputs, in lots, at the town's prices × mood × goodwill × hygiene | `world/TownShop`, `economy/ShopLots` |
+| Shops | A working townsperson sells their product (whatever the town's size) and buys their inputs, in lots, at the town's prices × mood × goodwill × hygiene, out of the town's stock: their own workroom's shelves, then the stores, then the books (§ Shop stock) | `world/TownShop`, `world/TownStock`, `economy/ShopLots` |
 | Market counter | Point at a tray to hear its price; beads on the counter buy it; hold a good to it to sell | `world/MarketStallBlock` (#1838) |
 | Export Post | Sells piped-in goods to the town | `world/TradePostBlockEntity` |
 | Town to town | Each day surplus goes down each link to a town short of it, at the midpoint price, under the realm's tolls, food and staples on the tab | `economy/trade/TownTrade`, `world/TownLinks` |
@@ -93,6 +93,26 @@ Each day the town takes each non-food good along its curve, as far as its stores
 share met of the goods they need and of the goods they want makes their content, worth `-12 × (1 - needs met) + 6 ×
 wants met` in mood, through `MoodModifiers` (which caps every outside offset at ±25 together). A cold town with no fuel
 is unhappy; a town that drinks well is a little cheerier, so its prices are a little kinder (`Mood.priceFactor`).
+
+## Shop stock
+
+Ian, 2026-12-11: "NPCs never have shops with stock." They didn't, because pricing a shop (and the market counter and the
+Export Post) first set every good of the town to what its stockpiles held, starting from nought. Generated towns keep
+their goods on the books (the daily step, or the database, makes them), so every shop was empty, and a linked town sent
+the loss up as players' trades. Now:
+
+- **The books are the stock.** `TownStock.refresh` only raises a good to what the town's stores hold, never lowers it: the
+  stores are the part of the stock a player can see, the rest sits in workshops and back rooms.
+- **A sale comes off the keeper's shelves first.** A worker's own workroom (`TownRooms.ownWorkrooms`, docs/houses.md §
+  Whose room) is their shop: sold goods leave its containers first, then the town's stores, and the rest are handed
+  over new from the workshop. Bought goods go onto those shelves, then into the stores, then into the workshop. A sale
+  never waits on a stockpile; a town with none still trades.
+- **What they make, they sell.** A keeper sells their own product however small the town; the tier gate still governs
+  what they buy in.
+- **Stock in trade.** A villager who becomes a townsperson brings four days of their trade's product
+  (`Settlement.bringStockInTrade`), so a new town's shops open with goods on the first day.
+- Ask a keeper *How's business?* and they say how their goods stand against what the town wants, whether the treasury can
+  pay for inputs, and whether the shop room is their own (docs/townsfolk-talk.md).
 
 ## Prices, and the shopkeeper's reserve
 

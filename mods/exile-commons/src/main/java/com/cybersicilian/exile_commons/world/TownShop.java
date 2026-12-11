@@ -129,11 +129,12 @@ public final class TownShop {
         double markup = markup(customer) * (who == null ? Mood.priceFactor(p.needs.mood()) : s.priceFactor(p, who));
         // Exact Change (Precision, #2141): this customer's prices round their way, never the shopkeeper's
         boolean exact = customer != null && com.cybersicilian.exile_core.skills.Precision.exactChange(customer);
-        TownStock.refresh(level, town.get());   // the market's stock is what the town's storage holds
+        TownStock.refresh(level, town.get());   // the stores count toward the stock; never below them (2026-12-11)
         if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup, exact);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job != null) {
-            offer(stall, s, job.product(), ShopLots.Side.SELLS, markup, exact);
+            // What they make they sell, whatever the town's size: a hamlet's smith still sells their ingots (2026-12-11).
+            offer(stall, s, job.product(), ShopLots.Side.SELLS, markup, exact, true);
             job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, markup, exact));
         }
         if (p.profession != null) professionWares(level, town.get(), p.profession, stall, markup, exact);   // the Scribe's words (#549)
@@ -151,7 +152,7 @@ public final class TownShop {
         if (p == null || closed(level, town, p)) return false;
         Settlement s = town.settlement;
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
-        if (job != null && (deals(s, job.product()) || job.inputs().keySet().stream().anyMatch(c -> deals(s, c)))) return true;
+        if (job != null && (deals(s, job.product(), true) || job.inputs().keySet().stream().anyMatch(c -> deals(s, c)))) return true;
         if (ProfessionWares.of(p.profession).isPresent()) return true;   // a trade with its own stock (#549)
         ResourceLocation id = p.isSpecialist() ? ResourceLocation.tryParse(p.specialist) : null;
         ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
@@ -189,8 +190,10 @@ public final class TownShop {
     }
 
     /**
-     * Sells out every lot the town's storage can't move right now: goods sold must be in it, goods bought must fit
-     * (#1002). A vanilla trade hands its goods over before {@link #settle} runs and can't be undone, so the
+     * Sells out every lot the town can't move right now: goods sold must be in its stock (on its shelves, in its stores
+     * or on its books, {@link TownStock#refresh}); goods bought always find room, on the keeper's shelves, in the stores
+     * or in the workshop (2026-12-11; until then a sale had to come out of a stockpile, so a town with its goods on the
+     * books sold nothing, #1002). A vanilla trade hands its goods over before {@link #settle} runs and can't be undone, so the
      * townsperson checks this each time the trade screen asks for the offers ({@code getOffers}), which it does just
      * before it fills the result slot; the shop's one-click trade ({@code Shop.trade}) then checks, hands over and
      * settles in the same tick, so storage can't change in between.
@@ -206,9 +209,8 @@ public final class TownShop {
     }
 
     private static boolean movable(ServerLevel level, SettlementData.Town town, ShopLots.Lot lot) {
-        if (lot.side() == ShopLots.Side.SELLS) return TownStock.take(level, town, lot.commodity(), lot.units(), true) == lot.units();
-        Item item = goods(lot.commodity()).orElse(null);
-        return item != null && TownStock.put(level, town, new ItemStack(item, lot.units()), true).isEmpty();
+        if (lot.side() == ShopLots.Side.SELLS) return town.settlement.market.stock(lot.commodity()) >= lot.units();
+        return goods(lot.commodity()).isPresent();
     }
 
     /**
@@ -338,15 +340,16 @@ public final class TownShop {
             s.market.addTreasury(-ware.copper()); // the town pays, so no coins are made
             town.get().rollWares(s.day);
             town.get().waresSold.merge(ware.key(), 1, Integer::sum);
-            stockBought(level, town.get(), offer);
+            stockBought(level, town.get(), person, offer);
         } else if (ware != null) {
             s.market.addTreasury(ware.copper()); // the coins go to the town, so none are made
             town.get().rollWares(s.day);
             town.get().waresSold.merge(ware.key(), 1, Integer::sum);
         } else {
-            // Goods move with the lot: out of the town's storage, or into it (#1002); check made sure they can.
-            if (lot.side() == ShopLots.Side.SELLS) TownStock.take(level, town.get(), lot.commodity(), lot.units(), false);
-            else goods(lot.commodity()).ifPresent(item -> TownStock.put(level, town.get(), new ItemStack(item, lot.units()), false));
+            // Goods move with the lot: off the keeper's shelves or out of the stores where they are there, else out of
+            // the workshop's books; bought goods onto the shelves, into the stores, else into the workshop (2026-12-11).
+            if (lot.side() == ShopLots.Side.SELLS) TownStock.sellFrom(level, town.get(), person, lot.commodity(), lot.units());
+            else goods(lot.commodity()).ifPresent(item -> TownStock.buyInto(level, town.get(), person, new ItemStack(item, lot.units())));
             ShopLots.apply(s.market, lot);
         }
         long worth = ware != null ? ware.copper() : lot.copper();
@@ -369,8 +372,8 @@ public final class TownShop {
     }
 
     /** What the trade bought goes into the town's storage; what doesn't fit is used up in the workshop. */
-    private static void stockBought(ServerLevel level, SettlementData.Town town, MerchantOffer offer) {
-        TownStock.put(level, town, offer.getItemCostA().itemStack().copy(), false);
+    private static void stockBought(ServerLevel level, SettlementData.Town town, UUID keeper, MerchantOffer offer) {
+        TownStock.buyInto(level, town, keeper, offer.getItemCostA().itemStack().copy());
     }
 
     /**
@@ -427,12 +430,22 @@ public final class TownShop {
 
     /** Whether a town this size trades in a commodity, and there is an item to trade. */
     private static boolean deals(Settlement s, String commodity) {
-        return DailyTick.goods.get(commodity).filter(c -> c.minTier().ordinal() <= s.tier.ordinal()).isPresent()
+        return deals(s, commodity, false);
+    }
+
+    /** As above; {@code own}, the keeper's own product, which they sell however small the town is. */
+    private static boolean deals(Settlement s, String commodity, boolean own) {
+        return DailyTick.goods.get(commodity).filter(c -> own || c.minTier().ordinal() <= s.tier.ordinal()).isPresent()
                 && goods(commodity).isPresent();
     }
 
     private static void offer(Stall stall, Settlement s, String commodity, ShopLots.Side side, double markup, boolean exact) {
-        if (!deals(s, commodity)) return;
+        offer(stall, s, commodity, side, markup, exact, false);
+    }
+
+    private static void offer(Stall stall, Settlement s, String commodity, ShopLots.Side side, double markup, boolean exact,
+                              boolean own) {
+        if (!deals(s, commodity, own)) return;
         Commodity c = DailyTick.goods.get(commodity).orElseThrow();
         Item item = goods(commodity).orElseThrow();
         int stack = item.getDefaultMaxStackSize();

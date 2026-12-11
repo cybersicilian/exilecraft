@@ -83,6 +83,8 @@ public final class SettlementData extends SavedData {
          * with its floor's box and whether it is a free bedroom. Not saved: the next ledger rebuilds it.
          */
         public volatile java.util.List<PlacedRoom> placedRooms = java.util.List.of();
+        /** Each worker's own workroom from the last room survey (TownRooms.ownWorkrooms): their shop's shelves. Not saved. */
+        public volatile java.util.Map<java.util.UUID, PlacedRoom> workrooms = java.util.Map.of();
 
         /**
          * A typed room's interior box ({@code min..max}), its type id, whether it is a bedroom nobody sleeps in, and

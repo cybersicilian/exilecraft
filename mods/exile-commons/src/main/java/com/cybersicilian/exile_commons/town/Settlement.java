@@ -271,6 +271,20 @@ public final class Settlement {
         }
     }
 
+    /** Days of their trade's work a townsperson brings with them when they join a town from the world. */
+    public static final double STOCK_IN_TRADE_DAYS = 4;
+
+    /**
+     * A worker who joins the books from the world (a villager becoming a townsperson, a settler) brings their stock in
+     * trade: {@link #STOCK_IN_TRADE_DAYS} days of their product, so their shop has goods on its first day rather than
+     * after their first full day's work (2026-12-11, "NPCs never have shops with stock").
+     */
+    public void bringStockInTrade(Townsperson p, CommodityRegistry goods, Map<String, Profession> professions) {
+        Profession job = p.profession == null ? null : professions.get(p.profession);
+        if (job == null || goods.get(job.product()).isEmpty()) return;
+        market.addStock(job.product(), Math.ceil(job.output() * STOCK_IN_TRADE_DAYS));
+    }
+
     /** The yield of a good from the land here this month. */
     public double yieldOf(CommodityRegistry goods, String good) {
         return goods.get(good).map(c -> SeasonYield.factor(c.seasonYield(), season)).orElse(1.0);

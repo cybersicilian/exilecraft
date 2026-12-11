@@ -58,9 +58,14 @@ final class TownTalk {
         }
         ResidentDefinition def = e.residentId().map(ResidentDefinitions::get).orElse(null);
         List<String> lines = def == null ? List.of() : def.dialogue().greet();
-        String key = lines.isEmpty() ? "exile_commons.talk.greet." + (1 + e.getRandom().nextInt(GREETINGS))
-                : lines.get(e.getRandom().nextInt(lines.size()));
-        say(player, e, Component.translatable(key));
+        if (lines.isEmpty()) {
+            // Their regard for you, their mood or the hour, else one of the old four (2026-12-11).
+            say(player, e, e.getRandom().nextInt(5) == 0
+                    ? Component.translatable("exile_commons.talk.greet." + (1 + e.getRandom().nextInt(GREETINGS)))
+                    : TownChatter.greeting(player.serverLevel(), e, player));
+            return;
+        }
+        say(player, e, Component.translatable(lines.get(e.getRandom().nextInt(lines.size()))));
     }
 
     /** Who has told whom what the town lacks today, as "person/player"; cleared when the day turns. */
