@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "tide:fish_finder",
+      "required": false
+    }
+  ]
+}

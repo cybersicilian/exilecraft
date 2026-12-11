@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "terra_curio:metal_detector",
+      "required": false
+    }
+  ]
+}

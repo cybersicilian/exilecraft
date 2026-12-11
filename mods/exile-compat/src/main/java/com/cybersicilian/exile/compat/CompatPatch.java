@@ -249,6 +249,11 @@ public enum CompatPatch {
      */
     TERRA_CURIO_DEMON_HEART("DemonHeartSlotGuardMixin", null, Mods.TERRA_CURIO),
     /**
+     * Terra Curio's info accessory overlay is superseded by Exile Core's HUD plate instrument rows
+     * ({@code terracurio.InfoHudOverlayMixin}, #2949).
+     */
+    TERRA_CURIO_INFO_HUD("InfoHudOverlayMixin", null, Mods.TERRA_CURIO),
+    /**
      * ParCool x Sable looks up ParCool's action methods by reflection once per class and name instead of on every action
      * tick, where each miss threw an exception: the largest allocator on the render thread, 4-8%
      * ({@code parcoolxsable.MethodLookupCacheMixin}, FPS pass of 1 Dec, #1333).

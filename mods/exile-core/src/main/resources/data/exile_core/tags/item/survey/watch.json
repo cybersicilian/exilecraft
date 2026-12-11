@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:clock",
-    { "id": "tide:pocket_watch", "required": false }
+    { "id": "tide:pocket_watch", "required": false },
+    { "id": "tide:fish_finder", "required": false }
   ]
 }

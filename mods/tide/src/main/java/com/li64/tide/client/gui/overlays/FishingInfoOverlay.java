@@ -34,8 +34,9 @@ public class FishingInfoOverlay {
 
         int i = 0;
         for (Map.Entry<ResourceLocation, Component> entry : CLIENT_INFO_DATA.entrySet()) {
-            if (!(entry.getValue().getContents() instanceof TranslatableContents)
-                    && BuiltInRegistries.ITEM.get(entry.getKey()).builtInRegistryHolder().is(GAUGED)) continue;
+            boolean hazardBand = entry.getValue().getContents() instanceof TranslatableContents tc
+                    && "item.tide.depth_meter.band".equals(tc.getKey());
+            if (!hazardBand && BuiltInRegistries.ITEM.get(entry.getKey()).builtInRegistryHolder().is(GAUGED)) continue;
             graphics.blit(
                     Tide.resource("textures/gui/info_icons/" + entry.getKey().getPath() + ".png"),
                     placement.isLeft()

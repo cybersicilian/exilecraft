@@ -375,7 +375,10 @@ public final class HudPlate {
         HudWing.Band b = new HudWing.Band(CrownLayout.rowY(h, i), CrownLayout.ROW_W, ease(row.id, r.fraction(), dt),
                 Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f));
         HudWing.band(g, w, h, left, b, r.glyph(), cell(r, breath), dx);
-        HudWing.label(g, w, h, left, b, name(row.id), labelAlpha(row.id, now));
+        net.minecraft.network.chat.Component label = r.detail() != null && !r.detail().isEmpty()
+                ? name(row.id).copy().append(" · ").append(r.detail())
+                : name(row.id);
+        HudWing.label(g, w, h, left, b, label, labelAlpha(row.id, now));
         if (r.signal() == HudGauge.Signal.READY) {
             int y = b.top() + CrownLayout.BAND_H / 2, inner = CrownLayout.outer(h, y) - CrownLayout.ROW_W - 3;
             int[] s = CrownLayout.span(w, left, inner, inner + 1);

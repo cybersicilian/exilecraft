@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "terra_curio:stopwatch",
+      "required": false
+    }
+  ]
+}
