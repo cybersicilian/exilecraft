@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "parent": "exile_frontier:warden/route_sift",
+  "display": {
+    "icon": {
+      "id": "the_sift:siftite_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.route_siftite"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.route_siftite.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/siftite",
+          "exile_frontier:warden/charoite"
+        ],
+        "any": true
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

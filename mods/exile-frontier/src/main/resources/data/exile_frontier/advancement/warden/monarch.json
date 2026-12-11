@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "parent": "exile_frontier:warden/sculkflower",
+  "display": {
+    "icon": {
+      "id": "the_sift:soul_block"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.monarch"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.monarch.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "the_sift:monarch",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/route_utherium",
+  "display": {
+    "icon": {
+      "id": "undergarden:forgotten_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_catacombs"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_catacombs.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/forgotten_guardian",
+          "exile_frontier:slag_regent/forgotten_ingot"
+        ],
+        "any": true
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_froststeel"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

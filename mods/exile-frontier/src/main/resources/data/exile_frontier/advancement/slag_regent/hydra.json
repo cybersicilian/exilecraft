@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/minoshroom",
+  "display": {
+    "icon": {
+      "id": "twilightforest:hydra_trophy"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.hydra"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.hydra.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "twilightforest:hydra",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

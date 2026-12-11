@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/tf_lich",
+  "display": {
+    "icon": {
+      "id": "twilightforest:knightmetal_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.knightmetal"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.knightmetal.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "twilightforest:knightmetal_ingot",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

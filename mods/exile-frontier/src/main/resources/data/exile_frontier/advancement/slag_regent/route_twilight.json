@@ -5,7 +5,7 @@
       "modid": "twilightforest"
     }
   ],
-  "parent": "exile_frontier:slag_regent/route_froststeel",
+  "parent": "exile_frontier:slag_regent/route_scorch",
   "display": {
     "icon": {
       "id": "twilightforest:twilight_oak_sapling"

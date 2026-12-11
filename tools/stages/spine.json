@@ -1244,6 +1244,36 @@
     ]
    },
    {
+    "id": "cloggrum",
+    "title": "Cloggrum, the Undergarden's iron",
+    "ways": [
+     {
+      "ref": "foundry_keeper/cloggrum"
+     }
+    ]
+   },
+   {
+    "id": "utherium",
+    "title": "Utherium against the rot",
+    "ways": [
+     {
+      "ref": "foundry_keeper/utherium"
+     }
+    ]
+   },
+   {
+    "id": "catacombs",
+    "title": "The catacombs: the Forgotten Guardian",
+    "ways": [
+     {
+      "ref": "slag_regent/forgotten_guardian"
+     },
+     {
+      "ref": "slag_regent/forgotten_ingot"
+     }
+    ]
+   },
+   {
     "id": "nether",
     "title": "Into the Nether",
     "ways": [
@@ -1290,10 +1320,16 @@
    },
    {
     "id": "cobalt",
-    "title": "Cobalt",
+    "title": "A fight metal: cobalt, knightmetal or fiery",
     "ways": [
      {
       "ref": "slag_regent/cobalt"
+     },
+     {
+      "ref": "slag_regent/knightmetal"
+     },
+     {
+      "ref": "slag_regent/fiery"
      }
     ]
    },
@@ -1351,6 +1387,33 @@
     "ways": [
      {
       "ref": "slag_regent/twilight"
+     }
+    ]
+   },
+   {
+    "id": "tw_metals",
+    "title": "Ironwood and steeleaf",
+    "ways": [
+     {
+      "ref": "slag_regent/ironwood"
+     }
+    ]
+   },
+   {
+    "id": "naga",
+    "title": "The Naga falls",
+    "ways": [
+     {
+      "ref": "slag_regent/naga"
+     }
+    ]
+   },
+   {
+    "id": "lich",
+    "title": "The Twilight Lich falls",
+    "ways": [
+     {
+      "ref": "slag_regent/tf_lich"
      }
     ]
    },
@@ -1600,6 +1663,27 @@
     ]
    },
    {
+    "id": "sift",
+    "title": "Sing the Sift open",
+    "ways": [
+     {
+      "ref": "warden/sift"
+     }
+    ]
+   },
+   {
+    "id": "siftite",
+    "title": "Siftite, charoite and your own rift",
+    "ways": [
+     {
+      "ref": "warden/siftite"
+     },
+     {
+      "ref": "warden/charoite"
+     }
+    ]
+   },
+   {
     "id": "shelf",
     "title": "Shelves that listen",
     "ways": [
@@ -1635,6 +1719,15 @@
     "ways": [
      {
       "ref": "warden/warden_falls"
+     }
+    ]
+   },
+   {
+    "id": "far_zones",
+    "title": "The Twilight's far zones",
+    "ways": [
+     {
+      "ref": "warden/snow_queen"
      }
     ]
    },

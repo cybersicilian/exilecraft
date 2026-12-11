@@ -264,6 +264,23 @@ def core_route_locks(tabs, spine):
     return out
 
 
+WORLDS_DOC = os.path.join(ROOT, "docs", "progression", "worlds.md")
+
+
+def worlds_doc(worlds, spine):
+    """docs/progression/worlds.md: why each other world is in the pack, from extras.json's worlds."""
+    titles = {f"{a}/{st['id']}": st["title"] for a, sts in spine.items() for st in sts}
+    out = ["# The other worlds, and why each is here", "",
+           "Written by `tools/stages/build.py` from `tools/stages/extras.json` (`worlds`); edit that, not this page. "
+           "Each world has a job no other part of the pack does, gives materials with one job each, and feeds "
+           "something outside itself (Ian, 2026-12-10: weave their content in and justify it).", ""]
+    for w in worlds:
+        out += [f"## {w['name']} (Act {w['acts']})", "", f"**Way in.** {w['gate']}", "", f"**Why.** {w['why']}", "",
+                "**Gives**", ""] + [f"- {g}" for g in w["gives"]] + ["", "**Feeds**", ""] + [f"- {g}" for g in w["feeds"]]
+        out += ["", "**On the core route:** " + ", ".join(f"Act {k.split('/')[0]} {titles.get(k, k)}" for k in w["core"]), ""]
+    return "\n".join(out)
+
+
 def build():
     tabs = load_tabs()
     extras = json.load(open(os.path.join(HERE, "extras.json"), encoding="utf-8"))
@@ -337,6 +354,7 @@ def build():
                 st["locks"] = l["items"]
     for l in locks:
         del l["key"]
+    files[WORLDS_DOC] = worlds_doc(extras.get("worlds", []), spine["acts"])
     graph_text = json.dumps(graph, indent=1, ensure_ascii=False)
     files[os.path.join(OUT, "graph.json")] = graph_text + "\n"
     page = open(os.path.join(HERE, "flowchart.html"), encoding="utf-8").read()

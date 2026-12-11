@@ -41,10 +41,13 @@
           "exile_frontier:warden/route_echo",
           "exile_frontier:warden/route_soundproof",
           "exile_frontier:warden/route_eldritch",
+          "exile_frontier:warden/route_sift",
+          "exile_frontier:warden/route_siftite",
           "exile_frontier:warden/route_shelf",
           "exile_frontier:warden/route_radar",
           "exile_frontier:warden/route_bell",
           "exile_frontier:warden/route_warden",
+          "exile_frontier:warden/route_far_zones",
           "exile_frontier:warden/route_delver"
         ],
         "any": false
