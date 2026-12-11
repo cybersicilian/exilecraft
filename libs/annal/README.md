@@ -26,6 +26,7 @@ A crate imports only tiers at or below its own. `python3 tools/deps_check.py` ch
 | `annal-lorelog` | T2 | Lorelog: a Datalog over the record with as-of, why and three-valued answers; standing aggregates by deltas |
 | `annal-archive` | T2 | Era digests, compaction into cold segments, and archives with fixity, schema, encoding and decoders |
 | `annal-std-deeds` | T4 | Deeds taken once through an outbox, recorded with actor and place; fame |
+| `annal-std-building` | T4 | A place's works laid step by step from its stores, planned by want, stalled by shortage, caught up exactly (town growth away, #3353) |
 | `annal-gm` | T7 | The tabletop adapter: advance, deeds, beliefs, fame, vault export and import |
 | `annal-std-conflict` | T4 | Campaigns: muster, march along the region graph, battle, supply and exhaustion |
 | `annal-std-sifting` | T4 | Story sifting: patterns matched incrementally as rows arrive; temperament presets |

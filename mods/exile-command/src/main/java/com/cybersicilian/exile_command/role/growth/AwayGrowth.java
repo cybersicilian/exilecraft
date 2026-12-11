@@ -32,14 +32,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * from the town's stores. A block the stores don't have stops the catch-up for that work, and the menders carry on
  * from there as they always do, so nothing is ever raised free and nothing is lost. A player who comes back finds the
  * new house standing, or half up in its scaffolding, and the stockpile lighter by what it cost.
+ *
+ * <p>The rules are the simulation layer's: Annal's building pack ({@code libs/annal/crates/annal-std-building}) holds
+ * them, and these books run the same ones (works in the order chosen, one item a step, a short item stalls only its own
+ * work) until the game can ask the Annal daemon, which then decides away growth and leaves this class only applying it
+ * on load (#3353).
  */
 final class AwayGrowth {
     /** How often an unloaded town's builders are paid their steps, and how many (ticks; steps). */
     static final int AWAY_EVERY = 1200, STEPS_PER_MINUTE = 48;
     /** How often an unloaded town chooses (ticks). */
     static final int CHOOSE_EVERY = 6000;
-    /** The most steps a town can be owed: about a day and a half of building. */
-    static final int OWED_CAP = 4096;
+    /** The most steps a town can be owed: seven days of building, Annal's fine window (decision 12). The stores bound it
+     *  long before that, and the catch-up spends it {@link #PER_PASS} steps at a time. */
+    static final int OWED_CAP = STEPS_PER_MINUTE * 60 * 24 * 7;
     /** Steps set in the world per catch-up pass, so a town coming back into sight never hitches the server. */
     static final int PER_PASS = 96;
 
