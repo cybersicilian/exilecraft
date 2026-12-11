@@ -312,7 +312,8 @@ final class Carve {
         return treeMod(s) && BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("rooty");
     }
 
-    private static boolean treeMod(BlockState s) {
+    /** A block of Dynamic Trees or one of its add-ons (their namespaces start dynamictrees or dt). */
+    static boolean treeMod(BlockState s) {
         String ns = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace();
         return ns.startsWith("dynamictrees") || ns.startsWith("dt");
     }

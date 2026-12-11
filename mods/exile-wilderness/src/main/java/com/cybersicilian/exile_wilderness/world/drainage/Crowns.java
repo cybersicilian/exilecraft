@@ -15,6 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * generation sets no neighbour updates, so a leaf keeps the distance it had beside a log that is gone and would never
  * decay. Each one near the felled wood is marked as far from any log and ticked; its tick reads the logs that remain,
  * so the leaves of a tree still standing beside the stream come back at once and only the orphaned crown decays.
+ * Dynamic Trees' leaves are only ticked: their distance is their hydration, read by the leaves' cell kit, and a kit
+ * may hold fewer steps than vanilla's seven (DT Terralith's poplar holds four, so 7 crashed the tick, 2026-12-11).
+ * Their tick solves the hydration afresh from the branches still standing, so an orphaned crown falls all the same.
  */
 final class Crowns {
     /** How far a branch may reach from the trunk it grew on, on each horizontal axis. */
@@ -92,7 +95,9 @@ final class Crowns {
                     BlockState s = level.getBlockState(m.set(n));
                     if (s.getBlock() instanceof LeavesBlock && s.hasProperty(LeavesBlock.DISTANCE)
                             && !s.getValue(LeavesBlock.PERSISTENT)) {
-                        level.setBlock(m, s.setValue(LeavesBlock.DISTANCE, LeavesBlock.DECAY_DISTANCE), 2);
+                        if (!Carve.treeMod(s)) {
+                            level.setBlock(m, s.setValue(LeavesBlock.DISTANCE, LeavesBlock.DECAY_DISTANCE), 2);
+                        }
                         level.scheduleTick(m, s.getBlock(), 1 + step);
                         next.enqueue(n);
                     }
