@@ -142,8 +142,11 @@ final class RealmPages {
         };
     }
 
-    /** Names as the page writes them: characters by their own names, houses styled, titles in their people's words. */
-    private static final class Names {
+    /**
+     * Names as the page writes them: characters by their own names, houses styled, titles in their people's words. The
+     * atlas's realms are named by it too ({@link RealmMap}).
+     */
+    static final class Names {
         private final Index ix;
         private final Map<String, String> characters = new HashMap<>();
         private final Map<String, String> companies = new HashMap<>();

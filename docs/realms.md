@@ -472,6 +472,11 @@ JUnit before anything touches the world.
    same events. [#1419](https://github.com/cybersicilian/exilecraft/issues/1419)
 2. **Irregular regions and the holdings tree** in the world (R1): `Regions` variance, Holdings saved data, banners,
    boundary stones, atlas borders, the Ledger page. [#1420](https://github.com/cybersicilian/exilecraft/issues/1420)
+   Built: irregular regions (8a8f658a), the Ledger's Realm page (#2318), the realms' arms on toll posts (#1914), and
+   (2026-12-10, written, not compiled) the realms on the open atlas: Legends `realm/RealmMap` answers the atlas's ask
+   with which realm holds each cell in view, and `realm/client/RealmMapLayer` washes each realm's land in its arms'
+   colour, inks its border a chunk wide and marks its seat with a banner named for the realm and its house. Left:
+   banners on seat halls, boundary stones on the roads, a Holdings page on the Census Board.
 3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) Built:
    the four peoples are data (`legends/realm/peoples/`), `/legends realm` shows who holds the land you stand on.
 4. **Trade commodities and town trade** (R3), then laws and mandates (R2). [#1422](https://github.com/cybersicilian/exilecraft/issues/1422)

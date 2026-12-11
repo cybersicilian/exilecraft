@@ -1,18 +1,23 @@
 package com.cybersicilian.exile_legends.realm;
 
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
+import com.cybersicilian.exile_legends.realm.client.RealmMapLayer;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * The realms' history at a new world's creation (docs/realms.md R3, #1421), its seasons in play (R4, #1423), and its
- * law on the roads between towns (R3, {@link RealmTrade}) and over them ({@link RealmCourts}).
+ * law on the roads between towns (R3, {@link RealmTrade}) and over them ({@link RealmCourts}), and the realms' borders
+ * on the atlas (R1, {@link RealmMap}).
  */
 public final class RealmInit {
     private RealmInit() {}
 
-    public static void init() {
+    public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RealmPeoples.INSTANCE));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> RealmCommand.register(e.getDispatcher()));
         WorldPrep.beforeSpawn(RealmHistory::beforeSpawn);
@@ -24,5 +29,7 @@ public final class RealmInit {
         RealmRoads.init();    // a realm's towns joined by roads to its capitals (Ian, 2026-12-03)
         RealmCourts.init();   // the courts over each town, for the law's warrants (docs/crime/realm.md)
         RealmPages.init();    // the Ledger's Realm page (#2318)
+        RealmMap.init(modBus);    // the realms' borders and seats on the atlas (#1420)
+        if (FMLEnvironment.dist == Dist.CLIENT) RealmMapLayer.register();
     }
 }
