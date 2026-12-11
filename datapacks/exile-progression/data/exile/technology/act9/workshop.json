@@ -1,0 +1,21 @@
+{
+  "_comment": "Act 9 workshop (#1145): its 2 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act8/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:orbit_kit"
+    },
+    {
+      "item": "exile_core:seal_kit"
+    }
+  ],
+  "count": 91,
+  "time": 45,
+  "unlocks": [
+    "exile_core:lumen_lens",
+    "minetorio:spidertron_remote"
+  ],
+  "order": 927
+}

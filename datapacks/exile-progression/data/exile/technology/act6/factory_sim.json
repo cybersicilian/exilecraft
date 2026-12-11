@@ -1,0 +1,34 @@
+{
+  "_comment": "Act 6 factory-sim (#1145): its 15 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act5/factory_sim"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:echo_kit"
+    },
+    {
+      "item": "exile_core:foundry_kit"
+    }
+  ],
+  "count": 64,
+  "time": 30,
+  "unlocks": [
+    "manifold:container",
+    "minetorio:blueprint",
+    "minetorio:blueprint_book",
+    "minetorio:construction_robot",
+    "minetorio:copy_paste_tool",
+    "minetorio:cut_paste_tool",
+    "minetorio:deconstruction_planner",
+    "minetorio:distractor_capsule",
+    "minetorio:laser_turret",
+    "minetorio:logistic_robot",
+    "minetorio:roboport",
+    "satiscraftory:biomass_burner",
+    "satiscraftory:miner_mk1",
+    "satiscraftory:power_pole_mk1",
+    "satiscraftory:power_tower"
+  ],
+  "order": 610
+}

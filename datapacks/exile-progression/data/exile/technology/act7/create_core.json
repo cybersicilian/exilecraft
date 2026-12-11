@@ -1,0 +1,22 @@
+{
+  "_comment": "Act 7 create-core (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act6/create_core"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:star_kit"
+    },
+    {
+      "item": "exile_core:echo_kit"
+    }
+  ],
+  "count": 71,
+  "time": 35,
+  "unlocks": [
+    "create_connected:fan_purifying_catalyst",
+    "create_connected:fan_withering_catalyst",
+    "exile_core:beam_face"
+  ],
+  "order": 704
+}

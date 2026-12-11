@@ -1,0 +1,20 @@
+{
+  "_comment": "Act 4 twilight (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 41,
+  "time": 20,
+  "unlocks": [
+    "twilightforest:mason_jar",
+    "twilightforest:mystic_crown",
+    "twilightforest:raw_ironwood"
+  ],
+  "order": 423
+}

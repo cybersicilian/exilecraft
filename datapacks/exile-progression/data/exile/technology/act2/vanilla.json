@@ -1,0 +1,26 @@
+{
+  "_comment": "Act 2 vanilla (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act1/vanilla"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:shardglass_kit"
+    },
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 22,
+  "time": 10,
+  "unlocks": [
+    "minecraft:bell",
+    "minecraft:clock",
+    "minecraft:conduit",
+    "minecraft:light_weighted_pressure_plate",
+    "minecraft:powered_rail",
+    "minecraft:spyglass",
+    "minecraft:tinted_glass"
+  ],
+  "order": 224
+}

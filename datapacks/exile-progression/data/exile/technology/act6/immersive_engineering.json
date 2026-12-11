@@ -1,0 +1,39 @@
+{
+  "_comment": "Act 6 immersive-engineering (#1145): its 20 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act4/immersive_engineering"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:echo_kit"
+    },
+    {
+      "item": "exile_core:foundry_kit"
+    }
+  ],
+  "count": 65,
+  "time": 30,
+  "unlocks": [
+    "immersiveengineering:bucket_wheel",
+    "immersiveengineering:component_iron",
+    "immersiveengineering:component_steel",
+    "immersiveengineering:coresample",
+    "immersiveengineering:excavator",
+    "immersiveengineering:heavy_engineering",
+    "immersiveengineering:light_engineering",
+    "immersiveengineering:radiator",
+    "immersiveengineering:rs_engineering",
+    "immersiveengineering:sample_drill",
+    "immersiveengineering:slab_steel_scaffolding_grate_top",
+    "immersiveengineering:slab_steel_scaffolding_standard",
+    "immersiveengineering:slab_steel_scaffolding_wooden_top",
+    "immersiveengineering:stairs_steel_scaffolding_grate_top",
+    "immersiveengineering:stairs_steel_scaffolding_standard",
+    "immersiveengineering:stairs_steel_scaffolding_wooden_top",
+    "immersiveengineering:steel_scaffolding_grate_top",
+    "immersiveengineering:steel_scaffolding_standard",
+    "immersiveengineering:steel_scaffolding_wooden_top",
+    "immersiveengineering:survey_tools"
+  ],
+  "order": 616
+}

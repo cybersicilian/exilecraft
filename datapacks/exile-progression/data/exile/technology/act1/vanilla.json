@@ -1,0 +1,40 @@
+{
+  "_comment": "Act 1 vanilla (#1145): its 26 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 17,
+  "time": 5,
+  "unlocks": [
+    "exile_core:brass_compass",
+    "exile_core:survey_chain",
+    "minecraft:activator_rail",
+    "minecraft:bucket",
+    "minecraft:chain",
+    "minecraft:chest_minecart",
+    "minecraft:detector_rail",
+    "minecraft:heavy_weighted_pressure_plate",
+    "minecraft:hopper",
+    "minecraft:iron_bars",
+    "minecraft:iron_door",
+    "minecraft:iron_trapdoor",
+    "minecraft:lantern",
+    "minecraft:minecart",
+    "minecraft:rail",
+    "minecraft:redstone",
+    "minecraft:redstone_block",
+    "minecraft:redstone_torch",
+    "minecraft:redstone_wall_torch",
+    "minecraft:redstone_wire",
+    "minecraft:repeater",
+    "minecraft:slime_block",
+    "minecraft:target",
+    "minecraft:tnt",
+    "minecraft:tnt_minecart",
+    "minecraft:tripwire_hook"
+  ],
+  "order": 124
+}

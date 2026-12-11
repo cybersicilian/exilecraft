@@ -1,0 +1,31 @@
+{
+  "_comment": "Act 4 workshop (#1145): its 12 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 43,
+  "time": 20,
+  "unlocks": [
+    "alexscaves:drain",
+    "alexscaves:floater",
+    "clay:horse/soul_sand",
+    "create_enchantment_industry:blaze_enchanter",
+    "exile_core:hardened_conduit_facade",
+    "exile_core:magma_bomb",
+    "exile_core:steel_lock",
+    "exile_core:transparent_hardened_conduit_facade",
+    "immersive_weathering:steel_wool",
+    "irons_spellbooks:brazier_soul",
+    "tconstruct:necrotic_bone_armor_stand",
+    "tconstruct:nether_grout"
+  ],
+  "order": 427
+}

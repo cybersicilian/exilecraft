@@ -1,0 +1,77 @@
+{
+  "_comment": "Act 9 research kit (#1145), written by tools/progression/generators/research/gen_research.py. Regolith brought down from orbit on titanium alloy, read by an engineering processor: the satellite's job (factory-sim.md).",
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "rocketnautics:titanium_alloy_sheet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "exile_core:orbit_kit"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "item": "rocketnautics:lunar_regolith"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "item": "ae2:engineering_processor"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "exile_core:incomplete_research_kit"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rocketnautics"
+    }
+  ]
+}

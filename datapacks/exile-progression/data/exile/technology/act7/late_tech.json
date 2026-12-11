@@ -1,0 +1,48 @@
+{
+  "_comment": "Act 7 late-tech (#1145): its 31 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:star_kit"
+    },
+    {
+      "item": "exile_core:echo_kit"
+    }
+  ],
+  "count": 78,
+  "time": 35,
+  "unlocks": [
+    "cyberspace:bounding_acid",
+    "cyberspace:graphene_coated_iron_ingot",
+    "cyberspace:graphene_mesh",
+    "cyberspace:graphite_fiber",
+    "cyberspace:mobile_terminal",
+    "cyberspace:platform_block",
+    "cyberspace:platform_block_slab",
+    "cyberspace:platform_block_stairs",
+    "cyberspace:platform_block_wall",
+    "cyberspace:platform_caution_block",
+    "cyberspace:polymer_blend",
+    "cyberspace:quantum_core",
+    "cyberspace:synthetic_capsule",
+    "cyberspace:terminal",
+    "cyberspace:virtual_machine_casing",
+    "cyberspace:virtual_machine_core",
+    "cyberspace:wrench",
+    "oritech:assembler_block",
+    "oritech:centrifuge_block",
+    "oritech:cooler_block",
+    "oritech:foundry_block",
+    "oritech:fragment_forge_block",
+    "oritech:laser_arm_block",
+    "oritech:laser_mirror",
+    "oritech:machine_core_1",
+    "oritech:machine_core_2",
+    "oritech:machine_core_3",
+    "oritech:powered_furnace_block",
+    "oritech:pulverizer_block",
+    "oritech:pump_block",
+    "oritech:refinery_block"
+  ],
+  "order": 717
+}

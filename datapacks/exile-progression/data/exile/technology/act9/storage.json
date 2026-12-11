@@ -1,0 +1,22 @@
+{
+  "_comment": "Act 9 storage (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act7/storage"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:orbit_kit"
+    },
+    {
+      "item": "exile_core:seal_kit"
+    }
+  ],
+  "count": 91,
+  "time": 45,
+  "unlocks": [
+    "exile_core:factory_controller",
+    "exile_core:factory_port",
+    "merequester:wireless_requester_terminal"
+  ],
+  "order": 922
+}

@@ -1,0 +1,35 @@
+{
+  "_comment": "Act 3 food (#1145): its 16 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/food"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 34,
+  "time": 15,
+  "unlocks": [
+    "culturaldelights:avocado_crate",
+    "culturaldelights:eggplant_crate",
+    "culturaldelights:white_eggplant_crate",
+    "delightfulcreators:mechanical_cutter",
+    "exile_core:breadfruit_seed",
+    "exile_core:candlenut_seed",
+    "exile_core:grapefruit_seed",
+    "exile_core:guava_seed",
+    "exile_core:jackfruit_seed",
+    "exile_core:lime_seed",
+    "exile_core:nutmeg_seed",
+    "exile_core:papaya_seed",
+    "exile_core:rambutan_seed",
+    "exile_core:soursop_seed",
+    "exile_core:starfruit_seed",
+    "exile_core:tamarind_seed"
+  ],
+  "order": 312
+}

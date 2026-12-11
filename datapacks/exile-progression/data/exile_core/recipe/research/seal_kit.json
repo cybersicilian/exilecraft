@@ -1,0 +1,73 @@
+{
+  "_comment": "Act 8 research kit (#1145), written by tools/progression/generators/research/gen_research.py. An eye of ender sealed under a logic processor: Act 8's eyes and network strands, pressed into one seal.",
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:sturdy_sheet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "exile_core:seal_kit"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "item": "minecraft:ender_eye"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "item": "ae2:logic_processor"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "exile_core:incomplete_research_kit"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

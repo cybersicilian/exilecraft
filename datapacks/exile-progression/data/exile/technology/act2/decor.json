@@ -1,0 +1,27 @@
+{
+  "_comment": "Act 2 decor (#1145): its 8 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act1/decor"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:shardglass_kit"
+    },
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 22,
+  "time": 10,
+  "unlocks": [
+    "chipped:alchemy_bench",
+    "chiselsandbits:chiseled_printer",
+    "dustydecorations:camera",
+    "dustydecorations:camera_quadropod",
+    "dustydecorations:glass_buoy",
+    "dustydecorations:vintage_cash_register",
+    "mcwholidays:couple_bells",
+    "mcwholidays:single_bell"
+  ],
+  "order": 206
+}

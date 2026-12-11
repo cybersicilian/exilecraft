@@ -1,0 +1,24 @@
+{
+  "_comment": "Act 3 create-core (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/create_core"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 32,
+  "time": 15,
+  "unlocks": [
+    "create:item_vault",
+    "create:pulse_timer",
+    "create_connected:fan_resonance_catalyst",
+    "create_connected:item_silo",
+    "exile_core:drive_pulley"
+  ],
+  "order": 304
+}

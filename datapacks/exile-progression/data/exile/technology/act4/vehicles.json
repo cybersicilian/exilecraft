@@ -1,0 +1,49 @@
+{
+  "_comment": "Act 4 vehicles (#1145): its 30 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/vehicles"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 48,
+  "time": 20,
+  "unlocks": [
+    "aeronautics:adjustable_burner",
+    "aeroworks:mechanical_servo",
+    "aeroworks:stepper_servo",
+    "create_hypertube:redstone_detector_tube_attachment",
+    "create_hypertube:tube_scanner_attachment",
+    "createbigcannons:cannon_builder",
+    "createbigcannons:cannon_welder",
+    "createbigcannons:drop_mortar_shell",
+    "createbigcannons:quickfiring_mechanism",
+    "createpropulsion:copycat_wing",
+    "createpropulsion:copycat_wing_12",
+    "createpropulsion:copycat_wing_8",
+    "createpropulsion:hush_kit",
+    "createpropulsion:lidar",
+    "createpropulsion:redstone_converter",
+    "createpropulsion:solid_fuel_thruster",
+    "createpropulsion:symmetric_copycat_wing",
+    "createpropulsion:symmetric_copycat_wing_12",
+    "createpropulsion:symmetric_copycat_wing_8",
+    "offroad:borehead_bearing",
+    "offroad:rockcutting_wheel",
+    "simulated:directional_linked_receiver",
+    "simulated:laser_pointer",
+    "simulated:laser_sensor",
+    "simulated:linked_typewriter",
+    "simulated:modulating_linked_receiver",
+    "simulated:optical_sensor",
+    "simulated:redstone_accumulator",
+    "simulated:redstone_inductor",
+    "simulated:redstone_magnet"
+  ],
+  "order": 425
+}

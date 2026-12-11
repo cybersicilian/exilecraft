@@ -1,0 +1,22 @@
+{
+  "_comment": "Act 8 create-core (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act7/create_core"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:seal_kit"
+    },
+    {
+      "item": "exile_core:star_kit"
+    }
+  ],
+  "count": 81,
+  "time": 40,
+  "unlocks": [
+    "create:factory_gauge",
+    "create:redstone_requester",
+    "create_connected:fan_ending_catalyst_dragon_head"
+  ],
+  "order": 804
+}

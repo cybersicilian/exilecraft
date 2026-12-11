@@ -101,6 +101,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
         com.cybersicilian.exile_core.bossfight.BossFights.init(modBus);   // respawn waits and wipes in boss fights
         com.cybersicilian.exile_core.scene.Scenes.init(modBus);
+        com.cybersicilian.exile_core.research.ResearchKits.init(modBus);   // one research kit per act, for Manifold's lab (#1145)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.Cinematics.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(container);

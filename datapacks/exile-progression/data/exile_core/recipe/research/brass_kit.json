@@ -1,0 +1,69 @@
+{
+  "_comment": "Act 1 research kit (#1145), written by tools/progression/generators/research/gen_research.py. Brass is Create's precision tier: a fitting with a gear (motion) and redstone (signal), pressed shut. Press and deployer are Act 1.",
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:brass_sheet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "exile_core:brass_kit"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "item": "create:cogwheel"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "item": "minecraft:redstone"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "exile_core:incomplete_research_kit"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

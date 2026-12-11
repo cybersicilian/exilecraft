@@ -192,7 +192,14 @@ Each phase is an issue under the epic #1139; done means the check in the issue p
    `research/ManifoldTechnologies` (MineTorio's format from `data/<ns>/technology/`, MineTorio's own namespace
    skipped), `ManifoldResearch` (one world-wide queue and kit bank, saved with the overworld, `/manifold research`),
    and exile-compat's `ManifoldResearchUnlocks` (unlocks become world-wide learned patterns, `Patterns.learnWorld`).
-   Still to do: the eight act kits and their line recipes, the pack's technology files, the lab's own art and recipe,
-   and a Ledger research page.*
+   The pack's half landed the same day (uncompiled, not booted): the lab's item edge (`LabItemHandler`: a Create
+   funnel or chute feeds it, since lanes are cut and containers are Act 6) and its Act 1 recipe; the eight kits
+   (`exile_core:<brass|shardglass|gearwork|foundry|echo|star|seal|orbit>_kit`, `research/ResearchKits`), each made
+   only by Create sequenced assembly; 78 technologies, one per act and ledger family
+   (`data/exile/technology/act<N>/<family>.json`: the family's bench-made items of that act become patterns, a unit
+   costs the act's kit and the one before); all written by `tools/progression/generators/research/gen_research.py`
+   from `research.json`; and exile-compat's `ManifoldResearchGameTest` (kits through the lab's edge finish a
+   technology and the world learns its pattern; `-PwithManifold`, written, not run). Still to do: the kits' and the
+   lab's own art, a Ledger research page, and the act's last big-batch research (design call 1).*
 7. **Flywheel visuals** for lanes, items on lanes and miners (#1147). *Compile wiring done (Flywheel from
    Create's jar-in-jar, as `exile-compat` does); no visuals yet.*

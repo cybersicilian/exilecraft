@@ -1,0 +1,45 @@
+{
+  "_comment": "Act 3 create-power (#1145): its 26 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act1/create_power"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 37,
+  "time": 15,
+  "unlocks": [
+    "createaddition:capacitor",
+    "createaddition:copper_spool",
+    "createaddition:digital_adapter",
+    "createaddition:modular_accumulator",
+    "createaddition:portable_energy_interface",
+    "createaddition:spool",
+    "createdieselgenerators:bulk_fermenter",
+    "createdieselgenerators:burner",
+    "exile_core:electric_heater",
+    "exile_core:electrolysis_cell",
+    "light_bulb_addon_create_crafts_and__addions:alarm_lamp",
+    "light_bulb_addon_create_crafts_and__addions:burnt_fuse",
+    "light_bulb_addon_create_crafts_and__addions:din_rail",
+    "light_bulb_addon_create_crafts_and__addions:distribution_box",
+    "light_bulb_addon_create_crafts_and__addions:electric_fence",
+    "light_bulb_addon_create_crafts_and__addions:emergency_stop",
+    "light_bulb_addon_create_crafts_and__addions:fence_energizer",
+    "light_bulb_addon_create_crafts_and__addions:flow_meter",
+    "light_bulb_addon_create_crafts_and__addions:fuse_box",
+    "light_bulb_addon_create_crafts_and__addions:industrial_lamp",
+    "light_bulb_addon_create_crafts_and__addions:light_bulb",
+    "light_bulb_addon_create_crafts_and__addions:main_switch",
+    "light_bulb_addon_create_crafts_and__addions:pole_lightning_rod",
+    "light_bulb_addon_create_crafts_and__addions:room_lamp",
+    "light_bulb_addon_create_crafts_and__addions:terminal_strip",
+    "light_bulb_addon_create_crafts_and__addions:warning_beacon"
+  ],
+  "order": 305
+}

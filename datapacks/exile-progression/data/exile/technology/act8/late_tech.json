@@ -1,0 +1,46 @@
+{
+  "_comment": "Act 8 late-tech (#1145): its 27 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act7/late_tech"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:seal_kit"
+    },
+    {
+      "item": "exile_core:star_kit"
+    }
+  ],
+  "count": 87,
+  "time": 40,
+  "unlocks": [
+    "celestech:advanced_analysis_chip",
+    "celestech:auto_aim_chip",
+    "celestech:auto_scanner_chip",
+    "celestech:basic_analysis_chip",
+    "celestech:cadence_chip_1",
+    "celestech:cooling_chip_1",
+    "celestech:fast_crane_chip",
+    "celestech:fleet_chip_1",
+    "celestech:folding_solar_charger",
+    "celestech:gas_centrifuge",
+    "celestech:hold_chip_1",
+    "celestech:implant",
+    "celestech:insulation_chip",
+    "celestech:machine_structure_1",
+    "celestech:machine_structure_2",
+    "celestech:mob_tracking_chip",
+    "celestech:network_chip_1",
+    "celestech:rapid_repair_chip_1",
+    "celestech:recycling_chip_1",
+    "celestech:slow_burn_chip_1",
+    "celestech:stability_chip_1",
+    "celestech:weather_shield_chip",
+    "exile_core:geiger_counter",
+    "oritech:capacitor_addon_extender",
+    "oritech:carbon_plating_block",
+    "oritech:machine_extender",
+    "oritech:machine_processing_addon"
+  ],
+  "order": 817
+}

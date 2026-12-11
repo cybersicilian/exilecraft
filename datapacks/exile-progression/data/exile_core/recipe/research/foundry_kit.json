@@ -1,0 +1,69 @@
+{
+  "_comment": "Act 4 research kit (#1145), written by tools/progression/generators/research/gen_research.py. Steel from the foundry with a quartz oscillator and blazing heat, Act 4's three new things.",
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/steel"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "exile_core:foundry_kit"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "tag": "c:gems/quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "item": "minecraft:blaze_powder"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "exile_core:incomplete_research_kit"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

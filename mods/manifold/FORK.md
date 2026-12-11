@@ -210,6 +210,16 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   run from a block; `PowerLinkable.spanBetween` takes the shorter end. Satiscraftory's `CableItem` checks it; its
   transmission tower answers 128, and Exile Compat reads it as a MineTorio circuit wire's reach from a pole.
 
+- **Research (#1145).** `manifold:lab` is a `Consumer` marked lab (takes only kits a queued technology costs, 1 s a
+  kit, feeds `research.ManifoldResearch` loaded, measured or replayed). Technologies are MineTorio's JSON format from
+  `data/<ns>/technology/` (`research.ManifoldTechnologies`, MineTorio's own namespace skipped; `define` adds one until
+  the next reload, for GameTests). The lab's item edge, `LabItemHandler` (`Capabilities.ItemHandler.BLOCK` on every
+  `LabBlock`): one insert-only slot taking what the lab accepts, so a Create funnel or chute at the end of a kit line
+  feeds it (the lab is Act 1, lanes are cut and containers are Act 6). It is not an adapter edge: a replayed foreign
+  line gives only into containers. What a technology unlocks goes to an installed sink (exile-compat writes Exile
+  Core patterns). The pack's kits, kit recipes and technology files are data outside this mod
+  (`tools/progression/generators/research`).
+
 ## Known gaps (to check in a dev client)
 
 - The multiblock GUI preview's framing and lighting were set by reasoning, not by eye (TODO in

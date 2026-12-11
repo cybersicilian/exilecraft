@@ -1,0 +1,19 @@
+{
+  "_comment": "Act 1 pastimes (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 12,
+  "time": 5,
+  "unlocks": [
+    "exposure:camera_stand",
+    "exposure:lightroom",
+    "immersive_melodies:handpan",
+    "immersive_melodies:triangle",
+    "immersive_melodies:trumpet"
+  ],
+  "order": 120
+}

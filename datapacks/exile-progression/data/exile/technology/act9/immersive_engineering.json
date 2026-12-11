@@ -1,0 +1,25 @@
+{
+  "_comment": "Act 9 immersive-engineering (#1145): its 6 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act6/immersive_engineering"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:orbit_kit"
+    },
+    {
+      "item": "exile_core:seal_kit"
+    }
+  ],
+  "count": 92,
+  "time": 45,
+  "unlocks": [
+    "immersiveengineering:coil_hv",
+    "immersiveengineering:connector_hv",
+    "immersiveengineering:connector_hv_relay",
+    "immersiveengineering:redstone_breaker",
+    "immersiveengineering:transformer_hv",
+    "immersiveengineering:wirecoil_steel"
+  ],
+  "order": 916
+}

@@ -1,0 +1,24 @@
+{
+  "_comment": "Act 3 guns (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/guns"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 32,
+  "time": 15,
+  "unlocks": [
+    "exile_core:charge_cell",
+    "irons_artifice:enchanted_bullet_modifier",
+    "irons_artifice:mechanical_components",
+    "irons_artifice:seeking_powder_modifier",
+    "irons_artifice:wind_chamber_modifier"
+  ],
+  "order": 315
+}

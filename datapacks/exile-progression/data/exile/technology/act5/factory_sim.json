@@ -1,0 +1,22 @@
+{
+  "_comment": "Act 5 factory-sim (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act4/factory_sim"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 51,
+  "time": 25,
+  "unlocks": [
+    "minetorio:defender_capsule",
+    "minetorio:flamethrower_turret",
+    "minetorio:piercing_rounds_magazine"
+  ],
+  "order": 510
+}

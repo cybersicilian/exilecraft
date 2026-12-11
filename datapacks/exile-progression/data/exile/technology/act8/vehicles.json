@@ -1,0 +1,26 @@
+{
+  "_comment": "Act 8 vehicles (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act5/vehicles"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:seal_kit"
+    },
+    {
+      "item": "exile_core:star_kit"
+    }
+  ],
+  "count": 82,
+  "time": 40,
+  "unlocks": [
+    "createpropulsion:barred_platinum_casing",
+    "createpropulsion:platinum_casing",
+    "createpropulsion:reinforced_platinum_casing",
+    "createpropulsion:striped_platinum_casing",
+    "createpropulsion:unfinished_vector_core",
+    "createpropulsion:vector_core",
+    "createpropulsion:vector_thruster"
+  ],
+  "order": 825
+}

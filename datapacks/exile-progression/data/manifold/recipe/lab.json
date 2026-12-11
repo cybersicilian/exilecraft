@@ -1,0 +1,38 @@
+{
+  "_comment": "The lab (#1145), Act 1: a brass-cased reading desk under glass, a book for what it learns. It eats research kits from a Create funnel or chute at any face (its item edge) and from the engine's containers; research is world-wide. 3x3 at the workbench, Engineering 5 as the deployer that makes the brass kit.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "S": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "pattern": [
+    "GBG",
+    "SCS",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "manifold:lab"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "manifold"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

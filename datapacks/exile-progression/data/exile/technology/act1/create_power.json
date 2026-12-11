@@ -1,0 +1,35 @@
+{
+  "_comment": "Act 1 create-power (#1145): its 21 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 16,
+  "time": 5,
+  "unlocks": [
+    "createaddition:biomass_pellet_block",
+    "createaddition:rolling_mill",
+    "createdieselgenerators:canister",
+    "createdieselgenerators:sheet_metal_panel",
+    "createhorsepower:horse_crank",
+    "light_bulb_addon_create_crafts_and__addions:bollard",
+    "light_bulb_addon_create_crafts_and__addions:bunker_door",
+    "light_bulb_addon_create_crafts_and__addions:construction_fence",
+    "light_bulb_addon_create_crafts_and__addions:curb",
+    "light_bulb_addon_create_crafts_and__addions:fire_extinguisher",
+    "light_bulb_addon_create_crafts_and__addions:key",
+    "light_bulb_addon_create_crafts_and__addions:lab_door",
+    "light_bulb_addon_create_crafts_and__addions:manhole",
+    "light_bulb_addon_create_crafts_and__addions:raised_floor",
+    "light_bulb_addon_create_crafts_and__addions:reinforced_glass",
+    "light_bulb_addon_create_crafts_and__addions:security_door",
+    "light_bulb_addon_create_crafts_and__addions:sidewalk",
+    "light_bulb_addon_create_crafts_and__addions:small_key",
+    "light_bulb_addon_create_crafts_and__addions:traffic_cone",
+    "light_bulb_addon_create_crafts_and__addions:traffic_light",
+    "light_bulb_addon_create_crafts_and__addions:vent_duct"
+  ],
+  "order": 105
+}

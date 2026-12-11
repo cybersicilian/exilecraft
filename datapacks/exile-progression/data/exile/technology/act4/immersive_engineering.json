@@ -1,0 +1,29 @@
+{
+  "_comment": "Act 4 immersive-engineering (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/immersive_engineering"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 43,
+  "time": 20,
+  "unlocks": [
+    "immersiveengineering:coil_mv",
+    "immersiveengineering:component_electronic",
+    "immersiveengineering:connector_mv",
+    "immersiveengineering:connector_mv_relay",
+    "immersiveengineering:current_transformer",
+    "immersiveengineering:feedthrough",
+    "immersiveengineering:post_transformer",
+    "immersiveengineering:transformer",
+    "immersiveengineering:wirecoil_electrum",
+    "immersiveengineering:wirecoil_electrum_ins"
+  ],
+  "order": 416
+}

@@ -1,0 +1,23 @@
+{
+  "_comment": "Act 7 create-power (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act4/create_power"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:star_kit"
+    },
+    {
+      "item": "exile_core:echo_kit"
+    }
+  ],
+  "count": 71,
+  "time": 35,
+  "unlocks": [
+    "createdieselgenerators:diesel_engine",
+    "createdieselgenerators:engine_silencer",
+    "createdieselgenerators:large_diesel_engine",
+    "exile_core:vent_cap"
+  ],
+  "order": 705
+}

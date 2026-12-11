@@ -1,0 +1,21 @@
+{
+  "_comment": "Act 3 factory-sim (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 31,
+  "time": 15,
+  "unlocks": [
+    "minetorio:firearm_magazine",
+    "minetorio:gun_turret",
+    "minetorio:land_mine",
+    "minetorio:repair_pack"
+  ],
+  "order": 310
+}

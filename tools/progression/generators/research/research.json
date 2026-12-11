@@ -1,0 +1,41 @@
+{
+  "about": "Research on Manifold (#1145; docs/simulation-engine.md 'Research', docs/progression/families/factory-sim.md). One kit per act, made only by Create sequenced assembly (design-calls-factory-games.md row 1: 'a kit's recipe is sequenced assembly, so only a line makes it'); every step is an act-appropriate part with its material's role (material-roles.md). Technologies are one per act and ledger family: each turns that family's act hand recipes (the stations below) into patterns every machine may run (Patterns.learnWorld through exile-compat's ManifoldResearchUnlocks). gen_research.py writes both; --check fails when the written files differ.",
+  "transitional": "exile_core:incomplete_research_kit",
+  "kits": [
+    {"act": 1, "item": "exile_core:brass_kit", "base": "create:brass_sheet",
+     "steps": [["deploying", "create:cogwheel"], ["deploying", "minecraft:redstone"], ["pressing"]],
+     "why": "Brass is Create's precision tier: a fitting with a gear (motion) and redstone (signal), pressed shut. Press and deployer are Act 1."},
+    {"act": 2, "item": "exile_core:shardglass_kit", "base": "create:golden_sheet",
+     "steps": [["deploying", "exile_frontier:shardglass"], ["deploying", "#c:nuggets/electrum"], ["pressing"]],
+     "why": "Shardglass on a gold sheet with an electrum contact: electrum carries Resonance, gold is Act 2's noble metal."},
+    {"act": 3, "item": "exile_core:gearwork_kit", "base": "#c:plates/bronze",
+     "steps": [["deploying", "create:cogwheel"], ["deploying", "#c:wires/copper"], ["pressing"]],
+     "why": "Bronze is the Electric Age's core: a geared plate wound with copper wire (copper carries power)."},
+    {"act": 4, "item": "exile_core:foundry_kit", "base": "#c:plates/steel",
+     "steps": [["deploying", "#c:gems/quartz"], ["deploying", "minecraft:blaze_powder"], ["pressing"]],
+     "why": "Steel from the foundry with a quartz oscillator and blazing heat, Act 4's three new things."},
+    {"act": 6, "item": "exile_core:echo_kit", "base": "create:sturdy_sheet",
+     "steps": [["deploying", "minecraft:echo_shard"], ["deploying", "#c:gems/diamond"], ["cutting"]],
+     "why": "An echo shard set in an obsidian plate and cut true with diamond (diamond's role: precise cuts)."},
+    {"act": 7, "item": "exile_core:star_kit", "base": "exile_tinkers:starsteel_ingot",
+     "steps": [["deploying", "#c:gems/certus_quartz"], ["deploying", "#c:silicon"], ["pressing"]],
+     "why": "Starsteel spends Resonance, certus quartz stores it, silicon switches it: Act 7's Resonance chain on one line."},
+    {"act": 8, "item": "exile_core:seal_kit", "base": "create:sturdy_sheet",
+     "steps": [["deploying", "minecraft:ender_eye"], ["deploying", "ae2:logic_processor"], ["pressing"]],
+     "why": "An eye of ender sealed under a logic processor: Act 8's eyes and network strands, pressed into one seal."},
+    {"act": 9, "item": "exile_core:orbit_kit", "base": "rocketnautics:titanium_alloy_sheet",
+     "steps": [["deploying", "rocketnautics:lunar_regolith"], ["deploying", "ae2:engineering_processor"], ["pressing"]],
+     "why": "Regolith brought down from orbit on titanium alloy, read by an engineering processor: the satellite's job (factory-sim.md)."}
+  ],
+  "technologies": {
+    "namespace": "exile",
+    "stations": ["exile:workbench", "exile:engineering_bench", "exile:forge"],
+    "changes": ["keep", "recipe", "gate", "hook"],
+    "min_items": 3,
+    "small": "workshop",
+    "exclude": ["manifold:lab"],
+    "count": {"per_act": 10, "items_per_unit": 4, "max": 400},
+    "time_per_act": 5,
+    "why": "One technology per act and family: what the act's machines may make without each recipe first learned by hand. A unit costs the act's kit and the kit before it (Factorio-style: old lines keep running); Act 5 has no kit and pays in foundry kits. Each technology needs the same family's previous one. A family with fewer than min_items items in an act joins that act's 'workshop' technology; the lab itself is never an unlock."
+  }
+}

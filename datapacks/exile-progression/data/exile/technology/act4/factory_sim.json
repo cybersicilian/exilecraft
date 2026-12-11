@@ -1,0 +1,26 @@
+{
+  "_comment": "Act 4 factory-sim (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/factory_sim"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 42,
+  "time": 20,
+  "unlocks": [
+    "minetorio:arithmetic_combinator",
+    "minetorio:constant_combinator",
+    "minetorio:decider_combinator",
+    "minetorio:display_panel",
+    "minetorio:green_wire",
+    "minetorio:programmable_speaker",
+    "minetorio:red_wire"
+  ],
+  "order": 410
+}

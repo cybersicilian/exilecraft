@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.jetbrains.annotations.Nullable;
 
 public class ConsumerBlockEntity extends FactoryBlockEntity<Consumer> {
     private static final int CAPACITY = 8;
@@ -19,6 +20,7 @@ public class ConsumerBlockEntity extends FactoryBlockEntity<Consumer> {
     private static final int LAB_CAPACITY = 4, LAB_TICKS = 20;
 
     private Consumer consumer;
+    private @Nullable LabItemHandler labHandler;
 
     public ConsumerBlockEntity(BlockPos pos, BlockState state) {
         super(ManifoldBlockEntities.CONSUMER.get(), pos, state);
@@ -39,8 +41,14 @@ public class ConsumerBlockEntity extends FactoryBlockEntity<Consumer> {
                 () -> lab ? new Consumer(LAB_CAPACITY, LAB_TICKS, true) : new Consumer(CAPACITY, PROCESS_TIME_TICKS));
         consumer.setLab(lab);
         consumer.setInputDirection(getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING));
+        labHandler = lab ? new LabItemHandler(() -> consumer, this::setChanged) : null;
 
         FactoryLinking.relinkNeighbors(serverLevel, getBlockPos());
+    }
+
+    /** A lab's item edge for {@code Capabilities.ItemHandler.BLOCK} (#1145); null for a plain consumer, on the client and before load. */
+    public @Nullable LabItemHandler getLabItemHandler() {
+        return labHandler;
     }
 
     @Override

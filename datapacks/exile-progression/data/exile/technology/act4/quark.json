@@ -1,0 +1,23 @@
+{
+  "_comment": "Act 4 quark (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/quark"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 41,
+  "time": 20,
+  "unlocks": [
+    "quark:blaze_lantern",
+    "quark:ender_watcher",
+    "quark:nether_wart_sack",
+    "quark:obsidian_pressure_plate"
+  ],
+  "order": 421
+}

@@ -1,0 +1,27 @@
+{
+  "_comment": "Act 3 depths (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 33,
+  "time": 15,
+  "unlocks": [
+    "alexscaves:azure_magnet",
+    "alexscaves:azure_neodymium_ingot",
+    "alexscaves:copper_valve",
+    "alexscaves:hologram_projector",
+    "alexscaves:magnetic_activator",
+    "alexscaves:magnetic_levitation_rail",
+    "alexscaves:magnetic_light",
+    "alexscaves:scarlet_magnet",
+    "alexscaves:scarlet_neodymium_ingot",
+    "alexscaves:tesla_bulb"
+  ],
+  "order": 307
+}

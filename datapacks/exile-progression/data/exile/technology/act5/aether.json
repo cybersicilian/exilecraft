@@ -1,0 +1,21 @@
+{
+  "_comment": "Act 5 aether (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 51,
+  "time": 25,
+  "unlocks": [
+    "aether:incubator",
+    "ascended_quark:ambrosium_torch_arrow",
+    "ascended_quark:blue_berry_crate",
+    "ascended_quark:zanite_button"
+  ],
+  "order": 501
+}

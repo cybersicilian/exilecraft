@@ -1,0 +1,25 @@
+{
+  "_comment": "Act 5 frameworks (#1145): its 6 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/frameworks"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 52,
+  "time": 25,
+  "unlocks": [
+    "exile_core:cobalt_capacity_upgrade",
+    "exile_core:cobalt_efficiency_upgrade",
+    "exile_core:cobalt_machine_core",
+    "exile_core:cobalt_processing_upgrade",
+    "exile_core:cobalt_speed_upgrade",
+    "exile_core:cobalt_yield_upgrade"
+  ],
+  "order": 513
+}

@@ -1,0 +1,29 @@
+{
+  "_comment": "Act 8 workshop (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act7/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:seal_kit"
+    },
+    {
+      "item": "exile_core:star_kit"
+    }
+  ],
+  "count": 83,
+  "time": 40,
+  "unlocks": [
+    "ae2:cable_pattern_provider",
+    "ae2:pattern_provider",
+    "alexsmobs:chorus_on_a_stick",
+    "apotheosis:ender_gem_case",
+    "dndesires:dragon_breathing_sail",
+    "exile_core:star_chart",
+    "minecraft:shulker_box",
+    "minetorio:uranium_rounds_magazine",
+    "quark:chorus_fruit_block",
+    "the_sift:monarch_elytra"
+  ],
+  "order": 827
+}

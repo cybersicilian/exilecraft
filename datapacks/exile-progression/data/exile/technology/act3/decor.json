@@ -1,0 +1,38 @@
+{
+  "_comment": "Act 3 decor (#1145): its 19 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/decor"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 35,
+  "time": 15,
+  "unlocks": [
+    "bits_n_bobs:headlamp",
+    "bits_n_bobs:lightbulb",
+    "dndesires:hydraulic_press",
+    "mcwholidays:blue_candy_cane_block",
+    "mcwholidays:blue_candy_cane_slab",
+    "mcwholidays:blue_candy_cane_slim",
+    "mcwholidays:blue_candy_cane_stairs",
+    "mcwholidays:green_candy_cane_block",
+    "mcwholidays:green_candy_cane_slab",
+    "mcwholidays:green_candy_cane_slim",
+    "mcwholidays:green_candy_cane_stairs",
+    "mcwholidays:red_candy_cane_block",
+    "mcwholidays:red_candy_cane_slab",
+    "mcwholidays:red_candy_cane_slim",
+    "mcwholidays:red_candy_cane_stairs",
+    "mcwholidays:yellow_candy_cane_block",
+    "mcwholidays:yellow_candy_cane_slab",
+    "mcwholidays:yellow_candy_cane_slim",
+    "mcwholidays:yellow_candy_cane_stairs"
+  ],
+  "order": 306
+}

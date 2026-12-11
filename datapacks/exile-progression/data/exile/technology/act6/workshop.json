@@ -1,0 +1,24 @@
+{
+  "_comment": "Act 6 workshop (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act5/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:echo_kit"
+    },
+    {
+      "item": "exile_core:foundry_kit"
+    }
+  ],
+  "count": 62,
+  "time": 30,
+  "unlocks": [
+    "apotheosis:reforging_table",
+    "exile_core:resonance_theodolite",
+    "minecraft:calibrated_sculk_sensor",
+    "neovitae:blood_stained_glass_pane",
+    "tconstruct:diamond_item_frame"
+  ],
+  "order": 627
+}

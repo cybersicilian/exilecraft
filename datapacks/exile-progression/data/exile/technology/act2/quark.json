@@ -1,0 +1,22 @@
+{
+  "_comment": "Act 2 quark (#1145): its 3 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act1/quark"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:shardglass_kit"
+    },
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 21,
+  "time": 10,
+  "unlocks": [
+    "quark:gold_bars",
+    "quark:gold_button",
+    "supplementaries:jar_tinted"
+  ],
+  "order": 221
+}

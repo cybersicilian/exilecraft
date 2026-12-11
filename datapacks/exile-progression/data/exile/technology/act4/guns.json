@@ -1,0 +1,26 @@
+{
+  "_comment": "Act 4 guns (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/guns"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 42,
+  "time": 20,
+  "unlocks": [
+    "irons_artifice:bloodletting_tip_modifier",
+    "irons_artifice:clockwork_components",
+    "irons_artifice:incendiary_tip_modifier",
+    "irons_artifice:mechanical_repeater_modifier",
+    "irons_artifice:overcharged_powder_modifier",
+    "irons_artifice:steel_core_modifier",
+    "irons_artifice:suppressor_attachment_modifier"
+  ],
+  "order": 415
+}

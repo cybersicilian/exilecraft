@@ -1,0 +1,23 @@
+{
+  "_comment": "Act 4 decor (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/decor"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 41,
+  "time": 20,
+  "unlocks": [
+    "bits_n_bobs:large_nixie_tube",
+    "bits_n_bobs:nixie_board",
+    "mcwlights:square_wall_lamp",
+    "mcwlights:wall_lamp"
+  ],
+  "order": 406
+}

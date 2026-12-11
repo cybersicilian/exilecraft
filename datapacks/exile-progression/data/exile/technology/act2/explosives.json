@@ -1,0 +1,23 @@
+{
+  "_comment": "Act 2 explosives (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act1/explosives"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:shardglass_kit"
+    },
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 21,
+  "time": 10,
+  "unlocks": [
+    "exile_core:beenade",
+    "exile_core:bore_charge",
+    "exile_core:dry_bomb",
+    "exile_core:honey_bomb"
+  ],
+  "order": 209
+}

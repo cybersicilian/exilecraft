@@ -1,0 +1,73 @@
+{
+  "_comment": "Act 7 research kit (#1145), written by tools/progression/generators/research/gen_research.py. Starsteel spends Resonance, certus quartz stores it, silicon switches it: Act 7's Resonance chain on one line.",
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "exile_tinkers:starsteel_ingot"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "exile_core:star_kit"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "tag": "c:gems/certus_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        },
+        {
+          "tag": "c:silicon"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_research_kit"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_research_kit"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "exile_core:incomplete_research_kit"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ]
+}

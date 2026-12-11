@@ -1,0 +1,55 @@
+{
+  "_comment": "Act 3 vehicles (#1145): its 38 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 40,
+  "time": 15,
+  "unlocks": [
+    "aeronautics:andesite_propeller",
+    "aeronautics:propeller_bearing",
+    "aeronautics:wooden_propeller",
+    "createbigcannons:bag_of_grapeshot",
+    "createbigcannons:basin_foundry_lid",
+    "createbigcannons:cannon_carriage",
+    "createbigcannons:cannon_drill",
+    "createbigcannons:cannon_loader",
+    "createbigcannons:cannon_mount",
+    "createbigcannons:delayed_impact_fuze",
+    "createbigcannons:gunpowder_pinch",
+    "createbigcannons:impact_fuze",
+    "createbigcannons:packed_gunpowder",
+    "createbigcannons:ram_rod",
+    "createbigcannons:shot_balls",
+    "createbigcannons:solid_shot",
+    "createbigcannons:timed_fuze",
+    "createbigcannons:wired_fuze",
+    "offroad:wheel_mount",
+    "simulated:altitude_sensor",
+    "simulated:analog_transmission",
+    "simulated:auger_cog",
+    "simulated:auger_shaft",
+    "simulated:contraption_diagram",
+    "simulated:directional_gearshift",
+    "simulated:honey_glue",
+    "simulated:merging_glue",
+    "simulated:navigation_table",
+    "simulated:physics_assembler",
+    "simulated:rope_connector",
+    "simulated:rope_coupling",
+    "simulated:rope_winch",
+    "simulated:spring",
+    "simulated:steering_wheel",
+    "simulated:swivel_bearing",
+    "simulated:throttle_lever",
+    "simulated:torsion_spring",
+    "simulated:velocity_sensor"
+  ],
+  "order": 325
+}

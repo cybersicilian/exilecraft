@@ -1,0 +1,33 @@
+{
+  "_comment": "Act 4 create-power (#1145): its 14 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/create_power"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 44,
+  "time": 20,
+  "unlocks": [
+    "createdieselgenerators:engine_piston",
+    "light_bulb_addon_create_crafts_and__addions:afdd_16a",
+    "light_bulb_addon_create_crafts_and__addions:exit_sign",
+    "light_bulb_addon_create_crafts_and__addions:fuse_10kw",
+    "light_bulb_addon_create_crafts_and__addions:light_switch",
+    "light_bulb_addon_create_crafts_and__addions:mast_lightning_rod",
+    "light_bulb_addon_create_crafts_and__addions:power_meter",
+    "light_bulb_addon_create_crafts_and__addions:pylon_arm",
+    "light_bulb_addon_create_crafts_and__addions:pylon_foot",
+    "light_bulb_addon_create_crafts_and__addions:pylon_segment",
+    "light_bulb_addon_create_crafts_and__addions:pylon_top",
+    "light_bulb_addon_create_crafts_and__addions:transfer_switch",
+    "light_bulb_addon_create_crafts_and__addions:transformer_box",
+    "light_bulb_addon_create_crafts_and__addions:wall_socket"
+  ],
+  "order": 405
+}

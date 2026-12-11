@@ -1,0 +1,40 @@
+{
+  "_comment": "Act 5 create-core (#1145): its 21 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act4/create_core"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 56,
+  "time": 25,
+  "unlocks": [
+    "create:controls",
+    "create:incomplete_track",
+    "create:large_bogey",
+    "create:railway_casing",
+    "create:schedule",
+    "create:small_bogey",
+    "create:track",
+    "create:track_observer",
+    "create:track_signal",
+    "create:track_station",
+    "create:wand_of_symmetry",
+    "create_things_and_misc:train_sing",
+    "create_things_and_misc:train_sing_2",
+    "create_things_and_misc:train_sing_3",
+    "create_things_and_misc:train_sing_4",
+    "create_things_and_misc:train_sing_5",
+    "create_things_and_misc:train_sing_yellow_1",
+    "create_things_and_misc:train_sing_yellow_2",
+    "create_things_and_misc:train_sing_yellow_3",
+    "create_things_and_misc:train_sing_yellow_4",
+    "create_things_and_misc:train_sing_yellow_5"
+  ],
+  "order": 504
+}

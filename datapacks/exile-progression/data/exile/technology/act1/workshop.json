@@ -1,0 +1,25 @@
+{
+  "_comment": "Act 1 workshop (#1145): its 11 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 13,
+  "time": 5,
+  "unlocks": [
+    "botania:tiny_potato",
+    "create_integrated_farming:roost",
+    "exile_core:cauldron",
+    "immersive_weathering:plate_iron",
+    "irons_artifice:bullet",
+    "irons_artifice:simple_mechanical_components",
+    "irons_spellbooks:brazier",
+    "neovitae:guide_book",
+    "sereneseasons:season_sensor",
+    "species:cranktrap",
+    "twilightforest:iron_ladder"
+  ],
+  "order": 127
+}

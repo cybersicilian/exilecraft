@@ -1,0 +1,61 @@
+package com.cybersicilian.exile.compat.manifold;
+
+import com.cybersicilian.exile_core.recipes.Patterns;
+import com.cybersicilian.exile_core.research.ResearchKits;
+import io.github.stainlessstasis.manifold.registry.ManifoldBlocks;
+import io.github.stainlessstasis.manifold.research.ManifoldResearch;
+import io.github.stainlessstasis.manifold.research.ManifoldTechnologies;
+import io.github.stainlessstasis.manifold.research.Technology;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/** The body of {@link ManifoldResearchGameTest}; loaded only with Manifold and Exile Core. */
+final class ManifoldResearchChecks {
+    /** A vanilla crafting recipe, so the unlock resolves without the pack's data. */
+    private static final ResourceLocation UNLOCK = ResourceLocation.withDefaultNamespace("piston");
+
+    private ManifoldResearchChecks() {}
+
+    static void brassKitsInALabTeachTheWorldAPattern(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        // A two-unit Act 1 technology (the pack's live in data/exile/technology, which a GameTest run does not load),
+        // new each run, since the research is saved with the world.
+        ResourceLocation tech = ResourceLocation.fromNamespaceAndPath("exile_compat", "test/brass_lab_" + System.nanoTime());
+        ResourceLocation brass = BuiltInRegistries.ITEM.getKey(ResearchKits.BRASS.get());
+        ManifoldTechnologies.define(tech, new Technology(List.of(), List.of(new Technology.Kit(brass, 1)), 2, 5,
+                List.of(UNLOCK), 0));
+        ManifoldResearch research = ManifoldResearch.get(server);
+        research.enqueue(server, tech);
+        if (!ManifoldResearch.wants(brass)) {
+            helper.fail("the queue does not want brass kits");
+            return;
+        }
+
+        BlockPos lab = new BlockPos(1, 1, 1);
+        helper.setBlock(lab, ManifoldBlocks.LAB.get());
+        helper.runAfterDelay(2, () -> {
+            IItemHandler edge = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(lab), null);
+            if (edge == null) {
+                helper.fail("the lab has no item edge");
+                return;
+            }
+            ItemStack left = edge.insertItem(0, new ItemStack(ResearchKits.BRASS.get(), 2), false);
+            helper.assertTrue(left.isEmpty(), "the lab should take both kits, left " + left.getCount());
+            ItemStack stone = edge.insertItem(0, new ItemStack(Items.STONE), false);
+            helper.assertTrue(stone.getCount() == 1, "the lab took stone");
+            helper.succeedWhen(() -> {
+                helper.assertTrue(research.state().isDone(tech), tech + " is not done");
+                helper.assertTrue(Patterns.knows(server, UUID.randomUUID(), UNLOCK), "the world does not know " + UNLOCK);
+            });
+        });
+    }
+}

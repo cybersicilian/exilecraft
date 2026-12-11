@@ -1,0 +1,29 @@
+{
+  "_comment": "Act 5 workshop (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act4/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 53,
+  "time": 25,
+  "unlocks": [
+    "alexscaves:gobthumper",
+    "create_enchantment_industry:blaze_forger",
+    "createaddition:servo_motor",
+    "exile_core:lure",
+    "irons_artifice:singularity_charge_modifier",
+    "irons_artifice:soulfire_coin_modifier",
+    "tconstruct:netherite_item_frame",
+    "twilightforest:candelabra",
+    "twilightforest:wrought_iron_bar",
+    "vampirism:blood_grinder"
+  ],
+  "order": 527
+}

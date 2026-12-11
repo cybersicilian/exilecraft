@@ -62,6 +62,16 @@ public class ManifoldTechnologies extends SimpleJsonResourceReloadListener {
         return tree.get(id);
     }
 
+    /**
+     * Adds (or replaces) one technology until the next reload: for GameTests, which run without the pack's datapack,
+     * and for an operator trying a technology out.
+     */
+    public static synchronized void define(ResourceLocation id, Technology technology) {
+        Map<ResourceLocation, Technology> next = new LinkedHashMap<>(tree);
+        next.put(id, technology);
+        tree = java.util.Collections.unmodifiableMap(next);
+    }
+
     /** Every technology, in list order. */
     public static Map<ResourceLocation, Technology> all() {
         return tree;

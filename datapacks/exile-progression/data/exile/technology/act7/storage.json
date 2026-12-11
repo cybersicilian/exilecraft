@@ -1,0 +1,29 @@
+{
+  "_comment": "Act 7 storage (#1145): its 12 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:star_kit"
+    },
+    {
+      "item": "exile_core:echo_kit"
+    }
+  ],
+  "count": 73,
+  "time": 35,
+  "unlocks": [
+    "ae2:drive",
+    "ae2:export_bus",
+    "ae2:fluid_cell_housing",
+    "ae2:fluix_glass_cable",
+    "ae2:import_bus",
+    "ae2:io_port",
+    "ae2:item_cell_housing",
+    "ae2:pattern_encoding_terminal",
+    "ae2:storage_bus",
+    "ae2:terminal",
+    "merequester:requester",
+    "merequester:requester_terminal"
+  ],
+  "order": 722
+}

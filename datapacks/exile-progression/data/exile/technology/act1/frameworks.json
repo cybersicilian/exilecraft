@@ -1,0 +1,21 @@
+{
+  "_comment": "Act 1 frameworks (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 12,
+  "time": 5,
+  "unlocks": [
+    "exile_core:brass_capacity_upgrade",
+    "exile_core:brass_efficiency_upgrade",
+    "exile_core:brass_machine_core",
+    "exile_core:brass_processing_upgrade",
+    "exile_core:brass_speed_upgrade",
+    "exile_core:brass_yield_upgrade",
+    "exile_core:upgrade_extender"
+  ],
+  "order": 113
+}

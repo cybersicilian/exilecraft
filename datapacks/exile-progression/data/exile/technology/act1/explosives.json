@@ -1,0 +1,20 @@
+{
+  "_comment": "Act 1 explosives (#1145): its 6 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 12,
+  "time": 5,
+  "unlocks": [
+    "exile_core:clay_grenade",
+    "exile_core:confetti_popper",
+    "exile_core:fill_bomb",
+    "exile_core:powder_bomb",
+    "exile_core:smoke_bomb",
+    "exile_core:wet_bomb"
+  ],
+  "order": 109
+}

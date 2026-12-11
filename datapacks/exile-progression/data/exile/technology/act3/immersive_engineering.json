@@ -1,0 +1,49 @@
+{
+  "_comment": "Act 3 immersive-engineering (#1145): its 32 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 38,
+  "time": 15,
+  "unlocks": [
+    "immersiveengineering:breaker_switch",
+    "immersiveengineering:coil_lv",
+    "immersiveengineering:connector_lv",
+    "immersiveengineering:connector_lv_relay",
+    "immersiveengineering:screwdriver",
+    "immersiveengineering:voltmeter",
+    "immersiveengineering:warning_sign_arrow_double_down",
+    "immersiveengineering:warning_sign_arrow_double_left",
+    "immersiveengineering:warning_sign_arrow_double_right",
+    "immersiveengineering:warning_sign_arrow_double_up",
+    "immersiveengineering:warning_sign_arrow_down",
+    "immersiveengineering:warning_sign_arrow_left",
+    "immersiveengineering:warning_sign_arrow_right",
+    "immersiveengineering:warning_sign_arrow_up",
+    "immersiveengineering:warning_sign_attention",
+    "immersiveengineering:warning_sign_cat",
+    "immersiveengineering:warning_sign_cold",
+    "immersiveengineering:warning_sign_creeper",
+    "immersiveengineering:warning_sign_ear_defenders",
+    "immersiveengineering:warning_sign_electric",
+    "immersiveengineering:warning_sign_falling",
+    "immersiveengineering:warning_sign_fire",
+    "immersiveengineering:warning_sign_hot",
+    "immersiveengineering:warning_sign_magnet",
+    "immersiveengineering:warning_sign_shrieker",
+    "immersiveengineering:warning_sign_sound",
+    "immersiveengineering:warning_sign_turret",
+    "immersiveengineering:warning_sign_villager",
+    "immersiveengineering:warning_sign_warden",
+    "immersiveengineering:wirecoil_copper",
+    "immersiveengineering:wirecoil_copper_ins",
+    "immersiveengineering:wirecutter"
+  ],
+  "order": 316
+}

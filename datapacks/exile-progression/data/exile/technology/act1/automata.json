@@ -1,0 +1,39 @@
+{
+  "_comment": "Act 1 automata (#1145): its 25 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 17,
+  "time": 5,
+  "unlocks": [
+    "clay:disruptor/clay",
+    "clay:horse/cake",
+    "clay:horse/carrot",
+    "clay:horse/clay",
+    "clay:horse/dirt",
+    "clay:horse/grassy",
+    "clay:horse/gravel",
+    "clay:horse/sand",
+    "clay:horse/snowy",
+    "clay:soldier/black",
+    "clay:soldier/blue",
+    "clay:soldier/brown",
+    "clay:soldier/clay",
+    "clay:soldier/cyan",
+    "clay:soldier/gray",
+    "clay:soldier/green",
+    "clay:soldier/lightblue",
+    "clay:soldier/lime",
+    "clay:soldier/magenta",
+    "clay:soldier/orange",
+    "clay:soldier/pink",
+    "clay:soldier/purple",
+    "clay:soldier/red",
+    "clay:soldier/white",
+    "clay:soldier/yellow"
+  ],
+  "order": 102
+}

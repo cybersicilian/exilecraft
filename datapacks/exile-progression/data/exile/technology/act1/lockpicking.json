@@ -1,0 +1,18 @@
+{
+  "_comment": "Act 1 lockpicking (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 11,
+  "time": 5,
+  "unlocks": [
+    "exile_core:brass_lock",
+    "exile_core:iron_lock",
+    "exile_core:lockpick",
+    "exile_core:plunder_sack"
+  ],
+  "order": 118
+}

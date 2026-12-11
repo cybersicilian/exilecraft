@@ -300,6 +300,11 @@ ENGINE_ROWS = [
         mechanism="datapack", notes="FE in and out of the engine grid at 2 kW per FE/t (#35)"),
     row("manifold:cable_cutter", "Cable cutter", "item", 6, "Copper wire, an iron plate and shears", "recipe",
         mechanism="datapack", notes="removes engine cables; its recipe is in Satiscraftory's data"),
+    row("manifold:lab", "Lab", "block", 1, "Engineering 5 at the workbench: a brass casing and sheets, glass panes, a book",
+        "recipe", station="exile:workbench", skill=ENG, mechanism="datapack",
+        notes="verb: research. Eats research kits from a Create funnel or chute (its item edge) or the engine's lanes and "
+              "containers; one world-wide queue (/manifold research); finished technologies become patterns every "
+              "machine may run (#1145)"),
     row("manifold:consumer", "Consumer (void sink)", "block", "-", "Not offered: see replaced_by", "cut",
         mechanism="datapack", replaced_by="teardown (#37) and townsfolk orders: no void sink (design call 17)"),
     row("manifold:producer", "Producer (creative source)", "block", 0, "Creative only", "hide", mechanism="datapack",

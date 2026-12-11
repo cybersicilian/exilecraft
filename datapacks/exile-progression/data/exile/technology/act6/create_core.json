@@ -1,0 +1,23 @@
+{
+  "_comment": "Act 6 create-core (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act5/create_core"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:echo_kit"
+    },
+    {
+      "item": "exile_core:foundry_kit"
+    }
+  ],
+  "count": 61,
+  "time": 30,
+  "unlocks": [
+    "create_connected:fan_sculking_catalyst",
+    "create_things_and_misc:brass_speaker",
+    "create_things_and_misc:incomplete_vibration_mechanism",
+    "create_things_and_misc:vibration_mechanism"
+  ],
+  "order": 604
+}

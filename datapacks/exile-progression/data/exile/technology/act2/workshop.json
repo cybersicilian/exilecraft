@@ -1,0 +1,25 @@
+{
+  "_comment": "Act 2 workshop (#1145): its 6 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act1/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:shardglass_kit"
+    },
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 22,
+  "time": 10,
+  "unlocks": [
+    "createdieselgenerators:basin_lid",
+    "exile_core:knife_bandolier",
+    "exile_core:weighted_pommel",
+    "exposure:camera",
+    "exposure:developed_black_and_white_film",
+    "monsterexpansion:foundry"
+  ],
+  "order": 227
+}

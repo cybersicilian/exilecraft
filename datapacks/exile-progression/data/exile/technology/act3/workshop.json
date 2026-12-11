@@ -1,0 +1,33 @@
+{
+  "_comment": "Act 3 workshop (#1145): its 14 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 34,
+  "time": 15,
+  "unlocks": [
+    "ars_nouveau:source_jar",
+    "burnt:smoke_detector",
+    "clay:horse/lapis",
+    "complicated_bees:bee_sorter",
+    "create_integrated_farming:fishing_net",
+    "exile_core:challenge_gorget",
+    "exile_core:dynamite",
+    "exile_core:firebomb",
+    "exile_core:resonance_cell",
+    "exile_core:sextant",
+    "exposure:developed_color_film",
+    "firstaid:defibrillator",
+    "quark:redstone_randomizer",
+    "species:deflector_dummy"
+  ],
+  "order": 327
+}
