@@ -1,0 +1,35 @@
+# System: worldgen, terrain, structures and settlements
+
+What it is: how the overworld is shaped and filled. Tectonic terrain under Terralith and our own biomes, laid out in
+five rings that hold each act's content (Wake, Settling, Frontier, Hardlands, Outlands), with slot sharing by
+ecoregion so many biomes appear and each stays vast; water from one drainage plan that reaches the Boundary Seas;
+ores keyed to the acts; few structure families, each rebuilt in the pack's look as a landmark; generated villages,
+hamlets and steadings that Exile Commons runs, joined by paths and roads. Docs: [worldgen.md](../worldgen.md),
+[biomes.md](../biomes.md), [biome-expansion.md](../biome-expansion.md), [globe.md](../globe.md). Code: Exile Wilderness
+(`world/rings`, `world/landform`, `world/landmark`, `world/drainage`, `world/sea`), generators in
+`mods/exile-wilderness/tools/`, audits in `tools/worldgen/` and `tools/structures/`. Loot in structures belongs to the
+loot rework (another thread); the Annal's history seats (#3197), townsfolk talk and the atlas have their own lanes.
+
+Status 2026-12-11: about 52% at the start of this lane (plan-100). Nothing of the 12-01 to 12-11 biome batches has
+been booted or exported; compiled and seen in game is the last 20% and is Ian's build.
+
+## 100% means
+
+| # | Outcome | Status |
+| --- | --- | --- |
+| 1 | The biome catalogue is built as data (#1648's children): the ten drafted (#1659), Wake and Settling (#1661), far rings (#1663), altitude bands (#1668), sea and coast (#1667), cave biomes by depth (#1669), sub-biomes (#1670), microbiomes second wave (#1671) | Land and altitude done (uncompiled); #1667, #1669, #1670, #1671 open |
+| 2 | Each new biome's endemic verb exists (#3266-#3275) | Antigravity landed #3266-#3271, #3273-#3275 on 12-11; sprites #3315 (art); #3272 waits on the gems (#1509) |
+| 3 | A fresh world-map export passes `tools/worldgen/biome_audit.py --check`: every new biome present, no ghosts | Ian's build: boot, `/exile_wilderness worldmap`, audit (#1661, #1663, #1648) |
+| 4 | Vanilla structures rebuilt as landmarks with our look, names and ring placement (#157) | Land kinds done; left: jungle temple, ocean-floor kinds, buried kinds, Nether/End after their reworks. Desert pyramid #1196 (retheme YUNG's), Sunken Foundry #1198 (Antigravity), traps #1878 (Ian's call) |
+| 5 | Settlements stand on the town layouts and are joined by a tree of paths and roads, and worldgen.md describes it | Tree built (#2699); docs § Paths fixed by this lane; paving and road speed are Ian's call #2745 |
+| 6 | Every body of water belongs to the drainage plan, microbiome pools included | Built (#1580); boot check with `/exile_wilderness drainage here` waits on Ian's build |
+| 7 | Ian's open calls on the system are answered or deferred on the record | #2745 (roads), #1648 (defer the expansion and globe epics?), #1878 (traps); loot #2845 is the loot thread's |
+| 8 | Compiled and seen: Lens tours of the new biomes, towns, hamlets and roads near spawn on seed 2027 | Ian's build (#3197 tour, #3128 ores, #3091 sweep) |
+
+## Waiting on
+
+- **Ian's calls:** #2745 (pave hub-to-hamlet links now or when the hamlet grows; road build speed), #1648 (defer
+  the expansion and globe epics?), #1878 (how traps fire once vanilla redstone parts are cut).
+- **Ian's build:** boot, export and audit (#1661, #1663), the drainage pool check (#1580), the seed 2027 tour (#3197).
+- **Antigravity:** #1198, #3296, the endemics.
+- **Other threads:** structure loot (#2845), the Annal's seats (#3197).

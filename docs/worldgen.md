@@ -731,8 +731,13 @@ town's books (#2744). The boot check is #2697.
 
 **Paths (#2699).** A generated settlement is an ordinary Commons town, so `TownLinks` joins it as any town:
 inside a realm, by the realm's roads to its capital whatever the distance (Legends `realm/RealmRoads` reads the town's
-land); outside one, by reach only (Ian's card, 2026-12-05), a trail within 320 blocks for a hamlet-sized town and a
-road within 640 once both ends are villages. Every trail now wears a dirt footpath one block wide along its planned
+land); outside one, along the generated settlements' tree (`TownLinks.hubs`, built by Exile Command's
+`compat/SettlementHubs`): each hamlet and steading feeds its nearest hub, and each hub feeds the next hub toward the
+Foundry, whatever the distance, as realm roads do. A town no tree or realm holds is joined by reach only (Ian's card,
+2026-12-05): a trail within 320 blocks for a hamlet-sized town and a road within 640 once both ends are villages. A
+link is a road only when both ends are villages, so a hub-to-hamlet feed stays a worn footpath until the hamlet grows;
+paving those now, and how fast a hub's gang builds (2 hands at 24 blocks a day, 0.5 stone a block, so weeks for a
+hub-to-hub road), are Ian's call (#2745). Every trail now wears a dirt footpath one block wide along its planned
 route (Commons `world/RoadWorks.wear`, `Transport.Link.worn`), so a steading near a town has a path you can see
 before anyone builds a road; a road later paves over it.
 
