@@ -28,9 +28,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * The core route's locks (Ian, 2026-12-10: the route has to do something in game), from
  * {@code data/<ns>/exile/step_locks/*.json}:
  * <pre>{ "locks": [ { "step": "Act 1, step 5: The Tinkers smeltery",
- *     "needs": ["exile_frontier:tolling_ring/heat", "exile_frontier:tolling_ring/coke_oven"],
+ *     "needs": [["exile_frontier:tolling_ring/heat", "exile_frontier:tolling_ring/coke_oven"], "exile_core:landfall/clay"],
  *     "items": ["tconstruct:smeltery_controller", "create:*_casing|#some:tag"] } ] }</pre>
- * Until the player has earned any one advancement in {@code needs} (the ways of the step before), a listed item can't
+ * Until the player has, for every entry of {@code needs} (a step's natural prerequisites), earned one of its advancements
+ * (an entry is an id, or a list of ids for a step's several ways), a listed item can't
  * be placed, used, or taken from a crafting grid's result slot. The refusal is a Cue that names the step to do first.
  * Items use the pack's match grammar ({@link Match}). Creative and spectator players pass. The files are written by {@code tools/stages/build.py} from
  * {@code tools/stages/spine.json}; the general mechanism holds any advancement-keyed lock.
@@ -39,8 +40,8 @@ public final class StepLocks extends SimpleJsonResourceReloadListener {
     public static final StepLocks INSTANCE = new StepLocks();
     private static final long CUE_INTERVAL_TICKS = 40;
 
-    /** One lock: the step it belongs to, the advancements that open it (any one), and the items it holds. */
-    public record Lock(String step, List<ResourceLocation> needs, List<String> items) {}
+    /** One lock: the step it belongs to, what opens it (every group, any one advancement of each), and the items it holds. */
+    public record Lock(String step, List<List<ResourceLocation>> needs, List<String> items) {}
 
     private volatile List<Lock> locks = List.of();
 
@@ -87,7 +88,7 @@ public final class StepLocks extends SimpleJsonResourceReloadListener {
     private Lock lockFor(ServerPlayer player, ItemStack stack) {
         if (stack.isEmpty() || player.isCreative() || player.isSpectator()) return null;
         for (Lock lock : locks) {
-            if (lock.items().stream().anyMatch(k -> Match.any(k, Match.item(stack))) && lock.needs().stream().noneMatch(n -> Progress.has(player, n)))
+            if (lock.items().stream().anyMatch(k -> Match.any(k, Match.item(stack))) && !lock.needs().stream().allMatch(g -> g.stream().anyMatch(n -> Progress.has(player, n))))
                 return lock;
         }
         return null;
@@ -108,9 +109,15 @@ public final class StepLocks extends SimpleJsonResourceReloadListener {
             try {
                 for (JsonElement e : GsonHelper.getAsJsonArray(json.getAsJsonObject(), "locks")) {
                     JsonObject o = e.getAsJsonObject();
-                    List<ResourceLocation> needs = strings(o, "needs").stream().map(ResourceLocation::parse).toList();
+                    List<List<ResourceLocation>> needs = new ArrayList<>();
+                    for (JsonElement n : GsonHelper.getAsJsonArray(o, "needs")) {
+                        List<ResourceLocation> group = new ArrayList<>();
+                        if (n.isJsonArray()) for (JsonElement x : n.getAsJsonArray()) group.add(ResourceLocation.parse(x.getAsString()));
+                        else group.add(ResourceLocation.parse(n.getAsString()));
+                        if (!group.isEmpty()) needs.add(List.copyOf(group));
+                    }
                     if (needs.isEmpty()) continue;   // a lock nothing can open would wall the route
-                    loaded.add(new Lock(GsonHelper.getAsString(o, "step"), needs, strings(o, "items")));
+                    loaded.add(new Lock(GsonHelper.getAsString(o, "step"), List.copyOf(needs), strings(o, "items")));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad step locks {}: {}", file, ex.getMessage());

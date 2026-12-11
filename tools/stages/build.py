@@ -67,6 +67,8 @@ def load_tabs():
     for p in sorted(glob.glob(os.path.join(TABS, "*.json"))):
         t = json.load(open(p, encoding="utf-8"))
         t["_file"] = os.path.relpath(p, ROOT)
+        # route_* nodes are the core route itself (route.py writes them from spine.json): the map draws it from there
+        t["nodes"] = {k: v for k, v in t["nodes"].items() if not k.startswith("route_")}
         tabs.append(t)
     return tabs
 
@@ -186,16 +188,57 @@ LOCKS = os.path.join(ROOT, "mods", "exile-core", "src", "main", "resources", "da
 TECH = {"make", "power"}
 
 
-def core_route_locks(tabs, spine):
-    """One lock per core step: the blocks its ways have you place stay held until any way of the step before is earned.
+def read_needs(spine):
+    """needs.txt: each core step's natural prerequisites, merged into the spine as "needs" ("<act>/<id>")."""
+    ids = {f"{a}/{st['id']}" for a, sts in spine.items() for st in sts}
+    needs, act, bad = {}, None, []
+    for line in open(os.path.join(HERE, "needs.txt"), encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("["):
+            act = line.strip("[]")
+            continue
+        step, _, rest = line.partition(":")
+        key = f"{act}/{step.strip()}"
+        got = []
+        for n in rest.split():
+            a, _, sid = n.rpartition(":")
+            got.append(f"{a or act}/{sid}")
+        for k in [key] + got:
+            if k not in ids:
+                bad.append(f"{key}: {k}")
+        needs[key] = got
+    if bad:
+        sys.exit("needs.txt names core steps that don't exist:\n  " + "\n  ".join(bad))
+    for a, sts in spine.items():
+        for st in sts:
+            st["needs"] = needs.get(f"{a}/{st['id']}", [])
+    return needs
 
-    Only the tech chain locks (steps with a make or power way): food, home and travel steps stay advice, so the survival
-    basics never wall. A block that an earlier core step already asks for is never held (that would wall the route), and a step whose
-    ways are all new content holds nothing and passes its needs on to the next. "lock": false on a spine step opts out."""
+
+def core_route_locks(tabs, spine):
+    """One lock per core step: the blocks its ways have you place stay held until each of its natural prerequisites
+    (needs.txt) is done, any one way of each.
+
+    Only tech steps lock (a make or power way): food, home and travel steps stay advice, so the survival basics never
+    wall. A block an earlier core step already asks for is never held, a prerequisite that is all new content passes
+    on its own prerequisites, and "lock": false on a spine step opts out."""
     nodes = {f"{t['tab']}/{nid}": (t, n) for t in tabs for nid, n in t["nodes"].items()}
-    seen, needs, out = set(), [], []
+    steps = {f"{a}/{st['id']}": st for a, sts in spine.items() for st in sts}
+
+    def advs(key, seen_keys=()):
+        st = steps[key]
+        own = [qual(t, w["ref"].split("/", 1)[1]) for w in st["ways"] if w.get("ref") in nodes
+               for t, _ in [nodes[w["ref"]]]]
+        if own:
+            return [own]
+        if key in seen_keys:
+            return []
+        return [g for n in st["needs"] for g in advs(n, seen_keys + (key,))]
+
+    seen, out = set(), []
     for a in sorted(spine, key=int):
-        needs = []   # an act's opening is gated by its root (the boss before); locks chain within the act
         for i, st in enumerate(spine[a]):
             refs = [nodes[w["ref"]] for w in st["ways"] if w.get("ref") in nodes]
             tech = st.get("lock", True) and any(n.get("pillar") in TECH for t, n in refs)
@@ -206,15 +249,18 @@ def core_route_locks(tabs, spine):
                     if tech and isinstance(m, str) and not m.startswith("#") and c.get("trigger") == "place" \
                             and m not in seen and m not in placed:
                         placed.append(m)
-            if placed and needs:
+            groups = []
+            for n in st["needs"]:
+                for g in advs(n):
+                    if g not in groups:
+                        groups.append(g)
+            if placed and groups:
                 out.append({"key": f"{a}/{st['id']}", "step": f"Act {a}, core step {i + 1}: {st['title']}" if int(a) < 11
-                            else f"The end: {st['title']}", "needs": list(needs), "items": placed})
+                            else f"The end: {st['title']}", "needs": groups, "items": placed})
             for t, n in refs:
                 for c in n.get("criteria", []):
                     if isinstance(c.get("match"), str):
                         seen.add(c["match"])
-            if refs and tech:
-                needs = [qual(t, nid) for t, n in refs for nid, nn in t["nodes"].items() if nn is n]
     return out
 
 
@@ -278,10 +324,11 @@ def build():
     if bad:
         sys.exit("spine.json names steps that don't exist:\n  " + "\n  ".join(bad))
     graph["spine"] = spine["acts"]
+    read_needs(spine["acts"])
     locks = core_route_locks(tabs, spine["acts"])
     files[LOCKS] = json.dumps({"_comment": "Written by tools/stages/build.py from tools/stages/spine.json; never edit. "
                                "Exile Core StepLocks: an item here can't be placed, used or taken from a grid until "
-                               "the player has any advancement in needs.", "locks": locks}, indent=1, ensure_ascii=False) + "\n"
+                               "the player has, for every group in needs, any one advancement of it.", "locks": locks}, indent=1, ensure_ascii=False) + "\n"
     by_step = {l["key"]: l for l in locks}
     for a_, sts in spine["acts"].items():
         for st in sts:

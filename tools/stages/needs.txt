@@ -1,0 +1,277 @@
+# Natural prerequisites of the core route (Ian, 2026-12-10): what each step really uses, as step ids.
+# "step: need need ..." ; a need in another act is "<act>:<id>". A step with no line needs only its act's opening.
+# build.py merges these into spine.json's steps as "needs"; edit here, then run it.
+[0]
+hands: awake
+edge: hands
+stump: edge
+cordage: hands
+first_tool: stump cordage
+fire: first_tool
+night: fire
+home: fire
+keep: home
+food: first_tool
+eat: food fire
+leather: food cordage
+inlay: stump
+sow: first_tool
+charcoal: fire
+clay: charcoal
+find_copper: first_tool
+smelt_copper: find_copper clay charcoal
+cast_part: smelt_copper
+bellows: leather charcoal
+gear_up: leather
+alloy: cast_part
+wheel: alloy inlay
+flour: wheel sow
+[1]
+coke: 0:charcoal
+fireclay: 0:clay
+bloom: coke fireclay 0:bellows
+anvil: bloom
+smeltery: fireclay 0:cast_part
+cast_iron: smeltery coke bloom
+iron_tool: smeltery anvil
+zinc: iron_tool
+press: anvil 0:wheel
+pack_goods: press
+crush: press
+brass: crush zinc press
+wire: brass
+fluids: cast_iron press
+fan: press
+road: anvil
+market: road
+delve: iron_tool
+arms: anvil cast_iron
+socket: delve anvil
+draught: market
+survey: brass
+amethyst: delve
+fork: brass amethyst
+ring: fork arms
+[2]
+bellbronze: 1:ring
+precision: bellbronze 1:brass
+grey: 1:iron_tool
+cupel: grey 1:fireclay
+alloys: cupel 1:smeltery
+boiler: 1:fluids 1:cast_iron
+steam: boiler precision
+battery: steam
+arm: precision
+ejector: arm
+crafter: precision
+backpack: 1:anvil 0:leather
+mercury: grey
+tome: mercury
+ward: tome
+ranged: 1:arms alloys
+corundum: 1:socket
+cave_map: 1:survey
+cave: cave_map
+conduit: cave
+feast: 1:market
+raid: ranged
+dissonance: cave
+hearts: dissonance
+matriarch: hearts steam
+[3]
+spark: core 2:alloys
+bronze: spark 1:smeltery
+wires: spark 1:wire
+overhead: wires 2:steam
+generator: wires
+facade: wires
+drawers: 2:crafter
+controller: drawers
+vault: controller
+computer: spark
+logic: computer
+wheels: 2:battery bronze
+magnet: wheels
+magnetic: magnet
+cannon: bronze
+kitchen: 2:feast
+novice: 2:tome
+library: novice
+mana: novice
+upgrade: bronze
+monument: 2:conduit cannon
+shrine: magnetic
+mossback: shrine monument
+[4]
+steel: heart 3:upgrade
+forge: steel
+superheat_press: forge
+obsidian: steel
+hardened: obsidian 3:facade
+packager: 3:vault
+frogport: packager
+ticker: frogport 3:computer
+hv: 3:overhead steel
+turtle: 3:computer
+fly: steel hv
+apparatus: 3:mana
+manasteel: apparatus
+enchanter: 3:library
+gatling: steel
+armour: forge
+foundry: armour
+stair: foundry
+call: stair
+keeper: call gatling
+[5]
+under: scorch
+under_food: under
+froststeel: under
+nether: scorch 4:obsidian
+nether_food: nether
+fireproof: nether
+blaze: nether
+foundry: blaze 4:forge
+cobalt: foundry
+manyullyn: cobalt
+netherite: foundry fortress
+apprentice: 3:novice blaze
+dark: nether
+fortress: nether
+twilight: froststeel
+rails: 4:steel 4:hv
+timetable: rails
+rail_town: timetable
+cobalt_up: cobalt
+kindled: netherite
+regent: kindled
+lens: twilight
+orrery: lens
+[6]
+gimbal: 5:orrery
+sample: cinderite
+richness: sample
+excavator: richness 5:cobalt_up
+aether: gimbal
+ambrosium: aether
+skyroot: aether
+cold: aether
+zanite: aether
+gravitite: zanite
+moa: aether
+slider: gravitite
+queen: slider
+terrasteel: 4:manasteel
+deep_dark: cinderite
+echo: deep_dark
+soundproof: echo
+eldritch: echo 5:apprentice
+shelf: echo
+radar: echo
+bell: echo radar
+warden: bell
+delver: warden
+[7]
+otherside: heart
+otherside_food: otherside
+certus: otherside
+fluix: certus
+current: 6:excavator
+nickel: current
+oil: current
+engine: oil
+asphalt: oil
+catenary: current
+laser: current
+silicon: current
+cleanroom: silicon
+processor: cleanroom fluix
+extruder: processor
+hammer: 6:excavator
+assembly: processor hammer
+ink: 6:eldritch
+opal: 6:excavator
+castle: 6:queen
+sun: castle
+court: otherside
+skulls: court
+wither: skulls
+[8]
+star: 7:wither
+beacon: star
+starsteel: star
+seeds: star
+geiger: 7:processor
+lining: geiger
+network: star 7:fluix
+bus: network
+bulk: network
+autocraft: network
+requester: autocraft
+printer: network
+uranium: lining
+reactor: uranium
+drill: reactor
+cell: reactor
+airship: starsteel
+archmage: 7:ink beacon
+eyes: star
+stronghold: eyes
+gate: stronghold
+end: gate
+dragon: end
+eclipse: dragon
+[9]
+breath: 8:dragon
+outer: breath
+ender_chest: outer
+shulker: outer
+jar: outer
+enderite: outer
+titanium: 8:drill
+shipyard: titanium
+implant: titanium
+seal: implant
+rocket: shipyard seal
+orbit: rocket
+radar: orbit
+spatial: orbit 8:network
+moon: orbit
+moon_home: moon
+carbide: moon
+factory: spatial
+ward: moon_home
+leviathan: moon
+foreman: moon
+harrier: moon
+crews: harrier
+lure: carbide
+selenarch: lure
+[10]
+cores: 9:leviathan 9:foreman 9:harrier
+lodestar: 9:selenarch
+cannon: lodestar
+frame: cannon cores
+coil: frame
+rifts: cannon
+stabilizer: rifts
+reach_motion: stabilizer
+escapement: reach_motion
+reach_heat: stabilizer
+wyrm: reach_heat
+reach_current: stabilizer
+tyrant: reach_current
+reach_light: stabilizer
+choir: reach_light
+residents: escapement wyrm tyrant choir
+prismium: escapement wyrm tyrant choir
+lens: prismium
+chargers: frame coil lens
+fire: chargers
+landing: fire
+star: landing
+[11]
+close: 10:star
+sky: close
+ledger: sky
+credits: ledger

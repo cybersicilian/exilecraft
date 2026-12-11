@@ -51,6 +51,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0;border-top:1px
 .step.plan{border-style:dashed}
 .step.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:2}
 .step.dim,.chip.dim{opacity:.25}
+.step.ghost{border-style:dotted;opacity:.75;background:var(--sunk)}
 .mark{position:absolute;right:7px;top:7px;width:10px;height:10px;border-radius:50%}
 .spine{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;counter-reset:n}
 .sp{position:relative;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;align-items:start;padding:8px 26px 8px 8px;border-left:5px solid var(--core);border-radius:9px}
@@ -125,7 +126,7 @@ const treeById=new Map(steps.map(s=>[s.tab+"/"+s.node,s]));for(const s of steps)
 const onSpine=new Map();
 for(const [a,list] of Object.entries(G.spine))list.forEach((sp,i)=>{const id=`spine:${a}/${sp.id}`;const refs=sp.ways.filter(w=>w.ref).map(w=>treeById.get(w.ref)).filter(Boolean);const f=sp.ways[0].ref?treeById.get(sp.ways[0].ref):null;
  for(const r of refs)onSpine.set(r.id,id);
- steps.push({locks:sp.locks,id,tab:"spine",tabTitle:"Core route",node:sp.id,act:+a,route:"spine",n:i+1,of:list.length,ways:sp.ways,refs,boss:refs.some(r=>r.boss),challenge:refs.some(r=>r.challenge)||/signature/i.test(sp.title),exists:!f,isNew:!f,title:sp.title,description:f?f.description:"Needs new content: "+sp.ways[0].new+".",criteria:f?f.criteria:[],parent:i?`spine:${a}/${list[i-1].id}`:null,after:[],stage:f?f.stage:"",commands:f?f.commands:[],issues:f?.issues})});
+ steps.push({locks:sp.locks,id,tab:"spine",tabTitle:"Core route",node:sp.id,act:+a,route:"spine",n:i+1,of:list.length,ways:sp.ways,refs,boss:refs.some(r=>r.boss),challenge:refs.some(r=>r.challenge)||/signature/i.test(sp.title),exists:!f,isNew:!f,title:sp.title,description:f?f.description:"Needs new content: "+sp.ways[0].new+".",criteria:f?f.criteria:[],parent:null,after:(sp.needs||[]).map(k=>"spine:"+k),stage:f?f.stage:"",commands:f?f.commands:[],issues:f?.issues})});
 const byId=new Map(steps.map(s=>[s.id,s]));
 const kids=new Map();for(const s of steps)for(const p of [s.parent,...s.after]){if(!kids.has(p))kids.set(p,[]);kids.get(p).push(s.id)}
 const depth=new Map();
@@ -151,10 +152,24 @@ const markDot=s=>{const st=stateOf(s.id);return st==="untested"?"":`<span class=
 const plan=s=>s.exists||(s.status&&s.status!=="built");
 function strip(){document.getElementById("strip").innerHTML=acts.map(a=>{const ss=steps.filter(s=>s.act===a),cs=ss.filter(s=>s.route==="spine"),ok=cs.filter(s=>stateOf(s.id)==="pass").length;const boss=ss.find(s=>s.boss&&s.route==="core");const sig=actInfo[a]?.signature?.node;const sigS=sig&&ss.find(s=>s.node===sig&&s.tab===actInfo[a].tab);
  return `<button class="act ${a===act?"on":""}" data-act="${a}"><b>${a===11?"The end":"Act "+a}: ${esc(ACTN[a])}</b><span>${sigS?"Signature: "+esc(sigS.title):a===11?"Pick A, B or C":""}</span><span>${boss?"Boss: "+esc(boss.title):a===0?"No boss: ends on the wheel":""}</span><div class="meter"><i style="width:${cs.length?ok/cs.length*100:0}%"></i></div><span>${ok} of ${cs.length} core steps passed</span></button>`}).join("")}
+// the core route as a graph: columns by how many prerequisites deep a step sits, edges from each step to what needs it
+function routeGraph(sp){const W=212,H=56,GX=56,GY=14,P=14;const ids=new Set(sp.map(s=>s.id));
+ const ghosts=[...new Set(sp.flatMap(s=>s.after.filter(x=>!ids.has(x))))].map(x=>byId.get(x)).filter(Boolean);
+ const off=ghosts.length?1:0,cols={};for(const s of sp)(cols[depth.get(s.id)+off]??=[]).push(s);if(off)cols[0]=ghosts;
+ const row=new Map();ghosts.forEach((g,i)=>row.set(g.id,i));
+ for(const c of Object.keys(cols).map(Number).sort((a,b)=>a-b)){if(c===0&&off)continue;
+  const bary=s=>{const r=s.after.map(x=>row.get(x)).filter(v=>v!=null);return r.length?r.reduce((a,b)=>a+b,0)/r.length:s.n};
+  cols[c].sort((a,b)=>bary(a)-bary(b)||a.n-b.n);cols[c].forEach((s,i)=>row.set(s.id,i))}
+ const at=new Map();let mh=0,mc=0;for(const c in cols){cols[c].forEach((s,i)=>at.set(s.id,{x:P+(+c)*(W+GX),y:P+i*(H+GY)}));mh=Math.max(mh,cols[c].length);mc=Math.max(mc,+c)}
+ const cw=P*2+(mc+1)*(W+GX)-GX,ch=P*2+mh*(H+GY)-GY;
+ let e="";for(const s of sp)for(const x of s.after){const a=at.get(x),b=at.get(s.id);if(!a||!b)continue;const x1=a.x+W,y1=a.y+H/2,x2=b.x,y2=b.y+H/2,m=(x1+x2)/2;const hot=sel&&(sel===s.id||sel===x);
+  e+=`<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2-6} ${y2}" fill="none" stroke="var(--core)" stroke-width="${hot?3:1.4}" opacity="${hot?1:sel?.2:.5}" marker-end="url(#ah)"/>`}
+ const node=(s,ghost)=>{const p=at.get(s.id);const nw=s.isNew||s.ways?.some(w=>w.new);return `<button class="step ${ghost?"ghost":""} ${nw?"plan":""} ${s.boss?"boss":""} ${s.challenge?"sig1":""} ${sel===s.id?"sel":""} ${vis(s)?"":"dim"}" style="left:${p.x}px;top:${p.y}px;width:${W}px;height:${H}px;--c:var(--core)" data-id="${esc(s.id)}" title="${esc(s.title)}"><b>${ghost?"":s.n+". "}${esc(s.title)}</b><small>${ghost?"From Act "+s.act:(s.locks?"🔒 ":"")+(s.ways.length>1?s.ways.length+" ways":s.isNew?"New content":esc(s.refs[0]?.tabTitle||""))+(nw&&!s.isNew?" · needs new content":"")}</small>${markDot(s)}</button>`};
+ return `<div class="lane"><h3><span class="dot" style="background:var(--core)"></span>Core route <span class="note">${sp.length} steps. Read left to right: an arrow means "is needed for". 🔒 locked in game until its arrows' steps are done. Dashed: needs new content.</span></h3><div class="canvas" style="height:${Math.min(ch+18,680)}px"><div style="position:relative;width:${cw}px;height:${ch}px"><svg width="${cw}" height="${ch}"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--core)"/></marker></defs>${e}</svg>${ghosts.map(g=>node(g,true)).join("")}${sp.map(s=>node(s,false)).join("")}</div></div></div>`}
 function board(){const el=document.getElementById("board");const info=actInfo[act];const ss=steps.filter(s=>s.act===act);
  const sig=info?.signature;let h=`<div class="intro"><div style="flex:1 1 320px"><h2>${act===11?"The end":"Act "+act}: ${esc(ACTN[act])}</h2><p>${esc(info?.description||"What happens after the Hollow Star falls. The steps here depend on the end goal Ian picks below.")}</p>${act<11?`<div class="stage"><code>/function exile_stage:act/${act}</code><button data-copy="/function exile_stage:act/${act}">Copy act start</button></div>`:""}</div>${sig?.challenge?`<div class="sig"><b>Signature challenge</b> (${esc(sig.type)})<br>${esc(sig.challenge)}</div>`:""}</div>`;
  const sp=ss.filter(s=>s.route==="spine").sort((p,q)=>p.n-q.n);
- if(sp.length&&F.routes.has("core"))h+=`<div class="lane"><h3><span class="dot" style="background:var(--core)"></span>Core route <span class="note">${sp.length} steps in order; each lists its ways on the right. Dashed: needs new content.</span></h3><div class="spine">${sp.map(s=>`<button class="sp ${s.isNew||s.ways.some(w=>w.new)?"new":""} ${s.boss?"boss":""} ${sel===s.id?"sel":""} ${vis(s)?"":"dim"}" data-id="${esc(s.id)}"><i>${s.n}</i><b>${esc(s.title)}</b><small>${s.locks?"🔒 ":""}${s.ways.length>1?s.ways.length+" ways":s.isNew?"New content":esc(s.refs[0]?.tabTitle||"")}${s.ways.some(w=>w.new)&&!s.isNew?" · needs new content":""}</small>${markDot(s)}</button>`).join("")}</div></div>`;
+ if(sp.length&&F.routes.has("core"))h+=routeGraph(sp);
  const tsel=byId.get(sel),treeOpen=tsel&&tsel.act===act&&(tsel.route==="core"||tsel.route==="alternate");
  h+=`<details class="tree" ${treeOpen?"open":""}><summary>The act's advancement tree <span class="note">${ss.filter(s=>s.route==="core"||s.route==="alternate").length} steps, core and alternate, as the game links them</span></summary>`;
  const W=196,H=50,GX=40,GY=12;
@@ -177,7 +192,7 @@ function card(){const el=document.getElementById("card");const s=byId.get(sel);
  el.innerHTML=`<div class="note">${s.route==="spine"?`Core step ${s.n} of ${s.of} in ${s.act===11?"the end":"Act "+s.act} · `:""}Step ${i+1} of ${order.length}</div><h2>${esc(s.title)}</h2><div class="tags" style="margin-top:8px"><span>${s.act===11?"The end":"Act "+s.act}</span><span>${esc(s.tabTitle)}</span>${s.route==="spine"?"":`<span style="border-color:${COL[s.route]}">${s.route}</span>`}${s.boss?"<span>boss</span>":""}${s.challenge?"<span>signature</span>":""}${s.status?`<span>${esc(STATUS[s.status]||s.status)}</span>`:s.exists?"<span>waits on content</span>":""}</div>
  <p>${esc(s.description)}</p>${s.criteria.length?`<ul>${s.criteria.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
  ${s.ways?`<h3>Ways to do it</h3>${s.ways.map(w=>{const r=w.ref&&treeById.get(w.ref);return r?`<div class="way"><button class="mini" style="text-align:left" data-id="${esc(r.id)}">${esc(r.title)} <span class="note">${esc(r.tabTitle)}</span></button><button class="mini" data-copy="${esc(r.stage)}">Copy stage</button></div>`:`<div class="way"><span class="need">Needs new content</span><span class="note" style="grid-column:1/-1">${esc(w.new)}</span></div>`}).join("")}`:""}
- ${s.locks?`<p><span class="need" style="border-color:var(--core);color:inherit">Locked in game</span> Until the step before is done, these can't be placed, used or crafted: <code>${esc(s.locks.join(", "))}</code></p>`:""}
+ ${s.locks?`<p><span class="need" style="border-color:var(--core);color:inherit">Locked in game</span> Until every step with an arrow into this one is done, these can't be placed, used or crafted: <code>${esc(s.locks.join(", "))}</code></p>`:""}
  ${s.stage?`<div class="stage"><code>${esc(s.stage)}</code><button data-copy="${esc(s.stage)}">Copy</button></div>`:""}
  ${onSpine.has(s.id)?`<p class="note">On the core route: <button class="mini" data-id="${esc(onSpine.get(s.id))}">${esc(byId.get(onSpine.get(s.id)).title)}</button></p>`:""}
  <div class="row"><button class="pass ${st==="pass"?"on":""}" data-st="pass">Passed</button><button class="fail ${st==="fail"?"on":""}" data-st="fail">Failed</button><button class="${st==="untested"?"on":""}" data-st="untested">Untested</button></div>
