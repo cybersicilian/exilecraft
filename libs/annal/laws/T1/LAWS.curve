@@ -18,9 +18,11 @@ import ./model.curve as M
 # K10 Snapshot round trip: the same entries make the same root however reached; a re-roll's rows fold to the
 #     root the snapshot recorded.                                                                              [conformed: the_same_entries_make_the_same_root_however_reached, a_reroll_restores_the_exact_state_root]
 # K11 Branch isolation: nothing done on one branch changes what another reads.                                [conformed: a_branch_at_any_point_holds_exactly_the_rows_before_it, compaction_culls_only_the_unreferenced_and_changes_nothing_else]
-# K12 Cull only at zero references: a row a later row names as a cause is never culled.                       [conformed: compaction_culls_only_the_unreferenced_and_changes_nothing_else; guarded: Log::audit cites_culled]
-# K13 Compaction preserves results: every row not culled reads back byte for byte, in the same place.         [conformed: same test]
+# K12 Cull only at zero references: a row a later row names as a cause is never culled.                       [conformed: compaction_culls_only_the_unreferenced_and_changes_nothing_else, a_three_thousand_year_archive_passes_the_audit; guarded: annal-audit]
+# K13 Compaction preserves results: every row not culled reads back byte for byte, in the same place, so a fold
+#     over the compacted log equals the fold over the original for every row not culled.                    [conformed: same tests]
 # K14 A sweep removes only files nothing refers to.                                                           [conformed: a_sweep_removes_only_what_nothing_needs]
+# K15 Every buffer has a declared limit; a write past one is refused and changes nothing.                     [conformed: annal-store limits tests; guarded: annal-audit]
 
 law fold_snoc:
   for xs: List<Nat>

@@ -21,6 +21,11 @@ fn main() {
     println!("{} tier, {} regions, {} seats, {} rows in {:?}", tier.word(), plan.graph.len(), seats.len(), world.log.next_seq(), started.elapsed());
     println!("retained: {kept:?}");
     let mut dir = FsDir::open(out).expect("the output folder");
-    let pkg = package(&world.log, &world.schema, &mut dir, None).expect("packaged");
+    // The bundled WebAssembly decoder, when it has been built (`jvm/decode.sh` says how).
+    let wasm = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../target/wasm32-unknown-unknown/release/annal_wasm.wasm")).ok();
+    if wasm.is_none() {
+        println!("no WebAssembly decoder built: the archive carries the Python one only");
+    }
+    let pkg = package(&world.log, &world.schema, &mut dir, wasm.as_deref()).expect("packaged");
     println!("archive: {} files, {} bytes ({} of log); on disk {} bytes; fixity {} files ok", pkg.files, pkg.bytes, pkg.log_bytes, size(&dir).expect("sized"), verify(&dir).expect("verifies"));
 }
