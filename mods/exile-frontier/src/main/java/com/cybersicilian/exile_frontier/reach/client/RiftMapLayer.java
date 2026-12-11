@@ -26,17 +26,22 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
  */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class RiftMapLayer implements MapLayers.Layer {
-    private volatile List<RiftFindsNet.Entry> held = List.of();
+    private static volatile List<RiftFindsNet.Entry> held = List.of();
 
     private RiftMapLayer() {}
 
     @SubscribeEvent
     static void setup(FMLClientSetupEvent e) {
         e.enqueueWork(() -> {
-            RiftMapLayer layer = new RiftMapLayer();
-            RiftFindsNet.onShown = s -> layer.held = List.copyOf(s.rifts());
-            MapLayers.register(layer);
+            RiftFindsNet.onShown = s -> held = List.copyOf(s.rifts());
+            MapLayers.register(new RiftMapLayer());
+            RiftDetune.install();
         });
+    }
+
+    /** The rifts this player has found that still stand (overworld), as the server last sent them. */
+    static List<RiftFindsNet.Entry> held() {
+        return held;
     }
 
     @Override

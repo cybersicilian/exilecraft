@@ -8,7 +8,7 @@ import net.minecraft.sounds.SoundSource;
 
 /**
  * One looping music track that fades in when it starts and fades out when told, then stops itself; the director's
- * duck ({@link #duck}) scales whatever its fade has reached.
+ * duck ({@link #duck}) scales whatever its fade has reached. Its pitch eases toward {@link MusicDetune}'s (#2379).
  */
 final class FadingMusic extends AbstractTickableSoundInstance {
     private float gain;
@@ -45,6 +45,7 @@ final class FadingMusic extends AbstractTickableSoundInstance {
     public void tick() {
         gain = Math.max(0f, Math.min(1f, gain + step));
         volume = gain * duck;
+        pitch += (MusicDetune.target() - pitch) * MusicDetune.EASE;
         if (step < 0 && gain <= 0f) {
             stop();
         }
