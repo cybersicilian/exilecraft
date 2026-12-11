@@ -79,6 +79,32 @@ ${mod_name}, made in Modlab.
     ordering="AFTER"
     side="BOTH"
 
+# Exile Core staggers Dusty Decorations' cowhide rugs (assets/dustydecorations/, tools/decor/stagger_rug.py) so two side by
+# side don't z-fight. Loading after it puts our blockstates above its own. Dusty Decorations orders nothing: no cycle.
+[[dependencies.${mod_id}]]
+    modId="dustydecorations"
+    type="optional"
+    versionRange="[2.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+# Exile Core lifts Immersive Weathering's thinnest leaf piles and Quark's flowerbeds off the ground they lie on
+# (assets/immersive_weathering/, assets/quark/, tools/pack-audit/zfight.py --override): they z-fought the grass.
+# Loading after them puts our models above theirs. Checked against every jar's ordering: no cycle.
+[[dependencies.${mod_id}]]
+    modId="immersive_weathering"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="quark"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
 # Exile Core draws Naturalist's rat on its own model (remodel/, docs/creatures.md). Loading after it makes our renderer
 # the one kept for its mobs, besides the lowest-priority listener. Naturalist orders itself only after LambDynLights: no cycle.
 [[dependencies.${mod_id}]]

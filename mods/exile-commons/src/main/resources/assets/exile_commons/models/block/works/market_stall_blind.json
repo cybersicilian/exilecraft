@@ -2,6 +2,6 @@
   "parent": "minecraft:block/block",
   "textures": {"particle": "exile_core:block/works/timber", "linen": "exile_core:block/works/linen"},
   "elements": [
-    {"from": [1, 16, 2.25], "to": [15, 26, 2.75], "faces": {"north": {"uv": [1, 6, 15, 16], "texture": "#linen"}, "south": {"uv": [1, 6, 15, 16], "texture": "#linen"}, "west": {"uv": [2.25, 6, 2.75, 16], "texture": "#linen"}, "east": {"uv": [13.25, 6, 13.75, 16], "texture": "#linen"}, "up": {"uv": [1, 2.25, 15, 2.75], "texture": "#linen"}, "down": {"uv": [1, 13.25, 15, 13.75], "texture": "#linen"}}}
+    {"from": [1, 15.95, 2.25], "to": [15, 26, 2.75], "faces": {"north": {"uv": [1, 6, 15, 16], "texture": "#linen"}, "south": {"uv": [1, 6, 15, 16], "texture": "#linen"}, "west": {"uv": [2.25, 6, 2.75, 16], "texture": "#linen"}, "east": {"uv": [13.25, 6, 13.75, 16], "texture": "#linen"}, "up": {"uv": [1, 2.25, 15, 2.75], "texture": "#linen"}, "down": {"uv": [1, 13.25, 15, 13.75], "texture": "#linen"}}}
   ]
 }

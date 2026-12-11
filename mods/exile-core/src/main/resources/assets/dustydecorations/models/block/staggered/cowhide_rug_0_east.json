@@ -1,0 +1,6 @@
+{
+  "parent": "dustydecorations:block/staggered/template_cowhide_rug_east",
+  "textures": {
+    "0": "dustydecorations:block/cowhide_rug/0"
+  }
+}

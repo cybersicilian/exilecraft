@@ -23,7 +23,7 @@
 		},
 		{
 			"name": "rail0",
-			"from": [1, 5, 6],
+			"from": [1, 4.95, 6],
 			"to": [3, 11, 9],
 			"rotation": {"angle": 0, "axis": "y", "origin": [1, 9, 6]},
 			"faces": {
@@ -51,7 +51,7 @@
 		},
 		{
 			"name": "rail2",
-			"from": [2.99375, 5, 11],
+			"from": [2.99375, 4.95, 11],
 			"to": [5, 11, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [3, 9, 11]},
 			"faces": {
@@ -65,7 +65,7 @@
 		},
 		{
 			"name": "rail3",
-			"from": [5, 5, 12],
+			"from": [5, 4.95, 12],
 			"to": [7, 11, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [5, 9, 12]},
 			"faces": {
@@ -107,7 +107,7 @@
 		},
 		{
 			"name": "rail",
-			"from": [14, 5, 0],
+			"from": [14, 4.95, 0],
 			"to": [16, 11, 2],
 			"rotation": {"angle": 0, "axis": "y", "origin": [14, 9, 0]},
 			"faces": {

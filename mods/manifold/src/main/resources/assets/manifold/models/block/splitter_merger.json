@@ -23,7 +23,7 @@
 		},
 		{
 			"name": "cube0",
-			"from": [-2, 0, -2],
+			"from": [-2, -0.05, -2],
 			"to": [2.005, 20, 2],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-2, 0, -2]},
 			"faces": {
@@ -37,7 +37,7 @@
 		},
 		{
 			"name": "cube1",
-			"from": [13.995, 0, -2],
+			"from": [13.995, -0.05, -2],
 			"to": [18, 20, 2],
 			"rotation": {"angle": 0, "axis": "y", "origin": [18, 0, -2]},
 			"faces": {
@@ -51,8 +51,8 @@
 		},
 		{
 			"name": "cube2",
-			"from": [2, 0, -2],
-			"to": [14, 4, 0],
+			"from": [2, -0.05, -2],
+			"to": [14, 4, 0.05],
 			"rotation": {"angle": 0, "axis": "y", "origin": [2, 0, -2]},
 			"faces": {
 				"north": {"uv": [0.5, 8.5, 2, 9], "texture": "#0"},
@@ -65,8 +65,8 @@
 		},
 		{
 			"name": "cube3",
-			"from": [2, 16, -2],
-			"to": [14, 20, 0],
+			"from": [2, 15.95, -2],
+			"to": [14, 20, 0.05],
 			"rotation": {"angle": 0, "axis": "y", "origin": [2, 16, -2]},
 			"faces": {
 				"north": {"uv": [8.5, 2.5, 10, 3], "texture": "#0"},
@@ -79,7 +79,7 @@
 		},
 		{
 			"name": "cube1",
-			"from": [-2, 0, 14],
+			"from": [-2, -0.05, 14],
 			"to": [2.005, 20, 18],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-2, 0, 16]},
 			"faces": {
@@ -93,7 +93,7 @@
 		},
 		{
 			"name": "cube2",
-			"from": [13.995, 0, 14],
+			"from": [13.995, -0.05, 14],
 			"to": [18, 20, 18],
 			"rotation": {"angle": 0, "axis": "y", "origin": [18, 0, 16]},
 			"faces": {
@@ -107,7 +107,7 @@
 		},
 		{
 			"name": "cube3",
-			"from": [2, 0, 16],
+			"from": [2, -0.05, 15.95],
 			"to": [14, 4, 18],
 			"rotation": {"angle": 0, "axis": "y", "origin": [2, 0, 16]},
 			"faces": {
@@ -121,7 +121,7 @@
 		},
 		{
 			"name": "cube4",
-			"from": [2, 16, 16],
+			"from": [2, 15.95, 15.95],
 			"to": [14, 20, 18],
 			"rotation": {"angle": 0, "axis": "y", "origin": [2, 16, 16]},
 			"faces": {
@@ -135,8 +135,8 @@
 		},
 		{
 			"name": "cube0",
-			"from": [-2, 0, 2],
-			"to": [0, 4, 14],
+			"from": [-2, -0.05, 2],
+			"to": [0.05, 4, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-2, 0, 0]},
 			"faces": {
 				"north": {"uv": [1.5, 1.5, 1.75, 2], "texture": "#0"},
@@ -149,8 +149,8 @@
 		},
 		{
 			"name": "cube1",
-			"from": [-2, 16, 2],
-			"to": [0, 20, 14],
+			"from": [-2, 15.95, 2],
+			"to": [0.05, 20, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [-2, 16, 0]},
 			"faces": {
 				"north": {"uv": [1.5, 3.5, 1.75, 4], "texture": "#0"},
@@ -163,7 +163,7 @@
 		},
 		{
 			"name": "cube1",
-			"from": [16, 0, 2],
+			"from": [15.95, -0.05, 2],
 			"to": [18, 4, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [18, 0, 0]},
 			"faces": {
@@ -177,7 +177,7 @@
 		},
 		{
 			"name": "cube2",
-			"from": [16, 16, 2],
+			"from": [15.95, 15.95, 2],
 			"to": [18, 20, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [18, 16, 0]},
 			"faces": {

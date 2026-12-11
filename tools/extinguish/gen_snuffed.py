@@ -21,6 +21,7 @@ jack o'lantern) are left to them.
 """
 from __future__ import annotations
 
+import copy
 import glob
 import json
 import os
@@ -33,6 +34,9 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from assets import Assets, map_models, rid, state_models  # noqa: E402
 from char import sheet, snuff  # noqa: E402
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "model-preview"))
+from coplanar import separate  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "mods/exile-compat/src/main/resources")
@@ -163,8 +167,20 @@ class Generator:
         dst = os.path.join(OUT, "assets", MOD, "models", child.split(":", 1)[1] + ".json")
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, "w") as f:
-            json.dump({"parent": f"{ns}:{path}", "textures": overrides}, f, indent=2)
+            json.dump({"parent": f"{ns}:{path}", "textures": overrides, **self.separated(model)}, f, indent=2)
         return child
+
+    def separated(self, model: str) -> dict:
+        """The parent's elements with z-fighting faces separated (tools/model-preview/coplanar.py), when any fight."""
+        seen, ref = set(), model
+        while ref and ref not in seen:
+            seen.add(ref)
+            data = self.a.model(ref) or {}
+            if isinstance(data.get("elements"), list):
+                els = copy.deepcopy(data["elements"])
+                return {"elements": els} if separate(els) else {}
+            ref = data.get("parent")
+        return {}
 
     def write_twin(self, block: str, burning: set[str], made: dict, review: list) -> None:
         st = self.a.blockstate(block)

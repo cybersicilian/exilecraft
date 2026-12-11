@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,texture=0": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_0_east",
+      "y": 90
+    },
+    "facing=east,texture=1": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_1_east",
+      "y": 90
+    },
+    "facing=east,texture=2": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_2_east",
+      "y": 90
+    },
+    "facing=north,texture=0": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_0_north"
+    },
+    "facing=north,texture=1": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_1_north"
+    },
+    "facing=north,texture=2": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_2_north"
+    },
+    "facing=south,texture=0": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_0_south",
+      "y": 180
+    },
+    "facing=south,texture=1": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_1_south",
+      "y": 180
+    },
+    "facing=south,texture=2": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_2_south",
+      "y": 180
+    },
+    "facing=west,texture=0": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_0_west",
+      "y": 270
+    },
+    "facing=west,texture=1": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_1_west",
+      "y": 270
+    },
+    "facing=west,texture=2": {
+      "model": "dustydecorations:block/staggered/cowhide_rug_2_west",
+      "y": 270
+    }
+  }
+}

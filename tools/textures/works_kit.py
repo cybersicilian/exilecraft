@@ -6,8 +6,14 @@ sixteenth of a block, position by position), so nothing is stretched and no two 
 """
 from __future__ import annotations
 
+import copy
 import math
+import sys
+from pathlib import Path
 from dataclasses import dataclass, field
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'model-preview'))
+from coplanar import separate  # noqa: E402
 
 Vec = tuple[float, float, float]
 Uv = list[float]
@@ -135,6 +141,8 @@ def model(elements: list[Element], texture: str, particle: str) -> dict[str, obj
     """A model JSON; `texture` is a format string from a face's key to its texture path."""
     m: dict[str, object] = {"parent": "minecraft:block/block"}
     m["textures"] = {"particle": texture.format(particle), **{k: texture.format(k) for k in sorted(used(elements))}}
+    elements = copy.deepcopy(elements)
+    separate(elements)  # no z-fighting faces: coplanar details lifted, boundary faces off the neighbour's
     m["elements"] = elements
     return m
 

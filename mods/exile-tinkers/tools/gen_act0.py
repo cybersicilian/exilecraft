@@ -5,7 +5,13 @@ Run from the repo root after editing: python3 mods/exile-tinkers/tools/gen_act0.
 """
 import json, os, sys
 R = sys.argv[1]  # mods/exile-tinkers/src/main/resources
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../tools/model-preview'))
+from coplanar import separate  # noqa: E402
+
+
 def w(path, obj):
+    if isinstance(obj.get('elements'), list):
+        separate(obj['elements'], '/models/block/' in path)  # no z-fighting faces
     p = os.path.join(R, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w') as f:
