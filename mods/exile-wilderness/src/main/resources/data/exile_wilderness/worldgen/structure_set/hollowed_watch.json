@@ -7,6 +7,7 @@
   ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "stands": "hollowed_watch",
     "salt": 1701405814,
     "inner_radius": 1800,
     "outer_radius": 4800,

@@ -508,19 +508,47 @@ public final class DelveBuilder {
         return UUID.nameUUIDFromBytes(("exile_legends:delve_dead/" + person).getBytes(StandardCharsets.UTF_8));
     }
 
-    /** The telling: a lectern holding a book of the lines its events say; none when no event has a line. */
+    /** The telling: a lectern holding a book of the lines its events say; battlefields and tombs also raise a carved memorial stone (#3278). */
     private void telling(Cell at, Box b, Content.Telling telling) {
+        Direction face = facing(at, b);
         List<String> lines = new ArrayList<>();
         for (Long event : telling.events()) {
             String line = planned.lines().get(event);
             if (line != null && !line.isBlank()) lines.add(line.strip());
         }
-        if (lines.isEmpty()) return;
-        BlockState lectern = Blocks.LECTERN.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, facing(at, b))
-                .setValue(BlockStateProperties.HAS_BOOK, true);
-        if (!set(at.x(), at.y(), at.z(), lectern)) return;
-        if (level.getBlockEntity(pos(at.x(), at.y(), at.z())) instanceof LecternBlockEntity be) be.setBook(book(lines));
+        if (!lines.isEmpty()) {
+            BlockState lectern = Blocks.LECTERN.defaultBlockState()
+                    .setValue(BlockStateProperties.HORIZONTAL_FACING, face)
+                    .setValue(BlockStateProperties.HAS_BOOK, true);
+            if (set(at.x(), at.y(), at.z(), lectern)
+                    && level.getBlockEntity(pos(at.x(), at.y(), at.z())) instanceof LecternBlockEntity be) {
+                be.setBook(book(lines));
+            }
+        }
+        Optional<com.cybersicilian.exile.rules.story.facts.SiteAccount> account =
+                com.cybersicilian.exile_legends.realm.RealmData.siteAccount(level.getServer(), planned.site());
+        Optional<String> inscription = account.flatMap(com.cybersicilian.exile.rules.story.facts.SiteTexts::memorialStone);
+        if (inscription.isEmpty()) return;
+        Cell spot = lines.isEmpty() ? at : beside(at, b);
+        if (spot == null) return;
+        BlockState stone = com.cybersicilian.exile_legends.memorial.MemorialInit.MEMORIAL_STONE.get().defaultBlockState()
+                .setValue(com.cybersicilian.exile_legends.memorial.MemorialBlock.FACING, face)
+                .setValue(com.cybersicilian.exile_legends.memorial.MemorialBlock.CARVED, true);
+        if (set(spot.x(), spot.y(), spot.z(), stone)
+                && level.getBlockEntity(pos(spot.x(), spot.y(), spot.z())) instanceof com.cybersicilian.exile_legends.memorial.MemorialBlockEntity be) {
+            be.carve(-(long) planned.site() - 1L, inscription.get(), account.get().house().orElse("the chroniclers"));
+        }
+    }
+
+    /** An unreserved, air cell next to {@code at} inside {@code b}, for a memorial stone beside a lectern. */
+    private Cell beside(Cell at, Box b) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            Cell c = new Cell(at.x() + d.getStepX(), at.y(), at.z() + d.getStepZ());
+            if (b.contains(c) && !reserved.contains(c) && level.getBlockState(pos(c.x(), c.y(), c.z())).isAir()) {
+                return c;
+            }
+        }
+        return null;
     }
 
     static ItemStack book(List<String> lines) {

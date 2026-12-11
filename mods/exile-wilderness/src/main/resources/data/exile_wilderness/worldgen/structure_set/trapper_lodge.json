@@ -7,6 +7,7 @@
   ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "stands": "trapper_lodge",
     "salt": 1701405816,
     "inner_radius": 5400,
     "outer_radius": 7800,

@@ -143,6 +143,7 @@ public enum LandmarkKind {
     Set<Site.Kind> stands() {
         return switch (this) {
             case OBSERVATORY -> EnumSet.of(Site.Kind.ORDER_HOUSE, Site.Kind.WATCHTOWER);
+            case HEDGE_HUT -> EnumSet.of(Site.Kind.HAMLET, Site.Kind.SHRINE);
             case FAILED_GATE -> EnumSet.of(Site.Kind.ORDER_HOUSE);
             case SEALED_GATE -> EnumSet.of(Site.Kind.VAULT);
             case HOLLOWED_WATCH -> EnumSet.of(Site.Kind.WATCHTOWER, Site.Kind.CAMP);

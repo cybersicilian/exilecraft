@@ -7,6 +7,7 @@
   ],
   "placement": {
     "type": "exile_wilderness:landmark",
+    "stands": "reliquary",
     "salt": 1701405815,
     "inner_radius": 3000,
     "outer_radius": 5400,

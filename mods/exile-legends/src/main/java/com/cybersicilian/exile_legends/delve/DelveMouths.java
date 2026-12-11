@@ -1,8 +1,15 @@
 package com.cybersicilian.exile_legends.delve;
 
+import com.cybersicilian.exile.rules.story.facts.SiteAccount;
+import com.cybersicilian.exile.rules.story.facts.SiteTexts;
+import com.cybersicilian.exile_legends.memorial.MemorialBlock;
+import com.cybersicilian.exile_legends.memorial.MemorialBlockEntity;
+import com.cybersicilian.exile_legends.memorial.MemorialInit;
+import com.cybersicilian.exile_legends.realm.RealmData;
 import java.util.Optional;
 import java.util.OptionalInt;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +27,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * {@link #REACH} of the spot does too, so a mouth that was broken never shuts the place. Inside, sneaking and using a
  * block by the entrance takes you back out. Nothing happens by walking near: going in is always the player's choice.
  * The hatch stands in for the shell's doorway and its Exile Portals window until those are built (#1677, #1572).
+ * Battlefields and tombs also raise a carved memorial stone beside the mouth from their {@link SiteAccount} (#3278).
  */
 final class DelveMouths {
     /** Ticks between looks for loaded sites without a mouth. */
@@ -45,12 +53,37 @@ final class DelveMouths {
         BlockPos air = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(p.x(), 0, p.z()));
         BlockPos ground = air.below();
         BlockState hatch = Blocks.SPRUCE_TRAPDOOR.defaultBlockState();
+        BlockPos mouth;
         if (level.getBlockState(ground).isSolid() && level.getFluidState(ground).isEmpty()) {
             level.setBlockAndUpdate(ground, hatch.setValue(TrapDoorBlock.HALF, Half.TOP));
-            return ground;
+            mouth = ground;
+        } else {
+            if (level.getBlockState(air).canBeReplaced()) level.setBlockAndUpdate(air, hatch.setValue(TrapDoorBlock.HALF, Half.BOTTOM));
+            mouth = air;
         }
-        if (level.getBlockState(air).canBeReplaced()) level.setBlockAndUpdate(air, hatch.setValue(TrapDoorBlock.HALF, Half.BOTTOM));
-        return air;
+        placeMemorial(level, mouth, p.site());
+        return mouth;
+    }
+
+    /** Stands a carved memorial stone beside a battlefield or tomb mouth from its ledger {@link SiteAccount} (#3278). */
+    private static void placeMemorial(ServerLevel level, BlockPos mouth, int site) {
+        Optional<SiteAccount> account = RealmData.siteAccount(level.getServer(), site);
+        Optional<String> text = account.flatMap(SiteTexts::memorialStone);
+        if (text.isEmpty()) return;
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
+            BlockPos spot = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mouth.relative(dir));
+            BlockPos under = spot.below();
+            if (!level.getBlockState(spot).canBeReplaced() || !level.getBlockState(under).isSolid()
+                    || !level.getFluidState(under).isEmpty()) continue;
+            BlockState stone = MemorialInit.MEMORIAL_STONE.get().defaultBlockState()
+                    .setValue(MemorialBlock.FACING, dir.getOpposite())
+                    .setValue(MemorialBlock.CARVED, true);
+            if (!level.setBlockAndUpdate(spot, stone)) continue;
+            if (level.getBlockEntity(spot) instanceof MemorialBlockEntity be) {
+                be.carve(-(long) site - 1L, text.get(), account.get().house().orElse("the chroniclers"));
+            }
+            return;
+        }
     }
 
     /** Using a mouth (or sneak-using by a site) goes in; sneak-using by a delve's entrance comes out. */

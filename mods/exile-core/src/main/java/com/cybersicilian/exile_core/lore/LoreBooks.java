@@ -1,7 +1,11 @@
 package com.cybersicilian.exile_core.lore;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.story.facts.SiteAccount;
+import com.cybersicilian.exile.rules.story.facts.SiteTexts;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.RealmSites;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -14,10 +18,13 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.HolderLookup;
@@ -92,11 +99,49 @@ public final class LoreBooks {
         if (def != null) record(player, key, def);
     }
 
-    /** A lore book standing on a lectern (a structure's, #1546) is read where it stands, not opened as a blank book. */
+    /** How near a placed lore book must lie to a ledger site to tell its account (matches {@code HistorySeats.NEAR}, #3278). */
+    public static final int SITE_NEAR = 192;
+
+    /** A lore book standing on a lectern (a structure's, #1546) is read where it stands, telling its ledger site's account (#3278). */
     private static void readOnLectern(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer player)) return;
         if (!(e.getLevel().getBlockEntity(e.getPos()) instanceof LecternBlockEntity lectern) || !isLoreBook(lectern.getBook())) return;
-        if (read(player, bookOf(lectern.getBook()))) { e.setCanceled(true); e.setCancellationResult(InteractionResult.SUCCESS); }
+        Optional<SiteAccount> account = resolveSite(lectern.getBook(), e.getLevel(), e.getPos().getX(), e.getPos().getZ());
+        if (read(player, bookOf(lectern.getBook()), account)) { e.setCanceled(true); e.setCancellationResult(InteractionResult.SUCCESS); }
+    }
+
+    /** Nearest ledger site with an account within {@link #SITE_NEAR} blocks of {@code (x, z)}; empty when none (#3278). */
+    public static Optional<RealmSites.Placed> siteAt(RealmSites sites, int x, int z) {
+        return sites.sites().stream()
+                .filter(p -> p.account().isPresent() && Math.hypot(p.at().x() - x, p.at().z() - z) <= SITE_NEAR)
+                .min(Comparator.comparingDouble((RealmSites.Placed p) -> Math.hypot(p.at().x() - x, p.at().z() - z))
+                        .thenComparingInt(p -> p.site().id().v()));
+    }
+
+    /** Looks up a ledger site's account by site id (#3278). */
+    public static Optional<SiteAccount> accountById(RealmSites sites, int siteId) {
+        return sites.sites().stream()
+                .filter(p -> p.site().id().v() == siteId)
+                .findFirst()
+                .flatMap(RealmSites.Placed::account);
+    }
+
+    /** Returns {@code def} with {@code account}'s ledger pages appended so a book placed at a site tells its account (#3278). */
+    public static Definition atSite(Definition def, SiteAccount account) {
+        List<String> extra = SiteTexts.bookAccountPages(account);
+        if (extra.isEmpty()) return def;
+        List<String> combined = new ArrayList<>(def.text());
+        combined.addAll(extra);
+        return new Definition(def.id(), def.kind(), def.title(), def.author(), def.act(), List.copyOf(combined),
+                def.skill(), def.entity(), def.tongue());
+    }
+
+    private static Optional<SiteAccount> resolveSite(ItemStack stack, Level level, int x, int z) {
+        RealmSites sites = ExileServices.realmSites();
+        OptionalInt tagged = siteOf(stack);
+        if (tagged.isPresent()) return accountById(sites, tagged.getAsInt());
+        if (level.dimension() != Level.OVERWORLD) return Optional.empty();
+        return siteAt(sites, x, z).flatMap(RealmSites.Placed::account);
     }
 
     /**
@@ -137,11 +182,26 @@ public final class LoreBooks {
         return stack;
     }
 
+    /** A copy of a book bound to a ledger site id so it always tells that site's account (#3278). */
+    public static ItemStack copyAtSite(Definition def, int siteId) {
+        ItemStack stack = copy(def);
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        tag.putInt("site", siteId);
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return stack;
+    }
+
     private static boolean isLoreBook(ItemStack stack) { return stack.is(BOOK.get()) || stack.is(NOTE.get()); }
 
     /** The book id a lore book or note carries ({@code custom_data.book}). */
     private static String bookOf(ItemStack stack) {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString("book");
+    }
+
+    /** Explicit ledger site id bound on a lore book copy ({@code custom_data.site}), if any (#3278). */
+    private static OptionalInt siteOf(ItemStack stack) {
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        return tag.contains("site") ? OptionalInt.of(tag.getInt("site")) : OptionalInt.empty();
     }
 
     private static final class Table extends SimpleJsonResourceReloadListener {
@@ -177,12 +237,21 @@ public final class LoreBooks {
         private CompoundTag entries = new CompoundTag();
         public boolean has(String id) { return entries.contains(id); }
         public boolean record(String id, ServerPlayer player) {
+            return record(id, player, Optional.empty());
+        }
+        public boolean record(String id, ServerPlayer player, Optional<SiteAccount> site) {
             if (has(id)) return false;
             CompoundTag at = new CompoundTag();
             at.putString("dimension", player.level().dimension().location().toString());
             at.putInt("x", player.blockPosition().getX()); at.putInt("y", player.blockPosition().getY()); at.putInt("z", player.blockPosition().getZ());
             at.putLong("day", player.level().getDayTime() / 24000L);   // the same day the Ledger's places keep
+            site.ifPresent(s -> at.putInt("site", s.site()));
             entries.put(id, at); return true;
+        }
+        OptionalInt siteOf(String id) {
+            if (!has(id)) return OptionalInt.empty();
+            CompoundTag at = entries.getCompound(id);
+            return at.contains("site") ? OptionalInt.of(at.getInt("site")) : OptionalInt.empty();
         }
         /** A written book, kept whole: its title, author and pages with where it was first read. */
         boolean recordWritten(String id, ServerPlayer player, String title, String author, List<String> pages) {
@@ -198,18 +267,27 @@ public final class LoreBooks {
 
     /** Reading a physical copy records the first location and applies its reward once. */
     public static boolean read(ServerPlayer player, String id) {
+        return read(player, id, Optional.empty());
+    }
+
+    /** Reading a physical copy placed at a ledger site records that site and shows its account (#3278). */
+    public static boolean read(ServerPlayer player, String id, Optional<SiteAccount> site) {
         ResourceLocation key = ResourceLocation.tryParse(id);
         Definition def = definition(key);
         if (def == null) return false;
-        record(player, key, def);
-        show(player, def);
+        record(player, key, def, site);
+        show(player, site.map(a -> atSite(def, a)).orElse(def));
         return true;
     }
 
     /** Records a first read in the player's library and pays its reward once; true when it was new. */
     private static boolean record(ServerPlayer player, ResourceLocation key, Definition def) {
+        return record(player, key, def, Optional.empty());
+    }
+
+    private static boolean record(ServerPlayer player, ResourceLocation key, Definition def, Optional<SiteAccount> site) {
         Library library = player.getData(LIBRARY);
-        if (!library.record(key.toString(), player)) return false;
+        if (!library.record(key.toString(), player, site)) return false;
         if (def.skill() != null) ExileXp.grantLevel(player, def.skill());
         if (def.kind().equals("field_notes") && def.entity() != null) Bestiary.study(player, def.entity(), 1);
         if (def.kind().equals("journal") || def.kind().equals("letter") || def.kind().equals("note")) NicheActs.credit(player, History.READ_ACCOUNT, null, 0);
@@ -247,8 +325,13 @@ public final class LoreBooks {
         if (id.startsWith(WRITTEN)) return openWritten(player, id);
         ResourceLocation key = ResourceLocation.tryParse(id);
         Definition def = definition(key);
-        if (def == null || !player.getData(LIBRARY).has(key.toString())) return false;
-        show(player, def); return true;
+        Library library = player.getData(LIBRARY);
+        if (def == null || !library.has(key.toString())) return false;
+        OptionalInt siteId = library.siteOf(key.toString());
+        Definition shown = siteId.isPresent()
+                ? accountById(ExileServices.realmSites(), siteId.getAsInt()).map(a -> atSite(def, a)).orElse(def)
+                : def;
+        show(player, shown); return true;
     }
     private static void show(ServerPlayer player, Definition def) {
         if (def.kind().equals("letter") || def.kind().equals("note")) {   // a sheet: the writing alone, unfolding
@@ -298,10 +381,14 @@ public final class LoreBooks {
             ResourceLocation key = ResourceLocation.tryParse(id);
             Definition def = definition(key);
             if (def == null) continue;
+            OptionalInt siteId = library.siteOf(id);
+            Definition shown = siteId.isPresent()
+                    ? accountById(ExileServices.realmSites(), siteId.getAsInt()).map(a -> atSite(def, a)).orElse(def)
+                    : def;
             CompoundTag row = library.entries.getCompound(id).copy();
-            row.putString("id", id); row.putString("kind", def.kind()); row.putString("title", def.title()); row.putString("author", def.author()); row.putInt("act", def.act());
-            if (def.entity() != null) row.putString("entity", def.entity().toString());
-            ListTag pages = new ListTag(); for (String page : def.text()) pages.add(StringTag.valueOf(page)); row.put("text", pages);
+            row.putString("id", id); row.putString("kind", shown.kind()); row.putString("title", shown.title()); row.putString("author", shown.author()); row.putInt("act", shown.act());
+            if (shown.entity() != null) row.putString("entity", shown.entity().toString());
+            ListTag pages = new ListTag(); for (String page : shown.text()) pages.add(StringTag.valueOf(page)); row.put("text", pages);
             result.add(row);
         }
         return result;
@@ -311,7 +398,8 @@ public final class LoreBooks {
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (player instanceof ServerPlayer server) {
-                if (!read(server, bookOf(stack))) return InteractionResultHolder.fail(stack);
+                Optional<SiteAccount> account = resolveSite(stack, level, player.blockPosition().getX(), player.blockPosition().getZ());
+                if (!read(server, bookOf(stack), account)) return InteractionResultHolder.fail(stack);
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
