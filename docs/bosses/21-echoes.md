@@ -470,7 +470,10 @@ Arpeggio and Sweep fill the rests. Blows are shares of an on-band player's healt
 The First Voice (`VoiceFight`): it floats on its circle with three answers (`VoiceAnswerEntity`, seven from phase 2).
 They cascade Plate Clap, Chime Rods and Sung Line clockwise, 15 ticks apart (10 from phase 2), and from phase 2 come
 The Round and Converge. Voice Swap happens every 7% lost or every 600 ticks, and a blow on an answer rings hollow.
-The sounds are vanilla stand-ins. Still to come: the sounding boards, the Hall of Voices, Crossed Lines, the islands, Chord Pair, Walking Unison, Cadence, Hum Break, Hold the
+The Remembered Fall (`FallFight`): its ghost (`FallGhostEntity`, drawn see-through by `FallGhostRenderer`) plans every
+move, and the star replays its place, heading and clips 60 ticks behind. Each of the ghost's strikes leaves a gold
+outline that fills over those 60 ticks. Its strikes are Starfall Dive (the Comet Chain from phase 2), Tail Sweep with
+its safe wedge, Shell Shards and Burning Trail with its burn. The sounds are vanilla stand-ins. Still to come: `SafeCell`'s check, the star lying 30 ticks after a dive, Wedge Slam, Crater Echo, the sounding boards, the Hall of Voices, Crossed Lines, the islands, Chord Pair, Walking Unison, Cadence, Hum Break, Hold the
 Chord and the Cracked Heart, plus the Fall's ghost and the Voice's answers.
 
 **Classes** (Exile Frontier, `boss/echo/`; every file under 600 lines):

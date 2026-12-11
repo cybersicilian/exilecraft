@@ -50,6 +50,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.VOICE_ANSWER.get(), c -> new BossGeoRenderer<>(c,
                 new software.bernie.geckolib.model.DefaultedEntityGeoModel<com.cybersicilian.exile_frontier.boss.echoes.VoiceAnswerEntity>(
                         ExileFrontier.id("first_voice")), 0.0F)); // the Voice's own figure
+        event.registerEntityRenderer(FrontierRegistries.FALL_GHOST.get(), FallGhostRenderer::new); // see-through, blue-white
         event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), c -> new BossGeoRenderer<>(c, new FoundryKeeperGeoModel(), 1.3F));
         event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), CastCopyRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), c -> new BossGeoRenderer<>(c, new SlagRegentGeoModel(), 1.2F));

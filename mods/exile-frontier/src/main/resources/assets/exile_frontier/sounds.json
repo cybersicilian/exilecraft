@@ -327,6 +327,8 @@
     "sounds": [{"name": "minecraft:block.beacon.activate", "type": "event"}]},
   "boss.first_voice.answer_tink": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.first_voice.answer_tink",
     "sounds": [{"name": "minecraft:block.glass.hit", "type": "event"}]},
+  "boss.remembered_fall.whistle": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.remembered_fall.whistle",
+    "sounds": [{"name": "minecraft:entity.firework_rocket.launch", "type": "event"}]},
   "boss.broken_chord.rise": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.echo.rise",
     "sounds": [{"name": "minecraft:block.respawn_anchor.charge", "type": "event", "pitch": 0.6}]},
   "boss.broken_chord.crack": {"_doc": "Vanilla stand-in until the Echoes' own sound.", "subtitle": "subtitles.exile_frontier.boss.echo.crack",

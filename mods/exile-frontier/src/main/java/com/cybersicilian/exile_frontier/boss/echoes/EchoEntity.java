@@ -45,7 +45,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <p>Slice 1 (this class): the body, its parts (shell plates that crack off, the core), its three phases by health
  * (65% and 25%), its rise as summon and omen, its death and flag, and its clips by event ({@link #act}). The Fall's
  * ghost, the Voice's answers and movement are slice 2's remainder (#3111); the Broken Chord's notes and calls are in
- * {@link ChordFight}, the First Voice's answers in {@link VoiceFight}. Their finishers are in {@link EchoFinishers}.
+ * {@link ChordFight}, the First Voice's answers in {@link VoiceFight},
+ * the Remembered Fall's ghost in {@link FallFight}. Their finishers are in {@link EchoFinishers}.
  */
 public class EchoEntity extends PartedBoss implements GeoEntity {
     /** Health shares where phases 2 and 3 begin. */
@@ -60,6 +61,8 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
     private final @Nullable ChordFight chord;
     /** The First Voice's answers and actions; null for the other two (#3111). */
     private final @Nullable VoiceFight voice;
+    /** The Remembered Fall's ghost and its marks; null for the other two (#3111). */
+    private final @Nullable FallFight fall;
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     public EchoEntity(EntityType<? extends EchoEntity> type, Level level, Echo echo) {
@@ -67,6 +70,7 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
         this.echo = echo;
         this.chord = echo == Echo.CHORD ? new ChordFight(this) : null;
         this.voice = echo == Echo.VOICE ? new VoiceFight(this) : null;
+        this.fall = echo == Echo.FALL ? new FallFight(this) : null;
         setNoGravity(true);
     }
 
@@ -126,6 +130,7 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
         else if (phase() < 3 && share <= PHASE_3) setPhase(3);
         if (chord != null) chord.tick(level);
         if (voice != null) voice.tick(level);
+        if (fall != null) fall.tick(level);
     }
 
     @Override
@@ -139,6 +144,7 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
     public void remove(RemovalReason reason) {
         if (chord != null) chord.clear();
         if (voice != null) voice.clear();
+        if (fall != null) fall.clear();
         super.remove(reason);
     }
 
