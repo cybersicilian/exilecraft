@@ -1,21 +1,21 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/smooth_stone",
-    "bed": "minecraft:block/smooth_stone",
-    "frame": "minecraft:block/stripped_spruce_log",
-    "blade": "minecraft:block/iron_block",
+    "particle": "exile_core:block/stone_saw_bed",
+    "bed": "exile_core:block/stone_saw_bed",
+    "frame": "exile_core:block/saw_frame",
+    "blade": "exile_core:block/saw_blade",
     "log": "minecraft:block/stone",
     "log_end": "minecraft:block/stone",
-    "grit": "minecraft:block/sand",
-    "water": "minecraft:block/light_blue_concrete"
+    "grit": "exile_core:block/stone_saw_grit",
+    "water": "exile_core:block/stone_saw_water"
   },
   "elements": [
     {
       "from": [
         1,
         0,
-        0
+        -0.05
       ],
       "to": [
         3,
@@ -48,7 +48,7 @@
       "from": [
         13,
         0,
-        0
+        -0.05
       ],
       "to": [
         15,
@@ -86,7 +86,7 @@
       "to": [
         13,
         3,
-        3
+        3.05
       ],
       "faces": {
         "north": {
@@ -344,7 +344,7 @@
     {
       "from": [
         7.5,
-        4,
+        3.95,
         6
       ],
       "to": [
@@ -415,7 +415,7 @@
       ],
       "to": [
         16,
-        15,
+        15.05,
         6
       ],
       "faces": {
@@ -546,7 +546,7 @@
         3
       ],
       "to": [
-        16,
+        16.05,
         15,
         5
       ],
@@ -647,7 +647,7 @@
       "to": [
         13,
         9,
-        15
+        15.05
       ],
       "faces": {
         "north": {
@@ -680,7 +680,7 @@
       "to": [
         8,
         8,
-        15
+        15.05
       ],
       "faces": {
         "north": {

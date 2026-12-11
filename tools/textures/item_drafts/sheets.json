@@ -1478,5 +1478,12 @@
     {"exile_commons:item/road_tamper": ["ash", "bellbronze"]},
     {"exile_core:item/empty_slot_ore_bag": ["steam"]},
     {"exile_core:item/empty_slot_hod": ["steam", "firefly_wing"]}
+  ]},
+  "sweep_e": {"grid": [2, 1], "cells": [
+    {"exile_core:item/ruby_rod": ["ruby_lens", "salt", "starfish_red"]},
+    {"exile_frontier:item/gilded_critter_frame": ["gold", "foliage", "bone"]}
+  ]},
+  "verb_fuel": {"grid": [2, 1], "cells": [
+    {"exile_core:cue/verb/fuel": ["steel", "silver", "deepslate", "ink"]}
   ]}
 }

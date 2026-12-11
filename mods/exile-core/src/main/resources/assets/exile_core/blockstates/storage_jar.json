@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "sealed=false": {
       "model": "exile_core:block/storage_jar"
+    },
+    "sealed=true": {
+      "model": "exile_core:block/storage_jar_sealed"
     }
   }
 }

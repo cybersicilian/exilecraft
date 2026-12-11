@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "sealed=false": {
+      "model": "exile_core:block/crock"
+    },
+    "sealed=true": {
       "model": "exile_core:block/crock"
     }
   }

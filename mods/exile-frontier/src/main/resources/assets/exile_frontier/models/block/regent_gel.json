@@ -2,7 +2,7 @@
   "parent": "minecraft:block/carpet",
   "render_type": "minecraft:translucent",
   "textures": {
-    "wool": "tconstruct:block/slime/storage/sky",
-    "particle": "tconstruct:block/slime/storage/sky"
+    "wool": "exile_frontier:block/regent_gel",
+    "particle": "exile_frontier:block/regent_gel"
   }
 }

@@ -8,7 +8,8 @@ wherever it lists a modifier (station, recipe pages, books), and a tool's toolti
 
 The art is in modifier_icons_art.py and, for the traits, modifier_icons_traits*.py (one letter per material, ramps from
 palette.json); an icon with a ChatGPT draft (icon_drafts.py) takes its form and light from that. Shading is done here, by vanilla's rules: light from the top-left, and a 1 px outline in the darkest
-shade of the material it bounds. Every modifier named in our lang file must have art, and every drawing a modifier. A
+shade of the material it bounds. Every modifier named in our lang file must have art (--check fails until it does; a plain run writes the rest and
+lists it, and Tinkers shows its name meanwhile), and every drawing a modifier. A
 trait that is another modifier under a second id takes that modifier's icon (SAME).
 """
 from __future__ import annotations
@@ -159,12 +160,12 @@ def main() -> int:
     if args.check:
         bad += [f"{p.relative_to(ROOT)}: stale" for p, b in out.items() if not p.exists() or p.read_bytes() != b]
         bad += [f"{p.relative_to(ROOT)}: nothing draws it" for p in sorted(SPRITES.rglob("*.png")) if p not in out]
-    elif not bad:
+    elif not [b for b in bad if not b.endswith(": no icon")]:   # a modifier with no art yet shows as its name
         for p, b in out.items():
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(b)
     print("\n".join(bad) or f"{len(ICONS)} modifier icons and {len(TRAITS)} trait icons, one each")
-    return 1 if bad else 0
+    return 1 if [b for b in bad if args.check or not b.endswith(": no icon")] else 0
 
 
 if __name__ == "__main__":

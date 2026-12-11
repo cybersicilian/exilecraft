@@ -8,7 +8,8 @@ repeatable, so they and their prompts (block_drafts/draft.sh) are committed; thi
     python3 tools/textures/block_faces.py --sheet out.png       # every face at 1x and 4x
 
 faces.json: {sheet: {"grid": [columns, rows], "cells": [{texture: {"ramps": [...], "cut": bool}}, ...]}}. A face with
-"cut" keeps the draft's magenta as clear texels (a glass pane's inside); every other face is opaque, as block_fit draws.
+"cut" keeps the draft's magenta as clear texels (a glass pane's inside); one with "alpha" (0-255) draws every texel that
+opaque, for a translucent block (gel); every other face is opaque, as block_fit draws.
 """
 from __future__ import annotations
 
@@ -61,6 +62,8 @@ def faces() -> dict[str, Image.Image]:
                     raise SystemExit(f"{sheet}: no drawing for {name}")
                 rgb = face(solid(part) if how.get("cut") else part, colours(how["ramps"]))
                 alpha = np.where(clear(part), 0, 255) if how.get("cut") else np.full((16, 16), 255)
+                if "alpha" in how:   # a translucent face (gel, tinted glass): every drawn texel this opaque
+                    alpha = np.minimum(alpha, how["alpha"])
                 out[name] = Image.fromarray(np.dstack([rgb, alpha]).astype(np.uint8), "RGBA")
     return out
 

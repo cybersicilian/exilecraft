@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/spruce_planks",
-    "leg": "minecraft:block/stripped_spruce_log",
-    "beam": "minecraft:block/spruce_planks"
+    "particle": "exile_core:block/saw_bed",
+    "leg": "exile_core:block/saw_frame",
+    "beam": "exile_core:block/saw_frame"
   },
   "elements": [
     {

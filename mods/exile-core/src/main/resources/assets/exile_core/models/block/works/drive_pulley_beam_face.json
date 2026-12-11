@@ -1,0 +1,79 @@
+{
+  "textures": {
+    "particle": "exile_core:block/works/brass",
+    "brass": "exile_core:block/works/brass",
+    "face": "exile_core:item/beam_face"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        12,
+        7
+      ],
+      "to": [
+        1.5,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "down": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        -1,
+        13,
+        4
+      ],
+      "to": [
+        3,
+        13.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "down": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#face",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

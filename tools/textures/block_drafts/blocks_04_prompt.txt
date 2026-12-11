@@ -1,0 +1,13 @@
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself. One square 1024x1024 image. 5 columns by 2 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 opened royal comb: the sealed hexagonal royal comb with its middle caps broken open showing amber honey and royal jelly.
+2 smoke pot side: a clay pot wall in warm ochre fired clay with a band of small punched holes and soot stains above them.
+3 smoke pot top: the pot's rim seen from above round a heap of dark smouldering grass and wood chips.
+4 smoke pot top lit: the same rim round glowing orange embers with dark char.
+5 saw frame: rough sawn pale spruce timber with an iron corner strap and nails.
+6 saw bed: worn flat spruce planks with sawdust in the joints and a dark groove down the middle.
+7 saw blade: a steel saw plate with a row of sharp teeth along its top edge, light from the top left.
+8 stone saw bed: smooth grey dressed stone slab with wet darker patches and a central groove.
+9 stone saw grit: coarse wet grey-brown grit and sand.
+10 stone saw water: still shallow pale blue water with a few light ripples.

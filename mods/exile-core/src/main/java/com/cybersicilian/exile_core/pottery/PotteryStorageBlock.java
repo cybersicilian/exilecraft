@@ -25,9 +25,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -43,6 +46,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source {
     /** What seals a storage jar: beeswax, honeycomb, tallow (the pack's one wax tag). */
     public static final TagKey<Item> WAX = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "wax"));
+    /** Shut under a wax cap (#2911): set only by the block entity's setSealed, so the model shows what the data holds. */
+    public static final BooleanProperty SEALED = BooleanProperty.create("sealed");
     private static final VoxelShape SHAPE = box(3, 0, 3, 13, 13, 13);
     private final Spoilage.Container container;
     private final int slots;
@@ -53,6 +58,12 @@ public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source 
         super(props);
         this.container = container;
         this.slots = slots;
+        registerDefaultState(stateDefinition.any().setValue(SEALED, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(SEALED);
     }
 
     public Spoilage.Container container() { return container; }

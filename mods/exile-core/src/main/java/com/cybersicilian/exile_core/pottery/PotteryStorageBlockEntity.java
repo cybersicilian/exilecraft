@@ -90,6 +90,9 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
         }
         sealed = seal;
         setChanged();
+        // The block shows the wax cap (#2911); a crock has no seal, but carries the property all the same.
+        if (level != null && !level.isClientSide() && getBlockState().hasProperty(PotteryStorageBlock.SEALED))
+            level.setBlock(worldPosition, getBlockState().setValue(PotteryStorageBlock.SEALED, seal), 3);
     }
 
     /** A stack leaving the container: its batch day catches up with the slower ageing inside (none while sealed). */

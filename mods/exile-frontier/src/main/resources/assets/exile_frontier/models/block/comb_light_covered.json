@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/beehive_end"
+    "all": "exile_frontier:block/comb_light_covered"
   }
 }

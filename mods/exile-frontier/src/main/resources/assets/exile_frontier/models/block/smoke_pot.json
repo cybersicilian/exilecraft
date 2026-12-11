@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/yellow_terracotta",
-    "side": "minecraft:block/yellow_terracotta",
-    "top": "minecraft:block/campfire_log",
-    "bottom": "minecraft:block/yellow_terracotta"
+    "particle": "exile_frontier:block/smoke_pot_side",
+    "side": "exile_frontier:block/smoke_pot_side",
+    "top": "exile_frontier:block/smoke_pot_top",
+    "bottom": "exile_frontier:block/smoke_pot_side"
   },
   "elements": [
     {

@@ -468,6 +468,9 @@ public final class FrontierRegistries {
 
     /** Gepetto's keepsake from his child, found on his corpse by the Wake Library (#2272). */
     public static final DeferredItem<Item> RAG_DOLL = ITEMS.registerSimpleItem("rag_doll", new Item.Properties().stacksTo(1));
+    /** The Zoologist's ware for a 30-species museum (#1178): a pinned beetle under gilt glass, hung in an item frame. */
+    public static final DeferredItem<Item> GILDED_CRITTER_FRAME = ITEMS.registerSimpleItem("gilded_critter_frame",
+            new Item.Properties().stacksTo(16));
 
     /** A fieldstone with words cut in its face (a cairn's epitaph). Scenery: unbreakable. */
     public static final DeferredBlock<com.cybersicilian.exile_frontier.carving.CarvedStoneBlock> CARVED_STONE =

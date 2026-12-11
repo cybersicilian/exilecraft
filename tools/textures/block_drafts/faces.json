@@ -302,5 +302,247 @@
     }
    }
   ]
+ },
+ "blocks_03": {
+  "grid": [
+   4,
+   4
+  ],
+  "cells": [
+   {
+    "exile_frontier:block/regent_gel": {
+     "ramps": [
+      "grave_flame",
+      "manasteel"
+     ],
+     "alpha": 215
+    }
+   },
+   {
+    "exile_frontier:block/regent_gel_fill": {
+     "ramps": [
+      "force_storm",
+      "grave_flame"
+     ],
+     "alpha": 215
+    }
+   },
+   {
+    "exile_core:block/electrolysis_cell_top": {
+     "ramps": [
+      "grave_flame",
+      "duratium",
+      "cinderite",
+      "manasteel"
+     ]
+    }
+   },
+   {
+    "exile_core:block/electrolysis_cell_side": {
+     "ramps": [
+      "enamel",
+      "bellbronze",
+      "prism_deep",
+      "spent_resonance"
+     ]
+    }
+   },
+   {
+    "exile_core:block/electrolysis_cell_rod": {
+     "ramps": [
+      "safety_orange",
+      "silicon_wash",
+      "cinderbloom"
+     ]
+    }
+   },
+   {
+    "exile_core:block/sapphire_glass": {
+     "ramps": [
+      "mana_crystal",
+      "starfish_blue"
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_core:block/sapphire_glass_pane_top": {
+     "ramps": [
+      "ultramarine",
+      "starfish_blue"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/royal_wax": {
+     "ramps": [
+      "lizard_gecko_coat",
+      "rat_tooth"
+     ]
+    },
+    "exile_core:block/jar_wax": {
+     "ramps": [
+      "lizard_gecko_coat",
+      "rat_tooth"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/honeyed_wax": {
+     "ramps": [
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/glow_propolis": {
+     "ramps": [
+      "safety_orange",
+      "caterpillar_yellow",
+      "amber_lamp"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/comb_wall": {
+     "ramps": [
+      "honey",
+      "tiger_fur"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/comb_light": {
+     "ramps": [
+      "amber_lamp",
+      "caterpillar_yellow",
+      "safety_orange"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/comb_light_covered": {
+     "ramps": [
+      "topaz",
+      "lizard_beard",
+      "bellbronze"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/soft_wax": {
+     "ramps": [
+      "hedgehog_tips",
+      "beeswax"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/sealed_royal_comb": {
+     "ramps": [
+      "amber_lamp",
+      "rat_tooth"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/sealed_royal_comb_humming": {
+     "ramps": [
+      "amber_lamp",
+      "caterpillar_yellow"
+     ]
+    }
+   }
+  ]
+ },
+ "blocks_04": {
+  "grid": [
+   5,
+   2
+  ],
+  "cells": [
+   {
+    "exile_frontier:block/sealed_royal_comb_open": {
+     "ramps": [
+      "amber_lamp",
+      "safety_orange"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/smoke_pot_side": {
+     "ramps": [
+      "fired_clay",
+      "rat_fur"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/smoke_pot_top": {
+     "ramps": [
+      "fired_clay",
+      "diesel",
+      "leather"
+     ]
+    }
+   },
+   {
+    "exile_frontier:block/smoke_pot_top_lit": {
+     "ramps": [
+      "fired_clay",
+      "starfish_skin"
+     ]
+    }
+   },
+   {
+    "exile_core:block/saw_frame": {
+     "ramps": [
+      "wood",
+      "cast_iron",
+      "lizard_brown_coat"
+     ]
+    }
+   },
+   {
+    "exile_core:block/saw_bed": {
+     "ramps": [
+      "wood",
+      "cassiterite",
+      "lizard_beardie_coat"
+     ]
+    }
+   },
+   {
+    "exile_core:block/saw_blade": {
+     "ramps": [
+      "silver"
+     ]
+    }
+   },
+   {
+    "exile_core:block/stone_saw_bed": {
+     "ramps": [
+      "ash",
+      "anorthosite"
+     ]
+    }
+   },
+   {
+    "exile_core:block/stone_saw_grit": {
+     "ramps": [
+      "funeral_linen",
+      "engine_bronze",
+      "ash"
+     ]
+    }
+   },
+   {
+    "exile_core:block/stone_saw_water": {
+     "ramps": [
+      "mineral_slurry"
+     ]
+    }
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/shroomlight"
+    "all": "exile_frontier:block/comb_light"
   }
 }

@@ -44,6 +44,13 @@
       "copper": 600,
       "prestige": 15,
       "per_day": 1
+    },
+    {
+      "item": "exile_frontier:gilded_critter_frame",
+      "count": 1,
+      "copper": 900,
+      "prestige": 30,
+      "per_day": 1
     }
   ],
   "likes": [

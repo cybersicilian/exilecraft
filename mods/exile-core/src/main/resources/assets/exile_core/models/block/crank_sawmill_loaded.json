@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/spruce_planks",
-    "frame": "minecraft:block/stripped_spruce_log",
-    "bed": "minecraft:block/spruce_planks",
-    "blade": "minecraft:block/iron_block",
+    "particle": "exile_core:block/saw_bed",
+    "frame": "exile_core:block/saw_frame",
+    "bed": "exile_core:block/saw_bed",
+    "blade": "exile_core:block/saw_blade",
     "log": "minecraft:block/oak_log",
     "log_end": "minecraft:block/oak_log_top"
   },
@@ -13,7 +13,7 @@
       "from": [
         1,
         0,
-        0
+        -0.05
       ],
       "to": [
         3,
@@ -46,7 +46,7 @@
       "from": [
         13,
         0,
-        0
+        -0.05
       ],
       "to": [
         15,
@@ -84,7 +84,7 @@
       "to": [
         13,
         3,
-        3
+        3.05
       ],
       "faces": {
         "north": {
@@ -342,7 +342,7 @@
     {
       "from": [
         7.5,
-        4,
+        3.95,
         6
       ],
       "to": [
@@ -413,7 +413,7 @@
       ],
       "to": [
         16,
-        15,
+        15.05,
         6
       ],
       "faces": {
@@ -544,7 +544,7 @@
         3
       ],
       "to": [
-        16,
+        16.05,
         15,
         5
       ],

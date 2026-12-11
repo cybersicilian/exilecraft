@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/bee_nest_front_honey"
+    "all": "exile_frontier:block/sealed_royal_comb_humming"
   }
 }
