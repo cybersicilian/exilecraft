@@ -4227,6 +4227,7 @@
   "item_text.exile_core.vent_cap.does": "Set it on a geothermal vent and stand a Create boiler on it: the boiler heats as on a seething blaze burner and never needs feeding. Anywhere else it is a cold lid.",
   "item_text.exile_core.vent_cap.lore": "Bolt a hat on the earth and it will boil your water for nothing.",
   "block.exile_core.electric_heater": "Electric Heater",
+  "block.exile_core.pyrrhium_coil": "Pyrrhium Coil",
   "item_text.exile_core.electric_heater.does": "Goes where a burner goes. Wire it, and while a basin stands on it or a fan blows through it, it glows Heated and draws a burner's 50 kW; with nothing to heat it draws nothing. Wire power never makes it Superheated: aim a laser at it, and while the beam lands it is Superheated with no blaze cake. It never heats a boiler.",
   "item_text.exile_core.electric_heater.lore": "A copper coil in a fireclay jacket: the fire, without the stoking.",
   "exile_core.bestiary.species.fracture.lore": "A rift that hums along to music discs.",

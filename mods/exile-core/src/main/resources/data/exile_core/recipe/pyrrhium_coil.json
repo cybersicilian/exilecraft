@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
+  "category": "building",
+  "pattern": [
+    " D ",
+    "DSD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "tag": "c:dusts/pyrrhium"
+    },
+    "S": {
+      "item": "createaddition:copper_spool"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_core:pyrrhium_coil"
+  }
+}

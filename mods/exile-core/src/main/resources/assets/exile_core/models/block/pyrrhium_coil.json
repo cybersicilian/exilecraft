@@ -1,0 +1,8 @@
+{
+  "_comment": "Placeholder art drawn by script (#448); redraw to tools/textures/README.md rules.",
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "exile_core:block/pyrrhium_coil",
+    "end": "exile_core:block/pyrrhium_coil_end"
+  }
+}

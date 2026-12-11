@@ -3075,6 +3075,14 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:pyrrhium_coil",
+      "act": 10,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 75,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:ruby_rod",
       "act": 7,
       "change": "keep",

@@ -823,6 +823,23 @@
         }
       ],
       "required": false
+    },
+    "pyrrhium_coil": {
+      "pillar": "make",
+      "required": false,
+      "exists": [
+        "exile_core:pyrrhium_coil"
+      ],
+      "icon": "exile_core:pyrrhium_coil",
+      "title": "Heat without fuel",
+      "description": "Wind Pyrrhium dust round a copper spool at the Engineering bench. Close eight coils round one block and every coil of the ring burns at Starfire with nothing to feed it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:pyrrhium_coil",
+          "say": "A Pyrrhium coil"
+        }
+      ]
     }
   }
 }

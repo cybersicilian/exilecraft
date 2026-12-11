@@ -59,6 +59,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.lore.TreatiseFinds.init(modBus); // treatises in their act's chests (#2926)
         com.cybersicilian.exile_core.skills.SkillLevels.init(modBus);   // bonus skill levels from gear, past 99
         com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
+        com.cybersicilian.exile_core.heat.PyrrhiumCoil.init(modBus);   // fuel-free heat as a ring of coils (#448)
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.gear.client.BrokenClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
