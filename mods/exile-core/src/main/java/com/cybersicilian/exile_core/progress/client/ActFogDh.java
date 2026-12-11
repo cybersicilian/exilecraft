@@ -44,7 +44,20 @@ final class ActFogDh {
         return true;
     }
 
-    /** Draws DH's far fog nearer, by the act's share. */
+    /**
+     * Holds Minecraft's own fog on (DH turns it off by default), or gives the player's setting back; false while DH
+     * isn't up yet.
+     */
+    static boolean forceVanillaFog(boolean on) {
+        IDhApiConfig configs = DhApi.Delayed.configs;
+        if (configs == null) return false;
+        IDhApiConfigValue<Boolean> fog = configs.graphics().fog().enableVanillaFog();
+        if (on) fog.setValue(true);
+        else fog.clearValue();
+        return true;
+    }
+
+    /** Draws DH's far fog nearer, by the act's share or to a nearer fog's edge. */
     private static final class ActFog extends DhApiBeforeFogRenderEvent {
         @Override
         public void beforeRender(DhApiCancelableEventParam<EventParam> event) {

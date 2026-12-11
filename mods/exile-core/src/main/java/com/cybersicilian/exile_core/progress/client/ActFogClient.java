@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FogType;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
@@ -17,6 +18,11 @@ import net.neoforged.neoforge.common.NeoForge;
  * Horizons' LOD distance when DH draws farther (Ian, 2026-12-10, #3153): then the act fog is DH's own far fog drawn
  * nearer ({@link ActFogDh}), and vanilla terrain is fogged only if the act's edge falls inside it. Only ever nearer
  * than vanilla's, so water, lava, blindness and other mods' thicker fog win.
+ *
+ * <p>Any fog nearer than the render distance, ours or another mod's (the cloud deck's 18 blocks, dense fog), is read
+ * after every other listener has set it ({@link #seen}), and DH follows it: its far fog is drawn in to the same edge,
+ * and Minecraft's own fog, which DH switches off by default, is held on while it lasts, so terrain and LODs both
+ * vanish into it (Ian, 2026-12-11: smeared sheets and far slabs seen from inside the cloud).
  */
 public final class ActFogClient {
     private ActFogClient() {}
@@ -24,9 +30,14 @@ public final class ActFogClient {
     private static boolean dh;
     /** What DH was last told: null before the first word, so the first tick always tells it. */
     private static Boolean dhFogForced;
+    /** Same for Minecraft's own fog under DH. */
+    private static Boolean vanillaFogForced;
+    /** The terrain fog's far edge as every listener left it last frame, in blocks; infinite when none was set. */
+    private static float seen = Float.POSITIVE_INFINITY;
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ActFogClient::onFog);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, ActFogClient::onFogSet);
         dh = ModList.get().isLoaded("distanthorizons");
         if (dh) NeoForge.EVENT_BUS.addListener(ActFogClient::onTick);
     }
@@ -47,20 +58,41 @@ public final class ActFogClient {
         return fraction * Math.max(mc.gameRenderer.getRenderDistance(), lodBlocks());
     }
 
-    /** What DH's far fog distances are multiplied by this frame: the act's edge over DH's distance, or 1. */
+    /** A fog nearer than the render distance, in blocks, or a negative number while there is none. */
+    private static double near(Minecraft mc) {
+        return seen < mc.gameRenderer.getRenderDistance() - 0.5F ? seen : -1.0;
+    }
+
+    /**
+     * What DH's far fog distances are multiplied by this frame: the nearest of the act's edge and any nearer fog
+     * ({@link #near}), over DH's distance, or 1.
+     */
     static float dhFogScale() {
         Minecraft mc = Minecraft.getInstance();
-        double edge = edge(mc);
         int lod = lodBlocks();
-        if (edge < 0 || lod <= 0) return 1.0F;
+        if (lod <= 0) return 1.0F;
+        double edge = edge(mc), near = near(mc);
+        if (near >= 0 && (edge < 0 || near < edge)) edge = near;
+        if (edge < 0) return 1.0F;
         return (float) Math.min(1.0, edge / lod);
     }
 
-    /** While the act fog is in, DH's fog is held on, so its far terrain can't show past the act's edge. */
+    /**
+     * While the act fog or a nearer fog is in, DH's fog is held on, so its far terrain can't show past the edge; while
+     * a nearer fog is in, Minecraft's fog is held on too, or DH would draw the near terrain unfogged.
+     */
     private static void onTick(ClientTickEvent.Post e) {
-        boolean force = fraction(Minecraft.getInstance()) < 1.0;
-        if (dhFogForced != null && dhFogForced == force) return;
-        if (ActFogDh.forceFog(force)) dhFogForced = force;
+        Minecraft mc = Minecraft.getInstance();
+        boolean near = mc.level != null && near(mc) >= 0;
+        boolean force = near || fraction(mc) < 1.0;
+        if ((dhFogForced == null || dhFogForced != force) && ActFogDh.forceFog(force)) dhFogForced = force;
+        if ((vanillaFogForced == null || vanillaFogForced != near) && ActFogDh.forceVanillaFog(near)) vanillaFogForced = near;
+    }
+
+    /** Reads the terrain fog after every listener, cancelled or not, has had its say. */
+    private static void onFogSet(ViewportEvent.RenderFog e) {
+        if (e.getMode() != FogRenderer.FogMode.FOG_TERRAIN) return;
+        seen = e.getType() == FogType.NONE ? e.getFarPlaneDistance() : Float.POSITIVE_INFINITY;
     }
 
     private static void onFog(ViewportEvent.RenderFog e) {

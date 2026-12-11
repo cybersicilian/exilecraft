@@ -17,6 +17,11 @@
 # far beacon beams) is on, as DH ships it, and set here so an instance that had it off comes back: Exile Lantern
 # now has the dh_generic program it needs. Without it Iris handed DH a null program and DH shut its whole renderer
 # down with a NullPointerException.
+# DH's clouds are off (Ian, 2026-12-11, flying up: huge smeared sheets in the sky). The overworld's sky has one cloud
+# layer, the Welkin's deck at 256 (docs/welkin.md), and WS&T's storm clouds under it; DH's three flat layers were a
+# third renderer drawn through both. Beacon beams stay on. DH also switches Minecraft's fog off; Exile Core turns it
+# back on, and draws DH's far fog in to match, whenever another fog (the cloud, the act fog, dense fog) closes nearer
+# than the render distance, so the in-cloud fog hides DH's terrain too (progress/client/ActFogClient).
 
 [common]
 
@@ -41,6 +46,7 @@
 
 			[client.advanced.graphics.genericRendering]
 				enableGenericRendering = true
+				enableCloudRendering = false
 
 			[client.advanced.graphics.quality]
 				lodChunkRenderDistanceRadius = 128
