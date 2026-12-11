@@ -20,7 +20,7 @@ The last 20% is Ian's build and play check.
 | --- | --- | --- |
 | 1 | Every storied site is planned as a delve from the history, laid out by seed, rules tested (`StoryDelvesTest`, `StoryLayoutTest`, `StoryHallsTest`, `StoryRisingTest`) | Done in code (f9d4f92b and after); tests run with Ian's build |
 | 2 | Interiors stand in `exile_legends:delves`, built on first entry, with grave goods and the hoard (#2329) | Done in code; play check with #3155 |
-| 3 | The way in at the site is an Exile Portals window (look in, walk in, walk back out), the hatch kept as the fallback | In progress (this lane, #2344); the shell template above ground stays open on #2344 |
+| 3 | The way in at the site is an Exile Portals window (look in, walk in, walk back out), the hatch kept as the fallback | Done in code 2026-12-11 (`DelveWindows`, #2344); first look with Ian's build; the shell template above ground stays open on #2344 |
 | 4 | A beastless delve is held by its own dead: the rising, Grave Keys and the strongbox (trial chambers folded in) | Written (#3155, #2346); build and run `DelveRisingGameTest`, Ian's build, #3155 / #2346 |
 | 5 | A place that falls in play becomes its delve in place | Not built, #2328 (Claude lane, large) |
 | 6 | The puzzle gate before the hoard | Ian's call, #3158 (is a gate wanted, or are traps, the lord and the way back enough?) |

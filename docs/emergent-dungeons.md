@@ -127,7 +127,13 @@ left, 16 razed by one, 2 asked for by a friend's letter):
   (nearest act at or below the good's grade; relics fall back to gear), written by `tools/progression/delve_goods.py`
   and rolled with a seed of the site and the good, so a delve always holds the same things. No coins, no XP.
 - **Entered at the site.** A trapdoor stands at the site's spot when its chunk loads; using it goes in, and sneak-using
-  the entrance inside comes back out. Ops have `/legends delve list|info|enter|leave`.
+  the entrance inside comes back out. **The doorway window** (#2344, 2026-12-11, `DelveWindows`): when a player comes within 32 blocks
+  of the hatch and Exile Portals is installed, the plot is built and a doorway arch in the delve's masonry stands three
+  blocks north of the hatch, its opening facing north, holding a window onto the threshold. Walk south through it and
+  you are at the entrance, facing in; the entrance's north wall opens into a niche holding the way back, so walking
+  north into it brings you out through the arch. The hatch and the sneak-use ways stay as the fallback, and without
+  Exile Portals nothing is raised. The shell template round the arch is still #2344's. Crossing between dimensions
+  under shaders still costs Iris's pipeline rebuild (#1611). Ops have `/legends delve list|info|enter|leave`.
 
 ## The rising: trial chambers folded in
 
