@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 04:03 MST, by me: Restored roll key and strengthened evade XP test for #1474 Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 04:10 MST, by claude-code: #1513 gem pockets written, not compiled or booted. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -228,17 +228,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-11 04:10 MST** · claude-code · `h-918b9e` — #1513 gem pockets written, not compiled or booted. **Next:** #1513: build Core and Wilderness, run GemPocketGameTest, then /place feature exile_wilderness:gem_pocket/ruby in stone in a dev client.
+- **2026-12-11 04:10 MST** · claude-code · `h-92d242` — #1514 gem critters built as the crystalback (Lithosorex gemmifer, Exile Wilderness), not compiled or booted (695b0993). **Next:** #3282: build Core and Wilderness, run CrystalbackGameTest plus GemFindsGameTest/SpecimenGameTest (the SpecimenTable refactor), and boot: a ruby crystalback in a Badlands cave, a natural spawn, a kill… **Issues:** opened #3282.
 - **2026-12-11 04:03 MST** · me · `h-d56e1e` — Restored roll key and strengthened evade XP test for #1474 **Next:** Run GameTests and client checks; investigate client roll velocity overriding burst distance before closing #1474
 - **2026-12-11 03:50 MST** · claude-code · `h-9bc16f` — Exile: SCP's gem crab, EX-005 (#1060): exile_scp:gem_crab (Gemmicancer insidians), a Specimen that lies on the floor of a dark, still pool and clamps anything that wades within 2 blocks, dragging it down and pinching it until it drowns or the crab is hit. **Next:** Compile :exile-scp and run GemCrabGameTest (the hold, the blow, dry land) to close #1060. **Issues:** opened #3281.
 - **2026-12-11 03:49 MST** · claude-code · `h-59e281` — Gem staves (#1515) mechanism landed unbuilt: jewel/GemStaves (data map gem→school→bolt, purity→level), compat/irons/GemStaffCasting (imbues #exile_tinkers:gem_staves items with the bolt and casts on use), vise re-imbue in GemSetting, jewel_plans/gem_staff.jso… **Next:** #684 registers exile_tinkers:gem_staff (wand_shaft + jewel_setting), loads jewel_plans/gem_staff.json and calls GemStaves.refresh on the seated staff; #1509 adds the exile_tinkers:spell/* gems; then…
-- **2026-12-11 03:47 MST** · claude-code · `h-09284d` — #1181 town life built (not compiled, not booted). **Next:** #3280: compile the touched mods (rules, core, commons, legends, wilderness), run the new JUnit tests and GameTests, and check by eye in a boot: the blade's arm pose, recording a disc, the terrarium c… **Issues:** opened #3279, #3280; closed #1181.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-11 03:46 MST** · me · `h-86940a` — Removed unsupported keeper inference from site accounts and legacy landmark rendering; six targeted pure Java tests pass. **Next:** Complete #3277 and #3278; audit invented events and spelled-out counts, then verify #1634 in game.
-- **2026-12-11 03:40 MST** · claude-code · `h-004be5` — #1634: every ledger site now has an account (libs/exile-rules story/facts SiteAccounts), saved with the world (RealmData.Made.accounts) and passed to worldgen (RealmSites.Placed.account). **Next:** #3277 the Founding Record as the history's last 60 years (pure Java). **Issues:** opened #3277, #3278.
-- **2026-12-11 03:28 MST** · claude-code · `h-5b065e` — #1650 fish-oil half (b76c92c): alexsmobs:fish_oil is a merge row onto wildernature:fish_oil; #alexsmobs:bald_eagle_tameables takes Wilder Nature's oil; Alex's bottle-and-four-blobfish recipe is off (recipe_rules/merges.json; Wilder Nature's two-fish press tak… **Next:** Play check: feed Wilder Nature fish oil to a bald eagle and confirm it tames (assumes Alex's taming reads the tag, as the index's tag suggests). **Issues:** closed #1650.
-- **2026-12-11 02:45 MST** · claude-code (after codex-mcp-client) · `h-96dc37` — #1663 built (not compiled, not booted): nine palette-only biomes for the Frontier, Hardlands and Outlands, landed on main as 548e52f9 and pushed. **Next:** Build exile-wilderness, boot, export the world map and run tools/worldgen/biome_audit.py --check. **Issues:** opened #3269, #3270, #3271, #3272, #3273, #3274, #3275.
-- **2026-12-11 01:33 MST** · me · `h-2afe4d` — Investigated #1692: current stream_area is 8, but no seed 2027 terrain cache was found in the checkout; existing census was at 12. **Next:** Run a seed 2027 real-ground Watercourses census inside the border, update stream and river densities while retaining the tour river contribution, then verify #1692.
-- **2026-12-11 01:00 MST** · claude-code · `h-296c54` — #1661 built (not compiled, not booted): eight palette-only ring biomes. **Next:** Build exile-wilderness, boot, export the world map and run biome_audit.py --check: all eight must show, and a Hedgerow field must have joined hedges. **Issues:** opened #3266, #3267, #3268.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
