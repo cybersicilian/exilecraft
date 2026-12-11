@@ -7,6 +7,8 @@ For each tab it writes, into the tab's mod's resources:
   data/<mod>/exile/tabs/<tab>.json                                the sidecar ProgressTabs reads
   assets/<mod>/lang/en_us.json                                    every <mod>.adv.* key, and each criterion's
                                                                   checklist line (labels.py; others kept as they are)
+and, once for all tabs, mods/exile-core/.../assets/exile_core/progress/tabs.json: every tab's root in order (acts
+0-10, then the trades) with its act, which the Ledger's Advancements page reads (ProgressIndex).
 and removes generated files the sources no longer produce. Never edit the generated files.
 
     python3 tools/advancements/gen.py           # write
@@ -393,6 +395,13 @@ def lang_files(lang):
     return out
 
 
+def tab_index(tabs):
+    """The tabs in the order the Ledger lists them: acts by number, then trades by file name."""
+    acts = sorted((t for t in tabs if "act" in t), key=lambda t: t["act"])
+    trades = [t for t in tabs if "act" not in t]
+    return [{"root": f"{t['mod']}:{t['tab']}/root", **({"act": t["act"]} if "act" in t else {})} for t in acts + trades]
+
+
 def stale(tabs, files):
     """Generated files on disk that the sources no longer produce (only inside the generated directories)."""
     out = []
@@ -433,6 +442,7 @@ def main():
         print(f"{len(problems)} problems; nothing written")
         return 1
     files.update(lang_files(lang))
+    files[f"{res('exile_core')}/assets/exile_core/progress/tabs.json"] = dump(tab_index(tabs))
     changed = [p for p, text in files.items() if not os.path.exists(os.path.join(ROOT, p))
                or open(os.path.join(ROOT, p), encoding="utf-8").read() != text]
     removed = stale(tabs, files)
