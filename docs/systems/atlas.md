@@ -1,0 +1,33 @@
+# System: atlas and maps
+
+What it is: the pack's one map. Vanilla filled maps re-inked and lettered (`world/places/MapInking`, `PlaceMaps`,
+`client/MapLabels`), gathered into the atlas (`world/atlas/`), which draws and continues them as you walk, opens on M as a
+pan-and-zoom screen (`client/AtlasScreen`, `AtlasNames`, `AtlasPaper`, `AtlasBinding`), feeds the minimap
+(`client/Minimap`) and carries other systems' layers (Exile Core `map/MapLayers`: air, nests, MineTorio, realm, delve
+route slips). What a map shows follows the survey ladder (`libs/exile-rules survey/SurveyRules`, Exile Core
+`survey/Survey`, `SurveySync`): outline from the atlas, terrain with compass and chain, sites and the graticule with the
+sextant, ore regions and levels with the theodolite, the sky with the star chart. Outside the game: the web world map
+(`tools/globe`, docs/worldmap.md) and the fantasy map (`tools/fantasy-map`). Docs: docs/worldgen.md § Maps and the atlas.
+
+Status 2026-12-11: about 62% (was 58%). Everything below is written and landed except where it says; nothing of the
+12-07 to 12-11 batches is compiled or seen in game. The last 20% is Ian's build and play check.
+
+## 100% means
+
+| # | Outcome | Status |
+| --- | --- | --- |
+| 1 | The atlas: fills itself, binds loose maps, continues sheets, opens on M, lists and finds places, sends its maps without lag spikes, names never overlap | Built; lag pass and name culling wait on Ian's build and a held full atlas, #3154 |
+| 2 | Every survey layer drawn when its tool and level are there, and not without: outline, terrain, sites, graticule (sextant), ore regions and area levels (theodolite), Starfall craters (star chart) | Outline to graticule built (44911261). Theodolite and star chart layers: this lane, see below; play check #1790 |
+| 3 | The star chart shows the Reaches' entrances once found | Needs the Frontier to record a found rift; new issue (see Waiting on) |
+| 4 | A player can see a region's recommended levels in game | On the map: the theodolite layer's reading (design bible: "area monster levels" at Exploration 50). Ledger place entries and dimensions: Ian's call, #2843 |
+| 5 | The web atlas and fantasy map drawn for seed 2027 from a real world-map export | Needs a game boot and `/exile_wilderness worldmap quick`, Ian, #3205, #3206 |
+| 6 | An in-game diegetic map in the fantasy map's look (shared drawing rules) | Antigravity, #3207 |
+| 7 | Docs current: worldgen.md § Maps and the atlas says what is built and what is not | This lane |
+| 8 | Compiled and play-checked: atlas screen, minimap, layers, graticule, theodolite and star chart layers | Ian's build, #3154, #1790 |
+
+## Waiting on
+
+- **Ian's build:** #3154, #1790.
+- **Ian's boot (world-map export):** #3205, #3206.
+- **Ian's call:** #2843 (where else levels show: Ledger place entries, dimensions, a HUD badge).
+- **Antigravity:** #3207.
