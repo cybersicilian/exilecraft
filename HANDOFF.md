@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-10 wield levels (#241, closed):** the trophy heads added after #2946 had no wield act, so `check_wield_acts.py` (CI) failed and their weapons asked no level; `tools/progression/trophies.py` now writes each trophy head into its boss's `#exile_tinkers:wield/act_N` tag and CI runs `trophies.py --check`. A new boss material outside that table needs its act tag by hand. #241's dev-world check is on `docs/changelog/2026-12-09-to-check.md` (#3091), next to #2945's GameTest. Data and Python only.
+
 **2026-12-10 Oritech machines repainted (#268, open):** `tools/textures/oritech_machines.py` paints the Act 7 machines and generators in brass, iron, glass and amber lamps; six now register glowing (Java, uncompiled). Left: a dev-client look, other machines, cables. Sheet: `docs/media/oritech-machines/machines-268.png`.
 
 **2026-12-10 deep mine #321:** Existing implementation and GameTests were reviewed; ventilation now drains above-depth seam gas and examines all queued air blocks within its search budget. Written, not compiled or run. #321 reopened: GameTests, real cage and powered fan integration, delayed prop, and spark profiling remain; belt wear depends on #567.
