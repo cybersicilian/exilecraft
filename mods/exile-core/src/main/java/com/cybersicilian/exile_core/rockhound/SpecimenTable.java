@@ -13,6 +13,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -45,16 +46,21 @@ import net.neoforged.neoforge.common.ItemAbility;
  * find (Gemcutting 90): it rolls only for a holder of the perk breaking a vein's heart, an ore block with at least
  * {@code n} faces on the same ore (the vein's size sets it: 2 for emerald's small veins, 4 for coal's big ones), one
  * purity up.
+ *
+ * <p>A row with {@code "itself": true} is a find that is the block itself (an ore geode's crystal, #3072): its key is
+ * that block, it matches only that block (within {@code in}), and breaking it pays the first-find XP without adding a
+ * specimen to the drops, which are the block's own.
  */
 public final class SpecimenTable extends SimpleJsonResourceReloadListener {
     public static final SpecimenTable INSTANCE = new SpecimenTable();
 
     public record Row(ResourceLocation result, TagKey<Block> in, int minY, int maxY, @Nullable TagKey<Biome> biome,
                       @Nullable ResourceKey<Biome> biomeKey, @Nullable String ring, double chance, double xp, ItemAbility dig,
-                      @Nullable String gem, int minPurity, int heart) {
+                      @Nullable String gem, int minPurity, int heart, boolean itself) {
         boolean fits(BlockState state, BlockPos pos, Holder<Biome> at) {
             return state.is(in) && pos.getY() >= minY && pos.getY() <= maxY && (biome == null || at.is(biome))
-                    && (biomeKey == null || at.is(biomeKey));
+                    && (biomeKey == null || at.is(biomeKey))
+                    && (!itself || state.is(BuiltInRegistries.BLOCK.get(result)));
         }
 
         /** Whether the place stands in the row's ring (always, for a row without one). */
@@ -92,7 +98,7 @@ public final class SpecimenTable extends SimpleJsonResourceReloadListener {
                             GsonHelper.getAsDouble(o, "chance", o.has("heart") ? 1 : 0),
                             GsonHelper.getAsDouble(o, "xp", 0),
                             ItemAbility.get(GsonHelper.getAsString(o, "dig", ItemAbilities.PICKAXE_DIG.name())),
-                            gem, floor, GsonHelper.getAsInt(o, "heart", 0)));
+                            gem, floor, GsonHelper.getAsInt(o, "heart", 0), GsonHelper.getAsBoolean(o, "itself", false)));
                 } catch (RuntimeException ex) {
                     ExileCore.LOGGER.error("Bad specimen {} in {}: {}", e.getKey(), file, ex.getMessage());
                 }

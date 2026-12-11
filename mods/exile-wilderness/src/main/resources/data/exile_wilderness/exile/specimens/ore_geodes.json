@@ -1,0 +1,33 @@
+{
+  "_note": "Ore geodes (#3072, #3128): each metal's crystals are a find in themselves (rockhound/SpecimenTable, 'itself'): breaking one by pick pays Mining XP the first time, and its drops stay the raw ore it gives. Gold's is the rarest and deepest, so it pays most.",
+  "exile_wilderness:hematite_rose": {
+    "in": "#exile_wilderness:ore_geode_crystals",
+    "chance": 1,
+    "xp": 25,
+    "itself": true
+  },
+  "exile_wilderness:native_copper": {
+    "in": "#exile_wilderness:ore_geode_crystals",
+    "chance": 1,
+    "xp": 20,
+    "itself": true
+  },
+  "exile_wilderness:wire_gold": {
+    "in": "#exile_wilderness:ore_geode_crystals",
+    "chance": 1,
+    "xp": 35,
+    "itself": true
+  },
+  "exile_wilderness:cassiterite_cluster": {
+    "in": "#exile_wilderness:ore_geode_crystals",
+    "chance": 1,
+    "xp": 25,
+    "itself": true
+  },
+  "exile_wilderness:sphalerite_cluster": {
+    "in": "#exile_wilderness:ore_geode_crystals",
+    "chance": 1,
+    "xp": 30,
+    "itself": true
+  }
+}

@@ -45,6 +45,11 @@ final class SpecimenModifier extends LootModifier {
             if (!row.fits(state, pos, biome) || !row.dugWith(tool) || !row.inRing(level, pos)) continue;
             if (row.heart() > 0 && !GemFinds.heart(player, level, pos, row)) continue;
             if (!Specimens.rolls(row, context.getRandom())) continue;
+            if (row.itself()) {   // the block is the find: its own drops stand, the first find pays (#3072)
+                Specimens.found(player, row);
+                Beats.beat(player, WorkBeat.EXAMINE, "field");
+                continue;
+            }
             ItemStack find = row.gem() != null ? GemFinds.cut(player, level, pos, row, context.getRandom())
                     : new ItemStack(BuiltInRegistries.ITEM.get(row.result()));
             if (find.isEmpty()) continue;   // a gem this game hasn't got
