@@ -17,7 +17,7 @@
   "#minecraft:shulker_boxes": {"category": "storage", "value": 4, "room": "any", "act": 8},
   "minecraft:chiseled_bookshelf": {"category": "shelf", "value": 4, "room": "study", "act": 0},
   "minecraft:enchanting_table": {"category": "desk", "value": 8, "room": "study", "act": 6},
-  "minecraft:campfire": {"category": "stove", "value": 2, "room": "kitchen", "act": 0},
+  "minecraft:campfire": {"category": "hearth", "value": 2, "room": "any", "act": 0},
   "minecraft:blast_furnace": {"category": "workbench", "value": 4, "room": "workshop", "act": 1},
   "minecraft:loom": {"category": "workbench", "value": 4, "room": "workshop", "act": 0},
   "minecraft:stonecutter": {"category": "workbench", "value": 3, "room": "workshop", "act": 0},

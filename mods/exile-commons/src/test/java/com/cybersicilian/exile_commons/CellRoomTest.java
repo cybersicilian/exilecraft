@@ -36,6 +36,16 @@ class CellRoomTest {
     }
 
     @Test
+    void anIronDoorAndBarsMakeAHoldingCellWithoutABed() {   // stronghold and catacomb prisons (#3216)
+        RoomSummary held = new RoomSummary(18, Map.of(), Map.of(), Map.of("stone_bricks", 40, "iron_bars", 2, "iron_door", 2),
+                Set.of(), 8, 0, 1, 0);
+        assertEquals(RoomType.CELL, RoomTypeRules.classify(held).best());
+        RoomSummary block = new RoomSummary(108, Map.of(), Map.of(), Map.of("stone_bricks", 80, "iron_bars", 8, "iron_door", 4),
+                Set.of("minecraft:cauldron"), 8, 0, 2, 0);
+        assertEquals(RoomType.PRISON_BLOCK, RoomTypeRules.classify(block).best(), "a block of cells, not an apothecary");
+    }
+
+    @Test
     void aCellNeedsItsBed() {
         RoomSummary bare = new RoomSummary(18, Map.of(), Map.of(), Map.of("iron_bars", 6), Set.of(), 8, 0, 1, 0);
         assertNotEquals(RoomType.CELL, RoomTypeRules.classify(bare).best());

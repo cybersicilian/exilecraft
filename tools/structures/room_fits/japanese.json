@@ -207,7 +207,7 @@
   "want": {
    "a: kitchen": "kitchen"
   },
-  "why": "The kitchen house: stoves already stand in it; a spruce door in its side doorway, a double door at the back and paper panes in the window gaps close it.",
+  "why": "The kitchen house: stoves already stand in it; a spruce door in its side doorway, a double door at the back and paper panes in the window gaps close it. A clay cauldron sits over the near fire pit in each variant: a hearth cooks only with a pot over it (#3216).",
   "edits": [
    {
     "file": "a_4",
@@ -416,6 +416,24 @@
      "powered": "false",
      "half": "upper"
     }
+   },
+   {
+    "file": "a_2",
+    "pos": [
+     2,
+     2,
+     2
+    ],
+    "block": "exile_core:clay_cauldron"
+   },
+   {
+    "file": "b_0",
+    "pos": [
+     2,
+     2,
+     3
+    ],
+    "block": "exile_core:clay_cauldron"
    }
   ]
  },

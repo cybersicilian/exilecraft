@@ -28,8 +28,9 @@ shrine and a clinic are nobody's, so they never lock at night; an innkeeper's ow
 
 How the map is made (`Ownership.build`): every lower door half in the town's loaded chunks seeds a room and house
 scan (`RoomScan`, `HouseScan`, as the room ledger does); room types come from `RoomTypeRules`, the building's kind
-from `BuildingRules`, beds from each resident's body (`TownspersonEntity.bed()`), remembered in `LawData` for when
-they are away. A town's map stands five minutes and is rebuilt sooner, at most every 30 seconds, when more of the
+from `BuildingRules`, beds from each resident's body (`TownspersonEntity.bed()`), else their town's record
+(`Townsperson.bed`, docs/houses.md § Whose room), else `LawData`'s memory. A room changing hands (`Law.roomsChanged`)
+drops the town's map at once. A town's map stands five minutes and is rebuilt sooner, at most every 30 seconds, when more of the
 town has loaded. A lookup is a few hash reads.
 
 **Town locks.** Building the map fits the town's lock (`Locks.fitTownLock`) on each bedroom door (its sleeper's) and
