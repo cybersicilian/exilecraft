@@ -1,7 +1,7 @@
 # Endgame family: notes
 
 Mods: Draconic Evolution 1.21.1-3.1.4.633 (`draconicevolution`, with Brandon's Core `brandonscore` and CodeChicken Lib
-`codechickenlib`) and Re:Avaritia 1.4.5 for NeoForge 1.21.1 (`avaritia`), added 2026-12-11 by packwiz (CurseForge).
+`codechickenlib`) and Re:Avaritia 1.4.5 for NeoForge 1.21.1 (`avaritia`), added 2026-12-11 by packwiz (CurseForge), with Avaritia Integration 1.1.1 (`avaritia_integration`, only its Tinkers add-on on: `pack/config/avaritia/integration/load_rules.json`).
 MC Endgame (`mcendgame`) is Fabric only and is not in the pack: its loop is rebuilt in Exile Legends as **Haunts**
 (Ian's card, 2026-12-11). Calls: [design-calls-endgame-1211.md](../design-calls-endgame-1211.md). Ledger:
 [ledger/endgame.csv](../ledger/endgame.csv).
@@ -26,6 +26,7 @@ MC Endgame (`mcendgame`) is Fabric only and is not in the pack: its loop is rebu
 - `tools/progression/generators/endgame/endgame.py` writes `data/avaritia/singularities/*` (40 pack metals at 4,096
   ingots; the jar's non-pack defaults off) and `data/exile_core/recipe/endgame/{neutron_compressor,starseed}.json`
   (fusion crafting). Rerun it after the metal list changes (a new crop or ingot tag), then `build.py --write`.
+- Avaritia Integration: `data/avaritia_integration/tinkering/materials/{stats,traits}/infinity.json` (our stats, trait `exile_tinkers:endless`), the other three materials hidden, `recipe_rules/avaritia_integration.json`.
 - Exile Compat's `assets/avaritia/lang/en_us.json`: the Infinity Catalyst is named the Starseed.
 - Advancements: Act 8 tab `draconium`, `fusion`, `energy_core`, `singularity`; Act 9 `awakened`, `chaos_guardian`;
   Act 10 `draconic_reactor`, `starseed` (all optional).

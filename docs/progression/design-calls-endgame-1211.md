@@ -160,6 +160,26 @@ the Starseed opens the Recurrence); the mod now supplies their machine and items
 | Endest Pearl | Hide (a block-eating void toy with no job) | |
 | Record Fragment | Cut | |
 
+### Avaritia Integration (Ian, 2026-12-11: "let's of course make sure avaritia is cohered with other mods")
+
+`avaritia_integration` 1.1.1 (cnlimiter, MIT, NeoForge 1.21.1): one jar of sixteen add-ons, each switched on when its
+target mod loads and off in `config/avaritia/integration/load_rules.json`. Coherence here means the same thing as for
+every material: Infinity exists in every family a metal belongs to (ingot, nugget, block, molten, Tinkers material),
+and nothing the pack cut comes back through another mod's door.
+
+| Add-on | Call | Why |
+| --- | --- | --- |
+| Tinkers | **On, Infinity only.** Its Infinity material, molten Infinity and casting stay; the material's stats are ours (a post-game row just above the Hollow Star material, not 255 attack and 511 speed) and its one trait is **Endless** (`exile_tinkers:endless`: no wear, no repair). Blaze Cube, Crystal Matrix and Neutronium materials hidden, their fluids, star fuel, arrows and modifiers removed. | Rule 2, rule 11. This is #3246's material, without code of our own |
+| Core parts (49 plates, rods, gears, wires... of four materials) | Cut: no recipes reach them | Infinity's only job is the Tinkers material |
+| Mystical Agriculture (Infinity and Crystal Matrix crops, cruxes, essence into the Starseed) | **Off** | A crop that grows the Starseed or Infinity skips the Recurrence (Agradditions has no Act 10 grade for the same reason) |
+| Botania (Asgard Dandelion, Infinity Mana Pool, Alpha Spark) | **Off** | Free mana (rules 2, 5) |
+| Create (Extreme basin, burner, depot, fan, crushing wheels, creative mechanism) | **Off** | Built on cut neutronium and crystal matrix; the creative mechanism is free power |
+| AE2 (Infinity cells) | **Off** | Bottomless storage is only a number past the storage ladder's quantum tier |
+| Ender IO, GregTech, Industrial Foregoing, Mekanism, PneumaticCraft, Refined Storage, SlashBlade, Thermal | Off (not in the pack) | |
+
+Infinity's storage forms come back to Re:Avaritia's own recipes (`minecraft:infinity_block_from_infinity_ingot`,
+`minecraft:infinity_nugget`, `minecraft:infinity_ingot_from_infinity_nugget`), so Infinity is whole like every metal.
+
 ## 4. What changes where
 
 - `pack/mods`: the three jars (Draconic Evolution, Brandon's Core, CodeChicken Lib) and Re:Avaritia, by packwiz.

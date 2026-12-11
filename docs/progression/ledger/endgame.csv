@@ -123,9 +123,9 @@ avaritia,avaritia:blaze_*,Blaze gear,item,-,Cut (rule 6),,,,cut,datapack,Tinkers
 avaritia,avaritia:neutron_compressor,Neutronium Compressor,block,8,Fusion at a wyvern core: steel plates and draconium,draconicevolution:crafting_core,engineering,55,recipe,datapack,,"the singularity machine (#1114; replaces the AE2 condenser mixin): a pure feed of 4,096 ingots of one metal"
 avaritia,avaritia:singularity,Singularity,item,8,"The compressor, 4,096 ingots of one pack metal; data/avaritia/singularities (40 metals, generated)",avaritia:neutron_compressor,,,recipe,datapack,,"one item, its metal a component; only job: the Starseed (#1114 call 11)"
 avaritia,avaritia:infinity_catalyst,Starseed,item,10,Fused at a chaotic core from one singularity of every metal (exile_core:endgame/starseed),draconicevolution:crafting_core,engineering,75,recipe,datapack,,renamed the Starseed; loaded into the Stellar Cannon to start the Recurrence (#1114). Fusion replaces the cradle of #1114 call 8 (rule 1)
-avaritia,avaritia:infinity_ingot,Infinity Ingot,item,10,"The Recurrence's reward, one per won run",,,,hook,core-hook,,"Tinkers material, trait Endless (#3246)"
-avaritia,avaritia:infinity_nugget,Infinity Nugget,item,-,Cut: the ingot is the reward unit,,,,cut,datapack,avaritia:infinity_ingot,
-avaritia,avaritia:infinity,Infinity Block,item,-,Cut: the ingot is the reward unit,,,,cut,datapack,avaritia:infinity_ingot,
+avaritia,avaritia:infinity_ingot,Infinity Ingot,item,10,"The Recurrence's reward, one per won run",,,,hook,core-hook,,"Tinkers material avaritia_integration:infinity (Avaritia Integration's, our stats, one trait: exile_tinkers:endless); hook: the Recurrence's win drops it (#3246)"
+avaritia,avaritia:infinity_nugget,Infinity Nugget,item,10,From the Infinity ingot (logical completion: every metal has its nugget and block),,,,keep,none,,storage forms; Re:Avaritia's own crafting recipes kept
+avaritia,avaritia:infinity,Infinity Block,block,10,From the Infinity ingot (logical completion: every metal has its nugget and block),,,,keep,none,,storage forms; Re:Avaritia's own crafting recipes kept
 avaritia,avaritia:extreme_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
 avaritia,avaritia:nether_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
 avaritia,avaritia:end_crafting_table,,block,-,Cut: one large grid (rule 1); the crafting table is gone pack-wide,,,,cut,datapack,exile_core grand assembly table (ring 6),
@@ -177,6 +177,13 @@ avaritia,mob:avaritia:black_hole_debris,Black Hole Debris,mob,10,Only from the E
 avaritia,avaritia:compressed_chest,,block,-,Cut,,,,cut,datapack,AE2 and Storage Drawers,
 avaritia,avaritia:infinity_chest,,block,-,Cut,,,,cut,datapack,AE2 and Storage Drawers,
 avaritia,avaritia:soul_farmland,Soul Farmland,block,-,Cut,,,,cut,datapack,farmland and soil fertility,
+avaritia_integration,avaritia_integration:*,Avaritia Integration (default),item,-,"Not placed by a later row: cut (its add-ons for AE2, Botania, Create and Mystical Agriculture are off in load_rules.json)",,,,cut,config,see design-calls-endgame-1211.md,catch-all
+avaritia_integration,avaritia_integration:infinity_*,"Infinity parts (plate, rod, gear, dust, wire...)",item,-,"Cut: Infinity has one job, the Tinkers material (rule 11)",,,,cut,datapack,avaritia_integration:infinity (Tinkers material),
+avaritia_integration,avaritia_integration:molten_infinity,Infinity Vapor,fluid,10,Melt Infinity in the smeltery,tconstruct:smeltery,smithing,75,keep,none,,molten form (logical completion); casts Infinity parts
+avaritia_integration,avaritia_integration:molten_infinity_bucket,Infinity Vapor Bucket,item,10,Molten Infinity in a bucket,,,,keep,none,,
+avaritia_integration,avaritia_integration:molten_infinity_fluid,Infinity Vapor,block,10,The fluid block,,,,keep,none,,
+avaritia_integration,mechanic:avaritia_integration:tinkers_infinity,Infinity (Tinkers material),mechanic,10,Part builder and casting with Infinity,tconstruct:smeltery,smithing,75,keep,datapack,,"stats rewritten to a post-game row (above the Hollow Star material); one trait, Endless (exile_tinkers:endless)"
+avaritia_integration,mechanic:avaritia_integration:tinkers_other,"Blaze Cube, Crystal Matrix, Neutronium (Tinkers materials)",mechanic,-,Hidden: made from cut Re:Avaritia items,,,,cut,datapack,none (no job),definitions overridden hidden; recipes removed
 exile_legends,mechanic:exile_legends:haunts,Haunts,mechanic,2,"A cleared delve, rekindled with a Haunt Lantern (Act 2, silver; Exploration 10)",exile:survey_desk,exploration,10,hook,core-hook,,"MC Endgame's loop rebuilt: repeatable, deeper each clear, omens chosen before entry (#3240)"
 exile_legends,mechanic:exile_legends:set_pieces,Set pieces,mechanic,0,Laid in every delve and Haunt,,,,hook,core-hook,,DCSS-style vaults: hand-drawn glyph rooms spliced into delve layouts (#3241)
 exile_legends,mechanic:exile_legends:omens,Omens,mechanic,2,Dropped by a delve's lord; set into a Haunt Lantern,,,,hook,core-hook,,MC Endgame's aspects as verbs (#3240)

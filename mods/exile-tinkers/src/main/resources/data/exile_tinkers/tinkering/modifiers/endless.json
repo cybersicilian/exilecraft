@@ -1,0 +1,12 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tconstruct:reduce_tool_damage",
+      "formula": [
+        "1"
+      ],
+      "reinforced_tooltip": true
+    }
+  ]
+}

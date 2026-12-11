@@ -1,0 +1,35 @@
+{
+  "_comment": "Avaritia Integration (design-calls-endgame-1211.md \u00a7 Avaritia Integration): only its Tinkers add-on is on (pack/config/avaritia/integration/load_rules.json), and of that only Infinity: its melting, casting and material recipes stay. Everything built on Re:Avaritia items the pack cuts goes, with its modifier and arrow recipes (Crystaluix and Superheat read 1.20 forge: tags and could never be made).",
+  "remove": [
+    "avaritia_integration:parts/*",
+    "avaritia_integration:common/blaze_cube/*",
+    "avaritia_integration:common/crystal_matrix/*",
+    "avaritia_integration:common/neutron/*",
+    "avaritia_integration:common/star_fuel/*",
+    "avaritia_integration:materials/blaze_cube/*",
+    "avaritia_integration:materials/crystal_matrix/*",
+    "avaritia_integration:materials/neutronium/*",
+    "avaritia_integration:fuel/*",
+    "avaritia_integration:modifiers/*",
+    "avaritia_integration:heaven_arrow",
+    "avaritia_integration:trace_arrow",
+    "avaritia_integration:infinity_me_storage_*",
+    "avaritia_integration:ae/*",
+    "avaritia_integration:alpha_spark",
+    "avaritia_integration:infinity_mana_pool",
+    "avaritia_integration:infinity_potato",
+    "botania:asgard_dandelion_floating",
+    "botania:soarleander_floating",
+    "botania:petal_apothecary/asgard_dandelion",
+    "botania:petal_apothecary/soarleander",
+    "avaritia_integration:create/*",
+    "avaritia_integration:crystal_matrix_crux",
+    "avaritia_integration:infinity_crux",
+    "avaritia_integration:essence/*",
+    "mysticalagradditions:creative_essence"
+  ],
+  "remove_types": [
+    "avaritia_integration:extreme_mixing",
+    "avaritia_integration:liquid_burning"
+  ]
+}
