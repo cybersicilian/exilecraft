@@ -40,6 +40,10 @@ pub const FOOD_PER_DAY: f64 = 1.0;
 /// The cooked food eaten first, and the preserved food eaten last (Commons' `meals` and `stores`).
 pub const MEALS: &str = "meals";
 pub const STORES: &str = "stores";
+/// The least share of its rate a kept good still spoils at (Commons `RoomVerbs.KEEP_FLOOR`).
+pub const KEEP_FLOOR: f64 = 0.1;
+/// Workers each room of a kind seats for its `make` verb (Commons `Settlement.WORKERS_PER_ROOM`).
+pub const WORKERS_PER_ROOM: i64 = 2;
 const MAX_LEVEL: i32 = 99;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -206,6 +210,57 @@ fn unknown() -> f64 {
     -1.0
 }
 
+/// One `make` room verb open in a town: each worker of `trade` (up to `rooms * WORKERS_PER_ROOM`) turns `from` into
+/// `amount` of `good` a day (Commons `RoomVerbs.work`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct RoomMake {
+    pub trade: String,
+    pub good: String,
+    pub rooms: i32,
+    pub amount: f64,
+    pub from: BTreeMap<String, f64>,
+}
+
+/// What a town's open rooms do in the economy's database (#3305, Commons `town/RoomVerbs`):
+/// `keep` (good or `"*"` -> best spoil share), `yield` (trade -> best output factor),
+/// `make` (inputs to good per worker, two a room, at dawn), and `coin` (daily copper into the treasury).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct RoomVerbs {
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub keep: BTreeMap<String, f64>,
+    #[serde(rename = "yield", default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub yields: BTreeMap<String, f64>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub make: Vec<RoomMake>,
+    #[serde(default)]
+    pub coin: i64,
+}
+
+impl RoomVerbs {
+    pub fn is_empty(&self) -> bool {
+        self.keep.is_empty() && self.yields.is_empty() && self.make.is_empty() && self.coin == 0
+    }
+
+    /// Share of its rate a good spoils at here (`KEEP_FLOOR` floor, matching `RoomVerbs.spoilFactor`).
+    pub fn spoil_factor(&self, good: &str) -> f64 {
+        let mut f = 1.0_f64;
+        if let Some(&v) = self.keep.get(good) {
+            f = f.min(v);
+        }
+        if let Some(&v) = self.keep.get("*") {
+            f = f.min(v);
+        }
+        f.max(KEEP_FLOOR)
+    }
+
+    /// How many times its day's work a trade makes here (`RoomVerbs.yieldFactor`).
+    pub fn yield_factor(&self, trade: &str) -> f64 {
+        self.yields.get(trade).copied().unwrap_or(1.0).max(1.0)
+    }
+}
+
 /// A town: its stores and treasury (`town`), its people, and today's coin: spent at market, alms, wages.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Place {
@@ -220,6 +275,9 @@ pub struct Place {
     /// Each good's market hours (#2862): what its people asked and got today, and the share met on the last full day.
     #[serde(default)]
     pub tally: Tally,
+    /// What the town's open rooms do here (`keep`, `yield`, `make`, `coin`, #3305).
+    #[serde(default)]
+    pub room_verbs: RoomVerbs,
 }
 
 /// A town's market hours good by good: today's units asked and got (`[asked, got]`), and the share of each good the
@@ -387,11 +445,16 @@ pub fn advance(w: &mut World, to: i64) -> Report {
     r
 }
 
-/// Dawn: spoilage, the land's staples, the day's coin reset, and caravans sent along every open road.
+/// Dawn: spoilage, the land's staples, open rooms' `make` and `coin` verbs, the day's coin reset, and caravans sent
+/// along every open road.
 fn dawn(w: &mut World, t: i64, r: &mut Report) {
     r.dawns.push(t.div_euclid(DAY_TICKS));
     for p in &mut w.places {
+        if !p.room_verbs.keep.is_empty() {
+            p.town.spoil_factors = p.room_verbs.keep.clone();
+        }
         p.town.harvest(&w.goods);
+        room_work(p, &w.goods);
         (p.spent, p.alms, p.wages) = (0, 0, 0);
         p.tally.close();
     }
@@ -417,6 +480,34 @@ fn dawn(w: &mut World, t: i64, r: &mut Report) {
             r.sent.push(c.clone());
             w.caravans.push(c);
         }
+    }
+}
+
+/// The rooms' day of work at dawn (#3305, Commons `RoomVerbs.work`): each open `make` turns spare inputs into its good
+/// per worker of its trade (at most `WORKERS_PER_ROOM` a room), and `coin` pays the treasury.
+fn room_work(p: &mut Place, goods: &[Good]) {
+    for m in &p.room_verbs.make {
+        if !goods.iter().any(|g| g.id == m.good) || m.rooms <= 0 || m.amount <= 0.0 {
+            continue;
+        }
+        let workers = p.people.iter().filter(|q| !q.child && q.trade == m.trade).count() as i64;
+        let seats = i64::from(m.rooms) * WORKERS_PER_ROOM;
+        let mut amount = (workers.min(seats) as f64) * m.amount;
+        for (in_good, &in_per) in &m.from {
+            if in_per > 0.0 {
+                amount = amount.min(p.town.stock(in_good).max(0.0) / in_per);
+            }
+        }
+        if amount <= 0.0 {
+            continue;
+        }
+        for (in_good, &in_per) in &m.from {
+            p.town.add(in_good, -amount * in_per);
+        }
+        p.town.add(&m.good, amount);
+    }
+    if p.room_verbs.coin != 0 {
+        p.town.treasury += p.room_verbs.coin;
     }
 }
 
@@ -477,6 +568,7 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
     if p.child || output_factor(p.mood) <= 0.0 {
         return;
     }
+    let yields = yields * w.places[pi].room_verbs.yield_factor(&p.trade);
     let acts = recipe.acts();
     let product = recipe.product.clone();
     // What the town keeps back from a surplus trade: its target stock of each input.

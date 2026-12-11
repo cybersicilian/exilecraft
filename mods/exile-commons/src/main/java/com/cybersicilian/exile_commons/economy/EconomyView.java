@@ -5,16 +5,20 @@ import com.cybersicilian.exile.rules.economy.PriceCurve;
 import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile.rules.work.StationPace;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
+import com.cybersicilian.exile_commons.room.RoomCatalog;
 import com.cybersicilian.exile_commons.town.DayPlan;
 import com.cybersicilian.exile_commons.town.Profession;
+import com.cybersicilian.exile_commons.town.RoomVerbs;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
@@ -121,11 +125,16 @@ public final class EconomyView {
             o.addProperty("month", s.season.month());
             o.addProperty("swing", round(s.season.swing(), 3));
         }
+        JsonObject verbs = roomVerbs(s, goods);
+        Set<String> roomMade = new HashSet<>();
+        if (verbs.has("make")) {
+            verbs.getAsJsonArray("make").forEach(e -> roomMade.add(e.getAsJsonObject().get("good").getAsString()));
+        }
         Provisioning.Day last = TownWants.lastDay(s);
         JsonArray market = new JsonArray();
         for (Commodity c : goods.all()) {
             double target = s.target(c), stock = s.market.stock(c.id());
-            if (target <= 0 && stock < 0.01) continue;
+            if (target <= 0 && stock < 0.01 && !roomMade.contains(c.id())) continue;
             Appetite.Portion p = TownWants.portion(s, c);
             JsonObject m = new JsonObject();
             m.addProperty("good", c.id());
@@ -186,7 +195,57 @@ public final class EconomyView {
         s.people.stream().map(p -> p.profession).filter(java.util.Objects::nonNull).distinct().sorted()
                 .filter(trade -> Settlement.REAL_WORK.test(s, trade)).forEach(real::add);
         o.add("realWork", real);
+        if (verbs.size() > 0) o.add("roomVerbs", verbs);   // keep, yield, make and coin for the database (#3305)
         return o;
+    }
+
+    /**
+     * What the town's open rooms do in the economy's database (#3305, {@link RoomVerbs}): {@code keep} (good or
+     * {@code *} to best spoil share), {@code yield} (trade to best output factor), {@code make} (inputs to good per
+     * worker, two a room) and {@code coin} (daily copper into the treasury). Empty when none are open.
+     */
+    static JsonObject roomVerbs(Settlement s, CommodityRegistry goods) {
+        Map<String, Double> keep = new TreeMap<>();
+        Map<String, Double> yield = new TreeMap<>();
+        JsonArray make = new JsonArray();
+        long coin = 0;
+        for (RoomVerbs.Open o : RoomVerbs.open(s)) {
+            RoomCatalog.Unlock u = o.unlock();
+            switch (u.does()) {
+                case KEEP -> keep.merge(u.good(), u.amount(), Math::min);
+                case YIELD -> {
+                    if (u.amount() > 1) yield.merge(u.trade(), u.amount(), Math::max);
+                }
+                case MAKE -> {
+                    if (goods.get(u.good()).isEmpty() || Settlement.REAL_WORK.test(s, u.trade())) continue;
+                    JsonObject m = new JsonObject();
+                    m.addProperty("trade", u.trade());
+                    m.addProperty("good", u.good());
+                    m.addProperty("rooms", o.rooms());
+                    m.addProperty("amount", round(u.amount(), 4));
+                    JsonObject from = new JsonObject();
+                    new TreeMap<>(u.from()).forEach((g, n) -> from.addProperty(g, round(n, 4)));
+                    m.add("from", from);
+                    make.add(m);
+                }
+                case COIN -> coin += Math.round(u.amount() * o.rooms());
+                default -> { }
+            }
+        }
+        JsonObject out = new JsonObject();
+        if (!keep.isEmpty()) {
+            JsonObject k = new JsonObject();
+            keep.forEach((g, f) -> k.addProperty(g, round(Math.max(RoomVerbs.KEEP_FLOOR, f), 4)));
+            out.add("keep", k);
+        }
+        if (!yield.isEmpty()) {
+            JsonObject y = new JsonObject();
+            yield.forEach((tr, f) -> y.addProperty(tr, round(f, 4)));
+            out.add("yield", y);
+        }
+        if (make.size() > 0) out.add("make", make);
+        if (coin != 0) out.addProperty("coin", coin);
+        return out;
     }
 
     /**
@@ -218,7 +277,8 @@ public final class EconomyView {
         for (Townsperson p : s.people) {
             Profession prof = p.profession == null || p.isChild(s.day) ? null : professions.get(p.profession);
             if (prof == null || prof.product() == null) continue;
-            out.merge(prof.product(), prof.output() * Profession.levelFactor(p.level(prof.skill())), Double::sum);
+            out.merge(prof.product(), prof.output() * Profession.levelFactor(p.level(prof.skill()))
+                    * RoomVerbs.yieldFactor(s, p.profession), Double::sum);
         }
         return out;
     }
