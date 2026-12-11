@@ -133,7 +133,7 @@ public class FindBlock extends BaseEntityBlock implements Tell.Source {
         }
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FindBlockEntity find) {
             if (!find.holdsAnything()) {
-                Cue.no(sp, pos); // set dressing: a dull knock, nothing inside
+                Cue.no(sp, pos, com.cybersicilian.exile_core.cue.Why.EMPTY); // set dressing: a dull knock, nothing inside
                 return InteractionResult.CONSUME;
             }
             find.open(sp, getName());

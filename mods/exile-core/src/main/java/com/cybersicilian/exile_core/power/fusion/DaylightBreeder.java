@@ -136,9 +136,9 @@ public final class DaylightBreeder implements FormedBehaviour {
         ServerPlayer sp = player instanceof ServerPlayer p ? p : null;
         BlockPos at = hit.getBlockPos();
         if (COLLECTOR.equals(part) && stack.isEmpty()) {
-            Optional<Why> no = shaded(m);
+            Optional<Why> why = shaded(m);
             if (sp != null) {
-                if (no.isPresent()) Cue.no(sp, at, no.get());
+                if (why.isPresent()) Cue.no(sp, at, why.get());
                 else Cue.glance(sp, at, Cue.Gauge.TIME, 1.0, new ItemStack(Items.SUNFLOWER));
             }
             return ItemInteractionResult.CONSUME;

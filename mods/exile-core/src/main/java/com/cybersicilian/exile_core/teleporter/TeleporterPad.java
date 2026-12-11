@@ -250,7 +250,7 @@ public final class TeleporterPad implements FormedBehaviour, MachinePanelSource 
             case NO_BEAM -> Cue.no(sp, m.controllerPos(), Why.EMPTY);
             case FAR_DARK -> Cue.no(sp, at, Why.EMPTY);
             case HELD -> Cue.no(sp, at, Why.TIME);
-            default -> Cue.no(sp, at);
+            default -> Cue.no(sp, at, Why.EMPTY);   // nobody on the pad
         }
     }
 
