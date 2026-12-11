@@ -20405,6 +20405,7 @@
 ["nature","autumnity:snail_shell_chestplate*","Snail shell chestplate","item",null,"Cut (rule 6: no other mods' gear)","cut","","","","Tinkers armor"],
 ["nature","autumnity:*_spawn_egg","Spawn eggs","item",0,"Creative only","hide","","","",""],
 ["nature","blueprint:template_chest","Template chest","block",0,"Blueprint's technical block","hide","","","",""],
+["nature","exile_core:crystal_nest","Crystal Nest","block",1,"Only worldgen: a gem pocket (a lit vug in its gem's home rock, Exile Wilderness gem_pocket); broken by hand with a pick it gives one rough of its gem, Fortune does nothing; no item","keep","mining","1","",""],
 ["nature","exile_core:pyrite_cube","Pyrite Cube","block",0,"A specimen: Overworld stone, y -32 to 64, broken by hand with a pick","keep","mining","1","",""],
 ["nature","exile_core:specimen_tray","Specimen Tray","item",0,"Forms by itself from two gems or specimens of one kind","keep","mining","","",""],
 ["nature","exile_core:quartz_point","Quartz Point","block",0,"A specimen: Overworld stone, y 0 to 128, broken by hand with a pick","keep","mining","1","",""],

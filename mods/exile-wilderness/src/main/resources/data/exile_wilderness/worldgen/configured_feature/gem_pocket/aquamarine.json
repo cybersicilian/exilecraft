@@ -1,0 +1,20 @@
+{
+  "type": "exile_wilderness:gem_pocket",
+  "config": {
+    "in": "#minecraft:base_stone_overworld",
+    "nest": {
+      "item": "exile_core:beryl_crystal"
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "nests": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "cover": 8
+  }
+}

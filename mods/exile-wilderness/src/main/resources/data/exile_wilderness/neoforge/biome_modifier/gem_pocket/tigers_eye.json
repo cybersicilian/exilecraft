@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "exile_wilderness:banded_scarps",
+  "features": "exile_wilderness:gem_pocket/tigers_eye",
+  "step": "underground_decoration"
+}

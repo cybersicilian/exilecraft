@@ -159,6 +159,36 @@ crystal-lined vug in each home's rock, lit by **crystal nests**: one new block t
 cluster, gives light and drops one rough. Pockets line with existing crystal blocks where the gem has them
 (amethyst, corundum) and otherwise with the home's own stone.
 
+How it is built (2026-12-11, landed unbuilt):
+
+- **Homes are data.** A gem's `pocket` in [gems.json](progression/gems.json) names its biome (or `#tag`), its rock
+  (`in`, a block tag), its depth band (`y`), an optional `lining` (Quark's corundum for the nine corundums, amethyst
+  block for amethyst, quartz block for citrine, snow, rutilated and smoky quartz) and an optional `ring` (from that
+  ring outward). `tools/progression/check_gems.py` checks it and lists every pocket in gems.md.
+- **Worldgen.** `mods/exile-wilderness/tools/gen_gem_pockets.py` writes a configured feature of
+  `exile_wilderness:gem_pocket` (`GemPocketFeature`), a placed feature (one try in three chunks, at its depth, in its
+  biome and ring) and a biome modifier for each, under `gem_pocket/<gem>`. The feature digs a squat hollow of radius 2
+  or 3 only where its origin is the home's rock, the whole shell is solid (it never opens into a cave, water or a
+  block entity) and 8 blocks of ground lie over it (no pocket at the surface, the Wake's included), lines the shell's
+  home rock, and sets 2 to 4 nests on its walls. World update epoch 5 (`gem_pockets.json`) replays them into land
+  lived in under five minutes.
+- **The nest.** `exile_core:crystal_nest`, one block for every gem: an amethyst-cluster shape facing out of its wall,
+  light 7, its gem in its block entity (`NestFind`: the gem's first `rough` item, or else its Apotheosis gem uncut
+  at its floor). The client draws the rough's own sprite three times as a cluster. Broken by hand with a pick it gives
+  one rough (an Apotheosis gem's purity rolled as a rockhounding find's is: depth, ring, Mining and Gemcutting);
+  Fortune does nothing and anything else that breaks it gets nothing. It has no item.
+- **Who has one.** 51 gems have a pocket home. 23 place now (the nine corundums, aquamarine, garnet, moonstone,
+  sunstone, labradorite, tiger's eye, moss agate, citrine, amethyst, fire opal, purpurite, topaz, tourmaline,
+  zircon); the other 28 are new kinds whose gem data waits for #1509, and join when the generator is run again after
+  it lands (with a new world update). No pocket for a gem found in ore or as a specimen in any stone (emerald,
+  diamond, lapis, malachite, hematite, pyrite, rock crystal, agate, turquoise, chrysocolla, rhodochrosite), whose rock
+  is itself the rough (jasper), whose home is not rock (carnelian's gravel, opal's petrified hearts, jet, pearl,
+  amber, ammolite, obsidian, fulgurite, moldavite's strewn tektites, jade's boulders, rose quartz) or is not built yet
+  (black opal, lonsdaleite, moissanite, painite, autunite's radrock).
+- **Check.** `GemPocketGameTest` places every registered pocket in a block of its rock and breaks a nest with a pick:
+  each must dig, light and give exactly one rough of its gem. In a game, `/place feature exile_wilderness:gem_pocket/ruby`
+  inside stone shows one (vanilla has no `/locate feature`).
+
 **Gem critters** ([#1514](https://github.com/cybersicilian/exilecraft/issues/1514); Terraria's gem bunnies). One small
 cave critter that grows a crystal of its home's gem on its back, tinted by the gem's colour. Hunted, it drops that
 rough; caught, it lives in a terrarium and keeps its crystal. It never regrows the crystal before Act 7.

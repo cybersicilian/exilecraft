@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exile_core:crystal_nest",
     "#exile_core:machine_upgrades",
     "exile_core:cauldron",
     "exile_core:hydroponic_tray",
