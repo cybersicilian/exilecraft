@@ -12429,3 +12429,23 @@ veto any; the spec says what each veto changes.
   armour, locator, Taunt Shield, Flash Bundle, Vigor Belt and Whistlewind Horn keep upstream's crafting-table
   recipes; the flash arrow, which had none, gets one of ours with upstream's ingredients (4 for a gleam core, two
   feathers where the Foundry took one).
+
+## Out-of-act blocks in world structures (2026-12-11, #3218, agent defaults)
+
+- **YUNG's jungle temples** no longer pick their Create trap rooms (the sawblade room and both crushing corridors):
+  the Act 0 temple would hand out saws, cart assemblers, sticky pistons, cogwheels and a water wheel. The rooms
+  can't be stripped of their machines and still read as traps, so `act_leaks.py` overrides the `floor_2_room` pool
+  without them; the other 28 rooms keep their weights.
+- **YUNG's Nether fortresses**: the purpur and stone-brick stairs in `quarters_sm` become nether brick stairs, facing
+  kept. The fortresses' Create rooms (`keep_create`, `battle_bridge_gate_create`) stay: the Nether is Act 4 and
+  Create's parts open at Act 3.
+- **Ice and Fire's dread mausoleum**: its seven dragonforge ice bricks and the forge input become the building's own
+  dread stone bricks.
+- **Lanterns in Japanese buildings** stay: the only lantern any town blueprint places is each style's town-hall
+  centrepiece, whose stage is Act 1 (the Japanese fishery's lantern is an unused palette entry).
+- **The Seljuk hamam's brass basins** (Decocraft, Act 1) stay; the stage that adds them is marked Act 1, as its first
+  stage already was, so no Act 0 town gets ahead of it.
+- **A structure grindstone** becomes a crank stone saw (then a crafting stump), not the retired Tinker Station,
+  matching the decor palettes' fallback.
+- Left for its own issue: Immersive Engineering's village houses (cut crates, lanterns, workstations and Act 3 treated
+  wood in Act 0 villages) and the town blueprints whose stage acts are below their blocks'.

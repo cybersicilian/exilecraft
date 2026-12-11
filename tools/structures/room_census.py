@@ -44,7 +44,7 @@ REWRITE = {
     "minecraft:blast_furnace": "exile_core:blast_furnace", "minecraft:smoker": "smoker:smoking_station",
     "minecraft:brewing_stand": "exile_core:alchemy_bench", "minecraft:anvil": "tconstruct:tinkers_anvil",
     "minecraft:chipped_anvil": "tconstruct:tinkers_anvil", "minecraft:damaged_anvil": "tconstruct:tinkers_anvil",
-    "minecraft:smithing_table": "tconstruct:tinkers_anvil", "minecraft:grindstone": "tconstruct:tinker_station",
+    "minecraft:smithing_table": "tconstruct:tinkers_anvil", "minecraft:grindstone": "exile_core:crank_stone_saw",
     "minecraft:fletching_table": "exile_core:arrow_rack", "minecraft:stonecutter": "chipped:mason_table",
     "minecraft:loom": "chipped:loom_table", "minecraft:cartography_table": "handcrafted:oak_desk",
     "minecraft:enchanting_table": "exile_core:arcana_bench", "minecraft:cauldron": "exile_core:cauldron",

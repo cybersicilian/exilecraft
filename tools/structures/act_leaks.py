@@ -9,11 +9,16 @@ Each entry below names templates and the block they should place instead, chosen
 for the gold trim (same yellow, Act 0), andesite casing for the rig's drills (the rig stripped of its heads). The
 templates are read from the pack's jars and written, changed only there, as data-pack overrides
 (datapacks/exile-progression/data/NS/structure/...) through nbt_patch, which keeps every other tag as it was.
---check exits 1 when an override is missing or differs from what a run would write.
+A swap marked to keep its properties (stairs keep their facing, half and shape) copies them onto the new block.
+Where a whole piece is out of act, its template pool is overridden without it (POOL_DROPS: YUNG's jungle temples
+pick Create trap rooms whenever Create is loaded, so an Act 0 temple would hold saws, cart assemblers, pistons and
+cogwheels; #3218). --check exits 1 when an override is missing or differs from what a run would write.
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -24,7 +29,7 @@ from nbt_patch import Template  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 DP = ROOT / "datapacks" / "exile-progression" / "data"
 
-# (jar prefix, template paths in the jar, block placed, block that replaces it)
+# (jar prefix, template paths in the jar, block placed, block that replaces it[, keep its properties])
 LEAKS = [
     ("AdditionalStructures-", ["data/additionalstructures/structure/" + n + ".nbt" for n in
                                ("sphinx", "pyramid_2", "desert_pillars_2", "villager_statue_1", "villager_statue_4",
@@ -34,6 +39,22 @@ LEAKS = [
     ("create_ltab-", ["data/create_ltab/structure/cave_ruins/cave_ruin3.nbt",
                       "data/create_ltab/structures/cave_ruins/cave_ruin3.nbt"],
      "create:mechanical_drill", "create:andesite_casing"),
+    # #3218: an End stone (purpur) and an overworld stair in a Nether-brick room of YUNG's fortresses
+    ("YungsBetterNetherFortresses-", ["data/betterfortresses/structure/halls/room/quarters_sm.nbt"],
+     "minecraft:purpur_stairs", "minecraft:nether_brick_stairs", True),
+    ("YungsBetterNetherFortresses-", ["data/betterfortresses/structure/halls/room/quarters_sm.nbt"],
+     "minecraft:stone_brick_stairs", "minecraft:nether_brick_stairs", True),
+    # #3218: the dread mausoleum's dragonforge ice bricks (a dragon forge's late block) become its own dread stone
+    ("IceAndFireCE-", ["data/iceandfire/structure/mausoleum/building.nbt"],
+     "iceandfire:dragonforge_ice_brick", "iceandfire:dread_stone_bricks"),
+    ("IceAndFireCE-", ["data/iceandfire/structure/mausoleum/building.nbt"],
+     "iceandfire:dragonforge_ice_input", "iceandfire:dread_stone_bricks"),
+]
+
+# (jar prefix, template pool in the jar, location prefix of the elements to drop)
+POOL_DROPS = [
+    ("YungsBetterJungleTemples-", "data/betterjungletemples/worldgen/template_pool/floor_2_room.json",
+     "betterjungletemples:mod_integration/create_"),
 ]
 
 
@@ -44,32 +65,53 @@ def jar(run: Path, prefix: str) -> Path:
     raise SystemExit(f"no {prefix}*.jar in {run}")
 
 
-def patched(raw: bytes, old: str, new: str) -> tuple[bytes, int]:
+def patched(raw: bytes, old: str, new: str, keep_props: bool = False) -> tuple[bytes, int]:
     t = Template(raw)
     n = 0
     for i in t.find_states(old):
-        t.set_state(i, new, None)
+        t.set_state(i, new, t.state(i)[1] if keep_props else None)
         n += 1
     return t.pack(), n
+
+
+def dropped_pool(raw: bytes, prefix: str) -> tuple[bytes, int]:
+    """The pool without the elements whose location starts with prefix (YUNG's pools carry // line comments)."""
+    pool = json.loads(re.sub(r"^\s*//.*$", "", raw.decode("utf-8"), flags=re.M))
+    keep = [e for e in pool["elements"] if not e["element"].get("location", "").startswith(prefix)]
+    n = len(pool["elements"]) - len(keep)
+    pool["elements"] = keep
+    return (json.dumps(pool, indent=2) + "\n").encode("utf-8"), n
+
+
+def write_or_check(out: Path, data: bytes, check: bool, what: str) -> int:
+    if check:
+        if not out.exists() or out.read_bytes() != data:
+            print(f"stale: {out.relative_to(ROOT)}")
+            return 1
+        return 0
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    print(f"{out.relative_to(ROOT)}: {what}")
+    return 0
 
 
 def main(argv: list[str]) -> int:
     run = Path(argv[argv.index("--run") + 1]) if "--run" in argv else ROOT / "pack-run"
     check = "--check" in argv
     bad = 0
-    for prefix, paths, old, new in LEAKS:
+    staged: dict[Path, bytes] = {}   # a template with several swaps takes them one after another
+    for prefix, paths, old, new, *keep in LEAKS:
         z = zipfile.ZipFile(jar(run, prefix))
         for p in paths:
-            out_bytes, n = patched(z.read(p), old, new)
             out = DP / p[len("data/"):]
-            if check:
-                if not out.exists() or out.read_bytes() != out_bytes:
-                    print(f"stale: {out.relative_to(ROOT)}")
-                    bad = 1
-                continue
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(out_bytes)
-            print(f"{out.relative_to(ROOT)}: {old} -> {new} ({n} palette state(s))")
+            staged[out], n = patched(staged.get(out) or z.read(p), old, new, bool(keep and keep[0]))
+            if not check:
+                print(f"{out.relative_to(ROOT)}: {old} -> {new} ({n} palette state(s))")
+    for out, data in staged.items():
+        bad |= write_or_check(out, data, check, "written")
+    for prefix, path, drop in POOL_DROPS:
+        data, n = dropped_pool(zipfile.ZipFile(jar(run, prefix)).read(path), drop)
+        bad |= write_or_check(DP / path[len("data/"):], data, check, f"{n} element(s) under {drop} dropped")
     return bad
 
 

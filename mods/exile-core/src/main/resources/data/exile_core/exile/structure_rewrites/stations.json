@@ -647,7 +647,7 @@
     {
       "from": "minecraft:grindstone",
       "to": [
-        "tconstruct:tinker_station",
+        "exile_core:crank_stone_saw",
         "exile_core:{wood}_crafting_stump",
         "exile_core:oak_crafting_stump"
       ]
