@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "exile_wilderness:block/ochrum_shingles",
+    "top": "exile_wilderness:block/ochrum_shingles",
+    "side": "exile_wilderness:block/ochrum_shingles"
+  }
+}

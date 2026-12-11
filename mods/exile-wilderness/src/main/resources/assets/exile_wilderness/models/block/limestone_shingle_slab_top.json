@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "exile_wilderness:block/limestone_shingles",
+    "top": "exile_wilderness:block/limestone_shingles",
+    "side": "exile_wilderness:block/limestone_shingles"
+  }
+}

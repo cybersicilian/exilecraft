@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:scorchia_shingles"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:scorchia_shingle_wall",
+    "count": 6
+  }
+}

@@ -31,6 +31,14 @@
     {
       "id": "bits_n_bobs:scorchia_tiles",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:scorchia_shingles",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chiseled_scorchia",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:mossy_veridium_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:mossy_veridium_brick_stairs",
+    "count": 4
+  }
+}

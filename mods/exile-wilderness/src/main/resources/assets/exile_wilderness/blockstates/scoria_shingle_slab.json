@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "exile_wilderness:block/scoria_shingle_slab"
+    },
+    "type=top": {
+      "model": "exile_wilderness:block/scoria_shingle_slab_top"
+    },
+    "type=double": {
+      "model": "exile_wilderness:block/scoria_shingles"
+    }
+  }
+}

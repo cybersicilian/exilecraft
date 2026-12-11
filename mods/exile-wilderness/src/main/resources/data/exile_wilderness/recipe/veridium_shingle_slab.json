@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:veridium_shingles"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:veridium_shingle_slab",
+    "count": 6
+  }
+}

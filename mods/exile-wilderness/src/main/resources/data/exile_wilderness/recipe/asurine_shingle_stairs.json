@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:asurine_shingles"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:asurine_shingle_stairs",
+    "count": 4
+  }
+}

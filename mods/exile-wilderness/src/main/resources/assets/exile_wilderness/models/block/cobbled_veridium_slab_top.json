@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "exile_wilderness:block/cobbled_veridium",
+    "top": "exile_wilderness:block/cobbled_veridium",
+    "side": "exile_wilderness:block/cobbled_veridium"
+  }
+}

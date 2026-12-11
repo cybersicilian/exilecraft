@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "exile_wilderness:block/scoria_shingles"
+  }
+}

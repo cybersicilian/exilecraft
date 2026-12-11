@@ -12,8 +12,8 @@ Spec ("blocks" in a family):
   drops       {block id: other id}: drops the other unless mined with Silk Touch (stone -> cobbled); or {block id:
               {"item": any id, "min", "max", "fortune"}} for a block that breaks into an item (crystals into raw ore)
   silk        {block id: other id}: what Silk Touch gives instead of the block itself (a find that must not be re-placed)
-  smelting    {input id: output id}
-  mossy       {mossy id: base id}: base + moss block, shapeless
+  smelting    {input id: output id} (an id with a namespace is another mod's: create:cut_asurine_bricks)
+  mossy       {mossy id: base id}: base + moss block, shapeless (the base may be another mod's)
   crafting_2x2 {out id: input id}: four inputs in a square make four (stone -> polished, as vanilla)
   stonecutting {input id: [out ids]}: one stonecutter recipe each, two of a slab
   shape_cuts  true: the stonecutter also cuts each shape base into its stairs, slab (two) and wall
@@ -184,6 +184,11 @@ def stonecut(ns, src, out):
             "result": {"id": f"{ns}:{out}", "count": 2 if out.endswith("_slab") else 1}}
 
 
+def qid(ns, x):
+    """An id as written in the spec: another mod's when it names its namespace, else the family's own."""
+    return x if ":" in x else f"{ns}:{x}"
+
+
 def recipes(ns, spec):
     r = {}
     for out, src in spec.get("crafting_2x2", {}).items():
@@ -200,12 +205,12 @@ def recipes(ns, spec):
         r[f"{prefix}_wall"] = shaped(ns, ["###", "###"], base, f"{prefix}_wall", 6)
     for mossy, base in spec.get("mossy", {}).items():
         r[mossy] = {"type": "minecraft:crafting_shapeless", "category": "building",
-                    "ingredients": [{"item": f"{ns}:{base}"}, {"item": "minecraft:moss_block"}],
+                    "ingredients": [{"item": qid(ns, base)}, {"item": "minecraft:moss_block"}],
                     "result": {"id": f"{ns}:{mossy}", "count": 1}}
     for src, out in spec.get("smelting", {}).items():
-        r[f"{out}_from_smelting"] = {"type": "minecraft:smelting", "category": "blocks",
-                                     "ingredient": {"item": f"{ns}:{src}"},
-                                     "result": {"id": f"{ns}:{out}"}, "experience": 0.1, "cookingtime": 200}
+        r[f"{out.split(':')[-1]}_from_smelting"] = {"type": "minecraft:smelting", "category": "blocks",
+                                                    "ingredient": {"item": qid(ns, src)},
+                                                    "result": {"id": qid(ns, out)}, "experience": 0.1, "cookingtime": 200}
     return r
 
 

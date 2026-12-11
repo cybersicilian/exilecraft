@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "exile_wilderness:block/mossy_veridium_brick_slab"
+    },
+    "type=top": {
+      "model": "exile_wilderness:block/mossy_veridium_brick_slab_top"
+    },
+    "type=double": {
+      "model": "exile_wilderness:block/mossy_veridium_bricks"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "exile_wilderness:block/mossy_veridium_bricks",
+    "top": "exile_wilderness:block/mossy_veridium_bricks",
+    "side": "exile_wilderness:block/mossy_veridium_bricks"
+  }
+}

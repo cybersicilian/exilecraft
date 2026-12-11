@@ -31,6 +31,14 @@
     {
       "id": "bits_n_bobs:veridium_tiles",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:veridium_shingles",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chiseled_veridium",
+      "required": false
     }
   ]
 }

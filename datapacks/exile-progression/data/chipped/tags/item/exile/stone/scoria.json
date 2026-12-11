@@ -31,6 +31,14 @@
     {
       "id": "bits_n_bobs:scoria_tiles",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:scoria_shingles",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chiseled_scoria",
+      "required": false
     }
   ]
 }

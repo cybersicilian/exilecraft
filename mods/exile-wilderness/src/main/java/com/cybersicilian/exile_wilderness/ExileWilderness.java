@@ -45,6 +45,7 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
+        com.cybersicilian.exile_wilderness.block.PaletteStones.bootstrap(); // Create palette stones' missing looks (#2932)
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
         com.cybersicilian.exile_wilderness.block.sky.SkyBlocks.bootstrap(); // what grows on the floating islands (docs/sky-life.md)

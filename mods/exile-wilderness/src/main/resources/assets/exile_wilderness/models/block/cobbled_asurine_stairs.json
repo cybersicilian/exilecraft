@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "exile_wilderness:block/cobbled_asurine",
+    "top": "exile_wilderness:block/cobbled_asurine",
+    "side": "exile_wilderness:block/cobbled_asurine"
+  }
+}

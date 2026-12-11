@@ -63,6 +63,18 @@ EXTRA = {
 }
 
 
+# Our own looks of Create's stones (#2932, exile-wilderness block/PaletteStones): the shingles and chiseled blocks join
+# the stone's group. Cobbled, cracked and mossy stay out, as above. Read from the Java, so only what is registered.
+OURS = ["exile_wilderness:{s}_shingles", "exile_wilderness:chiseled_{s}"]
+OURS_JAVA = ROOT / "mods/exile-wilderness/src/main/java/com/cybersicilian/exile_wilderness/block/PaletteStones.java"
+
+
+def ours(stone: str) -> list[str]:
+    java = OURS_JAVA.read_text(encoding="utf-8") if OURS_JAVA.exists() else ""
+    ids = [p.format(s=stone) for p in OURS]
+    return [i for i in ids if f'"{i.split(":", 1)[1]}"' in java]
+
+
 def known_items() -> set[str] | None:
     files = glob.glob(str(INDEX / "*.json"))
     if not files:
@@ -91,7 +103,7 @@ def groups() -> dict[str, list[str]]:
             ns, tiles = STONES[stone]
             ids = [p.format(ns=ns, s=stone) for p in PALETTE] + ([f"bits_n_bobs:{stone}_tiles"] if tiles else [])
         ids += EXTRA.get(stone, [])
-        out[stone] = [i for i in ids if i not in gone and (have is None or i in have)]
+        out[stone] = [i for i in ids if i not in gone and (have is None or i in have)] + ours(stone)
     return out
 
 

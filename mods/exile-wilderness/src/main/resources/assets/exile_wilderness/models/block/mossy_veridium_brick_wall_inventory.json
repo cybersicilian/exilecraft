@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "exile_wilderness:block/mossy_veridium_bricks"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:cobbled_scorchia"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:cobbled_scorchia_wall",
+    "count": 6
+  }
+}

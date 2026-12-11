@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "exile_wilderness:block/mossy_asurine_bricks",
+    "top": "exile_wilderness:block/mossy_asurine_bricks",
+    "side": "exile_wilderness:block/mossy_asurine_bricks"
+  }
+}

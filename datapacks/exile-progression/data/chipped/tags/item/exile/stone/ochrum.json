@@ -31,6 +31,14 @@
     {
       "id": "bits_n_bobs:ochrum_tiles",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:ochrum_shingles",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chiseled_ochrum",
+      "required": false
     }
   ]
 }

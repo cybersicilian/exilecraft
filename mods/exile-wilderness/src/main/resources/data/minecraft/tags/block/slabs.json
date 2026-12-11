@@ -7,6 +7,25 @@
     "exile_wilderness:cobbled_petrified_wood_slab",
     "exile_wilderness:polished_petrified_wood_slab",
     "exile_wilderness:petrified_wood_brick_slab",
-    "exile_wilderness:petrified_wood_tile_slab"
+    "exile_wilderness:petrified_wood_tile_slab",
+    "exile_wilderness:cobbled_asurine_slab",
+    "exile_wilderness:mossy_asurine_brick_slab",
+    "exile_wilderness:asurine_shingle_slab",
+    "exile_wilderness:cobbled_crimsite_slab",
+    "exile_wilderness:mossy_crimsite_brick_slab",
+    "exile_wilderness:crimsite_shingle_slab",
+    "exile_wilderness:cobbled_ochrum_slab",
+    "exile_wilderness:mossy_ochrum_brick_slab",
+    "exile_wilderness:ochrum_shingle_slab",
+    "exile_wilderness:cobbled_scorchia_slab",
+    "exile_wilderness:mossy_scorchia_brick_slab",
+    "exile_wilderness:scorchia_shingle_slab",
+    "exile_wilderness:cobbled_scoria_slab",
+    "exile_wilderness:mossy_scoria_brick_slab",
+    "exile_wilderness:scoria_shingle_slab",
+    "exile_wilderness:cobbled_veridium_slab",
+    "exile_wilderness:mossy_veridium_brick_slab",
+    "exile_wilderness:veridium_shingle_slab",
+    "exile_wilderness:limestone_shingle_slab"
   ]
 }

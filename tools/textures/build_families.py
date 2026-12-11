@@ -45,13 +45,14 @@ from designs_rings import DESIGNS as RING_DESIGNS  # noqa: E402
 from designs_geode import DESIGNS as GEODE_DESIGNS  # noqa: E402
 from designs_ores import DESIGNS as ORE_DESIGNS  # noqa: E402
 from designs_petrified import DESIGNS as PETRIFIED_DESIGNS  # noqa: E402
+from designs_palette import DESIGNS as PALETTE_DESIGNS  # noqa: E402
 from pixel_style import clumps  # noqa: E402
 import blockdata  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DESIGNS = {**DESIGNS, **FOUNDRY_DESIGNS, **WILD_DESIGNS, **HOLLOW_DESIGNS, **TOWN_DESIGNS, **REDWOOD_ITEMS, **PALM_DESIGNS,
            **FRUITWOOD_DESIGNS, **DYEPLANT_DESIGNS, **FOGWOOD_DESIGNS, **RING_DESIGNS, **GEODE_DESIGNS,
-           **PETRIFIED_DESIGNS, **ORE_DESIGNS}
+           **PETRIFIED_DESIGNS, **ORE_DESIGNS, **PALETTE_DESIGNS}
 DIRS = ("north", "south", "east", "west", "up", "down")
 
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:cobbled_ochrum"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:cobbled_ochrum_wall",
+    "count": 6
+  }
+}

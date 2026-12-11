@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:mossy_crimsite_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:mossy_crimsite_brick_wall",
+    "count": 6
+  }
+}

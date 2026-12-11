@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:cobbled_scoria"
+    }
+  },
+  "result": {
+    "id": "exile_wilderness:cobbled_scoria_wall",
+    "count": 6
+  }
+}

@@ -47,6 +47,10 @@
     {
       "id": "meadow:chiseled_limestone",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:limestone_shingles",
+      "required": false
     }
   ]
 }

@@ -8349,7 +8349,7 @@
               "item": "create:asurine"
             },
             "cobbled": {
-              "open": "#2932"
+              "item": "exile_wilderness:cobbled_asurine"
             },
             "polished": {
               "item": "create:polished_cut_asurine"
@@ -8358,10 +8358,10 @@
               "item": "create:cut_asurine_bricks"
             },
             "cracked_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:cracked_asurine_bricks"
             },
             "mossy_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:mossy_asurine_bricks"
             },
             "tiles": {
               "item": "bits_n_bobs:asurine_tiles"
@@ -8370,10 +8370,10 @@
               "item": "create:asurine_pillar"
             },
             "shingles": {
-              "open": "#2932"
+              "item": "exile_wilderness:asurine_shingles"
             },
             "chiseled": {
-              "open": "#2932"
+              "item": "exile_wilderness:chiseled_asurine"
             },
             "stairs": {
               "item": "create:cut_asurine_stairs"
@@ -8401,7 +8401,7 @@
               "item": "create:crimsite"
             },
             "cobbled": {
-              "open": "#2932"
+              "item": "exile_wilderness:cobbled_crimsite"
             },
             "polished": {
               "item": "create:polished_cut_crimsite"
@@ -8410,10 +8410,10 @@
               "item": "create:cut_crimsite_bricks"
             },
             "cracked_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:cracked_crimsite_bricks"
             },
             "mossy_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:mossy_crimsite_bricks"
             },
             "tiles": {
               "item": "bits_n_bobs:crimsite_tiles"
@@ -8422,10 +8422,10 @@
               "item": "create:crimsite_pillar"
             },
             "shingles": {
-              "open": "#2932"
+              "item": "exile_wilderness:crimsite_shingles"
             },
             "chiseled": {
-              "open": "#2932"
+              "item": "exile_wilderness:chiseled_crimsite"
             },
             "stairs": {
               "item": "create:cut_crimsite_stairs"
@@ -8474,7 +8474,7 @@
               "item": "create:limestone_pillar"
             },
             "shingles": {
-              "open": "#2932"
+              "item": "exile_wilderness:limestone_shingles"
             },
             "chiseled": {
               "item": "meadow:chiseled_limestone"
@@ -8505,7 +8505,7 @@
               "item": "create:ochrum"
             },
             "cobbled": {
-              "open": "#2932"
+              "item": "exile_wilderness:cobbled_ochrum"
             },
             "polished": {
               "item": "create:polished_cut_ochrum"
@@ -8514,10 +8514,10 @@
               "item": "create:cut_ochrum_bricks"
             },
             "cracked_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:cracked_ochrum_bricks"
             },
             "mossy_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:mossy_ochrum_bricks"
             },
             "tiles": {
               "item": "bits_n_bobs:ochrum_tiles"
@@ -8526,10 +8526,10 @@
               "item": "create:ochrum_pillar"
             },
             "shingles": {
-              "open": "#2932"
+              "item": "exile_wilderness:ochrum_shingles"
             },
             "chiseled": {
-              "open": "#2932"
+              "item": "exile_wilderness:chiseled_ochrum"
             },
             "stairs": {
               "item": "create:cut_ochrum_stairs"
@@ -8557,7 +8557,7 @@
               "item": "create:scorchia"
             },
             "cobbled": {
-              "open": "#2932"
+              "item": "exile_wilderness:cobbled_scorchia"
             },
             "polished": {
               "item": "create:polished_cut_scorchia"
@@ -8566,10 +8566,10 @@
               "item": "create:cut_scorchia_bricks"
             },
             "cracked_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:cracked_scorchia_bricks"
             },
             "mossy_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:mossy_scorchia_bricks"
             },
             "tiles": {
               "item": "bits_n_bobs:scorchia_tiles"
@@ -8578,10 +8578,10 @@
               "item": "create:scorchia_pillar"
             },
             "shingles": {
-              "open": "#2932"
+              "item": "exile_wilderness:scorchia_shingles"
             },
             "chiseled": {
-              "open": "#2932"
+              "item": "exile_wilderness:chiseled_scorchia"
             },
             "stairs": {
               "item": "create:cut_scorchia_stairs"
@@ -8609,7 +8609,7 @@
               "item": "create:scoria"
             },
             "cobbled": {
-              "open": "#2932"
+              "item": "exile_wilderness:cobbled_scoria"
             },
             "polished": {
               "item": "create:polished_cut_scoria"
@@ -8618,10 +8618,10 @@
               "item": "create:cut_scoria_bricks"
             },
             "cracked_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:cracked_scoria_bricks"
             },
             "mossy_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:mossy_scoria_bricks"
             },
             "tiles": {
               "item": "bits_n_bobs:scoria_tiles"
@@ -8630,10 +8630,10 @@
               "item": "create:scoria_pillar"
             },
             "shingles": {
-              "open": "#2932"
+              "item": "exile_wilderness:scoria_shingles"
             },
             "chiseled": {
-              "open": "#2932"
+              "item": "exile_wilderness:chiseled_scoria"
             },
             "stairs": {
               "item": "create:cut_scoria_stairs"
@@ -8661,7 +8661,7 @@
               "item": "create:veridium"
             },
             "cobbled": {
-              "open": "#2932"
+              "item": "exile_wilderness:cobbled_veridium"
             },
             "polished": {
               "item": "create:polished_cut_veridium"
@@ -8670,10 +8670,10 @@
               "item": "create:cut_veridium_bricks"
             },
             "cracked_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:cracked_veridium_bricks"
             },
             "mossy_bricks": {
-              "open": "#2932"
+              "item": "exile_wilderness:mossy_veridium_bricks"
             },
             "tiles": {
               "item": "bits_n_bobs:veridium_tiles"
@@ -8682,10 +8682,10 @@
               "item": "create:veridium_pillar"
             },
             "shingles": {
-              "open": "#2932"
+              "item": "exile_wilderness:veridium_shingles"
             },
             "chiseled": {
-              "open": "#2932"
+              "item": "exile_wilderness:chiseled_veridium"
             },
             "stairs": {
               "item": "create:cut_veridium_stairs"
