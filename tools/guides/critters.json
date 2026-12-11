@@ -867,7 +867,7 @@
     },
     {
       "id": "species:flaminco",
-      "name": "Flaminco",
+      "name": "Flamingo",
       "holder": "cage_baby",
       "where": "swamp, mangrove swamp, river, beach",
       "gild": true

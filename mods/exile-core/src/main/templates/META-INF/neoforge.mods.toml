@@ -79,6 +79,15 @@ ${mod_name}, made in Modlab.
     ordering="AFTER"
     side="BOTH"
 
+# Exile Core renames Species' Flaminco to Flamingo (assets/species/lang/en_us.json, Ian 2026-12-11).
+# Loading after it puts our names above its own. Species orders itself after nothing of ours: no cycle.
+[[dependencies.${mod_id}]]
+    modId="species"
+    type="optional"
+    versionRange="[4.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Exile Core staggers Dusty Decorations' cowhide rugs (assets/dustydecorations/, tools/decor/stagger_rug.py) so two side by
 # side don't z-fight. Loading after it puts our blockstates above its own. Dusty Decorations orders nothing: no cycle.
 [[dependencies.${mod_id}]]

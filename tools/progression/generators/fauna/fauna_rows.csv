@@ -163,7 +163,7 @@ species,mob:species:cliff_hanger,Cliff Hanger,mob,1,Found in overworld stone and
 species,mob:species:cruncher,Cruncher,mob,2,"Found in hatched from a cruncher egg (dig sites, epic finds); level band 200",,,,keep,none,,"Scientific name Frangosaurus vorax. Fed meat, it hunts and coughs up pellets of its kills' drops"
 species,mob:species:deepfish,Deepfish,mob,1,Found in underground water; level band 100,,,,keep,none,,Scientific name Abyssopiscis ululans. Bucketable; drops slime
 species,mob:species:droul,Droul,mob,2,Found in overworld; besieges at night; level band 200,,,,keep,none,,Scientific name Ghula sanguinaria. Hostile
-species,mob:species:flaminco,Flaminco,mob,0,"Found in swamp, mangrove swamp, river, beach; level band 1",,,,keep,none,,Scientific name Phoenicopterus gyrans. No loot table
+species,mob:species:flaminco,Flamingo,mob,0,"Found in swamp, mangrove swamp, river, beach; level band 1",,,,keep,none,,Scientific name Phoenicopterus gyrans. No loot table
 species,mob:species:ghoul,Ghoul,mob,1,Found in overworld at night; level band 100,,,,keep,none,,Scientific name Ghula vigilans. Hostile
 species,mob:species:goober,Goober,mob,1,Found in hatched from a petrified egg (paleontology dig sites); level band 100,,,,keep,none,,Scientific name Sternutosaurus somnolentus. Its sneeze (goober goo) turns blocks alphacene
 species,mob:species:leaf_hanger,Leaf Hanger,mob,1,"Found in swamp, mangrove swamp, lush caves; level band 100",,,,keep,none,,Scientific name Pendulator insidians frondicola. Hostile ambusher; drops coil

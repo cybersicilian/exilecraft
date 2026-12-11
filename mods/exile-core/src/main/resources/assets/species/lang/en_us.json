@@ -1,0 +1,12 @@
+{
+  "entity.species.flaminco": "Flamingo",
+  "item.species.flaminco_spawn_egg": "Flamingo Spawn Egg",
+  "subtitles.entity.species.flaminco.idle": "Flamingo gossips",
+  "subtitles.entity.species.flaminco.hurt": "Flamingo hurts",
+  "subtitles.entity.species.flaminco.death": "Flamingo slayyed",
+  "subtitles.entity.species.flaminco.flap": "Flamingo flaps",
+  "subtitles.entity.species.flaminco.take_off": "Flamingo takes off",
+  "subtitles.entity.species.flaminco.step": "Flamingo struts",
+  "effect.species.flamincos_pirouette": "Flamingo's Pirouette",
+  "advancements.species.saved_by_pirouette.description": "Gracefully land after a journey with a Flamingo"
+}
