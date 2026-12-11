@@ -814,5 +814,11 @@
   "biome.exile_wilderness.guano_caves": "Guano Caves",
   "biome.exile_wilderness.brine_caves": "Brine Caves",
   "block.exile_wilderness.dart_trap": "Dart Trap",
-  "block.exile_wilderness.warding_eye": "Warding Eye"
+  "block.exile_wilderness.warding_eye": "Warding Eye",
+  "biome.exile_wilderness.burnt_wood": "Burnt Wood",
+  "biome.exile_wilderness.windthrow": "Windthrow",
+  "biome.exile_wilderness.bluebell_wood": "Bluebell Wood",
+  "biome.exile_wilderness.sphagnum_hollow": "Sphagnum Hollow",
+  "biome.exile_wilderness.wildflower_sward": "Wildflower Sward",
+  "biome.exile_wilderness.berry_heath": "Berry Heath"
 }

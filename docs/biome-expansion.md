@@ -264,6 +264,14 @@ diorite and granite under their stone's country.
 Real biomes 64 to 128 blocks across inside a parent. Placed as Blooming Nature's are, through Biolith if its data can
 take ours, else by a fine blob field in the ring layer. Each is in `own_slot`.
 
+**Built (#1670, 2026-12-11, uncompiled):** no mod ships Biolith placement data the pack could take, so the ring layer
+lays them: `world/rings/SubBiomes` reads `sub_biomes` in rings/overworld.json and, after the rings name a column, gives
+it the sub-biome when it lies in one of that sub-biome's blobs and its biome is a parent (blobs `size` across, one in a
+square of twice that at `chance`, the edge wobbling, so a blob follows its forest's edge). Rows are
+`mods/exile-wilderness/tools/ring_sub.py`, written by gen_ring_biomes.py; each is palette-only and own_slot, so neither
+slot sharing nor a stand-in ever deals one. Stand-ins until the pack has them: brown mushrooms for morels and fireweed,
+blueberry and sweet berry bushes for bilberry and lingonberry, moss over mud for sphagnum.
+
 | Sub-biome | Inside | The one thing it gives | Plugs into |
 |---|---|---|---|
 | **Burnt Wood** | Forests and taiga | A fire scar: charred stumps, fireweed, morels | Foraging (morels), charcoal without a kiln |

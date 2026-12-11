@@ -790,6 +790,162 @@
           ]
         }
       ]
+    },
+    {
+      "name": "burnt-wood-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:burnt_wood"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "burnt-wood-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "windthrow-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:windthrow"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "windthrow-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bluebell-wood-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:bluebell_wood"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bluebell-wood-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sphagnum-hollow-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:sphagnum_hollow"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sphagnum-hollow-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wildflower-sward-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:wildflower_sward"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wildflower-sward-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "berry-heath-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:berry_heath"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "berry-heath-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
     }
   ]
 }

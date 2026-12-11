@@ -121,8 +121,12 @@ public final class RingInstaller {
             AltitudeBands bands = AltitudeBands.parse(json.has("altitude_bands") ? json.getAsJsonObject("altitude_bands")
                     : null, id -> one(biomes, id, rings));
             rings.setBands(bands);
-            List<Holder<Biome>> placed = new ArrayList<>(laid.values()); // laid by a place or a band: never shared
+            SubBiomes subs = SubBiomes.parse(rings.seed, json.has("sub_biomes") ? json.getAsJsonArray("sub_biomes") : null,
+                    ids -> resolve(biomes, ids, rings));
+            rings.setSubs(subs);
+            List<Holder<Biome>> placed = new ArrayList<>(laid.values()); // laid by a place, a band or a blob: never shared
             bands.bands().forEach(b -> placed.add(b.biome()));
+            subs.subs().forEach(sb -> placed.add(sb.biome()));
             rings.setLike(likes(biomes, json, rings, placed));
             SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
             RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),

@@ -45,6 +45,8 @@ import net.minecraft.world.level.biome.Climate;
  * underground) is swapped for a stand-in in every ring, past the last one too.</li>
  * <li>Beyond the last ring nothing is limited, and past the land's circle every column is the Boundary Seas when
  * the ring data sets boundary_sea (BoundarySea; SeaWiring lowers the terrain there to open sea).</li>
+ * <li>Then a sub-biome (ring data {@code sub_biomes}, {@link SubBiomes}, #1670) takes the land columns of its blobs
+ * whose biome is one of its parents: a Bluebell Wood inside a forest.</li>
  * <li>Last, above the treeline a land or mountain column takes its altitude band by height (ring data {@code
  * altitude_bands}, {@link AltitudeBands}, #1668): Krummholz, Alpine Tundra, then Summit Scree.</li>
  * </ul>
@@ -191,9 +193,23 @@ public final class RingBiomeSource extends BiomeSource {
         this.bands = bands;
     }
 
+    /** The sub-biomes laid inside their parents (#1670), or NONE; set by RingInstaller from the ring data. */
+    private volatile SubBiomes subs = SubBiomes.NONE;
+
+    void setSubs(SubBiomes subs) {
+        this.subs = subs;
+    }
+
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
         Holder<Biome> b = ringed(qx, qy, qz, sampler);
+        SubBiomes sub = subs;
+        if (sub.on() && kindOf(b) == Kind.LAND) {
+            Holder<Biome> in = sub.at((qx << 2) + 2, (qz << 2) + 2, b);
+            if (in != null) {
+                b = in;
+            }
+        }
         AltitudeBands a = bands;
         if (!a.on() || kindOf(b) == Kind.PASS || a.isBand(b)) {
             return b;
@@ -297,7 +313,7 @@ public final class RingBiomeSource extends BiomeSource {
     private List<Holder<Biome>> standIns(RingLayout l, int ring, Holder<Biome> b, Kind kind) {
         return standIns.computeIfAbsent(((long) ring << 32) | (keyHash(b) & 0xFFFFFFFFL), k -> {
             List<Holder<Biome>> candidates = l.allowed.get(ring).stream()
-                    .filter(c -> kindOf(c) == kind)
+                    .filter(c -> kindOf(c) == kind && !c.is(OWN_SLOT)) // a band or a sub-biome is laid, never a stand-in
                     .sorted(Comparator.comparing(RingBiomeSource::keyName))
                     .toList();
             ClimateMatch.Niche own = nicheOf(b);
@@ -312,7 +328,7 @@ public final class RingBiomeSource extends BiomeSource {
             // A gating biome must give way. Prefer any biome that gates nothing and fits, even one from a later
             // ring's palette; only when none fits does it take the nearest the ring allows.
             List<Holder<Biome>> open = delegate.possibleBiomes().stream()
-                    .filter(c -> kindOf(c) == kind && !l.gating.contains(c) && !l.retired.contains(c))
+                    .filter(c -> kindOf(c) == kind && !l.gating.contains(c) && !l.retired.contains(c) && !c.is(OWN_SLOT))
                     .sorted(Comparator.comparing(RingBiomeSource::keyName))
                     .toList();
             List<Holder<Biome>> wider = ClimateMatch.nearest(own, open, this::nicheOf, 3, 0.25).stream()

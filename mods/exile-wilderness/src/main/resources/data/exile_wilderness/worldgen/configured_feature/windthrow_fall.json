@@ -1,0 +1,64 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "log",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 8
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:oak_log"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:birch_log"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:moss_block"
+      }
+    },
+    "inner_chance": 0.1,
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:moss_carpet"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:brown_mushroom"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:fern"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.35
+  }
+}

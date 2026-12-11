@@ -208,6 +208,9 @@ import ring_home  # noqa: E402,F401  (joins B)
 # ---- The Frontier, Hardlands and Outlands' nine (#1663, docs/biome-expansion.md 3b): their rows are ring_far.py's --
 import ring_far  # noqa: E402,F401  (joins B)
 
+# ---- The sub-biomes (#1670, docs/biome-expansion.md 3f), laid as blobs inside parents: ring_sub.py's -------------
+import ring_sub  # noqa: E402,F401  (joins B)
+
 # ---- Writing ---------------------------------------------------------------------------------------------------
 w(f"data/{NS}/tags/block/ground_cover_replaceable.json", {"_comment": (
     "Natural ground an exile_wilderness:ground_cover feature may replace (#1659): soil, sand, gravel, clay, snow and "

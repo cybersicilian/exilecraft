@@ -17,7 +17,7 @@ been booted or exported; compiled and seen in game is the last 20% and is Ian's 
 
 | # | Outcome | Status |
 | --- | --- | --- |
-| 1 | The biome catalogue is built as data (#1648's children): the ten drafted (#1659), Wake and Settling (#1661), far rings (#1663), altitude bands (#1668), sea and coast (#1667), cave biomes by depth (#1669), sub-biomes (#1670), microbiomes second wave (#1671) | Land, altitude and sea and coast (#1667, this lane: nine biomes, verbs #3347-#3351) built as data, uncompiled; microbiomes second wave 9 of 18 (#1671: six rows on existing shapes, then the `arch` and `ring` shapes and a wet cone; the other nine need cliff-face or stream placement, a wild hive or a quicksand block); cave biomes #1669: the four Exile caves built (this lane; verbs #3383-#3385, Terralith's eleven placed #3386); sub-biomes #1670 (Biolith's sub-biome data or a blob field in `RingBiomeSource`) not started |
+| 1 | The biome catalogue is built as data (#1648's children): the ten drafted (#1659), Wake and Settling (#1661), far rings (#1663), altitude bands (#1668), sea and coast (#1667), cave biomes by depth (#1669), sub-biomes (#1670), microbiomes second wave (#1671) | Land, altitude and sea and coast (#1667, this lane: nine biomes, verbs #3347-#3351) built as data, uncompiled; microbiomes second wave 9 of 18 (#1671: six rows on existing shapes, then the `arch` and `ring` shapes and a wet cone; the other nine need cliff-face or stream placement, a wild hive or a quicksand block); cave biomes #1669: the four Exile caves built (this lane; verbs #3383-#3385, Terralith's eleven placed #3386); sub-biomes #1670 built (six, blobs in `SubBiomes`, uncompiled) |
 | 2 | Each new biome's endemic verb exists (#3266-#3275) | Antigravity landed #3266-#3271, #3273-#3275 on 12-11; sprites #3315 (art); #3272 waits on the gems (#1509) |
 | 3 | A fresh world-map export passes `tools/worldgen/biome_audit.py --check`: every new biome present, no ghosts | Ian's build: boot, `/exile_wilderness worldmap`, audit (#1661, #1663, #1648) |
 | 4 | Vanilla structures rebuilt as landmarks with our look, names and ring placement (#157) | Land kinds done; left: jungle temple, ocean-floor kinds, buried kinds, Nether/End after their reworks. Desert pyramid #1196 (retheme YUNG's), Sunken Foundry #1198 (Antigravity), traps #1878 (Ian's call) |
@@ -30,6 +30,6 @@ been booted or exported; compiled and seen in game is the last 20% and is Ian's 
 
 - **Ian's build:** boot, export and audit (#1661, #1663, #1667), the drainage pool check (#1580), the seed 2027 tour
   (#3197), compiling the landform shapes and `TownLinks.ends`.
-- **Next agent work:** #3383-#3385 cave verbs, #1878 trap designs on pack systems, #1670 sub-biomes, the rest of #1671.
+- **Next agent work:** #1878's piston, dropper and crafter traps, the rest of #1671.
 - **Antigravity:** #1198, #3296, the endemics.
 - **Other threads:** structure loot (#2845), the Annal's seats (#3197), the Dissonance (its own thread).
