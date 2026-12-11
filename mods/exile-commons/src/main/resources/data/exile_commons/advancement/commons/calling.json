@@ -23,10 +23,10 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:skill",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "skill": "trade",
-        "level": 10
+        "trigger": "exile_legends:ask_done",
+        "count": 1
       }
     }
   },

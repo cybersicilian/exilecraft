@@ -928,7 +928,7 @@
   "betteradvancements.criterion.exile_commons:commons/town.after": "After: The Tolling Ring",
   "exile_commons.adv.commons.calling": "A calling",
   "exile_commons.adv.commons.calling.desc": "The reeve keeps a board of what the town lacks. Bring what an ask names, by its day.",
-  "betteradvancements.criterion.exile_commons:commons/calling.c0": "Trade 10",
+  "betteradvancements.criterion.exile_commons:commons/calling.c0": "Fill an ask on the reeve's board",
   "exile_commons.adv.commons.shop": "A shop",
   "exile_commons.adv.commons.shop.desc": "Place a Salepoint at your door. The town buys from it while you're away.",
   "betteradvancements.criterion.exile_commons:commons/shop.c0": "Place a salepoint",

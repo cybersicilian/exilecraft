@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "createbigcannons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
     }
   ],
   "parent": "exile_frontier:first_spark/bronze",
@@ -36,6 +40,13 @@
         "match": "createbigcannons:solid_shot",
         "count": 1
       }
+    },
+    "c2": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:cannon_fired",
+        "count": 1
+      }
     }
   },
   "requirements": [
@@ -44,6 +55,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "c2"
     ]
   ]
 }
