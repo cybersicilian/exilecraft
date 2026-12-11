@@ -79,9 +79,9 @@ final class FolkDay {
         marketRoam = 0;
         BlockPos anchor = switch (now) {
             case WORK -> Payroll.station(level, person).or(() -> work(level, search)).orElse(person.home()); // a hired hand's station
-            case SLEEP -> watch ? person.home() : bed(level, search).orElse(person.home());
-            case MARKET -> post ? person.home() : market(level).orElse(person.home());
-            case WAKE, EVENING -> person.home();
+            case SLEEP -> watch ? person.home() : bed(level, search).orElseGet(() -> spot(level));
+            case MARKET -> post ? person.home() : market(level).orElseGet(() -> spot(level));
+            case WAKE, EVENING -> post ? person.home() : Optional.ofNullable(person.bed()).orElseGet(() -> spot(level));
         };
         Optional<BlockPos> hall = watch || post ? Optional.empty() : hall(level, now);
         if (!watch && !post && now != DayPlan.Phase.SLEEP && person.haunt() != null) hall = Optional.of(person.haunt());
@@ -114,6 +114,26 @@ final class FolkDay {
         }
         holdTools(DayPlan.Phase.EVENING);
     }
+
+    /**
+     * This person's own spot round their home when they have no bed to go to. Every townsperson's home is the town's
+     * centre, so with one shared anchor the bedless all slept within a block of it, a heap in the hall (Ian,
+     * 2026-12-10: "why are all the townsfolk clustering here"). Each stands instead on a ring {@link #SPOT_MIN} to
+     * {@link #SPOT_MAX} blocks out, at an angle and distance from their id, on the ground there.
+     */
+    private BlockPos spot(ServerLevel level) {
+        BlockPos home = person.home();
+        long h = person.getUUID().getLeastSignificantBits() ^ person.getUUID().getMostSignificantBits();
+        double angle = (h & 0xFFFF) / 65536.0 * 2 * Math.PI;
+        int r = SPOT_MIN + (int) ((h >>> 16) & 0xFF) % (SPOT_MAX - SPOT_MIN + 1);
+        int x = home.getX() + (int) Math.round(Math.cos(angle) * r), z = home.getZ() + (int) Math.round(Math.sin(angle) * r);
+        BlockPos ground = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+        // Under a roof (a hall round the centre) the heightmap is the roof: keep the home's floor there instead.
+        return Math.abs(ground.getY() - home.getY()) > 6 ? new BlockPos(x, home.getY(), z) : ground;
+    }
+
+    /** How far from home a bedless person's own spot is ({@link #spot}). */
+    static final int SPOT_MIN = 4, SPOT_MAX = 12;
 
     /** How far the market hour's crowd wanders round the commercial district's middle; 0 with no district. */
     private int marketRoam;
