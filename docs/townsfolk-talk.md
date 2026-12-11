@@ -47,10 +47,16 @@ every other line here, useful or gone (`world/RefusalNotes`):
   why is **prejudice** when their people's first impression of your kind is already below it (an Illager starts at -60)
   or a **grudge** from your own deeds (theft, harm, a broken order, an affliction seen). The ways: a gift they like,
   named when Legends knows it (hand it to them; gifts work even while they refuse you), the asks on the notice board,
-  or goods when the town runs short; and how far there is to go (a couple, a few or many good turns). A specialist's
+  goods when the town runs short, or standing with the town against raiders and escorting its caravans (grudges also fade a point a day); and how far there is to go (a couple, a few or many good turns). A specialist's
   `min_relationship` gate, an objective (its advancement title) and a town-stock gate each have their own line.
 - **At the counter:** the resident says it in their own voice ("I don't deal with your kind. Not yet."), and a grimy,
   sick customer now hears why they are turned away instead of nothing.
 - **A won-over prejudice stays won over:** feelings fade toward the first impression, which for a prejudice is below
   the floor, so a player who won someone over was refused again a day later. Once brought up to wary, a prejudice now
   fades only to wary (`Settlement.drift`).
+
+**Ways to win someone back, all live in code (checked 2026-12-11):** a liked gift handed over (+5, once a day each,
+Legends `FolkHooks.onInteract`, which runs before the refusal); a notice-board ask met (+8 to everyone in town,
+`ReeveHooks`); relief brought in a shortage (+12, `ReliefHooks.closed`); defending the town or its caravans (+10,
+`RoadsManager`, `CaravanRoads`); attending a wedding or funeral (+3, `Occasions`); and time, for a grudge (one point
+a day back toward the first impression). Talking, trading and courting need them to serve you first.
