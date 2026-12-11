@@ -369,6 +369,13 @@ teeth players + 2 (min 3, max 8). Winders are capped at 2 / 4 / 6 for one / four
 second Tooth Fan is thrown at two players at once. Solo: phase 1 locks last 100 ticks, so a lone player can both
 reposition and bank. Lock timings and the Striking Hour are the same for every group size.
 
+**Built, slice 2 part 1 (#3144, not compiled).** A lock now stops time on the whole dial: `boss/TimeStop` cancels the
+tick of every entity within the leash but players, what they ride, and the clock, so its teeth, your arrows and dropped
+items hang with their motion kept, each drawing its next 20 ticks in amber. Locks follow the phase (400/80 with 100
+solo, 360/100, 280/60). In phase 2 the clock walks in its locks and lays Set Strikes, and in phase 3 it lays Tooth Rain
+(`EscapementSetPieces`); both land at release. Still to come: the Great Dial's rings and clutches, the Stopped Moment
+and the mainspring's snap as scenes, the Winders, the hands, the Striking Hour, and the real sounds.
+
 ## Citadel mid-boss: The Governor
 
 **What it is.** A flyball governor 5 blocks tall that regulated the Regulator's engines, now running wild. It guards

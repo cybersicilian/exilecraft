@@ -36,6 +36,8 @@ import net.minecraft.world.phys.Vec3;
 final class EscapementAttacks {
     static final float PALLET = 1.0F, TOOTH = 0.5F, STEP = 0.83F;
     static final int MINOR = 70, LOCK_EVERY = 400, LOCK_TICKS = 80, LOCK_TICKS_SOLO = 100;
+    /** Locks by phase (§ Phase 2, § Phase 3): every 360 for 100 ticks, then every 280 for 60. */
+    static final int LOCK_EVERY_2 = 360, LOCK_TICKS_2 = 100, LOCK_EVERY_3 = 280, LOCK_TICKS_3 = 60;
     static final double STRIP_HALF = 1.5, STRIP_FROM = 1.0, STRIP_LONG = 8.0, STEP_LONG = 10.0, STEP_HALF = 1.5,
             STEP_KNOCK = 4.0, FAN_HALF = 30.0;
     static final int FAN_TEETH = 5;
@@ -70,7 +72,7 @@ final class EscapementAttacks {
         LivingEntity target = clock.getTarget();
         if (target == null || !target.isAlive()) return;
         if (--lockIn <= 0 && windLock(level)) {
-            lockIn = LOCK_EVERY;
+            lockIn = switch (clock.phase()) { case 1 -> LOCK_EVERY; case 2 -> LOCK_EVERY_2; default -> LOCK_EVERY_3; };
             return;
         }
         if (--minor > 0) return;
@@ -221,7 +223,9 @@ final class EscapementAttacks {
     private boolean windLock(ServerLevel level) {
         if (!clock.director().admit(null, now(), EscapementRig.LOCK_TELL)) return false;
         clock.act(Act.LOCK_WINDUP);
-        int length = clock.players(EscapementEntity.LEASH).size() <= 1 ? LOCK_TICKS_SOLO : LOCK_TICKS;
+        int phase = clock.phase();
+        int length = phase == 2 ? LOCK_TICKS_2 : phase >= 3 ? LOCK_TICKS_3
+                : clock.players(EscapementEntity.LEASH).size() <= 1 ? LOCK_TICKS_SOLO : LOCK_TICKS;
         GroundTell quicken = (lvl, progress) -> {
             if (clock.tickCount % 5 == 0) EscapementRig.sound(lvl, clock.position(), EscapementRig.S_TICK, 2.0F, 1.0F + (float) progress);
         };
@@ -230,7 +234,7 @@ final class EscapementAttacks {
             EscapementRig.sound(level, clock.position(), EscapementRig.S_LOCK, 4.0F, 1.0F);
             Vec3 hood = clock.position().add(0.0, clock.getBbHeight() * 0.85, 0.0);
             level.sendParticles(EscapementRig.fx(EscapementRig.P_RING), hood.x, hood.y, hood.z, 1, 0.0, 0.0, 0.0, 0.0);
-            clock.lock(length);
+            clock.lock(length, phase >= 2, true);
         });
         return true;
     }

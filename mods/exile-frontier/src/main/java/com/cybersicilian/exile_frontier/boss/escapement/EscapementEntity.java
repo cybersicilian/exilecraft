@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.escapement;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossArena;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.TimeStop;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.escapement.EscapementRig.Act;
@@ -70,13 +71,13 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
 
     /** Its blows, each its own damage type ({@code exile_frontier:escapement_<name>}), for the death message. */
     enum Blow {
-        PALLET, TOOTH, STEP;
+        PALLET, TOOTH, STEP, SET, RAIN;
 
         final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
                 ExileFrontier.id("escapement_" + name().toLowerCase(Locale.ROOT)));
     }
 
-    /** 0 running, 1 a frozen lock (it stands still with everything else), 2 a walking lock (slice 2). */
+    /** 0 running, 1 a frozen lock (it stands still with everything else), 2 a lock it moves in (phases 2 and 3). */
     private static final EntityDataAccessor<Byte> LOCK =
             SynchedEntityData.defineId(EscapementEntity.class, EntityDataSerializers.BYTE);
     /** The teeth still on its wheel, a bit each ({@code tooth_0} the lowest); a thrown one is hidden. */
@@ -89,6 +90,7 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
     private final EscapementAttacks attacks = new EscapementAttacks(this);
+    private final EscapementSetPieces setPieces = new EscapementSetPieces(this);
     private int empty;
     /** Ticks left in the lock it is in, and the damage it has banked in it. */
     private int locked;
@@ -245,11 +247,19 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
 
     // ---- the lock ----
 
-    /** Freezes it for {@code ticks}: it stands where it is, its blows hold, and the hits it takes are banked. */
-    void lock(int ticks) {
+    /**
+     * Stops time on the dial for {@code ticks} ({@link TimeStop}: everything but players and itself holds still), and
+     * banks the hits it takes. {@code moving}, it goes on through the lock (phases 2 and 3); otherwise it stands frozen
+     * with its blows held. {@code lays}, it lays its phase's set pieces to land at release ({@link EscapementSetPieces}).
+     */
+    void lock(int ticks, boolean moving, boolean lays) {
         locked = ticks;
         bank = 0.0F;
-        entityData.set(LOCK, (byte) 1);
+        entityData.set(LOCK, (byte) (moving ? 2 : 1));
+        if (level() instanceof ServerLevel server) {
+            TimeStop.stop(server, this, home(), LEASH + 2.0, ticks, EscapementRig.fx(EscapementRig.P_TRACE));
+        }
+        setPieces.begin(ticks, lays ? phase() : 1);
         entityData.set(BANKED, (byte) 0);
         getNavigation().stop();
         setDeltaMovement(Vec3.ZERO);
@@ -262,6 +272,8 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         }
         if (left > 0) return;
         entityData.set(LOCK, (byte) 0);
+        TimeStop.release(this);
+        setPieces.release(level);
         act(Act.LOCK_RELEASE);
         reseatTeeth(); // the wheel winds back to full while it is stopped (slice 1's default)
         float cap = getMaxHealth() * BANK_CAP;
@@ -302,8 +314,14 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
         attacks.tickHazards(level);
+        TimeStop.tickOwner(level, this);
+        setPieces.tickFall(level);
         if (locked > 0) {
-            getNavigation().stop();
+            setPieces.tick(level);
+            LivingEntity walkTo = getTarget();
+            boolean walks = entityData.get(LOCK) == 2 && phase() == 2; // the Walking Lock; mounted in phase 3
+            if (walks && walkTo != null && walkTo.isAlive()) approach(walkTo);
+            else getNavigation().stop();
             tickLock(level);
             return;
         }
@@ -331,7 +349,7 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         else if (phase() < 3 && share <= OVERWOUND_AT) setPhase(3);
     }
 
-    /** The Stopped Moment and the mainspring's snap are slice 2's (#3103): until then each is a lock with no blows. */
+    /** The Stopped Moment and the mainspring's snap are slice 2's (#3144): until then each is a lock with no blows. */
     @Override
     protected void phaseBeat(int from, int to) {
         if (!(level() instanceof ServerLevel level)) return;
@@ -339,7 +357,7 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         attacks.cancel();
         act(Act.LOCK_CLUNK);
         EscapementRig.sound(level, position(), EscapementRig.S_LOCK, 4.0F, 0.8F);
-        lock(60);
+        lock(60, false, false);
     }
 
     /** No player near the dial for {@link #RESET} ticks: it walks home and heals 1% a second (the built pattern). */
@@ -380,6 +398,8 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
         super.die(source);
         locked = 0;
         entityData.set(LOCK, (byte) 0);
+        TimeStop.release(this);
+        setPieces.clear();
         if (level() instanceof ServerLevel server) {
             attacks.clear(server);
             EscapementRig.sound(server, position(), EscapementRig.S_DEATH, 4.0F, 1.0F);
@@ -393,6 +413,7 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
     @Override
     public void remove(RemovalReason reason) {
         if (reason.shouldDestroy() && level() instanceof ServerLevel server) attacks.clear(server);
+        TimeStop.release(this);
         super.remove(reason);
     }
 
