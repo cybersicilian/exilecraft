@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:fishing/rod",
+  "display": {
+    "icon": {
+      "id": "exile_core:creel"
+    },
+    "title": {
+      "translate": "exile_core.adv.fishing.creel"
+    },
+    "description": {
+      "translate": "exile_core.adv.fishing.creel.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:creel",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

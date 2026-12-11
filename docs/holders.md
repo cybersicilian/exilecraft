@@ -103,7 +103,9 @@ Act 0: three wooden slabs over four planks and two paper at the crafting stump).
 - **Taking out.** Use a card for a seed packet of that line (as much as a packet holds); sneak-use it for one loose stack.
 - **Broken,** it drops everything packed in seed packets.
 - Code: `mods/exile-genomics/.../library/` (`SeedLibrary` registration and server rules, `SeedLibraryBlock`,
-  `SeedLibraryEntity`, `LibraryPayloads`, `client/SeedShelf`).
+  `SeedLibraryEntity`, `LibraryPayloads`, `client/SeedShelf`; `SeedLibraryGameTest`).
+- **Ledger:** Fields' *A seed packet* and *The seed library*, Fishing's *The creel*, Critters' *A jar of critters*
+  (2026-12-11), beside Alchemy's bandolier and Gemcutting's specimen tray.
 
 ## Where it lives
 
@@ -139,4 +141,5 @@ Act 0: three wooden slabs over four planks and two paper at the crafting stump).
 
 - Sprites are vanilla stand-ins (#2685).
 - Nothing is compiled or booted yet; the check is #2712.
-- The seed library (above) is uncompiled; its sprite is a drawn stand-in.
+- The seed library (above) is uncompiled; its sprite is a drawn stand-in. Compile, test and play: #3332.
+- System status: [systems/storage.md](systems/storage.md).

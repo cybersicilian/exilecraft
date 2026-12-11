@@ -2,6 +2,7 @@
   "root": "exile_core:fishing/root",
   "nodes": [
     "exile_core:fishing/rod",
+    "exile_core:fishing/creel",
     "exile_core:fishing/bait",
     "exile_core:fishing/river",
     "exile_core:fishing/hook",
@@ -15,6 +16,7 @@
   ],
   "required": [
     "exile_core:fishing/rod",
+    "exile_core:fishing/creel",
     "exile_core:fishing/bait",
     "exile_core:fishing/river",
     "exile_core:fishing/hook",

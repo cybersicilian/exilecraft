@@ -81,6 +81,10 @@ chamber and spatial anchor.
 
 ## Hooks needed (each ready to become an issue)
 
+Status 2026-12-11: 1-8, 10 and 11 are built (#950, #951, #953, #96, #2490, #2575, `P2PAttunementMixin`, the replaced
+`acquirable_job_site` tag); 9 (the accessory pool's growth from 3 to 6) belongs to [accessories.md](../../accessories.md).
+What is left is compiling and seeing them, tracked in [systems/storage.md](../../systems/storage.md).
+
 1. **AE2: only the Resonium cell holds placeable blocks**
    - What: AE2 cells other than `ae2:item_storage_cell_4k` and `ae2:portable_item_cell_4k` refuse placeable `BlockItem`s.
      The annihilation plane sends blocks only to a Resonium cell or to a storage bus on a stockpile.

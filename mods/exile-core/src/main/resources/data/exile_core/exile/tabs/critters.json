@@ -3,6 +3,7 @@
   "nodes": [
     "exile_core:critters/net",
     "exile_core:critters/jar",
+    "exile_core:critters/critter_jar",
     "exile_core:critters/terrarium",
     "exile_core:critters/companion",
     "exile_core:critters/bred",
@@ -17,6 +18,7 @@
   "required": [
     "exile_core:critters/net",
     "exile_core:critters/jar",
+    "exile_core:critters/critter_jar",
     "exile_core:critters/terrarium",
     "exile_core:critters/companion",
     "exile_core:critters/bred",

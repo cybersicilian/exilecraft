@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:critters/jar",
+  "display": {
+    "icon": {
+      "id": "exile_core:critter_jar"
+    },
+    "title": {
+      "translate": "exile_core.adv.critters.critter_jar"
+    },
+    "description": {
+      "translate": "exile_core.adv.critters.critter_jar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:critter_jar",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}
