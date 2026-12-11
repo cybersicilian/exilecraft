@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 21:35 MST, by codex-mcp-client: Fix atlas sheet edge coverage and sync carried atlas sheets for the Ledger (#520). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 23:13 MST, by claude-code: #1145 pack half: lab item edge (Create funnel feeds it), eight act kits in Exile Core made only by Create sequenced assembly, 78 technologies (one per act and ledger family) and kit recipes from tools/progression/genera… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-10 research kits (#1145, open):** lab fed by a Create funnel; eight act kits (sequenced assembly); 78 technologies from `tools/progression/generators/research`. Uncompiled. Left: #3255-#3258.
 
 **2026-12-10 atlas continuity (#520, open):** Atlas sheet coverage now uses half-open boundaries so adjacent sheets cover their common edge once, and the carried atlas sends distant sheets to the Ledger even from its inventory or Curios slot. A boundary regression test is written; neither it nor the Java changes were compiled. Dev-client acceptance and per-pixel saved survey detail remain open on #520. The game-slot guard refused status because this sandbox cannot inspect processes.
 
@@ -130,6 +132,7 @@ Entries of 4–5 December and earlier summaries: [December history](docs/handoff
 
 ## Triage
 
+- Agents (Ian's build, game slot): [#1145](https://github.com/cybersicilian/exilecraft/issues/1145) small: run `ManifoldResearchGameTest`, then a brass-kit line into a lab in a dev world.
 - Agents (`cargo test` on `libs/annal/` allowed, Ian 2026-12-10): Annal (epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163)), master plan and cold-start hand-off **[docs/handoff/annal/README.md](docs/handoff/annal/README.md)**. Landed in `libs/annal/` (eight crates and a plain-Java client, built and tested): U0 [#3164](https://github.com/cybersicilian/exilecraft/issues/3164) passed, in-JVM about 4-5x slower than native so its stop rule is not tripped; U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165) branches, snapshots, re-roll, crash fuzzing, compaction, audit; U3 [#3167](https://github.com/cybersicilian/exilecraft/issues/3167) `manifold-core`; U2 [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) `annal-proto`, `annald` over a Unix socket, the Java client; U4 [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) the schedule with the seven-day switch (`annal-sim`); U5 [#3169](https://github.com/cybersicilian/exilecraft/issues/3169) indexes (entity, kind, time, cause, pack-declared keys, intervals), the schema of kinds with upcasters, claims with three-valued answers, and the legends-page query (2.2 ms from files on a 60,000-row log) (`annal-model`); belts in `manifold-core`, one daemon per world folder, the daemon's owner token, declared kernel limits and the bundled WebAssembly decoder also landed. Next for agents: the Create belt adapter, fluid and power records [#3187](https://github.com/cybersicilian/exilecraft/issues/3187), the daemon's sidecar start [#3189](https://github.com/cybersicilian/exilecraft/issues/3189), the wasm decoder and upcasters [#3184](https://github.com/cybersicilian/exilecraft/issues/3184), more of U5. Needs Ian: cargo on `libs/exile-sim/rules` so the daemon runs the rules, the Maincloud dual-run (U2), a Gradle build and a game for [#3185](https://github.com/cybersicilian/exilecraft/issues/3185), a read of `libs/annal/WAIST.md` before the waist is frozen, how he wants the draft laws (K1-K14, S1-S3) put to him, and the factory rule change on [#3186](https://github.com/cybersicilian/exilecraft/issues/3186).
 - Agents (Ian's build, game slot): [#3155](https://github.com/cybersicilian/exilecraft/issues/3155) small: build exile-rules (`StoryRisingTest`) and Exile Legends, then enter a beastless delve and see its dead rise, the Grave Keys drop and the strongbox open once per key.
 - Agents (Ian's build, one client): [#3053](https://github.com/cybersicilian/exilecraft/issues/3053) small-medium: compile Core, Commons and exile-rules, run their tests, then check the new room types, the card, the outline, the Ledger Rooms table and the four home-room verbs in a client.
@@ -224,6 +227,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-10 (#1145): kits only from sequenced assembly; technologies generated per act and ledger family (docs/simulation-engine.md phase 6).
 - 2026-12-11 (Ian): add Draconic Evolution and Re:Avaritia (reverses the 30 Nov call to keep Avaritia out; #1114's singularity calls stand, its machine is now Avaritia's compressor and its cradle is a DE fusion); MC Endgame is rebuilt in our mods, not ported (card), and delves take DCSS vaults as the model for set pieces. Defaults in `docs/progression/design-calls-endgame-1211.md`.
 - **Ores are drawn in vanilla's grammar (2026-12-10).** The 2026-12-09 ore overlays (two or three big stamped shapes with an outline and cast shadow) read as stickers in game. Every ore overlay and Exile Wilderness's tin, echo and enderite ores now use `tools/textures/ore_grains.py`: six to nine small rounded grains lit inside themselves, no outline, so they sit in any host rock. Iron got its own `siderite` ramp so it no longer reads as copper. Sheet: `docs/art/ore-look-vanilla-grammar.png`. Not yet seen in a client (#3128).
 - **Copper fittings stay bright (2026-12-10, #1490).** About 45 copper pieces have no weathered twin. Drawing stages for all of them is a large art job, and cutting them breaks Create Deco's per-metal set. So only copper surfaces patina, and trim, lamps, frames, furniture and rolling stock read as lacquered fittings, as machines already do. Ian can overrule in #3232 (DESIGN-CALLS § the 2026-11-29 wave, call 10).
@@ -249,12 +253,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-10 21:35 MST** · codex-mcp-client · `h-068dd2` — Fix atlas sheet edge coverage and sync carried atlas sheets for the Ledger (#520). **Next:** Implement persistent per-pixel survey detail and verify map ink, atlas continuation, minimap and shared skill redraw in a dev client; run the new boundary test.
-- **2026-12-10 20:50 MST** · claude-code · `h-9f2e59` — Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). **Next:** Compile Core and try the mirror in a dev client (#2967), then worn-on-body rendering; regen.sh for ledger.json/master list; art #2071; Ian's calls #2968 (frame slots) and #2969 (placeholder implants).
-- **2026-12-10 20:31 MST** · claude-code · `h-c43eff` — #268: tools/textures/oritech_machines.py repaints the GeckoLib sheets of the six Act 7 machines, the refinery module and five generators in brass, cast iron, steel, iron, glass, copper and amber lamps (models and animations unchanged); six machines register g… **Next:** Boot a dev client (game slot) and look at the Act 7 machines working (animation and glow); add the remaining GeckoLib machines to MACHINES in oritech_machines.py; cables and pipes need a flat-texture…
-- **2026-12-10 20:28 MST** · me · `h-1bdbdc` — Audited #265: existing perk-granted Curios slots and GameTests are present; dev-world verification remains. **Next:** Run KindSlotGameTest and verify perk unlock, item filtering and slot presentation in a dev world when game-slot process inspection works; close #265 only after acceptance.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-10 20:20 MST** · claude-code · `h-fee3da` — #300 forging feel pass, done headless. **Next:** Play check of forging in a client: the #300 line on #2489. **Issues:** closed #300.
+- **2026-12-10 23:13 MST** · claude-code · `h-7034e7` — #1145 pack half: lab item edge (Create funnel feeds it), eight act kits in Exile Core made only by Create sequenced assembly, 78 technologies (one per act and ledger family) and kit recipes from tools/progression/generators/research, lab recipe, ledger rows,… **Next:** Build Manifold, Exile Core, Exile Compat; run ManifoldResearchGameTest -PwithManifold; dev-world brass-kit line into a lab with exile:act1/create_core queued (#1145). **Issues:** opened #3255, #3256, #3257, #3258.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
