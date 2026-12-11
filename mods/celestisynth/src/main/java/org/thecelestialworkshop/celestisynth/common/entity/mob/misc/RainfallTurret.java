@@ -207,6 +207,10 @@ public class RainfallTurret extends SummonableEntity implements GeoEntity {
     }
 
     public ItemStack createBowFromData() {
+        // A bow that is not Rainfall Serenity itself (an Exile Tinkers prefab wielding it, exilecraft #1454) comes back
+        // whole, as it went down.
+        ItemStack saved = ItemStack.parseOptional(this.registryAccess(), this.getItemData());
+        if (!saved.isEmpty() && !saved.is(CSItems.RAINFALL_SERENITY.get())) return saved;
         ItemStack stack = new ItemStack(CSItems.RAINFALL_SERENITY.get());
         // Upstream copied only the stored stack's tag onto a fresh Rainfall Serenity; 1.21 copies its component patch.
         stack.applyComponents(ItemStack.parseOptional(this.registryAccess(), this.getItemData()).getComponentsPatch());

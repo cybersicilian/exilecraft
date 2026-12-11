@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.client.events;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSWeapons;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
 import org.thecelestialworkshop.celestisynth.api.mixin.PlayerMixinSupport;
 import org.thecelestialworkshop.celestisynth.client.renderers.entity.layer.FrostboundGeoLayer;
@@ -38,12 +39,12 @@ public class CSClientMiscEvents {
             ItemStack itemR = Minecraft.getInstance().player.getMainHandItem();
             ItemStack itemL = Minecraft.getInstance().player.getOffhandItem();
 
-            if (itemR.getItem() instanceof CSWeapon) {
+            if (CSWeapons.of(itemR) instanceof CSWeapon) {
                 if (StackTags.readElement(itemR, CSWeapon.CS_CONTROLLER_TAG_ELEMENT).getBoolean(CSWeapon.ANIMATION_BEGUN_KEY)) {
                     event.setCanceled(true);
                 }
             }
-            if (itemL.getItem() instanceof CSWeapon) {
+            if (CSWeapons.of(itemL) instanceof CSWeapon) {
                 if (StackTags.readElement(itemL, CSWeapon.CS_CONTROLLER_TAG_ELEMENT).getBoolean(CSWeapon.ANIMATION_BEGUN_KEY)) {
                     event.setCanceled(true);
                 }
@@ -117,7 +118,7 @@ public class CSClientMiscEvents {
     }
 
     private static void checkAndSetAngle(ViewportEvent.ComputeCameraAngles event, ItemStack itemStack) {
-        if (itemStack.getItem() instanceof AquafloraItem) {
+        if (CSWeapons.of(itemStack) instanceof AquafloraItem) {
             CompoundTag tagElement = StackTags.readElement(itemStack, CSWeapon.CS_CONTROLLER_TAG_ELEMENT);
             if (tagElement.getBoolean(CSWeapon.ANIMATION_BEGUN_KEY) && tagElement.getBoolean(AquafloraSlashFrenzyAttack.ATTACK_ONGOING)) event.setPitch(90);
         }
@@ -125,7 +126,7 @@ public class CSClientMiscEvents {
 
     private static void checkAndSetFOV(ViewportEvent.ComputeFov event, ItemStack itemStack) {
         CompoundTag tagElement = StackTags.readElement(itemStack, CSWeapon.CS_CONTROLLER_TAG_ELEMENT);
-        if (!tagElement.isEmpty() && itemStack.getItem() instanceof AquafloraItem aq) {
+        if (!tagElement.isEmpty() && CSWeapons.of(itemStack) instanceof AquafloraItem aq) {
             //if (tagElement.getBoolean(CSWeapon.ANIMATION_BEGUN_KEY) && tagElement.getBoolean(AquafloraSlashFrenzyAttack.ATTACK_ONGOING)) event.setFOV(140);
         }
     }

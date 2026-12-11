@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.mixin;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSWeapons;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
 import org.thecelestialworkshop.celestisynth.api.mixin.PlayerMixinSupport;
 import org.thecelestialworkshop.celestisynth.util.StackTags;
@@ -139,7 +140,7 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerMixinSup
     }
 
     private boolean cancelCI(ItemStack stack) {
-        if (stack.getItem() instanceof CSWeapon) {
+        if (CSWeapons.of(stack) instanceof CSWeapon) {
             return StackTags.readElement(stack, CSWeapon.CS_CONTROLLER_TAG_ELEMENT).getBoolean(CSWeapon.ANIMATION_BEGUN_KEY);
         }
 

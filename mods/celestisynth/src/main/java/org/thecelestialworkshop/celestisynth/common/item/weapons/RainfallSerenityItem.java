@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import org.thecelestialworkshop.celestisynth.common.registry.CSItems;
 import org.thecelestialworkshop.celestisynth.api.animation.player.AnimationManager;
 import org.thecelestialworkshop.celestisynth.api.item.CSGeoItem;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
@@ -132,7 +133,7 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
                 attackExtras(pStack).putFloat(PULL, 0);
                 attackExtras(pStack).putFloat(PULLING, 0);
             } else {
-                attackExtras(pStack).putFloat(PULL, (pStack.getUseDuration(living) - living.getUseItemRemainingTicks()) / ((RainfallSerenityItem) pStack.getItem()).getDrawSpeed(living, pStack));
+                attackExtras(pStack).putFloat(PULL, (pStack.getUseDuration(living) - living.getUseItemRemainingTicks()) / getDrawSpeed(living, pStack));
                 attackExtras(pStack).putFloat(PULLING, 1);
             }
         }
@@ -271,7 +272,7 @@ public class RainfallSerenityItem extends BowItem implements CSWeapon, CSGeoItem
     }
 
     public static float getPowerForTime(LivingEntity pEntityLiving, ItemStack stack, int pCharge) {
-        float totalCharge = (float) pCharge / ((RainfallSerenityItem) stack.getItem()).getDrawSpeed(pEntityLiving, stack);
+        float totalCharge = (float) pCharge / ((RainfallSerenityItem) CSItems.RAINFALL_SERENITY.get()).getDrawSpeed(pEntityLiving, stack);
         totalCharge = (totalCharge * totalCharge + totalCharge * 2.0F) / 3.0F;
 
         if (totalCharge > 1.0F) totalCharge = 1.0F;

@@ -1,0 +1,28 @@
+{
+  "output": "exile_tinkers:rainfall_serenity",
+  "act": 7,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bow_limb",
+    "tconstruct:bow_limb",
+    "tconstruct:bow_grip",
+    "tconstruct:bowstring"
+  ],
+  "fittings": [
+    {
+      "item": "celestisynth:celestial_core"
+    },
+    {
+      "item": "celestisynth:supernal_netherite_ingot"
+    },
+    {
+      "item": "celestisynth:starstruck_scrap"
+    },
+    {
+      "item": "celestisynth:starstruck_feather"
+    },
+    {
+      "item": "celestisynth:lunar_scrap"
+    }
+  ]
+}

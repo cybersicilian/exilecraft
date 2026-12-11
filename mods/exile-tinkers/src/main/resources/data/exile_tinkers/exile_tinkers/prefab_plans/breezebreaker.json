@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:breezebreaker",
+  "act": 6,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "celestisynth:celestial_core"
+    },
+    {
+      "item": "celestisynth:supernal_netherite_ingot"
+    },
+    {
+      "item": "celestisynth:zephyr_deposit"
+    }
+  ]
+}

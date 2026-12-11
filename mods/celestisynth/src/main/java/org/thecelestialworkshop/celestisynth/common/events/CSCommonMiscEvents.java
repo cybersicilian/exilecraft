@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.events;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSWeapons;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.thecelestialworkshop.celestisynth.util.StackTags;
 
@@ -110,12 +111,12 @@ public class CSCommonMiscEvents {
         LivingEntity entity = event.getEntity();
         ItemStack itemR = entity.getMainHandItem();
         ItemStack itemL = entity.getOffhandItem();
-        if (itemR.getItem() instanceof CSWeapon cs && itemL.getItem() instanceof CSWeapon cs2) {
+        if (CSWeapons.of(itemR) instanceof CSWeapon cs && CSWeapons.of(itemL) instanceof CSWeapon cs2) {
             cs.onPlayerHurt(event, itemR);
             cs2.onPlayerHurt(event, itemL);
-        } else if (itemR.getItem() instanceof CSWeapon cs) {
+        } else if (CSWeapons.of(itemR) instanceof CSWeapon cs) {
             cs.onPlayerHurt(event, itemR);
-        } else if (itemL.getItem() instanceof CSWeapon cs) {
+        } else if (CSWeapons.of(itemL) instanceof CSWeapon cs) {
             cs.onPlayerHurt(event, itemR);
         }
 
@@ -169,8 +170,8 @@ public class CSCommonMiscEvents {
     @SubscribeEvent
     public static void onLivingFallEvent(LivingFallEvent event) {
         LivingEntity entity = event.getEntity();
-        Item itemR = entity.getMainHandItem().getItem();
-        Item itemL = entity.getOffhandItem().getItem();
+        Item itemR = CSWeapons.of(entity.getMainHandItem());
+        Item itemL = CSWeapons.of(entity.getOffhandItem());
 
         if (entity instanceof Player player && player.level().isClientSide()) AnimationManager.playAnimation(CSPlayerAnimations.CLEAR.get(), LayerManager.LOW_PRIORITY_LAYER);
         if (itemR instanceof BreezebreakerItem || itemL instanceof BreezebreakerItem)  event.setCanceled(true);
@@ -179,8 +180,8 @@ public class CSCommonMiscEvents {
     @SubscribeEvent
     public static void onLivingJumpEvent(LivingEvent.LivingJumpEvent event) {
         LivingEntity entity = event.getEntity();
-        Item itemR = entity.getMainHandItem().getItem();
-        Item itemL = entity.getOffhandItem().getItem();
+        Item itemR = CSWeapons.of(entity.getMainHandItem());
+        Item itemL = CSWeapons.of(entity.getOffhandItem());
 
         if (itemR instanceof BreezebreakerItem || itemL instanceof BreezebreakerItem) {
             if (entity instanceof Player player) {

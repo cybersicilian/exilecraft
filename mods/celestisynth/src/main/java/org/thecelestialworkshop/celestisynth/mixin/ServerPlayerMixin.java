@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.mixin;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSWeapons;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,7 @@ public abstract class ServerPlayerMixin extends Player {
         Inventory inventory = getInventory();
         ItemStack selected = inventory.getSelected();
 
-        if (selected.getItem() instanceof CSWeapon) {
+        if (CSWeapons.of(selected) instanceof CSWeapon) {
             if (StackTags.readElement(selected, CSWeapon.CS_CONTROLLER_TAG_ELEMENT).getBoolean(CSWeapon.ANIMATION_BEGUN_KEY)) cir.setReturnValue(false);
         }
     }

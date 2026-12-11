@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.mixin;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSWeapons;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeapon;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +26,7 @@ public class MinecraftMixin {
     @Inject(method = "handleKeybinds", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/player/Inventory;selected:I", shift = At.Shift.BEFORE), cancellable = true)
     private void celestisynth$handleKeybinds(CallbackInfo info) {
         ItemStack selected = player.getInventory().getSelected();
-        if (selected.getItem() instanceof CSWeapon && StackTags.readElement(selected, CSWeapon.CS_CONTROLLER_TAG_ELEMENT).getBoolean(CSWeapon.ANIMATION_BEGUN_KEY)) {
+        if (CSWeapons.of(selected) instanceof CSWeapon && StackTags.readElement(selected, CSWeapon.CS_CONTROLLER_TAG_ELEMENT).getBoolean(CSWeapon.ANIMATION_BEGUN_KEY)) {
             info.cancel();
         }
     }

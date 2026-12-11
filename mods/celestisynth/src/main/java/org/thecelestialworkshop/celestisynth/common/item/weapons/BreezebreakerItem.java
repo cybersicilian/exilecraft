@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSWeapons;
 import org.thecelestialworkshop.celestisynth.api.item.CSGeoItem;
 import org.thecelestialworkshop.celestisynth.api.item.CSWeaponUtil;
 import org.thecelestialworkshop.celestisynth.common.attack.base.WeaponAttackInstance;
@@ -70,7 +71,7 @@ public class BreezebreakerItem extends SkilledSwordItem implements CSGeoItem {
 
         StackTags.Element extrasData = attackExtras(itemStack);
 
-        if (owner instanceof Player playerOwner && (isSelected || playerOwner.getOffhandItem().getItem() instanceof BreezebreakerItem)) sendExpandingParticles(level, ParticleTypes.END_ROD, owner.getX(), owner.getY(), owner.getZ(), 1, 0.1F);
+        if (owner instanceof Player playerOwner && (isSelected || CSWeapons.of(playerOwner.getOffhandItem()) instanceof BreezebreakerItem)) sendExpandingParticles(level, ParticleTypes.END_ROD, owner.getX(), owner.getY(), owner.getZ(), 1, 0.1F);
         if (extrasData.getBoolean(AT_BUFF_STATE)) {
             if (owner instanceof Player player) {
                 player.addEffect(CSWeaponUtil.nonVisiblePotionEffect(MobEffects.MOVEMENT_SPEED, 2, 1));

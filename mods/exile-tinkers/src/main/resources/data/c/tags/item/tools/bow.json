@@ -5,6 +5,7 @@
     {
       "id": "#exile_tinkers:artefacts/longbow",
       "required": false
-    }
+    },
+    "exile_tinkers:rainfall_serenity"
   ]
 }

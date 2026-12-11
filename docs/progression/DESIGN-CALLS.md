@@ -12900,3 +12900,29 @@ star chart: "the Starfall craters, the Reaches' entrances once found"):
   Two players' marriage has no children: a household's births happen in a townsperson spouse's town and draw on its
   beds and food (`FamilyRules.startFamily`), and a two-player couple has no such spouse. Taking in an orphan or a
   player-led household would be a new feature for Ian to ask for.
+
+## Celestisynth's weapons as prefabs (#1454, 2026-12-11, agent defaults)
+
+Defaults under README rule 10; Ian can overrule any.
+
+1. **Lent, not rewritten.** As Monster Expansion's weapons (#1470): each of the eight is an Exile Tinkers prefab of
+   kind LENT (`prefab/LentItem`) that lends its use, held tick and blows to Celestisynth's own item, so the skills stay
+   upstream's code and grade, repair and modifiers are Tinkers'. Celestisynth asks `api/item/CSWeapons.of(stack)`
+   wherever it used to ask `instanceof` on a held weapon; the tag `celestisynth:wielded_as/<weapon>` makes ours count.
+   The born trait (`exile_tinkers:celestial_<weapon>`) only names the skill set. The plan field `technique` (#1457) is
+   not used: the weapons play their own animations.
+2. **Rainfall Serenity is a launcher** (`prefab/LentBowItem`, kind LENT_BOW): vanilla's bow release draws arrows only
+   for a `ProjectileWeaponItem`. Dropped, it still stands up as Celestisynth's turret, which now keeps the Tinkers
+   stack and gives it back whole (`RainfallTurret.createBowFromData`).
+3. **Templates** (parts and stats from our own prefab definitions, 2 upgrade slots): Solaris the dragonbone sword,
+   Aquaflora the ghost sword, Frostbound the Shrieker's scythe, Crescentia the briar sickle, Breezebreaker the
+   hippogryph sword, Keres the dread knight sword, Rainfall Serenity the dragonbone bow, Poltergeist the dragonbone
+   axe. None joins the Artefact form tags.
+4. **Plans**: every weapon takes a celestial core and a supernal netherite ingot, plus its key from the family's act
+   ladder (solar crystal; a pearlescent froglight and a flower; two wintereis shards; two lunar scrap; a zephyr
+   deposit; two crimson pieces; starstruck scrap, feather and lunar scrap; two eyebominations), at that key's act (5,
+   5, 5, 6, 6, 7, 7, 8), Smithing at act x 5. Celestisynth's own weapons are hidden and replaced by the prefabs
+   (gear.csv).
+5. **Left as they were:** supernal netherite stays upstream's smithing recipe and the celestial core its crafting
+   recipe until the foundry alloy (#3365). The geckolib look is drawn from a plain stand-in of
+   the source item (`HeldAs`), so per-stack looks (Rainfall's draw, Aquaflora's bloom texture) show their rest pose.

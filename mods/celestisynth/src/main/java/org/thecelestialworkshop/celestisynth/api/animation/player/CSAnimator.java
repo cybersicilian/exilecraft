@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.api.animation.player;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSWeapons;
 import org.thecelestialworkshop.celestisynth.common.item.weapons.RainfallSerenityItem;
 import dev.kosmx.playerAnim.api.firstPerson.FirstPersonMode;
 import dev.kosmx.playerAnim.api.layered.AnimationStack;
@@ -47,7 +48,7 @@ public class CSAnimator {
             float xRotMod = 0, yRotMod = 0, zRotMod = 0;
             float xMod = 0, yMod = 0, zMod = 0;
 
-            if (player.getUseItem().getItem() instanceof RainfallSerenityItem) {
+            if (CSWeapons.of(player.getUseItem()) instanceof RainfallSerenityItem) {
                 boolean checkHand = player.getUsedItemHand() == InteractionHand.MAIN_HAND;
                 float f0 = (float) Math.toRadians(player.getXRot()) * 1.75F;
                 float f1 = (float) Math.toRadians(player.getXRot()) * 9F;

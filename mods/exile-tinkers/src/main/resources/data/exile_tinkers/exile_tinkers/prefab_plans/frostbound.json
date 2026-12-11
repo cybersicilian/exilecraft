@@ -1,0 +1,25 @@
+{
+  "output": "exile_tinkers:frostbound",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:broad_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tough_binding",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "celestisynth:celestial_core"
+    },
+    {
+      "item": "celestisynth:supernal_netherite_ingot"
+    },
+    {
+      "item": "celestisynth:wintereis_shard"
+    },
+    {
+      "item": "celestisynth:wintereis_shard"
+    }
+  ]
+}

@@ -27,6 +27,8 @@
     {
       "id": "#exile_tinkers:artefacts/longbow",
       "required": false
-    }
+    },
+    "exile_tinkers:crescentia",
+    "exile_tinkers:rainfall_serenity"
   ]
 }

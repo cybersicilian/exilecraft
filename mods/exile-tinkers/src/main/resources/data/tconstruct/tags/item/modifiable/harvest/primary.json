@@ -36,6 +36,8 @@
     {
       "id": "#exile_tinkers:artefacts/sledge_hammer",
       "required": false
-    }
+    },
+    "exile_tinkers:crescentia",
+    "exile_tinkers:poltergeist"
   ]
 }

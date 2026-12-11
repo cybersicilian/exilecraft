@@ -69,9 +69,10 @@ public final class Prefabs {
 
     /**
      * What item a prefab tool is: a plain Tinkers tool, a bow, a staff that casts a deck ({@code vessel/}), or a weapon
-     * that lends its use to the item it is drawn as ({@link LentItem}, {@link #HELD_AS}).
+     * that lends its use to the item it is drawn as ({@link LentItem}, {@link #HELD_AS}), or a bow that does
+     * ({@link LentBowItem}).
      */
-    public enum Kind { TOOL, BOW, STAFF, LENT }
+    public enum Kind { TOOL, BOW, STAFF, LENT, LENT_BOW }
 
     /** One prefab tool or weapon, {@code exile_tinkers:<name>}, of {@code kind}. */
     public record Tool(String name, Kind kind) {
@@ -137,7 +138,14 @@ public final class Prefabs {
                     // its checks see ours as that weapon
                     new Tool("horn_of_the_shattercry", Kind.LENT), new Tool("charcraw", Kind.LENT),
                     new Tool("spire_shell_bulwark", Kind.LENT), new Tool("rimescourge", Kind.LENT),
-                    new Tool("duskrend", Kind.LENT)),
+                    new Tool("duskrend", Kind.LENT),
+                    // Celestisynth's eight weapons (#1454, tools/gen_celestisynth_prefabs.py): each lends its use to
+                    // Celestisynth's own item, whose skills stay its code; the tag celestisynth:wielded_as/<weapon>
+                    // makes its checks (held passives, mid-skill locks, dual wielding) see ours as that weapon
+                    new Tool("solaris", Kind.LENT), new Tool("aquaflora", Kind.LENT),
+                    new Tool("frostbound", Kind.LENT), new Tool("crescentia", Kind.LENT),
+                    new Tool("breezebreaker", Kind.LENT), new Tool("keres", Kind.LENT),
+                    new Tool("rainfall_serenity", Kind.LENT_BOW), new Tool("poltergeist", Kind.LENT)),
             Stream.of("dragonsteel_fire_sword",
                     "dragonsteel_fire_axe",
                     "dragonsteel_fire_pickaxe",
@@ -181,18 +189,26 @@ public final class Prefabs {
      * Prefab tools whose source item has no baked model but is drawn by its mod's own item renderer (its model's parent
      * is {@code builtin/entity}): ours inherits that model and is drawn as the source item ({@code look/client/HeldAs}).
      * Ice and Fire's death worm gauntlets and tide trident (#2496), and Monster Expansion's weapons, which also lend
-     * their use to the item they are drawn as ({@link Kind#LENT}, #1470).
+     * their use to the item they are drawn as ({@link Kind#LENT}, #1470), as Celestisynth's weapons do (#1454).
      */
-    public static final Map<String, ResourceLocation> HELD_AS = Map.of(
-            "deathworm_gauntlet_red", iafId("deathworm_gauntlet_red"),
-            "deathworm_gauntlet_white", iafId("deathworm_gauntlet_white"),
-            "deathworm_gauntlet_yellow", iafId("deathworm_gauntlet_yellow"),
-            "tide_trident", iafId("tide_trident"),
-            "horn_of_the_shattercry", meId("horn_of_the_shattercry"),
-            "charcraw", meId("charcraw"),
-            "spire_shell_bulwark", meId("spire_shell_bulwark"),
-            "rimescourge", meId("rimescourge"),
-            "duskrend", meId("duskrend"));
+    public static final Map<String, ResourceLocation> HELD_AS = Map.ofEntries(
+            Map.entry("deathworm_gauntlet_red", iafId("deathworm_gauntlet_red")),
+            Map.entry("deathworm_gauntlet_white", iafId("deathworm_gauntlet_white")),
+            Map.entry("deathworm_gauntlet_yellow", iafId("deathworm_gauntlet_yellow")),
+            Map.entry("tide_trident", iafId("tide_trident")),
+            Map.entry("horn_of_the_shattercry", meId("horn_of_the_shattercry")),
+            Map.entry("charcraw", meId("charcraw")),
+            Map.entry("spire_shell_bulwark", meId("spire_shell_bulwark")),
+            Map.entry("rimescourge", meId("rimescourge")),
+            Map.entry("duskrend", meId("duskrend")),
+            Map.entry("solaris", csId("solaris")),
+            Map.entry("aquaflora", csId("aquaflora")),
+            Map.entry("frostbound", csId("frostbound")),
+            Map.entry("crescentia", csId("crescentia")),
+            Map.entry("breezebreaker", csId("breezebreaker")),
+            Map.entry("keres", csId("keres")),
+            Map.entry("rainfall_serenity", csId("rainfall_serenity")),
+            Map.entry("poltergeist", csId("poltergeist")));
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileTinkers.MODID);
     private static final List<DeferredItem<? extends Item>> ITEMS_MADE = new ArrayList<>();
@@ -204,6 +220,7 @@ public final class Prefabs {
                 case BOW -> new ModifiableBowItem(new Item.Properties().stacksTo(1), definition);
                 case STAFF -> new VesselItem(new Item.Properties().stacksTo(1), definition, true);
                 case LENT -> new LentItem(new Item.Properties().stacksTo(1), definition, HELD_AS.get(tool.name()));
+                case LENT_BOW -> new LentBowItem(new Item.Properties().stacksTo(1), definition, HELD_AS.get(tool.name()));
                 case TOOL -> HELD_AS.containsKey(tool.name())
                         ? new HeldAsItem(new Item.Properties().stacksTo(1), definition)
                         : new ModifiableItem(new Item.Properties().stacksTo(1), definition);
@@ -277,6 +294,10 @@ public final class Prefabs {
 
     private static ResourceLocation meId(String path) {
         return ResourceLocation.fromNamespaceAndPath("monsterexpansion", path);
+    }
+
+    private static ResourceLocation csId(String path) {
+        return ResourceLocation.fromNamespaceAndPath("celestisynth", path);
     }
 
     private static ResourceLocation iafId(String path) {

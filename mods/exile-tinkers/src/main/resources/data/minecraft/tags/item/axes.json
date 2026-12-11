@@ -13,6 +13,7 @@
     {
       "id": "#exile_tinkers:artefacts/hand_axe",
       "required": false
-    }
+    },
+    "exile_tinkers:poltergeist"
   ]
 }

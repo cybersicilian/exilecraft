@@ -1,5 +1,6 @@
 package org.thecelestialworkshop.celestisynth.common.item.weapons;
 
+import org.thecelestialworkshop.celestisynth.api.item.CSWeapons;
 import org.thecelestialworkshop.celestisynth.api.item.CSGeoItem;
 import org.thecelestialworkshop.celestisynth.common.attack.aquaflora.*;
 import org.thecelestialworkshop.celestisynth.common.attack.base.WeaponAttackInstance;
@@ -68,7 +69,7 @@ public class AquafloraItem extends SkilledSwordItem implements CSGeoItem {
     @Override
     public boolean hurtEnemy(ItemStack pStack, LivingEntity pTarget, LivingEntity pAttacker) {
         if (pAttacker instanceof Player player) {
-            if (player.getMainHandItem().is(this) && player.getOffhandItem().is(this)) {
+            if (CSWeapons.of(player.getMainHandItem()) == this && CSWeapons.of(player.getOffhandItem()) == this) {
                 if (player.getMainHandItem() == pStack) {
                     CSEffectEntity.createInstance(player, null, CSVisualTypes.AQUAFLORA_SLICE.get(), 0, 1.75, 0);
                 }

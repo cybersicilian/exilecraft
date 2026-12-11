@@ -183,7 +183,7 @@ public interface CSWeaponUtil {
     }
 
     default boolean checkDualWield(Player player, Class<? extends CSWeapon> weapon) {
-        return weapon.isInstance(player.getMainHandItem().getItem()) && (weapon.isInstance(player.getOffhandItem().getItem()));
+        return weapon.isInstance(CSWeapons.of(player.getMainHandItem())) && weapon.isInstance(CSWeapons.of(player.getOffhandItem()));
     }
 
     default void shakeScreensForNearbyPlayers(Entity holder, Level level, double range, int maxDuration, int startFadingOut, float maxIntensity) {
@@ -227,7 +227,7 @@ public interface CSWeaponUtil {
             AnimationManager.playAnimation(owner.level(), CSPlayerAnimations.CLEAR.get(), LayerManager.MIRRORED_LAYER);
 
             for (EquipmentSlot slot : EquipmentSlot.values()) {
-                if (playerOwner.getItemBySlot(slot).getItem() instanceof CSWeapon cs) {
+                if (CSWeapons.of(playerOwner.getItemBySlot(slot)) instanceof CSWeapon cs) {
                     ItemStack slotStack = playerOwner.getItemBySlot(slot);
                     StackTags.update(slotStack, tag -> {
                         tag.remove(CS_CONTROLLER_TAG_ELEMENT);
