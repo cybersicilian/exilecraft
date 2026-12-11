@@ -37,7 +37,11 @@ The last 20% of every coded outcome is Ian's build: compiled and seen in a game.
 ## Status, 2026-12-11
 
 About 50% when the lane began; about 55% after the first pass (calls settled, tests fixed in code, Ashen Sling
-reworked, players can wed; nothing compiled or seen). Left, by who: Ian's build (#3091, #3213's test run, #1257's play-through),
-Antigravity (#3277, #3278, #1721, #3286-#3288), agent work not started (#3227), the Annal / sim-core
-thread (#2324, #2325 ports; #1562 realm history), art after Dec 15 (#2941, #3285, #3355). #2138 (Grove lore from
-the Record) waits on #3277.
+reworked, players can wed; nothing compiled or seen); about 57% after the second (grown children follow and stay,
+#3357, cb0dc69c; uncompiled). No Claude-lane rows are left. Left, by who: Ian's build (#3091, #3213's test run,
+#1257's play-through, #3356's two-client check), Antigravity (#3277, #3278, #1721, #3286-#3288), the Annal / sim-core
+thread (#2324, #2325 ports; #1562 realm history; #1716 and #3135, whose Java story wiring waits on the Rust port,
+#2433 and #2439), art after Dec 15 (#2941, #3285, #3355). #2138 (Grove lore from the Record) waits on #3277.
+#3227 waits on a decision of who owns shared block material data (ignite and melt points): no such contract exists
+since #52 closed, and defining one is a cross-system call, not this lane's; Legends' own `heat/materials.json` stays
+the live table until then.
