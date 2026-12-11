@@ -128,6 +128,10 @@ public final class SettlementFounding {
             }
         }
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
+        if (chamber == null && town.layout != null) {   // its folk are the peoples who build in its style (#3339)
+            java.util.Map<String, Integer> folk = PeopleStyles.weights(Blueprints.style(town.layout));
+            if (!folk.isEmpty()) CommonsTowns.people(level, id.get(), folk);
+        }
         if (town.size == null || first.settlement.ordinal() > town.size.ordinal()) town.size = first.settlement;   // the road tree (#2699)
         book.setDirty();
         if (streets.isEmpty()) streets.add(first.street());   // a start saved before #2808 keeps its line on the hall

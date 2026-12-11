@@ -143,8 +143,10 @@ public final class TownGrowth {
     static boolean grow(ServerLevel level, TownBuilds book, TownBuilds.Town t, CommonsTowns.View town, long now) {
         Blueprints bps = Blueprints.INSTANCE;
         if (t.layout == null || bps.layout(t.layout).isEmpty()) {
+            // A town drawing its layout here (not laid at generation) builds in its leading people's style (#3339).
             Optional<Blueprints.Layout> l = bps.layoutFor(town.culture(), Blueprints.biome(level.getBiome(town.hall())),
-                    town.id().getMostSignificantBits() ^ town.id().getLeastSignificantBits());
+                    town.id().getMostSignificantBits() ^ town.id().getLeastSignificantBits(),
+                    PeopleStyles.of(CommonsTowns.leadSpecies(level, town.id()).orElse("")));
             if (l.isEmpty()) return false;
             t.layout = l.get().id();
         }

@@ -115,11 +115,25 @@ public final class Blueprints implements VillageGrowth.Catalogue {
      * does (#2535), so a town in the snow does not draw a desert plan.
      */
     public Optional<Layout> layoutFor(String culture, Predicate<String> biome, long seed) {
-        return choose(layouts.values(), culture, biome, seed);
+        return choose(layouts.values(), culture, biome, seed, List.of());
+    }
+
+    /**
+     * As {@link #layoutFor(String, Predicate, long)}, among the suited layouts keeping to the first of {@code styles}
+     * (a people's preferred styles, {@link PeopleStyles}, #3339) that has any; the biome still rules.
+     */
+    public Optional<Layout> layoutFor(String culture, Predicate<String> biome, long seed, List<String> styles) {
+        return choose(layouts.values(), culture, biome, seed, styles);
     }
 
     /** {@link #layoutFor} over given layouts (GameTests pass their own). */
     public static Optional<Layout> choose(Collection<Layout> all, String culture, Predicate<String> biome, long seed) {
+        return choose(all, culture, biome, seed, List.of());
+    }
+
+    /** {@link #choose(Collection, String, Predicate, long)}, preferring {@code styles} in order among the suited layouts. */
+    public static Optional<Layout> choose(Collection<Layout> all, String culture, Predicate<String> biome, long seed,
+                                          List<String> styles) {
         List<Layout> mine = new ArrayList<>(), any = new ArrayList<>();
         for (Layout l : all) {
             if (l.peoples().contains(culture)) mine.add(l);
@@ -129,6 +143,14 @@ public final class Blueprints implements VillageGrowth.Catalogue {
         List<Layout> suited = new ArrayList<>();
         for (Layout l : from) if (l.suits(biome)) suited.add(l);
         if (!suited.isEmpty()) from = suited;
+        for (String style : styles) {   // the people's own look, where the ground allows it (#3339)
+            List<Layout> theirs = new ArrayList<>();
+            for (Layout l : from) if (style(l.id()).equals(style)) theirs.add(l);
+            if (!theirs.isEmpty()) {
+                from = theirs;
+                break;
+            }
+        }
         if (from.isEmpty()) return Optional.empty();
         from.sort(Comparator.comparing(l -> l.id().toString()));
         long total = from.stream().mapToLong(l -> Math.max(1, l.weight())).sum();
