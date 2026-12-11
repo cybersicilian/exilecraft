@@ -109,6 +109,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.CRUCIBLE_WYRM.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.CrucibleWyrmGeoModel(), 3.0F));
         event.registerEntityRenderer(FrontierRegistries.KILN_GLOB.get(), c -> new BossShotRenderer<>(c, "kiln_glob"));
+        event.registerEntityRenderer(FrontierRegistries.WYRM_BUBBLE.get(), NoopRenderer::new); // embers until its glass model (#3145)
         event.registerEntityRenderer(FrontierRegistries.ARC_TYRANT.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.ArcTyrantGeoModel(), 1.6F));
         event.registerEntityRenderer(FrontierRegistries.ANU.get(), c -> new BossGeoRenderer<>(c, new AnuGeoModel(), 1.5F));

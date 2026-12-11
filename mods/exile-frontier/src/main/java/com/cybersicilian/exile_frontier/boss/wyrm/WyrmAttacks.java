@@ -49,11 +49,14 @@ final class WyrmAttacks {
     /** Damage taken in the spit's tell; at {@link #FLINCH_AT} of its health the spit is cancelled. */
     private float spitTaken = -1.0F;
     private final List<Puddle> puddles = new ArrayList<>();
+    /** Phases 2 and 3: the bubble, the breath and the lunge (#3145). */
+    private final WyrmLateBlows late;
 
     private record Puddle(Vec3 at, long until) {}
 
     WyrmAttacks(CrucibleWyrmEntity wyrm) {
         this.wyrm = wyrm;
+        this.late = new WyrmLateBlows(wyrm);
     }
 
     private long now() {
@@ -62,11 +65,22 @@ final class WyrmAttacks {
 
     /** Server: picks its next blow when nothing else is under way. */
     void tick(ServerLevel level) {
-        if (wyrm.windingUp() || leap != null || wyrm.under()) return;
+        if (wyrm.windingUp() || leap != null || late.busy() || wyrm.under()) return;
         LivingEntity target = wyrm.getTarget();
         if (target == null || !target.isAlive()) return;
         if (--minor > 0) return;
-        boolean fired = switch (which++ % 3) {
+        int phase = wyrm.phase();
+        boolean fired = phase >= 3 ? switch (which++ % 4) { // the Strand: lunge, breath, bubbles, lash
+            case 0 -> late.lunge(level, target);
+            case 1 -> late.breath(level, target);
+            case 2 -> late.bubble(level, target);
+            default -> lash(level, target);
+        } : phase == 2 ? switch (which++ % 4) { // the sea boils: the bubble joins phase one's three
+            case 0 -> breach(level, target);
+            case 1 -> late.bubble(level, target);
+            case 2 -> spit(level, target);
+            default -> lash(level, target);
+        } : switch (which++ % 3) {
             case 0 -> breach(level, target);
             case 1 -> spit(level, target);
             default -> lash(level, target);
@@ -77,6 +91,7 @@ final class WyrmAttacks {
     /** Server, every tick: the breach's arc and the hot puddles. */
     void tickHazards(ServerLevel level) {
         if (leap != null) tickLeap(level);
+        late.tickHazards(level);
         long t = now();
         puddles.removeIf(p -> p.until < t);
         if (t % 10 == 0) {
@@ -94,7 +109,7 @@ final class WyrmAttacks {
     }
 
     boolean leaping() {
-        return leap != null;
+        return leap != null || late.busy();
     }
 
     /** A hit landed on it: in the spit's tell, enough of them flinch the head and cancel the spit. */
@@ -112,6 +127,7 @@ final class WyrmAttacks {
     void cancel() {
         if (leap != null) Leap.release(wyrm);
         leap = null;
+        late.cancel();
         spitTaken = -1.0F;
         minor = Math.max(minor, 40);
     }

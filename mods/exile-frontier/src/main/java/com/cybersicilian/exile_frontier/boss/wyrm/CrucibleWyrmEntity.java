@@ -63,7 +63,7 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity {
 
     /** Its blows, each its own damage type ({@code exile_frontier:crucible_wyrm_<name>}), for the death message. */
     enum Blow {
-        BREACH, GLOB, LASH;
+        BREACH, GLOB, LASH, BUBBLE, BREATH, LUNGE;
 
         final ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE,
                 ExileFrontier.id("crucible_wyrm_" + name().toLowerCase(Locale.ROOT)));

@@ -227,6 +227,12 @@ public final class FrontierRegistries {
             ENTITIES.register("kiln_glob", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.wyrm.KilnGlob>of(
                     com.cybersicilian.exile_frontier.boss.wyrm.KilnGlob::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F).fireImmune().clientTrackingRange(10).updateInterval(2).build(ExileFrontier.MOD_ID + ":kiln_glob"));
+    /** The Crucible Wyrm's blown bubble of molten glass (#3145). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.wyrm.WyrmBubble>> WYRM_BUBBLE =
+            ENTITIES.register("wyrm_bubble", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.wyrm.WyrmBubble>of(
+                    com.cybersicilian.exile_frontier.boss.wyrm.WyrmBubble::new, MobCategory.MISC)
+                    .sized(3.0F, 3.0F).fireImmune().noSave().clientTrackingRange(10).updateInterval(2)
+                    .build(ExileFrontier.MOD_ID + ":wyrm_bubble"));
     // The Arc Tyrant, Crowned Thunder (Act 10's Reach, docs/bosses/18-arc-tyrant.md, #3105): a copper tyrant on a tail of
     // lightning, perched on spire caps; its coil, claws and crown segments carried as parts.
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity>> ARC_TYRANT =

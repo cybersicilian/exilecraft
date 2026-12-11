@@ -384,6 +384,13 @@ equals its drawn box; the Hollow counter switches to lunges after 30 s on the St
 **Bestiary page.** Name and sketch (a coiled bead serpent), habitat (the Crucible, the Kiln), level 92, drops, then
 "weak: only above the glass, and it only shows its back to throw off a rider", then the Ledger margin line.
 
+**Built, slice 2 part 1 (#3145, not compiled).** Its later blows that need nothing of the sinking forges
+(`WyrmLateBlows`): the Blown Bubble (`WyrmBubble`, popped by any hit; one in phase 2, two in phase 3), the Kiln Breath
+(a 60° cone 14 long for 40 ticks, shaded by anything solid between the mouth and you) and the Beach Lunge (a lane 12
+long, then 60 ticks beached). Phase 2 mixes the bubble into phase one's three; phase 3 is lunge, breath, bubbles and
+lash. Still to come: the ride, the beads as trailing parts, the decks, rafts, bells and Strand, the Twin Breach, the
+Coil, the Roll, the Wake slop, the crabs, and the real sounds.
+
 ## Citadel mid-boss
 
 **The Annealer** guards the Annealing House, the Kiln citadel's glassworks, about 3 minutes, 2 phases. A tall knight
