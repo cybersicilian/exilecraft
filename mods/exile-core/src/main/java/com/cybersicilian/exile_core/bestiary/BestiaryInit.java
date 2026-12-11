@@ -76,8 +76,12 @@ public final class BestiaryInit {
         NeoForge.EVENT_BUS.addListener(BestiaryNature::onTick);
     }
 
-    /** A player's kill is a study of what died. */
+    /** A player's kill is a study of what died; a player's own death records the creature that ended their Iteration (#3243). */
     static void onDeath(LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer victim && !(victim instanceof FakePlayer)) {
+            Bestiary.killedBy(victim, e.getSource());
+            return;
+        }
         if (!(e.getSource().getEntity() instanceof ServerPlayer killer) || killer instanceof FakePlayer || e.getEntity() instanceof Player) return;
         Bestiary.study(killer, e.getEntity(), BestiaryConfig.studiesPerKill());
     }

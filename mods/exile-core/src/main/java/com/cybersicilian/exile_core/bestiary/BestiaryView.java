@@ -42,7 +42,7 @@ public record BestiaryView(List<Page> pages, int unstudied) {
     public record Page(String entity, String kind, StudyTrack track, int shown, int level, int read, int health, int damage, int armour,
                        List<String> habitat, List<Drop> drops, List<String> weaknesses, List<String> resistances,
                        List<String> traits, Ecology ecology, String lore, String behaviour,
-                       List<String> foods, int unfed) {
+                       List<String> foods, int unfed, LastIteration lastDeath) {
         public boolean shows(Field f) { return (shown >> f.ordinal() & 1) != 0; }
     }
 
@@ -92,6 +92,7 @@ public record BestiaryView(List<Page> pages, int unstudied) {
             t.putString("behaviour", p.behaviour);
             t.put("foods", strings(p.foods));
             t.putInt("unfed", p.unfed);
+            if (p.lastDeath != null && !p.lastDeath.empty()) t.put("last_death", p.lastDeath.write());
             list.add(t);
         }
         CompoundTag out = new CompoundTag();
@@ -111,7 +112,8 @@ public record BestiaryView(List<Page> pages, int unstudied) {
                     strings(t.getList("weaknesses", Tag.TAG_STRING)), strings(t.getList("resistances", Tag.TAG_STRING)),
                     strings(t.getList("traits", Tag.TAG_STRING)), ecology(t),
                     t.getString("lore"), t.getString("behaviour"),
-                    strings(t.getList("foods", Tag.TAG_STRING)), t.getInt("unfed")));
+                    strings(t.getList("foods", Tag.TAG_STRING)), t.getInt("unfed"),
+                    LastIteration.read(t.getCompound("last_death"))));
         }
         return new BestiaryView(pages, tag.getInt("unstudied"));
     }

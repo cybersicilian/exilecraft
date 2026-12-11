@@ -127,7 +127,7 @@ public final class CryoWake {
             return;
         }
         int iteration = cryo.nextIteration(Characters.id(player));
-        be.wake(player, iteration);
+        be.wake(player, iteration, iteration > 1);
         ExileFrontier.LOG.info("{} wakes in the pod at {} as Iteration {}", player.getGameProfile().getName(), be.getBlockPos(), iteration);
         if (iteration == 1) {
             // The first wake is a scene (W1, docs/score-and-scenes.md): out of the pod and down the row of eleven.
@@ -154,7 +154,7 @@ public final class CryoWake {
         if (be == null || be.busy()) {
             return false;
         }
-        be.wake(player, Math.max(1, cryo.iteration(Characters.id(player))));
+        be.wake(player, Math.max(1, cryo.iteration(Characters.id(player))), false);
         return true;
     }
 

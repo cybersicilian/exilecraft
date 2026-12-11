@@ -56,6 +56,7 @@ public class CryopodRenderer implements BlockEntityRenderer<CryopodBlockEntity> 
 
         renderDoor(pod, state, partialTick, pose, buffers, light);
         renderPanel(pod, pose, buffers);
+        renderLastIteration(pod, pose, buffers);
         pose.popPose();
     }
 
@@ -98,6 +99,73 @@ public class CryopodRenderer implements BlockEntityRenderer<CryopodBlockEntity> 
         font.drawInBatch(line, x, -font.lineHeight / 2.0F, PANEL_COLOUR, false, pose.last().pose(), buffers,
                 Font.DisplayMode.POLYGON_OFFSET, 0, 0xF000F0);
         pose.popPose();
+    }
+
+    /**
+     * Diegetic Last Iteration readout on the pod's inner back display wall (#3243): shows the creature that ended the
+     * previous Iteration, icons for what it held and wore, and the harmful effects on the sleeper at death.
+     */
+    private void renderLastIteration(CryopodBlockEntity pod, PoseStack pose, MultiBufferSource buffers) {
+        var death = pod.lastDeath();
+        if (death == null || death.empty()) return;
+        final int KILLER_COLOUR = 0xFFB0A0, SUB_COLOUR = 0x7BAED6;
+        final int MAX_W = 104;
+        pose.pushPose();
+        // Inner face of the pod's back wall (z = 14/16), upper half at eye height, facing outward through the door.
+        pose.translate(0.5, 25.5 / 16.0, 13.92 / 16.0);
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        float scale = 1.0F / 160.0F;
+        pose.scale(scale, -scale, scale);
+        Component head = Component.translatable("exile_frontier.cryo.last_iteration");
+        drawCentered(head, 0.0F, SUB_COLOUR, pose, buffers);
+        String killerText = font.plainSubstrByWidth(death.displayName().getString(), MAX_W);
+        drawCentered(Component.literal(killerText), 11.0F, KILLER_COLOUR, pose, buffers);
+        if (!death.effects().isEmpty()) {
+            StringBuilder sb = new StringBuilder();
+            for (String id : death.effects()) {
+                net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(id);
+                var eff = rl == null ? java.util.Optional.<net.minecraft.world.effect.MobEffect>empty()
+                        : net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getOptional(rl);
+                if (eff.isEmpty()) continue;
+                if (sb.length() > 0) sb.append(", ");
+                sb.append(eff.get().getDisplayName().getString());
+            }
+            if (sb.length() > 0) {
+                String line = font.plainSubstrByWidth(sb.toString(), MAX_W);
+                drawCentered(Component.literal(line), 44.0F, PANEL_COLOUR, pose, buffers);
+            }
+        }
+        pose.popPose();
+
+        // Render what the killer held and wore as a compact horizontal row of item icons across the inner back wall.
+        java.util.List<net.minecraft.world.item.ItemStack> items = new java.util.ArrayList<>();
+        for (String id : death.gear()) {
+            net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(id);
+            if (rl == null) continue;
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(rl)
+                    .filter(it -> it != net.minecraft.world.item.Items.AIR)
+                    .ifPresent(it -> items.add(new net.minecraft.world.item.ItemStack(it)));
+        }
+        if (!items.isEmpty()) {
+            float step = 0.115F;
+            float startX = 0.5F - ((items.size() - 1) * step) / 2.0F;
+            for (int i = 0; i < items.size(); i++) {
+                pose.pushPose();
+                pose.translate(startX + i * step, 22.8 / 16.0, 13.75 / 16.0);
+                pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+                pose.scale(0.11F, 0.11F, 0.02F);
+                Minecraft.getInstance().getItemRenderer().renderStatic(items.get(i),
+                        net.minecraft.world.item.ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY,
+                        pose, buffers, pod.getLevel(), (int) pod.getBlockPos().asLong() + i);
+                pose.popPose();
+            }
+        }
+    }
+
+    private void drawCentered(Component text, float y, int colour, PoseStack pose, MultiBufferSource buffers) {
+        float x = -font.width(text) / 2.0F;
+        font.drawInBatch(text, x, y, colour, false, pose.last().pose(), buffers,
+                Font.DisplayMode.POLYGON_OFFSET, 0, 0xF000F0);
     }
 
     @Override

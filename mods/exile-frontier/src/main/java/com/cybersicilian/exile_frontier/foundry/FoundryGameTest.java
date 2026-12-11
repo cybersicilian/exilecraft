@@ -274,6 +274,36 @@ public final class FoundryGameTest {
         helper.succeed();
     }
 
+    /** #3243: waking after a death puts the creature that killed you, its gear and its effects on the cryopod panel. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void deathRecapShowsOnCryopodWake(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CryoData cryo = CryoData.get(level.getServer());
+        BlockPos spawn = level.getSharedSpawnPos();
+        TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(spawn), "recap_test");
+        // Iteration 1: first wake has no last death
+        CryoWake.wake(player);
+        net.minecraft.world.entity.monster.Zombie killer = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        killer.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.IRON_AXE));
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 200));
+        com.cybersicilian.exile_core.bestiary.Bestiary.killedBy(player, level.damageSources().mobAttack(killer));
+        killer.discard();
+        // Iteration 2: waking in a pod loads the recap onto the pod and includes it in the client update tag
+        CryoWake.wake(player);
+        Vec3 to = player.lastTeleport.to();
+        CryoData.Pod pod = cryo.pods().stream()
+                .min(Comparator.comparingDouble(p -> Vec3.atBottomCenterOf(p.at()).distanceToSqr(to)))
+                .orElseThrow();
+        helper.assertTrue(level.getBlockEntity(pod.at()) instanceof CryopodBlockEntity be
+                && "minecraft:zombie".equals(be.lastDeath().entity())
+                && be.lastDeath().gear().contains("minecraft:iron_axe")
+                && be.lastDeath().effects().contains("minecraft:weakness")
+                && !be.getUpdateTag(level.registryAccess()).getCompound("LastDeath").isEmpty(),
+                "cryopod did not load and sync the LastIteration recap on death wake");
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
     private static List<FoundryKeeperEntity> keepers(ServerLevel level, BlockPos at) {
         return level.getEntitiesOfClass(FoundryKeeperEntity.class, new AABB(at).inflate(48.0));
     }

@@ -310,6 +310,7 @@
   "exile_frontier.cryo.open.first": "The pod lets you go. There's a log on the lectern by the door.",
   "exile_frontier.cryo.panel": "ITERATION %s",
   "exile_frontier.cryo.panel.empty": "SEALED",
+  "exile_frontier.cryo.last_iteration": "LAST ITERATION",
   "subtitles.exile_frontier.block.cryopod.hiss": "Cryopod hisses",
   "subtitles.exile_frontier.block.cryopod.vent": "Cryopod vents frost",
   "subtitles.exile_frontier.block.cryopod.unseal": "Cryopod unseals",

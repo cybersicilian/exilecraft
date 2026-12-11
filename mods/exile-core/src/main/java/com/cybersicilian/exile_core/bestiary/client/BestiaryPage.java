@@ -265,7 +265,9 @@ public final class BestiaryPage {
         g.pose().scale(1.25f, 1.25f, 1f);
         g.drawString(font, name(p), 0, 0, INK, false);
         g.pose().popPose();
-        track(g, p, x + Math.round(font.width(name(p)) * 1.25f) + 5, top + 2, hot);
+        int eyeX = x + Math.round(font.width(name(p)) * 1.25f) + 5;
+        track(g, p, eyeX, top + 2, hot);
+        if (p.lastDeath() != null && !p.lastDeath().empty()) lastIteration(g, p.lastDeath(), eyeX + 13, top + 1, hot);
         TaxonTooltips.systema().taxon(p.entity()).filter(t -> p.shows(Field.TAXON)).ifPresent(t ->
                 LedgerInk.text(g, font, Component.literal(t.toString()).withStyle(ChatFormatting.ITALIC), x, top + 13, FADED));
         MutableComponent kind = tr("bestiary.kind." + p.kind());
@@ -289,6 +291,64 @@ public final class BestiaryPage {
         boolean on = BestiaryTrack.tracked(p.entity());
         BestiaryTrack.icon(g, x, y, on ? GOLD : FADED);
         hot.add(x - 2, y - 2, 11, 9, () -> BestiaryTrack.toggle(p.entity()), List.of(tr(on ? "bestiary.untrack" : "bestiary.track")));
+    }
+
+    /** The Last Iteration mark (#3243): skull, held/worn gear icons and applied effects, with full recap on hover. */
+    private static void lastIteration(GuiGraphics g, com.cybersicilian.exile_core.bestiary.LastIteration death, int x, int y, Hot hot) {
+        int cur = x;
+        miniItem(g, new ItemStack(Items.SKELETON_SKULL), cur, y);
+        cur += 10;
+        List<Component> gearNames = new ArrayList<>();
+        int shown = 0;
+        for (String id : death.gear()) {
+            ResourceLocation rl = ResourceLocation.tryParse(id);
+            Item it = rl == null ? null : BuiltInRegistries.ITEM.getOptional(rl).orElse(null);
+            if (it == null || it == Items.AIR) continue;
+            ItemStack stack = new ItemStack(it);
+            gearNames.add(stack.getHoverName());
+            if (shown < 4) {
+                miniItem(g, stack, cur, y);
+                cur += 9;
+                shown++;
+            }
+        }
+        List<Component> effectNames = new ArrayList<>();
+        for (String id : death.effects()) {
+            ResourceLocation rl = ResourceLocation.tryParse(id);
+            var holder = rl == null ? Optional.<net.minecraft.core.Holder.Reference<net.minecraft.world.effect.MobEffect>>empty()
+                    : BuiltInRegistries.MOB_EFFECT.getHolder(rl);
+            if (holder.isEmpty()) continue;
+            effectNames.add(holder.get().value().getDisplayName());
+            if (shown < 6) {
+                TextureAtlasSprite sprite = Minecraft.getInstance().getMobEffectTextures().get(holder.get());
+                g.blit(cur, y, 0, 8, 8, sprite);
+                cur += 9;
+                shown++;
+            }
+        }
+        List<Component> tip = new ArrayList<>();
+        tip.add(tr("bestiary.last_iteration").withStyle(ChatFormatting.RED));
+        if (!death.customName().isEmpty()) tip.add(Component.literal(death.customName()).withStyle(ChatFormatting.GOLD));
+        if (!gearNames.isEmpty()) tip.add(tr("bestiary.last_iteration.gear", joinComponents(gearNames)).withStyle(ChatFormatting.GRAY));
+        if (!effectNames.isEmpty()) tip.add(tr("bestiary.last_iteration.effects", joinComponents(effectNames)).withStyle(ChatFormatting.DARK_PURPLE));
+        hot.add(x - 1, y - 1, Math.max(10, cur - x + 2), 10, null, tip);
+    }
+
+    private static void miniItem(GuiGraphics g, ItemStack stack, int x, int y) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(0.5f, 0.5f, 1f);
+        g.renderItem(stack, 0, 0);
+        g.pose().popPose();
+    }
+
+    private static Component joinComponents(List<Component> items) {
+        MutableComponent out = Component.empty();
+        for (int i = 0; i < items.size(); i++) {
+            if (i > 0) out.append(", ");
+            out.append(items.get(i));
+        }
+        return out;
     }
 
     /**
