@@ -51,7 +51,7 @@ def low_bit(+k: U32) -> Bool:
   U32.is_eq(U32.and(k, 1), 1)
 
 def depth() -> Nat:
-  12n
+  15n
 
 def blank() -> Tab:
   TLeaf{Never{}}
@@ -256,16 +256,23 @@ def parts_used_ok(+us: +List<Use>, +pt: Tab, +mt: Tab) -> Bool:
 def certified(+ss: +List<Seed>, +rs: +List<Road>, +cs: +List<Cert>, +ct: Tab) -> Bool:
   certs_ok(cs, seed_tab(ss, blank()), road_tab(rs, 0, blank()), ct)
 
-# Law 1: everything a GTNH-style recipe consumes is in hand by its act.
-def inputs_ready(+ss: +List<Seed>, +rs: +List<Road>, +us: +List<Use>, +cs: +List<Cert>) -> Bool:
-  Bool.and(certified(ss, rs, cs, cert_tab(cs, blank())), uses_ok(us, cert_tab(cs, blank())))
+def inputs_ready_ct(+ss: +List<Seed>, +rs: +List<Road>, +us: +List<Use>, +cs: +List<Cert>, +ct: Tab) -> Bool:
+  Bool.and(certified(ss, rs, cs, ct), uses_ok(us, ct))
 
-# Law 2: every part a GTNH-style recipe consumes has a machine road by that act (mass production).
+# Law 1: every checked recipe's inputs, fluids and stations are in hand by its act.
+def inputs_ready(+ss: +List<Seed>, +rs: +List<Road>, +us: +List<Use>, +cs: +List<Cert>) -> Bool:
+  inputs_ready_ct(ss, rs, us, cs, cert_tab(cs, blank()))
+
+def parts_by_machine_ct(+ss: +List<Seed>, +rs: +List<Road>, +us: +List<Use>, +cs: +List<Cert>, +ms: +List<MCert>,
+                        +ps: +List<U32>, +ct: Tab) -> Bool:
+  Bool.and(Bool.and(certified(ss, rs, cs, ct),
+                    mcerts_ok(ms, road_tab(rs, 0, blank()), ct)),
+           parts_used_ok(us, part_tab(ps, blank()), mcert_tab(ms, blank())))
+
+# Law 2: every part those recipes consume has a machine road by that act (mass production).
 def parts_by_machine(+ss: +List<Seed>, +rs: +List<Road>, +us: +List<Use>, +cs: +List<Cert>, +ms: +List<MCert>,
                      +ps: +List<U32>) -> Bool:
-  Bool.and(Bool.and(certified(ss, rs, cs, cert_tab(cs, blank())),
-                    mcerts_ok(ms, road_tab(rs, 0, blank()), cert_tab(cs, blank()))),
-           parts_used_ok(us, part_tab(ps, blank()), mcert_tab(ms, blank())))
+  parts_by_machine_ct(ss, rs, us, cs, ms, ps, cert_tab(cs, blank()))
 
 # A yield ladder (tools/progression/gtnh.json `ladders`): rungs in order of complexity, each the act it is reached and
 # its yield per thousand of what it eats.
