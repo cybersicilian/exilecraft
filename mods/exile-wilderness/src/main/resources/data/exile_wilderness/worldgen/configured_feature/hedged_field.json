@@ -1,0 +1,59 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "hedge",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 7,
+      "max_inclusive": 12
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "body": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "quark:oak_hedge"
+      }
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "quark:dark_oak_hedge"
+      }
+    },
+    "inner_chance": 0.25,
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 6,
+          "data": {
+            "Name": "minecraft:short_grass"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:poppy"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:oxeye_daisy"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:dandelion"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.5
+  }
+}

@@ -8,14 +8,14 @@
       "terralith:shield_clearing", "terralith:blooming_valley", "terralith:blooming_plateau", "terralith:lavender_forest",
       "terralith:lavender_valley", "terralith:moonlight_grove", "terralith:moonlight_valley", "terralith:sakura_grove",
       "terralith:sakura_valley", "terralith:alpha_islands", "terralith:brushland",
-      "exile_wilderness:chalk_downs", "exile_wilderness:hazel_coppice", "exile_wilderness:grove_of_einhar", "exile_wilderness:sedgemere", "autumnity:maple_forest", "autumnity:pumpkin_fields", "bloomingnature:aspen_forest", "bloomingnature:cypress_fields", "bloomingnature:flower_glade", "bloomingnature:forest_edge", "bloomingnature:golden_glade", "spawn:ant_gardens"
+      "exile_wilderness:chalk_downs", "exile_wilderness:hazel_coppice", "exile_wilderness:grove_of_einhar", "exile_wilderness:sedgemere", "exile_wilderness:orchard_vale", "exile_wilderness:hedgerow_country", "exile_wilderness:hay_meads", "exile_wilderness:gall_oak_pasture", "exile_wilderness:wild_rice_mere", "exile_wilderness:loess_bluffs", "exile_wilderness:gorse_common", "vampirism:vampire_forest", "werewolves:werewolf_heaven", "autumnity:maple_forest", "autumnity:pumpkin_fields", "bloomingnature:aspen_forest", "bloomingnature:cypress_fields", "bloomingnature:flower_glade", "bloomingnature:forest_edge", "bloomingnature:golden_glade", "spawn:ant_gardens"
     ],
     "boreal": [
       "minecraft:taiga", "minecraft:old_growth_pine_taiga", "minecraft:old_growth_spruce_taiga", "minecraft:snowy_taiga",
       "terralith:birch_taiga", "terralith:shield", "terralith:snowy_shield", "terralith:siberian_taiga",
       "terralith:siberian_grove", "terralith:wintry_forest", "terralith:wintry_lowlands", "terralith:snowy_maple_forest",
       "terralith:alpine_grove", "terralith:cold_shrubland", "terralith:rocky_shrubland", "terralith:snowy_cherry_grove",
-      "terralith:alpha_islands_winter", "terralith:skylands_winter", "exile_wilderness:fogwood", "bloomingnature:cold_grassland", "bloomingnature:larch_forest"
+      "terralith:alpha_islands_winter", "terralith:skylands_winter", "exile_wilderness:fogwood", "exile_wilderness:pinewood_barrens", "bloomingnature:cold_grassland", "bloomingnature:larch_forest"
     ],
     "frozen": [
       "minecraft:snowy_plains", "minecraft:ice_spikes", "minecraft:snowy_slopes", "minecraft:frozen_peaks",

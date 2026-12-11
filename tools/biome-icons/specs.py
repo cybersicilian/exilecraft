@@ -187,6 +187,23 @@ S = {
     'exile_wilderness:tusk_steppe': {'land': ('flat', 13, 0), 'feats': [('tufts', 8)]},
     'exile_wilderness:stonewood_barrens': {'land': ('plateau', 5, 14, 7, 12), 'layers': [(1, 'red_sand'), (99, 'red_sandstone')],
                                            'strata': TC, 'feats': [T('dead', [9], 0.8, 'dead', 'pale')]},
+    # The Wake and Settling's eight (#1661, ring_home.py).
+    'exile_wilderness:orchard_vale': {'land': ('hills', 13, 1), 'feats': [
+        T('round', [3], 1.3, ['4a8a30', '3c7a28', '5a9a3a', 'd83a2a']),
+        T('round', [12], 1.3, ['4a8a30', '3c7a28', '5a9a3a', 'e8c840']), ('tufts', 5)]},
+    'exile_wilderness:hedgerow_country': {'land': ('hills', 12, 1), 'feats': [
+        T('bush', [1, 3, 5, 7, 9, 11, 13, 15], 0.8), T('round', [7], 0.9), ('dots', 3, ['c8302a'], 9, 11)]},
+    'exile_wilderness:hay_meads': {'land': ('hills', 12, 1), 'feats': [
+        ('tufts', 12), ('flowers', ['white', 'blue', 'yellow'], 7)]},
+    'exile_wilderness:gall_oak_pasture': {'land': ('flat', 13, 0), 'feats': [T('big', [4], 1.2), ('tufts', 3)]},
+    'exile_wilderness:pinewood_barrens': {'land': ('hills', 13, 1), 'layers': [(1, ['d8c898', 'c8b888', '8a9a50']), (99, 'sand')],
+                                          'feats': [T('cone', [3, 11], 1.1, 'F', 'spruce'), ('tufts', 2)]},
+    'exile_wilderness:wild_rice_mere': {'land': ('hills', 13, 1, 6), 'water': (13, 'river'),
+                                        'feats': [('reeds', 8, '7a9a3a', 'c8b060')]},
+    'exile_wilderness:loess_bluffs': {'land': ('cliff', 8, 4, 13), 'layers': [(1, 'G'), (99, ['c8b088', 'bca27a', 'd4bc94'])],
+                                      'feats': [('tufts', 3)]},
+    'exile_wilderness:gorse_common': {'land': ('hills', 12, 2), 'feats': [
+        T('bush', [2, 6, 11, 14], 0.8, 'gold'), ('flowers', ['yellow'], 5), ('tufts', 3)]},
 
     # --- Goety, Incendium, Nullscape --------------------------------------------------------
     'goety:windswept_peaks': {'sky': 'overcast', 'land': ('peaks', [(5, 3), (12, 5)], 13), 'layers': 'stone',

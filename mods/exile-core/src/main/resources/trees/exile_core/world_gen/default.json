@@ -158,6 +158,40 @@
     "apply": { "density": 0, "chance": 0 }
   },
   {
+    "_comment": "The Wake and Settling's eight (#1661, ring_home.py). Orchard Vale: wild apple, pear and plum gone feral, far apart in old grass, an oak among them.",
+    "select": { "names": [ "exile_wilderness:orchard_vale" ] },
+    "apply": { "species": { "random": { "apple_oak": 4, "exile_core:pear": 3, "exile_core:plum": 3, "oak": 2 } }, "density": "noise() * 0.25", "chance": 0.35 }
+  },
+  {
+    "_comment": "Hedgerow Country: hawthorns and an oak standard standing in the hedgerows (the hedges themselves are the hedged_field landform).",
+    "select": { "names": [ "exile_wilderness:hedgerow_country" ] },
+    "apply": { "species": { "random": { "exile_core:hawberry": 3, "oak": 2 } }, "density": 0, "chance": 0.04 }
+  },
+  {
+    "_comment": "Gall-Oak Pasture: wide old oaks far apart over grazed grass.",
+    "select": { "names": [ "exile_wilderness:gall_oak_pasture" ] },
+    "apply": { "species": "oak", "density": "noise() * 0.2", "chance": 0.4 }
+  },
+  {
+    "_comment": "Pinewood Barrens: open pines on sand, Meadow's pines with some spruce.",
+    "select": { "names": [ "exile_wilderness:pinewood_barrens" ] },
+    "apply": { "species": { "random": { "exile_core:meadow_pine": 3, "exile_core:yellow_meadow_pine": 1, "spruce": 1 } }, "density": "noise() * 0.35", "chance": 0.5 }
+  },
+  {
+    "_comment": "Wild Rice Mere and Loess Bluffs: a swamp oak by the water now and then; an oak on the bluffs.",
+    "select": { "names": [ "exile_wilderness:wild_rice_mere" ] },
+    "apply": { "species": "swamp_oak", "density": 0, "chance": 0.02 }
+  },
+  {
+    "select": { "names": [ "exile_wilderness:loess_bluffs" ] },
+    "apply": { "species": "oak", "density": 0, "chance": 0.02 }
+  },
+  {
+    "_comment": "Treeless (#1661): the Hay Meads and the Gorse Common.",
+    "select": { "names": [ "exile_wilderness:hay_meads", "exile_wilderness:gorse_common" ] },
+    "apply": { "density": 0, "chance": 0 }
+  },
+  {
     "_comment": "The redwood grove's young and mature redwoods (#1374; Ian's split by size, #71), at the grove's old mix of two young to one mature (redwood_young placed 2 a chunk, redwood_mature 1). Its great and elder redwoods stay Exile Wilderness' own features in the biome.",
     "select": { "names": [ "exile_wilderness:redwood_grove" ] },
     "apply": { "species": { "random": { "exile_core:redwood": 2, "exile_core:mature_redwood": 1 } }, "density": "noise() * 0.6", "chance": 0.9 }

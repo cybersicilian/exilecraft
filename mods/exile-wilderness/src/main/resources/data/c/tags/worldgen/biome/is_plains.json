@@ -3,6 +3,10 @@
   "values": [
     "exile_wilderness:chalk_downs",
     "exile_wilderness:sedgemere",
-    "exile_wilderness:tusk_steppe"
+    "exile_wilderness:tusk_steppe",
+    "exile_wilderness:hedgerow_country",
+    "exile_wilderness:hay_meads",
+    "exile_wilderness:loess_bluffs",
+    "exile_wilderness:gorse_common"
   ]
 }

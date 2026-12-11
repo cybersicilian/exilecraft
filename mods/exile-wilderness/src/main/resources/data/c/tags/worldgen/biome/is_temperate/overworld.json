@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:saltcrust_flats"
+    "exile_wilderness:saltcrust_flats",
+    "exile_wilderness:orchard_vale",
+    "exile_wilderness:hedgerow_country",
+    "exile_wilderness:hay_meads",
+    "exile_wilderness:gall_oak_pasture",
+    "exile_wilderness:wild_rice_mere",
+    "exile_wilderness:loess_bluffs",
+    "exile_wilderness:gorse_common"
   ]
 }

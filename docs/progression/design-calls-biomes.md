@@ -91,6 +91,21 @@ still preserving expansiveness and immersiveness".
     alpine herbs are Alpine Whispers' snow gentian and Christmas rose. Left for later: the scree run, snowmelt water and
     the herbs as alchemy reagents.
 
+20. **The Wake and Settling's eight (#1661, 2026-12-11).** Each reuses the pack before adding a block (rule 1):
+    - **Loess is Immersive Weathering's silt** (as fulgurite is its own, call 14); no new block. Its silty farmland
+      is the rich soil.
+    - **Hay needs no new verb.** The meads give tall grass, and Farmer's Delight's knife and Tinkers' scythe already
+      cut grass to straw.
+    - **Hedgerows are Quark's hedges** in a new landform shape, `hedge` (a field's four sides along the ground, a
+      gateway in each, neighbours joined after placing, since worldgen makes no shape updates). The haws are Fruits
+      Delight's hawberry trees standing in the hedges; there are no sloes, so the dark oak hedge stands for blackthorn.
+    - **Orchard fruit** is Dynamic Trees' apple oak, pear and plum, so no static trees.
+    - **Gorse Common shares Terralith's steppe**, not cold shrubland: cold shrubland snows (temperature 0.14), so a
+      gorse common that rains never matched it (ClimateMatch's snow break). On steppe at 0.4 it estimates 5.2% of the
+      Settling.
+    - **Three blocks are their own issues**, with stand-ins until they land: gorse (#3266; azalea and dandelion for now),
+      the resin tap (#3267; first check whether the rubber tapper can take pines) and oak galls (#3268, an item).
+
 ## The natural world, eleven additions (Ian, 2026-12-02)
 
 Ian asked what flora, fauna and minerals could still "beautify and expand the natural world nicely", was shown eleven

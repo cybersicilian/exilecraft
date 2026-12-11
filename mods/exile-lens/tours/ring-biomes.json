@@ -348,6 +348,214 @@
           ]
         }
       ]
+    },
+    {
+      "name": "orchard-vale-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:orchard_vale"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orchard-vale-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hedgerow-country-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:hedgerow_country"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hedgerow-country-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hay-meads-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:hay_meads"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hay-meads-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gall-oak-pasture-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:gall_oak_pasture"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gall-oak-pasture-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pinewood-barrens-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:pinewood_barrens"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pinewood-barrens-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wild-rice-mere-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:wild_rice_mere"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wild-rice-mere-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loess-bluffs-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:loess_bluffs"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loess-bluffs-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gorse-common-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:gorse_common"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gorse-common-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
     }
   ]
 }

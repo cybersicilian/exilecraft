@@ -123,6 +123,26 @@ As built, the blocks the designs below name are settled this way (docs/progressi
   starts at a third of the view distance and is solid by three quarters, eased in and out (Exile Wilderness
   `client/sky/DenseFog`, #1713). Client only.
 
+### The Wake and Settling's eight: as built (2026-12-11, #1661)
+
+**Built** in Exile Wilderness like the ten above: palette-only, each on its `like` ground, written by
+`mods/exile-wilderness/tools/ring_home.py` (rows of `gen_ring_biomes.py`'s table; the feature shorthands are
+`ringtable.py`'s). Not compiled, not booted. `tools/worldgen/slot_sharing.py` estimates each against the 2 Dec 2026
+globe export: all are clear of the 0.25% ghost line.
+
+| Biome | Ring | Like | As built | Est. share of ring |
+|---|---|---|---|---|
+| **Orchard Vale** | Wake | flower forest | Dynamic Trees apple oak, pear and plum (and an oak) far apart in old grass; deer, foxes, rabbits | 6.7% |
+| **Hedgerow Country** | Wake | plains | Hedged fields: the landform `hedge` shape draws a field's four sides in Quark oak hedge (dark oak hedge for the blackthorn) along the ground, a gateway in each, flowers at the foot; hawthorns (Fruits Delight's hawberry) and oak standards | 4.3% |
+| **Hay Meads** | Wake | plains | Thick tall grass with oxeye daisy, cornflower, dandelion and poppy; no trees; cut into straw (Farmer's Delight's knife, Tinkers' scythe) and hay; cows and horses | 4.3% |
+| **Gall-Oak Pasture** | Wake | forest | Wide Dynamic Trees oaks far apart over short grazed grass; cows and sheep. Galls: #3268 | 8.1% |
+| **Pinewood Barrens** | Settling | taiga | Meadow's pines and some spruce, sparse, on sand and coarse dirt; bleached fallen trunks, sweet berries. Resin: #3267 | 2.0% |
+| **Wild Rice Mere** | Settling | swamp | Wide shallow meres on mud (landform bowls), Farmer's Delight wild rice standing in them, rushes; ducks and frogs | 1.4% |
+| **Loess Bluffs** | Settling | Terralith highlands | Turf over five to nine blocks of Immersive Weathering's silt, which is the loess (its silty farmland is the rich soil) | 3.1% |
+| **Gorse Common** | Settling | Terralith steppe | Scrub, bracken and dandelion drifts over thin turf; azalea bushes stand in for the gorse (#3266) | 5.2% |
+
+The calls behind them are design-calls-biomes.md call 20.
+
 ### Settling (Acts 1 to 2)
 
 **Blackmoss Fen.** A flat, open bog: black pools, sphagnum mats that slow walking, bog cotton, stunted birch and
