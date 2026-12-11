@@ -52,6 +52,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0;border-top:1px
 .step.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:2}
 .step.dim,.chip.dim{opacity:.25}
 .mark{position:absolute;right:7px;top:7px;width:10px;height:10px;border-radius:50%}
+.spine{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;counter-reset:n}
+.sp{position:relative;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;align-items:start;padding:8px 26px 8px 8px;border-left:5px solid var(--core);border-radius:9px}
+.sp i{font-style:normal;font-family:Sora,Inter,sans-serif;font-weight:700;color:var(--core);font-size:15px;grid-row:span 2}
+.sp b{font-size:13.5px;line-height:1.25}.sp small{font-size:12px;color:var(--mute);line-height:1.3}
+.sp.new{border-style:dashed;border-left-style:solid}.sp.boss{border-color:var(--boss)}.sp.sel{outline:3px solid var(--ink);outline-offset:1px}.sp.dim{opacity:.25}
+.tree{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}.tree>summary{cursor:pointer;font-weight:600}
+.need{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px dashed var(--boss);color:var(--boss)}
+.way{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
 .groups{display:grid;gap:8px}
 .grp{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 10px}
 .grp summary{cursor:pointer;font-weight:600}
@@ -98,6 +106,7 @@ td code{font:12px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.mini{min-
 <main id="mapView"><section class="board" id="board"></section><aside><div class="card" id="card"></div></aside></main>
 <section class="band" id="listView" hidden></section>
 <section class="band"><h2>The end goal: when is the pack complete?</h2><p class="note">Proposed and waiting on Ian's pick. The recommended option is outlined.</p><div class="goal" id="goal"></div></section>
+<section class="band"><h2>New content the core route needs</h2><p class="note">Steps on the core route with a way that does not exist in the pack yet. Each is its own piece of work.</p><div class="scroll"><table class="stack"><thead><tr><th>Act</th><th>Core step</th><th>What to make</th></tr></thead><tbody id="needs"></tbody></table></div></section>
 <section class="band"><h2>Development gaps on the road</h2><p class="note">What stands between main and a start-to-finish run, as of 10 Dec 2026.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Gap</th><th>Why it matters</th><th>Issues</th></tr></thead><tbody id="gaps"></tbody></table></div>
 <p class="note">Stages need the <code>exile_stage</code> data pack (tools/stages/datapack) in the test world and op. Built by tools/stages/build.py from the advancement tabs.</p></section>
@@ -108,10 +117,15 @@ const REPO="https://github.com/cybersicilian/exilecraft/issues/";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ACTN=["Landfall","The Tolling Ring","Shards and Steam","First Spark","The Foundry Keeper","Heat and Storm","The Warden","The Wither","The Ender Dragon","Above the Sky","The Hollow Star","The end"];
 const STATUS={built:"built, may be unbooted",partial:"partly built",planned:"planned, no code",call:"waits on Ian's call"};
-const LANES=["core","alternate","side"],LN={core:"Core route",alternate:"Alternate routes",side:"Side missions, trades and side bosses"};
-const COL={core:"var(--core)",alternate:"var(--alt)",side:"var(--side)"};
+const LANES=["spine","core","alternate","side"],LN={core:"Core route",alternate:"Alternate routes",side:"Side missions, trades and side bosses"};
+const COL={spine:"var(--core)",core:"var(--core)",alternate:"var(--alt)",side:"var(--side)"};
 const steps=G.steps.map(s=>({...s}));
 for(const x of G.extras.steps)steps.push({id:"extra:"+x.node,tab:"extra",tabTitle:"Not on the tree yet",node:x.node,act:x.act,route:x.route,boss:x.boss,challenge:false,exists:x.status!=="built",title:x.title,description:x.description,criteria:[],parent:x.after,after:[],stage:"/function exile_stage:extra/"+x.node,commands:x.commands,status:x.status,issues:x.issues});
+const treeById=new Map(steps.map(s=>[s.tab+"/"+s.node,s]));for(const s of steps)if(s.tab==="extra")treeById.set("extra/"+s.node,s);
+const onSpine=new Map();
+for(const [a,list] of Object.entries(G.spine))list.forEach((sp,i)=>{const id=`spine:${a}/${sp.id}`;const refs=sp.ways.filter(w=>w.ref).map(w=>treeById.get(w.ref)).filter(Boolean);const f=sp.ways[0].ref?treeById.get(sp.ways[0].ref):null;
+ for(const r of refs)onSpine.set(r.id,id);
+ steps.push({locks:sp.locks,id,tab:"spine",tabTitle:"Core route",node:sp.id,act:+a,route:"spine",n:i+1,of:list.length,ways:sp.ways,refs,boss:refs.some(r=>r.boss),challenge:refs.some(r=>r.challenge)||/signature/i.test(sp.title),exists:!f,isNew:!f,title:sp.title,description:f?f.description:"Needs new content: "+sp.ways[0].new+".",criteria:f?f.criteria:[],parent:i?`spine:${a}/${list[i-1].id}`:null,after:[],stage:f?f.stage:"",commands:f?f.commands:[],issues:f?.issues})});
 const byId=new Map(steps.map(s=>[s.id,s]));
 const kids=new Map();for(const s of steps)for(const p of [s.parent,...s.after]){if(!kids.has(p))kids.set(p,[]);kids.get(p).push(s.id)}
 const depth=new Map();
@@ -120,7 +134,7 @@ steps.forEach(dOf);
 const acts=[...new Set(steps.map(s=>s.act))].sort((a,b)=>a-b);
 const actInfo=Object.fromEntries(G.acts.map(a=>[a.act,a]));
 // walk order: by act, core then alternate (by depth), then side (by tab)
-const order=[];for(const a of acts)for(const r of LANES)order.push(...steps.filter(s=>s.act===a&&s.route===r).sort((p,q)=>r==="side"?p.tabTitle.localeCompare(q.tabTitle)||depth.get(p.id)-depth.get(q.id):depth.get(p.id)-depth.get(q.id)||(q.boss-p.boss)||p.title.localeCompare(q.title)));
+const order=[];for(const a of acts)for(const r of LANES)order.push(...steps.filter(s=>s.act===a&&s.route===r).sort((p,q)=>r==="spine"?p.n-q.n:r==="side"?p.tabTitle.localeCompare(q.tabTitle)||depth.get(p.id)-depth.get(q.id):depth.get(p.id)-depth.get(q.id)||(q.boss-p.boss)||p.title.localeCompare(q.title)));
 const pos=new Map(order.map((s,i)=>[s.id,i]));
 // test marks: the page's db when present, else this browser
 let checks={},db=null;const key=id=>id.replace(/[^a-zA-Z0-9_-]/g,"_");
@@ -129,16 +143,20 @@ const saveLocal=()=>{try{localStorage.setItem("exile-checks",JSON.stringify(chec
 const stateOf=id=>checks[key(id)]?.state||"untested";
 async function mark(id,patch){const k=key(id);checks[k]={...(checks[k]||{}),...patch,id,at:new Date().toLocaleString()};saveLocal();if(db){try{await db.doc("checks/"+k).set(checks[k])}catch(e){}}paint()}
 (async()=>{try{const c=window.claude&&await window.claude.use("db");if(!c)return;db=c;db.collection("checks").onSnapshot(snap=>{for(const d of snap.docs)checks[d.id]=d.data();saveLocal();paint()})}catch(e){}})();
-const F={routes:new Set(LANES),st:""};
+const F={routes:new Set(["core","alternate","side"]),st:""};
 let act=0,sel=null;
 try{const h=location.hash.match(/^#act-(\d+)$/);if(h)act=+h[1]}catch(e){}
-const vis=s=>F.routes.has(s.route)&&(!F.st||stateOf(s.id)===F.st);
+const vis=s=>F.routes.has(s.route==="spine"?"core":s.route)&&(!F.st||stateOf(s.id)===F.st);
 const markDot=s=>{const st=stateOf(s.id);return st==="untested"?"":`<span class="mark" style="background:var(--${st})"></span>`};
 const plan=s=>s.exists||(s.status&&s.status!=="built");
-function strip(){document.getElementById("strip").innerHTML=acts.map(a=>{const ss=steps.filter(s=>s.act===a),ok=ss.filter(s=>stateOf(s.id)==="pass").length;const boss=ss.find(s=>s.boss&&s.route==="core");const sig=actInfo[a]?.signature?.node;const sigS=sig&&ss.find(s=>s.node===sig&&s.tab===actInfo[a].tab);
- return `<button class="act ${a===act?"on":""}" data-act="${a}"><b>${a===11?"The end":"Act "+a}: ${esc(ACTN[a])}</b><span>${sigS?"Signature: "+esc(sigS.title):a===11?"Pick A, B or C":""}</span><span>${boss?"Boss: "+esc(boss.title):a===0?"No boss: ends on the wheel":""}</span><div class="meter"><i style="width:${ss.length?ok/ss.length*100:0}%"></i></div><span>${ok} of ${ss.length} passed</span></button>`}).join("")}
+function strip(){document.getElementById("strip").innerHTML=acts.map(a=>{const ss=steps.filter(s=>s.act===a),cs=ss.filter(s=>s.route==="spine"),ok=cs.filter(s=>stateOf(s.id)==="pass").length;const boss=ss.find(s=>s.boss&&s.route==="core");const sig=actInfo[a]?.signature?.node;const sigS=sig&&ss.find(s=>s.node===sig&&s.tab===actInfo[a].tab);
+ return `<button class="act ${a===act?"on":""}" data-act="${a}"><b>${a===11?"The end":"Act "+a}: ${esc(ACTN[a])}</b><span>${sigS?"Signature: "+esc(sigS.title):a===11?"Pick A, B or C":""}</span><span>${boss?"Boss: "+esc(boss.title):a===0?"No boss: ends on the wheel":""}</span><div class="meter"><i style="width:${cs.length?ok/cs.length*100:0}%"></i></div><span>${ok} of ${cs.length} core steps passed</span></button>`}).join("")}
 function board(){const el=document.getElementById("board");const info=actInfo[act];const ss=steps.filter(s=>s.act===act);
  const sig=info?.signature;let h=`<div class="intro"><div style="flex:1 1 320px"><h2>${act===11?"The end":"Act "+act}: ${esc(ACTN[act])}</h2><p>${esc(info?.description||"What happens after the Hollow Star falls. The steps here depend on the end goal Ian picks below.")}</p>${act<11?`<div class="stage"><code>/function exile_stage:act/${act}</code><button data-copy="/function exile_stage:act/${act}">Copy act start</button></div>`:""}</div>${sig?.challenge?`<div class="sig"><b>Signature challenge</b> (${esc(sig.type)})<br>${esc(sig.challenge)}</div>`:""}</div>`;
+ const sp=ss.filter(s=>s.route==="spine").sort((p,q)=>p.n-q.n);
+ if(sp.length&&F.routes.has("core"))h+=`<div class="lane"><h3><span class="dot" style="background:var(--core)"></span>Core route <span class="note">${sp.length} steps in order; each lists its ways on the right. Dashed: needs new content.</span></h3><div class="spine">${sp.map(s=>`<button class="sp ${s.isNew||s.ways.some(w=>w.new)?"new":""} ${s.boss?"boss":""} ${sel===s.id?"sel":""} ${vis(s)?"":"dim"}" data-id="${esc(s.id)}"><i>${s.n}</i><b>${esc(s.title)}</b><small>${s.locks?"🔒 ":""}${s.ways.length>1?s.ways.length+" ways":s.isNew?"New content":esc(s.refs[0]?.tabTitle||"")}${s.ways.some(w=>w.new)&&!s.isNew?" · needs new content":""}</small>${markDot(s)}</button>`).join("")}</div></div>`;
+ const tsel=byId.get(sel),treeOpen=tsel&&tsel.act===act&&(tsel.route==="core"||tsel.route==="alternate");
+ h+=`<details class="tree" ${treeOpen?"open":""}><summary>The act's advancement tree <span class="note">${ss.filter(s=>s.route==="core"||s.route==="alternate").length} steps, core and alternate, as the game links them</span></summary>`;
  const W=196,H=50,GX=40,GY=12;
  for(const r of ["core","alternate"]){if(!F.routes.has(r))continue;const ls=ss.filter(s=>s.route===r);if(!ls.length)continue;
   const cols={};for(const s of ls)(cols[depth.get(s.id)]??=[]).push(s);let mh=0;
@@ -146,18 +164,22 @@ function board(){const el=document.getElementById("board");const info=actInfo[ac
   const cw=14+(Math.max(...Object.keys(cols).map(Number))+1)*(W+GX),ch=14+mh*(H+GY);
   let e="";for(const s of ls)for(const p of [s.parent,...s.after]){const q=byId.get(p);if(!q||q.act!==act||q.route!==r)continue;const x1=q.bx+W,y1=q.by+H/2,x2=s.bx,y2=s.by+H/2,m=(x1+x2)/2;const hot=sel&&(sel===s.id||sel===q.id);e+=`<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="${COL[r]}" stroke-width="${hot?3:1.5}" opacity="${hot?1:.45}"/>`}
   h+=`<div class="lane"><h3><span class="dot" style="background:${COL[r]}"></span>${LN[r]} <span class="note">${ls.length} steps, read left to right</span></h3><div class="canvas" style="height:${Math.min(ch+16,560)}px"><div style="position:relative;width:${cw}px;height:${ch}px"><svg width="${cw}" height="${ch}">${e}</svg>${ls.map(s=>`<button class="step ${s.boss?"boss":""} ${s.challenge?"sig1":""} ${plan(s)?"plan":""} ${sel===s.id?"sel":""} ${vis(s)?"":"dim"}" style="left:${s.bx}px;top:${s.by}px;--c:${COL[r]}" data-id="${esc(s.id)}" title="${esc(s.title)}"><b>${esc(s.title)}</b><small>${esc(s.boss?"Boss · "+s.tabTitle:s.tabTitle)}</small>${markDot(s)}</button>`).join("")}</div></div></div>`}
+ h+="</details>";
  if(F.routes.has("side")){const side=ss.filter(s=>s.route==="side");if(side.length){const g={};for(const s of side)(g[s.tabTitle]??=[]).push(s);
   h+=`<div class="lane"><h3><span class="dot" style="background:var(--side)"></span>${LN.side} <span class="note">${side.length} steps in ${Object.keys(g).length} groups</span></h3><div class="groups">${Object.entries(g).sort((a,b)=>a[0].localeCompare(b[0])).map(([t,l])=>{const ok=l.filter(s=>stateOf(s.id)==="pass").length;const open=l.some(s=>s.id===sel)||Object.keys(g).length<=3;return `<details class="grp" ${open?"open":""}><summary>${esc(t)} <span class="note">${ok}/${l.length} passed</span></summary><div class="chips">${l.map(s=>`<button class="chip ${s.boss?"boss":""} ${sel===s.id?"sel":""} ${vis(s)?"":"dim"}" data-id="${esc(s.id)}">${esc(s.title)}${markDot(s)}</button>`).join("")}</div></details>`}).join("")}</div></div>`}}
  el.innerHTML=h;
  const t=el.querySelector(".sel");if(t&&!t.closest("details:not([open])"))t.scrollIntoView({block:"nearest",inline:"nearest"})}
 function card(){const el=document.getElementById("card");const s=byId.get(sel);
- if(!s){const first=order.find(x=>x.act===act&&vis(x));el.innerHTML=`<h2>Pick a step</h2><p class="note">Brass is the core route, teal the alternates, violet the side missions. A square red frame is a boss, a gold ring the act's signature challenge, a dashed frame designed but not built yet.</p><p>Start at the act's first step and walk it with <b>Pass and next</b>.</p>${first?`<button class="prime" data-id="${esc(first.id)}" style="width:100%">Open ${esc(first.title)}</button>`:""}`;return}
+ if(!s){const first=order.find(x=>x.act===act&&vis(x));el.innerHTML=`<h2>Pick a step</h2><p class="note">The numbered core route is the way through the act, 20 to 30 steps; each step lists its ways. Under it, the act's full tree (brass core, teal alternates) and violet side missions. A square red frame is a boss, a gold ring the act's signature challenge, a dashed frame designed but not built yet.</p><p>Start at the act's first step and walk it with <b>Pass and next</b>.</p>${first?`<button class="prime" data-id="${esc(first.id)}" style="width:100%">Open ${esc(first.title)}</button>`:""}`;return}
  const st=stateOf(s.id),ck=checks[key(s.id)]||{},i=pos.get(s.id);
  const pre=[s.parent,...s.after].map(p=>byId.get(p)).filter(Boolean),nxt=(kids.get(s.id)||[]).map(x=>byId.get(x)).filter(Boolean);
  const lk=l=>l.map(p=>`<button data-id="${esc(p.id)}">${esc(p.title)} <span class="note">${p.act!==s.act?(p.act===11?"The end":"Act "+p.act)+" · ":""}${esc(p.tabTitle)}</span></button>`).join("");
- el.innerHTML=`<div class="note">Step ${i+1} of ${order.length}</div><h2>${esc(s.title)}</h2><div class="tags" style="margin-top:8px"><span>${s.act===11?"The end":"Act "+s.act}</span><span>${esc(s.tabTitle)}</span><span style="border-color:${COL[s.route]}">${s.route}</span>${s.boss?"<span>boss</span>":""}${s.challenge?"<span>signature</span>":""}${s.status?`<span>${esc(STATUS[s.status]||s.status)}</span>`:s.exists?"<span>waits on content</span>":""}</div>
+ el.innerHTML=`<div class="note">${s.route==="spine"?`Core step ${s.n} of ${s.of} in ${s.act===11?"the end":"Act "+s.act} · `:""}Step ${i+1} of ${order.length}</div><h2>${esc(s.title)}</h2><div class="tags" style="margin-top:8px"><span>${s.act===11?"The end":"Act "+s.act}</span><span>${esc(s.tabTitle)}</span>${s.route==="spine"?"":`<span style="border-color:${COL[s.route]}">${s.route}</span>`}${s.boss?"<span>boss</span>":""}${s.challenge?"<span>signature</span>":""}${s.status?`<span>${esc(STATUS[s.status]||s.status)}</span>`:s.exists?"<span>waits on content</span>":""}</div>
  <p>${esc(s.description)}</p>${s.criteria.length?`<ul>${s.criteria.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
- <div class="stage"><code>${esc(s.stage)}</code><button data-copy="${esc(s.stage)}">Copy</button></div>
+ ${s.ways?`<h3>Ways to do it</h3>${s.ways.map(w=>{const r=w.ref&&treeById.get(w.ref);return r?`<div class="way"><button class="mini" style="text-align:left" data-id="${esc(r.id)}">${esc(r.title)} <span class="note">${esc(r.tabTitle)}</span></button><button class="mini" data-copy="${esc(r.stage)}">Copy stage</button></div>`:`<div class="way"><span class="need">Needs new content</span><span class="note" style="grid-column:1/-1">${esc(w.new)}</span></div>`}).join("")}`:""}
+ ${s.locks?`<p><span class="need" style="border-color:var(--core);color:inherit">Locked in game</span> Until the step before is done, these can't be placed, used or crafted: <code>${esc(s.locks.join(", "))}</code></p>`:""}
+ ${s.stage?`<div class="stage"><code>${esc(s.stage)}</code><button data-copy="${esc(s.stage)}">Copy</button></div>`:""}
+ ${onSpine.has(s.id)?`<p class="note">On the core route: <button class="mini" data-id="${esc(onSpine.get(s.id))}">${esc(byId.get(onSpine.get(s.id)).title)}</button></p>`:""}
  <div class="row"><button class="pass ${st==="pass"?"on":""}" data-st="pass">Passed</button><button class="fail ${st==="fail"?"on":""}" data-st="fail">Failed</button><button class="${st==="untested"?"on":""}" data-st="untested">Untested</button></div>
  <div class="go"><button data-step="-1" ${i?"":"disabled"}>← Back</button><button class="prime" data-passnext="1">Pass and next →</button><button data-step="1">Skip →</button></div>
  <textarea id="note" placeholder="What happened (saved with the mark)">${esc(ck.note||"")}</textarea>${ck.at?`<p class="note">Marked ${esc(ck.state||"")} ${esc(ck.at)}</p>`:""}
@@ -166,15 +188,16 @@ function card(){const el=document.getElementById("card");const s=byId.get(sel);
  ${pre.length?`<h3>Comes after</h3><div class="links">${lk(pre)}</div>`:""}${nxt.length?`<h3>Opens</h3><div class="links">${lk(nxt)}</div>`:""}`}
 function list(){const el=document.getElementById("listView");let h="";
  for(const a of acts){const ss=order.filter(s=>s.act===a&&vis(s));if(!ss.length)continue;
-  h+=`<h2 style="margin-top:20px">${a===11?"The end":"Act "+a+": "+esc(ACTN[a])}</h2><div class="scroll"><table class="stack"><thead><tr><th>Mark</th><th>Step</th><th>Route</th><th>Stage line</th></tr></thead><tbody>${ss.map(s=>{const st=stateOf(s.id);return `<tr><td><button class="mini ${st==="pass"?"pass on":st==="fail"?"fail on":""}" data-tog="${esc(s.id)}">${st==="pass"?"Passed":st==="fail"?"Failed":"Untested"}</button></td><td><b>${esc(s.title)}</b><div class="note">${esc(s.tabTitle)}</div></td><td>${s.route}${s.boss?", boss":""}</td><td><code>${esc(s.stage)}</code> <button class="mini" data-copy="${esc(s.stage)}">Copy</button></td></tr>`}).join("")}</tbody></table></div>`}
+  h+=`<h2 style="margin-top:20px">${a===11?"The end":"Act "+a+": "+esc(ACTN[a])}</h2><div class="scroll"><table class="stack"><thead><tr><th>Mark</th><th>Step</th><th>Route</th><th>Stage line</th></tr></thead><tbody>${ss.map(s=>{const st=stateOf(s.id);return `<tr><td><button class="mini ${st==="pass"?"pass on":st==="fail"?"fail on":""}" data-tog="${esc(s.id)}">${st==="pass"?"Passed":st==="fail"?"Failed":"Untested"}</button></td><td><b>${esc(s.title)}</b><div class="note">${esc(s.tabTitle)}</div></td><td>${s.route==="spine"?"core "+s.n:s.route}${s.boss?", boss":""}</td><td>${s.stage?`<code>${esc(s.stage)}</code> <button class="mini" data-copy="${esc(s.stage)}">Copy</button>`:'<span class="need">Needs new content</span>'}</td></tr>`}).join("")}</tbody></table></div>`}
  el.innerHTML=h||'<p class="note">No step matches the filters.</p>'}
-function tally(){const core=steps.filter(s=>s.route==="core");const p=core.filter(s=>stateOf(s.id)==="pass").length,f=core.filter(s=>stateOf(s.id)==="fail").length;
- document.getElementById("tally").textContent=`Core route: ${p} passed, ${f} failed, ${core.length-p-f} to test. ${steps.length} steps in all, from the pod to the end goal.`}
+function tally(){const core=steps.filter(s=>s.route==="spine");const p=core.filter(s=>stateOf(s.id)==="pass").length,f=core.filter(s=>stateOf(s.id)==="fail").length;
+ document.getElementById("tally").textContent=`Core route: ${p} passed, ${f} failed, ${core.length-p-f} to test. ${steps.filter(s=>s.route!=="spine").length} tree steps in all, from the pod to the end goal.`}
 function paint(){tally();strip();board();card();if(!document.getElementById("listView").hidden)list()}
 function open(id){const s=byId.get(id);if(!s)return;sel=id;if(s.act!==act){act=s.act;try{history.replaceState(null,"","#act-"+act)}catch(e){}}paint();document.querySelector(`.act[data-act="${act}"]`)?.scrollIntoView({block:"nearest",inline:"nearest"})}
 function step(d){const i=sel==null?-1:pos.get(sel);let j=i+d;while(order[j]&&!vis(order[j]))j+=d;if(order[j])open(order[j].id)}
 function goAct(a){if(!acts.includes(a))return;act=a;sel=null;try{history.replaceState(null,"","#act-"+a)}catch(e){}paint();document.querySelector(`.act[data-act="${a}"]`)?.scrollIntoView({block:"nearest",inline:"center"})}
 document.getElementById("goal").innerHTML=G.extras.endGoal.options.map(o=>`<article class="${o.key===G.extras.endGoal.recommended?"rec":""}"><h3 style="margin:0">${esc(o.key)}. ${esc(o.name)}${o.key===G.extras.endGoal.recommended?" (recommended)":""}</h3><p>${esc(o.summary)}</p><p class="note">${esc(o.why)}</p></article>`).join("");
+document.getElementById("needs").innerHTML=steps.filter(s=>s.route==="spine").flatMap(s=>s.ways.filter(w=>w.new).map(w=>`<tr><td>${s.act===11?"The end":"Act "+s.act}</td><td><button class="mini" data-id="${esc(s.id)}">${s.n}. ${esc(s.title)}</button></td><td>${esc(w.new)}</td></tr>`)).join("");
 document.getElementById("gaps").innerHTML=G.extras.gaps.map(g=>`<tr><td><b>${esc(g.title)}</b></td><td>${esc(g.why)}</td><td>${g.issues.map(n=>`<a href="${REPO}${n}">#${n}</a>`).join(" ")}</td></tr>`).join("");
 document.addEventListener("click",async ev=>{const t=ev.target.closest("[data-id],[data-copy],[data-st],[data-r],[data-act],[data-tog],[data-step],[data-passnext]");if(!t)return;
  if(t.dataset.copy){try{await navigator.clipboard.writeText(t.dataset.copy);const o=t.textContent;t.textContent="Copied";setTimeout(()=>t.textContent=o,1200)}catch(e){t.textContent="Select it and copy"}return}

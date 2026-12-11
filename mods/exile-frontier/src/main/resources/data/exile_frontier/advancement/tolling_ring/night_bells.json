@@ -95,15 +95,6 @@
         "any": false
       }
     },
-    "after:exile_frontier:tolling_ring/stove": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:tolling_ring/stove"
-        ],
-        "any": false
-      }
-    },
     "after:exile_frontier:tolling_ring/market": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -159,9 +150,6 @@
     ],
     [
       "after:exile_frontier:tolling_ring/cart"
-    ],
-    [
-      "after:exile_frontier:tolling_ring/stove"
     ],
     [
       "after:exile_frontier:tolling_ring/market"

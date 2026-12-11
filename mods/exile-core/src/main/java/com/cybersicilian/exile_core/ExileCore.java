@@ -232,6 +232,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.event.MobLevels.init(game);
         com.cybersicilian.exile_core.event.MobStages.init(game);   // young by level, grown later (#2497)
         com.cybersicilian.exile_core.event.ActUses.init(game);   // riding and calling held in an act (#2497)
+        com.cybersicilian.exile_core.progress.StepLocks.init(game);   // the core route's locks (tools/stages/spine.json)
         com.cybersicilian.exile_core.skills.PerkUses.init();
         com.cybersicilian.exile_core.skills.WarriorPerks.init();   // Warrior perks by weapon kind (#98)
         com.cybersicilian.exile_core.skills.SentinelPerks.init();   // Sentinel perks: shield, plate, guarding (#98)
