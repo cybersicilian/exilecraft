@@ -25,6 +25,18 @@ our peoples, our Starfall, nothing that reads as Dwarf Fortress).
    date or place appears in lore text unless the ledger or the geography holds it (today's `LandmarkLore` rolls
    "winters" from a random number: that is what this rule ends).
    Text written by Exile AI's writer is held to the same rule and checked claim by claim ([exile-ai.md](exile-ai.md)).
+
+   **Built (#1634):** each site's **account** (`libs/exile-rules` `story/facts/SiteAccount`, made by `SiteAccounts`)
+   is what its books and stones may say: its name, the house that built it and its eldest then, its last keeper (the
+   last to die there, else the last born there), its dead, the seasons it was built and fell in, and the Chronicle's
+   lines at it (`Prehistory.Line#site`), all named as the Chronicle names them. Exile Legends makes the accounts when
+   the history is made, saves them with the world (`RealmData.Made.accounts`) and hands them to worldgen in
+   `RealmSites.Placed`. A landmark whose kind stands for a site kind (`LandmarkKind.stands`: an observatory for an order
+   house, a reliquary for a tomb, a survey post for a road) within 192 blocks of one its people built takes that site's
+   name and tells its account (`LandmarkPages`); a landmark on no site names no one and dates nothing.
+   `Wording.unbacked` is the check: every name and number in filled text must stand in the facts it was written from or
+   in the authored spine's words. Still to do: the Founding Record (#3277); memorial stones, artifact histories, placed
+   books and steering landmarks onto sites (#3278).
 5. **Interleaved, not stapled on.** Sites are state inside the simulation, not output after it. A ruin can be
    resettled, a mine runs out and its town shrinks, a lair draws heroes who die there and leave their gear, a
    battlefield's name becomes a grudge's name. Each turn reads the sites the earlier turns made.
@@ -220,7 +232,9 @@ the outer rings hold fewer.
   has at least one event, and every site's position lies on the feature its kind needs (a mine on ore, a ford town on
   a ford). `RealmSitesTest` in `libs/exile-rules`.
 - **Every fact is in the ledger.** Lore renderers are tested against the ledger: every name, year, count and place
-  in the text resolves to a ledger or geography entry.
+  in the text resolves to a ledger or geography entry. `SiteAccountsTest` (rules) resolves every name and season in
+  every account of seeded 300-year histories; `LandmarkPagesTest` (Exile Wilderness) runs every landmark and wayside
+  book, on a site and on none, through `Wording.unbacked`.
 - **In game:** fly to a ledger ruin (`/exile_wilderness goto`), and its structure, its book and the Chronicle tell
   the same story.
 
@@ -228,7 +242,9 @@ the outer rings hold fewer.
 
 - [#1632](https://github.com/cybersicilian/exilecraft/issues/1632) Lore from places: lands carry features and the history reads them.
 - [#1633](https://github.com/cybersicilian/exilecraft/issues/1633) Places from lore: the site ledger, and structures generated from it.
-- [#1634](https://github.com/cybersicilian/exilecraft/issues/1634) Text from the ledger: landmarks, the Record, books and stones say only what happened.
+- [#1634](https://github.com/cybersicilian/exilecraft/issues/1634) Text from the ledger: landmarks, the Record, books and stones say only what happened (site accounts and the landmark and wayside books done; the rest is #3277, #3278).
+- [#3277](https://github.com/cybersicilian/exilecraft/issues/3277) The Founding Record as the history's last 60 years, not its own random simulation.
+- [#3278](https://github.com/cybersicilian/exilecraft/issues/3278) Ledger text, the rest: memorial stones, artifact histories, placed books, landmarks steered onto sites, the in-game check.
 - [#1674](https://github.com/cybersicilian/exilecraft/issues/1674) Seed-time sources for ore, caves, craters and other mods' structures.
 - [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Ledger sites built as structures in game (after #1421); what each storied site holds is planned as a delve ([emergent-dungeons.md](emergent-dungeons.md)).
 - [#1678](https://github.com/cybersicilian/exilecraft/issues/1678) Names with eras, roads and bridges, vaults, shrines and camps (done).

@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile.rules.realm.model.Site;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -129,6 +132,28 @@ public enum LandmarkKind {
         this.maxSlope = siting.maxSlope();
         this.announce = siting.announce();
         this.builder = builder;
+    }
+
+    /**
+     * The ledger sites a landmark of this kind stands for when one its people built lies near (#1634): its book then tells
+     * that site's account. Empty: the history makes no such place, and the book names no one.
+     */
+    Set<Site.Kind> stands() {
+        return switch (this) {
+            case OBSERVATORY -> EnumSet.of(Site.Kind.ORDER_HOUSE, Site.Kind.WATCHTOWER);
+            case FAILED_GATE -> EnumSet.of(Site.Kind.ORDER_HOUSE);
+            case SEALED_GATE -> EnumSet.of(Site.Kind.VAULT);
+            case HOLLOWED_WATCH -> EnumSet.of(Site.Kind.WATCHTOWER, Site.Kind.CAMP);
+            case HOLLOWED_HALL -> EnumSet.of(Site.Kind.SEAT, Site.Kind.HAMLET);
+            case RELIQUARY -> EnumSet.of(Site.Kind.TOMB);
+            case BELL_TOWER -> EnumSet.of(Site.Kind.HAMLET);
+            case TRAPPER_LODGE, COLD_CAMP -> EnumSet.of(Site.Kind.CAMP);
+            case WAYSIDE_SHRINE -> EnumSet.of(Site.Kind.SHRINE);
+            case SURVEY_POST -> EnumSet.of(Site.Kind.ROAD, Site.Kind.BRIDGE);
+            case TUNING_TOWER -> EnumSet.of(Site.Kind.WATCHTOWER);
+            case WORKSHOP_RUIN -> EnumSet.of(Site.Kind.MINE);
+            default -> EnumSet.noneOf(Site.Kind.class);
+        };
     }
 
     BoundingBox box(BlockPos o) {

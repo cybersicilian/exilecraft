@@ -62,9 +62,21 @@ public final class RealmLore {
     private record Told(Fleshed facts, List<Line> lines, Map<Integer, String> talk) {
     }
 
+    /** The ledger as the director reads it: the records at the history's end, its lands and the events it told. */
+    static StoryWorld world(SimService.Spec spec, RealmState records, List<RealmEvent> events) {
+        return new StoryWorld(records, new WorldView(spec.lands(), List.of(), List.of(), List.of(), List.of(), List.of()),
+                spec.config(), events);
+    }
+
+    /** The ledger's names as the Chronicle gives them, its seasons in the Reckoning of the Fall. */
+    static LedgerNames names(StoryWorld w, long seed, Prehistory.Ages ages) {
+        return new LedgerNames(w, PeopleNames.peoples(), seed, (int) ages.year(0),
+                t -> ChronicleText.seasonOf(ages.day(Reckonings.FALL, t)));
+    }
+
     /** Starts the fleshing of a world whose history was just made; what it makes lands on the server thread. */
-    static void flesh(MinecraftServer server, SimService.Spec spec, RealmState records, List<RealmEvent> events,
-                      Prehistory.Ages ages, LandSurvey survey) {
+    static void flesh(MinecraftServer server, SimService.Spec spec, StoryWorld w, LedgerNames n, Prehistory.Ages ages,
+                      LandSurvey survey) {
         if (LoreData.get(server).told()) return;
         long seed = spec.config().seed();
         Map<String, String> naming = RealmPeoples.INSTANCE.peoples().stream()
@@ -73,9 +85,6 @@ public final class RealmLore {
         Fleshing.Namer namer = (people, sex, s) -> names.person(naming.getOrDefault(people.v(), people.v()), sex, new SplittableRandom(s));
         Picks picks = Picks.judged(ExileServices.judge(), Picks.seeded(seed), JEV_CALLS, WAIT);
         CompletableFuture.supplyAsync(() -> {
-            StoryWorld w = new StoryWorld(records, new WorldView(spec.lands(), List.of(), List.of(), List.of(), List.of(),
-                    List.of()), spec.config(), events);
-            LedgerNames n = new LedgerNames(w, names, seed, (int) ages.year(0), t -> ChronicleText.seasonOf(ages.day(Reckonings.FALL, t)));
             com.cybersicilian.exile_legends.delve.DelvePlans.keep(server, w, n, survey, spec, ages);   // every delve, kept with the world (#2344)
             Fleshed f = Fleshing.run(w, seed, picks, namer, Fleshing.Writer.NONE);
             return told(f, w, n, ages, survey);
