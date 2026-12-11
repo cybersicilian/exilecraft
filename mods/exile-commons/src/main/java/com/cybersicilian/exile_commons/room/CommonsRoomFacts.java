@@ -1,9 +1,13 @@
 package com.cybersicilian.exile_commons.room;
 
+import com.cybersicilian.exile.rules.HomeScore;
+import com.cybersicilian.exile.rules.HouseScan;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownRooms;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.house.RoomCard.Fact;
 import com.cybersicilian.exile_core.house.RoomCard.Tone;
 import com.cybersicilian.exile_core.house.RoomFacts;
@@ -46,7 +50,7 @@ public final class CommonsRoomFacts {
             Component kind = Component.translatable("exile_commons.room." + type.id());
             out.add(n > 0
                     ? Fact.of("minecraft:bell", Integer.toString(n), tr("town_counts", t.settlement.name, n, kind), Tone.PLAIN)
-                    : Fact.of("minecraft:bell", "0", tr("town_not_yet", t.settlement.name, kind), Tone.LACK));
+                    : Fact.of("minecraft:bell", "0", notCounted(h, t, kind), Tone.LACK));
         });
         String use = switch (type) {
             case MARKET_HALL -> "minecraft:emerald";
@@ -72,6 +76,33 @@ public final class CommonsRoomFacts {
             default -> null;
         };
         if (use != null) out.add(Fact.of(use, "", tr("use." + type.id()), Tone.GOOD));
+    }
+
+    /**
+     * Why the town has none of this kind on its books, checked the way {@link TownRooms} counts: the first thing that
+     * keeps a room from counting ({@link HomeScore#problems}); the town reading it as another kind (it types a room
+     * with its storey's bounds); part of the town's ground unloaded, so the count waits; or else that it is counted at
+     * the next recount, once a minute.
+     */
+    private static Component notCounted(RoomFacts.Here h, SettlementData.Town town, Component kind) {
+        String name = town.settlement.name;
+        if (h.room() == null) return tr("town_not_yet", name, kind);
+        List<String> problems = HomeScore.problems(h.room());
+        if (!problems.isEmpty()) {
+            return tr("town_not_yet_lacks", name, kind, Component.translatable("exile_core.ledger.lack." + problems.get(0)));
+        }
+        var typed = ExileServices.roomTyper().type(h.summary(), 0, town.dimension, HouseScan.bounds(h.room()));
+        RoomType as = typed == null ? null : RoomType.byId(typed.type());
+        if (as != null && as != RoomType.UNKNOWN && !as.id().equals(h.type()) && !isA(as, RoomType.byId(h.type()))) {
+            return tr("town_not_yet_reads", name, kind, Component.translatable("exile_commons.room." + as.id()));
+        }
+        return TownRooms.loaded(h.level(), town) ? tr("town_not_yet", name, kind) : tr("town_not_yet_unloaded", name, kind);
+    }
+
+    /** Whether {@code type} is {@code of} or one of its kinds (a smithy is a workshop). */
+    private static boolean isA(RoomType type, RoomType of) {
+        for (RoomType t = type; t != null; t = t.parent()) if (t == of) return true;
+        return false;
     }
 
     private static Component tr(String key, Object... args) {

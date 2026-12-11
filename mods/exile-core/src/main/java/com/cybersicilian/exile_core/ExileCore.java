@@ -107,7 +107,7 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(container);
         com.cybersicilian.exile_core.credits.Credits.init(modBus);   // the credits page after the ending (#1257)
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.credits.client.CreditsScreen.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.credits.client.CreditsScreen.register();
         com.cybersicilian.exile_core.stamina.Stamina.init(modBus);
         com.cybersicilian.exile_core.food.SureFoot.init(modBus);
         com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);

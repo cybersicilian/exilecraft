@@ -8,6 +8,7 @@ import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 
 /**
  * The room card's rows (docs/mockups/room-card.html), each measured and drawn by the same row so the card's size is
@@ -111,20 +112,34 @@ final class RoomCardLines {
         };
     }
 
-    /** A fact as a table row: icon, its line, its figure on the right. */
+    /**
+     * A fact as a table row: icon, its line, its figure on the right. A line too long for the card wraps under itself
+     * rather than being cut off, so a reason at its end is never lost.
+     */
     private static Row fact(RoomCard.Fact f) {
         int colour = colour(f.tone());
         return new Row() {
-            public int width(Font font) { return ICON + 3 + font.width(f.line()) + (f.figure().isEmpty() ? 0 : GAP + font.width(f.figure())); }
+            public int width(Font font) { return ICON + 3 + font.width(f.line()) + figure(font); }
 
             public int height() { return ROW; }
 
+            @Override
+            public int height(Font font, int w) { return ROW * Math.max(1, lines(font, w).size()); }
+
             public void draw(GuiGraphics g, Font font, int x, int y, int w) {
                 RoomGlyphs.draw(g, f.icon(), x, y, ICON);
-                int fig = f.figure().isEmpty() ? 0 : font.width(f.figure());
-                int room = w - ICON - 3 - (fig == 0 ? 0 : fig + GAP);
-                g.drawString(font, font.substrByWidth(f.line(), room).getString(), x + ICON + 3, y + 1, DuskArt.opaque(colour), false);
-                if (fig > 0) g.drawString(font, f.figure(), x + w - fig, y + 1, DuskArt.opaque(colour), false);
+                int ty = y;
+                for (FormattedCharSequence line : lines(font, w)) {
+                    g.drawString(font, line, x + ICON + 3, ty + 1, DuskArt.opaque(colour), false);
+                    ty += ROW;
+                }
+                if (!f.figure().isEmpty()) g.drawString(font, f.figure(), x + w - font.width(f.figure()), y + 1, DuskArt.opaque(colour), false);
+            }
+
+            private int figure(Font font) { return f.figure().isEmpty() ? 0 : GAP + font.width(f.figure()); }
+
+            private List<FormattedCharSequence> lines(Font font, int w) {
+                return font.split(f.line(), Math.max(20, w - ICON - 3 - figure(font)));
             }
         };
     }

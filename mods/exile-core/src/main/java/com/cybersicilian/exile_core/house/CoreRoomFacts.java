@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.house.RoomCard.Fact;
 import com.cybersicilian.exile_core.house.RoomCard.Tone;
@@ -14,12 +15,17 @@ import com.cybersicilian.exile_core.workshop.Workshops;
 import com.cybersicilian.exile_core.world.CleanRooms;
 import com.cybersicilian.exile_core.world.GrowRooms;
 import com.cybersicilian.exile_core.world.RoomClimates;
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -123,28 +129,58 @@ final class CoreRoomFacts {
         out.add(Fact.of("minecraft:iron_trapdoor", filters, line, v.clean() ? Tone.GOOD : Tone.LACK));
     }
 
-    /** Each workshop whose table or appliances stand in the room, with how many appliances. */
+    /** Shared chests and crates join every workshop as storage, so on their own they say nothing about one. */
+    private static final TagKey<Block> SHARED_STORAGE = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "workshop/" + WorkshopScanner.STORAGE));
+    /** How many appliances a workshop line names before it says how many more. */
+    private static final int NAMED = 3;
+
+    /**
+     * Each workshop whose table or own appliances stand in the room: which appliances, by name, and how many. Storage
+     * every workshop shares (a chest) names no workshop by itself, or one chest would list them all. Without its table
+     * the line says so: the table is what makes the appliances a workshop (docs/workshops.md).
+     */
     private static void workshops(RoomFacts.Here h, List<Fact> out) {
         for (WorkshopDomains.Domain d : WorkshopDomains.INSTANCE.all()) {
             DeferredBlock<?> table = Workshops.TABLES.get(d.id());
+            TagKey<Block> tag = WorkshopScanner.appliances(d.prefix());
             int appliances = 0;
-            boolean hasTable = false;
+            boolean hasTable = false, own = false;
             String icon = null;
+            Set<Block> kinds = new LinkedHashSet<>();
             for (String id : h.summary().workBlocks()) {
                 Block b = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
                 BlockState s = b.defaultBlockState();
                 if (table != null && b == table.get()) {
                     hasTable = true;
-                } else if (s.is(WorkshopScanner.appliances(d.prefix()))) {
+                } else if (s.is(tag)) {
                     appliances++;
-                    if (icon == null) icon = id;
+                    boolean shared = s.is(SHARED_STORAGE);
+                    own |= !shared;
+                    kinds.add(b);
+                    if (icon == null && !shared) icon = id;
                 }
             }
-            if (!hasTable && appliances == 0) continue;
+            if (!hasTable && !own) continue;
             if (hasTable) icon = BuiltInRegistries.BLOCK.getKey(table.get()).toString();
             Component name = Component.translatableWithFallback("exile_core.room_card.workshop." + d.id(), title(d.id()));
-            out.add(Fact.of(icon, String.valueOf(appliances), tr("workshop", name, appliances), Tone.PLAIN));
+            Component which = appliances == 0 ? tr("workshop_none") : named(kinds);
+            out.add(Fact.of(icon, String.valueOf(appliances),
+                    hasTable ? tr("workshop", name, which) : tr("workshop_no_table", name, which),
+                    hasTable ? Tone.PLAIN : Tone.LACK));
         }
+    }
+
+    /** The appliances by name, the first {@value #NAMED} of them, then how many kinds more. */
+    private static Component named(Collection<Block> blocks) {
+        MutableComponent names = Component.empty();
+        int i = 0;
+        for (Block b : blocks) {
+            if (i == NAMED) return tr("workshop_more", names, blocks.size() - NAMED);
+            if (i++ > 0) names.append(", ");
+            names.append(b.getName());
+        }
+        return names;
     }
 
     private static void beds(RoomFacts.Here h, List<Fact> out) {
