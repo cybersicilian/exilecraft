@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 19:55 MST, by me: Rechecked #321 and attempted its GameTest; sandbox denied Gradle wrapper lock and game-slot process inspection. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 20:05 MST, by me: Audited #302: folding exists but blade profiles and end-to-end Damascus verification remain incomplete. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -245,11 +245,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-10 20:05 MST** · me · `h-6ae74d` — Audited #302: folding exists but blade profiles and end-to-end Damascus verification remain incomplete. **Next:** Implement blade profile variants and stat propagation; verify Damascus forge-to-tool and part swaps; reconcile level-30 folding with the level-40 trait perk; run GameTests when requested.
 - **2026-12-10 19:55 MST** · me · `h-9eeef8` — Rechecked #321 and attempted its GameTest; sandbox denied Gradle wrapper lock and game-slot process inspection. **Next:** Run DeepMine GameTests and spark in an environment with game-slot access; verify real Supplementaries cage, powered Create fan, delayed prop, and belt integration #567.
 - **2026-12-10 19:50 MST** · claude-code · `h-1c4b13` — #304: MeltFlaws rule in exile-rules (purity → slag pixels on the anvil, worked out by a blow, grade cap per flaw left, Smithing 60 reads them) with JUnit MeltFlawsTest, passing under plain javac. **Next:** When Ian answers #3040: stamp purity on the chosen carrier, then the 5-step wiring plan in the #304 comment (WorkpieceBlockEntity, CastBlank, Edge Sense, client specks, GameTest).
-- **2026-12-10 19:46 MST** · me · `h-5961f9` — Reviewed existing #321 deep mine and fixed two ventilation defects; added regression GameTest, uncompiled. **Next:** Run GameTests and spark when the build and play-check pause lifts; verify real caged canary, powered fan and delayed prop, and belt integration under #567.
-- **2026-12-10 19:28 MST** · claude-code · `h-e6b905` — #1490 closed out: copper decor with no weathered twin settled by default as lacquered fittings that stay bright (DESIGN-CALLS § 2026-11-29 wave call 10; weathering notes; 25 ledger rows noted). **Next:** Ian decides #3232: keep fittings bright (close it) or draw patina stages for the copper sheet surfaces (Create Deco sheet metal and hull, IE sheetmetal). **Issues:** opened #3232; closed #1490.
-- **2026-12-10 18:25 MST** · me · `h-d9be48` — Audited act advancement transitions, side verbs and gaps for #260; regenerated six stale outputs. **Next:** Resolve #260: reconcile optional side verbs and Act 9 Selenarch opener; implement Reach nodes after #2286 and #1408.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
