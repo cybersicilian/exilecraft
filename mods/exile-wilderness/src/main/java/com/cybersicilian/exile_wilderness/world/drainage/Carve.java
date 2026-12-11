@@ -19,12 +19,15 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
 
@@ -44,7 +47,7 @@ import net.neoforged.neoforge.common.Tags;
  *   steps down to a lower reach, the upper water spills over the lower as a sloping sheet or falls as a curtain
  *   ({@link Spill}).</li>
  * </ul>
- * A column holding anything not natural ground (a structure) is left alone. First {@link LakeShores} raises the land
+ * A column holding anything built ({@code #exile_wilderness:built}) is left alone; everything else is land and is cut. First {@link LakeShores} raises the land
  * past a lake that is lower than its water into a sloped rim; then {@link Banks} slopes the land beside open streams
  * down to them, and {@link Shores} dresses the shores: bars, islands, grit and plants.
  */
@@ -227,17 +230,35 @@ final class Carve {
     }
 
     /**
-     * Ground the carving may change: the land itself (boulders of cobble and base stone too), trees, plants, snow, ice
-     * and water, never what something built. A column with anything else in it is left standing whole, so a tree or a
-     * boulder this didn't know left a pole of land in the stream.
+     * What the carving may change: everything but what something built ({@link #built}). The old way round, a list of
+     * natural ground with everything else read as a structure, left a pillar in the stream under every block it didn't
+     * know: a tree, a boulder, a loose rock, then shells, a nest and another mod's clutter (Ian, 2026-12-11: "still have
+     * river pillars"). A structure is what needs naming, so it is the one with the list.
      */
     static boolean natural(BlockState s) {
-        return s.isAir() || s.canBeReplaced() || !s.getFluidState().isEmpty()
-                || s.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.ORES)
+        return !built(s);
+    }
+
+    /**
+     * Built things ({@code #exile_wilderness:built}): worked blocks (planks, bricks, glass, stairs, slabs, walls,
+     * fences, doors, rails, signs, torches, chests...). A column holding one is a structure and is left standing whole.
+     * Cobble and mossy stone are not on it: a boulder is made of them.
+     */
+    static final TagKey<Block> BUILT = TagKey.create(Registries.BLOCK, ExileWilderness.id("built"));
+
+    static boolean built(BlockState s) {
+        return s.is(BUILT);
+    }
+
+    /**
+     * Ground a seal or a bed may be made of: the land itself (boulders of cobble and base stone too), never a nest,
+     * a shell or anything else some mod put on it.
+     */
+    static boolean earth(BlockState s) {
+        return s.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.ORES)
                 || s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(Tags.Blocks.COBBLESTONES)
                 || s.is(Tags.Blocks.SANDSTONE_BLOCKS) || s.is(BlockTags.TERRACOTTA)
-                || s.is(Tags.Blocks.GRAVELS) || s.is(Tags.Blocks.SANDS) || s.is(BlockTags.DIRT) || rooty(s)
-                || s.is(BlockTags.ICE) || s.is(BlockTags.SNOW) || growth(s);
+                || s.is(Tags.Blocks.GRAVELS) || s.is(Tags.Blocks.SANDS) || s.is(BlockTags.DIRT) || rooty(s);
     }
 
     /**
@@ -247,12 +268,28 @@ final class Carve {
     static final TagKey<Block> DRESSING = TagKey.create(Registries.BLOCK, ExileWilderness.id("ground_dressing"));
 
     /**
-     * What grows or lies on the ground, not part of it: logs, leaves, wild plants, loose dressing, and every block of
-     * Dynamic Trees and its add-ons (branches, thick trunks, roots, their leaves) but the rooty soil a tree stands in.
-     * Branches carry no log tag, so a tree read as a structure and its whole column stood uncut.
+     * What grows or lies on the ground, not part of it: logs, leaves, wild plants, loose dressing, every block of
+     * Dynamic Trees and its add-ons (branches, thick trunks, roots, their leaves) but the rooty soil a tree stands in,
+     * and anything low that isn't ground or built ({@link #lying}). Branches carry no log tag, so a tree read as a
+     * structure and its whole column stood uncut.
      */
     static boolean growth(BlockState s) {
-        return s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || plant(s) || s.is(DRESSING) || treeMod(s) && !rooty(s);
+        return s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || plant(s) || s.is(DRESSING) || treeMod(s) && !rooty(s)
+                || lying(s);
+    }
+
+    /**
+     * A small thing lying on the ground whatever mod it comes from (shells, pebbles, bones, a starfish): no fluid of its
+     * own, not ground, not built, and under half a block tall or with nothing to stand on. Ground.read looks past it, so
+     * a stream's top is the sand under a shell, not the shell. Mud and paths are taller than half a block.
+     */
+    static boolean lying(BlockState s) {
+        if (s.getBlock() instanceof LiquidBlock || s.isAir() || earth(s) || built(s) || s.is(BlockTags.SNOW)
+                || s.is(BlockTags.ICE)) {
+            return false;
+        }
+        VoxelShape shape = s.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+        return shape.isEmpty() || shape.max(Direction.Axis.Y) <= 0.5;
     }
 
     /** A tree's trunk or branch (a log, or Dynamic Trees' wood): never its leaves or its rooty soil. */
@@ -423,7 +460,7 @@ final class Carve {
             if (s.is(BlockTags.DIRT)) {
                 return Blocks.DIRT.defaultBlockState();
             }
-            if (!open(s) && !s.getFluidState().is(FluidTags.WATER) && natural(s) && !growth(s)
+            if (!open(s) && !s.getFluidState().is(FluidTags.WATER) && earth(s) && !growth(s)
                     && !s.is(BlockTags.ICE)) {
                 return s;
             }
