@@ -1,0 +1,25 @@
+{
+  "familia": "reflejos",
+  "zona": "nervioso",
+  "nivel": 1,
+  "coste_neural": 5,
+  "tope": 0,
+  "nivel_silla": 1,
+  "efectos": [
+    {
+      "atributo": "minecraft:generic.attack_speed",
+      "operacion": "multiplicar",
+      "valor": 1.15
+    },
+    {
+      "atributo": "irons_spellbooks:cast_time_reduction",
+      "operacion": "sumar",
+      "valor": 0.1
+    }
+  ],
+  "params": {
+    "uso_rapido": 15,
+    "_tier": 2,
+    "_gasto": 1.5
+  }
+}

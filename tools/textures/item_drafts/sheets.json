@@ -1027,7 +1027,7 @@
     {"exile_core:item/resonance_theodolite": ["brass", "wood", "diamond"]},
     {"exile_core:item/star_chart": ["sapphire", "parchment", "resonance", "gold"]},
     {},
-    {"exile_core:item/core_regulator": ["steel", "brass", "blood", "copper"]},
+    {},
     {"exile_core:item/servo": ["steel", "brass"]},
     {"exile_core:item/implant_frame": ["steel", "brass"]},
     {"exile_legends:item/carving_chisel": ["steel", "wood", "blackened_iron"]},
@@ -1055,7 +1055,7 @@
   ]},
   "standins_02": {"grid": [2, 2], "cells": [
     {"exile_core:item/sextant": ["brass", "silver", "blackened_iron"]},
-    {"exile_core:item/optic_lens": ["brass", "enamel", "topaz", "copper"]},
+    {},
     {"exile_core:item/lore_book": ["rumble_hide", "parchment"]}
   ]},
   "keepsakes": {"grid": [2, 1], "cells": [

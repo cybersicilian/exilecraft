@@ -22,7 +22,7 @@ mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery 
 
 ```json
 {
-  "exile_core:servo": {
+  "examplemod:servo": {
     "kind": "servo",
     "act": 7,
     "modifiers": [
@@ -45,8 +45,24 @@ mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery 
 - Modifiers are transient, one per part/slot/modifier (`exile_core:implant/<part>/<slot>/<n>`), rewritten once a
   second and after every change, scaled by the part's health.
 
-Core's examples (`exile_core:optic_lens`, `core_regulator`, `servo`, and the `implant_frame` item) use vanilla item
-textures as placeholders (spyglass, comparator, repeater, item frame). Their numbers are placeholders too.
+Core ships no implants of its own (#2969, Ian 2026-12-11: CelesTech owns implants). Its placeholder optic lens, core
+regulator and servo are cut; the table stays for any other mod or adapter, and `ImplantGameTest` defines its fixture
+servo in code. The `implant_frame` item keeps a vanilla placeholder texture (item frame).
+
+## Mana implants (CelesTech, #2990)
+
+Iron's mana stats ride on three CelesTech implant families, through data overrides in
+`datapacks/exile-progression/data/celestech/implantes/` (CelesTech's families are a Java enum, so new implant items
+would need a fork; its effects are data). One flat bonus on every level of the family, scaled by part health like any
+CelesTech effect (`CelestechImplants.scaled`):
+
+| Family (zone) | Adds |
+| --- | --- |
+| Intuición (cortex) | `irons_spellbooks:max_mana` +100 |
+| Metabolismo (torso) | `irons_spellbooks:mana_regen` +0.25 |
+| Reflejos (nervous system) | `irons_spellbooks:cast_time_reduction` +0.1 |
+
+They keep CelesTech's own recipes at its implant table (Acts 8-10) and its art.
 
 ## Player interface
 
@@ -92,6 +108,5 @@ it applies without a held item. No Oritech ids are shipped yet, because no augme
 
 - Oritech augment adapter (above), if Oritech's augments ever come back (they are cut: DESIGN-CALLS late-tech 4).
 - Worn-on-body rendering (#2967), and the mirror's real art; the mirror itself is in, not yet tried in a dev client.
-- Talent-like effects (an implant granting a perk/verb), real art and a recipe for each item; and whether Core's
-  placeholder implants stay beside CelesTech's at all (one mod per job).
+- Talent-like effects (an implant granting a perk/verb).
 - The GameTest uses a `FakePlayer`: `makeMockServerPlayerInLevel()` throws on login with First Aid on the classpath.

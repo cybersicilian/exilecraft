@@ -38,15 +38,28 @@ public final class ImplantGameTest {
         return sum;
     }
 
+    /**
+     * The fixture: Core ships no implants of its own since #2969, so the test defines a servo on a vanilla item (a
+     * piston, so taking it off gives a real stack back) for as long as it runs.
+     */
+    private static final String SERVO_ITEM = "minecraft:piston";
+
     @GameTest(template = "empty")
     public static void servoInstallsFramesAndRemoves(GameTestHelper helper) {
+        ImplantSpec servo = ImplantTable.parse(SERVO_ITEM, com.google.gson.JsonParser.parseString(
+                "{\"kind\": \"servo\", \"modifiers\": [{\"attribute\": \"minecraft:generic.attack_damage\", "
+                        + "\"amount\": 0.5, \"only\": [\"arm\"]}]}").getAsJsonObject());
+        ImplantTable.INSTANCE.define(SERVO_ITEM, servo);
+        try {
+            run(helper, servo);
+        } finally {
+            ImplantTable.INSTANCE.define(SERVO_ITEM, null);
+        }
+    }
+
+    private static void run(GameTestHelper helper, ImplantSpec servo) {
         // A fake player, not makeMockServerPlayerInLevel(): its login runs First Aid's handler, which cannot send to a mock connection.
         ServerPlayer p = FakePlayerFactory.getMinecraft(helper.getLevel());
-        ImplantSpec servo = ImplantTable.INSTANCE.spec("exile_core:servo");
-        if (servo == null) {
-            helper.fail("exile_core:servo has no implant definition");
-            return;
-        }
         if (Implants.install(p, BodyPart.HEAD, servo) != Fit.WRONG_PART) {
             helper.fail("A servo went into the head");
             return;

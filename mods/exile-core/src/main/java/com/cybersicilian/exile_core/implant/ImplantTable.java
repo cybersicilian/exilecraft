@@ -27,11 +27,12 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The implant definitions (design bible: Body, movement and implants), from {@code data/<ns>/exile/implants/*.json}:
- * <pre>{ "exile_core:servo": { "kind": "servo", "act": 7, "modifiers": [
+ * <pre>{ "examplemod:servo": { "kind": "servo", "act": 7, "modifiers": [
  *   { "attribute": "minecraft:generic.attack_damage", "amount": 0.5, "operation": "add_value", "only": ["arm"] } ] } }</pre>
  * The key is the item that installs it. {@code kind} (optic, core, servo) sets which parts take it; {@code parts}
  * (head, torso, arm, leg) names part kinds directly instead. {@code operation} is a name or Minecraft's 0, 1, 2.
- * CelesTech's fork and Oritech's augment adapter ship their implants as files of this shape.
+ * Core ships none of its own since #2969 (CelesTech owns implants; its own are scaled through {@link CelestechImplants});
+ * another mod or adapter ships its implants as files of this shape.
  */
 public final class ImplantTable extends SimpleJsonResourceReloadListener {
     public static final ImplantTable INSTANCE = new ImplantTable();
@@ -88,6 +89,14 @@ public final class ImplantTable extends SimpleJsonResourceReloadListener {
     }
 
     public ImplantSpec spec(String item) { return byItem.get(item); }
+
+    /**
+     * Defines (or, with a null spec, forgets) one implant from code: a GameTest's fixture. Data files replace the whole
+     * table on the next reload.
+     */
+    void define(String item, ImplantSpec spec) {
+        if (spec == null) byItem.remove(item); else byItem.put(item, spec);
+    }
 
     /** The definition of the implant {@code stack} is, or null when it is not an implant. */
     public ImplantSpec spec(ItemStack stack) {

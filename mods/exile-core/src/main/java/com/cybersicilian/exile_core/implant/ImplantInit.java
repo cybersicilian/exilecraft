@@ -24,8 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * Registers the one implant system (design bible: Body, movement and implants): the attachment, Core's example
- * implants, the implant frame, the mirror (#2967), the definition table, the settings file, events and the take-off
+ * Registers the one implant system (design bible: Body, movement and implants): the attachment, the implant frame, the mirror (#2967), the definition table, the settings file, events and the take-off
  * command. CelesTech's implants sit in CelesTech's own zones and are scaled by Core's part health
  * ({@link CelestechImplants}).
  */
@@ -42,9 +41,6 @@ public final class ImplantInit {
     public static final Supplier<AttachmentType<ImplantData>> IMPLANTS = ATTACHMENTS.register("implants",
             () -> AttachmentType.serializable(ImplantData::new).copyOnDeath().build());
 
-    public static final DeferredItem<Item> OPTIC_LENS = ITEMS.registerSimpleItem("optic_lens", new Item.Properties().stacksTo(1));
-    public static final DeferredItem<Item> CORE_REGULATOR = ITEMS.registerSimpleItem("core_regulator", new Item.Properties().stacksTo(1));
-    public static final DeferredItem<Item> SERVO = ITEMS.registerSimpleItem("servo", new Item.Properties().stacksTo(1));
     /** Fitted once by using it (Act 9): one more slot in every body part. */
     public static final DeferredItem<Item> IMPLANT_FRAME = ITEMS.registerSimpleItem("implant_frame", new Item.Properties().stacksTo(1));
     /** The standing mirror (#2967): read and take off implants by the part of the reflection used. */
@@ -62,9 +58,6 @@ public final class ImplantInit {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(ImplantGameTest.class));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.COMBAT) return;
-            e.accept(OPTIC_LENS.get());
-            e.accept(CORE_REGULATOR.get());
-            e.accept(SERVO.get());
             e.accept(IMPLANT_FRAME.get());
             e.accept(MIRROR_ITEM.get());
         });

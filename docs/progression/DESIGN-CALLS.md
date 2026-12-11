@@ -13097,3 +13097,17 @@ it says so; the earlier text stands only as history.
    (keeping vanilla redstone parts inside structures): each trap is a pack trap that fires from a pack system (the
    Resonant Art, the pack's power, Create's kinetics), so the vanilla parts can be swapped out. Which trap fires from
    which system is the next step on #1878.
+
+## Implants are CelesTech's; mana rides on three of its families (#2969, #2990, 2026-12-11, agent defaults)
+
+Ian's call in #2969 was "CelesTech". These are defaults under README rule 10, and Ian can overrule any of them.
+
+1. **Core's placeholders are cut.** The optic lens, core regulator and servo are gone from code and data. Core keeps
+   the mechanism: the table, the frame, the mirror, and part-health scaling of CelesTech's implants.
+   `ImplantGameTest` defines its own fixture.
+2. **Mana implants are effects on CelesTech implants, not new items.** CelesTech's implant families are a Java enum,
+   with one registered item per level, so a new implant item would need a fork. Its effects are data, though.
+   - Intuición adds `max_mana` +100, Metabolismo `mana_regen` +0.25 and Reflejos `cast_time_reduction` +0.1.
+   - Each is a flat bonus on every level, keeping #558's "no tiers".
+   - The overrides live in `datapacks/exile-progression/data/celestech/implantes/`.
+   - Recipes and art stay CelesTech's, at its implant table (Acts 8-10, where #558 put them at Act 9).

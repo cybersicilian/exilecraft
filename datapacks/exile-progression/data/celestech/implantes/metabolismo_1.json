@@ -1,0 +1,20 @@
+{
+  "familia": "metabolismo",
+  "zona": "torso",
+  "nivel": 1,
+  "coste_neural": 4,
+  "tope": 0,
+  "nivel_silla": 1,
+  "efectos": [
+    {
+      "atributo": "irons_spellbooks:mana_regen",
+      "operacion": "sumar",
+      "valor": 0.25
+    }
+  ],
+  "params": {
+    "hambre": 20,
+    "_tier": 1,
+    "_gasto": 0.2
+  }
+}

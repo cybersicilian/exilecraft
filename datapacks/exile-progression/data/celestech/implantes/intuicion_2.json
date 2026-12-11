@@ -1,0 +1,24 @@
+{
+  "familia": "intuicion",
+  "zona": "corteza",
+  "nivel": 2,
+  "coste_neural": 8,
+  "tope": 0,
+  "nivel_silla": 2,
+  "efectos": [
+    {
+      "atributo": "minecraft:generic.luck",
+      "operacion": "sumar",
+      "valor": 2
+    },
+    {
+      "atributo": "irons_spellbooks:max_mana",
+      "operacion": "sumar",
+      "valor": 100
+    }
+  ],
+  "params": {
+    "_tier": 1,
+    "_gasto": 0.32
+  }
+}
