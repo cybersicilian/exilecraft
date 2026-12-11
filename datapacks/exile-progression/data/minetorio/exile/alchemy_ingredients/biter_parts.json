@@ -1,16 +1,203 @@
 {
   "_comment": "MineTorio's biter parts on the Alchemy map (#1133, weave #1403): its guide says they have no use yet, so each is an alchemy ingredient whose walk ends, in one use from the centre, on the node its bug suggests. Nest horn (Thorn Oil), worm resin (Sapping Oil) and carapace (Bane Oil) joined on 2026-12-03, when the Biter Frame they built was cut with the dimension gate. Tuned 2026-12-10 against every map with tools/pack-audit/alchemy_walks.py (#3116): each lands on its own node and gives no other node a one-use shortcut, except the plasma bladder on Smolder (a fire brew, fitting a plasma sac). The acid gland, charger horn, tanker plate, digging claw and worm resin end where earlier ingredients already do: a later source of the same step, kept. Each needs its name in Exile Core's lang (exile_core.alchemy.ingredient.<key>).",
-  "_targets": {"acid_gland": "oil/rot_oil", "flyer_stinger": "oil/sting_oil", "pincer_claw": "oil/hooked_oil", "charger_horn": "oil/shatter_oil", "plasma_bladder": ["oil/fire_oil", "resonant/smolder", "tincture/smolder"], "digging_claw": "water/quarry_draught", "tanker_plate": "water/iron", "nest_horn": "oil/thorn_oil", "worm_resin": "oil/sapping_oil", "biter_carapace": "oil/bane_oil"},
+  "_targets": {
+    "acid_gland": "oil/rot_oil",
+    "flyer_stinger": "oil/sting_oil",
+    "pincer_claw": "oil/hooked_oil",
+    "charger_horn": "oil/shatter_oil",
+    "plasma_bladder": [
+      "oil/fire_oil",
+      "resonant/smolder",
+      "tincture/smolder"
+    ],
+    "digging_claw": "water/quarry_draught",
+    "tanker_plate": "water/iron",
+    "nest_horn": "oil/thorn_oil",
+    "worm_resin": "oil/sapping_oil",
+    "biter_carapace": "oil/bane_oil",
+    "queen_heart": "oil/bane_oil",
+    "overmind_ganglion": "oil/hooked_oil"
+  },
   "ingredients": {
-    "acid_gland": { "items": ["minetorio:acid_gland"], "path": [[-0.4, -0.9], [-0.6, -0.6]] },
-    "flyer_stinger": { "items": ["minetorio:flyer_stinger"], "path": [[0.8, -2.0], [1.2, -2.5]] },
-    "pincer_claw": { "items": ["minetorio:pincer_claw"], "path": [[-1.8, 0.2], [-1.2, 0.8]] },
-    "charger_horn": { "items": ["minetorio:charger_horn"], "path": [[1.0, -0.4], [0.0, -1.1]] },
-    "digging_claw": { "items": ["minetorio:digging_claw"], "path": [[2.4, -0.3], [1.75, 0.72]] },
-    "tanker_plate": { "items": ["minetorio:tanker_plate"], "path": [[-0.3, -0.9], [0.8, -0.6]] },
-    "plasma_bladder": { "items": ["minetorio:plasma_bladder"], "path": [[-2.6, 0.3], [-1.2, -0.4]] },
-    "nest_horn": { "items": ["minetorio:nest_horn"], "path": [[0.7, -1.4], [-0.7, -1.7]] },
-    "worm_resin": { "items": ["minetorio:worm_resin"], "path": [[1.6, 0.2], [1.4, 1.6]] },
-    "biter_carapace": { "items": ["minetorio:biter_carapace"], "path": [[0.4, -1.8], [0.6, -1.5]] }
+    "acid_gland": {
+      "items": [
+        "minetorio:acid_gland"
+      ],
+      "path": [
+        [
+          -0.4,
+          -0.9
+        ],
+        [
+          -0.6,
+          -0.6
+        ]
+      ]
+    },
+    "flyer_stinger": {
+      "items": [
+        "minetorio:flyer_stinger"
+      ],
+      "path": [
+        [
+          0.8,
+          -2.0
+        ],
+        [
+          1.2,
+          -2.5
+        ]
+      ]
+    },
+    "pincer_claw": {
+      "items": [
+        "minetorio:pincer_claw"
+      ],
+      "path": [
+        [
+          -1.8,
+          0.2
+        ],
+        [
+          -1.2,
+          0.8
+        ]
+      ]
+    },
+    "charger_horn": {
+      "items": [
+        "minetorio:charger_horn"
+      ],
+      "path": [
+        [
+          1.0,
+          -0.4
+        ],
+        [
+          0.0,
+          -1.1
+        ]
+      ]
+    },
+    "digging_claw": {
+      "items": [
+        "minetorio:digging_claw"
+      ],
+      "path": [
+        [
+          2.4,
+          -0.3
+        ],
+        [
+          1.75,
+          0.72
+        ]
+      ]
+    },
+    "tanker_plate": {
+      "items": [
+        "minetorio:tanker_plate"
+      ],
+      "path": [
+        [
+          -0.3,
+          -0.9
+        ],
+        [
+          0.8,
+          -0.6
+        ]
+      ]
+    },
+    "plasma_bladder": {
+      "items": [
+        "minetorio:plasma_bladder"
+      ],
+      "path": [
+        [
+          -2.6,
+          0.3
+        ],
+        [
+          -1.2,
+          -0.4
+        ]
+      ]
+    },
+    "nest_horn": {
+      "items": [
+        "minetorio:nest_horn"
+      ],
+      "path": [
+        [
+          0.7,
+          -1.4
+        ],
+        [
+          -0.7,
+          -1.7
+        ]
+      ]
+    },
+    "worm_resin": {
+      "items": [
+        "minetorio:worm_resin"
+      ],
+      "path": [
+        [
+          1.6,
+          0.2
+        ],
+        [
+          1.4,
+          1.6
+        ]
+      ]
+    },
+    "biter_carapace": {
+      "items": [
+        "minetorio:biter_carapace"
+      ],
+      "path": [
+        [
+          0.4,
+          -1.8
+        ],
+        [
+          0.6,
+          -1.5
+        ]
+      ]
+    },
+    "queen_heart": {
+      "items": [
+        "minetorio:queen_heart"
+      ],
+      "path": [
+        [
+          0.4,
+          -1.8
+        ],
+        [
+          0.6,
+          -1.5
+        ]
+      ]
+    },
+    "overmind_ganglion": {
+      "items": [
+        "minetorio:overmind_ganglion"
+      ],
+      "path": [
+        [
+          -1.8,
+          0.2
+        ],
+        [
+          -1.2,
+          0.8
+        ]
+      ]
+    }
   }
 }

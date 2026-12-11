@@ -9363,5 +9363,7 @@
   "exile_core.bestiary.draconicevolution.guardian_wither.lore": "Called up by the Chaos Guardian while it fights.",
   "exile_core.bestiary.draconicevolution.guardian_wither.behaviour": "Comes when the Guardian calls, flies close and spits skulls. Gone when the Guardian falls.",
   "exile_core.ledger.place_kind.chaos_island": "Shattered isle",
-  "block.exile_core.pine_resin_tap": "Pine Resin Tap Point"
+  "block.exile_core.pine_resin_tap": "Pine Resin Tap Point",
+  "exile_core.alchemy.ingredient.queen_heart": "Queen's heart",
+  "exile_core.alchemy.ingredient.overmind_ganglion": "Overmind ganglion"
 }

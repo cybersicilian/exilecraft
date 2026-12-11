@@ -44258,10 +44258,6 @@
       "required": false
     },
     {
-      "id": "minetorio:overmind_ganglion",
-      "required": false
-    },
-    {
       "id": "minetorio:overmind_spawn_egg",
       "required": false
     },
@@ -44343,10 +44339,6 @@
     },
     {
       "id": "minetorio:pumpjack",
-      "required": false
-    },
-    {
-      "id": "minetorio:queen_heart",
       "required": false
     },
     {

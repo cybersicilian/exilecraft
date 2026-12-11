@@ -183,10 +183,10 @@ def classify(i, name, kinds):
             gate = f"The biter dimension (Act 7), through the dimension gate; level band {BAND[a]}"
         else:
             gate = f"Nests from the Frontier ring (nestMinDistanceFromSpawn 3000); level band {BAND[a]}"
-        notes = ("a boss of the biter wars; its rung and core are the bosses family's" if boss else
+        notes = ("named optional mid-boss of the biter wars; MineTorio fight and guaranteed trophy retained; no ladder core (#1529)" if boss else
                  "size by the world's cumulative pollution (evolution, #1115); waves through Exile Core's invasions, Smog Night is theirs (#1146)")
-        return row(f"mob:{full}", name, "boss" if boss else "mob", a, gate, "hook" if a > 3 or boss else "config",
-                   mechanism="core-hook" if a > 3 or boss else "config", notes=notes)
+        return row(f"mob:{full}", name, "boss" if boss else "mob", a, gate, "keep" if boss else "hook" if a > 3 else "config",
+                   mechanism="none" if boss else "core-hook" if a > 3 else "config", notes=notes)
     if i in TAKEN:
         a, ch, sk, st, gate, notes = TAKEN[i]
         return row(full, name, "block" if "block" in kinds else "item", a, gate, ch, station=st, skill=sk,
@@ -195,7 +195,7 @@ def classify(i, name, kinds):
         return row(full, name, "item", DROPS[i], "A biter-dimension or nest mob's drop", "keep", mechanism="none", notes=DROP_NOTE)
     if i in BOSS_DROPS:
         a, src = BOSS_DROPS[i]
-        return row(full, name, "item", a, src, "keep", mechanism="none", notes="boss drop; its use (a core or rung key) is the bosses family's")
+        return row(full, name, "item", a, src, "keep", mechanism="none", notes="verb: alchemy ingredient: walks to " + ("Bane Oil" if i == "queen_heart" else "Hooked Oil") + " on the oil map (#1529)")
     if WITHERED.match(i):
         return row(full, name, "block", 3, "Exile Core's air withers leaves where it is bad (MineTorio's own tree-killing off)",
                    "hook", mechanism="core-hook", notes="#1146: Exile Core's air model swaps leaves for these")

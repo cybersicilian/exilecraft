@@ -234,8 +234,7 @@ older than the committed outputs of ten other families, so `build.py --write` wr
   the acid gland to Rot Oil, the flyer stinger to Sting Oil, the pincer claw to Hooked Oil, the charger horn to
   Shatter Oil, the plasma bladder to Fire Oil, the digging claw to the Quarry Draught and the tanker plate to Iron.
   The walks are defaults, and each ingredient still needs its name in Exile Core's lang
-  (`exile_core.alchemy.ingredient.<key>`). The Queen's heart and the Overmind's ganglion are hidden until the bosses
-  family gives each its rung or core: both always drop, in MineTorio's code.
+  (`exile_core.alchemy.ingredient.<key>`). The Queen's Heart walks to Bane Oil and the Overmind Ganglion to Hooked Oil (#1529); both always drop in MineTorio's code. They are optional named mid-bosses, with no ladder core.
 - The recipes are defaults picked by material role. The materials family may revise them, and the decor family may
   fold the floors into a Chipped group.
 

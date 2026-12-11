@@ -112,8 +112,8 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
 | `mechanic:minetorio:research` Research and 190 technologies | mechanic | 1 | Off (enableResearch=false): every MineTorio recipe left is open |  | config; → Engine research on Manifold (#1145); its technology JSON format (data/minetorio/technology) is the engine's format; the pack's tree is the Ledger's (#22) | The hook (config) does what the row says. |
-| `mob:minetorio:queen` Queen | boss | 7 | The biter world (Act 7), down a burrow in the Outlands; level band 550-650 |  | core-hook; a boss of the biter wars; its rung and core are the bosses family's; Tracked: #1529. | The hook (core-hook) does what the row says. |
-| `mob:minetorio:overmind` Overmind | boss | 8 | Leads attack groups from evolution 80% (Act 8); level band 650-750 |  | core-hook; a boss of the biter wars; its rung and core are the bosses family's; Tracked: #1529. | The hook (core-hook) does what the row says. |
+| `mob:minetorio:queen` Queen | boss | 7 | The biter world (Act 7), down a burrow in the Outlands; level band 550-650 |  | none; optional named mid-boss; guaranteed trophy used in alchemy (#1529). | Kept MineTorio fight; no ladder core. |
+| `mob:minetorio:overmind` Overmind | boss | 8 | Leads attack groups from evolution 80% (Act 8); level band 650-750 |  | none; optional named mid-boss; guaranteed trophy used in alchemy (#1529). | Kept MineTorio fight; no ladder core. |
 
 ### merge (6)
 
@@ -136,9 +136,9 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | `minetorio:burrower_spawn_egg` Burrower Spawn Egg, `minetorio:charger_spawn_egg` Charger Spawn Egg, `minetorio:medium_worm_spawn_egg` Medium Worm Spawn Egg, `minetorio:small_worm_spawn_egg` Small Worm Spawn Egg | item | 5 | Creative only |  | datapack | Absent from the Ledger and search; nothing yields it. |
 | `minetorio:big_biter_spawn_egg` Big Biter Spawn Egg, `minetorio:big_spitter_spawn_egg` Big Spitter Spawn Egg, `minetorio:big_worm_spawn_egg` Big Worm Spawn Egg, `minetorio:bombardier_spawn_egg` Bombardier Spawn Egg | item | 6 | Creative only |  | datapack | Absent from the Ledger and search; nothing yields it. |
 | `minetorio:behemoth_biter_spawn_egg`, `minetorio:behemoth_pincer_flyer_spawn_egg`, `minetorio:behemoth_spitter_flyer_spawn_egg`, `minetorio:behemoth_spitter_spawn_egg`, `minetorio:behemoth_stinger_flyer_spawn_egg`, `minetorio:behemoth_worm_spawn_egg`, `minetorio:big_pincer_flyer_spawn_egg`, `minetorio:big_spitter_flyer_spawn_egg`, `minetorio:big_stinger_flyer_spawn_egg`, `minetorio:medium_pincer_flyer_spawn_egg`, `minetorio:medium_spitter_flyer_spawn_egg`, `minetorio:medium_stinger_flyer_spawn_egg`, `minetorio:queen_spawn_egg`, `minetorio:small_pincer_flyer_spawn_egg`, `minetorio:small_spitter_flyer_spawn_egg`, `minetorio:small_stinger_flyer_spawn_egg`, `minetorio:tanker_spawn_egg` | item | 7 | Creative only |  | datapack | Absent from the Ledger and search; nothing yields it. |
-| `minetorio:queen_heart` Queen's Heart | item | 7 | The Queen, roaming the biter dimension |  | datapack; Hidden until the bosses family gives it a job: the Queen always leaves one (in MineTorio's code, which a data pack can't stop), and nothing in the pack takes it. Its rung or core is owed by the bosses family | Absent from the Ledger and search; nothing yields it. |
+| `minetorio:queen_heart` Queen's Heart | item | 7 | The Queen in the biter world |  | datapack; alchemy ingredient: walks to Bane Oil (#1529) | Obtainable from Act 7. |
 | `minetorio:overmind_spawn_egg` Overmind Spawn Egg | item | 8 | Creative only |  | datapack | Absent from the Ledger and search; nothing yields it. |
-| `minetorio:overmind_ganglion` Overmind Ganglion | item | 8 | The Overmind, leading the biter dimension's attacks |  | datapack; Hidden until the bosses family gives it a job: the Overmind always leaves one (in MineTorio's code, which a data pack can't stop), and nothing in the pack takes it. Its rung or core is owed by the bosses family | Absent from the Ledger and search; nothing yields it. |
+| `minetorio:overmind_ganglion` Overmind Ganglion | item | 8 | The Overmind leading attacks |  | datapack; alchemy ingredient: walks to Hooked Oil (#1529) | Obtainable from Act 8. |
 
 ### cut (178)
 

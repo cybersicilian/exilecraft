@@ -12,6 +12,8 @@ Tyrant*) is in [epithets.md](epithets.md). Each age's own boss (Ian, 2026-12-05:
 To play a fight in survival with any gear and skills, unable to die, and log how hard it was for balancing, see
 [trials.md](trials.md) (`/exile trial`).
 
+MineTorio’s [Queen and Overmind](minetorio-mid-bosses.md) are optional Act 7 and 8 mid-bosses; their trophies are alchemy ingredients (#1529).
+
 ## The ladder
 
 Rungs are acts. The pack has eleven acts, 0 to 10 (Act 11 folded into Act 10, #568); rung N is Act N's boss, and Act 0

@@ -1048,7 +1048,7 @@
     {
       "id": "minetorio:overmind_ganglion",
       "act": 8,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "minetorio:overmind_spawn_egg",
@@ -1184,7 +1184,7 @@
     {
       "id": "minetorio:queen_heart",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "minetorio:queen_spawn_egg",
