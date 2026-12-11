@@ -37,6 +37,22 @@
         "match": "create:controls",
         "count": 1
       }
+    },
+    "c2": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "vehicle": {
+                "type": "create:carriage_contraption"
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -45,6 +61,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "c2"
     ]
   ]
 }
