@@ -1,15 +1,15 @@
 {
-  "_comment": "Oritech's addon and core blocks as the pack's Act 7 grade of machine upgrades (Ian, 2026-12-05: every multiblock takes upgrades on Oritech's model, per-act grades; docs/plans/multiblock-upgrades.md). Figures are Oritech's own defaults turned into additive fractions: Oritech's speed multiplier s becomes speed 1 - s, its efficiency multiplier e becomes efficiency 1 - e (a speed addon's 1.2 costs 20% more fuel). Capacity has no energy figure here: an Exile machine reads it as storage or batch size. Yield, which Oritech machines read as a flag, is a 10% chance of an extra output. Earlier acts' grades are pack blocks (grades.json, #2404). A core's act is its grade (the ledger's act): a machine takes upgrades up to its highest core's act. Oritech's own machines keep their native addon search.",
+  "_comment": "Oritech's addon and core blocks as the pack's Act 7 grade of machine upgrades (Ian, 2026-12-05: every multiblock takes upgrades on Oritech's model, per-act grades; docs/plans/multiblock-upgrades.md). Figures are Oritech's own defaults turned into additive fractions: Oritech's speed multiplier s becomes speed 1 - s, its efficiency multiplier e becomes efficiency 1 - e (a speed addon's 1.2 costs 20% more fuel). Capacity has no energy figure here: an Exile machine reads it as storage or batch size. Yield, which Oritech machines read as a flag, is a 10% chance of an extra output. Earlier acts' grades are pack blocks (grades.json, #2404). A core's act is its grade (the ledger's act): a machine takes upgrades up to its highest core's act. Oritech's addons themselves have act 0, no grade: they count on any machine and never go dark (Ian, 2026-12-11: \"acts are soft\"; #2602), so only the pack's own grade blocks (grades.json) wait on a core. Oritech's own machines keep their native addon search.",
   "upgrades": [
-    { "blocks": "oritech:machine_speed_addon", "kind": "speed", "act": 7, "speed": 0.5, "efficiency": -0.2 },
-    { "blocks": "oritech:machine_efficiency_addon", "kind": "efficiency", "act": 7, "efficiency": 0.2 },
-    { "blocks": "oritech:machine_ultimate_addon", "kind": "speed", "act": 8, "speed": 0.75, "efficiency": -0.1 },
-    { "blocks": "oritech:machine_processing_addon", "kind": "processing", "act": 7, "chambers": 1, "efficiency": -0.5 },
-    { "blocks": "oritech:machine_capacitor_addon", "kind": "capacity", "act": 7, "capacity": 0.5 },
-    { "blocks": "oritech:machine_acceptor_addon", "kind": "capacity", "act": 7, "capacity": 0.25 },
-    { "blocks": "oritech:machine_yield_addon", "kind": "yield", "act": 7, "yield": 0.1 },
-    { "blocks": "oritech:machine_extender", "kind": "extender", "act": 7, "extender": true },
-    { "blocks": "oritech:capacitor_addon_extender", "kind": "extender", "act": 7, "extender": true, "capacity": 0.5 }
+    { "blocks": "oritech:machine_speed_addon", "kind": "speed", "act": 0, "speed": 0.5, "efficiency": -0.2 },
+    { "blocks": "oritech:machine_efficiency_addon", "kind": "efficiency", "act": 0, "efficiency": 0.2 },
+    { "blocks": "oritech:machine_ultimate_addon", "kind": "speed", "act": 0, "speed": 0.75, "efficiency": -0.1 },
+    { "blocks": "oritech:machine_processing_addon", "kind": "processing", "act": 0, "chambers": 1, "efficiency": -0.5 },
+    { "blocks": "oritech:machine_capacitor_addon", "kind": "capacity", "act": 0, "capacity": 0.5 },
+    { "blocks": "oritech:machine_acceptor_addon", "kind": "capacity", "act": 0, "capacity": 0.25 },
+    { "blocks": "oritech:machine_yield_addon", "kind": "yield", "act": 0, "yield": 0.1 },
+    { "blocks": "oritech:machine_extender", "kind": "extender", "act": 0, "extender": true },
+    { "blocks": "oritech:capacitor_addon_extender", "kind": "extender", "act": 0, "extender": true, "capacity": 0.5 }
   ],
   "cores": [
     { "blocks": "oritech:machine_core_1", "quality": 1, "act": 7 },

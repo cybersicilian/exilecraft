@@ -12036,3 +12036,10 @@ modifier is preferred over a new one.
   blood school he casts). His core is a share file and his loot table is Iron's Spellbooks', so the trophy is made
   from the core at the part builder (one core, one blade) instead of dropping; it is still boss-only, since only he
   leaves the core. Rung 5, Melee.
+
+### Oritech's addons never go dark (Ian, 2026-12-11)
+
+Asked whether Oritech's addons should go dark on machines below Act 7 until a core raises the grade (#2602), Ian:
+"Nah, acts are soft, remember". `machine_upgrades/oritech.json` gives every Oritech addon act 0, no grade, so they
+count on any machine. The grade gate stays for the pack's own grade blocks (`grades.json`, Acts 1, 3 and 5), which
+still wait on a core.
