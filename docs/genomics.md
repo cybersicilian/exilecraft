@@ -137,6 +137,19 @@ creel, brew bandolier, critter jar, specimen tray and letter bundle, and hangs c
 only your own rows are folded, not a worn backpack's; the sprite is vanilla paper until its own is drawn. Issues under
 Next.
 
+## Livestock
+
+Farm animals (`#exile_core:livestock`) carry genes of the `exile_genomics:livestock` kind
+(`data/exile_genomics/exile_genomics/kind/livestock.json`, `LivestockGenetics`, #316). An animal with none is a
+landrace of where it first stands: cold places breed frost-hardy stock, dry places drought-hardy. A calf takes one
+allele of each gene from each parent; a crocus draught on a parent adds a random allele. The Breeder's Loupe used on
+the animal reads it as it reads a crop.
+
+- **Yield** (fair, bountiful, meagre): scales everything the grown animal drops at death.
+- **Fertility** (average, fecund): a fecund mother has twins one birth in four.
+- **Temper** (calm, docile, skittish), **hardiness** (tender, frost-hardy, drought-hardy) and **coat** (plain,
+  dappled, dark): read only for now; their effects are the next slice of #316.
+
 ## Next
 
 - #2712 holders: the in-game check (uncompiled when they landed)

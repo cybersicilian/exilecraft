@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The Breeder's Loupe (#54, Act 1, from the sketching kit): reads genes with no analyzer and no cost. Carried anywhere
  * in the inventory, it shows what a seed shows on the seed's tooltip. Used on a planted crop, or with seed in the
- * other hand, it reads the whole genome as far as the player's Farming allows ({@link GenomeText}), on a parchment page; a Complicated Bees
+ * other hand, or on a farm animal, it reads the whole genome as far as the player's Farming allows ({@link GenomeText}), on a parchment page; a Complicated Bees
  * bee in the other hand reads the same way ({@link BeeGenes}, #804).
  */
 public final class BreedersLoupe extends Item {
@@ -65,6 +66,16 @@ public final class BreedersLoupe extends Item {
         if (player instanceof ServerPlayer p)
             CropGenetics.set(level).ifPresent(set -> tell(p, set, g.get(), other.getHoverName()));
         return InteractionResultHolder.sidedSuccess(loupe, level.isClientSide);
+    }
+
+    /** Used on a farm animal, the loupe reads its genome as it reads a crop's (#316, {@link LivestockGenetics}). */
+    @Override
+    public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
+        if (!LivestockGenetics.bred(target)) return InteractionResult.PASS;
+        if (player instanceof ServerPlayer p && target.level() instanceof ServerLevel level)
+            LivestockGenetics.set(level.registryAccess()).ifPresent(set ->
+                    LivestockGenetics.genome(level, target).ifPresent(genome -> tell(p, set, genome, target.getName())));
+        return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 
     /** Locks the gene after the one locked now, in the set's order; past the last, the crop is unlocked. */

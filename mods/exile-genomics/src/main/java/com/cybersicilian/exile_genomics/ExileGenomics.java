@@ -22,7 +22,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.slf4j.Logger;
 
 /**
- * Exile Genomics (#54): the one genome for everything you breed, crops first. The genetics itself is pure rules in
+ * Exile Genomics (#54): the one genome for everything you breed, crops first, then livestock (#316). The genetics itself is pure rules in
  * libs/exile-rules ({@code com.cybersicilian.exile.rules.genome}); this mod puts genes on seeds and planted crops,
  * crosses crops that stand side by side, and reads genes with the Breeder's Loupe. Gene sets are data
  * ({@link GenomeKind}). Seeds of one kind fold into a seed packet, and bees of one species into a bee box: Exile Core
@@ -53,6 +53,10 @@ public final class ExileGenomics {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<CropMutations.Tries>> MUTATION_TRIES =
             ATTACHMENTS.register("mutation_tries", () -> AttachmentType.builder(CropMutations.Tries::new)
                     .serialize(CropMutations.Tries.CODEC, t -> !t.isEmpty()).build());
+    /** A livestock animal's genome (#316, {@link LivestockGenetics}); saved only once it has one. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Genome>> LIVESTOCK_GENOME =
+            ATTACHMENTS.register("livestock_genome", () -> AttachmentType.builder(() -> LivestockGenetics.NONE)
+                    .serialize(GenomeCodecs.GENOME, g -> !g.species().isEmpty()).build());
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<CropHarvest>> CROP_HARVEST =
             LOOT_MODIFIERS.register("crop_harvest", () -> CropHarvest.CODEC);
     public static final DeferredItem<BreedersLoupe> BREEDERS_LOUPE = ITEMS.registerItem("breeders_loupe", BreedersLoupe::new);
@@ -64,6 +68,7 @@ public final class ExileGenomics {
         PlantedGenes.type = PLANTED;
         PlantedGenes.pollen = HAND_POLLEN;
         CropMutations.Tries.type = MUTATION_TRIES;
+        LivestockGenetics.type = LIVESTOCK_GENOME;
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         LOOT_MODIFIERS.register(modBus);
@@ -76,6 +81,7 @@ public final class ExileGenomics {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BREEDERS_LOUPE);
         });
         CropEvents.init();
+        LivestockGenetics.init();   // livestock roll genes, pass them on at breeding, drop by yield (#316)
         CropPerks.init();   // Farming's Backcross and Hand Pollination, Foraging's Wild Seed (#2421)
         HolderItem.LINE_NOTES.add(com.cybersicilian.exile_genomics.SeedLines::note);   // a holder's lines name their genes
         BeeGenes.registerKindKey();   // the bee box holds one species
