@@ -6,9 +6,6 @@
   "description": "Take the war engines' cores, kill the four Reach bosses, make the Cannon's lens, reach the Stellar Cannon and kill the Hollow Star.",
   "icon": "minecraft:end_crystal",
   "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
-  "gaps": {
-    "required": "10: the Reach nodes (entered, hazard, exotic, resident, focus, per Reach) wait on ids the ledger does not have yet: the Reaches are frozen until their redraft (#2286), then #1408 adds them."
-  },
   "signature": {
     "node": "lens",
     "type": "synthesis",
@@ -33,7 +30,8 @@
           "match": "exile_frontier:leviathan_core",
           "say": "The Leviathan Core"
         }
-      ]
+      ],
+      "required": false
     },
     "foreman_core": {
       "pillar": "fight",
@@ -50,7 +48,8 @@
           "match": "exile_frontier:foreman_core",
           "say": "The Foreman Core"
         }
-      ]
+      ],
+      "required": false
     },
     "harrier_core": {
       "pillar": "fight",
@@ -67,7 +66,8 @@
           "match": "exile_frontier:harrier_core",
           "say": "The Harrier Core"
         }
-      ]
+      ],
+      "required": false
     },
     "stellar_cannon": {
       "pillar": "explore",
@@ -94,7 +94,8 @@
             ]
           }
         }
-      ]
+      ],
+      "required": false
     },
     "escapement": {
       "pillar": "fight",
@@ -116,7 +117,8 @@
           "match": "exile_frontier:escapement",
           "say": "Kill the Escapement"
         }
-      ]
+      ],
+      "required": false
     },
     "crucible_wyrm": {
       "pillar": "fight",
@@ -138,7 +140,8 @@
           "match": "exile_frontier:crucible_wyrm",
           "say": "Kill the Crucible Wyrm"
         }
-      ]
+      ],
+      "required": false
     },
     "arc_tyrant": {
       "pillar": "fight",
@@ -160,7 +163,8 @@
           "match": "exile_frontier:arc_tyrant",
           "say": "Kill the Arc Tyrant"
         }
-      ]
+      ],
+      "required": false
     },
     "prism_choir": {
       "pillar": "fight",
@@ -182,7 +186,8 @@
           "match": "exile_frontier:prism_choir",
           "say": "Kill the Prism Choir"
         }
-      ]
+      ],
+      "required": false
     },
     "lens": {
       "pillar": "make",
@@ -203,7 +208,8 @@
           "match": "exile_frontier:starlit_lens",
           "say": "The Starlit Lens"
         }
-      ]
+      ],
+      "required": true
     },
     "hollow_star": {
       "pillar": "fight",
@@ -228,7 +234,8 @@
           "match": "exile_frontier:hollow_star",
           "say": "Kill the Hollow Star"
         }
-      ]
+      ],
+      "required": false
     },
     "nullium_bin": {
       "pillar": "store",
@@ -246,6 +253,476 @@
           "match": "exile_core:nullium_bin",
           "say": "Place a Nullium bin"
         }
+      ]
+    },
+    "route_cores": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:leviathan_core",
+      "title": "The three engine cores",
+      "frame": "task",
+      "description": "Core step 1 of 22. Any one way does it: The Leviathan Core (The Hollow Star), The Foreman Core (The Hollow Star), The Harrier Core (The Hollow Star).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/leviathan_core|exile_frontier:hollow_star/foreman_core|exile_frontier:hollow_star/harrier_core",
+          "say": "Any way: The Leviathan Core / The Forem…"
+        }
+      ],
+      "exists": [
+        "exile_frontier:leviathan_core"
+      ],
+      "after": [
+        "exile_frontier:above_the_sky/route_leviathan",
+        "exile_frontier:above_the_sky/route_foreman",
+        "exile_frontier:above_the_sky/route_harrier"
+      ]
+    },
+    "route_lodestar": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "The Lodestar",
+      "frame": "task",
+      "description": "Core step 2 of 22, not in the pack yet: Lodestar as a node.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_lodestar_pending"
+      ],
+      "after": [
+        "exile_frontier:above_the_sky/route_selenarch"
+      ]
+    },
+    "route_cannon": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:lodestone",
+      "title": "Reach the Stellar Cannon",
+      "frame": "task",
+      "description": "Core step 3 of 22. Any one way does it: The Stellar Cannon (The Hollow Star).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/stellar_cannon",
+          "say": "Any way: The Stellar Cannon"
+        }
+      ],
+      "after": [
+        "route_lodestar"
+      ]
+    },
+    "route_frame": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Build the Cannon's frame from the cores",
+      "frame": "task",
+      "description": "Core step 4 of 22, not in the pack yet: Cannon frame (#1962).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_frame_pending"
+      ],
+      "after": [
+        "route_cannon",
+        "route_cores"
+      ]
+    },
+    "route_coil": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "A Pyrrhium coil",
+      "frame": "task",
+      "description": "Core step 5 of 22, not in the pack yet: Pyrrhium coils (#448).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_coil_pending"
+      ],
+      "after": [
+        "route_frame"
+      ]
+    },
+    "route_rifts": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Rifts erupt; ward your base",
+      "frame": "task",
+      "description": "Core step 6 of 22, not in the pack yet: Rifts erupt; ward your base.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_rifts_pending"
+      ],
+      "after": [
+        "route_cannon"
+      ]
+    },
+    "route_stabilizer": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Stabilize a rift",
+      "frame": "task",
+      "description": "Core step 7 of 22, not in the pack yet: Rift stabilizer (#2378).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_stabilizer_pending"
+      ],
+      "after": [
+        "route_rifts"
+      ]
+    },
+    "route_reach_motion": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Enter the Reach of motion",
+      "frame": "task",
+      "description": "Core step 8 of 22, not in the pack yet: Reach of motion (#2286).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_reach_motion_pending"
+      ],
+      "after": [
+        "route_stabilizer"
+      ]
+    },
+    "route_escapement": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:clock",
+      "title": "The Escapement falls",
+      "frame": "challenge",
+      "description": "Core step 9 of 22. Any one way does it: The Escapement (The Hollow Star).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/escapement",
+          "say": "Any way: The Escapement"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_motion"
+      ],
+      "after": [
+        "route_reach_motion"
+      ]
+    },
+    "route_reach_heat": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Enter the Reach of heat",
+      "frame": "task",
+      "description": "Core step 10 of 22, not in the pack yet: Reach of heat (#2286).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_reach_heat_pending"
+      ],
+      "after": [
+        "route_stabilizer"
+      ]
+    },
+    "route_wyrm": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:magma_block",
+      "title": "The Crucible Wyrm falls",
+      "frame": "challenge",
+      "description": "Core step 11 of 22. Any one way does it: The Crucible Wyrm (The Hollow Star).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/crucible_wyrm",
+          "say": "Any way: The Crucible Wyrm"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_heat"
+      ],
+      "after": [
+        "route_reach_heat"
+      ]
+    },
+    "route_reach_current": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Enter the Reach of current",
+      "frame": "task",
+      "description": "Core step 12 of 22, not in the pack yet: Reach of current (#2286).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_reach_current_pending"
+      ],
+      "after": [
+        "route_stabilizer"
+      ]
+    },
+    "route_tyrant": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:lightning_rod",
+      "title": "The Arc Tyrant falls",
+      "frame": "challenge",
+      "description": "Core step 13 of 22. Any one way does it: The Arc Tyrant (The Hollow Star).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/arc_tyrant",
+          "say": "Any way: The Arc Tyrant"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_current"
+      ],
+      "after": [
+        "route_reach_current"
+      ]
+    },
+    "route_reach_light": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Enter the Reach of light",
+      "frame": "task",
+      "description": "Core step 14 of 22, not in the pack yet: Reach of light (#2286).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_reach_light_pending"
+      ],
+      "after": [
+        "route_stabilizer"
+      ]
+    },
+    "route_choir": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:amethyst_cluster",
+      "title": "The Prism Choir falls",
+      "frame": "challenge",
+      "description": "Core step 15 of 22. Any one way does it: The Prism Choir (The Hollow Star).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/prism_choir",
+          "say": "Any way: The Prism Choir"
+        }
+      ],
+      "exists": [
+        "exile_frontier:key_of_light"
+      ],
+      "after": [
+        "route_reach_light"
+      ]
+    },
+    "route_residents": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Bring the Reach residents home",
+      "frame": "task",
+      "description": "Core step 16 of 22, not in the pack yet: Reach residents (#1074).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_residents_pending"
+      ],
+      "after": [
+        "route_escapement",
+        "route_wyrm",
+        "route_tyrant",
+        "route_choir"
+      ]
+    },
+    "route_prismium": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Prismium",
+      "frame": "task",
+      "description": "Core step 17 of 22, not in the pack yet: Prismium alloy (#2284).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_prismium_pending"
+      ],
+      "after": [
+        "route_escapement",
+        "route_wyrm",
+        "route_tyrant",
+        "route_choir"
+      ]
+    },
+    "route_lens": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:amethyst_shard",
+      "title": "The Starlit Lens",
+      "frame": "challenge",
+      "description": "Core step 18 of 22. Any one way does it: The Cannon's Lens (The Hollow Star).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/lens",
+          "say": "Any way: The Cannon's Lens"
+        }
+      ],
+      "exists": [
+        "exile_frontier:starlit_lens"
+      ],
+      "after": [
+        "route_prismium"
+      ]
+    },
+    "route_chargers": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Set the four keys in the chargers",
+      "frame": "task",
+      "description": "Core step 19 of 22, not in the pack yet: Set the four keys in the chargers.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_chargers_pending"
+      ],
+      "after": [
+        "route_frame",
+        "route_coil",
+        "route_lens"
+      ]
+    },
+    "route_fire": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Fire the Cannon",
+      "frame": "task",
+      "description": "Core step 20 of 22, not in the pack yet: The Cannon's shot (#1962).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_fire_pending"
+      ],
+      "after": [
+        "route_chargers"
+      ]
+    },
+    "route_landing": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Cross to the Landing",
+      "frame": "task",
+      "description": "Core step 21 of 22, not in the pack yet: The approach and the Landing (#3200).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_10_landing_pending"
+      ],
+      "after": [
+        "route_fire"
+      ]
+    },
+    "route_star": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:heavy_core",
+      "title": "The Hollow Star falls",
+      "frame": "challenge",
+      "description": "Core step 22 of 22. Any one way does it: The Hollow Star (The Hollow Star).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:hollow_star/hollow_star",
+          "say": "Any way: The Hollow Star"
+        }
+      ],
+      "exists": [
+        "exile_frontier:hollow_star_spawn_egg"
+      ],
+      "after": [
+        "route_landing"
       ]
     }
   }

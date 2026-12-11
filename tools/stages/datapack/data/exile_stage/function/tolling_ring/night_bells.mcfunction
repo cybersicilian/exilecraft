@@ -11,7 +11,6 @@ advancement grant @s until exile_frontier:tolling_ring/brass
 advancement grant @s until exile_frontier:tolling_ring/wire
 advancement grant @s until exile_frontier:tolling_ring/pipes
 advancement grant @s until exile_frontier:tolling_ring/cart
-advancement grant @s until exile_frontier:tolling_ring/stove
 advancement grant @s until exile_frontier:tolling_ring/market
 advancement grant @s until exile_frontier:tolling_ring/brew
 advancement grant @s until exile_frontier:tolling_ring/delve
@@ -29,6 +28,4 @@ give @s createaddition:rolling_mill 1
 give @s createaddition:copper_wire 4
 give @s create:mechanical_pump 1
 give @s create:fluid_tank 1
-give @s farmersdelight:stove 1
-give @s farmersdelight:cooking_pot 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Tuning Fork"}]

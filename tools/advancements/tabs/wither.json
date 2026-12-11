@@ -293,7 +293,6 @@
     },
     "lost_castle": {
       "pillar": "explore",
-      "hidden": true,
       "required": false,
       "icon": "minecraft:iron_bars",
       "title": "The Lost Castle",

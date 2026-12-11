@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/camp",
+  "parent": "exile_core:landfall/awake",
   "display": {
     "icon": {
       "id": "minecraft:amethyst_shard"
@@ -27,7 +27,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/camp"
+          "exile_core:landfall/awake"
         ],
         "any": false
       }

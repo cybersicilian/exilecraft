@@ -48,7 +48,7 @@ public final class Progress {
         ProgressTabs.Tab tab = null;
         for (ProgressTabs.Tab t : ProgressTabs.INSTANCE.tabs()) if (t.act() == act) tab = t;
         if (tab == null) return Optional.empty();
-        Next best = null;
+        AdvancementHolder best = null;
         double bestScore = -1;
         for (ResourceLocation id : tab.nodes()) {
             AdvancementHolder adv = player.server.getAdvancements().get(id);
@@ -67,10 +67,39 @@ public final class Progress {
                     + (total == 0 ? 0 : 0.99 * done / total);
             if (score > bestScore) {
                 bestScore = score;
-                best = new Next(id, display.getTitle(), display.getDescription(), display.getIcon(), done, total);
+                best = adv;
             }
         }
-        return Optional.ofNullable(best);
+        if (best == null) return Optional.empty();
+        AdvancementHolder named = through(player, best, 0);
+        DisplayInfo display = named.value().display().orElseThrow();
+        AdvancementProgress p = player.getAdvancements().getOrStartProgress(named);
+        int done = own(p.getCompletedCriteria());
+        return Optional.of(new Next(named.id(), display.getTitle(), display.getDescription(), display.getIcon(), done,
+                done + own(p.getRemainingCriteria())));
+    }
+
+    /**
+     * A node whose remaining criteria are all other advancements (its earlier steps, or a core route step's ways:
+     * tools/stages/route.py) names the first unearned, shown one of them, earlier steps first: that is the thing to do.
+     */
+    private static AdvancementHolder through(ServerPlayer player, AdvancementHolder adv, int depth) {
+        if (depth > 3) return adv;
+        ResourceLocation way = null;
+        java.util.List<String> remaining = new java.util.ArrayList<>();
+        player.getAdvancements().getOrStartProgress(adv).getRemainingCriteria().forEach(remaining::add);
+        remaining.sort(java.util.Comparator.comparing(c -> !c.startsWith("after")));   // its earlier steps before its ways
+        for (String c : remaining) {
+            var criterion = adv.value().criteria().get(c);
+            if (criterion == null || !(criterion.triggerInstance() instanceof EarnedTrigger.Instance earned)) return adv;
+            for (ResourceLocation id : earned.advancements()) {
+                if (way != null) break;
+                AdvancementHolder w = player.server.getAdvancements().get(id);
+                if (w != null && !has(player, id) && w.value().display().map(d -> !d.isHidden()).orElse(false)) way = id;
+            }
+        }
+        AdvancementHolder next = way == null ? null : player.server.getAdvancements().get(way);
+        return next == null ? adv : through(player, next, depth + 1);
     }
 
     /** The tab a node belongs to, or null. */

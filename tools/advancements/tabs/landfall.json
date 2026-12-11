@@ -182,7 +182,7 @@
     },
     "hum": {
       "pillar": "magic",
-      "parent": "camp",
+      "parent": "awake",
       "icon": "minecraft:amethyst_shard",
       "title": "A Shard That Hums",
       "description": "Amethyst shards turn up in cold camp packs and in geodes underground. Keep one: the tuning fork that calls the Tolling Ring needs it.",

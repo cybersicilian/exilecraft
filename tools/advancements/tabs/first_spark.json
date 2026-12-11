@@ -450,7 +450,6 @@
       "pillar": "explore",
       "parent": "magnet",
       "required": false,
-      "hidden": true,
       "icon": "alexscaves:scarlet_neodymium_ingot",
       "title": "Magnetic Caves",
       "description": "Go down into the Magnetic Caves, where loose iron floats and red and blue stone pull at each other.",

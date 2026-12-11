@@ -104,7 +104,26 @@ class Player:
                 + (0 if not own else 0.99 * (len(own) - len(left)) / len(own))
             if score > best_score:
                 best, best_score = a, score
-        return best
+        return self.through(best, 0) if best else None
+
+    def through(self, a, depth):
+        """As Progress.through: a node whose remaining criteria are all other advancements (its earlier steps, or a core
+        route step's ways) names the first unearned, shown one of them, earlier steps first."""
+        if depth > 3:
+            return a
+        way = None
+        crit = self.advs[a]["criteria"]
+        for name in sorted(crit, key=lambda n: not n.startswith("after")):   # its earlier steps before its ways
+            c = crit[name]
+            if name in self.done[a]:
+                continue
+            if c["trigger"] != EARNED:
+                return a
+            for n in c["conditions"].get("advancements", []):
+                adv = self.advs.get(n)
+                if way is None and adv and not self.has(n) and "display" in adv and not adv["display"].get("hidden"):
+                    way = n
+        return self.through(way, depth + 1) if way else a
 
 
 def walk(advs, tabs):
