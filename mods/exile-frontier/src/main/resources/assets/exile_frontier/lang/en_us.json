@@ -6,6 +6,8 @@
   "death.attack.exile_frontier.gleam_consort_shard": "%1$s was pierced by a crown shard of %2$s",
   "death.attack.exile_frontier.gleam_consort_plunge": "%1$s was crushed under %2$s",
   "death.attack.exile_frontier.gleam_consort_touch": "%1$s was glazed by %2$s",
+  "death.attack.exile_frontier.gleam_consort_digest": "%1$s was digested by %2$s",
+  "death.attack.exile_frontier.gleam_consort_spit": "%1$s was spat out by %2$s and did not land well",
   "death.attack.exile_frontier.gleam_consort_star": "%1$s was struck by a falling star called by %2$s",
   "death.attack.exile_frontier.gleam_consort_lance": "%1$s was lanced by the prism of %2$s",
   "death.attack.exile_frontier.escapement_pallet": "%1$s was struck down by the pallet of %2$s",
