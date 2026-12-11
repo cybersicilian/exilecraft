@@ -100,7 +100,7 @@ class InvasionLeaderTest {
         assertEquals(4, seen.size(), "every trick has its craters");
         assertThrows(IllegalArgumentException.class, () -> InvasionPlan.craterTrick(0, 1));
         assertEquals(InvasionDefinition.Verb.CRATER, InvasionDefinition.parse("a:b",
-                json("{\"leader\": {\"entity\": \"z\", \"verb\": \"crater\"}, " + WAVES + "}")).leader().orElseThrow().verb());
+                json("{\"variant\": \"starborn\", \"leader\": {\"entity\": \"z\", \"verb\": \"crater\"}, " + WAVES + "}")).leader().orElseThrow().verb());
     }
 
     @Test
