@@ -41,6 +41,8 @@ public final class Vampire {
     static final int SUN_FIRE_SECONDS = 3, THIRST_HOLD_TICKS = 60;
     /** Vampirism's bite, when it keeps the vampire; true when the bite began. */
     private static BiPredicate<ServerPlayer, LivingEntity> modBite;
+    /** Listeners notified whenever a vampire feeds (Heartseeker blood charge, #3310). */
+    private static final java.util.List<java.util.function.Consumer<ServerPlayer>> FED = new java.util.concurrent.CopyOnWriteArrayList<>();
 
     private Vampire() {}
 
@@ -51,6 +53,9 @@ public final class Vampire {
 
     /** Hands the crouching feed to another mod's bite (#3056). */
     public static void biteWith(BiPredicate<ServerPlayer, LivingEntity> bite) { modBite = bite; }
+
+    /** Registers a listener invoked whenever a vampire feeds, via Exile Core or Vampirism (#3310). */
+    public static void onFed(java.util.function.Consumer<ServerPlayer> listener) { FED.add(listener); }
 
     /** Whether the sun reaches this player: daytime, clear, an open sky above their head, nothing on it. */
     static boolean inSun(ServerPlayer p) {
@@ -115,6 +120,7 @@ public final class Vampire {
         if (heal > 0) p.heal(heal);
         com.cybersicilian.exile_core.skills.VampirePerks.fed(p, target, FEED_DAMAGE, FEED_HEAL, Vampire::drinkable);
         ActXpTable.award(p, Forms.act("feed"), null, 0);
+        for (var l : FED) l.accept(p);
     }
 
     /**
@@ -137,6 +143,7 @@ public final class Vampire {
             p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         }
         ActXpTable.award(p, Forms.act("feed"), null, 0);
+        for (var l : FED) l.accept(p);
         return true;
     }
 }

@@ -57,6 +57,11 @@ public final class Forms {
     private static final Map<String, Predicate<ServerPlayer>> SOURCES = new LinkedHashMap<>();
     /** Native forms another mod keeps while it is loaded: form id to that mod's side (#3056). */
     private static final Map<String, Bridge> BRIDGES = new LinkedHashMap<>();
+    /** Worn gear or wards that keep carrier bites from passing a curse on (Hunter's Coat, #3310). */
+    private static Predicate<LivingEntity> biteProof = e -> false;
+
+    /** Registers a test for entities immune to bite-borne afflictions (#3310). */
+    public static void biteProof(Predicate<LivingEntity> test) { biteProof = biteProof.or(test); }
     /** Creatures (not players) silver oil bites as it bites the undead: other mods' werewolves and vampires. */
     public static final TagKey<EntityType<?>> SILVER_BANE =
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "forms/silver_bane"));
@@ -244,6 +249,7 @@ public final class Forms {
     /** A carrier's hit may pass its form on. */
     private static void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || e.getNewDamage() <= 0) return;
+        if (biteProof.test(p)) return;
         Entity by = e.getSource().getEntity();
         if (by == null) return;
         for (FormTable.Def d : FormTable.all()) {

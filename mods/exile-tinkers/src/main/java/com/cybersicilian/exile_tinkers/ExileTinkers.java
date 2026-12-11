@@ -44,6 +44,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.resist.MaterialResists.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
+        com.cybersicilian.exile_tinkers.bridge.Hollowing.register(modBus);   // irreversible Hollowing gamble at Haunt hearts (#3244)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.AccessoryUnmaking.INSTANCE);   // after gems, so they are pried first (#2421 gemcutting.unmake)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.WorktableWork.INSTANCE);   // the modifier worktable's work, by hand (#2560)
@@ -78,6 +79,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.Spellward.register();   // the Robe prefab's fire on attackers (#3019)
         com.cybersicilian.exile_tinkers.modifier.SkeletonGuise.register();   // the Bone prefab's guise (#3019)
         com.cybersicilian.exile_tinkers.modifier.SteamGadgets.register();   // the Steampunk prefab's gadgets (#3020)
+        com.cybersicilian.exile_tinkers.modifier.AfflictionGear.register();   // hunter prefabs + beast-form fur armour (#3310)
         com.cybersicilian.exile_tinkers.station.Worktops.register();
         BridgeTables.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);

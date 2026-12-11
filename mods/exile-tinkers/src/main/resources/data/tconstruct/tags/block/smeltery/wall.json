@@ -4,6 +4,10 @@
     {
       "id": "exile_frontier:keepers_crucible",
       "required": false
+    },
+    {
+      "id": "exile_core:pyrrhium_coil",
+      "required": false
     }
   ]
 }

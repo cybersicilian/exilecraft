@@ -118,6 +118,9 @@ public final class StarforgeTransfer {
         if (tool.isEmpty() || !(tool.getItem() instanceof IModifiable) || !ToolStack.isInitialized(tool)) {
             return Outcome.refused(Refusal.NOT_A_TOOL);
         }
+        if (com.cybersicilian.exile_tinkers.bridge.Hollowing.isHollowed(tool)) {
+            return Outcome.refused(Refusal.ALREADY_STARFORGED);
+        }
         Optional<Trophy<TrophyParts.Part>> found = TrophyParts.INSTANCE.of(trophyPart);
         if (found.isEmpty()) return Outcome.refused(Refusal.NOT_A_TROPHY);
         Trophy<TrophyParts.Part> trophy = found.get();

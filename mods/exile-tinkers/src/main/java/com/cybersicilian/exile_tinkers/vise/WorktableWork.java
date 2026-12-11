@@ -39,7 +39,8 @@ public final class WorktableWork implements ItemFitter {
 
     @Override
     public boolean handles(ItemStack held) {
-        return held.getItem() instanceof IModifiable || held.is(Items.ENCHANTED_BOOK);
+        return (held.getItem() instanceof IModifiable && !com.cybersicilian.exile_tinkers.bridge.Hollowing.isHollowed(held))
+                || held.is(Items.ENCHANTED_BOOK);
     }
 
     /** Whether some worktable recipe takes the fitting as one of its inputs (the rest are checked on the strike). */

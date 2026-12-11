@@ -99,6 +99,9 @@ public final class Prefabs {
             // Steampunk (#3020): a gadget a piece, on steam from Create's boilers (modifier/SteamGadgets)
             Set.full("steampunk", immersive("steampunk")),
             Set.full("fur", null),
+            // Vampirism's hunter coat carried on as a bite-proof chestplate prefab (#3310)
+            new Set("hunters_coat", List.of(new Piece("hunters_coat", ArmorItem.Type.CHESTPLATE,
+                    ResourceLocation.fromNamespaceAndPath("vampirism", "hunter_coat_chest_normal")))),
             Set.worn("bloomwrap", "hexalia", prefixed("bloomwrap", slots("hat", "robes", "leggings", "boots"))),
             Set.worn("silkweave", "hexalia", prefixed("silkweave", HOOD)),
             Set.worn("moonweave", "hexalia", prefixed("moonweave", HOOD)),
@@ -123,6 +126,8 @@ public final class Prefabs {
     public static final List<Tool> TOOLS = Stream.concat(
             Stream.of(new Tool("athame"), new Tool("briar_sickle"), new Tool("kelpweave_blade"),
                     new Tool("cinderhew"), new Tool("rootshaper"), new Tool("thornbow", Kind.BOW),
+                    // Vampirism's hunter stake and heartseeker prefabs (#3310)
+                    new Tool("hunters_stake"), new Tool("heartseeker"),
                     // Ice and Fire's bow and staffs (#2496): the staffs are vessels, two-handed, casting a laid deck
                     new Tool("dragonbone_bow", Kind.BOW), new Tool("lich_staff", Kind.STAFF),
                     new Tool("dread_queen_staff", Kind.STAFF),

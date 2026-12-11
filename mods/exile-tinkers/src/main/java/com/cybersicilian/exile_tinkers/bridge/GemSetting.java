@@ -57,11 +57,14 @@ public final class GemSetting implements ItemFitter {
 
     @Override
     public boolean fits(ItemStack held, ItemStack fitting) {
+        if (Hollowing.isSealed(held)) {
+            return false;
+        }
         if (fitting.is(Apoth.Items.SIGIL_OF_SOCKETING)) {
-            return SocketHelper.getSockets(held) < SIGIL_SOCKETS + 1;   // the last one only for a Socketwright (seat)
+            return !Hollowing.isHollowed(held) && SocketHelper.getSockets(held) < SIGIL_SOCKETS + 1;   // the last one only for a Socketwright (seat)
         }
         if (fitting.is(Apoth.Items.SIGIL_OF_WITHDRAWAL)) {
-            return SocketHelper.getGems(held).streamValidGems().findAny().isPresent();
+            return !Hollowing.isHollowed(held) && SocketHelper.getGems(held).streamValidGems().findAny().isPresent();
         }
         return cut(fitting) && (SocketHelper.canSocketGemInItem(held, fitting) || swappable(held, fitting));   // swap: seat
     }

@@ -1,0 +1,10 @@
+{
+  "overcap_bonus": 0.25,
+  "max_sockets": 4,
+  "outcomes": {
+    "overcap": 25,
+    "add_socket": 25,
+    "strip_affix": 25,
+    "sealed": 25
+  }
+}

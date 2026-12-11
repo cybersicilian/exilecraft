@@ -70,6 +70,7 @@ public final class PyrrhiumCoil extends Block implements Heat.Source {
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(ITEM);
         });
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(PyrrhiumCoilGameTest.class));
     }
 
     /** The coil tag for one rung: {@code #exile_core:coils/starfire}. */

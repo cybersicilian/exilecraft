@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:hunters_stake",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "tag": "c:ingots/silver"
+    },
+    {
+      "tag": "minecraft:planks"
+    }
+  ]
+}

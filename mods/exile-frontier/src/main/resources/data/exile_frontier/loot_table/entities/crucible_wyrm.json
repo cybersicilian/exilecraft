@@ -18,6 +18,26 @@
           "name": "exile_frontier:key_of_heat"
         }
       ]
+    },
+    {
+      "name": "pyrrhium_dust",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:pyrrhium_dust",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 6,
+                "max": 10
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

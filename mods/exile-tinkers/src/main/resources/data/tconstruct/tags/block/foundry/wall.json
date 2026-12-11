@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:pyrrhium_coil",
+      "required": false
+    }
+  ]
+}

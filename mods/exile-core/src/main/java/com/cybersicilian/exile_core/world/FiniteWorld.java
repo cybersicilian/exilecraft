@@ -49,12 +49,14 @@ public final class FiniteWorld {
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(FiniteWorldGameTest.class));
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(FieldWaterGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> e.register(AnimalPopulationsGameTest.class));
         FieldWater.init();
         com.cybersicilian.exile_core.world.capture.WaterCaptureBlocks.init(modBus);   // cistern, dew cairn, well (#475)
         com.cybersicilian.exile_core.measure.Measures.init(modBus);
         DrySpawners.init();
         NeverSpawns.init();
         SpawnRules.init();       // spawn height and weather rules (#2184)
+        AnimalPopulations.init();   // regional wild animal populations (#3341)
         StructureSpawns.init();  // spawns added inside structures (mineshaft cave spiders, #2875)
         Roosts.init();           // a disturbed roost's bats wake and bite (#2184)
         RetiredStations.init();
