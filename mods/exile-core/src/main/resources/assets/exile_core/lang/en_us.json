@@ -9818,7 +9818,6 @@
   "exile_core.adv.landfall.ride": "In the Saddle",
   "exile_core.adv.landfall.ride.desc": "Mount a horse; a wild one takes patience. A Copper Horn (a goat horn and 3 copper ingots) calls your horse back.",
   "betteradvancements.criterion.exile_core:landfall/ride.c0": "Ride a horse",
-  "betteradvancements.criterion.exile_core:landfall/ride.c1": "A copper horn",
   "betteradvancements.criterion.exile_core:landfall/ride.after": "After: Copper",
   "exile_core.adv.landfall.sown": "Something Growing",
   "exile_core.adv.landfall.sown.desc": "Make a Kama (a knapped hoe blade on a handle) and till soil near water. Plant 4 crops: wheat seeds from grass, or the carrots and potatoes from the barrels.",
@@ -10246,5 +10245,10 @@
   "exile_core.adv.spellcraft.netherite_book": "The netherite tome",
   "exile_core.adv.spellcraft.netherite_book.desc": "Make the netherite spell book, the last and largest.",
   "betteradvancements.criterion.exile_core:spellcraft/netherite_book.c0": "A netherite spell book",
-  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon"
+  "betteradvancements.criterion.exile_core:spellcraft/netherite_book.after": "After: The Ender Dragon",
+  "exile_frontier.adv.foundry_keeper.excavator": "Digging Machine",
+  "exile_frontier.adv.foundry_keeper.excavator.desc": "Steel sheet and a steel block make a Borehead Bearing. Fit Rock Cutting Wheels to it on a vehicle built with a Physics Assembler and drive into rock: it digs, and the driver earns Mining.",
+  "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.c0": "Place a borehead bearing",
+  "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.c1": "Place a rock cutting wheel",
+  "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.after": "After: The Gearwork Heart"
 }

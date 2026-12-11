@@ -3438,5 +3438,10 @@
   "exile_frontier.bestiary.glint_hunter.lore": "A tall pale stalker adapted to perpetual noon. Sunlight passes cleanly off its crystal ribs instead of burning it.",
   "exile_frontier.bestiary.glint_hunter.behaviour": "Hunts across open flats without burning at noon; drops raw prismium and prismium dust.",
   "exile_frontier.bestiary.mirror_raider.lore": "A winged shard-spirit drawn to focused sunbeams, swarming any mirror array raised in the Long Noon.",
-  "exile_frontier.bestiary.mirror_raider.behaviour": "Fliers that target optical lines and beam sinks; drops prismium dust and quartz."
+  "exile_frontier.bestiary.mirror_raider.behaviour": "Fliers that target optical lines and beam sinks; drops prismium dust and quartz.",
+  "exile_frontier.adv.foundry_keeper.excavator": "Digging Machine",
+  "exile_frontier.adv.foundry_keeper.excavator.desc": "Steel sheet and a steel block make a Borehead Bearing. Fit Rock Cutting Wheels to it on a vehicle built with a Physics Assembler and drive into rock: it digs, and the driver earns Mining.",
+  "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.c0": "Place a borehead bearing",
+  "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.c1": "Place a rock cutting wheel",
+  "betteradvancements.criterion.exile_frontier:foundry_keeper/excavator.after": "After: The Gearwork Heart"
 }
