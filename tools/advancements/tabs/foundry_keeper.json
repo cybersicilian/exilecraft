@@ -1055,6 +1055,30 @@
       "after": [
         "route_gatling"
       ]
+    },
+    "excavator": {
+      "pillar": "move",
+      "after": [
+        "gearwork_heart"
+      ],
+      "required": false,
+      "icon": "offroad:borehead_bearing",
+      "title": "Digging Machine",
+      "description": "Steel sheet and a steel block make a Borehead Bearing. Fit Rock Cutting Wheels to it on a vehicle built with a Physics Assembler and drive into rock: it digs, and the driver earns Mining.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "offroad:borehead_bearing",
+          "say": "Place a borehead bearing"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "offroad:rockcutting_wheel",
+          "say": "Place a rock cutting wheel"
+        }
+      ]
     }
   }
 }

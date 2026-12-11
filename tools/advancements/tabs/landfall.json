@@ -507,7 +507,7 @@
       "required": false,
       "icon": "horseman:copper_horn",
       "title": "In the Saddle",
-      "description": "Mount a horse; a wild one takes patience. A Copper Horn (a goat horn and 3 copper ingots) calls your horse back.",
+      "description": "Mount a horse; a wild one takes patience. Later a Copper Horn (a goat horn from the peaks and 3 copper ingots) calls your horse back.",
       "criteria": [
         {
           "kind": "raw",
@@ -526,11 +526,6 @@
             ]
           },
           "say": "Ride a horse"
-        },
-        {
-          "kind": "have",
-          "match": "horseman:copper_horn",
-          "say": "A copper horn"
         }
       ]
     },
@@ -1455,6 +1450,21 @@
       "parent": "route_wheel",
       "after": [
         "route_sow"
+      ]
+    },
+    "barrow": {
+      "pillar": "store",
+      "parent": "keep",
+      "required": false,
+      "icon": "exile_core:wheelbarrow",
+      "title": "Barrow and Cart",
+      "description": "At a carpentry bench: planks, sticks and a wheel make a wheelbarrow; add a chest, cordage and a second wheel for a hand cart. Its hold takes blocks; sneak-use a barrow at a stockpile to tip the load onto it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:wheelbarrow|astikorcartsredux:*_hand_cart",
+          "say": "A wheelbarrow or a hand cart"
+        }
       ]
     }
   }
