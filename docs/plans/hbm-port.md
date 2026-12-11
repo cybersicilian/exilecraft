@@ -99,7 +99,7 @@ systems (the RBMK, the fuel cycle, the nukes and their fallout, the missiles) is
 | 22 | Target designator, launch table | Missiles | aim at a far place | 8 | none | A map coordinate from the Ledger's map or a designator beam |
 | 23 | Nuclear and EMP warheads | Missiles | level ground; black out | 8 | none | Nuclear: a gun-type or implosion core in a missile. EMP: FE machines and wires in its radius stop for two minutes |
 | 24 | Anti-ballistic missile battery (`EntityMissileAntiBallistic`) | Missile defence | intercept | 8 | electricity | Guards an area against incoming missiles. Its sensor part is the pack's one radar (Create Things and Misc's) |
-| 25 | CIWS (`TurretHoward`) | Missile defence | intercept | 8 | electricity | The close-in last layer: shoots down missiles and shells that reach it. Turret rows for anything else stay MineTorio's |
+| 25 | ~~CIWS (`TurretHoward`)~~ | Missile defence | intercept | 7 | electricity | **Cut (2026-12-11, DESIGN-CALLS "Invasions system lane" 2):** Superb Warfare's H/PJ-11 CIWS (Act 7) is the close-in layer; the strategic missile's entity joins `superbwarfare:destroyable_projectile` so it shoots them down |
 | 26 | Missile silo; atomic test range; the crashed bomb | Places | defuse; salvage | 8 | none | Two structures built through [structures-from-models.md](../structures-from-models.md), rewritten into the Artificers' dead order. The silo holds a rusted launch pad. The test range is a crater with old contamination, so you see fallout before you make any. Its crashed bomb is defused for parts (Siegecraft, the Sapper's Bomb Squad) |
 
 **Materials that come with them** (real, by `#c:` tags; NTM's own copies are never registered): uranium and its
@@ -133,7 +133,7 @@ DESIGN-CALLS § "HBM slice 4"; element roads for thorium, beryllium and zirconiu
 | Satellites, Soyuz, Lambda rocket, sat dock | **cut** | CelesTech's space, Act 9 |
 | Teleporter, force field, mining laser, excavator | **cut** | Exile Portals; no wanted verb; Satiscraftory miners and Create drills |
 | SEDNA guns, grenades, tools with area abilities, power armour | **cut** | The gun contract (Iron's Arms, Create: Gunsmithing, Superb Warfare); Exile Core's thrown charges; Tinkers and FTB Ultimine. Power armour is Fallout's look, and armour is the gear family's |
-| Turrets other than the CIWS | **cut** | MineTorio's base defence; Superb Warfare |
+| Turrets, the CIWS included | **cut** | MineTorio's base defence; Superb Warfare (its CIWS is the close-in layer); Core turrets |
 | Charges, det cord, landmines | **cut** | Exile Core's charges; Superb Warfare's C4 and claymore |
 | N2 mine, custom nuke | **cut** | A non-nuclear huge blast is a number on dynamite; the custom nuke is a stat dial |
 | Missile tiers 0-4 (generic, strong, cluster, incendiary, buster, burst, inferno, rain, drill, MIRV, volcano, doomsday, decoy, stealth, micro) | **merge** into one airframe | Tiers are stat steps (rule 2). The conventional payloads are Superb Warfare's warheads (§ 2.3) |
@@ -292,7 +292,7 @@ The fallout layer block is cosmetic and inside the scorch ring only, and rain wa
 | Fired from | a vehicle or a launcher you crew (TOW at Act 5; the large anti-ground and anti-air at Act 9) | a fixed **launch pad**, assembled at the missile assembly |
 | Aimed at | what you can see: guided by line of sight or a lock | a **place**: a coordinate from the Ledger's map or a designator, far beyond sight |
 | Range | a few hundred blocks | set by fuel loaded, up to 4,000 blocks along a great circle of the globe (flight chunk-loads only the cell it is in) |
-| Countered by | flares, smoke, armour | the ABM battery and the CIWS |
+| Countered by | flares, smoke, armour | the ABM battery, then Superb Warfare's CIWS close in |
 | Verb | hit a target you see | **strike beyond sight** |
 
 **Distinct, so both stay:** a crew-served guided munition and a fixed ballistic strike on a coordinate are two
@@ -375,7 +375,7 @@ The riskiest unknowns come first: the contamination field everything writes to, 
 | 3 | **The RBMK.** Columns, shield, lid, console world panel, forming, Create boiler heater, meltdown into contamination, cooling tower, outgasser; `ReactorUpgrades` and Exile Core's adapter. Done when a formed RBMK drives a steam engine, an Oritech speed addon on its shield speeds its rods, and pulling every rod melts it down | [#2525](https://github.com/cybersicilian/exilecraft/issues/2525) |
 | 4 | **Close the cycle.** PUREX, spent fuel, plutonium-239 merged with Oritech's and ChemLib's, waste drums that spill; the Chicago Pile; the RTG; thorium, beryllium and zirconium roles. Done when spent RBMK fuel returns uranium and plutonium, and a pile breeds plutonium from natural uranium | [#2526](https://github.com/cybersicilian/exilecraft/issues/2526) |
 | 5 | **Nukes.** The crater engine with its tick budget and resume, fallout into the field, crater biomes, the `StrikeGuard` claims rules and `nukes.claims`, the gun-type bomb (Alex's Caves' bomb merged into it) and the implosion bomb, arming and siren; the hazmat prefab; vault and blast doors. Done when the benchmark in § 2.2 passes and a shielded home stands in a crater | [#2527](https://github.com/cybersicilian/exilecraft/issues/2527) |
-| 6 | **Strategic missiles and defence.** Missile assembly, launch pad, designator and launch table, great-circle flight, Superb Warfare warheads and motor, nuclear and EMP warheads; the ABM battery with the pack radar, and the CIWS. Done when a missile launched in a dev world lands 2,000 blocks away on a coordinate, and an ABM battery shoots one down | [#2528](https://github.com/cybersicilian/exilecraft/issues/2528) |
+| 6 | **Strategic missiles and defence.** Missile assembly, launch pad, designator and launch table, great-circle flight, Superb Warfare warheads and motor, nuclear and EMP warheads; the ABM battery with the pack radar, and the strategic missile in Superb Warfare's CIWS tag. Done when a missile launched in a dev world lands 2,000 blocks away on a coordinate, and an ABM battery shoots one down | [#2528](https://github.com/cybersicilian/exilecraft/issues/2528) |
 | 7 | **Places.** The missile silo and the atomic test range through the structures-from-models pipeline, the crashed bomb to defuse, Artificers lore. Done when both generate on the globe and the test range reads as contaminated | [#2529](https://github.com/cybersicilian/exilecraft/issues/2529) |
 | 8 | **The laser roads and Act 9.** SILEX on the laser grid (Act 8); the ICF; the thermonuclear excavation device. Done when an ICF fed by the laser grid makes electricity, and the device cuts a 112-radius crater within the budget | [#2530](https://github.com/cybersicilian/exilecraft/issues/2530) |
 

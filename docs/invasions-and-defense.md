@@ -256,7 +256,7 @@ Notes, one per row:
    water and menders are the answer; a burnt store goes through relief like a wildfire. Each invader killed leaves a
    cinder pitch; eight arrows round one make eight pitch arrows, the arrow turret's fire round (written, not compiled: #2980).
 6. **Storm Night.** Gale-riders (the Orrery's weather) dive at players in the open and above the treeline. Roofed
-   walks, the storm lens and archers answer them. **Written, not compiled (#2702):** `legends/invasions/storm_night.json`,
+   walks, archers and turrets set to fliers first answer them (the storm lens fitting was cut for the turret card's Fliers peg, #2981; whether Storm Night stays is #3325). **Written, not compiled (#2702):** `legends/invasions/storm_night.json`,
    three waves of fliers after `boss/gale_orrery`; `when: thunder` (now built) brings a thunderstorm over the town as
    it begins. The rider's dive is told (a stall, wings up, a shriek) and straight; it won't dive at anyone under a roof
    or a canopy, and turrets set to fliers first pick it. Each rider leaves 1 to 3 feathers for the arrows.
@@ -381,7 +381,7 @@ bands from that force (below).
 | Undermining | Rumble sacs | The **listening drum**: set near a wall, it hears digging within 24 blocks, points at it and gives a signal to ring the alarm (built, #1907) | |
 | Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox**, the iron-banded bound chest, which thieves pass by (built, #556) | |
 | Cinder Host | Cinder pitch (one an invader, #2980); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round (eight arrows round a cinder pitch; written, not compiled, #2980) | **The piglin prisoner**, a captive freed from the Host's train: sells Nether goods (quartz, soul sand, magma cream, nether wart, crying obsidian) for copper (written, not compiled: `exile/townsfolk/piglin_prisoner.json`, #2996) |
-| Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
+| Storm Night | Feathers (for the arrows that answer it) | The turret card's **Fliers** peg (the storm lens fitting was cut, #2981); keep or strike: #3325 | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
 | Smog Night | Soot (canon: carbon black for rubber and ink); eight from the Stackfed (built, #1166) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side (written, not compiled: `exile/townsfolk/hollowed_defector.json`, after the Wither in a town the Wallwright lives in; sells the illificers' gun fittings, #557) |
 | Starfall Muster | Spotter's glass (its drop waits on this roster, #557) | Fitted to the Command Post: mark a spot and every fire control in range shells it (written, not compiled, #2983) | |
@@ -456,7 +456,7 @@ The defence system is this table: one answer per threat, each something built in
 | From the water | A sea wall on the shore; Macaw's iron portcullis across the water gate | Act 4 |
 | Landers | A sea wall along the shore; a **harbour boom** (chains or buoys across the water) closes the shore behind it; coast guns on the open beaches | Act 4 |
 | Arsonists | Stone and tile roofs, water, menders; from Act 7 the CIWS shoots their fire down (Superb Warfare) | Act 5 |
-| Fliers | Roofed walks; the **storm lens**; archers | Act 5 |
+| Fliers | Roofed walks; turrets on the card's Fliers peg; archers | Act 5 |
 | Listeners | **Dampers** on machines; the alarm bell or a lure arrow at a killing ground | Act 6 |
 | Polluter-hunters | Scrubbers; turrets at the stacks | Act 7 |
 | Bombards | A sortie from the Command Post (Superb Warfare's vehicles, Act 9); counter-fire with the **spotter's glass** and mortars; the CIWS shoots shells down | Act 8 |
@@ -472,7 +472,7 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 | 2 | **Barbed coping** | | |
 | 3 | **Listening drum**, sandbags, dragon teeth, claymores, C4 | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
 | 4 | **Bound chest** (the strongbox), **harbour boom** | Frost spire, mortar, Type-63 rocket battery | |
-| 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell, TOW | |
+| 5 | Stone roofs | **Pitch arrows**, Grave bell, TOW | |
 | 6 | **Damper** | Lure arrow (Trapper) | |
 | 7 | Scrubbers | Storm coil, wireless resupply, H/PJ-11 CIWS | **The Hollowed defector** |
 | 8 | | **Spotter's glass**, Perch crystal | |
@@ -509,8 +509,9 @@ the lure bell and the gleaner's cowl; see `docs/progression/DESIGN-CALLS.md`, in
   Plundering perk has that name (docs/plans/tower-defence-deepening.md, call 4).
 
 Each of the three shows its how-to card, standing by it, the first time you look at it (#1885).
-- **Pitch arrows** and the **storm lens** (Act 5). An arrow that sets targets alight, and a turret fitting that picks
-  fliers first. Both go through the existing arrow launcher and `Turrets` rules. The pitch arrow is written, not
+- **Pitch arrows** (Act 5). An arrow that sets targets alight, through the existing arrow launcher and `Turrets`
+  rules. The storm lens, a turret fitting that picked fliers first, was cut (2026-12-11, #2981): the turret card's
+  Fliers peg does it. The pitch arrow is written, not
   compiled (#2980): `defense/PitchArrowItem`, an `ArrowItem` in `#minecraft:arrows` that leaves bow, dispenser or turret
   alight as a Flame bow's arrow does, so vanilla's arrow sets what it hits burning for 5 s.
 - **Damper** (Act 6, from hush husks). Machines within 4 blocks are silent to listeners.
@@ -554,7 +555,7 @@ the hurt, and a lost invasion sacks the town into relief (#555), where friends w
 | Piece | Owner | Issue |
 | --- | --- | --- |
 | Shared `RaidRole` with a goal per role; `when`, `target`, standard-bearer, `sacked` into relief, world spacing; heralds name roles | Exile Legends | #555 |
-| Barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
+| Barbed coping, strongbox, pitch arrows, damper, listening drum (the storm lens was cut, #2981) | Exile Core | #556, #2982 |
 | The alarm bell (built, #1922), spotter's glass and the weak points layer (built, #1908) | Exile Command | #556 |
 | Rosters 2 to 13 as data, the Wallwright and the defector (Frontier `exile/townsfolk/`); war banners are #1909's | Legends, Frontier | #557 (each roster waits on its mobs; Undermining, Gleaning, Wallwright and defector written) |
 | Leaders as barred minibosses: the `leader` block, the Wildfire and the Stackfed built; the elder and the Eclipse elite with their invasions | Legends | #1166 |

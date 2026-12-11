@@ -12517,3 +12517,21 @@ overrule any line on #2454, and only the config's defaults change.
    (`folded = VANISH`).
 3. **The ~27 drawn 16 px glyphs come with the next sprite batch**, not as a sheet of their own; the stand-in item icons
    serve until then.
+
+## Invasions system lane (2026-12-11)
+
+Defaults taken by the invasions lane (`docs/systems/invasions.md`) where the records already leaned one way.
+
+1. **The flier-picking turret fitting is cut (#2981).** The turret card's Fliers peg (`Turrets.Priority.FLIERS`, #1924)
+   already makes a turret shoot fliers first, which was the fitting's one verb; a fitting would do it a second way
+   (rule 1). Gale-riders call 2 above already said "no new fitting". This supersedes invasions call 5 ("storm lens: one
+   verb") and the "fliers are the storm lens's" line in warfare call 2. Storm Night's answer is roofs, archers and the
+   Fliers peg. Whether Storm Night stays at all is Ian's (#3325): #533 call 4 struck it, #2702 built it.
+2. **Missile defence beside the turrets (#2528): three layers, three verbs.** HBM's CIWS (`TurretHoward`) is cut: Superb
+   Warfare's H/PJ-11 CIWS (Act 7, warfare call 2) already shoots down whatever is in
+   `superbwarfare:destroyable_projectile`, so slice 6 adds the strategic missile's entity to that tag instead of
+   porting a second CIWS. The **ABM battery** stays (Act 8): radar-cued, it guards an area and meets a strategic missile
+   in flight, far out, which no turret reaches. The **Core turrets** stay the town's answer to mobs: aimed by the
+   turret card, fed from the ammo stores by haulers. Superb Warfare's towers stay the heavy, FE- or hand-loaded layer
+   that reads no ammo store (warfare.md, Known limits). Leaned by: warfare call 2 and hbm-port.md's own "turrets other
+   than the CIWS: cut".
