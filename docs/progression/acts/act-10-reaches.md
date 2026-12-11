@@ -4,8 +4,11 @@ Issue [#2286](https://github.com/cybersicilian/exilecraft/issues/2286), step 3 o
 ([../../plans/progression.md](../../plans/progression.md)). Ian sent the 29 Nov Reach cards back on #533 call 3
 ("rework, all of it": the themes, the signature verbs, the size of each Reach, and the names and feel;
 [design-calls-acts-5-10.md](../design-calls-acts-5-10.md)). This page is the redraft: one recommended shape, with the
-options beside it. **Nothing here is decided.** The decisions are posed as a numbered list on #2286; Ian's picks go
-into `design-calls-acts-5-10.md`, and only then are the ladder's Act 10 cells, #2284 and the build issues rewritten.
+options beside it. **Decided by default, 2026-12-11:** Ian's 2026-12-11 push for the whole progression roadmap
+(subagent lanes working toward 100%) took the recommended option on all ten decisions below, so the Reaches are built
+to this page now; the calls are logged in [../DESIGN-CALLS.md](../DESIGN-CALLS.md) § "Act 10's Reaches: the redraft's
+defaults" and `design-calls-acts-5-10.md` § call 3. Ian can still veto any of them; the build spec at the end of this
+page names what each veto would change.
 
 The old cards stay in [../../inspiration/2026-11-29-acts-5-onward.md](../../inspiration/2026-11-29-acts-5-onward.md)
 § "Act 10, the final act: the four Reaches" for comparison.
@@ -157,3 +160,74 @@ Each decision below is posed on #2286 with the recommended option marked.
 - The names were chosen to be the pack's own. A search for clashes with existing games was not done; Ian can veto any.
 - Whether Weather2 can hold a storm without a break in one dimension, and whether Core's climate can read a whole
   dimension as hot, are the two engine checks the first slices start with.
+
+## The build spec (2026-12-11, defaults taken)
+
+The recommended answers, 1a to 10a, made concrete. Every id below is either landed or has its issue.
+
+### The door: the rift stabilizer (#2378)
+
+`exile_frontier:rift_stabilizer`, a formed multiblock (`data/exile_frontier/exile/multiblocks/rift_stabilizer.json`,
+behaviour `reach/RiftStabilizer`). A 7 x 7 footing of industrial iron, four crying-obsidian anchor pillars four high
+at the corners of a 5 x 5 square, an iron lintel ring on top. The window (3 wide, 4 high, between the front pillars) is
+the rift's place: its cells match air or any block in `#exile_frontier:rifts`, and forming keeps them as they are.
+Parts: the **anchors** (crying obsidian, the eldritch-end palette's "holds a tear"), the **port** (the controller, the
+lintel's back middle: an Enderic Laser fills its beam charge, as the teleporter pad's) and the **plate** (the
+front-left foot).
+
+- **Which Reach.** The rift in the window says: a rift block leads to the Reach whose tag
+  `#exile_frontier:rifts/<reach>` holds it. Until the rift lands (#2377) there is no rift block, so a formed stabilizer stands ready and its
+  plate says "no rift to hold"; nothing else gates it.
+- **Holding it open** costs beam charge: each crossing pays a minute of one fully fed laser from the port's charge,
+  so a Reach door is a load on the Act 9 laser grid, not a free portal.
+- **Through.** A use on the plate sends the player to the Reach's landing; the return is the landing's lodestone
+  (`reach/ReachLanding`): a use on it sends you back to the stabilizer you came through. Bosses never go.
+- **Soft gate.** Nothing refuses: the stabilizer is the only door, and the Reaches open in any order.
+
+### The four Reaches as data
+
+Each is one dimension, one fixed biome, a flat generator (lean: one biome about 2,048 blocks across, held by
+`reach/ReachBounds`, which turns a player back at 1,024 blocks from the landing). Ids in `exile_frontier`:
+
+| Reach (title) | Dimension and biome | Type | Ground | Rule (built in its own issue) | Hazard |
+| --- | --- | --- | --- | --- | --- |
+| the Stillwork (Reach of the Hour) | `exile_frontier:stillwork` | no weather, fixed dusk (`fixed_time` 12500) | deepslate under polished blackstone and copper (stopped clockwork) | rotation only | none |
+| the Glassmelt (Reach of the Hearth) | `exile_frontier:glassmelt` | ultrawarm, fixed noon | basalt and magma under a crust of tinted glass | heat free, cooling the cost | the heat |
+| the Strikefields (Reach of the Word) | `exile_frontier:strikefields` | normal sky (Weather2 storms), fixed late afternoon | stone under oxidized copper country | current only from the sky | the strikes |
+| the Long Noon (Reach of the Way) | `exile_frontier:long_noon` | `fixed_time` 6000 (noon) | calcite and smooth quartz salt flat, Prismium ore in its crust | power only as light | none |
+
+Mobs (three a Reach), the keeper's halls, the rules and the hazards are each Reach's build issue; the bosses are
+already in the registry (`escapement`, `crucible_wyrm`, `arc_tyrant`, `prism_choir`) and their first kills drop the
+four keys (`key_of_motion`, `key_of_heat`, `key_of_current`, `key_of_light`, registered with the Cannon, #1962).
+
+### Prismium and the Starlit Lens (#2284)
+
+| Step | Id | How |
+| --- | --- | --- |
+| Prismium ore | `exile_frontier:prismium_ore` | In the Long Noon's crust only (its biome's one ore feature); a diamond pick |
+| Raw Prismium | `exile_frontier:raw_prismium` | The ore's drop |
+| Prismium (the alloy) | `exile_frontier:prismium_ingot` | Chemist's lab: 4 raw Prismium and a Pyrrhium dust at a roasting hearth that stands at **Starfire** heat (`needs: hearth, @heat/starfire`): only a closed ring of Pyrrhium coils (#448) gives it |
+| The Starlit Lens | `exile_frontier:starlit_lens` | AE2 inscriber, ground in a clean room (`#exile_core:clean_room_products`): Prismium in the middle, Tensium dust on top, Fulgurium dust below. Light, heat, motion and current in one build: the synthesis |
+
+The Cannon's crown taking the lens is the Cannon's (#1962).
+
+### The residents (#1074)
+
+Each is a found Iteration, seated once per world near the Reach's landing the first time a player arrives (the hall
+takes the seat once it exists), bound until the Reach's boss falls; talk then sets `rescued/<name>` and they go to the
+Wake Hall's lodge. `reach/ReachResidents` holds the table; the townsfolk files are `exile/townsfolk/<name>.json`.
+
+| Resident | Reach | Boss flag that frees them | Wares |
+| --- | --- | --- | --- |
+| the Horologist | the Stillwork | `boss/escapement` | Tensium dust |
+| the Glassblower | the Glassmelt | `boss/crucible_wyrm` | Pyrrhium dust |
+| the Lineman | the Strikefields | `boss/arc_tyrant` | Fulgurium dust |
+| the Lens-grinder | the Long Noon | `boss/prism_choir` | Prismium dust |
+
+Their repair verb waits on the Reach gear it would repair (each Reach's build issue).
+
+### Advancements (Act 10 tab, `hollow_star`)
+
+Optional nodes, each keyed on the content that landed: `rift_stabilizer` (form one), `reach_stillwork`,
+`reach_glassmelt`, `reach_strikefields`, `reach_long_noon` (enter each), `prismium` (hold Prismium), `reach_residents`
+(free a Reach resident). The route wiring is the parent's.

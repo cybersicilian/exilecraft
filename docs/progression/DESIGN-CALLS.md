@@ -12188,3 +12188,30 @@ on, depth, biome, ring; Exile Core's `SpecimenTable.parse`), so homes and finds 
 - **Rootless bites it too:** the grave holds once, then a night's sleep before the next death, so no flaw is free.
 - **Diegetic only:** a wisp of souls leaves a bed or anchor that won't take you; rooted earth breaking and souls where
   you rise. Open question for playtest (#3291): whether rising near a boss arena is too strong.
+
+## Act 10's Reaches: the redraft's defaults (2026-12-11, agent defaults, #2286, #2378, #1074, #2284)
+
+Ian's ten Reach decisions on #2286 were unanswered; his 2026-12-11 push for the whole roadmap took the recommended
+option on each, so the Reaches are built to [acts/act-10-reaches.md](acts/act-10-reaches.md) § The build spec. Ian can
+veto any; the spec says what each veto changes.
+
+1. **Four Reaches, one discipline each** (1a), framed as what each star kept (2a): the Stillwork (the hour, rotation),
+   the Glassmelt (the hearth, heat), the Strikefields (the word, current), the Long Noon (the way, light). Names 8a,
+   exotics keep their names (9a), bosses keep their fights without mid-bosses or citadels (7a).
+2. **The verb is the Reach's rule** (3a, 4a), soft: off-rule machines run at a quarter rate, never refused. Hazards
+   only where the rule is one (6a). Lean size (5a): one biome, three mobs, the keeper's hall. Strikefields first (10a).
+3. **Each Reach is a flat dimension of its own** (`exile_frontier:<reach>`), one fixed biome, bounded at 1,024 blocks
+   from its landing by code (`reach/ReachTravel`): no world border per dimension in vanilla, and a flat generator is
+   pure data. Options not taken: noise terrain (more look, much more data to tune); one dimension with four quarters.
+4. **The door is the rift stabilizer**, a formed multiblock that holds a rift open; it never makes a rift of its own,
+   so until the rift (#2377) lands the Reaches are reachable only by command. Which Reach a rift leads to is the rift
+   block's tag (`#exile_frontier:rifts/<reach>`), so the rift's own issue only fills four tags. A crossing costs a
+   minute of one laser from its port (the Act 9 laser grid, as the teleporter pad's). The way back is the lodestone
+   at the landing, not a second stabilizer: the Reach side has no grid to feed one.
+5. **Prismium needs Starfire heat as a hard need** (`needs: hearth, @heat/starfire` at the Chemist's lab), the one
+   recipe that needs a world condition rather than being sped by one: Starfire is Act 10's process (ages.md), and only
+   a closed ring of Pyrrhium coils gives it (#448). The Starlit Lens is ground on AE2's inscriber in a clean room
+   (Prismium, Tensium dust, Fulgurium dust): four disciplines in one build.
+6. **The residents are seated near the landing** the first time anyone lands, until the keeper's halls exist, and
+   freed by the Reach boss's flag (no mid-boss). Their wares are their Reach's exotic dust; their repair verb waits on
+   Reach gear.

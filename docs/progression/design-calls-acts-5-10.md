@@ -38,6 +38,8 @@ size of each Reach (biomes, ~8 mobs, citadel, mid-boss, boss, exotic, resident, 
 and the names and feel (Gearward, Kiln, Stormwire, Prism). No Reach is built before the redraft is approved (#2286).
 The Act 10 signature (the Starlit Lens, #2284) names Prismium and Pyrrhium, so it follows the redraft.
 
+**Defaults taken, 2026-12-11:** the redraft's recommended answers (1a to 10a on #2286) stand until Ian vetoes one; the build spec is [acts/act-10-reaches.md](acts/act-10-reaches.md) § The build spec and the calls are in DESIGN-CALLS.md § "Act 10's Reaches: the redraft's defaults".
+
 ## #533 call 4: struck as too extra
 
 - **Sky events**, except the Eclipse: no Storm nights (Act 5), no new sky-condition rosters. *Default:* Smog Night,
