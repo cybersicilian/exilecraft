@@ -231,6 +231,30 @@
           "say": "Dread nog"
         }
       ]
+    },
+    "great_cauldron": {
+      "parent": "bench",
+      "after": [
+        "exile_frontier:wither/root"
+      ],
+      "frame": "goal",
+      "icon": "exile_core:cauldron",
+      "title": "The great cauldron",
+      "description": "Wall an iron cauldron in brick over a campfire, hang a chain ladle from iron bars above it, and form it with a hammer: the apothecary's top tier, at Alchemy 65. It bottles three times the batch.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:great_cauldron",
+          "say": "Form the great cauldron"
+        },
+        {
+          "kind": "skill",
+          "skill": "alchemy",
+          "level": 65,
+          "say": "Alchemy 65"
+        }
+      ]
     }
   }
 }

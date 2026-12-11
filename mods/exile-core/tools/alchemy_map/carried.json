@@ -1103,6 +1103,190 @@
   },
   "tree_frog_slime": {
    "group": "Creature parts"
+  },
+  "vocal_resonance_fold": {
+   "group": "Creature parts",
+   "new": true
+  },
+  "catalytic_ignition_crop": {
+   "group": "Creature parts",
+   "new": true
+  },
+  "bedrock_core": {
+   "group": "Creature parts",
+   "new": true
+  },
+  "deepfreeze_gland": {
+   "group": "Creature parts",
+   "new": true
+  },
+  "rhyza_gleam_core": {
+   "group": "Creature parts",
+   "new": true
+  },
+  "vampire_fang": {
+   "group": "Creature parts",
+   "new": true
+  },
+  "porcelain_shard": {
+   "group": "Creature parts",
+   "new": true
+  },
+  "stormbloom": {
+   "group": "Water and air",
+   "new": true
+  },
+  "galeberries": {
+   "group": "Water and air",
+   "new": true
+  },
+  "siren_kelp": {
+   "group": "Water and air",
+   "new": true
+  },
+  "pearlrush": {
+   "group": "Water and air",
+   "new": true
+  },
+  "firework_star": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "celestial_crystal": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "spirit_bloom": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "ghost_fern": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "wispbell": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "nightsedge": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "prismheath": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "mirage_lily": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "ghostbriar": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "soulwick": {
+   "group": "Senses and light",
+   "new": true
+  },
+  "wolfsbane": {
+   "group": "Poisons",
+   "new": true
+  },
+  "mandrake": {
+   "group": "Poisons",
+   "new": true
+  },
+  "witchweed": {
+   "group": "Poisons",
+   "new": true
+  },
+  "duskthorn": {
+   "group": "Poisons",
+   "new": true
+  },
+  "sunfire_tomato": {
+   "group": "Fire and cold",
+   "new": true
+  },
+  "chillberries": {
+   "group": "Fire and cold",
+   "new": true
+  },
+  "snow_gentian": {
+   "group": "Fire and cold",
+   "new": true
+  },
+  "dunebell": {
+   "group": "Fire and cold",
+   "new": true
+  },
+  "rimebloom": {
+   "group": "Fire and cold",
+   "new": true
+  },
+  "brimstone_thistle": {
+   "group": "Fire and cold",
+   "new": true
+  },
+  "ashpetal": {
+   "group": "Fire and cold",
+   "new": true
+  },
+  "rabbage": {
+   "group": "Movement and the body",
+   "new": true
+  },
+  "four_oclock": {
+   "group": "Movement and the body",
+   "new": true
+  },
+  "weepwort": {
+   "group": "Movement and the body",
+   "new": true
+  },
+  "nightglory": {
+   "group": "Movement and the body",
+   "new": true
+  },
+  "hoarfrost_grass": {
+   "group": "Movement and the body",
+   "new": true
+  },
+  "christmas_rose": {
+   "group": "Movement and the body",
+   "new": true
+  },
+  "bird_of_paradise": {
+   "group": "Movement and the body",
+   "new": true
+  },
+  "dreamshroom": {
+   "group": "Mind and luck",
+   "new": true
+  },
+  "lotus": {
+   "group": "Mind and luck",
+   "new": true
+  },
+  "gildleaf": {
+   "group": "Mind and luck",
+   "new": true
+  },
+  "starwort": {
+   "group": "Mind and luck",
+   "new": true
+  },
+  "tree_resin": {
+   "group": "Earth and building",
+   "new": true
+  },
+  "ochrebloom": {
+   "group": "Earth and building",
+   "new": true
+  },
+  "blessed_salt": {
+   "group": "Other secondaries",
+   "new": true
   }
  }
 }

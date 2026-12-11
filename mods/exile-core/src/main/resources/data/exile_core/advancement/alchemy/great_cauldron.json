@@ -1,0 +1,55 @@
+{
+  "parent": "exile_core:alchemy/bench",
+  "display": {
+    "icon": {
+      "id": "exile_core:cauldron"
+    },
+    "title": {
+      "translate": "exile_core.adv.alchemy.great_cauldron"
+    },
+    "description": {
+      "translate": "exile_core.adv.alchemy.great_cauldron.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:formed",
+        "match": "exile_core:great_cauldron",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:skill",
+      "conditions": {
+        "skill": "alchemy",
+        "level": 65
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

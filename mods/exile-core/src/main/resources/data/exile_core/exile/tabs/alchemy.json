@@ -14,7 +14,8 @@
     "exile_core:alchemy/recipes",
     "exile_core:alchemy/storm",
     "exile_core:alchemy/catalyst",
-    "exile_core:alchemy/nog"
+    "exile_core:alchemy/nog",
+    "exile_core:alchemy/great_cauldron"
   ],
   "required": [
     "exile_core:alchemy/cauldron",
@@ -30,7 +31,8 @@
     "exile_core:alchemy/recipes",
     "exile_core:alchemy/storm",
     "exile_core:alchemy/catalyst",
-    "exile_core:alchemy/nog"
+    "exile_core:alchemy/nog",
+    "exile_core:alchemy/great_cauldron"
   ],
   "notes": {},
   "flags": {},
