@@ -12131,3 +12131,13 @@ Ian said yes to charge cells for guns and turrets (#1173). The musket turret fir
 a shot of charge each, and puts the cell back. **Act 7's beam-charged cell is cut:** a second cell filled only in a
 laser line would be a second item for one job (rule 1). Act 7's lasers feed the grid, and the grid fills the one
 cell at any charger.
+
+### One fish oil (#1650, 2026-12-11, agent default)
+
+Alex's fish oil merges into Wilder Nature's (rule 1), overruling the tightening pass's call #25 that kept both. Wilder
+Nature's keeps the job because the Clean Gut perk already yields it and it burns as a fuel; it takes over the bald
+eagle's taming through `#alexsmobs:bald_eagle_tameables`, so the eagle loses nothing. Alex's recipe (a bottle and
+four blobfish) is off: Wilder Nature's press makes two oil from any two fish, blobfish included, so the blobfish road
+stays. Container: Wilder Nature's press takes no bottle, so no glass bottle goes in or should come back. Not taken:
+making it lamp oil for the rushlight (a third verb on one item; file it if the lantern line wants one). The cooking-oil
+half of #1650 landed in fe3873ba.

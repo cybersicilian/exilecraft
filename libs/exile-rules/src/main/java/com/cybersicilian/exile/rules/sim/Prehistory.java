@@ -79,8 +79,12 @@ public final class Prehistory {
         }
     }
 
-    /** A line of the history: what happened, on which calendar day, how loud, where, and in which land. */
-    public record Line(long day, String kind, String text, int salience, LandSurvey.Spot at, String place) {
+    /**
+     * A line of the history: what happened, on which calendar day, how loud, where, in which land, and the site it
+     * happened at (empty when nowhere in particular), so a site's books can tell its lines (#1634).
+     */
+    public record Line(long day, String kind, String text, int salience, LandSurvey.Spot at, String place,
+                       Optional<SiteId> site) {
     }
 
     public static SimService.Spec spec(long seed, LandSurvey survey, List<People> peoples, Peoples names, Ages ages) {
@@ -151,7 +155,7 @@ public final class Prehistory {
                 if (e instanceof RealmEvent.SiteMade m) sites.put(m.site().id(), m.site());
                 annals.tell(e, ages.told()).ifPresent(text -> out.add(new Line(ages.day(reckoning, e.turn()), e.key().value(),
                         text, e.salience(), e.head().site().map(sites::get).map(survey::at).orElseGet(() -> survey.middle(e.where())),
-                        place(e.where()))));
+                        place(e.where()), e.head().site())));
             }
             return out;
         }

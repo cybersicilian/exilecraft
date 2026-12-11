@@ -33081,11 +33081,11 @@
   "ledger": {
    "rows": 25739,
    "byChange": {
-    "keep": 12601,
+    "keep": 12600,
     "loot": 548,
     "cut": 5582,
     "hide": 2562,
-    "merge": 1228,
+    "merge": 1229,
     "retag": 52,
     "recipe": 1713,
     "config": 95,
@@ -33165,8 +33165,8 @@
     },
     "0": {
      "hide": 1143,
-     "keep": 4023,
-     "merge": 475,
+     "keep": 4022,
+     "merge": 476,
      "hook": 19,
      "loot": 53,
      "config": 31,

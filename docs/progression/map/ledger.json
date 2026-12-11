@@ -8943,7 +8943,7 @@
 ["fauna","exile_scp:power_leech_spawn_egg","Power Leech Spawn Egg","item",0,"Creative only","hide","","","",""],
 ["fauna","exile_scp:gem_crab_spawn_egg","Gem Crab Spawn Egg","item",0,"Creative only","hide","","","",""],
 ["fauna","teallib:mannequin","Mannequin","item",0,"No recipe: Teal Lib's (Spawn's library) test mannequin","hide","","","",""],
-["fauna","alexsmobs:fish_oil","Fish Oil","item",0,"A glass bottle and four blobfish, in the grid","keep","","","",""],
+["fauna","alexsmobs:fish_oil","Fish Oil","item",0,"Merged into wildernature:fish_oil","merge","","","","wildernature:fish_oil"],
 ["fauna","alexsmobs:ancient_dart","Ancient Dart","item",3,"Jungle temple chests and dispensers","keep","","","",""],
 ["fauna","alexsmobs:mungal_spores","Mungal Spores","item",3,"A Mungus sheds them (Foxfire Hollows)","keep","","","",""],
 ["fauna","alexsmobs:potted_flutter","Potted Flutter","item",3,"A flower pot used on a flutter","keep","","","",""],

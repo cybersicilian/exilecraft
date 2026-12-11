@@ -2894,6 +2894,10 @@
       "required": false
     },
     {
+      "id": "alexsmobs:fish_oil",
+      "required": false
+    },
+    {
       "id": "alexsmobs:flying_fish_boots",
       "required": false
     },
