@@ -8,20 +8,10 @@
     "name": "The Star Brought Home",
     "summary": "The pack is complete when the Hollow Star falls. Its fall closes the world: the Cannon's rift shuts, every open rift seals into a scar and none opens again, the broken sky mends with the carried stars set in it as new lights, the Draw goes silent, the Ledger writes its last page with the party's names, and the ending scene and credits play. The world stays yours to live in; Afterlight and the Recurrence stay optional.",
     "why": "It uses what is already designed (the Hollow Star's ending row, the Ledger's last page, the rifts' escalation run backwards) and every change is something the player sees in the world, not text on screen."
-   },
-   {
-    "key": "B",
-    "name": "Homecoming",
-    "summary": "After the Hollow Star falls, the party carries its heart back to the Wake Hall and seats it in the empty twelfth pod. The pod closes, the hall's bell rings once across the world, and the credits roll. Completion is the seating, not the kill.",
-    "why": "A quieter close that returns to Act 0's room. It adds one journey and one block, and it lets a group finish together on their own time."
-   },
-   {
-    "key": "C",
-    "name": "Afterlight is the end",
-    "summary": "The Hollow Star ends the main story, but the pack is complete only when the Archon falls in the emptied Dark Realm after the three Echoes.",
-    "why": "The longest road. It makes the post-finale tier required, and the Echoes and the Archon are still unbuilt (slice 2s open), so it pushes the finish line well out."
    }
-  ]
+  ],
+  "chosen": "A",
+  "picked": "Ian, 2026-12-11 (#3226)"
  },
  "steps": [
   {
@@ -380,13 +370,13 @@
    "boss": false,
    "title": "End goal: the Hollow Star falls, the world closes",
    "after": "exile_frontier:hollow_star/hollow_star",
-   "status": "call",
+   "status": "planned",
    "issues": [
     3226,
     2296,
     3200
    ],
-   "description": "Option A: on the kill the Cannon's rift shuts, every rift seals to a scar and none opens again, the Draw goes silent. Needs Ian's pick of the end goal.",
+   "description": "Option A: on the kill the Cannon's rift shuts, every rift seals to a scar and none opens again, the Draw goes silent.",
    "commands": [
     "function exile_stage:act/10",
     "summon exile_frontier:hollow_star ~10 ~ ~"
@@ -511,15 +501,6 @@
     2284,
     2378,
     1074
-   ]
-  },
-  {
-   "title": "Pick the end goal (A, B or C)",
-   "why": "The Hollow Star's ending row exists, but nothing defines 'completed'. Option A needs the world-heal, the Ledger's last page and the credits scene.",
-   "issues": [
-    3226,
-    2296,
-    1257
    ]
   },
   {

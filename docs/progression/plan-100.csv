@@ -28,7 +28,7 @@ Act,Act 10 The Reaches and the Cannon,40,Other thread,Arc Tyrant boss build,#310
 Act,Act 10 The Reaches and the Cannon,40,Other thread,Prism Choir boss build,
 Act,Act 10 The Reaches and the Cannon,40,Other thread,"Hollow Star: hitboxes, arena, phase 3 dark, gear, motes, sky; Landing approach (spine 'new' way)",#3200
 Act,Act 10 The Reaches and the Cannon,40,Other thread,"Hollow Star boss and finale (model, animation, AI, arena, loot)",#2296
-Act,Act 11 The ending,15,Your call,"Pick the end goal: A Star Brought Home (recommended), B Homecoming, or C Afterlight; record in DESIGN-CALLS",#3226
+Act,Act 11 The ending,15,Your call,"DONE Ian 2026-12-11: A, the Star Brought Home. Pick the end goal: A Star Brought Home (recommended), B Homecoming, or C Afterlight; record in DESIGN-CALLS",#3226
 Act,Act 11 The ending,15,Other thread,After pick: drop unchosen options from tools/stages/extras.json and open one issue per ending piece,#3226
 Act,Act 11 The ending,15,Antigravity,Ledger last page with party names,
 Act,Act 11 The ending,15,Antigravity,Starforge transfer (lift a trophy modifier between archetypes),#2987
@@ -69,7 +69,7 @@ Act,Act 7 Silicon Age,55,Claude lane,"Clean room as its own node, split from the
 Act,Act 7 Silicon Age,55,Art (after Dec 15),Latex works formed model art,#2727
 Act,Act 7 Silicon Age,55,Other thread,"Wither rework (model, animation, AI, arena, loot)",#2293
 Act,Act 7 Silicon Age,55,Other thread,Hundredcar burrowing train worm (Act 7 side boss),#3078
-Act,Act 8 Void Age,55,Your call,"Sealed Gate guardian: Ian picks (a) new boss, (b) keep Wither, (c) door lock; spine 'new' way waits on it",#2849
+Act,Act 8 Void Age,55,Your call,"DONE Ian 2026-12-11: keep the Wither. Sealed Gate guardian: Ian picks (a) new boss, (b) keep Wither, (c) door lock; spine 'new' way waits on it",#2849
 Act,Act 8 Void Age,55,Antigravity,"Starwake: alien counter-biome spreading from craters, beats the Dissonance, GameTest",#2288
 Act,Act 8 Void Age,55,Antigravity,Starborn mob variant trait,#2182
 Act,Act 8 Void Age,55,Antigravity,"Give Osmium, Draconium, Radon, Depleted uranium, Thorium, Beryllium, Zirconium a ladder job",
@@ -145,7 +145,7 @@ Boss,The Echoes (Afterlight),30,Other thread,"Rest of slice 2, then Dissonant th
 Boss,The Echoes (Afterlight),30,Other thread,Afterlight tier gating and Recurrence,#182
 Boss,The Echoes (Afterlight),30,Other thread,Finisher clips (Lane B),#3148
 Boss,The Echoes (Afterlight),30,Your build,Compile and play,#3091
-Boss,The Ender Dragon (Act 8),3,Your call,Sealed Gate guardian: who guards the End portal,#2849
+Boss,The Ender Dragon (Act 8),3,Your call,DONE Ian 2026-12-11: keep the Wither. Sealed Gate guardian: who guards the End portal,#2849
 Boss,The Ender Dragon (Act 8),3,Other thread,"Route spike, Seal harness model, Tether winch, Sky Breaks, Seal Shard loot starting the Second Starfall",#2295
 Boss,The Foundry Keeper (Act 4),55,Your call,Composed cold-hall music cue for the Keeper's Hall,#2857
 Boss,The Foundry Keeper (Act 4),55,Other thread,Self-collision in planted gait clips (127 pairs),#2961
@@ -379,7 +379,7 @@ System,Ponder (the pack's way of showing),55,Antigravity,Scenes for the skills n
 System,Ponder (the pack's way of showing),55,Antigravity,"Scenes for remaining how-to cards: storage, defence, town, frontier",#3239
 System,Ponder (the pack's way of showing),55,Antigravity,DONE 868c4653 Rerun gen_form_ponder and gen_room_ponder for 12-11 rooms and frames (74/74 rooms; checks in CI),
 System,Ponder (the pack's way of showing),55,Your build,"Boot-check the Ponder scenes: frames, rooms and six process cards",#3230
-System,"Power, factories, Create, wiring and research",48,Your call,"DONE Ian 2026-12-11: roles set by his 12-01 and 12-05 calls; MineTorio logistic chests cut for Create depots",#2369
+System,"Power, factories, Create, wiring and research",48,Your call,DONE Ian 2026-12-11: roles set by his 12-01 and 12-05 calls; MineTorio logistic chests cut for Create depots,#2369
 System,"Power, factories, Create, wiring and research",48,Your call,DONE Ian 2026-12-11: build HBM slices 5-8 (agents),#2527
 System,"Power, factories, Create, wiring and research",48,Antigravity,Fix the Manifold and other failing unit tests so buildMods runs without -x test,#3213
 System,"Power, factories, Create, wiring and research",48,Antigravity,"Research: kit sprites, Ledger research page, unload stop, big final batch (#3255-#3258)",#3256
@@ -392,7 +392,7 @@ System,Pressing (compressed goods as automation),55,Antigravity,"Ledger rows for
 System,Pressing (compressed goods as automation),55,Antigravity,"Rerun pressing.py for mods added since (Draconic, Avaritia, Terramity)",#3229
 System,Pressing (compressed goods as automation),55,Your build,Boot: press a block in a basin at each tier; grids gone in JEI,#3229
 System,"Progression machinery (acts, route, gates, advancements)",62,Your call,"DONE Ian 2026-12-11: ""up to 5 materials per act, 3 sidegrades at most, a progression of 3 material types""",#2482
-System,"Progression machinery (acts, route, gates, advancements)",62,Your call,Define when the pack is complete (end goal),#3226
+System,"Progression machinery (acts, route, gates, advancements)",62,Your call,"DONE Ian 2026-12-11: A, the Star Brought Home. Define when the pack is complete (end goal)",#3226
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,"Close the Act 1-9 open cells in #2291's order (check_ladder.py, pacing.py)",#2291
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Regenerate ledger outputs for the 12-08/09 mods on a full index,#3070
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Add real hint triggers for the remaining approximated nodes,#907

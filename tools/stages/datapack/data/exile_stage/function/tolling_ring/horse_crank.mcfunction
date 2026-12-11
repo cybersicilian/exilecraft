@@ -9,5 +9,4 @@ exile trial skill all 5
 give @s create:andesite_alloy 1
 give @s create:water_wheel 1
 give @s create:millstone 1
-give @s horseman:copper_horn 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Horsepower"}]

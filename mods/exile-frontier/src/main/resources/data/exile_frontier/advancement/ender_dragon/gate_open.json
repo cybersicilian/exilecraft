@@ -1,0 +1,60 @@
+{
+  "parent": "exile_frontier:ender_dragon/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_portal_frame"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.gate_open"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.gate_open.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "minecraft:end_portal_frame"
+              },
+              "structures": "exile_wilderness:sealed_gate"
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:ender_eye"
+            }
+          }
+        ]
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/stronghold",
+          "exile_frontier:wither/wither_falls"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

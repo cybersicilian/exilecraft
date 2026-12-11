@@ -13127,3 +13127,16 @@ Ian's call in #2969 was "CelesTech". These are defaults under README rule 10, an
    server `AnimationPlayer` (BedrockRig) both interpolate plain keyframes linearly, so poses are unchanged within
    those tolerances. Applied to the 56 files `bosses.py` writes (43.5 MB to 20.2 MB). Run it on a dense bake only:
    thinning a thinned file again can drift past the tolerance.
+
+## The end goal and the Sealed Gate (2026-12-11, #3226, #2849, Ian)
+
+- **End goal: A, the Star Brought Home** (Ian, dashboard, 2026-12-11 21:37). The pack is complete when the Hollow Star
+  falls: the Cannon's rift shuts, every rift seals to a scar and none opens again, the sky mends with the carried stars,
+  the Draw goes silent, the Ledger writes its last page with the party's names, and the ending scene and credits play.
+  Afterlight and the Recurrence stay optional. B (Homecoming) and C (Afterlight as the end) are dropped. The ending's
+  pieces (world heal, last page, credits) belong to the Hollow Star thread.
+- **Sealed Gate: keep the Wither** (Ian, same time; #2849 option b). No gate-guardian boss: the Wither's death
+  (`killed/minecraft:wither`) is the lock on every Sealed Gate, as `SealedGateLock` already does while
+  `#exile_frontier:sealed_gate_guardians` is empty, and the tag stays empty. On the core route Act 8's step "Pass the
+  Sealed Gate" is the node `exile_frontier:ender_dragon/gate_open`: an eye set in a frame inside the gate, after the
+  Wither has fallen. The Wither rework itself stays with the bosses thread.

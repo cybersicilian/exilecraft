@@ -15,6 +15,7 @@
     "exile_frontier:ender_dragon/cannon_interface",
     "exile_frontier:ender_dragon/eyes",
     "exile_frontier:ender_dragon/stronghold",
+    "exile_frontier:ender_dragon/gate_open",
     "exile_frontier:ender_dragon/the_end",
     "exile_frontier:ender_dragon/shipyard",
     "exile_frontier:ender_dragon/reactor",
@@ -31,6 +32,10 @@
     "exile_frontier:ender_dragon/receiver",
     "exile_frontier:ender_dragon/dragon_scale",
     "exile_frontier:ender_dragon/gas_centrifuge",
+    "exile_frontier:ender_dragon/draconium",
+    "exile_frontier:ender_dragon/fusion",
+    "exile_frontier:ender_dragon/energy_core",
+    "exile_frontier:ender_dragon/singularity",
     "exile_frontier:ender_dragon/route_star",
     "exile_frontier:ender_dragon/route_beacon",
     "exile_frontier:ender_dragon/route_starsteel",
@@ -54,11 +59,7 @@
     "exile_frontier:ender_dragon/route_gate",
     "exile_frontier:ender_dragon/route_end",
     "exile_frontier:ender_dragon/route_dragon",
-    "exile_frontier:ender_dragon/route_eclipse",
-    "exile_frontier:ender_dragon/draconium",
-    "exile_frontier:ender_dragon/fusion",
-    "exile_frontier:ender_dragon/energy_core",
-    "exile_frontier:ender_dragon/singularity"
+    "exile_frontier:ender_dragon/route_eclipse"
   ],
   "required": [
     "exile_frontier:ender_dragon/autocraft",

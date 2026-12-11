@@ -2457,6 +2457,54 @@
    ]
   },
   {
+   "id": "exile_core:alchemy/great_cauldron",
+   "tab": "alchemy",
+   "tabTitle": "Alchemy",
+   "node": "great_cauldron",
+   "act": 7,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The great cauldron",
+   "description": "Wall an iron cauldron in brick over a campfire, hang a chain ladle from iron bars above it, and form it with a hammer: the apothecary's top tier, at Alchemy 65. It bottles three times the batch.",
+   "pillar": "",
+   "criteria": [
+    "Form the great cauldron",
+    "Alchemy 65"
+   ],
+   "parent": "exile_core:alchemy/bench",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:alchemy/great_cauldron",
+   "commands": [
+    "# The great cauldron (exile_core:alchemy/great_cauldron), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s until exile_core:alchemy/bench",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "exile trial skill alchemy 64",
+    "give @s exile_core:alchemy_bench 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The great cauldron\"}]"
+   ]
+  },
+  {
    "id": "exile_core:apiary/wild_bee",
    "tab": "apiary",
    "tabTitle": "The Apiary",
@@ -3274,7 +3322,7 @@
    "description": "Place a Salepoint at your door. The town buys from it while you're away.",
    "pillar": "",
    "criteria": [
-    "Place a salepoint"
+    "Sell something from a Salepoint"
    ],
    "parent": "exile_commons:commons/town",
    "after": [
@@ -3366,7 +3414,6 @@
     "advancement grant @s until exile_commons:commons/shop",
     "advancement grant @s until exile_frontier:slag_regent/root",
     "exile trial skill all 30",
-    "give @s numismatics:salepoint 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Towns by rail\"}]"
    ]
   },
@@ -3489,7 +3536,6 @@
     "advancement grant @s until exile_commons:commons/shop",
     "advancement grant @s until exile_frontier:shards_and_steam/root",
     "exile trial skill all 10",
-    "give @s numismatics:salepoint 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A bank terminal\"}]"
    ]
   },
@@ -5407,6 +5453,55 @@
     "give @s minecraft:nether_star 1",
     "give @s minecraft:ender_eye 12",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The stronghold\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/gate_open",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "gate_open",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Gate Unsealed",
+   "description": "The Wither's fall unseals every Sealed Gate. Until then the frames refuse eyes. After it, set an eye of ender in a frame of the gate's vault.",
+   "pillar": "fight",
+   "criteria": [
+    "An eye set in the unsealed gate"
+   ],
+   "parent": "exile_frontier:ender_dragon/root",
+   "after": [
+    "exile_frontier:ender_dragon/stronghold",
+    "exile_frontier:wither/wither_falls"
+   ],
+   "stage": "/function exile_stage:ender_dragon/gate_open",
+   "commands": [
+    "# The Gate Unsealed (exile_frontier:ender_dragon/gate_open), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/stronghold",
+    "advancement grant @s until exile_frontier:wither/wither_falls",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Gate Unsealed\"}]"
    ]
   },
   {
@@ -10006,6 +10101,47 @@
    ]
   },
   {
+   "id": "exile_frontier:foundry_keeper/superheat_press",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "superheat_press",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Superheated Press",
+   "description": "Gems and crystals sinter into a block only on a superheated basin: feed the blaze burner under it a blaze cake, then press nine diamonds or emeralds.",
+   "pillar": "make",
+   "criteria": [
+    "A diamond or emerald block"
+   ],
+   "parent": "exile_frontier:foundry_keeper/root",
+   "after": [
+    "exile_frontier:tolling_ring/press_goods"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/superheat_press",
+   "commands": [
+    "# Superheated Press (exile_frontier:foundry_keeper/superheat_press), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:tolling_ring/press_goods",
+    "exile trial skill all 22",
+    "give @s minecraft:hay_block 1",
+    "give @s minecraft:redstone_block 1",
+    "give @s minecraft:iron_block 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Superheated Press\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:foundry_keeper/packager",
    "tab": "foundry_keeper",
    "tabTitle": "The Foundry Keeper",
@@ -11192,6 +11328,46 @@
     "advancement grant @s until exile_frontier:foundry_keeper/sealed_door",
     "exile trial skill all 22",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Keeper Wakes\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/excavator",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "excavator",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Digging Machine",
+   "description": "Steel sheet and a steel block make a Borehead Bearing. Fit Rock Cutting Wheels to it on a vehicle built with a Physics Assembler and drive into rock: it digs, and the driver earns Mining.",
+   "pillar": "move",
+   "criteria": [
+    "Place a borehead bearing",
+    "Place a rock cutting wheel"
+   ],
+   "parent": "exile_frontier:foundry_keeper/root",
+   "after": [
+    "exile_frontier:foundry_keeper/gearwork_heart"
+   ],
+   "stage": "/function exile_stage:foundry_keeper/excavator",
+   "commands": [
+    "# Digging Machine (exile_frontier:foundry_keeper/excavator), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/gearwork_heart",
+    "exile trial skill all 22",
+    "give @s exile_frontier:gearwork_heart 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Digging Machine\"}]"
    ]
   },
   {
@@ -13536,7 +13712,7 @@
    "hidden": false,
    "title": "Hold the tear open",
    "description": "Build a rift stabilizer round a rift: a 7x7 iron footing, four crying-obsidian anchors round a window, an iron lintel with a laser port, struck with any hammer. Feed it a laser and use its plate to step through.",
-   "pillar": "build",
+   "pillar": "move",
    "criteria": [
     "Use a formed rift stabilizer"
    ],
@@ -13570,6 +13746,58 @@
     "advancement grant @s only exile_frontier:hollow_star/root",
     "exile trial skill all 75",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Hold the tear open\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/reach_foci",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "reach_foci",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Reach Foci",
+   "description": "Assemble a Reach focus crystal on the enchanting apparatus from a Reach exotic and its tech part: Tensium (evocation), Pyrrhium (fire), Fulgurium (lightning) or Prismium (holy).",
+   "pillar": "magic",
+   "criteria": [
+    "A Reach focus crystal"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/rift_stabilizer"
+   ],
+   "stage": "/function exile_stage:hollow_star/reach_foci",
+   "commands": [
+    "# Reach Foci (exile_frontier:hollow_star/reach_foci), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/rift_stabilizer",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Reach Foci\"}]"
    ]
   },
   {
@@ -15360,6 +15588,166 @@
    ]
   },
   {
+   "id": "exile_core:kitchen/cooks_table",
+   "tab": "kitchen",
+   "tabTitle": "The Kitchen",
+   "node": "cooks_table",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Cook's Table",
+   "description": "Set a Cook's Table among your stove, counters and storage. It reads the kitchen touching it and works its dishes there.",
+   "pillar": "",
+   "criteria": [
+    "Place a Cook's Table"
+   ],
+   "parent": "exile_core:kitchen/root",
+   "after": [],
+   "stage": "/function exile_stage:kitchen/cooks_table",
+   "commands": [
+    "# The Cook's Table (exile_core:kitchen/cooks_table), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:landfall/table",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Cook's Table\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:kitchen/larder",
+   "tab": "kitchen",
+   "tabTitle": "The Kitchen",
+   "node": "larder",
+   "act": 0,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The larder",
+   "description": "Hang a salted cut on a larder in a cool room and take it down cured after three cool days. Cured meat keeps eight times as long and needs no fire.",
+   "pillar": "",
+   "criteria": [
+    "Cure a cut on a larder"
+   ],
+   "parent": "exile_core:kitchen/root",
+   "after": [],
+   "stage": "/function exile_stage:kitchen/larder",
+   "commands": [
+    "# The larder (exile_core:kitchen/larder), act 0",
+    "gamemode survival @s",
+    "advancement grant @s until exile_core:landfall/table",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The larder\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:kitchen/pickling",
+   "tab": "kitchen",
+   "tabTitle": "The Kitchen",
+   "node": "pickling",
+   "act": 1,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Pickling",
+   "description": "Pour vinegar into an empty crock, fill it with produce and lid it. Three days later the batch comes out pickled: it keeps six times as long, safe raw.",
+   "pillar": "",
+   "criteria": [
+    "Take a pickled batch from a crock"
+   ],
+   "parent": "exile_core:kitchen/larder",
+   "after": [
+    "exile_frontier:tolling_ring/root"
+   ],
+   "stage": "/function exile_stage:kitchen/pickling",
+   "commands": [
+    "# Pickling (exile_core:kitchen/pickling), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/table",
+    "advancement grant @s until exile_core:kitchen/larder",
+    "advancement grant @s until exile_frontier:tolling_ring/root",
+    "exile trial skill all 5",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Pickling\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:kitchen/curing_chamber",
+   "tab": "kitchen",
+   "tabTitle": "The Kitchen",
+   "node": "curing_chamber",
+   "act": 2,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The curing chamber",
+   "description": "Wall a 5 by 5 room, hang nine chains from its ceiling and strike the ridge beam with a hammer. Every chain cures four cuts, as a larder's hooks do.",
+   "pillar": "",
+   "criteria": [
+    "Form a curing chamber"
+   ],
+   "parent": "exile_core:kitchen/larder",
+   "after": [
+    "exile_frontier:shards_and_steam/root"
+   ],
+   "stage": "/function exile_stage:kitchen/curing_chamber",
+   "commands": [
+    "# The curing chamber (exile_core:kitchen/curing_chamber), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_core:landfall/table",
+    "advancement grant @s until exile_core:kitchen/larder",
+    "advancement grant @s until exile_frontier:shards_and_steam/root",
+    "exile trial skill all 10",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The curing chamber\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:kitchen/grain_silo",
+   "tab": "kitchen",
+   "tabTitle": "The Kitchen",
+   "node": "grain_silo",
+   "act": 2,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The grain silo",
+   "description": "Build a round silo and strike it with a hammer to form it. It holds one grain in bulk, sealed from rot.",
+   "pillar": "",
+   "criteria": [
+    "Form a grain silo"
+   ],
+   "parent": "exile_core:kitchen/cooks_table",
+   "after": [
+    "exile_frontier:shards_and_steam/root"
+   ],
+   "stage": "/function exile_stage:kitchen/grain_silo",
+   "commands": [
+    "# The grain silo (exile_core:kitchen/grain_silo), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_core:landfall/table",
+    "advancement grant @s until exile_core:kitchen/cooks_table",
+    "advancement grant @s until exile_frontier:shards_and_steam/root",
+    "exile trial skill all 10",
+    "give @s exile_core:cooks_table 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The grain silo\"}]"
+   ]
+  },
+  {
    "id": "exile_core:landfall/awake",
    "tab": "landfall",
    "tabTitle": "Landfall",
@@ -16064,11 +16452,10 @@
    "exists": false,
    "hidden": true,
    "title": "In the Saddle",
-   "description": "Mount a horse; a wild one takes patience. A Copper Horn (a goat horn and 3 copper ingots) calls your horse back.",
+   "description": "Mount a horse; a wild one takes patience. Later a Copper Horn (a goat horn from the peaks and 3 copper ingots) calls your horse back.",
    "pillar": "move",
    "criteria": [
-    "Ride a horse",
-    "A copper horn"
+    "Ride a horse"
    ],
    "parent": "exile_core:landfall/copper",
    "after": [],
@@ -16867,6 +17254,36 @@
     "advancement grant @s until exile_core:landfall/hands",
     "exile trial skill all 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ore Samples\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/barrow",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "barrow",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Barrow and Cart",
+   "description": "At a carpentry bench: planks, sticks and a wheel make a wheelbarrow; add a chest, cordage and a second wheel for a hand cart. Its hold takes blocks; sneak-use a barrow at a stockpile to tip the load onto it.",
+   "pillar": "store",
+   "criteria": [
+    "A wheelbarrow or a hand cart"
+   ],
+   "parent": "exile_core:landfall/keep",
+   "after": [],
+   "stage": "/function exile_stage:landfall/barrow",
+   "commands": [
+    "# Barrow and Cart (exile_core:landfall/barrow), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/keep",
+    "exile trial skill all 1",
+    "give @s exile_core:basket 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Barrow and Cart\"}]"
    ]
   },
   {
@@ -18054,6 +18471,40 @@
     "give @s exile_frontier:bellbronze_ingot 1",
     "give @s exile_frontier:tuned_core 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Lead and Silver\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:shards_and_steam/haunt_lantern",
+   "tab": "shards_and_steam",
+   "tabTitle": "Shards and Steam",
+   "node": "haunt_lantern",
+   "act": 2,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Haunt Lantern",
+   "description": "Frame a soul lantern in silver and glass at the Survey Desk (Exploration 10). Set it at a cleared delve's threshold to rekindle the place deeper each run, and socket up to three carved omens into its frame.",
+   "pillar": "explore",
+   "criteria": [
+    "A Haunt Lantern"
+   ],
+   "parent": "exile_frontier:shards_and_steam/grey_metals",
+   "after": [],
+   "stage": "/function exile_stage:shards_and_steam/haunt_lantern",
+   "commands": [
+    "# Haunt Lantern (exile_frontier:shards_and_steam/haunt_lantern), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s only exile_frontier:shards_and_steam/root",
+    "advancement grant @s until exile_frontier:shards_and_steam/grey_metals",
+    "exile trial skill all 10",
+    "give @s chemlib:lead_ingot 1",
+    "give @s chemlib:silver_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Haunt Lantern\"}]"
    ]
   },
   {
@@ -21848,7 +22299,7 @@
    "exists": false,
    "hidden": false,
    "title": "Mechanical Press",
-   "description": "A shaft, an andesite casing and a block of iron, stacked. Turn it from your water wheel and it presses ingots on a depot or basin below into sheets.",
+   "description": "A shaft, an andesite casing and three iron ingots, stacked. Turn it from your water wheel and it presses ingots on a depot below into sheets, and packs goods in a basin below into blocks.",
    "pillar": "make",
    "criteria": [
     "Place a mechanical press"
@@ -21872,6 +22323,39 @@
    ]
   },
   {
+   "id": "exile_frontier:tolling_ring/press_goods",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "press_goods",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Pressed Goods",
+   "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
+   "pillar": "make",
+   "criteria": [
+    "A cold-pressed block (hay, coal)",
+    "A wet-pressed block (redstone)",
+    "A hot-pressed block (iron, copper)"
+   ],
+   "parent": "exile_frontier:tolling_ring/press",
+   "after": [],
+   "stage": "/function exile_stage:tolling_ring/press_goods",
+   "commands": [
+    "# Pressed Goods (exile_frontier:tolling_ring/press_goods), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/press",
+    "exile trial skill all 5",
+    "give @s create:mechanical_press 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Pressed Goods\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:tolling_ring/brass",
    "tab": "tolling_ring",
    "tabTitle": "The Tolling Ring",
@@ -21883,7 +22367,7 @@
    "exists": false,
    "hidden": false,
    "title": "Brass",
-   "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc ingot make 3 brass. Zinc ore lies at y -16 to 64.",
+   "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a pressed coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc make 3 brass. Zinc ore lies at y -16 to 64.",
    "pillar": "make",
    "criteria": [
     "Place a blaze burner",
@@ -22192,7 +22676,6 @@
     "give @s create:andesite_alloy 1",
     "give @s create:water_wheel 1",
     "give @s create:millstone 1",
-    "give @s horseman:copper_horn 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Horsepower\"}]"
    ]
   },
@@ -25856,20 +26339,10 @@
      "name": "The Star Brought Home",
      "summary": "The pack is complete when the Hollow Star falls. Its fall closes the world: the Cannon's rift shuts, every open rift seals into a scar and none opens again, the broken sky mends with the carried stars set in it as new lights, the Draw goes silent, the Ledger writes its last page with the party's names, and the ending scene and credits play. The world stays yours to live in; Afterlight and the Recurrence stay optional.",
      "why": "It uses what is already designed (the Hollow Star's ending row, the Ledger's last page, the rifts' escalation run backwards) and every change is something the player sees in the world, not text on screen."
-    },
-    {
-     "key": "B",
-     "name": "Homecoming",
-     "summary": "After the Hollow Star falls, the party carries its heart back to the Wake Hall and seats it in the empty twelfth pod. The pod closes, the hall's bell rings once across the world, and the credits roll. Completion is the seating, not the kill.",
-     "why": "A quieter close that returns to Act 0's room. It adds one journey and one block, and it lets a group finish together on their own time."
-    },
-    {
-     "key": "C",
-     "name": "Afterlight is the end",
-     "summary": "The Hollow Star ends the main story, but the pack is complete only when the Archon falls in the emptied Dark Realm after the three Echoes.",
-     "why": "The longest road. It makes the post-finale tier required, and the Echoes and the Archon are still unbuilt (slice 2s open), so it pushes the finish line well out."
     }
-   ]
+   ],
+   "chosen": "A",
+   "picked": "Ian, 2026-12-11 (#3226)"
   },
   "steps": [
    {
@@ -26228,13 +26701,13 @@
     "boss": false,
     "title": "End goal: the Hollow Star falls, the world closes",
     "after": "exile_frontier:hollow_star/hollow_star",
-    "status": "call",
+    "status": "planned",
     "issues": [
      3226,
      2296,
      3200
     ],
-    "description": "Option A: on the kill the Cannon's rift shuts, every rift seals to a scar and none opens again, the Draw goes silent. Needs Ian's pick of the end goal.",
+    "description": "Option A: on the kill the Cannon's rift shuts, every rift seals to a scar and none opens again, the Draw goes silent.",
     "commands": [
      "function exile_stage:act/10",
      "summon exile_frontier:hollow_star ~10 ~ ~"
@@ -26359,15 +26832,6 @@
      2284,
      2378,
      1074
-    ]
-   },
-   {
-    "title": "Pick the end goal (A, B or C)",
-    "why": "The Hollow Star's ending row exists, but nothing defines 'completed'. Option A needs the world-heal, the Ledger's last page and the credits scene.",
-    "issues": [
-     3226,
-     2296,
-     1257
     ]
    },
    {
@@ -27046,6 +27510,9 @@
     "id": "pack_goods",
     "title": "Press goods into blocks (cold, wet, hot)",
     "ways": [
+     {
+      "ref": "tolling_ring/press_goods"
+     },
      {
       "ref": "extra/press_goods"
      }
@@ -27972,6 +28439,9 @@
     "id": "superheat_press",
     "title": "Superheat the press for gem blocks",
     "ways": [
+     {
+      "ref": "foundry_keeper/superheat_press"
+     },
      {
       "ref": "extra/superheated_press"
      }
@@ -29500,7 +29970,7 @@
     "title": "Pass the Sealed Gate",
     "ways": [
      {
-      "new": "Sealed Gate guardian (#2849)"
+      "ref": "ender_dragon/gate_open"
      }
     ],
     "needs": [

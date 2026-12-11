@@ -11,27 +11,26 @@ on the ladder (`docs/progression/ladder/`, `check_ladder.py`, `pacing.py`) and t
 Docs: [README](../progression/README.md), [advancements.md](../progression/advancements.md),
 [tools/stages/README.md](../../tools/stages/README.md).
 
-Status 2026-12-11: about 65% (route, nodes, locks, map and the offline checks are landed and pass; nothing compiled
-or walked in a client since the 12-10/11 batches; four core steps wait on content other threads own; two of Ian's
-calls open). The last 20% is Ian's build and a walk of every act.
+Status 2026-12-11: about 68% (route, nodes, locks, map and the offline checks are landed and pass; nothing compiled
+or walked in a client since the 12-10/11 batches; three core steps wait on the bosses thread; one of Ian's calls
+open). The last 20% is Ian's build and a walk of every act.
 
 ## 100% means
 
 | # | Outcome | Status |
 | --- | --- | --- |
-| 1 | Every core step has at least one way that exists in the pack (`build.py` lists no `new` ways) | 4 left, all owned elsewhere: Sculk Tuning Bell (#2292, Warden thread), Tithe Court (#2293, Wither thread), Sealed Gate guardian (#2849, Ian's call), the Landing (#3200, Hollow Star thread). Tracked in #3228 |
+| 1 | Every core step has at least one way that exists in the pack (`build.py` lists no `new` ways) | 3 left, all owned by the bosses thread: Sculk Tuning Bell (#2292), Tithe Court (#2293), the Landing (#3200). The Sealed Gate step is `ender_dragon/gate_open` (Ian kept the Wither as the lock, #2849). Tracked in #3228 |
 | 2 | Route nodes, step locks and the Wayfinder landed; `route.py --check`, `gen.py --check`, `walk.py --quiet` pass | Done (passes 2026-12-11) |
 | 3 | Test stages and the progression map current (`build.py --check` clean) and the map republished | Done 2026-12-11 (rebuilt from main's tabs; rerun after every lane that adds nodes) |
 | 4 | The gear ladder reaches the act's target at every act | Default landed (64165a0b, 82c24bfd); the six-question card waits on Ian, #2482 |
-| 5 | The end goal is defined | Default A (the Star Brought Home) recorded in DESIGN-CALLS; Ian may overrule, #3226; ending pieces are the Hollow Star thread's |
+| 5 | The end goal is defined | Done: Ian picked A, the Star Brought Home (2026-12-11); B and C dropped from the map; ending pieces are the Hollow Star thread's |
 | 6 | Every approximated node has a real hint trigger | Antigravity, #907 |
 | 7 | Ladder cells closed for Acts 1-9, tightening phases done, ledger outputs regenerated, Curve laws widened | Antigravity: #2291, #1403, #3070, #3235 |
 | 8 | Compiled, booted, and all ten acts' routes walked in a client | Ian's build, #3343 |
 
 ## Waiting on
 
-- **Ian's calls:** #2482 (gear ladder card: road measured against what, when budgets move, constructs), #3226 (overrule
-  the end-goal default if wanted), #2849 (who guards the Sealed Gate).
+- **Ian's calls:** #2482 (gear ladder card: road measured against what, when budgets move, constructs).
 - **Ian's build:** #3343.
 - **Other threads:** #2292, #2293, #3200 (bosses).
 - **Antigravity:** #907, #2291, #1403, #3070, #3235.
