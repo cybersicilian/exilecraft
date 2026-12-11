@@ -26,6 +26,7 @@
     "exile_core:basket",
     "exile_core:storage_jar",
     "exile_core:rod_holder",
+    {"id": "dustydecorations:fishing_lures", "required": false},
     "exile_core:munitions_rack",
     "exile_core:ammo_crate",
     "exile_core:drawing_bench",

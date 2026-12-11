@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
  * line rolls one catch from Tide's tables for the water in front of the holder, as its setter would catch it there
  * (their catch gates and luck), uses the rod's bait, wears the rod by one and takes one fish from the chunk's trap
  * stock ({@link TrapWater}, shared with Fish Traps). The catch waits on the line for the morning. The setter must have
- * the node and be on the server; the holder is placed only with the node ({@code exile/perk_uses/tide.json}).
+ * the node and be on the server; anyone may set the holder itself (an Act 0 fixture, #3314).
  *
  * <p>The roll is Tide's (fork change 10): Tide hands Core its roller over InterModComms ({@code Fishing.sendGates}).
  * Without Tide a line catches nothing. A line is a machine: it trains no one.

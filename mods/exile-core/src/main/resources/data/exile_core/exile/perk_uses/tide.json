@@ -1,7 +1,6 @@
 {
-  "_comment": "Trophy Mounts (Fishing 50, Angler, #818): a fish display is placed, and a catch mounted, only by an angler with the node. Placed, it is trophy furniture (exile/furniture/tide.json). Cold Water (Fishing 50, Deepwater, #1063): the permafrost hook, which chills the water it is cast into so cold-water fish bite, clips onto a rod only for an angler with the node. Lure Making (Fishing 30, Angler, #1151): a lure goes into a rod's bait slot only for an angler with the node. Night Lines (Fishing 70, Angler, #1152): a rod holder is placed only by an angler with the node.",
+  "_comment": "Trophy Mounts (Fishing 50, Angler, #818): a fish display is placed, and a catch mounted, only by an angler with the node. Placed, it is trophy furniture (exile/furniture/tide.json). Cold Water (Fishing 50, Deepwater, #1063): the permafrost hook, which chills the water it is cast into so cold-water fish bite, clips onto a rod only for an angler with the node. Lure Making (Fishing 30, Angler, #1151): a lure goes into a rod's bait slot only for an angler with the node. Night Lines (Fishing 70, Angler, #1152): anyone sets a rod holder (an Act 0 fixture, #3314); only an angler with the node gets its overnight catch (NightLines.haul).",
   "tide:fish_display": { "perk": "fishing.trophy_mounts", "on": "block" },
   "tide:permafrost_hook": { "perk": "fishing.cold_water", "on": "stack" },
-  "exile_core:lure": { "perk": "fishing.lure_making", "on": "stack" },
-  "exile_core:rod_holder": { "perk": "fishing.night_lines", "on": "block" }
+  "exile_core:lure": { "perk": "fishing.lure_making", "on": "stack" }
 }

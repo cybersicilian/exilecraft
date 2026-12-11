@@ -1021,10 +1021,8 @@
     },
     {
       "id": "exile_core:rod_holder",
-      "act": 9,
-      "change": "keep",
-      "skill": "fishing",
-      "level": 70
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "fishofthieves:acacia_fish_plaque",

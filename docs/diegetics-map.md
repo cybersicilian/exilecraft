@@ -111,7 +111,7 @@ Act is where the system first appears; skill is what its verbs train (`exile/ski
 | Husbandry | Breeds, shears, milks (vanilla verbs pay acts) | — | 0 · Husbandry | — | **Designed** as a station (#316) | — |
 | Critter net and gilding | Nets a critter into an item; brushes gilt | `NettedCritterItem`, `GiltBrushing` | 0+ · Exploration, Naturalist | critter → netted critter, bestiary study | Built | Core `critters/` |
 | Terrarium room | Keeps netted critters in jars and tanks | jars, tanks | 0-1 · Curating | → room bonus, collection | **Designed** (#1181, #1480) | — |
-| Fishing rod holder, night lines | Sets a rod in a holder overnight | `rod_holder` | 9 · Fishing | → fish | Built | Core `fishing/RodHolderBlock` |
+| Fishing rod holder, night lines | Sets a rod in a holder overnight | `rod_holder` | 0 (the catch: Fishing 70, Night Lines) · Fishing | → fish | Built | Core `fishing/RodHolderBlock` |
 | Coppice, rubber tapping, spore paper | Cuts a coppice stool; taps a rubber log; lays spore paper | `CoppiceStool`, rubber log | 0-2 · Logging, Foraging | → poles, latex, spores | Built | `mods/exile-wilderness` |
 
 ### 2.7 Power, industry and defence

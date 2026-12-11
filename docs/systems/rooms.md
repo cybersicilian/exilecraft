@@ -21,14 +21,14 @@ Status 2026-12-11: about 80% (everything below written and landed; nothing compi
 | 4 | The Town Hall is a room with the Town Ledger grounded on its floor | Code and blueprints landed; verify in generated villages, Ian's build, #3284 |
 | 5 | The room card: the room you stand in, its owner and what it does | Built in code; defaults recorded (top left, folded card stays, glyphs with the next sprite batch; DESIGN-CALLS § The room card's defaults); Ian may overrule, then build and look, #2454 |
 | 6 | Quality, aesthetics, the Realtor's verdict and the Home page | Built and checked in a client 2 Dec; Ian's verdict on the page, the grade values and the 20-copper fee, #1751 |
-| 7 | Every room's fixture comes to hand by the room's act | Done except the Tackle Room: Act 0 room, Act 9 rod holder; Ian's pick of three, #3314 |
+| 7 | Every room's fixture comes to hand by the room's act | Done: the Tackle Room's rod holder is an Act 0 fixture and fishing lures (Act 0 recipe) serve too (Ian, 2026-12-11, #3314); `room_fit.py check japanese` 0 off |
 | 8 | Compiled and tested: Core and Commons build, `RoomCatalogTest`, `RoomVerbsTest`, `RoomOffersTest`, exile-rules tests; client: card, outline, Ledger Rooms table | Ian's build, #3091 |
 | 9 | Ponder scenes for the 12-11 rooms | Antigravity (rerun `gen_room_ponder`); boot-check #3230 |
 | 10 | Room and house rescans profiled in a generated hub, cached by dirty chunk | Antigravity row in plan-100 (no issue yet) |
 
 ## Waiting on
 
-- **Ian's calls:** #3314 (rod holder vs Tackle Room: drop rule, an Act 0 fixture, or an Act 9 room), #1751 (Home page,
+- **Ian's calls:** #1751 (Home page,
   grade values, fee), #2454 (overrule the card defaults if wanted).
 - **Ian's build:** #3091, #3249, #3284, #3230.
 - **Antigravity:** #3305, the rescan profile, the Ponder rerun.

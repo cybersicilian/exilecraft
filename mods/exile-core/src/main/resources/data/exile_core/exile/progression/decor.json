@@ -101311,8 +101311,8 @@
     },
     {
       "id": "dustydecorations:fishing_lures",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
       "station": "exile:workbench"

@@ -26,7 +26,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *       onto a rod only for an angler with the node ({@code exile/perk_uses/tide.json}); tied and mended at the
  *       workbench ({@code recipe/lure.json}, {@code recipe/lure_mend.json}).</li>
  *   <li>Rod holder ({@code exile_core:rod_holder}, Night Lines, Fishing 70, #1152): a baited rod set in it fishes
- *       overnight ({@link NightLines}). Placed only with the node ({@code exile/perk_uses/tide.json}).</li>
+ *       overnight ({@link NightLines}). Anyone sets one, an Act 0 fixture (the Tackle Room's, #3314); only a setter
+ *       with the node gets the catch.</li>
  * </ul>
  */
 public final class Tackle {

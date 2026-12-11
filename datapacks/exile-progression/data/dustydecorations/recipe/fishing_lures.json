@@ -1,0 +1,27 @@
+{
+  "_comment": "#3314 (Ian, 2026-12-11): the Tackle Room's Act 0 fixture beside the rod holder. A bone hook and a feather fly on string over wool, for the mod's tripwire hook and iron nugget (Act 1).",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:bone"
+    },
+    "@": {
+      "tag": "minecraft:wool"
+    },
+    "^": {
+      "item": "minecraft:feather"
+    },
+    "~": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "~#^",
+    " @ "
+  ],
+  "result": {
+    "count": 4,
+    "id": "dustydecorations:fishing_lures"
+  }
+}

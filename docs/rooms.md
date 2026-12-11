@@ -100,7 +100,7 @@ the sign point itself, a block or more up, and floated.
 | Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
 | --- | --- | --- | --- | --- | --- |
 | Strongroom | 2 | Storehouse | an iron door; two chests, barrels or crates | bed, windows | **Lock The Treasury** (Town): the treasury is out of thieves' reach |
-| Tackle Room | 0 | Farmhouse | a rod holder | bed | **Tie Tackle** (Angler, Fisher): hooks and nets mended, bait sold |
+| Tackle Room | 0 | Farmhouse | a rod holder or fishing lures | bed | **Tie Tackle** (Angler, Fisher): hooks and nets mended, bait sold |
 
 ### Faith
 

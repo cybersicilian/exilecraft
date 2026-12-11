@@ -189,7 +189,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "dustydecorations:giant_anchor": {
     "category": "decor",

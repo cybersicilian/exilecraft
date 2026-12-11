@@ -1455,7 +1455,8 @@
       {
         "need": "rod_holder",
         "work": [
-          "rod_holder"
+          "rod_holder",
+          "fishing_lures"
         ]
       }
     ],
@@ -1466,7 +1467,8 @@
     },
     "weights": {
       "work": {
-        "rod_holder": 5.0
+        "rod_holder": 5.0,
+        "fishing_lures": 3.0
       },
       "furniture": {
         "fish_mount": 0.5,
