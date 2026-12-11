@@ -1,5 +1,5 @@
 Kind,Item,Now %,Who,Task,Issue
-Act,Act 0 Landfall (Copper Age),75,Your call,Clay cooking pot needs a verb (campfire stews or the Farmer's Delight pot's Act 0 form),#2910
+Act,Act 0 Landfall (Copper Age),75,Your call,DONE fb6910846f Clay cooking pot is the Farmer's Delight pot's Act 0 form (Ian 12-11; uncompiled),#2910
 Act,Act 0 Landfall (Copper Age),75,Antigravity,"Surface ore samples as a node (copper find, core step 18; spine way is a node ask)",#792
 Act,Act 0 Landfall (Copper Age),75,Claude lane,"Andesite alloy as its own advancement node, split from The Wheel Turns",#3228
 Act,Act 0 Landfall (Copper Age),75,Your build,"Compile, boot and play Act 0 end to end; look for pacing gaps",
@@ -208,7 +208,7 @@ Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Dissonant encore, Hollow counte
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,Hand grip flips 120 degrees in bow and long_step; geo_hands fix and rebake,#3149
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Death and sweeps clip slightly; sounds, B23",#2161
 Boss,Vohr Ym Terat (Act 9 side),50,Art (after Dec 15),Obol sprite,#2071
-System,Act 0: primal crafting by hand,80,Your call,Decide the clay cooking pot's verb,#2910
+System,Act 0: primal crafting by hand,80,Your call,DONE fb6910846f Clay cooking pot is the FD pot's Act 0 form (Ian 12-11; uncompiled),#2910
 System,Act 0: primal crafting by hand,80,Your build,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail (Ian 2026-12-11: after the next build),#3337
 System,Act 0: primal crafting by hand,80,Antigravity,Fix the charcoal pit GameTest (asealedpilecharsintocharcoal) and the other Core failures,#2918
 System,Act 0: primal crafting by hand,80,Antigravity,Add a CI check that gen_act0.py output matches committed Act 0 data,
@@ -287,7 +287,7 @@ System,"Delves, emergent dungeons, SCP and portals",40,Your build,"Enter a beast
 System,"Delves, emergent dungeons, SCP and portals",40,Your build,Run DelveRisingGameTest once the Frontier GameTest server boots,#2346
 System,"Delves, emergent dungeons, SCP and portals",40,Your build,"Compile :exile-scp, run GemCrabGameTest; pest and power leech compile and test",#1060
 System,"Delves, emergent dungeons, SCP and portals",40,Art (after Dec 15),Draw the gem crab and missing pest and power leech textures, the stalker's own model and the glowbulb's (placeholders landed c2616f95, fb7a57ec),#3281
-System,"Food, calories, cooking and spoilage",50,Your call,Decide the clay cooking pot's verb (Act 0 stews or FD pot's Act 0 form),#2910
+System,"Food, calories, cooking and spoilage",50,Your call,DONE fb6910846f Clay cooking pot is the FD pot's Act 0 form (Ian 12-11; uncompiled),#2910
 System,"Food, calories, cooking and spoilage",50,Your call,"Play a day: eat, starve, cook at the Prep Table, watch a larder age food",#2489
 System,"Food, calories, cooking and spoilage",50,Antigravity,Load Farmer's Delight's cooking pot through the kitchen hub as a hand would,#3132
 System,"Food, calories, cooking and spoilage",50,Antigravity,Reshape the 89 same-input recipe pairs between mods,#2231
@@ -353,12 +353,12 @@ System,Magic: the Resonant Art,48,Antigravity,Gem staves: staff jewel plan picks
 System,Magic: the Resonant Art,48,Antigravity,Celestisynth weapons as Tinkers prefabs,#1454
 System,Magic: the Resonant Art,48,Antigravity,Write the Arcana perk verbs,#1819
 System,Magic: the Resonant Art,48,Your build,"Edit and cast a wand deck in a client, Acts 1-3 schools",#2489
-System,Music and sound,20,Your call,Decide Euphonium port vs AmbientSounds,#612
+System,Music and sound,20,Your call,DONE 754fdd7ef6 Keep AmbientSounds; Euphonium port dropped (Ian 12-11),#612
 System,Music and sound,20,Antigravity,"Finish the music director: layers, sections, beds, ducking; play-check",#1256
 System,Music and sound,20,Antigravity,Register scene music cues; S5's cut to the pods,#3254
 System,Music and sound,20,Antigravity,Act 10 detuning music and broken sky,#2379
 System,Music and sound,20,Your build,Wire biome effects.music and biome disc oggs; check loudness in game,#1245
-System,Music and sound,20,Art (after Dec 15),"Draft the five anchor tracks (F01, O01, U02, B01, T03) for Ian's approval",#1245
+System,Music and sound,20,Art (after Dec 15),"Ian makes the five anchors (F01, O01, U02, B01, T03) in Suno; PixelLab drafts are references only (Ian 12-11)",#1245
 System,Music and sound,20,Art (after Dec 15),"Then priority-1 tracks (Acts 0-2, frame, first four bosses) as OGG, cut with cut.py",#1245
 System,Pack build and test health,40,Your call,Clear the 6 Dec play-check tracker,#2489
 System,Pack build and test health,40,Antigravity,Fix failing unit tests so buildMods runs without -x test,#3213
