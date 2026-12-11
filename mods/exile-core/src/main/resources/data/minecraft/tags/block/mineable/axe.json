@@ -46,6 +46,7 @@
     "exile_core:crank_stamp_mill",
     "exile_core:crank_stone_saw",
     "exile_core:drawing_bench",
-    "exile_core:spinning_wheel"
+    "exile_core:spinning_wheel",
+    "exile_core:implant_mirror"
   ]
 }

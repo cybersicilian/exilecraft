@@ -1040,6 +1040,7 @@ exile_core,exile_core:optic_lens,Optic Lens,item,7,Not offered: one of Core's ex
 exile_core,exile_core:core_regulator,Core Regulator,item,7,Not offered: one of Core's example implants (no recipe or loot),,,,hide,none,,Stat-only placeholder (knockback resistance; rule 2); CelesTech's and Oritech's implants are the real ones (#240)
 exile_core,exile_core:servo,Servo,item,7,Not offered: one of Core's example implants (no recipe or loot),,,,hide,none,,Stat-only placeholder (arm damage and leg speed; rule 2); CelesTech's and Oritech's implants are the real ones (#240)
 exile_core,exile_core:implant_frame,Implant Frame,item,9,No source yet: CelesTech's implant line is meant to make it (#240),,,,keep,none,,"verb: used once, one more implant slot in every body part"
+exile_core,exile_core:implant_mirror,Implant Mirror,block,7,"Crafting: sticks, a silver ingot and a glass pane",,,,keep,none,,"verb: read and take off implants by the part of your reflection you use (#2967); placeholder look until #2071"
 exile_tinkers,exile_tinkers:assembly,Parts on the Bench,block,0,Not an item: parts laid on a bench while a tool is put together,,,,hide,none,,
 exile_tinkers,exile_tinkers:carving,Carving,block,0,Not an item: a stick or bone laid flat to whittle or carve,,,,hide,none,,
 exile_tinkers,exile_tinkers:workpiece,Workpiece,block,0,Not an item: metal lying on an anvil while it is worked,,,,hide,none,,

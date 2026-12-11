@@ -1,0 +1,25 @@
+{
+  "_comment": "Implant mirror (#2967): silver's role is mirrors and wards (DESIGN-CALLS), so a silver-backed pane in a spruce frame. Silver is Act 2, so the mirror is there before the first implant needs it.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#S#",
+    "#G#",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "S": {
+      "tag": "c:ingots/silver"
+    },
+    "G": {
+      "tag": "c:glass_panes/colorless"
+    }
+  },
+  "result": {
+    "id": "exile_core:implant_mirror",
+    "count": 1
+  }
+}

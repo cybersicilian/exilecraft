@@ -46,10 +46,19 @@ textures as placeholders (spyglass, comparator, repeater, item frame). Their num
 
 ## Player interface
 
-Use the item to fit it; use the frame to fit it (consumed, once). Take-off until the mirror block exists:
-`/exile implant list`, `/exile implant remove <part> [slot]` (slots count from 1; omitted = the last). Messages are
-`exile_core.implant.*` lang keys. Settings: `config/exile_core-implants.toml` (`strength_floor`, `base_slots`,
-`frame_slots`, `install_cooldown_ticks`).
+Use the item to fit it; use the frame to fit it (consumed, once). Take-off is the **implant mirror** (`exile_core:implant_mirror`,
+#2967), a standing mirror whose glass faces whoever places it: your reflection fills the glass the way the player model
+fills its skin (head the top quarter; arms, torso, arms across the middle three eighths; legs below; your right side
+on your right, `rules/implant/MirrorFace`). Use the glass on a part to read what is fitted there and its strength (action
+bar); sneak-use it, empty-handed, to take that part's last implant out into your inventory. Use the back or sides to
+list the whole body in chat. Nothing fitted there: the empty knock (`Why.EMPTY`). Recipe: sticks, a silver ingot (silver:
+mirrors and wards) and a glass pane; placeholder look (spruce and an iron plate) until #2071. The mirror lists Core's
+slots only: CelesTech's implants are read and taken off at CelesTech's own table.
+
+Typed, the same two acts: `/exile implant list`, `/exile implant remove <part> [slot]` (slots count from 1; omitted =
+the last); both share `ImplantCommand.entries` and `takeOut` with the mirror. Messages are `exile_core.implant.*` lang
+keys. Settings: `config/exile_core-implants.toml` (`strength_floor`, `base_slots`, `frame_slots`,
+`install_cooldown_ticks`).
 
 Code API: `com.cybersicilian.exile_core.implant.Implants` (`install`, `remove`, `fitFrame`, `apply`, `placement`).
 
@@ -78,7 +87,7 @@ it applies without a held item. No Oritech ids are shipped yet, because no augme
 ## Left
 
 - Oritech augment adapter (above), if Oritech's augments ever come back (they are cut: DESIGN-CALLS late-tech 4).
-- Mirror block (shows slots, take-off without commands) and worn-on-body rendering.
+- Worn-on-body rendering (#2967), and the mirror's real art; the mirror itself is in, not yet tried in a dev client.
 - Curios slots opened by the frame (the frame only adds implant slots so far); which slots is Ian's call.
 - Talent-like effects (an implant granting a perk/verb), real art and a recipe for each item; and whether Core's
   placeholder implants stay beside CelesTech's at all (one mod per job).
