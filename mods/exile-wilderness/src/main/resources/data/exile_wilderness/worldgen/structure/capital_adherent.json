@@ -1,0 +1,10 @@
+{
+  "type": "exile_wilderness:capital",
+  "capital": "adherent",
+  "min_radius": 2100,
+  "max_radius": 3900,
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

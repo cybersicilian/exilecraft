@@ -1,0 +1,1264 @@
+{
+ "_doc": "Grand Aester, the white city of the Adherents (docs/places/grand-aester.md, #2266): a walled city of white stone climbing in terraces to the Basilica of the Lens. Smooth quartz and calcite, polished diorite courses, smooth stone in the shadows, smooth sandstone for warm paving and the gilt look, light blue glass. Real gold only at the altars (DESIGN-CALLS.md \u00a7 The Adherents in scope). Rooms are first drafts for Jev (tools/capitals/jev_rooms.py).",
+ "culture": "adherent",
+ "titles": [
+  "%s, Seat of the Light",
+  "the White City of %s",
+  "Grand %s"
+ ],
+ "brief": "The Adherents keep faith with the returning Light. Their city is clean, orderly, beautiful and a little severe: white quartz and calcite terraces climbing a plateau above a delta to a domed basilica whose lantern holds a great lens to the sky. Pilgrims' hostels and almshouses below, a market under colonnades, scribes and chandlers; clergy houses, a seminary and its library, an infirmary above; at the top the Basilica of the Lens, with confessionals where the wanted are absolved.",
+ "radius": 90,
+ "target": 48,
+ "palette": "exile_wilderness:capital_adherent",
+ "seat": "basilica",
+ "layout": {
+  "kind": "terraces",
+  "avenue": 5,
+  "lane": 3,
+  "rings": [
+   0.68,
+   0.44
+  ],
+  "spokes": 8,
+  "plaza": 8,
+  "step": 6
+ },
+ "walls": {
+  "shape": "circle",
+  "height": 9,
+  "thickness": 3,
+  "tower_spacing": 26,
+  "tower_size": 7,
+  "tower_height": 14
+ },
+ "ground": {
+  "avenue": "minecraft:smooth_sandstone|minecraft:smooth_quartz",
+  "lane": "minecraft:polished_diorite|minecraft:smooth_stone|minecraft:calcite",
+  "plaza": "minecraft:smooth_quartz|minecraft:calcite|minecraft:smooth_sandstone|minecraft:chiseled_quartz_block",
+  "yard": "minecraft:grass_block|minecraft:grass_block|minecraft:moss_block",
+  "approach": "minecraft:smooth_sandstone",
+  "wall": "minecraft:smooth_quartz|minecraft:calcite|minecraft:smooth_quartz",
+  "wall_top": "minecraft:diorite_wall",
+  "tower": "minecraft:smooth_quartz",
+  "tower_roof": "minecraft:smooth_sandstone_stairs",
+  "gate_beam": "minecraft:quartz_pillar",
+  "lamp_pole": "minecraft:birch_fence",
+  "banner": "minecraft:white_wall_banner",
+  "stair": "minecraft:smooth_quartz_stairs",
+  "feature": "well"
+ },
+ "shells": {
+  "basilica": {
+   "wall": "minecraft:smooth_quartz",
+   "upper": "minecraft:calcite",
+   "frame": "minecraft:quartz_pillar",
+   "floor": "minecraft:polished_diorite",
+   "roof": "minecraft:smooth_sandstone_stairs",
+   "roof_block": "minecraft:smooth_sandstone",
+   "window": "minecraft:light_blue_stained_glass_pane",
+   "door": "minecraft:birch_door",
+   "foundation": "minecraft:polished_diorite",
+   "parapet": "minecraft:diorite_wall"
+  },
+  "clergy": {
+   "wall": "minecraft:calcite",
+   "upper": "minecraft:smooth_quartz",
+   "frame": "minecraft:polished_diorite",
+   "floor": "minecraft:birch_planks",
+   "roof": "minecraft:smooth_sandstone_stairs",
+   "roof_block": "minecraft:smooth_sandstone",
+   "window": "minecraft:light_blue_stained_glass_pane",
+   "door": "minecraft:birch_door",
+   "foundation": "minecraft:polished_diorite",
+   "parapet": "minecraft:diorite_wall"
+  },
+  "white": {
+   "wall": "minecraft:calcite",
+   "upper": "minecraft:birch_planks",
+   "frame": "minecraft:stripped_birch_log",
+   "floor": "minecraft:birch_planks",
+   "roof": "minecraft:smooth_sandstone_stairs",
+   "roof_block": "minecraft:smooth_sandstone",
+   "window": "minecraft:glass_pane",
+   "door": "minecraft:birch_door",
+   "foundation": "minecraft:smooth_stone"
+  },
+  "colonnade": {
+   "wall": "minecraft:smooth_quartz",
+   "upper": "minecraft:smooth_quartz",
+   "frame": "minecraft:quartz_pillar",
+   "floor": "minecraft:smooth_sandstone",
+   "roof": "minecraft:smooth_quartz_stairs",
+   "roof_block": "minecraft:smooth_quartz",
+   "window": "minecraft:glass_pane",
+   "door": "minecraft:birch_door",
+   "foundation": "minecraft:polished_diorite",
+   "parapet": "minecraft:diorite_wall"
+  },
+  "stone": {
+   "wall": "minecraft:polished_diorite",
+   "upper": "minecraft:calcite",
+   "frame": "minecraft:smooth_stone",
+   "floor": "minecraft:birch_planks",
+   "roof": "minecraft:smooth_sandstone_stairs",
+   "roof_block": "minecraft:smooth_sandstone",
+   "window": "minecraft:glass_pane",
+   "door": "minecraft:birch_door",
+   "foundation": "minecraft:smooth_stone",
+   "parapet": "minecraft:diorite_wall"
+  }
+ },
+ "buildings": [
+  {
+   "id": "basilica",
+   "name": "the Basilica of the Lens",
+   "zone": "seat",
+   "width": [
+    19,
+    19
+   ],
+   "depth": [
+    23,
+    23
+   ],
+   "floors": [
+    3,
+    3
+   ],
+   "height": 8,
+   "roof": "dome",
+   "shell": "basilica",
+   "floors_rooms": [
+    [
+     "nave",
+     "confessional",
+     "confessional"
+    ],
+    [
+     "choir",
+     "treasury"
+    ],
+    [
+     "lantern"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "seminary",
+   "name": "the seminary",
+   "zone": "core",
+   "min": 1,
+   "max": 1,
+   "width": [
+    15,
+    15
+   ],
+   "depth": [
+    11,
+    11
+   ],
+   "floors": [
+    2,
+    2
+   ],
+   "height": 5,
+   "roof": "gable",
+   "shell": "clergy",
+   "floors_rooms": [
+    [
+     "seminary_library"
+    ],
+    [
+     "scriptorium"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "clergy_house",
+   "name": "a clergy house",
+   "zone": "core",
+   "min": 2,
+   "max": 3,
+   "width": [
+    11,
+    11
+   ],
+   "depth": [
+    9,
+    9
+   ],
+   "floors": [
+    2,
+    2
+   ],
+   "height": 4,
+   "roof": "gable",
+   "shell": "clergy",
+   "floors_rooms": [
+    [
+     "refectory"
+    ],
+    [
+     "clergy_cell",
+     "clergy_cell"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "infirmary",
+   "name": "the infirmary",
+   "zone": "core",
+   "min": 1,
+   "max": 1,
+   "width": [
+    13,
+    13
+   ],
+   "depth": [
+    9,
+    9
+   ],
+   "floors": [
+    2,
+    2
+   ],
+   "height": 4,
+   "roof": "gable",
+   "shell": "clergy",
+   "floors_rooms": [
+    [
+     "infirmary"
+    ],
+    [
+     "bedroom"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "hostel",
+   "name": "a pilgrims' hostel",
+   "zone": "mid",
+   "min": 2,
+   "max": 3,
+   "width": [
+    13,
+    13
+   ],
+   "depth": [
+    9,
+    9
+   ],
+   "floors": [
+    2,
+    2
+   ],
+   "height": 4,
+   "roof": "gable",
+   "shell": "white",
+   "floors_rooms": [
+    [
+     "hostel_hall",
+     "hostel_kitchen"
+    ],
+    [
+     "pilgrim_dormitory"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "almshouse",
+   "name": "an almshouse",
+   "zone": "mid",
+   "min": 1,
+   "max": 2,
+   "width": [
+    11,
+    11
+   ],
+   "depth": [
+    9,
+    9
+   ],
+   "floors": [
+    1,
+    1
+   ],
+   "height": 4,
+   "roof": "gable",
+   "shell": "white",
+   "floors_rooms": [
+    [
+     "almshouse"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "market_hall",
+   "name": "the colonnade market",
+   "zone": "mid",
+   "min": 1,
+   "max": 1,
+   "width": [
+    11,
+    11
+   ],
+   "depth": [
+    9,
+    9
+   ],
+   "floors": [
+    1,
+    1
+   ],
+   "height": 5,
+   "roof": "flat",
+   "shell": "colonnade",
+   "floors_rooms": [
+    [
+     "market_stalls"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "chandlery",
+   "name": "a chandlery",
+   "zone": "mid",
+   "max": 2,
+   "width": [
+    9,
+    9
+   ],
+   "depth": [
+    9,
+    9
+   ],
+   "floors": [
+    1,
+    1
+   ],
+   "height": 4,
+   "roof": "gable",
+   "shell": "stone",
+   "floors_rooms": [
+    [
+     "chandlery"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "wayside_shrine",
+   "name": "a wayside shrine",
+   "zone": "outer",
+   "min": 1,
+   "max": 3,
+   "width": [
+    7,
+    7
+   ],
+   "depth": [
+    9,
+    9
+   ],
+   "floors": [
+    1,
+    1
+   ],
+   "height": 6,
+   "roof": "spire",
+   "shell": "colonnade",
+   "floors_rooms": [
+    [
+     "wayside_shrine"
+    ]
+   ]
+  },
+  {
+   "id": "storeroom",
+   "name": "a storeroom",
+   "zone": "outer",
+   "max": 2,
+   "width": [
+    9,
+    9
+   ],
+   "depth": [
+    9,
+    9
+   ],
+   "floors": [
+    1,
+    1
+   ],
+   "height": 5,
+   "roof": "gable",
+   "shell": "stone",
+   "floors_rooms": [
+    [
+     "storeroom"
+    ]
+   ]
+  },
+  {
+   "id": "gate_post",
+   "name": "a wardens' post",
+   "zone": "outer",
+   "min": 2,
+   "max": 4,
+   "width": [
+    7,
+    7
+   ],
+   "depth": [
+    7,
+    7
+   ],
+   "floors": [
+    1,
+    1
+   ],
+   "height": 4,
+   "roof": "crenellated",
+   "shell": "stone",
+   "floors_rooms": [
+    [
+     "gate_post"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:iron_golem",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "house",
+   "name": "a house",
+   "zone": "any",
+   "weight": 6,
+   "width": [
+    9,
+    11
+   ],
+   "depth": [
+    7,
+    9
+   ],
+   "floors": [
+    1,
+    2
+   ],
+   "height": 4,
+   "roof": "gable",
+   "shell": "white",
+   "floors_rooms": [
+    [
+     "kitchen",
+     "parlour"
+    ],
+    [
+     "bedroom"
+    ]
+   ],
+   "residents": [
+    {
+     "entity": "minecraft:villager",
+     "n": 1
+    }
+   ]
+  }
+ ],
+ "rooms": {
+  "nave": {
+   "purpose": "the basilica's nave: pews in rows facing the altar under the dome, white banners and candles",
+   "share": 2.2,
+   "type": "shrine",
+   "items": [
+    {
+     "role": "altar",
+     "at": "focal"
+    },
+    {
+     "role": "candle",
+     "at": "beside_focal",
+     "n": 2
+    },
+    {
+     "role": "bench",
+     "at": "center",
+     "per": 6,
+     "max": 16,
+     "face": "focal"
+    },
+    {
+     "role": "runner",
+     "at": "floor",
+     "n": 12
+    },
+    {
+     "role": "banner",
+     "at": "wall_high",
+     "n": 6
+    },
+    {
+     "role": "lamp_hanging",
+     "at": "ceiling",
+     "per": 20
+    },
+    {
+     "role": "statue",
+     "at": "corner",
+     "n": 2
+    },
+    {
+     "role": "lectern",
+     "at": "beside_focal",
+     "n": 1
+    }
+   ]
+  },
+  "confessional": {
+   "purpose": "a confessional: a narrow booth where a cleric hears the wanted confess and sets their penance",
+   "type": "shrine",
+   "items": [
+    {
+     "role": "chair",
+     "at": "focal"
+    },
+    {
+     "role": "lectern",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "candle",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "bench",
+     "at": "wall",
+     "n": 1
+    }
+   ]
+  },
+  "choir": {
+   "purpose": "the choir above the nave, where the clergy sing the hours",
+   "type": "shrine",
+   "items": [
+    {
+     "role": "lectern",
+     "at": "focal"
+    },
+    {
+     "role": "bench",
+     "at": "row",
+     "n": 6
+    },
+    {
+     "role": "candle",
+     "at": "wall",
+     "n": 4
+    },
+    {
+     "role": "banner",
+     "at": "wall_high",
+     "n": 2
+    },
+    {
+     "role": "lamp_hanging",
+     "at": "ceiling",
+     "per": 24
+    },
+    {
+     "role": "books",
+     "at": "on_table",
+     "near": "lectern",
+     "n": 1
+    }
+   ]
+  },
+  "treasury": {
+   "purpose": "the basilica's treasury of tithes and offerings, gold kept behind a locked door",
+   "type": "storehouse",
+   "items": [
+    {
+     "role": "chest",
+     "at": "focal",
+     "loot": "exile_wilderness:chests/capital/adherent_treasury"
+    },
+    {
+     "role": "crate",
+     "at": "wall",
+     "n": 3
+    },
+    {
+     "role": "shelf",
+     "at": "wall",
+     "n": 2
+    },
+    {
+     "role": "desk",
+     "at": "center",
+     "n": 1
+    },
+    {
+     "role": "chair",
+     "at": "around",
+     "near": "desk",
+     "n": 1
+    },
+    {
+     "role": "candle",
+     "at": "on_table",
+     "near": "desk",
+     "n": 1
+    }
+   ]
+  },
+  "lantern": {
+   "purpose": "the lantern at the top of the dome, where the great lens is turned to the sky to watch for the Light's return",
+   "type": "study",
+   "items": [
+    {
+     "role": "lens",
+     "at": "focal"
+    },
+    {
+     "role": "telescope",
+     "at": "beside_focal",
+     "n": 1
+    },
+    {
+     "role": "lens_bench",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "chart_table",
+     "at": "center",
+     "n": 1
+    },
+    {
+     "role": "stool",
+     "at": "around",
+     "near": "chart_table",
+     "n": 1
+    },
+    {
+     "role": "candle",
+     "at": "wall",
+     "n": 2
+    }
+   ]
+  },
+  "seminary_library": {
+   "purpose": "the seminary's library of treatises on the Light, shelves on every wall",
+   "type": "library",
+   "items": [
+    {
+     "role": "lectern",
+     "at": "focal"
+    },
+    {
+     "role": "bookshelf",
+     "at": "wall",
+     "per": 3,
+     "max": 12
+    },
+    {
+     "role": "desk",
+     "at": "center",
+     "per": 12,
+     "max": 3,
+     "face": "focal"
+    },
+    {
+     "role": "chair",
+     "at": "around",
+     "near": "desk",
+     "n": 3
+    },
+    {
+     "role": "books",
+     "at": "on_table",
+     "near": "desk",
+     "n": 2
+    },
+    {
+     "role": "lamp_hanging",
+     "at": "ceiling",
+     "per": 20
+    }
+   ]
+  },
+  "scriptorium": {
+   "purpose": "a scriptorium where scribes copy the treatises and the pilgrims' records",
+   "type": "study",
+   "items": [
+    {
+     "role": "desk",
+     "at": "focal"
+    },
+    {
+     "role": "desk",
+     "at": "wall",
+     "n": 2
+    },
+    {
+     "role": "chair",
+     "at": "around",
+     "near": "desk",
+     "n": 3
+    },
+    {
+     "role": "bookshelf",
+     "at": "wall",
+     "n": 3
+    },
+    {
+     "role": "books",
+     "at": "on_table",
+     "near": "desk",
+     "n": 2
+    },
+    {
+     "role": "lamp_table",
+     "at": "on_table",
+     "near": "desk",
+     "n": 2
+    }
+   ]
+  },
+  "refectory": {
+   "purpose": "the clergy's refectory, a long table and a reader's lectern",
+   "share": 1.4,
+   "type": "dining_room",
+   "items": [
+    {
+     "role": "lectern",
+     "at": "focal"
+    },
+    {
+     "role": "long_table",
+     "at": "center",
+     "n": 2
+    },
+    {
+     "role": "bench",
+     "at": "around",
+     "near": "long_table",
+     "n": 6
+    },
+    {
+     "role": "tableware",
+     "at": "on_table",
+     "near": "long_table",
+     "n": 2
+    },
+    {
+     "role": "banner",
+     "at": "wall_high",
+     "n": 1
+    },
+    {
+     "role": "lamp_hanging",
+     "at": "ceiling",
+     "per": 20
+    }
+   ]
+  },
+  "clergy_cell": {
+   "purpose": "a cleric's plain cell",
+   "type": "bedroom",
+   "items": [
+    {
+     "role": "cot",
+     "at": "row",
+     "n": 1
+    },
+    {
+     "role": "desk",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "candle",
+     "at": "on_table",
+     "near": "desk",
+     "n": 1
+    },
+    {
+     "role": "chest",
+     "at": "corner",
+     "n": 1,
+     "loot": "exile_wilderness:chests/capital/adherent_cell"
+    },
+    {
+     "role": "books",
+     "at": "on_table",
+     "near": "desk",
+     "n": 1
+    }
+   ]
+  },
+  "infirmary": {
+   "purpose": "an infirmary where the faithful nurse the sick and pilgrims worn by the road",
+   "type": "clinic",
+   "items": [
+    {
+     "role": "desk",
+     "at": "focal"
+    },
+    {
+     "role": "cot",
+     "at": "row",
+     "n": 4
+    },
+    {
+     "role": "flask_shelf",
+     "at": "wall",
+     "n": 2
+    },
+    {
+     "role": "basin",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "chest",
+     "at": "corner",
+     "n": 1,
+     "loot": "exile_wilderness:chests/capital/adherent_infirmary"
+    },
+    {
+     "role": "candle",
+     "at": "wall",
+     "n": 1
+    }
+   ]
+  },
+  "hostel_hall": {
+   "purpose": "a pilgrims' hostel hall: a fire, long tables and a board of penance tasks",
+   "share": 1.4,
+   "type": "dining_room",
+   "items": [
+    {
+     "role": "hearth",
+     "at": "focal"
+    },
+    {
+     "role": "long_table",
+     "at": "center",
+     "n": 2
+    },
+    {
+     "role": "bench",
+     "at": "around",
+     "near": "long_table",
+     "n": 6
+    },
+    {
+     "role": "notice_board",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "tableware",
+     "at": "on_table",
+     "near": "long_table",
+     "n": 1
+    },
+    {
+     "role": "lamp_hanging",
+     "at": "ceiling",
+     "per": 20
+    }
+   ]
+  },
+  "hostel_kitchen": {
+   "purpose": "the hostel's kitchen, feeding pilgrims",
+   "type": "kitchen",
+   "items": [
+    {
+     "role": "stove",
+     "at": "focal"
+    },
+    {
+     "role": "counter",
+     "at": "wall",
+     "n": 2
+    },
+    {
+     "role": "pot",
+     "at": "corner",
+     "n": 1
+    },
+    {
+     "role": "barrel",
+     "at": "corner",
+     "n": 2,
+     "loot": "exile_wilderness:chests/capital/adherent_kitchen"
+    },
+    {
+     "role": "sink",
+     "at": "wall",
+     "n": 1
+    }
+   ]
+  },
+  "pilgrim_dormitory": {
+   "purpose": "a dormitory of plain beds for pilgrims",
+   "type": "bedroom",
+   "items": [
+    {
+     "role": "cot",
+     "at": "row",
+     "n": 4
+    },
+    {
+     "role": "chest",
+     "at": "corner",
+     "n": 1,
+     "loot": "exile_wilderness:chests/capital/adherent_cell"
+    },
+    {
+     "role": "candle",
+     "at": "wall",
+     "n": 2
+    }
+   ]
+  },
+  "almshouse": {
+   "purpose": "an almshouse where the poor are given bread and a bed",
+   "type": "dining_room",
+   "items": [
+    {
+     "role": "long_table",
+     "at": "center",
+     "n": 1
+    },
+    {
+     "role": "bench",
+     "at": "around",
+     "near": "long_table",
+     "n": 4
+    },
+    {
+     "role": "cot",
+     "at": "row",
+     "n": 2
+    },
+    {
+     "role": "barrel",
+     "at": "corner",
+     "n": 2
+    },
+    {
+     "role": "hearth",
+     "at": "focal"
+    }
+   ]
+  },
+  "market_stalls": {
+   "purpose": "a market under a colonnade: counters of bread, candles and pilgrims' tokens",
+   "type": "workshop",
+   "items": [
+    {
+     "role": "counter",
+     "at": "row",
+     "n": 4
+    },
+    {
+     "role": "crate",
+     "at": "wall",
+     "n": 3
+    },
+    {
+     "role": "barrel",
+     "at": "corner",
+     "n": 2
+    },
+    {
+     "role": "notice_board",
+     "at": "focal"
+    }
+   ]
+  },
+  "chandlery": {
+   "purpose": "a chandler's shop, where the faith's candles are dipped and sold",
+   "type": "workshop",
+   "items": [
+    {
+     "role": "workbench",
+     "at": "focal"
+    },
+    {
+     "role": "counter",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "candle",
+     "at": "wall",
+     "n": 3
+    },
+    {
+     "role": "pot",
+     "at": "corner",
+     "n": 1
+    },
+    {
+     "role": "shelf",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "barrel",
+     "at": "corner",
+     "n": 1
+    }
+   ]
+  },
+  "wayside_shrine": {
+   "purpose": "a small wayside shrine where pilgrims kneel on the road to the basilica",
+   "type": "shrine",
+   "items": [
+    {
+     "role": "altar",
+     "at": "focal"
+    },
+    {
+     "role": "candle",
+     "at": "beside_focal",
+     "n": 2
+    },
+    {
+     "role": "bench",
+     "at": "center",
+     "n": 2,
+     "face": "focal"
+    },
+    {
+     "role": "plant",
+     "at": "corner",
+     "n": 2
+    }
+   ]
+  },
+  "storeroom": {
+   "purpose": "a storeroom",
+   "type": "storehouse",
+   "items": [
+    {
+     "role": "crate",
+     "at": "wall",
+     "per": 3,
+     "max": 8
+    },
+    {
+     "role": "barrel",
+     "at": "corner",
+     "n": 3
+    },
+    {
+     "role": "chest",
+     "at": "focal",
+     "loot": "exile_wilderness:chests/capital/adherent_store"
+    }
+   ]
+  },
+  "gate_post": {
+   "purpose": "a wardens' post at the gate, where wardens read a comer's heat",
+   "type": "guardhouse",
+   "items": [
+    {
+     "role": "bell",
+     "at": "focal"
+    },
+    {
+     "role": "table",
+     "at": "center",
+     "n": 1
+    },
+    {
+     "role": "chair",
+     "at": "around",
+     "near": "table",
+     "n": 1
+    },
+    {
+     "role": "notice_board",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "cot",
+     "at": "row",
+     "n": 1
+    }
+   ]
+  },
+  "kitchen": {
+   "purpose": "a family's kitchen",
+   "type": "kitchen",
+   "items": [
+    {
+     "role": "stove",
+     "at": "focal"
+    },
+    {
+     "role": "counter",
+     "at": "beside_focal",
+     "n": 2
+    },
+    {
+     "role": "table",
+     "at": "center",
+     "n": 1
+    },
+    {
+     "role": "chair",
+     "at": "around",
+     "near": "table",
+     "n": 2
+    },
+    {
+     "role": "barrel",
+     "at": "corner",
+     "n": 1,
+     "loot": "exile_wilderness:chests/capital/adherent_kitchen"
+    },
+    {
+     "role": "sink",
+     "at": "wall",
+     "n": 1
+    }
+   ]
+  },
+  "parlour": {
+   "purpose": "a family's parlour with a small household shrine",
+   "type": "study",
+   "items": [
+    {
+     "role": "hearth",
+     "at": "focal"
+    },
+    {
+     "role": "table",
+     "at": "center",
+     "n": 1
+    },
+    {
+     "role": "chair",
+     "at": "around",
+     "near": "table",
+     "n": 2
+    },
+    {
+     "role": "candle",
+     "at": "wall",
+     "n": 2
+    },
+    {
+     "role": "rug",
+     "at": "floor",
+     "n": 1
+    },
+    {
+     "role": "shelf",
+     "at": "wall",
+     "n": 1
+    }
+   ]
+  },
+  "bedroom": {
+   "purpose": "a bedroom",
+   "type": "bedroom",
+   "items": [
+    {
+     "role": "bed",
+     "at": "row",
+     "n": 1,
+     "per": 14,
+     "max": 2
+    },
+    {
+     "role": "nightstand",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "lamp_table",
+     "at": "on_table",
+     "near": "nightstand",
+     "n": 1
+    },
+    {
+     "role": "wardrobe",
+     "at": "wall",
+     "n": 1
+    },
+    {
+     "role": "chest",
+     "at": "corner",
+     "n": 1,
+     "loot": "exile_wilderness:chests/capital/adherent_home"
+    },
+    {
+     "role": "rug",
+     "at": "floor",
+     "n": 1
+    }
+   ]
+  }
+ }
+}

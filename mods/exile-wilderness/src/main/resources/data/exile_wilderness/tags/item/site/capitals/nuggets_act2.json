@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "chemlib:lead_nugget",
+      "required": false
+    },
+    {
+      "id": "chemlib:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "chemlib:tin_nugget",
+      "required": false
+    },
+    {
+      "id": "create:brass_nugget",
+      "required": false
+    },
+    {
+      "id": "create:copper_nugget",
+      "required": false
+    },
+    {
+      "id": "create:zinc_nugget",
+      "required": false
+    },
+    {
+      "id": "createaddition:electrum_nugget",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:rose_gold_nugget",
+      "required": false
+    },
+    {
+      "id": "tconstruct:slimesteel_nugget",
+      "required": false
+    },
+    {
+      "id": "tfmg:cast_iron_nugget",
+      "required": false
+    }
+  ]
+}

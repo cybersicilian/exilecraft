@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:capital_adherent",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1701405843,
+    "inner_radius": 2400,
+    "outer_radius": 3600,
+    "count": 1,
+    "guaranteed_within": 10000,
+    "min_spacing": 6000,
+    "spacing_growth": 0.2,
+    "preferred_biomes": "#minecraft:has_structure/village_savanna"
+  }
+}

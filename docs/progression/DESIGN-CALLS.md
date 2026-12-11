@@ -12688,6 +12688,12 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   tithe, the penance) and the town pardons them (`LawEnds.Clearance.PARDONED`, heat and its courts' warrants), once
   an in-game day per town. Gold, not coin: the gilding of Grand Aester is gold, and the faith takes it as offering.
   Move it to the Basilica's confessionals once the city is built, as the Hollowed oath moves to the Spire.
+- **Grand Aester is a capital style now.** `capitals/adherent.json` on the terraced layout (rings 0.68 and 0.44, radius
+  90, the smallest that plans every building kind on every seed tried), placed once between 2,400 and 3,600 blocks
+  (Settling to Frontier, act 2), steered to savanna plateaus as the nearest tag to "a plateau above a delta"; real
+  delta siting waits on the worldgen's delta marks (#2266). **Gilding is smooth sandstone, real gold only on the
+  altars**: a city gilt in gold blocks would hand out hundreds of ingots at act 2. The Basilica is the planner's
+  domed building until the Blender model can be placed as a template. Loot tables are act 2 (`adherent_*`).
 
 ## Wave 9 perk verbs (2026-12-11, #1837, agent defaults)
 

@@ -1,0 +1,168 @@
+{
+  "values": [
+    {
+      "id": "alexsmobs:music_disc_daze",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:music_disc_thime",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_beachparty",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_caribbean_beach",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_pridelands",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_vocalista",
+      "required": false
+    },
+    {
+      "id": "beachparty:music_disc_wild_veins",
+      "required": false
+    },
+    {
+      "id": "create_connected:music_disc_elevator",
+      "required": false
+    },
+    {
+      "id": "create_connected:music_disc_interlude",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:music_disc_around_the_corner",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:music_disc_whispers_of_ice",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_blocks",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_cat",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_chirp",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_far",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_mall",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_mellohi",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_stal",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_strad",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_wait",
+      "required": false
+    },
+    {
+      "id": "minecraft:music_disc_ward",
+      "required": false
+    },
+    {
+      "id": "naturalist:music_disc_death_by_hogs",
+      "required": false
+    },
+    {
+      "id": "naturalist:music_disc_wild_ones",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_chatter",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_clock",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_crickets",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_drips",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_endermosh",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_fire",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_ocean",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_rain",
+      "required": false
+    },
+    {
+      "id": "quark:music_disc_wind",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_barbaric",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_dally",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_jammed",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_rain",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_rot",
+      "required": false
+    },
+    {
+      "id": "spawn:music_disc_water_horse",
+      "required": false
+    },
+    {
+      "id": "species:music_disc_dial",
+      "required": false
+    },
+    {
+      "id": "species:music_disc_fractured",
+      "required": false
+    },
+    {
+      "id": "species:music_disc_lapidarian",
+      "required": false
+    }
+  ]
+}

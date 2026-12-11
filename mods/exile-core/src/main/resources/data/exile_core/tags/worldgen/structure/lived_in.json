@@ -31,6 +31,10 @@
       "required": false
     },
     {
+      "id": "exile_wilderness:capital_adherent",
+      "required": false
+    },
+    {
       "id": "exile_wilderness:capital_hollowed",
       "required": false
     },

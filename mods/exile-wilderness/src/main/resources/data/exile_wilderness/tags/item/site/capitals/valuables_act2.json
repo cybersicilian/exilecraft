@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "chemlib:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "chemlib:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "exile_core:beryl_crystal",
+      "required": false
+    },
+    {
+      "id": "exile_core:gilt",
+      "required": false
+    },
+    {
+      "id": "exile_core:quartz_point",
+      "required": false
+    },
+    {
+      "id": "exile_legends:betrothal_ring",
+      "required": false
+    },
+    {
+      "id": "minecraft:amethyst_shard",
+      "required": false
+    },
+    {
+      "id": "minecraft:clock",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_ingot",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "required": false
+    },
+    {
+      "id": "minecraft:name_tag",
+      "required": false
+    },
+    {
+      "id": "minecraft:nautilus_shell",
+      "required": false
+    }
+  ]
+}

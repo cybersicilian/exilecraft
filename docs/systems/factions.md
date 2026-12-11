@@ -26,7 +26,7 @@ Gemini Antigravity's.
 |---|---------|--------|
 | 1 | The four core factions load as data, with per-character standing, ranks, the Hollowed oath and Ledger lines | Done in code (5e05c900, ca44a018; #2112), uncompiled. Waits on Ian's build: run `CoreFactionGameTest`, swear to the Hollowed and see a band spare you (#2112) |
 | 2 | Each core faction has an order line of five bands around the Director's crisis | Done in data and tests (#2111, #2113, #2115, #2117, #2119 beats) |
-| 3 | The Adherents are the fifth core faction (Ian's card 2026-12-04): faction file, order line, rank titles, a name voice | Done in data (this lane, 2026-12-11; scope default in DESIGN-CALLS.md § The Adherents in scope): faction file, order line, lang, names, tests. Uncompiled. Confession wired (a Penitent pardoned by a town's cleric for a gold tithe, `AdherentConfession`). Left on #2266: the city, the basilica, the sanctuary/absolve/lens_keeper powers (#3335) |
+| 3 | The Adherents are the fifth core faction (Ian's card 2026-12-04): faction file, order line, rank titles, a name voice | Done in data (this lane, 2026-12-11; scope default in DESIGN-CALLS.md § The Adherents in scope): faction file, order line, lang, names, tests. Uncompiled. Confession wired (a Penitent pardoned by a town's cleric for a gold tithe, `AdherentConfession`). Grand Aester is a capital style (terraced, placed act 2, act-2 loot). Left on #2266: the Blender Basilica as a template, delta siting, Jev's room pass; powers #3335 |
 | 4 | Rank powers, quartermasters and the defector's way are wired | Landed on main by Antigravity (67945ad1 #3306, 1347058a #3307, 29053189 #3308), uncompiled; their issues are theirs to close |
 | 5 | The living Vigil in the world: members marked, the letter, rumour tellers, night meetings | Marks, the letter and the first beat landed (this lane: `VigilMarks`, `VigilHooks`), uncompiled; cell letters came with #3306. Left: tellers (#3290's talk thread), night meetings and the Archon's offer (#3346) |
 | 6 | Names: every people the world has names in its own voice | Done: Settler, Starwatch, Artificer, Hollowed (#1540) and the Adherent voice (this lane). PeoplesTest updated; waits on a test run |
@@ -36,7 +36,7 @@ Gemini Antigravity's.
 ## Status, 2026-12-11
 
 About 65% (from 52%): everything this lane can write without a build is in, except the Vigil's night meetings and
-the Archon's offer (#3346) and the Adherents' city (#2266). Waiting on Ian: a build and the GameTests (#2112), play checks (#2489, #3126),
+the Archon's offer (#3346) and Grand Aester's Basilica template and delta siting (#2266). Waiting on Ian: a build and the GameTests (#2112), play checks (#2489, #3126),
 art (#2995, #3059), the NeoVitae soul network call (#2841).
 
 The last 20% of every coded outcome is Ian's build: compiled and seen in a game.

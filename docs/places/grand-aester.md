@@ -2,7 +2,7 @@
 
 Ian, 2026-12-04: "Grand Aester, the gleaming white city of the adherents".
 
-Status: designed 2026-12-04; concept art in `tools/structures/models/grand_aester/`; nothing built. Ian's call of 2026-12-04 is in. Issue: [#2266](https://github.com/cybersicilian/exilecraft/issues/2266).
+Status: designed 2026-12-04; concept art in `tools/structures/models/grand_aester/`. 2026-12-11: the city is a capital style (`exile_wilderness/exile/capitals/adherent.json`, terraced, with the planner's Basilica), its decor palette, structure and placement (Settling to Frontier, 2400 to 3600, savanna plateaus first), act-2 loot, the Adherents as a core faction with an order line, and confession wired (`AdherentConfession`). Left: the Blender Basilica as a template, delta siting, Jev's room pass and the look in game (#2266). Ian's call of 2026-12-04 is in. Issue: [#2266](https://github.com/cybersicilian/exilecraft/issues/2266).
 
 ![concept](../../tools/structures/models/grand_aester/concept.jpg)
 
