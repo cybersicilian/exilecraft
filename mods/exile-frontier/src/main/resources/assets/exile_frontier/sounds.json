@@ -1027,5 +1027,130 @@
   "boss.crane_foreman.death": {
     "_doc": "Vanilla stand-in until the Foreman's own sound (docs/bosses/14-crane-foreman.md \u00a7 Sound, #3000).",
     "sounds": [{"name": "minecraft:block.beacon.deactivate", "type": "event", "pitch": 0.5, "volume": 1.0}]
+  },
+  "boss.mossback.wake": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.wake",
+    "sounds": [{"name": "exile_frontier:boss/mossback/wake_1"}]
+  },
+  "boss.mossback.dig": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.dig",
+    "sounds": [{"name": "exile_frontier:boss/mossback/dig_1"}]
+  },
+  "boss.mossback.lock": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.lock",
+    "sounds": [{"name": "exile_frontier:boss/mossback/lock_1"}]
+  },
+  "boss.mossback.tunnel": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.tunnel",
+    "sounds": [{"name": "exile_frontier:boss/mossback/tunnel_1"}]
+  },
+  "boss.mossback.erupt": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.erupt",
+    "sounds": [{"name": "exile_frontier:boss/mossback/erupt_1"}]
+  },
+  "boss.mossback.flipped": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.flipped",
+    "sounds": [{"name": "exile_frontier:boss/mossback/flipped_1"}]
+  },
+  "boss.mossback.slam": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.slam",
+    "sounds": [{"name": "exile_frontier:boss/mossback/slam_1"}]
+  },
+  "boss.mossback.stamp": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.stamp",
+    "sounds": [{"name": "exile_frontier:boss/mossback/stamp_1"}]
+  },
+  "boss.mossback.vine_sprout": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.vine_sprout",
+    "sounds": [{"name": "exile_frontier:boss/mossback/vine_sprout_1"}]
+  },
+  "boss.mossback.vine_root": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.vine_root",
+    "sounds": [{"name": "exile_frontier:boss/mossback/vine_root_1"}]
+  },
+  "boss.mossback.root_break": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.root_break",
+    "sounds": [{"name": "exile_frontier:boss/mossback/root_break_1"}]
+  },
+  "boss.mossback.dock": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.dock",
+    "sounds": [{"name": "exile_frontier:boss/mossback/dock_1"}]
+  },
+  "boss.mossback.burn_off": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.burn_off",
+    "sounds": [{"name": "exile_frontier:boss/mossback/burn_off_1"}]
+  },
+  "boss.mossback.exhaust": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.exhaust",
+    "sounds": [{"name": "exile_frontier:boss/mossback/exhaust_1"}]
+  },
+  "boss.mossback.brake": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.brake",
+    "sounds": [{"name": "exile_frontier:boss/mossback/brake_1"}]
+  },
+  "boss.mossback.cog_toss": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.cog_toss",
+    "sounds": [{"name": "exile_frontier:boss/mossback/cog_toss_1"}]
+  },
+  "boss.mossback.cog_bounce": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.cog_bounce",
+    "sounds": [{"name": "exile_frontier:boss/mossback/cog_bounce_1"}]
+  },
+  "boss.mossback.cog_hit": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.cog_hit",
+    "sounds": [{"name": "exile_frontier:boss/mossback/cog_hit_1"}]
+  },
+  "boss.mossback.cog_stop": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.cog_stop",
+    "sounds": [{"name": "exile_frontier:boss/mossback/cog_stop_1"}]
+  },
+  "boss.mossback.gyre_spin": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.gyre_spin",
+    "sounds": [{"name": "exile_frontier:boss/mossback/gyre_spin_1"}]
+  },
+  "boss.mossback.crank": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.crank",
+    "sounds": [{"name": "exile_frontier:boss/mossback/crank_1"}]
+  },
+  "boss.mossback.socket": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.socket",
+    "sounds": [{"name": "exile_frontier:boss/mossback/socket_1"}]
+  },
+  "boss.mossback.vent_rattle": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.vent_rattle",
+    "sounds": [{"name": "exile_frontier:boss/mossback/vent_rattle_1"}]
+  },
+  "boss.mossback.vent_burst": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.vent_burst",
+    "sounds": [{"name": "exile_frontier:boss/mossback/vent_burst_1"}]
+  },
+  "boss.mossback.death": {
+    "_doc": "Made with PixelLab's sound-effect model from its prompt in tools/sounds/ai_sounds.json.",
+    "subtitle": "subtitles.exile_frontier.boss.mossback.death",
+    "sounds": [{"name": "exile_frontier:boss/mossback/death_1"}]
   }
 }

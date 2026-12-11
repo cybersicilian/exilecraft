@@ -6,7 +6,9 @@ vanilla stand-ins and missing files: one prompt per event in ai_sounds.json, whi
     uv run --with soundfile --with numpy tools/sounds/ai_sounds.py --check    # exit 1 if an event lacks its files or wiring
     python3 tools/sounds/ai_sounds.py --todo                                  # events with a prompt and no take yet
 
-ai_sounds.json: {"<namespace>:<event>": {"prompt": str, "seconds": float, "takes": [{"id": str, "url": str}, ...]}}.
+ai_sounds.json: {"<namespace>:<event>": {"prompt": str, "seconds": float, "subtitle"?: str, "takes": [{"id": str,
+"url": str}, ...]}}; "subtitle" (English) is for an event new to sounds.json: it gets subtitles.<namespace>.<event>, whose
+text the mod's en_us.json must carry (--check says when it does not).
 A clip is made by an agent (the prompt and length go to create_sound_effect; get_sound_effect gives the link) and its
 take recorded here; this script does the rest the same way for every event. Each take is downloaded once to a cache
 (~/.cache/exile-ai-sounds), folded to mono (Minecraft plays only mono sounds positionally), trimmed of the silence at
@@ -102,8 +104,9 @@ def wire(entries: dict[str, dict]) -> list[str]:
                 continue
             entry = json.loads(text).get(event, {})
             lines = [f'    "_doc": {json.dumps(DOC)}']
-            if "subtitle" in entry:
-                lines.append(f'    "subtitle": {json.dumps(entry["subtitle"])}')
+            subtitle = entry.get("subtitle") or (f"subtitles.{ns}.{event}" if spec.get("subtitle") else None)
+            if subtitle:
+                lines.append(f'    "subtitle": {json.dumps(subtitle)}')
             names = ", ".join(json.dumps({"name": name}) for _, name in files(key, len(spec["takes"])))
             lines.append(f'    "sounds": [{names}]')
             obj = "{\n" + ",\n".join(lines) + "\n  }"
@@ -132,6 +135,10 @@ def problems(entries: dict[str, dict]) -> list[str]:
         want = [{"name": name} for _, name in files(key, len(spec["takes"]))]
         if sounds.get(event, {}).get("sounds") != want:
             bad.append(f"{key}: sounds.json does not name its files")
+        if spec.get("subtitle"):
+            lang = json.loads((assets(ns) / "lang/en_us.json").read_text())
+            if f"subtitles.{ns}.{event}" not in lang:
+                bad.append(f"{key}: en_us.json lacks subtitles.{ns}.{event}")
         bad += [f"{key}: {p.relative_to(ROOT)} missing" for p, _ in files(key, len(spec["takes"])) if not p.exists()]
     return bad
 

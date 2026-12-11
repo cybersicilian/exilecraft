@@ -3,18 +3,16 @@ package com.cybersicilian.exile_frontier.boss.mossback;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -104,39 +102,11 @@ final class MossbackRig {
         }
     }
 
-    // ---- sounds: vanilla stand-ins until #2163's own (the plan's § Sound names each) ----
+    // ---- sounds (exile_frontier:boss.mossback.<name>, its own clips in sounds.json; the plan's § Sound names each) ----
 
-    /** Its sounds by the plan's names, each on its stand-in: pistons, grindstone, rooted dirt, anvil, flute. */
-    private static final Map<String, Holder<SoundEvent>> SOUND = Map.ofEntries(
-            Map.entry("wake", SoundEvents.NOTE_BLOCK_FLUTE),
-            Map.entry("dig", Holder.direct(SoundEvents.GRINDSTONE_USE)),
-            Map.entry("lock", SoundEvents.NOTE_BLOCK_FLUTE),
-            Map.entry("tunnel", Holder.direct(SoundEvents.ROOTED_DIRT_BREAK)),
-            Map.entry("erupt", Holder.direct(SoundEvents.ANVIL_LAND)),
-            Map.entry("flipped", Holder.direct(SoundEvents.PISTON_EXTEND)),
-            Map.entry("slam", Holder.direct(SoundEvents.ANVIL_LAND)),
-            Map.entry("stamp", Holder.direct(SoundEvents.PISTON_CONTRACT)),
-            Map.entry("vine_sprout", Holder.direct(SoundEvents.CAVE_VINES_PLACE)),
-            Map.entry("vine_root", Holder.direct(SoundEvents.CAVE_VINES_BREAK)),
-            Map.entry("root_break", Holder.direct(SoundEvents.VINE_BREAK)),
-            Map.entry("dock", Holder.direct(SoundEvents.GRINDSTONE_USE)),
-            Map.entry("burn_off", Holder.direct(SoundEvents.BLAZE_SHOOT)),
-            Map.entry("exhaust", Holder.direct(SoundEvents.FIRE_EXTINGUISH)),
-            Map.entry("brake", Holder.direct(SoundEvents.ANVIL_PLACE)),
-            Map.entry("cog_toss", Holder.direct(SoundEvents.CHAIN_PLACE)),
-            Map.entry("cog_bounce", Holder.direct(SoundEvents.COPPER_PLACE)),
-            Map.entry("cog_hit", Holder.direct(SoundEvents.COPPER_HIT)),
-            Map.entry("cog_stop", Holder.direct(SoundEvents.COPPER_FALL)),
-            Map.entry("gyre_spin", Holder.direct(SoundEvents.GRINDSTONE_USE)),
-            Map.entry("crank", Holder.direct(SoundEvents.CHAIN_HIT)),
-            Map.entry("socket", Holder.direct(SoundEvents.COPPER_PLACE)),
-            Map.entry("vent_rattle", Holder.direct(SoundEvents.COPPER_GRATE_HIT)),
-            Map.entry("vent_burst", Holder.direct(SoundEvents.FIRE_EXTINGUISH)),
-            Map.entry("death", Holder.direct(SoundEvents.IRON_GOLEM_DEATH)));
-
+    /** Plays {@code exile_frontier:boss.mossback.<name>} at {@code at}. */
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {
-        Holder<SoundEvent> sound = SOUND.get(name);
-        if (sound != null) level.playSound(null, at.x, at.y, at.z, sound.value(), SoundSource.HOSTILE, volume, pitch);
+        BossSound.play(level, at, "boss.mossback." + name, volume, pitch);
     }
 
     // ---- particles (boss_particles/mossback_engine.json) ----
