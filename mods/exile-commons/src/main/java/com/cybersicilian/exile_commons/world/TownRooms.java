@@ -170,8 +170,8 @@ public final class TownRooms {
         town.settlement.freeBedrooms = free;
         ownWorkrooms(town, placed, bedrooms);
         int beds = bedrooms.stream().mapToInt(Bedroom::beds).sum();
-        int sleepers = (int) town.settlement.people.stream().filter(p -> p.post == null).count();
-        town.settlement.freeBeds = Math.max(0, beds - sleepers);
+        int idle = (int) town.settlement.people.stream().filter(p -> p.post == null).count();
+        town.settlement.freeBeds = Math.max(0, beds - idle);
         town.placedRooms = List.copyOf(placed);
     }
 
