@@ -379,8 +379,8 @@ System,Ponder (the pack's way of showing),55,Antigravity,Scenes for the skills n
 System,Ponder (the pack's way of showing),55,Antigravity,"Scenes for remaining how-to cards: storage, defence, town, frontier",#3239
 System,Ponder (the pack's way of showing),55,Antigravity,DONE 868c4653 Rerun gen_form_ponder and gen_room_ponder for 12-11 rooms and frames (74/74 rooms; checks in CI),
 System,Ponder (the pack's way of showing),55,Your build,"Boot-check the Ponder scenes: frames, rooms and six process cards",#3230
-System,"Power, factories, Create, wiring and research",48,Your call,"Settle one belt and pylon roles across CelesTech, Oritech, IE",#2369
-System,"Power, factories, Create, wiring and research",48,Your call,Decide whether HBM slices 5-8 are cut,#2527
+System,"Power, factories, Create, wiring and research",48,Your call,"DONE Ian 2026-12-11: roles set by his 12-01 and 12-05 calls; MineTorio logistic chests cut for Create depots",#2369
+System,"Power, factories, Create, wiring and research",48,Your call,DONE Ian 2026-12-11: build HBM slices 5-8 (agents),#2527
 System,"Power, factories, Create, wiring and research",48,Antigravity,Fix the Manifold and other failing unit tests so buildMods runs without -x test,#3213
 System,"Power, factories, Create, wiring and research",48,Antigravity,"Research: kit sprites, Ledger research page, unload stop, big final batch (#3255-#3258)",#3256
 System,"Power, factories, Create, wiring and research",48,Antigravity,Wire Nuclear Science as radiochemistry,#2889
