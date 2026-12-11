@@ -70,6 +70,10 @@
       "required": false
     },
     {
+      "id": "exile_core:cork_oak_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:crystal_crabapple_sapling",
       "required": false
     },

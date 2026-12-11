@@ -64,6 +64,8 @@
   "peat_fibre": ["4a3a26", "625034", "7c6844", "958055"],
   "gorse_bloom": ["8a6412", "b88a1c", "e0b52e", "f4d658"],
   "reindeer_lichen": ["4a5448", "667363", "83917e", "9fad98", "bcc8b3", "d4dec9"],
+  "cork_bark": ["2c2620", "433a31", "5d5144", "786a5a", "948573", "afa08d"],
+  "stripped_cork": ["3d1d12", "5a2c1b", "773e26", "945234", "ae6947", "c78360"],
   "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"],
   "oak": ["2e2016", "45301f", "5e432b", "7a5a3a", "96734b", "b18e60", "c9a877"],
   "parchment": ["3a2a1c", "5e4a32", "8a7352", "ac966e", "b9a47c", "d6c49a", "eedfb8"],
@@ -334,7 +336,9 @@
    {"out": "block/peat", "draw": "peat", "compare": "block/mud"},
    {"out": "block/gorse", "draw": "gorse", "compare": "block/dandelion", "pbr": "none"},
    {"out": "block/pine_resin_drip", "draw": "pine_resin_drip", "compare": "block/spruce_log", "pbr": "none"},
-   {"out": "block/reindeer_lichen", "draw": "reindeer_lichen", "compare": "block/moss_block", "pbr": "none"}
+   {"out": "block/reindeer_lichen", "draw": "reindeer_lichen", "compare": "block/moss_block", "pbr": "none"},
+   {"out": "block/cork_oak_bark", "draw": "cork_oak_bark", "compare": "block/oak_log"},
+   {"out": "block/stripped_cork_oak_bark", "draw": "stripped_cork_oak_bark", "compare": "block/stripped_oak_log"}
   ]},
   {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/rush", "draw": "rush", "compare": "block/short_grass", "pbr": "none"},

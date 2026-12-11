@@ -430,12 +430,26 @@ w(f"data/{NS}/exile/kiln_firing/termite_clay.json", {
                  "ticks": 12000, "energy": 1600}]})
 merge_tag("item", "exile_core:pottery/firable", [i("termite_clay")])
 
+# Cork Dehesa cork (#3269): stripped from living exile_core:cork_oak trunks; seals brews at the Alchemy bench
+# (exile_core/exile/alchemy_finishes/cork.json) and buoys fishing nets (#exile_core:net_floats) and bobbers.
+w(f"assets/{NS}/models/item/cork.json", {
+    "_comment": "Stand-in until ChatGPT item draft (#3315).",
+    "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/brick"}})
+w(f"data/{NS}/recipe/cork_bobber.json", {
+    "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "tide"}],
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [{"tag": "exile_core:net_floats"}, {"tag": "c:rods/wooden"}],
+    "result": {"id": "tide:brown_bobber", "count": 1}})
+merge_tag("item", "exile_core:net_floats", [i("cork")])
+
 # Named sites of the far rings' landforms (#1663): the settler voice's forms are in geography/voices.json.
 LANG = {f"block.{NS}.peat": "Peat", f"block.{NS}.gorse": "Gorse",
         f"block.{NS}.reindeer_lichen": "Reindeer Lichen",
         f"item.{NS}.gorse_sprig": "Gorse Sprig", f"item.{NS}.gorse_faggot": "Gorse Faggot",
         f"item.{NS}.pine_resin": "Pine Resin", f"item.{NS}.pitch": "Pitch",
         f"item.{NS}.oak_gall": "Oak Gall", f"item.{NS}.termite_clay": "Termite Clay",
+        f"item.{NS}.cork": "Cork",
         f"{NS}.site.tepui": "Tepui", f"{NS}.site.lava_skylight": "Lava skylight",
         f"{NS}.site.titan_bones": "Titan's bones"}
 import sys  # noqa: E402

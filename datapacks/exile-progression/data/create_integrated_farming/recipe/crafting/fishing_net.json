@@ -2,6 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "c": {
+      "tag": "exile_core:net_floats"
+    },
     "#": {
       "tag": "exile_core:cordage"
     },
@@ -13,7 +16,7 @@
     }
   },
   "pattern": [
-    "#/",
+    "c#",
     "/a"
   ],
   "result": {

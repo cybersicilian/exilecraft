@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "common_species": "exile_core:cork_oak",
+  "common_leaves": "exile_core:cork_oak",
+  "primitive_log": "minecraft:oak_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Cork Oak"
+  },
+  "primitive_stripped_log": "minecraft:stripped_oak_log"
+}

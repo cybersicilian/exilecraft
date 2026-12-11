@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "exile_wilderness:block/cork_oak_bark",
+    "rings": "minecraft:block/oak_log_top"
+  }
+}

@@ -207,9 +207,9 @@
     "apply": { "species": { "random": { "dynamictreesplus:saguaro_cactus": 5, "dynamictreesplus:pillar_cactus": 1 } }, "density": "noise() * 0.6", "chance": 0.5 }
   },
   {
-    "_comment": "Cork Dehesa: wide oaks far apart over pasture; the cork oak species replaces them when it lands (#3269).",
+    "_comment": "Cork Dehesa: wide cork oaks far apart over pasture (#3269).",
     "select": { "names": [ "exile_wilderness:cork_dehesa" ] },
-    "apply": { "species": "oak", "density": "noise() * 0.2", "chance": 0.35 }
+    "apply": { "species": "exile_core:cork_oak", "density": "noise() * 0.2", "chance": 0.35 }
   },
   {
     "_comment": "Lichen Woodland: open spruce far apart over the lichen.",

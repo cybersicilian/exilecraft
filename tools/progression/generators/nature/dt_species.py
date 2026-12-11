@@ -383,6 +383,7 @@ def build(woods, jars):
         variants = [("", f["log"], bark, rings)]
         if f.get("stripped_log"):
             sb, sr = jars.log_textures(f["stripped_log"])
+            sb, sr = f.get("stripped_bark", sb), f.get("stripped_rings", sr)
             variants.append(("stripped_", f["stripped_log"], sb, sr))
         for pre, _, b, r in variants:
             name = f"{pre}{fid}_branch"

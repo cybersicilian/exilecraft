@@ -1,0 +1,6 @@
+{
+  "_comment": "Cork oak (#3269): cork stoppers brews at the Alchemy bench, sealing any flask, draught or coating alongside beeswax and golden amber. Unknown ids never match, so this is inert without Exile Wilderness.",
+  "finishes": {
+    "sealed": ["exile_wilderness:cork"]
+  }
+}

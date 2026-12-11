@@ -38,6 +38,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_cork_oak_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_crystal_crabapple_branch",
       "required": false
     },

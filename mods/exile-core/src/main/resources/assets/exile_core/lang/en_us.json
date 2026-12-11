@@ -9363,5 +9363,11 @@
   "exile_core.bestiary.draconicevolution.guardian_wither.lore": "Called up by the Chaos Guardian while it fights.",
   "exile_core.bestiary.draconicevolution.guardian_wither.behaviour": "Comes when the Guardian calls, flies close and spits skulls. Gone when the Guardian falls.",
   "exile_core.ledger.place_kind.chaos_island": "Shattered isle",
-  "block.exile_core.pine_resin_tap": "Pine Resin Tap Point"
+  "block.exile_core.pine_resin_tap": "Pine Resin Tap Point",
+  "block.exile_core.cork_oak_branch": "Cork Oak",
+  "block.exile_core.cork_oak_leaves": "Oak Leaves",
+  "block.exile_core.cork_oak_sapling": "Cork Oak Sapling",
+  "block.exile_core.stripped_cork_oak_branch": "Stripped Cork Oak",
+  "item.exile_core.cork_oak_seed": "Cork Acorn",
+  "species.exile_core.cork_oak": "Cork Oak"
 }
