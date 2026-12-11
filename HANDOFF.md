@@ -251,7 +251,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 12:44 MST** · me · `h-206760` — Generated 79 mineral-coloured rough and cut gem sprite pairs and review sheet (#1508) **Next:** Connect gem models to Apotheosis and the cut property when #683 defines it; review sprites in game.
 <!-- /composite:deltas -->
 
