@@ -35,14 +35,14 @@ Antigravity), Tinkers materials, forging and gems (forging lane), skills' perk t
 | --- | --- | --- |
 | 1 | Every archetype has a weapon form or trophy part every third act; class tool types, trophy parts and class accessories built (#542, #2488, #543, #2985) | Built (issues closed), not compiled or seen. Class accessories' 16 px sprites owed (**Art**, after Dec 15) |
 | 2 | Guns: bench assembly from Tinkers parts, houses, forms, relics, form sprites (#727, #728) | Built, not seen. **Ian's build**: build a gun at the vise, fire each ammo kind and a turret in a client (#2489) |
-| 3 | Superb Warfare perks as vise modifiers (#609) | Mapping written, ~25 modifiers unbuilt (epic). Agent work, open |
+| 3 | Superb Warfare perks as vise modifiers (#609) | Pattern and design landed (44faaaf8, docs/warfare.md § How perks are built); 3 of ~25 built (Silver Round, JHP Round, Monster Hunter), uncompiled. Agent work: the on-kill and headshot perks next; **Art**: perk sprites |
 | 4 | Ammo slots, ammo stores, charge cells, turrets, fire control, turret cards (#460, #1173, #1924) | Built, not seen. **Ian's build** (#2489) |
 | 5 | Explosives: thirteen charges, casings, black powder, Fuse Lore, Mines, GameTests (#1956, #1957) | Built, not compiled. Left for later: Fuse Sight, Snip, Hot Potato, wired trigger, Defuse/Breaching/Undermine (need raiders' charges) |
 | 6 | Accessories: one pool, kind slots, worn shield, affixes, combinations | Built. Boot log shows Curios "slot type not registered" errors for `curio` and the cut per-kind slots with the Accessories compat layer on (#3317): **Ian's client look** that the pool shows and takes a ring |
-| 7 | Implants: Core slots, frame, mirror, CelesTech on Core's body (#240, #939, #2967) | Built, mirror uncompiled. **Ian's calls**: placeholders keep or cut (#2969), mana implants follow it (#2990). Frame slots (#2968): the frame adds two pool slots, landed by the HUD lane in c2831026 (uncompiled). **Ian's build**: fit, read and take off a servo at the mirror (#2967) |
+| 7 | Implants: Core slots, frame, mirror, CelesTech on Core's body (#240, #939, #2967) | Ian's call "CelesTech" done (995bff53): Core's placeholders cut; mana rides on three CelesTech families (#2990). Frame pool slots by the HUD lane (c2831026). Open: Core's per-part slots and the mirror now hold nothing (#3389, agent default: route them to CelesTech). Uncompiled |
 | 8 | The one dodge: roll gated by Agility, costs stamina (#3259) | Landed, not compiled. **Ian's build**: three OneDodge GameTests (#3259) |
-| 9 | Celestisynth's eight weapons as Tinkers prefabs (#1454) | Built, uncompiled (0317f4d5). Waits on Ian's build; alloy follow-up #3365 |
-| 10 | Compiled and seen: Tinkers GameTests pass (#2920), the Shallow Grave boon played (#3291) | **Ian's build/play** |
+| 9 | Celestisynth's eight weapons as Tinkers prefabs (#1454) | Built, uncompiled (0317f4d5); supernal netherite cast at the foundry and the core from crater materials (#3365, b2d1ca96). **Ian's build**: use each prefab's skills, Rainfall's turret |
+| 10 | Compiled and seen: Tinkers GameTests pass (#2920) | **Ian's build** (#3291 closed: Ian, "No, leave it") |
 
 The last 20% of every coded outcome is Ian's build: compiled and seen in a game. All code in this lane is uncompiled.
 
@@ -70,3 +70,7 @@ The last 20% of every coded outcome is Ian's build: compiled and seen in a game.
   edits the `ShotComponentMap` (DAMAGE, PIERCING, LEECH, KNOCKBACK, ON_HIT / POST_HIT_EFFECTS...), so most perks are
   one small class each, seated by the existing `IronsArms` vise fitter. The CGS (NTGL) side and the headshot and
   kill-streak hit hooks are the open design work.
+- 2026-12-11: #2969 done (995bff53, Ian's call "CelesTech"): Core's optic lens, regulator and servo cut,
+  `ImplantGameTest` defines its fixture in code; #2990's mana stats ride on CelesTech's Intuición, Metabolismo and
+  Reflejos (data overrides; why not new items: comment on #2990). Follow-up #3389 (Core's slots and the mirror act on
+  nothing). #3365 done (b2d1ca96). #609's pattern, design and first three perks landed (44faaaf8).
