@@ -48,6 +48,8 @@ public final class Specimens {
     public static final Map<String, DeferredItem<BlockItem>> SPECIMEN_ITEMS = new LinkedHashMap<>();
     /** Citrine's rough (#1512): amethyst baked in a furnace or kiln, heat treatment as in life (recipe/rough_citrine). */
     public static final DeferredItem<Item> ROUGH_CITRINE = ITEMS.registerSimpleItem("rough_citrine");
+    /** Outwash Plain rock flour (#3271): glacial silt washed from Outwash Plain gravel, polishing powder for gem cutting. */
+    public static final DeferredItem<Item> ROCK_FLOUR = ITEMS.registerSimpleItem("rock_flour");
 
     static {
         for (String id : IDS) {
@@ -84,6 +86,7 @@ public final class Specimens {
             if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
                 SPECIMEN_ITEMS.values().forEach(i -> e.accept(i.get()));
                 e.accept(ROUGH_CITRINE.get());
+                e.accept(ROCK_FLOUR.get());
             }
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(Assay.KIT.get());
         });

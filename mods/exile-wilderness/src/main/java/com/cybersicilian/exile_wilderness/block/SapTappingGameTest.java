@@ -59,6 +59,33 @@ public final class SapTappingGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void pineResinTapYieldsResinByHandOrBottle(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("exile_core") || !ModList.get().isLoaded("meadow")) {
+            helper.succeed();
+            return;
+        }
+        Block pod = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("exile_core", "pine_resin_tap"));
+        helper.assertTrue(pod.defaultBlockState().is(RubberTapping.RESIN_TAPS), "pine_resin_tap is in #exile_wilderness:resin_taps");
+        IntegerProperty age = (IntegerProperty) pod.getStateDefinition().getProperty("age");
+        int full = age.getPossibleValues().stream().max(Integer::compare).orElseThrow();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        helper.getLevel().setBlock(at, pod.defaultBlockState().setValue(age, full), Block.UPDATE_CLIENTS);
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        click(player, at);
+        helper.assertTrue(player.getMainHandItem().is(RingBlocks.PINE_RESIN.get()), "empty hand collects pine resin");
+        helper.assertTrue(helper.getLevel().getBlockState(at).getValue(age) == 0, "the tap is emptied");
+
+        helper.getLevel().setBlock(at, pod.defaultBlockState().setValue(age, full), Block.UPDATE_CLIENTS);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE));
+        click(player, at);
+        helper.assertTrue(player.getInventory().countItem(RingBlocks.PINE_RESIN.get()) >= 1, "glass bottle also collects pine resin");
+        helper.assertTrue(helper.getLevel().getBlockState(at).getValue(age) == 0, "the tap is emptied again");
+        helper.succeed();
+    }
+
     private static void click(Player player, BlockPos at) {
         RubberTapping.onRightClickBlock(new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, at,
                 new BlockHitResult(Vec3.atCenterOf(at), Direction.NORTH, at, false)));

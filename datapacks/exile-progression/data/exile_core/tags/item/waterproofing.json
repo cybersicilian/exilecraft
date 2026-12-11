@@ -1,0 +1,11 @@
+{
+  "_comment": "Waterproofing sealants for kegs and fermentation barrels (#3267): pine pitch boiled at the Chemist's bench or any wax (#c:wax).",
+  "replace": false,
+  "values": [
+    "exile_wilderness:pitch",
+    {
+      "id": "#c:wax",
+      "required": false
+    }
+  ]
+}

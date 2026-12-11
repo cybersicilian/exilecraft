@@ -7686,6 +7686,7 @@
   "block.exile_core.rough_opal": "Rough opal",
   "block.exile_core.rough_jet": "Rough jet",
   "item.exile_core.rough_citrine": "Rough citrine",
+  "item.exile_core.rock_flour": "Rock Flour",
   "item.exile_core.price_slip": "Price slip: %s",
   "item.exile_core.price_slip.age": "Copied %s days ago, %s goods",
   "exile_core.recipes.plan.prices": "Prices on your slips",
@@ -9361,5 +9362,6 @@
   "exile_core.bestiary.draconicevolution.draconic_guardian.behaviour": "Sleeps in the ring of its isle until the crystal is touched. Its crystals shield it and must be broken first; it calls withers to its side, burns the air with chaos and charges through the ring. Its fall leaves the chaos crystal open to be mined into shards.",
   "exile_core.bestiary.draconicevolution.guardian_wither.lore": "Called up by the Chaos Guardian while it fights.",
   "exile_core.bestiary.draconicevolution.guardian_wither.behaviour": "Comes when the Guardian calls, flies close and spits skulls. Gone when the Guardian falls.",
-  "exile_core.ledger.place_kind.chaos_island": "Shattered isle"
+  "exile_core.ledger.place_kind.chaos_island": "Shattered isle",
+  "block.exile_core.pine_resin_tap": "Pine Resin Tap Point"
 }

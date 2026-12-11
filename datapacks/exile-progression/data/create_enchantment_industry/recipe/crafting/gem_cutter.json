@@ -2,7 +2,7 @@
   "category": "misc",
   "key": {
     "S": {
-      "item": "apotheosis:gem_dust"
+      "tag": "exile_core:gem_polish"
     },
     "o": {
       "tag": "c:ingots/brass"

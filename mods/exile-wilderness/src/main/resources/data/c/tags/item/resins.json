@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:pine_resin",
+    {
+      "id": "hexalia:tree_resin",
+      "required": false
+    }
+  ]
+}

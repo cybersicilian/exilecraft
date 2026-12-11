@@ -1,0 +1,6 @@
+{
+  "_comment": "Gorse faggot (#3266): counts as kiln kindling (#exile_core:pottery/kiln_kindling) while keeping its short hot burn energy (240 ticks, shorter than a log's 300) ahead of the kindling default (50).",
+  "items": {
+    "exile_wilderness:gorse_faggot": 240
+  }
+}

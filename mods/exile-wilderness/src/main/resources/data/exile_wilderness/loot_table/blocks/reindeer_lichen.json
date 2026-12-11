@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "exile_wilderness:blocks/reindeer_lichen",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_wilderness:reindeer_lichen"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

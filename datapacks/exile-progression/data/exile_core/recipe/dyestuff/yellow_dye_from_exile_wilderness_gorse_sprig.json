@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_wilderness:gorse_sprig"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "yellow_dye",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:gorse_sprig"
+    }
+  ],
+  "result": {
+    "id": "minecraft:yellow_dye",
+    "count": 1
+  }
+}

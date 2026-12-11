@@ -84,6 +84,12 @@
     },
     {
       "colour": "black",
+      "kingdom": "plant",
+      "item": "exile_wilderness:oak_gall",
+      "from": "crushed oak galls from the Gall-Oak Pasture (#3268)"
+    },
+    {
+      "colour": "black",
       "kingdom": "animal",
       "item": "minecraft:ink_sac",
       "existing": "minecraft:black_dye",
@@ -152,6 +158,12 @@
       "kingdom": "plant",
       "item": "minecraft:dandelion",
       "existing": "minecraft:yellow_dye_from_dandelion"
+    },
+    {
+      "colour": "yellow",
+      "kingdom": "plant",
+      "item": "exile_wilderness:gorse_sprig",
+      "from": "yellow gorse blossoms from the Gorse Common (#3266)"
     },
     {
       "colour": "yellow",
@@ -231,6 +243,12 @@
       "kingdom": "plant",
       "item": "herbalbrews:lavender",
       "existing": "herbalbrews:purple_dye_from_lavender"
+    },
+    {
+      "colour": "purple",
+      "kingdom": "plant",
+      "item": "exile_wilderness:reindeer_lichen",
+      "from": "orchil dye from reindeer lichen in the Lichen Woodland (#3270)"
     },
     {
       "colour": "purple",

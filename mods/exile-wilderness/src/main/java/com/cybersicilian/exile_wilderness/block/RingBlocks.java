@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_wilderness.block;
 
 import java.util.function.Function;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -10,12 +12,14 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * The ring biomes' own blocks (docs/biomes.md "Thirteen of our own", #1659), on {@link WildBlocks}' registers like
- * {@link WakeBlocks}. Peat's resources come from tools/gen_ring_biomes.py; the petrified wood family's from
- * tools/textures/blockdata.py (families.json "petrified_wood", which checks every id below is registered).
+ * {@link WakeBlocks}. Peat, gorse and reindeer lichen resources come from tools/gen_ring_biomes.py; the petrified wood
+ * family's from tools/textures/blockdata.py (families.json "petrified_wood", which checks every id below is registered).
  * {@link #bootstrap()} loads the class before the registers fire.
  */
 public final class RingBlocks {
@@ -27,8 +31,43 @@ public final class RingBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.6F).sound(SoundType.MUD)
                     .ignitedByLava());
 
+    /**
+     * Gorse Common shrub (#3266): waist-high spiny shrub with yellow flowers; cut with shears or an axe for sprigs,
+     * bound into fast-burning faggots.
+     */
+    public static final DeferredBlock<GorseBlock> GORSE = WildBlocks.BLOCKS.register("gorse",
+            () -> new GorseBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission()
+                    .strength(0.4F).sound(SoundType.AZALEA).offsetType(BlockBehaviour.OffsetType.XZ)
+                    .ignitedByLava().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredItem<Item> GORSE_SPRIG = WildBlocks.ITEMS.registerSimpleItem("gorse_sprig");
+    public static final DeferredItem<Item> GORSE_FAGGOT = WildBlocks.ITEMS.registerSimpleItem("gorse_faggot");
+
+    /**
+     * Pinewood Barrens resin and pitch (#3267): resin tapped from living pine trunks (Dynamic Trees
+     * {@code exile_core:pine_resin_tap} pod, via {@link RubberTapping}) and boiled at the Chemist's bench to pitch
+     * (rosin) for waterproofing barrels and sealants.
+     */
+    public static final DeferredItem<Item> PINE_RESIN = WildBlocks.ITEMS.registerSimpleItem("pine_resin");
+    public static final DeferredItem<Item> PITCH = WildBlocks.ITEMS.registerSimpleItem("pitch");
+
+    /**
+     * Gall-Oak Pasture oak gall (#3268): drops from oak leaves in the Gall-Oak Pasture; leaches richer tannin in the
+     * Chemist's tub for iron-gall ink and crushes into black dye.
+     */
+    public static final DeferredItem<Item> OAK_GALL = WildBlocks.ITEMS.registerSimpleItem("oak_gall");
+
+    /**
+     * Lichen Woodland reindeer lichen (#3270): pale grey-green carpet-like ground cover; crushes to purple dye
+     * (orchil) and feeds grazing livestock as winter fodder.
+     */
+    public static final DeferredBlock<CarpetBlock> REINDEER_LICHEN = WildBlocks.BLOCKS.register("reindeer_lichen",
+            () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
+                    .strength(0.1F).sound(SoundType.MOSS_CARPET).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(PEAT);
+        WildBlocks.ITEMS.registerSimpleBlockItem(GORSE);
+        WildBlocks.ITEMS.registerSimpleBlockItem(REINDEER_LICHEN);
     }
 
     // Stonewood Barrens petrified wood (#1711): a stone family with a wood grain. Silica, so it wants a pick; the

@@ -3,6 +3,12 @@
   "values": {
     "exile_wilderness:peat": {
       "burn_time": 2400
+    },
+    "exile_wilderness:gorse_sprig": {
+      "burn_time": 50
+    },
+    "exile_wilderness:gorse_faggot": {
+      "burn_time": 240
     }
   }
 }

@@ -32,20 +32,32 @@ import java.util.function.Supplier;
  * {@code #exile_wilderness:sap_taps}) fill with sap, and a glass bottle at a full one takes Autumnity's sap bottle, the
  * wild source the sappy maple logs were before maples became Dynamic Trees.
  *
+ * <p>Wild pines tap the same way (#3267): their Dynamic Trees pods ({@code exile_core:pine_resin_tap}, in
+ * {@code #exile_wilderness:resin_taps}) fill with amber resin, gathered by hand or with a glass bottle.
+ *
  * <p>Read through the pod's own {@code age} property, so this needs no Dynamic Trees classes.
  */
 public final class RubberTapping {
     public static final TagKey<Block> LATEX_TAPS = TagKey.create(Registries.BLOCK, ExileWilderness.id("latex_taps"));
     public static final TagKey<Block> SAP_TAPS = TagKey.create(Registries.BLOCK, ExileWilderness.id("sap_taps"));
+    public static final TagKey<Block> RESIN_TAPS = TagKey.create(Registries.BLOCK, ExileWilderness.id("resin_taps"));
     private static final ResourceLocation SAP_BOTTLE = ResourceLocation.fromNamespaceAndPath("autumnity", "sap_bottle");
 
-    /** A kind of tap: its pods, what is held to a full one, and what that gives (an empty stack when absent). */
-    public record Tap(TagKey<Block> pods, Item container, Supplier<ItemStack> yield) {}
+    /**
+     * A kind of tap: its pods, what is held to a full one, whether an empty hand also works (without consuming a
+     * container), and what that gives (an empty stack when absent).
+     */
+    public record Tap(TagKey<Block> pods, Item container, boolean handOk, Supplier<ItemStack> yield) {
+        public Tap(TagKey<Block> pods, Item container, Supplier<ItemStack> yield) {
+            this(pods, container, false, yield);
+        }
+    }
 
     public static final List<Tap> TAPS = List.of(
             new Tap(LATEX_TAPS, Items.BOWL, () -> new ItemStack(WildOres.LATEX.get())),
             new Tap(SAP_TAPS, Items.GLASS_BOTTLE, () -> BuiltInRegistries.ITEM.getOptional(SAP_BOTTLE)
-                    .map(ItemStack::new).orElse(ItemStack.EMPTY)));
+                    .map(ItemStack::new).orElse(ItemStack.EMPTY)),
+            new Tap(RESIN_TAPS, Items.GLASS_BOTTLE, true, () -> new ItemStack(RingBlocks.PINE_RESIN.get())));
 
     private RubberTapping() {}
 
@@ -60,13 +72,23 @@ public final class RubberTapping {
         IntegerProperty age = age(state);
         ItemStack held = event.getItemStack();
         ItemStack yield = tap.yield().get();
-        if (age == null || yield.isEmpty() || !held.is(tap.container())
+        boolean containerMatch = held.is(tap.container());
+        boolean handMatch = tap.handOk() && held.isEmpty();
+        if (age == null || yield.isEmpty() || (!containerMatch && !handMatch)
                 || state.getValue(age) < age.getPossibleValues().stream().max(Integer::compare).orElse(0)) {
             event.setCancellationResult(InteractionResult.PASS);
             return;
         }
         if (!level.isClientSide) {
-            event.getEntity().setItemInHand(event.getHand(), ItemUtils.createFilledResult(held, event.getEntity(), yield));
+            if (tap.handOk()) {
+                if (handMatch) {
+                    event.getEntity().setItemInHand(event.getHand(), yield);
+                } else if (!event.getEntity().getInventory().add(yield)) {
+                    event.getEntity().drop(yield, false);
+                }
+            } else {
+                event.getEntity().setItemInHand(event.getHand(), ItemUtils.createFilledResult(held, event.getEntity(), yield));
+            }
             level.setBlock(event.getPos(), state.setValue(age, 0), Block.UPDATE_ALL);
             level.playSound(null, event.getPos(), SoundEvents.HONEY_DRINK, SoundSource.BLOCKS, 0.8F, 1.2F);
         }

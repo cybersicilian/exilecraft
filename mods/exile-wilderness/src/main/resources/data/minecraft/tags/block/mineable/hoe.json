@@ -69,6 +69,7 @@
     {
       "id": "exile_wilderness:tamarind_leaves",
       "required": false
-    }
+    },
+    "exile_wilderness:reindeer_lichen"
   ]
 }

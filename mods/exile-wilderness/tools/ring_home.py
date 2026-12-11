@@ -95,9 +95,8 @@ biome("loess_bluffs", "Loess Bluffs", "settling", "terralith:highlands", "plains
 biome("gorse_common", "Gorse Common", "settling", "terralith:steppe", "plains", 0.4, 0.4,
       {"grass_color": 0x8E9A55, "foliage_color": 0x7A8A44, "sky": 0x86A6D8},
       drop=["trees_plains", "flower_plains", "patch_sugar_cane", "patch_pumpkin"],
-      # Open common of low scrub and bracken over thin turf; azalea bushes and dandelion drifts stand in for the gorse
-      # and its yellow until the gorse block lands.
-      add={VEGETAL: [flowers("common_scrub", mix(azalea=4, dandelion=3, short_grass=2), 40, 3),
+      # Open common of spiny yellow-flowering gorse and bracken over thin turf (#3266).
+      add={VEGETAL: [flowers("common_scrub", mix(exile_wilderness__gorse=5, short_grass=2), 40, 3),
                      scatter("common_bracken", "patch_large_fern", 2)],
            TOP: [ground("gorse_ground", "gorse_common",
                         [layer(patches(1672, "grass_block", "coarse_dirt", "grass_block", "podzol"), 1)])]},

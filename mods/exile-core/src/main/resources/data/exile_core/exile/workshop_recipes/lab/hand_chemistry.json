@@ -104,6 +104,55 @@
     },
     "xp": 2
   },
+  "exile_core:lab/tannin_from_galls": {
+    "_note": "Gall-Oak Pasture oak galls (#3268): richer tannin than bark strips — one gall yields two tannin faster in the leaching tub for iron-gall ink.",
+    "result": {
+      "item": "exile_core:tannin",
+      "count": 2
+    },
+    "ingredients": [
+      {
+        "item": "exile_wilderness:oak_gall",
+        "count": 1
+      }
+    ],
+    "needs": [
+      "tub"
+    ],
+    "ring": 3,
+    "seconds": 15,
+    "calories": 10,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 3
+  },
+  "exile_core:lab/pitch": {
+    "_note": "Pinewood Barrens pine resin boiled over the hearth to pitch/rosin (#3267): waterproofs kegs and barrels (#exile_core:waterproofing) and serves as a sealant binder (#exile_core:binders).",
+    "result": {
+      "item": "exile_wilderness:pitch",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "exile_wilderness:pine_resin",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "hearth",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 15,
+    "calories": 10,
+    "first_xp": 20,
+    "smoke": 1,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 3
+  },
   "exile_core:lab/iron_gall_ink": {
     "_note": "Iron's common ink as iron-gall black (#1124): tannin and green vitriol blacken in the tub's water, vermilion (redstone, read as cinnabar) for the rubric, bottled. The Create mixer repeats it from the same inputs (irons_spellbooks:mixing/common_ink).",
     "result": {

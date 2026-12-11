@@ -1,0 +1,10 @@
+{
+  "_comment": "Dynamic Trees resin tap pods collected by hand or with a glass bottle into pine resin (#3267).",
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:pine_resin_tap",
+      "required": false
+    }
+  ]
+}

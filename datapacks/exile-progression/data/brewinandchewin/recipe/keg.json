@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "h": {
-      "item": "minecraft:honeycomb"
+      "tag": "exile_core:waterproofing"
     },
     "i": {
       "tag": "c:ingots/iron"

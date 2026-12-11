@@ -1,0 +1,11 @@
+{
+  "_comment": "Gem-cutting polishing powders (#3271): Outwash Plain glacial rock flour and salvaged Apotheosis gem dust.",
+  "replace": false,
+  "values": [
+    "exile_core:rock_flour",
+    {
+      "id": "apotheosis:gem_dust",
+      "required": false
+    }
+  ]
+}

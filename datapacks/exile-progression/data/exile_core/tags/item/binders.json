@@ -33,6 +33,10 @@
       "required": false
     },
     "exile_core:hide_glue",
-    "exile_core:congealed_blood"
+    "exile_core:congealed_blood",
+    {
+      "id": "exile_wilderness:pitch",
+      "required": false
+    }
   ]
 }

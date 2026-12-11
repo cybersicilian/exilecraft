@@ -1,0 +1,137 @@
+{
+  "only_if_loaded": "meadow",
+  "block_registry_name": "pine_resin_tap",
+  "max_age": 2,
+  "minimum_radius": 3,
+  "block_shapes": {
+    "south": [
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "south"
+        }
+      },
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "south"
+        }
+      },
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "south"
+        }
+      }
+    ],
+    "west": [
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "west"
+        }
+      },
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "west"
+        }
+      },
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "west"
+        }
+      }
+    ],
+    "north": [
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "north"
+        }
+      },
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "north"
+        }
+      },
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "north"
+        }
+      }
+    ],
+    "east": [
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "east"
+        }
+      },
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "east"
+        }
+      },
+      {
+        "function": "pod",
+        "parameters": {
+          "width": 4,
+          "height": 5,
+          "stem_length": 4,
+          "side_offset": 5,
+          "side": "east"
+        }
+      }
+    ]
+  },
+  "can_bone_meal": false
+}

@@ -4,7 +4,7 @@
   "group": "apotheosis",
   "key": {
     "G": {
-      "item": "apotheosis:gem_dust"
+      "tag": "exile_core:gem_polish"
     },
     "H": {
       "item": "tconstruct:kama"

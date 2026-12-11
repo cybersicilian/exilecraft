@@ -1,0 +1,33 @@
+{
+  "_comment": "Create mixing road for glacial rock flour polishing slurry (#3271): half the rock flour cost when washed into paste.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "exile_core:rock_flour"
+    },
+    {
+      "item": "exile_core:rock_flour"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "apotheosis:gem_dust",
+      "count": 1
+    }
+  ]
+}

@@ -7,11 +7,14 @@
     },
     "p": {
       "tag": "minecraft:planks"
+    },
+    "w": {
+      "tag": "exile_core:waterproofing"
     }
   },
   "pattern": [
     "pip",
-    "p p",
+    "pwp",
     "pip"
   ],
   "result": {
