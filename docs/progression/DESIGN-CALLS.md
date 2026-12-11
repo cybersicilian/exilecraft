@@ -12449,3 +12449,31 @@ veto any; the spec says what each veto changes.
   matching the decor palettes' fallback.
 - Left for its own issue: Immersive Engineering's village houses (cut crates, lanterns, workstations and Act 3 treated
   wood in Act 0 villages) and the town blueprints whose stage acts are below their blocks'.
+
+## Immersive Engineering's village houses and late town-stage blocks (2026-12-11, #3311, agent defaults)
+
+- **IE's village houses stay in villages**, made Act 0 by swaps (Ian, 2026-12-11: "let's fix the ie village houses";
+  `tools/structures/ie_villages.py`, applied by `act_leaks.py` into `datapacks/exile-world`): crates become barrels
+  that keep the crate's loot table; standing lanterns torches, wall lanterns wall torches, hanging ones Macaw's white
+  paper lamp (a torch cannot hang; the paper lamp is the Act 0 ceiling light); treated wood and its stairs and slabs
+  the house's own plank, stairs and slab; IE concrete the house's own stone (cobblestone, terracotta, mud bricks or
+  stone bricks by village). Desert and badlands houses have no plank of their own (only jungle doors), so their
+  treated wood becomes their smooth sandstone.
+- **The trade benches become kept Act 0 job blocks**: IE's crafting table and turntable a crafting stump of the
+  house's wood; the workbench a stump with a barrel at its second cell; the circuit table a lectern with a stump; the
+  shader banner a plain white banner (Ian named it; banners are Act 1 by recipe, a decoration only). A sawhorse or
+  arrow rack was tried and turned the room-fitted ground floors into a sawmill or a fletchery, not the Workshop
+  their fit wants. Stumps of Act 1 woods (spruce, acacia, cherry) follow the village's own wood, as the structure
+  station rules already do for crafting tables.
+- **Town stages after an Act 1 stage are fine as is**: Quark paper walls, mud-brick lattices, Handcrafted chairs and
+  tables and the Bakery station sit in stages marked Act 0 whose earlier stages are Act 1, and a stage is built only
+  after the one before it, so none is reached before Act 1.
+- **Town blueprint fixes**: the 13 cut iron anvils in Byzantine, Indian, Norman and Seljuk forges and armouries become
+  Tinkers' anvils (Act 1, `block_map.json`'s anvil); the Norman orchard's Vinery fermentation barrel (Act 2) becomes
+  a plain barrel beside its keg (still a Brewhouse); the Japanese kitchen's variant a, Act 0 to its last stage, gets
+  oak doors and clear panes for spruce doors and white panes; the Inuit armoury's last stage (its munitions rack) is
+  raised to Act 3, the Armoury room's own act.
+- **The Japanese fishery's rod holders stay** (Act 9 by the ledger: placing one is the Night Lines perk). The Tackle
+  Room is an Act 0 room type that needs a rod holder, so a fisher's loft can only read as one with it; the holders
+  are the fisher's fixtures. If breaking one hands an early player the block, the fix belongs to the room type or the
+  block's drop, not the town: #3314.

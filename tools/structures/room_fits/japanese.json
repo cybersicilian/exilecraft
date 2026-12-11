@@ -207,7 +207,7 @@
   "want": {
    "a: kitchen": "kitchen"
   },
-  "why": "The kitchen house: stoves already stand in it; a spruce door in its side doorway, a double door at the back and paper panes in the window gaps close it. A clay cauldron sits over the near fire pit in each variant: a hearth cooks only with a pot over it (#3216).",
+  "why": "The kitchen house: stoves already stand in it; a door in its side doorway (oak in variant a, whose stages are all Act 0; #3311), a double door at the back and paper panes in the window gaps close it. A clay cauldron sits over the near fire pit in each variant: a hearth cooks only with a pot over it (#3216).",
   "edits": [
    {
     "file": "a_4",
@@ -216,7 +216,7 @@
      1,
      1
     ],
-    "block": "minecraft:spruce_door",
+    "block": "minecraft:oak_door",
     "props": {
      "facing": "south",
      "hinge": "left",
@@ -232,7 +232,7 @@
      2,
      1
     ],
-    "block": "minecraft:spruce_door",
+    "block": "minecraft:oak_door",
     "props": {
      "facing": "south",
      "hinge": "left",
@@ -248,7 +248,7 @@
      3,
      3
     ],
-    "block": "minecraft:white_stained_glass_pane",
+    "block": "minecraft:glass_pane",
     "props": {
      "north": "true",
      "south": "true",
@@ -264,7 +264,7 @@
      3,
      4
     ],
-    "block": "minecraft:white_stained_glass_pane",
+    "block": "minecraft:glass_pane",
     "props": {
      "north": "true",
      "south": "true",
@@ -280,7 +280,7 @@
      2,
      6
     ],
-    "block": "minecraft:spruce_door",
+    "block": "minecraft:oak_door",
     "props": {
      "facing": "north",
      "hinge": "left",
@@ -296,7 +296,7 @@
      3,
      6
     ],
-    "block": "minecraft:spruce_door",
+    "block": "minecraft:oak_door",
     "props": {
      "facing": "north",
      "hinge": "left",
@@ -312,7 +312,7 @@
      2,
      6
     ],
-    "block": "minecraft:spruce_door",
+    "block": "minecraft:oak_door",
     "props": {
      "facing": "north",
      "hinge": "right",
@@ -328,7 +328,7 @@
      3,
      6
     ],
-    "block": "minecraft:spruce_door",
+    "block": "minecraft:oak_door",
     "props": {
      "facing": "north",
      "hinge": "right",
@@ -344,7 +344,7 @@
      3,
      6
     ],
-    "block": "minecraft:white_stained_glass_pane",
+    "block": "minecraft:glass_pane",
     "props": {
      "north": "false",
      "south": "false",

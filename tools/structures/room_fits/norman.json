@@ -59,10 +59,10 @@
   },
   "largeorchard": {
     "want": {"still room [14,1,7,17,5,14]": "brewhouse", "lodging [1,1,8,4,5,14]": "bunkroom"},
-    "why": "The brewer's orchard (tags alembic, childrenorchard): its still room (campfire, clay pot and glass still) read as a kitchen; a keg and a fermentation barrel for the orchard's cider in the north-west corner make it the Brewhouse.",
+    "why": "The brewer's orchard (tags alembic, childrenorchard): its still room (campfire, clay pot and glass still) read as a kitchen; a keg and a cider barrel in the north-west corner make it the Brewhouse (a plain barrel: Vinery's fermentation barrel is Act 2 and this stage Act 1, #3311).",
     "edits": [
       {"file": "a_5", "pos": [14, 1, 7], "block": "brewinandchewin:keg", "props": {"facing": "south", "vertical": "false"}},
-      {"file": "a_5", "pos": [15, 1, 7], "block": "vinery:fermentation_barrel", "props": {"facing": "south"}}
+      {"file": "a_5", "pos": [15, 1, 7], "block": "minecraft:barrel", "props": {"facing": "south", "open": "false"}}
     ]
   }
 }

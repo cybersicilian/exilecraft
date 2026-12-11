@@ -12,7 +12,10 @@ templates are read from the pack's jars and written, changed only there, as data
 A swap marked to keep its properties (stairs keep their facing, half and shape) copies them onto the new block.
 Where a whole piece is out of act, its template pool is overridden without it (POOL_DROPS: YUNG's jungle temples
 pick Create trap rooms whenever Create is loaded, so an Act 0 temple would hold saws, cart assemblers, pistons and
-cogwheels; #3218). --check exits 1 when an override is missing or differs from what a run would write.
+cogwheels; #3218). Immersive Engineering's village houses are swapped house by house (ie_villages.py, #3311) and
+written to datapacks/exile-world, where the world room fits keep their overrides: each is the jar's template, then the
+swaps, then the template's room-fit edits (room_fits/world/*.json), so act_leaks.py and room_fit.py apply agree.
+--check exits 1 when an override is missing or differs from what a run would write.
 """
 from __future__ import annotations
 
@@ -24,10 +27,13 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nbt_patch import Template  # noqa: E402
+from nbt_patch import Template, string  # noqa: E402
+from ie_villages import HOUSES, Swap, swaps  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DP = ROOT / "datapacks" / "exile-progression" / "data"
+WORLD = ROOT / "datapacks" / "exile-world" / "data"
+FITS = Path(__file__).resolve().parent / "room_fits" / "world"
 
 # (jar prefix, template paths in the jar, block placed, block that replaces it[, keep its properties])
 LEAKS = [
@@ -74,6 +80,52 @@ def patched(raw: bytes, old: str, new: str, keep_props: bool = False) -> tuple[b
     return t.pack(), n
 
 
+def swapped(raw: bytes, rules: list[Swap]) -> bytes:
+    """The template with every palette state a rule matches swapped (the first rule that matches wins)."""
+    t = Template(raw)
+    done: dict[int, Swap] = {}
+    for i in range(len(t.palette())):
+        name, props = t.state(i)
+        rule = next((r for r in rules if r.old == name and r.when.items() <= props.items()), None)
+        if rule is None:
+            continue
+        new_props = {k: props[k] for k in rule.keep if k in props} | rule.fixed
+        t.set_state(i, rule.new, new_props or None)
+        done[i] = rule
+    for b in t.blocks():
+        rule = done.get(b.get("state").value)  # type: ignore[union-attr,arg-type]
+        nbt = b.get("nbt")
+        if rule is None or nbt is None:
+            continue
+        if rule.nbt_id:
+            nbt.value.put("id", string(rule.nbt_id))  # type: ignore[union-attr]
+        else:
+            b.drop("nbt")
+    return t.pack()
+
+
+def fit_edits() -> dict[str, list[dict]]:
+    """Each world template's room-fit edits (room_fit.py's world fits), keyed by template id."""
+    out: dict[str, list[dict]] = {}
+    for f in sorted(FITS.glob("*.json")):
+        for tid, fit in json.loads(f.read_text()).items():
+            if not tid.startswith("_"):
+                out.setdefault(tid, []).extend(fit.get("edits", []))
+    return out
+
+
+def fitted(raw: bytes, edits: list[dict]) -> bytes:
+    if not edits:
+        return raw
+    t = Template(raw)
+    for e in edits:
+        if e.get("clear"):
+            t.clear(tuple(e["pos"]))
+        else:
+            t.set_block(tuple(e["pos"]), e["block"], e.get("props") or None)
+    return t.pack()
+
+
 def dropped_pool(raw: bytes, prefix: str) -> tuple[bytes, int]:
     """The pool without the elements whose location starts with prefix (YUNG's pools carry // line comments)."""
     pool = json.loads(re.sub(r"^\s*//.*$", "", raw.decode("utf-8"), flags=re.M))
@@ -109,6 +161,13 @@ def main(argv: list[str]) -> int:
                 print(f"{out.relative_to(ROOT)}: {old} -> {new} ({n} palette state(s))")
     for out, data in staged.items():
         bad |= write_or_check(out, data, check, "written")
+    z = zipfile.ZipFile(jar(run, "ImmersiveEngineering-"))
+    edits = fit_edits()
+    for rel, house in HOUSES.items():
+        data = fitted(swapped(z.read(f"data/immersiveengineering/structure/{rel}.nbt"), swaps(house)),
+                      edits.get("immersiveengineering:" + rel, []))
+        bad |= write_or_check(WORLD / "immersiveengineering" / "structure" / f"{rel}.nbt", data, check,
+                              f"Act 0 swaps ({house.plank}, {house.stone}, {house.stump} stump)")
     for prefix, path, drop in POOL_DROPS:
         data, n = dropped_pool(zipfile.ZipFile(jar(run, prefix)).read(path), drop)
         bad |= write_or_check(DP / path[len("data/"):], data, check, f"{n} element(s) under {drop} dropped")
