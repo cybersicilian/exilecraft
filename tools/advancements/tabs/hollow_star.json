@@ -386,7 +386,7 @@
       ]
     },
     "rift_stabilizer": {
-      "pillar": "build",
+      "pillar": "move",
       "required": false,
       "icon": "minecraft:crying_obsidian",
       "title": "Hold the tear open",
@@ -396,6 +396,23 @@
           "kind": "hint",
           "trigger": "exile_frontier:rift_stabilizer",
           "say": "Use a formed rift stabilizer"
+        }
+      ]
+    },
+    "reach_foci": {
+      "pillar": "magic",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "exile_tinkers:focus_crystal",
+      "title": "Reach Foci",
+      "description": "Assemble a Reach focus crystal on the enchanting apparatus from a Reach exotic and its tech part: Tensium (evocation), Pyrrhium (fire), Fulgurium (lightning) or Prismium (holy).",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_tinkers:focus_crystal",
+          "say": "A Reach focus crystal"
         }
       ]
     },
