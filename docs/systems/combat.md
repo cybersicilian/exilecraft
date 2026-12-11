@@ -41,7 +41,7 @@ Antigravity), Tinkers materials, forging and gems (forging lane), skills' perk t
 | 6 | Accessories: one pool, kind slots, worn shield, affixes, combinations | Built. Boot log shows Curios "slot type not registered" errors for `curio` and the cut per-kind slots with the Accessories compat layer on (#3317): **Ian's client look** that the pool shows and takes a ring |
 | 7 | Implants: Core slots, frame, mirror, CelesTech on Core's body (#240, #939, #2967) | Built, mirror uncompiled. **Ian's calls**: placeholders keep or cut (#2969), mana implants follow it (#2990). Frame slots (#2968): the frame adds two pool slots, landed by the HUD lane in c2831026 (uncompiled). **Ian's build**: fit, read and take off a servo at the mirror (#2967) |
 | 8 | The one dodge: roll gated by Agility, costs stamina (#3259) | Landed, not compiled. **Ian's build**: three OneDodge GameTests (#3259) |
-| 9 | Celestisynth's eight weapons as Tinkers prefabs (#1454) | Not started. Agent work, open |
+| 9 | Celestisynth's eight weapons as Tinkers prefabs (#1454) | Built, uncompiled (0317f4d5). Waits on Ian's build; alloy follow-up #3365 |
 | 10 | Compiled and seen: Tinkers GameTests pass (#2920), the Shallow Grave boon played (#3291) | **Ian's build/play** |
 
 The last 20% of every coded outcome is Ian's build: compiled and seen in a game. All code in this lane is uncompiled.
@@ -62,3 +62,11 @@ The last 20% of every coded outcome is Ian's build: compiled and seen in a game.
 - Open agent work left in this system: #609 (about 25 Superb Warfare perks as vise modifiers: each needs an Iron's Arms
   modifier item, a CGS hook and a ledger row) and #1454 (Celestisynth's eight weapons as Tinkers prefabs; the
   `technique` field on prefab plans is already in `PrefabPlans`). Both are multi-session builds, not started here.
+- 2026-12-11: #1454 landed (0317f4d5): the eight Celestisynth weapons are LENT prefabs (Rainfall Serenity a
+  LENT_BOW, `prefab/LentBowItem`), Celestisynth asks `api/item/CSWeapons.of(stack)` with the
+  `celestisynth:wielded_as/<weapon>` tags, generator `mods/exile-tinkers/tools/gen_celestisynth_prefabs.py`. Not
+  compiled. Follow-up #3365 (supernal netherite foundry alloy, core from crater materials).
+- #609 surveyed, not started: Iron's Arms 1.2.0 modifiers are `ModifierItem(props, GunModifier)`; a `GunModifier`
+  edits the `ShotComponentMap` (DAMAGE, PIERCING, LEECH, KNOCKBACK, ON_HIT / POST_HIT_EFFECTS...), so most perks are
+  one small class each, seated by the existing `IronsArms` vise fitter. The CGS (NTGL) side and the headshot and
+  kill-streak hit hooks are the open design work.
