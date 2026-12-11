@@ -176,8 +176,14 @@ lintel's back middle: an Enderic Laser fills its beam charge, as the teleporter 
 front-left foot).
 
 - **Which Reach.** The rift in the window says: a rift block leads to the Reach whose tag
-  `#exile_frontier:rifts/<reach>` holds it. Until the rift lands (#2377) there is no rift block, so a formed stabilizer stands ready and its
-  plate says "no rift to hold"; nothing else gates it.
+  `#exile_frontier:rifts/<reach>` holds it. With no rift in the window the plate says "no rift to hold".
+- **The raw rift** (#2377, only what the stabilizer needs): four blocks, `exile_frontier:<reach>_rift`, bodiless and
+  unbreakable (`reach/RiftBlock`). Once the Selenarch has fallen, each player out in the overworld has one chance in 30
+  a minute that a rift to a random Reach opens 32 to 96 blocks away, over the ground, towns and bases included
+  (`reach/RiftEruptions`), never within 64 blocks of a Diamond Magnum Torch (`reach/RiftWards`). Left alone a rift
+  closes within about an hour; crying obsidian within 3 blocks (a stabilizer's anchors) holds it open. So the play is:
+  find a rift, build the stabilizer round it before it closes. The spill, seals, scars, the see-through window and the
+  Act 8-9 rifts stay on #2377.
 - **Holding it open** costs beam charge: each crossing pays a minute of one fully fed laser from the port's charge,
   so a Reach door is a load on the Act 9 laser grid, not a free portal.
 - **Through.** A use on the plate sends the player to the Reach's landing; the return is the landing's lodestone

@@ -3345,5 +3345,9 @@
   "betteradvancements.criterion.exile_frontier:wither/route_skulls.after": "After: Find the Tithe Court",
   "exile_frontier.adv.wither.route_wither": "The Wither falls",
   "exile_frontier.adv.wither.route_wither.desc": "Core step 25 of 25. Any one way does it: The Wither (The Wither).",
-  "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither"
+  "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither",
+  "block.exile_frontier.stillwork_rift": "Rift to the Stillwork",
+  "block.exile_frontier.glassmelt_rift": "Rift to the Glassmelt",
+  "block.exile_frontier.strikefields_rift": "Rift to the Strikefields",
+  "block.exile_frontier.long_noon_rift": "Rift to the Long Noon"
 }
