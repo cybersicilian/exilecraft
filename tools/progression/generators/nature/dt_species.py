@@ -293,6 +293,19 @@ SILK = {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minec
     {"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}
 
 
+def vanilla_cap_state(prim):
+    """Vanilla's huge mushroom block blockstate (no jar in the pack run holds it): outside model on a face that shows,
+    the inside model where the face is hidden."""
+    out, faces = prim.replace(":", ":block/", 1), (("north", {}), ("east", {"y": 90}), ("south", {"y": 180}),
+                                                     ("west", {"y": 270}), ("up", {"x": 270}), ("down", {"x": 90}))
+    return {"multipart": [{"apply": {"model": out, **({"uvlock": True, **r} if r else {})}, "when": {d: "true"}} for d, r in faces]
+            + [{"apply": {"model": "minecraft:block/mushroom_block_inside", **({"uvlock": False, **r} if r else {})},
+                "when": {d: "false"}} for d, r in faces]}
+
+
+VANILLA_CAPS = {p: vanilla_cap_state(p) for p in ("minecraft:red_mushroom_block", "minecraft:brown_mushroom_block")}
+
+
 def cap_files(cid, c, jars, put):
     """A Dynamic Trees+ cap: its properties, the cap and cap-centre blockstates drawn from the primitive huge mushroom
     block's (a six-face multipart, like vanilla's, or one model), and Dynamic Trees+'s red mushroom loot. Returns the
@@ -300,7 +313,7 @@ def cap_files(cid, c, jars, put):
     prim, item = c["primitive"], c["item"]
     put(f"trees/{NS}/cap_properties/{cid}.json", {"only_if_loaded": c.get("mod") or prim.split(":")[0],
                                                    "primitive_cap": prim, "mushroom_item": item, **c.get("extra", {})})
-    state = jars.json(prim, "blockstates") or {}
+    state = jars.json(prim, "blockstates") or VANILLA_CAPS.get(prim) or {}
     face = {json.dumps(p.get("when"), sort_keys=True): (p["apply"][0] if isinstance(p["apply"], list) else p["apply"])["model"]
             for p in state.get("multipart", [])}
     outside, inside = face.get('{"north": "true"}'), face.get('{"north": "false"}')

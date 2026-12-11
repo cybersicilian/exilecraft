@@ -8871,6 +8871,16 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:canopy_brown_mushroom_cap",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_brown_mushroom_cap_center",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:canopy_brown_mushroom_sapling",
       "act": 0,
       "change": "keep"
@@ -8878,6 +8888,16 @@
     {
       "id": "exile_core:canopy_leaves",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_red_mushroom_cap",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_red_mushroom_cap_center",
+      "act": 4,
       "change": "keep"
     },
     {

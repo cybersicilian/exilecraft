@@ -1,0 +1,6 @@
+{
+  "only_if_loaded": "twilightforest",
+  "primitive_cap": "minecraft:red_mushroom_block",
+  "mushroom_item": "minecraft:red_mushroom",
+  "map_color": "COLOR_RED"
+}

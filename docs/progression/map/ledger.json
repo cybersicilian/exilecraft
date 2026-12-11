@@ -20374,6 +20374,7 @@
 ["nature","exile_core:*_wart","Exile Core fungus caps (wart)","block",0,"The crown of a slime or fungus species","keep","","","",""],
 ["nature","exile_core:*_mushroom_cap*","Exile Core huge mushroom caps","block",0,"The cap of an Exile Core Dynamic Trees+ mushroom","keep","","","",""],
 ["nature","exile_core:mushgloom_cap*","Mushgloom caps","block",5,"The cap of the Twilight Forest's mushgloom, a Dynamic Trees+ mushroom","keep","","","",""],
+["nature", "exile_core:canopy_*_mushroom_cap*", "Canopy mushroom caps", "block", 4, "The red and brown caps of the Twilight Forest's canopy mushrooms, Dynamic Trees+ mushrooms on the mushgloom stem", "keep", "", "", "", ""],
 ["nature","exile_core:latex_tap","Latex Tap","block",0,"A pod on a thick living rubber tree's trunk; fills over time","keep","","","",""],
 ["nature","exile_core:maple_sap_tap","Maple Sap Tap","block",0,"A pod on a thick living maple's trunk; fills over time","keep","","","",""],
 ["nature","exile_wilderness:foxfire","Foxfire","block",1,"Grows on mycelium in the Foxfire Hollows (deep caves); spreads in the dark; red Spore Cows shed it","keep","","","",""],

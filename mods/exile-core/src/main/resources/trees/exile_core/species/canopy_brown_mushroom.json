@@ -2,7 +2,7 @@
   "only_if_loaded": "twilightforest",
   "type": "dynamictreesplus:mushroom",
   "family": "exile_core:mushgloom",
-  "cap_properties": "dynamictreesplus:brown_mushroom",
+  "cap_properties": "exile_core:canopy_brown_mushroom",
   "generate_seed": false,
   "generate_sapling": false,
   "lang_overrides": {

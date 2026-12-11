@@ -1,0 +1,10 @@
+{
+  "only_if_loaded": "twilightforest",
+  "primitive_cap": "minecraft:brown_mushroom_block",
+  "mushroom_item": "minecraft:brown_mushroom",
+  "age_zero_shape": "slab",
+  "model_overrides": {
+    "cap_center_age_0_parent": "minecraft:block/slab"
+  },
+  "map_color": "DIRT"
+}
