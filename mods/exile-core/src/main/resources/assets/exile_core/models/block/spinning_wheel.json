@@ -1,0 +1,738 @@
+{
+  "_doc": "The spinning wheel (#2909): bench on four legs, treadle, a wheel of two square rims (one turned 45 degrees) with spokes on an axle, and a distaff of fibre. Works textures; facing north.",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exile_core:block/works/timber",
+    "timber": "exile_core:block/works/timber",
+    "post": "exile_core:block/works/post",
+    "bar": "exile_core:block/works/bar",
+    "linen": "exile_core:block/works/linen"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        4
+      ],
+      "to": [
+        14,
+        4,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "name": "bench"
+    },
+    {
+      "from": [
+        3,
+        0,
+        5
+      ],
+      "to": [
+        4,
+        2,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        10
+      ],
+      "to": [
+        4,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        5
+      ],
+      "to": [
+        13,
+        2,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        10
+      ],
+      "to": [
+        13,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0.5,
+        2
+      ],
+      "to": [
+        11,
+        1,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "name": "treadle"
+    },
+    {
+      "from": [
+        7,
+        4,
+        7.5
+      ],
+      "to": [
+        7.5,
+        10,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      },
+      "name": "upright"
+    },
+    {
+      "from": [
+        8.5,
+        4,
+        7.5
+      ],
+      "to": [
+        9,
+        10,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      },
+      "name": "upright"
+    },
+    {
+      "from": [
+        6.5,
+        9.5,
+        7.5
+      ],
+      "to": [
+        9.5,
+        10.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bar"
+        },
+        "south": {
+          "texture": "#bar"
+        },
+        "east": {
+          "texture": "#bar"
+        },
+        "west": {
+          "texture": "#bar"
+        },
+        "up": {
+          "texture": "#bar"
+        },
+        "down": {
+          "texture": "#bar"
+        }
+      },
+      "name": "axle"
+    },
+    {
+      "from": [
+        7.5,
+        14,
+        6
+      ],
+      "to": [
+        8.5,
+        15,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "name": "rim"
+    },
+    {
+      "from": [
+        7.5,
+        5,
+        6
+      ],
+      "to": [
+        8.5,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "name": "rim"
+    },
+    {
+      "from": [
+        7.5,
+        8,
+        3
+      ],
+      "to": [
+        8.5,
+        12,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "name": "rim"
+    },
+    {
+      "from": [
+        7.5,
+        8,
+        12
+      ],
+      "to": [
+        8.5,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "name": "rim"
+    },
+    {
+      "from": [
+        7.5,
+        14,
+        6
+      ],
+      "to": [
+        8.5,
+        15,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 45,
+        "origin": [
+          8,
+          10,
+          8
+        ]
+      },
+      "name": "rim"
+    },
+    {
+      "from": [
+        7.5,
+        5,
+        6
+      ],
+      "to": [
+        8.5,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 45,
+        "origin": [
+          8,
+          10,
+          8
+        ]
+      },
+      "name": "rim"
+    },
+    {
+      "from": [
+        7.5,
+        8,
+        3
+      ],
+      "to": [
+        8.5,
+        12,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 45,
+        "origin": [
+          8,
+          10,
+          8
+        ]
+      },
+      "name": "rim"
+    },
+    {
+      "from": [
+        7.5,
+        8,
+        12
+      ],
+      "to": [
+        8.5,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 45,
+        "origin": [
+          8,
+          10,
+          8
+        ]
+      },
+      "name": "rim"
+    },
+    {
+      "from": [
+        7.75,
+        6,
+        7.75
+      ],
+      "to": [
+        8.25,
+        14,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      },
+      "name": "spoke"
+    },
+    {
+      "from": [
+        7.75,
+        9.75,
+        4
+      ],
+      "to": [
+        8.25,
+        10.25,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      },
+      "name": "spoke"
+    },
+    {
+      "from": [
+        11,
+        4,
+        9
+      ],
+      "to": [
+        12,
+        13,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      },
+      "name": "distaff"
+    },
+    {
+      "from": [
+        10.5,
+        10,
+        8.5
+      ],
+      "to": [
+        12.5,
+        14,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#linen"
+        },
+        "south": {
+          "texture": "#linen"
+        },
+        "east": {
+          "texture": "#linen"
+        },
+        "west": {
+          "texture": "#linen"
+        },
+        "up": {
+          "texture": "#linen"
+        },
+        "down": {
+          "texture": "#linen"
+        }
+      },
+      "name": "fibre"
+    }
+  ]
+}

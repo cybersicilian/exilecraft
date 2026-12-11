@@ -1,5 +1,5 @@
 {
-  "_note": "The textile room's ladder (docs/crafting-stations.md § Textile, #2135). No grid: the loom table (Chipped's, #2413; the vanilla loom is cut) is the room's hub, its sides weave banners in the loom's own menu (rule 4), and its picks send a courier to dry, dye and shelve hides (workshop/TextileHub). Every tier is the same loom table and the room around it is the machine. Tier 2 wants a dye vat (Amendments' dye cauldron) in the textile room's own room; tier 3 Let's Do's sewing kit (bench) and a drying rack there too; tier 4 the formed power loom against the loom table besides (exile_core:power_loom, #2300: a warp beam, fence heddles and a cloth beam on a Create shaft, workshop/PowerLoom); a loose shaft in the room no longer counts, and unformed the room works as tier 3. A pick a player sends is graded by the tier (one grade lower per 10 Tailoring levels short), and the grade is its chance of one more product (Fine 10%, Superior 20%, Masterwork 30%), workshop/TextileRoom.spare. Parts are kinds of the workshop domain textile (tags exile_core:workshop/textile/<kind>); the workroom is exile_core:workroom/textile.",
+  "_note": "The textile room's ladder (docs/crafting-stations.md \u00a7 Textile, #2135). No grid: the loom table (Chipped's, #2413; the vanilla loom is cut) is the room's hub, its sides weave banners in the loom's own menu (rule 4), and its picks send a courier to dry, dye and shelve hides (workshop/TextileHub). Every tier is the same loom table and the room around it is the machine. Tier 2 wants a dye vat (Amendments' dye cauldron) in the textile room's own room; tier 3 Let's Do's sewing kit (bench), a drying rack and Exile Core's spinning wheel (wheel, #2909: wool spun into string) there too; tier 4 the formed power loom against the loom table besides (exile_core:power_loom, #2300: a warp beam, fence heddles and a cloth beam on a Create shaft, workshop/PowerLoom); a loose shaft in the room no longer counts, and unformed the room works as tier 3. A pick a player sends is graded by the tier (one grade lower per 10 Tailoring levels short), and the grade is its chance of one more product (Fine 10%, Superior 20%, Masterwork 30%), workshop/TextileRoom.spare. Parts are kinds of the workshop domain textile (tags exile_core:workshop/textile/<kind>); the workroom is exile_core:workroom/textile.",
   "domain": "textile",
   "tiers": [
     {
@@ -31,6 +31,7 @@
       "parts": [
         "vat",
         "bench",
+        "wheel",
         "rack"
       ],
       "workroom": true
@@ -45,6 +46,7 @@
       "parts": [
         "vat",
         "bench",
+        "wheel",
         "rack"
       ],
       "workroom": true

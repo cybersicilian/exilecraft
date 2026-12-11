@@ -81,6 +81,12 @@ public final class Workshops {
      *  developed with it keeps; salt alone only stabilises, and its prints fade in sunlight (chemistry/PhotoFixing). */
     public static final DeferredItem<Item> HYPO = ITEMS.registerSimpleItem("hypo");
 
+    /** The spinning wheel (#2909): the textile room's tier 3 part, and wool spun into string by hand. */
+    public static final DeferredBlock<SpinningWheelBlock> SPINNING_WHEEL = BLOCKS.register("spinning_wheel",
+            () -> new SpinningWheelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f)
+                    .sound(SoundType.WOOD).noOcclusion()));
+    public static final DeferredItem<BlockItem> SPINNING_WHEEL_ITEM = ITEMS.registerSimpleBlockItem(SPINNING_WHEEL);
+
     public static final Supplier<BlockEntityType<WorkshopTableBlockEntity>> TABLE_BE = BLOCK_ENTITIES.register("workshop_table",
             () -> BlockEntityType.Builder.of(WorkshopTableBlockEntity::new,
                     TABLES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
@@ -127,6 +133,7 @@ public final class Workshops {
             if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
             TABLE_ITEMS.values().forEach(i -> e.accept(i.get()));
             APPLIANCE_ITEMS.values().forEach(i -> e.accept(i.get()));
+            e.accept(SPINNING_WHEEL_ITEM.get());
         });
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
