@@ -43,20 +43,20 @@ create,create:*copper_tile*,"Copper tiles, every weathering and wax",block,0,Con
 create,create:*_seat,"Seats, every dye",block,0,Construction 1 at the carpentry bench; wool and a slab,exile:carpentry_bench,construction,1,keep,none,,Furniture (seat) in exile/furniture/create.json; 16 dyes complete
 create,create:*_toolbox,"Toolboxes, every dye",block,2,Engineering 10; gold sheet,exile:workbench,engineering,10,keep,none,,Furniture (storage); dyed in the grid
 create,create:*_postbox,"Postboxes, every dye",block,4,Engineering 22; package logistics,exile:workbench,engineering,22,gate,core-hook,,"Inputs are Act 0 (alloy, barrel, dye); useful only with packages, so the level gates it"
-create,create:*_table_cloth,"Table cloths, every dye and metal",block,0,Construction 1; wool or metal (stonecut),exile:carpentry_bench,construction,1,keep,none,,Decor and furniture (table); the shop use needs a stock ticker (Act 4)
+create,create:*_table_cloth,"Table cloths, every dye and metal",block,0,Construction 1; wool or metal (stonecut),exile:carpentry_bench,construction,1,keep,none,,"Decor and furniture (table); the shop use needs a stock ticker (Act 4); the copper ones are fittings: stay bright, no patina stages (weathering, #1490 default 2026-12-10)"
 create,create:*_valve_handle,"Valve handles, every dye",block,1,Engineering 5; copper sheet,exile:workbench,engineering,5,keep,none,,
 create,create:*_sail,"Sails, every dye",block,0,Engineering 1; wool and andesite alloy,exile:workbench,engineering,1,keep,none,,
 create,create:*nixie_tube,"Nixie tubes, every dye",block,2,Engineering 10; electron tube,exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create,create:*_door,Casing doors,block,0,Construction 1; casing and a wooden door,exile:masonry_table,construction,1,keep,none,,
-create,create:*_bars,Metal bars,block,0,Construction 1; stonecut from metal,exile:masonry_table,construction,1,keep,none,,
-create,create:*_ladder,Metal ladders,block,0,Construction 1; stonecut from metal,exile:masonry_table,construction,1,keep,none,,
-create,create:*_scaffolding,Metal scaffolding,block,0,Construction 1; stonecut from metal,exile:masonry_table,construction,1,keep,none,,
+create,create:*_bars,Metal bars,block,0,Construction 1; stonecut from metal,exile:masonry_table,construction,1,keep,none,,"the copper ones are fittings: stay bright, no patina stages (weathering, #1490 default 2026-12-10)"
+create,create:*_ladder,Metal ladders,block,0,Construction 1; stonecut from metal,exile:masonry_table,construction,1,keep,none,,"the copper ones are fittings: stay bright, no patina stages (weathering, #1490 default 2026-12-10)"
+create,create:*_scaffolding,Metal scaffolding,block,0,Construction 1; stonecut from metal,exile:masonry_table,construction,1,keep,none,,"the copper ones are fittings: stay bright, no patina stages (weathering, #1490 default 2026-12-10)"
 create,create:brass_bars,,block,1,Construction 5; brass,exile:masonry_table,construction,5,keep,none,,
 create,create:brass_ladder,,block,1,Construction 5; brass,exile:masonry_table,construction,5,keep,none,,
 create,create:brass_scaffolding,,block,1,Construction 5; brass,exile:masonry_table,construction,5,keep,none,,
 create,create:brass_door,,block,1,Construction 5; brass casing,exile:masonry_table,construction,5,keep,none,,
 create,create:brass_table_cloth,,block,1,Construction 5; brass,exile:masonry_table,construction,5,keep,none,,
-create,create:copper_door,,block,0,Construction 1; copper casing,exile:masonry_table,construction,1,keep,none,,
+create,create:copper_door,,block,0,Construction 1; copper casing,exile:masonry_table,construction,1,keep,none,,"copper fitting: stays bright, no patina stages (weathering, #1490 default 2026-12-10: only copper surfaces age; Ian may overrule)"
 create,create:train_door,,block,5,Construction 30; train casing (Act 5),exile:masonry_table,construction,30,keep,none,,
 create,create:train_trapdoor,,block,5,Construction 30; train casing (Act 5),exile:masonry_table,construction,30,keep,none,,
 create,create:industrial_iron_block,,block,1,Construction 5; iron (stonecut),exile:masonry_table,construction,5,keep,none,,

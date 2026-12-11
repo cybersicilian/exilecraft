@@ -49,7 +49,7 @@ tconstruct,structure:tconstruct:end_slime_island,Ender slime island,structure,8,
 tconstruct,tconstruct:*frame,Item frames,item,1,By metal,exile:workbench,construction,5,keep,,,
 tconstruct,tconstruct:diamond_item_frame,Diamond Item Frame,item,6,By metal,exile:workbench,construction,38,keep,,,Split from tconstruct:*frame: its materials open at Act 6 (#2512)
 tconstruct,tconstruct:netherite_item_frame,Netherite Item Frame,item,5,By metal,exile:workbench,construction,30,keep,,,Split from tconstruct:*frame: its materials open at Act 5 (#2512)
-tconstruct,tconstruct:*_platform,Platforms,block,1,By metal,exile:workbench,construction,5,keep,,,
+tconstruct,tconstruct:*_platform,Platforms,block,1,By metal,exile:workbench,construction,5,keep,,,"copper ones: verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
 tconstruct,tconstruct:gold_platform,Gold Platform,block,2,By metal,exile:workbench,construction,10,keep,,,Split from tconstruct:*_platform: its materials open at Act 2 (#2512)
 tconstruct,tconstruct:pattern,Pattern,item,0,Sticks at the workbench,exile:workbench,smithing,1,keep,,,
 tconstruct,tconstruct:crafting_station,Crafting Station,block,-,A second crafting table,,,,cut,datapack,exile_core:oak_crafting_stump,wave 3: one crafting table; the crafting-table leggings modifier takes a crafting table

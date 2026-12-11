@@ -36,8 +36,8 @@ friendsandfoes,friendsandfoes:jungle_beehive,Jungle Beehive,item,1,"Planks and h
 friendsandfoes,friendsandfoes:mangrove_beehive,Mangrove Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
 friendsandfoes,friendsandfoes:spruce_beehive,Spruce Beehive,item,1,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 1 (#2512)
 friendsandfoes,friendsandfoes:warped_beehive,Warped Beehive,item,4,"Planks and honeycomb, one hive per wood",,,,keep,none,,Split from friendsandfoes:*_beehive: its materials open at Act 4 (#2512)
-friendsandfoes,friendsandfoes:*copper_button,,item,1,Copper ingot,,,,keep,none,,The copper golem presses these
-friendsandfoes,friendsandfoes:*lightning_rod,,item,1,Copper ingots,,,,keep,none,,Weathering lightning rods; the copper golem polishes them
+friendsandfoes,friendsandfoes:*copper_button,,item,1,Copper ingot,,,,keep,none,,"The copper golem presses these; verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
+friendsandfoes,friendsandfoes:*lightning_rod,,item,1,Copper ingots,,,,keep,none,,"Weathering lightning rods; the copper golem polishes them; verb: copper patina: ages exposed, weathered, oxidized; honeycomb or tallow waxes it; an axe or steel wool scrapes a stage or the wax; a bolt on a rod clears the copper round it (weathering, #1490)"
 enderzoology,enderzoology:*,,item,1,"Dropped by its mob, or crafted from those drops",,,,keep,none,,Catch-all; rows below override
 enderzoology,enderzoology:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
 endermanoverhaul,endermanoverhaul:*,,item,1,Dropped by its enderman,,,,keep,none,,Catch-all; rows below override

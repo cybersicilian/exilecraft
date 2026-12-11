@@ -551,8 +551,8 @@ tfmg,tfmg:lead_frame,lead frame,block,2,lead (Act 2),,construction,10,keep,none,
 tfmg,tfmg:lead_truss,lead truss,block,2,lead (Act 2),,construction,10,keep,none,,metal decor family
 tfmg,tfmg:lead_ladder,lead ladder,block,2,lead (Act 2),,construction,10,keep,none,,metal decor family
 tfmg,tfmg:lead_bars,lead bars,block,2,lead (Act 2),,construction,10,keep,none,,metal decor family
-tfmg,tfmg:copper_frame,copper frame,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
-tfmg,tfmg:copper_truss,copper truss,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
+tfmg,tfmg:copper_frame,copper frame,block,0,copper (Act 0),,construction,1,keep,none,,"metal decor family; copper fitting: stays bright, no patina stages (weathering, #1490 default 2026-12-10: only copper surfaces age; Ian may overrule)"
+tfmg,tfmg:copper_truss,copper truss,block,0,copper (Act 0),,construction,1,keep,none,,"metal decor family; copper fitting: stays bright, no patina stages (weathering, #1490 default 2026-12-10: only copper surfaces age; Ian may overrule)"
 tfmg,tfmg:copper_ladder,copper ladder,block,0,copper (Act 0),,construction,1,hide,none,,metal decor family; No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tfmg,tfmg:copper_bars,copper bars,block,0,copper (Act 0),,construction,1,hide,none,,metal decor family; No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tfmg,tfmg:zinc_frame,zinc frame,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family

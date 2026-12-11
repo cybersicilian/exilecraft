@@ -67,7 +67,8 @@ jars, 2026-12-09):
 - **Scrape.** An axe takes one stage or the wax off. Tinkers' `stripping` modifier carries `axe_scrape` and
   `axe_wax_off`, which NeoForge answers for any `WeatheringCopper` block, so the hand axe, broad axe and Exile Tinkers'
   felling axe and hews scrape copper (IW's rust verbs still need the hook in Open issues 2). Steel wool (Act 4) scrapes a
-  stage too.
+  stage too, and from Act 3 a tesla coil's charging takes the patina off in bulk (Create Crafts & Additions'
+  `charging/deoxidize_*`, kept in `create-power.csv`).
 - **Clear by lightning.** A bolt on a lightning rod walks the copper around it back to bright. Vanilla's bolt does it,
   and so does Weather, Storms and Tornadoes' own bolt (`LightningBoltWeatherNew.clearCopperOnLightningStrike`, a copy of
   vanilla's), and WS&T's storms aim at rods (`ServerLevel.findLightningRod`), so storms clear copper under the pack's
@@ -96,8 +97,14 @@ copper and kept at their stage; machines and their housings (Create's copper cas
 the casing trapdoor, Tinkers' gauge, kettles, stills and silos); and copper in name only (Dusty's copper wallpaper,
 Ice and Fire's copper dragonscales, the framed lightning rod, which wears its camouflage).
 
-**Copper decor that does not age yet** (Ian's call on #1490, below): these pieces have no weathered twin, so the
-consistency rule asks for drawn stages or a cut.
+**Copper fittings stay bright** (default applied 2026-12-10, `DESIGN-CALLS.md` § weathering; Ian may overrule): the
+pieces below have no weathered twin. The options were to draw stages for all of them (about 45 pieces, three stages
+each, plus code to register them), to cut them (Create Deco loses its copper column and its per-metal set breaks), or
+to treat them as fittings. The default is fittings: only copper *surfaces* patina (block, cut, tile, shingle, floor,
+slab, sconce, platform, rod, button, light), while trim, lamps, chains, bars, frames, furniture and rolling stock read as
+lacquered fittings and stay bright, as machines and housings already do. They count as not copper decor for the
+consistency rule, so the rule holds. Their ledger rows say so. Drawing stages for the flat sheet surfaces alone (Create
+Deco sheet metal and hull, Immersive Engineering sheetmetal) is the open alternative, [#3232](https://github.com/cybersicilian/exilecraft/issues/3232).
 
 | Family | Pieces |
 | --- | --- |
@@ -194,7 +201,7 @@ IW's blocks are the pack's one of each where another mod had the same block:
 6. Frost on the windows of heated rooms (optional).
 7. Hide IW's runtime bark and leaf ids from EMI once the index sees them.
 8. One bark item: Farmer's Delight tree bark or the bark strip.
-9. Copper decor with no weathered twin: draw stages, cut, or exempt as fittings (#1490, Ian's call; Copper patina above).
+9. ~~Copper decor with no weathered twin~~ (#1490: fittings stay bright by default; sheet surfaces or an overrule, #3232).
 
 ## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
 
