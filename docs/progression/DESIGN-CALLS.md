@@ -13169,6 +13169,7 @@ Ian: "Any wand with that school's crystal; the pages are the school's spell card
   scroll (Act 5, mana from its parts, automata call 6). **Sentry:** any sentry holding the school's cards, which waits
   on sentries that play a deck (#3398).
 Family manifest `magic_school` filled to match; magic ledger's Blood Staff row and the generator name the rule.
+
 ## Realm history beast roster: side bosses and den beasts, never unique ladder rungs (#1694, 2026-12-11, agent default)
 
 Main-ladder rung bosses (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent, Gale Orrery,
