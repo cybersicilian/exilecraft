@@ -12667,3 +12667,16 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   cast straight on you is named by its damage type.
 - **Left for Ian:** Jumping's Ledge Vault and Wall Kick duplicate Agility's Vault and Kick Off (one ParCool action
   each). Either perk could open the action, or the two Jumping perks get new verbs.
+
+## Act 9-10 roster cap, and livestock genes (2026-12-11, #2487, #316, agent defaults)
+
+- **Act 9-10 roster cap (#2487, Ian's call row in plan-100):** the roster for acts 9 and 10 stops at the ten forms
+  in `docs/progression/balance/roster.json`'s plan: the Moon's seven (built, 3baa5d57, e5e6799e) and the
+  Strikefields' three (Sparkcur, Stormhound, Coilgnaw), built with that Reach (#3299). No new Act 9-10 family is
+  designed until these have models (#2660). The census floor of 40 per act stays a target for the other Reaches
+  (each Reach's lean card already gives three mobs), not a reason to add families now. Default because #2654 and
+  #2286's lean size both point this way; Ian can raise the cap.
+- **Livestock genes (#316):** five genes as the issue lists them: yield (fair, bountiful 1.5, meagre 0.75; scales
+  drops at death), fertility (average, fecund: twins one birth in four), temper, hardiness and coat (read only until
+  their effects land). The yield gene scales every drop of the grown animal rather than meat alone, so hide, wool and
+  feathers follow it too. Landraces follow the crop kind: cold places frost-hardy, dry places drought-hardy.
