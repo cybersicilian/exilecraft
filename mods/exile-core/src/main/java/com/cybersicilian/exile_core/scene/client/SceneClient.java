@@ -11,7 +11,9 @@ import com.cybersicilian.exile_core.scene.Scenes;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -23,6 +25,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.Input;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
@@ -48,18 +51,47 @@ import net.neoforged.neoforge.common.NeoForge;
  * it plays nothing else is on the screen ({@link Cinematics}), the player's body stays where it is and their input is
  * held; holding Sneak for a second skips their own view. A scene waits while the world is still loading, and takes
  * over from a kill cam.
+ *
+ * <p>Performance (Ian, 2026-12-11: "the cutscenes perform poorly"). A scene that arrives just after a level loads (the
+ * first wake on joining, an arrival vista) used to start the moment the loading screen closed, while the chunk builder
+ * was still meshing everything in view, so the camera swept through half-built terrain at the worst frame rate. Such
+ * a scene now waits, up to {@link #READY_WAIT} ticks, until the sections at its anchor and at each camera key are
+ * compiled ({@link #ready}). Scenes later in a level (boss reveals, on their music's beat) still start at once. Each
+ * scene file is parsed once per text ({@link #SPECS}), and the camera's pose, with its wall test, is worked out once
+ * per frame however often it is asked for ({@link #cameraPose}).
  */
 public final class SceneClient {
     private static final ResourceLocation FROST = ResourceLocation.withDefaultNamespace("textures/misc/powder_snow_outline.png");
     /** The anchor's eye: where clipping is measured from, so the camera never ends up inside a wall. */
     private static final double EYE = 1.6;
     private static final int SKIP_HOLD = 20, CARD_FADE = 10;
+    /** The longest a scene waits for the terrain it looks at to be built, in ticks. */
+    static final int READY_WAIT = 60;
+    /** How long after a level loads a scene still waits for its terrain: later ones start at once, on their beat. */
+    static final int FRESH_LEVEL = 400;
+    /** Parsed scene files by their text: a replay or a short form doesn't parse again. Small, oldest out first. */
+    private static final Map<String, SceneSpec> SPECS = new LinkedHashMap<>(16, 0.75F, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, SceneSpec> eldest) { return size() > 24; }
+    };
 
     private record Playing(ResourceLocation id, SceneSpec spec, Frame frame, int entity, long start, int length,
             ClientLevel level, Set<Integer> fired) {}
 
     private static long clock;
     private static Scenes.Play pending;
+    /** When the pending scene could first have started (loading done), or -1. */
+    private static long pendingSince = -1;
+    @Nullable
+    private static ClientLevel lastLevel;
+    private static long levelSince;
+    /** This frame's camera pose, kept for the other callers in the same frame. */
+    @Nullable
+    private static Playing posedFor;
+    private static long posedAt = Long.MIN_VALUE;
+    private static float posedPartial = Float.NaN;
+    @Nullable
+    private static KillCamClient.Pose posed;
     private static Playing now;
     private static int sneakHeld;
     private static SceneSpec.Card card;
@@ -70,7 +102,10 @@ public final class SceneClient {
     private SceneClient() {}
 
     public static void init() {
-        Scenes.onClient(play -> pending = play);
+        Scenes.onClient(play -> {
+            pending = play;
+            pendingSince = -1;
+        });
         Cinematics.add(SceneClient::active, SceneClient::render);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeFov e) -> {
@@ -111,9 +146,17 @@ public final class SceneClient {
     static void tick() {
         clock++;
         Minecraft mc = Minecraft.getInstance();
+        if (mc.level != lastLevel) {
+            lastLevel = mc.level;
+            levelSince = clock;
+        }
         if (pending != null && mc.player != null && mc.level != null && !(mc.screen instanceof ReceivingLevelScreen)) {
-            start(pending, mc);
-            pending = null;
+            if (pendingSince < 0) pendingSince = clock;
+            if (clock - levelSince >= FRESH_LEVEL || clock - pendingSince >= READY_WAIT || ready(pending, mc)) {
+                start(pending, mc);
+                pending = null;
+                pendingSince = -1;
+            }
         }
         Playing p = now;
         if (p == null) return;
@@ -132,14 +175,50 @@ public final class SceneClient {
         }
     }
 
-    private static void start(Scenes.Play play, Minecraft mc) {
-        SceneSpec spec;
+    /** The scene file parsed, from the cache when this text was seen before; null when it doesn't parse. */
+    @Nullable
+    private static SceneSpec spec(Scenes.Play play) {
+        SceneSpec spec = SPECS.get(play.json());
+        if (spec != null) return spec;
         try {
             spec = SceneSpec.parse(JsonParser.parseString(play.json()).getAsJsonObject());
         } catch (RuntimeException ex) {
             ExileCore.LOGGER.error("Bad scene {} from the server: {}", play.id(), ex.getMessage());
-            return;
+            return null;
         }
+        SPECS.put(play.json(), spec);
+        return spec;
+    }
+
+    /** Whether the terrain the scene looks at is built: the sections at its anchor and at each of its camera keys. */
+    static boolean ready(Scenes.Play play, Minecraft mc) {
+        SceneSpec spec = spec(play);
+        if (spec == null) return true;
+        Scenes.Anchor a = play.anchor();
+        Frame f = new Frame(new V3(a.x(), a.y(), a.z()), a.yaw());
+        if (!built(mc, f.origin())) return false;
+        for (CameraTrack.Key k : spec.track().keys()) {
+            if (!k.eye() && !built(mc, f.toWorld(k.pos()))) return false;
+        }
+        return true;
+    }
+
+    private static boolean built(Minecraft mc, V3 at) {
+        ClientLevel level = mc.level;
+        if (level == null) return true;
+        int y = Mth.clamp((int) Math.floor(at.y()), level.getMinBuildHeight(), level.getMaxBuildHeight() - 1);
+        BlockPos p = BlockPos.containing(at.x(), y, at.z());
+        if (!level.hasChunkAt(p)) return false;
+        try {
+            return mc.levelRenderer.isSectionCompiled(p);
+        } catch (RuntimeException ex) {
+            return mc.levelRenderer.hasRenderedAllSections();
+        }
+    }
+
+    private static void start(Scenes.Play play, Minecraft mc) {
+        SceneSpec spec = spec(play);
+        if (spec == null) return;
         KillCamClient.stop();
         Scenes.Anchor a = play.anchor();
         int length = play.shortForm() && spec.seenLength() > 0 ? Math.min(spec.seenLength(), spec.length()) : spec.length();
@@ -223,6 +302,16 @@ public final class SceneClient {
     static KillCamClient.Pose cameraPose(BlockGetter level, float partialTick) {
         Playing p = now;
         if (p == null) return null;
+        if (p == posedFor && posedAt == clock && posedPartial == partialTick) return posed;
+        posedFor = p;
+        posedAt = clock;
+        posedPartial = partialTick;
+        posed = workOutPose(p, level, partialTick);
+        return posed;
+    }
+
+    @Nullable
+    private static KillCamClient.Pose workOutPose(Playing p, BlockGetter level, float partialTick) {
         CameraTrack.Pose pose = pose(partialTick).orElse(null);
         if (pose == null) return null;
         Frame f = frame(p, partialTick);
