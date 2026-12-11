@@ -150,6 +150,7 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_core:event_survived` | a player lives through an ordeal to its end (`Ordeals`: lunar events, storm nights, invasions won) | the ordeal's id |
 | `exile_core:in_season` | a ripe crop is harvested in its Serene Seasons season | the crop block |
 | `exile_core:replant` | a right-click harvest puts the seed back | the crop block |
+| `exile_core:stomp` | grapes stomped in Vinery's grapevine pot turn to juice (`VineryStompMixin`) | the pot block |
 | `exile_core:salted` | a raw cut is salted at the crafting grid | the salted item |
 | `exile_core:cannon_fired` | a Create Big Cannons round leaves a cannon the player sits at (`CannonShots`; at most once a second) | the round's entity id |
 | `exile_legends:ask_done` | the player's goods close an ask on the reeve's notice board (`ReeveHooks`) | the commodity |

@@ -49,13 +49,13 @@
       "frame": "goal",
       "icon": "furniture:terrarium",
       "title": "The terrarium",
-      "description": "Place a terrarium: glass walls, soil and a plant make a home for something small.",
+      "description": "Keep three critters (in jars, cages or a terrarium) in a small room with a plant, and no bed or stove: it is a terrarium.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "furniture:terrarium",
-          "say": "Place a terrarium"
+          "trigger": "exile_core:room",
+          "match": "terrarium",
+          "say": "Make a terrarium room"
         }
       ]
     },

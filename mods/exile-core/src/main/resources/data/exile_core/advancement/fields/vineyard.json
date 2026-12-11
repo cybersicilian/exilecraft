@@ -30,9 +30,9 @@
       }
     },
     "c1": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "vinery:red_grapejuice|vinery:white_grapejuice|vinery:red_savanna_grapejuice|vinery:white_savanna_grapejuice",
+        "trigger": "exile_core:stomp",
         "count": 1
       }
     }
