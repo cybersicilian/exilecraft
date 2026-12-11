@@ -1044,6 +1044,23 @@
         }
       ],
       "parent": "route_skulls"
+    },
+    "smog_night": {
+      "pillar": "fight",
+      "parent": "wither_falls",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:coal",
+      "title": "Smog Night",
+      "description": "After the Wither, the biters come for a town's smoke and march on the polluter. Scrubbers clear the air; turrets at the stacks hold the line.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:smog_night",
+          "say": "Survive Smog Night"
+        }
+      ]
     }
   }
 }

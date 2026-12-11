@@ -1117,6 +1117,23 @@
       "after": [
         "route_lure"
       ]
+    },
+    "starwatch_wakes": {
+      "pillar": "fight",
+      "parent": "moon",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:spyglass",
+      "title": "The Starwatch Wakes",
+      "description": "If the Surveyor's report reaches the observatory's dish, the Starwatch sends its drones and a hangar crew for your base on the Moon. Hold the base until the last of them falls.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:starwatch_wakes",
+          "say": "Hold against the Starwatch"
+        }
+      ]
     }
   }
 }

@@ -692,6 +692,57 @@
         }
       ]
     },
+    "gleaning": {
+      "pillar": "fight",
+      "parent": "keeper",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:ender_pearl",
+      "title": "The Gleaning",
+      "description": "With the Keeper dead, endermen come at the new moon to lift stacks from a town's stores and walk them out. One carrying can't teleport. Keep the stores in bound chests and catch the rest before the edge.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:gleaning",
+          "say": "Repel the Gleaning"
+        }
+      ]
+    },
+    "drowned_muster": {
+      "pillar": "fight",
+      "parent": "keeper",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:nautilus_shell",
+      "title": "The Drowned Muster",
+      "description": "On a new-moon night the Deep Ones come up out of the sea at a town by the water. A sea wall and an iron portcullis across the water gate hold them. Drive them back into the sea.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:drowned_muster",
+          "say": "Repel the Drowned Muster"
+        }
+      ]
+    },
+    "wreckers": {
+      "pillar": "fight",
+      "parent": "keeper",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:oak_chest_boat",
+      "title": "The Wreckers",
+      "description": "The drowned crews of the barges the Settlers lost come ashore at a coastal town. A sea wall, a harbour boom and guns on the open beach answer them. Hold the shore.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:wreckers",
+          "say": "Repel the Wreckers"
+        }
+      ]
+    },
     "route_heart": {
       "pillar": "fight",
       "required": true,

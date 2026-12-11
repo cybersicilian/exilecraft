@@ -1147,6 +1147,25 @@
         "route_shrine",
         "route_monument"
       ]
+    },
+    "undermining": {
+      "pillar": "fight",
+      "after": [
+        "mossback"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:creeper_head",
+      "title": "The Undermining",
+      "description": "Since the Mossback Engine fell, creepers that learned to dig come up under the towns at the wall's lowest point. Three blocks of foundation stop them; a listening drum hears them coming. Hold the town to the end.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:undermining",
+          "say": "Repel the Undermining"
+        }
+      ]
     }
   }
 }

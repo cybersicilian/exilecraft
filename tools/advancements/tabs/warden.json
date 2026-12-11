@@ -993,6 +993,22 @@
         }
       ],
       "parent": "route_warden"
+    },
+    "long_toll": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:bell",
+      "title": "The Long Toll",
+      "description": "Ring a toll loud enough at a town at night and what the Hollow Star sends still answers, in waves that climb while the toll lasts. Live through the night you called.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:long_toll",
+          "say": "Live through the Long Toll"
+        }
+      ]
     }
   }
 }

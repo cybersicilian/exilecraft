@@ -44,6 +44,19 @@
         }
       ]
     },
+    "critter_jar": {
+      "parent": "jar",
+      "icon": "exile_core:critter_jar",
+      "title": "A jar of critters",
+      "description": "Carry two netted critters or bottled butterflies of one kind and they fold into a critter jar. They live in the glass; set the jar on a shelf for a small terrarium.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:critter_jar",
+          "say": "A critter jar"
+        }
+      ]
+    },
     "terrarium": {
       "parent": "jar",
       "frame": "goal",

@@ -25,6 +25,19 @@
         }
       ]
     },
+    "creel": {
+      "parent": "rod",
+      "icon": "exile_core:creel",
+      "title": "The creel",
+      "description": "Carry two stacks of one kind of fish and they fold into a creel that keeps each fish whole, length and all. Eat from it; it hangs at your hip.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:creel",
+          "say": "A creel"
+        }
+      ]
+    },
     "bait": {
       "parent": "rod",
       "after": [

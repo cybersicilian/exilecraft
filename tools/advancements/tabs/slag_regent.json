@@ -1168,6 +1168,23 @@
         }
       ],
       "parent": "route_lens"
+    },
+    "cinder_host": {
+      "pillar": "fight",
+      "parent": "regent",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:blaze_rod",
+      "title": "The Cinder Host",
+      "description": "The Nether answers the Regent's fall: blazes set roofs alight, piglin brutes break the gates, and the Wildfire leads the last wave. Stone roofs, water and menders hold the town.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:cinder_host",
+          "say": "Repel the Cinder Host"
+        }
+      ]
     }
   }
 }
