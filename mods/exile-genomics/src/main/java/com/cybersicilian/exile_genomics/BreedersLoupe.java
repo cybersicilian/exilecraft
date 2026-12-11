@@ -74,7 +74,8 @@ public final class BreedersLoupe extends Item {
         if (!LivestockGenetics.bred(target)) return InteractionResult.PASS;
         if (player instanceof ServerPlayer p && target.level() instanceof ServerLevel level)
             LivestockGenetics.set(level.registryAccess()).ifPresent(set ->
-                    LivestockGenetics.genome(level, target).ifPresent(genome -> tell(p, set, genome, target.getName())));
+                    LivestockGenetics.genome(level, target).ifPresent(genome ->   // an animal reads by Husbandry, not Farming
+                            tell(p, target.getName(), GenomeText.lines(set, genome, ExileSkills.level(p, Skill.HUSBANDRY)))));
         return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 

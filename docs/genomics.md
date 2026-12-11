@@ -147,8 +147,16 @@ the animal reads it as it reads a crop.
 
 - **Yield** (fair, bountiful, meagre): scales everything the grown animal drops at death.
 - **Fertility** (average, fecund): a fecund mother has twins one birth in four.
-- **Temper** (calm, docile, skittish), **hardiness** (tender, frost-hardy, drought-hardy) and **coat** (plain,
-  dappled, dark): read only for now; their effects are the next slice of #316.
+- **Temper** (calm, docile, skittish): a skittish animal shies from anyone standing within 6 blocks (crouch to come
+  near); a docile one never bolts when struck.
+- **Hardiness** (tender, frost-hardy, drought-hardy): an animal that dies in a cold place without frost hardiness,
+  or a dry place without drought hardiness, yields three quarters of its drops for each.
+- **Coat** (plain, dappled, dark): read only; its look waits on skins.
+
+**Breeding pens** (Husbandry 20, `LivestockTraits`): livestock that breed by themselves (fed at a trough, or by a
+machine) breed only in a pen, meaning a feeding trough within 8 blocks and a herder of Husbandry 20 within 48. A
+breeding a player makes by hand is never refused. The loupe reads an animal by the reader's Husbandry: the carried
+allele at 30, true-bred at 60.
 
 ## Next
 

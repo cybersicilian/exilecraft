@@ -42,8 +42,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
  *   <li><b>Breeding:</b> the calf takes one allele of each gene from each parent ({@link Breeding#offspring}); a
  *   crocus draught on a parent (#1012, {@link ReagentDraughts#EXTRA_MUTATIONS}) adds one random allele per dose.</li>
  *   <li><b>What genes do now:</b> {@value #YIELD} scales what the animal drops at death (meat, hide, wool, feathers);
- *   the {@value #TWINS} trait (a fecund mother) gives a second young one time in {@link #TWIN_CHANCE}. Temper,
- *   hardiness and coat are read by the Breeder's Loupe and act in a later slice (#316).</li>
+ *   the {@value #TWINS} trait (a fecund mother) gives a second young one time in {@link #TWIN_CHANCE}. Temper and
+ *   hardiness act through {@link LivestockTraits}, as do breeding pens; coat is read by the Breeder's Loupe only.</li>
  * </ul>
  */
 public final class LivestockGenetics {
@@ -65,6 +65,7 @@ public final class LivestockGenetics {
         NeoForge.EVENT_BUS.addListener(LivestockGenetics::onJoin);
         NeoForge.EVENT_BUS.addListener(LivestockGenetics::onBaby);
         NeoForge.EVENT_BUS.addListener(LivestockGenetics::onDrops);
+        LivestockTraits.init();   // the breeding pen
     }
 
     /** Whether {@code entity} carries livestock genes: an animal in {@code #exile_core:livestock}, with the kind in data. */
@@ -131,9 +132,11 @@ public final class LivestockGenetics {
         return new Genome(genome.species(), genes, genome.line(), genome.locked());
     }
 
+    /** An animal without genes rolls them; every one takes its temper's goals ({@link LivestockTraits#temper}). */
     private static void onJoin(EntityJoinLevelEvent e) {
-        if (e.getLevel() instanceof ServerLevel level && stored(e.getEntity()).isEmpty() && bred(e.getEntity()))
-            genome(level, e.getEntity());
+        if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Animal animal) || !bred(animal)) return;
+        Optional<GeneSet> set = set(level.registryAccess());
+        genome(level, animal).ifPresent(g -> set.ifPresent(s -> LivestockTraits.temper(animal, s, g)));
     }
 
     private static void onBaby(BabyEntitySpawnEvent e) {
@@ -154,13 +157,16 @@ public final class LivestockGenetics {
         level.addFreshEntityWithPassengers(twin);
     }
 
-    /** A bountiful animal drops more of everything it drops; a meagre one less (each stack rounded at random). */
+    /**
+     * A bountiful animal drops more of everything it drops, a meagre one less, and one exposed to a climate it isn't
+     * hardy to less again ({@link LivestockTraits#climate}); each stack is rounded at random.
+     */
     private static void onDrops(LivingDropsEvent e) {
         if (!(e.getEntity().level() instanceof ServerLevel level) || e.getEntity().isBaby()) return;
         Optional<GeneSet> set = set(level.registryAccess());
         Optional<Genome> g = stored(e.getEntity());
         if (set.isEmpty() || g.isEmpty()) return;
-        double yield = set.get().stat(g.get(), YIELD);
+        double yield = set.get().stat(g.get(), YIELD) * LivestockTraits.climate(level, e.getEntity().blockPosition(), set.get(), g.get());
         if (Math.abs(yield - 1) < 1e-6) return;
         List<ItemEntity> drops = List.copyOf(e.getDrops());
         for (ItemEntity drop : drops) {

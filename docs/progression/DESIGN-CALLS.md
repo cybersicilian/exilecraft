@@ -12682,6 +12682,14 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   drops at death), fertility (average, fecund: twins one birth in four), temper, hardiness and coat (read only until
   their effects land). The yield gene scales every drop of the grown animal rather than meat alone, so hide, wool and
   feathers follow it too. Landraces follow the crop kind: cold places frost-hardy, dry places drought-hardy.
+- **Livestock temper, hardiness and the breeding pen (#316):** skittish animals shy from a standing player within
+  6 blocks, and docile ones lose their panic. Hardiness acts on yield: dying in a cold place untouched by frost
+  hardiness, or a dry place untouched by drought hardiness, costs a quarter of the drops for each. A breeding pen is a
+  feeding trough within 8 blocks plus a herder of Husbandry 20 within 48, and only self-breeding (trough or machine)
+  needs one, so hand-breeding stays open to everyone. This is how "at Husbandry 20 pens are yours to build" bites
+  without walls being detected. The loupe reads animals by Husbandry (30 carried, 60 true-bred, per the skill file).
+  Coat stays readable only until skins exist. A twin from Husbandry's `husbandry.breeding` passive rolls a landrace
+  instead of inheriting.
 
 ## The lapidary wheel's rule (2026-12-11, #683, agent defaults)
 

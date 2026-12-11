@@ -4,21 +4,28 @@ import com.cybersicilian.exile.rules.genome.AllelePair;
 import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
 import com.cybersicilian.exile_genomics.ExileGenomics;
+import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile_genomics.LivestockGenetics;
+import com.cybersicilian.exile_genomics.LivestockTraits;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.animal.Cow;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Livestock on the genome in a real level (#316): the hooks, not the rules (those are GenomeTest in libs/exile-rules).
  * A cow rolls genes when it appears; two true-bred cows give a calf that carries one allele of each; a bountiful cow
- * drops more by its yield stat.
+ * drops more by its yield stat; temper changes its goals; hardiness spares it a cold place's toll; and livestock that
+ * breed by themselves outside a herded pen are refused.
  */
 @GameTestHolder(ExileGenomics.MODID)
 @PrefixGameTestTemplate(false)
@@ -32,8 +39,12 @@ public final class LivestockGameTest {
     }
 
     static Genome line(String yield, String fertility) {
+        return line(yield, fertility, "calm", "tender");
+    }
+
+    static Genome line(String yield, String fertility, String temper, String hardiness) {
         return new Genome("minecraft:cow", Map.of("yield", AllelePair.twice(yield), "fertility", AllelePair.twice(fertility),
-                "temper", AllelePair.twice("calm"), "hardiness", AllelePair.twice("tender"), "coat", AllelePair.twice("plain")));
+                "temper", AllelePair.twice(temper), "hardiness", AllelePair.twice(hardiness), "coat", AllelePair.twice("plain")));
     }
 
     @GameTest(template = "empty")
@@ -71,6 +82,41 @@ public final class LivestockGameTest {
         h.assertTrue(set.stat(line("bountiful", "average"), LivestockGenetics.YIELD) > 1.4, "bountiful yields half again");
         h.assertTrue(set.stat(line("meagre", "average"), LivestockGenetics.YIELD) < 0.8, "meagre yields three quarters");
         h.assertTrue(Math.abs(set.stat(line("fair", "average"), LivestockGenetics.YIELD) - 1) < 1e-6, "fair yields as vanilla");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aSkittishCowShiesAndADocileOneNeverBolts(GameTestHelper h) {
+        GeneSet set = set(h);
+        Cow shy = h.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        Cow tame = h.spawn(EntityType.COW, new BlockPos(2, 2, 1));
+        LivestockTraits.temper(shy, set, line("fair", "average", "skittish", "tender"));
+        LivestockTraits.temper(tame, set, line("fair", "average", "docile", "tender"));
+        h.assertTrue(shy.goalSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof AvoidEntityGoal<?>),
+                "a skittish cow shies from players");
+        h.assertFalse(tame.goalSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof PanicGoal),
+                "a docile cow never bolts");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aFrostHardyCowKeepsItsYieldInTheCold(GameTestHelper h) {
+        GeneSet set = set(h);
+        double tender = LivestockTraits.climate(RoomClimate.Warmth.COLD, RoomClimate.Wetness.NORMAL, set, line("fair", "average"));
+        double hardy = LivestockTraits.climate(RoomClimate.Warmth.COLD, RoomClimate.Wetness.NORMAL, set,
+                line("fair", "average", "calm", "frost_hardy"));
+        h.assertTrue(Math.abs(tender - LivestockTraits.EXPOSED) < 1e-6, "a tender cow yields less in the cold: " + tender);
+        h.assertTrue(Math.abs(hardy - 1) < 1e-6, "a frost-hardy one yields in full: " + hardy);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void selfBreedingOutsideAHerdedPenIsRefused(GameTestHelper h) {
+        Cow a = h.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        Cow b = h.spawn(EntityType.COW, new BlockPos(2, 2, 1));
+        Cow calf = EntityType.COW.create(h.getLevel());
+        BabyEntitySpawnEvent e = NeoForge.EVENT_BUS.post(new BabyEntitySpawnEvent(a, b, calf));
+        h.assertTrue(e.isCanceled(), "two cows with no trough and no herder near breed only by a player's hand");
         h.succeed();
     }
 }
