@@ -241,6 +241,26 @@ class TownTest {
     }
 
     @Test
+    void aWonOverPrejudiceStaysWonOver() {   // an Illager's "won't serve you until you win them over"
+        Settlement s = new Settlement(UUID.randomUUID(), "Witchshaw", 0);
+        Townsperson ada = new Townsperson(UUID.randomUUID(), null);
+        s.people.add(ada);
+        UUID won = UUID.randomUUID(), notYet = UUID.randomUUID();
+        ada.relationships.put(won, Relationship.Level.WARY.from + 2);
+        ada.relationships.put(notYet, -59);
+        Relationship.FirstImpression before = Relationship.firstImpression;
+        Relationship.firstImpression = (person, player) -> -60;
+        try {
+            for (int day = 0; day < 10; day++) s.drift();
+            assertEquals(Relationship.Level.WARY.from, ada.relationship(won), "fades to wary, not back to hostile");
+            assertFalse(ada.relationships.containsKey(notYet), "short of wary it fades back to the prejudice");
+            assertEquals(-60, ada.relationship(notYet));
+        } finally {
+            Relationship.firstImpression = before;
+        }
+    }
+
+    @Test
     void tradeWarmthGrowsGoodFeelingsOnly() {   // #1266: trade.relationships, 0.5 at level 99
         assertEquals(12, Relationship.apply(0, Relationship.Event.WORK_ORDER_DONE, 0.5, 0.99), "8 grows to 12");
         assertEquals(2, Relationship.apply(0, Relationship.Event.TRADE, 0.5, 0.4), "1.5: the half is a chance of one more");
