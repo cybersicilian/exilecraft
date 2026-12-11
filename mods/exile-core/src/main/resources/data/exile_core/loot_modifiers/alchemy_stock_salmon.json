@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:entities/salmon"
+    }
+  ],
+  "table": "exile_core:gameplay/alchemy_stock_salmon"
+}

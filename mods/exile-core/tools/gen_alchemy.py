@@ -28,9 +28,8 @@ OUT = sys.argv[1]  # mods/exile-core/src/main/resources
 DATA = os.path.join(OUT, "data/exile_core/exile")
 
 # ---------------------------------------------------------------- ingredients
-# id: (items, legs, element, display name); each names the pack's own item for its species or reagent (#3030). Stand-ins
-# left, with no item of their own in the pack yet: yarrow, meadowsweet, chime lily, copperleaf (flowers), cogvine,
-# steam toad oil, crater beetle shell, sculk bloom, salmon roe, and the six far-element reagents. A real item listed
+# id: (items, legs, element, display name); each names the pack's own item for its species or reagent (#3030; the nine
+# that had none are Exile Core's AlchemyStock items, found as loot_modifiers/alchemy_stock_*.json says). A real item listed
 # first may keep a later fallback where the real one arrives after the brews it keys (lava eel oil: Tide's fire fish
 # are Act 8, its brews Act 4; deer sinew keeps leather, the deer's hide).
 D2 = round(2 / math.sqrt(2), 3)  # a diagonal heading's legs, two units long
@@ -54,15 +53,15 @@ ING = {
     "gravebell": (["exile_core:gravebell_bloom"], [(0, -2.5), (-2, 0)], None, "Gravebell"),
     "cinderbloom": (["exile_core:cinderbloom_bloom"], [(-3, 0)], None, "Cinderbloom"),
     "stormbloom": (["exile_core:stormbloom_bloom"], [(0, 4), (2, 0.5)], None, "Stormbloom"),  # the eighth, a sky herb (sky-life.md)
-    "yarrow": (["minecraft:oxeye_daisy"], [(0, 2), (0.3, 0.5)], None, "Yarrow"),
-    "meadowsweet": (["minecraft:lily_of_the_valley"], [(0, 1.5), (-0.8, 0.3)], None, "Meadowsweet"),
+    "yarrow": (["exile_core:yarrow"], [(0, 2), (0.3, 0.5)], None, "Yarrow"),
+    "meadowsweet": (["exile_core:meadowsweet"], [(0, 1.5), (-0.8, 0.3)], None, "Meadowsweet"),
     # movement and the body
     "rabbit_foot": (["minecraft:rabbit_foot"], [(2, 0.5)], None, "Rabbit foot"),
     "chicken_feather": (["minecraft:feather"], [(0.5, 1.5)], None, "Chicken feather"),
     "cactus": (["minecraft:cactus"], [(1, -1)], None, "Cactus"),
     "deer_sinew": (["alexsmobs:elastic_tendon", "minecraft:leather"], [(1.5, -0.5), (0.5, 0.5)], None, "Deer sinew"),
-    "cogvine": (["minecraft:twisting_vines"], [(-1, 1), (-1, 1)], None, "Cogvine"),
-    "steam_toad_oil": (["minecraft:pearlescent_froglight"], [(-1.5, 1)], None, "Steam toad oil"),
+    "cogvine": (["exile_core:cogvine_sprig"], [(-1, 1), (-1, 1)], None, "Cogvine"),
+    "steam_toad_oil": (["exile_core:steam_toad_oil"], [(-1.5, 1)], None, "Steam toad oil"),
     # senses and light
     "glow_berries": (["minecraft:glow_berries"], [(1, 1)], None, "Glow berries"),
     "glow_ink": (["minecraft:glow_ink_sac"], [(1.5, -1)], None, "Glow ink"),
@@ -70,7 +69,7 @@ ING = {
     "blind_cave_fish_eye": (["tide:cave_crawler", "tide:dripstone_darter"], [(2, -1)], None, "Blind cave fish eye"),
     # water and air
     "kelp": (["minecraft:kelp", "minecraft:dried_kelp"], [(-1, 2)], None, "Kelp"),
-    "salmon_roe": (["minecraft:salmon"], [(1.5, 1.5)], None, "Salmon roe"),
+    "salmon_roe": (["exile_core:salmon_roe"], [(1.5, 1.5)], None, "Salmon roe"),
     "eel_slime": (["tide:cave_eel", "spawn:mucus"], [(-1, 1.5), (-0.5, 0)], None, "Eel slime"),
     # fire and cold
     "ember_pepper": (["expandeddelight:chili_pepper"], [(2, -0.5), (-0.5, -0.5)], None, "Ember pepper"),
@@ -84,19 +83,19 @@ ING = {
     # poisons
     "scorpion_venom": (["naturalist:scorpion_poison_gland"], [(0, -2), (0.5, -0.5)], None, "Scorpion venom"),
     "pitcher_plant_fluid": (["minecraft:pitcher_plant"], [(-1, -1.5)], None, "Pitcher plant fluid"),
-    "copperleaf": (["minecraft:small_dripleaf"], [(0.5, -1.5)], None, "Copperleaf"),
+    "copperleaf": (["exile_core:copperleaf"], [(0.5, -1.5)], None, "Copperleaf"),
     "mercury": (["chemlib:mercury"], [(-2, -1)], None, "Mercury"),  # quicksilver from the lab's retort (#1127)
     "arsenic": (["chemlib:arsenic_dust"], [], None, "Arsenic"),  # white arsenic, roasted from pyrite in the retort (Act 2)
     # mind and luck
     "truffle": (["exile_wilderness:truffle", "wildernature:truffle"], [(1, 2), (0, 0.5)], None, "Truffle"),
     "pearl": (["crittersandcompanions:pearl", "garnished:lustrous_pearl"], [(-0.5, 1.5), (0.5, 0.5)], None, "Pearl"),
-    "chime_lily": (["minecraft:allium"], [(-1.5, 2)], None, "Chime lily"),
-    "sculk_bloom": (["minecraft:sculk"], [(-2, -2)], None, "Sculk bloom"),
+    "chime_lily": (["exile_core:chime_lily"], [(-1.5, 2)], None, "Chime lily"),
+    "sculk_bloom": (["exile_core:sculk_bloom"], [(-2, -2)], None, "Sculk bloom"),
     "coffee_beans": (["createcafe:coffee_beans", "createcafe:coffee_fruit"], [(2.5, 0)], None, "Coffee beans"),
     # earth and building
     "bone_ash": (["chemlib:hydroxylapatite"], [(-0.5, 1)], None, "Bone ash"),  # calcium's salt: restorative
     "quicklime": (["chemlib:calcium_oxide_dust"], [(0.5, -1), (0.5, 0)], None, "Quicklime"),
-    "crater_beetle_shell": (["minecraft:flint"], [(1, -1.5)], None, "Crater beetle shell"),
+    "crater_beetle_shell": (["exile_core:crater_beetle_shell"], [(1, -1.5)], None, "Crater beetle shell"),
     "armadillo_scute": (["minecraft:armadillo_scute"], [(0.5, -0.5), (0, -1)], None, "Armadillo scute"),
     # others named by the roster
     "honey": (["minecraft:honey_bottle", "minecraft:honeycomb"], [(0, 1.5)], None, "Honey"),
@@ -132,8 +131,10 @@ FAR = {
     "resonium": (330, 30), "fulgurium": (30, 90), "tensium": (90, 150),
     "nullium": (150, 210), "pyrrhium": (210, 270), "prismium": (270, 330),
 }
+# Resonium is Exile Core's own dust (milled from a starglass shard); the other five keep a vanilla stand-in until their
+# Reach makes the dust FantasyElements registers (#3225).
 REAGENT_ITEMS = {
-    "resonium": "minecraft:amethyst_shard", "fulgurium": "minecraft:lightning_rod", "tensium": "minecraft:breeze_rod",
+    "resonium": "exile_core:resonium_dust", "fulgurium": "minecraft:lightning_rod", "tensium": "minecraft:breeze_rod",
     "nullium": "minecraft:ender_pearl", "pyrrhium": "minecraft:fire_charge", "prismium": "minecraft:prismarine_shard",
 }
 

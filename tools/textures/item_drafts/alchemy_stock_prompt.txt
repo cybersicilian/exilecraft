@@ -1,0 +1,12 @@
+Draw a sprite sheet of Minecraft-style pixel-art ITEM ICONS, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no numbers, no drop shadows. 3 columns by 3 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Draw each object BIG, filling about 85% of its cell, one whole object by itself (no hand, no scenery), face on; a long thin thing lies on the diagonal from lower left to upper right. A bold silhouette that differs from its neighbours, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Details are few and large, at least two sprite pixels wide, so the icon still reads when reduced to 16x16. A quiet body and one or two bright accents.
+COLOUR RULE: no magenta, pink or purple in any icon.
+Icons, left to right, top row first, exactly one per cell:
+1 yarrow: a sprig of yarrow, a flat-topped cluster of tiny white flowers on a green stem with feathery leaves.
+2 meadowsweet: a sprig of meadowsweet, a frothy plume of creamy white blossom on a red-tinged stem with two dark leaves.
+3 chime lily: a stem of chime lily, three hanging pale silver-blue bell flowers like little bells on a curved green stem.
+4 copperleaf: a single broad round leaf the colour of polished copper, with green veins and a short green stalk.
+5 cogvine sprig: a short coil of dark green vine with two small copper cogwheels caught in it.
+6 steam toad oil: a small corked glass phial of glowing orange oil with a little wisp of steam above the cork.
+7 crater beetle shell: the empty domed shell of a beetle, dark slate grey dusted with bright pale blue starglass flecks.
+8 sculk bloom: a dark teal sculk flower with a glowing cyan centre and curling dark petals.
+9 salmon roe: a small cluster of glossy translucent orange fish eggs on a green leaf.

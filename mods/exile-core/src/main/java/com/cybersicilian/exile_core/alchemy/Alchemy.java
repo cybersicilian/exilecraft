@@ -18,6 +18,7 @@ public final class Alchemy {
 
     public static void init(IEventBus modBus) {
         AlchemyRegistry.register(modBus);
+        AlchemyStock.init(modBus);   // ingredients named for a species with no item before (#3030)
         Brine.init(modBus);
         modBus.addListener(Alchemy::creativeTabs);
         NeoForge.EVENT_BUS.register(new AlchemyEvents());
@@ -70,6 +71,7 @@ public final class Alchemy {
             e.accept(AlchemyRegistry.ULTRAMARINE);
             e.accept(AlchemyRegistry.GILT);
             AlchemyRegistry.HERB_BLOOMS.values().forEach(e::accept);
+            AlchemyStock.ALL.forEach(e::accept);
         } else if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             AlchemyRegistry.HERBS.values().forEach(e::accept);
         }

@@ -1,0 +1,545 @@
+{
+  "about": "Steps the advancement tabs do not hold yet: side bosses, Act 9's age boss, Act 10's planned pieces and the end goal. Each names the step it follows (after) so the flow chart places it. status: built (code on main, may be unbooted), partial, planned (designed, no code), call (waits on Ian). Move a step into its tab when its node lands, and delete it here.",
+  "endGoal": {
+    "recommended": "A",
+    "options": [
+      {
+        "key": "A",
+        "name": "The Star Brought Home",
+        "summary": "The pack is complete when the Hollow Star falls. Its fall closes the world: the Cannon's rift shuts, every open rift seals into a scar and none opens again, the broken sky mends with the carried stars set in it as new lights, the Draw goes silent, the Ledger writes its last page with the party's names, and the ending scene and credits play. The world stays yours to live in; Afterlight and the Recurrence stay optional.",
+        "why": "It uses what is already designed (the Hollow Star's ending row, the Ledger's last page, the rifts' escalation run backwards) and every change is something the player sees in the world, not text on screen."
+      },
+      {
+        "key": "B",
+        "name": "Homecoming",
+        "summary": "After the Hollow Star falls, the party carries its heart back to the Wake Hall and seats it in the empty twelfth pod. The pod closes, the hall's bell rings once across the world, and the credits roll. Completion is the seating, not the kill.",
+        "why": "A quieter close that returns to Act 0's room. It adds one journey and one block, and it lets a group finish together on their own time."
+      },
+      {
+        "key": "C",
+        "name": "Afterlight is the end",
+        "summary": "The Hollow Star ends the main story, but the pack is complete only when the Archon falls in the emptied Dark Realm after the three Echoes.",
+        "why": "The longest road. It makes the post-finale tier required, and the Echoes and the Archon are still unbuilt (slice 2s open), so it pushes the finish line well out."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "node": "ooze_regent",
+      "act": 1,
+      "route": "side",
+      "boss": true,
+      "title": "The Ooze Regent (side boss)",
+      "after": "exile_frontier:tolling_ring/delve",
+      "status": "built",
+      "issues": [
+        3138,
+        2649
+      ],
+      "description": "A gel boss in its own pool. Dive into the gel to strike its nucleus, and get out before it clenches.",
+      "commands": [
+        "exile flag set boss/tolling_ring",
+        "exile trial skill all 5",
+        "exile boss ooze_regent trial"
+      ]
+    },
+    {
+      "node": "thrummother",
+      "act": 2,
+      "route": "side",
+      "boss": true,
+      "title": "The Thrummother (side boss)",
+      "after": "exile_frontier:shards_and_steam/root",
+      "status": "partial",
+      "issues": [
+        3093,
+        2656,
+        2659
+      ],
+      "description": "The comb-crusted queen bee. Read her dance: the spoke and the buzz count say where the swarm lands.",
+      "commands": [
+        "exile flag set boss/tolling_ring",
+        "exile trial skill all 10",
+        "exile boss thrummother trial"
+      ]
+    },
+    {
+      "node": "anu",
+      "act": 5,
+      "route": "side",
+      "boss": true,
+      "title": "Anu, Exhumed Pharaoh (side boss)",
+      "after": "exile_frontier:slag_regent/root",
+      "status": "partial",
+      "issues": [
+        2533,
+        3099
+      ],
+      "description": "Tip his scales: pile your blows on his heart's side until the pan grounds and spills his heart.",
+      "commands": [
+        "function exile_stage:act/5",
+        "exile boss anu trial"
+      ]
+    },
+    {
+      "node": "mother",
+      "act": 5,
+      "route": "side",
+      "boss": true,
+      "title": "The Mother (side boss)",
+      "after": "exile_frontier:slag_regent/root",
+      "status": "partial",
+      "issues": [
+        3161
+      ],
+      "description": "Vampirism's Mother, layered: cut the remains her pulse draws through.",
+      "commands": [
+        "function exile_stage:act/5",
+        "locate biome vampirism:vampire_forest"
+      ]
+    },
+    {
+      "node": "dread_lich",
+      "act": 6,
+      "route": "side",
+      "boss": true,
+      "title": "The Dread Lich (side boss)",
+      "after": "exile_frontier:warden/root",
+      "status": "partial",
+      "issues": [
+        3106,
+        3201
+      ],
+      "description": "Close the lid on him: he re-forms from one of nine graves, and a closed lid leaves him spent.",
+      "commands": [
+        "function exile_stage:act/6",
+        "exile boss dread_lich trial"
+      ]
+    },
+    {
+      "node": "dread_queen",
+      "act": 6,
+      "route": "side",
+      "boss": true,
+      "title": "The Dread Queen (side boss)",
+      "after": "exile_frontier:warden/root",
+      "status": "partial",
+      "issues": [
+        2537,
+        3113
+      ],
+      "description": "Unhorse her standards: four riders carry her colours, and she is Commanding while any flies.",
+      "commands": [
+        "function exile_stage:act/6",
+        "exile boss dread_queen trial"
+      ]
+    },
+    {
+      "node": "hundredcar",
+      "act": 7,
+      "route": "side",
+      "boss": true,
+      "title": "The Hundredcar (side boss)",
+      "after": "exile_frontier:wither/root",
+      "status": "planned",
+      "issues": [
+        3078
+      ],
+      "description": "A 150-block burrowing train worm. Break its couplings near the amber tail until it is too short to live.",
+      "commands": [
+        "function exile_stage:act/7"
+      ]
+    },
+    {
+      "node": "gleam_consort",
+      "act": 9,
+      "route": "side",
+      "boss": true,
+      "title": "The Gleam Consort (side boss)",
+      "after": "exile_frontier:above_the_sky/root",
+      "status": "partial",
+      "issues": [
+        3025,
+        3147
+      ],
+      "description": "Cut your friend out: free the swallowed player before it digests them.",
+      "commands": [
+        "function exile_stage:act/9",
+        "exile boss gleam_consort trial"
+      ]
+    },
+    {
+      "node": "vohr_ym_terat",
+      "act": 9,
+      "route": "side",
+      "boss": true,
+      "title": "Vohr Ym Terat (side boss)",
+      "after": "exile_frontier:above_the_sky/root",
+      "status": "call",
+      "issues": [
+        2068,
+        2069,
+        2070
+      ],
+      "description": "Move the light: her reap falls along her shadow, so set the light that throws it off your friends. Where she is met is Ian's call (#2068).",
+      "commands": [
+        "function exile_stage:act/9",
+        "exile boss vohr_ym_terat trial"
+      ]
+    },
+    {
+      "node": "concord_engine",
+      "act": 9,
+      "route": "side",
+      "boss": true,
+      "title": "The Concord Engine (side boss)",
+      "after": "exile_frontier:above_the_sky/iron_harrier",
+      "status": "planned",
+      "issues": [
+        2074
+      ],
+      "description": "The three hangar engines coupled into one. To be re-planned for the new trio.",
+      "commands": [
+        "function exile_stage:act/9"
+      ]
+    },
+    {
+      "node": "selenarch",
+      "act": 9,
+      "route": "core",
+      "boss": true,
+      "title": "The Selenarch falls (Act 9's boss)",
+      "after": "exile_frontier:above_the_sky/moon",
+      "status": "built",
+      "issues": [
+        2290,
+        3094
+      ],
+      "description": "On the Shelf at the Starwatch's Moon observatory, called with an Air Lure. Drive it over the edge while it is light. Its Lodestar opens Act 10. The Above the Sky tab has no node for it yet.",
+      "commands": [
+        "function exile_stage:act/9",
+        "exile flag set boss/sapper_leviathan",
+        "exile flag set boss/crane_foreman",
+        "exile flag set boss/iron_harrier",
+        "execute in rocketnautics:moon run tp @s ~ 200 ~",
+        "effect give @s minecraft:slow_falling 60",
+        "exile boss selenarch trial"
+      ]
+    },
+    {
+      "node": "cannon_chargers",
+      "act": 10,
+      "route": "core",
+      "boss": false,
+      "title": "Wake the Stellar Cannon's chargers",
+      "after": "exile_frontier:hollow_star/stellar_cannon",
+      "status": "planned",
+      "issues": [
+        1962,
+        1961
+      ],
+      "description": "Wake the chargers with star matter, set the four Reach keys in them, and fire. The Vigil's dead go up with the shot as ash.",
+      "commands": [
+        "function exile_stage:act/10",
+        "give @s exile_frontier:key_of_motion 1",
+        "give @s exile_frontier:key_of_heat 1",
+        "give @s exile_frontier:key_of_current 1",
+        "give @s exile_frontier:key_of_light 1"
+      ]
+    },
+    {
+      "node": "starlit_lens",
+      "act": 10,
+      "route": "core",
+      "boss": false,
+      "title": "Build the Starlit Lens (Act 10's signature)",
+      "after": "exile_frontier:hollow_star/stellar_cannon",
+      "status": "call",
+      "issues": [
+        2284,
+        448
+      ],
+      "description": "Prismium alloyed at Starfire heat from Pyrrhium coils, ground clean, carried up the bore to the Cannon's crown. Rewritten with the Reach redraft.",
+      "commands": [
+        "function exile_stage:act/10"
+      ]
+    },
+    {
+      "node": "rifts",
+      "act": 10,
+      "route": "core",
+      "boss": false,
+      "title": "Rifts erupt; stabilize one into a Reach door",
+      "after": "exile_frontier:hollow_star/root",
+      "status": "call",
+      "issues": [
+        2377,
+        2378,
+        2379
+      ],
+      "description": "Rifts open across the world, and the rift stabilizer holds one open as a Reach's door. Waits on the Reach redraft.",
+      "commands": [
+        "function exile_stage:act/10"
+      ]
+    },
+    {
+      "node": "reaches",
+      "act": 10,
+      "route": "core",
+      "boss": false,
+      "title": "Enter the four Reaches (redraft pending)",
+      "after": "exile_frontier:hollow_star/root",
+      "status": "call",
+      "issues": [
+        2286,
+        1074
+      ],
+      "description": "Four Reaches, one discipline each (rotation, heat, current, light). Ten decisions wait on #2286; no Reach is built until they're answered.",
+      "commands": [
+        "function exile_stage:act/10"
+      ]
+    },
+    {
+      "node": "kaplan",
+      "act": 10,
+      "route": "side",
+      "boss": true,
+      "title": "Kaplan, Lieutenant of Einhar",
+      "after": "exile_frontier:hollow_star/root",
+      "status": "partial",
+      "issues": [
+        1942,
+        2200,
+        2202
+      ],
+      "description": "In his keep at the Core. Drop the floor under him: cut out the keys of the bays under his feet.",
+      "commands": [
+        "function exile_stage:act/10",
+        "exile boss kaplan trial"
+      ]
+    },
+    {
+      "node": "echoes",
+      "act": 10,
+      "route": "side",
+      "boss": true,
+      "title": "Afterlight: the three Echoes",
+      "after": "exile_frontier:hollow_star/hollow_star",
+      "status": "partial",
+      "issues": [
+        182,
+        3111
+      ],
+      "description": "After the finale the twelfth pod opens and the emptied Dark Realm raises the Echoes: the Fall, the Chord and the Voice.",
+      "commands": [
+        "function exile_stage:act/10",
+        "exile flag set boss/hollow_star"
+      ]
+    },
+    {
+      "node": "archon",
+      "act": 10,
+      "route": "side",
+      "boss": true,
+      "title": "Afterlight: the Archon",
+      "after": "extra:echoes",
+      "status": "partial",
+      "issues": [
+        182,
+        3112,
+        3151
+      ],
+      "description": "The artificer in the twelfth pod's shell. Choose where you'll be put back on his Count.",
+      "commands": [
+        "function exile_stage:act/10",
+        "exile flag set boss/hollow_star",
+        "summon exile_frontier:archon ~6 ~ ~"
+      ]
+    },
+    {
+      "node": "recurrence",
+      "act": 10,
+      "route": "side",
+      "boss": true,
+      "title": "The Recurrence (boss rush)",
+      "after": "exile_frontier:hollow_star/hollow_star",
+      "status": "built",
+      "issues": [
+        1114
+      ],
+      "description": "Every boss again in ladder order.",
+      "commands": [
+        "function exile_stage:act/10",
+        "recurrence start"
+      ]
+    },
+    {
+      "node": "end_fall",
+      "act": 11,
+      "route": "core",
+      "boss": false,
+      "title": "End goal: the Hollow Star falls, the world closes",
+      "after": "exile_frontier:hollow_star/hollow_star",
+      "status": "call",
+      "issues": [
+        3226,
+        2296,
+        3200
+      ],
+      "description": "Option A: on the kill the Cannon's rift shuts, every rift seals to a scar and none opens again, the Draw goes silent. Needs Ian's pick of the end goal.",
+      "commands": [
+        "function exile_stage:act/10",
+        "summon exile_frontier:hollow_star ~10 ~ ~"
+      ]
+    },
+    {
+      "node": "end_sky",
+      "act": 11,
+      "route": "core",
+      "boss": false,
+      "title": "End goal: the sky mends with the carried stars",
+      "after": "extra:end_fall",
+      "status": "planned",
+      "issues": [
+        3226,
+        2379
+      ],
+      "description": "The cracks leave the sky; the stars the party carried home sit in it as new lights over the overworld.",
+      "commands": [
+        "function exile_stage:act/10",
+        "exile flag set boss/hollow_star",
+        "time set 18000"
+      ]
+    },
+    {
+      "node": "end_ledger",
+      "act": 11,
+      "route": "core",
+      "boss": false,
+      "title": "End goal: the Ledger's last page",
+      "after": "extra:end_fall",
+      "status": "planned",
+      "issues": [
+        3226,
+        2296
+      ],
+      "description": "The Ledger writes its last page with the party's names and closes: the pack's 'completed' mark, kept with the world.",
+      "commands": [
+        "function exile_stage:act/10",
+        "exile flag set boss/hollow_star"
+      ]
+    },
+    {
+      "node": "end_scene",
+      "act": 11,
+      "route": "core",
+      "boss": false,
+      "title": "End goal: the ending scene and credits",
+      "after": "extra:end_fall",
+      "status": "planned",
+      "issues": [
+        3226,
+        1257,
+        1255
+      ],
+      "description": "The Hollow Star's fall scene, then the credits, on the scene player.",
+      "commands": [
+        "exile scene list"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "title": "Build, boot and fix compile errors",
+      "why": "Most Act 1-10 content landed uncompiled during the sweeps; nothing below can be played until one buildMods and the GameTests pass.",
+      "issues": [
+        2916,
+        2918,
+        2919,
+        2920,
+        2922,
+        3213,
+        3091,
+        2489
+      ]
+    },
+    {
+      "title": "Answer the ten Act 10 Reach decisions",
+      "why": "No Reach, rift door, Reach boss arena, Lens recipe or Act 10 resident can be built until #2286 is answered. This is the single biggest blocker to a start-to-finish run.",
+      "issues": [
+        2286,
+        2284,
+        2378,
+        1074
+      ]
+    },
+    {
+      "title": "Pick the end goal (A, B or C)",
+      "why": "The Hollow Star's ending row exists, but nothing defines 'completed'. Option A needs the world-heal, the Ledger's last page and the credits scene.",
+      "issues": [
+        3226,
+        2296,
+        1257
+      ]
+    },
+    {
+      "title": "Build the Warden, Wither and Ender Dragon reworks",
+      "why": "Acts 6, 7 and 8 end on them and they have no code or model yet; vanilla's fights stand in until then.",
+      "issues": [
+        2292,
+        2293,
+        2295
+      ]
+    },
+    {
+      "title": "Build the Hollow Star's arena and finale",
+      "why": "Slice 2 landed uncompiled; the Landing, turning hitboxes, phase 3 and the sky remain.",
+      "issues": [
+        3102,
+        3200
+      ]
+    },
+    {
+      "title": "Stellar Cannon chargers and the four keys",
+      "why": "The shot that opens the last rift has no code yet.",
+      "issues": [
+        1962,
+        1961
+      ]
+    },
+    {
+      "title": "Act 9: the Moon, carbide and the hangar trio",
+      "why": "The Moon's content, Act 9 metals and two of the three engine fights are open.",
+      "issues": [
+        943,
+        1080,
+        2999,
+        3000,
+        3001,
+        3002,
+        2654
+      ]
+    },
+    {
+      "title": "Add the Selenarch's node to Above the Sky",
+      "why": "Act 9's age boss (built, unbooted) has no advancement node, so its fall is not recorded on the tree. Staged here from extras until it lands.",
+      "issues": [
+        2290,
+        1408
+      ]
+    },
+    {
+      "title": "Boss flags as world state",
+      "why": "/exile flag (new) sets a boss as fallen, but does not replay what its death does to the world (the Keeper's seals breaking, drops, scenes). A test that needs those should kill the boss with /exile boss <id> trial.",
+      "issues": []
+    },
+    {
+      "title": "Bosses the stage can't call",
+      "why": "The Warden, Wither, Dragon, Prism Choir, Hollow Star and Archon have no /exile boss entry: their stages summon the entity or send you to the place, so arena rules may not hold.",
+      "issues": [
+        2296,
+        3101
+      ]
+    }
+  ]
+}
