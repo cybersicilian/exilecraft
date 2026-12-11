@@ -142,8 +142,13 @@ name turns you away. What this adds is the room as part of their life:
   hall), not the other bedrooms. Furnishing someone's room helps them, not their neighbours. Ask them how they are
   (Happiness) and they say what they make of their room: none of their own, still in their parents' room, bare, well
   enough, or a comfort.
-- **Moving in, they claim a free room.** A newcomer takes a bed in a room nobody else holds (`FolkDay`), and makes do
-  with a spare bed in someone's room only when there is none.
+- **Every settler has a bed of their own** (Ian, 2026-12-11). A grown newcomer takes a bed only in a room nobody else
+  holds (`FolkDay`) and never makes do in someone's room; one who grew up in their parents' room moves out when a room
+  frees. A child sleeps in a free bed, as a rule in their parents' room. A settler who is about with no bed is
+  unhoused (home need 0). The survey counts the beds in the town's bedrooms against its settlers
+  (`Settlement.freeBeds`, keepers at a post not counted): a newcomer takes a bedroom and its bed, a child is born only
+  when a bed is free (Exile Legends' `FamilyRules.cannotConceive` says "no_bed", one bed held for each child on the
+  way), and a settler leaving or dying frees theirs.
 - **You can give them one.** Stand in a free bedroom of their town and talk to them: *This room could be yours*
   (`world/RoomOffers`). They weigh it against their own and turn it down if it is plainly worse (under 0.9 of it); a
   grown child still in their parents' room takes any. Taking it, their old room comes free and the owner map is redrawn

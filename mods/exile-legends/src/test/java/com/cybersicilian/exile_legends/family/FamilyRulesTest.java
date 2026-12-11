@@ -58,7 +58,19 @@ class FamilyRulesTest {
     static Settlement fedTown() {
         Settlement s = new Settlement(UUID.randomUUID(), "Test", 1000);
         s.market.setStock("meals", 500);
+        s.freeBeds = 8;
         return s;
+    }
+
+    @Test
+    void noChildWithoutAFreeBed() {
+        Settlement s = fedTown();
+        Townsperson a = resident(s), b = resident(s);
+        FamilyTree tree = new FamilyTree();
+        s.freeBeds = 1;
+        assertEquals(Optional.empty(), FamilyRules.cannotConceive(a.id, b.id, s, GOODS, tree));
+        tree.expecting.add(new FamilyTree.Expecting(UUID.randomUUID(), UUID.randomUUID(), s.id, 5));
+        assertEquals(Optional.of("no_bed"), FamilyRules.cannotConceive(a.id, b.id, s, GOODS, tree), "the one bed is spoken for");
     }
 
     static Townsperson resident(Settlement s) {

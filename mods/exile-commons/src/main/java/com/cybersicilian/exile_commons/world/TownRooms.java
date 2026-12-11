@@ -96,7 +96,8 @@ public final class TownRooms {
                 at.add(placed.size() - 1);
             }
             for (int j = 0; j < scores.size(); j++) {
-                if (scores.get(j).bed()) bedrooms.add(new Bedroom(at.get(j), kept.get(j).interior(), ownValue(scores, j)));
+                if (scores.get(j).bed()) bedrooms.add(new Bedroom(at.get(j), kept.get(j).interior(), ownValue(scores, j),
+                        bedsIn(level, kept.get(j))));
             }
         }
         town.tavern = tavern;
@@ -104,17 +105,21 @@ public final class TownRooms {
         town.settlement.rooms.putAll(counts);
         // Each bedroom is its sleeper's (docs/houses.md § Whose room): a person's home is the room their bed stands in,
         // valued as that room and the house's shared rooms. The grown are placed first, so a child in their parents'
-        // room never holds it. Whoever's bed is unknown (or not in a bedroom) takes a spare one in order, as before.
+        // room never holds it. Every settler needs a bed of their own (Ian, 2026-12-11): one whose body is about and has
+        // no bed is unhoused. Only one whose body is away and whose bed was never recorded takes a spare room in order.
         List<Townsperson> people = new ArrayList<>(town.settlement.people);
         long day = town.settlement.day;
-        people.sort(Comparator.comparing((Townsperson p) -> p.isChild(day)).thenComparing(p -> p.id));
+        people.sort(Comparator.comparing((Townsperson p) -> p.isChild(day) || p.livesAtHome(day)).thenComparing(p -> p.id));
         java.util.UUID[] owner = new java.util.UUID[bedrooms.size()];
         List<Townsperson> unplaced = new ArrayList<>();
         for (Townsperson person : people) {
             BlockPos bed = bedOf(level, person);
             int b = bed == null ? -1 : find(bedrooms, bed);
             if (b < 0) {
-                unplaced.add(person);
+                if (bed == null && person.post == null && level.getEntity(person.id) instanceof TownspersonEntity) {
+                    person.housed = false;   // here, and no bed of their own
+                    person.homeValue = 0;
+                } else unplaced.add(person);
                 continue;
             }
             person.housed = true;
@@ -136,11 +141,26 @@ public final class TownRooms {
                     owner[i] == null, owner[i]));
         }
         town.settlement.freeBedrooms = free;
+        int beds = bedrooms.stream().mapToInt(Bedroom::beds).sum();
+        int sleepers = (int) town.settlement.people.stream().filter(p -> p.post == null).count();
+        town.settlement.freeBeds = Math.max(0, beds - sleepers);
         town.placedRooms = List.copyOf(placed);
     }
 
-    /** A bedroom found by the survey: its place in the ledger, its cells, and what it is worth to whoever sleeps there. */
-    private record Bedroom(int placed, Set<Pos> interior, double value) {}
+    /** A bedroom found by the survey: its place in the ledger, its cells, its worth to whoever sleeps there, its beds. */
+    private record Bedroom(int placed, Set<Pos> interior, double value, int beds) {}
+
+    /** Beds in a room, one per sleeping place (the head of a bed, where its point of interest stands). */
+    private static int bedsIn(ServerLevel level, RoomScan.Room room) {
+        int[] b = HouseScan.bounds(room);
+        if (b == null) return 0;
+        BlockPos middle = new BlockPos((b[0] + b[3]) / 2, b[1], (b[2] + b[5]) / 2);
+        int radius = Math.max(b[3] - b[0], b[5] - b[2]) / 2 + 1;
+        return (int) level.getPoiManager().getInSquare(h -> h.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME),
+                        middle, radius, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY)
+                .filter(r -> room.interior().contains(new Pos(r.getPos().getX(), r.getPos().getY(), r.getPos().getZ())))
+                .count();
+    }
 
     /**
      * What bedroom {@code j} of a house is worth to its sleeper: the house's score counting that bedroom and the rooms

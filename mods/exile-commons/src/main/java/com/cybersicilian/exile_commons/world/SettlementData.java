@@ -464,6 +464,7 @@ public final class SettlementData extends SavedData {
         if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
+        tag.putInt("freeBeds", s.freeBeds);
         tag.putDouble("safety", s.safety);
         tag.putDouble("community", s.community);
         tag.putString("tier", s.tier.name());
@@ -545,6 +546,7 @@ public final class SettlementData extends SavedData {
     private static Town readTown(CompoundTag tag) {
         Settlement s = new Settlement(tag.getUUID("id"), tag.getString("name"), tag.getLong("treasury"));
         s.freeBedrooms = tag.getInt("freeBedrooms");
+        s.freeBeds = tag.contains("freeBeds") ? tag.getInt("freeBeds") : s.freeBedrooms;
         CompoundTag rb = tag.getCompound("rebuilding");
         for (long d : rb.getLongArray("derelicts")) s.rebuilding.derelicts.add(d);
         for (long d : rb.getLongArray("plots")) s.rebuilding.plots.add(d);
