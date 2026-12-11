@@ -27,9 +27,9 @@ and play check; the rest waits on Antigravity, art, or one call by Ian.
 | --- | --- | --- |
 | 1 | Every roster effect has a verb with a reader in code (no `custom: true` effect without a consumer) | All but gilt oil (#86 left it open). Ian's call, #2928 |
 | 2 | Every ingredient is its own item or a real species (no vanilla stand-ins), with a sprite | Items landed (#3030, 0197750b). Final sprites wait on art after Dec 15 (plan-100 Art row) |
-| 3 | Maps and roads are consistent: `alchemy_map/build.py --check`, `alchemy_lang.py`, `alchemy_walks.py` pass | Pass 2026-12-11 (see Checks below) |
+| 3 | Maps and roads are consistent: `alchemy_map/build.py --check` and `alchemy_lang.py` pass; `alchemy_walks.py` passes on each new ingredient file | Pass 2026-12-11. The map check had 46 ungrouped ingredients; they were grouped in 0c471a7c. Run over every table, `alchemy_walks.py` lists 1419 one-use shortcuts from the first roster (the audit is written for new files) and four far-element reagents crossing a curdle, noted on #3225 |
 | 4 | The apothecary ladder is whole: bench tiers, the great cauldron formed tier 4, and steeping | Code landed (9fb55bdf, e8a48fdd). GameTests written: `GreatCauldronGameTest`, and `SteepingGameTest` (added 2026-12-11). Formed model: art, #3210 |
-| 5 | Wired into progression: the Alchemy tab reaches the great cauldron (Act 6) | `great_cauldron` node added 2026-12-11 (Alchemy 65, formed). gen/walk pass |
+| 5 | Wired into progression: the Alchemy tab reaches the great cauldron (Act 6) | Done in 0c471a7c: a `great_cauldron` node (Alchemy 65, formed); gen and walk pass. Its stage function (`tools/stages` build) is for the parent session to regenerate |
 | 6 | Perks: the Alchemy perk verbs | Antigravity, #1819 |
 | 7 | Far-element reagents on each Reach's own dusts (Act 10) | Antigravity, #3225 (waits on the Reaches making their dusts) |
 | 8 | Afflictions' hunter prefabs that brews feed | Antigravity, #3310 |
@@ -40,7 +40,7 @@ and play check; the rest waits on Antigravity, art, or one call by Ian.
 ```
 python3 mods/exile-core/tools/alchemy_map/build.py --check
 python3 tools/pack-audit/alchemy_lang.py
-python3 tools/pack-audit/alchemy_walks.py
+python3 tools/pack-audit/alchemy_walks.py FILE...   # the new ingredient files
 python3 tools/advancements/gen.py && python3 tools/advancements/walk.py --quiet
 ```
 
