@@ -398,8 +398,8 @@ System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Add real hint triggers for the remaining approximated nodes,#907
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Widen the Curve laws from GTNH recipes to the whole pack,#3235
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Finish the tightening plan's remaining phases,#1403
-System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,Take IE village houses and town blueprint stages out of act,#3311
-System,"Progression machinery (acts, route, gates, advancements)",62,Your build,Compile the route locks and Advancements page; walk all ten acts' route in a client,
+System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,DONE 120606f2 Take IE village houses and town blueprint stages out of act,#3311
+System,"Progression machinery (acts, route, gates, advancements)",62,Your build,Compile the route locks and Advancements page; walk all ten acts' route in a client,#3343
 System,"Skills, perks and the Artificer's Ledger",58,Your call,Rule on #2232's ~800 extra perks; freeze the count until live share passes 80%,#2232
 System,"Skills, perks and the Artificer's Ledger",58,Your call,"Play-check the Ledger Skills page at GUI scales 2-4, superskills, search and Back",#2489
 System,"Skills, perks and the Artificer's Ledger",58,Antigravity,"Give verbs to the waiting make-skill perks (smithing, engineering, arcana, cooking, construction) and rerun check_perks.py",#1819

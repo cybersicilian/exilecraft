@@ -12710,3 +12710,12 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
    once per thing.
 3. **Steady is one flat amount.** Every finished apparatus craft makes 12 Backlash unless eight salt lines lie within
    3 blocks; no instability-by-tier table and no spoiled output until play shows the flat bill is too soft.
+
+## The end goal's default: the Star Brought Home (2026-12-11, #3226, agent default)
+
+Until Ian picks, the pack counts as complete when the Hollow Star falls (option A, the one #3226 and
+`tools/stages/extras.json` recommend): the Cannon's rift shuts, every rift seals to a scar, the sky mends with the carried
+stars, the Draw goes silent, the Ledger writes its last page and the ending scene and credits play. Afterlight and the
+Recurrence stay optional. B (Homecoming at the twelfth pod) and C (Afterlight as the end) stay on the map as options and
+nothing is cut for them yet. Overrule on #3226; the ending's pieces (world heal, last page, credits) belong to the Hollow
+Star thread, so no ending code was written for this default.
