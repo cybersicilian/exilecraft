@@ -19,8 +19,8 @@
     },
     {
       "id": "eternalnether:cobbled_blackstone",
-      "act": 4,
-      "change": "keep"
+      "act": -1,
+      "change": "merge"
     },
     {
       "id": "eternalnether:corpor_spawn_egg",

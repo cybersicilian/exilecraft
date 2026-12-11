@@ -272,8 +272,8 @@
       "id": "superbwarfare:cemented_carbide_ingot",
       "act": 9,
       "change": "keep",
-      "skill": "smithing",
-      "station": "superbwarfare:vehicle_assembling_table"
+      "skill": "engineering",
+      "station": "celestech:plasma_arc_furnace"
     },
     {
       "id": "superbwarfare:cemented_carbide_pickaxe",
@@ -1463,8 +1463,8 @@
       "id": "superbwarfare:raw_cemented_carbide_powder",
       "act": 9,
       "change": "keep",
-      "skill": "smithing",
-      "station": "superbwarfare:vehicle_assembling_table"
+      "skill": "engineering",
+      "station": "create:mechanical_press"
     },
     {
       "id": "superbwarfare:raw_galena_block",

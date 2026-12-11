@@ -603,7 +603,7 @@
     },
     {
       "id": "alexscaves:cinder_block",
-      "act": 8,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
       "level": 55,
@@ -611,7 +611,7 @@
     },
     {
       "id": "alexscaves:cinder_block_slab",
-      "act": 8,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
       "level": 55,
@@ -619,7 +619,7 @@
     },
     {
       "id": "alexscaves:cinder_block_stairs",
-      "act": 8,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
       "level": 55,
@@ -627,7 +627,7 @@
     },
     {
       "id": "alexscaves:cinder_block_wall",
-      "act": 8,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
       "level": 55,
@@ -635,7 +635,7 @@
     },
     {
       "id": "alexscaves:cinder_brick",
-      "act": 8,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
       "level": 55,

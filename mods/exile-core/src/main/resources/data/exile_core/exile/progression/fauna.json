@@ -703,13 +703,13 @@
     },
     {
       "id": "alexsmobs:pupfish_locator",
-      "act": 3,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "alexsmobs:pupfish_locator_in_chunk",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "alexsmobs:purpur_planks",

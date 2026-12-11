@@ -3673,21 +3673,6 @@
       "change": "keep"
     },
     {
-      "id": "createornithopterglider:elytra_piece",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_damaged",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:rope",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createpropulsion:advanced_tilt_adapter",
       "act": 0,
       "change": "hide"
