@@ -19,6 +19,8 @@ import com.cybersicilian.exile_core.house.HomeCollections;
 import java.util.Map;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.phys.AABB;
@@ -457,6 +459,26 @@ public final class NicheSkillsGameTest {
         helper.getLevel().addFreshEntity(frame);
         gains(helper, "nk_curate", skill("curating"), 1, p ->
                 HomeCollections.curate(p, helper.getLevel(), new AABB(face).inflate(2)));
+    }
+
+    /** #1008: a display block's item counts, read through its saved data (a lectern stands in for a pedestal). */
+    @GameTest(template = "empty")
+    public static void aThingOnADisplayTrainsCurating(GameTestHelper helper) {
+        BlockPos at = new BlockPos(1, 2, 1);
+        helper.setBlock(at, Blocks.LECTERN);
+        if (helper.getBlockEntity(at) instanceof LecternBlockEntity lectern) lectern.setBook(new ItemStack(Items.WRITABLE_BOOK));
+        gains(helper, "nk_curate_display", skill("curating"), 1, p -> HomeCollections.curate(p, helper.getLevel(),
+                new AABB(helper.absolutePos(at)).inflate(2), state -> state.is(Blocks.LECTERN)));
+    }
+
+    /** #1008: a creature kept in a display (a jar's bug, a tank's fish) counts; a hive's bee stands in. */
+    @GameTest(template = "empty")
+    public static void aCreatureKeptOnShowTrainsCurating(GameTestHelper helper) {
+        BlockPos at = new BlockPos(1, 2, 1);
+        helper.setBlock(at, Blocks.BEEHIVE);
+        if (helper.getBlockEntity(at) instanceof BeehiveBlockEntity hive) hive.storeBee(BeehiveBlockEntity.Occupant.create(0));
+        gains(helper, "nk_curate_creature", skill("curating"), 1, p -> HomeCollections.curate(p, helper.getLevel(),
+                new AABB(helper.absolutePos(at)).inflate(2), state -> state.is(Blocks.BEEHIVE)));
     }
 
     @GameTest(template = "empty", timeoutTicks = 200)

@@ -114,6 +114,7 @@ final class TownTalk {
         }
         TownErrands.option(player, e).ifPresent(options::add);   // everyday errands (#2279, #2514)
         Lettings.option(player, e).ifPresent(options::add);
+        RoomOffers.option(player, e).ifPresent(options::add);   // a free bedroom you stand in (docs/houses.md § Whose room)
         if (e.talkPerson(player.serverLevel()).isPresent()) {
             options.add(new Talk.Option(HAPPINESS, Component.translatable("exile_commons.talk.happiness")));
         }
@@ -150,6 +151,7 @@ final class TownTalk {
                 else say(player, e, reply);
             });
             case Lettings.RENT -> say(player, e, Lettings.rent(player, e));
+            case RoomOffers.OFFER -> say(player, e, RoomOffers.press(player, e));
             case TownErrands.ERRAND -> TownErrands.press(player, e);
             case TownErrands.TAKE -> TownErrands.take(player, e);
             case COMMISSIONS -> e.residentId().ifPresent(id -> e.talkTown(level).ifPresent(t ->
@@ -177,9 +179,20 @@ final class TownTalk {
         Affinities.Feelings f = Affinities.feelings(town.settlement, p);
         if (!f.likedNear().isEmpty()) line.append(" ").append(Component.translatable("exile_commons.happiness.likes_near", name(f.likedNear().get(0))));
         if (!f.dislikedNear().isEmpty()) line.append(" ").append(Component.translatable("exile_commons.happiness.dislikes_near", name(f.dislikedNear().get(0))));
+        line.append(" ").append(Component.translatable("exile_commons.happiness.room." + room(town, p)));
         if (f.likesLand()) line.append(" ").append(Component.translatable("exile_commons.happiness.likes_land"));
         if (f.dislikesLand()) line.append(" ").append(Component.translatable("exile_commons.happiness.dislikes_land"));
         return line;
+    }
+
+    /** Room values at which their own room is a poor one, and a fine one (the survey's {@code TownRooms.ownValue}). */
+    static final double POOR_ROOM = 15, FINE_ROOM = 45;
+
+    /** How they find their own room: none of their own, still in their parents', poor, plain or fine. */
+    static String room(SettlementData.Town town, Townsperson p) {
+        if (!p.housed) return "none";
+        if (p.livesAtHome(town.settlement.day)) return "at_home";
+        return p.homeValue < POOR_ROOM ? "poor" : p.homeValue >= FINE_ROOM ? "fine" : "plain";
     }
 
     /** A neighbour kind's name: a specialist's own name, else the trade's. */

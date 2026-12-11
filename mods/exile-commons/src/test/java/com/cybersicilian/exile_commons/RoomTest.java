@@ -20,6 +20,20 @@ class RoomTest {
         return new RoomSummary(40, furniture, Map.of(), Map.of("oak_planks", 60, "cobblestone", 20), work, 12, 2, 1, 0);
     }
 
+    /** Misreads the structure upgrade found (#3216). */
+    @Test
+    void misreadsFromTheStructureUpgrade() {
+        RoomSummary lampHall = new RoomSummary(60, Map.of("lamp", 10), Map.of("workshop", 10), Map.of("stone_bricks", 60),
+                Set.of(), 12, 2, 1, 0);
+        assertNotEquals(RoomType.WORKSHOP, RoomTypeRules.classify(lampHall).best(), "hints alone never make a workshop");
+        assertNotEquals(RoomType.KITCHEN, RoomTypeRules.classify(room(Map.of("hearth", 1, "seat", 2), Set.of())).best(),
+                "a fire pit alone is a hearth, not a stove");
+        assertEquals(RoomType.KITCHEN, RoomTypeRules.classify(room(Map.of("hearth", 1, "pot", 1, "counter", 1), Set.of())).best(),
+                "a pot over the fire cooks");
+        assertNotEquals(RoomType.FARMHOUSE, RoomTypeRules.classify(room(Map.of("bed", 4, "fodder", 3), Set.of())).best(),
+                "a few hay bales in a loft don't make a farmhouse");
+    }
+
     @Test
     void clearRoomsAreTypedByRules() {
         assertEquals(RoomType.BEDROOM, RoomTypeRules.classify(room(Map.of("bed", 1, "storage", 1), Set.of())).best());

@@ -12,9 +12,9 @@
     "act": 0
   },
   "minecraft:hay_block": {
-    "category": "trough",
+    "category": "fodder",
     "value": 1,
-    "room": "farmhouse",
+    "room": "any",
     "act": 0
   },
   "minecraft:cauldron": {

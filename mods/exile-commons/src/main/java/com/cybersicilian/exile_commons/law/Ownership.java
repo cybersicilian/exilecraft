@@ -89,6 +89,11 @@ final class Ownership {
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> MAPS.clear());
     }
 
+    /** Drops a town's map, so the next lookup rebuilds it (a room changed hands). */
+    static void forget(UUID town) {
+        MAPS.remove(town);
+    }
+
     /** Who owns the block at {@code pos}: a townsperson, or the settlement; empty for a player's place or outside towns. */
     static Optional<UUID> ownerOf(ServerLevel level, BlockPos pos) {
         return deed(level, pos).map(Deed::owner);
@@ -245,7 +250,8 @@ final class Ownership {
         for (Townsperson p : people) {
             BlockPos bed = level.getEntity(p.id) instanceof TownspersonEntity e ? e.bed() : null;
             if (bed != null) law.bed(p.id, bed);
-            Optional<BlockPos> known = bed != null ? Optional.of(bed) : law.bed(p.id);
+            Optional<BlockPos> known = bed != null ? Optional.of(bed)
+                    : p.bed != null ? Optional.of(BlockPos.of(p.bed)) : law.bed(p.id);   // their town's record, else the law's
             known.ifPresent(b -> out.putIfAbsent(b.asLong(), p));
         }
         return out;

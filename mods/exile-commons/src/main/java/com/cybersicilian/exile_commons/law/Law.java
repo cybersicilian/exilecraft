@@ -66,6 +66,11 @@ public final class Law {
 
     private Law() {}
 
+    /** A town's rooms changed hands (a townsperson took a room, docs/houses.md § Whose room): its owner map is redrawn on next asking. */
+    public static void roomsChanged(UUID town) {
+        Ownership.forget(town);
+    }
+
     /** A seen crime a witness has not yet carried to the law. It becomes heat at {@code dueGameTime} unless silenced. */
     public record Pending(UUID id, UUID town, UUID witness, UUID offender, Crime crime, double noticed, long dueGameTime) {}
 
