@@ -12355,3 +12355,18 @@ veto any; the spec says what each veto changes.
 - **Seasons stay Serene Seasons' tags** (several generators write them): the band table holds where, not when, so there
   is one source of each. The generator checks the two against each other (a winter crop's band must take cold air, a
   summer-only crop's warm or hot) and stops on a clash. `fertility.toml` needed no change.
+
+## Steeping: the cauldron's item recipes (2026-12-11, #3060, agent defaults)
+
+- **Keep: steeping at `exile_core:cauldron`**, verb *soak an item in a pot* (water or a finished brew). Use the item
+  on the cauldron; up to `most` go in and come out changed. A brew is spent by it; plain water loses a third. It is the
+  cauldron's item-recipe type, so Vampirism's alchemical cauldron stays cut (rule 1) and its recipes are removed.
+- **Data:** `data/<ns>/exile_core/steeping/<id>.json` (`alchemy/Steeping`, a server datapack registry): `input` (id or
+  `#tag`), `pot` (`water` or an effect id), `min_grade`, `result`, `count`, `most`, `level` (Alchemy). Ids are read at
+  use, so a recipe for an absent mod is skipped.
+- **The six:** pure salt (garlic in plain water, 4 each), purified garlic (garlic in holy water, 2 each, Alchemy 30),
+  garlic diffuser core (wool in holy water, Alchemy 30), its improved core (the core in grade III holy water, Alchemy
+  45; Vampirism asked for its "ultimate" holy water), wolfsbane diffuser core (wool in a Wolfsbane draught, Alchemy 10)
+  and its improved core (grade III draught, Alchemy 25). Vampirism fed the garlic in as a fluid; here the brew carries
+  it, so wool is the only item.
+- No XP for a steep (the brew paid its XP when brewed or is wasted on it): a default, cheap to change.

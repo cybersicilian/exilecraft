@@ -1,0 +1,9 @@
+{
+  "_comment": "A wolfsbane diffuser core steeped again in a Wolfsbane draught of grade III or better (#3060).",
+  "input": "werewolves:wolfsbane_diffuser_core",
+  "pot": "wolfsbane_draught",
+  "min_grade": 3,
+  "result": "werewolves:wolfsbane_diffuser_core_improved",
+  "most": 1,
+  "level": 25
+}

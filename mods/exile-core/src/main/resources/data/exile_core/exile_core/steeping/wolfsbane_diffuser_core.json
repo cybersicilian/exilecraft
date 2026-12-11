@@ -1,0 +1,8 @@
+{
+  "_comment": "Wool steeped in a Wolfsbane draught (#3060). Replaces the Werewolves alchemical cauldron recipe.",
+  "input": "#minecraft:wool",
+  "pot": "wolfsbane_draught",
+  "result": "werewolves:wolfsbane_diffuser_core",
+  "most": 2,
+  "level": 10
+}

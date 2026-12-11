@@ -154,6 +154,7 @@ public final class AlchemyRegistry {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
+        Steeping.register(modBus);   // item recipes steeped in water or a finished brew (#3060)
         // the bench's shelf (#1863) is a container like any other
         modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
                 com.cybersicilian.exile_core.storage.TableShelf.lend(e, BENCH_BE.get()));

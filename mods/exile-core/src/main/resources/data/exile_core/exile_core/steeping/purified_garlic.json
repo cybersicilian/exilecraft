@@ -1,0 +1,9 @@
+{
+  "_comment": "Vampirism purified garlic: garlic steeped in a pot of holy water (#3060). Replaces its alchemical cauldron recipe.",
+  "input": "#c:crops/garlic",
+  "pot": "holy_water",
+  "result": "vampirism:purified_garlic",
+  "count": 2,
+  "most": 8,
+  "level": 30
+}

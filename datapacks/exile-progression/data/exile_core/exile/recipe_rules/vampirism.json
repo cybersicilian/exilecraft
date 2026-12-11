@@ -1,5 +1,5 @@
 {
-  "_comment": "Vampirism and Werewolves as afflictions on any species (#2881, docs/progression/ledger/afflictions.csv, DESIGN-CALLS 'Vampirism and Werewolves: the mods own the body, our skills own progress'). Cut: player-hunter stations and tools (the hunter faction is closed to players), plain gear (rule 6: no vanilla gear; crossbows, axes, pitchforks, coats, silver and pelt armor), their oil road (Exile Core coatings own it; Werewolves' silver oil merged into exile_core:coating once our silver oil bit their werewolves, #3056), lord accessories and refinements, totems, injections, the guide book. Kept until their replacement exists (rule 9): the garlic and wolfsbane diffuser cores, purified garlic, pure salt and holy water.",
+  "_comment": "Vampirism and Werewolves as afflictions on any species (#2881, docs/progression/ledger/afflictions.csv, DESIGN-CALLS 'Vampirism and Werewolves: the mods own the body, our skills own progress'). Cut: player-hunter stations and tools (the hunter faction is closed to players), plain gear (rule 6: no vanilla gear; crossbows, axes, pitchforks, coats, silver and pelt armor), their oil road (Exile Core coatings own it; Werewolves' silver oil merged into exile_core:coating once our silver oil bit their werewolves, #3056), lord accessories and refinements, totems, injections, the guide book. The garlic and wolfsbane diffuser cores, purified garlic and pure salt are steeped at exile_core:cauldron (data/exile_core/exile_core/steeping, #3060); holy water is our brew.",
   "remove": [
     "vampirism:hunter/alchemical_cauldron", "vampirism:hunter/hunter_table", "vampirism:hunter/item_med_chair",
     "vampirism:hunter/potion_table", "vampirism:hunter/weapon_table", "vampirism:hunter/stake",
@@ -21,6 +21,8 @@
     "werewolves:*pelt_helmet", "werewolves:*pelt_chestplate", "werewolves:*pelt_leggings", "werewolves:*pelt_boots",
     "werewolves:white_pelt_*_smithing", "werewolves:white_pelt_upgrade_smithing_template",
     "werewolves:crossbow_arrow_silver_bolt", "werewolves:wolfsbane_finder",
-    "werewolves:silver_oil_1", "werewolves:silver_oil_2"
+    "werewolves:silver_oil_1", "werewolves:silver_oil_2",
+    "vampirism:purified_garlic", "vampirism:pure_salt", "vampirism:garlic_diffuser_core", "vampirism:garlic_diffuser_core_improved",
+    "werewolves:wolfsbane_diffuser_core", "werewolves:wolfsbane_diffuser_core_improved"
   ]
 }

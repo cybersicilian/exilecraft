@@ -1,0 +1,8 @@
+{
+  "_comment": "Wool steeped in holy water (#3060); the garlic is in the brew. Replaces Vampirism alchemical cauldron recipe.",
+  "input": "#minecraft:wool",
+  "pot": "holy_water",
+  "result": "vampirism:garlic_diffuser_core",
+  "most": 2,
+  "level": 30
+}

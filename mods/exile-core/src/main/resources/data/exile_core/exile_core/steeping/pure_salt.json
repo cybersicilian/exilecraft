@@ -1,0 +1,8 @@
+{
+  "_comment": "Vampirism pure salt: garlic steeped in plain water (#3060), blessed at the Altar of Cleansing into blessed salt. Replaces its alchemical cauldron recipe.",
+  "input": "#c:crops/garlic",
+  "pot": "water",
+  "result": "vampirism:pure_salt",
+  "count": 4,
+  "most": 4
+}

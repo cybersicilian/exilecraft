@@ -75,9 +75,9 @@ vampirism,vampirism:tent*,Tent,block,0,Kept in camps; not crafted,,,,hide,datapa
 vampirism,vampirism:item_tent*,Tent,item,0,Not offered,,,,hide,datapack,camping:sleeping_bag_*,
 vampirism,vampirism:sunscreen_beacon,Sunscreen Beacon,block,0,Admin block,,,,hide,datapack,vampirism:fog_diffuser,
 vampirism,vampirism:garlic_diffuser_*,Garlic Diffuser,block,5,"Purified garlic core, planks and a gem (no diamond)",exile:carpentry_bench,alchemy,30,recipe,datapack,,"verb: wards a chunk area against vampires, players too"
-vampirism,vampirism:garlic_diffuser_core*,Garlic Diffuser Core,item,5,Purified garlic at the iron cauldron,exile_core:cauldron,alchemy,30,hook,datapack,,hook: recipe moves to exile_core:cauldron (#3060)
+vampirism,vampirism:garlic_diffuser_core*,Garlic Diffuser Core,item,5,Wool steeped in holy water at the iron cauldron; the improved core in grade III holy water,exile_core:cauldron,alchemy,30,keep,datapack,,"verb: keeps vampires off a ground. Steeped at exile_core:cauldron (data/exile_core/exile_core/steeping/garlic_diffuser_core*.json, #3060); Vampirism's alchemical cauldron recipes removed"
 werewolves,werewolves:wolfsbane_diffuser_*,Wolfsbane Diffuser,block,2,"Wolfsbane core, planks and a gem (no diamond, no obsidian)",exile:carpentry_bench,alchemy,10,recipe,datapack,,verb: wards a chunk area against werewolves
-werewolves,werewolves:wolfsbane_diffuser_core*,Wolfsbane Diffuser Core,item,2,Wolfsbane at the iron cauldron,exile_core:cauldron,alchemy,10,hook,datapack,,hook: recipe moves to exile_core:cauldron (#3060)
+werewolves,werewolves:wolfsbane_diffuser_core*,Wolfsbane Diffuser Core,item,2,Wool steeped in a Wolfsbane draught at the iron cauldron; the improved core in a grade III draught,exile_core:cauldron,alchemy,10,keep,datapack,,"verb: keeps werewolves off a ground. Steeped at exile_core:cauldron (steeping/wolfsbane_diffuser_core*.json, #3060); the Werewolves cauldron recipes removed"
 werewolves,werewolves:stone_altar*,Stone Altar,block,2,Stone bricks,exile:masonry_table,construction,10,recipe,datapack,,verb: the werewolf's rite (form XP)
 vampirism,vampirism:fog_diffuser,Fog Diffuser,block,5,"The Mother's core, cursed planks, obsidian and a gem",exile:arcana_bench,arcana,30,recipe,datapack,,verb: a sunless area (no sun damage inside)
 vampirism,vampirism:vampire_beacon,Ancient Beacon,block,5,"The Mother's core, glass and obsidian",,,,keep,none,,the boss core's second use
@@ -98,12 +98,12 @@ vampirism,vampirism:soul_orb_vampire,Vampire Soul,item,5,The Mother's drop,,,,ke
 vampirism,vampirism:blood_infused_*,Blood-Infused Iron,item,-,Not offered,,,,cut,datapack,exile_tinkers:heartseeker,a material with one user (rule 11)
 vampirism,vampirism:feeding_adapter,Feeding Adapter,item,-,Not offered (task reward),,,,cut,datapack,vampirism:blood_bottle,
 vampirism,vampirism:holy_water_*,Holy Water,item,5,"Merged: our holy water brew (blessed salt and silver, on water)",,,,merge,core-hook,exile_core holy water brew,"landed (#3060): holy_water in the alchemy roster (alchemy_more.afflictions), thrown or drunk it burns vampires (Vampirism's too), liches and the undead (#exile_core:forms/holy_bane). Vampirism's bottles have no recipe (the brewing stand is retired); open: swap them out of the hunters' loot"
-vampirism,vampirism:pure_salt*,Pure Salt,item,0,Hunters' chests,,,,keep,datapack,,"verb: blessed at the Altar of Cleansing into blessed salt, holy water's key. Open (#3060): a pack recipe (the Vampirism cauldron recipe is dead with its cauldron)"
+vampirism,vampirism:pure_salt*,Pure Salt,item,0,Hunters' chests; garlic steeped in plain water in a cauldron,,,,keep,datapack,,"verb: blessed at the Altar of Cleansing into blessed salt, holy water's key. Steeped at exile_core:cauldron (steeping/pure_salt.json, 4 per garlic, #3060); Vampirism's cauldron recipe removed"
 vampirism,vampirism:holy_salt,Blessed Salt,item,5,Salt blessed at the Altar of Cleansing,,,,keep,none,,"verb: the holy water brew's key (alchemy ingredient blessed_salt, #3060)"
 vampirism,vampirism:item_garlic,Garlic,item,0,Merged,,,,merge,datapack,ubesdelight:garlic,one garlic
 vampirism,vampirism:garlic,Garlic Crop,block,0,Merged,,,,merge,datapack,ubesdelight:garlic_crop,
 vampirism,vampirism:garlic_bread,Garlic Bread,item,1,Bread and garlic at the kitchen,exile:kitchen,cooking,5,recipe,datapack,,
-vampirism,vampirism:purified_garlic,Purified Garlic,item,5,Garlic and holy water at the iron cauldron,exile_core:cauldron,alchemy,30,hook,datapack,,hook: recipe on exile_core:cauldron (#3060)
+vampirism,vampirism:purified_garlic,Purified Garlic,item,5,Garlic steeped in holy water at the iron cauldron,exile_core:cauldron,alchemy,30,keep,datapack,,"verb: steeped (steeping/purified_garlic.json, 2 per garlic, #3060); Vampirism's cauldron recipe removed"
 vampirism,vampirism:concentrated_garlic,Concentrated Garlic,item,-,Not offered,,,,cut,datapack,vampirism:purified_garlic,
 vampirism,vampirism:garlic_bomb,Garlic Bomb,item,-,Not offered,,,,cut,datapack,exile_core:flask (holy water brew),
 vampirism,vampirism:item_alchemical_fire,Alchemical Fire,item,-,Not offered,,,,cut,datapack,exile_core:flask,

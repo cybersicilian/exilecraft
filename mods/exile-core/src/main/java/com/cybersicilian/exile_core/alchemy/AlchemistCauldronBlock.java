@@ -191,6 +191,8 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
             return ItemInteractionResult.SUCCESS;
         }
 
+        if (Steeping.steep(sp, be, stack, pos)) return ItemInteractionResult.SUCCESS;   // an item recipe (#3060)
+
         if (stack.is(AlchemyRegistry.PADDLE.get())) {
             msg = be.stir(sp);
             level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.3f, 1.6f);

@@ -1,0 +1,9 @@
+{
+  "_comment": "A garlic diffuser core steeped again in strong holy water, grade III or better (#3060; Vampirism asked for its ultimate holy water).",
+  "input": "vampirism:garlic_diffuser_core",
+  "pot": "holy_water",
+  "min_grade": 3,
+  "result": "vampirism:garlic_diffuser_core_improved",
+  "most": 1,
+  "level": 45
+}
