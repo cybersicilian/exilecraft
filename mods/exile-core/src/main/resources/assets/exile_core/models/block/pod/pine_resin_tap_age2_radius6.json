@@ -1,0 +1,33 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "exile_wilderness:block/pine_resin_drip",
+    "patch": "exile_wilderness:block/pine_resin_drip"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        5.0,
+        17.98
+      ],
+      "to": [
+        9.5,
+        11.0,
+        17.98
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            5,
+            9,
+            11
+          ],
+          "texture": "#patch"
+        }
+      }
+    }
+  ]
+}

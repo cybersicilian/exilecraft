@@ -113,4 +113,28 @@ def gorse(seed=3266):
     return c, None
 
 
-DESIGNS = {f.__name__: f for f in (peat, gorse)}
+# Pine resin drip (#3267): amber-gold resin weeping down rough pine bark; Dynamic Trees' exile_core:pine_resin_tap
+# pod slices the 3x6 amber streak at UV [6, 5, 9, 11] onto thick pine trunks.
+RESIN_TEAR = [
+    ".2.",
+    "321",
+    "321",
+    "221",
+    "210",
+    ".1.",
+]
+
+
+def pine_resin_drip(seed=3267):
+    """Rough pine bark with an amber bead of fresh pine resin weeping down the centre (UV [6, 5, 9, 11])."""
+    c = Canvas("oak", 2)
+    c.set(ALL, streaks(seed, 0, [1, 2, 3], [3, 5, 2], run=(3, 7)))
+    for dy, row in enumerate(RESIN_TEAR):
+        for dx, ch in enumerate(row):
+            if ch != ".":
+                c.mat[5 + dy, 6 + dx] = "peach_gum"
+                c.idx[5 + dy, 6 + dx] = int(ch)
+    return c, None
+
+
+DESIGNS = {f.__name__: f for f in (peat, gorse, pine_resin_drip)}

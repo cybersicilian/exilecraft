@@ -271,6 +271,19 @@ w(f"data/{NS}/exile/fuel/gorse.json", {
 merge_tag("block", "minecraft:mineable/axe", [i("gorse")])
 merge_tag("item", "exile_core:pottery/kiln_kindling", [i("gorse_sprig"), i("gorse_faggot")])
 
+# Pinewood Barrens resin and pitch (#3267): resin tapped from Dynamic Trees exile_core:pine_resin_tap pods
+# (RubberTapping, #exile_wilderness:resin_taps) and boiled to pitch at the Chemist's bench (exile_core:lab/pitch).
+w(f"assets/{NS}/models/item/pine_resin.json", {
+    "_comment": "Stand-in until ChatGPT item draft (#3315).",
+    "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/honeycomb"}})
+w(f"assets/{NS}/models/item/pitch.json", {
+    "_comment": "Stand-in until ChatGPT item draft (#3315).",
+    "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/charcoal"}})
+w(f"data/{NS}/tags/block/resin_taps.json", {
+    "_comment": "Dynamic Trees resin tap pods collected by hand or with a glass bottle into pine resin (#3267).",
+    "replace": False, "values": [{"id": "exile_core:pine_resin_tap", "required": False}]})
+merge_tag("item", "c:resins", [i("pine_resin"), {"id": "hexalia:tree_resin", "required": False}])
+
 FUELS = ROOT / "data/neoforge/data_maps/item/furnace_fuels.json"
 fuels = json.loads(FUELS.read_text()) if FUELS.exists() else {"replace": False, "values": {}}
 fuels["values"][i("peat")] = {"burn_time": PEAT_BURN}
@@ -321,6 +334,7 @@ w(f"data/{NS}/exile/specimens/outwash.json", {
 # Named sites of the far rings' landforms (#1663): the settler voice's forms are in geography/voices.json.
 LANG = {f"block.{NS}.peat": "Peat", f"block.{NS}.gorse": "Gorse",
         f"item.{NS}.gorse_sprig": "Gorse Sprig", f"item.{NS}.gorse_faggot": "Gorse Faggot",
+        f"item.{NS}.pine_resin": "Pine Resin", f"item.{NS}.pitch": "Pitch",
         f"{NS}.site.tepui": "Tepui", f"{NS}.site.lava_skylight": "Lava skylight",
         f"{NS}.site.titan_bones": "Titan's bones"}
 import sys  # noqa: E402

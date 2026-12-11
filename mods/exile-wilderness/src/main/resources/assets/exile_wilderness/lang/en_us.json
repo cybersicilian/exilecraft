@@ -784,5 +784,7 @@
   "exile_wilderness.gem.moldavite": "Moldavite",
   "block.exile_wilderness.gorse": "Gorse",
   "item.exile_wilderness.gorse_sprig": "Gorse Sprig",
-  "item.exile_wilderness.gorse_faggot": "Gorse Faggot"
+  "item.exile_wilderness.gorse_faggot": "Gorse Faggot",
+  "item.exile_wilderness.pine_resin": "Pine Resin",
+  "item.exile_wilderness.pitch": "Pitch"
 }

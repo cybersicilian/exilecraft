@@ -57,8 +57,19 @@
         "world_gen_acceptable_soils": [
           "snow_like"
         ],
+        "pods": [
+          "exile_core:pine_resin_tap"
+        ],
         "features": [
-          "conifer_topper"
+          "conifer_topper",
+          {
+            "name": "pod",
+            "properties": {
+              "pod": "exile_core:pine_resin_tap",
+              "fruiting_radius": 3,
+              "blocks_per_pod": 6
+            }
+          }
         ]
       }
     },
@@ -83,8 +94,19 @@
         "world_gen_acceptable_soils": [
           "snow_like"
         ],
+        "pods": [
+          "exile_core:pine_resin_tap"
+        ],
         "features": [
-          "conifer_topper"
+          "conifer_topper",
+          {
+            "name": "pod",
+            "properties": {
+              "pod": "exile_core:pine_resin_tap",
+              "fruiting_radius": 3,
+              "blocks_per_pod": 6
+            }
+          }
         ]
       }
     },
@@ -106,6 +128,25 @@
           "rot_soil"
         ]
       }
+    }
+  },
+  "pods": {
+    "pine_resin_tap": {
+      "mod": "meadow",
+      "name": "Pine Resin Tap Point",
+      "minimum_radius": 3,
+      "extra": {
+        "can_bone_meal": false
+      },
+      "ages": [
+        null,
+        null,
+        {
+          "texture": "exile_wilderness:block/pine_resin_drip",
+          "uv": [6, 5, 9, 11],
+          "size": [3, 6]
+        }
+      ]
     }
   },
   "files": {}

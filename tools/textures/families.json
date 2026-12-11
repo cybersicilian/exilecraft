@@ -331,7 +331,8 @@
   ]},
   {"name": "fen", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/peat", "draw": "peat", "compare": "block/mud"},
-   {"out": "block/gorse", "draw": "gorse", "compare": "block/dandelion", "pbr": "none"}
+   {"out": "block/gorse", "draw": "gorse", "compare": "block/dandelion", "pbr": "none"},
+   {"out": "block/pine_resin_drip", "draw": "pine_resin_drip", "compare": "block/spruce_log", "pbr": "none"}
   ]},
   {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/rush", "draw": "rush", "compare": "block/short_grass", "pbr": "none"},

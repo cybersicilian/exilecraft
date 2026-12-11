@@ -22,7 +22,18 @@
   "world_gen_acceptable_soils": [
     "snow_like"
   ],
+  "pods": [
+    "exile_core:pine_resin_tap"
+  ],
   "features": [
-    "conifer_topper"
+    "conifer_topper",
+    {
+      "name": "pod",
+      "properties": {
+        "pod": "exile_core:pine_resin_tap",
+        "fruiting_radius": 3,
+        "blocks_per_pod": 6
+      }
+    }
   ]
 }

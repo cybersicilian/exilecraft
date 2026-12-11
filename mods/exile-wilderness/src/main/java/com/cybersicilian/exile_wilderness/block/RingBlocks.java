@@ -41,6 +41,14 @@ public final class RingBlocks {
     public static final DeferredItem<Item> GORSE_SPRIG = WildBlocks.ITEMS.registerSimpleItem("gorse_sprig");
     public static final DeferredItem<Item> GORSE_FAGGOT = WildBlocks.ITEMS.registerSimpleItem("gorse_faggot");
 
+    /**
+     * Pinewood Barrens resin and pitch (#3267): resin tapped from living pine trunks (Dynamic Trees
+     * {@code exile_core:pine_resin_tap} pod, via {@link RubberTapping}) and boiled at the Chemist's bench to pitch
+     * (rosin) for waterproofing barrels and sealants.
+     */
+    public static final DeferredItem<Item> PINE_RESIN = WildBlocks.ITEMS.registerSimpleItem("pine_resin");
+    public static final DeferredItem<Item> PITCH = WildBlocks.ITEMS.registerSimpleItem("pitch");
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(PEAT);
         WildBlocks.ITEMS.registerSimpleBlockItem(GORSE);
