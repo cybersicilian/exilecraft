@@ -35,3 +35,22 @@ me, town needs, this place, compliment).
   (`TownChatter.shortages`, `TownWants.shortages`), the same goods its errands ask for.
 
 Lines: `exile_commons.topic.<what>.<n>`, counted in `town/ChatterLines`, checked by `TownTopicsTest`.
+
+## Refusals (2026-12-11)
+
+Ian, of the Ledger line "A resident in Witchshaw won't serve you yet: waiting for you to be wary with them": "this
+doesn't make sense". The line slotted the raw regard tier of the trade floor into a template. Now a refusal reads like
+every other line here, useful or gone (`world/RefusalNotes`):
+
+- **Ledger Diary:** who (their Legends name and trade, "Wren the Farmer"; a specialist by their own name), the town,
+  why, and what to do. Below the trade floor (wary, the floor every townsperson keeps, `ServiceGate.NOT_HOSTILE`) the
+  why is **prejudice** when their people's first impression of your kind is already below it (an Illager starts at -60)
+  or a **grudge** from your own deeds (theft, harm, a broken order, an affliction seen). The ways: a gift they like,
+  named when Legends knows it (hand it to them; gifts work even while they refuse you), the asks on the notice board,
+  or goods when the town runs short; and how far there is to go (a couple, a few or many good turns). A specialist's
+  `min_relationship` gate, an objective (its advancement title) and a town-stock gate each have their own line.
+- **At the counter:** the resident says it in their own voice ("I don't deal with your kind. Not yet."), and a grimy,
+  sick customer now hears why they are turned away instead of nothing.
+- **A won-over prejudice stays won over:** feelings fade toward the first impression, which for a prejudice is below
+  the floor, so a player who won someone over was refused again a day later. Once brought up to wary, a prejudice now
+  fades only to wary (`Settlement.drift`).

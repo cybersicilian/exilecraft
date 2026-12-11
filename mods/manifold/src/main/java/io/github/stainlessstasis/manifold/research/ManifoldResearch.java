@@ -78,6 +78,14 @@ public final class ManifoldResearch extends SavedData {
         return added;
     }
 
+    /** Takes {@code id} off the queue; units done on it are kept, and the next queued tech advances if kits wait. */
+    public boolean dequeue(MinecraftServer server, ResourceLocation id) {
+        if (!state.dequeue(id)) return false;
+        setDirty();
+        unlock(server, state.advance(ManifoldTechnologies::get));
+        return true;
+    }
+
     /** Finishes {@code id} without kits (operators, tests). */
     public boolean grant(MinecraftServer server, ResourceLocation id) {
         Technology tech = ManifoldTechnologies.get(id);

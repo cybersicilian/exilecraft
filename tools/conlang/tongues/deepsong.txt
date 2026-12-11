@@ -1,0 +1,16 @@
+# name: Deepsong
+# The grammar of Deepsong (data/exile_core/exile/tongues/deepsong.json) for its line files (tongue_lines.py). The object first, the verb at the end of the breath.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: OVSX
+# np: det num N adj owner of
+# adposition: post
+# case_on: phrase_end
+# verb_group: V cop mod
+# past: +loo
+# negative: mu+
+# question: oom end
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"l": 3, "m": 2, "n": 2, "v": 2, "w": 2, "lh": 2, "bl": 1, "gl": 2, "ph": 1, "th": 1, "h": 2}, "nuclei": {"oo": 3, "u": 4, "o": 3, "a": 2, "oa": 1, "ua": 1}, "codas": {"l": 3, "m": 2, "n": 2, "lm": 1, "ng": 1, "th": 1, "lg": 1}, "onset_chance": 0.85, "coda_chance": 0.3, "final_coda_chance": 0.45}
+[nouns]
+word = loon

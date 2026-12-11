@@ -160,3 +160,13 @@ The full list, all eleven acts, is [signatures.md](../signatures.md); the calls 
   Spark with no generator. It is Act 3 again, Engineering 15.
 - **Magnets are required.** The alternator's poles are scarlet and azure neodymium from the Magnetic Caves, so
   `magnet` is a required step of the Afield strand and the signature waits on it.
+
+## Research capstones (Space Elevator batches, #3258)
+
+Each act's research tree (`tools/progression/generators/research/research.json`) ends on a large-batch capstone requiring every technology of that act; it unlocks world-wide automation patterns (never skipping a boss, #22 rule 4):
+
+| Act | Capstone | Batch | Kits per unit | Unlocks (world-wide patterns) |
+| --- | --- | --- | --- | --- |
+| 1 | `exile:act1/brass_works` (Brass Works) | 200 | Brass Kit | `create:schematicannon`, `create:cart_assembler`, `create:crushing_wheel` |
+| 2 | `exile:act2/steam_survey` (Steam Survey) | 350 | Shardglass Kit + Brass Kit | `create:steam_engine`, `create:mechanical_crafter`, `create:mechanical_arm`, `create:rotation_speed_controller` |
+| 3 | `exile:act3/grid_standard` (Grid Standard) | 500 | Gearwork Kit + Shardglass Kit | `computercraft:computer_normal`, `computercraft:wired_modem`, `immersiveengineering:breaker_switch`, `create:item_vault` |

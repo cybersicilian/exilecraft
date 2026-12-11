@@ -2,7 +2,11 @@
   "name": "Cinderspeech",
   "people": "exile_legends:cinder_host",
   "species": [
-    "piglin"
+    "piglin",
+    "cinderborn",
+    "smokeborn",
+    "fellborn",
+    "drakekin"
   ],
   "kin": [
     "hollowed"

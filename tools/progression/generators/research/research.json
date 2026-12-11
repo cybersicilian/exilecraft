@@ -37,5 +37,34 @@
     "count": {"per_act": 10, "items_per_unit": 4, "max": 400},
     "time_per_act": 5,
     "why": "One technology per act and family: what the act's machines may make without each recipe first learned by hand. A unit costs the act's kit and the kit before it (Factorio-style: old lines keep running); Act 5 has no kit and pays in foundry kits. Each technology needs the same family's previous one. A family with fewer than min_items items in an act joins that act's 'workshop' technology; the lab itself is never an unlock."
-  }
+  },
+  "capstones": [
+    {"act": 1, "name": "brass_works", "count": 200,
+     "unlocks": ["create:schematicannon", "create:cart_assembler", "create:crushing_wheel"],
+     "why": "Act 1's Space Elevator batch: proves a steady brass kit line and unlocks automated building, contraptions and heavy crushing patterns."},
+    {"act": 2, "name": "steam_survey", "count": 350,
+     "unlocks": ["create:steam_engine", "create:mechanical_crafter", "create:mechanical_arm", "create:rotation_speed_controller"],
+     "why": "Act 2's Space Elevator batch: scales Shardglass and brass production to unlock steam engine, mechanical crafter, arm and speed controller patterns."},
+    {"act": 3, "name": "grid_standard", "count": 500,
+     "unlocks": ["computercraft:computer_normal", "computercraft:wired_modem", "immersiveengineering:breaker_switch", "create:item_vault"],
+     "why": "Act 3's Space Elevator batch: standardizes the Electric Age grid, computer control and bulk vault storage patterns."},
+    {"act": 4, "name": "foundry_charter", "count": 750,
+     "unlocks": ["create:packager", "create:package_frogport", "create:stock_ticker"],
+     "why": "Act 4's Space Elevator batch: foundry-grade logistics — packagers, frogports and stock tickers become world-wide machine patterns."},
+    {"act": 5, "name": "blazing_protocol", "count": 1000,
+     "unlocks": ["create:railway_casing", "create:track_station", "create:schedule"],
+     "why": "Act 5's Space Elevator batch: high-heat rail networks — railway casings, stations and timetables become world-wide patterns."},
+    {"act": 6, "name": "deep_prospectus", "count": 1250,
+     "unlocks": ["manifold:container", "minetorio:roboport", "immersiveengineering:excavator"],
+     "why": "Act 6's Space Elevator batch: echo-grade industrial scale — Manifold containers, roboports and vein excavators."},
+    {"act": 7, "name": "resonance_array", "count": 1500,
+     "unlocks": ["manifold:machine", "manifold:grid_interface", "ae2:pattern_encoding_terminal", "oritech:assembler_block"],
+     "why": "Act 7's Space Elevator batch: full Resonance automation — Manifold machines, grid interfaces, pattern encoding and Oritech assemblers."},
+    {"act": 8, "name": "ender_synthesis", "count": 2000,
+     "unlocks": ["create:factory_gauge", "create:redstone_requester", "draconicevolution:crafting_core"],
+     "why": "Act 8's Space Elevator batch: sealed logistics and fusion fabrication — factory gauges, redstone requesters and crafting cores."},
+    {"act": 9, "name": "orbital_assembly", "count": 2500,
+     "unlocks": ["exile_core:factory_controller", "exile_core:factory_port", "merequester:wireless_requester_terminal"],
+     "why": "Act 9's Space Elevator batch: orbital industry — factory halls and wireless ME requesting."}
+  ]
 }

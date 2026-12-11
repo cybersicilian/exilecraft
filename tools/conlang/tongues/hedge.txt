@@ -1,0 +1,17 @@
+# name: Hedgespeech
+# The grammar of Hedgespeech (data/exile_core/exile/tongues/hedge.json) for its line files (tongue_lines.py). Verb last, postpositions; tense and 'not' are short words after the verb, a question ends in hm.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: SOVX
+# np: det num N adj owner of
+# adposition: post
+# case_on: phrase_end
+# verb_group: V cop mod
+# past: +et
+# future: wil+
+# negative: +nap
+# question: hm end
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"p": 3, "b": 2, "h": 2, "w": 2, "t": 2, "m": 2, "l": 2, "f": 1, "n": 1, "d": 1, "pl": 1, "br": 1}, "nuclei": {"i": 3, "o": 3, "u": 2, "a": 2, "e": 2, "ee": 1, "oo": 1}, "codas": {"p": 2, "b": 1, "n": 2, "m": 1, "l": 2, "t": 1, "ck": 1, "ll": 1}, "onset_chance": 0.85, "coda_chance": 0.45, "final_coda_chance": 0.6}
+[nouns]
+word = pin

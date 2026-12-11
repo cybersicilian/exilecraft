@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:archon",
+  "on": {
+    "below_65": [
+      "exile_frontier.bark.archon.below_65.1"
+    ],
+    "below_30": [
+      "exile_frontier.bark.archon.below_30.1"
+    ]
+  }
+}

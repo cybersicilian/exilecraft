@@ -30,6 +30,8 @@
     "numismatics.GlobalBankManagerMixin",
     "numismatics.CoinBagSlotMixin",
     "numismatics.CoinDisplaySlotMixin",
+    "numismatics.ItemSalepointStateAccessor",
+    "numismatics.SalepointBlockEntityMixin",
     "tradingpost.TradingPostHallMixin",
     "undergarden.DenizenSpearGoalMixin",
     "undergarden.DenizenThrowMixin",

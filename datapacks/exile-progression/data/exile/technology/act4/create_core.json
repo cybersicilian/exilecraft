@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 4 create-core (#1145): its 62 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 4 create-core (#1145): its 59 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act3/create_core"
   ],
@@ -11,14 +11,12 @@
       "item": "exile_core:gearwork_kit"
     }
   ],
-  "count": 56,
+  "count": 55,
   "time": 20,
   "unlocks": [
     "create:lectern_controller",
     "create:linked_controller",
     "create:package_filter",
-    "create:package_frogport",
-    "create:packager",
     "create:polished_rose_quartz",
     "create:redstone_link",
     "create:repackager",
@@ -26,7 +24,6 @@
     "create:rose_quartz_lamp",
     "create:shopping_list",
     "create:stock_link",
-    "create:stock_ticker",
     "create:stockpile_switch",
     "create_connected:brake",
     "create_connected:fan_enriched_catalyst",

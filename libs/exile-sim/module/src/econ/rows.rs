@@ -121,6 +121,9 @@ pub struct EconTown {
     /// Its buildings a link's kind may need ("dock", "train_station"), as a JSON list (#2326); none before.
     #[default(None::<String>)]
     pub features: Option<String>,
+    /// Its open room verbs (`econ::life::RoomVerbs` JSON: `keep`, `yield`, `make`, `coin`, #3305); none when empty.
+    #[default(None::<String>)]
+    pub room_verbs: Option<String>,
 }
 
 /// A road nobody is laying (`EconRoad::building`).

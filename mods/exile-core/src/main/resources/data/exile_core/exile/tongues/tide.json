@@ -1,0 +1,54 @@
+{
+  "name": "Tidetongue",
+  "about": "The coast tongue of Merrow, Krakeni and Pingari (docs/languages.md).",
+  "people": "",
+  "species": [
+    "tidekin",
+    "mantlefolk",
+    "floekin"
+  ],
+  "kin": [
+    "deepsong",
+    "fen"
+  ],
+  "sounds": {
+    "kind": "phonetic",
+    "onsets": {
+      "m": 3,
+      "n": 2,
+      "s": 2,
+      "sh": 2,
+      "w": 2,
+      "k": 2,
+      "t": 1,
+      "l": 2,
+      "h": 1,
+      "ny": 1
+    },
+    "nuclei": {
+      "a": 4,
+      "i": 3,
+      "o": 2,
+      "u": 2,
+      "ai": 1,
+      "ae": 1
+    },
+    "codas": {
+      "n": 2,
+      "sh": 2,
+      "m": 1,
+      "l": 1,
+      "k": 1
+    },
+    "onset_chance": 0.8,
+    "coda_chance": 0.3,
+    "final_coda_chance": 0.5
+  },
+  "mutters": [
+    "exile_core.mutter.tide.1",
+    "exile_core.mutter.tide.2",
+    "exile_core.mutter.tide.3",
+    "exile_core.mutter.tide.4",
+    "exile_core.mutter.tide.5"
+  ]
+}

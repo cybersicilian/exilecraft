@@ -1,0 +1,16 @@
+# name: Reedspeech
+# The grammar of Reedspeech (data/exile_core/exile/tongues/fen.json) for its line files (tongue_lines.py). Verb last, postpositions; everything after the verb: the past gub, 'not' ug.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: SOVX
+# np: det num adj N owner of
+# adposition: post
+# case_on: phrase_end
+# verb_group: V cop mod
+# past: +gub
+# negative: +ug
+# question: bok end
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"g": 3, "gl": 2, "b": 2, "k": 2, "r": 2, "bl": 1, "d": 2, "m": 1, "w": 1}, "nuclei": {"u": 4, "o": 3, "a": 2, "ou": 1, "e": 1}, "codas": {"g": 2, "k": 2, "rk": 1, "m": 2, "b": 1, "lp": 1}, "onset_chance": 0.85, "coda_chance": 0.5, "final_coda_chance": 0.7}
+[nouns]
+word = gun

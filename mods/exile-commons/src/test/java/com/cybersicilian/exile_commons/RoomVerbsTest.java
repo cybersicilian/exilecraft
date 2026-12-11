@@ -141,4 +141,29 @@ class RoomVerbsTest {
         s.mourn();
         assertEquals(before - Settlement.SAFETY_PER_DEATH * 0.5, s.safety, 1e-9);
     }
+
+    @Test
+    void economySnapshotCarriesOpenRoomVerbsForTheDatabase() {
+        Settlement s = town("farmer", "woodcutter", "miner", "miner", "miner", Duties.GUARD);
+        s.rooms.put(RoomType.GRANARY, 1);
+        s.rooms.put(RoomType.SAWMILL, 1);
+        s.rooms.put(RoomType.STAMP_MILL, 1);
+        s.rooms.put(RoomType.GATEHOUSE, 2);
+        JsonObject snap = com.cybersicilian.exile_commons.economy.EconomyView.snapshot(
+                "test", 1, 1.0, GOODS, JOBS,
+                java.util.List.of(new com.cybersicilian.exile_commons.economy.EconomyView.Place(s, "minecraft:overworld", 0, 0)),
+                java.util.List.of(), java.util.List.of());
+        JsonObject town = snap.getAsJsonArray("towns").get(0).getAsJsonObject();
+        assertTrue(town.has("roomVerbs"), "town snapshot should include open room verbs");
+        JsonObject verbs = town.getAsJsonObject("roomVerbs");
+        assertEquals(0.25, verbs.getAsJsonObject("keep").get("grain").getAsDouble(), 1e-9);
+        assertEquals(1.5, verbs.getAsJsonObject("yield").get("woodcutter").getAsDouble(), 1e-9);
+        assertEquals(12L, verbs.get("coin").getAsLong(), "two gatehouses take 6 copper each");
+        JsonObject make = verbs.getAsJsonArray("make").get(0).getAsJsonObject();
+        assertEquals("miner", make.get("trade").getAsString());
+        assertEquals("gems", make.get("good").getAsString());
+        assertEquals(1, make.get("rooms").getAsInt());
+        assertEquals(0.05, make.get("amount").getAsDouble(), 1e-9);
+        assertEquals(1.0, make.getAsJsonObject("from").get("ore").getAsDouble(), 1e-9);
+    }
 }

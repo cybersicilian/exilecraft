@@ -35,9 +35,10 @@ impl Good {
         season::factor(&self.season_yield, town.month, town.swing)
     }
 
-    /// Today's spoil share at a town: the good's rate scaled by the town's season.
+    /// Today's spoil share at a town: the good's rate scaled by the town's season and keeping rooms.
     pub fn spoil_at(&self, town: &Town) -> f64 {
-        (self.spoil * season::spoil_scale(season::season_of(town.month), town.swing)).clamp(0.0, 1.0)
+        (self.spoil * season::spoil_scale(season::season_of(town.month), town.swing) * town.spoil_factor(&self.id))
+            .clamp(0.0, 1.0)
     }
 }
 
@@ -64,6 +65,9 @@ pub struct Town {
     /// only what it holds above both this and its target; goods not named keep their target alone.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub keeps: BTreeMap<String, f64>,
+    /// Spoil multipliers from open keeping rooms (#3305, Commons `RoomVerbs.spoilFactor`): good id or `"*"`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub spoil_factors: BTreeMap<String, f64>,
 }
 
 fn full_swing() -> f64 {
@@ -123,6 +127,18 @@ impl Town {
     /// The stock of a good the town keeps back from trade: its target, or its keep level when that is more.
     pub fn kept(&self, g: &Good) -> f64 {
         self.target(g).max(self.keeps.get(&g.id).copied().unwrap_or(0.0))
+    }
+
+    /// Share of its spoil rate a good spoils at here, after any keeping rooms (Commons `RoomVerbs.spoilFactor`).
+    pub fn spoil_factor(&self, good: &str) -> f64 {
+        let mut f = 1.0_f64;
+        if let Some(&v) = self.spoil_factors.get(good) {
+            f = f.min(v);
+        }
+        if let Some(&v) = self.spoil_factors.get("*") {
+            f = f.min(v);
+        }
+        f.max(0.1)
     }
 
     /// Today's unit price of a good in copper, never below one.
@@ -279,6 +295,7 @@ mod tests {
             month: None,
             swing: 1.0,
             keeps: BTreeMap::new(),
+            spoil_factors: BTreeMap::new(),
         }
     }
 
@@ -339,7 +356,7 @@ mod tests {
     #[test]
     fn a_dear_want_is_used_sparingly() {
         let wine = Good { id: "drink".into(), base: 8, per_head: 0.1, kind: Kind::Want, spoil: 0.0, food: false, season_yield: vec![] };
-        let mut short = Town { id: 1, people: 10, treasury: 0, stock: BTreeMap::from([("drink".into(), 1.0)]), makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0, keeps: BTreeMap::new() };
+        let mut short = Town { id: 1, people: 10, treasury: 0, stock: BTreeMap::from([("drink".into(), 1.0)]), makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0, keeps: BTreeMap::new(), spoil_factors: BTreeMap::new() };
         short.live(std::slice::from_ref(&wine));
         assert!(short.stock("drink") > 0.5, "four times the price: they drink a quarter of a day's worth");
     }

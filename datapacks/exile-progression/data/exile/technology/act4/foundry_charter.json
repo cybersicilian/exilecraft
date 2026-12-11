@@ -1,0 +1,33 @@
+{
+  "_comment": "Act 4 capstone (foundry_charter, #3258): Act 4's Space Elevator batch: foundry-grade logistics \u2014 packagers, frogports and stock tickers become world-wide machine patterns. Written by gen_research.py from research.json.",
+  "prerequisites": [
+    "exile:act4/computers",
+    "exile:act4/create_core",
+    "exile:act4/create_power",
+    "exile:act4/decor",
+    "exile:act4/factory_sim",
+    "exile:act4/guns",
+    "exile:act4/immersive_engineering",
+    "exile:act4/quark",
+    "exile:act4/twilight",
+    "exile:act4/vanilla",
+    "exile:act4/vehicles",
+    "exile:act4/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 750,
+  "time": 20,
+  "unlocks": [
+    "create:package_frogport",
+    "create:packager",
+    "create:stock_ticker"
+  ],
+  "order": 499
+}

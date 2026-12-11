@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 3 computers (#1145): its 12 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 3 computers (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -15,14 +15,12 @@
     "cccbridge:animatronic_block",
     "cccbridge:target_block",
     "computercraft:cable",
-    "computercraft:computer_normal",
     "computercraft:disk_drive",
     "computercraft:monitor_normal",
     "computercraft:pocket_computer_normal",
     "computercraft:printer",
     "computercraft:redstone_relay",
     "computercraft:speaker",
-    "computercraft:wired_modem",
     "computercraft:wireless_modem_normal"
   ],
   "order": 303

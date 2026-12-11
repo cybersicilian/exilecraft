@@ -146,6 +146,7 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_core:formed` | a player forms a multiblock with a hammer (`FormService`, #2700) | the machine's id (`exile_core:windmill`) |
 | `exile_tinkers:socket` | a gem is set in a tool at the lapidary | the gem |
 | `exile_commons:trade` | a town stall trade settles | the ware key or commodity |
+| `exile_commons:sell` | the town (or a buyer) completes a sale at a player's Salepoint (`TownSalepoints`, #3283; queued until login if away) | the sold item id |
 | `exile_frontier:fork_struck` | the Cracked Tuning Fork calls the Tolling Ring down | `tolling_ring` |
 | `exile_core:event_survived` | a player lives through an ordeal to its end (`Ordeals`: lunar events, storm nights, invasions won) | the ordeal's id |
 | `exile_core:in_season` | a ripe crop is harvested in its Serene Seasons season | the crop block |

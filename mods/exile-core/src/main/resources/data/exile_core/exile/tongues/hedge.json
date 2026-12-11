@@ -1,0 +1,61 @@
+{
+  "name": "Hedgespeech",
+  "about": "The hedgerow tongue of small country folk: Pipkin, Opossari, Bandari and Bastari (docs/languages.md).",
+  "people": "",
+  "species": [
+    "smallfolk",
+    "possumkin",
+    "ringtail",
+    "grimalkin"
+  ],
+  "kin": [
+    "warren",
+    "fell"
+  ],
+  "sounds": {
+    "kind": "phonetic",
+    "onsets": {
+      "p": 3,
+      "b": 2,
+      "h": 2,
+      "w": 2,
+      "t": 2,
+      "m": 2,
+      "l": 2,
+      "f": 1,
+      "n": 1,
+      "d": 1,
+      "pl": 1,
+      "br": 1
+    },
+    "nuclei": {
+      "i": 3,
+      "o": 3,
+      "u": 2,
+      "a": 2,
+      "e": 2,
+      "ee": 1,
+      "oo": 1
+    },
+    "codas": {
+      "p": 2,
+      "b": 1,
+      "n": 2,
+      "m": 1,
+      "l": 2,
+      "t": 1,
+      "ck": 1,
+      "ll": 1
+    },
+    "onset_chance": 0.85,
+    "coda_chance": 0.45,
+    "final_coda_chance": 0.6
+  },
+  "mutters": [
+    "exile_core.mutter.hedge.1",
+    "exile_core.mutter.hedge.2",
+    "exile_core.mutter.hedge.3",
+    "exile_core.mutter.hedge.4",
+    "exile_core.mutter.hedge.5"
+  ]
+}

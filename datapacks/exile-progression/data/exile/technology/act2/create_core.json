@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 2 create-core (#1145): its 84 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 2 create-core (#1145): its 80 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act1/create_core"
   ],
@@ -11,7 +11,7 @@
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 41,
+  "count": 40,
   "time": 10,
   "unlocks": [
     "create:brass_funnel",
@@ -26,15 +26,11 @@
     "create:display_link",
     "create:electron_tube",
     "create:goggles",
-    "create:mechanical_arm",
-    "create:mechanical_crafter",
     "create:mysterious_cuckoo_clock",
     "create:pulse_extender",
     "create:pulse_repeater",
-    "create:rotation_speed_controller",
     "create:sequenced_gearshift",
     "create:smart_chute",
-    "create:steam_engine",
     "create:steam_whistle",
     "create:steam_whistle_extension",
     "create:weighted_ejector",

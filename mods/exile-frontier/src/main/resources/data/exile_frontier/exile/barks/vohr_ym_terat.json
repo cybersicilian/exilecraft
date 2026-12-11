@@ -1,0 +1,8 @@
+{
+  "entity": "exile_frontier:vohr_ym_terat",
+  "on": {
+    "below_50": [
+      "exile_frontier.bark.vohr_ym_terat.below_50.1"
+    ]
+  }
+}

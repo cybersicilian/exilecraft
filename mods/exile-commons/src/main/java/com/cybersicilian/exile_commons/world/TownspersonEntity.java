@@ -335,7 +335,10 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     /** True when this person won't serve the player: hostile, or a service gate of theirs is unmet. */
     boolean checkRefusal(ServerLevel server, Player player) {
-        if (TownShop.shunned(player)) return true; // grimy and sick (#909)
+        if (TownShop.shunned(player)) {   // grimy and sick (#909): say so, or the click looks like it did nothing
+            Cue.say(this, Component.translatable("exile_commons.refusal.say.shunned"));
+            return true;
+        }
         Optional<ServiceGate.Condition> refusal = refusal(server, player);
         town(server).ifPresent(t -> {
             SettlementData data = SettlementData.get(server.getServer());
@@ -344,8 +347,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 data.recordRefusal(Characters.id(player), t.settlement.id, getUUID(), condition.reasonKey(), condition.detail());
             } else data.clearRefusal(Characters.id(player), t.settlement.id, getUUID());
         });
-        refusal.ifPresent(condition -> Cue.say(this, Component.translatable("exile_commons.refusal.waiting_for",   // as the Ledger has it (#26)
-                RefusalNotes.waitingFor(server.getServer(), new SettlementData.Refusal(getUUID(), getUUID(), condition.reasonKey(), condition.detail())))));
+        refusal.ifPresent(condition -> {   // in their own voice; the Ledger line (#26) says who, why and what to do
+            UUID townId = town(server).map(t -> t.settlement.id).orElse(getUUID());
+            Cue.say(this, RefusalNotes.said(server.getServer(), Characters.id(player),
+                    new SettlementData.Refusal(townId, getUUID(), condition.reasonKey(), condition.detail())));
+        });
         return refusal.isPresent();
     }
 

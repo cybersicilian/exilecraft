@@ -1,9 +1,11 @@
 package io.github.stainlessstasis.manifold.adapter;
 
+import io.github.stainlessstasis.manifold.factory_component.consumer.Consumer;
 import io.github.stainlessstasis.manifold.factory_component.container.Container;
 import io.github.stainlessstasis.manifold.factory_component.container.ContainerTank;
 import io.github.stainlessstasis.manifold.factory_power.GridEnergyBuffer;
 import io.github.stainlessstasis.manifold.factory_power.grid_interface.GridInterfaceBlockEntity;
+import io.github.stainlessstasis.manifold.research.ManifoldResearch;
 import io.github.stainlessstasis.manifold.rules.EdgeGrouping;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -13,6 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.function.Function;
 import java.util.function.LongSupplier;
+import java.util.function.ObjIntConsumer;
 import java.util.function.Predicate;
 
 /**
@@ -20,8 +23,8 @@ import java.util.function.Predicate;
  * mod's code never runs while its chunk is unloaded; instead:
  * <ul>
  *   <li><b>Loaded</b>, the engine counts what crosses its own edges as it happens (items through a container's item
- *       handler, fluid in mB through its tank, FE through a grid interface), into a moving mean per edge
- *       ({@link ForeignEdge}).</li>
+ *       handler or a lab's item edge, fluid in mB through its tank, FE through a grid interface), into a moving mean
+ *       per edge ({@link ForeignEdge}).</li>
  *   <li><b>Grouping.</b> Edges in one dimension within {@code radius} blocks of each other on every axis, chained, serve
  *       one line ({@link EdgeGrouping}). No clicks. It fails safe: a line split in two leaves a half that only takes
  *       and a half whose items come from nothing, and neither replays; two lines merged share one input limit.</li>
@@ -30,14 +33,34 @@ import java.util.function.Predicate;
  * </ul>
  * The grid interface's FE store and the container's tank (#1272) live here, not in their block entities, so an
  * unloaded interface keeps its energy on the grid, an unloaded tank keeps its fluid, and an adapted line can draw from
- * and fill both.
+ * and fill both. Labs act as item sinks only (#3257): replayed kits go to {@link ManifoldResearch#fed}, never withdrawn.
  */
 public final class ForeignLines {
     public static final int DEFAULT_LINE_RADIUS = 8;
+    private static final double LAB_REPLAY_ROOM = 1_000_000.0;
 
     private final Function<GlobalPos, Container> containers;
+    private final Function<GlobalPos, Consumer> consumers;
     private final Runnable structureChanged;
     private final Runnable saveNeeded;
+    private Predicate<ResourceLocation> labWants = ManifoldResearch::wants;
+    private ObjIntConsumer<ResourceLocation> labFed = ManifoldResearch::fed;
+    private final EdgeStore labSink = new EdgeStore() {
+        @Override
+        public double available(ResourceLocation resource) { return 0; }
+
+        @Override
+        public double room(ResourceLocation resource) { return labWants.test(resource) ? LAB_REPLAY_ROOM : 0; }
+
+        @Override
+        public void withdraw(ResourceLocation resource, double amount) {}
+
+        @Override
+        public void deposit(ResourceLocation resource, double amount) {
+            int n = (int) Math.floor(amount + 1e-9);
+            if (n > 0) labFed.accept(resource, n);
+        }
+    };
     private final Map<GlobalPos, ForeignEdge> edges = new LinkedHashMap<>();
     private final Map<GlobalPos, GridEnergyBuffer> energy = new HashMap<>();
     private final Map<GlobalPos, ContainerTank> tanks = new HashMap<>();
@@ -56,9 +79,27 @@ public final class ForeignLines {
      * @param saveNeeded       state changed that only needs saving
      */
     public ForeignLines(Function<GlobalPos, Container> containers, Runnable structureChanged, Runnable saveNeeded) {
+        this(containers, pos -> null, structureChanged, saveNeeded);
+    }
+
+    /**
+     * @param containers       the network's containers by position
+     * @param consumers        the network's consumers (including labs) by position (#3257)
+     * @param structureChanged an edge came or went: regroup (the network re-sorts its clock) and save
+     * @param saveNeeded       state changed that only needs saving
+     */
+    public ForeignLines(Function<GlobalPos, Container> containers, Function<GlobalPos, Consumer> consumers,
+                        Runnable structureChanged, Runnable saveNeeded) {
         this.containers = containers;
+        this.consumers = consumers;
         this.structureChanged = structureChanged;
         this.saveNeeded = saveNeeded;
+    }
+
+    /** Overrides the research sink for unit tests without a running server; null restores {@link ManifoldResearch}. */
+    public void setLabResearch(@Nullable Predicate<ResourceLocation> wants, @Nullable ObjIntConsumer<ResourceLocation> fed) {
+        this.labWants = wants == null ? ManifoldResearch::wants : wants;
+        this.labFed = fed == null ? ManifoldResearch::fed : fed;
     }
 
     // --- counting at the edges ---
@@ -190,7 +231,12 @@ public final class ForeignLines {
     /** The store an adapted line replays a flow of {@code kind} against at the edge {@code pos}; null if it is gone. */
     @Nullable EdgeStore storeAt(GlobalPos pos, Flow.Kind kind) {
         return switch (kind) {
-            case ITEM -> containers.apply(pos);
+            case ITEM -> {
+                Container c = containers.apply(pos);
+                if (c != null) yield c;
+                Consumer consumer = consumers.apply(pos);
+                yield consumer != null && consumer.isLab() ? labSink : null;
+            }
             case FLUID -> tankAt(pos);
             case ENERGY -> energy.get(pos);
         };

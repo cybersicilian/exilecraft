@@ -1,0 +1,28 @@
+{
+  "_comment": "Act 5 capstone (blazing_protocol, #3258): Act 5's Space Elevator batch: high-heat rail networks \u2014 railway casings, stations and timetables become world-wide patterns. Written by gen_research.py from research.json.",
+  "prerequisites": [
+    "exile:act5/aether",
+    "exile:act5/create_core",
+    "exile:act5/factory_sim",
+    "exile:act5/frameworks",
+    "exile:act5/vanilla",
+    "exile:act5/vehicles",
+    "exile:act5/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 1000,
+  "time": 25,
+  "unlocks": [
+    "create:railway_casing",
+    "create:schedule",
+    "create:track_station"
+  ],
+  "order": 599
+}

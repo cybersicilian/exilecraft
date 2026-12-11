@@ -1,0 +1,16 @@
+# name: Gloaming
+# The grammar of Gloaming (data/exile_core/exile/tongues/gloam.json) for its line files (tongue_lines.py). The object first, the verb last; 'not' before the verb; questions end in isk.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: OSVX
+# np: det num N adj owner of
+# adposition: post
+# case_on: phrase_end
+# verb_group: mod cop V
+# past: +ezz
+# negative: zi+
+# question: isk end
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"z": 2, "s": 3, "sk": 2, "v": 2, "th": 2, "d": 2, "n": 2, "r": 1, "x": 1}, "nuclei": {"i": 3, "e": 3, "y": 2, "ei": 1, "a": 2, "u": 1}, "codas": {"s": 2, "z": 2, "th": 1, "x": 1, "rn": 1, "sk": 1}, "onset_chance": 0.8, "coda_chance": 0.45, "final_coda_chance": 0.6}
+[nouns]
+word = zin

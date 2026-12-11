@@ -1,0 +1,52 @@
+{
+  "name": "Reedspeech",
+  "about": "The marsh tongue of Ranari, Grendeli and Testudi (docs/languages.md).",
+  "people": "",
+  "species": [
+    "marshling",
+    "fenhulk",
+    "shellback"
+  ],
+  "kin": [
+    "tide"
+  ],
+  "sounds": {
+    "kind": "phonetic",
+    "onsets": {
+      "g": 3,
+      "gl": 2,
+      "b": 2,
+      "k": 2,
+      "r": 2,
+      "bl": 1,
+      "d": 2,
+      "m": 1,
+      "w": 1
+    },
+    "nuclei": {
+      "u": 4,
+      "o": 3,
+      "a": 2,
+      "ou": 1,
+      "e": 1
+    },
+    "codas": {
+      "g": 2,
+      "k": 2,
+      "rk": 1,
+      "m": 2,
+      "b": 1,
+      "lp": 1
+    },
+    "onset_chance": 0.85,
+    "coda_chance": 0.5,
+    "final_coda_chance": 0.7
+  },
+  "mutters": [
+    "exile_core.mutter.fen.1",
+    "exile_core.mutter.fen.2",
+    "exile_core.mutter.fen.3",
+    "exile_core.mutter.fen.4",
+    "exile_core.mutter.fen.5"
+  ]
+}

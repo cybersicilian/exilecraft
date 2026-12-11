@@ -1,83 +1,362 @@
 {
-  "_doc": "The Caretaker's talk (CaretakerEntity, Ian 2026-12-03). Few words; it hints and never explains (docs/lore/history.md voice rule). Facts: returned (Iteration past the first), many (Iteration 5 or more), tag:<test> (the character's dialogue tags, docs/characters.md; such an answer shows as [Tag] ...). Every answer node offers the root's questions again (answers_from), so nobody presses Back.",
+  "_doc": "The Caretaker's talk (CaretakerEntity, Ian 2026-12-03). Few words; it hints and never explains (docs/lore/history.md voice rule). Facts: returned (Iteration past the first), many (Iteration 5 or more), flag:<name> (a world flag, such as a boss's fall: boss/tolling_ring), tag:<test> (the character's dialogue tags, docs/characters.md; such an answer shows as [Tag] ...). Every answer node offers the root's questions again (answers_from), so nobody presses Back.",
   "keys": "exile_frontier.caretaker.talk.",
   "start": "hello",
   "farewell": [
-    {"line": ".bye.returned", "if": ["returned"]},
+    {
+      "line": ".bye.returned",
+      "if": [
+        "returned"
+      ]
+    },
     ".bye"
   ],
   "nodes": {
     "hello": {
       "line": [
-        {"line": ".hello.many", "args": ["iteration"], "if": ["many"]},
-        {"line": ".hello.returned", "args": ["iteration"], "if": ["returned"]},
-        {"line": ".hello.again", "if": ["seen:hello"]},
+        {
+          "line": ".hello.many",
+          "args": [
+            "iteration"
+          ],
+          "if": [
+            "many"
+          ]
+        },
+        {
+          "line": ".hello.returned",
+          "args": [
+            "iteration"
+          ],
+          "if": [
+            "returned"
+          ]
+        },
+        {
+          "line": ".hello.again",
+          "if": [
+            "seen:hello"
+          ]
+        },
         ".hello"
       ],
-      "do": ["steam"],
+      "do": [
+        "steam"
+      ],
       "answers": [
-        {"label": ".ask.died", "to": "died", "if": ["returned"], "once": true},
-        {"label": ".ask.who", "to": "who"},
-        {"label": ".ask.where", "to": "where"},
-        {"label": ".ask.others", "to": "others"},
-        {"label": ".ask.long", "to": "long"}
+        {
+          "label": ".ask.next",
+          "to": "next"
+        },
+        {
+          "label": ".ask.died",
+          "to": "died",
+          "if": [
+            "returned"
+          ],
+          "once": true
+        },
+        {
+          "label": ".ask.who",
+          "to": "who"
+        },
+        {
+          "label": ".ask.where",
+          "to": "where"
+        },
+        {
+          "label": ".ask.others",
+          "to": "others"
+        },
+        {
+          "label": ".ask.long",
+          "to": "long"
+        }
       ]
     },
     "who": {
       "line": ".who",
-      "do": ["creak"],
+      "do": [
+        "creak"
+      ],
       "answers": [
-        {"label": ".ask.arm", "to": "arm", "once": true},
-        {"label": ".ask.made", "to": "made", "once": true}
+        {
+          "label": ".ask.arm",
+          "to": "arm",
+          "once": true
+        },
+        {
+          "label": ".ask.made",
+          "to": "made",
+          "once": true
+        }
       ],
       "answers_from": "hello"
     },
     "arm": {
       "line": ".arm",
       "answers": [
-        {"label": ".ask.mend", "to": "mend", "once": true},
-        {"label": ".ask.mend.hands", "to": "mended", "if": ["tag:tradesfolk"], "once": true}
+        {
+          "label": ".ask.mend",
+          "to": "mend",
+          "once": true
+        },
+        {
+          "label": ".ask.mend.hands",
+          "to": "mended",
+          "if": [
+            "tag:tradesfolk"
+          ],
+          "once": true
+        }
       ],
       "answers_from": "hello"
     },
-    "mend": {"line": ".mend", "do": ["steam"], "answers_from": "hello"},
-    "mended": {"line": ".mended", "do": ["creak"], "answers_from": "hello"},
+    "mend": {
+      "line": ".mend",
+      "do": [
+        "steam"
+      ],
+      "answers_from": "hello"
+    },
+    "mended": {
+      "line": ".mended",
+      "do": [
+        "creak"
+      ],
+      "answers_from": "hello"
+    },
     "made": {
       "line": ".made",
-      "answers": [{"label": ".ask.kin", "to": "kin", "if": ["tag:wrought"], "once": true}],
-      "answers_from": "hello"
-    },
-    "kin": {"line": ".kin", "do": ["steam"], "answers_from": "hello"},
-    "where": {
-      "line": ".where",
-      "do": ["pods"],
       "answers": [
-        {"label": ".ask.out", "to": "out"},
-        {"label": ".ask.below", "to": "below", "once": true}
+        {
+          "label": ".ask.kin",
+          "to": "kin",
+          "if": [
+            "tag:wrought"
+          ],
+          "once": true
+        }
       ],
       "answers_from": "hello"
     },
-    "out": {"line": ".out", "answers_from": "hello"},
+    "kin": {
+      "line": ".kin",
+      "do": [
+        "steam"
+      ],
+      "answers_from": "hello"
+    },
+    "where": {
+      "line": ".where",
+      "do": [
+        "pods"
+      ],
+      "answers": [
+        {
+          "label": ".ask.out",
+          "to": "out"
+        },
+        {
+          "label": ".ask.below",
+          "to": "below",
+          "once": true
+        }
+      ],
+      "answers_from": "hello"
+    },
+    "out": {
+      "line": ".out",
+      "answers_from": "hello"
+    },
     "below": {
       "line": ".below",
-      "answers": [{"label": ".ask.spring", "to": "spring", "once": true}],
+      "answers": [
+        {
+          "label": ".ask.spring",
+          "to": "spring",
+          "once": true
+        }
+      ],
       "answers_from": "hello"
     },
-    "spring": {"line": ".spring", "do": ["creak"], "answers_from": "hello"},
+    "spring": {
+      "line": ".spring",
+      "do": [
+        "creak"
+      ],
+      "answers_from": "hello"
+    },
     "others": {
       "line": ".others",
-      "do": ["pods"],
-      "answers": [{"label": ".ask.warm", "to": "warm", "once": true}],
+      "do": [
+        "pods"
+      ],
+      "answers": [
+        {
+          "label": ".ask.warm",
+          "to": "warm",
+          "once": true
+        }
+      ],
       "answers_from": "hello"
     },
-    "warm": {"line": ".warm", "answers_from": "hello"},
-    "long": {"line": ".long", "answers_from": "hello"},
+    "warm": {
+      "line": ".warm",
+      "answers_from": "hello"
+    },
+    "long": {
+      "line": ".long",
+      "answers_from": "hello"
+    },
     "died": {
-      "line": {"line": ".died", "args": ["iteration"]},
-      "do": ["pods"],
-      "answers": [{"label": ".ask.why", "to": "why", "once": true}],
+      "line": {
+        "line": ".died",
+        "args": [
+          "iteration"
+        ]
+      },
+      "do": [
+        "pods"
+      ],
+      "answers": [
+        {
+          "label": ".ask.why",
+          "to": "why",
+          "once": true
+        }
+      ],
       "answers_from": "hello"
     },
-    "why": {"line": ".why", "do": ["steam"], "answers_from": "hello"}
+    "why": {
+      "line": ".why",
+      "do": [
+        "steam"
+      ],
+      "answers_from": "hello"
+    },
+    "next": {
+      "line": [
+        {
+          "line": ".next.tolling_ring",
+          "unless": [
+            "flag:boss/tolling_ring"
+          ]
+        },
+        {
+          "line": ".next.splinter_matriarch",
+          "unless": [
+            "flag:boss/splinter_matriarch"
+          ]
+        },
+        {
+          "line": ".next.mossback_engine",
+          "unless": [
+            "flag:boss/mossback_engine"
+          ]
+        },
+        {
+          "line": ".next.foundry_keeper",
+          "unless": [
+            "flag:boss/foundry_keeper"
+          ]
+        },
+        {
+          "line": ".next.slag_regent",
+          "unless": [
+            "flag:boss/slag_regent"
+          ]
+        },
+        {
+          "line": ".next.gale_orrery",
+          "unless": [
+            "flag:boss/gale_orrery"
+          ]
+        },
+        {
+          "line": ".next.warden",
+          "unless": [
+            "flag:boss/warden"
+          ]
+        },
+        {
+          "line": ".next.wither",
+          "unless": [
+            "flag:boss/wither"
+          ]
+        },
+        {
+          "line": ".next.ender_dragon",
+          "unless": [
+            "flag:boss/ender_dragon"
+          ]
+        },
+        {
+          "line": ".next.engines",
+          "unless": [
+            "flag:boss/sapper_leviathan"
+          ]
+        },
+        {
+          "line": ".next.engines",
+          "unless": [
+            "flag:boss/crane_foreman"
+          ]
+        },
+        {
+          "line": ".next.engines",
+          "unless": [
+            "flag:boss/iron_harrier"
+          ]
+        },
+        {
+          "line": ".next.selenarch",
+          "unless": [
+            "flag:boss/selenarch"
+          ]
+        },
+        {
+          "line": ".next.reaches",
+          "unless": [
+            "flag:boss/escapement"
+          ]
+        },
+        {
+          "line": ".next.reaches",
+          "unless": [
+            "flag:boss/crucible_wyrm"
+          ]
+        },
+        {
+          "line": ".next.reaches",
+          "unless": [
+            "flag:boss/arc_tyrant"
+          ]
+        },
+        {
+          "line": ".next.reaches",
+          "unless": [
+            "flag:boss/prism_choir"
+          ]
+        },
+        {
+          "line": ".next.kaplan",
+          "unless": [
+            "flag:boss/kaplan"
+          ]
+        },
+        {
+          "line": ".next.hollow_star",
+          "unless": [
+            "flag:boss/hollow_star"
+          ]
+        },
+        ".next.done"
+      ],
+      "do": [
+        "creak"
+      ],
+      "answers_from": "hello"
+    }
   }
 }

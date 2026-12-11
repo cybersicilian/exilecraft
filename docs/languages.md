@@ -21,9 +21,41 @@ culture (docs/naming.md) or the tongue's own `sounds`.
 | Warren (`warren`) | kobolds | Kobold | the Order's Cant |
 | Deepsong (`deepsong`) | Deep Ones | Deep One | |
 | Umvuthi (`umvuthi`) | the Umvuthana | Umvuthana | |
-| Cinderspeech (`cinder`) | piglins and brutes | Piglin | Hollowtongue |
+| Cinderspeech (`cinder`) | piglins and brutes | Piglin, Ignari, Ifriti, Infernari, Draconi | Hollowtongue |
 | Between-speech (`between`) | endermen, spirits | Endling | |
-| Urun (`urun`) | nobody now: the order's old speech, cut on stones, posts and bells | | the Order's Cant, Vigil |
+| Urun (`urun`) | nobody now: the order's old speech, cut on stones, posts and bells | Ankhari | the Order's Cant, Vigil |
+| Hedgespeech (`hedge`) | small country folk | Pipkin, Opossari, Bandari, Bastari | Warren, Fellspeech |
+| Rootsong (`rootsong`) | the grown peoples | Sylvani, Myconi | Umvuthi |
+| Tidetongue (`tide`) | the coasts | Merrow, Krakeni, Pingari | Deepsong, Reedspeech |
+| Reedspeech (`fen`) | the marshes | Ranari, Grendeli, Testudi | Tidetongue |
+| Gloaming (`gloam`) | those who live below the light | Umbrani, Skritchi, Lithari | Warren |
+| Fellspeech (`fell`) | the horned, hoofed and furred hill peoples | Taurani, Caprini, Medvedi, Canidi, Jotnar | Hedgespeech |
+
+### Born to it: every species' starting tongues (Ian, 2026-12-11)
+
+"Give different races different starting languages." Everyone speaks the common tongue. Every species but the Adami
+(whose price-free verb is one more trait point) is born to at least one other, by species (`species` in the tongue's
+file) or by its people's naming culture (`cultures`: the artificer peoples the Cant, the Starwatch peoples Vigil, the
+Hollowed peoples Hollowtongue). A character born to a tongue knows all of it from the start. The creation sheet's
+species card names them ("Speaks the common tongue, Gloaming."). `TongueTest` checks that every species but the Adami
+has one and that every species named exists.
+
+It matters because: speakers bark their tells in their tongue (docs/dialogue), townsfolk of a species mutter true
+things about their people in it (a townsperson's birth tongue, `Tongues.birth`), pages in it read whole, and kin
+tongues teach each other through Cognates. Six tongues are new for this (`hedge`, `rootsong`, `tide`, `fen`, `gloam`,
+`fell`); they have no mob speakers, only the townsfolk and travellers born to them.
+
+### Line files: whole lines in a tongue's grammar
+
+Ian, 2026-12-11: "make localization files in those languages and use them as wholesale dialogue replacements." Each
+spoken tongue has a grammar (`tools/conlang/tongues/<tongue>.txt`: word order, adpositions, particles for the past, the
+future, "not" and questions), and `python3 tools/conlang/tongue_lines.py` runs the conlang translator over every line
+its speakers say (its mutters, the barks of its speaker entities) and writes
+`assets/exile_core/tongues/<tongue>.json`, a lang key to the line in the tongue (`--check` fails when stale). A line
+said by a key in the file reaches a listener whole, in the tongue's order (`client/TongueLines`), not word for word in
+ours. Its words are written `~|bread`: the game coins each word itself (`Tongue.word`), so a word is the same in a line
+file as when heard said, and the words a listener knows come through in plain letters where the tongue puts them. A
+fluent listener (or one born to it) hears the line as written in their own language. Urun keeps its own translator.
 
 Urun is a real language with its own grammar ([urun.md](urun.md)). Its texts are written in it by `tools/urun`,
 each word with the word of ours it stands for (`rukut|oak`), so a reader sees the words they know in Urun's own order
