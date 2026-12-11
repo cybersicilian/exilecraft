@@ -80,7 +80,7 @@ def cooks_table() -> Works:
     return Works(
         # the shelf under the top (#1863): the bottom board and a step behind it, as the grid benches' (StationKind
         # BENCH_SHELF); what is kept there is drawn where it stands, so no pots are baked onto it
-        still=[*legs, box(1, 3, 1, 15, 4, 15, "timber"), box(2, 4, 8, 14, 6, 14, "timber"), box(0, 11, 0, 16, 14, 16, "board"),
+        still=[*legs, box(1, 3, 1, 15, 4, 15, "timber"), box(2, 4, 8, 14, 6, 14, "timber", up=("shelf", [2, 8, 14, 14])), box(0, 11, 0, 16, 14, 16, "board"),
                box(5, 14, 3, 14, 15, 12, "timber"),
                box(0, 6, 7, 0.5, 11, 8, "bar"), box(-0.5, 4, 6.5, 1, 6, 8.5, "plate")],
         parts={"knife": [box(1, 14, 3, 1.5, 16, 8, "plate"), box(0.75, 15, 8, 1.75, 16, 12, "post")]})

@@ -5,6 +5,7 @@
     "wood": "exile_core:block/chemists_bench_wood",
     "boards": "exile_core:block/chemists_bench_boards",
     "ware": "exile_core:block/chemists_bench_ware",
+    "shelf": "exile_core:block/works/shelf",
     "particle": "exile_core:block/chemists_bench_wood"
   },
   "elements": [
@@ -684,7 +685,7 @@
             14,
             14
           ],
-          "texture": "#boards"
+          "texture": "#shelf"
         }
       }
     }

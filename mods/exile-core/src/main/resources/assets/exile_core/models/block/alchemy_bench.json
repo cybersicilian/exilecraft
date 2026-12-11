@@ -5,6 +5,7 @@
     "side": "exile_core:block/alchemy_bench_side",
     "tools": "exile_core:block/alchemy_bench_tools",
     "side2": "exile_core:block/alchemy_bench_side2",
+    "shelf": "exile_core:block/works/shelf",
     "particle": "exile_core:block/alchemy_bench_top"
   },
   "elements": [
@@ -431,12 +432,12 @@
         },
         "up": {
           "uv": [
-            1,
-            7,
-            13,
-            13
+            2,
+            8,
+            14,
+            14
           ],
-          "texture": "#side"
+          "texture": "#shelf"
         }
       }
     },
