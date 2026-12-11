@@ -84,6 +84,12 @@
     },
     {
       "colour": "black",
+      "kingdom": "plant",
+      "item": "exile_wilderness:oak_gall",
+      "from": "crushed oak galls from the Gall-Oak Pasture (#3268)"
+    },
+    {
+      "colour": "black",
       "kingdom": "animal",
       "item": "minecraft:ink_sac",
       "existing": "minecraft:black_dye",

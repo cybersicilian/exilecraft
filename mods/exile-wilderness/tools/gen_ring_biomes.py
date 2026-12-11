@@ -284,6 +284,32 @@ w(f"data/{NS}/tags/block/resin_taps.json", {
     "replace": False, "values": [{"id": "exile_core:pine_resin_tap", "required": False}]})
 merge_tag("item", "c:resins", [i("pine_resin"), {"id": "hexalia:tree_resin", "required": False}])
 
+# Gall-Oak Pasture oak galls (#3268): drop from Dynamic Trees and vanilla oak leaves in Gall-Oak Pasture (unless
+# sheared or silk-touched), leach richer tannin in the Chemist's tub, and crush into black dye.
+w(f"assets/{NS}/models/item/oak_gall.json", {
+    "_comment": "Stand-in until ChatGPT item draft (#3315).",
+    "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/brown_dye"}})
+w(f"data/{NS}/loot_table/gameplay/oak_gall.json", {
+    "type": "minecraft:block",
+    "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+               "entries": [{"type": "minecraft:item", "name": i("oak_gall")}],
+               "conditions": [
+                   {"condition": "minecraft:survives_explosion"},
+                   {"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune",
+                    "chances": [0.12, 0.16, 0.22, 0.3]}]}]})
+w(f"data/{NS}/loot_modifiers/oak_gall.json", {
+    "type": "neoforge:add_table",
+    "conditions": [
+        {"condition": "minecraft:any_of", "terms": [
+            {"condition": "neoforge:loot_table_id", "loot_table_id": "dynamictrees:trees/leaves/oak"},
+            {"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:blocks/oak_leaves"}]},
+        {"condition": "minecraft:location_check", "predicate": {"biomes": i("gall_oak_pasture")}},
+        {"condition": "minecraft:inverted", "term": {"condition": "minecraft:any_of", "terms": [
+            {"condition": "minecraft:match_tool", "predicate": {"items": "#c:tools/shear"}},
+            {"condition": "minecraft:match_tool", "predicate": {"predicates": {
+                "minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}]}}],
+    "table": f"{NS}:gameplay/oak_gall"})
+
 FUELS = ROOT / "data/neoforge/data_maps/item/furnace_fuels.json"
 fuels = json.loads(FUELS.read_text()) if FUELS.exists() else {"replace": False, "values": {}}
 fuels["values"][i("peat")] = {"burn_time": PEAT_BURN}
@@ -335,6 +361,7 @@ w(f"data/{NS}/exile/specimens/outwash.json", {
 LANG = {f"block.{NS}.peat": "Peat", f"block.{NS}.gorse": "Gorse",
         f"item.{NS}.gorse_sprig": "Gorse Sprig", f"item.{NS}.gorse_faggot": "Gorse Faggot",
         f"item.{NS}.pine_resin": "Pine Resin", f"item.{NS}.pitch": "Pitch",
+        f"item.{NS}.oak_gall": "Oak Gall",
         f"{NS}.site.tepui": "Tepui", f"{NS}.site.lava_skylight": "Lava skylight",
         f"{NS}.site.titan_bones": "Titan's bones"}
 import sys  # noqa: E402

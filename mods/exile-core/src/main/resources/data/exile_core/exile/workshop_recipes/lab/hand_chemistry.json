@@ -104,6 +104,29 @@
     },
     "xp": 2
   },
+  "exile_core:lab/tannin_from_galls": {
+    "_note": "Gall-Oak Pasture oak galls (#3268): richer tannin than bark strips — one gall yields two tannin faster in the leaching tub for iron-gall ink.",
+    "result": {
+      "item": "exile_core:tannin",
+      "count": 2
+    },
+    "ingredients": [
+      {
+        "item": "exile_wilderness:oak_gall",
+        "count": 1
+      }
+    ],
+    "needs": [
+      "tub"
+    ],
+    "ring": 3,
+    "seconds": 15,
+    "calories": 10,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 3
+  },
   "exile_core:lab/pitch": {
     "_note": "Pinewood Barrens pine resin boiled over the hearth to pitch/rosin (#3267): waterproofs kegs and barrels (#exile_core:waterproofing) and serves as a sealant binder (#exile_core:binders).",
     "result": {

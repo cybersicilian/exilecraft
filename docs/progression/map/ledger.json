@@ -20293,6 +20293,7 @@
 ["nature","biome:exile_wilderness:hedgerow_country","Hedgerow Country","biome",0,"Wake ring; palette-only on plains ground","keep","","","",""],
 ["nature","biome:exile_wilderness:hay_meads","Hay Meads","biome",0,"Wake ring; palette-only on plains ground","keep","","","",""],
 ["nature","biome:exile_wilderness:gall_oak_pasture","Gall-Oak Pasture","biome",0,"Wake ring; palette-only on forest ground","keep","","","",""],
+["nature","exile_wilderness:oak_gall","Oak Gall","item",0,"Oak leaves broken in the Gall-Oak Pasture (global loot modifier)","keep","","","",""],
 ["nature","biome:exile_wilderness:krummholz","Krummholz","biome",1,"Altitude band: the treeline (y 130 cold to 170 mild) on any land or mountain","keep","","","",""],
 ["nature","biome:exile_wilderness:alpine_tundra","Alpine Tundra","biome",1,"Altitude band: 12 blocks over the treeline","keep","","","",""],
 ["nature","biome:exile_wilderness:summit_scree","Summit Scree","biome",1,"Altitude band: 40 blocks over the treeline","keep","","","",""],

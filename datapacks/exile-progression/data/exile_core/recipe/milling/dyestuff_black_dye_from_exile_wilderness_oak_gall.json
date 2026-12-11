@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_wilderness:oak_gall"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:oak_gall"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:black_dye",
+      "count": 2
+    }
+  ]
+}

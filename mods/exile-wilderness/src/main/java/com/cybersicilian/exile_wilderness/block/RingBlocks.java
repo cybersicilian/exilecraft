@@ -49,6 +49,12 @@ public final class RingBlocks {
     public static final DeferredItem<Item> PINE_RESIN = WildBlocks.ITEMS.registerSimpleItem("pine_resin");
     public static final DeferredItem<Item> PITCH = WildBlocks.ITEMS.registerSimpleItem("pitch");
 
+    /**
+     * Gall-Oak Pasture oak gall (#3268): drops from oak leaves in the Gall-Oak Pasture; leaches richer tannin in the
+     * Chemist's tub for iron-gall ink and crushes into black dye.
+     */
+    public static final DeferredItem<Item> OAK_GALL = WildBlocks.ITEMS.registerSimpleItem("oak_gall");
+
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(PEAT);
         WildBlocks.ITEMS.registerSimpleBlockItem(GORSE);
