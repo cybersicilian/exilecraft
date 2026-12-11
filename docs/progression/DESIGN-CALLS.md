@@ -12926,3 +12926,18 @@ Defaults under README rule 10; Ian can overrule any.
 5. **Left as they were:** supernal netherite stays upstream's smithing recipe and the celestial core its crafting
    recipe until the foundry alloy (#3365). The geckolib look is drawn from a plain stand-in of
    the source item (`HeldAs`), so per-stack looks (Rainfall's draw, Aquaflora's bloom texture) show their rest pose.
+
+## Optimization mods: Clumps cut, vehicles keep ticking off screen (#1397, 2026-12-11, agent defaults)
+
+From the 1 Dec FPS pass (#1333); the issue and its 9 Dec triage leaned one way on these two, so the perf lane applied
+them. Weather2's storm density (#1397 part 1) changes what players see and stays Ian's.
+
+1. **Clumps is cut.** It merges experience orbs, and in this pack no orb ever exists: `VanillaXpRemoval` cancels every
+   orb as it joins the level (what it carried goes to a nearby Experience Lantern). Clumps was a jar on both sides that
+   did nothing. Undo: restore `pack/mods/clumps.pw.toml` and its ROSTER line, `packwiz refresh`.
+2. **EntityCulling's tick whitelist names the pack's vehicles** (`pack/config/entityculling.json`, EntityCulling
+   1.12.2's defaults plus 40 ids): Superb Warfare's vehicles and drones, MineTorio's car, tank, tanker, train and
+   spidertron, AstikorCarts Redux's carts and implements, Steam 'n' Rails' bench and jukebox carts. A culled entity
+   stops ticking on the client, so a vehicle out of sight froze mid-move and snapped when seen again. Ids are from the
+   jars' lang files; one that the pack hides or that a later version renames is a harmless string. Undo: drop the ids.
+3. **Cull Leaves** was already settled (one leaf culler: Cull Leaves, MoreCulling's leaves at DEFAULT).

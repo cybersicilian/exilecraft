@@ -361,6 +361,10 @@ file = "config/enhancedcelestials2core/translations.json"
 hash = "ea7c963ce83be425b53929bc8d4334b7b74c30a158e96eaad339f3786c7c0125"
 
 [[files]]
+file = "config/entityculling.json"
+hash = "4fa9eea419aaa5ded2bfba1be6d3eefebc132f39960232c5004cb8a0d40f8029"
+
+[[files]]
 file = "config/essential-mod-partner/hide_buttons.txt"
 hash = "ceb617ce488650fa38414a104d069c8d3e7c14538e8d4a56efc69184400b3eb1"
 
@@ -1165,11 +1169,6 @@ metafile = true
 [[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "75181b55e0407d1fca1e2f346c6501f919f5109545990ddfb66db9cd1b771f8a"
-metafile = true
-
-[[files]]
-file = "mods/clumps.pw.toml"
-hash = "2acaff560bbda5741538528a2967355ec86a8f7564adba0b2316989c66892374"
 metafile = true
 
 [[files]]

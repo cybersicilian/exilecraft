@@ -453,7 +453,6 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | FastSuite | `fastsuite` | 1.21.1-6.0.7 | ARR | Both sides. Cached recipe lookups for crafters, furnaces and Create; pays off on the server's MSPT (#324). Needs Placebo, already in |
 | Noisium | `noisium` | 2.3.0+mc1.21-1.21.1 | LGPL-3.0-only | **On trial.** Both sides (singleplayer generates terrain too). Faster noise generation for Chunky pre-generation. Its seed check against Tectonic and Lithostitched is #345; no real world is pre-generated until it passes (#324) |
 | Better Beds | `better-beds` | 1.4.0 | MIT | **On trial.** Client only. Beds draw as baked models, not block entities, which helps towns full of homes. Bedspreads draws on the bed block entity, so check the two together if Bedspreads comes in (#324) |
-| Clumps | `clumps` | 19.0.0.1 | MIT | Both sides. Experience orbs merge into one, so mob farms and Create crushers don't flood the server with orb entities (Ian, 2026-11-29) |
 | BetterF3 | `betterf3` | 11.0.3 | MIT | Client only. A sorted, coloured, configurable F3 screen. Needs Cloth Config, already in (Ian, 2026-11-29) |
 | Distant Horizons | `distanthorizons` | 3.4.1-1.21.1 | LGPL-3.0-only | Back, client only (Ian, 2026-12-08: "budgeted client only but make it an option that can be configured"). `config/DistantHorizons.toml`: rough surface then `FEATURES` chunk LODs (`SURFACE_THEN_CHUNKS`), 2 threads at half duty; players change it in Video Settings. Heap check under 8 GB: #2877 |
 
