@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:gale_orrery",
+  "part": "tconstruct:bow_limb",
+  "material": "exile_tinkers:gale_brass",
+  "archetype": "ranged",
+  "rung": 5
+}

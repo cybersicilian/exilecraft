@@ -1,0 +1,11 @@
+{
+  "stats": {
+    "exile_tinkers:crystal": {
+      "capacity": 5,
+      "draw": 3,
+      "schools": [
+        "fire"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:crucible_wyrm",
+  "part": "exile_tinkers:focus_crystal",
+  "material": "exile_tinkers:wyrm_core",
+  "archetype": "summoning",
+  "rung": 10
+}

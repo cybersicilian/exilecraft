@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:mossback_engine",
+  "part": "tconstruct:large_plate",
+  "material": "exile_tinkers:mossback_plate",
+  "archetype": "melee",
+  "rung": 3
+}

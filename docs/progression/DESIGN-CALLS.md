@@ -12036,6 +12036,43 @@ modifier is preferred over a new one.
   blood school he casts). His core is a share file and his loot table is Iron's Spellbooks', so the trophy is made
   from the core at the part builder (one core, one blade) instead of dropping; it is still boss-only, since only he
   leaves the core. Rung 5, Melee.
+- **The other 29 ladder bosses (#2984):** one table in `tools/progression/trophies.py` writes them all. Parts follow
+  combat-classes.md's archetypes (a Sentinel's is a large plate, a Rogue's a bow limb, a Bard's, Healer's and
+  Summoner's a focus crystal); each verb is an existing modifier picked for the boss's fight. A trophy drops from a
+  table a loot modifier adds to the boss's own, so no boss's loot file is touched. Bosses of other mods (the Warden,
+  Wither, Dragon and the Aether's three) set no first-kill flag, so theirs drops every kill.
+
+| Rung | Boss | Archetype | Trophy | Verb |
+| --- | --- | --- | --- | --- |
+| 1 | Ooze Regent | Magic | Regent's Gel (focus crystal) | `exile_tinkers:breakwater` |
+| 2 | Thrummother | Ranged | Royal Stinger (bow limb) | `exile_tinkers:thornshot` |
+| 2 | Splinter Matriarch | Summoning | Brood Glass (focus crystal) | `exile_tinkers:marking` |
+| 3 | Mossback Engine | Melee | Mossback Plate (large plate) | `exile_tinkers:immovable` |
+| 4 | Foundry Keeper | Ranged | Keeper's Mould (bow limb) | `exile_tinkers:burrowing` |
+| 5 | Slag Regent | Melee | Slag Maw (broad axe head) | `tconstruct:scorching` |
+| 5 | Gale Orrery | Ranged | Gale Brass (bow limb) | `exile_tinkers:displace` |
+| 5 | Slider | Melee | Slider Stone (large plate) | `exile_tinkers:denting` |
+| 6 | Warden | Summoning | Sculk Tine (focus crystal) | `exile_tinkers:echolocation` |
+| 6 | Valkyrie Queen | Melee | Valkyrie Silver (small blade) | `exile_tinkers:unmoored` |
+| 7 | Wither | Magic | Starheart (focus crystal) | `exile_tinkers:hallowed` |
+| 7 | Sun Spirit | Magic | Sunfire Glass (focus crystal) | `exile_tinkers:heatsink` |
+| 8 | Ender Dragon | Summoning | Perch Crystal (focus crystal) | `exile_tinkers:marking` |
+| 9 | Sapper Leviathan | Melee | Sapper's Jaw (large plate) | `exile_tinkers:hardbite` |
+| 9 | Crane Foreman | Melee | Wrecking Iron (hammer head) | `exile_tinkers:wrecking` |
+| 9 | Iron Harrier | Ranged | Harrier's Talon (bow limb) | `exile_tinkers:serrated` |
+| 9 | Gleam Consort | Summoning | Gleam Gel (focus crystal) | `exile_tinkers:marking` |
+| 9 | Vohr Ym Terat | Melee | Charon's Edge (small blade) | `exile_tinkers:withering` |
+| 9 | Concord Engine | Melee | Concord Bronze (hammer head) | `exile_tinkers:smash` |
+| 10 | Escapement | Melee | Escapement Plate (large plate) | `exile_tinkers:unpinning` |
+| 10 | Crucible Wyrm | Summoning | Wyrm Core (focus crystal) | `exile_tinkers:marking` |
+| 10 | Arc Tyrant | Ranged | Tyrant's Coil (bow limb) | `exile_tinkers:thunderstrike` |
+| 10 | Prism Choir | Magic | Choir Prism (focus crystal) | `exile_tinkers:bright` |
+| 10 | Hollow Star | Melee | Hollow Star (broad blade) | `exile_tinkers:resonant` |
+| 10 | Kaplan | Ranged | Kaplan's Horn (bow limb) | `exile_tinkers:broadhead` |
+| 10 | Echo Fall | Magic | Echo of the Fall (focus crystal) | `exile_tinkers:hallowed` |
+| 10 | Echo Chord | Magic | Echo of the Chord (focus crystal) | `exile_tinkers:unstable` |
+| 10 | Echo Voice | Magic | Echo of the Voice (focus crystal) | `exile_tinkers:conductive` |
+| 10 | Archon | Melee | Archon's Edge (small blade) | `exile_tinkers:uplift` |
 
 ### Oritech's addons never go dark (Ian, 2026-12-11)
 

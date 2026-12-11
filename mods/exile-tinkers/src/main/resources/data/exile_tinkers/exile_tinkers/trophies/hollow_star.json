@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:hollow_star",
+  "part": "tconstruct:broad_blade",
+  "material": "exile_tinkers:hollow_star",
+  "archetype": "melee",
+  "rung": 10
+}

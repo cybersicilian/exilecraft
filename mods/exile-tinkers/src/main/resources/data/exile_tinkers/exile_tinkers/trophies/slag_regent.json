@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:slag_regent",
+  "part": "tconstruct:broad_axe_head",
+  "material": "exile_tinkers:slag_maw",
+  "archetype": "melee",
+  "rung": 5
+}

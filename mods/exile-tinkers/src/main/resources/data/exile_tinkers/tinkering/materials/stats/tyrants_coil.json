@@ -1,0 +1,10 @@
+{
+  "stats": {
+    "tconstruct:limb": {
+      "accuracy": 0.1,
+      "draw_speed": 0.0,
+      "durability": 1400,
+      "velocity": 0.3
+    }
+  }
+}

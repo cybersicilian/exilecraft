@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "boss": "aether:valkyrie_queen",
+  "part": "tconstruct:small_blade",
+  "material": "exile_tinkers:valkyrie_silver",
+  "archetype": "melee",
+  "rung": 6
+}

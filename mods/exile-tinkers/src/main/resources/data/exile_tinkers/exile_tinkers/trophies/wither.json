@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "minecraft:wither",
+  "part": "exile_tinkers:focus_crystal",
+  "material": "exile_tinkers:starheart",
+  "archetype": "magic",
+  "rung": 7
+}

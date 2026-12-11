@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "boss": "aether:sun_spirit",
+  "part": "exile_tinkers:focus_crystal",
+  "material": "exile_tinkers:sunfire_glass",
+  "archetype": "magic",
+  "rung": 7
+}

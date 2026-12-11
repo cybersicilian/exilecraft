@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "minecraft:warden",
+  "part": "exile_tinkers:focus_crystal",
+  "material": "exile_tinkers:sculk_tine",
+  "archetype": "summoning",
+  "rung": 6
+}

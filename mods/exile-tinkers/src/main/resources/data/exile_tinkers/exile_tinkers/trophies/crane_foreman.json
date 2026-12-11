@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "exile_frontier:crane_foreman",
+  "part": "tconstruct:hammer_head",
+  "material": "exile_tinkers:wrecking_iron",
+  "archetype": "melee",
+  "rung": 9
+}
