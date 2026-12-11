@@ -1112,7 +1112,7 @@
    "acts": "5",
    "role": "The trophy metal: proof of the Echo of Tyros, found only in his citadel's vault and drops, cast into his statue and the disc \"Flame Still Burns\". No gear, no crop, no nugget or block (DESIGN-CALLS, the mithril and pyrium call, #545); it melts and casts as ingots only",
    "where": "world",
-   "status": "ok (#1386); the gear ledger's `mod_metals` hook still names it as a future Tinkers material, which would need a trait"
+   "status": "ok (#1386); excluded from the gear ledger's `mod_metals` hook (#1371)"
   },
   {
    "material": "Manyullyn",
