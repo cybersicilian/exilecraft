@@ -812,4 +812,4 @@ nothing and leaves vanilla's music alone. Gaps, beds, sections from cue sheets a
 - **Bosses (B).** The FrontierBoss primitive's `music` field; its synced PHASE picks the section. The vanilla reworks
   (Warden, Wither, Dragon) push it through their mixins.
 - **Stings and scene cues (F).** The pod respawn, `Resonance.bossFell`, and each scene's timeline.
-- **Discs (#1181).** Each *Disc* track becomes a biome music disc: the recorder takes it in its biome.
+- **Discs (#1181).** Each *Disc* track becomes a biome music disc: a wax disc held up ten seconds in its biome records it (Core `music/BiomeDiscs`). Its song is `data/exile_core/jukebox_song/biome/<ns>/<biome>.json`, naming `exile_core:music.<id>` inline, so a new Disc row needs only that file; the disc plays once `tools/music/cut.py` has cut the track. Set `length_in_seconds` to the cut length then (180 stands in).
