@@ -194,6 +194,36 @@
    "species": [
     "townsfolk"
    ]
+  },
+  {
+   "id": "lineman",
+   "name": "Lineman",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/lineman.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/lineman_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "lens_grinder",
+   "name": "Lens grinder",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/lens_grinder.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/lens_grinder_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
   }
  ]
 }

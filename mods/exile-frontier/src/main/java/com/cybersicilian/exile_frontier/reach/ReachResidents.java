@@ -48,8 +48,7 @@ public final class ReachResidents {
             ExileFrontier.LOG.warn("No resident definition for {}, so the {} has no resident", rl, reach.id);
             return;
         }
-        int x = landing.getX() + 6, z = landing.getZ();
-        BlockPos at = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+        BlockPos at = ReachHalls.ensureHall(level, reach, landing);
         TownspersonEntity captive = CommonsRegistries.TOWNSPERSON.get().spawn(level, at, MobSpawnType.STRUCTURE);
         if (captive == null) return;
         captive.bind(rl, def);

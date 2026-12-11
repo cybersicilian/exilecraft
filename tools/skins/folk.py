@@ -199,6 +199,9 @@ PEOPLE: dict[str, Person] = {
     "hollowed_defector": Person(False, "fair", "black", ("slicked", "grey"), {"face": "hollow", "scar": "brow"}, dress="hexer"),
     "piglin_prisoner": Person(False, "bristle", "red", None,
                               {"ears": "pig", "face": "snout", "hide": "bristles", "scar": "burn"}, dress="refugee"),
+    # Act 10 Reach residents (#3299, #3300)
+    "lineman": Person(False, "olive", "blue", ("cropped", "silver"), {"beard": "short", "scar": "burn"}, (W("goggles"),)),
+    "lens_grinder": Person(True, "fair", "amber", ("bun", "silver"), {"face": "lined"}, (W("spectacles"),)),
 }
 
 # specialists of other mods, by their full id, each written to that mod's exile_looks/residents.json; they wear a

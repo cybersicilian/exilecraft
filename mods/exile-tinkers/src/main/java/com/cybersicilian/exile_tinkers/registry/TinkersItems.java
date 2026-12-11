@@ -92,6 +92,20 @@ public final class TinkersItems {
      */
     public static final DeferredItem<Item> ECHO_GLASS = ITEMS.registerSimpleItem("echo_glass");
 
+    /**
+     * Fused Draconic modifier matrices (#3245): fused at Wyvern (Act 8), Draconic (Act 9) and Chaotic (Act 10)
+     * fusion injectors to apply Shielded, Undying and Linked onto Tinkers gear.
+     */
+    public static final DeferredItem<Item> WYVERN_SHIELD_MATRIX = ITEMS.registerSimpleItem("wyvern_shield_matrix");
+    public static final DeferredItem<Item> DRACONIC_SHIELD_MATRIX = ITEMS.registerSimpleItem("draconic_shield_matrix");
+    public static final DeferredItem<Item> CHAOTIC_SHIELD_MATRIX = ITEMS.registerSimpleItem("chaotic_shield_matrix");
+    public static final DeferredItem<Item> WYVERN_UNDYING_MATRIX = ITEMS.registerSimpleItem("wyvern_undying_matrix");
+    public static final DeferredItem<Item> DRACONIC_UNDYING_MATRIX = ITEMS.registerSimpleItem("draconic_undying_matrix");
+    public static final DeferredItem<Item> CHAOTIC_UNDYING_MATRIX = ITEMS.registerSimpleItem("chaotic_undying_matrix");
+    public static final DeferredItem<Item> WYVERN_LINK_MATRIX = ITEMS.registerSimpleItem("wyvern_link_matrix");
+    public static final DeferredItem<Item> DRACONIC_LINK_MATRIX = ITEMS.registerSimpleItem("draconic_link_matrix");
+    public static final DeferredItem<Item> CHAOTIC_LINK_MATRIX = ITEMS.registerSimpleItem("chaotic_link_matrix");
+
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_tinkers"))
             .icon(() -> ToolBuildHandler.buildToolForRendering(WARHAMMER.get(), WARHAMMER_DEFINITION))
@@ -102,6 +116,15 @@ public final class TinkersItems {
                 out.accept(STARSTEEL_INGOT.get());
                 out.accept(STARFORGE_PLATE.get());
                 out.accept(ECHO_GLASS.get());
+                out.accept(WYVERN_SHIELD_MATRIX.get());
+                out.accept(DRACONIC_SHIELD_MATRIX.get());
+                out.accept(CHAOTIC_SHIELD_MATRIX.get());
+                out.accept(WYVERN_UNDYING_MATRIX.get());
+                out.accept(DRACONIC_UNDYING_MATRIX.get());
+                out.accept(CHAOTIC_UNDYING_MATRIX.get());
+                out.accept(WYVERN_LINK_MATRIX.get());
+                out.accept(DRACONIC_LINK_MATRIX.get());
+                out.accept(CHAOTIC_LINK_MATRIX.get());
                 com.cybersicilian.exile_tinkers.molten.MoltenMetals.ALL.forEach(out::accept);
             })
             .build());

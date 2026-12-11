@@ -1,0 +1,30 @@
+# Original Exilecraft set piece: pillared keep hall
+name: keep_pillared_hall
+fit: room
+weight: 12
+rotate: true
+mirror: true
+shells: keep
+roles: story, threshold
+acts: 0-10
+vary: d = p 4, c 1
+vary: nsub 2 r = r .
+MAP
+.....
+.d.d.
+..t..
+.d.d.
+r...r
+---
+.....
+.d.d.
+.....
+.d.d.
+.....
+---
+.....
+.p+p.
+.....
+.p+p.
+.....
+ENDMAP

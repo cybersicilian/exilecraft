@@ -59,20 +59,21 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
- * Runtime loop for Haunts (#3240, docs/progression/design-calls-endgame-1211.md § 1):
+ * Runtime loop for Haunts (#3240, #3242, docs/progression/design-calls-endgame-1211.md § 1):
  * <ul>
  *   <li>A {@link HauntLanternBlock} set near a cleared delve's threshold re-lays the same delve plan through
  *       {@link DelveBuilder} in a fresh cell of {@code exile_legends:delves}, deterministically re-seeded by
  *       {@code (worldSeed, site, depth)}.</li>
- *   <li>Socketed omens transform the run (Lords, Unburied, Den, Mist, Flood, Ash, Depth, Pact) and widen the hoard by
- *       one roll each; Pact doubles the total rolls.</li>
+ *   <li>Socketed omens transform the run (Lords, Unburied, Magpie, Former Selves, Den, Mist, Flood, Ash, Depth, Pact)
+ *       and widen the hoard by one roll each; Pact doubles the total rolls.</li>
  *   <li>Standing in the Haunt's heart room clears it, advances the lantern's depth, and rolls the delve goods table at
- *       the Haunt's act band (no extra coins or XP).</li>
+ *       the Haunt's act band (unless an escaped Magpie stole the hoard; no extra coins or XP).</li>
  *   <li>Delve lords (flagged with {@link DelveLord#LORD_TAG}) drop carved stone omens when they fall.</li>
  * </ul>
  */
@@ -90,7 +91,8 @@ public final class Haunts {
     private Haunts() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(Haunts::onLordDeath);
+        NeoForge.EVENT_BUS.addListener(Haunts::onEntityDeath);
+        NeoForge.EVENT_BUS.addListener(Haunts::onEntityDrops);
         NeoForge.EVENT_BUS.addListener(Haunts::onInteriorTick);
         NeoForge.EVENT_BUS.addListener(Haunts::onInteract);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LAYOUTS.clear());
@@ -143,13 +145,14 @@ public final class Haunts {
             boolean postGame = groupAct >= HauntRules.MAX_ACT;
             int band = HauntRules.band(Rising.strongboxGrade(planned.delve()), nextDepth, groupAct, postGame);
             long seed = HauntRules.seed(server.overworld().getSeed(), site, nextDepth);
-            layout = Layouts.lay(planned.delve(), seed);
+            layout = Layouts.lay(planned.delve(), seed,
+                    com.cybersicilian.exile_legends.delve.SetPieceTable.all(), nextDepth, Set.copyOf(omens));
             int slot = haunts.allocateSlot();
             int plot = HauntRules.hauntPlot(delves.delves().size(), slot);
             BlockPos origin = DelvePlots.origin(plot);
 
             DelveBuilder.build(interior, origin, planned, layout);
-            dressHaunt(interior, origin, planned, layout, nextDepth, band, omens, server);
+            dressHaunt(interior, origin, plot, planned, layout, nextDepth, band, omens, player, server);
 
             int heart = heartRoom(planned);
             run = new HauntData.Run(plot, site, nextDepth, band, omens, lantern.getBlockPos(), false, heart, seed);
@@ -196,9 +199,13 @@ public final class Haunts {
         DelvePlots.leave(player);
     }
 
-    /** Delve lords drop one carved stone omen when they fall. */
-    private static void onLordDeath(LivingDeathEvent e) {
+    /** Records player loadouts for Former Selves and drops carved stone omens from fallen delve lords. */
+    private static void onEntityDeath(LivingDeathEvent e) {
         if (!(e.getEntity().level() instanceof ServerLevel level)) return;
+        if (e.getEntity() instanceof ServerPlayer sp) {
+            HauntData.get(level.getServer()).recordPlayerDeath(sp);
+            return;
+        }
         if (!e.getEntity().getPersistentData().getBoolean(DelveLord.LORD_TAG)) return;
         int depth = 0;
         if (DelvePlots.inside(level)) {
@@ -214,6 +221,14 @@ public final class Haunts {
             drop.setDefaultPickUpDelay();
             level.addFreshEntity(drop);
         });
+    }
+
+    /** Hard no-dupe guard (#3242): Former Selves never drop any items, even through global loot modifiers. */
+    private static void onEntityDrops(LivingDropsEvent e) {
+        if (e.getEntity() instanceof FormerSelfEntity) {
+            e.getDrops().clear();
+            e.setCanceled(true);
+        }
     }
 
     /** Checks players standing in an active Haunt's heart room to clear the run and pay out the hoard. */
@@ -282,6 +297,13 @@ public final class Haunts {
         }
         clearer.getPersistentData().remove(PACT_ACTIVE_TAG);
 
+        if (run.hoardStolen()) {
+            interior.playSound(null, clearer.blockPosition(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1.0F, 0.7F);
+            interior.sendParticles(ParticleTypes.SMOKE, clearer.getX(), clearer.getY() + 1.0, clearer.getZ(),
+                    18, 0.5, 0.5, 0.5, 0.02);
+            return;
+        }
+
         Optional<ResourceKey<LootTable>> tableKey = delveGoodsTable(server, run.band());
         if (tableKey.isPresent()) {
             LootTable table = server.reloadableRegistries().getLootTable(tableKey.get());
@@ -305,15 +327,17 @@ public final class Haunts {
                 24, 0.7, 0.6, 0.7, 0.03);
     }
 
-    /** Applies omens and raises Resonance-scaled Haunt dead inside the newly built Haunt plot. */
-    private static void dressHaunt(ServerLevel level, BlockPos origin, DelvePlanned planned, DelveLayout layout,
-                                   int depth, int band, List<String> omens, MinecraftServer server) {
+    /** Applies omens and raises Resonance-scaled Haunt dead, Magpies and Former Selves inside the Haunt plot. */
+    private static void dressHaunt(ServerLevel level, BlockPos origin, int plot, DelvePlanned planned, DelveLayout layout,
+                                   int depth, int band, List<String> omens, ServerPlayer entrant, MinecraftServer server) {
         boolean mist = HauntRules.hasEffect(omens, HauntRules.OMEN_MIST);
         boolean flood = HauntRules.hasEffect(omens, HauntRules.OMEN_FLOOD);
         boolean ash = HauntRules.hasEffect(omens, HauntRules.OMEN_ASH);
         boolean lords = HauntRules.hasEffect(omens, HauntRules.OMEN_LORDS);
         boolean unburied = HauntRules.hasEffect(omens, HauntRules.OMEN_UNBURIED);
         boolean den = HauntRules.hasEffect(omens, HauntRules.OMEN_DEN);
+        boolean magpieOmen = HauntRules.hasEffect(omens, HauntRules.OMEN_MAGPIE);
+        boolean formerOmen = HauntRules.hasEffect(omens, HauntRules.OMEN_FORMER_SELVES);
 
         SplittableRandom rng = new SplittableRandom(HauntRules.seed(server.overworld().getSeed(), planned.site(), depth));
         int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
@@ -344,6 +368,70 @@ public final class Haunts {
 
         double scale = HauntRules.healthScale(depth, Resonance.mode(server).ordinal());
         raiseHauntDead(level, origin, planned, layout, scale, lords, unburied, den, band);
+        spawnHauntFoes(level, origin, plot, planned, layout, depth, band, scale, magpieOmen, formerOmen, entrant, server);
+    }
+
+    /** Spawns Magpies (hoard thieves) and Former Selves (past Iterations) in a Haunt run (#3242). */
+    private static void spawnHauntFoes(ServerLevel level, BlockPos origin, int plot, DelvePlanned planned,
+                                       DelveLayout layout, int depth, int band, double healthScale,
+                                       boolean magpieOmen, boolean formerOmen, ServerPlayer entrant, MinecraftServer server) {
+        List<DelveLayout.Box> inner = layout.rooms().stream()
+                .filter(b -> planned.delve().room(b.room()).map(r -> r.depth() > 0).orElse(false))
+                .toList();
+        if (inner.isEmpty()) inner = layout.rooms();
+        if (inner.isEmpty()) return;
+
+        DelveLayout.Cell ent = layout.entrance();
+        BlockPos threshold = origin.offset(ent.x(), ent.y(), ent.z());
+
+        int magpies = magpieOmen ? 2 : (depth >= 2 ? 1 : 0);
+        for (int i = 0; i < magpies; i++) {
+            DelveLayout.Box box = inner.get((inner.size() - 1 - i + inner.size()) % inner.size());
+            BlockPos spot = openSpot(level, origin, box, 2 + i);
+            MagpieEntity m = HauntInit.MAGPIE.get().create(level);
+            if (m != null && spot != null) {
+                m.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, level.getRandom().nextFloat() * 360F, 0F);
+                m.configure(plot, band, i == 0, threshold);
+                applyScale(m, healthScale);
+                m.getPersistentData().putBoolean(HAUNT_MOB_TAG, true);
+                level.addFreshEntity(m);
+            }
+        }
+
+        int selves = formerOmen ? 2 : (depth >= 3 ? 1 : 0);
+        if (selves > 0 && entrant != null) {
+            Optional<HauntData.DeathGear> saved = HauntData.get(server).deathGear(entrant.getUUID());
+            String name = saved.map(HauntData.DeathGear::playerName).orElse(entrant.getGameProfile().getName());
+            int iter = saved.map(HauntData.DeathGear::iteration).orElse(1);
+            List<ItemStack> loadout = saved.map(dg -> dg.toStacks(level.registryAccess())).orElseGet(() -> {
+                List<ItemStack> live = new ArrayList<>(FormerSelfEntity.LOADOUT_SLOTS.length);
+                for (EquipmentSlot slot : FormerSelfEntity.LOADOUT_SLOTS) {
+                    live.add(entrant.getItemBySlot(slot).copy());
+                }
+                return live;
+            });
+            for (int i = 0; i < selves; i++) {
+                DelveLayout.Box box = inner.get(i % inner.size());
+                BlockPos spot = openSpot(level, origin, box, 4 + i);
+                FormerSelfEntity f = HauntInit.FORMER_SELF.get().create(level);
+                if (f != null && spot != null) {
+                    f.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, level.getRandom().nextFloat() * 360F, 0F);
+                    f.mirrorPlayer(entrant.getUUID(), name, Math.max(1, iter - i), loadout);
+                    applyScale(f, healthScale);
+                    f.getPersistentData().putBoolean(HAUNT_MOB_TAG, true);
+                    level.addFreshEntity(f);
+                }
+            }
+        }
+    }
+
+    private static void applyScale(Mob mob, double healthScale) {
+        AttributeInstance hp = mob.getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null && healthScale > 1.0 && !hp.hasModifier(SCALE_MOD)) {
+            hp.addPermanentModifier(new AttributeModifier(SCALE_MOD, healthScale - 1.0,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            mob.setHealth(mob.getMaxHealth());
+        }
     }
 
     /** Spawns scaled Haunt dead from the delve's plan according to active omens. */
@@ -397,12 +485,7 @@ public final class Haunts {
         mob.setPersistenceRequired();
         if (name != null && !name.isBlank()) mob.setCustomName(Component.literal(name.strip()));
         if (crownLord) DelveLord.crown(mob);
-        AttributeInstance hp = mob.getAttribute(Attributes.MAX_HEALTH);
-        if (hp != null && healthScale > 1.0 && !hp.hasModifier(SCALE_MOD)) {
-            hp.addPermanentModifier(new AttributeModifier(SCALE_MOD, healthScale - 1.0,
-                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-            mob.setHealth(mob.getMaxHealth());
-        }
+        applyScale(mob, healthScale);
         mob.getPersistentData().putBoolean(HAUNT_MOB_TAG, true);
         level.addFreshEntity(mob);
     }
@@ -451,7 +534,8 @@ public final class Haunts {
 
     /** Deterministic layout for a Haunt run, cached per plot for this session. */
     public static DelveLayout layoutFor(DelvePlanned planned, HauntData.Run run) {
-        return LAYOUTS.computeIfAbsent(run.plot(), k -> Layouts.lay(planned.delve(), run.layoutSeed()));
+        return LAYOUTS.computeIfAbsent(run.plot(), k -> Layouts.lay(planned.delve(), run.layoutSeed(),
+                com.cybersicilian.exile_legends.delve.SetPieceTable.all(), run.depth(), Set.copyOf(run.omens())));
     }
 
     private static OptionalInt plotAt(BlockPos pos) {
@@ -462,7 +546,7 @@ public final class Haunts {
     }
 
     /** Nearest delve gear table at or below {@code band}. */
-    private static Optional<ResourceKey<LootTable>> delveGoodsTable(MinecraftServer server, int band) {
+    static Optional<ResourceKey<LootTable>> delveGoodsTable(MinecraftServer server, int band) {
         for (int act = Math.max(0, band); act >= 0; act--) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "delve/goods/gear/act_" + act);
             ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, id);

@@ -46,6 +46,7 @@ public final class TownFolk {
             return com.cybersicilian.exile_core.skills.TradePerks.greeting(server, player, felt);   // Trade's Warm Greeting
         };
         Homes.register(TownFolk::places);
+        VillageHomes.init();   // the villages near the hall, before anyone has founded a town on them
     }
 
     /** The species of a townsperson, given them now if they have none; "" for a specialist, whose look is their own. */

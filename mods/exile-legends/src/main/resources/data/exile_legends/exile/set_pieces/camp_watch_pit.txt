@@ -1,0 +1,17 @@
+# Original Exilecraft set piece: rough rubble barricade and dug watch pit
+name: camp_watch_pit
+fit: room
+weight: 10
+rotate: true
+mirror: true
+shells: camp, workings
+roles: threshold, den, story
+acts: 0-10
+vary: nsub 3 r = r .
+MAP
+r...r
+.c_c.
+._@_.
+.c_c.
+r...r
+ENDMAP

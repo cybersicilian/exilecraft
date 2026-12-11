@@ -1,0 +1,23 @@
+# Original Exilecraft set piece: quiet colonnade and central stone lectern floor
+name: shrine_cloister_nave
+fit: room
+weight: 11
+rotate: true
+mirror: true
+shells: shrine, cloister
+roles: story, threshold, burial
+acts: 0-10
+vary: nsub 1 m = m c
+MAP
+p...p
+._t_.
+p.m.p
+._._.
+p...p
+---
+p...p
+.....
+p...p
+.....
+p...p
+ENDMAP

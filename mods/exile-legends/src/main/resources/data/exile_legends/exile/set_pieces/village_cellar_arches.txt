@@ -1,0 +1,29 @@
+# Original Exilecraft set piece: timber-propped village undercroft
+name: village_cellar_arches
+fit: room
+weight: 11
+rotate: true
+mirror: true
+shells: village
+roles: threshold, story
+acts: 0-10
+vary: nsub 2 r = r .
+MAP
+p...p
+.r.r.
+..@..
+.r.r.
+p...p
+---
+p...p
+.....
+.....
+.....
+p...p
+---
+p+++p
+.....
+.....
+.....
+p+++p
+ENDMAP

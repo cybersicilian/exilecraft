@@ -621,5 +621,12 @@
   "omen.exile_legends.depth": "Omen of Depth",
   "omen.exile_legends.depth.desc": "Skip one depth on the next rekindling.",
   "omen.exile_legends.pact": "Omen of the Pact",
-  "omen.exile_legends.pact.desc": "A bargain at the threshold: the hoard rolls double."
+  "omen.exile_legends.pact.desc": "A bargain at the threshold: the hoard rolls double.",
+  "entity.exile_legends.magpie": "Magpie",
+  "entity.exile_legends.former_self": "Former Self",
+  "entity.exile_legends.former_self.named": "%s (Iteration %s)",
+  "exile_legends.bestiary.magpie.lore": "A hooded grave-robber drawn by the sound of a Haunt Lantern. It slips into a rekindled delve ahead of the living, pockets the hoard key, and runs for the threshold before anyone can corner it.",
+  "exile_legends.bestiary.magpie.behaviour": "Flees players toward the threshold and slips through thin walls if cornered. Cut it down before it escapes to claim its act-band gear; if it reaches the doorway, the run's hoard is gone.",
+  "exile_legends.bestiary.former_self.lore": "What the cryopod left behind when an earlier Iteration fell. Rekindled delves remember who walked their halls and stand your own dead copies back up in the arms they last wore.",
+  "exile_legends.bestiary.former_self.behaviour": "Fights in a copy of the gear you last died in. Its arms and armour vanish when it falls and drop nothing of their own; beat it with what you have learned since."
 }

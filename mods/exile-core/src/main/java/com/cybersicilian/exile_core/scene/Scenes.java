@@ -111,6 +111,8 @@ public final class Scenes {
 
     /** A minute: how long {@link #playWhenSafe} waits for a safe moment. */
     static final int SAFE_WAIT = 1200;
+    /** A player this few ticks into their body (a login, a respawn) is held {@link #LOAD_GRACE} longer by a scene. */
+    static final int JUST_ARRIVED = 200, LOAD_GRACE = 100;
 
     private record Waiting(ResourceLocation id, Function<ServerPlayer, Anchor> anchor,
             BiConsumer<ServerPlayer, Boolean> started, @Nullable Consumer<ServerPlayer> onEnd, long until,
@@ -181,7 +183,11 @@ public final class Scenes {
         // This also protects audience members whose seen form has no view at all.
         if (longest > 0) {
             long until = now + longest;
-            for (ServerPlayer p : audience) HELD.merge(p.getUUID(), until, Math::max);
+            // A player who has only just come into the world is still loading it, and their client holds the scene
+            // back until the terrain in view is built (SceneClient.ready): hold them that much longer.
+            for (ServerPlayer p : audience) {
+                HELD.merge(p.getUUID(), p.tickCount < JUST_ARRIVED ? until + LOAD_GRACE : until, Math::max);
+            }
             if (!replay) world(entry.spec(), anchor, watching, now, longest);
         }
         if (onEnd != null) at(Math.max(now, 0) + longest, onEnd);

@@ -55,11 +55,12 @@ public final class DelvePlots {
         return plot.isPresent() ? Optional.of(origin(plot.getAsInt())) : Optional.empty();
     }
 
-    /** A site's layout, as the world's seed lays it. */
+    /** A site's layout, as the world's seed lays it, with matching set pieces spliced in (#3241). */
     public static Optional<DelveLayout> layout(MinecraftServer server, int site) {
         DelveData data = DelveData.get(server);
         long seed = server.overworld().getSeed();
-        return data.delve(site).map(p -> data.layout(site, s -> Layouts.lay(p.delve(), seed)));
+        return data.delve(site).map(p -> data.layout(site,
+                s -> Layouts.lay(p.delve(), seed, SetPieceTable.all(), 0, Set.of())));
     }
 
     public static boolean inside(Level level) {

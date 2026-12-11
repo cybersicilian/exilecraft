@@ -29,6 +29,15 @@
       "item": "exile_core:prismium_dust",
       "count": 1,
       "copper": 1200
+    },
+    {
+      "item": "exile_frontier:prismium_ingot",
+      "count": 1,
+      "copper": 2400
     }
-  ]
+  ],
+  "verb": {
+    "id": "exile_frontier:repair_reach_gear",
+    "copper": 150
+  }
 }

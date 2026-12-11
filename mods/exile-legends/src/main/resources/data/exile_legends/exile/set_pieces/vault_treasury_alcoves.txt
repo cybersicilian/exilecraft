@@ -1,0 +1,24 @@
+# Original Exilecraft set piece: sealed blackstone treasury bays
+name: vault_treasury_alcoves
+fit: room
+weight: 12
+once: true
+rotate: true
+mirror: true
+shells: vault
+roles: hoard, story
+acts: 1-10
+vary: v = x 4, c 1
+MAP
+vp.pv
+..h..
+.p?p.
+..h..
+vp.pv
+---
+vp.pv
+.....
+.p+p.
+.....
+vp.pv
+ENDMAP

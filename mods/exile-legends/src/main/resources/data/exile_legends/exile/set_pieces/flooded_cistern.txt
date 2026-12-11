@@ -1,0 +1,24 @@
+# Original Exilecraft set piece: Haunt Flood-omen sunken cistern walkways
+name: flooded_cistern
+fit: room
+weight: 18
+rotate: true
+mirror: true
+shells: crypt, keep, village, vault, shrine
+roles: burial, story, hoard
+acts: 0-10
+omens: flood
+vary: s = m 3, c 1
+MAP
+ws.sw
+s.p.s
+..h..
+s.p.s
+ws.sw
+---
+.....
+..p..
+.....
+..p..
+.....
+ENDMAP

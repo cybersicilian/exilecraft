@@ -56,6 +56,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry.register(modBus); // the Stellar Cannon's frame, chargers and keys (#1962)
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
+        com.cybersicilian.exile_frontier.reach.ReachFauna.register(modBus);   // Act 10 Reach mobs (#3299)
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
         com.cybersicilian.exile_frontier.boss.kaplan.KeepGarrison.register(modBus); // Kaplan's Keep's colliers (#1944)
         com.cybersicilian.exile_frontier.boss.kaplan.KaplanDrops.register(modBus); // his parts' drops (#2835)
@@ -77,11 +78,14 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.delver.DelverGameTest.class);
             e.register(com.cybersicilian.exile_frontier.boss.prism.PrismBeamGameTest.class); // the Prism's beam rules (#3101)
             e.register(com.cybersicilian.exile_frontier.boss.cannon.CannonGameTest.class); // the Cannon's chargers and shot (#1962)
+            e.register(com.cybersicilian.exile_frontier.reach.StrikefieldsGameTest.class); // Strikefields Reach (#3299)
+            e.register(com.cybersicilian.exile_frontier.reach.LongNoonGameTest.class); // Long Noon Reach (#3300)
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
         TownspersonEntity.setBoundInteraction(com.cybersicilian.exile_frontier.foundry.BoundCaptives::interact);
         com.cybersicilian.exile_commons.resident.verbs.Verbs.register("exile_frontier:chart", new com.cybersicilian.exile_frontier.delver.ChartDeep());
+        com.cybersicilian.exile_frontier.reach.ReachRepairVerb.install();   // Reach residents repair Reach gear (#3299)
         com.cybersicilian.exile_commons.world.DailyTick.setArrivalFlagPredicate(
                 (level, flag) -> com.cybersicilian.exile_frontier.foundry.FoundryData.get(level.getServer()).hasFlag(flag));
         // Rescued residents lodge in the Wake Hall's lodge until the player gives them a town (#2483).

@@ -701,6 +701,69 @@
      }
     }
    }
+  },
+  "exile_frontier:lineman": {
+   "look": {
+    "tone": "olive",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "silver"
+     },
+     "beard": {
+      "part": "short"
+     },
+     "scar": {
+      "part": "burn"
+     },
+     "outfit": {
+      "part": "lineman"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/goggles",
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/goggles.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:lens_grinder": {
+   "look": {
+    "tone": "fair",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "silver"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "lens_grinder"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/spectacles",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/spectacles_trim.png"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }

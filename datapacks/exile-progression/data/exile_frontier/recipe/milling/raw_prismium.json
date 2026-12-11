@@ -1,0 +1,18 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/prismium"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:prismium_dust",
+      "count": 1
+    },
+    {
+      "id": "exile_core:prismium_dust",
+      "chance": 0.5
+    }
+  ]
+}

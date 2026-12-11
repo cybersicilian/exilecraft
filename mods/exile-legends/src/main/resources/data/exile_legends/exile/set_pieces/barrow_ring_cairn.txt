@@ -1,0 +1,23 @@
+# Original Exilecraft set piece: low earth-and-stone barrow ring
+name: barrow_ring_cairn
+fit: room
+weight: 12
+rotate: true
+mirror: true
+shells: barrow
+roles: burial, story
+acts: 0-10
+vary: k = m 2, c 2, r 1
+MAP
+.k.k.
+k.g.k
+..t..
+k.g.k
+.k.k.
+---
+.....
+.m.m.
+.....
+.m.m.
+.....
+ENDMAP
