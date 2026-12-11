@@ -132,6 +132,14 @@ public final class CommonsTowns {
         }));
     }
 
+    /** The species leading a town's folk (its largest share, drawn now if it has none); empty for no such town (#3339). */
+    public static java.util.Optional<String> leadSpecies(ServerLevel level, UUID town) {
+        return SettlementData.get(level.getServer()).town(town).flatMap(t -> com.cybersicilian.exile_commons.world.TownFolk
+                .mix(level.getServer(), t).stream().max(java.util.Comparator.comparingInt(
+                        com.cybersicilian.exile.rules.character.Folk.Share::percent))
+                .map(com.cybersicilian.exile.rules.character.Folk.Share::species));
+    }
+
     /**
      * Gives a town its folk drawn by these species weights (a cavern town's deep peoples by its site, #2662,
      * {@code DeepPeoples}), if it has none yet: a town that already has a mix keeps it. Species not on the creation sheet
@@ -161,7 +169,7 @@ public final class CommonsTowns {
             if (mix.isEmpty()) return;
             t.settlement.folk.addAll(mix);
             data.setDirty();
-            LOG.info("Cavern town {} peopled by its site: {}", t.settlement.name, mix);
+            LOG.info("Town {} peopled: {}", t.settlement.name, mix);
         });
     }
 

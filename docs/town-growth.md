@@ -77,5 +77,18 @@ fits, paid at the market's price out of the town's treasury (never more than it 
 
 - #3336 compile, GameTest and look.
 - #3338 taking from a town's yard is theft.
-- #3339 towns draw their building style from their people, not only the biome.
+- #3339 peoples and styles: written (below); compile with #3336.
 - #3340 storehouses (a town whose stores are full raises one) and the new rooms as buildings towns raise.
+
+## Peoples and styles (#3339)
+
+`PeopleStyles` pairs each Settler species with the Millénaire styles it builds in (Adami: Norman, then Byzantine and
+Seljuk; Ignari: Seljuk, then Indian; Sylvani: Japanese; Merrow: Byzantine; and so on for all 24). Both ways:
+
+- A town that draws its layout in play (a converted village, a hand-founded town) keeps, among the layouts its biome
+  suits, to its leading species' first style that has one (`Blueprints.choose(..., styles)`).
+- A settlement laid at generation already has its style, so on founding its folk are drawn from the species who build
+  in it (3 for a first choice, 1 for a later one; `SettlementFounding` → `CommonsTowns.people`).
+
+The biome still rules: a preference only picks among the styles that suit the ground. Mayan layouts stay Starwatch.
+Tested in `PeopleStylesTest`.
