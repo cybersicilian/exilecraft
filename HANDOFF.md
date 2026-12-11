@@ -247,11 +247,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-10 21:35 MST** · codex-mcp-client · `h-068dd2` — Fix atlas sheet edge coverage and sync carried atlas sheets for the Ledger (#520). **Next:** Implement persistent per-pixel survey detail and verify map ink, atlas continuation, minimap and shared skill redraw in a dev client; run the new boundary test.
 - **2026-12-10 20:50 MST** · claude-code · `h-9f2e59` — Implant mirror (#2967 half): exile_core:implant_mirror reads and takes off Core implants by the part of the reflection used (use = read, sneak-use = take out; back/sides list the body). **Next:** Compile Core and try the mirror in a dev client (#2967), then worn-on-body rendering; regen.sh for ledger.json/master list; art #2071; Ian's calls #2968 (frame slots) and #2969 (placeholder implants).
 - **2026-12-10 20:31 MST** · claude-code · `h-c43eff` — #268: tools/textures/oritech_machines.py repaints the GeckoLib sheets of the six Act 7 machines, the refinery module and five generators in brass, cast iron, steel, iron, glass, copper and amber lamps (models and animations unchanged); six machines register g… **Next:** Boot a dev client (game slot) and look at the Act 7 machines working (animation and glow); add the remaining GeckoLib machines to MACHINES in oritech_machines.py; cables and pipes need a flat-texture…
 - **2026-12-10 20:28 MST** · me · `h-1bdbdc` — Audited #265: existing perk-granted Curios slots and GameTests are present; dev-world verification remains. **Next:** Run KindSlotGameTest and verify perk unlock, item filtering and slot presentation in a dev world when game-slot process inspection works; close #265 only after acceptance.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-10 20:20 MST** · claude-code · `h-fee3da` — #300 forging feel pass, done headless. **Next:** Play check of forging in a client: the #300 line on #2489. **Issues:** closed #300.
 <!-- /composite:deltas -->
 
