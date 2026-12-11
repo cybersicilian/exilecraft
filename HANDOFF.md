@@ -261,7 +261,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 00:15 MST** · claude-code (after codex-mcp-client) · `h-011ae3` — #1512 gem finds: citrine rough (exile_core:rough_citrine) baked from an amethyst shard in a furnace; lapis ore's heart gives a lapis lazuli more; the Gemcutter's new exile_commons:buy_gems verb buys a held cut gem from the treasury by purity (VerbRules.gemPri… **Next:** #3260: compile Core/Commons/Frontier, run GemFindsGameTest and SpecialistVerbsTest, check the Gemcutter's Sell gem button and ring wares in a dev world, redraw the citrine sprite, add a kiln recipe i… **Issues:** opened #3260.
 <!-- /composite:deltas -->
 
