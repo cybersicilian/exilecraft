@@ -2734,6 +2734,7 @@
   "item.exile_core.green_wire": "Green Energy Wire",
   "item.exile_core.yellow_wire": "Yellow Energy Wire",
   "block.exile_core.wire_bundle": "Energy Wire",
+  "item_text.light_bulb_addon_create_crafts_and__addions.pylon_arm.does": "A frame for Immersive Engineering's wire: put its relays on the arm and run coils tower to tower",
   "item.exile_core.red_signal_wire": "Red Signal Wire",
   "item.exile_core.blue_signal_wire": "Blue Signal Wire",
   "item.exile_core.green_signal_wire": "Green Signal Wire",
