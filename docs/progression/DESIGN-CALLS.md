@@ -13156,3 +13156,16 @@ Arcana bench puts it there), the scroll spends no charge laid on a wand (`CardSo
 `IronsCards.knows`) and is not used up when read by hand (`mixin/compat/irons/KnownScrollKeptMixin` on Iron's
 `Scroll.removeScrollAfterCast`). "Known" reads the learned list itself, not Iron's `isSpellLearned`, which is true for
 every spell that needs no learning. A scroll of a spell you don't know burns and has charges as before.
+
+## A school's wand, staff and pages (#1831, Ian 2026-12-11)
+
+Ian: "Any wand with that school's crystal; the pages are the school's spell cards (no new items)".
+- **Wand and staff:** the "holy wand", the Starmoss wand, the Grave lantern and the like are names, not items: any Exile
+  Tinkers wand or staff whose focus crystal takes that school. Shardglass (Act 2) takes holy today. No crystal takes
+  blood until the shard bath tunes one with iron salt (#1123), so blood's wand and staff stay open there.
+- **Pages:** the school's spell cards, Iron's scrolls of its spells laid as named cards (`compat/irons/IronsCards`).
+  Iron's per-school `scroll_<school>` models and the Blood Staff stay hidden or cut.
+- **Construct (agent default, by the same rule):** any Golem Magicka construct casting from that school's book or
+  scroll (Act 5, mana from its parts, automata call 6). **Sentry:** any sentry holding the school's cards, which waits
+  on sentries that play a deck (#3398).
+Family manifest `magic_school` filled to match; magic ledger's Blood Staff row and the generator name the rule.

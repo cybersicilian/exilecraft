@@ -221,8 +221,10 @@ Every sentence, named card and deck has a circle from 1 to 9.
 
 ## 4. Vessels: wands, staves and the rest
 
-**Wands and staves are Tinkers tools**, as the Magic tab says: a focus crystal (head), a shaft and a binding. Their
-parts carry Noita's wand stats as Tinkers material stats:
+**Wands and staves are Tinkers tools**, as the Magic tab says: a focus crystal (head), a shaft and a binding. A school's
+wand or staff (the "holy wand", the Grave lantern) is any of them whose crystal takes that school, and its pages are
+its spell cards: no item per school (Ian, 2026-12-11, #1831). Their parts carry Noita's wand stats as Tinkers material
+stats:
 
 | Part | Stats | |
 | --- | --- | --- |

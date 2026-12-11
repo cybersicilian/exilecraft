@@ -15,6 +15,12 @@ constructs, whips, sentries or accessories exist yet, and nothing pays Channelin
 
 "Built" is what a player can use in the pack now. **Bold** marks a gap this pass found.
 
+**A focus name is not an item (Ian, 2026-12-11, #1831).** The Foci column names wands and staves (the Starmoss wand,
+the Grave lantern); each is any Exile Tinkers wand or staff whose crystal takes that school. A school's pages are its
+spell cards (Iron's scrolls of its spells), and its construct any Golem Magicka construct casting them. No new items.
+Today Shardglass (Act 2) takes holy; no crystal takes blood until the shard bath tunes one with iron salt (#1123), and
+sentries wait on #3398.
+
 | Act | School opens | Foci (Magic tab) | Tome and ink | Summoning | Accessory | Built today |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 Landfall | none | none | none | none | none | Nothing, by design: magic starts with brass. **The Hedge mage background promises a spark wand (see 7)** |

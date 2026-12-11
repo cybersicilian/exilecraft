@@ -202,7 +202,7 @@ for p, n, focus in [("graybeard_staff", "Graybeard Staff", "Gale staff (Act 1, e
                     ("ice_staff", "Ice Staff", "Frost needle / Rainleaf staff (Act 2, ice)"),
                     ("lightning_rod", "Rod o' Lightning", "Stormwire rod (Act 3, lightning)"),
                     ("pyrium_staff", "Pyrium Staff", "Ember brazier (Act 4, fire)"),
-                    ("blood_staff", "The Blood Staff", "Grave lantern (Act 5, blood)"),
+                    ("blood_staff", "The Blood Staff", "any Tinkers staff with a blood crystal (Act 5, the Grave lantern; #1831)"),
                     ("staff_of_the_nines", "Staff of the Nines", "Lodestone staff (Act 6, eldritch)"),
                     ("hither_thither_wand", "Hither-Thither Wand", "Void staff (Act 8, ender)"),
                     ("dev_staff", "Staff of Testing", "none (debug)")]:
