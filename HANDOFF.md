@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 12:24 MST, by me: Assigned MineTorio bosses as optional mid-bosses and made trophies alchemy ingredients (#1529). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 12:37 MST, by me: Rechecked MineTorio boss trophy integration and recorded verification limits (#1529) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-11 MineTorio bosses (#1529, open for game verification):** Queen and Overmind are optional named mid-bosses; their visible trophies feed Bane Oil and Hooked Oil. The biter-part alchemy walk audit passes and neither trophy is in the generated hidden tag. Game-slot status refuses because process inspection is unavailable in this sandbox; verify drops, visibility and brewing in game. Progression coverage reports two unrelated Satiscraftory IDs and stale shared outputs; the datapack audit reports unrelated ore and cut-recipe conflicts.
 
 **2026-12-11 materials #1371 (open for checks):** Earlier work settled tungsten dust, CelesTech gas fluids, the gear hook and radon; corrected the stale pyrium role note. `build.py --check` finds 13 stale generated files and `check_datapacks.py` reports unrelated ore and cut-recipe conflicts; `check_merges.py --check` passes. Re-run the checks after those shared progression issues are resolved.
 
@@ -249,9 +251,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-11 12:24 MST** · me · `h-7a76e0` — Assigned MineTorio bosses as optional mid-bosses and made trophies alchemy ingredients (#1529). **Next:** Verify trophy drops and alchemy in game; full progression regeneration awaits a complete pack index.
-- **2026-12-11 12:09 MST** · me · `h-ca078c` — Rechecked existing #1546 landmark implementation and reopened for runtime verification **Next:** Generate both MES landmarks in a game, inspect chest loot and read the shrine lectern; close #1546 once verified.
-- **2026-12-11 12:08 MST** · codex-mcp-client · `h-6b5d66` — Reconciled stale pyrium gear role note; prior #1371 changes already landed. **Next:** Resolve stale generated progression outputs and datapack audit conflicts, then rerun checks for #1371.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-11 12:37 MST** · me · `h-a4a413` — Rechecked MineTorio boss trophy integration and recorded verification limits (#1529) **Next:** Run game-slot verification of both drops, recipe-viewer visibility and brewing; resolve shared progression audit failures separately.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
