@@ -44,9 +44,9 @@ are soft gates (the material's ring), never unlock flags.
 | Piece | Call | Why |
 | --- | --- | --- |
 | Eight weapons | **Keep as prefabs** (#1454) | Each has a verb no free Tinkers build has. Built on the assembly bench from plans; the skill set is the born trait; Celestisynth's model is the look (`Looks.wornAs`); grade, repair and modifiers like any Tinkers gear |
-| Celestial core | Keep | The skill heart every prefab plan takes: amethyst around a crater material |
-| Supernal netherite ingot | Keep | The one celestial blade metal, alloyed at the foundry (netherite, ghast tear, celestial core) instead of a smithing template |
-| Celestial netherite ingot | Merge into supernal netherite | A second netherite with no verb of its own |
+| Celestial core | Keep | The skill heart every prefab plan takes: amethyst around a crater material (solar crystal, lunar stone, zephyr deposit or wintereis; `#celestisynth:celestial_core_bases`, #3365) |
+| Supernal netherite ingot | Keep | The one celestial blade metal: 90 mB of molten netherite cast over a ghast tear at the casting table (#3365), not a smithing template. No core in the ingot: every weapon's plan already takes one |
+| Celestial netherite ingot | Merge into supernal netherite | A second netherite with no verb of its own (absent from the 1.21 port, so nothing to merge) |
 | Crater materials, wintereis, zephyr, crimson piece, starstruck scrap and feather, eyebomination | Keep | Each is one weapon's key, found at its act's place |
 | Starlit Factory, Celestial Workbench | Cut, `replaced_by` the assembly bench | One mod per job; a fuel menu with no in-world verb |
 | Solar crystal and lunar stone armour | Cut, `replaced_by` Tinkers plate armour | Lunar stone is a damage-reduction chance (a number); the solar flame burst is fiery-on-armour |

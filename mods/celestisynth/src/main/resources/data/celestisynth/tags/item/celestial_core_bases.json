@@ -1,7 +1,9 @@
 {
+  "replace": true,
   "values": [
-    "minecraft:heart_of_the_sea",
-    "minecraft:nether_star",
-    "minecraft:end_crystal"
+    "celestisynth:solar_crystal",
+    "celestisynth:lunar_stone",
+    "celestisynth:zephyr_deposit",
+    "celestisynth:wintereis"
   ]
 }

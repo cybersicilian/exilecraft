@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestisynth"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "minecraft:ghast_tear"
+  },
+  "cast_consumed": true,
+  "cooling_time": 80,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_netherite"
+  },
+  "result": "celestisynth:supernal_netherite_ingot"
+}
