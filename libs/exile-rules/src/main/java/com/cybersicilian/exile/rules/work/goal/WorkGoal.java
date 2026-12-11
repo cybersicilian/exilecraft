@@ -34,6 +34,8 @@ public record WorkGoal(String id, String handler, String place, Set<String> trad
     public static final String STATION = "station", VISIT = "visit", TRADE = "trade";
     /** Walk the town's lamps and turn each to the hour (a lamplighter's round, #2758): no place, the town's own lamps. */
     public static final String LAMPS = "lamps";
+    /** Draw a yard cart on a town errand ({@code hand_cart}) or an inter-town delivery ({@code supply_cart}, #1859). */
+    public static final String CART = "cart";
     /** Millénaire's defaults: ten seconds stuck before a recovery, three blocks of reach. */
     public static final int STUCK_TICKS = 200;
     public static final double RANGE = 3.0;
@@ -63,10 +65,13 @@ public record WorkGoal(String id, String handler, String place, Set<String> trad
     /** What is wrong with it, for the loader's log; empty when it is sound. */
     public List<String> problems() {
         List<String> out = new ArrayList<>();
-        if (!handler.equals(STATION) && !handler.equals(VISIT) && !handler.equals(LAMPS) && districtKind().isEmpty()) {
+        if (!handler.equals(STATION) && !handler.equals(VISIT) && !handler.equals(LAMPS) && !handler.equals(CART)
+                && districtKind().isEmpty()) {
             out.add("unknown handler " + handler);
         }
-        if ((handler.equals(STATION) || handler.equals(VISIT)) && place.isBlank()) out.add(handler + " needs a place");
+        if ((handler.equals(STATION) || handler.equals(VISIT) || handler.equals(CART)) && place.isBlank()) {
+            out.add(handler + " needs a place");
+        }
         if (priority < 0 || priorityRandom < 0) out.add("negative priority");
         if (actionTicks < 0 || reoccurTicks < 0 || stuckTicks <= 0 || lingerTicks < 0) out.add("negative or zero timing");
         if (range <= 0) out.add("range must be positive");

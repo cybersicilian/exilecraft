@@ -140,7 +140,13 @@ public final class Survey {
         return clientSet;
     }
 
-    private static TagKey<Item> part(String name) {
+    /** Whether a player carries or wears any item matching {@code tag}, alone or fused into a combination (#2949). */
+    public static boolean carriesTag(Player player, TagKey<Item> tag) {
+        Predicate<ItemStack> any = s -> has(s, stack -> stack.is(tag));
+        return player.getInventory().hasAnyMatching(any) || worn.test(player, any);
+    }
+
+    static TagKey<Item> part(String name) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "survey/" + name));
     }
 
@@ -148,6 +154,7 @@ public final class Survey {
         ITEMS.register(modBus);
         SETTINGS.register(container, modBus);
         SurveySync.init(modBus);
+        InstrumentReadings.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 for (DeferredItem<Item> i : List.of(BRASS_COMPASS, SURVEY_CHAIN, SEXTANT, THEODOLITE, STAR_CHART)) e.accept(i.get());

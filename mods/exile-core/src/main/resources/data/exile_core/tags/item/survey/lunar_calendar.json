@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tide:lunar_calendar",
+      "required": false
+    },
+    {
+      "id": "tide:fish_finder",
+      "required": false
+    }
+  ]
+}

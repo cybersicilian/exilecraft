@@ -1,6 +1,10 @@
 {
   "values": [
     {"id": "tide:pocket_watch", "required": false},
-    {"id": "tide:depth_meter", "required": false}
+    {"id": "tide:depth_meter", "required": false},
+    {"id": "tide:fish_finder", "required": false},
+    {"id": "tide:climate_gauge", "required": false},
+    {"id": "tide:weather_radio", "required": false},
+    {"id": "tide:lunar_calendar", "required": false}
   ]
 }

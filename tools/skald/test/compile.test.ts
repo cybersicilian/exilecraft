@@ -173,6 +173,39 @@ describe("dialogue tags (#2121)", () => {
   });
 });
 
+describe("exile.realm vocabulary (#2391)", () => {
+  const rulesDir = new URL("../../../libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/story/", import.meta.url);
+  const enumNames = async (file: string, header: RegExp): Promise<string[]> => {
+    const src = (await Bun.file(new URL(file, rulesDir)).text())
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\/\/.*/g, "");
+    const m = src.match(header);
+    if (!m?.[1]) throw new Error(`could not parse enum in ${file}`);
+    const body = m[1].split(";")[0] ?? "";
+    return body.replace(/\([^)]*\)/g, "").split(",").map((s) => s.trim()).filter((s) => /^[A-Z][A-Z0-9_]*$/.test(s));
+  };
+
+  test("verbs, deeds, tones and tenors match the Java enums in libs/exile-rules", async () => {
+    const verbs = (await enumNames("Verb.java", /enum Verb\s*\{([\s\S]*?)\}/)).map((v) => v.toLowerCase());
+    const deeds = await enumNames("Deed.java", /enum Kind\s*\{([\s\S]*?)\}/);
+    const moods = (await enumNames("Mood.java", /enum Mood\s*\{([\s\S]*?)\}/)).map((m) => m.toLowerCase());
+    const tenors = (await enumNames("Tenor.java", /enum Tenor\s*\{([\s\S]*?)\}/)).map((t) => t.toLowerCase());
+    expect([...(realm.verbs ?? [])].sort()).toEqual([...verbs].sort());
+    expect([...(realm.deeds ?? [])].sort()).toEqual([...deeds].sort());
+    expect([...(realm.tones ?? [])].sort()).toEqual([...moods].sort());
+    expect([...(realm.tenors ?? [])].sort()).toEqual([...tenors].sort());
+    expect(realm.deeds).toContain("DEAD_LAID");
+    expect(realm.deeds).toContain("SITE_PLUNDERED");
+  });
+
+  test("rejects unknown verbs, deeds, events and role sources in delve scripts", () => {
+    expect(errors(delve.replace("goal talk dead", "goal dance dead"))).toEqual(["25: unknown goal verb `dance`"]);
+    expect(errors(delve.replace("deed DEAD_LAID dead place", "deed DEAD_FORGOTTEN dead place"))).toEqual(["26: unknown deed `DEAD_FORGOTTEN`"]);
+    expect(errors(delve.replace("on delve.entered", "on delve.vanished"))).toEqual(["4: unknown event `delve.vanished` in quest `restless_dead`"]);
+    expect(errors(delve.replace("role dead    delve.risen", "role dead    delve.ghost"))).toEqual(["4: unknown role source `delve.ghost` for role `dead`"]);
+  });
+});
+
 describe("the Curve module's guard", () => {
   test("rejects a value outside its types", () => {
     const bad = { $: "Fact", id: -1 } as unknown as Parameters<(typeof curve)["ir:eval"]>[0];

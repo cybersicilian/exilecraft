@@ -88,7 +88,10 @@ public final class ExileCore {
         com.cybersicilian.exile_core.forms.Forms.init(modBus);   // werewolf, vampire, lich and their trees
         com.cybersicilian.exile_core.agility.Agility.init(modBus, container);
         com.cybersicilian.exile_core.survey.Survey.init(modBus, container);
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.survey.MovementAndSicknessGameTest.class));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
+            e.register(com.cybersicilian.exile_core.survey.MovementAndSicknessGameTest.class);
+            e.register(com.cybersicilian.exile_core.survey.InstrumentReadingsGameTest.class);
+        });
         com.cybersicilian.exile_core.implant.ImplantInit.init(modBus, container);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.skills.Bravery.init(modBus);   // steadies the view in a fight

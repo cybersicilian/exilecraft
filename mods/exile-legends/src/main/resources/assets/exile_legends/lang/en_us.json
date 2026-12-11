@@ -627,5 +627,13 @@
   "exile_legends.bestiary.magpie.lore": "A hooded grave-robber drawn by the sound of a Haunt Lantern. It slips into a rekindled delve ahead of the living, pockets the hoard key, and runs for the threshold before anyone can corner it.",
   "exile_legends.bestiary.magpie.behaviour": "Flees players toward the threshold and slips through thin walls if cornered. Cut it down before it escapes to claim its act-band gear; if it reaches the doorway, the run's hoard is gone.",
   "exile_legends.bestiary.former_self.lore": "What the cryopod left behind when an earlier Iteration fell. Rekindled delves remember who walked their halls and stand your own dead copies back up in the arms they last wore.",
-  "exile_legends.bestiary.former_self.behaviour": "Fights in a copy of the gear you last died in. Its arms and armour vanish when it falls and drop nothing of their own; beat it with what you have learned since."
+  "exile_legends.bestiary.former_self.behaviour": "Fights in a copy of the gear you last died in. Its arms and armour vanish when it falls and drop nothing of their own; beat it with what you have learned since.",
+  "exile_legends.delve.scar.scene": "%s — %s.",
+  "exile_legends.delve.story.told": "%s — %s.",
+  "exile_legends.delve.risen.wrath.uneasy": "%s stirs beside the stone, restless since %s.",
+  "exile_legends.delve.risen.wrath.restless": "%s rises from the earth, unreconciled to %s.",
+  "exile_legends.delve.risen.wrath.vengeful": "%s rises in wrath, crying out over %s.",
+  "exile_legends.delve.risen.kinship": "%s halts a pace off, knowing one of the faithful or undying. Kneel and speak to lay the dead to rest.",
+  "exile_legends.delve.quest.laid": "%s lies still at last. The dead of %s are laid to rest.",
+  "exile_legends.delve.quest.plundered": "%s has been cleared by the sword, and its hoard claimed."
 }

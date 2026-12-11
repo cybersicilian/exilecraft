@@ -9,16 +9,21 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /**
- * Server to client (#2440): the town layer of the post's strategy bar. Its work stations, each with the hand working it
- * (an entity id, -1 for none) and how it stands; its typed rooms with their floors' boxes and the free bedrooms; and
- * the figures the bar shows: people against beds, mood, the tier and what the next one lacks. Sent with the defence
- * readout, every 40 ticks while a view is open.
+ * Server to client (#2440, #753): the town layer and town page of the post's strategy bar. Its work stations, each with
+ * the hand working it (an entity id, -1 for none) and how it stands; its typed rooms with their floors' boxes and the
+ * free bedrooms; its figures (people against beds, mood, safety, treasury, tier and what the next one lacks); and its
+ * production chain readout (made, used, stock, makers, open trade). Sent on open and every 40 ticks while a view is open.
  */
-public record TownView(List<Station> stations, List<Room> rooms, Figures figures) implements CustomPacketPayload {
+public record TownView(List<Station> stations, List<Room> rooms, Figures figures, List<Good> goods)
+        implements CustomPacketPayload {
     public static final Type<TownView> TYPE = new Type<>(ExileCommand.id("town_view"));
-    public static final TownView NONE = new TownView(List.of(), List.of(), Figures.NONE);
+    public static final TownView NONE = new TownView(List.of(), List.of(), Figures.NONE, List.of());
     static final int MAX = 128;
     public static final StreamCodec<FriendlyByteBuf, TownView> CODEC = StreamCodec.of(TownView::write, TownView::read);
+
+    public TownView(List<Station> stations, List<Room> rooms, Figures figures) {
+        this(stations, rooms, figures, List.of());
+    }
 
     /** How a station stands: worked, its hand short of inputs, or nobody at it. */
     public enum State { WORKED, SHORT, IDLE }
@@ -28,12 +33,23 @@ public record TownView(List<Station> stations, List<Room> rooms, Figures figures
     /** A typed room ({@code type} is Commons' room id) and whether it is a bedroom nobody sleeps in. */
     public record Room(String type, BlockPos min, BlockPos max, boolean freeBed) {}
 
+    /** One row of the goods chain readout (rates in tenths of a unit per day, #753). */
+    public record Good(String id, int madeTenths, int usedTenths, int stock, int makers, String openTrade) {
+        public int netTenths() { return madeTenths - usedTenths; }
+    }
+
     /**
-     * People and free bedrooms, mood (0 to 100, -1 unknown), the tier's id, the next tier's id ("" at the top) and what
-     * it lacks: {@code short} more people, and the features (mill, smithy) still to build.
+     * People and free bedrooms, mood (0 to 100, -1 unknown), safety (0 to 100, -1 unknown), treasury in copper,
+     * the tier's id, the next tier's id ("" at the top) and what it lacks: {@code lacksPeople} more people, and the
+     * features (mill, smithy) still to build.
      */
-    public record Figures(int people, int freeBeds, int mood, String tier, String next, int lacksPeople, List<String> lacks) {
-        public static final Figures NONE = new Figures(0, 0, -1, "", "", 0, List.of());
+    public record Figures(int people, int freeBeds, int mood, int safety, long treasury, String tier, String next,
+                          int lacksPeople, List<String> lacks) {
+        public static final Figures NONE = new Figures(0, 0, -1, -1, 0L, "", "", 0, List.of());
+
+        public Figures(int people, int freeBeds, int mood, String tier, String next, int lacksPeople, List<String> lacks) {
+            this(people, freeBeds, mood, -1, 0L, tier, next, lacksPeople, lacks);
+        }
     }
 
     @Override
@@ -61,11 +77,23 @@ public record TownView(List<Station> stations, List<Room> rooms, Figures figures
         b.writeVarInt(f.people());
         b.writeVarInt(f.freeBeds());
         b.writeVarInt(f.mood() + 1);
+        b.writeVarInt(f.safety() + 1);
+        b.writeVarLong(f.treasury());
         b.writeUtf(f.tier(), 32);
         b.writeUtf(f.next(), 32);
         b.writeVarInt(f.lacksPeople());
         b.writeVarInt(Math.min(8, f.lacks().size()));
         for (String l : f.lacks().subList(0, Math.min(8, f.lacks().size()))) b.writeUtf(l, 32);
+        List<Good> g = v.goods.subList(0, Math.min(MAX, v.goods.size()));
+        b.writeVarInt(g.size());
+        for (Good good : g) {
+            b.writeUtf(good.id(), 48);
+            b.writeVarInt(good.madeTenths());
+            b.writeVarInt(good.usedTenths());
+            b.writeVarInt(good.stock());
+            b.writeVarInt(good.makers());
+            b.writeUtf(good.openTrade(), 32);
+        }
     }
 
     private static TownView read(FriendlyByteBuf b) {
@@ -75,13 +103,21 @@ public record TownView(List<Station> stations, List<Room> rooms, Figures figures
         n = cap(b.readVarInt(), MAX);
         List<Room> rooms = new ArrayList<>(n);
         for (int i = 0; i < n; i++) rooms.add(new Room(b.readUtf(32), b.readBlockPos(), b.readBlockPos(), b.readBoolean()));
-        int people = b.readVarInt(), free = b.readVarInt(), mood = b.readVarInt() - 1;
+        int people = b.readVarInt(), free = b.readVarInt(), mood = b.readVarInt() - 1, safety = b.readVarInt() - 1;
+        long treasury = b.readVarLong();
         String tier = b.readUtf(32), next = b.readUtf(32);
         int lacksPeople = b.readVarInt();
         n = cap(b.readVarInt(), 8);
         List<String> lacks = new ArrayList<>(n);
         for (int i = 0; i < n; i++) lacks.add(b.readUtf(32));
-        return new TownView(List.copyOf(stations), List.copyOf(rooms), new Figures(people, free, mood, tier, next, lacksPeople, List.copyOf(lacks)));
+        n = cap(b.readVarInt(), MAX);
+        List<Good> goods = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            goods.add(new Good(b.readUtf(48), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(32)));
+        }
+        return new TownView(List.copyOf(stations), List.copyOf(rooms),
+                new Figures(people, free, mood, safety, treasury, tier, next, lacksPeople, List.copyOf(lacks)),
+                List.copyOf(goods));
     }
 
     private static int cap(int n, int max) {

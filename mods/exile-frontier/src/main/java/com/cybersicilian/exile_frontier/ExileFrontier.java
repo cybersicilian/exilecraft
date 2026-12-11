@@ -82,6 +82,7 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.reach.LongNoonGameTest.class); // Long Noon Reach (#3300)
             e.register(com.cybersicilian.exile_frontier.reach.GlassmeltGameTest.class); // Glassmelt Reach (#3301)
             e.register(com.cybersicilian.exile_frontier.reach.StillworkGameTest.class); // Stillwork Reach (#3302)
+            e.register(com.cybersicilian.exile_frontier.reach.BrokenWorldGameTest.class); // Act 10 broken world (#2379)
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);

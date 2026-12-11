@@ -23,6 +23,16 @@ public record HudGlyph(int[] rows) {
     public static final HudGlyph NEEDLE = of("..#..", ".###.", "..#..", "..#..", ".#.#.");   // a compass needle, north up
     public static final HudGlyph DIAL = of(".###.", "#.#.#", "#.###", "#...#", ".###.");     // a watch face, two hands
     public static final HudGlyph SOUNDING = of("#####", "..#..", "..#..", ".###.", "..#..");  // a plumb line under the surface
+    // Second-wave carried instruments (survey/client/InstrumentGauges, #2949).
+    public static final HudGlyph FISH = of("..##.", "#.###", "#####", "#.###", "..##.");     // a fish, tail left
+    public static final HudGlyph THERMOMETER = of("..#..", "..#..", "..#..", ".###.", ".###."); // a glass tube and bulb
+    public static final HudGlyph WEATHER = of("..#..", ".###.", "#####", ".#.#.", "#.#.#");  // cloud and falling drops
+    public static final HudGlyph MOON = of("..###", ".##..", "##...", ".##..", "..###");     // a crescent moon
+    public static final HudGlyph STOPWATCH = of(".###.", "..#..", ".###.", "#.#.#", ".###."); // crown over a dial
+    public static final HudGlyph ORE_VEIN = of("..#..", ".#.#.", "#.#.#", ".#.#.", "..#.."); // a faceted vein crystal
+    public static final HudGlyph STRIKE = of("....#", "...#.", "..#..", ".##..", "#..#.");   // a sword stroke
+    public static final HudGlyph LENS = of(".###.", "#...#", "#...#", ".###.", "....#");     // a naturalist's glass
+    public static final HudGlyph TALLY = of("#.#.#", "#.#.#", "#####", "#.#.#", "#.#.#");    // tally strokes, crossed
     // Controls on the inventory (ui/client/KitButton).
     public static final HudGlyph SORT = of("#####", ".....", "###..", ".....", "#....");     // rows, longest first
     public static final HudGlyph EMPTY_GRID = of("#.#.#", ".....", "#.#.#", "..#..", ".###.");   // cells, then down

@@ -115,7 +115,8 @@
     "minetorio.CircuitWireAnchorMixin",
     "curios.PredicateKeyCacheMixin",
     "alexsmobs.NoPupfishSearchMixin",
-    "critters.GrapplingHookSilkMixin"
+    "critters.GrapplingHookSilkMixin",
+    "terracurio.InfoHudOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tide:weather_radio",
+      "required": false
+    },
+    {
+      "id": "tide:fish_finder",
+      "required": false
+    }
+  ]
+}

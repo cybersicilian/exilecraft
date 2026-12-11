@@ -53,7 +53,8 @@ public final class TownReadout {
         }
         Optional<CommonsTownView.Part> commons = ModList.get().isLoaded("exile_commons") ? CommonsTownView.of(level, post) : Optional.empty();
         return new TownView(List.copyOf(stations), commons.map(CommonsTownView.Part::rooms).orElse(List.of()),
-                commons.map(CommonsTownView.Part::figures).orElse(TownView.Figures.NONE));
+                commons.map(CommonsTownView.Part::figures).orElse(TownView.Figures.NONE),
+                commons.map(CommonsTownView.Part::goods).orElse(List.of()));
     }
 
     private static List<BlockPos> stations(ServerLevel level, BlockPos post, int reach) {

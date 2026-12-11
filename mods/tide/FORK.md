@@ -142,10 +142,11 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     an angler it says yes to learns what bit, as the echo rod shows it (`TideFishingHook`). Exile Core sends both from
     alchemy's wrecker's and sounding draughts (#86).
 
-18. **Readings drawn elsewhere.** `FishingInfoOverlay` leaves out the plain text line of any informational item
-    tagged `#tide:gauged`. Exile Core fills the tag (the pocket watch and depth meter, #1174) and draws those readings
-    as rows of its HUD plate whenever one is carried anywhere, so they are not shown twice. A reading with more to say
-    than the row (not plain text: the depth meter's hazard band, change 12) keeps its line.
+18. **Readings drawn elsewhere.** `FishingInfoOverlay` leaves out the text line of any informational item tagged
+    `#tide:gauged`. Exile Core fills the tag (pocket watch and depth meter, #1174; fish finder, climate gauge, weather
+    radio and lunar calendar, #2949) and draws those readings as rows of its HUD plate whenever one is carried
+    anywhere, so they are not shown twice. The depth meter's hazard band warning (`item.tide.depth_meter.band`, change
+    12) keeps its line.
 
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,

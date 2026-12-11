@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tide:climate_gauge",
+      "required": false
+    },
+    {
+      "id": "tide:fish_finder",
+      "required": false
+    }
+  ]
+}

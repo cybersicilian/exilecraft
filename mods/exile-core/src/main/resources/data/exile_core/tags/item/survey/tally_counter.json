@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "terra_curio:tally_counter",
+      "required": false
+    }
+  ]
+}

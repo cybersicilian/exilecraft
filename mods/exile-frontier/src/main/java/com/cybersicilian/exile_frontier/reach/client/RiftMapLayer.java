@@ -34,6 +34,7 @@ public final class RiftMapLayer implements MapLayers.Layer {
     static void setup(FMLClientSetupEvent e) {
         e.enqueueWork(() -> {
             RiftFindsNet.onShown = s -> held = List.copyOf(s.rifts());
+            RiftFindsNet.onSky = s -> BrokenSkyRenderer.setBroken(s.broken());
             MapLayers.register(new RiftMapLayer());
             RiftDetune.install();
         });

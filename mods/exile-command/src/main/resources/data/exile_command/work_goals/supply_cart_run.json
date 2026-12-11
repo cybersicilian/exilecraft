@@ -1,0 +1,11 @@
+{
+  "handler": "cart",
+  "place": "supply_cart",
+  "trades": ["merchant", "builder", "farmer", "smith"],
+  "priority": 20,
+  "priority_random": 15,
+  "reoccur_ticks": 3600,
+  "linger_ticks": 100,
+  "max_in_town": 1,
+  "icon": "minecraft:barrel"
+}

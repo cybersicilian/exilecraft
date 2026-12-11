@@ -3,6 +3,10 @@
     {
       "id": "tide:depth_meter",
       "required": false
+    },
+    {
+      "id": "tide:fish_finder",
+      "required": false
     }
   ]
 }

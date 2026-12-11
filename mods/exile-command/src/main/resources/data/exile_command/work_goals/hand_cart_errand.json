@@ -1,0 +1,11 @@
+{
+  "handler": "cart",
+  "place": "hand_cart",
+  "trades": ["builder", "cook", "smith", "mechanic", "merchant", "scribe"],
+  "priority": 25,
+  "priority_random": 20,
+  "reoccur_ticks": 1800,
+  "linger_ticks": 80,
+  "max_in_town": 2,
+  "icon": "minecraft:chest"
+}
