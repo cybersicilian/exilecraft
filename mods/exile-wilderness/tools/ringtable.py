@@ -108,8 +108,11 @@ def column(name, layers, count):
 
 def flowers(name, provider, tries, count):
     feature = {"feature": {"type": "minecraft:simple_block", "config": {"to_place": provider}},
-               "placement": [{"type": "minecraft:block_predicate_filter",
-                              "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}}]}
+               # Solid ground under each plant: y_spread lets a try land in the air above a slope, and modded
+               # plants with a lenient canSurvive (Alpine Whispers' hoarfrost grass) were left floating there.
+               "placement": [{"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of", "predicates": [
+                   {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+                   {"type": "minecraft:solid", "offset": [0, -1, 0]}]}}]}
     w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:random_patch", "config": {
         "tries": tries, "xz_spread": 7, "y_spread": 3, "feature": feature}})
     return scatter(name, i(name), count)

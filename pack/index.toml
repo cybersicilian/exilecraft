@@ -6,7 +6,7 @@ hash = "66e3e35633ef6ad69c572876519ea8c34d0f59584bcaeafa63cd66e09b542940"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "081ab8b53064108300a0dba280c4e5ad4b5b71252f081ae0f56812b706240143"
+hash = "88ffde4e1963e01fc2988782f23d19ba703c79c46ca714344146e998b2c71fd1"
 
 [[files]]
 file = "config/Weather2/Misc.toml"
@@ -70,7 +70,7 @@ hash = "4187cef00da71d49b1a0afe9077635fba11dfc7f353d43e062d41e23d21c91a2"
 
 [[files]]
 file = "config/almostunified/placeholders.json"
-hash = "09da7b86adf5173e12eabb2abc811cb8a1062a1ec5f5a40af5e7ab65b2867ae0"
+hash = "511d6888b824498225da58f2f42d4096aabc8f27d1acf00f5ea96ad4cd6bdf70"
 
 [[files]]
 file = "config/almostunified/startup.json"
@@ -174,7 +174,7 @@ hash = "5cc3101b9f2ff8c701c8bc34d1ba8acb8d8df6ba7fa69e0df9196e96a9ce15bc"
 
 [[files]]
 file = "config/avaritia/integration/load_rules.json"
-hash = "1368bef7c9450ea9cd021fd4c646a67bcab0dd671fd187cdee832f1c84f68ca5"
+hash = "7e83e1475be114c83f12e57362c66add478767eb0a03a55d2bea3457199ca381"
 
 [[files]]
 file = "config/betteradvancements-client.toml"
@@ -330,7 +330,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "f49fa80ca8da90937b7eb4e882a745ff97ef92a6b100b2d97431538b2940987c"
+hash = "dc24d2f60dd7ba6bfdd3497710b94de65f2a0e4b6a3575bdedcd54b594e2d14f"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -765,6 +765,10 @@ file = "config/vinery-common.toml"
 hash = "8a1870c036b9039ff713a929186f60d0fc2b7092463a1424e8d160dcef3d77a4"
 
 [[files]]
+file = "config/voicechat/voicechat-client.properties"
+hash = "35cd6adcdf3a8c23caa870a8bd62c084e68684d56f988b8007f884e8f13ccd7e"
+
+[[files]]
 file = "config/voltaic-common.toml"
 hash = "a0a8068849159bc4d482e91febd42398d651fa0687de8b8deffcc2e71df9f307"
 
@@ -1091,6 +1095,11 @@ metafile = true
 [[files]]
 file = "mods/burnt-basic.pw.toml"
 hash = "a8621a014d410e07a69a99e2a27570c0f48438cd7c6c5a0d666134f4fbea8b4f"
+metafile = true
+
+[[files]]
+file = "mods/burnt-dynamic-trees.pw.toml"
+hash = "042ac43e56dab0113eb2dbec72af662c0bd6b26843edaeff39a70ab54f4300c4"
 metafile = true
 
 [[files]]

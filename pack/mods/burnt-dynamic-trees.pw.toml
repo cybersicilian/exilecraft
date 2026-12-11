@@ -1,0 +1,13 @@
+name = "Burnt Dynamic Trees"
+filename = "burnt_dt-neoforge-1.21.1-1.2.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/tD9V4CqO/versions/83v5N5UW/burnt_dt-neoforge-1.21.1-1.2.7.jar"
+hash-format = "sha512"
+hash = "2c518ef239f8fa6c837279aafa20c9b00a4776688536757fbc6c07202f97dceb3f066e105a83bf31c2123660ef32820d6010888b32a7a6085e3fdb06ffa9b612"
+
+[update]
+[update.modrinth]
+mod-id = "tD9V4CqO"
+version = "83v5N5UW"

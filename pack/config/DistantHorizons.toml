@@ -14,9 +14,10 @@
 # Login chat (Ian, 2026-12-10: "so many messages on login!"): the mod-compatibility notice (Alex's Caves) and the
 # G1 notice are off. The pack picks G1 on purpose under the 8 GB cap, and Alex's Caves only changes fog inside its
 # cave biomes, where DH has nothing to draw. Both still go to the log. Generic rendering (DH's own clouds and
-# far beacon beams) is on, as DH ships it, and set here so an instance that had it off comes back: Exile Lantern
-# now has the dh_generic program it needs. Without it Iris handed DH a null program and DH shut its whole renderer
-# down with a NullPointerException.
+# far beacon beams) is OFF: DH 3.4.1 says "Generic rendering not supported by Mac", builds no shader program, and
+# then calls bind() on the null program, so the whole DH renderer shut down with a NullPointerException on the
+# first frame and the far terrain fell back to vanilla (Ian, 2026-12-11 playtest). Exile Lantern's dh_generic
+# program cannot help on a Mac. DH's clouds were already off (#3153).
 # Vertical quality MEDIUM, DH's default (Ian, 2026-12-11: torn shards floating in the sky). At LOW a column keeps too
 # few height segments for the minor floating islands, so far islands came apart into slabs and spikes and dragged
 # curtains under them (#3153 item 2). Horizontal quality stays LOW. Its heap share is still to be measured against
@@ -49,7 +50,7 @@
 		[client.advanced.graphics]
 
 			[client.advanced.graphics.genericRendering]
-				enableGenericRendering = true
+				enableGenericRendering = false
 				enableCloudRendering = false
 
 			[client.advanced.graphics.quality]
