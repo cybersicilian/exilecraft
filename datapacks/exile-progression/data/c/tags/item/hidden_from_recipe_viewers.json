@@ -23186,6 +23186,10 @@
       "required": false
     },
     {
+      "id": "exile_scp:gem_crab_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_scp:pest_spawn_egg",
       "required": false
     },

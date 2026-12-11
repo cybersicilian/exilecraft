@@ -3,6 +3,8 @@ package com.cybersicilian.exile_scp;
 import com.cybersicilian.exile_scp.carbuncle.CarbuncleEntity;
 import com.cybersicilian.exile_scp.composer.ComposerEntity;
 import com.cybersicilian.exile_scp.composer.ComposerRules;
+import com.cybersicilian.exile_scp.gemcrab.GemCrabEntity;
+import com.cybersicilian.exile_scp.gemcrab.GemCrabRules;
 import com.cybersicilian.exile_scp.leech.LeechRules;
 import com.cybersicilian.exile_scp.leech.PowerLeechEntity;
 import com.cybersicilian.exile_scp.pest.PestEntity;
@@ -80,6 +82,13 @@ public final class ScpRegistry {
     public static final DeferredItem<Item> POWER_LEECH_SPAWN_EGG = ITEMS.register("power_leech_spawn_egg",
             () -> new DeferredSpawnEggItem(POWER_LEECH, 0x1E2433, 0x7FE3F0, new Item.Properties()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<GemCrabEntity>> GEM_CRAB = ENTITIES.register("gem_crab",
+            () -> EntityType.Builder.<GemCrabEntity>of(GemCrabEntity::new, MobCategory.MONSTER)
+                    .sized(GemCrabRules.WIDTH, GemCrabRules.HEIGHT).eyeHeight(0.35F).clientTrackingRange(8)
+                    .build(ExileScp.MOD_ID + ":gem_crab"));
+    public static final DeferredItem<Item> GEM_CRAB_SPAWN_EGG = ITEMS.register("gem_crab_spawn_egg",
+            () -> new DeferredSpawnEggItem(GEM_CRAB, 0x3B4A52, 0xB8E6F0, new Item.Properties()));
+
     /** A breach into the Quiet: found, never crafted; unbreakable like a portal frame. */
     public static final DeferredBlock<BreachBlock> BREACH = BLOCKS.registerBlock("breach", BreachBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noCollission()
@@ -99,6 +108,7 @@ public final class ScpRegistry {
             e.put(COMPOSER.get(), ComposerEntity.createAttributes().build());
             e.put(PEST.get(), PestEntity.createAttributes().build());
             e.put(POWER_LEECH.get(), PowerLeechEntity.createAttributes().build());
+            e.put(GEM_CRAB.get(), GemCrabEntity.createAttributes().build());
         });
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(CARBUNCLE.get(),
                 SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CarbuncleEntity::checkSpawn,
@@ -112,12 +122,16 @@ public final class ScpRegistry {
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(POWER_LEECH.get(),
                 SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PowerLeechEntity::checkSpawn,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(GEM_CRAB.get(),
+                SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, GemCrabEntity::checkSpawn,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
                 e.accept(CARBUNCLE_SPAWN_EGG.get());
                 e.accept(COMPOSER_SPAWN_EGG.get());
                 e.accept(PEST_SPAWN_EGG.get());
                 e.accept(POWER_LEECH_SPAWN_EGG.get());
+                e.accept(GEM_CRAB_SPAWN_EGG.get());
             }
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(PORCELAIN_SHARD.get());

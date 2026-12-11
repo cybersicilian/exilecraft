@@ -2984,6 +2984,21 @@ In-world checks: #1055.
 - **Clean Gut's yield (#819):** "fish meal and oil" is bone meal (the pack's fertiliser stands for fish meal; no mod in the pack makes fish meal) and Wilder Nature's fish oil, one each per fish, from the item tag `#exile_core:fishing/gut_yield`, so the yield is data. Junk and crates are not gutted.
 - **Sea Legs and Wreck Diver (#820):** without Sea Legs a line cast from a boat under way (over 0.05 blocks a tick, measured between checks since a rowed boat moves on the client) snaps, any rod; a boat at rest is fine. Wreck Diver's "crates from shipwreck tables" is one roll of the shipwreck tables (supply 3 : treasure 1, `exile_core:gameplay/fishing/wreck_diver`) given with each crate a diver pulls, beside the crate's own loot; the shipwreck tables already carry the pack's loot rules. Cold Water ("fish through ice", Tide's permafrost hook, #1063): since #349 tackle clips onto the Tinkers rod by hand, so the permafrost hook clips on only for an angler with the node (`exile/perk_uses/tide.json`, `"on": "stack"`); without it nothing happens and a puff of smoke says why. The angling table and Tide's own rods are cut, so clipping by hand is the only way on.
 
+## Exile: SCP's gem crab (11 Dec 2026)
+
+- **The gem crab's one verb is the hold (#1060).** Abiotic Factor's gem crab is "a pool catch cleaned for a rough
+  gem"; ours is the horror version of that catch. It lies on the floor of a dark, still pool (water out of the sky's
+  sight, below y 50) with its gem crust showing, and clamps whatever wades within 2 blocks: dragged down and pinched
+  every second until it drowns or the crab is struck. Ashore it can't clamp anything, so the safe way to take one is a
+  fishing rod (vanilla's hook pulls any entity): reel it out and clean it there. No new item, no new fishing code.
+- **Its gem is rock crystal; the opaline form carries rough opal.** The plain crab drops Exile Core's quartz point
+  (rock crystal's rough, already found in any stone), so it adds no early source of a gated gem. Opal's own home is
+  the Stonewood Barrens (Act 7); a crab spawned there takes the `opaline` mutation (*opalescens*, gem crabs only, no
+  rule change) and also drops rough opal, through the mutation's `extra_loot`. That is Abiotic Factor's opal crab,
+  inside opal's existing gate. Both loot tables load only with Exile Core present, since Core owns the items.
+- **Distinct from the gem critters (#1514):** those are cave critters that grow their home's gem and live in a
+  terrarium; the gem crab stays a hostile specimen.
+
 ## Data lane issue sweep (30 Nov 2026)
 
 - **One melon juice fluid: ours (#1053).** `exile_core:melon_juice` stays the beverage table's fluid. Delightful

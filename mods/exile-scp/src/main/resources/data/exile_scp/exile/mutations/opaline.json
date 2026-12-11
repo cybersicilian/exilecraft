@@ -1,0 +1,12 @@
+{
+  "_comment": "From the pools of opal country: silica in the water has opalised its crust, so it is cleaned for rough opal beside its rock crystal. Gem crabs only (#1060). Appears in the Stonewood Barrens, opal's home; no rule change, its difference is the crust.",
+  "epithet": "opalescens",
+  "rules": [],
+  "biomes": [
+    "exile_wilderness:stonewood_barrens"
+  ],
+  "specimens": [
+    "exile_scp:gem_crab"
+  ],
+  "extra_loot": "exile_scp:mutations/opaline"
+}

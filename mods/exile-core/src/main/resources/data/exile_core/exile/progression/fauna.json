@@ -2237,6 +2237,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_scp:gem_crab_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_scp:pest_spawn_egg",
       "act": 0,
       "change": "hide"

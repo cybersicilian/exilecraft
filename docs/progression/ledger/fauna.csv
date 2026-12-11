@@ -770,6 +770,7 @@ exile_scp,exile_scp:carbuncle_spawn_egg,Carbuncle Spawn Egg,item,0,Creative only
 exile_scp,exile_scp:composer_spawn_egg,Composer Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
 exile_scp,exile_scp:pest_spawn_egg,Pest Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682); the pest is EX-003 (#1056)
 exile_scp,exile_scp:power_leech_spawn_egg,Power Leech Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682); the power leech is EX-004 (#1057)
+exile_scp,exile_scp:gem_crab_spawn_egg,Gem Crab Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682); the gem crab is EX-005 (#1060)
 teallib,teallib:mannequin,Mannequin,item,0,No recipe: Teal Lib's (Spawn's library) test mannequin,,,,hide,none,,Mannequins' mannequin is the pack's (decor)
 alexsmobs,alexsmobs:fish_oil,Fish Oil,item,0,"A glass bottle and four blobfish, in the grid",,,,keep,none,,verb: fed to a bald eagle to tame it (#alexsmobs:bald_eagle_tameables)
 alexsmobs,alexsmobs:ancient_dart,Ancient Dart,item,3,Jungle temple chests and dispensers,,,,keep,none,,"verb: handed to a tamed capuchin monkey, which throws darts at what its owner strikes. Found in jungle temple chests and dispensers (Alex's Mobs' loot modifier)"
