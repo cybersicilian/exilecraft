@@ -56,7 +56,10 @@
     "exile_frontier:foundry_keeper/route_foundry",
     "exile_frontier:foundry_keeper/route_stair",
     "exile_frontier:foundry_keeper/route_call",
-    "exile_frontier:foundry_keeper/route_keeper"
+    "exile_frontier:foundry_keeper/route_keeper",
+    "exile_frontier:foundry_keeper/gleaning",
+    "exile_frontier:foundry_keeper/drowned_muster",
+    "exile_frontier:foundry_keeper/wreckers"
   ],
   "required": [
     "exile_frontier:foundry_keeper/frogport",

@@ -66,7 +66,8 @@
     "exile_frontier:slag_regent/route_kindled",
     "exile_frontier:slag_regent/route_regent",
     "exile_frontier:slag_regent/route_lens",
-    "exile_frontier:slag_regent/route_orrery"
+    "exile_frontier:slag_regent/route_orrery",
+    "exile_frontier:slag_regent/cinder_host"
   ],
   "required": [
     "exile_frontier:slag_regent/timetable",

@@ -59,7 +59,8 @@
     "exile_frontier:wither/route_sun",
     "exile_frontier:wither/route_court",
     "exile_frontier:wither/route_skulls",
-    "exile_frontier:wither/route_wither"
+    "exile_frontier:wither/route_wither",
+    "exile_frontier:wither/smog_night"
   ],
   "required": [
     "exile_frontier:wither/processor",

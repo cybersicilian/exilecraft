@@ -62,7 +62,8 @@
     "exile_frontier:above_the_sky/route_harrier",
     "exile_frontier:above_the_sky/route_crews",
     "exile_frontier:above_the_sky/route_lure",
-    "exile_frontier:above_the_sky/route_selenarch"
+    "exile_frontier:above_the_sky/route_selenarch",
+    "exile_frontier:above_the_sky/starwatch_wakes"
   ],
   "required": [
     "exile_frontier:above_the_sky/rocket",
