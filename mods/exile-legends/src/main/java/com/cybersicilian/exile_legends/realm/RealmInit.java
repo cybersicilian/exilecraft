@@ -29,7 +29,9 @@ public final class RealmInit {
         RealmRoads.init();    // a realm's towns joined by roads to its capitals (Ian, 2026-12-03)
         RealmCourts.init();   // the courts over each town, for the law's warrants (docs/crime/realm.md)
         RealmPages.init();    // the Ledger's Realm page (#2318)
+        RealmOrders.init();   // map-table folio & letter-reply realm orders (#2310)
         RealmMap.init(modBus);    // the realms' borders and seats on the atlas (#1420)
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(RealmOrdersGameTest.class));
         if (FMLEnvironment.dist == Dist.CLIENT) RealmMapLayer.register();
     }
 }

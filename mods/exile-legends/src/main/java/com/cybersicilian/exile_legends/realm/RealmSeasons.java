@@ -166,6 +166,7 @@ final class RealmSeasons {
             }
         }
         RealmBeastRaids.onSeason(server, s.turn());   // on-screen beast raids on player-near towns (#1694)
+        RealmLetters.onSeason(server, s);   // signed plot warnings & forged-claim letters (#2310)
         ExileLegends.LOG.info("A season of the realms turned ({}): {} events, {} told, {} hamlets to raise", s.turn(),
                 s.events().size(), lines.size(), data.hamlets().size());
     }
