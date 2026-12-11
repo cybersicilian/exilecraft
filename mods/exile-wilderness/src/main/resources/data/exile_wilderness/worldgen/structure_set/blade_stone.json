@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:blade_stone",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 72,
+    "separation": 24,
+    "salt": 1701405843,
+    "globe": "minecraft:overworld"
+  }
+}

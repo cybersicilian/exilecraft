@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_core:music.o13"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_core.biome.stormglass_erg"
+  },
+  "length_in_seconds": 180.0,
+  "comparator_output": 10
+}

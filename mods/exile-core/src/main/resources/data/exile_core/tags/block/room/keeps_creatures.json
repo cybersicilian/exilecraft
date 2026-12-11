@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "supplementaries:jar", "required": false },
+    { "id": "supplementaries:jar_tinted", "required": false },
+    { "id": "supplementaries:cage", "required": false },
+    { "id": "betterfishtanks:fish_tank_block", "required": false }
+  ]
+}

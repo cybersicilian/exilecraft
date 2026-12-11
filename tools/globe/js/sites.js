@@ -46,6 +46,7 @@ export const WAYSIDE = [
   { id: 'sheepfold', name: 'Sheepfold', band: 5400, spread: [36, 12], biomes: fams('meadow', 'plains', 'windswept_hills') },
   { id: 'relay_pylons', name: 'Relay pylons', band: 3000, spread: [40, 14], biomes: [...OPEN, ...fams('windswept_hills', 'jagged_peaks')] },
   { id: 'survey_post', name: 'Survey post', band: 3000, spread: [36, 12], biomes: OPEN },
+  { id: 'blade_stone', name: 'Blade in the stone', band: 3000, spread: [72, 24], biomes: OPEN },
   { id: 'tuning_tower', name: 'Tuning tower', from: 1200, band: 3000, spread: [44, 16], biomes: fams('plains', 'forest', 'taiga', 'meadow', 'windswept_hills', 'jagged_peaks') },
   { id: 'workshop_ruin', name: 'Workshop ruin', from: 2000, band: 5400, spread: [40, 14], biomes: [...OPEN, ...fams('badlands')] },
 ];

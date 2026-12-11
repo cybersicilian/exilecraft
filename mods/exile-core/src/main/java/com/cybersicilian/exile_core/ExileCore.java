@@ -102,6 +102,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.bossfight.BossFights.init(modBus);   // respawn waits and wipes in boss fights
         com.cybersicilian.exile_core.scene.Scenes.init(modBus);
         com.cybersicilian.exile_core.research.ResearchKits.init(modBus);   // one research kit per act, for Manifold's lab (#1145)
+        com.cybersicilian.exile_core.music.BiomeDiscs.init(modBus);   // biome music discs, recorded on a wax disc (#1181)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.Cinematics.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(container);

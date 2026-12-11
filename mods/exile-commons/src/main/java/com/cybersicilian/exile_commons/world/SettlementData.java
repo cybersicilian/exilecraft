@@ -45,6 +45,8 @@ public final class SettlementData extends SavedData {
         public final Map<String, Long> specialistReturnDay = new HashMap<>();
         /** Specialist wares sold today ("exile_frontier:peddler#0" to count), and the settlement day they count for. */
         public final Map<String, Integer> waresSold = new HashMap<>();
+        /** The world day something last happened in town, by key ("festival", "pet_arrived"), for whoever paces it. */
+        public final Map<String, Long> lastDay = new HashMap<>();
         public long waresDay;
         /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
         public String village = "";
@@ -70,6 +72,10 @@ public final class SettlementData extends SavedData {
         @javax.annotation.Nullable public BlockPos marketHall;
         /** A spot inside the town's tavern, as the last room survey found it, or null. */
         @javax.annotation.Nullable public BlockPos tavern;
+        /** A pet bed on the town's ground, as the last room survey found it, or null: where a stray comes to (#1181). */
+        @javax.annotation.Nullable public BlockPos petBed;
+        /** The town's pet, a stray that moved in ({@link TownPets}), or null. Saved. */
+        @javax.annotation.Nullable public UUID pet;
         /** The districts painted from the Command Post (#2442). */
         public final com.cybersicilian.exile.rules.district.Districts districts = new com.cybersicilian.exile.rules.district.Districts();
         /**
@@ -484,6 +490,12 @@ public final class SettlementData extends SavedData {
         CompoundTag returns = new CompoundTag();
         t.specialistReturnDay.forEach(returns::putLong);
         tag.put("specialistReturns", returns);
+        if (t.pet != null) tag.putUUID("pet", t.pet);
+        if (!t.lastDay.isEmpty()) {
+            CompoundTag last = new CompoundTag();
+            t.lastDay.forEach(last::putLong);
+            tag.put("lastDay", last);
+        }
         CompoundTag sold = new CompoundTag();
         t.waresSold.forEach(sold::putInt);
         tag.put("waresSold", sold);
@@ -584,6 +596,9 @@ public final class SettlementData extends SavedData {
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");
         for (String k : returns.getAllKeys()) t.specialistReturnDay.put(k, returns.getLong(k));
+        if (tag.hasUUID("pet")) t.pet = tag.getUUID("pet");
+        CompoundTag last = tag.getCompound("lastDay");
+        for (String k : last.getAllKeys()) t.lastDay.put(k, last.getLong(k));
         CompoundTag sold = tag.getCompound("waresSold");
         for (String k : sold.getAllKeys()) t.waresSold.put(k, sold.getInt(k));
         t.waresDay = tag.getLong("waresDay");

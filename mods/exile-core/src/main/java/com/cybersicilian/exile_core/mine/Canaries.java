@@ -2,11 +2,10 @@ package com.cybersicilian.exile_core.mine;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+import com.cybersicilian.exile_core.critters.KeptCreatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -69,21 +67,7 @@ public final class Canaries {
 
     /** True when any entity id saved anywhere in {@code tag} is a canary. */
     static boolean holds(CompoundTag tag) {
-        for (String key : tag.getAllKeys()) {
-            Tag t = tag.get(key);
-            if (t == null) continue;
-            if (key.equals("id") && t.getId() == Tag.TAG_STRING && isCanary(t.getAsString())) return true;
-            if (t instanceof CompoundTag c && holds(c)) return true;
-            if (t instanceof ListTag l) for (Tag e : l) if (e instanceof CompoundTag c && holds(c)) return true;
-        }
-        return false;
-    }
-
-    static boolean isCanary(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
-        if (rl == null) return false;
-        Optional<EntityType<?>> type = BuiltInRegistries.ENTITY_TYPE.getOptional(rl);
-        return type.isPresent() && type.get().is(DeepMine.CANARIES);
+        return KeptCreatures.find(tag, t -> t.is(DeepMine.CANARIES)).isPresent();
     }
 
     /** A song from each canary: called for good air only, so a working where they never sing is bad air. */

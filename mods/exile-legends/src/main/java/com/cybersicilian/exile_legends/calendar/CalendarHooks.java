@@ -24,7 +24,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * The feasts' verbs (docs/calendar.md, #1641). On Bellmorn, the year's first morning, every town's bell rings aloud at
  * its hall for whoever is in earshot, and a Chronicle line names the towns whose bells rang the year in, so the
  * Chronicle and the Archive read year by year (the line has no place (0, 0), as the Chronicle's other placeless lines
- * do). Starfall Night's sky is {@link StarfallNight}; Hearthwatch's muster is {@link Hearthwatch}.
+ * do). Starfall Night's sky is {@link StarfallNight}; Hearthwatch's muster is {@link Hearthwatch}; Harvest Home's
+ * festival is {@link HarvestHome}.
  */
 public final class CalendarHooks {
     /** Towns named one by one up to this many; past it, a count. */
@@ -44,6 +45,7 @@ public final class CalendarHooks {
 
     public static void init() {
         CalendarEvents.register(CalendarHooks::dayTurned);
+        HarvestHome.init();   // Harvest Home and the meeting bell's festival (#1181)
         NeoForge.EVENT_BUS.addListener(CalendarHooks::tick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> StarfallNight.left(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> {

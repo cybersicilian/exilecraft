@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The building features a tier or a link asks for ({@link Tier#features}: mill, smithy, train station, powered workshop;
- * {@link Transport.Kind#feature}: a river's dock), each read from a block tag {@code exile_commons:town_features/<feature>}.
+ * {@link Transport.Kind#feature}: a river's dock), and a pet bed a stray comes to ({@link com.cybersicilian.exile_commons.town.Strays}), each read from a block tag {@code exile_commons:town_features/<feature>}.
  * A town has a feature when one of its blocks stands anywhere on its ground, in a room or not: a station sits on its
  * track and a millstone under its sails (#29). A dock is a mooring at the water (#2936): a rope knot tied on a post or
  * an anchor, standing in the water, beside it, or on a pier deck with water beside the deck ({@link #sited}).
@@ -32,6 +32,7 @@ public final class TownFeatures {
         Map<String, TagKey<Block>> tags = new LinkedHashMap<>();
         for (Tier tier : Tier.values()) for (String f : tier.features) tags.computeIfAbsent(f, TownFeatures::tag);
         for (Transport.Kind kind : Transport.Kind.values()) if (kind.feature != null) tags.computeIfAbsent(kind.feature, TownFeatures::tag);
+        tags.computeIfAbsent(com.cybersicilian.exile_commons.town.Strays.BED, TownFeatures::tag);   // a pet bed draws a stray (#1181)
         return Map.copyOf(tags);
     }
 

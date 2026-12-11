@@ -86,6 +86,16 @@ public final class MerchantRules {
      */
     public static Optional<Plan> next(Merchant m, RoadPlanner.TownView here, Collection<RoadPlanner.TownView> towns,
                                       Collection<RoadPlanner.LinkView> links, Law law) {
+        return next(m, here, towns, links, law, id -> false);
+    }
+
+    /**
+     * As {@link #next(Merchant, RoadPlanner.TownView, Collection, Collection, Law)}, but a linked town {@code pulls}
+     * accepts (one holding a festival, #1181) comes before every other, however lately seen or poor the load: a merchant
+     * detours to a feast. Among several, the usual order picks.
+     */
+    public static Optional<Plan> next(Merchant m, RoadPlanner.TownView here, Collection<RoadPlanner.TownView> towns,
+                                      Collection<RoadPlanner.LinkView> links, Law law, java.util.function.Predicate<UUID> pulls) {
         List<Plan> options = new ArrayList<>();
         Map<UUID, Integer> tolls = new HashMap<>();
         for (RoadPlanner.LinkView link : links) {
@@ -105,6 +115,8 @@ public final class MerchantRules {
         Comparator<Plan> byRecent = Comparator.comparingInt(p -> recency(m, p.to().id()));
         Comparator<Plan> byGain = Comparator.comparingDouble(
                 p -> -gain.applyAsLong(p) / RoadPlanner.travelDays(p.link().length(), p.link().kind()));
+        Optional<Plan> pulled = options.stream().filter(p -> pulls.test(p.to().id())).min(byRecent.thenComparing(byGain));
+        if (pulled.isPresent()) return pulled;
         return options.stream().filter(p -> gain.applyAsLong(p) > 0)
                 .min(byRecent.thenComparing(byGain))
                 .or(() -> options.stream().min(byRecent.thenComparing(p -> p.to().name())));

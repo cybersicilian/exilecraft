@@ -2,6 +2,8 @@
 
 **Issues from this slice** (filed 2026-11-30; tracker #1183; summary in [README.md](README.md)): thin spot 1 #1177, 2 #1178, 3 #1179, 4 #1180, 5 #22, 6/7/10-12 #1181, 8-9 #1182; call 5 #1181.
 
+**#1181 built 2026-12-11 (not compiled, not booted):** thin spot 6 the Terrarium room (Commons `room_types.json`, Core trait `kept`); 7 the festival (Legends `calendar/HarvestHome`, Commons `town/Festivals`); 10 the Blade in the Stone (Wilderness `landmark/BladeStone`); 11 the Deep Trader's camps (Legends `roads/DeepCamps`); 12 town pets (Commons `world/TownPets`, `town/Strays`); call 5 as Ian decided it, biome music discs (Core `music/BiomeDiscs`, a wax disc recorded in a biome with its own song).
+
 Audit of one Terraria slice (1.4.4 plus the big tModLoader mods) against Exilecraft, 2026-11-30. Read-only;
 every "covered" or "partial" row cites a repo file that was read for this audit. Mechanics only: no Terraria or mod
 names, characters or art go into the pack.

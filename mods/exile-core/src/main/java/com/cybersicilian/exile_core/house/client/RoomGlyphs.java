@@ -52,7 +52,7 @@ final class RoomGlyphs {
             Map.entry("barracks", "shield"), Map.entry("schoolhouse", "book"), Map.entry("post_house", "writable_book"),
             Map.entry("toll_house", "gold_ingot"), Map.entry("well_house", "bucket"), Map.entry("feast_hall", "cake"),
             Map.entry("music_room", "note_block"), Map.entry("dance_hall", "music_disc_cat"), Map.entry("gallery", "painting"),
-            Map.entry("menagerie", "lead"), Map.entry("strongroom", "iron_door"), Map.entry("tackle_room", "fishing_rod"),
+            Map.entry("menagerie", "lead"), Map.entry("terrarium", "flower_pot"), Map.entry("strongroom", "iron_door"), Map.entry("tackle_room", "fishing_rod"),
             Map.entry("chapel", "bell"), Map.entry("ossuary", "bone"), Map.entry("mortuary", "wither_rose"),
             Map.entry("granary", "hay_block"), Map.entry("tool_shed", "iron_shovel"), Map.entry("drive_room", "chest"),
             Map.entry("hayloft", "wheat_seeds"), Map.entry("potting_shed", "flower_pot"),

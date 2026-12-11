@@ -147,7 +147,8 @@ final class MerchantCircuits {
         // What players sold them at the square goes to the town first; then a fresh load for the road.
         Map<String, Integer> pack = sell(m, s, t.cargo).left();
         List<RoadPlanner.LinkView> links = RoadLinks.source.links(towns);
-        Optional<MerchantRules.Plan> plan = MerchantRules.next(m, here, views.values(), links, law(towns));
+        Optional<MerchantRules.Plan> plan = MerchantRules.next(m, here, views.values(), links, law(towns),
+                id -> com.cybersicilian.exile_legends.calendar.HarvestHome.festive(server, id));   // a feast draws them (#1181)
         if (plan.isEmpty()) {
             m.stayUntil = now + MerchantRules.STAY_DAYS;
             return Optional.of(stay(server, m, here, now, pack));
@@ -310,7 +311,7 @@ final class MerchantCircuits {
     }
 
     /** Coins for a price in copper: copper up to 99, else silver (rounded down, at least one). */
-    private static ItemStack coins(long copper) {
+    static ItemStack coins(long copper) {
         if (copper < Coins.TOPAZ) return new ItemStack(CommonsRegistries.coin(Coins.Kind.GARNET), (int) Math.max(1, copper));
         return new ItemStack(CommonsRegistries.coin(Coins.Kind.TOPAZ), (int) Math.max(1, Math.min(64, copper / Coins.TOPAZ)));
     }

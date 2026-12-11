@@ -134,6 +134,15 @@ public final class Settlement {
         return Needs.clamp(safety + Math.min(GUARD_SAFETY_CAP, watch));
     }
 
+    /**
+     * Whether the town is fed: its market holds {@link #GROW_FOOD_DAYS} days of food for everyone. Growth asks it, and
+     * so do a festival and a stray looking for a home (#1181).
+     */
+    public boolean fed(CommodityRegistry goods) {
+        double foodStock = goods.all().stream().filter(Commodity::food).mapToDouble(c -> market.stock(c.id())).sum();
+        return foodStock >= GROW_FOOD_DAYS * Math.max(1, population());
+    }
+
     public double averageMood() {
         return people.stream().mapToDouble(p -> p.needs.mood()).average().orElse(50);
     }
@@ -545,8 +554,7 @@ public final class Settlement {
         if (averageMood() < Mood.GROW_AT_LEAST) {
             return Optional.empty();
         }
-        double foodStock = goods.all().stream().filter(Commodity::food).mapToDouble(c -> market.stock(c.id())).sum();
-        if (foodStock < GROW_FOOD_DAYS * Math.max(1, population())) {
+        if (!fed(goods)) {
             return Optional.empty();
         }
         return arrive(new Townsperson(ids.get(), null));

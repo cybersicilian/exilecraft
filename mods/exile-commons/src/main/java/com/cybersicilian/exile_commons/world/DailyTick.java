@@ -66,6 +66,7 @@ public final class DailyTick {
                 spawnPending(l, data, town);
                 if (server.getTickCount() % 1200 == 0) {
                     TownRooms.refresh(l, town);
+                    TownPets.tend(l, data, town); // a stray comes to a pet bed (#1181)
                     TownVehicles.stock(l, town); // carts and barrows in the town yard
                     data.setDirty();
                 }

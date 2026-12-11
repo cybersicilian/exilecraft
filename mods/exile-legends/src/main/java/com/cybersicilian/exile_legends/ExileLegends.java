@@ -39,6 +39,7 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.relief.ReliefHooks.init();
         com.cybersicilian.exile_legends.roads.RoadsInit.init(modBus);
         com.cybersicilian.exile_legends.calendar.CalendarHooks.init();   // Bellmorn opens each year in the Chronicle (docs/calendar.md)
+        com.cybersicilian.exile_legends.roads.DeepCamps.init();   // the underground trader's camps (#1181)
         com.cybersicilian.exile_legends.raids.RaidsInit.init(modBus);
         com.cybersicilian.exile_legends.calling.CallingInit.init(modBus);
         com.cybersicilian.exile_legends.record.RecordInit.init(modBus);

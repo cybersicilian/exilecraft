@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "decocraft:pet_bed", "required": false },
+    { "id": "decocraft:dog_house", "required": false },
+    { "id": "decocraft:cat_tree", "required": false }
+  ]
+}

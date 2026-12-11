@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cat",
+    "minecraft:wolf",
+    { "id": "naturalist:hedgehog", "required": false },
+    { "id": "naturalist:capybara", "required": false }
+  ]
+}

@@ -1257,6 +1257,48 @@
       }
     ]
   },
+  "terrarium": {
+    "act": 0,
+    "group": "home",
+    "bonus": 4.0,
+    "requires": [
+      {
+        "need": "kept_3",
+        "traits": {
+          "kept": 3
+        }
+      },
+      {
+        "need": "plant",
+        "furniture": {
+          "plant": 1
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "limits": {
+      "volume": 80
+    },
+    "weights": {
+      "traits": {
+        "kept": 2.0
+      },
+      "furniture": {
+        "plant": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "zoologist",
+        "verb": "Study Critters"
+      }
+    ]
+  },
   "strongroom": {
     "act": 2,
     "group": "shop",

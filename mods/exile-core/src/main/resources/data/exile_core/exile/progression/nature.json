@@ -8718,6 +8718,13 @@
       "level": 1
     },
     {
+      "id": "exile_core:biome_disc",
+      "act": 2,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:birch_specimen_case",
       "act": 0,
       "change": "keep",
@@ -11356,6 +11363,13 @@
     {
       "id": "exile_core:warped_specimen_case",
       "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:wax_disc",
+      "act": 2,
       "change": "keep",
       "skill": "curating",
       "level": 1
