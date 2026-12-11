@@ -16,6 +16,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.item.ActionWeaponItem;
+import net.saksolm.monsterexpansion.item.MonsterWeapons;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
@@ -26,7 +27,7 @@ public class ActionWeaponClientEvents {
    public static void onMovementInput(MovementInputUpdateEvent event) {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
-      if (main.getItem() instanceof ActionWeaponItem weapon) {
+      if (MonsterWeapons.of(main) instanceof ActionWeaponItem weapon) {
          Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockMovement(state.getCurrentAction())) {
                event.getInput().forwardImpulse = 0.0F;
@@ -42,7 +43,7 @@ public class ActionWeaponClientEvents {
    public static void onLivingJump(LivingJumpEvent event) {
       if (event.getEntity() instanceof Player player) {
          ItemStack main = player.getMainHandItem();
-         if (main.getItem() instanceof ActionWeaponItem weapon) {
+         if (MonsterWeapons.of(main) instanceof ActionWeaponItem weapon) {
             Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
                if (weapon.shouldBlockMovement(state.getCurrentAction())) {
                   player.setDeltaMovement(player.getDeltaMovement().x, 0.0, player.getDeltaMovement().z);
@@ -58,7 +59,7 @@ public class ActionWeaponClientEvents {
          Player player = Minecraft.getInstance().player;
          if (player != null) {
             ItemStack main = player.getMainHandItem();
-            if (main.getItem() instanceof ActionWeaponItem weapon) {
+            if (MonsterWeapons.of(main) instanceof ActionWeaponItem weapon) {
                Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
                   if (weapon.shouldBlockMovement(state.getCurrentAction()) && player.getAbilities().flying) {
                      player.getAbilities().flying = false;
@@ -75,7 +76,7 @@ public class ActionWeaponClientEvents {
    public static void onLeftClickBlock(LeftClickBlock event) {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
-      if (main.getItem() instanceof ActionWeaponItem weapon) {
+      if (MonsterWeapons.of(main) instanceof ActionWeaponItem weapon) {
          Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockInput(state.getCurrentAction())) {
                event.setCanceled(true);
@@ -90,7 +91,7 @@ public class ActionWeaponClientEvents {
    public static void onRightClickBlock(RightClickBlock event) {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
-      if (main.getItem() instanceof ActionWeaponItem weapon) {
+      if (MonsterWeapons.of(main) instanceof ActionWeaponItem weapon) {
          Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockMovement(state.getCurrentAction())) {
                event.setCanceled(true);
@@ -105,7 +106,7 @@ public class ActionWeaponClientEvents {
    public static void onRightClickItem(RightClickItem event) {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
-      if (main.getItem() instanceof ActionWeaponItem weapon) {
+      if (MonsterWeapons.of(main) instanceof ActionWeaponItem weapon) {
          Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockMovement(state.getCurrentAction())) {
                event.setCanceled(true);

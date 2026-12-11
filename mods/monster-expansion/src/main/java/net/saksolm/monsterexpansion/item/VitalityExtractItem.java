@@ -26,6 +26,13 @@ public class VitalityExtractItem extends Item {
       return 40;
    }
 
+   // 1.21.1 asks for the entity too; upstream's one-argument form overrode nothing, so the item was used for
+   // zero ticks and its charge never built (exilecraft #1470).
+   @Override
+   public int getUseDuration(ItemStack stack, LivingEntity entity) {
+      return this.getUseDuration(stack);
+   }
+
    public UseAnim getUseAnimation(ItemStack stack) {
       return UseAnim.DRINK;
    }

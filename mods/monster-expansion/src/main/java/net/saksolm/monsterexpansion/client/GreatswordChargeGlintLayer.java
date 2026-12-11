@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.item.ActionWeaponItem;
+import net.saksolm.monsterexpansion.item.MonsterWeapons;
 
 @OnlyIn(Dist.CLIENT)
 public class GreatswordChargeGlintLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
@@ -36,7 +37,7 @@ public class GreatswordChargeGlintLayer extends RenderLayer<AbstractClientPlayer
       float netHeadYaw,
       float headPitch
    ) {
-      if (player.getMainHandItem().getItem() instanceof ActionWeaponItem) {
+      if (MonsterWeapons.of(player.getMainHandItem()) instanceof ActionWeaponItem) {
          int chargeStage = Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).map(state -> state.getCustomData().getInt("ChargeStage")).orElse(0);
          if (chargeStage != 0) {
             float red;

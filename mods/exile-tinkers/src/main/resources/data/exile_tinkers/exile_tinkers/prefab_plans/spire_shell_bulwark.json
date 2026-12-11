@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:spire_shell_bulwark",
+  "act": 4,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:bedrock_core"
+    },
+    {
+      "item": "monsterexpansion:rakoth_carapace"
+    },
+    {
+      "item": "monsterexpansion:sedimentary_scarp_shell"
+    }
+  ]
+}

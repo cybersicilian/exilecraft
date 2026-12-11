@@ -100,6 +100,13 @@ public class SpireShellBulwarkItem extends TieredItem implements ClientExtension
       return 72000;
    }
 
+   // 1.21.1 asks for the entity too; upstream's one-argument form overrode nothing, so the item was used for
+   // zero ticks and its charge never built (exilecraft #1470).
+   @Override
+   public int getUseDuration(ItemStack pStack, LivingEntity entity) {
+      return this.getUseDuration(pStack);
+   }
+
    public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
       ItemStack itemstack = pPlayer.getItemInHand(pHand);
       if (pPlayer.getCooldowns().isOnCooldown(this)) {

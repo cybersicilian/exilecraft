@@ -1,0 +1,22 @@
+{
+  "output": "exile_tinkers:rimescourge",
+  "act": 5,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:broad_blade",
+    "tconstruct:tough_handle",
+    "tconstruct:tough_handle",
+    "tconstruct:large_plate"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:deepfreeze_gland"
+    },
+    {
+      "item": "monsterexpansion:leivekilth_tusk"
+    },
+    {
+      "item": "monsterexpansion:hoarfrost_shard"
+    }
+  ]
+}

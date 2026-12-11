@@ -22,6 +22,7 @@ import net.saksolm.monsterexpansion.data.QuestDataManager;
 import net.saksolm.monsterexpansion.data.WeaponDataManager;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 import net.saksolm.monsterexpansion.item.ActionWeaponItem;
+import net.saksolm.monsterexpansion.item.MonsterWeapons;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
@@ -47,7 +48,7 @@ public class ForgeServerEvents {
    public static void onPlayerHurt(LivingIncomingDamageEvent event) {
       if (event.getEntity() instanceof ServerPlayer) {
          ServerPlayer player = (ServerPlayer)event.getEntity();
-         if (player.getMainHandItem().getItem() instanceof ActionWeaponItem weapon) {
+         if (MonsterWeapons.of(player.getMainHandItem()) instanceof ActionWeaponItem weapon) {
             Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
                if (state.getCurrentAction().equals("TACKLE") && state.getCustomData().getBoolean("TackleIframe")) {
                   state.getCustomData().putBoolean("TackleDodge", true);
@@ -68,7 +69,7 @@ public class ForgeServerEvents {
    public static void onAttackEntity(AttackEntityEvent event) {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
-      if (main.getItem() instanceof ActionWeaponItem weapon) {
+      if (MonsterWeapons.of(main) instanceof ActionWeaponItem weapon) {
          Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockInput(state.getCurrentAction())) {
                event.setCanceled(true);

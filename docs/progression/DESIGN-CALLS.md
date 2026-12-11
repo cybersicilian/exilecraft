@@ -12407,3 +12407,25 @@ veto any; the spec says what each veto changes.
 - **Left for Ian on #3217:** treasury, council hall, mess hall, hamam and onsen, distillery, fisher's hut, early
   observatory, ossuary pits, aquarium and butterfly house. Each needs a new furniture category or a seats-only rule that
   risks misreading halls; rejected as a default for that reason.
+
+## Monster Expansion's weapons as prefabs; the Foundry retired (2026-12-11, #1470, agent defaults)
+
+- **The weapons lend their use; their verbs are not ported.** Each of the five weapons (Horn of the Shattercry,
+  Charcraw, Spire Shell Bulwark, Rimescourge, Duskrend) is an Exile Tinkers prefab of kind LENT
+  (`prefab/LentItem`): a Tinkers tool for its parts, grade, slots and durability, drawn by Monster Expansion's own
+  renderer, whose right-click, use ticks, release, held tick, on-hit effect and shield block are Monster Expansion's
+  item code run on the Tinkers stack. Porting five animated, keybound verbs (some 1,500 lines with the action-state
+  system) into Tinkers modifiers would copy upstream for no new verb. Monster Expansion asks `item/MonsterWeapons.of`
+  where it used `instanceof` on a held weapon, and a stack wields a weapon by the tag
+  `monsterexpansion:wielded_as/<weapon>`, the same shape as the armour sets' `armor_sets/<set>`.
+- **Templates:** the horn and Rimescourge are built as a cleaver, the Charcraw and the Bulwark as a sword, the
+  Duskrend as a dagger (so two can be dual-wielded for its counter); the organ (vocal fold, ignition crop, bedrock
+  core, deepfreeze gland, gleam core) and two other parts are the fittings. Acts are their ledger rows' (2, 3, 4, 5, 8).
+- **Cooldowns stay on Monster Expansion's item**, as its code sets and reads them there; the Tinkers item shows no
+  cooldown sweep. Acceptable until someone wants the sweep.
+- **Upstream's `getUseDuration(ItemStack)` overrode nothing on 1.21.1**, so the charged weapons were used for zero
+  ticks; each now also overrides the two-argument form (the Vitality Extract too).
+- **The Foundry is cut** (`replaced_by` the assembly bench). All 48 of its recipes and its own are removed. The Kobeko
+  armour, locator, Taunt Shield, Flash Bundle, Vigor Belt and Whistlewind Horn keep upstream's crafting-table
+  recipes; the flash arrow, which had none, gets one of ours with upstream's ingredients (4 for a gleam core, two
+  feathers where the Foundry took one).

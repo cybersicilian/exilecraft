@@ -5,6 +5,7 @@
     {
       "id": "#exile_tinkers:artefacts/dagger",
       "required": false
-    }
+    },
+    "exile_tinkers:duskrend"
   ]
 }

@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.item.ActionWeaponItem;
+import net.saksolm.monsterexpansion.item.MonsterWeapons;
 
 public class WeaponActionPacket implements ModPacket {
    private final String actionType;
@@ -36,7 +37,7 @@ public class WeaponActionPacket implements ModPacket {
                ServerPlayer player = ctx.get().getSender();
                if (player != null) {
                   ItemStack mainHandItem = player.getMainHandItem();
-                  if (mainHandItem.getItem() instanceof ActionWeaponItem weapon) {
+                  if (MonsterWeapons.of(mainHandItem) instanceof ActionWeaponItem weapon) {
                      Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE))
                         .ifPresent(state -> state.getCustomData().putBoolean("RightClickHeld", msg.isRightClickHeld));
                      String var7 = msg.actionType;

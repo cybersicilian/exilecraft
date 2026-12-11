@@ -67,8 +67,11 @@ public final class Prefabs {
         }
     }
 
-    /** What item a prefab tool is: a plain Tinkers tool, a bow, or a staff that casts a deck ({@code vessel/}). */
-    public enum Kind { TOOL, BOW, STAFF }
+    /**
+     * What item a prefab tool is: a plain Tinkers tool, a bow, a staff that casts a deck ({@code vessel/}), or a weapon
+     * that lends its use to the item it is drawn as ({@link LentItem}, {@link #HELD_AS}).
+     */
+    public enum Kind { TOOL, BOW, STAFF, LENT }
 
     /** One prefab tool or weapon, {@code exile_tinkers:<name>}, of {@code kind}. */
     public record Tool(String name, Kind kind) {
@@ -122,7 +125,14 @@ public final class Prefabs {
                     new Tool("cinderhew"), new Tool("rootshaper"), new Tool("thornbow", Kind.BOW),
                     // Ice and Fire's bow and staffs (#2496): the staffs are vessels, two-handed, casting a laid deck
                     new Tool("dragonbone_bow", Kind.BOW), new Tool("lich_staff", Kind.STAFF),
-                    new Tool("dread_queen_staff", Kind.STAFF)),
+                    new Tool("dread_queen_staff", Kind.STAFF),
+                    // Monster Expansion's five weapons (#1470, tools/gen_monster_expansion_prefabs.py): each lends its
+                    // use to Monster Expansion's own item, whose verb (sound mine, fire burst, shield charge, ice-spike
+                    // slam, parry and counter-dash) stays its code; the tag monsterexpansion:wielded_as/<weapon> makes
+                    // its checks see ours as that weapon
+                    new Tool("horn_of_the_shattercry", Kind.LENT), new Tool("charcraw", Kind.LENT),
+                    new Tool("spire_shell_bulwark", Kind.LENT), new Tool("rimescourge", Kind.LENT),
+                    new Tool("duskrend", Kind.LENT)),
             Stream.of("dragonsteel_fire_sword",
                     "dragonsteel_fire_axe",
                     "dragonsteel_fire_pickaxe",
@@ -165,13 +175,19 @@ public final class Prefabs {
     /**
      * Prefab tools whose source item has no baked model but is drawn by its mod's own item renderer (its model's parent
      * is {@code builtin/entity}): ours inherits that model and is drawn as the source item ({@code look/client/HeldAs}).
-     * Ice and Fire's death worm gauntlets and tide trident (#2496).
+     * Ice and Fire's death worm gauntlets and tide trident (#2496), and Monster Expansion's weapons, which also lend
+     * their use to the item they are drawn as ({@link Kind#LENT}, #1470).
      */
     public static final Map<String, ResourceLocation> HELD_AS = Map.of(
             "deathworm_gauntlet_red", iafId("deathworm_gauntlet_red"),
             "deathworm_gauntlet_white", iafId("deathworm_gauntlet_white"),
             "deathworm_gauntlet_yellow", iafId("deathworm_gauntlet_yellow"),
-            "tide_trident", iafId("tide_trident"));
+            "tide_trident", iafId("tide_trident"),
+            "horn_of_the_shattercry", meId("horn_of_the_shattercry"),
+            "charcraw", meId("charcraw"),
+            "spire_shell_bulwark", meId("spire_shell_bulwark"),
+            "rimescourge", meId("rimescourge"),
+            "duskrend", meId("duskrend"));
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileTinkers.MODID);
     private static final List<DeferredItem<? extends Item>> ITEMS_MADE = new ArrayList<>();
@@ -182,6 +198,7 @@ public final class Prefabs {
             ITEMS_MADE.add(ITEMS.<Item>register(tool.name(), () -> switch (tool.kind()) {
                 case BOW -> new ModifiableBowItem(new Item.Properties().stacksTo(1), definition);
                 case STAFF -> new VesselItem(new Item.Properties().stacksTo(1), definition, true);
+                case LENT -> new LentItem(new Item.Properties().stacksTo(1), definition, HELD_AS.get(tool.name()));
                 case TOOL -> HELD_AS.containsKey(tool.name())
                         ? new HeldAsItem(new Item.Properties().stacksTo(1), definition)
                         : new ModifiableItem(new Item.Properties().stacksTo(1), definition);
@@ -251,6 +268,10 @@ public final class Prefabs {
     /** An Immersive Armors set's look, {@code immersive_armors:<set>} (look/Looks, compat/immersive). */
     private static ResourceLocation immersive(String set) {
         return ResourceLocation.fromNamespaceAndPath("immersive_armors", set);
+    }
+
+    private static ResourceLocation meId(String path) {
+        return ResourceLocation.fromNamespaceAndPath("monsterexpansion", path);
     }
 
     private static ResourceLocation iafId(String path) {

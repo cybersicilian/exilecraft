@@ -1,0 +1,32 @@
+[
+  {
+    "item": "exile_tinkers:horn_of_the_shattercry",
+    "weapon_type": "BLUNT",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "exile_tinkers:charcraw",
+    "weapon_type": "PIERCING",
+    "element_type": "FIRE",
+    "elemental_damage": 12
+  },
+  {
+    "item": "exile_tinkers:spire_shell_bulwark",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "exile_tinkers:rimescourge",
+    "weapon_type": "BLUNT",
+    "element_type": "ICE",
+    "elemental_damage": 15
+  },
+  {
+    "item": "exile_tinkers:duskrend",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  }
+]

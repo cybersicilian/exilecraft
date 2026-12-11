@@ -10,6 +10,7 @@
     {
       "id": "#exile_tinkers:artefacts/quarterstaff",
       "required": false
-    }
+    },
+    "exile_tinkers:duskrend"
   ]
 }

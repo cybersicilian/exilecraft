@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:duskrend",
+  "act": 8,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:rhyza_gleam_core"
+    },
+    {
+      "item": "monsterexpansion:serrated_sharpclaw"
+    },
+    {
+      "item": "monsterexpansion:rhyza_claw"
+    }
+  ]
+}

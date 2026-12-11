@@ -12,6 +12,7 @@ import net.saksolm.monsterexpansion.input.KeyInit;
 import net.saksolm.monsterexpansion.item.ActionWeaponItem;
 import net.saksolm.monsterexpansion.network.ModNetwork;
 import net.saksolm.monsterexpansion.network.WeaponActionPacket;
+import net.saksolm.monsterexpansion.item.MonsterWeapons;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
@@ -29,7 +30,7 @@ public class WeaponActionEventsClient {
          Player player = mc.player;
          if (player != null) {
             ItemStack mainHandItem = player.getMainHandItem();
-            if (!(mainHandItem.getItem() instanceof ActionWeaponItem)) {
+            if (!(MonsterWeapons.of(mainHandItem) instanceof ActionWeaponItem)) {
                wasKeyDown = false;
                wasRightClickDown = false;
                holdDuration = 0;

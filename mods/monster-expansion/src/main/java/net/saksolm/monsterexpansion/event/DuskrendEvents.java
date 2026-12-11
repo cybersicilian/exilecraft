@@ -9,6 +9,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.item.DuskrendItem;
+import net.saksolm.monsterexpansion.item.MonsterWeapons;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
@@ -21,7 +22,7 @@ public class DuskrendEvents {
    public static void onPlayerAttacked(LivingIncomingDamageEvent event) {
       if (event.getEntity() instanceof Player player && !player.level().isClientSide()) {
          ItemStack mainHand = player.getMainHandItem();
-         if (mainHand.getItem() instanceof DuskrendItem duskrendItem) {
+         if (MonsterWeapons.of(mainHand) instanceof DuskrendItem duskrendItem) {
             if (!duskrendItem.isCharging(player)) {
                return;
             }

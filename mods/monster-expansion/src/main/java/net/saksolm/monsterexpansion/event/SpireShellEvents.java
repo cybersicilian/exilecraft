@@ -17,6 +17,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
 import net.saksolm.monsterexpansion.item.SpireShellBulwarkItem;
+import net.saksolm.monsterexpansion.item.MonsterWeapons;
 
 @EventBusSubscriber(
    bus = Bus.GAME
@@ -30,7 +31,7 @@ public class SpireShellEvents {
    public static void onLivingAttack(LivingIncomingDamageEvent event) {
       if (event.getEntity() instanceof Player player && player.isBlocking()) {
          ItemStack activeItem = player.getUseItem();
-         if (activeItem.getItem() instanceof SpireShellBulwarkItem) {
+         if (MonsterWeapons.of(activeItem) instanceof SpireShellBulwarkItem) {
             DamageSource source = event.getSource();
             String msgId = source.getMsgId();
             LivingEntity attacker = null;
@@ -90,7 +91,7 @@ public class SpireShellEvents {
       public static void onClientTick(PlayerTickEvent.Post event) {
          if (event.getEntity().level().isClientSide()) {
             Player player = event.getEntity();
-            if (player.isUsingItem() && player.getUseItem().getItem() instanceof SpireShellBulwarkItem && Minecraft.getInstance().options.keySprint.isDown()) {
+            if (player.isUsingItem() && MonsterWeapons.of(player.getUseItem()) instanceof SpireShellBulwarkItem && Minecraft.getInstance().options.keySprint.isDown()) {
                player.setSprinting(true);
             }
          }

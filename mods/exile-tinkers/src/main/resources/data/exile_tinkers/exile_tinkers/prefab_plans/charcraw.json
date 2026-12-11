@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:charcraw",
+  "act": 3,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:catalytic_ignition_crop"
+    },
+    {
+      "item": "monsterexpansion:ignathos_beak"
+    },
+    {
+      "item": "monsterexpansion:monster_hardbone"
+    }
+  ]
+}

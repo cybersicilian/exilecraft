@@ -29,6 +29,11 @@
     {
       "id": "#exile_tinkers:artefacts/sword",
       "required": false
-    }
+    },
+    "exile_tinkers:horn_of_the_shattercry",
+    "exile_tinkers:charcraw",
+    "exile_tinkers:spire_shell_bulwark",
+    "exile_tinkers:rimescourge",
+    "exile_tinkers:duskrend"
   ]
 }

@@ -19,6 +19,8 @@
     {
       "id": "#exile_tinkers:artefacts/sledge_hammer",
       "required": false
-    }
+    },
+    "exile_tinkers:horn_of_the_shattercry",
+    "exile_tinkers:rimescourge"
   ]
 }

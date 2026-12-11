@@ -1,0 +1,22 @@
+{
+  "output": "exile_tinkers:horn_of_the_shattercry",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:broad_blade",
+    "tconstruct:tough_handle",
+    "tconstruct:tough_handle",
+    "tconstruct:large_plate"
+  ],
+  "fittings": [
+    {
+      "item": "monsterexpansion:vocal_resonance_fold"
+    },
+    {
+      "item": "monsterexpansion:skrythe_armorplate"
+    },
+    {
+      "item": "monsterexpansion:skrythe_wing_membrane"
+    }
+  ]
+}

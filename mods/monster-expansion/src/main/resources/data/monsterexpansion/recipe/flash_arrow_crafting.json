@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SGS",
+    " C ",
+    "FBF"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "G": {
+      "item": "monsterexpansion:rhyza_gleam_core"
+    },
+    "C": {
+      "item": "monsterexpansion:rhyza_carapace"
+    },
+    "B": {
+      "item": "monsterexpansion:monster_hardbone"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "id": "monsterexpansion:flash_arrow",
+    "count": 4
+  }
+}

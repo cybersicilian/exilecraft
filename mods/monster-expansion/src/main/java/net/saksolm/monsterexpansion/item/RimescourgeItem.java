@@ -107,6 +107,13 @@ public class RimescourgeItem extends TieredItem implements ClientExtensionsProvi
       return 60;
    }
 
+   // 1.21.1 asks for the entity too; upstream's one-argument form overrode nothing, so the item was used for
+   // zero ticks and its charge never built (exilecraft #1470).
+   @Override
+   public int getUseDuration(ItemStack pStack, LivingEntity entity) {
+      return this.getUseDuration(pStack);
+   }
+
    public UseAnim getUseAnimation(ItemStack pStack) {
       return UseAnim.NONE;
    }

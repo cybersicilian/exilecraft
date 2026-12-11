@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.saksolm.monsterexpansion.item.CharcrawItem;
+import net.saksolm.monsterexpansion.item.MonsterWeapons;
 
 @OnlyIn(Dist.CLIENT)
 public class CharcrawRenderer extends BlockEntityWithoutLevelRenderer {
@@ -30,7 +31,7 @@ public class CharcrawRenderer extends BlockEntityWithoutLevelRenderer {
    public void renderByItem(ItemStack stack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
       float ageInTicks = (float)(System.currentTimeMillis() % 3600000L) / 50.0F;
       LocalPlayer player = Minecraft.getInstance().player;
-      boolean charging = player != null && player.isUsingItem() && player.getUseItem().getItem() instanceof CharcrawItem;
+      boolean charging = player != null && player.isUsingItem() && MonsterWeapons.of(player.getUseItem()) instanceof CharcrawItem;
       if (charging) {
          this.chargeState.startIfStopped((int)ageInTicks);
       } else {

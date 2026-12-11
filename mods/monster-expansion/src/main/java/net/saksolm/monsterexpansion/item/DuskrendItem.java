@@ -209,7 +209,7 @@ public class DuskrendItem extends ActionWeaponItem implements ClientExtensionsPr
    }
 
    private boolean isDualWielding(Player player) {
-      return player.getMainHandItem().getItem() instanceof DuskrendItem && player.getOffhandItem().getItem() instanceof DuskrendItem;
+      return MonsterWeapons.of(player.getMainHandItem()) instanceof DuskrendItem && MonsterWeapons.of(player.getOffhandItem()) instanceof DuskrendItem;
    }
 
    private LargeMonsterPartEntity<?> findClosestPart(Player player, AbstractLargeMonster<?, ?> monster) {

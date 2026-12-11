@@ -46,6 +46,9 @@
     {
       "id": "#exile_tinkers:artefacts/sword",
       "required": false
-    }
+    },
+    "exile_tinkers:charcraw",
+    "exile_tinkers:spire_shell_bulwark",
+    "exile_tinkers:duskrend"
   ]
 }

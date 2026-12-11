@@ -1,5 +1,5 @@
 {
-  "_comment": "#1470 (rule 6, prefabs #1007): Monster Expansion's five armour sets are Exile Tinkers prefabs built on the assembly bench; the Foundry's armour recipes go. The items stay registered: the prefabs wear their models, and the set bonuses read monsterexpansion:armor_sets/<set>. The weapons stay at the Foundry until they are prefabs.",
+  "_comment": "#1470 (rule 6, prefabs #1007): Monster Expansion's five armour sets and five weapons are Exile Tinkers prefabs built on the assembly bench, and the Foundry is retired: every Foundry recipe and the Foundry's own go. The items stay registered: the prefabs wear their models, the set bonuses read monsterexpansion:armor_sets/<set>, and the prefab weapons lend their use to the weapon items (monsterexpansion:wielded_as/<weapon>). The Kobeko gear, Vigor Belt and Whistlewind Horn keep upstream's crafting-table recipes (<item>_crafting); the flash arrow has one of ours (flash_arrow_crafting).",
   "remove": [
     "monsterexpansion:skrythe_helmet",
     "monsterexpansion:skrythe_chestplate",
@@ -20,6 +20,35 @@
     "monsterexpansion:rhyza_helmet",
     "monsterexpansion:rhyza_chestplate",
     "monsterexpansion:rhyza_leggings",
-    "monsterexpansion:rhyza_boots"
+    "monsterexpansion:rhyza_boots",
+    "monsterexpansion:charcraw",
+    "monsterexpansion:duskrend",
+    "monsterexpansion:flash_arrow",
+    "monsterexpansion:flash_bundle",
+    "monsterexpansion:guidebook",
+    "monsterexpansion:horn_of_the_shattercry",
+    "monsterexpansion:kobeko_diamond_chestplate",
+    "monsterexpansion:kobeko_diamond_helmet",
+    "monsterexpansion:kobeko_gold_chestplate",
+    "monsterexpansion:kobeko_gold_helmet",
+    "monsterexpansion:kobeko_ignathos_chestplate",
+    "monsterexpansion:kobeko_ignathos_helmet",
+    "monsterexpansion:kobeko_iron_chestplate",
+    "monsterexpansion:kobeko_iron_helmet",
+    "monsterexpansion:kobeko_leivekilth_chestplate",
+    "monsterexpansion:kobeko_leivekilth_helmet",
+    "monsterexpansion:kobeko_locator",
+    "monsterexpansion:kobeko_rakoth_chestplate",
+    "monsterexpansion:kobeko_rakoth_helmet",
+    "monsterexpansion:kobeko_rhyza_chestplate",
+    "monsterexpansion:kobeko_rhyza_helmet",
+    "monsterexpansion:kobeko_skrythe_chestplate",
+    "monsterexpansion:kobeko_skrythe_helmet",
+    "monsterexpansion:rimescourge",
+    "monsterexpansion:spire_shell_bulwark",
+    "monsterexpansion:taunt_shield",
+    "monsterexpansion:vigor_belt",
+    "monsterexpansion:whistlewind_horn",
+    "monsterexpansion:foundry"
   ]
 }
