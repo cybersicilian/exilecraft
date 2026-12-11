@@ -888,7 +888,7 @@
               "item": "exile_core:mangrove_crate"
             },
             "drying_rack": {
-              "open": "#1832"
+              "item": "twilightforest:vangrove_drying_rack"
             }
           }
         },
@@ -1055,7 +1055,7 @@
               "item": "handcrafted:bamboo_chair"
             },
             "macaw_furniture": {
-              "open": "#1832"
+              "cut": "Macaw's Furniture has no bamboo set; bamboo's furniture is Handcrafted's and its roofs Macaw's (DESIGN-CALLS, #1832)"
             },
             "roof": {
               "item": "mcwroofs:bamboo_roof"
@@ -10052,7 +10052,7 @@
               "item": "minecraft:white_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_white_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:white_stained_framed_glass"
@@ -10092,7 +10092,7 @@
               "item": "minecraft:orange_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_orange_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:orange_stained_framed_glass"
@@ -10132,7 +10132,7 @@
               "item": "minecraft:magenta_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_magenta_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:magenta_stained_framed_glass"
@@ -10172,7 +10172,7 @@
               "item": "minecraft:light_blue_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_light_blue_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:light_blue_stained_framed_glass"
@@ -10212,7 +10212,7 @@
               "item": "minecraft:yellow_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_yellow_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:yellow_stained_framed_glass"
@@ -10252,7 +10252,7 @@
               "item": "minecraft:lime_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_lime_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:lime_stained_framed_glass"
@@ -10292,7 +10292,7 @@
               "item": "minecraft:pink_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_pink_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:pink_stained_framed_glass"
@@ -10332,7 +10332,7 @@
               "item": "minecraft:gray_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_gray_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:gray_stained_framed_glass"
@@ -10372,7 +10372,7 @@
               "item": "minecraft:light_gray_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_light_gray_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:light_gray_stained_framed_glass"
@@ -10412,7 +10412,7 @@
               "item": "minecraft:cyan_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_cyan_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:cyan_stained_framed_glass"
@@ -10452,7 +10452,7 @@
               "item": "minecraft:purple_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_purple_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:purple_stained_framed_glass"
@@ -10492,7 +10492,7 @@
               "item": "minecraft:blue_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_blue_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:blue_stained_framed_glass"
@@ -10532,7 +10532,7 @@
               "item": "minecraft:brown_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_brown_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:brown_stained_framed_glass"
@@ -10572,7 +10572,7 @@
               "item": "minecraft:green_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_green_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:green_stained_framed_glass"
@@ -10612,7 +10612,7 @@
               "item": "minecraft:red_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_red_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:red_stained_framed_glass"
@@ -10652,7 +10652,7 @@
               "item": "minecraft:black_stained_glass_pane"
             },
             "leaded_glass": {
-              "open": "#1832"
+              "item": "chipped:square_black_stained_glass"
             },
             "framed_glass": {
               "item": "createframed:black_stained_framed_glass"

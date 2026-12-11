@@ -12080,3 +12080,13 @@ Asked whether Oritech's addons should go dark on machines below Act 7 until a co
 "Nah, acts are soft, remember". `machine_upgrades/oritech.json` gives every Oritech addon act 0, no grade, so they
 count on any machine. The grade gate stays for the pack's own grade blocks (`grades.json`, Acts 1, 3 and 5), which
 still wait on a core.
+
+### Family gaps from #1832: leaded glass, bamboo furniture, the mangrove rack (2026-12-11)
+
+- **Leaded glass in every colour** is Chipped's square-leaded stained glass (`chipped:square_<colour>_stained_glass`),
+  the coloured twin of its clear `square_leaded_glass`: the same cames, the colour in the glass. No new blocks.
+- **Bamboo Macaw furniture is cut.** Macaw's Furniture has no bamboo set, and making one would be a whole furniture
+  set of our own for one wood; bamboo's furniture is Handcrafted's, and Macaw's roofs cover its building.
+- **The mangrove drying rack is Twilight Forest's vanilla-mangrove one** (`twilightforest:vangrove_drying_rack`): TF's
+  own mangrove set merged into vanilla's (twilight.csv), so its rack stays hidden and the vangrove rack fills the
+  member. The rack tags keep both ids, so racks already placed still count.
