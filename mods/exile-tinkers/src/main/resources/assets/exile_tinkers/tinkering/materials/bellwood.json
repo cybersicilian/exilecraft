@@ -1,0 +1,24 @@
+{
+  "color": "FF4A3324",
+  "fallbacks": [
+    "wood",
+    "stick"
+  ],
+  "generator": {
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF120C08",
+          "063": "FF241911",
+          "102": "FF35251A",
+          "140": "FF4A3324",
+          "178": "FF5E4230",
+          "216": "FF77553C",
+          "255": "FF8F6A4C"
+        }
+      }
+    }
+  }
+}

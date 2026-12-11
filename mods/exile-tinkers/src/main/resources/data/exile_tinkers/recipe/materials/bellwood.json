@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_frontier:bellwood_billet"
+  },
+  "material": "exile_tinkers:bellwood",
+  "needed": 1,
+  "value": 1
+}

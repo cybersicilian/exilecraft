@@ -13,6 +13,8 @@ import slimeknights.tconstruct.library.modifiers.ModifierManager;
 public final class TinkersModifiers {
     public static final ModifierId SMASH = new ModifierId(ExileTinkers.id("smash"));
     public static final ModifierId TOLLING = new ModifierId(ExileTinkers.id("tolling"));
+    /** Bellwood's trait: double damage to what holds (Span keys, breakable boss zones, #3133). */
+    public static final ModifierId UNPINNING = new ModifierId(ExileTinkers.id("unpinning"));
     /** Zanite's trait: a piton that stops a fall (#633). */
     public static final ModifierId CLING = new ModifierId(ExileTinkers.id("cling"));
     /** Gravitite's trait: full hits throw the target up (#633). */
@@ -92,6 +94,7 @@ public final class TinkersModifiers {
     static void registerStatic(ModifierManager.ModifierRegistrationEvent event) {
         event.registerStatic(SMASH, new SmashModifier());
         event.registerStatic(TOLLING, new TollingModifier());
+        event.registerStatic(UNPINNING, new UnpinningModifier());
         event.registerStatic(CLING, new ClingModifier());
         event.registerStatic(UPLIFT, new UpliftModifier());
         event.registerStatic(UNMOORED, new UnmooredModifier());
