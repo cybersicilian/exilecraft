@@ -1,0 +1,91 @@
+{
+  "_comment": "The rift stabilizer (#2378; docs/progression/acts/act-10-reaches.md \u00a7 The door): Act 10's door to the Reaches. A 7x7 industrial-iron footing (F), four crying-obsidian anchor pillars (A) four high at the corners of the 5x5 inner square, an iron lintel ring (F) on top with the port (P, the controller) at its back middle, where an Enderic Laser fills its beam charge (compat/FormedBeams). The window (W) is the 3x4 cells over the front of the footing: air, or the rift it holds (#exile_frontier:rifts; which Reach is read from exile/reach_rifts). The window is kept as it is (the rift is never replaced). The plate (V) is the front-left foot: a use on it sends the player through the rift for a minute of laser; the Reach's landing lodestone sends them back (reach/RiftStabilizer, reach/ReachTravel). Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "P",
+  "layers": [
+    [
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF"
+    ],
+    [
+      "       ",
+      " A   A ",
+      "       ",
+      "       ",
+      "       ",
+      " VWWWA ",
+      "       "
+    ],
+    [
+      "       ",
+      " A   A ",
+      "       ",
+      "       ",
+      "       ",
+      " AWWWA ",
+      "       "
+    ],
+    [
+      "       ",
+      " A   A ",
+      "       ",
+      "       ",
+      "       ",
+      " AWWWA ",
+      "       "
+    ],
+    [
+      "       ",
+      " A   A ",
+      "       ",
+      "       ",
+      "       ",
+      " AWWWA ",
+      "       "
+    ],
+    [
+      "       ",
+      " FFPFF ",
+      " F   F ",
+      " F   F ",
+      " F   F ",
+      " FFFFF ",
+      "       "
+    ]
+  ],
+  "keys": {
+    "F": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "P": [
+      "create:industrial_iron_block",
+      "minecraft:iron_block"
+    ],
+    "A": "minecraft:crying_obsidian",
+    "V": "minecraft:crying_obsidian",
+    "W": [
+      "air",
+      "#exile_frontier:rifts"
+    ]
+  },
+  "form": {
+    "keep": [
+      "W"
+    ],
+    "parts": {
+      "F": "frame",
+      "P": "port",
+      "A": "anchor",
+      "V": "plate"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 10
+  }
+}

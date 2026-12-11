@@ -1,0 +1,29 @@
+{
+  "type": "exile_frontier:long_noon",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "exile_frontier:long_noon",
+      "features": true,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:stone",
+          "height": 48
+        },
+        {
+          "block": "minecraft:calcite",
+          "height": 10
+        },
+        {
+          "block": "minecraft:smooth_quartz",
+          "height": 1
+        }
+      ]
+    }
+  }
+}

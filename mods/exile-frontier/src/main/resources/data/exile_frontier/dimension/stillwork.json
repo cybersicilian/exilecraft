@@ -1,0 +1,29 @@
+{
+  "type": "exile_frontier:stillwork",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "exile_frontier:stillwork",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:deepslate",
+          "height": 56
+        },
+        {
+          "block": "minecraft:polished_blackstone",
+          "height": 5
+        },
+        {
+          "block": "minecraft:waxed_cut_copper",
+          "height": 1
+        }
+      ]
+    }
+  }
+}

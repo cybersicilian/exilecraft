@@ -1,0 +1,25 @@
+{
+  "type": "ae2:inscriber",
+  "mode": "inscribe",
+  "ingredients": {
+    "top": {
+      "tag": "c:dusts/tensium"
+    },
+    "middle": {
+      "item": "exile_frontier:prismium_ingot"
+    },
+    "bottom": {
+      "tag": "c:dusts/fulgurium"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:starlit_lens",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "exile_frontier:strikefields",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "exile_frontier:strikefields",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:stone",
+          "height": 56
+        },
+        {
+          "block": "minecraft:tuff",
+          "height": 4
+        },
+        {
+          "block": "minecraft:oxidized_copper",
+          "height": 1
+        }
+      ]
+    }
+  }
+}

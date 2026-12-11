@@ -1,0 +1,28 @@
+{
+  "_note": "Prismium, the Long Noon's exotic (#2284, docs/progression/acts/act-10-reaches.md \u00a7 The build spec): raw Prismium alloyed with Pyrrhium dust at a roasting hearth standing at Starfire heat. No fuel reaches Starfire; only a closed ring of Pyrrhium coils does (exile_core:pyrrhium_coil, #448), so the alloy needs both the Long Noon and the Glassmelt.",
+  "exile_frontier:lab/prismium_alloy": {
+    "result": {
+      "item": "exile_frontier:prismium_ingot",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "exile_frontier:raw_prismium",
+        "count": 4
+      },
+      {
+        "tag": "c:dusts/pyrrhium"
+      }
+    ],
+    "needs": [
+      "hearth",
+      "@heat/starfire"
+    ],
+    "ring": 3,
+    "seconds": 120,
+    "calories": 60,
+    "first_xp": 400,
+    "xp": 40,
+    "smoke": 1
+  }
+}

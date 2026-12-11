@@ -1,0 +1,29 @@
+{
+  "type": "exile_frontier:glassmelt",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "exile_frontier:glassmelt",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:basalt",
+          "height": 56
+        },
+        {
+          "block": "minecraft:magma_block",
+          "height": 2
+        },
+        {
+          "block": "minecraft:tinted_glass",
+          "height": 1
+        }
+      ]
+    }
+  }
+}

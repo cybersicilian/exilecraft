@@ -1,0 +1,34 @@
+{
+  "name": "Lens-grinder",
+  "order": 103,
+  "arrival": {
+    "flag": "rescued/lens_grinder",
+    "kind": "flag"
+  },
+  "work_block": "minecraft:grindstone",
+  "slim": true,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.lens_grinder.greet.1",
+      "exile_frontier.lens_grinder.greet.2",
+      "exile_frontier.lens_grinder.greet.3"
+    ]
+  },
+  "bound": {
+    "structure": "exile_frontier:long_noon",
+    "hook": "exile_frontier:free_captive"
+  },
+  "goods": [],
+  "likes": [
+    "exile_frontier:delver"
+  ],
+  "dislikes": [],
+  "wares": [
+    {
+      "item": "exile_core:prismium_dust",
+      "count": 1,
+      "copper": 1200
+    }
+  ]
+}

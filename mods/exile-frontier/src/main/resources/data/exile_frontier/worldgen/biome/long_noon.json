@@ -1,0 +1,25 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.0,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 16052479,
+    "sky_color": 16447743,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "exile_frontier:prismium_ore"
+    ]
+  ],
+  "spawners": {},
+  "spawn_costs": {}
+}

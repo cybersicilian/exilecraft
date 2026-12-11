@@ -1,0 +1,34 @@
+{
+  "name": "Horologist",
+  "order": 100,
+  "arrival": {
+    "flag": "rescued/horologist",
+    "kind": "flag"
+  },
+  "work_block": "minecraft:clock",
+  "slim": false,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.horologist.greet.1",
+      "exile_frontier.horologist.greet.2",
+      "exile_frontier.horologist.greet.3"
+    ]
+  },
+  "bound": {
+    "structure": "exile_frontier:stillwork",
+    "hook": "exile_frontier:free_captive"
+  },
+  "goods": [],
+  "likes": [
+    "exile_frontier:delver"
+  ],
+  "dislikes": [],
+  "wares": [
+    {
+      "item": "exile_core:tensium_dust",
+      "count": 1,
+      "copper": 1200
+    }
+  ]
+}
