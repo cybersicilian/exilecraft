@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.Route;
+import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Transport;
@@ -99,10 +100,9 @@ public final class TownLinks {
             for (int j = i + 1; j < towns.size(); j++) {
                 SettlementData.Town a = towns.get(i), b = towns.get(j);
                 if (!a.dimension.equals(b.dimension)) continue;
-                Transport.Ends ends = new Transport.Ends(a.settlement.tier, a.settlement.features,
-                        b.settlement.tier, b.settlement.features, ACT, false);
                 String key = key(a.settlement.id, b.settlement.id);
                 UUID toward = trunks.get(key); // the end nearer the realm's capital, on a realm road
+                Transport.Ends ends = ends(a, b, toward);
                 Transport.Link link = links.get(key);
                 if (link == null) {
                     // Counted on the ground the map stands for: the overworld is a sphere's map (#1617).
@@ -131,6 +131,23 @@ public final class TownLinks {
             }
         }
         lastHaul = List.copyOf(hauled);
+    }
+
+    /**
+     * What the two towns can do. On a feed (a realm road, the history's or the settlement tree's), the town it feeds
+     * toward builds the road, so its tier stands for both ends: a hub paves the road to its hamlets and steadings at once
+     * instead of leaving a footpath until the hamlet grows into a village (Ian, 2026-12-11, #2745: "pave the roads
+     * now"). Each end keeps its own buildings, so a dock or a station still wants both.
+     */
+    static Transport.Ends ends(SettlementData.Town a, SettlementData.Town b, UUID toward) {
+        Tier tierA = a.settlement.tier;
+        Tier tierB = b.settlement.tier;
+        if (toward != null) {
+            Tier builder = toward.equals(a.settlement.id) ? tierA : tierB;
+            tierA = builder;
+            tierB = builder;
+        }
+        return new Transport.Ends(tierA, a.settlement.features, tierB, b.settlement.features, ACT, false);
     }
 
     /**
@@ -187,8 +204,8 @@ public final class TownLinks {
      * Hands on the town's road: its builders, or a road gang of one per {@link #GANG_PER} townsfolk (at least one) when
      * that is more (Ian's card, 2026-12-05: "Gang scales with size", like the watch). A builder is a market trade
      * (furniture, in a workshop) that a fresh village rarely has, and without one its links stayed trails for good:
-     * never paved, charted or walked as roads. Hamlets lay no road either way ({@code Transport.Kind.ROAD} wants a
-     * village).
+     * never paved, charted or walked as roads. Off a feed, hamlets lay no road ({@code Transport.Kind.ROAD} wants a
+     * village at both ends); on a feed the end fed toward builds it ({@link #ends}).
      */
     static int builders(SettlementData.Town t) {
         int n = 0;

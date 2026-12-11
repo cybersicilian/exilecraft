@@ -21,15 +21,15 @@ been booted or exported; compiled and seen in game is the last 20% and is Ian's 
 | 2 | Each new biome's endemic verb exists (#3266-#3275) | Antigravity landed #3266-#3271, #3273-#3275 on 12-11; sprites #3315 (art); #3272 waits on the gems (#1509) |
 | 3 | A fresh world-map export passes `tools/worldgen/biome_audit.py --check`: every new biome present, no ghosts | Ian's build: boot, `/exile_wilderness worldmap`, audit (#1661, #1663, #1648) |
 | 4 | Vanilla structures rebuilt as landmarks with our look, names and ring placement (#157) | Land kinds done; left: jungle temple, ocean-floor kinds, buried kinds, Nether/End after their reworks. Desert pyramid #1196 (retheme YUNG's), Sunken Foundry #1198 (Antigravity), traps #1878 (Ian's call) |
-| 5 | Settlements stand on the town layouts and are joined by a tree of paths and roads, and worldgen.md describes it | Tree built (#2699); docs § Paths fixed by this lane; paving and road speed are Ian's call #2745 |
+| 5 | Settlements stand on the town layouts and are joined by a tree of paths and roads, and worldgen.md describes it | Tree built (#2699); hubs pave their feeds now (Ian's ruling, #2745, `TownLinks.ends`, uncompiled); docs § Paths describe both; road speed stands untuned |
 | 6 | Every body of water belongs to the drainage plan, microbiome pools included | Built (#1580); boot check with `/exile_wilderness drainage here` waits on Ian's build |
-| 7 | Ian's open calls on the system are answered or deferred on the record | #2745 (roads), #1648 (defer the expansion and globe epics?), #1878 (traps); loot #2845 is the loot thread's |
+| 7 | Ian's open calls on the system are answered or deferred on the record | Answered 2026-12-11 (DESIGN-CALLS § Worldgen rulings): #2745 pave now (built), #1648 keep both going, #1878 traps built on pack systems (design next, on #1878); loot #2845 is the loot thread's |
 | 8 | Compiled and seen: Lens tours of the new biomes, towns, hamlets and roads near spawn on seed 2027 | Ian's build (#3197 tour, #3128 ores, #3091 sweep) |
 
 ## Waiting on
 
-- **Ian's calls:** #2745 (pave hub-to-hamlet links now or when the hamlet grows; road build speed), #1648 (defer
-  the expansion and globe epics?), #1878 (how traps fire once vanilla redstone parts are cut).
-- **Ian's build:** boot, export and audit (#1661, #1663), the drainage pool check (#1580), the seed 2027 tour (#3197).
+- **Ian's build:** boot, export and audit (#1661, #1663, #1667), the drainage pool check (#1580), the seed 2027 tour
+  (#3197), compiling the landform shapes and `TownLinks.ends`.
+- **Next agent work:** #1669 cave biomes, #1878 trap designs on pack systems, #1670 sub-biomes, the rest of #1671.
 - **Antigravity:** #1198, #3296, the endemics.
-- **Other threads:** structure loot (#2845), the Annal's seats (#3197).
+- **Other threads:** structure loot (#2845), the Annal's seats (#3197), the Dissonance (its own thread).

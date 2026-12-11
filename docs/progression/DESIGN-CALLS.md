@@ -8347,6 +8347,8 @@ founds a Commons town through `VillagerConversion`. Off sets are in `SWITCHED_OF
 
 ## Paths between the generated settlements (2026-12-08, agent defaults, docs/townsfolk-and-merchants.md § Roads between towns, #2699)
 
+**Ian, 2026-12-11 (#2745): "pave the roads now".** Item 2 is overruled: on a feed the town fed toward builds the road and its tier stands for both ends (`TownLinks.ends`), so a hub paves the road to its hamlets and steadings from the start. Realm and history feeds follow the same rule. Item 4 (speed) stands untuned.
+
 Generated settlements are ordinary Commons towns. Outside a realm they linked by reach only: a hamlet-sized town reaches
 320 blocks by trail, and a road needs two villages within 640. With hamlets on a 576 grid and hubs on 1,440, most
 stayed unlinked.
@@ -13086,3 +13088,12 @@ it says so; the earlier text stands only as history.
 36. **#2982, the damper:** "Wait for #557" (the Hush roster and its listeners).
 37. **#3325, Storm Night:** "Keep it" as Act 5's invasion; #533 call 4's strike is overridden for Storm Night.
 38. **#2599, artefact overlaps:** "Keep the defaults" (1b 2a 3a 4a 5a, 33fcf12e).
+
+## Worldgen rulings (Ian, 2026-12-11, worldgen lane)
+
+1. **Biome expansion and the globe (#1648): "Keep both going".** Neither epic is deferred; the catalogue's rest (cave
+   biomes #1669, sub-biomes #1670, microbiomes #1671) and the globe work continue.
+2. **Structure traps (#1878): new magical, electrical or mechanical traps built on other systems.** Not option (b)
+   (keeping vanilla redstone parts inside structures): each trap is a pack trap that fires from a pack system (the
+   Resonant Art, the pack's power, Create's kinetics), so the vanilla parts can be swapped out. Which trap fires from
+   which system is the next step on #1878.
