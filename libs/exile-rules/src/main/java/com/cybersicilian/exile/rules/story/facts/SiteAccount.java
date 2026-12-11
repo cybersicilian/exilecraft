@@ -17,7 +17,7 @@ import java.util.Optional;
  * @param name   the site's name now (its own, or the place it lies at: "the crypt of House Vell")
  * @param house  the house that built it, when one did
  * @param elder  the eldest of that house alive when it was built: "raised in the days of" them
- * @param keeper the last to die there, else the last born there: who wrote its last page
+ * @param keeper a recorded keeper, empty until the ledger records that role
  * @param dead   up to {@link SiteStories#DEAD} who died there, the latest first
  * @param built  the season it was built in, when an event of the history built it (not genesis)
  * @param fell   the season it fell in, and how

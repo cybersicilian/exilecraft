@@ -2,7 +2,6 @@ package com.cybersicilian.exile.rules.story.facts;
 
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Death;
-import com.cybersicilian.exile.rules.realm.event.RealmEvent.PersonBorn;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PersonDied;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
@@ -49,9 +48,9 @@ public final class SiteAccounts {
         List<String> dead = died.stream().sorted(Comparator.comparing((PersonDied d) -> d.death() == Death.AGE)
                         .thenComparing(Comparator.comparingInt(PersonDied::turn).reversed()))
                 .limit(SiteStories.DEAD).map(d -> person(n, d.person())).toList();
-        Optional<PersonId> keeper = died.stream().reduce((a, b) -> b).map(PersonDied::person)
-                .or(() -> here.stream().filter(e -> e instanceof PersonBorn b && named(w, b.person().id()))
-                        .map(e -> ((PersonBorn) e).person().id()).reduce((a, b) -> b));
+        // A birth or death at a site does not establish that the person kept it or wrote a book.
+        // Leave this empty until the ledger records that role explicitly.
+        Optional<PersonId> keeper = Optional.empty();
         List<String> lines = told.size() > LINES ? told.subList(told.size() - LINES, told.size()) : told;
         return new SiteAccount(s.id().v(), s.kind(), s.builder().v(), n.name(Ref.of(s.id())),
                 house.map(h -> n.name(Ref.of(h))), house.flatMap(h -> elder(w, h, madeTurn)).map(p -> person(n, p)),

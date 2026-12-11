@@ -86,7 +86,8 @@ class LandmarkPagesTest {
         }
         String rite = String.join("\n", LandmarkPages.reliquaryRite(story(Optional.of(ACCOUNT)), new SplittableRandom(1)).pages());
         assertTrue(rite.contains("Here lie Tobin II of House Vell, Edda of House Vell"), rite);
-        assertTrue(rite.contains("Sealed by Tobin II of House Vell"), rite);
+        assertTrue(rite.contains("Sealed for the Order"), rite);
+        assertFalse(rite.contains("Sealed by Tobin II of House Vell"), rite);
     }
 
     @Test

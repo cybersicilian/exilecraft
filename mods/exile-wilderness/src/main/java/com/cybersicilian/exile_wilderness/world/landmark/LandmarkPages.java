@@ -24,7 +24,8 @@ final class LandmarkPages {
     /** What a book is written from: the landmark's name, where it stands from the Foundry, and its site's account. */
     record Story(String name, String toward, long paces, Optional<SiteAccount> account) {
         Optional<String> keeper() {
-            return account.flatMap(SiteAccount::keeper);
+            // Older saves may contain a keeper inferred from a birth or death, not a recorded role.
+            return Optional.empty();
         }
 
         /** "raised by House Vell in the days of Mara of House Vell, in the spring, 212 years before the Fall". */

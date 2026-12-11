@@ -89,7 +89,7 @@ class SiteAccountsTest {
                 assertTrue(names.contains(a.name()), at + "its name " + a.name());
                 a.house().ifPresent(h -> assertTrue(names.contains(h), at + "its house " + h));
                 a.elder().ifPresent(p -> assertTrue(names.contains(p), at + "its elder " + p));
-                a.keeper().ifPresent(p -> assertTrue(names.contains(p), at + "its keeper " + p));
+                assertTrue(a.keeper().isEmpty(), at + "births and deaths do not establish a keeper");
                 a.dead().forEach(p -> assertTrue(names.contains(p), at + "its dead " + p));
                 a.built().ifPresent(x -> assertTrue(seasons.contains(x), at + "built " + x));
                 a.fell().ifPresent(x -> assertTrue(seasons.contains(x.when()), at + "fell " + x.when()));
@@ -107,7 +107,7 @@ class SiteAccountsTest {
         }
         System.out.printf("accounts with: house %d, elder %d, keeper %d, dead %d, built %d, fell %d, lines %d%n",
                 seen[0], seen[1], seen[2], seen[3], seen[4], seen[5], seen[6]);
-        for (int i = 0; i < seen.length; i++) assertTrue(seen[i] > 0, "some account has field " + i);
+        for (int i = 0; i < seen.length; i++) if (i != 2) assertTrue(seen[i] > 0, "some account has field " + i);
     }
 
     @Test
