@@ -45526,6 +45526,10 @@
       "required": false
     },
     {
+      "id": "monsterexpansion:charcraw",
+      "required": false
+    },
+    {
       "id": "monsterexpansion:diamond_mace",
       "required": false
     },
@@ -45534,7 +45538,15 @@
       "required": false
     },
     {
+      "id": "monsterexpansion:duskrend",
+      "required": false
+    },
+    {
       "id": "monsterexpansion:entity_marker",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:foundry",
       "required": false
     },
     {
@@ -45555,6 +45567,10 @@
     },
     {
       "id": "monsterexpansion:guidebook",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:horn_of_the_shattercry",
       "required": false
     },
     {
@@ -45638,6 +45654,10 @@
       "required": false
     },
     {
+      "id": "monsterexpansion:rimescourge",
+      "required": false
+    },
+    {
       "id": "monsterexpansion:skrythe_boots",
       "required": false
     },
@@ -45651,6 +45671,10 @@
     },
     {
       "id": "monsterexpansion:skrythe_leggings",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:spire_shell_bulwark",
       "required": false
     },
     {

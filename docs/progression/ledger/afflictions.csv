@@ -116,9 +116,9 @@ werewolves,werewolves:injection_un_werewolf,Strange Injection,item,-,Not offered
 vampirism,vampirism:sunscreen,Sunscreen,item,0,Not offered,,,,hide,datapack,vampirism:fog_diffuser,
 vampirism,vampirism:umbrella,Umbrella,item,0,Off (umbrella false),,,,hide,config,a hat (the sun burns the bareheaded),
 vampirism,vampirism:stake,Stake,item,-,Becomes a prefab,,,,cut,datapack,exile_core:coating,"usable only by player hunters, a faction closed to players; silver oil and Tinkers blades kill the afflicted. A Hunter's Stake prefab is the hook"
-vampirism,vampirism:heart_seeker_*,Heartseeker,item,0,Becomes a prefab,,,,hook,datapack,exile_tinkers:heartseeker,"hook: prefab for vampires; verb: fills with blood from feeding, a charged hit spends it (#3060)"
+vampirism,vampirism:heart_seeker_*,Heartseeker,item,0,Becomes a prefab,,,,hook,datapack,exile_tinkers:heartseeker,"hook: prefab for vampires; verb: fills with blood from feeding, a charged hit spends it (#3060; the prefab is #3310)"
 vampirism,vampirism:heart_striker_*,Heartstriker,item,0,Merged,,,,merge,datapack,exile_tinkers:heartseeker,a heavier copy
-vampirism,vampirism:hunter_coat_*,Hunter Coat,item,0,Becomes a prefab,,,,hook,datapack,exile_tinkers:hunters_coat,hook: prefab set; verb: bite-proof (bites can't pass the curse) (#3060)
+vampirism,vampirism:hunter_coat_*,Hunter Coat,item,0,Becomes a prefab,,,,hook,datapack,exile_tinkers:hunters_coat,hook: prefab set; verb: bite-proof (bites can't pass the curse) (#3060; the prefab is #3310)
 vampirism,vampirism:hunter_hat_head_*,Hunter Hat,item,-,Cut as an item,,,,cut,datapack,look kit garment,hook: cosmetic in the clothes page
 vampirism,vampirism:armor_of_swiftness_*,Armor of Swiftness,item,-,Gear rule,,,,cut,datapack,Tinkers armour (gear family),stat-only
 vampirism,vampirism:obsidian_armor_*,Obsidian Armor of Hell,item,-,Gear rule,,,,cut,datapack,Tinkers armour (gear family),

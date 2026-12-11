@@ -14,9 +14,7 @@
     {
       "id": "monsterexpansion:charcraw",
       "act": 3,
-      "change": "hook",
-      "skill": "smithing",
-      "station": "monsterexpansion:foundry"
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:deepfreeze_gland",
@@ -36,9 +34,7 @@
     {
       "id": "monsterexpansion:duskrend",
       "act": 8,
-      "change": "hook",
-      "skill": "smithing",
-      "station": "monsterexpansion:foundry"
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:entity_marker",
@@ -58,8 +54,7 @@
     {
       "id": "monsterexpansion:foundry",
       "act": 2,
-      "change": "hook",
-      "station": "exile:workbench"
+      "change": "cut"
     },
     {
       "id": "monsterexpansion:foundry_placeholder",
@@ -94,9 +89,7 @@
     {
       "id": "monsterexpansion:horn_of_the_shattercry",
       "act": 2,
-      "change": "hook",
-      "skill": "smithing",
-      "station": "monsterexpansion:foundry"
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:ignathos_beak",
@@ -306,9 +299,7 @@
     {
       "id": "monsterexpansion:rimescourge",
       "act": 5,
-      "change": "hook",
-      "skill": "smithing",
-      "station": "monsterexpansion:foundry"
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:sedimentary_scarp_shell",
@@ -368,9 +359,7 @@
     {
       "id": "monsterexpansion:spire_shell_bulwark",
       "act": 4,
-      "change": "hook",
-      "skill": "smithing",
-      "station": "monsterexpansion:foundry"
+      "change": "hide"
     },
     {
       "id": "monsterexpansion:stone_mace",

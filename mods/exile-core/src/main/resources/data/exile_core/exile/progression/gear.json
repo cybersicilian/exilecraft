@@ -3581,6 +3581,14 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:charcraw",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:choir_lute",
       "act": 10,
       "change": "keep"
@@ -3752,6 +3760,14 @@
       "id": "exile_tinkers:drone_horn",
       "act": 2,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:duskrend",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:echo_blade",
@@ -4026,9 +4042,49 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:horn_of_the_shattercry",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:hushing_staff",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:ignathos_boots",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:ignathos_chestplate",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:ignathos_helmet",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:ignathos_leggings",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:imp_tamers_lash",
@@ -4070,6 +4126,38 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:leivekilth_boots",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:leivekilth_chestplate",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:leivekilth_helmet",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:leivekilth_leggings",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
       "station": "exile_tinkers:assembly"
     },
     {
@@ -4513,6 +4601,38 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:rakoth_boots",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:rakoth_chestplate",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:rakoth_helmet",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:rakoth_leggings",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:raptor_horn",
       "act": 5,
       "change": "keep"
@@ -4547,6 +4667,38 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:rhyza_boots",
+      "act": 8,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:rhyza_chestplate",
+      "act": 8,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:rhyza_helmet",
+      "act": 8,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:rhyza_leggings",
+      "act": 8,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 40,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:ricochet_ring",
       "act": 6,
       "change": "keep"
@@ -4555,6 +4707,14 @@
       "id": "exile_tinkers:rift_axe",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:rimescourge",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:ring_plate_lash",
@@ -4727,6 +4887,38 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:skrythe_boots",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:skrythe_chestplate",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:skrythe_helmet",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:skrythe_leggings",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:skull_lash",
       "act": 7,
       "change": "keep",
@@ -4777,6 +4969,14 @@
       "skill": "smithing",
       "level": 1,
       "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "exile_tinkers:spire_shell_bulwark",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:splinter_prism",
