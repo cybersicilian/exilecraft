@@ -9,6 +9,12 @@
     "water_fog_color": 329011,
     "grass_color": 9214570,
     "foliage_color": 8030812,
+    "particle": {
+      "options": {
+        "type": "minecraft:snowflake"
+      },
+      "probability": 0.004
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -62,7 +68,8 @@
       "minecraft:glow_lichen",
       "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal"
+      "minecraft:red_mushroom_normal",
+      "exile_wilderness:tundra_erratic"
     ],
     [
       "minecraft:freeze_top_layer",

@@ -7,6 +7,18 @@
     "fog_color": 15200763,
     "water_color": 4159204,
     "water_fog_color": 329011,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "scale": 1.6
+      },
+      "probability": 0.003
+    },
     "mood_sound": {
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
@@ -32,7 +44,12 @@
   ],
   "spawners": {
     "creature": [
-      { "type": "minecraft:goat", "weight": 5, "minCount": 1, "maxCount": 3 }
+      {
+        "type": "minecraft:goat",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      }
     ]
   },
   "spawn_costs": {}

@@ -13140,3 +13140,10 @@ Ian's call in #2969 was "CelesTech". These are defaults under README rule 10, an
   `#exile_frontier:sealed_gate_guardians` is empty, and the tag stays empty. On the core route Act 8's step "Pass the
   Sealed Gate" is the node `exile_frontier:ender_dragon/gate_open`: an eye set in a frame inside the gate, after the
   Wither has fallen. The Wither rework itself stays with the bosses thread.
+## Biome audit: air and set pieces (2026-12-11)
+
+Ian asked to audit every biome for content after the Dissonance pass. Calls made (docs/biome-audit.md):
+
+- Every Wilderness biome gets its own air (particles) from one table, `mods/exile-wilderness/tools/atmosphere.py`. Sound beds stay with AmbientSounds by biome tag, so biomes don't double them.
+- Bland biomes get set pieces made from the landform shapes we already have, not new blocks or code (`setpieces.py`). Lean, and they regenerate with the ring tools.
+- What needs new content (Act 10 Reaches #3392, Welkin flora #3393, sea finds #3394, Verdigris verb #3395) is left to its own issue rather than filled with decoration.

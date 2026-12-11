@@ -9,6 +9,18 @@
     "water_fog_color": 329011,
     "grass_color": 9551193,
     "foliage_color": 7842607,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          0.914,
+          0.835,
+          0.541
+        ],
+        "scale": 0.5
+      },
+      "probability": 0.004
+    },
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -67,7 +79,8 @@
       "minecraft:red_mushroom_normal",
       "exile_wilderness:meads_tall_grass",
       "exile_wilderness:meads_grass",
-      "exile_wilderness:meads_flowers"
+      "exile_wilderness:meads_flowers",
+      "exile_wilderness:meads_drifts"
     ],
     [
       "minecraft:freeze_top_layer"
