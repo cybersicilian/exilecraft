@@ -276,10 +276,15 @@ def jar_templates(mods: str):
         except (zipfile.BadZipFile, OSError):
             continue
         with z:
+            found: dict[str, str] = {}
             for name in z.namelist():
                 m = TEMPLATE_ENTRY.match(name)
-                if m:
-                    yield f"{m.group(1)}:{m.group(2)}", override_of(m.group(1), m.group(2)) or f"{jar}!{name}"
+                # A jar that ships both structure/ and structures/ (explorify) is listed once, by the folder 1.21 loads.
+                if m and (f"{m.group(1)}:{m.group(2)}" not in found or "/structure/" in name):
+                    found[f"{m.group(1)}:{m.group(2)}"] = name
+            for tid, name in found.items():
+                ns, rel = tid.split(":", 1)
+                yield tid, override_of(ns, rel) or f"{jar}!{name}"
 
 
 def load(*paths: str) -> tuple[tuple, dict]:
@@ -291,7 +296,7 @@ def load(*paths: str) -> tuple[tuple, dict]:
         for x, y, z, n, p in blocks_of(root):
             if n != "minecraft:structure_void":
                 at[(x, y, z)] = (n, p, (x, y, z) in has_nbt)
-        size = tuple(root["size"])
+        size = tuple(max(a, b) for a, b in zip(size, root["size"])) if size else tuple(root["size"])  # stages overlap
     return size, rewrite(at)
 
 
@@ -408,20 +413,43 @@ def show(path: str, rs: list[dict], label: str = "") -> None:
               f"at {r['bounds']}  [{held}]" + (f"  work: {work}" if work else ""))
 
 
+def _stage_files(v: dict) -> list[str]:
+    """A variant's stage files that exist, in stage order."""
+    out = []
+    for s in sorted(v.get("stages", []), key=lambda s: s["stage"]):
+        ns, rel = s["structure"].split(":")
+        path = str(ROOT / "datapacks/exile-world/data" / ns / "structure" / (rel + ".nbt"))
+        if os.path.exists(path):
+            out.append((s, path))
+    return out
+
+
+def _parent_files(bps: dict, bp: dict, variant: str, seen: tuple = ()) -> list[str]:
+    """A sub-building's ground (#3216): its parent's finished variant, itself laid over its own parent, same origin."""
+    parent = bps.get(bp.get("sub_of"))
+    if parent is None or parent["id"] in seen:
+        return []
+    v = next((v for v in parent.get("variants", []) if v.get("variant") == variant), None)
+    if v is None:
+        return []
+    return _parent_files(bps, parent, variant, seen + (bp["id"],)) + [p for _, p in _stage_files(v)]
+
+
 def blueprint_paths(style: str, only: str | None = None):
-    """Each stage of each variant, with the stage files up to it (a Command building is built stage over stage)."""
+    """Each stage of each variant, with the stage files up to it (a Command building is built stage over stage). A
+    sub-building (Millenaire's, ``sub_of``) is judged laid over its parent's finished building, as it stands."""
+    bps = {}
     for f in sorted(glob.glob(str(BLUEPRINTS / "command_blueprints" / style / "*.json"))):
         bp = json.load(open(f))
+        bps[bp["id"]] = bp
+    for bp in bps.values():
         if only and bp["id"] != only:
             continue
         for v in bp.get("variants", []):
-            done = []
-            for s in sorted(v.get("stages", []), key=lambda s: s["stage"]):
-                ns, rel = s["structure"].split(":")
-                path = str(ROOT / "datapacks/exile-world/data" / ns / "structure" / (rel + ".nbt"))
-                if os.path.exists(path):
-                    done.append(path)
-                    yield bp, s, list(done)
+            done = _parent_files(bps, bp, v.get("variant"))
+            for s, path in _stage_files(v):
+                done.append(path)
+                yield bp, s, list(done)
 
 
 def main() -> None:
