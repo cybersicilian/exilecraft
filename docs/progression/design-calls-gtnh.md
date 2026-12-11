@@ -27,6 +27,25 @@ screws). The work landed unbuilt and unbooted.
 6. **New plate and screw makers.** Tin and cobalt plates on the press (`chemlib:cobalt_plate` unhidden); screws cut from an
    iron rod on a Create saw (4 a rod), beside the vise and the grid.
 
+## Better pieces, better output; Tinkers in the machines (2026-12-11)
+
+Ian: "overlap with tinkers, ... be coherent and cohesive, and also act as a pseudo technological improvement (i.e.,
+using more complex pieces improves output, like in GregTech)."
+
+- **Upgrades need the age's tier part.** The speed, yield, processing, capacity and efficiency upgrades (the pack's
+  overclocking) are plate plus screws (Brass), an electron tube (Bronze) or a capacitor (Cobalt) around the upgrade
+  before them. Machine grades already gate which upgrades light, so better pieces mean a faster, richer machine.
+- **Better lines, more per pass.** Electron tube: grid 1, Act 2 line 2, Act 4 line (steel plate, rose quartz, electrum
+  wire) 4. Capacitor: grid 1, Act 3 line 2, Act 7 line (electrum, plastic) 4. Precision mechanism: Create's five-loop
+  gold line about 0.8, the Act 3 screwed brass line 2.
+- **More steps, more metal.** A raw ore smelts or crushes to 1 ingot; the lab's captured roast and reduction give 1.5,
+  with silver, sulphur dioxide, chlorine or arsenic on top. The open roast loses the fumes and the extra half.
+- **Tinkers in the machines.** The Create drill's bit is a Tinkers pick head and the saw's blade a Tinkers blade, the
+  same parts the player knaps, casts and forges for tools. The smeltery's casting table is a machine road for plates,
+  gears, wire and rods; bronze and lead cast in the clay moulds; the forge's press line (PressedParts) already presses
+  hot blanks into Tinkers parts on a Create press.
+- The third Curve law, `yields_rise`, holds every ladder to this (docs/progression/curve-laws.md).
+
 ## Calls made (Ian can overturn any)
 
 - **Parts are required from Act 1, not a second road.** The audit proposed parts as a second road at Acts 1-2 and required

@@ -8,16 +8,16 @@ Machines are built from parts: plates for housings, rods for shafts and cores, w
 | --- | --- | --- | --- |
 | 1 | `create:crafting/kinetics/chute` | `#c:ingots/iron` → `#c:screws` | riveted sheet |
 | 1 | `create:crafting/kinetics/flywheel` | `#c:ingots/brass` → `#c:plates/brass` | a flywheel is rolled brass round a shaft |
-| 1 | `create:crafting/kinetics/mechanical_drill` | `#c:ingots/iron` → `#c:rods/iron` | the bit turns on an iron shaft |
-| 1 | `create:crafting/kinetics/mechanical_saw` | `#c:ingots/iron` → `#c:rods/iron` | the blade turns on an iron shaft |
+| 1 | `create:crafting/kinetics/mechanical_drill` | new shape: `H` tconstruct:pick_head, `A` create:andesite_alloy, `I` #c:rods/iron, `C` create:andesite_casing | the bit is a Tinkers pick head on an iron shaft: the drill is built from the same parts as the tools |
+| 1 | `create:crafting/kinetics/mechanical_saw` | new shape: `B` tconstruct:small_blade, `A` #c:plates/iron, `I` #c:rods/iron, `C` create:andesite_casing | the blade is a Tinkers blade on an iron shaft |
 | 1 | `create:crafting/kinetics/metal_bracket` | `#c:ingots/iron` → `#c:plates/iron`; `#c:nuggets/iron` → `#c:screws` | a bracket is plate bolted on |
 | 1 | `create_connected:crafting/kinetics/brass_chute` | `create:brass_ingot` → `#c:screws` | riveted sheet |
-| 1 | `exile_core:brass_capacity_upgrade` | `#c:ingots/brass` → `#c:plates/brass` | plate |
-| 1 | `exile_core:brass_efficiency_upgrade` | `#c:ingots/brass` → `#c:plates/brass` | plate |
+| 1 | `exile_core:brass_capacity_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` #c:chests/wooden | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
+| 1 | `exile_core:brass_efficiency_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` #c:plates/copper | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
 | 1 | `exile_core:brass_machine_core` | new shape: `P` #c:plates/brass, `S` #c:screws, `C` create:brass_casing, `M` create:precision_mechanism | the Brass hull: plate, screws, the Act 1 tier part |
-| 1 | `exile_core:brass_processing_upgrade` | `#c:ingots/brass` → `#c:plates/brass` | plate |
-| 1 | `exile_core:brass_speed_upgrade` | `#c:ingots/brass` → `#c:plates/brass` | plate |
-| 1 | `exile_core:brass_yield_upgrade` | `#c:ingots/brass` → `#c:plates/brass` | plate |
+| 1 | `exile_core:brass_processing_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` #c:ingots/cast_iron | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
+| 1 | `exile_core:brass_speed_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` create:cogwheel | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
+| 1 | `exile_core:brass_yield_upgrade` | new shape: `P` #c:plates/brass, `S` #c:screws, `K` minecraft:hopper | plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech |
 | 1 | `exile_core:cauldron` | `#c:ingots/iron` → `#c:plates/iron` | plate, riveted |
 | 1 | `exile_core:crank_stone_saw` | `#c:ingots/iron` → `#c:plates/iron` | the blade is a plate |
 | 1 | `exile_core:kiln_hatch` | `#c:ingots/iron` → `#c:rods/iron` | an iron door plate on a rod hinge |
@@ -33,13 +33,13 @@ Machines are built from parts: plates for housings, rods for shafts and cores, w
 | 3 | `createbigcannons:cast_iron_sliding_breechblock` | `#c:ingots/cast_iron` → `#c:plates/cast_iron` | plate on cogs |
 | 3 | `createbigcannons:timed_fuze` | `#c:ingots/iron` → `#c:screws` | a clockwork fuze is screwed shut |
 | 3 | `createbigcannons:wired_fuze` | `#c:ingots/copper` → `#c:wires/copper` | the wire carries the spark |
-| 3 | `exile_core:bronze_capacity_upgrade` | `#c:ingots/bronze` → `#c:plates/bronze` | plate |
-| 3 | `exile_core:bronze_efficiency_upgrade` | `#c:ingots/bronze` → `#c:plates/bronze` | plate |
+| 3 | `exile_core:bronze_capacity_upgrade` | new shape: `P` #c:plates/bronze, `E` create:electron_tube, `K` exile_core:brass_capacity_upgrade | plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech |
+| 3 | `exile_core:bronze_efficiency_upgrade` | new shape: `P` #c:plates/bronze, `E` create:electron_tube, `K` exile_core:brass_efficiency_upgrade | plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech |
 | 3 | `exile_core:bronze_machine_core` | new shape: `P` #c:plates/bronze, `S` #c:screws, `C` exile_core:brass_machine_core, `E` create:electron_tube | the Bronze hull: plate, screws, the Electric Age's tier part |
-| 3 | `exile_core:bronze_processing_upgrade` | `#c:ingots/bronze` → `#c:plates/bronze` | plate |
-| 3 | `exile_core:bronze_speed_upgrade` | `#c:ingots/bronze` → `#c:plates/bronze` | plate |
-| 3 | `exile_core:bronze_yield_upgrade` | `#c:ingots/bronze` → `#c:plates/bronze` | plate |
-| 3 | `exile_core:fire_control` | `#c:ingots/brass` → `#c:plates/brass` | an instrument case |
+| 3 | `exile_core:bronze_processing_upgrade` | new shape: `P` #c:plates/bronze, `E` create:electron_tube, `K` exile_core:brass_processing_upgrade | plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech |
+| 3 | `exile_core:bronze_speed_upgrade` | new shape: `P` #c:plates/bronze, `E` create:electron_tube, `K` exile_core:brass_speed_upgrade | plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech |
+| 3 | `exile_core:bronze_yield_upgrade` | new shape: `P` #c:plates/bronze, `E` create:electron_tube, `K` exile_core:brass_yield_upgrade | plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech |
+| 3 | `exile_core:fire_control` | `#c:ingots/brass` → `#c:plates/brass`; `minecraft:observer` → `create:electron_tube` | an instrument case; the observer (cut) becomes the Electric Age tube that does its sensing |
 | 3 | `exile_core:survey/sextant` | `#c:ingots/brass` → `#c:plates/brass` | an instrument frame |
 | 3 | `immersiveengineering:crafting/breaker_switch` | `#c:ingots/copper` → `#c:plates/copper` | a copper contact plate |
 | 3 | `immersiveengineering:crafting/coil_lv` | `#c:ingots/iron` → `#c:rods/iron` | wound on an iron core rod |
@@ -55,12 +55,12 @@ Machines are built from parts: plates for housings, rods for shafts and cores, w
 | 4 | `immersiveengineering:crafting/connector_mv_relay` | `#c:ingots/electrum` → `#c:rods/electrum` | an electrum contact rod |
 | 4 | `immersiveengineering:crafting/current_transformer` | `#c:ingots/iron` → `#c:plates/iron` | an iron plate frame |
 | 4 | `immersiveengineering:crafting/transformer` | `#c:ingots/iron` → `#c:plates/iron` | laminated iron plate |
-| 5 | `exile_core:cobalt_capacity_upgrade` | `#c:ingots/cobalt` → `#c:plates/cobalt` | plate |
-| 5 | `exile_core:cobalt_efficiency_upgrade` | `#c:ingots/cobalt` → `#c:plates/cobalt` | plate |
+| 5 | `exile_core:cobalt_capacity_upgrade` | new shape: `P` #c:plates/cobalt, `T` createaddition:capacitor, `K` exile_core:bronze_capacity_upgrade | plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech |
+| 5 | `exile_core:cobalt_efficiency_upgrade` | new shape: `P` #c:plates/cobalt, `T` createaddition:capacitor, `K` exile_core:bronze_efficiency_upgrade | plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech |
 | 5 | `exile_core:cobalt_machine_core` | new shape: `P` #c:plates/cobalt, `S` #c:screws, `C` exile_core:bronze_machine_core, `K` createaddition:capacitor | the Cobalt hull: plate, screws, the Alloy Age's tier part |
-| 5 | `exile_core:cobalt_processing_upgrade` | `#c:ingots/cobalt` → `#c:plates/cobalt` | plate |
-| 5 | `exile_core:cobalt_speed_upgrade` | `#c:ingots/cobalt` → `#c:plates/cobalt` | plate |
-| 5 | `exile_core:cobalt_yield_upgrade` | `#c:ingots/cobalt` → `#c:plates/cobalt` | plate |
+| 5 | `exile_core:cobalt_processing_upgrade` | new shape: `P` #c:plates/cobalt, `T` createaddition:capacitor, `K` exile_core:bronze_processing_upgrade | plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech |
+| 5 | `exile_core:cobalt_speed_upgrade` | new shape: `P` #c:plates/cobalt, `T` createaddition:capacitor, `K` exile_core:bronze_speed_upgrade | plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech |
+| 5 | `exile_core:cobalt_yield_upgrade` | new shape: `P` #c:plates/cobalt, `T` createaddition:capacitor, `K` exile_core:bronze_yield_upgrade | plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech |
 | 6 | `immersiveengineering:crafting/component_iron` | `#c:ingots/copper` → `#c:wires/copper` | a winding of wire |
 | 6 | `immersiveengineering:crafting/component_steel` | `#c:ingots/copper` → `#c:wires/copper` | a winding of wire |
 | 6 | `immersiveengineering:crafting/heavy_engineering` | `#c:ingots/electrum` → `#c:plates/electrum` | electrum contact plates |
@@ -91,7 +91,7 @@ Machines are built from parts: plates for housings, rods for shafts and cores, w
 | 7 | `oritech:crafting/addon/yield` | `#c:ingots/electrum` → `#c:wires/electrum` | electrum windings |
 | 7 | `oritech:crafting/magnet` | `#c:ingots/nickel` → `#c:plates/nickel`; `#c:ingots/steel` → `#c:rods/steel` | nickel pole plates round a steel core rod |
 | 7 | `oritech:motor/motorcraft` | `#c:ingots/steel` → `#c:plates/steel` | a steel plate housing |
-| 8 | `ae2:network/crafting/molecular_assembler` | `#c:ingots/iron` → `#c:plates/iron` | a plate frame (assembler at Act 8, strategy call) |
+| 8 | `ae2:network/crafting/molecular_assembler` | `#c:ingots/iron` → `#c:plates/iron`; `minecraft:crafting_table` → `#exile_core:crafting_stumps` | a plate frame round a crafting stump (the crafting table is cut) |
 | 8 | `celestech:mesa/banco_chips` | `#c:ingots/iron` → `#c:plates/iron` | a plate frame |
 | 8 | `create:crafting/logistics/redstone_requester` | `#c:ingots/iron` → `#c:plates/iron` | a plate back |
 | 8 | `exile_core:geiger_counter` | `#c:ingots/brass` → `#c:plates/brass` | an instrument case |
@@ -120,3 +120,6 @@ New recipes:
 - `exile_core:gtnh/assembly/electron_tube` (create:sequenced_assembly): the Electric Age's tier part on a line: an iron plate base, a glass envelope deployed on, a copper filament deployed in, the seal pressed. Two tubes a pass where the grid gives one; the grid stays the hand road
 - `exile_core:gtnh/assembly/capacitor` (create:sequenced_assembly): the Alloy Age's tier part on a line: a zinc plate, a paper separator, a wetting of sulphuric acid (the lead chamber's acid), a copper plate, pressed. Two capacitors a pass where the grid gives one
 - `exile_core:gtnh/mixing/crucible_steel` (create:mixing): steel by a process, the Act 4 road beside the superheated alloyer: iron and charcoal sealed in a crucible with sand for a glass flux, at plain heat, slow and costly (two irons a steel)
+- `exile_core:gtnh/assembly/electron_tube_steel` (create:sequenced_assembly): the Act 4 tube: a steel plate base, a polished rose quartz envelope, an electrum filament. Four a pass where the Act 2 line gives two and the grid one: better pieces, more output
+- `exile_core:gtnh/assembly/capacitor_plastic` (create:sequenced_assembly): the Act 7 capacitor: an electrum plate, a plastic separator, the acid, a copper plate. Four a pass where the Act 3 line gives two
+- `exile_core:gtnh/assembly/precision_mechanism_screwed` (create:sequenced_assembly): the Act 3 mechanism: a brass plate base, a cogwheel and screws, pressed. One loop and two mechanisms where Create's gold-plate line takes five loops for one (and scrap): screws are the better piece

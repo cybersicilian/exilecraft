@@ -12738,10 +12738,6 @@
       "required": false
     },
     {
-      "id": "chemlib:nitrogen_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:nitrogen_dioxide",
       "required": false
     },

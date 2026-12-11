@@ -1,0 +1,14 @@
+# Proofs of LAWS.curve. Each law over the pack's facts holds by computation: the checker runs on the generated graph
+# and the result must be True{}.
+
+import Base
+import ./LAWS.curve as Laws
+
+def Laws.inputs_ready():
+  {==}
+
+def Laws.parts_by_machine():
+  {==}
+
+def Laws.yields_rise():
+  {==}

@@ -1,5 +1,5 @@
 {
- "_note": "Industrial chemistry at the Chemist's lab (GTNH-style chains, tools/progression/gtnh.json; Ian 2026-12-10 'emulate a bit of GTNH'). Ores are worked the way they were in the nineteenth century, each step its own verb and each byproduct the next chain's input: galena is roasted to litharge (the fumes are sulphur dioxide, caught in a retort or lost as smoke), litharge reduced with charcoal gives lead and the silver the ore carried; blende is roasted and the oxide distilled with coke in a retort for zinc; the caught sulphur dioxide goes to the lead chamber with saltpetre and water for sulphuric acid; that acid on salt gives hydrochloric acid, which takes nickel from its ore as a chloride that the cell splits back into nickel and chlorine (the chlorine goes round again); lye on clay gives alumina for the grown gems; cobaltite is roasted in a retort for cobalt and arsenic; and the Hardmode pair, Haber and Ostwald, fixes nitrogen into ammonia and burns it over platinum to nitric acid for the nitro shells. Ring is the Chemist's bench ring; each recipe is one of the many roads, not the only one (the ore's other routes stay).",
+ "_note": "Industrial chemistry at the Chemist's lab (GTNH-style chains, tools/progression/gtnh.json; Ian 2026-12-10 'emulate a bit of GTNH'). Ores are worked the way they were in the nineteenth century, each step its own verb and each byproduct the next chain's input: galena is roasted to litharge (the fumes are sulphur dioxide, caught in a retort or lost as smoke), litharge reduced with charcoal gives lead and the silver the ore carried; blende is roasted and the oxide distilled with charcoal in a retort for zinc; the caught sulphur dioxide goes to the lead chamber with saltpetre and water for sulphuric acid; that acid on salt gives hydrochloric acid, which takes nickel from its ore as a chloride that the cell splits back into nickel and chlorine (the chlorine goes round again); lye on clay gives alumina for the grown gems; cobaltite is roasted in a retort for cobalt and arsenic; liquid air is fractionated for nitrogen; and the Hardmode pair, Haber and Ostwald, fixes nitrogen into ammonia and burns it over platinum to nitric acid for the nitro shells. Ring is the Chemist's bench ring; each recipe is one of the many roads, not the only one (the ore's other routes stay). Yields follow the GTNH rule that more steps give more metal: a raw ore smelts to one ingot and crushes on Create to 1.25; the captured roast and its reduction give 1.5 ingots a raw ore with the byproducts (silver, sulphur dioxide, chlorine, arsenic) on top. The open roast loses the fumes and the extra half.",
  "exile_core:lab/roast_galena": {
   "result": {
    "item": "chemlib:lead_oxide_dust",
@@ -27,7 +27,7 @@
  "exile_core:lab/roast_galena_captured": {
   "result": {
    "item": "chemlib:lead_oxide_dust",
-   "count": 2
+   "count": 3
   },
   "byproducts": [
    {
@@ -61,7 +61,7 @@
  "exile_core:lab/reduce_litharge": {
   "result": {
    "item": "chemlib:lead_ingot",
-   "count": 3
+   "count": 2
   },
   "byproducts": [
    {
@@ -72,11 +72,10 @@
   "ingredients": [
    {
     "item": "chemlib:lead_oxide_dust",
-    "count": 4
+    "count": 2
    },
    {
-    "item": "minecraft:charcoal",
-    "count": 2
+    "item": "minecraft:charcoal"
    }
   ],
   "needs": [
@@ -120,7 +119,7 @@
  "exile_core:lab/roast_blende_captured": {
   "result": {
    "item": "chemlib:zinc_oxide_dust",
-   "count": 2
+   "count": 3
   },
   "byproducts": [
    {
@@ -162,7 +161,7 @@
     "count": 2
    },
    {
-    "tag": "c:coal_coke"
+    "item": "minecraft:charcoal"
    }
   ],
   "needs": [
@@ -338,7 +337,7 @@
  "exile_core:lab/nickel_chloride": {
   "result": {
    "item": "chemlib:nickel_chloride_dust",
-   "count": 2
+   "count": 3
   },
   "byproducts": [
    {
@@ -357,7 +356,7 @@
   "needs": [
    "tub"
   ],
-  "ring": 3,
+  "ring": 7,
   "seconds": 45,
   "calories": 15,
   "first_xp": 48,
@@ -391,7 +390,7 @@
    "electrolysis",
    "power"
   ],
-  "ring": 3,
+  "ring": 7,
   "seconds": 40,
   "calories": 5,
   "first_xp": 48,
@@ -400,7 +399,7 @@
  "exile_core:lab/roast_cobaltite": {
   "result": {
    "item": "tconstruct:cobalt_ingot",
-   "count": 1
+   "count": 3
   },
   "byproducts": [
    {
@@ -410,7 +409,8 @@
   ],
   "ingredients": [
    {
-    "tag": "c:raw_materials/cobalt"
+    "tag": "c:raw_materials/cobalt",
+    "count": 2
    },
    {
     "item": "minecraft:charcoal",
@@ -429,6 +429,39 @@
   "smoke": 5,
   "perks": {
    "chemistry.draught_hood": "half_smoke",
+   "chemistry.double_distil": "one_more"
+  }
+ },
+ "exile_core:lab/fractionate_air": {
+  "result": {
+   "item": "chemlib:nitrogen_bucket",
+   "count": 1
+  },
+  "byproducts": [
+   {
+    "item": "chemlib:oxygen_bucket",
+    "count": 1
+   }
+  ],
+  "ingredients": [
+   {
+    "item": "minecraft:bucket",
+    "count": 2
+   },
+   {
+    "item": "minecraft:packed_ice"
+   }
+  ],
+  "needs": [
+   "retort",
+   "power"
+  ],
+  "ring": 8,
+  "seconds": 60,
+  "calories": 5,
+  "first_xp": 80,
+  "xp": 10,
+  "perks": {
    "chemistry.double_distil": "one_more"
   }
  },

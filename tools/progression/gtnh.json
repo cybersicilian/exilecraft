@@ -3,16 +3,32 @@
   "parts": {
     "create:crafting/kinetics/mechanical_drill": {
       "act": 1,
-      "why": "the bit turns on an iron shaft",
-      "swap": {
-        "#c:ingots/iron": "#c:rods/iron"
+      "why": "the bit is a Tinkers pick head on an iron shaft: the drill is built from the same parts as the tools",
+      "pattern": [
+        " H ",
+        "AIA",
+        " C "
+      ],
+      "key": {
+        "H": "tconstruct:pick_head",
+        "A": "create:andesite_alloy",
+        "I": "#c:rods/iron",
+        "C": "create:andesite_casing"
       }
     },
     "create:crafting/kinetics/mechanical_saw": {
       "act": 1,
-      "why": "the blade turns on an iron shaft",
-      "swap": {
-        "#c:ingots/iron": "#c:rods/iron"
+      "why": "the blade is a Tinkers blade on an iron shaft",
+      "pattern": [
+        " B ",
+        "AIA",
+        " C "
+      ],
+      "key": {
+        "B": "tconstruct:small_blade",
+        "A": "#c:plates/iron",
+        "I": "#c:rods/iron",
+        "C": "create:andesite_casing"
       }
     },
     "create:crafting/kinetics/flywheel": {
@@ -103,37 +119,72 @@
     },
     "exile_core:brass_capacity_upgrade": {
       "act": 1,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/brass": "#c:plates/brass"
+      "why": "plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PSP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/brass",
+        "S": "#c:screws",
+        "K": "#c:chests/wooden"
       }
     },
     "exile_core:brass_efficiency_upgrade": {
       "act": 1,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/brass": "#c:plates/brass"
+      "why": "plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PSP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/brass",
+        "S": "#c:screws",
+        "K": "#c:plates/copper"
       }
     },
     "exile_core:brass_processing_upgrade": {
       "act": 1,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/brass": "#c:plates/brass"
+      "why": "plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PSP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/brass",
+        "S": "#c:screws",
+        "K": "#c:ingots/cast_iron"
       }
     },
     "exile_core:brass_speed_upgrade": {
       "act": 1,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/brass": "#c:plates/brass"
+      "why": "plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PSP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/brass",
+        "S": "#c:screws",
+        "K": "create:cogwheel"
       }
     },
     "exile_core:brass_yield_upgrade": {
       "act": 1,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/brass": "#c:plates/brass"
+      "why": "plate, and the age's tier part (screws): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PSP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/brass",
+        "S": "#c:screws",
+        "K": "minecraft:hopper"
       }
     },
     "exile_core:upgrade_extender": {
@@ -196,44 +247,80 @@
     },
     "exile_core:bronze_capacity_upgrade": {
       "act": 3,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/bronze": "#c:plates/bronze"
+      "why": "plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PEP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/bronze",
+        "E": "create:electron_tube",
+        "K": "exile_core:brass_capacity_upgrade"
       }
     },
     "exile_core:bronze_efficiency_upgrade": {
       "act": 3,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/bronze": "#c:plates/bronze"
+      "why": "plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PEP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/bronze",
+        "E": "create:electron_tube",
+        "K": "exile_core:brass_efficiency_upgrade"
       }
     },
     "exile_core:bronze_processing_upgrade": {
       "act": 3,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/bronze": "#c:plates/bronze"
+      "why": "plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PEP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/bronze",
+        "E": "create:electron_tube",
+        "K": "exile_core:brass_processing_upgrade"
       }
     },
     "exile_core:bronze_speed_upgrade": {
       "act": 3,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/bronze": "#c:plates/bronze"
+      "why": "plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PEP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/bronze",
+        "E": "create:electron_tube",
+        "K": "exile_core:brass_speed_upgrade"
       }
     },
     "exile_core:bronze_yield_upgrade": {
       "act": 3,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/bronze": "#c:plates/bronze"
+      "why": "plate, and the age's tier part (an electron tube): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PEP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/bronze",
+        "E": "create:electron_tube",
+        "K": "exile_core:brass_yield_upgrade"
       }
     },
     "exile_core:fire_control": {
       "act": 3,
-      "why": "an instrument case",
+      "why": "an instrument case; the observer (cut) becomes the Electric Age tube that does its sensing",
       "swap": {
-        "#c:ingots/brass": "#c:plates/brass"
+        "#c:ingots/brass": "#c:plates/brass",
+        "minecraft:observer": "create:electron_tube"
       }
     },
     "exile_core:survey/sextant": {
@@ -386,37 +473,72 @@
     },
     "exile_core:cobalt_capacity_upgrade": {
       "act": 5,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/cobalt": "#c:plates/cobalt"
+      "why": "plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PTP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/cobalt",
+        "T": "createaddition:capacitor",
+        "K": "exile_core:bronze_capacity_upgrade"
       }
     },
     "exile_core:cobalt_efficiency_upgrade": {
       "act": 5,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/cobalt": "#c:plates/cobalt"
+      "why": "plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PTP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/cobalt",
+        "T": "createaddition:capacitor",
+        "K": "exile_core:bronze_efficiency_upgrade"
       }
     },
     "exile_core:cobalt_processing_upgrade": {
       "act": 5,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/cobalt": "#c:plates/cobalt"
+      "why": "plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PTP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/cobalt",
+        "T": "createaddition:capacitor",
+        "K": "exile_core:bronze_processing_upgrade"
       }
     },
     "exile_core:cobalt_speed_upgrade": {
       "act": 5,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/cobalt": "#c:plates/cobalt"
+      "why": "plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PTP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/cobalt",
+        "T": "createaddition:capacitor",
+        "K": "exile_core:bronze_speed_upgrade"
       }
     },
     "exile_core:cobalt_yield_upgrade": {
       "act": 5,
-      "why": "plate",
-      "swap": {
-        "#c:ingots/cobalt": "#c:plates/cobalt"
+      "why": "plate, and the age's tier part (a capacitor): a better machine needs better pieces, as in GregTech",
+      "pattern": [
+        "PTP",
+        " K ",
+        "P P"
+      ],
+      "key": {
+        "P": "#c:plates/cobalt",
+        "T": "createaddition:capacitor",
+        "K": "exile_core:bronze_yield_upgrade"
       }
     },
     "immersiveengineering:crafting/component_iron": {
@@ -639,9 +761,10 @@
     },
     "ae2:network/crafting/molecular_assembler": {
       "act": 8,
-      "why": "a plate frame (assembler at Act 8, strategy call)",
+      "why": "a plate frame round a crafting stump (the crafting table is cut)",
       "swap": {
-        "#c:ingots/iron": "#c:plates/iron"
+        "#c:ingots/iron": "#c:plates/iron",
+        "minecraft:crafting_table": "#exile_core:crafting_stumps"
       }
     },
     "create:crafting/logistics/redstone_requester": {
@@ -904,7 +1027,8 @@
           "type": "neoforge:mod_loaded",
           "modid": "exile_core"
         }
-      ]
+      ],
+      "_act": 2
     },
     "assembly/capacitor": {
       "_why": "the Alloy Age's tier part on a line: a zinc plate, a paper separator, a wetting of sulphuric acid (the lead chamber's acid), a copper plate, pressed. Two capacitors a pass where the grid gives one",
@@ -1009,7 +1133,8 @@
           "type": "neoforge:mod_loaded",
           "modid": "exile_core"
         }
-      ]
+      ],
+      "_act": 3
     },
     "mixing/crucible_steel": {
       "_why": "steel by a process, the Act 4 road beside the superheated alloyer: iron and charcoal sealed in a crucible with sand for a glass flux, at plain heat, slow and costly (two irons a steel)",
@@ -1044,6 +1169,365 @@
           "type": "neoforge:mod_loaded",
           "modid": "alloyed"
         }
+      ]
+    },
+    "assembly/electron_tube_steel": {
+      "_why": "the Act 4 tube: a steel plate base, a polished rose quartz envelope, an electrum filament. Four a pass where the Act 2 line gives two and the grid one: better pieces, more output",
+      "type": "create:sequenced_assembly",
+      "ingredient": {
+        "tag": "c:plates/steel"
+      },
+      "loops": 1,
+      "results": [
+        {
+          "id": "create:electron_tube",
+          "count": 4,
+          "chance": 95.0
+        },
+        {
+          "id": "minecraft:iron_nugget",
+          "count": 3,
+          "chance": 5.0
+        }
+      ],
+      "sequence": [
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_electron_tube"
+            },
+            {
+              "item": "create:polished_rose_quartz"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_electron_tube"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_electron_tube"
+            },
+            {
+              "tag": "c:wires/electrum"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_electron_tube"
+            }
+          ]
+        },
+        {
+          "type": "create:pressing",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_electron_tube"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_electron_tube"
+            }
+          ]
+        }
+      ],
+      "transitional_item": {
+        "id": "exile_core:incomplete_electron_tube"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "exile_core"
+        }
+      ],
+      "_act": 4
+    },
+    "assembly/capacitor_plastic": {
+      "_why": "the Act 7 capacitor: an electrum plate, a plastic separator, the acid, a copper plate. Four a pass where the Act 3 line gives two",
+      "type": "create:sequenced_assembly",
+      "ingredient": {
+        "tag": "c:plates/electrum"
+      },
+      "loops": 1,
+      "results": [
+        {
+          "id": "createaddition:capacitor",
+          "count": 4,
+          "chance": 95.0
+        },
+        {
+          "id": "minecraft:paper",
+          "chance": 5.0
+        }
+      ],
+      "sequence": [
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_capacitor"
+            },
+            {
+              "tag": "c:plates/plastic"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_capacitor"
+            }
+          ]
+        },
+        {
+          "type": "create:filling",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_capacitor"
+            },
+            {
+              "type": "neoforge:single",
+              "fluid": "oritech:still_sulfuric_acid",
+              "amount": 50
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_capacitor"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_capacitor"
+            },
+            {
+              "tag": "c:plates/copper"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_capacitor"
+            }
+          ]
+        },
+        {
+          "type": "create:pressing",
+          "ingredients": [
+            {
+              "item": "exile_core:incomplete_capacitor"
+            }
+          ],
+          "results": [
+            {
+              "id": "exile_core:incomplete_capacitor"
+            }
+          ]
+        }
+      ],
+      "transitional_item": {
+        "id": "exile_core:incomplete_capacitor"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "createaddition"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "exile_core"
+        }
+      ],
+      "_act": 7
+    },
+    "assembly/precision_mechanism_screwed": {
+      "_why": "the Act 3 mechanism: a brass plate base, a cogwheel and screws, pressed. One loop and two mechanisms where Create's gold-plate line takes five loops for one (and scrap): screws are the better piece",
+      "type": "create:sequenced_assembly",
+      "ingredient": {
+        "tag": "c:plates/brass"
+      },
+      "loops": 1,
+      "results": [
+        {
+          "id": "create:precision_mechanism",
+          "count": 2,
+          "chance": 90.0
+        },
+        {
+          "id": "create:cogwheel",
+          "chance": 10.0
+        }
+      ],
+      "sequence": [
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "create:incomplete_precision_mechanism"
+            },
+            {
+              "item": "create:cogwheel"
+            }
+          ],
+          "results": [
+            {
+              "id": "create:incomplete_precision_mechanism"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "create:incomplete_precision_mechanism"
+            },
+            {
+              "tag": "c:screws"
+            }
+          ],
+          "results": [
+            {
+              "id": "create:incomplete_precision_mechanism"
+            }
+          ]
+        },
+        {
+          "type": "create:pressing",
+          "ingredients": [
+            {
+              "item": "create:incomplete_precision_mechanism"
+            }
+          ],
+          "results": [
+            {
+              "id": "create:incomplete_precision_mechanism"
+            }
+          ]
+        }
+      ],
+      "transitional_item": {
+        "id": "create:incomplete_precision_mechanism"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "_act": 3
+    }
+  },
+  "ladders": {
+    "_comment": "GregTech's rule, checked by the third Curve law (yields_rise): along each ladder a more complex road, never earlier, gives strictly more. A rung is a chain of recipe ids; its yield is how many 'to' it makes per 'from' (per craft when 'from' is null), carried through the chain.",
+    "lead ingots a raw lead": {
+      "from": "#c:raw_materials/lead",
+      "to": "#c:ingots/lead",
+      "rungs": [
+        [
+          "tfmg:smelting/lead_ingot_from_raw"
+        ],
+        [
+          "exile_core:lab/roast_galena_captured",
+          "exile_core:lab/reduce_litharge"
+        ]
+      ]
+    },
+    "zinc ingots a raw zinc": {
+      "from": "#c:raw_materials/zinc",
+      "to": "#c:ingots/zinc",
+      "rungs": [
+        [
+          "create:smelting/zinc_ingot_from_raw_ore"
+        ],
+        [
+          "exile_core:lab/roast_blende_captured",
+          "exile_core:lab/zinc_retort"
+        ]
+      ]
+    },
+    "nickel ingots a raw nickel": {
+      "from": "#c:raw_materials/nickel",
+      "to": "#c:ingots/nickel",
+      "rungs": [
+        [
+          "oritech:nickel_ingot_from_smelting_raw_nickel"
+        ],
+        [
+          "exile_core:lab/nickel_chloride",
+          "exile_core:lab/electrolyse_nickel_chloride"
+        ]
+      ]
+    },
+    "cobalt ingots a raw cobalt": {
+      "from": "#c:raw_materials/cobalt",
+      "to": "#c:ingots/cobalt",
+      "rungs": [
+        [
+          "tconstruct:common/materials/cobalt_ingot_blasting"
+        ],
+        [
+          "exile_core:lab/roast_cobaltite"
+        ]
+      ]
+    },
+    "electron tubes a craft": {
+      "from": null,
+      "to": "create:electron_tube",
+      "rungs": [
+        [
+          "create:crafting/materials/electron_tube_from_glass"
+        ],
+        [
+          "exile_core:gtnh/assembly/electron_tube"
+        ],
+        [
+          "exile_core:gtnh/assembly/electron_tube_steel"
+        ]
+      ]
+    },
+    "capacitors a craft": {
+      "from": null,
+      "to": "createaddition:capacitor",
+      "rungs": [
+        [
+          "createaddition:crafting/capacitor_1"
+        ],
+        [
+          "exile_core:gtnh/assembly/capacitor"
+        ],
+        [
+          "exile_core:gtnh/assembly/capacitor_plastic"
+        ]
+      ]
+    },
+    "precision mechanisms a craft": {
+      "from": null,
+      "to": "create:precision_mechanism",
+      "rungs": [
+        [
+          "create:sequenced_assembly/precision_mechanism"
+        ],
+        [
+          "exile_core:gtnh/assembly/precision_mechanism_screwed"
+        ]
       ]
     }
   }

@@ -1,0 +1,79 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/steel"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "create:electron_tube",
+      "count": 4,
+      "chance": 95.0
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "count": 3,
+      "chance": 5.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_electron_tube"
+        },
+        {
+          "item": "create:polished_rose_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_electron_tube"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_electron_tube"
+        },
+        {
+          "tag": "c:wires/electrum"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_electron_tube"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_electron_tube"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_electron_tube"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "exile_core:incomplete_electron_tube"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
+}

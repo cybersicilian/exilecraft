@@ -11,7 +11,7 @@
       "tag": "c:plates/brass"
     },
     "O": {
-      "item": "minecraft:observer"
+      "item": "create:electron_tube"
     },
     "C": {
       "item": "minecraft:compass"
@@ -28,6 +28,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
     }
   ]
 }

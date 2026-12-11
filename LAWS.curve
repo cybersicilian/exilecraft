@@ -1,0 +1,26 @@
+# Exilecraft's laws: what must hold of the pack, stated in Curve. Ian owns this file: an agent proposes a law, Ian keeps
+# or strikes it. The proofs live in PROOF.curve; `curve PROOF.curve` is the gate (ALL PROOFS CHECK, else SOME PROOFS
+# FAIL). The facts the laws speak about are generated: rerun `python3 tools/progression/curve_graph.py` after changing
+# recipes, the ledger or tools/progression/gtnh.json. The checker is curve/progression.curve.
+#
+# Drafted 2026-12-11 for Ian ("set up curve laws as well to make sure progression is all functional"); awaiting his read.
+
+import Base
+import ./curve/progression.curve as P
+import ./curve/graph.curve as G
+
+# LAW: every GTNH-style recipe (the parts batch, the tier-part lines, the lab's industrial chemistry) can be made at its
+# act: each thing it consumes, and each station it runs on, is in hand by then, placed by the ledger or made from what is.
+law inputs_ready:
+  {P.inputs_ready(G.seeds(), G.roads(), G.uses(), G.certs()) == True{} : Bool}
+
+# LAW: every part those recipes consume (plates, rods, wire, screws, the tier parts) has a machine road by the act it is
+# first needed, so it can be automated and mass-produced, not only made by hand.
+law parts_by_machine:
+  {P.parts_by_machine(G.seeds(), G.roads(), G.uses(), G.certs(), G.mcerts(), G.parts()) == True{} : Bool}
+
+# LAW: along every yield ladder (tools/progression/gtnh.json `ladders`: ore chains and tier-part lines), each more
+# complex road comes no earlier than the one before and gives strictly more, as in GregTech: better pieces and more
+# steps pay in output.
+law yields_rise:
+  {P.yields_rise(G.ladders()) == True{} : Bool}

@@ -1,18 +1,21 @@
 {
   "category": "misc",
   "key": {
+    "H": {
+      "item": "tconstruct:pick_head"
+    },
     "A": {
       "item": "create:andesite_alloy"
     },
-    "C": {
-      "item": "create:andesite_casing"
-    },
     "I": {
       "tag": "c:rods/iron"
+    },
+    "C": {
+      "item": "create:andesite_casing"
     }
   },
   "pattern": [
-    " A ",
+    " H ",
     "AIA",
     " C "
   ],
@@ -25,6 +28,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
     }
   ]
 }

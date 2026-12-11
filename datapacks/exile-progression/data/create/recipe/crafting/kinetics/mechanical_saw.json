@@ -1,18 +1,21 @@
 {
   "category": "misc",
   "key": {
+    "B": {
+      "item": "tconstruct:small_blade"
+    },
     "A": {
       "tag": "c:plates/iron"
     },
-    "C": {
-      "item": "create:andesite_casing"
-    },
     "I": {
       "tag": "c:rods/iron"
+    },
+    "C": {
+      "item": "create:andesite_casing"
     }
   },
   "pattern": [
-    " A ",
+    " B ",
     "AIA",
     " C "
   ],
@@ -25,6 +28,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
     }
   ]
 }

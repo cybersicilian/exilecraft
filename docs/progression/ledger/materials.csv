@@ -34,7 +34,7 @@ chemlib,chemlib:lithium_metal_block,,item,3,no recipe makes it in this pack,,,,h
 chemlib,chemlib:carbon,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:coal,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:carbon_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:nitrogen,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:nitrogen_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:nitrogen_bucket,,item,8,Liquid air fractionated at the lab (retort and power),exile_core:lab,,,keep,none,exile_core Chemist's Chart entry (#34),"Haber's feed (exile_core:lab/fractionate_air, industrial_chemistry.json)"
 chemlib,chemlib:oxygen,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:oxygen_bucket,,item,3,"Electrolysis cell at the Chemist's lab on the Act 3 wire (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"The Electric Age's process (docs/progression/ages.md); CelesTech's PEM electrolyzer is the Act 8 tier"
 chemlib,chemlib:sodium,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -220,7 +220,7 @@ chemlib,chemlib:nickel_sulfide_dust,,item,7,no recipe makes it in this pack,,,,h
 chemlib,chemlib:hydrochloric_acid,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:hydrochloric_acid_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:ammonia,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:ammonia_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:ammonia_bucket,,item,8,Haber: nitrogen and hydrogen over iron oxide at the lab,exile_core:lab,,,keep,none,exile_core Chemist's Chart entry (#34),"Ostwald's feed (exile_core:lab/haber, industrial_chemistry.json)"
 chemlib,chemlib:ethylene,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:ethylene_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:periodic_table,Periodic Table of the Elements,item,0,the Chemist's Chart (Core reskin),,,,hide,datapack,exile_core Chemist's Chart (chemistry/ChemistsChart),"the Chart is built (#1122) and its recipe is already removed (recipe_rules/progression/chemlib.json): hidden (#34, #2506)"

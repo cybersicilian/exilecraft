@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "F F",
+    "PSP",
     " K ",
-    "F F"
+    "P P"
   ],
   "key": {
-    "F": {
+    "P": {
       "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws"
     },
     "K": {
       "tag": "c:plates/copper"

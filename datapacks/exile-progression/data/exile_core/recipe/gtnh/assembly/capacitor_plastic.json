@@ -1,0 +1,104 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/electrum"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createaddition:capacitor",
+      "count": 4,
+      "chance": 95.0
+    },
+    {
+      "id": "minecraft:paper",
+      "chance": 5.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_capacitor"
+        },
+        {
+          "tag": "c:plates/plastic"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_capacitor"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_capacitor"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "oritech:still_sulfuric_acid",
+          "amount": 50
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_capacitor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_capacitor"
+        },
+        {
+          "tag": "c:plates/copper"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_capacitor"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "exile_core:incomplete_capacitor"
+        }
+      ],
+      "results": [
+        {
+          "id": "exile_core:incomplete_capacitor"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "exile_core:incomplete_capacitor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ]
+}

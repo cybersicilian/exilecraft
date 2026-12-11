@@ -1,0 +1,307 @@
+# The progression checker LAWS.curve speaks through (Ian, 2026-12-11: "curve laws ... to make sure progression is all
+# functional"). The facts come from curve/graph.curve, which tools/progression/curve_graph.py writes:
+#
+#   Seed{id, act}             the ledger places id at act
+#   Road{out, machine, needs} a live recipe makes out from needs (its inputs and the stations it runs on); machine says
+#                             it runs unattended (a press, a saw, a mill, a deployer line)
+#   Use{act, needs}           a GTNH-style recipe consumes needs at act
+#
+# and a certificate the script found by search, which this file checks instead of searching again:
+#
+#   Cert{id, act, rank, how}  id is in hand from act on, by its seed or by a road; every need of that road is certified
+#                             at an act no later and a rank strictly lower, so the derivations are well-founded
+#   MCert{id, act, road}      part id is made by machine road `road` from act on
+#
+# Nothing in a certificate is trusted unchecked against the facts, so a wrong certificate fails a law; it never makes a
+# false law hold. Tables are bit tries keyed by id (12 bits): a lookup costs twelve steps, not a scan.
+
+import Base
+
+type Road is Data:
+  Road{out: U32, machine: Bool, needs: +List<U32>}
+
+type Seed is Data:
+  Seed{id: U32, act: U32}
+
+type Use is Data:
+  Use{act: U32, needs: +List<U32>}
+
+type How is Data:
+  Seeded{}
+  ByRoad{road: U32}
+
+type Cert is Data:
+  Cert{id: U32, act: U32, rank: U32, how: How}
+
+type MCert is Data:
+  MCert{id: U32, act: U32, road: U32}
+
+# What an id maps to. A missing id reads as Never{}, which no check accepts.
+type Slot is Data:
+  Never{}
+  Num{v: U32}
+  Pair{act: U32, rank: U32}
+  Way{road: Road}
+
+type Tab is Data:
+  TLeaf{s: Slot}
+  TNode{lo: Tab, hi: Tab}
+
+def low_bit(+k: U32) -> Bool:
+  U32.is_eq(U32.and(k, 1), 1)
+
+def depth() -> Nat:
+  12n
+
+def blank() -> Tab:
+  TLeaf{Never{}}
+
+def find(t: Tab, +k: U32, bit: Bool) -> Slot:
+  match t bit:
+    case TLeaf{s} _:
+      s
+    case TNode{lo, hi} False{}:
+      find(lo, U32.shr(k), low_bit(U32.shr(k)))
+    case TNode{lo, hi} True{}:
+      find(hi, U32.shr(k), low_bit(U32.shr(k)))
+
+def get(t: Tab, +k: U32) -> Slot:
+  find(t, k, low_bit(k))
+
+def put(d: Nat, t: Tab, +k: U32, bit: Bool, s: Slot) -> Tab:
+  match d t bit:
+    case 0n _ _:
+      TLeaf{s}
+    case 1n+p TLeaf{+old} False{}:
+      TNode{put(p, TLeaf{old}, U32.shr(k), low_bit(U32.shr(k)), s), TLeaf{old}}
+    case 1n+p TLeaf{+old} True{}:
+      TNode{TLeaf{old}, put(p, TLeaf{old}, U32.shr(k), low_bit(U32.shr(k)), s)}
+    case 1n+p TNode{lo, hi} False{}:
+      TNode{put(p, lo, U32.shr(k), low_bit(U32.shr(k)), s), hi}
+    case 1n+p TNode{lo, hi} True{}:
+      TNode{lo, put(p, hi, U32.shr(k), low_bit(U32.shr(k)), s)}
+
+def set(t: Tab, +k: U32, s: Slot) -> Tab:
+  put(depth(), t, k, low_bit(k), s)
+
+# The tables, built from the lists.
+def road_tab(+rs: +List<Road>, +i: U32, t: Tab) -> Tab:
+  match rs:
+    case Nil{}:
+      t
+    case Con{h, rest}:
+      road_tab(rest, U32.add(i, 1), set(t, i, Way{h}))
+
+def seed_tab(+ss: +List<Seed>, t: Tab) -> Tab:
+  match ss:
+    case Nil{}:
+      t
+    case Con{h, rest}:
+      match h:
+        case Seed{+id, +act}:
+          seed_tab(rest, set(t, id, Num{act}))
+
+def cert_tab(+cs: +List<Cert>, t: Tab) -> Tab:
+  match cs:
+    case Nil{}:
+      t
+    case Con{h, rest}:
+      match h:
+        case Cert{+id, +act, +rank, +how}:
+          cert_tab(rest, set(t, id, Pair{act, rank}))
+
+def mcert_tab(+ms: +List<MCert>, t: Tab) -> Tab:
+  match ms:
+    case Nil{}:
+      t
+    case Con{h, rest}:
+      match h:
+        case MCert{+id, +act, +road}:
+          mcert_tab(rest, set(t, id, Num{act}))
+
+def part_tab(+ps: +List<U32>, t: Tab) -> Tab:
+  match ps:
+    case Nil{}:
+      t
+    case Con{h, rest}:
+      part_tab(rest, set(t, h, Num{0}))
+
+# A Num slot no later than a.
+def num_le(s: Slot, +a: U32) -> Bool:
+  match s:
+    case Num{v}:
+      U32.is_le(v, a)
+    case Never{}:
+      False{}
+    case Pair{x, y}:
+      False{}
+    case Way{r}:
+      False{}
+
+# A certified need no later than act a and below rank r.
+def below(s: Slot, +a: U32, +r: U32) -> Bool:
+  match s:
+    case Pair{act, rank}:
+      Bool.and(U32.is_le(act, a), U32.is_lt(rank, r))
+    case Never{}:
+      False{}
+    case Num{v}:
+      False{}
+    case Way{x}:
+      False{}
+
+# A certified need no later than act a.
+def by(s: Slot, +a: U32) -> Bool:
+  match s:
+    case Pair{act, rank}:
+      U32.is_le(act, a)
+    case Never{}:
+      False{}
+    case Num{v}:
+      False{}
+    case Way{x}:
+      False{}
+
+def needs_below(+ns: +List<U32>, +ct: Tab, +a: U32, +r: U32) -> Bool:
+  match ns:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      Bool.and(below(get(ct, h), a, r), needs_below(rest, ct, a, r))
+
+def needs_by(+ns: +List<U32>, +ct: Tab, +a: U32) -> Bool:
+  match ns:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      Bool.and(by(get(ct, h), a), needs_by(rest, ct, a))
+
+# The road in slot s makes id, from needs certified by act a below rank r; with machine_only, it is a machine.
+def road_ok(s: Slot, +id: U32, +ct: Tab, +a: U32, +r: U32, +machine_only: Bool) -> Bool:
+  match s:
+    case Way{road}:
+      match road:
+        case Road{+out, +machine, +needs}:
+          Bool.and(Bool.and(U32.is_eq(out, id), Bool.or(Bool.not(machine_only), machine)), needs_below(needs, ct, a, r))
+    case Never{}:
+      False{}
+    case Num{v}:
+      False{}
+    case Pair{x, y}:
+      False{}
+
+def how_ok(how: How, +id: U32, +a: U32, +r: U32, +st: Tab, +rt: Tab, +ct: Tab) -> Bool:
+  match how:
+    case Seeded{}:
+      num_le(get(st, id), a)
+    case ByRoad{road}:
+      road_ok(get(rt, road), id, ct, a, r, False{})
+
+def certs_ok(+cs: +List<Cert>, +st: Tab, +rt: Tab, +ct: Tab) -> Bool:
+  match cs:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      match h:
+        case Cert{+id, +act, +rank, +how}:
+          Bool.and(how_ok(how, id, act, rank, st, rt, ct), certs_ok(rest, st, rt, ct))
+
+# A machine certificate's road needs its inputs by its act, at any rank.
+def mcerts_ok(+ms: +List<MCert>, +rt: Tab, +ct: Tab) -> Bool:
+  match ms:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      match h:
+        case MCert{+id, +act, +road}:
+          Bool.and(road_ok(get(rt, road), id, ct, act, 4294967295, True{}), mcerts_ok(rest, rt, ct))
+
+def uses_ok(+us: +List<Use>, +ct: Tab) -> Bool:
+  match us:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      match h:
+        case Use{+act, +needs}:
+          Bool.and(needs_by(needs, ct, act), uses_ok(rest, ct))
+
+# A need that is a part (its slot in the part table is set) has a machine certificate by act a.
+def part_ok(s: Slot, +h: U32, +mt: Tab, +a: U32) -> Bool:
+  match s:
+    case Never{}:
+      True{}
+    case Num{v}:
+      num_le(get(mt, h), a)
+    case Pair{x, y}:
+      num_le(get(mt, h), a)
+    case Way{r}:
+      num_le(get(mt, h), a)
+
+def parts_in(+ns: +List<U32>, +pt: Tab, +mt: Tab, +a: U32) -> Bool:
+  match ns:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      Bool.and(part_ok(get(pt, h), h, mt, a), parts_in(rest, pt, mt, a))
+
+def parts_used_ok(+us: +List<Use>, +pt: Tab, +mt: Tab) -> Bool:
+  match us:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      match h:
+        case Use{+act, +needs}:
+          Bool.and(parts_in(needs, pt, mt, act), parts_used_ok(rest, pt, mt))
+
+def certified(+ss: +List<Seed>, +rs: +List<Road>, +cs: +List<Cert>, +ct: Tab) -> Bool:
+  certs_ok(cs, seed_tab(ss, blank()), road_tab(rs, 0, blank()), ct)
+
+# Law 1: everything a GTNH-style recipe consumes is in hand by its act.
+def inputs_ready(+ss: +List<Seed>, +rs: +List<Road>, +us: +List<Use>, +cs: +List<Cert>) -> Bool:
+  Bool.and(certified(ss, rs, cs, cert_tab(cs, blank())), uses_ok(us, cert_tab(cs, blank())))
+
+# Law 2: every part a GTNH-style recipe consumes has a machine road by that act (mass production).
+def parts_by_machine(+ss: +List<Seed>, +rs: +List<Road>, +us: +List<Use>, +cs: +List<Cert>, +ms: +List<MCert>,
+                     +ps: +List<U32>) -> Bool:
+  Bool.and(Bool.and(certified(ss, rs, cs, cert_tab(cs, blank())),
+                    mcerts_ok(ms, road_tab(rs, 0, blank()), cert_tab(cs, blank()))),
+           parts_used_ok(us, part_tab(ps, blank()), mcert_tab(ms, blank())))
+
+# A yield ladder (tools/progression/gtnh.json `ladders`): rungs in order of complexity, each the act it is reached and
+# its yield per thousand of what it eats.
+type Rung is Data:
+  Rung{act: U32, per: U32}
+
+type Ladder is Data:
+  Ladder{rungs: +List<Rung>}
+
+# The next rung comes no earlier than prev and gives strictly more.
+def climbs(+prev: Rung, +next: Rung) -> Bool:
+  match prev next:
+    case Rung{+a1, +y1} Rung{+a2, +y2}:
+      Bool.and(U32.is_le(a1, a2), U32.is_lt(y1, y2))
+
+# Each rung of rs climbs from the one before it (prev, then each in turn).
+def rises(+rs: +List<Rung>, +prev: Rung) -> Bool:
+  match rs:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      Bool.and(climbs(prev, h), rises(rest, h))
+
+def ladder_ok(+l: Ladder) -> Bool:
+  match l:
+    case Ladder{+rungs}:
+      match rungs:
+        case Nil{}:
+          True{}
+        case Con{h, rest}:
+          rises(rest, h)
+
+# Law 3: along every ladder, a more complex road, never earlier, gives strictly more (GregTech's rule).
+def yields_rise(+ls: +List<Ladder>) -> Bool:
+  match ls:
+    case Nil{}:
+      True{}
+    case Con{h, rest}:
+      Bool.and(ladder_ok(h), yields_rise(rest))

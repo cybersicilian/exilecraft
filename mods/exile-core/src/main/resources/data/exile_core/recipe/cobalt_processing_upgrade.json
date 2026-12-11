@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "F F",
+    "PTP",
     " K ",
-    "F F"
+    "P P"
   ],
   "key": {
-    "F": {
+    "P": {
       "tag": "c:plates/cobalt"
+    },
+    "T": {
+      "item": "createaddition:capacitor"
     },
     "K": {
       "item": "exile_core:bronze_processing_upgrade"
@@ -22,6 +25,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
     }
   ]
 }
