@@ -240,7 +240,7 @@ System,Atlas and maps,58,Antigravity,Share one drawing-rules module between the 
 System,Atlas and maps,58,Your build,"Build, hold a full atlas, confirm lag and name overlaps gone",#3154
 System,Atlas and maps,58,Your build,"Open the Ledger Atlas page: pan, zoom, centring, ground washes",#3207
 System,Atlas and maps,58,Your build,"Play-check theodolite ore and level layers, star chart craters, graticule",#1790
-System,"Body, wounds, sickness and body temperature",45,Your call,Decide the sickness cures left from #80 (closed) and file what remains,
+System,"Body, wounds, sickness and body temperature",45,Your call,DONE be3d9dea Decide the sickness cures left from #80 (closed): infection is cured by a Remedy Cook's dish; nothing remains,
 System,"Body, wounds, sickness and body temperature",45,Your call,"In a client: take a wound, use a draught, catch food poisoning and cure it",#2489
 System,"Body, wounds, sickness and body temperature",45,Antigravity,Fill the warming/cooling drink tags and clothing Cold/Fire pips for pack foods and armour,#3304
 System,"Body, wounds, sickness and body temperature",45,Your build,Compile body temperature; check snowy-winter frost thawed by a fire and desert sweat in armour,#3304

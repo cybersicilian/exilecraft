@@ -29,7 +29,7 @@ a client). The last 20% is Ian's build and play check; the rest is listed below.
 
 | # | Outcome | Status |
 | --- | --- | --- |
-| 1 | Every sickness has a source and a cure that is applied in code (no cure only on paper) | Done 2026-12-11: infection's medicinal dish was the last; a Remedy Cook's dish now cures it (`RemedyDishGameTest`) |
+| 1 | Every sickness has a source and a cure that is applied in code (no cure only on paper) | Done 2026-12-11 (be3d9dea): infection's medicinal dish was the last; a Remedy Cook's dish now cures it (`RemedyDishGameTest`) |
 | 2 | Wounds: hit location, bandage and splint from the hand at Act 0, infection from untreated wounds, First Aid's screen unbound | Done in code (#80, closed); bandage and splint are on the Landfall advancement tab |
 | 3 | First Aid's medicines are Core brews (painkilling draught, stimulant flask) | Done in code (#1796) |
 | 4 | Hazard doses: radiation (Geiger counter, Alex's Caves), area exposure, metal poisoning, grime and hygiene, continence | Done in code (#875, #1037, #1169, #2953, #981, #773) |
