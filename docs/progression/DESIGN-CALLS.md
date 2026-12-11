@@ -12090,3 +12090,10 @@ still wait on a core.
 - **The mangrove drying rack is Twilight Forest's vanilla-mangrove one** (`twilightforest:vangrove_drying_rack`): TF's
   own mangrove set merged into vanilla's (twilight.csv), so its rack stays hidden and the vangrove rack fills the
   member. The rack tags keep both ids, so racks already placed still count.
+
+### Charge cells: one cell, turrets fire it (#3237, 2026-12-11, agent default)
+
+Ian said yes to charge cells for guns and turrets (#1173). The musket turret fires from a charged cell in its crate,
+a shot of charge each, and puts the cell back. **Act 7's beam-charged cell is cut:** a second cell filled only in a
+laser line would be a second item for one job (rule 1). Act 7's lasers feed the grid, and the grid fills the one
+cell at any charger.

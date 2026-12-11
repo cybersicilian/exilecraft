@@ -132,6 +132,39 @@ public final class TurretGameTest {
     }
 
     /**
+     * The musket turret fires from a charge cell in its crate (#3237): the spider is hit, and the cell is still there,
+     * one shot lighter. Iron's Arms only, as above.
+     */
+    @GameTest(template = "empty", batch = "defense_cell", timeoutTicks = 400)
+    public static void musketTurretFiresFromAChargeCell(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("irons_artifice")) {
+            helper.succeed();
+            return;
+        }
+        armed(helper, TARGET, () -> {
+            helper.setBlock(TURRET, DefenseRegistry.MUSKET_TURRET.get());
+            helper.setBlock(RACK, StorageRegistry.AMMO_CRATE.get());
+            StorageBoxBlockEntity crate = (StorageBoxBlockEntity) helper.getBlockEntity(RACK);
+            ItemStack cell = new ItemStack(com.cybersicilian.exile_core.gear.ChargeCells.CELL.get());
+            com.cybersicilian.exile_core.gear.ChargeCells.setCharge(cell, com.cybersicilian.exile.rules.ChargeCell.CAPACITY);
+            crate.setItem(0, cell);
+            Spider spider = target(helper);
+            helper.succeedWhen(() -> {
+                int left = 0;
+                for (int i = 0; i < crate.getContainerSize(); i++) {
+                    left += com.cybersicilian.exile_core.gear.ChargeCells.charge(crate.getItem(i));
+                }
+                helper.assertTrue(left > 0 && left < com.cybersicilian.exile.rules.ChargeCell.CAPACITY,
+                        "the cell was not spent and kept: charge " + left + "; "
+                                + TurretBlockEntity.explain(helper.getLevel(), helper.absolutePos(TURRET)));
+                helper.assertTrue(spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(), "the spider was not hit: "
+                        + arrows(helper));
+                disarm(helper);
+            });
+        });
+    }
+
+    /**
      * The target stands two blocks into the chunk next to the turret's, nearer border first, so the shot always
      * crosses a chunk border, as many of the shoot test's runs did by chance before #530. It loads a chunk the other
      * tests don't, so it gets twice their time: on a loaded machine 400 ticks ran out with it still loading (#2458).
