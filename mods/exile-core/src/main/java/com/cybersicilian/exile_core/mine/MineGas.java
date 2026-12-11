@@ -89,7 +89,6 @@ public final class MineGas {
         GasPockets gas = GasPockets.get(level);
         Pocket before = gas.at(level, face);
         Face kind = mined.is(DeepMine.SEAMS) ? Face.SEAM : Face.ROCK;
-        if (kind == Face.ROCK && face.getY() >= r.depthLine()) return before;
         Pocket after = MineAir.mined(before, kind, face.getY(), Ventilation.ventilated(level, face, r.ventReach()), r);
         gas.set(level, face, after);
         return after;

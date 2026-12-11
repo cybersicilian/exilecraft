@@ -123,6 +123,18 @@ public final class DeepMineGameTest {
     }
 
     @GameTest(template = "room7")
+    public static void ventilationClearsGasAboveDepthLine(GameTestHelper h) {
+        seal(h);
+        Rules deep = deep(h);
+        h.assertTrue(gas(h, deep, 2).methane() > 0, "the seam fills the sealed working");
+        h.setBlock(new BlockPos(3, 4, 3), Blocks.AIR.defaultBlockState());
+        Rules shallow = MineAirData.withDepthLine(deep, h.absolutePos(FACE).getY() - 1);
+        Pocket after = MineGas.sample(h.getLevel(), h.absolutePos(FACE), Blocks.STONE.defaultBlockState(), shallow);
+        h.assertTrue(after.empty(), "ventilation clears a seam pocket even above the depth line");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
     public static void wideRoofFallsUnpropped(GameTestHelper h) {
         seal(h);
         ServerLevel level = h.getLevel();

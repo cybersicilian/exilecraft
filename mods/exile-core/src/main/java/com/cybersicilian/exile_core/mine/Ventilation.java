@@ -24,7 +24,7 @@ public final class Ventilation {
         Set<BlockPos> seen = new HashSet<>();
         open.add(face.immutable());
         seen.add(face.immutable());
-        while (!open.isEmpty() && seen.size() <= reach) {
+        while (!open.isEmpty()) {
             BlockPos at = open.poll();
             if (level.canSeeSky(at)) return true;
             for (Direction d : Direction.values()) {
@@ -35,7 +35,7 @@ public final class Ventilation {
                     if (!FanUpdrafts.stilled(level, next)) return true;
                     continue;
                 }
-                if (!passable(level, next, s)) continue;
+                if (seen.size() >= reach || !passable(level, next, s)) continue;
                 seen.add(next);
                 open.add(next);
             }
