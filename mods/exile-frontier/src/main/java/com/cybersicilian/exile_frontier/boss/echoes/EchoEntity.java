@@ -18,6 +18,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -40,21 +44,29 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  *
  * <p>Slice 1 (this class): the body, its parts (shell plates that crack off, the core), its three phases by health
  * (65% and 25%), its rise as summon and omen, its death and flag, and its clips by event ({@link #act}). The Fall's
- * ghost, the Chord's four notes, the Voice's answers, movement and every attack are slice 2. Their finishers are in
- * {@link EchoFinishers}.
+ * ghost, the Voice's answers and movement are slice 2's remainder (#3111); the Broken Chord's notes and calls are in
+ * {@link ChordFight}, the First Voice's answers in {@link VoiceFight}. Their finishers are in {@link EchoFinishers}.
  */
 public class EchoEntity extends PartedBoss implements GeoEntity {
     /** Health shares where phases 2 and 3 begin. */
     static final float PHASE_2 = 0.65F, PHASE_3 = 0.25F;
     /** The shard's arena: Hollow's seal. */
     static final double SEAL = 32.0;
+    /** An on-band player's health, in attack damages: 40% of it is one full hit. */
+    static final float BAND = 2.5F;
 
     private final Echo echo;
+    /** The Broken Chord's notes and calls; null for the other two (#3111). */
+    private final @Nullable ChordFight chord;
+    /** The First Voice's answers and actions; null for the other two (#3111). */
+    private final @Nullable VoiceFight voice;
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     public EchoEntity(EntityType<? extends EchoEntity> type, Level level, Echo echo) {
         super(type, level, BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10, SEAL);
         this.echo = echo;
+        this.chord = echo == Echo.CHORD ? new ChordFight(this) : null;
+        this.voice = echo == Echo.VOICE ? new VoiceFight(this) : null;
         setNoGravity(true);
     }
 
@@ -108,10 +120,61 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (!(level() instanceof ServerLevel) || revealing()) return;
+        if (!(level() instanceof ServerLevel level) || revealing()) return;
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= PHASE_2) setPhase(2);
         else if (phase() < 3 && share <= PHASE_3) setPhase(3);
+        if (chord != null) chord.tick(level);
+        if (voice != null) voice.tick(level);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!level().isClientSide && voice != null && voice.folded()) return false; // folded into light
+        if (!level().isClientSide && chord != null) amount = chord.taken(amount);
+        return super.hurt(source, amount);
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (chord != null) chord.clear();
+        if (voice != null) voice.clear();
+        super.remove(reason);
+    }
+
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (voice != null) voice.save(tag);
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (voice != null) voice.load(tag);
+    }
+
+    // ---- what its fights ask ----
+
+    /** The players on its shard. */
+    List<Player> players() {
+        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(SEAL, 16.0, SEAL),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+    }
+
+    /**
+     * A blow of {@code share} of an on-band player's health ({@link #BAND} attack damages: the Afterlight band's health
+     * is two and a half of its hits), of damage type {@code exile_frontier:<type>}.
+     */
+    boolean strike(Player p, String type, float share) {
+        DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ExileFrontier.id(type))), this);
+        return p.hurt(source, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * BAND * share);
+    }
+
+    /** A held chord costs the heart {@code share} of its health, whatever its armour. */
+    void hurtHeld(float share) {
+        setHealth(Math.max(1.0F, getHealth() - getMaxHealth() * share));
     }
 
     @Override

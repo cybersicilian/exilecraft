@@ -462,6 +462,17 @@ the sound off.
 
 ## Build plan
 
+**Built, slice 2 part 1 (2026-12-11, #3111, not yet compiled).** The Broken Chord's four notes (`ChordNoteEntity`)
+orbit the heart, and `ChordFight` runs its calls. Unison (N pips; held: 4% and a 40-tick stagger at ×1.5; short: 15%
+per dark pip; empty: a 40% burst within 8) and Discord (30% to the others in the ring) alternate every 120 ticks, 100 in
+phase 2 and 80 in phase 3, and from phase 2 both come at once with the discord on a player the count does not need.
+Arpeggio and Sweep fill the rests. Blows are shares of an on-band player's health, which is 2.5 of its attack damage.
+The First Voice (`VoiceFight`): it floats on its circle with three answers (`VoiceAnswerEntity`, seven from phase 2).
+They cascade Plate Clap, Chime Rods and Sung Line clockwise, 15 ticks apart (10 from phase 2), and from phase 2 come
+The Round and Converge. Voice Swap happens every 7% lost or every 600 ticks, and a blow on an answer rings hollow.
+The sounds are vanilla stand-ins. Still to come: the sounding boards, the Hall of Voices, Crossed Lines, the islands, Chord Pair, Walking Unison, Cadence, Hum Break, Hold the
+Chord and the Cracked Heart, plus the Fall's ghost and the Voice's answers.
+
 **Classes** (Exile Frontier, `boss/echo/`; every file under 600 lines):
 - `EchoBoss`: the shared base for the three (extends the shared `FrontierBoss`): summon from the well, the shard's
   `BossArena`, the Starwatch chart rule, drops, the sky flag, Recurrence entry.

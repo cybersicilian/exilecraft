@@ -158,6 +158,18 @@ public final class FrontierRegistries {
                     com.cybersicilian.exile_frontier.boss.archon.ArchonPattern::new, MobCategory.MISC)
                     .sized(0.6F, 1.8F).fireImmune().noSave().clientTrackingRange(12).updateInterval(2)
                     .build(ExileFrontier.MOD_ID + ":archon_pattern"));
+    /** One of the Broken Chord's four notes (#3111). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.ChordNoteEntity>> CHORD_NOTE =
+            ENTITIES.register("chord_note", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.echoes.ChordNoteEntity>of(
+                    com.cybersicilian.exile_frontier.boss.echoes.ChordNoteEntity::new, MobCategory.MISC)
+                    .sized(0.75F, 3.1F).fireImmune().noSave().clientTrackingRange(12).updateInterval(1)
+                    .build(ExileFrontier.MOD_ID + ":chord_note"));
+    /** One of the First Voice's answers (#3111). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.VoiceAnswerEntity>> VOICE_ANSWER =
+            ENTITIES.register("voice_answer", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.echoes.VoiceAnswerEntity>of(
+                    com.cybersicilian.exile_frontier.boss.echoes.VoiceAnswerEntity::new, MobCategory.MISC)
+                    .sized(1.5F, 5.5F).fireImmune().noSave().clientTrackingRange(12).updateInterval(1)
+                    .build(ExileFrontier.MOD_ID + ":voice_answer"));
     // The Echoes (Afterlight, docs/bosses/21-echoes.md): the Remembered Fall, the Broken Chord and the First Voice, one
     // class (boss/echoes/EchoEntity) by its EchoesRig.Echo.
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.echoes.EchoEntity>> REMEMBERED_FALL =
