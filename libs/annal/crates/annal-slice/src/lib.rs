@@ -40,6 +40,8 @@ pub const DONE_IN: u32 = 2;
 pub const FAITH_YEAR: u32 = 30;
 /// Years a tale keeps spreading.
 pub const TALE_LIFE: u32 = 80;
+/// Years a singer or chronicler lives on as a figure.
+pub const FIGURE_YEARS: u32 = 30;
 /// The farthest a tale travels, in places from where it happened: a burning is local news, not the world's.
 pub const TALE_HOPS: u8 = 4;
 
@@ -146,7 +148,10 @@ pub struct Region {
     pub(crate) facts: Vec<Cause>,
     /// This site's burnings: (named, destruction, year).
     burnings: Vec<(u64, Cause, u32)>,
+    /// Elders and the year they go back to being counted.
     elders: Vec<(u64, u32)>,
+    /// Singers and chroniclers and the year they die (#3196: figures that never left starved the count of births).
+    lives: Vec<(u64, u32)>,
     born_tales: Vec<Tale>,
     pub(crate) next: u64,
     pub land: Option<Land>,
@@ -172,6 +177,7 @@ impl Region {
             facts: Vec::new(),
             burnings: Vec::new(),
             elders: Vec::new(),
+            lives: Vec::new(),
             born_tales: Vec::new(),
             next: 0,
             land: None,
@@ -336,6 +342,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
     if !r.tales.is_empty() && s.child(7).chance(y, ratio(1, 12)) {
         let (&named, &heard) = r.tales.iter().nth(s.child(8).below(y, r.tales.len() as u64) as usize).expect("in range");
         if let Some((singer, _)) = people.promote(schema, &mut lane, time, SINGER, vec![heard.claim]).expect(KNOWN) {
+            r.lives.push((singer, year + FIGURE_YEARS));
             let sung = tales::retell(&Value::Int(heard.value), &[Distortion::Shift(12)], ratio(35, 100), s.child(9), y);
             let claim = tales::tell(schema, &mut lane, time, named, singer, heard.property, sung, heard.claim).expect(KNOWN);
             r.next += 1;
@@ -344,6 +351,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
     }
     if year % 60 == 59 && people.pool.count >= 30 {
         if let Some((chronicler, _)) = people.promote(schema, &mut lane, time, CHRONICLER, vec![]).expect(KNOWN) {
+            r.lives.push((chronicler, year + FIGURE_YEARS));
             let mut causes: Vec<Cause> = r.facts.iter().rev().take(120).copied().collect();
             for &(named, destroyed, when) in r.burnings.iter().rev().take(120) {
                 causes.push(tales::tell(schema, &mut lane, time, named, chronicler, BURNED_IN, Value::Int(i64::from(when)), destroyed).expect(KNOWN));
@@ -352,14 +360,19 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
             tales::make(schema, &mut lane, time, own(WORKS, r.index) + r.next, chronicler, r.place, CHRONICLE, causes).expect(KNOWN);
         }
     }
-    let gone: Vec<u64> = r.elders.iter().filter(|(_, since)| year >= since + 5).map(|(f, _)| *f).collect();
+    let gone: Vec<u64> = r.elders.iter().filter(|(_, until)| year >= *until).map(|(f, _)| *f).collect();
     for figure in gone {
         people.cull(schema, &mut lane, time, figure, |_| false).expect(KNOWN);
         r.elders.retain(|(f, _)| *f != figure);
     }
+    let ended: Vec<u64> = r.lives.iter().filter(|(_, until)| year >= *until).map(|(f, _)| *f).collect();
+    for figure in ended {
+        people.died(schema, &mut lane, time, figure).expect(KNOWN);
+        r.lives.retain(|(f, _)| *f != figure);
+    }
     if s.child(10).chance(y, ratio(1, 20)) {
         if let Some((elder, _)) = people.promote(schema, &mut lane, time, ELDER, vec![]).expect(KNOWN) {
-            r.elders.push((elder, year));
+            r.elders.push((elder, year + 5));
         }
     }
     lane

@@ -3,6 +3,7 @@
 //! war's first cause is a defaulted loan. U10's (#3175): wars are fought as campaigns, conquests caused by battles;
 //! story patterns are sifted incrementally a year at a time in under a millisecond a year on average; standing
 //! aggregates kept a year at a time equal their recomputation; Lorelog finds the debt wars; era metrics stay in band.
+//! #3196: living places and people hold steady from year 300 to 3,000 (`ANNAL_SEED` picks another seed).
 
 use annal_slice::{Config, World};
 use std::collections::BTreeSet;
@@ -17,6 +18,10 @@ struct Mark {
     fertility: u32,
     pollution: u64,
     tales: usize,
+    /// Mean field, forest and hunger over living places.
+    field: u32,
+    forest: u32,
+    hungry: u64,
 }
 
 fn mark(w: &World, year: u32) -> Mark {
@@ -29,12 +34,16 @@ fn mark(w: &World, year: u32) -> Mark {
         fertility: living.iter().filter_map(|r| r.land).map(|l| l.fertility).sum::<u32>() / living.len().max(1) as u32,
         pollution: living.iter().filter_map(|r| r.land).map(|l| l.pollution).max().unwrap_or(0),
         tales: w.tales.iter().filter(|t| year < t.year + annal_slice::TALE_LIFE).count(),
+        field: living.iter().filter_map(|r| r.land).map(|l| l.field).sum::<u32>() / living.len().max(1) as u32,
+        forest: living.iter().filter_map(|r| r.land).map(|l| l.forest).sum::<u32>() / living.len().max(1) as u32,
+        hungry: living.iter().map(|r| r.hungry).sum::<u64>() / living.len().max(1) as u64,
     }
 }
 
 #[test]
 fn a_three_thousand_year_soak_stays_in_band() {
-    let cfg = Config { seal_every: 50, ..Config::new(3_000, 30, 3_000, 4) };
+    let seed: u64 = std::env::var("ANNAL_SEED").ok().and_then(|s| s.parse().ok()).unwrap_or(3_000);
+    let cfg = Config { seal_every: 50, ..Config::new(seed, 30, 3_000, 4) };
     let mut w = World::new(cfg).unwrap();
     let started = std::time::Instant::now();
     let mut marks = Vec::new();
@@ -63,13 +72,18 @@ fn a_three_thousand_year_soak_stays_in_band() {
         println!("{m:?}");
     }
     for m in marks.iter().filter(|m| m.year >= 300) {
-        assert!((3..=30).contains(&m.living), "{m:?}: living places in band");
-        assert!(m.people >= 10 * m.living as u64 && m.people <= 2_500 * m.living as u64, "{m:?}: people in band");
+        assert!((18..=30).contains(&m.living), "{m:?}: living places in band (#3196: no slow decline)");
+        assert!(m.people >= 150 * m.living as u64 && m.people <= 2_500 * m.living as u64, "{m:?}: people in band");
         assert!((1..=30).contains(&m.cultures), "{m:?}: cultures in band");
         assert!(m.fertility >= 100, "{m:?}: the soil not exhausted");
         assert!(m.pollution <= 1_000, "{m:?}: pollution bounded");
         assert!(m.tales <= 600, "{m:?}: tales bounded");
     }
+    // #3196: no downward trend: the last five centuries hold at least four fifths of the people of centuries 3 to 7.
+    let mean = |ms: &[&Mark]| ms.iter().map(|m| m.people).sum::<u64>() / ms.len().max(1) as u64;
+    let early: Vec<&Mark> = marks.iter().filter(|m| (300..800).contains(&m.year)).collect();
+    let late: Vec<&Mark> = marks.iter().filter(|m| m.year >= 2_500).collect();
+    assert!(5 * mean(&late) >= 4 * mean(&early), "people hold steady: {} early, {} late", mean(&early), mean(&late));
     for row in &rows {
         w.schema.admit(row.kind, &row.roles).unwrap();
     }
@@ -112,6 +126,8 @@ fn a_three_thousand_year_soak_stays_in_band() {
     println!("eras from 300 (wars, battles, epidemics): {eras:?}");
     let politics: Vec<[u64; 5]> = (0..30).map(|e| [annal_std_kin_polity::FORMED, annal_std_kin_polity::FELL, annal_std_economy::LENT, annal_std_economy::DEFAULTED, annal_std_economy::REPAID].map(|k| standing.in_era(e, k))).collect();
     println!("eras (formed, fell, lent, defaulted, repaid): {politics:?}");
+    let life: Vec<[u64; 6]> = (0..30).map(|e| [annal_std_artifacts::DESTROYED, annal_std_artifacts::RUINED, annal_std_demography::SETTLED, annal_std_demography::MIGRATED, annal_std_demography::EPIDEMIC, annal_std_artifacts::LAID].map(|k| standing.in_era(e, k))).collect();
+    println!("eras (destroyed, ruined, settled, migrated, epidemic, laid): {life:?}");
     assert!(eras.iter().all(|&(wars, battles, _)| (1..=40).contains(&wars) && battles <= 120), "wars in every century, wars and battles in band");
 
     // U10: Lorelog over the whole record finds the debt wars the counts found.
