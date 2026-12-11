@@ -35,3 +35,9 @@ place, which salt lines soak (`spellcraft/Backlash`).
 
 About 48% at the start of the lane (2026-12-11): the core is built in code, but four rows wait on Ian's calls, five
 on the Antigravity lane, and nothing magic has been compiled with `-PwithMagic` and seen in play, which is the last 20%.
+
+About 52% after the lane's first pass (2026-12-11): Backlash, Steady and Scan landed uncompiled (9cbb2829, a63252d9),
+with Warp cut by default (DESIGN-CALLS § thaumaturgy). Next for an agent: seeps and taps (#2507), then tomes that hold
+cards as pages (#735). For Ian: #1831 (what a school's wand, staff and pages are), #3041 (written named cards' shape),
+#2969 then #2990 (where mana implants live), the Focus lens sprite (#3344), and the `-PwithMagic` build and play check
+(#2922, #2489).
