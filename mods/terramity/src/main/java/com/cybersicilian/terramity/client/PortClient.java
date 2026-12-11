@@ -2,16 +2,23 @@ package com.cybersicilian.terramity.client;
 
 import com.cybersicilian.terramity.Terramity;
 import com.cybersicilian.terramity.entity.FairyEntity;
+import com.cybersicilian.terramity.entity.GnomeEntity;
 import com.cybersicilian.terramity.entity.PortEntities;
+import com.cybersicilian.terramity.entity.boss.GobEntity;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-/** Client wiring: entity renderers. */
+/** Client wiring: entity renderers and particles (the screen shake is {@link Shake}). */
 @EventBusSubscriber(modid = Terramity.MOD_ID, value = Dist.CLIENT)
 public final class PortClient {
     private PortClient() {
@@ -20,6 +27,39 @@ public final class PortClient {
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         PortEntities.FAIRIES.forEach(type -> event.registerEntityRenderer(type.get(), FairyRenderer::new));
+        event.registerEntityRenderer(PortEntities.CAVE_GNOME.get(), ctx -> translucent(ctx, "gnome", (GnomeEntity g) -> g.texture(), 1F, 0.3F));
+        event.registerEntityRenderer(PortEntities.ROYAL_GNOME.get(), ctx -> translucent(ctx, "gnome", (GnomeEntity g) -> g.texture(), 1F, 0.3F));
+        event.registerEntityRenderer(PortEntities.GOB.get(), ctx -> translucent(ctx, "gob", (GobEntity g) -> "gob", GobEntity.SCALE, 0.5F));
+        event.registerEntityRenderer(PortEntities.SOULSHOT.get(), NoopRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void particles(RegisterParticleProvidersEvent event) {
+        PortParticle.register(event);
+    }
+
+    /**
+     * Terramity's usual mob renderer: one geo and animation file by name, the texture chosen per entity, drawn
+     * translucent; bosses stand through their death clip instead of tipping over.
+     */
+    static <T extends net.minecraft.world.entity.LivingEntity & GeoAnimatable> GeoEntityRenderer<T> translucent(
+            EntityRendererProvider.Context ctx, String model, java.util.function.Function<T, String> texture, float scale, float shadow) {
+        GeoEntityRenderer<T> renderer = new GeoEntityRenderer<>(ctx, new PortGeoModel<>(model, model, texture)) {
+            {
+                shadowRadius = shadow;
+            }
+
+            @Override
+            public RenderType getRenderType(T entity, ResourceLocation tex, MultiBufferSource buffers, float partialTick) {
+                return RenderType.entityTranslucent(tex);
+            }
+
+            @Override
+            protected float getDeathMaxRotation(T entity) {
+                return entity instanceof com.cybersicilian.terramity.entity.boss.PortBoss ? 0F : super.getDeathMaxRotation(entity);
+            }
+        };
+        return renderer.withScale(scale);
     }
 
     /** Terramity draws fairies translucent, with a full-bright glow texture over them. */

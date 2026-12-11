@@ -14,7 +14,7 @@ public final class PortSounds {
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, Terramity.MOD_ID);
     private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> BY_NAME = new LinkedHashMap<>();
 
-    private static final String[] NAMES = { "fairyambient" };
+    private static final String[] NAMES = { "fairyambient", "sword_sharpen", "poof", "massive_thud", "bottlepop", "hexed" };
 
     static {
         for (String name : NAMES) {

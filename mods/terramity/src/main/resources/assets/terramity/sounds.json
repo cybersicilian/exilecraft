@@ -7,5 +7,48 @@
         "stream": false
       }
     ]
+  },
+  "sword_sharpen": {
+    "sounds": [
+      {
+        "name": "terramity:sword_sharpen",
+        "stream": false
+      }
+    ]
+  },
+  "poof": {
+    "subtitle": "subtitles.poof",
+    "sounds": [
+      {
+        "name": "terramity:poof",
+        "stream": false
+      }
+    ]
+  },
+  "massive_thud": {
+    "sounds": [
+      {
+        "name": "terramity:massive_thud",
+        "stream": false
+      }
+    ]
+  },
+  "bottlepop": {
+    "subtitle": "subtitles.bottlepop",
+    "sounds": [
+      {
+        "name": "terramity:bottlepop",
+        "stream": false
+      }
+    ]
+  },
+  "hexed": {
+    "subtitle": "subtitles.hexed",
+    "sounds": [
+      {
+        "name": "terramity:hexed",
+        "stream": false
+      }
+    ]
   }
 }

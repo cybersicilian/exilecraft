@@ -45,10 +45,15 @@ class Jar:
 
 
 class Writer:
-    def __init__(self):
+    """Writes under src/main/resources, except the paths another tool or a person now owns (keep.json "owned")."""
+
+    def __init__(self, owned=()):
         self.written = []
+        self.owned = tuple(owned)
 
     def bytes(self, rel, data):
+        if rel.startswith(self.owned):
+            return
         out = RES / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
@@ -56,6 +61,8 @@ class Writer:
 
     def path(self, rel):
         """A path to write rel to, recorded in the ledger; for writers that need a file, not bytes."""
+        if rel.startswith(self.owned):
+            raise SystemExit(f'{rel} is owned elsewhere (keep.json "owned")')
         out = RES / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         self.written.append(rel)
@@ -65,10 +72,12 @@ class Writer:
         self.bytes(rel, (json.dumps(obj, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
 
 
-def clean_previous():
+def clean_previous(owned):
     if not LEDGER.exists():
         return
     for rel in LEDGER.read_text().split():
+        if rel.startswith(owned):
+            continue
         p = RES / rel
         if p.exists():
             p.unlink()
@@ -216,7 +225,7 @@ def write_block_tags(w, table):
             tags.setdefault(tag, []).append(full)
         if p.get('tool'):
             tags.setdefault('minecraft:mineable/pickaxe', []).append(full)
-            if p['strength'] >= 30:
+            if p['strength'] >= 30 or p.get('tier') == 'diamond':
                 tags.setdefault('minecraft:needs_diamond_tool', []).append(full)
     for tag, values in tags.items():
         ns, path = tag.split(':')
@@ -241,13 +250,27 @@ def port_sounds(jar, w, sounds):
     w.json(f'assets/{NS}/sounds.json', out)
 
 
+def port_particles(jar, w, particles):
+    """Keeps the named particles: their sprite lists and every sprite (with its .mcmeta) they name."""
+    for pid in particles:
+        name = f'assets/{NS}/particles/{pid}.json'
+        sprites = jar.json(name)
+        w.json(name, sprites)
+        for tex in sprites['textures']:
+            png = f'assets/{NS}/textures/particle/{tex.split(":", 1)[1]}.png'
+            w.bytes(png, jar.read(png))
+            if jar.has(png + '.mcmeta'):
+                w.bytes(png + '.mcmeta', jar.read(png + '.mcmeta'))
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     jar = Jar(sys.argv[1])
-    clean_previous()
-    w = Writer()
     table, keep, blocks, items, entities = kept_ids()
+    owned = tuple(keep.get('owned', []))
+    clean_previous(owned)
+    w = Writer(owned)
     port_assets(jar, w, blocks, items, entities)
     subtitles = [f'subtitles.{x}' for x in keep.get('sounds', [])]
     port_lang(jar, w, blocks, items, entities, keep.get('lang', []) + subtitles)
@@ -256,6 +279,7 @@ def main():
     write_block_tags(w, table)
     structures.port(jar, w, keep.get('structures', {}), set(blocks), set(entities))
     port_sounds(jar, w, keep.get('sounds', []))
+    port_particles(jar, w, keep.get('particles', []))
     for prefix in keep.get('files', []):
         for n in jar.glob(f'assets/{NS}/{prefix}'):
             w.bytes(n, jar.read(n))

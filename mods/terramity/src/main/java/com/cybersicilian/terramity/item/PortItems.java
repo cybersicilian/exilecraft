@@ -1,10 +1,15 @@
 package com.cybersicilian.terramity.item;
 
 import com.cybersicilian.terramity.Terramity;
+import com.cybersicilian.terramity.entity.PortEntities;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -15,7 +20,22 @@ public final class PortItems {
     /** Shed by fairies now and then; the fairystone's ingredient. */
     public static final DeferredItem<Item> FAIRY_DUST = ITEMS.registerSimpleItem("fairy_dust", new Item.Properties());
 
+    /** A cave gnome's hat, bought for a diamond: the key that calls Gob at the golden gnome statue. Upstream's id. */
+    public static final DeferredItem<Item> RED_GNOME_HAT = ITEMS.registerSimpleItem("red_gnome_hat_helmet",
+            new Item.Properties().stacksTo(1));
+
+    public static final DeferredItem<DeferredSpawnEggItem> CAVE_GNOME_EGG =
+            egg("cave_gnome_spawn_egg", PortEntities.CAVE_GNOME, 0x0099FF, 0xFF3333);
+    public static final DeferredItem<DeferredSpawnEggItem> ROYAL_GNOME_EGG =
+            egg("royal_gnome_spawn_egg", PortEntities.ROYAL_GNOME, 0x006600, 0x0099FF);
+    public static final DeferredItem<DeferredSpawnEggItem> GOB_EGG = egg("gob_spawn_egg", PortEntities.GOB, 0xCCCC00, 0x336600);
+
     private PortItems() {
+    }
+
+    private static DeferredItem<DeferredSpawnEggItem> egg(String id, Supplier<? extends EntityType<? extends Mob>> type,
+                                                          int primary, int secondary) {
+        return ITEMS.register(id, () -> new DeferredSpawnEggItem(type, primary, secondary, new Item.Properties()));
     }
 
     /** For the creative tab. */

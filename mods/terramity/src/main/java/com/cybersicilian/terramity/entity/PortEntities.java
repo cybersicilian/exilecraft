@@ -1,6 +1,7 @@
 package com.cybersicilian.terramity.entity;
 
 import com.cybersicilian.terramity.Terramity;
+import com.cybersicilian.terramity.entity.boss.GobEntity;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -24,6 +25,17 @@ public final class PortEntities {
     public static final List<DeferredHolder<EntityType<?>, EntityType<FairyEntity>>> FAIRIES =
             List.of(PINK_FAIRY, BLUE_FAIRY, GREEN_FAIRY);
 
+    // S4: gnomes and Gob (specs/gnomes.md). Ids are upstream's.
+    public static final DeferredHolder<EntityType<?>, EntityType<GnomeEntity>> CAVE_GNOME = gnome("cave_gnome", GnomeEntity.Kind.cave);
+    public static final DeferredHolder<EntityType<?>, EntityType<GnomeEntity>> ROYAL_GNOME = gnome("royal_gnome", GnomeEntity.Kind.royal);
+    public static final DeferredHolder<EntityType<?>, EntityType<GobEntity>> GOB = TYPES.register("gob", () ->
+            EntityType.Builder.of(GobEntity::new, MobCategory.MONSTER)
+                    .sized(0.8F * GobEntity.SCALE, 1.8F * GobEntity.SCALE).eyeHeight(2.4F)
+                    .clientTrackingRange(8).updateInterval(3).build("gob"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulshotEntity>> SOULSHOT =
+            TYPES.register("soulshot_projectile_projectile", () -> EntityType.Builder.<SoulshotEntity>of(SoulshotEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(1).build("soulshot_projectile_projectile"));
+
     private PortEntities() {
     }
 
@@ -35,6 +47,12 @@ public final class PortEntities {
                 .build(id));
     }
 
+    private static DeferredHolder<EntityType<?>, EntityType<GnomeEntity>> gnome(String id, GnomeEntity.Kind kind) {
+        return TYPES.register(id, () -> EntityType.Builder.<GnomeEntity>of((t, level) -> new GnomeEntity(t, level, kind),
+                        MobCategory.AMBIENT)
+                .sized(0.6F, 1.0F).clientTrackingRange(8).updateInterval(3).build(id));
+    }
+
     public static void register(IEventBus modBus) {
         TYPES.register(modBus);
         modBus.addListener(PortEntities::attributes);
@@ -43,10 +61,15 @@ public final class PortEntities {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         FAIRIES.forEach(t -> event.put(t.get(), FairyEntity.attributes().build()));
+        event.put(CAVE_GNOME.get(), GnomeEntity.attributes(GnomeEntity.Kind.cave).build());
+        event.put(ROYAL_GNOME.get(), GnomeEntity.attributes(GnomeEntity.Kind.royal).build());
+        event.put(GOB.get(), GobEntity.attributes().build());
     }
 
     private static void spawnPlacements(RegisterSpawnPlacementsEvent event) {
         FAIRIES.forEach(t -> event.register(t.get(), SpawnPlacementTypes.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, FairyEntity::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        event.register(CAVE_GNOME.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                GnomeEntity::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

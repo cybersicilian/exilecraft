@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:is_swamp",
+    "minecraft:dark_forest",
+    "minecraft:swamp"
+  ]
+}

@@ -3,22 +3,43 @@
   "_doc_files": "files: asset paths under assets/terramity/ copied as they are (prefix match), for entity geo, animations and textures whose names differ from the entity id.",
   "blocks": [],
   "items": [
-    "fairy_dust"
+    "fairy_dust",
+    "red_gnome_hat_helmet",
+    "cave_gnome_spawn_egg",
+    "royal_gnome_spawn_egg",
+    "gob_spawn_egg"
   ],
   "entities": [
     "pink_fairy",
     "blue_fairy",
-    "green_fairy"
+    "green_fairy",
+    "cave_gnome",
+    "royal_gnome",
+    "gob",
+    "soulshot_projectile_projectile"
   ],
   "sounds": [
-    "fairyambient"
+    "fairyambient",
+    "sword_sharpen",
+    "poof",
+    "massive_thud",
+    "bottlepop",
+    "hexed"
   ],
   "files": [
     "geo/bluefairy.",
     "animations/bluefairy.",
-    "textures/entities/fairy"
+    "textures/entities/fairy",
+    "geo/gnome.",
+    "animations/gnome.",
+    "textures/entities/gnome",
+    "textures/entities/forest_gnome.png",
+    "textures/mob_effect/trembling.png"
   ],
-  "lang": [],
+  "lang": [
+    "effect.terramity.trembling",
+    "effect.terramity.tremor"
+  ],
   "structures": {
     "keep": [
       "court_of_gnomes",
@@ -65,5 +86,24 @@
       "terramity:hellrok": "minecraft:magma_cube"
     },
     "loot_items": []
-  }
+  },
+  "particles": [
+    "shiny_glint",
+    "bomb_smoke",
+    "bomb_smoke_dark",
+    "holy_glint",
+    "ultra_glint",
+    "ultra_glint_no_gravity",
+    "kamehameha_particle",
+    "galick_gun_particle",
+    "blue_energy_smoke",
+    "purple_energy_smoke",
+    "laser"
+  ],
+  "_doc_particles": "particles: particle ids whose particles/<id>.json and every sprite it lists are copied; registry/PortParticles must list the same.",
+  "_doc_owned": "owned: resource paths (prefix match) the port no longer writes or deletes, because another tool or a person keeps them: chest loot is rebuilt by tools/progression/structure_loot.py, and redrawn sprites follow docs/sprite-style.md.",
+  "owned": [
+    "data/terramity/loot_table/chests/",
+    "assets/terramity/textures/item/grateitem.png"
+  ]
 }

@@ -23,7 +23,7 @@ git. Mod and registry ids stay `terramity:*`, so the structure files keep workin
 | Fire lookout tower, mud hut, snow fort, mausoleum; the Chthonian breach | Ported; cut blocks and items swapped by `tools/structures.py` | S2 |
 | Moondrill Cannon and battery (moonstone's only source) | To port | S1b |
 | Fairies (pink, blue, green) and the Fairy Fountain; fairy dust and fairystone | Ported (`entity/FairyEntity`, one class for three colours). Ours: glow berries fed by hand keep a fairy a day; it follows its keeper and lights where it hovers (pink brightest), and Exile Core's `critters/FairySenses` gives the blue one's ore glint and the green one's hidden-creature shimmer (#1176) | S3 |
-| Gnomes, Royal Gnome, Gob, Court of Gnomes and the gnome statue | To port | S4 |
+| Gnomes, Royal Gnome, Gob, Court of Gnomes and the gnome statue | Ported, unbooted (`entity/GnomeEntity`, `entity/boss/GobEntity`, `GobSummon`); the shared boss base (`entity/boss/PortBoss`, `Shockwave`, `util/Delayed`, `MobAnims`, `PortParticles`, `PortEffects`) serves S5-S7 | S4 |
 | Trial Spire, spire keys, padlock and keyhole, Trial Guardian and its hand, the dungeon effigy and sentry | To port | S5 |
 | Super Sniffer and Ultra Sniffer, with their beams | To port | S6 |
 | Chthonic dungeon and cathedral, its mobs (Conjurling, Gatmancer, Thunker, cave gnome), stygian blood and bud, the slot machine | To port | S7 |
@@ -55,6 +55,19 @@ has its own).
   no longer drop dust on death: a fairy sheds a pinch every 5 to 10 minutes, as a chicken lays, so dust comes from
   keeping fairies, not killing them. They follow glow berries. Spawns are limited to overworld biomes.
 - **Dungeon blocks** stay unbreakable, as upstream has them: they are the Trial Spire's walls, not a building set.
+- **Gnomes and Gob (S4).** A diamond still buys a cave gnome's red hat, the key that calls Gob at the Court of
+  Gnomes' golden statue. The hat is a plain item (no armour: the pack has no non-Tinkers gear), and the blue hat, the
+  boss-drop barter, Gob's claymore, gilded hat, belt, gnome ring and music sheet are cut with their categories. Gob
+  drops gold (4-7) in the mod; the pack's datapack adds coins by worth (#1500). Its Tinkers material is #668's S8.
+  Fixed from upstream (specs/gnomes.md §10): trades run on the server; melee reach is vanilla's; cave gnomes spawn
+  on the ground; the player-death despawn takes Gob, not the killer; Gob owns its fangs; at most 8 royal gnomes stand
+  near Gob; the shockwave honours mobGriefing and skips block entities and unbreakable blocks; the statue keeps its
+  facing; soulshots spare their shooter. No vanilla XP and no multiplayer health scaling (the pack has its own).
+  The soulshot draws only its flame trail (upstream's was a hand-written Java model). Trembling shakes the camera on
+  the client.
+- **The asset tool leaves owned paths alone.** keep.json `owned` lists resources another tool or a person keeps
+  (chest loot, rebuilt by `tools/progression/structure_loot.py`; redrawn sprites); `port_assets.py` neither writes
+  nor deletes them.
 - **Recipes** survive only when every ingredient is kept. The lamps, chthonic crystal block and one-way stones lost
   theirs to cut souls and crystals; they are structure-only until #668's wiring slice gives them pack recipes.
 
@@ -72,6 +85,9 @@ has its own).
 ```bash
 python3 -I mods/terramity/tools/port_assets.py <path to terramity-0.9.8-forge-1.20.1.jar>
 ```
+
+The jar is on Modrinth (project `terramity`, version 0.9.8, file `terramity-0.9.8-forge-1.20.1.jar`, sha512 starting
+`aed5dda694afc718`). Keep it outside the repository, for example in `~/.cache/exile-upstream/terramity/`.
 
 It deletes what it wrote last time (`tools/ported-files.txt`) and writes it again. It reports structures held back
 (waiting on a block or mob a later slice ports), recipes left out, and loot entries dropped. Hand-written data (the

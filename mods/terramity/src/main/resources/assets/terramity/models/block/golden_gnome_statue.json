@@ -1,0 +1,9 @@
+{
+  "parent": "terramity:custom/golden_gnome_statue",
+  "textures": {
+    "all": "terramity:block/golden_gnome_statue",
+    "particle": "terramity:block/golden_gnome_statue",
+    "0": "terramity:block/golden_gnome_statue"
+  },
+  "render_type": "cutout"
+}

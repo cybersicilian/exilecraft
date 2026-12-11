@@ -3,6 +3,8 @@ package com.cybersicilian.terramity;
 import com.cybersicilian.terramity.block.PortBlocks;
 import com.cybersicilian.terramity.entity.PortEntities;
 import com.cybersicilian.terramity.item.PortItems;
+import com.cybersicilian.terramity.registry.PortEffects;
+import com.cybersicilian.terramity.registry.PortParticles;
 import com.cybersicilian.terramity.registry.PortSounds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -41,6 +43,8 @@ public final class Terramity {
         PortItems.register(modBus);
         PortSounds.register(modBus);
         PortEntities.register(modBus);
+        PortEffects.register(modBus);
+        PortParticles.register(modBus);
         TABS.register(modBus);
         modBus.addListener(Terramity::commonSetup);
     }

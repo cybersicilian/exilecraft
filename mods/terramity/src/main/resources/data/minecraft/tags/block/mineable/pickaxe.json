@@ -74,6 +74,8 @@
     "terramity:fairystone",
     "terramity:blank_void",
     "terramity:amethyst_block",
-    "terramity:grate"
+    "terramity:grate",
+    "terramity:gnome_statue",
+    "terramity:golden_gnome_statue"
   ]
 }

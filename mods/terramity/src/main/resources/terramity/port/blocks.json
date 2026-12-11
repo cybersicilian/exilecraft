@@ -1,5 +1,5 @@
 {
-  "_doc": "Shapes: cube (default), slab, stairs (needs base), wall, pillar, button, pressure_plate, directional (faces the placer, six ways), horizontal (four ways). Boxes are 0-16 pixel boxes for the north-facing state, rotated for the others. The port's plain blocks, registered by block/PortBlocks from this table. Presets carry strength, sound, tool and light; shapes are the vanilla block classes. Functional blocks (lamps with renderers, statues, padlocks, the moondrill cannon) are Java classes in their slices, not here. Ids are Terramity 0.9.8's, so its structure files keep working.",
+  "_doc": "Shapes: cube (default), slab, stairs (needs base), wall, pillar, button, pressure_plate, directional (faces the placer, six ways), horizontal (four ways). Boxes are 0-16 pixel boxes for the north-facing state, rotated for the others. The port's plain blocks, registered by block/PortBlocks from this table. Presets carry strength, sound, tool, light and tier (\"diamond\" adds needs_diamond_tool, as strength 30 and up does); shapes are the vanilla block classes. Functional blocks (lamps with renderers, statues, padlocks, the moondrill cannon) are Java classes in their slices, not here. Ids are Terramity 0.9.8's, so its structure files keep working.",
   "presets": {
     "moonstone":       { "strength": 1.5, "resistance": 6.0, "sound": "stone", "tool": true },
     "moonstone_tiles": { "strength": 1.5, "resistance": 6.0, "sound": "deepslate_tiles", "tool": true },
@@ -22,7 +22,9 @@
     "lamp":            { "strength": 2.0, "resistance": 999.0, "sound": "glass", "tool": false, "light": 12 },
     "one_way":         { "strength": 1.0, "resistance": 10.0, "sound": "glass", "tool": false, "see_through": true },
     "one_way_open":    { "strength": 1.0, "resistance": 10.0, "sound": "glass", "tool": false, "see_through": true, "no_collision": true },
-    "grate":           { "strength": 5.0, "resistance": 25.0, "sound": "metal", "tool": true, "see_through": true }
+    "grate":           { "strength": 5.0, "resistance": 25.0, "sound": "metal", "tool": true, "see_through": true },
+    "statue":          { "strength": 2.5, "resistance": 5.5, "sound": "stone", "tool": true, "see_through": true },
+    "golden_statue":   { "strength": 20.0, "resistance": 5.5, "sound": "stone", "tool": true, "see_through": true, "tier": "diamond" }
   },
   "blocks": [
     { "id": "moonstone", "preset": "moonstone" },
@@ -109,6 +111,8 @@
     { "id": "blank_void", "preset": "void" },
     { "id": "amethyst_block", "preset": "amethyst" },
     { "id": "grate", "preset": "grate", "shape": "horizontal", "waterlog": true,
-      "boxes": [[1, 12, 0, 3, 14, 16], [5, 12, 0, 7, 14, 16], [9, 12, 0, 11, 14, 16], [13, 12, 0, 15, 14, 16]] }
+      "boxes": [[1, 12, 0, 3, 14, 16], [5, 12, 0, 7, 14, 16], [9, 12, 0, 11, 14, 16], [13, 12, 0, 15, 14, 16]] },
+    { "id": "gnome_statue", "preset": "statue", "shape": "horizontal", "boxes": [[4, 0, 4, 12, 16, 12]] },
+    { "id": "golden_gnome_statue", "preset": "golden_statue", "shape": "horizontal", "boxes": [[4, 0, 4, 12, 16, 12]] }
   ]
 }
