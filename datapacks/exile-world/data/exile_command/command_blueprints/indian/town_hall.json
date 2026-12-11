@@ -1,0 +1,58 @@
+{
+  "style": "indian",
+  "id": "town_hall",
+  "category": "town_hall_room",
+  "district": "commercial",
+  "icon": "exile_commons:town_ledger",
+  "max_count": 1,
+  "trades": [],
+  "tags": [],
+  "variants": [
+    {
+      "variant": "a",
+      "orientation": 0,
+      "stages": [
+        {
+          "stage": 0,
+          "act": 1,
+          "structure": "exile_command:blueprints/indian/town_hall/a_0",
+          "size": [
+            7,
+            6,
+            7
+          ],
+          "priority": 1,
+          "ground": -1,
+          "beds": 0,
+          "points": [
+            {
+              "kind": "door",
+              "pos": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "ledger",
+              "pos": [
+                3,
+                1,
+                5
+              ],
+              "facing": "north"
+            },
+            {
+              "kind": "leisure",
+              "pos": [
+                3,
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -26,11 +26,12 @@ def charter() -> Works:
 
 def town_ledger() -> Works:
     tilt = ("x", SLOPE, (8.0, 10.0, 8.0))
-    foot = corners([box(1, 0, 2, 3, 1, 4, "post")])
+    # the carcass stands on the floor itself (Ian, 2026-12-11: on corner nubs it read as floating)
+    plinth = box(0.5, 0, 1.5, 15.5, 1, 14.5, "post")
     strap = [box(0.75, 1, 1.75, 2, 10, 3, "bar"), box(0.75, 1, 13, 2, 12, 14.25, "bar")]
     cap = [box(-0.25, 9.75, 0.75, 1.5, 12.25, 2.5, "brass", tilt)]
     return Works(
-        still=[*foot, box(1, 1, 2, 15, 9, 14, "timber"), box(1, 9, 8, 15, 13, 14, "timber"),
+        still=[plinth, box(1, 1, 2, 15, 9, 14, "timber"), box(1, 9, 8, 15, 13, 14, "timber"),
                box(1, 9, 4, 15, 11, 8, "timber"), *strap, *mirror(strap),
                box(0, 10, 1, 16, 12, 14, "timber", tilt), *cap, *mirror(cap),
                box(0, 13, 13, 16, 14, 16, "post", west="end", east="end"),

@@ -240,7 +240,7 @@
       "name": "Exile Commons",
       "subsystems": {
         "towns": {"name": "Settlements and townspeople", "pillar": "settle", "act": 1,
-          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers.",
+          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers. A generated town's Town Ledger stands in a Town Hall room of its own, beside its hall.",
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "rooms"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's stores"},

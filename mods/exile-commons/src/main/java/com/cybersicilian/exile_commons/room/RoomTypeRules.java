@@ -73,7 +73,8 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.SHRINE, Map.of("altar", 4.0, "candle", 0.5));
         FURNITURE.put(RoomType.CLINIC, Map.of("basin", 3.0, "flask_shelf", 3.0, "bed", 0.75));
         FURNITURE.put(RoomType.GUARDHOUSE, Map.of("weapon_rack", 3.0, "armor_stand", 2.0, "bed", 0.5));
-        FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5, "trophy", 0.5, "town_ledger", 10.0));
+        FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "table", 1.5, "seat", 0.25, "banner", 0.5, "trophy", 0.5,
+                "town_ledger", 10.0));
         // Exile Legends' coffin and headstone (data/exile_legends/exile/furniture/legends.json).
         FURNITURE.put(RoomType.GRAVE, Map.of("coffin", 3.0, "headstone", 2.0, "candle", 0.5, "lamp", 0.5));
         // Exile Command's command post (data/exile_commons/exile/furniture/commons.json).

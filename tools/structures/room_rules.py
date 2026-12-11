@@ -28,7 +28,7 @@ FURNITURE = {
     "shrine": {"altar": 4, "candle": .5},
     "clinic": {"basin": 3, "flask_shelf": 3, "bed": .75},
     "guardhouse": {"weapon_rack": 3, "armor_stand": 2, "bed": .5},
-    "town_hall": {"meeting_table": 3, "banner": .5, "trophy": .5, "town_ledger": 10},
+    "town_hall": {"meeting_table": 3, "table": 1.5, "seat": .25, "banner": .5, "trophy": .5, "town_ledger": 10},
     "grave": {"coffin": 3, "headstone": 2, "candle": .5, "lamp": .5},
     "command_post": {"command_post": 6},
     "museum": {"trophy": 2, "fish_mount": 2, "fossil": 2, "photo": 1},

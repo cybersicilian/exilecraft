@@ -82,10 +82,10 @@ public final class TownTopics {
     static List<Talk.Option> options(ServerPlayer player, TownspersonEntity e) {
         Map<String, Talk.Option> out = new LinkedHashMap<>();
         for (Provider p : PROVIDERS) p.options(player, e).forEach(o -> out.putIfAbsent(o.id(), o));
+        // The conversation topics sit behind one button, so the everyday row keeps room for errands, verbs and other
+        // mods' replies (the box shows at most 18); Talk a While opens them (TownChatter, 2026-12-11).
         if (e.talkPerson(player.serverLevel()).isPresent()) {
-            for (String t : TOPICS) {
-                out.put(PREFIX + t, new Talk.Option(PREFIX + t, Component.translatable("exile_commons.topic." + t)));
-            }
+            out.put(TownChatter.TALK, new Talk.Option(TownChatter.TALK, Component.translatable("exile_commons.topic.talk")));
         }
         return new ArrayList<>(out.values());
     }
@@ -100,8 +100,18 @@ public final class TownTopics {
         }
         ServerLevel level = player.serverLevel();
         if (!option.startsWith(PREFIX)) return;
-        e.talkPerson(level).flatMap(p -> line(level, e, p, option.substring(PREFIX.length())))
-                .ifPresent(l -> TownTalk.say(player, e, l));
+        if (option.equals(TownChatter.BACK)) {
+            TownTalk.say(player, e, Component.translatable("exile_commons.topic.back.line"));
+            return;
+        }
+        if (option.equals(TownChatter.TALK)) {
+            TownTalk.say(player, e, TownChatter.pick("talk.open", com.cybersicilian.exile_commons.town.ChatterLines.OPEN_LINES, e.getRandom()), TownChatter.menu(player, e));
+            return;
+        }
+        // A topic's answer keeps the conversation row up, so the talk goes on until Back.
+        String topic = option.substring(PREFIX.length());
+        e.talkPerson(level).flatMap(p -> line(level, e, p, topic).or(() -> TownChatter.line(player, e, p, topic)))
+                .ifPresent(l -> TownTalk.say(player, e, l, TownChatter.menu(player, e)));
     }
 
     private static Optional<Component> line(ServerLevel level, TownspersonEntity e, Townsperson p, String topic) {

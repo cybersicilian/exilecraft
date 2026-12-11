@@ -129,12 +129,37 @@ public final class TownShopGameTest {
         while (TownStock.take(helper.getLevel(), s.town(), "meat", 64, false) > 0) {
             // a stack at a time, till the town's ground holds no meat
         }
+        s.market().setStock("meat", 0);   // none on the books either: the stores only ever raise it (2026-12-11)
         s.market().addTreasury(-s.market().treasury());
         if (!s.entity().getOffers().isEmpty()) helper.fail("No stock and no coin should leave nothing to trade");
         if (!TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("A sold-out butcher still keeps a shop");
         s.person().profession = null;
         if (TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("The jobless keep no shop");
         helper.succeed();
+    }
+
+    /**
+     * The town's books are its stock (2026-12-11, "NPCs never have shops with stock"): with no meat in any stockpile,
+     * a butcher still sells the meat the ledger holds, and pricing the shop against empty stores never lowers it.
+     * Same batch as the sold-out test, since it empties the town's ground of meat.
+     */
+    @GameTest(template = "empty", batch = "town_shop_sold_out")
+    public static void aShopSellsWhatIsOnTheBooksWithNothingInTheStores(GameTestHelper helper) {
+        Shop1 s = shop(helper, "butcher");
+        helper.setBlock(STORE, Blocks.AIR);
+        while (TownStock.take(helper.getLevel(), s.town(), "meat", 64, false) > 0) {
+            // a stack at a time, till the town's ground holds no meat
+        }
+        s.market().setStock("meat", 40);
+        TownStock.refresh(helper.getLevel(), s.town());
+        if (s.market().stock("meat") != 40) {
+            helper.fail("Empty stores lowered the town's meat to " + s.market().stock("meat"));
+            return;
+        }
+        Item meat = goods("meat");
+        boolean sells = s.entity().getOffers().stream().anyMatch(o -> !o.isOutOfStock() && o.getResult().is(meat));
+        if (!sells) helper.fail("A butcher with meat on the books and none in the stores should still sell it");
+        else helper.succeed();
     }
 
     @GameTest(template = "empty")

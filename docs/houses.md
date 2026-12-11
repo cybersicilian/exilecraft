@@ -149,6 +149,11 @@ name turns you away. What this adds is the room as part of their life:
   (`Settlement.freeBeds`, keepers at a post not counted): a newcomer takes a bedroom and its bed, a child is born only
   when a bed is free (Exile Legends' `FamilyRules.cannotConceive` says "no_bed", one bed held for each child on the
   way), and a settler leaving or dying frees theirs.
+- **A workroom is its worker's** (2026-12-11). Each workroom the survey finds with no bed in it (a workshop, smithy,
+  kitchen, farmhouse, study, shrine or tavern) goes to one grown townsperson whose trade works there, one each, in a
+  steady order (`TownRooms.ownWorkrooms`, `Town.workrooms`, not saved: redrawn every survey). It is their shop: their
+  sales come off its shelves first and what they buy goes there (docs/economy.md § Shop stock), and they speak of it as
+  theirs when asked how business is.
 - **You can give them one.** Stand in a free bedroom of their town and talk to them: *This room could be yours*
   (`world/RoomOffers`). They weigh it against their own and turn it down if it is plainly worse (under 0.9 of it); a
   grown child still in their parents' room takes any. Taking it, their old room comes free and the owner map is redrawn

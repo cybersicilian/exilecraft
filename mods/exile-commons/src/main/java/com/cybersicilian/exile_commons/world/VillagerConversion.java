@@ -141,7 +141,10 @@ public final class VillagerConversion {
         }
         // On the books before the body joins the world, so whatever names a townsperson as they appear (Exile Legends'
         // FolkHooks.onJoin) finds them in their town; joined first, they stayed "Townsperson" until reloaded.
-        if (town != null) town.settlement.people.add(person);
+        if (town != null) {
+            town.settlement.people.add(person);
+            town.settlement.bringStockInTrade(person, DailyTick.goods, DailyTick.professions);   // a shop with goods on day one
+        }
         else PostKeepers.hold(level, person); // on the books of the dimension's first town when it is founded (#2746)
         boolean placed = e != null && level.addFreshEntity(e);
         if (!placed) person.spawnPending = true; // DailyTick places them at the centre, or a post keeper at their post

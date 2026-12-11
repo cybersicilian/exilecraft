@@ -12160,3 +12160,15 @@ on, depth, biome, ring; Exile Core's `SpecimenTable.parse`), so homes and finds 
 - **Narrow homes win.** Where a climate's gem and an any-stone gem both fit (ruby and rock crystal in the Badlands),
   the climate's gem is picked.
 - **Caught** with the net or a jar it keeps its gem in its save data, so the terrarium shows its crystal.
+
+## The Town Ledger's own room (2026-12-11, Ian's ask and pick)
+
+- **Ian:** "town ledge isn't on the ground, it floats above it, and it should have its own room." Picked the small Town
+  Hall beside the hall over fitting a room into each of the 32 culture halls.
+- **Keep: a Town Hall room per style** (`<style>/town_hall`, `tools/command/town_hall_rooms.py`): 7 x 6 x 7, the style's
+  halls' own wall, floor and roof blocks, the ledger, a table with two benches, two banners, a lantern. Laid out at
+  generation only (not a layout slot, so growth never adds a second); Act 1 by its blocks.
+- **Meeting table:** a bell is Act 2, so a table with two seats now also counts (`RoomTypeNeeds`, `RoomTypeRules` and
+  the Python twin `room_rules.py`).
+- **The desk itself** stands on a full plinth instead of four 1-px corner feet (`works_models.py`), and a hall that
+  still carries the ledger sets it on the floor under its sign point.

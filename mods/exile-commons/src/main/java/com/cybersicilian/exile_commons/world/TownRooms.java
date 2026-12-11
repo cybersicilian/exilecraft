@@ -158,10 +158,49 @@ public final class TownRooms {
                     owner[i] == null, owner[i]));
         }
         town.settlement.freeBedrooms = free;
+        ownWorkrooms(town, placed, bedrooms);
         int beds = bedrooms.stream().mapToInt(Bedroom::beds).sum();
         int sleepers = (int) town.settlement.people.stream().filter(p -> p.post == null).count();
         town.settlement.freeBeds = Math.max(0, beds - sleepers);
         town.placedRooms = List.copyOf(placed);
+    }
+
+    /**
+     * A shop, forge or kitchen is its worker's (docs/houses.md § Whose room, 2026-12-11): each workroom no bed makes a
+     * bedroom goes to one grown townsperson whose trade works in that kind of room (a smithy is a workshop to a smith),
+     * one room each, the longest-standing claim first by id so a room keeps its keeper from survey to survey. Their
+     * shop keeps its goods on that room's shelves first ({@link TownStock#sellFrom}), and they talk about it as theirs.
+     */
+    private static void ownWorkrooms(SettlementData.Town town, List<SettlementData.Town.PlacedRoom> placed, List<Bedroom> bedrooms) {
+        Set<Integer> beds = new HashSet<>();
+        for (Bedroom b : bedrooms) beds.add(b.placed());
+        long day = town.settlement.day;
+        List<Townsperson> workers = town.settlement.people.stream()
+                .filter(p -> p.profession != null && !p.isChild(day) && p.post == null)
+                .sorted(Comparator.comparing((Townsperson p) -> p.id)).toList();
+        java.util.Map<java.util.UUID, SettlementData.Town.PlacedRoom> own = new java.util.HashMap<>();
+        for (int i = 0; i < placed.size(); i++) {
+            SettlementData.Town.PlacedRoom room = placed.get(i);
+            if (beds.contains(i) || room.owner() != null) continue;
+            RoomType type = RoomType.byId(room.type());
+            if (type == null) continue;
+            for (Townsperson p : workers) {
+                if (own.containsKey(p.id) || !worksIn(p.profession, type)) continue;
+                SettlementData.Town.PlacedRoom theirs = new SettlementData.Town.PlacedRoom(room.type(), room.min(), room.max(), false, p.id);
+                placed.set(i, theirs);
+                own.put(p.id, theirs);
+                break;
+            }
+        }
+        town.workrooms = java.util.Map.copyOf(own);
+    }
+
+    /** Whether a trade's work is done in a room of this type, or of a type it specialises. */
+    static boolean worksIn(String profession, RoomType type) {
+        com.cybersicilian.exile_commons.town.Profession job = DailyTick.professions.get(profession);
+        if (job == null || job.workRoom() == null) return false;
+        for (RoomType t = type; t != null; t = t.parent()) if (t == job.workRoom()) return true;
+        return false;
     }
 
     /** A bedroom found by the survey: its place in the ledger, its cells, its worth to whoever sleeps there, its beds. */
