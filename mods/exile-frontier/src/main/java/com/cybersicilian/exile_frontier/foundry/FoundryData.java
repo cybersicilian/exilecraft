@@ -55,6 +55,18 @@ public final class FoundryData extends SavedData {
         }
     }
 
+    /** Forgets a flag; true when it was set (the stage command, #stages). */
+    public boolean clearFlag(String flag) {
+        boolean was = flags.remove(flag);
+        if (was) setDirty();
+        return was;
+    }
+
+    /** Every flag set, sorted, read-only. */
+    public java.util.List<String> flags() {
+        return flags.stream().sorted().toList();
+    }
+
     public boolean foundryBuilt() {
         return foundryBuilt;
     }

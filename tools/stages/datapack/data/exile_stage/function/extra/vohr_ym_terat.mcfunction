@@ -1,0 +1,3 @@
+# Vohr Ym Terat (side boss) (extra, act 9)
+function exile_stage:act/9
+exile boss vohr_ym_terat trial

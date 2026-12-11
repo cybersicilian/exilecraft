@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exilecraft progression map</title>
+<meta name="claude:search" content="An interactive flow chart of every progression step in the Exilecraft modpack, from waking in the pod to the Hollow Star and the end goal. Pick an act from the strip, click a step to read what to do, copy a one-line command that stages it in a test world, and mark it passed or failed. Core, alternate and side routes are coloured lanes, like a tech tree or quest map.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field manual for testing a long road; plain, exact, a little strange at the far end.
+   IDEA: the Ledger's acts as a strip of map sheets; open one sheet at a time and walk it step by step.
+   PICTURE: the open act's flow chart, lanes of brass (core), teal (alternate), violet (side), red-framed bosses.
+   COLOUR and TYPE: slate night or chalk day ground, brass accent, eldritch violet; Sora titles, Inter text.
+   LAYOUT: compact header, act strip, board left and step card right (stacked on phones), checklist and gaps below. */
+:root{color-scheme:light dark;--bg:light-dark(#f1f0ec,#121117);--panel:light-dark(#fff,#1c1b23);--sunk:light-dark(#e8e6e0,#17161d);--ink:light-dark(#17161c,#ecebf2);--mute:light-dark(#5e5c66,#a3a1ae);--line:light-dark(#d6d3cb,#2f2d3a);--core:#c29a3a;--alt:#2f9e98;--side:#8f6ad6;--boss:#d2512a;--pass:#3a9d5d;--fail:#d2463a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(22px,3vw,32px)}h2{font-size:21px}h3{font-size:15px;margin:16px 0 6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;min-height:40px}
+button:hover{border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--core);outline-offset:2px}
+.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px}
+.note{color:var(--mute);font-size:13px}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:16px max(3vw,14px) 10px}
+header .grow{flex:1 1 260px}
+.find{position:relative;flex:0 1 320px}
+.find input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 10px;font-size:16px}
+.hits{position:absolute;z-index:5;top:44px;left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;max-height:360px;overflow:auto;box-shadow:0 12px 30px #0003}
+.hits button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(3vw,14px) 12px}
+.act{flex:none;width:176px;scroll-snap-align:start;text-align:left;padding:10px 12px;border-radius:12px;display:grid;gap:3px;align-content:start}
+.act b{font-family:Sora,Inter,sans-serif;font-size:14px}.act span{font-size:12px;color:var(--mute);line-height:1.3}
+.act.on span{color:inherit;opacity:.75}
+.meter{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px}.meter i{display:block;height:100%;background:var(--pass)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 max(3vw,14px) 10px}
+.tools select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 10px;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0;border-top:1px solid var(--line)}
+.board{padding:16px max(2vw,12px) 30px;overflow:hidden}
+.intro{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:start;margin-bottom:12px}
+.intro p{margin:4px 0 0;max-width:72ch}
+.sig{border:1px solid var(--core);border-radius:10px;padding:8px 12px;max-width:420px;font-size:14px}
+.lane{margin-top:14px}.lane h3{display:flex;align-items:center;gap:6px}
+.canvas{position:relative;overflow:auto;border:1px solid var(--line);border-radius:12px;background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 1.5px) 0 0/22px 22px,var(--sunk)}
+.canvas svg{position:absolute;left:0;top:0;pointer-events:none}
+.step{position:absolute;width:196px;height:50px;text-align:left;padding:5px 10px 5px 14px;border-radius:9px;line-height:1.25;overflow:hidden;border-width:1.5px}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.step b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step.boss{border-color:var(--boss);border-radius:3px}.step.sig1{box-shadow:0 0 0 2px var(--core)}
+.step.plan{border-style:dashed}
+.step.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:2}
+.step.dim,.chip.dim{opacity:.25}
+.mark{position:absolute;right:7px;top:7px;width:10px;height:10px;border-radius:50%}
+.groups{display:grid;gap:8px}
+.grp{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 10px}
+.grp summary{cursor:pointer;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{position:relative;min-height:36px;padding:5px 26px 5px 10px;border-radius:99px;font-size:13px;border-color:var(--side)}
+.chip.boss{border-color:var(--boss)}.chip .mark{top:12px}
+.chip.sel{outline:3px solid var(--ink)}
+aside{border-left:1px solid var(--line);background:var(--panel)}
+.card{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px}
+.tags span{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin:0 4px 4px 0}
+.stage{display:flex;gap:6px;margin:12px 0}
+.stage code{flex:1;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:6px;margin:8px 0}
+.prime{background:var(--pass);color:#fff;border-color:var(--pass);font-weight:600}
+.pass.on{background:var(--pass)!important;border-color:var(--pass)!important;color:#fff!important}.fail.on{background:var(--fail)!important;border-color:var(--fail)!important;color:#fff!important}
+textarea{width:100%;min-height:60px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);padding:8px;font-size:15px}
+pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.45 ui-monospace,Menlo,monospace;overflow-x:auto}
+.links button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:36px;padding:6px 2px;background:none}
+.band{padding:clamp(22px,3vw,44px) max(3vw,14px);border-top:1px solid var(--line)}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.goal article{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.goal article.rec{border-color:var(--core);box-shadow:0 0 0 1px var(--core) inset}.goal p{margin:8px 0 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500}
+td code{font:12px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.mini{min-height:32px;padding:3px 9px;font-size:13px}
+.scroll{overflow-x:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}.card{position:static;max-height:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.step,.chip{transition:opacity .15s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header>
+ <div class="grow"><h1>The road to the Hollow Star</h1><div class="note" id="tally"></div></div>
+ <div class="find"><input type="search" id="q" placeholder="Find any step" aria-label="Find any step" autocomplete="off"><div class="hits" id="hits" hidden></div></div>
+ <button id="vMap" class="on">Map</button><button id="vList">Checklist</button>
+</header>
+<nav class="strip" id="strip" aria-label="Acts"></nav>
+<div class="tools">
+ <button class="on" data-r="core"><span class="dot" style="background:var(--core)"></span>Core</button>
+ <button class="on" data-r="alternate"><span class="dot" style="background:var(--alt)"></span>Alternate</button>
+ <button class="on" data-r="side"><span class="dot" style="background:var(--side)"></span>Side</button>
+ <select id="stSel" aria-label="Show"><option value="">All states</option><option value="untested">Untested only</option><option value="fail">Failed only</option><option value="pass">Passed only</option></select>
+ <span class="note">Keys: ← → step, [ ] act, P pass and next</span>
+</div>
+<main id="mapView"><section class="board" id="board"></section><aside><div class="card" id="card"></div></aside></main>
+<section class="band" id="listView" hidden></section>
+<section class="band"><h2>The end goal: when is the pack complete?</h2><p class="note">Proposed and waiting on Ian's pick. The recommended option is outlined.</p><div class="goal" id="goal"></div></section>
+<section class="band"><h2>Development gaps on the road</h2><p class="note">What stands between main and a start-to-finish run, as of 10 Dec 2026.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Gap</th><th>Why it matters</th><th>Issues</th></tr></thead><tbody id="gaps"></tbody></table></div>
+<p class="note">Stages need the <code>exile_stage</code> data pack (tools/stages/datapack) in the test world and op. Built by tools/stages/build.py from the advancement tabs.</p></section>
+<script>
+{
+const G=/*GRAPH*/null;
+const REPO="https://github.com/cybersicilian/exilecraft/issues/";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ACTN=["Landfall","The Tolling Ring","Shards and Steam","First Spark","The Foundry Keeper","Heat and Storm","The Warden","The Wither","The Ender Dragon","Above the Sky","The Hollow Star","The end"];
+const STATUS={built:"built, may be unbooted",partial:"partly built",planned:"planned, no code",call:"waits on Ian's call"};
+const LANES=["core","alternate","side"],LN={core:"Core route",alternate:"Alternate routes",side:"Side missions, trades and side bosses"};
+const COL={core:"var(--core)",alternate:"var(--alt)",side:"var(--side)"};
+const steps=G.steps.map(s=>({...s}));
+for(const x of G.extras.steps)steps.push({id:"extra:"+x.node,tab:"extra",tabTitle:"Not on the tree yet",node:x.node,act:x.act,route:x.route,boss:x.boss,challenge:false,exists:x.status!=="built",title:x.title,description:x.description,criteria:[],parent:x.after,after:[],stage:"/function exile_stage:extra/"+x.node,commands:x.commands,status:x.status,issues:x.issues});
+const byId=new Map(steps.map(s=>[s.id,s]));
+const kids=new Map();for(const s of steps)for(const p of [s.parent,...s.after]){if(!kids.has(p))kids.set(p,[]);kids.get(p).push(s.id)}
+const depth=new Map();
+const dOf=s=>{if(depth.has(s.id))return depth.get(s.id);depth.set(s.id,0);let d=0;for(const p of [s.parent,...s.after]){const q=byId.get(p);if(q&&q.act===s.act&&q.route===s.route)d=Math.max(d,dOf(q)+1)}depth.set(s.id,d);return d};
+steps.forEach(dOf);
+const acts=[...new Set(steps.map(s=>s.act))].sort((a,b)=>a-b);
+const actInfo=Object.fromEntries(G.acts.map(a=>[a.act,a]));
+// walk order: by act, core then alternate (by depth), then side (by tab)
+const order=[];for(const a of acts)for(const r of LANES)order.push(...steps.filter(s=>s.act===a&&s.route===r).sort((p,q)=>r==="side"?p.tabTitle.localeCompare(q.tabTitle)||depth.get(p.id)-depth.get(q.id):depth.get(p.id)-depth.get(q.id)||(q.boss-p.boss)||p.title.localeCompare(q.title)));
+const pos=new Map(order.map((s,i)=>[s.id,i]));
+// test marks: the page's db when present, else this browser
+let checks={},db=null;const key=id=>id.replace(/[^a-zA-Z0-9_-]/g,"_");
+try{checks=JSON.parse(localStorage.getItem("exile-checks")||"{}")}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem("exile-checks",JSON.stringify(checks))}catch(e){}};
+const stateOf=id=>checks[key(id)]?.state||"untested";
+async function mark(id,patch){const k=key(id);checks[k]={...(checks[k]||{}),...patch,id,at:new Date().toLocaleString()};saveLocal();if(db){try{await db.doc("checks/"+k).set(checks[k])}catch(e){}}paint()}
+(async()=>{try{const c=window.claude&&await window.claude.use("db");if(!c)return;db=c;db.collection("checks").onSnapshot(snap=>{for(const d of snap.docs)checks[d.id]=d.data();saveLocal();paint()})}catch(e){}})();
+const F={routes:new Set(LANES),st:""};
+let act=0,sel=null;
+try{const h=location.hash.match(/^#act-(\d+)$/);if(h)act=+h[1]}catch(e){}
+const vis=s=>F.routes.has(s.route)&&(!F.st||stateOf(s.id)===F.st);
+const markDot=s=>{const st=stateOf(s.id);return st==="untested"?"":`<span class="mark" style="background:var(--${st})"></span>`};
+const plan=s=>s.exists||(s.status&&s.status!=="built");
+function strip(){document.getElementById("strip").innerHTML=acts.map(a=>{const ss=steps.filter(s=>s.act===a),ok=ss.filter(s=>stateOf(s.id)==="pass").length;const boss=ss.find(s=>s.boss&&s.route==="core");const sig=actInfo[a]?.signature?.node;const sigS=sig&&ss.find(s=>s.node===sig&&s.tab===actInfo[a].tab);
+ return `<button class="act ${a===act?"on":""}" data-act="${a}"><b>${a===11?"The end":"Act "+a}: ${esc(ACTN[a])}</b><span>${sigS?"Signature: "+esc(sigS.title):a===11?"Pick A, B or C":""}</span><span>${boss?"Boss: "+esc(boss.title):a===0?"No boss: ends on the wheel":""}</span><div class="meter"><i style="width:${ss.length?ok/ss.length*100:0}%"></i></div><span>${ok} of ${ss.length} passed</span></button>`}).join("")}
+function board(){const el=document.getElementById("board");const info=actInfo[act];const ss=steps.filter(s=>s.act===act);
+ const sig=info?.signature;let h=`<div class="intro"><div style="flex:1 1 320px"><h2>${act===11?"The end":"Act "+act}: ${esc(ACTN[act])}</h2><p>${esc(info?.description||"What happens after the Hollow Star falls. The steps here depend on the end goal Ian picks below.")}</p>${act<11?`<div class="stage"><code>/function exile_stage:act/${act}</code><button data-copy="/function exile_stage:act/${act}">Copy act start</button></div>`:""}</div>${sig?.challenge?`<div class="sig"><b>Signature challenge</b> (${esc(sig.type)})<br>${esc(sig.challenge)}</div>`:""}</div>`;
+ const W=196,H=50,GX=40,GY=12;
+ for(const r of ["core","alternate"]){if(!F.routes.has(r))continue;const ls=ss.filter(s=>s.route===r);if(!ls.length)continue;
+  const cols={};for(const s of ls)(cols[depth.get(s.id)]??=[]).push(s);let mh=0;
+  for(const d in cols){cols[d].sort((p,q)=>(q.boss-p.boss)||pos.get(p.id)-pos.get(q.id));cols[d].forEach((s,i)=>{s.bx=14+(+d)*(W+GX);s.by=14+i*(H+GY)});mh=Math.max(mh,cols[d].length)}
+  const cw=14+(Math.max(...Object.keys(cols).map(Number))+1)*(W+GX),ch=14+mh*(H+GY);
+  let e="";for(const s of ls)for(const p of [s.parent,...s.after]){const q=byId.get(p);if(!q||q.act!==act||q.route!==r)continue;const x1=q.bx+W,y1=q.by+H/2,x2=s.bx,y2=s.by+H/2,m=(x1+x2)/2;const hot=sel&&(sel===s.id||sel===q.id);e+=`<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="${COL[r]}" stroke-width="${hot?3:1.5}" opacity="${hot?1:.45}"/>`}
+  h+=`<div class="lane"><h3><span class="dot" style="background:${COL[r]}"></span>${LN[r]} <span class="note">${ls.length} steps, read left to right</span></h3><div class="canvas" style="height:${Math.min(ch+16,560)}px"><div style="position:relative;width:${cw}px;height:${ch}px"><svg width="${cw}" height="${ch}">${e}</svg>${ls.map(s=>`<button class="step ${s.boss?"boss":""} ${s.challenge?"sig1":""} ${plan(s)?"plan":""} ${sel===s.id?"sel":""} ${vis(s)?"":"dim"}" style="left:${s.bx}px;top:${s.by}px;--c:${COL[r]}" data-id="${esc(s.id)}" title="${esc(s.title)}"><b>${esc(s.title)}</b><small>${esc(s.boss?"Boss · "+s.tabTitle:s.tabTitle)}</small>${markDot(s)}</button>`).join("")}</div></div></div>`}
+ if(F.routes.has("side")){const side=ss.filter(s=>s.route==="side");if(side.length){const g={};for(const s of side)(g[s.tabTitle]??=[]).push(s);
+  h+=`<div class="lane"><h3><span class="dot" style="background:var(--side)"></span>${LN.side} <span class="note">${side.length} steps in ${Object.keys(g).length} groups</span></h3><div class="groups">${Object.entries(g).sort((a,b)=>a[0].localeCompare(b[0])).map(([t,l])=>{const ok=l.filter(s=>stateOf(s.id)==="pass").length;const open=l.some(s=>s.id===sel)||Object.keys(g).length<=3;return `<details class="grp" ${open?"open":""}><summary>${esc(t)} <span class="note">${ok}/${l.length} passed</span></summary><div class="chips">${l.map(s=>`<button class="chip ${s.boss?"boss":""} ${sel===s.id?"sel":""} ${vis(s)?"":"dim"}" data-id="${esc(s.id)}">${esc(s.title)}${markDot(s)}</button>`).join("")}</div></details>`}).join("")}</div></div>`}}
+ el.innerHTML=h;
+ const t=el.querySelector(".sel");if(t&&!t.closest("details:not([open])"))t.scrollIntoView({block:"nearest",inline:"nearest"})}
+function card(){const el=document.getElementById("card");const s=byId.get(sel);
+ if(!s){const first=order.find(x=>x.act===act&&vis(x));el.innerHTML=`<h2>Pick a step</h2><p class="note">Brass is the core route, teal the alternates, violet the side missions. A square red frame is a boss, a gold ring the act's signature challenge, a dashed frame designed but not built yet.</p><p>Start at the act's first step and walk it with <b>Pass and next</b>.</p>${first?`<button class="prime" data-id="${esc(first.id)}" style="width:100%">Open ${esc(first.title)}</button>`:""}`;return}
+ const st=stateOf(s.id),ck=checks[key(s.id)]||{},i=pos.get(s.id);
+ const pre=[s.parent,...s.after].map(p=>byId.get(p)).filter(Boolean),nxt=(kids.get(s.id)||[]).map(x=>byId.get(x)).filter(Boolean);
+ const lk=l=>l.map(p=>`<button data-id="${esc(p.id)}">${esc(p.title)} <span class="note">${p.act!==s.act?(p.act===11?"The end":"Act "+p.act)+" · ":""}${esc(p.tabTitle)}</span></button>`).join("");
+ el.innerHTML=`<div class="note">Step ${i+1} of ${order.length}</div><h2>${esc(s.title)}</h2><div class="tags" style="margin-top:8px"><span>${s.act===11?"The end":"Act "+s.act}</span><span>${esc(s.tabTitle)}</span><span style="border-color:${COL[s.route]}">${s.route}</span>${s.boss?"<span>boss</span>":""}${s.challenge?"<span>signature</span>":""}${s.status?`<span>${esc(STATUS[s.status]||s.status)}</span>`:s.exists?"<span>waits on content</span>":""}</div>
+ <p>${esc(s.description)}</p>${s.criteria.length?`<ul>${s.criteria.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
+ <div class="stage"><code>${esc(s.stage)}</code><button data-copy="${esc(s.stage)}">Copy</button></div>
+ <div class="row"><button class="pass ${st==="pass"?"on":""}" data-st="pass">Passed</button><button class="fail ${st==="fail"?"on":""}" data-st="fail">Failed</button><button class="${st==="untested"?"on":""}" data-st="untested">Untested</button></div>
+ <div class="go"><button data-step="-1" ${i?"":"disabled"}>← Back</button><button class="prime" data-passnext="1">Pass and next →</button><button data-step="1">Skip →</button></div>
+ <textarea id="note" placeholder="What happened (saved with the mark)">${esc(ck.note||"")}</textarea>${ck.at?`<p class="note">Marked ${esc(ck.state||"")} ${esc(ck.at)}</p>`:""}
+ ${s.issues?`<p>Issues: ${s.issues.map(n=>`<a href="${REPO}${n}">#${n}</a>`).join(", ")}</p>`:""}
+ <details><summary>What the stage line runs</summary><pre>${esc(s.commands.join("\n"))}</pre></details>
+ ${pre.length?`<h3>Comes after</h3><div class="links">${lk(pre)}</div>`:""}${nxt.length?`<h3>Opens</h3><div class="links">${lk(nxt)}</div>`:""}`}
+function list(){const el=document.getElementById("listView");let h="";
+ for(const a of acts){const ss=order.filter(s=>s.act===a&&vis(s));if(!ss.length)continue;
+  h+=`<h2 style="margin-top:20px">${a===11?"The end":"Act "+a+": "+esc(ACTN[a])}</h2><div class="scroll"><table class="stack"><thead><tr><th>Mark</th><th>Step</th><th>Route</th><th>Stage line</th></tr></thead><tbody>${ss.map(s=>{const st=stateOf(s.id);return `<tr><td><button class="mini ${st==="pass"?"pass on":st==="fail"?"fail on":""}" data-tog="${esc(s.id)}">${st==="pass"?"Passed":st==="fail"?"Failed":"Untested"}</button></td><td><b>${esc(s.title)}</b><div class="note">${esc(s.tabTitle)}</div></td><td>${s.route}${s.boss?", boss":""}</td><td><code>${esc(s.stage)}</code> <button class="mini" data-copy="${esc(s.stage)}">Copy</button></td></tr>`}).join("")}</tbody></table></div>`}
+ el.innerHTML=h||'<p class="note">No step matches the filters.</p>'}
+function tally(){const core=steps.filter(s=>s.route==="core");const p=core.filter(s=>stateOf(s.id)==="pass").length,f=core.filter(s=>stateOf(s.id)==="fail").length;
+ document.getElementById("tally").textContent=`Core route: ${p} passed, ${f} failed, ${core.length-p-f} to test. ${steps.length} steps in all, from the pod to the end goal.`}
+function paint(){tally();strip();board();card();if(!document.getElementById("listView").hidden)list()}
+function open(id){const s=byId.get(id);if(!s)return;sel=id;if(s.act!==act){act=s.act;try{history.replaceState(null,"","#act-"+act)}catch(e){}}paint();document.querySelector(`.act[data-act="${act}"]`)?.scrollIntoView({block:"nearest",inline:"nearest"})}
+function step(d){const i=sel==null?-1:pos.get(sel);let j=i+d;while(order[j]&&!vis(order[j]))j+=d;if(order[j])open(order[j].id)}
+function goAct(a){if(!acts.includes(a))return;act=a;sel=null;try{history.replaceState(null,"","#act-"+a)}catch(e){}paint();document.querySelector(`.act[data-act="${a}"]`)?.scrollIntoView({block:"nearest",inline:"center"})}
+document.getElementById("goal").innerHTML=G.extras.endGoal.options.map(o=>`<article class="${o.key===G.extras.endGoal.recommended?"rec":""}"><h3 style="margin:0">${esc(o.key)}. ${esc(o.name)}${o.key===G.extras.endGoal.recommended?" (recommended)":""}</h3><p>${esc(o.summary)}</p><p class="note">${esc(o.why)}</p></article>`).join("");
+document.getElementById("gaps").innerHTML=G.extras.gaps.map(g=>`<tr><td><b>${esc(g.title)}</b></td><td>${esc(g.why)}</td><td>${g.issues.map(n=>`<a href="${REPO}${n}">#${n}</a>`).join(" ")}</td></tr>`).join("");
+document.addEventListener("click",async ev=>{const t=ev.target.closest("[data-id],[data-copy],[data-st],[data-r],[data-act],[data-tog],[data-step],[data-passnext]");if(!t)return;
+ if(t.dataset.copy){try{await navigator.clipboard.writeText(t.dataset.copy);const o=t.textContent;t.textContent="Copied";setTimeout(()=>t.textContent=o,1200)}catch(e){t.textContent="Select it and copy"}return}
+ if(t.dataset.st){mark(sel,{state:t.dataset.st});return}
+ if(t.dataset.passnext){const id=sel;step(1);mark(id,{state:"pass"});return}
+ if(t.dataset.step){step(+t.dataset.step);return}
+ if(t.dataset.tog){const id=t.dataset.tog,s=stateOf(id);mark(id,{state:s==="untested"?"pass":s==="pass"?"fail":"untested"});return}
+ if(t.dataset.r){F.routes.has(t.dataset.r)?F.routes.delete(t.dataset.r):F.routes.add(t.dataset.r);t.classList.toggle("on");paint();return}
+ if(t.dataset.act){goAct(+t.dataset.act);return}
+ if(t.dataset.id){document.getElementById("hits").hidden=true;showMap();open(t.dataset.id)}});
+document.addEventListener("change",ev=>{if(ev.target.id==="note"&&sel)mark(sel,{note:ev.target.value});if(ev.target.id==="stSel"){F.st=ev.target.value;paint()}});
+const q=document.getElementById("q"),hits=document.getElementById("hits");
+q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();if(!v){hits.hidden=true;return}const r=order.filter(s=>(s.title+" "+s.tabTitle+" "+s.description).toLowerCase().includes(v)).slice(0,30);
+ hits.innerHTML=r.length?r.map(s=>`<button data-id="${esc(s.id)}"><b>${esc(s.title)}</b> <span class="note">${s.act===11?"The end":"Act "+s.act} · ${esc(s.tabTitle)}</span></button>`).join(""):'<div class="note" style="padding:10px">No step found.</div>';hits.hidden=false});
+q.addEventListener("keydown",e=>{if(e.key==="Enter")hits.querySelector("[data-id]")?.click();if(e.key==="Escape")hits.hidden=true});
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight"){step(1);e.preventDefault()}else if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}else if(e.key==="]")goAct(Math.min(act+1,acts.at(-1)));else if(e.key==="[")goAct(Math.max(act-1,0));else if((e.key==="p"||e.key==="P")&&sel){const id=sel;step(1);mark(id,{state:"pass"})}});
+const vMap=document.getElementById("vMap"),vList=document.getElementById("vList");
+const showMap=()=>{document.getElementById("mapView").hidden=false;document.getElementById("listView").hidden=true;vMap.classList.add("on");vList.classList.remove("on")};
+vMap.onclick=showMap;vList.onclick=()=>{document.getElementById("mapView").hidden=true;document.getElementById("listView").hidden=false;vList.classList.add("on");vMap.classList.remove("on");list()};
+paint();
+}
+</script></body></html>
