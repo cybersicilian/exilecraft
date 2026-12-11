@@ -333,5 +333,7 @@
   "town_page.exile_command.state.idle": "Idle",
   "town_page.exile_command.assign_tip": "Assign %s to This Station",
   "town_page.exile_command.assigned": "Assigned %s to Station",
-  "town_page.exile_command.no_worker": "No Idle Worker in Sight"
+  "town_page.exile_command.no_worker": "No Idle Worker in Sight",
+  "work_goal.exile_command.hand_cart_errand": "Hauling Hand Cart",
+  "work_goal.exile_command.supply_cart_run": "Driving Supply Cart"
 }

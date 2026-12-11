@@ -52,6 +52,7 @@ public final class Hand extends Work {
     private final StationHand station;
     private final Visit visit;
     private final LampRound lamps;
+    private final CartRun cart;
     private Work active;
     @Nullable private WorkGoal current;
     private Task idle = Task.IDLE;
@@ -65,6 +66,7 @@ public final class Hand extends Work {
         station = new StationHand(mob);
         visit = new Visit(mob);
         lamps = new LampRound(mob);
+        cart = new CartRun(mob);
         active = station;
     }
 
@@ -75,6 +77,7 @@ public final class Hand extends Work {
         station.duty(duty);
         visit.duty(duty);
         lamps.duty(duty);
+        cart.duty(duty);
     }
 
     @Override
@@ -132,6 +135,10 @@ public final class Hand extends Work {
         if (g.handler().equals(WorkGoal.LAMPS)) {
             lamps.use(g);
             return lamps;
+        }
+        if (g.handler().equals(WorkGoal.CART)) {
+            cart.use(g);
+            return cart;
         }
         if (g.handler().equals(WorkGoal.VISIT)) {
             visit.use(g);

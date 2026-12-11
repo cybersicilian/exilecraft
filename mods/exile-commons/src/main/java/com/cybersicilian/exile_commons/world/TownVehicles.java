@@ -95,8 +95,26 @@ public final class TownVehicles {
                 if (parked.isEmpty()) continue;
                 markYard(parked.get(), town.settlement.id, BlockPos.containing(at));
                 yards.count(town.settlement.id, kind);
+                if (!kind.byHand) parkDraftHorse(level, town, at, yaw);
             }
         }
+    }
+
+    /** Parks one tame, accustomed draft horse beside the yard for supply/animal carts if the town has none nearby (#1859). */
+    private static void parkDraftHorse(ServerLevel level, SettlementData.Town town, Vec3 near, float yaw) {
+        boolean hasOne = !level.getEntitiesOfClass(net.minecraft.world.entity.animal.horse.AbstractHorse.class,
+                new net.minecraft.world.phys.AABB(BlockPos.containing(near)).inflate(24, 6, 24),
+                h -> h.isAlive() && h.isTamed() && h.getPersistentData().hasUUID(TOWN)).isEmpty();
+        if (hasOne) return;
+        net.minecraft.world.entity.animal.horse.Horse horse = net.minecraft.world.entity.EntityType.HORSE.create(level);
+        if (horse == null) return;
+        horse.moveTo(near.x + 2.0, near.y, near.z, yaw, 0.0F);
+        if (!level.noCollision(horse)) return;
+        horse.setTamed(true);
+        horse.setPersistenceRequired();
+        horse.getPersistentData().putUUID(TOWN, town.settlement.id);
+        Vehicles.accustom(horse);
+        level.addFreshEntity(horse);
     }
 
     /** Open ground on the yard's side of town: on the town's level, not on wood (a roof, a floor) or in water. */
@@ -152,6 +170,47 @@ public final class TownVehicles {
             return Optional.empty();
         }
         return Optional.of(free.get().blockPosition());
+    }
+
+    /** Nearest free parked yard vehicle of {@code kind} within {@code range}, for Command's {@code CartRun} (#1859). */
+    public static Optional<Entity> findYardVehicle(ServerLevel level, Entity near, VehicleKind kind, double range) {
+        if (!Vehicles.available()) return Optional.empty();
+        return nearest(level, near, kind, range, v -> true);
+    }
+
+    /** Where a yard vehicle belongs when parked back at the yard (#1859). */
+    public static Optional<BlockPos> yardOf(Entity vehicle) {
+        return yard(vehicle);
+    }
+
+    /** Nearest free tame draft animal (horse/donkey/mule) owned by the town within {@code range} (#1859). */
+    public static Optional<net.minecraft.world.entity.animal.horse.AbstractHorse> findDraftAnimal(
+            ServerLevel level, Entity near, double range) {
+        return level.getEntitiesOfClass(net.minecraft.world.entity.animal.horse.AbstractHorse.class,
+                        near.getBoundingBox().inflate(range, 6, range),
+                        h -> h.isAlive() && !h.isBaby() && h.isTamed() && !h.isVehicle()
+                                && Vehicles.drawing(h).isEmpty())
+                .stream()
+                .min(Comparator.comparingDouble(h -> h.distanceToSqr(near)));
+    }
+
+    /**
+     * Centre of a land-linked neighbour town in the same dimension, for supply-cart deliveries between towns (#1859).
+     */
+    public static Optional<BlockPos> linkedTownCenter(ServerLevel level, BlockPos from) {
+        SettlementData data = SettlementData.get(level.getServer());
+        Optional<SettlementData.Town> home = data.townAt(level, from);
+        if (home.isEmpty()) return Optional.empty();
+        UUID self = home.get().settlement.id;
+        String dim = level.dimension().location().toString();
+        return TownLinks.linksOf(data, self).stream()
+                .filter(l -> !l.sea)
+                .map(l -> self.equals(l.a) ? l.b : l.a)
+                .map(data::town)
+                .flatMap(Optional::stream)
+                .filter(t -> dim.equals(t.dimension))
+                .min(Comparator.comparingDouble(t -> t.center.distSqr(from)))
+                .map(t -> t.center);
     }
 
     /** The nearest parked yard vehicle of this kind, within {@code range}. */
