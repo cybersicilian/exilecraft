@@ -133,7 +133,13 @@
     "chiselsandbits.EligibilitySignatureMixin",
     "chiselsandbits.AnalysisSignatureMixin",
     "create.BeltDriveMixin",
-    "create.BeltDriveDropMixin"
+    "create.BeltDriveDropMixin",
+    "draconicevolution.FusionCoreMixin",
+    "draconicevolution.EnergyCoreMixin",
+    "draconicevolution.ReactorCoreMixin",
+    "avaritia.CompressorMixin",
+    "avaritia.CollectorMixin",
+    "avaritia.MachineHandMixin"
   ],
   "client": [
     "astikor.client.SupplyCartPileMixin",

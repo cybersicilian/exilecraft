@@ -2023,5 +2023,8 @@
   "material.exile_tinkers.echo_of_the_voice": "Echo of the Voice",
   "material.exile_tinkers.echo_of_the_voice.flavor": "The first voice, still speaking",
   "material.exile_tinkers.archons_edge": "Archon's Edge",
-  "material.exile_tinkers.archons_edge.flavor": "The Archon's blade, from under the Wake Hall"
+  "material.exile_tinkers.archons_edge.flavor": "The Archon's blade, from under the Wake Hall",
+  "modifier.exile_tinkers.endless": "Endless",
+  "modifier.exile_tinkers.endless.flavor": "It was never going to end",
+  "modifier.exile_tinkers.endless.description": "Takes no wear at all: the tool never loses durability and never needs repair."
 }

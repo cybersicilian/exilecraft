@@ -153,12 +153,33 @@ the Starseed opens the Recurrence); the mod now supplies their machine and items
 | Singularities | **Keep**, one item with its metal as a component (Re:Avaritia's own data-driven singularities); its own metal list cut down to the pack's | #1114 calls 3 and 5 |
 | Infinity Catalyst | **Keep, renamed the Starseed**: built in the Starseed Cradle (#1114 call 8), one singularity of each metal, loaded into the Stellar Cannon to start the Recurrence. Its Extreme Table recipe is removed. | One item, not two |
 | Infinity ingot | **Keep, post-game**: the Recurrence's reward, one per win. It becomes a Tinkers material (hook, gear family) with one trait: **Endless**, a part that cannot break and never needs repair. | Rule 6, rule 11 |
-| Extreme Crafting Table and the compressed crafting tables | **Cut**: the grand assembly table's ring 6 is the large grid; the crafting table is gone pack-wide | Rule 1 |
-| Neutron Collector, neutronium (pile, nugget, ingot), crystal matrix, diamond lattice | **Cut**: free matter from a box, and materials with no role once the gear goes | Rules 2, 11 |
-| Infinity and Skullfire gear, Infinity armour | **Cut** (rule 6); Infinity's trait rides on the Tinkers material above | |
-| Cosmic Meatballs, Ultimate Stew | Cut: the kitchen's dishes | Rule 1 |
-| Endest Pearl | Hide (a block-eating void toy with no job) | |
-| Record Fragment | Cut | |
+| Sculk, Nether, End and Extreme Crafting Tables | **Keep, Act 9** (Ian, 2026-12-11: "We can have those things, we just need to properly make them Tier 9+"). The chain starts at a fusion craft at an awakened core (echo shards, a sculk shrieker, awakened draconium), since the pack has no crafting table; each table is then made on the one before. Two unobtainable vanilla blocks are swapped: the End table takes infused obsidian for portal frames, the Extreme table awakened draconium blocks for reinforced deepslate. Engineering 65, hard. The compressed crafting tables stay cut (made from the vanilla crafting table). | Act 9 by material and skill |
+| Neutron Collectors (four tiers) and the denser compressors, neutronium (pile, nugget, ingot, block, gear), crystal matrix, diamond lattice, blaze cube, refined coal, matter clusters, side config card | **Keep, Act 9**, at the tables. Late infinite matter is fine at Act 9. Blaze Cube, Crystal Matrix and Neutronium are also Tinkers materials (below). | Tier 9+ |
+| Extreme Smithing Table, Extreme Anvil, enhancement core, upgrade templates, star fuel; Infinity Bucket, Clock and Umbrella; Cosmic Meatballs, Ultimate Stew, Endless Cake | **Keep, Act 10**: all need Infinity or the Starseed. Engineering 75, hard. The smithing table's retired vanilla block is swapped for awakened cores. | Gadgets are verbs, not gear |
+| Infinity, Blaze and Crystal gear, Infinity armour, elytra, totem and rings, neutron horse and wolf armour | **Cut** (rule 6: all gear is Tinkers + Apotheosis); the materials come back as Tinkers materials | Rule 6 |
+| Endest Pearl | **Keep, Act 9**: a thrown black hole | |
+| Compressed and Infinity Chests | Cut: built on the vanilla chest, which the pack cuts; AE2 cells and drawers store | Rule 1 |
+| Creative items for other mods, the 63 `minecraft:` recipes, debris, bedrock, netherite and record-fragment recipes, the Eternal Singularity | Cut: creative items and free rarities; the Eternal Singularity's only use is the Starseed recipe the pack does by fusion | Rules 2, 5 |
+
+### Avaritia Integration (Ian, 2026-12-11: "let's of course make sure avaritia is cohered with other mods")
+
+`avaritia_integration` 1.1.1 (cnlimiter, MIT, NeoForge 1.21.1): one jar of sixteen add-ons, each switched on when its
+target mod loads and off in `config/avaritia/integration/load_rules.json`. Coherence here means the same thing as for
+every material: Infinity exists in every family a metal belongs to (ingot, nugget, block, molten, Tinkers material),
+and nothing the pack cut comes back through another mod's door.
+
+| Add-on | Call | Why |
+| --- | --- | --- |
+| Tinkers | **On.** Infinity (Act 10) keeps our stats and its one trait **Endless** (`exile_tinkers:endless`: no wear, no repair). Blaze Cube, Crystal Matrix and Neutronium (Act 9) are visible again with the jar's stats and traits, at netherite tier below Infinity. Only Crystaluix and Superheat are removed: they read 1.20 `forge:` tags and could never be made. | Rule 2, rule 11; #3246 |
+| Core parts (plates, rods, gears, wires... of four materials) | **Keep**, Act 9 (Infinity's Act 10): parts for the Create and AE2 add-ons | |
+| Mystical Agriculture (Crystal Matrix and Infinity crops, cruxes, essence) | **On, Act 9**: you grow a material once you have it; Infinity essence needs the Infinity crux (Act 10). Agradditions' Creative Essence stays removed | Tier 9+ (Ian, 2026-12-11) |
+| Botania (Asgard Dandelion, Infinity Mana Pool, Alpha Spark) | **On, Act 10** (the dandelion needs the Starseed, the soarleander Infinity) | Tier 9+ |
+| Create (Extreme basin, burner, depot, fan, crushing wheels, mechanisms) | **On, Act 9**, built from neutronium and crystal matrix; the creative mechanism needs Infinity (Act 10) | Tier 9+ |
+| AE2 (Infinity cells) | **On, Act 10** | Tier 9+ |
+| Ender IO, GregTech, Industrial Foregoing, Mekanism, PneumaticCraft, Refined Storage, SlashBlade, Thermal | Off (not in the pack) | |
+
+Infinity's storage forms come back to Re:Avaritia's own recipes (`minecraft:infinity_block_from_infinity_ingot`,
+`minecraft:infinity_nugget`, `minecraft:infinity_ingot_from_infinity_nugget`), so Infinity is whole like every metal.
 
 ## 4. What changes where
 
@@ -173,3 +194,25 @@ the Starseed opens the Recurrence); the mod now supplies their machine and items
   (the reactor), Act 2 (the Haunt Lantern, once it registers).
 - Hooks (issues): Haunts (Exile Legends), the last Iteration (Exile Core), Hollowing and the three Draconic modifiers
   and the Infinity material (gear family), the compressor recipes generator and the Starseed rename (#1114).
+
+## 5. Into the pack's diegetics and systems (Ian, 2026-12-11)
+
+Ian: "I of course want you to take avaritia and draconic evolution and move them ito our diegetics", then "I also
+mean the existing systems". Each piece of the two mods meets the system the pack already has for that job; nothing new
+is invented where a system exists.
+
+| Pack system | Draconic Evolution | Re:Avaritia | Where |
+| --- | --- | --- | --- |
+| Hand first, screen a sneak away (rule 4) | Fusion core: an item lays the catalyst, an empty hand starts, glances, takes the product. Energy Core: an empty hand lights it or glances. Sneak opens DE's screen for injector modes, colours, energy target | Compressor and collectors: empty-hand glances; sneak opens the side config and recipe lock. The tables stay grids (the grid is for general crafting) | `compat/EndgameMachines`, `mixin/compat/{draconicevolution,avaritia}` |
+| Cue kit (no expository text) | DE's fusion status line ("No Valid Recipe", "Injector tier too low", "Output Obstructed") becomes the knock's reason; a broken core frame knocks and raises DE's own build guide (ghost blocks) | An empty compressor knocks; the dials carry the metal | same |
+| Reactor console | Stays DE's screen: a reactor's controls are a console by nature, as HBM's RBMK console | | rule 4 "with a reason" |
+| First-run pay (Engineering) | Each fusion recipe, the core's first lighting, the reactor's first run | The first singularity, the first pile | `MachineRuns` |
+| Machine hum (sculk) | Fusing core, lit Energy Core, running reactor | Working collectors | `MachineHum` |
+| Clean rooms | The Starseed and the chaotic core fuse only in a clean room (`#exile_core:clean_room_products`), as AE2's processors are pressed | | `CleanRooms` |
+| Process cards and the Diary | Fusion core, injectors, Energy Core, pylon, crystals, reactor | Compressor, collectors, the tables | `exile_core/exile/hints/endgame.json`, Exile Compat lang |
+| Skills and acts | `recipe_skills` gates (Engineering), the ledger's acts | `recipe_skills/avaritia*.json` (65 and 75, hard) | § 3 |
+| Advancements | Our tabs only; DE's HUD elements belong to its cut modular gear and never show | Avaritia's own tab is dropped by `AdvancementFilter` like every foreign tab | `tools/advancements/tabs` |
+| Panels and plates | Filed: #3292 | #3292 | |
+| Bestiary, landmarks, sprite style | Chaos Guardian, chaos islands, icons: #3293 | icons: #3293 | |
+
+Not built or booted; checks listed on #3247.

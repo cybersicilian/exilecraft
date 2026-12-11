@@ -1,7 +1,7 @@
 # Endgame family: notes
 
 Mods: Draconic Evolution 1.21.1-3.1.4.633 (`draconicevolution`, with Brandon's Core `brandonscore` and CodeChicken Lib
-`codechickenlib`) and Re:Avaritia 1.4.5 for NeoForge 1.21.1 (`avaritia`), added 2026-12-11 by packwiz (CurseForge).
+`codechickenlib`) and Re:Avaritia 1.4.5 for NeoForge 1.21.1 (`avaritia`), added 2026-12-11 by packwiz (CurseForge), with Avaritia Integration 1.1.1 (`avaritia_integration`, its AE2, Botania, Create, Mystical Agriculture and Tinkers add-ons on, Act 9+: `pack/config/avaritia/integration/load_rules.json`).
 MC Endgame (`mcendgame`) is Fabric only and is not in the pack: its loop is rebuilt in Exile Legends as **Haunts**
 (Ian's card, 2026-12-11). Calls: [design-calls-endgame-1211.md](../design-calls-endgame-1211.md). Ledger:
 [ledger/endgame.csv](../ledger/endgame.csv).
@@ -21,11 +21,15 @@ MC Endgame (`mcendgame`) is Fabric only and is not in the pack: its loop is rebu
 - `data/draconicevolution/neoforge/biome_modifier/{overworld,nether}_draconium_ore.json`: `neoforge:none` (End only).
 - `data/exile_core/exile/recipe_rules/draconicevolution.json`: the cut gear, modules, dislocators, magnets, spawner,
   disenchanter, celestial manipulator, generator, chest and redstone pieces, by output and id.
-- `data/exile_core/exile/recipe_rules/avaritia.json`: every recipe the jar ships, by id (its 63 `minecraft:` recipes
-  for free rarities and music discs too), and its table, smithing and catalyst recipe types.
+- `data/exile_core/exile/recipe_rules/avaritia.json`: Re:Avaritia is Act 9+ (Ian, 2026-12-11); removed are its vanilla-style
+  gear, creative items, the 63 `minecraft:` recipes and four others that mint rarities, the chests and the compressed
+  tables (no vanilla chest or crafting table), and the recipes the pack makes its own way (compressor, Starseed, Infinity
+  ingot). `data/avaritia/recipe/*_table.json` start the table chain at a fusion craft. Engineering gates:
+  `exile_core/exile/recipe_skills/avaritia.json` (65, Act 9) and `avaritia_act10.json` (75, Act 10).
 - `tools/progression/generators/endgame/endgame.py` writes `data/avaritia/singularities/*` (40 pack metals at 4,096
   ingots; the jar's non-pack defaults off) and `data/exile_core/recipe/endgame/{neutron_compressor,starseed}.json`
   (fusion crafting). Rerun it after the metal list changes (a new crop or ingot tag), then `build.py --write`.
+- Avaritia Integration: `data/avaritia_integration/tinkering/materials/{stats,traits}/infinity.json` (our stats, trait `exile_tinkers:endless`), Blaze Cube, Crystal Matrix and Neutronium visible at Act 9, `recipe_rules/avaritia_integration.json`.
 - Exile Compat's `assets/avaritia/lang/en_us.json`: the Infinity Catalyst is named the Starseed.
 - Advancements: Act 8 tab `draconium`, `fusion`, `energy_core`, `singularity`; Act 9 `awakened`, `chaos_guardian`;
   Act 10 `draconic_reactor`, `starseed` (all optional).

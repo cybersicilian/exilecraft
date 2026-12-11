@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/awakened",
+  "display": {
+    "icon": {
+      "id": "avaritia:extreme_crafting_table"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.extreme_table"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.extreme_table.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "avaritia:extreme_crafting_table",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

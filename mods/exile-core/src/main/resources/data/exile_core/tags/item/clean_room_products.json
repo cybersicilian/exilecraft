@@ -552,6 +552,14 @@
     {
       "id": "celestech:implante_veta_3",
       "required": false
+    },
+    {
+      "id": "avaritia:infinity_catalyst",
+      "required": false
+    },
+    {
+      "id": "draconicevolution:chaotic_core",
+      "required": false
     }
   ]
 }
