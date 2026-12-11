@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.calendar;
 
+import com.cybersicilian.exile.rules.calendar.StarfallNights;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.music.ExileMusic;
 import com.cybersicilian.exile_core.music.MusicLayer;
@@ -25,8 +26,9 @@ import net.minecraft.world.phys.Vec3;
  * Tolling Ring has fallen (Act 1 on), that night is a Starfall night for certain: over every overworld player under
  * the open sky shards streak across the sky ({@link StarStreak}, the Ring's own stars), a few come down as fallen stars
  * ({@link FallenStars#drop}, which fade at dawn as every fallen star does), and O19 "Starfall Night" takes the ground
- * track's place (docs/score-and-scenes.md, moment 9) until dawn. Random Starfall nights are not built; when they are,
- * this is the one the calendar forces.
+ * track's place (docs/score-and-scenes.md, moment 9) until dawn. Besides the feast's certain night, about one night a
+ * month is a random Starfall night ({@link StarfallNights}, #3276), rolled from the world's seed and the calendar day,
+ * through the same code.
  */
 final class StarfallNight {
     static final String FEAST = "starfall_night";
@@ -47,13 +49,14 @@ final class StarfallNight {
     }
 
     /**
-     * Whether tonight is a Starfall night in {@code level}: the feast's date and the Ring fallen. The night itself is
-     * each player's own, by the sun over them (#1689, {@link #check}).
+     * Whether tonight is a Starfall night in {@code level}: the Ring fallen, and the feast's date or a random night
+     * (#3276). The night itself is each player's own, by the sun over them (#1689, {@link #check}).
      */
     static boolean tonight(MinecraftServer server, ServerLevel level) {
-        return level.dimensionType().hasSkyLight()
-                && WorldCalendar.reckoning().feastOn(WorldCalendar.today(server)).filter(f -> f.id().equals(FEAST)).isPresent()
-                && FoundryData.get(server).hasFlag(TollingRingEntity.FLAG);
+        if (!level.dimensionType().hasSkyLight() || !FoundryData.get(server).hasFlag(TollingRingEntity.FLAG)) return false;
+        long today = WorldCalendar.today(server);
+        return WorldCalendar.reckoning().feastOn(today).filter(f -> f.id().equals(FEAST)).isPresent()
+                || StarfallNights.rolled(level.getSeed(), today);
     }
 
     /** One check: the sky and the track for each overworld player, and the track taken back from the rest. */

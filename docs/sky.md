@@ -115,7 +115,7 @@ their events) may ask the level as vanilla does.
 | Grave robbing: the witching hour and Restless Help | `crime/Graves` |
 | Rum Run, the Night Market, a jail tunnel, townsfolk's "night" talk | Commons `law/`, `world/TownTopics` |
 | A hall's bell by day, a night toll heard | Legends `calendar/CalendarHooks`, `raids/invasion/InvasionToll` |
-| Starfall Night: each player's own night on the feast's date | Legends `calendar/StarfallNight` |
+| Starfall Night: each player's own night on the feast's date, and about one random night a month (#3276) | Legends `calendar/StarfallNight` |
 | Shades of the restless dead, the Wreckers' shore lights | by the town's clock (`TownClock.night`) |
 | Sun Disc's dazzle, Shadow Reap | Tinkers `artefact/verb/Act5Verbs`, `Act9Verbs` |
 | The Archivist's daytime refusal | Frontier `foundry/BoundCaptives` |

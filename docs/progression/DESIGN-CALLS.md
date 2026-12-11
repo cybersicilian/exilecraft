@@ -12624,3 +12624,10 @@ docs/languages.md). Defaults applied; each is easy to change in data:
 - **Line files keep the tongue's grammar but lose some English nuance** (the translator drops a few small words);
   a fluent or native listener always hears the original line.
 
+## Random Starfall nights (2026-12-11, #3276, agent default)
+
+- **About one night a month** (one in fourteen calendar days) is a random Starfall night once the Tolling Ring has
+  fallen, besides the feast's certain one on the 7th of Reaping. The roll is a pure function of the world seed and the
+  calendar day (`exile-rules` `calendar/StarfallNights`), so no state is saved and every `/time add` replays the same
+  nights; it runs through `StarfallNight`'s one code path (streaks, a few fallen stars, O19 till dawn). Overrule by
+  changing `StarfallNights.ONE_IN`.

@@ -46,7 +46,7 @@ Each feast does one thing, through a system the pack already has.
 | Feast | Date | Verb | What happens | Plugs into | Status |
 | --- | --- | --- | --- | --- | --- |
 | **Bellmorn** | 1st of Thaw | ring | The year turns. The Chronicle opens it with a line naming the towns whose bells rang it in | Legends' Chronicle and each town's hall (`calendar/CalendarHooks`) | **Built**: three peals at every town hall with a player in earshot, by day ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)) |
-| **Starfall Night** | 7th of Reaping | watch | The night the stars came down, in year 1. From Act 1, shards streak over the sky and some come down | Starfall nights (story Act 1; the O19 track, [music.md](music.md)); `calendar/StarfallNight` | **Built** once the Tolling Ring has fallen: the Ring's star streaks over every overworld player under the sky, a few fallen stars come down near them, and O19 takes the ground layer till dawn ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)). Random Starfall nights are not built |
+| **Starfall Night** | 7th of Reaping | watch | The night the stars came down, in year 1. From Act 1, shards streak over the sky and some come down | Starfall nights (story Act 1; the O19 track, [music.md](music.md)); `calendar/StarfallNight` | **Built** once the Tolling Ring has fallen: the Ring's star streaks over every overworld player under the sky, a few fallen stars come down near them, and O19 takes the ground layer till dawn ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)). About one other night a month is a random Starfall night, rolled from the world's seed and the day (`StarfallNights`, [#3276](https://github.com/cybersicilian/exilecraft/issues/3276); not compiled) |
 | **Harvest Home** | 7th of Leaffall | feast | The autumn feast: folk gather in the town square, Community rises, a merchant detours there, gifts can be given | Every town that can hold one (fed, with a tavern or feast hall) gathers at its square from the market hour to nightfall; Community +10 once; a merchant on its roads detours there; any of its folk takes a present as a liked gift. A rung meeting bell calls the same festival by day, once a week (Legends `calendar/HarvestHome`, Commons `town/Festivals`, [#1181](https://github.com/cybersicilian/exilecraft/issues/1181)) | Built (not compiled, not booted) |
 | **Hearthwatch** | 7th of Longnight | keep | The longest night. Hearths stay lit till dawn. The Hollowed keep it as **the Taking**, and a town at odds with them is heralded a muster | Legends' invasions (herald, waves); `calendar/Hearthwatch` | **Built**: at dusk on the 6th of Longnight a watched town hostile to the Hollowed is heralded the Hollowed Muster (no chance, pace or rest; unlock and one-at-a-time still hold), so it comes on Hearthwatch night ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)) |
 
@@ -120,8 +120,8 @@ before the first anniversary.
 
 ## Where the code lives
 
-- Rules: `libs/exile-rules/.../calendar/` (`Reckoning`, `Reckonings`, `Month`, `Feast`, `Season`, `CalendarDate`);
-  `ReckoningTest`.
+- Rules: `libs/exile-rules/.../calendar/` (`Reckoning`, `Reckonings`, `Month`, `Feast`, `Season`, `CalendarDate`,
+  `StarfallNights`); `ReckoningTest`, `StarfallNightsTest`.
 - Exile Core: `calendar/WorldCalendar` (clock, saved data, sync), `CalendarEvents`, `CalendarSync`,
   `client/CalendarTooltip`; `compat/sereneseasons/Seasons.dayOfYear` feeds the clock.
 - Exile Legends: `Chronicle.Entry.dated`, `ChronicleText` (dates in the Reckoning), `calendar/CalendarHooks`
