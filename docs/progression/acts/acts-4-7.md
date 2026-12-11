@@ -147,3 +147,14 @@ and batteries were cut on 2026-12-01 (`late-tech.csv`), so the ladder's "generat
 - **The sorcerer blaze burner** (Source as heat, Act 7) has no node: it is made by using a source engine on a burner,
   which neither `place` nor `craft` sees.
 - Everything here is checked against the jars and the ledger only; #1251's boot confirms the criteria fire.
+
+## Research capstones (Space Elevator batches, #3258)
+
+Each act's research tree (`tools/progression/generators/research/research.json`) ends on a large-batch capstone requiring every technology of that act; it unlocks world-wide automation patterns (never skipping a boss, #22 rule 4):
+
+| Act | Capstone | Batch | Kits per unit | Unlocks (world-wide patterns) |
+| --- | --- | --- | --- | --- |
+| 4 | `exile:act4/foundry_charter` (Foundry Charter) | 750 | Foundry Kit + Gearwork Kit | `create:packager`, `create:package_frogport`, `create:stock_ticker` |
+| 5 | `exile:act5/blazing_protocol` (Blazing Protocol) | 1,000 | Foundry Kit + Gearwork Kit | `create:railway_casing`, `create:track_station`, `create:schedule` |
+| 6 | `exile:act6/deep_prospectus` (Deep Prospectus) | 1,250 | Echo Kit + Foundry Kit | `manifold:container`, `minetorio:roboport`, `immersiveengineering:excavator` |
+| 7 | `exile:act7/resonance_array` (Resonance Array) | 1,500 | Star Kit + Echo Kit | `manifold:machine`, `manifold:grid_interface`, `ae2:pattern_encoding_terminal`, `oritech:assembler_block` |

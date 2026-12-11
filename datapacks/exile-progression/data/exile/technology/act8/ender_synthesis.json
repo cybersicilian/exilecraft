@@ -1,0 +1,26 @@
+{
+  "_comment": "Act 8 capstone (ender_synthesis, #3258): Act 8's Space Elevator batch: sealed logistics and fusion fabrication \u2014 factory gauges, redstone requesters and crafting cores. Written by gen_research.py from research.json.",
+  "prerequisites": [
+    "exile:act8/depths",
+    "exile:act8/endgame",
+    "exile:act8/late_tech",
+    "exile:act8/vehicles",
+    "exile:act8/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:seal_kit"
+    },
+    {
+      "item": "exile_core:star_kit"
+    }
+  ],
+  "count": 2000,
+  "time": 40,
+  "unlocks": [
+    "create:factory_gauge",
+    "create:redstone_requester",
+    "draconicevolution:crafting_core"
+  ],
+  "order": 899
+}

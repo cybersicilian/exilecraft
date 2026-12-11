@@ -1,0 +1,35 @@
+{
+  "_comment": "Act 3 capstone (grid_standard, #3258): Act 3's Space Elevator batch: standardizes the Electric Age grid, computer control and bulk vault storage patterns. Written by gen_research.py from research.json.",
+  "prerequisites": [
+    "exile:act3/computers",
+    "exile:act3/create_core",
+    "exile:act3/create_power",
+    "exile:act3/decor",
+    "exile:act3/depths",
+    "exile:act3/factory_sim",
+    "exile:act3/food",
+    "exile:act3/frameworks",
+    "exile:act3/guns",
+    "exile:act3/immersive_engineering",
+    "exile:act3/vehicles",
+    "exile:act3/wiring",
+    "exile:act3/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 500,
+  "time": 15,
+  "unlocks": [
+    "computercraft:computer_normal",
+    "computercraft:wired_modem",
+    "create:item_vault",
+    "immersiveengineering:breaker_switch"
+  ],
+  "order": 399
+}

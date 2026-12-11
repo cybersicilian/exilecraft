@@ -105,3 +105,12 @@ day a Reach cell is marked built or wired, it asks for that pillar's node.
 - **Act 8 Survive's lead lining (#938), Act 9 Settle's moon home (#1075), Make's carbide (#1080) and Magic's three
   mana implants (#558)** are designed or wired with no item to key a node on.
 - Everything here is checked against the jars and the ledger only; #1251's boot confirms the criteria fire.
+
+## Research capstones (Space Elevator batches, #3258)
+
+Acts 8 and 9 each close their research tree (`tools/progression/generators/research/research.json`) on a large-batch capstone requiring every technology of that act; it unlocks world-wide automation patterns (never skipping a boss, #22 rule 4):
+
+| Act | Capstone | Batch | Kits per unit | Unlocks (world-wide patterns) |
+| --- | --- | --- | --- | --- |
+| 8 | `exile:act8/ender_synthesis` (Ender Synthesis) | 2,000 | Seal Kit + Star Kit | `create:factory_gauge`, `create:redstone_requester`, `draconicevolution:crafting_core` |
+| 9 | `exile:act9/orbital_assembly` (Orbital Assembly) | 2,500 | Orbit Kit + Seal Kit | `exile_core:factory_controller`, `exile_core:factory_port`, `merequester:wireless_requester_terminal` |

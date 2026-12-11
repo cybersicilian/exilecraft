@@ -1,12 +1,12 @@
 {
-  "_comment": "Act 1 create-core (#1145): its 194 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 create-core (#1145): its 191 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 59,
+  "count": 58,
   "time": 5,
   "unlocks": [
     "create:adjustable_chain_gearshift",
@@ -19,14 +19,12 @@
     "create:brass_encased_shaft",
     "create:brass_hand",
     "create:brass_nugget",
-    "create:cart_assembler",
     "create:chest_minecart_contraption",
     "create:chute",
     "create:clutch",
     "create:copycat_bars",
     "create:copycat_base",
     "create:crafter_slot_cover",
-    "create:crushing_wheel",
     "create:crushing_wheel_controller",
     "create:deployer",
     "create:elevator_contact",
@@ -74,7 +72,6 @@
     "create:redstone_contact",
     "create:rope",
     "create:rope_pulley",
-    "create:schematicannon",
     "create:smart_fluid_pipe",
     "create:speedometer",
     "create:sticker",

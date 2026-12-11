@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 7 late-tech (#1145): its 31 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 7 late-tech (#1145): its 30 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -29,7 +29,6 @@
     "cyberspace:virtual_machine_casing",
     "cyberspace:virtual_machine_core",
     "cyberspace:wrench",
-    "oritech:assembler_block",
     "oritech:centrifuge_block",
     "oritech:cooler_block",
     "oritech:foundry_block",

@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 7 storage (#1145): its 12 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 7 storage (#1145): its 11 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -19,7 +19,6 @@
     "ae2:import_bus",
     "ae2:io_port",
     "ae2:item_cell_housing",
-    "ae2:pattern_encoding_terminal",
     "ae2:storage_bus",
     "ae2:terminal",
     "merequester:requester",

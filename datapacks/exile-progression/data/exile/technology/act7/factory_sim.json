@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 7 factory-sim (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 7 factory-sim (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act6/factory_sim"
   ],
@@ -14,8 +14,6 @@
   "count": 72,
   "time": 35,
   "unlocks": [
-    "manifold:grid_interface",
-    "manifold:machine",
     "minetorio:artillery_shell",
     "minetorio:artillery_targeting_remote",
     "minetorio:artillery_turret",

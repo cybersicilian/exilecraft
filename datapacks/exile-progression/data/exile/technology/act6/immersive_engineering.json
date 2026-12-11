@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 6 immersive-engineering (#1145): its 20 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 6 immersive-engineering (#1145): its 19 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act4/immersive_engineering"
   ],
@@ -18,7 +18,6 @@
     "immersiveengineering:component_iron",
     "immersiveengineering:component_steel",
     "immersiveengineering:coresample",
-    "immersiveengineering:excavator",
     "immersiveengineering:heavy_engineering",
     "immersiveengineering:light_engineering",
     "immersiveengineering:radiator",
