@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**708 of 1194 perks live (59%), 486 waiting.**
+**712 of 1194 perks live (59%), 482 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -79,13 +79,11 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | riding | 2 | 5 | 5 |
 | odd | rummaging | 2 | 5 | 5 |
 | odd | snowball_fights | 2 | 5 | 5 |
-| odd | spellshock | 2 | 5 | 5 |
 | odd | tax_evasion | 2 | 5 | 5 |
 | odd | trapfinding | 2 | 5 | 5 |
 | odd | clumsiness | 3 | 5 | 5 |
 | odd | deep_breaths | 3 | 5 | 5 |
 | odd | gossip | 3 | 5 | 5 |
-| odd | grounding | 3 | 5 | 5 |
 | odd | helm | 3 | 5 | 5 |
 | odd | improvised_armour | 3 | 5 | 5 |
 | odd | jumping | 3 | 5 | 5 |
@@ -93,7 +91,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | plundering | 3 | 5 | 5 |
 | odd | pyrotechnics | 3 | 5 | 5 |
 | odd | rustling | 3 | 5 | 5 |
-| odd | sprinting | 3 | 5 | 5 |
+| odd | spellshock | 3 | 5 | 5 |
 | odd | vandalism | 3 | 5 | 5 |
 | odd | waste_management | 3 | 5 | 5 |
 | odd | vampire | 11 | 15 | 15 |
@@ -107,13 +105,14 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | firemaking | 4 | 5 | 5 |
 | odd | getting_ambushed | 4 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
+| odd | grounding | 4 | 5 | 5 |
 | odd | hugging | 4 | 5 | 5 |
 | odd | insomnia | 4 | 5 | 5 |
 | odd | last_legs | 4 | 5 | 5 |
 | odd | licking | 4 | 5 | 5 |
 | odd | spelunking | 4 | 5 | 5 |
+| odd | sprinting | 4 | 5 | 5 |
 | odd | swimming | 4 | 5 | 5 |
-| odd | under_pressure | 4 | 5 | 5 |
 | odd | afterglow | 5 | 5 | 5 |
 | odd | allergies | 5 | 5 | 5 |
 | odd | bartering | 5 | 5 | 5 |
@@ -149,6 +148,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | social | 5 | 5 | 5 |
 | odd | standing_still | 5 | 5 | 5 |
 | odd | storm_chasing | 5 | 5 | 5 |
+| odd | under_pressure | 5 | 5 | 5 |
 | odd | werewolf | 15 | 15 | 15 |
 | settle | trade | 3 | 15 | 15 |
 | settle | husbandry | 4 | 15 | 15 |

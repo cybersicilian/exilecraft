@@ -12648,3 +12648,17 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   clergy; 5 in the Settling and Frontier rings' townsfolk weights, where the pilgrim roads run.
 - **Waits for #2266's build:** the capital, the basilica, the pardon wiring and the rank powers (with #3306's
   wiring). The line is not cast in OrderBeatsTest's five-house world until Grand Aester's house is in the ledger.
+
+## Wave 9 perk verbs (2026-12-11, #1837, agent defaults)
+
+- **Sprinting's Slide opens ParCool's slide by the perk or by Agility 30, whichever comes first.** Agility's unlock
+  list still promises slides at 30, so the perk opens it early for a runner rather than taking it from Agility. An
+  action listed in both `AgilityRules.PARCOOL_PERKS` and `PARCOOL_LEVELS` opens either way; Vault and Kick Off stay
+  perk-only.
+- **Equalise** cancels pressure harm while you crouch if it is decompression (the damage id says so) or you are
+  moving up; crouching does not cancel the pressure of the deep itself.
+- **Rubber Soles**: "a shock" is any harm the lightning resist tag reads; for two seconds after one, no slow lands.
+- **Read It** names a spell by the thing that struck (its bolt or missile) and its caster, over the hotbar; a spell
+  cast straight on you is named by its damage type.
+- **Left for Ian:** Jumping's Ledge Vault and Wall Kick duplicate Agility's Vault and Kick Off (one ParCool action
+  each). Either perk could open the action, or the two Jumping perks get new verbs.

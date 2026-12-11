@@ -83,12 +83,15 @@ public final class AgilityRules {
     public static final int PARCOOL_DEFAULT_LEVEL = 10;
     /**
      * ParCool actions a perk node opens instead of a level (#98), in the order {@code AgilitySync} sends them: Vault
-     * (Runner, 15) hops low walls mid-sprint; Kick Off (Runner, 50) kicks off a wall to change direction in the air.
+     * (Runner, 15) hops low walls mid-sprint; Kick Off (Runner, 50) kicks off a wall to change direction in the air;
+     * Sprinting's Slide (65) opens the slide early: an action listed in both maps opens by the perk or by its level,
+     * whichever comes first (#1837); one only here needs the perk.
      */
     public static final java.util.List<Map.Entry<String, String>> PARCOOL_PERKS = java.util.List.of(
-            Map.entry("vault", "agility.vault"), Map.entry("wall_jump", "agility.kick_off"));
+            Map.entry("vault", "agility.vault"), Map.entry("wall_jump", "agility.kick_off"),
+            Map.entry("slide", "sprinting.slide"));
 
-    /** The perk node that opens a ParCool action, or null when its level does. */
+    /** The perk node that opens a ParCool action, or null when only its level does. */
     public static String parcoolPerk(String path) {
         for (Map.Entry<String, String> e : PARCOOL_PERKS) if (e.getKey().equals(path)) return e.getValue();
         return null;
@@ -98,6 +101,9 @@ public final class AgilityRules {
      * #1474), so ParCool's dodge is off.
      */
     public static final java.util.Set<String> PARCOOL_OFF = java.util.Set.of("dodge");
+
+    /** Whether a perk-opened ParCool action also opens by Agility level ({@link #PARCOOL_LEVELS} lists it). */
+    public static boolean parcoolLevelToo(String path) { return PARCOOL_LEVELS.containsKey(path); }
 
     /** Whether a ParCool action ({@code path} of its id) is off for everyone. */
     public static boolean parcoolOff(String path) { return PARCOOL_OFF.contains(path); }

@@ -30,7 +30,10 @@ public final class ParCoolGate {
         if (AgilityRules.parcoolOff(action)) return false;
         if (player.isCreative()) return true;
         String perk = AgilityRules.parcoolPerk(action);
-        if (perk != null) return player instanceof ServerPlayer sp ? ExileSkills.has(sp, perk) : AgilitySync.clientPerk(action);
+        if (perk != null) {
+            boolean has = player instanceof ServerPlayer sp ? ExileSkills.has(sp, perk) : AgilitySync.clientPerk(action);
+            if (has || !AgilityRules.parcoolLevelToo(action)) return has;   // Slide also opens at its level (#1837)
+        }
         int level = player instanceof ServerPlayer sp ? ExileXp.of(sp).level(Skill.AGILITY) : AgilitySync.clientLevel();
         return level >= AgilityRules.parcoolLevel(action);
     }

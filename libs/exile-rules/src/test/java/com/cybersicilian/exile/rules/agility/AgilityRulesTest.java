@@ -67,8 +67,11 @@ class AgilityRulesTest {
         assertEquals(1, AgilityRules.parcoolLevel("breakfall"));
         assertEquals(20, AgilityRules.parcoolLevel("wall_run"));
         assertEquals(30, AgilityRules.parcoolLevel("slide"));
+        assertTrue(AgilityRules.parcoolLevelToo("slide"), "Slide opens by the perk or Agility 30");
+        assertFalse(AgilityRules.parcoolLevelToo("vault"), "Vault needs its perk");
         assertEquals("agility.kick_off", AgilityRules.parcoolPerk("wall_jump"), "Kick Off opens the wall jump");
         assertEquals("agility.vault", AgilityRules.parcoolPerk("vault"));
+        assertEquals("sprinting.slide", AgilityRules.parcoolPerk("slide"), "Sprinting's Slide opens the slide (#1837)");
         assertEquals(null, AgilityRules.parcoolPerk("wall_run"));
         assertEquals(45, AgilityRules.parcoolLevel("long_jump"));
         assertEquals(60, AgilityRules.parcoolLevel("ride_zipline"));

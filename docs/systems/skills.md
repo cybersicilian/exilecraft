@@ -22,14 +22,14 @@ talk (#3290), the Atlas drawing module (#3207, Antigravity).
 
 | # | Outcome | Status |
 |---|---------|--------|
-| 1 | Every perk acts, or waits with its own reason and issue; check_perks.py passes | 708 of 1194 live (59%) on 2026-12-11. Make-skill verbs #1819 and odd-jobs #1821/#1818 are Antigravity's rows; wave 9 (#1837) is this lane |
+| 1 | Every perk acts, or waits with its own reason and issue; check_perks.py passes | 712 of 1194 live (59%). Wave 9 (#1837): Rubber Soles, Read It, Equalise and Slide landed; the other 11 wave 9 perks wait with their own reasons in deferred.json. Make-skill verbs #1819 and odd-jobs #1821/#1818 are Antigravity's rows |
 | 2 | The perk count is frozen until the live share passes 80% (#2232's ~800 extra perks) | Ian's call, row #2232. DESIGN-CALLS has no lean; left for Ian |
 | 3 | Ledger Skills page, superskills, search and Back seen at GUI scales 2-4 | Ian's build/play (#2489) |
 | 4 | Perk verb batches 1-2 and the Ledger Advancements page compiled and opened in a client | Ian's build (#1819) |
 | 5 | Cold Ledger catalogue and recipe lookup off the client thread | Antigravity's row (#3074) |
 | 6 | Ledger outputs regenerated for the 12-08/09 mods on a full index | Antigravity's row (#3070) |
 | 7 | Near-repeat and muddy 16 px perk icons redrawn | Art, after Dec 15 (#2384) |
-| 8 | Design calls for perks whose base rule makes them moot are settled | Ian: `improvised_armour.dented`/`spare_parts` (junk armour can't take damage), `vampire.shroud` (any headgear already stops the sun) |
+| 8 | Design calls for perks whose base rule makes them moot are settled | Ian: Jumping's Ledge Vault and Wall Kick duplicate Agility's Vault and Kick Off (DESIGN-CALLS, wave 9); `improvised_armour.dented`/`spare_parts` (junk armour can't take damage), `vampire.shroud` (any headgear already stops the sun) |
 | 9 | Docs current: perk-tally.md, this file | Kept current by this lane |
 
 The last 20% of every coded outcome is Ian's build: compiled and seen in a game. All code in this lane is uncompiled.
