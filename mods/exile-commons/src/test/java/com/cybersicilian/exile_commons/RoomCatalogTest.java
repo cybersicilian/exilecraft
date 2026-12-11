@@ -42,7 +42,7 @@ class RoomCatalogTest {
         try (var in = RoomCatalogTest.class.getResourceAsStream("/assets/exile_commons/lang/en_us.json")) {
             lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }
-        assertEquals(44, RoomCatalog.types().size());
+        assertEquals(50, RoomCatalog.types().size());
         RoomSummary empty = room(Map.of(), Set.of());
         Set<String> names = new HashSet<>();
         for (RoomType t : RoomCatalog.types()) {

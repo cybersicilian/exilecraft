@@ -193,7 +193,10 @@ public final class RoomTypeRules {
             case STUDY -> {
                 long desks = room.count("desk") + room.trait(RoomTraits.workroom("arcana"))
                         + room.workBlocks().stream().filter(b -> b.contains("lectern")).count();
-                yield desks == 0 || room.count("shelf") >= Math.max(LIBRARY_MIN_SHELVES, 3 * desks) ? 0
+                // A room people cook in is a kitchen, whatever table or desk stands in it (Ian, 2026-12-11).
+                boolean cooking = room.trait(RoomTraits.workroom("kitchen")) > 0 || room.count("stove") >= desks
+                        || room.workBlocks().stream().anyMatch(b -> WORK.get(RoomType.KITCHEN).keySet().stream().anyMatch(b::contains));
+                yield desks == 0 || cooking || room.count("shelf") >= Math.max(LIBRARY_MIN_SHELVES, 3 * desks) ? 0
                         : Math.max(0, s - 3.0 * Math.min(room.count("bed"), 2));
             }
             case TAVERN -> room.count("bar") + room.count("barrel") > 0 ? s : 0;

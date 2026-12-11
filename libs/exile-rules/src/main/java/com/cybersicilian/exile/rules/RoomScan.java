@@ -93,6 +93,10 @@ public final class RoomScan {
                     doors.add(n);   // an opening: the fill's bound, not more room
                     continue;
                 }
+                if (d[1] != 0 && (kind == BlockGrid.Kind.OPEN || kind == BlockGrid.Kind.LIGHT) && floorHole(grid, p, n)) {
+                    doors.add(n);   // a ladder hole or stairwell: the next storey is a room of its own (Ian, 2026-12-11)
+                    continue;
+                }
                 switch (kind) {
                     case OPEN -> { seen.add(n); queue.add(n); }
                     case DOOR -> doors.add(n);
@@ -116,5 +120,30 @@ public final class RoomScan {
                 && !seen.contains(f.pos().offset(0, 1, 0)));
         return new Room(true, seen, new ArrayList<>(doors), new ArrayList<>(windows), lights.size(), furniture,
                 floorArea(seen), scoredWalls.size(), unworked);
+    }
+
+    /**
+     * Whether a step up or down from {@code p} to {@code n} passes through a hole in a floor (a ladder hole, a stairwell,
+     * an open hatch) rather than through a room's own height: one of the two cells is ringed by floor that the other is
+     * not. Floors joined only by such a hole are separate rooms (Ian, 2026-12-11: "separate multiple floors as different
+     * areas"). A narrow shaft or corridor is walled the same at every height, so it is not cut.
+     */
+    static boolean floorHole(BlockGrid grid, Pos p, Pos n) {
+        int a = walled(grid, p), b = walled(grid, n);
+        return Math.max(a, b) >= HOLE_RING && Math.abs(a - b) >= HOLE_STEP;
+    }
+
+    /** A hole in a floor has at least five of its eight neighbours solid, three more than the layer it opens onto. */
+    static final int HOLE_RING = 5, HOLE_STEP = 3;
+
+    /** How many of a cell's eight neighbours in its own layer are wall. */
+    private static int walled(BlockGrid grid, Pos p) {
+        int n = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if ((dx != 0 || dz != 0) && grid.kind(p.x() + dx, p.y(), p.z() + dz) == BlockGrid.Kind.WALL) n++;
+            }
+        }
+        return n;
     }
 }

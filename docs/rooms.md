@@ -38,7 +38,7 @@ Room, Apiary, Cold Store, Dining Room, Library, Bathroom, Stable, Mine. Their ru
 | Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
 | --- | --- | --- | --- | --- | --- |
 | Bunkroom | 0 | Bedroom | three beds | weapon rack, armour stand, basin, flask shelf, iron bars | **Take In Hands** (Hands): three ordinary hands lodge in one room, so a town grows past its bedrooms |
-| Parlour | 0 |  | two seats; a rug, picture or plant | bed, bar, stove, desk, altar, tableware | **Pay Calls** (Town): neighbours visit each other on rest days; a liked neighbour lifts mood across houses |
+| Parlour | 0 |  | two seats; a rug, picture or plant | bed, bar, stove, desk, altar, tableware, any craft or shop station | **Pay Calls** (Town): neighbours visit each other on rest days; a liked neighbour lifts mood across houses |
 | Dressing Room | 1 |  | two wardrobes | bed | **Fit Festival Dress** (Tailor): the Tailor dresses townsfolk for feast days |
 | Pantry | 0 | Storehouse | two kitchen cabinets | stove, bed, prep table, cook's table, keeps cold | **Pack Meals** (Cook): the Cook packs meals for hands working far from town |
 
@@ -102,7 +102,7 @@ Room, Apiary, Cold Store, Dining Room, Library, Bathroom, Stable, Mine. Their ru
 | Room | Act | Counts as | Needs (all of) | Ruled out by | Opens for townsfolk |
 | --- | --- | --- | --- | --- | --- |
 | Granary | 0 | Storehouse | a basket or storage jar | stove, bed | **Keep Seed** (Farmer): seed is kept through winter for spring sowing |
-| Tool Shed | 0 | Storehouse | two tool racks or toolboxes | workbench, anvil, bed | **Lend Tools** (Hands): hands borrow a rack's tools to work a trade they lack tools for |
+| Tool Shed | 0 | Storehouse | two tool racks or toolboxes | workbench, anvil, bed, any craft station | **Lend Tools** (Hands): hands borrow a rack's tools to work a trade they lack tools for |
 | Drive Room | 7 | Storehouse | an ME drive or controller | bed | **File Goods** (Hands): storehouse hands file goods into the ME network |
 
 ### Farm

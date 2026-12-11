@@ -79,11 +79,23 @@ class RoomFloorsTest {
         House h = new House(5, 7, 5);
         for (int x = 1; x <= 5; x++) for (int z = 1; z <= 5; z++) if (x != 5 || z != 5) h.wall(x, 4, z);
         for (int y = 1; y <= 4; y++) h.step(5, y, 5, BlockGrid.Step.CLIMB);
-        List<RoomFloors.Floor> floors = RoomFloors.of(h, scan(h));
+        RoomScan.Room below = scan(h);
+        List<RoomFloors.Floor> floors = RoomFloors.of(h, below);
         RoomFloors.Floor ladder = floors.stream().filter(f -> f.kind() == RoomFloors.Kind.LADDER).findFirst().orElseThrow();
         assertEquals(new Pos(5, 1, 5), ladder.pos());
-        assertEquals(4, ladder.clear());
-        assertEquals(2, storeys(floors).count());
+        // The ladder hole bounds the room like a doorway: the storey above is a room of its own (Ian, 2026-12-11).
+        assertEquals(1, storeys(floors).count());
+        assertTrue(below.doors().contains(new Pos(5, 4, 5)));
+        assertFalse(below.interior().contains(new Pos(1, 5, 1)));
+        RoomScan.Room above = RoomScan.scan(h, new Pos(1, 5, 1), 4096);
+        assertTrue(above.enclosed());
+        assertFalse(above.interior().contains(new Pos(1, 1, 1)));
+    }
+
+    @Test
+    void aRoomsOwnHeightIsNoFloorHole() {
+        House h = new House(5, 7, 5);   // one tall room: no layer of it is ringed by floor
+        assertEquals(5 * 7 * 5, scan(h).interior().size());
     }
 
     @Test

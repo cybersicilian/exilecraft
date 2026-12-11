@@ -115,7 +115,8 @@ def special(typ, r, s):
         return s if n(r, "bed") > 0 else 0
     if typ == "study":
         desks = n(r, "desk") + t(r, "workroom/arcana") + sum(1 for b in r["work"] if "lectern" in b)
-        if desks == 0 or n(r, "shelf") >= max(6, 3 * desks):
+        cooking = t(r, "workroom/kitchen") > 0 or n(r, "stove") >= desks or any(k in b for b in r["work"] for k in WORK["kitchen"])
+        if desks == 0 or cooking or n(r, "shelf") >= max(6, 3 * desks):
             return 0  # walls of shelves round a desk or two are a library
         return max(0, s - 3 * min(n(r, "bed"), 2))
     if typ == "tavern":

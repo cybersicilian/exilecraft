@@ -2,6 +2,8 @@
   "#minecraft:beds": {"category": "bed", "value": 10, "room": "bedroom", "act": 0},
   "#minecraft:wooden_stairs": {"category": "seat", "value": 2, "room": "any", "act": 0},
   "minecraft:crafting_table": {"category": "workbench", "value": 3, "room": "workshop", "act": 0},
+  "#exile_core:crafting_stumps": {"category": "workbench", "value": 3, "room": "workshop", "act": 0},
+  "exile_core:workbench": {"category": "workbench", "value": 4, "room": "workshop", "act": 0},
   "minecraft:furnace": {"category": "stove", "value": 4, "room": "kitchen", "act": 0},
   "minecraft:smoker": {"category": "stove", "value": 6, "room": "kitchen", "act": 1},
   "minecraft:barrel": {"category": "storage", "value": 2, "room": "any", "act": 0},

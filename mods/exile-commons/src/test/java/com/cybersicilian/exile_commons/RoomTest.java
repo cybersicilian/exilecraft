@@ -26,7 +26,7 @@ class RoomTest {
         assertTrue(RoomTypeRules.classify(room(Map.of("bed", 1), Set.of())).confident());
         RoomTypeRules.Verdict forge = RoomTypeRules.classify(room(Map.of("tool_rack", 2),
                 Set.of("tconstruct:smeltery_controller", "minecraft:anvil")));
-        assertEquals(RoomType.WORKSHOP, forge.best());
+        assertEquals(RoomType.SMELTERY, forge.best());   // a smeltery is the Workshop's catalogued child, which outranks it (#3198)
         assertTrue(forge.confident());
         assertEquals(RoomType.TOWN_HALL,
                 RoomTypeRules.classify(room(Map.of("meeting_table", 1), Set.of("exile_commons:town_ledger"))).best());

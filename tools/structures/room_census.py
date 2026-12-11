@@ -307,6 +307,13 @@ def rooms(size, at):
         b = at.get(p)
         return "OPEN" if b is None else kind(b[0])  # a cell the template leaves out is the cleared site's air
 
+    def walled(p):
+        return sum(cell((p[0] + dx, p[1], p[2] + dz)) == "WALL" for dx in (-1, 0, 1) for dz in (-1, 0, 1) if dx or dz)
+
+    def floor_hole(p, n):  # RoomScan.floorHole: HOLE_RING 5, HOLE_STEP 3
+        a, b = walled(p), walled(n)
+        return max(a, b) >= 5 and abs(a - b) >= 3
+
     for start in ((x, y, z) for x in range(sx) for y in range(sy) for z in range(sz)):
         if start in seen_all or cell(start) not in ("OPEN", "LIGHT"):
             continue
@@ -321,6 +328,8 @@ def rooms(size, at):
                 k = cell(n)
                 if k in ("OUT", "VOID"):
                     escaped = True
+                elif k in ("OPEN", "LIGHT") and d[1] != 0 and floor_hole(p, n):
+                    doors.add(n)  # RoomScan.floorHole: a ladder hole or stairwell; the next storey is its own room
                 elif k in ("OPEN", "LIGHT"):
                     seen.add(n)
                     q.append(n)
@@ -367,7 +376,8 @@ def summary(cells, doors, windows, shell, at):
         if p in shell:
             mats[name.split(":")[-1]] += 1
     for p in doors:
-        mats[at[p][0].split(":")[-1]] += 1
+        if p in at:  # a floor hole is an opening of air, no material
+            mats[at[p][0].split(":")[-1]] += 1
     xs, ys, zs = zip(*cells)
     return {"bounds": [min(xs), min(ys), min(zs), max(xs), max(ys), max(zs)], "volume": len(cells), "furniture": dict(furn),
             "hints": dict(hints), "work": sorted(work), "traits": dict(traits), "materials": dict(mats),
