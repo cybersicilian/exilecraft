@@ -44,7 +44,6 @@ key.curios.open.desc:key.keyboard.g
 key.paraglider.paragliderSettings:key.keyboard.unknown
 key.jetpack.toggle_active.description:key.keyboard.g
 key.jetpack.toggle_hover.description:key.keyboard.h
-key.exile_core.adrenaline_dodge:key.keyboard.x
 key.exile_core.ledger:key.keyboard.j
 key.exile_core.wiki:key.keyboard.i
 key.exile_core.how_to:key.keyboard.h
