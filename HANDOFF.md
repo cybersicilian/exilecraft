@@ -251,7 +251,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-11 12:37 MST** · me · `h-a4a413` — Rechecked MineTorio boss trophy integration and recorded verification limits (#1529) **Next:** Run game-slot verification of both drops, recipe-viewer visibility and brewing; resolve shared progression audit failures separately.
 <!-- /composite:deltas -->
 
