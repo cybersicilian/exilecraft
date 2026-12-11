@@ -11371,6 +11371,12 @@ Agent defaults (rule 10), rows in `exile_core/exile/act_xp/niche.json`:
 3. **Watchkeeping is a lookout, not high ground** (`exile_commons:night_watch`, 3 XP each 30 s): at night over the
    spot, in a town's bounds, under the open sky, with ground 4 or more blocks down within 2 blocks. A hilltop with no
    drop beside it does not count. Spotting a raid first is not yet credited.
+4. **Curating reads every display, not only frames** (2026-12-10). A home's rescan pays `exile_core:curate` for each
+   kind on show there for the first time: in an item frame or held by a block in `#exile_core:niche/displays` (the
+   trophy stands, Supplementaries' item shelf and jar, the Legends display case, Better Fishtanks' tank). A creature
+   kept in one (a jar's bug, a tank's fish) counts as its own kind, so a terrarium curates by what lives in it. The
+   specimen case keeps its own collection pay and is not a display here. A display is read without knowing its mod
+   (Core `storage/ShownThings`, which trophy stands now use too); adding one is a tag line.
 
 ## Oritech roast and the scrubber's acid (2026-12-09, agent defaults, #794, #795)
 

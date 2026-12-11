@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#exile_core:hunt/trophy_stands",
+    { "id": "supplementaries:item_shelf", "required": false },
+    { "id": "supplementaries:jar", "required": false },
+    { "id": "exile_legends:display_case", "required": false },
+    { "id": "betterfishtanks:fish_tank_block", "required": false }
+  ]
+}
