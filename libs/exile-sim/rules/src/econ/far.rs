@@ -101,7 +101,7 @@ pub fn rows(towns: &[TownView], kept: &[Town], seed: i64) -> Vec<Town> {
             None => {
                 let fresh = Town {
                     id: t.id.v, people, treasury: t.treasury_copper.max(0), stock: BTreeMap::new(), makes,
-                    uses: BTreeMap::new(), month: None, swing: 1.0, keeps: BTreeMap::new(),
+                    uses: BTreeMap::new(), month: None, swing: 1.0, keeps: BTreeMap::new(), spoil_factors: BTreeMap::new(),
                 };
                 let stock = goods.iter().map(|g| (g.id.clone(), fresh.target(g))).collect();
                 Town { stock, ..fresh }

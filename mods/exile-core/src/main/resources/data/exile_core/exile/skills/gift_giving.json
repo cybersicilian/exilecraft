@@ -83,5 +83,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:poppy"
+    ],
+    "ground": "minecraft:grass_block",
+    "entity": [
+      {
+        "id": "minecraft:villager",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:poppy"
+  }
 }

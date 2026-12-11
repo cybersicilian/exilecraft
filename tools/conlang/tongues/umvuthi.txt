@@ -1,0 +1,17 @@
+# name: Umvuthi
+# The grammar of Umvuthi (data/exile_core/exile/tongues/umvuthi.json) for its line files (tongue_lines.py). Plain order, prepositions; the past and the future are particles before the verb.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: SVOX
+# np: det num N adj owner of
+# adposition: pre
+# case_on: head
+# verb_group: mod cop V
+# past: wa+
+# future: zo+
+# negative: ka+
+# question: na end
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"mv": 2, "nk": 1, "v": 3, "z": 2, "t": 3, "k": 3, "m": 3, "n": 2, "th": 2, "w": 2, "b": 2, "nd": 1}, "nuclei": {"u": 4, "a": 4, "i": 3, "o": 2, "e": 2}, "codas": {"n": 1, "m": 1}, "onset_chance": 0.95, "coda_chance": 0.06, "final_coda_chance": 0.06}
+[nouns]
+word = mvun

@@ -83,5 +83,29 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:bell"
+    ],
+    "ground": "minecraft:oak_planks",
+    "entity": [
+      {
+        "id": "minecraft:villager",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:villager",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ]
+  }
 }

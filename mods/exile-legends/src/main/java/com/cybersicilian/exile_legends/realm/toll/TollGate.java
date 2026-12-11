@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.storage.Carried;
+import com.cybersicilian.exile_legends.factions.CoreFactionHooks;
 import com.cybersicilian.exile_legends.realm.RealmBorders;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +39,9 @@ import net.minecraft.world.phys.Vec3;
  * purse to that town's treasury, as the towns' own trade pays it. A pass lasts long enough to bring a cart through and
  * come back. Short of coin, the post knocks and shows a coin; going round is the other way. Tax Evasion's Small Change
  * halves the toll for someone wearing no armour. A paid post also searches who it lets through for goods the keeping
- * town bans ({@code law/contraband/Contraband}).
+ * town bans ({@code law/contraband/Contraband}). Core Crown ranks (#3306): Friends ({@code tolls_waived}) pay nothing,
+ * Road Wardens ({@code road_warden}) aren't searched, and a Hand of the Crown ({@code council_chancellor}) passes even
+ * a shut boom.
  */
 final class TollGate {
     /** Ticks before a player standing at the boom short of coin is knocked again. */
@@ -61,9 +64,10 @@ final class TollGate {
         TollPostBlock.Law law = state.getValue(TollPostBlock.LAW);
         UUID who = Characters.id(p);
         long now = level.getGameTime();
-        if (post.passes.getOrDefault(who, 0L) > now) return law != TollPostBlock.Law.SHUT;
+        boolean chancellor = CoreFactionHooks.has(p, CoreFactionHooks.COUNCIL_CHANCELLOR);
+        if (post.passes.getOrDefault(who, 0L) > now) return law != TollPostBlock.Law.SHUT || chancellor;
         ExileHints.fire(p, "look", state, pos);   // the process card, once
-        if (law == TollPostBlock.Law.SHUT) {
+        if (law == TollPostBlock.Law.SHUT && !chancellor) {
             // walked up to or used: the knock, at most once a refusal spell (#2549)
             if (clicked || post.refused.getOrDefault(who, 0L) <= now) {
                 Cue.no(p, pos, Why.OWNED);
@@ -73,7 +77,8 @@ final class TollGate {
         }
         if (law == TollPostBlock.Law.FREE) return true;
         Optional<SettlementData.Town> keeper = keeper(post, level, way);
-        long owed = smallChange(p, TollPost.due(load(p, keeper), post.share(way)));
+        long owed = (law == TollPostBlock.Law.SHUT || CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) ? 0L
+                : smallChange(p, TollPost.due(load(p, keeper), post.share(way)));
         if (owed > 0 && !Purse.pay(p, owed)) {
             if (clicked || post.refused.getOrDefault(who, 0L) <= now) {
                 Cue.want(p, pos, new ItemStack(CommonsRegistries.coin(Coins.Kind.GARNET)));
@@ -95,9 +100,11 @@ final class TollGate {
 
     /**
      * The post searches a player it lets through, half the time, less with Smuggling's bonus (#2645); banned goods
-     * carried through unfound count a run on Smuggler's Road, and an owned road isn't searched (#2720).
+     * carried through unfound count a run on Smuggler's Road, and an owned road isn't searched (#2720), nor is a
+     * Crown Road Warden (#3306).
      */
     static void search(ServerPlayer p, SettlementData.Town keeper, BlockPos pos) {
+        if (CoreFactionHooks.has(p, CoreFactionHooks.ROAD_WARDEN)) return;
         com.cybersicilian.exile_commons.law.contraband.Smuggling.tollPass(p, keeper, pos,
                 ContrabandRules.tollSearch(ExileSkills.bonus(p, "smuggling.chance_guard_searches")));
     }

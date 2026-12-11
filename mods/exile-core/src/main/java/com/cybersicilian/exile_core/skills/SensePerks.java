@@ -109,7 +109,10 @@ public final class SensePerks {
                 if (!level.hasChunk(cx, cz)) continue;
                 LevelChunk chunk = level.getChunk(cx, cz);
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
-                    if (!(be instanceof RandomizableContainerBlockEntity box) || box.getLootTable() == null) continue;
+                    boolean unrolled = be instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity find
+                            ? find.unsearchedBy(p.getUUID())   // a find rolls per player (docs/loot-finds.md)
+                            : be instanceof RandomizableContainerBlockEntity box && box.getLootTable() != null;
+                    if (!unrolled) continue;
                     BlockPos b = be.getBlockPos();
                     if (b.distSqr(at) > SENSE * SENSE || (best != null && b.distSqr(at) >= best.distSqr(at))) continue;
                     best = b;

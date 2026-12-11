@@ -35,7 +35,7 @@ class TongueTest {
 
     @Test
     void everyTongueLoadsAndItsKinExist() {
-        assertEquals(9, TONGUES.size());
+        assertEquals(15, TONGUES.size());
         for (Tongue t : TONGUES.values()) {
             for (String k : t.kin()) assertTrue(TONGUES.containsKey(k), t.id() + " is kin to no tongue: " + k);
             // a dead tongue (Urun) has no speakers left, only the tongues that grew from it
@@ -66,6 +66,36 @@ class TongueTest {
         assertEquals(urun.rank("oak") < 0.5, some.contains("oak"), "a word is known by the word of ours it stands for");
         assertEquals("Ruk", urun.heard("Ruk|oak", 0));
         assertEquals("Oak", urun.heard("Ruk|oak", 1), "a capital stays a capital");
+    }
+
+    @Test
+    void aLineFileUsesTheTonguesOwnWordsInItsOwnOrder() {
+        Tongue hedge = TONGUES.get("hedge");
+        String line = "~|bread ~|miller ~|have nap.";   // tools/conlang/tongue_lines.py: SOV, a negative particle
+        String word = hedge.word("bread");
+        assertEquals(Spelling.capitalise(word) + " " + hedge.word("miller") + " " + hedge.word("have") + " nap.", hedge.heard(line, 0),
+                "the coined word, the same one the line would have said aloud; a particle stays as written");
+        assertEquals("Bread miller have nap.", hedge.heard(line, 1));
+        assertEquals(hedge.word("oak") + "ip", hedge.heard("~ip|oak", 0).toLowerCase(java.util.Locale.ROOT), "an ending after the ~");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void everySpeciesButTheAdamiIsBornToATongue() throws IOException {
+        Map<String, Object> file = (Map<String, Object>) com.cybersicilian.exile.rules.judge.Json.parse(Files.readString(
+                Path.of("../../mods/exile-core/src/main/resources/data/exile_core/exile/characters/species.json")));
+        for (Object o : (List<Object>) file.get("species")) {
+            Map<String, Object> sp = (Map<String, Object>) o;
+            String id = (String) sp.get("id"), culture = (String) sp.get("culture");
+            boolean born = TONGUES.values().stream().anyMatch(t -> t.species().contains(id) || t.cultures().contains(culture));
+            assertEquals(!id.equals("human"), born, id + (born ? " should speak only the common tongue" : " is born to no tongue"));
+        }
+        for (Tongue t : TONGUES.values()) {
+            for (String sp : t.species()) {
+                assertTrue(((List<Object>) file.get("species")).stream().anyMatch(o -> sp.equals(((Map<String, Object>) o).get("id"))),
+                        t.id() + " names no species " + sp);
+            }
+        }
     }
 
     @Test

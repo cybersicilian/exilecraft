@@ -62,6 +62,7 @@ numbers are tested and tuned in one place.
 | **Cistern** | 0 | Stone and clay plaster | Rain on its open top, or on the roof of the room it stands in (the room scanner already measures that roof) | 4 mB per catchment block per minute of rain, times the biome's downfall | Wet and moderate land. In a desert it never rains, so it collects nothing; that is honest |
 | **Dew cairn** | 0 | Loose stone, piled (a single block) | Dew at dawn | Up to 250 mB a day, from the night's temperature drop times the air's humidity, with a floor so a desert still gives some | Deserts and badlands: cold nights make up for dry air |
 | **Well** | 0 dug, 1 windlass, 3 Create pump | A shaft to the water table; a windlass (wood and rope), then a mechanical pump | The aquifer under it | Recharge per day from the biome's downfall over the region (a river, oasis or swamp nearby raises it). Draw faster and the water table drops: the well runs dry until it recharges | Everywhere, but slow in a desert. Wells in one region share one aquifer, so friends overpumping one oasis all feel it |
+| **Spring House** | 1 | A formed frame: a Rain Cistern in a stone curb, a Create pipe spout, four posts and a roof | Ground water seeping up, never used up | 300 mB a minute times the outdoor humidity (x1.5 with water within 8, never under 10), plus its roof's rain; a quarter under freezing | Wet land, steadily. The first endless water (Ian, 2026-12-11), slow and set by the place |
 | **Endless well** | 7 | Oritech | Nowhere: infinite | | Already in the pack |
 
 A capture block shows its rate when you look at it (Jade): "dew 140 mB/day, 600 of 1,000 mB". Placing the item
@@ -114,6 +115,26 @@ A cistern and a Create fluid tank are both fluid handlers, so a pump, a pipe or 
    not yet in the finite-world table. Still to do: GameTests per biome, art (vanilla stone models stand in), the
    windlass/pump tiers for wells, a Create-fluid-tank-style placement ghost, and seeing it in a client.
 3. Ditch and olla, drawing from the stores in step 2.
+5. **Written, not compiled (2026-12-11): the Spring House.** Ian, 2026-12-11: "we also will need, of course, a passive
+   water generator building like in greg tech (this can break the act 7 rule), based on humidity, etc. (it should be a
+   multiblock)". GregTech's primitive water pump, done the pack's way, and the cistern folded in rather than doubled:
+   - **Frame** (`exile/multiblocks/spring_house.json`, any facing, any hammer): a Rain Cistern (the controller, part
+     `basin`) in a 3x3 curb of stone bricks, cobblestone, mud bricks or bricks (`curb`); a Create fluid pipe in the
+     front of the curb (`spout`, the control part and plate); four fence or log corner posts (`post`); a 3x3 slab or
+     stair roof (`roof`). The pipe is what puts it at **Act 1**, the act Create's pipes, pumps and tanks open.
+   - **Rate** (exile-rules `WaterCapture.springMbMinute`, `WaterCaptureTest`): 300 mB a minute times the outdoor
+     humidity (`RoomClimates.outdoor`: the biome's downfall, +0.2 in rain), x1.5 with water within 8, never under 10;
+     plus, while it rains, what its 9-block roof catches at the cistern's rate; below 0 °C (winter, through Serene
+     Seasons' temperature) a quarter seeps under the ice and the roof takes snow. Plains about 120 mB a minute, a
+     swamp 270, a river bank 400 and more, a desert 10. It draws on no aquifer: it never runs dry.
+   - **Out** (Core `world/capture/SpringHouse`): an 8,000 mB basin. Each 5 s pass the spout pours up to 250 mB into
+     the fluid handler in front of it (a Create tank, basin or pump); a pump or bucket may draw at the spout or basin.
+     Held or by the redstone rule, the spout shuts and the basin still fills. The plate and panel show the basin and
+     the seep; the spout's glance is the seep, ice when frozen. Unformed, the basin's water soaks away and the cistern
+     comes back with what it held.
+   - **Wired:** ledger row (`gear.csv`, act 1), the Fields tab's "The Spring House" node after the Tolling Ring
+     (progression map), a Ponder frame scene (`frame_spring_house`), `SpringHouseGameTest`. README rule 5 names the
+     exception. Still to do (#3318): compile and run the GameTest, a formed model, seeing it in a client.
 4. Drip line with fertigation, once soil N-P-K exists (#21).
 
 Art: every block drawn by vanilla's rules, not recoloured (the pack's block-art rule).

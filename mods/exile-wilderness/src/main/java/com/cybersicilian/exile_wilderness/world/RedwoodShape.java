@@ -372,7 +372,7 @@ public final class RedwoodShape {
             }
             set(base.above(chamberFloor + 1), Blocks.LANTERN.defaultBlockState(), false);
             BlockPos barrel = base.relative(door.getOpposite(), 1).relative(side.getOpposite(), 1).above(chamberFloor + 1);
-            set(barrel, Blocks.BARREL.defaultBlockState(), false);
+            set(barrel, com.cybersicilian.exile_core.world.rewrite.LootHolds.forLoot(Blocks.BARREL.defaultBlockState()), false);
             RandomizableContainer.setBlockEntityLootTable(level, rnd, barrel, CHAMBER_LOOT);
             // Heartwood: the dense core above the chamber.
             for (int y = hollowTop + 1; y < height * 0.75; y++) {
@@ -404,7 +404,7 @@ public final class RedwoodShape {
             BlockPos lantern = base.relative(side, 2).below(5);
             set(lantern, Blocks.LANTERN.defaultBlockState(), true);
             BlockPos barrel = base.relative(door, 2).below(5);
-            set(barrel, Blocks.BARREL.defaultBlockState(), true);
+            set(barrel, com.cybersicilian.exile_core.world.rewrite.LootHolds.forLoot(Blocks.BARREL.defaultBlockState()), true);
             RandomizableContainer.setBlockEntityLootTable(level, rnd, barrel, CELLAR_LOOT);
         }
 

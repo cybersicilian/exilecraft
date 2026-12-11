@@ -44,9 +44,12 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
     /**
      * A word already in the tongue, with the word of ours it stands for: {@code rukut|oak}. Written by a translator
      * that knows the tongue's grammar (tools/urun), so its order and endings are the tongue's own; an underscore is a
-     * space inside one name ({@code Dunla_Hosash|Sunken_Foundry}).
+     * space inside one name ({@code Dunla_Hosash|Sunken_Foundry}). A form that starts with {@code ~} is the tongue's own
+     * coined word for the gloss, with any letters after the {@code ~} as an ending ({@code ~|oak}, {@code ~im|oak}): the
+     * line files a tongue's grammar writes (tools/conlang/tongue_lines.py) use it, so a line read from one has the
+     * same words as the same line heard said.
      */
-    private static final Pattern GLOSSED = Pattern.compile("([\\p{L}_]+)\\|([\\p{L}\\p{N}_'’-]+)");
+    private static final Pattern GLOSSED = Pattern.compile("([\\p{L}_~]+)\\|([\\p{L}\\p{N}_'’-]+)");
     private static final int TRIES = 8;
     /** The commonest words hold the lowest ranks, below this; any other word's rank lies between it and 1. */
     static final double COMMON = 0.2;
@@ -144,6 +147,10 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
         while (m.find()) {
             if (m.start() > at) add(out, line.substring(at, m.start()).replace('_', ' '), Sense.PLAIN);
             String form = m.group(1).replace('_', ' '), ours = m.group(2).replace('_', ' ');
+            if (form.startsWith("~")) {
+                form = word(ours) + form.substring(1);
+                if (first(line, m.start())) form = Spelling.capitalise(form);
+            }
             double rank = rank(ours);
             if (rank < known + guess) {
                 String said = Character.isUpperCase(form.charAt(0)) ? Spelling.capitalise(ours) : ours;

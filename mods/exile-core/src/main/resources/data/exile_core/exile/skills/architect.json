@@ -92,5 +92,37 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:stone_bricks"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:stone_bricks",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:oak_planks",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:bricks",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ]
+  }
 }

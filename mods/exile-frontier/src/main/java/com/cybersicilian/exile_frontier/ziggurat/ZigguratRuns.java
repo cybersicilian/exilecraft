@@ -214,7 +214,9 @@ public final class ZigguratRuns {
         }
         egressLit(level, zg, floor, true);
         BlockPos chest = zg.rewardSpot(floor);
-        level.setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH));
+        level.setBlockAndUpdate(chest, com.cybersicilian.exile_core.world.rewrite.LootHolds.find(   // a find (docs/loot-finds.md)
+                Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH),
+                com.cybersicilian.exile_core.loot.find.FindBlock.Look.COFFER));
         RandomizableContainer.setBlockEntityLootTable(level, level.random, chest, loot(floor));
         zg.chests.add(chest.immutable());
         level.playSound(null, zg.egress(floor), SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0F, 1.2F);

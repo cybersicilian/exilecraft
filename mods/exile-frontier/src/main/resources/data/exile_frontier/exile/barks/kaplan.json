@@ -1,0 +1,14 @@
+{
+  "entity": "exile_frontier:kaplan",
+  "on": {
+    "below_75": [
+      "exile_frontier.bark.kaplan.below_75.1"
+    ],
+    "below_50": [
+      "exile_frontier.bark.kaplan.below_50.1"
+    ],
+    "below_25": [
+      "exile_frontier.bark.kaplan.below_25.1"
+    ]
+  }
+}

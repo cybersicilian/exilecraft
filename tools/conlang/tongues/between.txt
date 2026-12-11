@@ -1,0 +1,16 @@
+# name: Between-speech
+# The grammar of Between-speech (data/exile_core/exile/tongues/between.json) for its line files (tongue_lines.py). Backwards to us: the object, the verb, then the doer.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: OVSX
+# np: of owner N adj num det
+# adposition: post
+# case_on: phrase_end
+# verb_group: V cop mod
+# past: +vei
+# negative: +shi
+# question: xo start
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"vw": 2, "x": 2, "zh": 2, "v": 2, "y": 2, "s": 1, "th": 1, "w": 2, "q": 1}, "nuclei": {"e": 3, "ei": 2, "o": 2, "i": 2, "ia": 1, "u": 1}, "codas": {"v": 2, "sh": 2, "zh": 1, "l": 1, "x": 1}, "onset_chance": 0.8, "coda_chance": 0.35, "final_coda_chance": 0.5}
+[nouns]
+word = vwen

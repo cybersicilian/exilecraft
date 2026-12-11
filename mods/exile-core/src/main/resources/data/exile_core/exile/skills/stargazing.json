@@ -83,5 +83,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:spyglass"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:stone_brick_wall",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:spyglass"
+  }
 }

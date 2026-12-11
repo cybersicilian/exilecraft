@@ -88,5 +88,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:goat_horn"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "entity": [
+      {
+        "id": "minecraft:pillager",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:goat_horn"
+  }
 }

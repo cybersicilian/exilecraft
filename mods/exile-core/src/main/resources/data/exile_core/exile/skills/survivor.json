@@ -122,5 +122,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:campfire"
+    ],
+    "ground": "minecraft:coarse_dirt",
+    "show": [
+      {
+        "id": "minecraft:campfire",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:cooked_beef"
+  }
 }

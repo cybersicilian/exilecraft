@@ -1,0 +1,27 @@
+{
+  "_comment": "The Vigil's quartermaster (#3307): moves in once a character holds rank with the Vigil. Sells tapers, cipher books, bells, and Bogshade/Ghostveil/Bloomwrap/Ghost/Dread Tinkers prefabs, gated per buyer by CoreStandings.stock (legends/core_factions/vigil.json).",
+  "name": "Vigil Quartermaster",
+  "order": 98,
+  "arrival": {
+    "kind": "core_faction",
+    "flag": "vigil"
+  },
+  "room": "bedroom",
+  "goods": [],
+  "wares": [
+    { "item": "minecraft:candle", "count": 4, "copper": 12, "per_day": 4 },
+    { "item": "exile_tinkers:bogshade_boots", "count": 1, "copper": 240, "per_day": 1 },
+    { "item": "minecraft:writable_book", "count": 1, "copper": 30, "per_day": 2 },
+    { "item": "exile_tinkers:ghostveil", "count": 1, "copper": 420, "per_day": 1 },
+    { "item": "minecraft:bell", "count": 1, "copper": 80, "per_day": 1 },
+    { "item": "exile_tinkers:bloomwrap_hat", "count": 1, "copper": 440, "per_day": 1 },
+    { "item": "exile_tinkers:bloomwrap_robes", "count": 1, "copper": 580, "per_day": 1 },
+    { "item": "exile_tinkers:bloomwrap_leggings", "count": 1, "copper": 520, "per_day": 1 },
+    { "item": "exile_tinkers:bloomwrap_boots", "count": 1, "copper": 400, "per_day": 1 },
+    { "item": "exile_tinkers:ghost_sword", "count": 1, "copper": 840, "per_day": 1 },
+    { "item": "exile_tinkers:dread_sword", "count": 1, "copper": 920, "per_day": 1 }
+  ],
+  "likes": [
+    "bookbinder"
+  ]
+}

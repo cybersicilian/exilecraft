@@ -84,5 +84,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "celestech:implant_table"
+    ],
+    "ground": "minecraft:deepslate_bricks",
+    "show": [
+      {
+        "id": "celestech:implant_table",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:redstone"
+  }
 }

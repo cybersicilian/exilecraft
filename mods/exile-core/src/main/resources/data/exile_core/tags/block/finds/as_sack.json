@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:basket",
+    "exile_core:hide_sack",
+    {
+      "id": "supplementaries:sack",
+      "required": false
+    }
+  ]
+}

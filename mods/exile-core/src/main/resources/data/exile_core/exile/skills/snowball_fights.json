@@ -83,5 +83,32 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:snowball"
+    ],
+    "ground": "minecraft:snow_block",
+    "show": [
+      {
+        "id": "minecraft:snow_block",
+        "at": [
+          2,
+          1,
+          0
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:snow_golem",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:snowball"
+  }
 }

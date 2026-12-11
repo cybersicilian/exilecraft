@@ -83,5 +83,29 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:bone"
+    ],
+    "ground": "minecraft:grass_block",
+    "entity": [
+      {
+        "id": "minecraft:wolf",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:cat",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ]
+  }
 }

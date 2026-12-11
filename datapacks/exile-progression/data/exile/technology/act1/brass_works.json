@@ -1,0 +1,33 @@
+{
+  "_comment": "Act 1 capstone (brass_works, #3258): Act 1's Space Elevator batch: proves a steady brass kit line and unlocks automated building, contraptions and heavy crushing patterns. Written by gen_research.py from research.json.",
+  "prerequisites": [
+    "exile:act1/accessories",
+    "exile:act1/automata",
+    "exile:act1/create_core",
+    "exile:act1/create_power",
+    "exile:act1/decor",
+    "exile:act1/explosives",
+    "exile:act1/food",
+    "exile:act1/frameworks",
+    "exile:act1/gear",
+    "exile:act1/lockpicking",
+    "exile:act1/materials",
+    "exile:act1/pastimes",
+    "exile:act1/quark",
+    "exile:act1/vanilla",
+    "exile:act1/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 200,
+  "time": 5,
+  "unlocks": [
+    "create:cart_assembler",
+    "create:crushing_wheel",
+    "create:schematicannon"
+  ],
+  "order": 199
+}

@@ -83,5 +83,38 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:chest"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "minecraft:chest",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:chest",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:cobblestone"
+  }
 }

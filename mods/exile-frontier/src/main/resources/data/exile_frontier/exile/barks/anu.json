@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:anu",
+  "on": {
+    "below_65": [
+      "exile_frontier.bark.anu.below_65.1"
+    ],
+    "below_30": [
+      "exile_frontier.bark.anu.below_30.1"
+    ]
+  }
+}

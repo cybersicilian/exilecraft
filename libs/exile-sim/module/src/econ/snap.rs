@@ -79,6 +79,8 @@ pub struct Town {
     pub real_work: Vec<String>,
     /// Its buildings (Commons `Settlement.features`), for the kinds of link it may have (#2326).
     pub features: Vec<String>,
+    /// What its open rooms do in the database (`keep`, `yield`, `make`, `coin`, #3305); none from an older game.
+    pub room_verbs: Option<exile_sim_rules::econ::life::RoomVerbs>,
 }
 
 #[derive(Deserialize, Default)]

@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 8 endgame (#1145): its 17 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 8 endgame (#1145): its 16 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -9,14 +9,13 @@
       "item": "exile_core:star_kit"
     }
   ],
-  "count": 85,
+  "count": 84,
   "time": 40,
   "unlocks": [
     "draconicevolution:basic_crafting_injector",
     "draconicevolution:basic_io_crystal",
     "draconicevolution:basic_relay_crystal",
     "draconicevolution:basic_wireless_crystal",
-    "draconicevolution:crafting_core",
     "draconicevolution:crystal_binder",
     "draconicevolution:energy_core",
     "draconicevolution:energy_core_stabilizer",

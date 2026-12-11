@@ -119,7 +119,7 @@ public final class RaidLairs {
             place(level, at.offset(dx, 1, -3), Blocks.BROWN_WOOL.defaultBlockState());
             place(level, at.offset(dx, 1, -2), Blocks.BROWN_CARPET.defaultBlockState());
         }
-        place(level, at.offset(0, 0, -2), Blocks.BARREL.defaultBlockState());
+        place(level, at.offset(0, 0, -2), com.cybersicilian.exile_core.world.rewrite.LootHolds.forLoot(Blocks.BARREL.defaultBlockState())); // a find, not storage
     }
 
     private static void place(ServerLevel level, BlockPos p, net.minecraft.world.level.block.state.BlockState state) {

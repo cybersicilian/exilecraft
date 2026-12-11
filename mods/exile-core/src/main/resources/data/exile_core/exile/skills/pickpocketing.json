@@ -88,5 +88,31 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:bundle"
+    ],
+    "ground": "minecraft:oak_planks",
+    "entity": [
+      {
+        "id": "minecraft:villager",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "id": "minecraft:gold_nugget",
+        "at": [
+          2,
+          1,
+          3
+        ]
+      }
+    ]
+  }
 }

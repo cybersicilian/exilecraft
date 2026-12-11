@@ -82,5 +82,31 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:pink_tulip"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:pink_tulip",
+        "at": [
+          2,
+          1,
+          1
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:villager",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ]
+  }
 }

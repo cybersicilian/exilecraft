@@ -82,5 +82,32 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:slime_ball"
+    ],
+    "ground": "minecraft:deepslate_bricks",
+    "show": [
+      {
+        "id": "minecraft:cauldron",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:slime",
+        "at": [
+          2,
+          1,
+          3
+        ]
+      }
+    ],
+    "item": "minecraft:slime_ball"
+  }
 }

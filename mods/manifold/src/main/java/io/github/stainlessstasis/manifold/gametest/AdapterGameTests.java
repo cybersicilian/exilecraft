@@ -283,6 +283,87 @@ public final class AdapterGameTests {
                 .thenSucceed();
     }
 
+    /**
+     * A Create line feeding a lab (#3257, {@code -PwithCreate}): iron ingots from an engine container are pressed into
+     * iron sheets and fed into a lab; with the chunk unloaded and all Create blocks removed, the adapted line keeps
+     * advancing research at its loaded rate and stops once the container runs out of ingots.
+     */
+    @GameTest(template = "empty_5x6x5", batch = "manifold_lab_adapters", timeoutTicks = 4_000)
+    public static void aCreateKitLineIntoALabKeepsAdvancingResearchUnloadedUntilPlatesRunOut(GameTestHelper helper) {
+        BlockState motor = createBlock("creative_motor"), press = createBlock("mechanical_press"),
+                depot = createBlock("depot");
+        if (motor == null || press == null || depot == null) {
+            Manifold.LOGGER.info("Create is not loaded; the lab adapter GameTest is skipped (run with -PwithCreate)");
+            helper.succeed();
+            return;
+        }
+        ResourceLocation kit = ResourceLocation.fromNamespaceAndPath("create", "iron_sheet");
+        ResourceLocation tech = ResourceLocation.fromNamespaceAndPath("manifold", "test/lab_replay_" + System.nanoTime());
+        io.github.stainlessstasis.manifold.research.ManifoldTechnologies.define(tech,
+                new io.github.stainlessstasis.manifold.research.Technology(
+                        List.of(), List.of(new io.github.stainlessstasis.manifold.research.Technology.Kit(kit, 1)),
+                        10_000, 5, List.of(), 0));
+        ServerLevel level = helper.getLevel();
+        io.github.stainlessstasis.manifold.research.ManifoldResearch research =
+                io.github.stainlessstasis.manifold.research.ManifoldResearch.get(level.getServer());
+        research.enqueue(level.getServer(), tech);
+
+        FactoryNetwork network = FactoryNetwork.get(level);
+        helper.setBlock(OUTPUT, ManifoldBlocks.LAB.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
+        helper.setBlock(INPUT, engineContainer());
+        helper.setBlock(DEPOT, depot);
+        helper.setBlock(FEED_HOPPER, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.WEST));
+        helper.setBlock(DRAIN_HOPPER, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST));
+        helper.setBlock(PRESS, with(press, "facing", "north"));
+        helper.setBlock(MOTOR, with(motor, "facing", "south"));
+        List<GlobalPos> edges = List.of(at(level, helper.absolutePos(INPUT)), at(level, helper.absolutePos(OUTPUT)));
+        int[] units = new int[6]; // loaded start/end, replay start/end, dry start/end
+
+        helper.startSequence()
+                .thenIdle(2)
+                .thenExecute(() -> container(helper, INPUT).put(IRON_INGOT, 27 * 64))
+                .thenIdle(200) // press and lab warm up
+                .thenExecute(() -> units[0] = research.state().units(tech))
+                .thenIdle(MEASURE_TICKS)
+                .thenExecute(() -> {
+                    units[1] = research.state().units(tech);
+                    if (units[1] - units[0] <= 0) helper.fail("the Create kit line advanced no research while loaded");
+                    network.getAdapters().simulateUnload(edges); // freeze the measured rates
+                })
+                .thenIdle(1)
+                .thenExecute(() -> {
+                    for (BlockPos foreign : List.of(MOTOR, PRESS, DEPOT, FEED_HOPPER, DRAIN_HOPPER)) {
+                        helper.setBlock(foreign, Blocks.AIR.defaultBlockState());
+                    }
+                    units[2] = research.state().units(tech);
+                })
+                .thenIdle(MEASURE_TICKS)
+                .thenExecute(() -> {
+                    units[3] = research.state().units(tech);
+                    double loaded = (units[1] - units[0]) / (double) MEASURE_TICKS;
+                    double replayed = (units[3] - units[2]) / (double) MEASURE_TICKS;
+                    Manifold.LOGGER.info("[adapters] Create lab line: {} kits/tick loaded, {} kits/tick replayed", loaded, replayed);
+                    if (Math.abs(replayed - loaded) > 0.2 * loaded + 4.0 / MEASURE_TICKS) {
+                        helper.fail("replayed " + replayed + " kits/tick; the line showed " + loaded + " loaded");
+                    }
+                    // Leave 2 ingots in the input container and verify research stops once they run out.
+                    container(helper, INPUT).clear();
+                    container(helper, INPUT).put(IRON_INGOT, 2);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(container(helper, INPUT).countOf(IRON_INGOT) == 0, "input container still holds ingots"))
+                .thenExecute(() -> units[4] = research.state().units(tech))
+                .thenIdle(400)
+                .thenExecute(() -> {
+                    units[5] = research.state().units(tech);
+                    network.getAdapters().clearSimulatedUnload();
+                    research.dequeue(level.getServer(), tech);
+                    if (units[5] - units[4] > 1) {
+                        helper.fail("research kept advancing after input ingots ran out: +" + (units[5] - units[4]));
+                    }
+                })
+                .thenSucceed();
+    }
+
     private static ContainerTank tank(GameTestHelper helper, BlockPos relative) {
         ContainerTank tank = ((ContainerBlockEntity) helper.getBlockEntity(relative)).getFluidHandler();
         if (tank == null) throw new IllegalStateException("the container at " + relative + " has not loaded its tank");

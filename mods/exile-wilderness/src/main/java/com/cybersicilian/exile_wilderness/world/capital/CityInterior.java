@@ -59,7 +59,7 @@ final class CityInterior {
                 }
                 String table = f.loot() != null ? f.loot() : "chest".equals(f.role()) ? b.kind().loot() : null;
                 if (table != null) {
-                    s = LootHolds.forLoot(s); // loot only in what Lootr makes per-player
+                    s = LootHolds.forLoot(s); // loot only in a find (docs/loot-finds.md)
                 }
                 c.set(f.x(), y, f.z(), s);
                 if (table != null) {

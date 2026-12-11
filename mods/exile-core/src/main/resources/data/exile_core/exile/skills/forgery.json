@@ -83,5 +83,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:writable_book"
+    ],
+    "ground": "minecraft:oak_planks",
+    "show": [
+      {
+        "id": "minecraft:lectern",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:writable_book"
+  }
 }

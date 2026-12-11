@@ -51,11 +51,16 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
             off_season: r.off_season, surplus: r.surplus,
         })
     }).collect();
-    let mut places: Vec<Place> = towns.iter().enumerate().map(|(i, t)| Place {
-        town: Town { id: i as i32, people: t.population, treasury: t.treasury, stock: BTreeMap::new(),
-            makes: BTreeMap::new(), uses: BTreeMap::new(), month: Some(t.month).filter(|m| *m >= 0), swing: t.swing,
-            keeps: BTreeMap::new() },
-        people: vec![], spent: t.spent, alms: t.alms, wages: t.wages, tally: Default::default(),
+    let mut places: Vec<Place> = towns.iter().enumerate().map(|(i, t)| {
+        let room_verbs: life::RoomVerbs = t.room_verbs.as_deref()
+            .and_then(|s| serde_json::from_str(s).ok()).unwrap_or_default();
+        let spoil_factors = room_verbs.keep.clone();
+        Place {
+            town: Town { id: i as i32, people: t.population, treasury: t.treasury, stock: BTreeMap::new(),
+                makes: BTreeMap::new(), uses: BTreeMap::new(), month: Some(t.month).filter(|m| *m >= 0), swing: t.swing,
+                keeps: BTreeMap::new(), spoil_factors },
+            people: vec![], spent: t.spent, alms: t.alms, wages: t.wages, tally: Default::default(), room_verbs,
+        }
     }).collect();
     for m in &markets {
         let Some(&i) = index.get(&m.town) else { continue };

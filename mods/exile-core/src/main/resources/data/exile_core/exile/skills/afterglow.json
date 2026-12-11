@@ -82,5 +82,23 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "hbm:waste_drum"
+    ],
+    "ground": "minecraft:deepslate_bricks",
+    "show": [
+      {
+        "id": "hbm:waste_drum",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "hbm:nuclear_waste",
+    "smoke": true
+  }
 }

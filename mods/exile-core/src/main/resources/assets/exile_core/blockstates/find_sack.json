@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "exile_core:block/find_sack"
+    },
+    "facing=west": {
+      "model": "exile_core:block/find_sack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "exile_core:block/find_sack",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "exile_core:block/find_sack",
+      "y": 270
+    }
+  }
+}

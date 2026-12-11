@@ -82,5 +82,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:chiseled_stone_bricks"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:chiseled_stone_bricks",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:lectern",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:book"
+  }
 }

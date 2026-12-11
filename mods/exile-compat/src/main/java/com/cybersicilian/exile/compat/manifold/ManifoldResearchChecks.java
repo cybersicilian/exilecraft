@@ -58,4 +58,47 @@ final class ManifoldResearchChecks {
             });
         });
     }
+
+    static void ledgerQueuesResearchAndShowsUnitsRiseAsLabEatsKits(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        long tag = System.nanoTime();
+        ResourceLocation pre = ResourceLocation.fromNamespaceAndPath("exile_compat", "act1/ledger_pre_" + tag);
+        ResourceLocation tech = ResourceLocation.fromNamespaceAndPath("exile_compat", "act1/ledger_tech_" + tag);
+        ResourceLocation brass = BuiltInRegistries.ITEM.getKey(ResearchKits.BRASS.get());
+        ManifoldTechnologies.define(pre, new Technology(List.of(), List.of(new Technology.Kit(brass, 1)), 2, 5,
+                List.of(UNLOCK), 101));
+        ManifoldTechnologies.define(tech, new Technology(List.of(pre), List.of(new Technology.Kit(brass, 1)), 2, 5,
+                List.of(), 102));
+
+        helper.assertTrue(com.cybersicilian.exile_core.ledger.ResearchPage.service.enqueue(server, tech),
+                "Ledger service should queue the technology and its prerequisite");
+        com.cybersicilian.exile_core.ledger.ResearchPage synced =
+                com.cybersicilian.exile_core.ledger.ResearchPage.read(
+                        com.cybersicilian.exile_core.ledger.ResearchPage.service.read(server).tag());
+        helper.assertTrue(synced.head().equals(pre.toString()),
+                "prerequisite should be the active head, got " + synced.head());
+        helper.assertTrue(synced.queue().contains(pre.toString()) && synced.queue().contains(tech.toString()),
+                "both prerequisite and target should be queued");
+
+        BlockPos lab = new BlockPos(1, 1, 1);
+        helper.setBlock(lab, ManifoldBlocks.LAB.get());
+        helper.runAfterDelay(2, () -> {
+            IItemHandler edge = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(lab), null);
+            if (edge == null) {
+                helper.fail("the lab has no item edge");
+                return;
+            }
+            ItemStack left = edge.insertItem(0, new ItemStack(ResearchKits.BRASS.get(), 1), false);
+            helper.assertTrue(left.isEmpty(), "the lab should accept one brass kit");
+            helper.succeedWhen(() -> {
+                com.cybersicilian.exile_core.ledger.ResearchPage now =
+                        com.cybersicilian.exile_core.ledger.ResearchPage.read(
+                                com.cybersicilian.exile_core.ledger.ResearchPage.service.read(server).tag());
+                com.cybersicilian.exile_core.ledger.ResearchPage.Tech row = now.techs().stream()
+                        .filter(t -> t.id().equals(pre.toString())).findFirst().orElse(null);
+                helper.assertTrue(row != null && row.units() >= 1 && !row.done(),
+                        "synced Ledger ResearchPage should show 1/2 units after one brass kit, got " + row);
+            });
+        });
+    }
 }

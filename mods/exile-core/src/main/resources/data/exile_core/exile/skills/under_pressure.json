@@ -82,5 +82,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:conduit"
+    ],
+    "ground": "minecraft:water",
+    "show": [
+      {
+        "id": "minecraft:conduit",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:nautilus_shell"
+  }
 }

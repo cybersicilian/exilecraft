@@ -550,7 +550,7 @@ hash = "a41f88871a4881b5d08bb900e2a0825d12bce4c764a1f4f58426d1514276ae6a"
 
 [[files]]
 file = "config/lootr-common.toml"
-hash = "9ad85bc9bf0f99fd3714a8aadc3b52cd42bb21c85c001a7a35f5091618ff1603"
+hash = "9bc2394289c89c78e27b94a126bf0e86937bbcc089d7ca2697cdfdf36432fccd"
 
 [[files]]
 file = "config/magnumtorch-server.toml"

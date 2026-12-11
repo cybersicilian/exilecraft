@@ -1,0 +1,16 @@
+# name: Warren
+# The grammar of Warren (data/exile_core/exile/tongues/warren.json) for its line files (tongue_lines.py). Quick, verb first; every question opens with ik.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: VSOX
+# np: det num N adj owner of
+# adposition: pre
+# case_on: head
+# verb_group: mod cop V
+# past: tik+
+# negative: ski+
+# question: ik start
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"sk": 3, "kr": 2, "t": 2, "ts": 2, "y": 2, "k": 3, "p": 1, "r": 1, "gr": 1, "n": 1, "ch": 2}, "nuclei": {"i": 5, "a": 3, "e": 3, "u": 1, "ee": 1}, "codas": {"k": 3, "t": 2, "p": 1, "x": 1, "kt": 1, "rk": 1, "tch": 1}, "onset_chance": 0.95, "coda_chance": 0.35, "final_coda_chance": 0.7}
+[nouns]
+word = skin

@@ -24,8 +24,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.TripWireHookBlock;
 import net.minecraft.world.level.block.WallSignBlock;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
@@ -237,13 +235,17 @@ final class EinharsGrove {
             b.set(x0 + m - 1, floor + 2, z, Blocks.TRIPWIRE_HOOK.defaultBlockState()
                     .setValue(TripWireHookBlock.FACING, Direction.WEST));
         }
-        b.set(x0 + 1, floor + 1, z0 + m - 1, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.EAST));
-        if (level.getBlockEntity(new BlockPos(x0 + 1, floor + 1, z0 + m - 1)) instanceof ChestBlockEntity chest) {
-            chest.setItem(0, tally());
+        // A find, not a chest (docs/loot-finds.md): each player finds their own tally, books and sticks.
+        b.set(x0 + 1, floor + 1, z0 + m - 1, com.cybersicilian.exile_core.world.rewrite.LootHolds.find(
+                Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.EAST),
+                com.cybersicilian.exile_core.loot.find.FindBlock.Look.CRATE));
+        if (level.getBlockEntity(new BlockPos(x0 + 1, floor + 1, z0 + m - 1))
+                instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity chest) {
+            chest.setFixed(0, tally());
             for (int i = 0; i < LODGE_BOOKS.length; i++) {
-                chest.setItem(1 + i, book(LODGE_BOOKS[i][0], LODGE_BOOKS[i][1]));
+                chest.setFixed(1 + i, book(LODGE_BOOKS[i][0], LODGE_BOOKS[i][1]));
             }
-            chest.setItem(4, new ItemStack(Items.STICK, 6));
+            chest.setFixed(4, new ItemStack(Items.STICK, 6));
         }
         sign(x0 + 1, floor + 2, z0 + m - 1, Direction.NORTH, GroveLore.lines("key")); // Hodd's letters, over the chest
         sign(x0 + 2, floor + 2, z0 + m - 1, Direction.NORTH, GroveLore.lines("key_marks")); // and the marks a vowel leaves
@@ -284,9 +286,11 @@ final class EinharsGrove {
         }
         // The colliers' charm cut on a board on the stack, and their reckoning in a barrel beside it.
         sign(cx, floor + 1, cz + 4, Direction.SOUTH, GroveLore.lines("charm"));
-        b.set(cx - 2, floor + 1, cz + 3, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
-        if (level.getBlockEntity(new BlockPos(cx - 2, floor + 1, cz + 3)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, book(RECKONING, "The Colliers' Reckoning"));
+        b.set(cx - 2, floor + 1, cz + 3, com.cybersicilian.exile_core.world.rewrite.LootHolds.forLoot(
+                Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP))); // a find (docs/loot-finds.md)
+        if (level.getBlockEntity(new BlockPos(cx - 2, floor + 1, cz + 3))
+                instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity barrel) {
+            barrel.setFixed(0, book(RECKONING, "The Colliers' Reckoning"));
         }
         return true;
     }

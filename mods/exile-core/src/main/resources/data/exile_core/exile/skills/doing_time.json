@@ -91,5 +91,27 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:iron_bars"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "minecraft:iron_bars",
+        "from": [
+          1,
+          1,
+          2
+        ],
+        "to": [
+          3,
+          2,
+          2
+        ]
+      }
+    ],
+    "item": "exile_core:lockpick"
+  }
 }

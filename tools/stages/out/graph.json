@@ -7197,6 +7197,38 @@
    ]
   },
   {
+   "id": "exile_core:fields/spring_house",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "spring_house",
+   "act": 1,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Spring House",
+   "description": "Sink a rain cistern in a stone curb with a pipe for a spout, raise four posts and a roof over it, and strike it with a hammer. Ground water seeps up into it without end, faster where the land is wet.",
+   "pillar": "",
+   "criteria": [
+    "Form a Spring House"
+   ],
+   "parent": "exile_core:fields/sow",
+   "after": [
+    "exile_frontier:tolling_ring/root"
+   ],
+   "stage": "/function exile_stage:fields/spring_house",
+   "commands": [
+    "# The Spring House (exile_core:fields/spring_house), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s until exile_core:fields/sow",
+    "advancement grant @s until exile_frontier:tolling_ring/root",
+    "exile trial skill all 5",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Spring House\"}]"
+   ]
+  },
+  {
    "id": "exile_core:fields/rich_soil",
    "tab": "fields",
    "tabTitle": "The Fields",

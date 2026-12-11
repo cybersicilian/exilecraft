@@ -4,3 +4,9 @@
 [conversion]
 	convert_elytras_to_chests = true
 	convert_elytras_to_item_frames = false
+
+# Exile (docs/loot-finds.md, Ian 2026-12-11: nothing a structure places is storage): structures' containers are Exile
+# Core's finds; what still reaches Lootr (code-built pieces, trapped chests kept for their traps, chest minecarts) can't
+# be broken, and its block tables drop only rubble (datapacks/exile-progression/data/lootr/loot_table/blocks).
+[breaking]
+	disable_break = true

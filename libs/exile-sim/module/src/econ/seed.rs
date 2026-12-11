@@ -35,6 +35,7 @@ pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
             treasury: t.treasury, mood: t.mood, dimension: t.dimension.clone(), x: t.x, z: t.z, purses: t.purses,
             wages: t.wages, spent: t.spent, alms: t.alms, month: t.month.unwrap_or(UNKNOWN_MONTH), swing: t.swing.unwrap_or(1.0),
             features: serde_json::to_string(&t.features).ok(),
+            room_verbs: t.room_verbs.as_ref().filter(|v| !v.is_empty()).and_then(|v| serde_json::to_string(v).ok()),
         };
         match old_towns.get(&t.id) {
             Some(o) => {

@@ -56,11 +56,13 @@ def kit_recipe(kit, transitional):
     }
 
 
-def ledger_items(spec):
+def ledger_items(spec, reserved=None):
     """{(act, group): [item ids]} for the items the technologies teach: a ledger family, or the act's small families
-    together under spec["small"]."""
+    together under spec["small"]. Items reserved for an act's capstone stay out of the regular family tech."""
     stations, changes, exclude = set(spec["stations"]), set(spec["changes"]), set(spec["exclude"])
+    reserved = reserved or {}
     found = {}
+    all_by_act = {}
     for path in sorted(glob.glob(os.path.join(LEDGER, "*.csv"))):
         family = os.path.basename(path)[:-4]
         with open(path, newline="") as f:
@@ -69,12 +71,15 @@ def ledger_items(spec):
                 if (row.get("station") in stations and row.get("change") in changes and act.isdigit()
                         and 1 <= int(act) <= 9 and row.get("kind") in ("item", "block") and ID.match(row["item"])
                         and row["item"] not in exclude):
-                    found.setdefault((int(act), family), set()).add(row["item"])
+                    a = int(act)
+                    all_by_act.setdefault(a, set()).add(row["item"])
+                    if row["item"] not in reserved.get(a, ()):
+                        found.setdefault((a, family), set()).add(row["item"])
     grouped = {}
     for (act, family), items in found.items():
         key = (act, family if len(items) >= spec["min_items"] else spec["small"])
         grouped.setdefault(key, set()).update(items)
-    return {k: sorted(v) for k, v in grouped.items()}
+    return {k: sorted(v) for k, v in grouped.items()}, all_by_act
 
 
 def kit_for(act, kits):
@@ -83,15 +88,20 @@ def kit_for(act, kits):
     return kits[acts[-1]], (kits[acts[-2]] if len(acts) > 1 else None)
 
 
-def technologies(spec, kits):
+def technologies(spec, kits, capstones):
     ns, cost = spec["namespace"], spec["count"]
-    items = ledger_items(spec)
+    reserved = {c["act"]: set(c["unlocks"]) for c in capstones}
+    items, all_by_act = ledger_items(spec, reserved)
     families = sorted({f for _, f in items})
     out = {}
+    by_act = {}
+    problems = []
     for (act, family), unlocks in sorted(items.items()):
         name = family.replace("-", "_")
         kit, before = kit_for(act, kits)
         previous = [a for (a, f) in items if f == family and a < act]
+        tech_id = f"{ns}:act{act}/{name}"
+        by_act.setdefault(act, []).append(tech_id)
         tech = {
             "_comment": f"Act {act} {family} (#1145): its {len(unlocks)} items worked at the bench become patterns "
                         "every machine may run. Written by gen_research.py from the ledger.",
@@ -103,7 +113,24 @@ def technologies(spec, kits):
             "order": act * 100 + families.index(family),
         }
         out[os.path.join(DATA, ns, "technology", f"act{act}", name + ".json")] = tech
-    return out
+    for cap in sorted(capstones, key=lambda c: c["act"]):
+        act = cap["act"]
+        name = cap["name"].replace("-", "_")
+        kit, before = kit_for(act, kits)
+        missing = sorted(set(cap["unlocks"]) - all_by_act.get(act, set()))
+        if missing:
+            problems.append(f"capstone act{act}/{name} names unlocks not in Act {act} ledger bench items: {missing}")
+        tech = {
+            "_comment": f"Act {act} capstone ({name}, #3258): {cap['why']} Written by gen_research.py from research.json.",
+            "prerequisites": sorted(by_act.get(act, [])),
+            "ingredients": [{"item": kit}] + ([{"item": before}] if before else []),
+            "count": cap["count"],
+            "time": spec["time_per_act"] * act,
+            "unlocks": sorted(cap["unlocks"]),
+            "order": act * 100 + 99,
+        }
+        out[os.path.join(DATA, ns, "technology", f"act{act}", name + ".json")] = tech
+    return out, problems
 
 
 def check_java(kits):
@@ -118,10 +145,11 @@ def main(check):
     kits = {k["act"]: k["item"] for k in spec["kits"]}
     files = {os.path.join(DATA, "exile_core/recipe/research", k["item"].split(":")[1] + ".json"):
              kit_recipe(k, spec["transitional"]) for k in spec["kits"]}
-    files.update(technologies(spec["technologies"], kits))
+    tech_files, tech_problems = technologies(spec["technologies"], kits, spec.get("capstones", []))
+    files.update(tech_files)
     owned = set(glob.glob(os.path.join(DATA, "exile_core/recipe/research/*.json")))
     owned |= set(glob.glob(os.path.join(DATA, spec["technologies"]["namespace"], "technology/act*/*.json")))
-    problems = check_java(kits)
+    problems = check_java(kits) + tech_problems
     for path, body in files.items():
         text = json.dumps(body, indent=2) + "\n"
         if check:

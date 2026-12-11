@@ -1,0 +1,17 @@
+# name: Rootsong
+# The grammar of Rootsong (data/exile_core/exile/tongues/rootsong.json) for its line files (tongue_lines.py). Slow and verb-first, the object before the doer; the past is a long 'was' before the verb.
+# The game coins every word itself (Tongue.word); the words below only seed the translator, so add grammar here, not words.
+# order: VOSX
+# np: det num N adj owner of
+# adposition: pre
+# case_on: head
+# verb_group: mod cop V
+# past: aelen+
+# future: sae+
+# negative: nae+
+# question: ae start
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# sounds: {"onsets": {"r": 3, "l": 3, "s": 2, "v": 2, "y": 2, "th": 2, "m": 1, "n": 2, "w": 1}, "nuclei": {"a": 3, "e": 3, "ae": 2, "io": 1, "ea": 1, "o": 2, "y": 1}, "codas": {"l": 3, "n": 2, "r": 2, "th": 1, "s": 1}, "onset_chance": 0.7, "coda_chance": 0.35, "final_coda_chance": 0.5}
+[nouns]
+word = ran

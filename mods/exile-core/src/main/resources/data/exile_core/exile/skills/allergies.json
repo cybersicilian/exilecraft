@@ -88,5 +88,39 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:dandelion"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:dandelion",
+        "at": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:poppy",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:bee",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  }
 }

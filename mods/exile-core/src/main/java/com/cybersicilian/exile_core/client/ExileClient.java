@@ -48,6 +48,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.bestiary.client.TaxonTooltips.init(modBus);
         com.cybersicilian.exile_core.ui.client.SketchFrame.init(modBus);
         com.cybersicilian.exile_core.ui.client.IconLine.init(modBus);
+        com.cybersicilian.exile_core.tongue.client.TongueLines.init(modBus);   // tongues' own line files
         com.cybersicilian.exile_core.process.client.Processes.init(modBus);   // the process registry: cards, tooltips, Ledger
         com.cybersicilian.exile_core.ui.client.BuffTray.init();
         com.cybersicilian.exile_core.ui.client.ConnectCancel.init();
@@ -69,6 +70,8 @@ public final class ExileClient {
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> e.register(
                 com.cybersicilian.exile_core.vehicle.HoldMenu.TYPE.get(), com.cybersicilian.exile_core.vehicle.client.HoldScreen::new));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> e.register(
+                com.cybersicilian.exile_core.loot.find.Finds.MENU.get(), net.minecraft.client.gui.screens.inventory.ContainerScreen::new));
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
         }

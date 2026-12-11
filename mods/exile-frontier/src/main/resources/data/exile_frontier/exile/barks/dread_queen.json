@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:dread_queen",
+  "on": {
+    "below_65": [
+      "exile_frontier.bark.dread_queen.below_65.1"
+    ],
+    "below_30": [
+      "exile_frontier.bark.dread_queen.below_30.1"
+    ]
+  }
+}

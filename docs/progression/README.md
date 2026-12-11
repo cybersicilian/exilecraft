@@ -159,6 +159,9 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    or Hardmode, or are cut. Liquid Resonance is harvested by the Experience Lantern and made from Resonance Berries at
    Act 3 (Ian, 2026-12-05: "this is actually one form of 'infinite' I'm fine with ahead of act 7"; #2387); the exception is
    for the fluid only, so the drops of a kill room still wait for Act 7 ([DESIGN-CALLS](DESIGN-CALLS.md#liquid-resonance-is-harvested-and-made-2026-12-05-ian)).
+   Water has one more exception: the Spring House (Act 1), a formed cistern that seeps ground water without end at a
+   rate set by the place's humidity (Ian, 2026-12-11: "a passive water generator building like in greg tech (this can
+   break the act 7 rule)"; [DESIGN-CALLS](DESIGN-CALLS.md#the-spring-house-endless-water-at-act-1-2026-12-11-ian)).
 6. **No vanilla gear.** Tools, weapons and armor are Tinkers with Apotheosis, or **prefabs and legendaries** (Ian,
    2026-11-30): another mod's gear with a verb no free Tinkers build has. A prefab is still a Tinkers item. It has a
    fixed design, its set's gimmick as a trait, fewer modifier slots, and often the source mod's model. It is built

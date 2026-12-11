@@ -12535,3 +12535,92 @@ Defaults taken by the invasions lane (`docs/systems/invasions.md`) where the rec
    turret card, fed from the ammo stores by haulers. Superb Warfare's towers stay the heavy, FE- or hand-loaded layer
    that reads no ammo store (warfare.md, Known limits). Leaned by: warfare call 2 and hbm-port.md's own "turrets other
    than the CIWS: cut".
+## Core faction rank powers (2026-12-11, #3306, agent defaults)
+
+- **One check: `CoreFactionHooks.has(player, power)`.** Reads `CoreStandingData.get(server).rules().rank(character, f)`
+  over ranks `1..held`, so every power lapses automatically if standing falls below its rank's threshold and returns
+  when standing recovers.
+- **Crown:** `tolls_waived` (1) zeroes tolls in `TollGate.pass` and exempts tolled bypasses in `TollDodge.dodged`;
+  `road_warden` (2) waives toll-post contraband searches in `TollGate.search`; `champion` (3) doubles townsperson
+  regard when closing a town's reeve ask (`ReeveHooks.hand`); `council_chancellor` (4) lifts even a `SHUT` toll boom
+  on royal writ (`TollGate.pass`).
+- **Starwatch:** `great_glass` (1) doubles story/archive reach in `RealmRumours.story` (and will unlock the Great
+  Glass doors once Aelaris stands); `envoy` (2) doubles diplomatic gift standing with open peoples in
+  `FactionHooks.onInteract`; `rumour_letters` (3) delivers unheard realm news daily by sealed `Words.letter`
+  (`RealmRumours.mail`) and pins its place; `provost_voice` (4) removes the reach cap on Starwatch dispatches and
+  falls back to archive stories.
+- **Hollowed:** `bands_spare` (1) gates `CoreFactionHooks.sworn` so killing kin below standing 0 ends the bands'
+  truce until standing recovers; `ride_with_band` (2) rallies nearby Hollowed mobs within 24 blocks onto any
+  non-Hollowed, non-player mob the Raider fights (`CoreFactionHooks.onDamage`); `command_squads` (3) lets a Captain
+  sneak-use an empty hand on a Hollowed fighter to enlist it into Exile Command squads (`CoreFactionHooks.enlistBand`)
+  without needing an allied town; `warlord_hand` (4) musters all nearby un-enlisted Hollowed fighters within 16 blocks
+  at once.
+- **Vigil:** `cells_open` (1) opens hidden mark visibility (`CoreFactionHooks.seesMark`, ready for `#2119` cells) and
+  prioritizes figure/site secrets in `RealmRumours.story`; `cell_letters` (2) delivers daily sealed Vigil cell
+  dispatches (`RealmRumours.mailCell`); `ringer_books` (3) delivers daily sealed copies of unheard `story.page`
+  records (`RealmRumours.mailRingerBook`, ready to include Maserrinth's books `#1964`); `ringer` (4) removes the reach
+  cap on Vigil cell dispatches.
+
+## Core faction quartermasters and per-buyer shop gate (2026-12-11, #3307, agent defaults)
+
+- **One shop, per-buyer ware gate.** `TownShop.hideWareWhen(WareGate)` filters specialist wares per buyer without
+  adding a second shop. `CoreFactionHooks` hooks it for `exile_legends:<id>_quartermaster` specialists against
+  `CoreStandings.stock(character, faction)`, hiding rank-gated wares from buyerless stalls (`customer == null`) and
+  from buyers whose held rank is too low.
+- **Arrival kind `core_faction`.** Each quartermaster moves into a town once any character holds rank 1+ with that
+  faction (`SpecialistArrivals.registerKind("core_faction", ...)`).
+- **Existing Tinkers prefabs (Rule 1).** Rather than duplicate armor sets, each core faction's `stock` maps its four
+  ranks onto existing `exile_tinkers` Tinkers prefabs plus faction non-gear supplies (Crown: banners, lanterns,
+  Warrior/Heavy/Divine; Starwatch: spyglasses, clocks, Robe/Moonweave/Silkweave; Hollowed: black banners, bells,
+  Bone/Athame/Wither/Duskrend/Shattercry; Vigil: candles, cipher books, bells, Bogshade/Ghostveil/Bloomwrap/Ghost/Dread).
+
+## Hollowed oath ways, Hollow Spire sigil hall, and order-line title adapter (2026-12-11, #3308, agent defaults)
+
+- **All three Hollowed oath ways in `CoreFactionHooks.way`.** `KINSHIP` (empty-hand sneak-use while Illager-kin),
+  `DEFECTOR` (empty-hand sneak-use with an `exile_frontier:hollowed_defector` townsperson within 16 blocks), and
+  `BARGAIN` (handing an evoker a totem of undying).
+- **Hollow Spire place check.** Whenever `exile_wilderness:capital_hollowed` is registered and the world generates
+  structures (`spireRequired`), `BARGAIN` requires standing inside `capital_hollowed` within 12 blocks of the Hollow
+  Spire's chiseled polished blackstone sigil and polished blackstone bricks (`atHollowSpire`). In flat GameTest worlds
+  without Exile Wilderness, `spireRequired` is false so existing tests keep running while the `#3308` test exercises
+  `way(..., requireSpire = true)` directly.
+- **In-game order-line adapter (`OrderLineAdapter`).** Loads `legends/orders/*.json` via `OrderBeats.parse`;
+  `completeBeat` and `applyRewards` forward titled beats to `CoreFactionHooks.title`, apply standing gifts and
+  cross-faction ending shifts to `CoreStandingData`, and mark each completed beat per character so it awards once.
+
+## The Spring House: endless water at Act 1 (2026-12-11, Ian)
+
+Ian: "we also will need, of course, a passive water generator building like in greg tech (this can break the act 7
+rule), based on humidity, etc. (it should be a multiblock)". Agent defaults for the rest (#475 step 5, #3318):
+
+- **One building, the cistern folded in.** The pack already had a Rain Cistern, Dew Cairn and Well (#475 step 2). The
+  Spring House is the cistern formed into a roofed stone house, not a fourth catcher: the cistern is its basin, and
+  alone it still only catches rain. The well keeps the fast, finite draw on a shared aquifer; the cairn keeps deserts.
+- **Act 1.** Its spout is a Create fluid pipe, so it opens with Create's pipes, pumps and tanks. The rest is Act 0
+  stock (stone curb, fence posts, slab roof), struck with any hammer.
+- **Rate set by the place, no upgrades.** 300 mB a minute times the outdoor humidity, x1.5 with water within 8, never
+  under 10; plus the roof's rain; a quarter under freezing (seasons through the outdoor temperature). Plains about
+  120, swamp 270, a river bank 400+, desert 10. An 8,000 mB basin. No speed upgrades (verbs, not numbers): to get more
+  water, build more houses or build where it is wet.
+- **Endless, by exception.** It draws on no aquifer, so README rule 5 now names it beside Liquid Resonance.
+
+## Dialogue script and starting tongues (2026-12-11, #3320, #3321, agent defaults)
+
+Ian asked for different starting languages per species and a dialogue script for the core moments (docs/dialogue,
+docs/languages.md). Defaults applied; each is easy to change in data:
+
+- **The Adami speak only the common tongue.** Their verb is one more trait point; every other species has a second
+  tongue (six new ones, grouped by home: hedgerow, grown, coast, marsh, under, hill). Alternative: give the Adami a
+  regional tongue too.
+- **Ankhari read Urun** (dead from before the Fall), and **Ignari, Ifriti, Infernari and Draconi speak Cinderspeech**
+  beside their culture's tongue.
+- **Machines don't talk.** Ring, Engine, Keeper, Regent, Orrery, Warden, Wither, Dragon and the war engines have no
+  lines; the Caretaker's "What is still out there?" points to the next rung standing, once per act. Only thinking bosses
+  bark (Archon, Kaplan, Anu, the Dread Lich and Queen, Vohr Ym Terat), and only tells.
+- **Kaplan speaks.** His plan says nothing explains his story; his barks only call his phases (stokers, the hall's
+  fire, the bare fire). Cut them if he should be silent.
+- **Town milestones are said aloud** by the townsperson nearest the hall, with the next tier's needs in plain words
+  (fifteen folk, a mill, a smithy). Alternative: keep figures for the Ledger only.
+- **Line files keep the tongue's grammar but lose some English nuance** (the translator drops a few small words);
+  a fluent or native listener always hears the original line.
+

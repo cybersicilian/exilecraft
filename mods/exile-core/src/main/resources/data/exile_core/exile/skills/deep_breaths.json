@@ -82,5 +82,22 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:campfire"
+    ],
+    "ground": "minecraft:sand",
+    "show": [
+      {
+        "id": "minecraft:campfire",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "smoke": true
+  }
 }

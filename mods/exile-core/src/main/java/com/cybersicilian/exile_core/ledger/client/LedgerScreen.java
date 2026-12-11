@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.ledger.ChartPage;
 import com.cybersicilian.exile_core.ledger.FishingPage;
 import com.cybersicilian.exile_core.ledger.HistoryPage;
 import com.cybersicilian.exile_core.ledger.RealmPage;
+import com.cybersicilian.exile_core.ledger.ResearchPage;
 import com.cybersicilian.exile_core.ledger.TonguesPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
@@ -96,7 +97,7 @@ public final class LedgerScreen extends Screen {
         SKILLS(Chapter.SKILLS), FORMS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD), ADDED_WORLD(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE), ADDED_NATURE(Chapter.NATURE),
-        PROCESSES(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT), MARKS(Chapter.CRAFT),
+        PROCESSES(Chapter.CRAFT), RESEARCH(Chapter.CRAFT), CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT), MARKS(Chapter.CRAFT),
         SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
         CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS), EXTRAS(Chapter.SETTINGS), GAME(Chapter.SETTINGS);
 
@@ -136,6 +137,7 @@ public final class LedgerScreen extends Screen {
     private final LibraryPage libraryPage = new LibraryPage();
     private final BrewsPage brewsPage = new BrewsPage();
     private final ProcessesPage processesPage = new ProcessesPage();
+    private final ResearchSpread researchSpread = new ResearchSpread();
     private final MarksPage marksPage = new MarksPage();
     private final AdvancementsPage advancementsPage = new AdvancementsPage();
     private final WorksPage worksPage = new WorksPage();
@@ -341,6 +343,7 @@ public final class LedgerScreen extends Screen {
             case CATALOGUE, RECIPES, PLAN -> things().draw(c);
             case BREWS -> brewsPage.draw(g, font, lx, rx, top, bottom, this::hot, this::send);
             case PROCESSES -> processesPage.draw(c);
+            case RESEARCH -> researchSpread.draw(c);
             case MARKS -> marksPage.draw(c);
             case CHART -> chartSpread.draw(g, font, lx, rx, top, bottom, this::hot);
             case HISTORY -> historySpread.draw(c);
@@ -428,6 +431,7 @@ public final class LedgerScreen extends Screen {
             case REALM -> RealmPage.latest.any();
             case BREWS -> !RememberedBrews.latest.all().isEmpty();
             case WORKS -> WorksPage.any();
+            case RESEARCH -> ResearchPage.latest.any();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
             case ADDED_NATURE, ADDED_WORLD -> LedgerPages.shown(s);
             default -> true;
@@ -489,6 +493,7 @@ public final class LedgerScreen extends Screen {
             case CATALOGUE -> CataloguePage.search();
             case BREWS -> brewsPage.search;
             case PROCESSES -> processesPage.search;
+            case RESEARCH -> researchSpread.search;
             case HISTORY -> historySpread.search;
             case WORKS -> worksPage.search;
             case HOME -> HomePage.SEARCH;

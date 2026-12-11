@@ -122,6 +122,7 @@ public final class Cue {
         com.cybersicilian.exile_core.ask.Tracker.listen();
         Tells.listen();
         Dialogues.init();
+        Barks.init();   // what speaking foes say at a fight's moments (docs/dialogue)
     }
 
     // ---- Words that belong to the world (see Words) ----------------------------------------------------------

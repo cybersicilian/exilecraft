@@ -16,6 +16,7 @@ fn town(id: i32, treasury: i64, stock: &[(&str, f64)]) -> Town {
     Town {
         id, people: 1, treasury, stock: stock.iter().map(|(g, u)| (g.to_string(), *u)).collect(),
         makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0, keeps: BTreeMap::new(),
+        spoil_factors: BTreeMap::new(),
     }
 }
 
@@ -33,7 +34,7 @@ fn world(places: Vec<Place>) -> World {
 }
 
 fn place(town: Town, people: Vec<Person>) -> Place {
-    Place { town, people, spent: 0, alms: 0, wages: 0, tally: Default::default() }
+    Place { town, people, spent: 0, alms: 0, wages: 0, tally: Default::default(), room_verbs: Default::default() }
 }
 
 #[test]
@@ -258,3 +259,67 @@ fn winter_slows_a_road_and_a_frozen_river_sends_nothing() {
     winter(&mut pass);
     assert!(advance(&mut pass, SLICE).sent.is_empty(), "the pass is snowed in");
 }
+
+#[test]
+fn a_granary_keeps_grain_longer_in_the_database() {
+    let mut bare = world(vec![place(town(0, 0, &[("grain", 100.0)]), vec![person("f", "farmer", 0)])]);
+    bare.goods[0].spoil = 0.2;
+    let mut granary = bare.clone();
+    granary.places[0].room_verbs.keep.insert("grain".into(), 0.25);
+    advance(&mut bare, 5 * DAY_TICKS);
+    advance(&mut granary, 5 * DAY_TICKS);
+    assert!(
+        granary.places[0].town.stock("grain") > bare.places[0].town.stock("grain") + 30.0,
+        "granary keeps grain longer: {} vs {}",
+        granary.places[0].town.stock("grain"),
+        bare.places[0].town.stock("grain"),
+    );
+}
+
+#[test]
+fn room_verbs_apply_yield_make_and_coin_from_snapshot_json() {
+    let json = r#"{
+        "keep": { "grain": 0.25, "*": 0.01 },
+        "yield": { "farmer": 1.5 },
+        "make": [
+            { "trade": "miner", "good": "gems", "rooms": 1, "amount": 0.05, "from": { "ore": 1.0 } }
+        ],
+        "coin": 12
+    }"#;
+    let verbs: RoomVerbs = serde_json::from_str(json).expect("roomVerbs json");
+    assert_eq!(verbs.spoil_factor("grain"), KEEP_FLOOR, "wildcard floored at KEEP_FLOOR");
+    assert_eq!(verbs.yield_factor("farmer"), 1.5);
+    assert_eq!(verbs.coin, 12);
+
+    let mut plain = world(vec![place(town(0, 0, &[("ore", 10.0)]), vec![person("f", "farmer", 0)])]);
+    let mut boosted = world(vec![place(
+        town(0, 0, &[("ore", 10.0)]),
+        vec![person("f", "farmer", 0), person("m1", "miner", 0), person("m2", "miner", 0), person("m3", "miner", 0)],
+    )]);
+    boosted.goods.push(good("ore", 5, Kind::Need, false));
+    boosted.goods.push(good("gems", 40, Kind::Want, false));
+    boosted.places[0].room_verbs = verbs;
+
+    advance(&mut plain, DAY_TICKS);
+    advance(&mut boosted, DAY_TICKS);
+
+    let base_made = plain.places[0].people[0].made;
+    let boosted_made = boosted.places[0].people[0].made;
+    assert!(
+        (boosted_made - base_made * 1.5).abs() < 1e-6,
+        "yield 1.5 scales farmer output: {boosted_made} vs {base_made}",
+    );
+    assert!(
+        (boosted.places[0].town.stock("gems") - 0.1).abs() < 1e-9,
+        "one stamp mill seats two of the three miners (2 * 0.05 = 0.1 gems)",
+    );
+    assert!(
+        (boosted.places[0].town.stock("ore") - 9.9).abs() < 1e-9,
+        "crushed from the town's ore",
+    );
+    assert!(
+        boosted.places[0].town.treasury + boosted.places[0].people.iter().map(|p| p.purse).sum::<i64>() == 12,
+        "coin pays 12 copper into the treasury at dawn (some may pay wages later)",
+    );
+}
+

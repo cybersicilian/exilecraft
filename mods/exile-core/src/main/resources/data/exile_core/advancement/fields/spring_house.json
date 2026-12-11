@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:fields/sow",
+  "display": {
+    "icon": {
+      "id": "exile_core:rain_cistern"
+    },
+    "title": {
+      "translate": "exile_core.adv.fields.spring_house"
+    },
+    "description": {
+      "translate": "exile_core.adv.fields.spring_house.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:formed",
+        "match": "exile_core:spring_house",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

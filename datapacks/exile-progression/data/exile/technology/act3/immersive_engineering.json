@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 3 immersive-engineering (#1145): its 32 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 3 immersive-engineering (#1145): its 31 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -12,7 +12,6 @@
   "count": 38,
   "time": 15,
   "unlocks": [
-    "immersiveengineering:breaker_switch",
     "immersiveengineering:coil_lv",
     "immersiveengineering:connector_lv",
     "immersiveengineering:connector_lv_relay",

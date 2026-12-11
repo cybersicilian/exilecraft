@@ -21,8 +21,8 @@ final class Guide implements Verb {
         if (!refusals.isEmpty()) {
             SettlementData.Refusal r = refusals.get(0);
             String town = data.town(r.town()).map(t -> t.settlement.name).orElse("Town");
-            return Component.translatable("exile_commons.verb.guide.step", Component.literal(town + " — service"),
-                    Component.translatable("exile_commons.refusal.waiting_for", RefusalNotes.waitingFor(c.player().server, r)));
+            return Component.translatable("exile_commons.verb.guide.step", Component.literal(town),
+                    RefusalNotes.line(c.player().server, Characters.id(c.player()), r));
         }
         return Progress.next(c.player()).map(next -> {
             if (!next.icon().isEmpty()) Cue.show(c.player(), c.entity().blockPosition().above(2), next.icon().copy());

@@ -60,7 +60,8 @@ public final class Ledger {
     /** DRAFT's arg is the kept cards' keys joined by commas. */
     /** HISTORY_YEARS's arg is "from,to" (the chosen years of the History page) or "" for every year (#1726). */
     /** BREW_*'s arg is a remembered brew's key (#1220, the Alchemy page). */
-    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD, HISTORY_YEARS }
+    /** RESEARCH_*'s arg is a technology id (e.g. {@code exile:act1/create_core}, #3256). */
+    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD, HISTORY_YEARS, RESEARCH_QUEUE, RESEARCH_DEQUEUE }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -298,6 +299,16 @@ public final class Ledger {
             case FLAW -> {
                 ok = p.buyOffFlaw();
                 said = Component.translatable(ok ? "exile_core.cmd.flaw_off" : "exile_core.cmd.flaw_kept");
+            }
+            case RESEARCH_QUEUE -> {
+                ResourceLocation tech = ResourceLocation.tryParse(arg);
+                ok = tech != null && ResearchPage.service.enqueue(player.server, tech);
+                said = Component.empty();   // the page answers: the row lights up in the queue
+            }
+            case RESEARCH_DEQUEUE -> {
+                ResourceLocation tech = ResourceLocation.tryParse(arg);
+                ok = tech != null && ResearchPage.service.dequeue(player.server, tech);
+                said = Component.empty();
             }
             default -> said = Component.empty();
         }

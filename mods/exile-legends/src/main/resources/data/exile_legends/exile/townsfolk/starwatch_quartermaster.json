@@ -1,0 +1,30 @@
+{
+  "_comment": "The Starwatch's quartermaster (#3307): moves in once a character holds rank with the Starwatch. Sells glass, reckoning clocks, and Robe/Moonweave/Silkweave Tinkers prefab garments, gated per buyer by CoreStandings.stock (legends/core_factions/starwatch.json).",
+  "name": "Starwatch Quartermaster",
+  "order": 96,
+  "arrival": {
+    "kind": "core_faction",
+    "flag": "starwatch"
+  },
+  "room": "bedroom",
+  "goods": [],
+  "wares": [
+    { "item": "minecraft:spyglass", "count": 1, "copper": 40, "per_day": 2 },
+    { "item": "exile_tinkers:robe_helmet", "count": 1, "copper": 220, "per_day": 1 },
+    { "item": "exile_tinkers:robe_boots", "count": 1, "copper": 200, "per_day": 1 },
+    { "item": "minecraft:clock", "count": 1, "copper": 50, "per_day": 2 },
+    { "item": "exile_tinkers:robe_chestplate", "count": 1, "copper": 320, "per_day": 1 },
+    { "item": "exile_tinkers:robe_leggings", "count": 1, "copper": 280, "per_day": 1 },
+    { "item": "exile_tinkers:moonweave_hood", "count": 1, "copper": 440, "per_day": 1 },
+    { "item": "exile_tinkers:moonweave_mantle", "count": 1, "copper": 580, "per_day": 1 },
+    { "item": "exile_tinkers:moonweave_bindings", "count": 1, "copper": 520, "per_day": 1 },
+    { "item": "exile_tinkers:moonweave_footwraps", "count": 1, "copper": 400, "per_day": 1 },
+    { "item": "exile_tinkers:silkweave_hood", "count": 1, "copper": 760, "per_day": 1 },
+    { "item": "exile_tinkers:silkweave_mantle", "count": 1, "copper": 980, "per_day": 1 },
+    { "item": "exile_tinkers:silkweave_bindings", "count": 1, "copper": 880, "per_day": 1 },
+    { "item": "exile_tinkers:silkweave_footwraps", "count": 1, "copper": 700, "per_day": 1 }
+  ],
+  "likes": [
+    "bookbinder"
+  ]
+}

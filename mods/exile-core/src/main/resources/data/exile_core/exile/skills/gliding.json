@@ -94,5 +94,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:elytra"
+    ],
+    "ground": "minecraft:grass_block",
+    "show": [
+      {
+        "id": "minecraft:stone_bricks",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:stone_bricks",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:elytra"
+  }
 }

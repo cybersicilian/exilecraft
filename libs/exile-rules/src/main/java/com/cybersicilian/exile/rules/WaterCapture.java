@@ -3,9 +3,10 @@ package com.cybersicilian.exile.rules;
 /**
  * Where water comes from, as rates the place sets (#475, docs/irrigation-and-water.md). Pure rule, no Minecraft.
  *
- * <p>Three ways to catch water, each strong where the others are weak: a cistern fills from rain ({@link #rainMb}),
+ * <p>Four ways to catch water, each strong where the others are weak: a cistern fills from rain ({@link #rainMb}),
  * a dew cairn from the night's chill ({@link #dewMb}), a well from the aquifer under a region ({@link #rechargeMb},
- * {@link #draw}). The numbers are shown before a block is built, so every rate here is a plain function of the
+ * {@link #draw}), and the Spring House, a formed cistern, from ground water that never runs out
+ * ({@link #springMbMinute}). The numbers are shown before a block is built, so every rate here is a plain function of the
  * place: its downfall, its temperature drop, what water lies near.
  */
 public final class WaterCapture {
@@ -86,6 +87,36 @@ public final class WaterCapture {
     /** mB a cistern keeps after a day: an open one in a hot place loses {@link #EVAPORATION_HOT_DAY}. */
     public static int afterEvaporation(int storedMb, boolean covered, boolean hot) {
         return covered || !hot ? storedMb : (int) Math.floor(storedMb * (1.0 - EVAPORATION_HOT_DAY));
+    }
+
+    // ---- The Spring House (#475 step 5): GregTech's primitive water pump, as a roofed stone house over a cistern ----
+
+    /** What a spring house seeps at a humidity of 1, mB a minute: ground water rising into its basin, never used up. */
+    public static final double SPRING_MB_MINUTE = 300.0;
+    /** What a spring house seeps even in a desert, mB a minute: a slow trickle, so the dew cairn stays the desert's tool. */
+    public static final int SPRING_FLOOR_MB_MINUTE = 10;
+    /** A river, lake or swamp near a spring house multiplies its seep by this (the well's {@link #WET_NEIGHBOUR}). */
+    public static final double SPRING_WET = WET_NEIGHBOUR;
+    /** Under freezing the basin skins over and its roof takes snow: only this share still seeps up under the ice. */
+    public static final double SPRING_FROZEN = 0.25;
+    /** A spring house's roof, in blocks: it catches rain as a roofed cistern does. */
+    public static final int SPRING_ROOF = 9;
+    /** A spring house's basin holds this much, mB. */
+    public static final int SPRING_TANK_MB = 8000;
+
+    /**
+     * mB a minute a spring house gives at a place: the seep ({@link #SPRING_MB_MINUTE} times the outdoor humidity,
+     * {@link #SPRING_WET} with water near, never under {@link #SPRING_FLOOR_MB_MINUTE}) plus, while it rains, what its
+     * roof catches ({@link #rainMb} over {@link #SPRING_ROOF} blocks). Below 0 °C the seep falls to
+     * {@link #SPRING_FROZEN} of itself and the roof catches nothing (it snows). Unlike a well it draws on no aquifer:
+     * it is the pack's first endless water, slow and set by the place.
+     */
+    public static int springMbMinute(double humidity, boolean wetNeighbour, double tempC, boolean raining) {
+        double seep = Math.max(SPRING_FLOOR_MB_MINUTE, SPRING_MB_MINUTE * clamp01(humidity) * (wetNeighbour ? SPRING_WET : 1.0));
+        boolean frozen = tempC < 0.0;
+        if (frozen) seep *= SPRING_FROZEN;
+        double rain = raining && !frozen ? rainMb(SPRING_ROOF, humidity, MINUTE_TICKS) : 0.0;
+        return (int) Math.round(seep + rain);
     }
 
     private static double clamp01(double v) { return Math.max(0, Math.min(1, v)); }

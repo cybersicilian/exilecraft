@@ -193,5 +193,32 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:redstone"
+    ],
+    "ground": "minecraft:deepslate_bricks",
+    "show": [
+      {
+        "id": "minecraft:soul_lantern",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      }
+    ],
+    "entity": [
+      {
+        "id": "minecraft:bat",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:glass_bottle"
+  }
 }

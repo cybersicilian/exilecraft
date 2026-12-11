@@ -1,12 +1,13 @@
 {
   "replace": false,
   "values": [
+    "#minecraft:shulker_boxes",
     {
-      "id": "#c:chests",
+      "id": "goety:crypt_chest",
       "required": false
     },
     {
-      "id": "goety:crypt_chest",
+      "id": "#c:chests/ender",
       "required": false
     }
   ]

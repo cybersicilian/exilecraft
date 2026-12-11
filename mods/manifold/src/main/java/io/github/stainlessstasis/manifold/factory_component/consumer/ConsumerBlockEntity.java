@@ -37,11 +37,13 @@ public class ConsumerBlockEntity extends FactoryBlockEntity<Consumer> {
 
         FactoryNetwork network = FactoryNetwork.get(serverLevel);
         boolean lab = getBlockState().getBlock() instanceof LabBlock;
-        consumer = network.getOrCreateConsumer(GlobalPos.of(serverLevel.dimension(), getBlockPos()),
+        GlobalPos selfPos = GlobalPos.of(serverLevel.dimension(), getBlockPos());
+        consumer = network.getOrCreateConsumer(selfPos,
                 () -> lab ? new Consumer(LAB_CAPACITY, LAB_TICKS, true) : new Consumer(CAPACITY, PROCESS_TIME_TICKS));
         consumer.setLab(lab);
         consumer.setInputDirection(getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING));
-        labHandler = lab ? new LabItemHandler(() -> consumer, this::setChanged) : null;
+        labHandler = lab ? new LabItemHandler(() -> consumer, this::setChanged,
+                network.getAdapters().flowsAt(selfPos, serverLevel::getGameTime)) : null;
 
         FactoryLinking.relinkNeighbors(serverLevel, getBlockPos());
     }

@@ -1,0 +1,28 @@
+{
+  "_comment": "Act 7 capstone (resonance_array, #3258): Act 7's Space Elevator batch: full Resonance automation \u2014 Manifold machines, grid interfaces, pattern encoding and Oritech assemblers. Written by gen_research.py from research.json.",
+  "prerequisites": [
+    "exile:act7/create_core",
+    "exile:act7/create_power",
+    "exile:act7/factory_sim",
+    "exile:act7/late_tech",
+    "exile:act7/storage",
+    "exile:act7/workshop"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:star_kit"
+    },
+    {
+      "item": "exile_core:echo_kit"
+    }
+  ],
+  "count": 1500,
+  "time": 35,
+  "unlocks": [
+    "ae2:pattern_encoding_terminal",
+    "manifold:grid_interface",
+    "manifold:machine",
+    "oritech:assembler_block"
+  ],
+  "order": 799
+}

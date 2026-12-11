@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "exile_core:block/find_coffer"
+    },
+    "facing=west": {
+      "model": "exile_core:block/find_coffer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "exile_core:block/find_coffer",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "exile_core:block/find_coffer",
+      "y": 270
+    }
+  }
+}

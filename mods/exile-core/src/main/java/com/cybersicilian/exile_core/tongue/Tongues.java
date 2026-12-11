@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
@@ -39,6 +40,28 @@ public final class Tongues extends SimpleJsonResourceReloadListener {
     /** The tongue this entity speaks; empty for the common one. */
     public static Optional<Tongue> of(Entity speaker) {
         return Optional.ofNullable(bySpeaker.get(BuiltInRegistries.ENTITY_TYPE.getKey(speaker.getType()).toString()));
+    }
+
+    /**
+     * The tongues a species is born to (docs/languages.md § Born to it): those naming the species, then those naming its
+     * people's culture. Everyone also speaks the common tongue, which is not a file.
+     */
+    public static List<Tongue> born(String species, String culture) {
+        List<Tongue> own = all.values().stream().filter(t -> t.species().contains(species)).toList();
+        List<Tongue> cultural = all.values().stream().filter(t -> !own.contains(t) && t.cultures().contains(culture)).toList();
+        return java.util.stream.Stream.concat(own.stream(), cultural.stream()).toList();
+    }
+
+    /**
+     * The tongue a speaker of one of the playable species uses among their own (a townsperson, a traveller): the first
+     * they were born to. Empty for an entity with no species, for players, and for the common tongue's own.
+     */
+    public static Optional<Tongue> birth(Entity speaker) {
+        if (!(speaker instanceof com.cybersicilian.exile_core.character.HasSpecies hs)
+                || speaker instanceof net.minecraft.world.entity.player.Player) return Optional.empty();
+        com.cybersicilian.exile.rules.character.Species s =
+                com.cybersicilian.exile_core.character.CharacterTable.species().get(hs.species());
+        return s == null ? Optional.empty() : born(s.id(), s.culture()).stream().findFirst();
     }
 
     /** The tongue of a people, by the id prejudice knows it by (a faction's). */

@@ -177,5 +177,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:tnt"
+    ],
+    "ground": "minecraft:stone_bricks",
+    "show": [
+      {
+        "id": "exile_core:arrow_turret",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "exile_core:munitions_rack",
+        "at": [
+          3,
+          1,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:gunpowder"
+  }
 }

@@ -1,0 +1,59 @@
+{
+  "_comment": "The Spring House (#475 step 5; docs/irrigation-and-water.md): Act 1, the Brass Age. Its verb: draw endless water from the ground, as fast as the place is wet. GregTech's primitive water pump, built the pack's way: a Rain Cistern (C, the controller and the basin) sunk in a stone curb (W), a Create fluid pipe through the front of the curb as the spout (S, the control part), four corner posts (P) and a 3x3 roof (R) over it. The roof keeps the basin covered and catches rain as a roofed cistern does. It seeps WaterCapture.springMbMinute: 300 mB a minute at humidity 1, x1.5 with water within 8, at least 10, a quarter under freezing; the pack's one endless water before Act 7 (README rule 5). Formed with any hammer; no model yet, so the frame's own blocks are drawn. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "C",
+  "layers": [
+    [
+      "WWW",
+      "WCW",
+      "WSW"
+    ],
+    [
+      "P P",
+      "   ",
+      "P P"
+    ],
+    [
+      "RRR",
+      "RRR",
+      "RRR"
+    ]
+  ],
+  "keys": {
+    "C": "exile_core:rain_cistern",
+    "W": [
+      "minecraft:stone_bricks",
+      "minecraft:mossy_stone_bricks",
+      "minecraft:cracked_stone_bricks",
+      "minecraft:cobblestone",
+      "minecraft:mossy_cobblestone",
+      "minecraft:mud_bricks",
+      "minecraft:bricks",
+      "#c:cobblestones"
+    ],
+    "S": "create:fluid_pipe",
+    "P": [
+      "minecraft:oak_fence",
+      "#minecraft:fences",
+      "#minecraft:logs"
+    ],
+    "R": [
+      "minecraft:oak_slab",
+      "#minecraft:wooden_slabs",
+      "#minecraft:slabs",
+      "#minecraft:stairs"
+    ]
+  },
+  "form": {
+    "parts": {
+      "C": "basin",
+      "W": "curb",
+      "S": "spout",
+      "P": "post",
+      "R": "roof"
+    },
+    "control": {
+      "part": "spout",
+      "face": "south"
+    }
+  }
+}

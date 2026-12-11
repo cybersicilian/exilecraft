@@ -135,5 +135,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "minecraft:amethyst_cluster"
+    ],
+    "ground": "minecraft:deepslate_bricks",
+    "show": [
+      {
+        "id": "minecraft:enchanting_table",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "minecraft:amethyst_cluster",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "item": "minecraft:amethyst_shard"
+  }
 }

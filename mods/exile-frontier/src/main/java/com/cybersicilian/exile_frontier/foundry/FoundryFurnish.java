@@ -104,7 +104,9 @@ final class FoundryFurnish {
         }
         ResourceKey<LootTable> loot = STORES.contains(role) ? store : POTS.contains(role) ? FoundryLoot.POT : null;
         BlockPos at = new BlockPos(x, y, z);
-        if (loot != null && LootHolds.asIs(level.getBlockState(at))) {
+        BlockState hold = loot != null ? LootHolds.findFor(level.getBlockState(at)) : null; // a store becomes a find
+        if (hold != null) {                                                                   // (docs/loot-finds.md);
+            if (hold != level.getBlockState(at)) level.setBlock(at, hold, net.minecraft.world.level.block.Block.UPDATE_CLIENTS); // furniture stays empty
             RandomizableContainer.setBlockEntityLootTable(level, level.random, at, loot);
         }
         return true;

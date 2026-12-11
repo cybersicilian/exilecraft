@@ -1,0 +1,8 @@
+{
+  "entity": "minecraft:vindicator",
+  "on": {
+    "sighted": [
+      "exile_core.bark.vindicator.sighted.1"
+    ]
+  }
+}

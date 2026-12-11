@@ -88,5 +88,30 @@
         }
       ]
     }
-  ]
+  ],
+  "ponder": {
+    "components": [
+      "exile_legends:coffin"
+    ],
+    "ground": "minecraft:coarse_dirt",
+    "show": [
+      {
+        "id": "exile_legends:coffin",
+        "at": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "exile_legends:headstone",
+        "at": [
+          2,
+          1,
+          1
+        ]
+      }
+    ],
+    "item": "minecraft:iron_shovel"
+  }
 }

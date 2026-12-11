@@ -194,7 +194,7 @@ public final class Placer {
     public void set(int x, int y, int z, BlockState s) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(s), 2);   // a vanilla work block becomes the pack's station (#2417)
+            LootHolds.place(level, p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(s), 2);   // a vanilla work block becomes the pack's station (#2417); storage, a find or a fixture (docs/loot-finds.md)
         }
     }
 
@@ -220,7 +220,7 @@ public final class Placer {
     public void loot(int x, int y, int z, BlockState container, ResourceKey<LootTable> table, RandomSource rnd) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, LootHolds.forLoot(container), 2); // loot only in what Lootr makes per-player
+            level.setBlock(p, LootHolds.forLoot(container), 2); // loot only in a find (docs/loot-finds.md)
             RandomizableContainer.setBlockEntityLootTable(level, rnd, p, table);
         }
     }
@@ -278,7 +278,7 @@ public final class Placer {
     public void decor(ResourceLocation style, String role, int x, int y, int z, Direction localFacing, RandomSource rnd, BlockState fallback) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(decor(style, role, localFacing, rnd, fallback)), 2);
+            LootHolds.place(level, p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(decor(style, role, localFacing, rnd, fallback)), 2);
         }
     }
 
@@ -291,7 +291,7 @@ public final class Placer {
         if (chunkBox.isInside(p) && level.getBlockState(p).isAir()) {
             BlockState s = decor(style, role, localFacing, rnd, air());
             if (!s.isAir()) {
-                level.setBlock(p, s, 2);
+                LootHolds.place(level, p, s, 2);
             }
         }
     }
