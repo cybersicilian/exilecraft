@@ -1,10 +1,14 @@
 package com.cybersicilian.exile_wilderness.world.landform;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -48,6 +52,7 @@ public class LandformFeature extends Feature<LandformConfig> {
             case VENTS -> vents(s);
             case TERRACES -> RockShapes.terraces(s);
             case COLUMN -> RockShapes.columns(s);
+            case HEDGE -> hedge(s);
             case FLOWSTONE -> throw new IllegalStateException("placed in its cave, not at the chunk's centre");
         }
         if (s.c.thaw()) {
@@ -337,6 +342,42 @@ public class LandformFeature extends Feature<LandformConfig> {
             if (s.c.finds().critter(s.level, s.random, new BlockPos(px, s.ground(px, pz), pz))) {
                 placed++;
             }
+        }
+    }
+
+    /**
+     * A hedged field: four sides of a square, each a hedge on the ground (never over water) with a three-block gateway.
+     * Fence-like hedges are joined to their neighbours once all are set, since worldgen writes no shape updates.
+     */
+    private static void hedge(Site s) {
+        int tall = Math.max(1, s.c.height().sample(s.random));
+        List<BlockPos> set = new ArrayList<>();
+        for (int side = 0; side < 4; side++) {
+            boolean alongX = side < 2;
+            int edge = side % 2 == 0 ? -s.r : s.r;
+            int inward = edge < 0 ? 1 : -1;
+            int gate = s.r > 2 ? s.random.nextInt(2 * s.r - 3) - s.r + 2 : s.r + 3;
+            for (int t = -s.r; t <= s.r; t++) {
+                if (Math.abs(t - gate) <= 1) {
+                    continue;
+                }
+                int px = s.x + (alongX ? t : edge);
+                int pz = s.z + (alongX ? edge : t);
+                int y = s.ground(px, pz) + 1;
+                for (int u = 0; u < tall; u++) {
+                    BlockPos pos = new BlockPos(px, y + u, pz);
+                    BlockState here = s.level.getBlockState(pos);
+                    if (!here.getFluidState().isEmpty() || !here.isAir() && !here.canBeReplaced()) {
+                        break;
+                    }
+                    s.set(pos, s.random.nextFloat() < s.c.innerChance() ? s.pick(s.c.inner(), pos) : s.pick(s.c.body(), pos));
+                    set.add(pos);
+                }
+                s.dress(alongX ? px : px + inward, alongX ? pz + inward : pz, y + 1);
+            }
+        }
+        for (BlockPos pos : set) {
+            s.set(pos, Block.updateFromNeighbourShapes(s.level.getBlockState(pos), s.level, pos));
         }
     }
 

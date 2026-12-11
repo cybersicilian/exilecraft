@@ -1,0 +1,30 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:loess_bluffs",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:grass_block"
+          }
+        },
+        "depth": 1
+      },
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "immersive_weathering:silt"
+          }
+        },
+        "depth": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 5,
+          "max_inclusive": 9
+        }
+      }
+    ]
+  }
+}

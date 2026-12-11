@@ -81,6 +81,12 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
         /** A stand of {@code body} columns up to {@code height} tall, a few capped with {@code inner}. */
         COLUMN,
         /**
+         * A hedged field (#1661): the four sides of a square {@code radius} out from the centre, each a hedge of
+         * {@code body} up to {@code height} tall that follows the ground, {@code inner} standing in it now and then, a
+         * gateway left in every side; {@code dressing} along the hedge's foot inside the field.
+         */
+        HEDGE,
+        /**
          * In a cave whose ceiling is {@code host}: curtains and columns of {@code body}, and pools on {@code inner} with
          * cave pearls. Placed where it lands, not at its chunk's centre.
          */

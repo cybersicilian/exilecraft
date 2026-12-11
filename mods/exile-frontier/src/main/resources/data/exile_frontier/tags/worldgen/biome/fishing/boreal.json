@@ -78,6 +78,10 @@
       "required": false
     },
     {
+      "id": "exile_wilderness:pinewood_barrens",
+      "required": false
+    },
+    {
       "id": "bloomingnature:cold_grassland",
       "required": false
     },

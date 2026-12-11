@@ -39,6 +39,14 @@
       "exile_wilderness:smokewater_hollows": "minecraft:taiga",
       "exile_wilderness:tusk_steppe": "terralith:steppe",
       "exile_wilderness:stonewood_barrens": "minecraft:wooded_badlands",
+      "exile_wilderness:orchard_vale": "minecraft:flower_forest",
+      "exile_wilderness:hedgerow_country": "minecraft:plains",
+      "exile_wilderness:hay_meads": "minecraft:plains",
+      "exile_wilderness:gall_oak_pasture": "minecraft:forest",
+      "exile_wilderness:pinewood_barrens": "minecraft:taiga",
+      "exile_wilderness:wild_rice_mere": "minecraft:swamp",
+      "exile_wilderness:loess_bluffs": "terralith:highlands",
+      "exile_wilderness:gorse_common": "terralith:steppe",
       "exile_wilderness:barrier_reef": "minecraft:warm_ocean"
     }
   },
@@ -86,6 +94,10 @@
         "exile_wilderness:sedgemere",
         "exile_wilderness:chalk_downs",
         "exile_wilderness:hazel_coppice",
+        "exile_wilderness:orchard_vale",
+        "exile_wilderness:hedgerow_country",
+        "exile_wilderness:hay_meads",
+        "exile_wilderness:gall_oak_pasture",
         "#spawn:is_island",
         "bloomingnature:forest_edge",
         "bloomingnature:flower_glade",
@@ -134,6 +146,10 @@
         "exile_wilderness:blackmoss_fen",
         "exile_wilderness:heathmoor",
         "exile_wilderness:fogwood",
+        "exile_wilderness:pinewood_barrens",
+        "exile_wilderness:wild_rice_mere",
+        "exile_wilderness:loess_bluffs",
+        "exile_wilderness:gorse_common",
         "werewolves:werewolf_heaven"
       ],
       "mountain": [

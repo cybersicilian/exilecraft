@@ -114,6 +114,42 @@
       "required": false
     },
     {
+      "id": "exile_wilderness:orchard_vale",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hedgerow_country",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hay_meads",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gall_oak_pasture",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:wild_rice_mere",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:loess_bluffs",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gorse_common",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_forest",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_heaven",
+      "required": false
+    },
+    {
       "id": "autumnity:maple_forest",
       "required": false
     },

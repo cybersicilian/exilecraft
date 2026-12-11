@@ -723,5 +723,13 @@
   "exile_wilderness.arrival.deeperdarker_otherside.under": "what the Warden listens for",
   "exile_wilderness.arrival.rocketnautics_moon": "The Moon",
   "exile_wilderness.arrival.rocketnautics_moon.under": "the grey shore over the world",
-  "exile_wilderness.credits.firsts": "First to find %s places"
+  "exile_wilderness.credits.firsts": "First to find %s places",
+  "biome.exile_wilderness.orchard_vale": "Orchard Vale",
+  "biome.exile_wilderness.hedgerow_country": "Hedgerow Country",
+  "biome.exile_wilderness.hay_meads": "Hay Meads",
+  "biome.exile_wilderness.gall_oak_pasture": "Gall-Oak Pasture",
+  "biome.exile_wilderness.pinewood_barrens": "Pinewood Barrens",
+  "biome.exile_wilderness.wild_rice_mere": "Wild Rice Mere",
+  "biome.exile_wilderness.loess_bluffs": "Loess Bluffs",
+  "biome.exile_wilderness.gorse_common": "Gorse Common"
 }

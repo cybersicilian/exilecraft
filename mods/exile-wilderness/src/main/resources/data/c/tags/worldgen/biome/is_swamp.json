@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:blackmoss_fen"
+    "exile_wilderness:blackmoss_fen",
+    "exile_wilderness:wild_rice_mere"
   ]
 }
