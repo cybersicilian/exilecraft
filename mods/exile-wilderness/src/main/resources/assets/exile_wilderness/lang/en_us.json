@@ -706,5 +706,22 @@
   "block.exile_wilderness.veridium_shingle_wall": "Veridium Shingle Wall",
   "block.exile_wilderness.limestone_shingle_stairs": "Limestone Shingle Stairs",
   "block.exile_wilderness.limestone_shingle_slab": "Limestone Shingle Slab",
-  "block.exile_wilderness.limestone_shingle_wall": "Limestone Shingle Wall"
+  "block.exile_wilderness.limestone_shingle_wall": "Limestone Shingle Wall",
+  "exile_wilderness.arrival.minecraft_the_nether": "The Nether",
+  "exile_wilderness.arrival.minecraft_the_nether.under": "beneath the world's floor",
+  "exile_wilderness.arrival.minecraft_the_end": "The End",
+  "exile_wilderness.arrival.minecraft_the_end.under": "where the seal holds",
+  "exile_wilderness.arrival.twilightforest_twilight_forest": "The Twilight Forest",
+  "exile_wilderness.arrival.twilightforest_twilight_forest.under": "the wood where it is always dusk",
+  "exile_wilderness.arrival.aether_the_aether": "The Aether",
+  "exile_wilderness.arrival.aether_the_aether.under": "the islands above the sky",
+  "exile_wilderness.arrival.undergarden_undergarden": "The Undergarden",
+  "exile_wilderness.arrival.undergarden_undergarden.under": "the garden under the stone",
+  "exile_wilderness.arrival.exile_wilderness_welkin": "The Welkin",
+  "exile_wilderness.arrival.exile_wilderness_welkin.under": "the high islands",
+  "exile_wilderness.arrival.deeperdarker_otherside": "The Otherside",
+  "exile_wilderness.arrival.deeperdarker_otherside.under": "what the Warden listens for",
+  "exile_wilderness.arrival.rocketnautics_moon": "The Moon",
+  "exile_wilderness.arrival.rocketnautics_moon.under": "the grey shore over the world",
+  "exile_wilderness.credits.firsts": "First to find %s places"
 }

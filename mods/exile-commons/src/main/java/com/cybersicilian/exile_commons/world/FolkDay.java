@@ -184,8 +184,24 @@ final class FolkDay {
             person.setBed(null);
             bed = null;
         }
+        // Every settler sleeps in a bed of their own (Ian, 2026-12-11; docs/houses.md § Whose room). A grown settler
+        // takes one only in a room nobody else holds, and never makes do in someone else's room; a child sleeps in any
+        // free bed (their parents' room, as a rule). One who grew up in someone else's room moves out when a room frees.
+        var town = person.town(level).orElse(null);
+        boolean ownRoom = town != null && town.settlement.person(person.getUUID()).map(t -> t.ownsBedroom).orElse(false);
+        UUID me = person.getUUID();
+        if (bed != null && ownRoom && TownRooms.othersRoom(town, bed, me)) {
+            BlockPos own = level.getPoiManager().take(h -> h.is(PoiTypes.HOME),
+                    (h, p) -> !Houses.isHomeBed(level, p) && !TownRooms.othersRoom(town, p, me), person.home(), search).orElse(null);
+            if (own != null) {
+                person.setBed(own);
+                BedBuilders.movedIn(level, own, person);
+                return Optional.of(own);
+            }
+        }
         if (bed == null) {
-            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> !Houses.isHomeBed(level, p), person.home(), search).orElse(null);
+            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME),
+                    (h, p) -> !Houses.isHomeBed(level, p) && !(ownRoom && TownRooms.othersRoom(town, p, me)), person.home(), search).orElse(null);
             if (bed != null) {
                 person.setBed(bed);
                 BedBuilders.movedIn(level, bed, person);   // a house a player built: its builder trains Property (#3016)

@@ -48,6 +48,8 @@ import org.jetbrains.annotations.Nullable;
  *       scene: still, unhurt, starting nothing. The fight starts on the scene's last beat.</li>
  *   <li><b>Music</b> ({@link #musicTrack}): its theme is pushed as a Boss layer from the reveal's first frame, so the
  *       reveal is cut to it, and while it hunts; a hard stop on its death.</li>
+ *   <li><b>Fall</b> ({@link #fallScene}): the killing blow plays its fall scene to everyone near, in place of the kill
+ *       cam's boss shot (F in {@code docs/score-and-scenes.md}).</li>
  *   <li><b>Bestiary</b>: one kill fills its whole page for everyone who fought it ({@link Bestiary#fill}).</li>
  *   <li><b>Beats</b>: a phase change is a moment ({@link #phaseBeat}), its death plays out ({@link #deathBeat}) and ends
  *       its own way ({@link #deathEnd}); its blows shake the camera and stop on a hit ({@link BossImpact}).</li>
@@ -390,6 +392,44 @@ public abstract class FrontierBoss extends Monster {
         return ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, type.getPath() + "_reveal");
     }
 
+    /**
+     * The fall scene's id (#1257; {@code docs/score-and-scenes.md}, F): {@code exile_frontier:<boss>_fall} when the boss
+     * has its own, else the template {@code exile_frontier:boss_fall}, the kill cam's boss shot made longer.
+     */
+    protected ResourceLocation fallScene() {
+        ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
+        ResourceLocation own = ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, type.getPath() + "_fall");
+        return Scenes.exists(own) ? own : FALL_TEMPLATE;
+    }
+
+    /** The template fall, for a boss with no fall of its own. */
+    static final ResourceLocation FALL_TEMPLATE = ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "boss_fall");
+
+    /**
+     * Plays the fall to everyone near, anchored where it died and facing as it faced; its death clip plays out under
+     * it. Everyone watching is held for it (nothing left in the arena can hurt them). It replaces the kill cam's boss
+     * shot ({@link BossScenes} tells the kill cam so).
+     */
+    private void playFall(ServerLevel level) {
+        ResourceLocation scene = fallScene();
+        if (!Scenes.exists(scene)) return;
+        List<ServerPlayer> near = level.getPlayers(p -> p.isAlive() && !p.isSpectator() && p.distanceToSqr(this) < PRESENT * PRESENT);
+        if (near.isEmpty()) return;
+        Scenes.play(scene, Scenes.Anchor.at(position(), getYRot()), near,
+                () -> afterFall(level, near.stream().filter(p -> !p.hasDisconnected()).toList()));
+    }
+
+    /**
+     * Server, when its fall scene ends for everyone who watched it (#1257: the Hollow Star's fall rolls the credits).
+     * {@code audience} are those who watched and are still here. Default: none.
+     */
+    protected void afterFall(ServerLevel level, List<ServerPlayer> audience) {}
+
+    /** True when its fall scene stands in for the kill cam's boss shot. */
+    public boolean hasFall() {
+        return Scenes.exists(fallScene());
+    }
+
     private void startReveal(ServerLevel level) {
         List<ServerPlayer> near = level.getPlayers(p -> p.isAlive() && !p.isSpectator() && p.distanceToSqr(this) < PRESENT * PRESENT);
         if (!near.isEmpty()) {
@@ -405,9 +445,44 @@ public abstract class FrontierBoss extends Monster {
         score(true);
         FightLog.engage(this);
         FightLog.note(this, "reveal", null);
+        ResourceLocation prelude = preludeScene();
+        if (prelude != null && Scenes.exists(prelude)) {
+            // The prelude runs first (a war engine waking in its hangar), and its end plays the reveal itself, so the
+            // reveal skips its inhale. Held the whole while: the reveal's own length takes over when it starts.
+            revealing = Scenes.play(prelude, revealAnchor(), near, () -> {
+                if (isAlive() && level() == level) playReveal(near.stream().filter(p -> !p.hasDisconnected()).toList());
+            }) + 2;
+            return;
+        }
+        playReveal(near);
+    }
+
+    private void playReveal(List<ServerPlayer> near) {
         ResourceLocation scene = revealScene();
-        revealing = Scenes.exists(scene) ? Scenes.play(scene, Scenes.Anchor.at(position(), getYRot()), near, null) : 0;
+        revealing = Scenes.exists(scene) && !near.isEmpty() ? Scenes.play(scene, revealAnchor(), near, null) : 0;
         onReveal(revealing);
+    }
+
+    /**
+     * Where its reveal stands: where it is, facing the group. It follows the boss when {@link #revealFollows}, so a
+     * line the scene says ({@code "say"}) comes from it.
+     */
+    private Scenes.Anchor revealAnchor() {
+        Scenes.Anchor at = Scenes.Anchor.at(position(), getYRot());
+        return revealFollows() ? at.following(this) : at;
+    }
+
+    /** True when its reveal follows it and may give it a line to say; it is held still, so the frame stays put. */
+    protected boolean revealFollows() {
+        return false;
+    }
+
+    /**
+     * A scene played before its reveal, ending where the reveal begins (#1257: S3 The Engine Wakes, for the war
+     * engines in their hangars), or null for none.
+     */
+    protected @Nullable ResourceLocation preludeScene() {
+        return null;
     }
 
     @Override
@@ -487,6 +562,7 @@ public abstract class FrontierBoss extends Monster {
             passives().end(this, level, true);
             wreck.mend(level, false); // a won fight keeps its scars; the arena's built stone comes back
             unscore(0);
+            playFall(level);
             ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
             for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < PRESENT * PRESENT
                     && (bossEvent.getPlayers().contains(p) || p == source.getEntity()))) {

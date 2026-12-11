@@ -1,0 +1,101 @@
+{
+  "_doc": "S6 The Twelfth Pod (docs/score-and-scenes.md; #1257), the Archon's reveal: everyone in his hall. Anchored on him in his pod (he is followed, so the line is his bubble), z toward the group. 0: frost on the pod's glass, close and low, the screen frosted too; his wake clip (ArchonRig WAKE, 4 s) opens the pod from the first frame, so 1.5 s his hand on the glass, 3 s the seal hisses and the door opens; 5 s he stands, the camera drawing back and down to look up at him, on F09's choir chord; 7 s his name and epithet stamp in on the intro bars; 9 s his one line; 12 s the cut back, and the fight. Shorter than the doc's 20 s so the wake clip's own timing carries it. F09 goes in as a music cue at t 0 once registered (exile_core:music.f09). A seen reveal plays its first 3 s.",
+  "length": 240,
+  "letterbox": {
+    "in": 15,
+    "out": 10,
+    "style": "intro"
+  },
+  "seen": 60,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        0.4,
+        1.6,
+        1.6
+      ],
+      "look": [
+        0,
+        1.5,
+        0
+      ],
+      "fov": 0.85
+    },
+    {
+      "t": 60,
+      "pos": [
+        0.6,
+        1.5,
+        2.2
+      ],
+      "look": [
+        0,
+        1.4,
+        0
+      ],
+      "fov": 0.85
+    },
+    {
+      "t": 100,
+      "pos": [
+        1.5,
+        0.6,
+        5.5
+      ],
+      "look": [
+        0,
+        2.0,
+        0
+      ],
+      "fov": 0.95
+    },
+    {
+      "t": 220,
+      "pos": [
+        2.5,
+        0.4,
+        7.5
+      ],
+      "look": [
+        0,
+        2.2,
+        0
+      ],
+      "fov": 0.95
+    },
+    {
+      "t": 240,
+      "eye": true,
+      "cut": true
+    }
+  ],
+  "frost": [
+    {
+      "t": 0,
+      "from": 0.7,
+      "to": 0,
+      "length": 60
+    }
+  ],
+  "cues": [
+    {
+      "t": 30,
+      "sound": "minecraft:block.glass.hit",
+      "at": "anchor",
+      "source": "hostile",
+      "volume": 1.0,
+      "pitch": 0.6
+    },
+    {
+      "t": 140,
+      "card": "entity.exile_frontier.archon",
+      "under": "entity.exile_frontier.archon.epithet",
+      "length": 60
+    },
+    {
+      "t": 180,
+      "say": "exile_frontier.scene.archon.say"
+    }
+  ]
+}

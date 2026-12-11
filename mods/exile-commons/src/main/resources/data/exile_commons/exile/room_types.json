@@ -69,6 +69,7 @@
       "work": [
         "_drying_rack",
         "_mould",
+        "alchemy",
         "arrow_rack",
         "baker_station",
         "blast_furnace",
@@ -905,7 +906,7 @@
   "barracks": {
     "act": 1,
     "group": "civic",
-    "bonus": 10.0,
+    "bonus": 16.0,
     "requires": [
       {
         "need": "bed_3",
@@ -1596,6 +1597,7 @@
       {
         "need": "hay_4",
         "furniture": {
+          "fodder": 4,
           "trough": 4
         }
       }
@@ -1613,6 +1615,7 @@
     },
     "weights": {
       "furniture": {
+        "fodder": 4.0,
         "trough": 4.0,
         "storage": 0.25
       }
@@ -1920,12 +1923,15 @@
         "who": "cleric",
         "verb": "Call To Prayer"
       }
-    ]
+    ],
+    "limits": {
+      "volume": 600
+    }
   },
   "prison_block": {
     "act": 1,
     "group": "civic",
-    "bonus": 6.0,
+    "bonus": 8.0,
     "requires": [
       {
         "need": "bars_6",
@@ -1934,9 +1940,12 @@
         }
       },
       {
-        "need": "bed_3",
+        "need": "cells_3",
         "furniture": {
           "bed": 3
+        },
+        "materials": {
+          "iron_door": 2
         }
       },
       {

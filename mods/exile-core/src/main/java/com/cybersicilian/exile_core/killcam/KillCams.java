@@ -14,6 +14,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -56,6 +57,8 @@ public final class KillCams {
     private static final Map<Integer, Pending> PENDING = new HashMap<>();
     private static final Map<UUID, KillShot.Streak> STREAKS = new HashMap<>();
     private static final List<BiConsumer<ServerPlayer, Shot>> LISTENERS = new ArrayList<>();
+    /** Victims whose death plays a scene of its own instead of the cam (a boss's fall), registered by {@link #replaced}. */
+    private static final List<Predicate<LivingEntity>> REPLACED = new ArrayList<>();
     /** Set by the client at setup; does nothing on a dedicated server. */
     private static Consumer<Shot> onClient = s -> {};
 
@@ -118,9 +121,14 @@ public final class KillCams {
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("exile")
                 .then(Commands.literal("killcam").requires(src -> src.hasPermission(2))
                         .then(Commands.literal("preview").executes(ctx -> preview(ctx.getSource()))))));
-        listen((player, shot) -> {
-            ToClient.send(player, shot);
-        });
+    }
+
+    /**
+     * Registers victims whose death plays its own scene in place of the cam (#1257: a boss's fall replaces the kill
+     * cam's boss shot). Their kill shots are still judged and heard by the listeners; only the cam is not sent.
+     */
+    public static void replaced(Predicate<LivingEntity> victim) {
+        REPLACED.add(victim);
     }
 
     /**
@@ -178,6 +186,7 @@ public final class KillCams {
         Optional<Shot> shot = judge(player, victim, source, pending, count);
         if (shot.isEmpty() || inDanger(player, victim)) return Optional.empty();
         for (BiConsumer<ServerPlayer, Shot> l : LISTENERS) l.accept(player, shot.get());
+        if (REPLACED.stream().noneMatch(r -> r.test(victim))) ToClient.send(player, shot.get());
         return shot;
     }
 

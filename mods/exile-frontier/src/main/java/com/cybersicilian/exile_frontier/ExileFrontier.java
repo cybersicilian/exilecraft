@@ -100,6 +100,8 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(Resonance.class);
         NeoForge.EVENT_BUS.register(Recurrence.class);
         com.cybersicilian.exile_frontier.boss.BossCallTable.register(); // /exile boss <id>, sky and all (#2695)
+        com.cybersicilian.exile_frontier.boss.BossScenes.init(); // falls for kill cams, S2, the vistas' stars (#1257)
+        com.cybersicilian.exile_core.credits.Credits.about(CryoWake::credit); // each player's Iteration in the credits
         // Observation's Weak Spot reads which part of a parted mob or boss breaks first (#2143).
         com.cybersicilian.exile_core.skills.ObservationPerks.weakSpots(e -> e instanceof com.cybersicilian.exile_frontier.boss.parts.Parted parted
                 ? java.util.Optional.ofNullable(parted.weakSpot()) : java.util.Optional.empty());

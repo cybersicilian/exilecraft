@@ -155,4 +155,11 @@ public final class CryoWake {
     private static CryopodBlockEntity podAt(ServerLevel level, CryoData.Pod pod) {
         return level.getBlockEntity(pod.at()) instanceof CryopodBlockEntity be ? be : null;
     }
+
+    /** Their line in the credits (#1257): the Iteration their pod counts, once they have woken. */
+    public static java.util.List<net.minecraft.network.chat.Component> credit(ServerPlayer player) {
+        int n = CryoData.get(player.getServer()).iteration(Characters.id(player));
+        return n <= 0 ? java.util.List.of()
+                : java.util.List.of(net.minecraft.network.chat.Component.translatable("exile_frontier.credits.iteration", n));
+    }
 }

@@ -37,6 +37,8 @@ public final class RoomTypeRules {
     }
     /** A cell is at most this many open blocks, with a bed and this many iron bars in its walls (one beside an iron door). */
     public static final int CELL_MAX_VOLUME = 40, CELL_MIN_BARS = 3;
+    /** A cell's score standing in for the bed a bedless cell lacks: an iron door and bars are enough (#3216). */
+    public static final double BEDLESS_CELL = 4.0;
 
     /** A library needs this many shelves; fewer is a study's. */
     public static final int LIBRARY_MIN_SHELVES = 6;
@@ -53,10 +55,12 @@ public final class RoomTypeRules {
 
     static {
         FURNITURE.put(RoomType.BEDROOM, Map.of("bed", 4.0, "storage", 0.5, "wardrobe", 1.0, "lamp", 0.5));
+        // A campfire or fire pit is a hearth, not a stove: it cooks only with a pot over it (special, #3216).
         FURNITURE.put(RoomType.KITCHEN, Map.of("stove", 4.0, "counter", 1.0, "food_storage", 1.5, "sink", 1.5));
         FURNITURE.put(RoomType.TAVERN, Map.of("seat", 0.75, "table", 1.5, "barrel", 1.5, "bar", 3.0));
         FURNITURE.put(RoomType.WORKSHOP, Map.of("tool_rack", 1.5, "workbench", 2.0, "anvil", 3.0));
-        FURNITURE.put(RoomType.FARMHOUSE, Map.of("composter", 3.0, "trough", 3.0));
+        // Hay is fodder, not a trough (#3216): a loft of bales is a Hayloft, not a farmhouse.
+        FURNITURE.put(RoomType.FARMHOUSE, Map.of("composter", 3.0, "trough", 3.0, "fodder", 0.25));
         FURNITURE.put(RoomType.STOREHOUSE, Map.of("storage", 1.0, "crate", 1.0));
         FURNITURE.put(RoomType.SHOP, Map.of("counter", 2.0, "display", 2.5, "register", 3.0));
         // Categories are Exile Core's furniture table vocabulary (data/<ns>/exile/furniture/*.json); Commons adds its
@@ -103,7 +107,7 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.DINING_ROOM, Map.of("table", 2.0, "seat", 0.75, "tableware", 1.5));
         FURNITURE.put(RoomType.LIBRARY, Map.of("shelf", 1.25, "seat", 0.5, "desk", 0.5));
         FURNITURE.put(RoomType.BATHROOM, Map.of("sink", 3.0, "toilet", 4.0, "bath", 3.0));
-        FURNITURE.put(RoomType.STABLE, Map.of("trough", 2.0));
+        FURNITURE.put(RoomType.STABLE, Map.of("trough", 2.0, "fodder", 0.5));
 
         WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "minecraft:crafter", 3.0, "create:mechanical_crafter", 4.0,
                 "create:", 1.5, "tconstruct:", 2.0));
@@ -160,10 +164,12 @@ public final class RoomTypeRules {
         int bars = room.materials().getOrDefault("iron_bars", 0);
         boolean ironDoor = room.materials().containsKey("iron_door");
         boolean barred = bars >= CELL_MIN_BARS || ironDoor && bars >= 1;
-        if (!barred || room.count("bed") == 0 || room.volume() > CELL_MAX_VOLUME) {
+        // A holding cell has no bed (stronghold and catacomb prisons, #3216): its iron door and bars make it one.
+        boolean bed = room.count("bed") > 0;
+        if (!barred || !bed && !ironDoor || room.volume() > CELL_MAX_VOLUME) {
             return 0;
         }
-        return s + Math.min(bars, 4) * 0.75 + (ironDoor ? 2.0 : 0);
+        return s + (bed ? 0 : BEDLESS_CELL) + Math.min(bars, 4) * 0.75 + (ironDoor ? 2.0 : 0);
     }
 
     /** Whether the room is a mine: rough walls and a narrow floor, whatever stands in it. */
@@ -200,6 +206,12 @@ public final class RoomTypeRules {
                         : Math.max(0, s - 3.0 * Math.min(room.count("bed"), 2));
             }
             case TAVERN -> room.count("bar") + room.count("barrel") > 0 ? s : 0;
+            // Hints alone never make a workshop (a lamp-lit hall, #3216): it needs a bench, an anvil, a tool rack or a
+            // work block of its own.
+            case WORKSHOP -> room.count("workbench") + room.count("anvil") + room.count("tool_rack") > 0
+                    || room.workBlocks().stream().anyMatch(b -> WORK.get(RoomType.WORKSHOP).keySet().stream().anyMatch(b::contains)) ? s : 0;
+            // A hearth cooks only with a pot over it; then it counts nearly as a stove.
+            case KITCHEN -> room.count("pot") > 0 ? s + room.count("hearth") * 4.0 : s;
             default -> s;
         };
     }

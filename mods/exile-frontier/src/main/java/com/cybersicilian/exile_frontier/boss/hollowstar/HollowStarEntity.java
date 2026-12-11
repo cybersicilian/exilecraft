@@ -437,6 +437,12 @@ public class HollowStarEntity extends PartedBoss implements GeoEntity {
         return HollowStarRig.DEATH_TICKS;
     }
 
+    /** S5 The Sky Fills With Stars is its fall ({@code hollow_star_fall}); the credits roll for all who watched it (#1257). */
+    @Override
+    protected void afterFall(ServerLevel level, List<net.minecraft.server.level.ServerPlayer> audience) {
+        com.cybersicilian.exile_core.credits.Credits.roll(audience);
+    }
+
     @Override
     public void handleEntityEvent(byte id) {
         if (!HollowStarRig.play(this, id)) super.handleEntityEvent(id);

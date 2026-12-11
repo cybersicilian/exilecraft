@@ -1,0 +1,14 @@
+{
+  "_doc": "F1, the Tolling Ring's fall (docs/score-and-scenes.md, moment 8; #1257), over its death clip (TollingRingDeath: a bell falls silent every 4 ticks, the hoop cracks at 36, it drops from 50 and crashes at 64, the tenor's last toll runs out over the wreck, which breaks apart at 110). Anchored where it died, 4.5 blocks over the fork's floor, z along its facing. The camera circles slowly at the Ring's height while the bells go quiet, tilts down after it as it drops, holds low on the crash and the last toll, then draws back over the wreck as it breaks apart: the release beat is the tenor dropping and cracking. B01 hard-stops on the blow; F04 (the Toll completes, the first time any player hears all four notes) goes in at t 40 once it is registered as exile_core:music.f04.",
+  "length": 200,
+  "letterbox": {"in": 10, "out": 25},
+  "seen": 60,
+  "track": [
+    {"t": 0,   "pos": [3.0, 0.6, 7.0],  "look": [0, 0.4, 0]},
+    {"t": 36,  "pos": [6.0, 0.4, 4.5],  "look": [0, 0.2, 0], "fov": 0.92},
+    {"t": 50,  "pos": [6.8, 0.2, 2.6],  "look": [0, -0.6, 0], "fov": 0.92},
+    {"t": 64,  "pos": [6.4, -2.2, 1.0], "look": [0, -4.2, 0], "fov": 1.0},
+    {"t": 110, "pos": [5.2, -2.6, -2.0], "look": [0, -4.3, 0], "fov": 0.98},
+    {"t": 200, "pos": [3.0, 2.5, -8.0], "look": [0, -4.0, 0], "fov": 1.05}
+  ]
+}

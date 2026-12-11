@@ -174,6 +174,12 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         if (ticks < ArchonRig.WAKE_TICKS) windup(ArchonRig.WAKE_TICKS, () -> {});
     }
 
+    /** S6 The Twelfth Pod is his reveal, and he says its one line himself (#1257). */
+    @Override
+    protected boolean revealFollows() {
+        return true;
+    }
+
     @Override
     public boolean playSummon() {
         handleEntityEvent(Act.WAKE.event);

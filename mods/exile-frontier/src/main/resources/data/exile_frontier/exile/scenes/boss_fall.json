@@ -1,0 +1,12 @@
+{
+  "_doc": "F fall, the template (docs/score-and-scenes.md, F; #1257): the kill cam's boss shot made longer, for every Frontier boss with no <boss>_fall.json of its own. FrontierBoss plays it on the killing blow to everyone within 48 blocks, anchored where the boss died, z along its facing; they are held (nothing can hurt them) while its death clip plays out under it. A slow half-orbit from in front of it, a little above, drawing back as it falls; the boss's music hard-stops on the blow (FrontierBoss.unscore). F04, the boss-fall sting, goes in as a music cue at t 40 once it is registered as a sound (exile_core:music.f04); until then the 2 s of silence run on. A seen fall plays its first 3 s.",
+  "length": 160,
+  "letterbox": {"in": 10, "out": 20},
+  "seen": 60,
+  "track": [
+    {"t": 0,   "pos": [3.5, 2.6, 6.5],  "look": [0, 1.4, 0]},
+    {"t": 60,  "pos": [6.5, 3.4, 3.5],  "look": [0, 1.2, 0], "fov": 0.95},
+    {"t": 120, "pos": [7.5, 4.2, -2.5], "look": [0, 1.0, 0], "fov": 0.92},
+    {"t": 160, "pos": [6.0, 5.0, -6.0], "look": [0, 0.8, 0], "fov": 0.92}
+  ]
+}

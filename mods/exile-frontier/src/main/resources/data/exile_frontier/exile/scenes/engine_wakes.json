@@ -1,0 +1,125 @@
+{
+  "_doc": "S3 The Engine Wakes (docs/score-and-scenes.md; #1257), for the three war engines (the Iron Harrier, the Sapper Leviathan, the Crane Foreman: their preludeScene). It plays before the engine's reveal and its end starts the reveal, which skips its inhale. Anchored at the engine, z toward the group. 0: dust falls from the roof, a deep groan of metal, the camera low and far looking up at the dark shape; 3 s: the hangar lamps come on in a row, a clunk each (on the boss intro's beats once the hangars and their lamps exist: the lamps are sounds until then); 9 s: the camera has pushed in to its head as its eye lights; 12 s: the reveal. The boss's theme is already pushed from the prelude's first frame, so its intro bars run under this. A seen prelude plays its first 2 s.",
+  "length": 240,
+  "letterbox": {
+    "in": 15,
+    "out": 0
+  },
+  "seen": 40,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        -3,
+        1.2,
+        18
+      ],
+      "look": [
+        0,
+        6,
+        0
+      ],
+      "fov": 1.05
+    },
+    {
+      "t": 60,
+      "pos": [
+        -2,
+        1.6,
+        15
+      ],
+      "look": [
+        0,
+        5,
+        0
+      ],
+      "fov": 1.0
+    },
+    {
+      "t": 180,
+      "pos": [
+        1,
+        3.5,
+        8
+      ],
+      "look": [
+        0,
+        4.5,
+        0
+      ],
+      "fov": 0.9
+    },
+    {
+      "t": 240,
+      "pos": [
+        0.5,
+        4,
+        6.5
+      ],
+      "look": [
+        0,
+        4.5,
+        0
+      ],
+      "fov": 0.86
+    }
+  ],
+  "black": [
+    {
+      "t": 0,
+      "from": 1,
+      "to": 0,
+      "length": 30
+    }
+  ],
+  "cues": [
+    {
+      "t": 0,
+      "sound": "minecraft:block.anvil.land",
+      "at": "anchor",
+      "source": "hostile",
+      "volume": 1.2,
+      "pitch": 0.5
+    },
+    {
+      "t": 4,
+      "sound": "minecraft:block.gravel.fall",
+      "at": "anchor",
+      "source": "blocks",
+      "volume": 1.5,
+      "pitch": 0.6
+    },
+    {
+      "t": 60,
+      "sound": "minecraft:block.iron_trapdoor.close",
+      "volume": 0.9,
+      "pitch": 0.6
+    },
+    {
+      "t": 80,
+      "sound": "minecraft:block.iron_trapdoor.close",
+      "volume": 0.9,
+      "pitch": 0.65
+    },
+    {
+      "t": 100,
+      "sound": "minecraft:block.iron_trapdoor.close",
+      "volume": 0.9,
+      "pitch": 0.7
+    },
+    {
+      "t": 120,
+      "sound": "minecraft:block.iron_trapdoor.close",
+      "volume": 0.9,
+      "pitch": 0.75
+    },
+    {
+      "t": 180,
+      "sound": "minecraft:block.beacon.activate",
+      "at": "anchor",
+      "source": "hostile",
+      "volume": 1.5,
+      "pitch": 0.6
+    }
+  ]
+}

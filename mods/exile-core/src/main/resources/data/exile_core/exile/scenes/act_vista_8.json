@@ -1,0 +1,93 @@
+{
+  "_doc": "V8, Act 8's vista (docs/score-and-scenes.md, V; #1257): the act_vista template's rise from over the shoulder, held on the Second Starfall: meteors cross and the Starwake rises. One long star from the zenith to the horizon at 7 s, short ones after it. ActCard plays it when the act opens and stands the act's card in the letterbox. Its music cue, O12's opening section (docs/music.md), goes in as a music cue at t 0 once the track is registered as a sound. A seen vista is skipped.",
+  "length": 200,
+  "letterbox": {
+    "in": 15,
+    "out": 20
+  },
+  "needs_sky": true,
+  "seen": 0,
+  "track": [
+    {
+      "t": 0,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    },
+    {
+      "t": 70,
+      "pos": [
+        0.6,
+        5.5,
+        -4.0
+      ],
+      "look": [
+        0,
+        8,
+        12
+      ]
+    },
+    {
+      "t": 130,
+      "pos": [
+        0,
+        12,
+        -7
+      ],
+      "look": [
+        0,
+        44,
+        30
+      ],
+      "fov": 1.1
+    },
+    {
+      "t": 172,
+      "pos": [
+        0,
+        12.6,
+        -7.6
+      ],
+      "look": [
+        0,
+        45,
+        32
+      ],
+      "fov": 1.1
+    },
+    {
+      "t": 200,
+      "pos": [
+        0.35,
+        2.1,
+        -1.6
+      ],
+      "look": [
+        0,
+        1.7,
+        6
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "t": 136,
+      "event": "exile_frontier:star_streak_long"
+    },
+    {
+      "t": 150,
+      "event": "exile_frontier:star_streak"
+    },
+    {
+      "t": 158,
+      "event": "exile_frontier:star_streak"
+    }
+  ]
+}

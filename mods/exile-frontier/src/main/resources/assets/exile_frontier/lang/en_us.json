@@ -3151,5 +3151,7 @@
   "betteradvancements.criterion.exile_frontier:wither/route_skulls.after": "After: Find the Tithe Court",
   "exile_frontier.adv.wither.route_wither": "The Wither falls",
   "exile_frontier.adv.wither.route_wither.desc": "Core step 25 of 25. Any one way does it: The Wither (The Wither).",
-  "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither"
+  "betteradvancements.criterion.exile_frontier:wither/route_wither.c0": "Any way: The Wither",
+  "exile_frontier.credits.iteration": "Iteration %s",
+  "exile_frontier.scene.archon.say": "Eleven woke. I only slept."
 }
