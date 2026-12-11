@@ -12296,3 +12296,25 @@ veto any; the spec says what each veto changes.
   heatstroke's slowness and weakness (no icons), then vanilla "dried out" harm. No new damage type or lang.
 - **One system:** no Cold Sweat or Tough As Nails in the pack; none to add. The whiteout's chill stays on top.
 - **Not saved:** the strain lives in memory and resets on login and respawn (lean; revisit if it is exploited).
+
+## Room verbs: one table, fifteen kinds (2026-12-11, #3198, agent defaults)
+
+- **Every verb in `room_types.json` is wired, none cut.** Each `unlocks` entry now says what it does (`does`, with
+  `trade`, `good`, `amount`, `from`), and one reader, Commons `town/RoomVerbs`, acts it out in the town's books. No room
+  has code of its own. The kinds: lodge, community, festival, feast, keep, yield, make, guards, safety, coin, teach,
+  errands, tools, mourn, counts_as (docs/rooms.md § What the verbs do).
+- **A verb needs its who in town** (Brewhouse does nothing without a Brewer), except the place kinds: a Feast Hall feasts,
+  a Bunkroom lodges and a Prison Block holds prisoners whoever lives there.
+- **Crafts make more or make something new, in the town's goods.** A workroom's verb is its trade's yield (Sawmill:
+  woodcutter 1.5x) or a new conversion from goods the town has (Smokehouse: butchers smoke meat into stores; Stamp Mill:
+  miners crush ore for gems; Tannery: tailors tan hides into cloth). Rejected: new commodities (flour, boards, leather);
+  the 32 goods already carry these.
+- **Rest and worship lift Community** (Parlour, Music Room, Bathhouse, Chapel, Prayer Hall, Gallery), each room kind
+  once, at most 12. **Faith and arms lift safety** (Armoury, Ritual Chamber, Ossuary, Strongroom), at most 15.
+- **Coin into the treasury** for Toll House (6 a day), Observatory (12) and Menagerie (6), at most three rooms a kind.
+- **Bunkroom:** each bed houses one hand and the room is nobody's own; a Barracks musters one more guard (never past
+  half the town); a Schoolhouse brings workers to level 10 in their trade; a Post House doubles how far a fetch errand
+  reaches; a Tool Shed lends tools so Work never wants for them; a Mortuary halves the safety a death costs.
+- **Shops left alone:** the Realtor's paintings and the Fletcher's arrows to order are not new shop lines (#3290's
+  lane); the Gallery lifts Community and the Fletchery raises arrow output, which the shops sell from.
+- **Database towns:** keep, yield, make and coin act only in towns run here until the economy database reads rooms (#3305).
