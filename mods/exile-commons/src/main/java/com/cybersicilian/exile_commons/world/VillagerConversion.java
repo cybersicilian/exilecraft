@@ -139,10 +139,12 @@ public final class VillagerConversion {
             if (town != null) e.setSpecies(TownFolk.species(level.getServer(), town, person));
             e.moveTo(p.pos().getX() + 0.5, p.pos().getY(), p.pos().getZ() + 0.5, p.yaw(), 0F);
         }
-        boolean placed = e != null && level.addFreshEntity(e);
-        if (!placed) person.spawnPending = true; // DailyTick places them at the centre, or a post keeper at their post
+        // On the books before the body joins the world, so whatever names a townsperson as they appear (Exile Legends'
+        // FolkHooks.onJoin) finds them in their town; joined first, they stayed "Townsperson" until reloaded.
         if (town != null) town.settlement.people.add(person);
         else PostKeepers.hold(level, person); // on the books of the dimension's first town when it is founded (#2746)
+        boolean placed = e != null && level.addFreshEntity(e);
+        if (!placed) person.spawnPending = true; // DailyTick places them at the centre, or a post keeper at their post
         data.setDirty();
         return town;
     }

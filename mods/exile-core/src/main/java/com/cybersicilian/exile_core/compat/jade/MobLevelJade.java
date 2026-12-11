@@ -8,14 +8,15 @@ import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.MobLevels;
 import java.util.OptionalInt;
 import javax.annotation.Nullable;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IEntityComponentProvider;
@@ -31,10 +32,11 @@ import snownee.jade.api.ui.IElementHelper;
 
 /**
  * A creature's level against yours on the look-at card (#2475, docs/progression/balance.md § 6): skull pips under the
- * name, grey below your band, white on it, yellow a band above, red two or more ({@link LevelGap}), then the level as
- * a small figure. "Yours" is the level of the combat skill of what you hold ({@link CombatEvents#heldSkill}), the one
- * the fight would train. Nothing shows for a creature no band names (it counts as level with you). Jade alone loads
- * this class.
+ * name, grey below your band, white on it, yellow a band above, red two or more ({@link LevelGap}). Pips only, no
+ * figure: icons before words, and the bestiary keeps the number. "Yours" is the level of the combat skill of what you
+ * hold ({@link CombatEvents#heldSkill}), the one the fight would train. Nothing shows for a creature no band names (it
+ * counts as level with you), nor for one that is no threat to you: only a monster, or a creature after you (a
+ * townsperson, a wolf), wears skulls. Jade alone loads this class.
  */
 @WailaPlugin
 public final class MobLevelJade implements IWailaPlugin {
@@ -59,13 +61,9 @@ public final class MobLevelJade implements IWailaPlugin {
         registration.registerEntityComponent(Line.INSTANCE, LivingEntity.class);
     }
 
-    static ChatFormatting tint(LevelGap.Read read) {
-        return switch (read) {
-            case BELOW -> ChatFormatting.GRAY;
-            case ON -> ChatFormatting.WHITE;
-            case ABOVE -> ChatFormatting.YELLOW;
-            case DANGER -> ChatFormatting.RED;
-        };
+    /** A monster, or a creature whose mind is on the looker: the ones a fight would come from. */
+    static boolean threat(Entity e, ServerPlayer looker) {
+        return e instanceof Enemy || (e instanceof Mob m && m.getTarget() == looker);
     }
 
     enum Line implements IEntityComponentProvider, StreamServerDataProvider<EntityAccessor, Sight> {
@@ -80,8 +78,6 @@ public final class MobLevelJade implements IWailaPlugin {
                     tooltip.append(h.spacer(1, 0));
                     tooltip.append(h.sprite(LevelPips.sprite(sight.read()), ICON, ICON));
                 }
-                tooltip.append(h.spacer(2, 0));
-                tooltip.append(h.text(Component.literal(Integer.toString(sight.level())).withStyle(tint(sight.read()))));
             });
         }
 
@@ -94,7 +90,7 @@ public final class MobLevelJade implements IWailaPlugin {
         @Nullable
         public Sight streamData(EntityAccessor accessor) {
             ServerPlayer p = ThiefJade.looker(accessor);
-            if (p == null || accessor.getEntity() instanceof Player) return null;
+            if (p == null || accessor.getEntity() instanceof Player || !threat(accessor.getEntity(), p)) return null;
             OptionalInt level = MobLevels.levelOf(accessor.getEntity());
             if (level.isEmpty()) return null;
             int yours = ExileXp.of(p).level(CombatEvents.heldSkill(p));
