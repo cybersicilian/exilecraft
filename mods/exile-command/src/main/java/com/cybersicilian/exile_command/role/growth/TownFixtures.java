@@ -34,6 +34,8 @@ final class TownFixtures {
     static final int YARD_SIDE = 4, YARD_HEIGHT = 2;
     /** How near and how far from the hall each is looked for. */
     static final int BOARD_NEAR = 3, BOARD_FAR = 7, YARD_NEAR = 8, YARD_FAR = 28;
+    /** Yards roped beyond the first as the stores fill, before a storehouse must take the rest (#3340). */
+    static final int MORE_YARDS = 2;
     static final ResourceLocation BOARD = ResourceLocation.fromNamespaceAndPath("exile_legends", "notice_board");
 
     private TownFixtures() {
@@ -64,6 +66,14 @@ final class TownFixtures {
                 changed = true;
             }
         }
+        if (t.yard != null && t.yards.size() < MORE_YARDS && CommonsTowns.storesFull(town.id())) {
+            // Its keepers had goods and no room for them: they rope another yard, farther out (#3340).
+            Optional<BlockPos> at = spot(level, t, town, ground, YARD_SIDE + 2, YARD_NEAR, YARD_FAR + 12);
+            if (at.isPresent() && CoreStores.ropeYard(level, at.get(), YARD_SIDE, YARD_HEIGHT)) {
+                t.yards.add(at.get());
+                changed = true;
+            }
+        }
         return changed;
     }
 
@@ -71,10 +81,10 @@ final class TownFixtures {
     static List<Sites.Rect> taken(TownBuilds.Town t) {
         List<Sites.Rect> out = new ArrayList<>();
         if (t.board != null) out.add(new Sites.Rect(t.board.getX(), t.board.getZ(), t.board.getX() + 1, t.board.getZ() + 1));
-        if (t.yard != null) {
-            int across = YARD_SIDE + 2;
-            out.add(new Sites.Rect(t.yard.getX(), t.yard.getZ(), t.yard.getX() + across, t.yard.getZ() + across));
-        }
+        int across = YARD_SIDE + 2;
+        List<BlockPos> yards = new ArrayList<>(t.yards);
+        if (t.yard != null) yards.add(t.yard);
+        for (BlockPos y : yards) out.add(new Sites.Rect(y.getX(), y.getZ(), y.getX() + across, y.getZ() + across));
         return out;
     }
 

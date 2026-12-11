@@ -42,6 +42,8 @@ public final class StoreKeeping {
     /** What each town's stores held at the last look, by good, and what its own trade moved since. */
     private static final Map<UUID, Map<String, Long>> LAST = new ConcurrentHashMap<>();
     private static final Map<UUID, Map<String, Long>> MOVED = new ConcurrentHashMap<>();
+    /** Towns whose last look had goods to carry out and no room for them (#3340: growth then raises a storehouse). */
+    private static final java.util.Set<UUID> FULL = ConcurrentHashMap.newKeySet();
 
     private StoreKeeping() {
     }
@@ -75,6 +77,7 @@ public final class StoreKeeping {
             }
         }
         int carried = 0;
+        boolean full = false;
         for (Map.Entry<String, Double> e : town.settlement.market.stockView().entrySet()) {
             if (carried >= CARRY_ALL) break;
             long have = held.getOrDefault(e.getKey(), 0L);
@@ -85,12 +88,22 @@ public final class StoreKeeping {
             int n = (int) Math.min(Math.min(beyond, CARRY), CARRY_ALL - carried);
             ItemStack rest = TownStock.putQuiet(level, town, new ItemStack(item.get(), n));
             int put = n - rest.getCount();
-            if (put <= 0) continue; // no room for it: a town that wants its goods seen builds a bigger yard
+            if (put <= 0) { // no room for it: the town wants more stores (a storehouse, another yard)
+                full = true;
+                continue;
+            }
             held.merge(e.getKey(), (long) put, Long::sum);
             carried += put;
         }
         LAST.put(id, held);
+        if (full) FULL.add(id);
+        else FULL.remove(id);
         return changed;
+    }
+
+    /** Whether the town's last look found its stores too full for its books' goods. */
+    public static boolean full(UUID town) {
+        return FULL.contains(town);
     }
 
     /** What the town's stores hold, by good. */
@@ -123,5 +136,6 @@ public final class StoreKeeping {
     public static void forget() {
         LAST.clear();
         MOVED.clear();
+        FULL.clear();
     }
 }

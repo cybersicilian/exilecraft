@@ -80,7 +80,7 @@ final class AwayGrowth {
                 afterClaims ? claims : Map.of()).isEmpty();
         SplittableRandom rng = new SplittableRandom(now ^ town.id().getMostSignificantBits());
         Optional<VillageGrowth.Candidate> c = VillageGrowth.evaluate(t.growth, layout.get().growth(), bps.upTo(town.act()),
-                t.buildings(), t.works.size(), Specialty.needs(t, town.needs()), purse, now, rng);
+                t.buildings(), t.works.size(), TownGrowth.needs(level, t, town), purse, now, rng);
         if (c.isEmpty()) return false;
         spend(level, t, c.get().stage());
         if (c.get().upgrade()) {

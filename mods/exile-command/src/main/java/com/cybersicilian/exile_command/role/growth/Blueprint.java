@@ -49,12 +49,25 @@ public record Blueprint(ResourceLocation id, String style, String district, int 
         return variants.stream().filter(v -> v.name.equals(name)).findFirst();
     }
 
+    /** The growth trade a storehouse counts as (#3340). */
+    public static final String STOREHOUSE = "storehouse";
+    /**
+     * Each style's buildings that hold its goods: its markets, bazaar and guild house (their plans are mostly stores and
+     * stalls), and the pack's own storehouse stamp. By id path, as the converted data names them.
+     */
+    static final Set<String> STOREHOUSES = Set.of("norman/guildhouse", "byzantines/market", "seljuk/market", "seljuk/gmarket",
+            "japanese/japanesemarket", "mayan/mayanmarket", "inuits/market", "indian/bazaar", "stamp/storehouse");
+
     /** A stage as the growth rules see it. */
     public VillageGrowth.Stage growth(Variant v, Stage s) {
         Set<String> tags = new LinkedHashSet<>(this.tags);
         tags.addAll(v.tags());
         tags.addAll(s.tags());
-        return new VillageGrowth.Stage(id.toString(), v.name(), s.n(), s.priority(), s.beds(), Set.copyOf(trades),
+        Set<String> works = new LinkedHashSet<>(trades);
+        // A style's market or warehouse is a storehouse to growth: a town whose stores are full weighs it as it weighs a
+        // trade it is short of (#3340; Ian 2026-12-11, physical stockpiles and storehouses).
+        if (STOREHOUSES.contains(id.getPath())) works.add(STOREHOUSE);
+        return new VillageGrowth.Stage(id.toString(), v.name(), s.n(), s.priority(), s.beds(), Set.copyOf(works),
                 Set.copyOf(tags), s.requiredTags(), s.forbiddenVillageTags(), s.requiredVillageTags());
     }
 

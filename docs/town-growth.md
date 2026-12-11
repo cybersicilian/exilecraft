@@ -92,3 +92,16 @@ Seljuk; Ignari: Seljuk, then Indian; Sylvani: Japanese; Merrow: Byzantine; and s
 
 The biome still rules: a preference only picks among the styles that suit the ground. Mayan layouts stay Starwatch.
 Tested in `PeopleStylesTest`.
+
+## When the stores fill (#3340, first half)
+
+`StoreKeeping` remembers a town whose last look had book goods to carry out and no room for them
+(`StoreKeeping.full`). Then:
+
+- its folk rope up to two more yards, farther out (`TownFixtures.MORE_YARDS`);
+- its growth weighs its style's storehouses (`Blueprint.STOREHOUSES`: the Norman guild house, the markets, the Indian
+  bazaar, the pack's storehouse stamp) as a trade it is short of (`TownGrowth.needs`), so storage itself drives what
+  a town builds next.
+
+Left in #3340: plans for styles with no storehouse of their own, and the mess hall, bathhouse and fisher's hut as
+buildings towns raise (Japanese bath, Seljuk hamam, the fisheries exist; check them against the room rules in a look).
