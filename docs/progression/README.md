@@ -135,7 +135,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
   drops split their worth the same way, and fees name one bead for every act. How much a source pays may still grow
   with its danger (a deeper ring's chest, a later boss), never which bead it pays. An emerald in loot pays 100
   garnets (a topaz bead) at every act, what a merchant pays for one.
-- **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint, setting or trade turns materials (mined or cut gems and glass included) into money beads, and none breaks them back. Money enters the world only from loot, mob drops, townsfolk trade and bounties, and leaves through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359).
+- **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint, setting or trade turns materials (mined or cut gems and glass included) into money beads, and none breaks them back. Money enters the world only from loot, mob drops, townsfolk trade and bounties, and leaves through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359). **One exception, Ian's (2026-12-11, #2928):** a kill made with a gilt-oil-coated weapon drops extra coin; nothing else mints.
 1. **One mod, unless it's a new road.** Redundancy that adds no verb is cut: a second recipe or system that does the
    same job the same kind of way (two crushers, two mods' copper wire), a stat-only copy, a mod repeating another's
    verb. A second machine may run the same recipe faster. Record every cut in the ledger with `replaced_by`. Check

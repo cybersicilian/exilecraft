@@ -12985,3 +12985,104 @@ Ruled by Ian, 2026-12-11 (his words quoted); applied uncompiled:
    are references, not candidates; Ian makes F01, O01, U02, B01 and T03 himself in Suno v6 (rule 6 holds). No code.
 4. **Euphonium: "Keep AmbientSounds instead" (#612).** AmbientSounds stays the pack's one ambient-sound engine; the
    native Euphonium port is dropped (it overrides the 2026-11-29 wave's call above). No source is fetched.
+
+## Ian's calls of 2026-12-11 (Ian, dashboard, 22:06-22:23 MST)
+
+Ian answered the open question cards on his dashboard. Each line is his call (his words in quotes), what follows from
+it, and the issue that carries the work. Where his answer overrides an agent default recorded earlier in this file,
+it says so; the earlier text stands only as history.
+
+**Skills and perks**
+1. **#2232, perks without a verb:** "Keep them all". This overrides the agents' recommendation to freeze the perk count
+   until the live share passed 80%. The pool keeps growing toward twice level 999 (`check_pool.py --strict`).
+2. **Moot perks (no issue before; now #3371):** "Re-aim those three perks". Junk armour can't take damage, so
+   `improvised_armour.dented` and `spare_parts` do nothing, and any hat already stops vampire sunburn, so
+   `vampire.shroud` does nothing. Each gets a new verb.
+3. **#3334, Jumping's Ledge Vault and Wall Kick:** "Give the Jumping perks new verbs" (option b). Agility keeps
+   ParCool's vault and wall jump; the two Jumping perks get verbs of their own.
+4. **#3036, Seed Vault:** "Re-aim the perk" (option b). No seed spoilage and no vault block; `farming.seed_vault`
+   gets a verb on what exists (seed packets and their line).
+
+**Climate, farming and seasons**
+5. **#475, irrigation:** "Build steps 2-4": capture (cistern, dew cairn, wells with aquifer recharge), the ditch and
+   olla drawing from them, and the drip line with fertigation, as docs/irrigation-and-water.md has them.
+6. **#1600, climate on the globe:** "Full latitude climate". This overrides the per-act default
+   (design-calls-disc-world.md § The sphere, call 6): both poles cold, the equator ring hot, ring palettes follow
+   latitude and acts are re-checked against their rings. Work: #3372.
+7. **#1397, Weather2 and the culls:** "Default density; keep the cuts". Weather2 keeps its current density (no
+   particle or cloud change); Clumps stays cut and EntityCulling's vehicle whitelist stays (6ff67d7e).
+8. **#2239-#2242, famine, campaign season, seasonal talk, deep-history harvests:** "Defer until the base is seen
+   working". They wait until seasons, stores and the reeve's season asks are seen in a build.
+
+**Creatures and combat**
+9. **#2472, mob scaling:** "Yes to all five". One act-keyed affix table (#3373); later forms add a behaviour (#3374);
+   provocation spawns for felling, over-hunting and deep drilling (#3375); nemesis killers, the named killer only,
+   player ghosts left optional (#3376); and file shortlist rows 5-9: the electric-draining sea mob (#3377), road
+   elites at night (#3378), scaling by players present (#3379), tempered reruns (#3380, the bosses thread's), seasonal
+   giants (#3381).
+10. **#3291, Shallow Grave:** "No, leave it". Rising beside a boss arena or in the Recurrence is not too strong; the
+    boon stays as built.
+11. **#2725, boss asset size:** "Shrink to 1024". Boss skins, glowmasks and cracks layers go from 2048 to 1024.
+12. **#2969, implants:** "CelesTech". CelesTech owns implants (option a): Core's placeholder optic lens, regulator and
+    servo are cut, and the mana implants (#2990) are made as CelesTech implants, not in core.json.
+13. **#2841, NeoVitae soul network:** "Per character". LP and bound items key by `Characters.id`, with a save migration.
+
+**Houses, towns and the world**
+14. **#1751, rooms:** "Yes, keep them": the Home page, the grade values (Bare 0 to Splendid 20) and the 20-copper
+    showing fee stay as built.
+15. **#1418, realms:** "Ship diplomacy only". Diplomacy ships (#1916 trade pacts and embargoes, #1917 tributaries,
+    #1918 gifts and envoys). The rest of the CK3 layer and the realm economy is frozen behind the cut line, kept open
+    but not worked: #2311-#2316 (titles, claims, courting, opinion, schemes, plot strikes) and #1915, #1919, #1920.
+16. **#2325, sim core ownership:** "Annal". Confirms the recorded default (33fcf12e): the Rust sim core owns folk
+    lives, family, the reeve, relief and the dead once each port lands with its parity fixture.
+17. **#2745, roads:** "Pave now at the recorded default speed". Hub-to-hamlet links are paved now (a hub end sets the
+    kind); the gang size and blocks per day stay as recorded.
+18. **#1648, biome expansion and the globe:** "Keep both going". Neither epic is deferred.
+19. **#3337, blind first-hour playthrough:** "After the next build".
+20. **#2843, recommended levels:** "Yes": they show without a theodolite (the Ledger's place entries, a dimension's
+    band, a small badge on entering a band). The theodolite's map readout stays as built.
+21. **#3158, delves:** "Yes, a puzzle gate" before the hoard, its answer found in the delve.
+22. **#1611, the Iris freeze:** "Fix it with a mixin": a client mixin keeps the cached pipeline between linked globe
+    and realm worlds, with a pre-warm.
+23. **#1878, structure traps:** his note: "create new magical, electrical, or mechanical traps using other systems".
+    New trap kinds built on the pack's magic, electricity and Create mechanisms that fire on their own, so the vanilla
+    redstone parts can come off `DENY`.
+
+**Food, storage and alchemy**
+24. **#2739, cellar courier:** "Items and the keg's fluid" (option B). The courier refills a started keg or barrel
+    with its items and carries the keg's fluid by bucket from the cupboards.
+25. **#2928, gilt oil:** "Mint coin from kills". A gilt-coated kill drops extra `exile_commons:coins`. This is Ian's
+    one exception to "coins can't be made"; README.md's rule text names it.
+
+**Materials, forging and gear**
+26. **#3040, ore purity:** "Only on the melt" (option c). Ingots stay plain and stack as now; purity is tracked on
+    the melt (#304's `MeltFlaws` reads it there).
+27. **#1386, material roles:** "Magnets: nickel; charge: certus". Nickel keeps magnets, coils and motors, and
+    neodymium is cut back to a late grade; certus owns the magic charge and the Ars source gem stays Ars-only.
+28. **#2851, forging:** "Yes, tongs needed". A tongs item in the off hand; holding metal at 550 C or more without
+    them sets you briefly alight.
+29. **#683, gemcutting:** "Keep going": the lapidary wheel is built on from the landed rule.
+30. **#2482, the gear ladder:** his note: "I'm thinking up to 5 materials per act - 3 different "sidegrades" (at a
+    maximum) and a progression of 3 types of materials". Agents' reading, to confirm: each act opens at most five
+    materials; at most three of them are sidegrades of one another (same tier, different verb); and the climb runs
+    on three kinds of material that each step up per act. The card's six questions keep their landed defaults.
+31. **#3002, the Act 9 trio:** his note: "Chiavellite". Taken as both answers: the hangar Cast Lock key is cast from
+    chiavellite, and the Iron Harrier gives chiavellite as its Tinkers material. It is a new material; its source,
+    verb and stats are agent work on #3002, recorded with the bosses thread's iron-harrier doc. Ian confirmed this
+    reading.
+32. **#3295, carbide's drill head:** his note: "/shrug", a default he left to the agents. **Default:** a carbide
+    drill head (`exile_core:carbide_drill_head`, Act 9) fitted in place to Create's mechanical drill, the pack's one
+    drill (rule 1), as the belt grades are fitted. Its recipe takes cemented carbide ingots; its verb is the bite:
+    a fitted drill breaks the blocks tagged `#exile_core:drill/carbide` (obsidian kinds and the Moon's deep rock),
+    which a plain drill refuses. The ledger row for `superbwarfare:cemented_carbide_ingot` names it.
+33. **#2369, logistic chests:** his note: "Yeah,", taken as yes and since confirmed: MineTorio's five logistic
+    chests stay cut, and Create depots are the robots' ends (factory-sim.csv already has them cut).
+
+**Power, space and the endgame**
+34. **#2527-#2530, HBM:** "Build slices 5-8": nukes (5), strategic missiles (6), silos and the test range (7),
+    laser roads and Act 9 (8).
+35. **#2654, the Act 9-10 roster:** "Fold into #3299". The Moon half is done; the Strikefields forms (Sparkcur,
+    Stormhound, Coilgnaw) are built as #3299's three mobs.
+36. **#2982, the damper:** "Wait for #557" (the Hush roster and its listeners).
+37. **#3325, Storm Night:** "Keep it" as Act 5's invasion; #533 call 4's strike is overridden for Storm Night.
+38. **#2599, artefact overlaps:** "Keep the defaults" (1b 2a 3a 4a 5a, 33fcf12e).

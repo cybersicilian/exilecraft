@@ -77,10 +77,10 @@ Act,Act 8 Void Age,55,Antigravity,"HBM laser roads and Act 9 slice (SILEX, ICF, 
 Act,Act 8 Void Age,55,Your build,"Rift: open, spill, seal, scar from Act 8 to 10; finish and compile",#2377
 Act,Act 8 Void Age,55,Art (after Dec 15),The End restyled with eldritch palette and shapes,#2380
 Act,Act 8 Void Age,55,Other thread,"Ender Dragon rework (model, animation, AI, arena, loot)",#2295
-Act,Act 9 Orbital Age,50,Your call,Which Act 9 drill head takes cemented carbide,#3295
-Act,Act 9 Orbital Age,50,Your call,Hangar Cast Lock key material and Iron Harrier Tinkers material,#3002
+Act,Act 9 Orbital Age,50,Your call,"DONE Ian 2026-12-11: ""/shrug"": agent default, a carbide drill head fitted to Create's mechanical drill",#3295
+Act,Act 9 Orbital Age,50,Your call,"DONE Ian 2026-12-11: ""Chiavellite"" for both the Cast Lock key and the Iron Harrier's Tinkers material",#3002
 Act,Act 9 Orbital Age,50,Antigravity,Sintering furnace multiblock so carbide comes only from it; set ages.json act 9 built,#3294
-Act,Act 9 Orbital Age,50,Antigravity,Moon and Strikefields mob roster,#2654
+Act,Act 9 Orbital Age,50,Antigravity,DONE Ian 2026-12-11: folded into #3299 (Moon half done),#2654
 Act,Act 9 Orbital Age,50,Antigravity,Magic cell 9: three CelesTech implants grow the bar,#558
 Act,Act 9 Orbital Age,50,Antigravity,Fusion reactor and daylight breeder not in the matrix (ladder check),
 Act,Act 9 Orbital Age,50,Antigravity,Moondrill Cannon and battery (moonstone source),#3263
@@ -114,7 +114,7 @@ Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)"
 Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Other thread,"Prism Choir slice 2: mirrors, beam tracer, scheduler; its 20 finisher clips",#3101
 Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Other thread,Their finisher clips (Lane B),#3148
 Boss,"Reach bosses: Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir (Act 10)",35,Your build,Compile and play all four,#3091
-Boss,Shared boss systems (all bosses),55,Your call,2048 skins and large animation files cost memory: decide cut or shrink,#2725
+Boss,Shared boss systems (all bosses),55,Your call,"DONE Ian 2026-12-11: ""Shrink to 1024""",#2725
 Boss,Shared boss systems (all bosses),55,Other thread,Boss reveals for 13 bosses and glances,#3252
 Boss,Shared boss systems (all bosses),55,Other thread,Finishers: bespoke clips and effects for built bosses,#2056
 Boss,Shared boss systems (all bosses),55,Other thread,Boss effects choreographed per model,#1992
@@ -209,11 +209,11 @@ Boss,Vohr Ym Terat (Act 9 side),50,Other thread,Hand grip flips 120 degrees in b
 Boss,Vohr Ym Terat (Act 9 side),50,Other thread,"Death and sweeps clip slightly; sounds, B23",#2161
 Boss,Vohr Ym Terat (Act 9 side),50,Art (after Dec 15),Obol sprite,#2071
 System,Act 0: primal crafting by hand,80,Your call,Decide the clay cooking pot's verb,#2910
-System,Act 0: primal crafting by hand,80,Your call,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail,#3337
+System,Act 0: primal crafting by hand,80,Your build,Blind first-hour playthrough from the cryopod on the current pack; note where hints fail (Ian 2026-12-11: after the next build),#3337
 System,Act 0: primal crafting by hand,80,Antigravity,Fix the charcoal pit GameTest (asealedpilecharsintocharcoal) and the other Core failures,#2918
 System,Act 0: primal crafting by hand,80,Antigravity,Add a CI check that gen_act0.py output matches committed Act 0 data,
 System,Act 0: primal crafting by hand,80,Your build,Playtest black powder by ratio as the Act 0-1 pyrotechnics bridge,#986
-System,Alchemy (cauldron brewing),74,Your call,Rule on gilt oil's verb,#2928
+System,Alchemy (cauldron brewing),74,Your call,"DONE Ian 2026-12-11: ""Mint coin from kills"" (the one exception to coins can't be made)",#2928
 System,Alchemy (cauldron brewing),74,Antigravity,Fix the heated-basin brew GameTest that fails with -PwithMagic,#2922
 System,Alchemy (cauldron brewing),74,Antigravity,Write the Alchemy perk verbs,#1819
 System,Alchemy (cauldron brewing),74,Antigravity,Hunter and fur prefabs for afflictions,#3310
@@ -227,7 +227,7 @@ System,Annal (event log and world-history engine),35,Other thread,"U7 adapter: a
 System,Annal (event log and world-history engine),35,Antigravity,Cap pre-Wake history generation time (2.5-5 min now),#3010
 System,Annal (event log and world-history engine),35,Your build,Compile and run AnnalSeatsTest; see Annal seats and roads on seed 2027,#3197
 System,Annal (event log and world-history engine),35,Your build,Gradle build so Java Manifold reproduces the fifty factory vectors,#3185
-System,Art pipeline,35,Your call,Rule on boss asset size against the memory budget,#2725
+System,Art pipeline,35,Your call,"DONE Ian 2026-12-11: ""Shrink to 1024""",#2725
 System,Art pipeline,35,Your build,Look at the 12-10 sprite and block-face batch in a client; file misfits,#1794
 System,Art pipeline,35,Art (after Dec 15),Four era texture sheets and the formed multiblock models,#2546
 System,Art pipeline,35,Art (after Dec 15),Retexture Oritech port: role marks on models,#2971
@@ -235,7 +235,7 @@ System,Art pipeline,35,Art (after Dec 15),"Placeholder art queue: SCP, sky critt
 System,Art pipeline,35,Art (after Dec 15),Redraw near-repeat perk icons,#2384
 System,Atlas and maps,58,Your call,"Run worldmap quick on seed 2027, rebuild the fantasy map and republish",#3206
 System,Atlas and maps,58,Your call,Redraw the atlas for seed 2027 from the same export,#3205
-System,Atlas and maps,58,Your call,Decide whether recommended levels show on places and the map,#2843
+System,Atlas and maps,58,Your call,"DONE Ian 2026-12-11: ""Yes"" (levels show without a theodolite)",#2843
 System,Atlas and maps,58,Antigravity,Share one drawing-rules module between the Ledger page and Node map,#3207
 System,Atlas and maps,58,Your build,"Build, hold a full atlas, confirm lag and name overlaps gone",#3154
 System,Atlas and maps,58,Your build,"Open the Ledger Atlas page: pan, zoom, centring, ground washes",#3207
@@ -245,15 +245,15 @@ System,"Body, wounds, sickness and body temperature",45,Your call,"In a client: 
 System,"Body, wounds, sickness and body temperature",45,Antigravity,Fill the warming/cooling drink tags and clothing Cold/Fire pips for pack foods and armour,#3304
 System,"Body, wounds, sickness and body temperature",45,Your build,Compile body temperature; check snowy-winter frost thawed by a fire and desert sweat in armour,#3304
 System,"Body, wounds, sickness and body temperature",45,Your build,"Run BodyHeatTest plus body GameTests (BodyCallers, Radiation, Grime, AreaExposure) and record",
-System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"Decide irrigation capture steps 2-4 (cistern, dew cairn, wells) or cut to step 1",#475
-System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,Decide climate by latitude on the sphere,#1600
-System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,Settle Weather2 storm density and the one-mod-per-job culls,#1397
-System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"Seed Vault perk: seed spoilage and a vault block, or re-aim it",#3036
-System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,Defer town famine and campaign seasons until the base is seen working,#2239
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"DONE Ian 2026-12-11: ""Build steps 2-4"" (cistern, dew cairn, wells; ditch and olla; drip line)",#475
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"DONE Ian 2026-12-11: ""Full latitude climate""; work in #3372",#1600
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"DONE Ian 2026-12-11: ""Default density; keep the cuts"" (Weather2 unchanged, Clumps cut, vehicles whitelisted)",#1397
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"DONE Ian 2026-12-11: ""Re-aim the perk"" (no spoilage, no vault block)",#3036
+System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"DONE Ian 2026-12-11: ""Defer until the base is seen working"" (#2239-#2242)",#2239
 System,"Climate, seasons, weather, sky, calendar and farming",48,Your call,"Boot a client: sun path, nights, sleep, CelesTech, a storm under a spark profile",#2489
 System,"Climate, seasons, weather, sky, calendar and farming",48,Antigravity,"Show a crop's band and whether it fits, in Jade and the Ledger",#3309
 System,"Climate, seasons, weather, sky, calendar and farming",48,Your build,"Compile crop bands; run SoilGameTest, FieldWaterGameTest and seasons tests; see a dry-band crop grow unwatered",#475
-System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your call,"Rule on implants: keep or cut Core placeholders, which Curios slots",#2969
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your call,"DONE Ian 2026-12-11: ""CelesTech"" (cut Core's placeholder implants; mana implants as CelesTech implants)",#2969
 System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your call,"Build a gun at the vise, fire each ammo kind and a turret in a client",#2489
 System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Antigravity,"Gear: Hollowing, Draconic verbs as modifiers, Infinity as Endless (#3244-#3246)",#3244
 System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Your build,Build and test the roll's Agility gate and stamina cost (three OneDodge GameTests),#3259
@@ -270,7 +270,7 @@ System,"Conlang, tongues, names, factions and characters",52,Antigravity,"Give e
 System,"Conlang, tongues, names, factions and characters",52,Antigravity,Load .conlang culture registers in game so tongues share the tool's files,
 System,"Conlang, tongues, names, factions and characters",52,Your build,Compile Legends; run CoreFactionGameTest; swear to the Hollowed and see a band spare you,#2112
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,DONE bc123170 (default: cap at the 10 planned forms) Cap the Act 9-10 roster until models exist; pick the families that ship,#2487
-System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,"Settle mob-scaling calls (affixes, verb tiers, nemesis)",#2472
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Your call,"DONE Ian 2026-12-11: ""Yes to all five""; filed #3373-#3381",#2472
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,Finish the remaining guessed bestiary facts and the four out-of-step pages,#1766
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,Fold Monster Expansion hunts into bounties and gear prefabs (weapons done 12-11),#1470
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Antigravity,"Beasts in game: roster as data, live beasts at their lairs",#1694
@@ -279,8 +279,8 @@ System,"Creatures, bestiary, genomics, hunting and fishing",40,Your build,"Run b
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Your build,"Compile the crystalback; run CrystalbackGameTest, summon one in a Badlands cave",#3282
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Art (after Dec 15),Remodel rats and weak mobs on GeckoLib,#2710
 System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"DONE 4495101f Livestock on the genome: genes rolled, bred, loupe'd, yield and twins (rest on #316)",#316
-System,"Delves, emergent dungeons, SCP and portals",40,Your call,Decide the delve puzzle gate before the hoard,#3158
-System,"Delves, emergent dungeons, SCP and portals",40,Your call,Decide the Iris recompile freeze fix or keep portals overworld-only,#1611
+System,"Delves, emergent dungeons, SCP and portals",40,Your call,"DONE Ian 2026-12-11: ""Yes, a puzzle gate""",#3158
+System,"Delves, emergent dungeons, SCP and portals",40,Your call,"DONE Ian 2026-12-11: ""Fix it with a mixin""",#1611
 System,"Delves, emergent dungeons, SCP and portals",40,Antigravity,Cast each delve's story as a Skald quest,#2391
 System,"Delves, emergent dungeons, SCP and portals",40,Antigravity,Haunts: rekindle a cleared delve as a deeper run; set-piece vaults,#3240
 System,"Delves, emergent dungeons, SCP and portals",40,Your build,"Enter a beastless delve: dead rise, Grave Keys drop, strongbox opens once per key",#3155
@@ -295,9 +295,9 @@ System,"Food, calories, cooking and spoilage",50,Antigravity,Refresh the kitchen
 System,"Food, calories, cooking and spoilage",50,Antigravity,"Meat and fish family: cured, smoked, jerky per meat",#3127
 System,"Food, calories, cooking and spoilage",50,Antigravity,Close the #84 kitchen follow-ups and Crabber's/Dusty follow-ups,#1792
 System,"Food, calories, cooking and spoilage",50,Your build,"Run the food GameTests (larder, keg, beverage, cooking pot) and record results",
-System,"Forging, Tinkers, materials, ores and gems",50,Your call,Rule on material-role collisions and which metals gate acts,#1386
-System,"Forging, Tinkers, materials, ores and gems",50,Your call,"Build the lapidary wheel and cut patterns, or cut gemcutting",#683
-System,"Forging, Tinkers, materials, ores and gems",50,Your call,Decide whether ore purity reaches the ingot,#3040
+System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-11: ""Magnets: nickel; charge: certus""",#1386
+System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-11: ""Keep going"" (build the lapidary wheel)",#683
+System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-11: ""Only on the melt"" (ingots stay plain; #304 reads the melt)",#3040
 System,"Forging, Tinkers, materials, ores and gems",50,Antigravity,Fix the 6 exile-tinkers GameTest failures and data errors on world load,#2920
 System,"Forging, Tinkers, materials, ores and gems",50,Antigravity,Jewelry from Tinkers parts on the assembly bench; gem staves,#684
 System,"Forging, Tinkers, materials, ores and gems",50,Your build,Compile Tinkers; run GemDataGameTest and GemBonusesGameTest; /apotheosis gem lists the 56,#1509
@@ -317,7 +317,7 @@ System,"HUD, inventory and panels",45,Antigravity,Crop band readout in Jade and 
 System,"HUD, inventory and panels",45,Antigravity,Show what killed you on the cryopod panel and Bestiary,#3243
 System,"HUD, inventory and panels",45,Antigravity,Cut HUD and bench render costs from the FPS review,#1880
 System,Houses and rooms,62,Your call,"Settle the room panel: the room you stand in, owner, what it does",#2454
-System,Houses and rooms,62,Your call,Decide the Realtor's verdict through Jev and the better Home page,#1751
+System,Houses and rooms,62,Your call,"DONE Ian 2026-12-11: ""Yes, keep them"" (Home page, grade values, 20-copper fee)",#1751
 System,Houses and rooms,62,Antigravity,"Have the economy database apply room keep, yield, make and coin",#3305
 System,Houses and rooms,62,Antigravity,Profile room and house rescan in a generated hub; cache by dirty chunk,
 System,Houses and rooms,62,Claude lane,DONE f880019c Map room types for themes structures show that none reads,#3217
@@ -367,7 +367,7 @@ System,Pack build and test health,40,Antigravity,Fix GameTest hangs when a chunk
 System,Pack build and test health,40,Antigravity,"Fix data errors on world load (Tinkers modifiers, retired-skill books)",#3312
 System,Pack build and test health,40,Your build,Work the 12-10 to-check list until every line is ticked or has a bug,#3091
 System,Pack build and test health,40,Other thread,Fix the Remembered Fall hitbox so the Frontier GameTest server boots,#2165
-System,Performance,45,Your call,"Rule on Weather2 density, Clumps, Cull Leaves",#1397
+System,Performance,45,Your call,"DONE Ian 2026-12-11: ""Default density; keep the cuts"" (Weather2 unchanged, Clumps cut, vehicles whitelisted)",#1397
 System,Performance,45,Antigravity,Cold Ledger catalogue off the client thread,#3074
 System,Performance,45,Antigravity,"Townsfolk, bench and HUD render costs",#1880
 System,Performance,45,Antigravity,Precompute Every Compat resources; compact bench states,#2866
@@ -391,7 +391,7 @@ System,"Power, factories, Create, wiring and research",48,Art (after Dec 15),"Dr
 System,Pressing (compressed goods as automation),55,Antigravity,"Ledger rows for pressing, a fresh index, boot check",#3229
 System,Pressing (compressed goods as automation),55,Antigravity,"Rerun pressing.py for mods added since (Draconic, Avaritia, Terramity)",#3229
 System,Pressing (compressed goods as automation),55,Your build,Boot: press a block in a basin at each tier; grids gone in JEI,#3229
-System,"Progression machinery (acts, route, gates, advancements)",62,Your call,Rule on the gear ladder target per act,#2482
+System,"Progression machinery (acts, route, gates, advancements)",62,Your call,"DONE Ian 2026-12-11: ""up to 5 materials per act, 3 sidegrades at most, a progression of 3 material types""",#2482
 System,"Progression machinery (acts, route, gates, advancements)",62,Your call,Define when the pack is complete (end goal),#3226
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,"Close the Act 1-9 open cells in #2291's order (check_ladder.py, pacing.py)",#2291
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Regenerate ledger outputs for the 12-08/09 mods on a full index,#3070
@@ -400,7 +400,7 @@ System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity
 System,"Progression machinery (acts, route, gates, advancements)",62,Antigravity,Finish the tightening plan's remaining phases,#1403
 System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,DONE 120606f2 Take IE village houses and town blueprint stages out of act,#3311
 System,"Progression machinery (acts, route, gates, advancements)",62,Your build,Compile the route locks and Advancements page; walk all ten acts' route in a client,#3343
-System,"Skills, perks and the Artificer's Ledger",58,Your call,Rule on #2232's ~800 extra perks; freeze the count until live share passes 80%,#2232
+System,"Skills, perks and the Artificer's Ledger",58,Your call,"DONE Ian 2026-12-11: ""Keep them all"" (no freeze); perks keep growing to 2x level 999",#2232
 System,"Skills, perks and the Artificer's Ledger",58,Your call,"Play-check the Ledger Skills page at GUI scales 2-4, superskills, search and Back",#2489
 System,"Skills, perks and the Artificer's Ledger",58,Antigravity,"Give verbs to the waiting make-skill perks (smithing, engineering, arcana, cooking, construction) and rerun check_perks.py",#1819
 System,"Skills, perks and the Artificer's Ledger",58,Antigravity,"Wire odd-jobs and Lich/Vampire/Werewolf tree perk verbs; bushcraft, coaching, forgery still at zero live",#1821
@@ -409,7 +409,7 @@ System,"Skills, perks and the Artificer's Ledger",58,Antigravity,Move cold Ledge
 System,"Skills, perks and the Artificer's Ledger",58,Antigravity,Regenerate ledger outputs for the 12-08/09 mods with regen.sh on a full index,#3070
 System,"Skills, perks and the Artificer's Ledger",58,Your build,"Compile perk verb batches 1-2 (Larder Lord, Dip and Dye Vats, Grit...) and the Ledger Advancements page; open it in a client",#1819
 System,"Skills, perks and the Artificer's Ledger",58,Art (after Dec 15),Redraw near-repeat and muddy 16 px perk icons,#2384
-System,"Space, the Moon and Act 9-10 endgame",30,Your call,Build the Act 9-10 roster: Moon and Strikefields mobs,#2654
+System,"Space, the Moon and Act 9-10 endgame",30,Your call,"DONE Ian 2026-12-11: ""Fold into #3299"" (Moon half done; Strikefields forms built in #3299)",#2654
 System,"Space, the Moon and Act 9-10 endgame",30,Antigravity,"Settle the Moon's Act 9 rows: loot, ores, mobs, the Surveyor chase",#943
 System,"Space, the Moon and Act 9-10 endgame",30,Antigravity,"Reach builds: Strikefields, Long Noon, Glassmelt, Stillwork (#3299-#3302)",#3299
 System,"Space, the Moon and Act 9-10 endgame",30,Antigravity,"Pyrrhium coils: foundry adapter, dust source, art, GameTest",#3297
@@ -418,14 +418,14 @@ System,"Space, the Moon and Act 9-10 endgame",30,Art (after Dec 15),"Moon fauna 
 System,"Space, the Moon and Act 9-10 endgame",30,Art (after Dec 15),"Reach sprites, ladder cells, foci and a stabilizer GameTest; key and Cannon icons",#3303
 System,"Space, the Moon and Act 9-10 endgame",30,Other thread,Check Draconic Evolution and Re:Avaritia in game,#3247
 System,"Storage (stockpiles, crates, holders, seed library)",72,Your call,"Client look: ropes sag, slates readable day and night, piles fill bottom first",#2489
-System,"Storage (stockpiles, crates, holders, seed library)",72,Your call,"Settle the cellar courier: refill a started ferment, read barrel clocks",#2739
+System,"Storage (stockpiles, crates, holders, seed library)",72,Your call,"DONE Ian 2026-12-11: ""Items and the keg's fluid"" (option B)",#2739
 System,"Storage (stockpiles, crates, holders, seed library)",72,Antigravity,Single-kind inventory slots from Exploration and Construction perks,#265
 System,"Storage (stockpiles, crates, holders, seed library)",72,Antigravity,Ponder scenes for storage how-to cards,#3239
 System,"Storage (stockpiles, crates, holders, seed library)",72,Antigravity,Profile a busy storehouse with many piles and haulers,#3333
 System,"Storage (stockpiles, crates, holders, seed library)",72,Your build,"Compile the seed library (#2684 closed uncompiled); shelve seeds and saplings, search the world board",#3332
 System,"Storage (stockpiles, crates, holders, seed library)",72,Your build,"Run HolderGameTest and SeedPacketGameTest; work the holder client list (bandolier, creel, jar, tray, belt)",#3091
 System,"Towns, townsfolk, economy and realms",45,Your call,Pick one authority for realm and economy state and retire the Java realm rules,#3182
-System,"Towns, townsfolk, economy and realms",45,Your call,"Freeze CK3 schemes, diplomacy and court (#2311-#2316, #1915-#1920) behind a cut line",#1418
+System,"Towns, townsfolk, economy and realms",45,Your call,"DONE Ian 2026-12-11: ""Ship diplomacy only"" (#1916-#1918); schemes, court and realm economy frozen",#1418
 System,"Towns, townsfolk, economy and realms",45,Other thread,Fix the sim module history diverging from the realm golden at turn 1,#3140
 System,"Towns, townsfolk, economy and realms",45,Antigravity,Town buys from a player's Salepoint,#3283
 System,"Towns, townsfolk, economy and realms",45,Antigravity,Wire one realm order from play (letter or map table) and opinion between people,#2310
@@ -438,7 +438,7 @@ System,"Towns, townsfolk, economy and realms",45,Claude lane,"DONE 98dfacaf Town
 System,"Towns, townsfolk, economy and realms",45,Claude lane,DONE add352de Deep Trader sells a canary cage,#3279
 System,"Towns, townsfolk, economy and realms",45,Your build,Ageing: seeded 300-day town test and client check,#3329
 System,Vehicles,30,Your call,Rule on airships and the Welkin cloud deck,#1607
-System,Vehicles,30,Your call,Decide the EntityCulling vehicle whitelist,#1397
+System,Vehicles,30,Your call,"DONE Ian 2026-12-11: ""Default density; keep the cuts"" (Weather2 unchanged, Clumps cut, vehicles whitelisted)",#1397
 System,Vehicles,30,Antigravity,Write skid steer and excavator work heads and Act 4 recipes,#3071
 System,Vehicles,30,Antigravity,Townsfolk draw hand and supply carts from the town yard,#1859
 System,Vehicles,30,Antigravity,Trial Create Deep Seas or cut it,#2367
@@ -446,10 +446,44 @@ System,Vehicles,30,Your build,Run a Steam 'n' Rails train on the pack server,#32
 System,Vehicles,30,Your build,Measure one flying airship's tick cost before keeping it,#381
 System,Vehicles,30,Art (after Dec 15),Draw vehicle parts in each wood and metal,#958
 System,"Worldgen, terrain, structures and settlements",52,Your call,Regenerate loot tables from structure_loot.py; settle Better Strongholds and Ice and Fire,#2845
-System,"Worldgen, terrain, structures and settlements",52,Your call,Decide paved hub-to-hamlet roads and road speed,#2745
-System,"Worldgen, terrain, structures and settlements",52,Your call,Defer the biome-expansion and globe epics explicitly,#1648
+System,"Worldgen, terrain, structures and settlements",52,Your call,"DONE Ian 2026-12-11: ""Pave now at the recorded default speed""",#2745
+System,"Worldgen, terrain, structures and settlements",52,Your call,"DONE Ian 2026-12-11: ""Keep both going"" (neither epic deferred)",#1648
 System,"Worldgen, terrain, structures and settlements",52,Antigravity,"Biome endemics: gorse, resin tap, galls, cork oak, lichen, rock flour, tar pits, termite clay, tepui (#3266-#3275)",#3266
 System,"Worldgen, terrain, structures and settlements",52,Antigravity,Make the Sunken Foundry read as a dungeon,#1198
 System,"Worldgen, terrain, structures and settlements",52,Antigravity,"Dissonance follow-ups: Act 8 speed-up, salt wash, shardglass clusters, in-world check",#3296
 System,"Worldgen, terrain, structures and settlements",52,Your build,"Build Wilderness, boot, export the map; biome_audit.py --check shows all 17 new biomes",#1661
 System,"Worldgen, terrain, structures and settlements",52,Your build,"Run AnnalSeatsTest; Lens tour: towns, hamlets and history roads near spawn on seed 2027",#3197
+System,"Skills, perks and the Artificer's Ledger",58,Claude lane,Re-aim Improvised Armour's Dented and Spare Parts and Vampire's Shroud with new verbs,#3371
+System,"Skills, perks and the Artificer's Ledger",58,Claude lane,Give Jumping's Ledge Vault and Wall Kick verbs of their own,#3334
+System,"Skills, perks and the Artificer's Ledger",58,Claude lane,Write perks and feats until check_pool.py --strict passes (keep them all),#2232
+System,"Climate, seasons, weather, sky, calendar and farming",48,Claude lane,"Full latitude climate: latitude temperature field, ring palettes follow it, acts re-checked",#3372
+System,"Climate, seasons, weather, sky, calendar and farming",48,Claude lane,"Irrigation steps 2-4: cistern, dew cairn, wells; ditch and olla; drip line",#475
+System,"Climate, seasons, weather, sky, calendar and farming",48,Claude lane,Re-aim the Seed Vault perk onto seed packets and their line,#3036
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,One act-keyed affix table (Dissonant and Starborn folded in),#3373
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Rule: later forms add a behaviour; draft the climbing predator line,#3374
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"Provocation spawns: felling, over-hunting, deep drilling",#3375
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"Nemesis killers: named, ranked, holding the item",#3376
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Electric-draining sea mob (Act 3),#3377
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Road elites at night on the Via Romana,#3378
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Elites and bosses scale by players present,#3379
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,Tempered reruns: a beaten boss returns Starborn (bosses thread),#3380
+System,"Creatures, bestiary, genomics, hunting and fishing",40,Claude lane,"Seasonal giants, one per hemisphere's winter",#3381
+System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Delve puzzle gate before the hoard, answer found in the delve",#3158
+System,"Delves, emergent dungeons, SCP and portals",40,Claude lane,"Iris mixin: keep the cached pipeline between linked worlds, with a pre-warm",#1611
+System,"Invasions, raids and base defence",45,Claude lane,"New magical, electrical and mechanical trap kinds from pack systems; vanilla parts off DENY",#1878
+System,"Power, factories, Create, wiring and research",48,Claude lane,"HBM slices 5-8: nukes, missiles, silos, lasers (#2527-#2530)",#2527
+System,Alchemy (cauldron brewing),74,Claude lane,Gilt oil: a gilt-coated kill drops extra coin (LivingDropsEvent reader),#2928
+System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Apply material roles: nickel magnets, certus charge; neodymium to a late grade",#1386
+System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,Tongs in the off hand; hot metal without them burns,#2851
+System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,Purity tracked on the melt only; #304 reads it,#304
+System,"Forging, Tinkers, materials, ores and gems",50,Claude lane,"Lapidary wheel block, cut component and upgrade on the lap",#683
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,Cut Core's placeholder implants; mana implants as CelesTech implants,#2969
+System,"Combat and weapons (guns, Tinkers, explosives, accessories, implants)",52,Claude lane,"NeoVitae soul network per character (Characters.id, save migration)",#2841
+System,Atlas and maps,58,Claude lane,"Recommended levels without a theodolite: Ledger places, dimension band, entry badge",#2843
+System,Art pipeline,35,Claude lane,"Shrink boss skins, glowmasks and cracks to 1024",#2725
+System,"Worldgen, terrain, structures and settlements",52,Claude lane,Pave hub-to-hamlet links now (a hub end sets the kind),#2745
+System,"Storage (stockpiles, crates, holders, seed library)",72,Claude lane,Cellar courier refills kegs and barrels: items and the keg's fluid,#2739
+System,"Towns, townsfolk, economy and realms",45,Claude lane,"Ship realm diplomacy: trade pacts, tributaries, gifts and envoys",#1418
+System,"Progression machinery (acts, route, gates, advancements)",62,Claude lane,"Audit each act against at most 5 materials, 3 sidegrades, 3 climbing types",#2482
+Act,Act 9 Orbital Age,50,Claude lane,"Chiavellite: source, verb, Tinkers stats; Cast Lock key cast from it; Iron Harrier drops it",#3002
+Act,Act 9 Orbital Age,50,Claude lane,"Carbide drill head for Create's mechanical drill: item, recipe, #exile_core:drill/carbide",#3295

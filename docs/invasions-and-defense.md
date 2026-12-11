@@ -256,7 +256,7 @@ Notes, one per row:
    water and menders are the answer; a burnt store goes through relief like a wildfire. Each invader killed leaves a
    cinder pitch; eight arrows round one make eight pitch arrows, the arrow turret's fire round (written, not compiled: #2980).
 6. **Storm Night.** Gale-riders (the Orrery's weather) dive at players in the open and above the treeline. Roofed
-   walks, archers and turrets set to fliers first answer them (the storm lens fitting was cut for the turret card's Fliers peg, #2981; whether Storm Night stays is #3325). **Written, not compiled (#2702):** `legends/invasions/storm_night.json`,
+   walks, archers and turrets set to fliers first answer them (the storm lens fitting was cut for the turret card's Fliers peg, #2981; Storm Night stays: Ian, 2026-12-11, #3325). **Written, not compiled (#2702):** `legends/invasions/storm_night.json`,
    three waves of fliers after `boss/gale_orrery`; `when: thunder` (now built) brings a thunderstorm over the town as
    it begins. The rider's dive is told (a stall, wings up, a shriek) and straight; it won't dive at anyone under a roof
    or a canopy, and turrets set to fliers first pick it. Each rider leaves 1 to 3 feathers for the arrows.
@@ -381,7 +381,7 @@ bands from that force (below).
 | Undermining | Rumble sacs | The **listening drum**: set near a wall, it hears digging within 24 blocks, points at it and gives a signal to ring the alarm (built, #1907) | |
 | Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox**, the iron-banded bound chest, which thieves pass by (built, #556) | |
 | Cinder Host | Cinder pitch (one an invader, #2980); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round (eight arrows round a cinder pitch; written, not compiled, #2980) | **The piglin prisoner**, a captive freed from the Host's train: sells Nether goods (quartz, soul sand, magma cream, nether wart, crying obsidian) for copper (written, not compiled: `exile/townsfolk/piglin_prisoner.json`, #2996) |
-| Storm Night | Feathers (for the arrows that answer it) | The turret card's **Fliers** peg (the storm lens fitting was cut, #2981); keep or strike: #3325 | |
+| Storm Night | Feathers (for the arrows that answer it) | The turret card's **Fliers** peg (the storm lens fitting was cut, #2981); kept (Ian, 2026-12-11, #3325) | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
 | Smog Night | Soot (canon: carbon black for rubber and ink); eight from the Stackfed (built, #1166) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side (written, not compiled: `exile/townsfolk/hollowed_defector.json`, after the Wither in a town the Wallwright lives in; sells the illificers' gun fittings, #557) |
 | Starfall Muster | Spotter's glass (its drop waits on this roster, #557) | Fitted to the Command Post: mark a spot and every fire control in range shells it (written, not compiled, #2983) | |
