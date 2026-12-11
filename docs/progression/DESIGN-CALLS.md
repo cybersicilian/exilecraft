@@ -12007,3 +12007,10 @@ The plan (docs/plans/hbm-port.md § 2.1) has the crane draw electricity, but the
 Core fills no power seam for it, so `hbm:rbmk_crane` moves rods with no power. Why: a seam for one block would be a grid
 of its own; the RBMK's own power is the open question, and the crane follows whatever it settles. Its art is its own
 (top rails and hazard girder, `tools/textures/block_faces.py`).
+
+
+### #1553 acceptance audit (2026-12-10)
+
+The earlier entry is an implementation note, not a resolution of #1553. Description and Trail have no GameTests and have not been verified in game. Description marks every custom-named hostile in a 48-block box, without a line-of-sight check; verify that this is the intended definition of knowing a foe on sight. Trail currently reveals the destination coordinates immediately rather than leaving a physical trail. The escape callback also runs for `BAND_FADED` when a chief is loaded, not only `LEADER_ESCAPED`; test both outcomes and decide whether that is intended. The callback records only the last player to hit the foe, and an offline hunter receives no notification.
+
+The other six perks remain unimplemented, not cut or re-scoped: First Pick needs siege outcomes and a sack; Trophy needs faction-linked banners, halls and raid attribution; Dread Name needs faction identity and persistent plunder counts; Heirloom needs the R9 artifact system; Barrow King needs a master tomb with guardian activation; Stakeout needs camp roads and captain travel. Do not mark #1553 complete until each has an explicit design disposition or is implemented and GameTested, and Description and Trail have meaningful coverage and in-game verification.
