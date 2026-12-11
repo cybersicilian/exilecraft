@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_core.pickpocket.client;
 
 import com.cybersicilian.exile_core.pickpocket.PocketNet;
+import com.cybersicilian.exile_core.stealth.client.StealthClient;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.player.Input;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -18,8 +20,12 @@ import org.lwjgl.glfw.GLFW;
  * pocket to lift from it; with Plant, click an item on the strip of your own hotbar to slip it into a free pocket. A
  * red thread draws across the hem while the lift is under way; the game stays live (no pause), so you can be seen.
  *
- * <p>Opening any screen lets go of every key ({@code Minecraft.setScreen}), which would stand the thief up and end the
- * lift at once; while the sneak key is still held down, this view keeps it held ({@link #keepSneaking}).
+ * <p>Sneaking through a screen: NeoForge makes the sneak key count only with no screen open (its in-game key context),
+ * so under any screen the player's input reads "not sneaking" and the thief stood up the tick the view opened, which
+ * ended the lift (#3330). {@link #holdCrouch} puts the crouch back into the player's movement input each tick while
+ * this view is open and the player still sneaks: the sneak key physically held, or, with toggled sneaking, the crouch
+ * they came in with. Let go of the key and they stand, and the pocket shuts, as it should. The stealth eye is drawn
+ * over the flap ({@link StealthClient#drawEye}), so the thief sees who is watching without looking away.
  */
 public final class PocketScreen extends Screen {
     private static final int SLOT = 22, GAP = 6, PAD = 10;
@@ -28,10 +34,14 @@ public final class PocketScreen extends Screen {
 
     private PocketNet.View view;
     private long liftStart = -1;
+    /** The player was crouched when the view opened (read before any input tick under the screen could clear it). */
+    private final boolean cameCrouched;
 
     private PocketScreen(PocketNet.View view) {
         super(view.name());
         this.view = view;
+        var player = Minecraft.getInstance().player;
+        this.cameCrouched = player != null && (player.isShiftKeyDown() || player.isCrouching());
     }
 
     /** Opens the view, or refreshes it after a lift in the same pocket. */
@@ -51,27 +61,25 @@ public final class PocketScreen extends Screen {
         }
     }
 
-    @Override
-    protected void init() {
-        keepSneaking();
-    }
-
-    @Override
-    public void tick() {
-        keepSneaking();
-    }
-
-    /** Holds the sneak key down while the player physically holds it (a toggled sneak stays on by itself). */
-    private static void keepSneaking() {
+    /**
+     * Keeps the thief crouched under the open view: called with the player's movement input each tick, after the game
+     * has read the keys (NeoForge's {@code MovementInputUpdateEvent}, hooked in {@link PocketClient}).
+     */
+    static void holdCrouch(Input input) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.toggleCrouch().get()) return;
+        if (!(mc.screen instanceof PocketScreen s)) return;
+        boolean still = mc.options.toggleCrouch().get() ? s.cameCrouched : sneakHeld(mc);
+        if (still) input.shiftKeyDown = true;
+    }
+
+    /** Whether the sneak key is physically down now, read from the window (the key mapping says no under a screen). */
+    private static boolean sneakHeld(Minecraft mc) {
         KeyMapping sneak = mc.options.keyShift;
         InputConstants.Key key = sneak.getKey();
         long window = mc.getWindow().getWindow();
-        boolean held = key.getType() == InputConstants.Type.MOUSE
+        return key.getType() == InputConstants.Type.MOUSE
                 ? GLFW.glfwGetMouseButton(window, key.getValue()) == GLFW.GLFW_PRESS
                 : key.getType() == InputConstants.Type.KEYSYM && InputConstants.isKeyDown(window, key.getValue());
-        if (held) sneak.setDown(true);
     }
 
     private int pockets() { return view.items().size() - view.hands(); }
@@ -107,6 +115,7 @@ public final class PocketScreen extends Screen {
         g.fill(x0, y0, x1, y0 + 3, CLOTH_DARK); // the flap's fold
         stitch(g, x0 + 3, y0 + 3, x1 - 3, y1 - 3);
         g.drawCenteredString(font, getTitle(), width / 2, y0 + 7, STITCH);
+        StealthClient.drawEye(g, width / 2, y0 - 10);   // who's watching, over the flap
         for (int i = 0; i < view.items().size(); i++) pocket(g, i, mouseX, mouseY);
         if (view.plant()) hotbar(g, mouseX, mouseY);
         if (lifting()) {

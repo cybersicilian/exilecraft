@@ -319,7 +319,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Shivering | 5 | 60% | less chill gained | ward | its system |
 | Skating | 5 | 30% | speed on ice | move | attribute |
 | Smuggling | 4 | 30% | less chance a toll post searches you | own | its system |
-| Sneaking | 3 | 40% | less sight range of hostiles while sneaking | unseen | its system |
+| Sneaking | 3 | 40% | watchers notice you less while sneaking (hostiles see you from less far) | unseen | its system |
 | Snowball fights | 5 | 50% | snowball speed and range | launch | shot speed |
 | Social | 3 | 10% | more skill XP for party members near you | own | its system |
 | Spellshock | 4 | 45% | less arcane harm | ward | its system |

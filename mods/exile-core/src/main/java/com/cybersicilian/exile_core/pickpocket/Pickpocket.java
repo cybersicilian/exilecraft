@@ -84,6 +84,8 @@ public final class Pickpocket {
     }
 
     static final Map<UUID, Session> SESSIONS = new HashMap<>();
+    /** Ticks each thief with an open pocket has been out of position in a row ({@link PickpocketRules#SLIP_TICKS}). */
+    private static final Map<UUID, Integer> SLIPS = new HashMap<>();
     /** The dice; GameTests swap them to force a catch or a clean lift. */
     static DoubleSupplier rolls = () -> ThreadLocalRandom.current().nextDouble();
 
@@ -179,10 +181,11 @@ public final class Pickpocket {
     static void act(ServerPlayer p, PocketNet.Act a) {
         Session s = SESSIONS.get(p.getUUID());
         if (s == null || s.entity() != a.entity()) return;
-        if (a.slot() < 0 && a.hotbar() < 0) { SESSIONS.remove(p.getUUID()); return; }
+        if (a.slot() < 0 && a.hotbar() < 0) { SESSIONS.remove(p.getUUID()); SLIPS.remove(p.getUUID()); return; }
         if (s.busy()) return;
         LivingEntity v = victim(p, s);
         if (v == null || !valid(p, v, s.mark(), a.slot(), a.hotbar())) { close(p, s); return; }
+        if (!inReach(p, v, s.mark(), true)) return; // slipped out of position: settle back in first
         long ends = p.serverLevel().getGameTime() + liftTicks(level(p), ExileSkills.has(p, BUMP));
         SESSIONS.put(p.getUUID(), s.lifting(a.hotbar() >= 0 ? -1 : a.slot(), a.hotbar(), ends));
     }
@@ -206,8 +209,19 @@ public final class Pickpocket {
 
     /** Within reach, sneaking, and behind the mark unless Bump (or a boss mid-fight) excuses it. */
     static boolean inReach(ServerPlayer p, LivingEntity v, Mark mark) {
+        return inReach(p, v, mark, false);
+    }
+
+    /**
+     * {@link #inReach(ServerPlayer, LivingEntity, Mark)}, or with {@code staying} for a thief already in the pocket:
+     * then the mark may turn its shoulder ({@link PickpocketRules#stillBehind}) as long as the thief stays out of its
+     * view.
+     */
+    static boolean inReach(ServerPlayer p, LivingEntity v, Mark mark, boolean staying) {
         if (!p.isShiftKeyDown() || p.isSpectator() || p.distanceToSqr(v) > REACH * REACH) return false;
-        return !needsBehind(mark, ExileSkills.has(p, BUMP)) || behind(v.yBodyRot, p.getX() - v.getX(), p.getZ() - v.getZ());
+        if (!needsBehind(mark, ExileSkills.has(p, BUMP))) return true;
+        double dx = p.getX() - v.getX(), dz = p.getZ() - v.getZ();
+        return staying ? stillBehind(v.yBodyRot, dx, dz) : behind(v.yBodyRot, dx, dz);
     }
 
     private static void tick(ServerTickEvent.Post e) {
@@ -215,9 +229,17 @@ public final class Pickpocket {
         for (UUID id : List.copyOf(SESSIONS.keySet())) {
             ServerPlayer p = e.getServer().getPlayerList().getPlayer(id);
             Session s = SESSIONS.get(id);
-            if (p == null) { SESSIONS.remove(id); continue; }
+            if (p == null) { SESSIONS.remove(id); SLIPS.remove(id); continue; }
             LivingEntity v = victim(p, s);
-            if (v == null || !inReach(p, v, s.mark())) { close(p, s); continue; }
+            if (v == null) { close(p, s); continue; }
+            if (!inReach(p, v, s.mark(), true)) {
+                // A moment out of position (a missed packet, a step back, the mark shifting) is forgiven; the lift
+                // waits for the thief to settle back in, and only a real slip shuts the pocket (#3330).
+                int slipped = SLIPS.merge(id, 1, Integer::sum);
+                if (slipped > SLIP_TICKS) close(p, s);
+                continue;
+            }
+            SLIPS.remove(id);
             if (s.busy() && p.serverLevel().getGameTime() >= s.endsAt()) finish(p, v, s);
         }
     }
@@ -225,6 +247,7 @@ public final class Pickpocket {
     /** Ends the session and shuts the view. */
     static void close(ServerPlayer p, Session s) {
         SESSIONS.remove(p.getUUID());
+        SLIPS.remove(p.getUUID());
         ToClient.send(p, new PocketNet.Close(s.entity()));
     }
 
