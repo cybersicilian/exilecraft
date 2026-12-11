@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "exile_wilderness:heathmoor",
+  "features": "exile_wilderness:gem_pocket/tourmaline",
+  "step": "underground_decoration"
+}

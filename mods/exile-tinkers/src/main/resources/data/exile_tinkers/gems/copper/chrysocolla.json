@@ -1,0 +1,34 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:effect_ward",
+      "gem_class": "apotheosis:chestplate",
+      "effects": [
+        "minecraft:poison"
+      ],
+      "values": {
+        "cracked": 0.2,
+        "chipped": 0.35,
+        "flawed": 0.5,
+        "normal": 0.65,
+        "flawless": 0.8,
+        "perfect": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:calm",
+      "gem_class": "apotheosis:chestplate",
+      "values": {
+        "cracked": 1,
+        "chipped": 1,
+        "flawed": 1,
+        "normal": 1,
+        "flawless": 1,
+        "perfect": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:mount_ward",
+      "gem_class": "apotheosis:leggings",
+      "values": {
+        "cracked": 0.1,
+        "chipped": 0.175,
+        "flawed": 0.25,
+        "normal": 0.325,
+        "flawless": 0.4,
+        "perfect": 0.5
+      }
+    }
+  ]
+}

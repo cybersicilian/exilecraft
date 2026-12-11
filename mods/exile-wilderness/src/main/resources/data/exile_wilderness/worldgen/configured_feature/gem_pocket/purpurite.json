@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "exile_wilderness:gem_pocket",
+  "config": {
+    "in": "#c:end_stones",
+    "nest": {
+      "gem": "apotheosis:the_end/endersurge",
+      "min_purity": "flawless"
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "nests": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "cover": 8
+  }
+}

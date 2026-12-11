@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "quark"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_savanna",
+  "features": "exile_wilderness:gem_pocket/padparadscha",
+  "step": "underground_decoration"
+}

@@ -29,6 +29,9 @@ Schema, one entry of "gems":
              how (the real process), at (the station), act, from (the feed), makes (the item it yields), and
              existing: true when the pack already makes it. A new lab road opens at Act 7 or later (rule 5).
              Grown stones are the same items as found ones and cut like any stone.
+    pocket   optional: its gem pocket (#1513), a lit vug where it turns up most: biome (a biome or #tag), in (#tag
+             of the home's rock), y ([low, high]), lining (a crystal block; none = the home's own stone) and ring
+             (from this ring outward). Written into worldgen by mods/exile-wilderness/tools/gen_gem_pockets.py.
 """
 import json, os, re, sys
 from collections import Counter, defaultdict
@@ -109,7 +112,7 @@ def check(gems):
         elif b != "existing" and not gem.startswith(f"exile_tinkers:{g.get('family')}/") \
                 and not gem.startswith("exile_tinkers:spell/"):
             errs.append(f"{gid}: a new gem's id is exile_tinkers:<family>/<id> (spell gems exile_tinkers:spell/<id>)")
-        errs += grown_errors(gid, g)
+        errs += grown_errors(gid, g) + pocket_errors(gid, g)
     used = {g.get("gem") for g in gems}
     errs += [f"Apotheosis gem {m} has no mineral" for m in sorted(MAPPED - used)]
     spells = sum(1 for g in gems if g.get("kind") == "spell")
@@ -132,6 +135,23 @@ def renamed_errors(gems):
         if not str(minerals.get(gem, "")).startswith(g["name"] + " "):
             errs.append(f"{g['id']}: tools/wiki/makeup.json minerals needs {gem} as {g['name']!r} and its formula")
     return errs
+
+
+def data_errors(gems):
+    """Each new gem has its bonus in gem_bonuses.json and its Apotheosis data written (#1509, gen_gem_data.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gen_gem_data as gen
+    specs = json.load(open(gen.SPECS, encoding="utf-8"))["gems"]
+    errs = gen.errors(gems, specs)
+    if errs:
+        return errs
+    files, names = gen.outputs(gems, specs)
+    lang = json.load(open(gen.LANG, encoding="utf-8")) if os.path.exists(gen.LANG) else {}
+    errs = [f"{os.path.relpath(p, ROOT)} is missing or stale" for p, t in files.items()
+            if not os.path.exists(p) or open(p, encoding="utf-8").read() != t]
+    errs += [f"{os.path.relpath(p, ROOT)} has no roster gem" for p in sorted(gen.owned_existing() - files.keys())]
+    errs += [f"{gen.LANG[len(ROOT) + 1:]} lacks {k}" for k, v in names.items() if lang.get(k) != v]
+    return errs + (["run tools/progression/gen_gem_data.py"] if errs else [])
 
 
 def critter_errors(gems):
@@ -168,6 +188,27 @@ def grown_errors(gid, g):
         errs.append(f"{gid}: grown act must be 0 to 10")
     elif not r.get("existing") and act < GROWN_FLOOR:
         errs.append(f"{gid}: a new lab road opens at Act {GROWN_FLOOR} or later (rule 5), not Act {act}")
+    return errs
+
+
+RINGS = ("wake", "settling", "hardlands", "outlands")
+POCKET_KEYS = {"biome", "in", "y", "lining", "ring"}
+
+
+def pocket_errors(gid, g):
+    """A gem pocket names its home's biome, rock and depth band (#1513)."""
+    p = g.get("pocket")
+    if p is None:
+        return []
+    errs = [f"{gid}: pocket has unknown key {k!r}" for k in sorted(set(p) - POCKET_KEYS)]
+    errs += [f"{gid}: pocket needs {k}" for k in ("biome", "in", "y") if k not in p]
+    if not str(p.get("in", "")).startswith("#"):
+        errs.append(f"{gid}: pocket in must be a block #tag")
+    y = p.get("y")
+    if not (isinstance(y, list) and len(y) == 2 and all(isinstance(v, int) for v in y) and y[0] < y[1]):
+        errs.append(f"{gid}: pocket y must be [low, high]")
+    if "ring" in p and p["ring"] not in RINGS:
+        errs.append(f"{gid}: pocket ring must be one of {RINGS}")
     return errs
 
 
@@ -214,13 +255,23 @@ def render(gems):
         L.append(f"| **{cell(g['name'])}** | {cell(g['also'])} | {cell(how)} | {cell(r['at'])} | {cell(r['from'])} | "
                  f"{cell(r['makes'])} | {r['act']} |")
     L.append("")
+    pockets = sorted((g for g in gems if g.get("pocket")), key=lambda g: (g["act"], g["name"]))
+    L += ["## Gem pockets", "",
+          "A lit vug in the gem's home rock with crystal nests of it (#1513), written into Exile Wilderness's worldgen",
+          "by `mods/exile-wilderness/tools/gen_gem_pockets.py`; a pocket whose gem the game lacks yet waits for it.", "",
+          "| Gem | Act | Biome | Rock | Depth | Lining | Ring |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for g in pockets:
+        p = g["pocket"]
+        L.append(f"| **{cell(g['name'])}** | {g['act']} | `{p['biome']}` | `{p['in']}` | y {p['y'][0]} to {p['y'][1]} | "
+                 f"{('`' + p['lining'] + '`') if p.get('lining') else 'its own stone'} | {p.get('ring', 'any')} |")
+    L.append("")
     return "\n".join(L)
 
 
 def main(argv):
     gems = json.load(open(ROSTER, encoding="utf-8"))["gems"]
     errs = check(gems)
-    errs += renamed_errors(gems) if not errs else []
+    errs += renamed_errors(gems) + data_errors(gems) if not errs else []
     errs += critter_errors(gems)
     text = render(gems) if not errs else ""
     if not errs and "--check" in argv:

@@ -9064,6 +9064,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:crystal_nest",
+      "act": 1,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
       "id": "exile_core:crystal_wood_specimen_case",
       "act": 1,
       "change": "keep",

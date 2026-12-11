@@ -1,0 +1,41 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "haven": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:enchantment",
+      "gem_class": "apotheosis:breaker",
+      "enchantment": "apothic_enchanting:boon_of_the_earth",
+      "mode": "single",
+      "values": {
+        "cracked": 1,
+        "chipped": 2,
+        "flawed": 2,
+        "normal": 2,
+        "flawless": 3,
+        "perfect": 3
+      }
+    }
+  ]
+}

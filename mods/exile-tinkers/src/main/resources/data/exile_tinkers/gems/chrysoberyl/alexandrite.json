@@ -1,0 +1,30 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:by_daylight",
+      "gem_class": "apotheosis:chestplate",
+      "day": "minecraft:generic.attack_damage",
+      "night": "minecraft:generic.armor",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.6,
+        "chipped": 1.05,
+        "flawed": 1.5,
+        "normal": 1.95,
+        "flawless": 2.4,
+        "perfect": 3
+      }
+    }
+  ]
+}

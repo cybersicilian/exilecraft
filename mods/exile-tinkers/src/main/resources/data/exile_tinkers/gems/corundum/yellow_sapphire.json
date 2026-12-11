@@ -1,0 +1,43 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": {
+        "key": "light_weapon",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
+        ]
+      },
+      "attribute": "minecraft:player.sweeping_damage_ratio",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.12,
+        "chipped": 0.21,
+        "flawed": 0.3,
+        "normal": 0.39,
+        "flawless": 0.48,
+        "perfect": 0.6
+      }
+    }
+  ]
+}

@@ -208,3 +208,62 @@ A gem with a job besides its socket can be made (Ian, 2026-12-01). New lab roads
 | **Lapis Lazuli** | ultramarine, the blue of rare ink | made as the pigment, not the stone: synthetic ultramarine, clay, soda, sulfur and charcoal fired together (Guimet's process) | Create's heated mixer | alumina, quartz, salt, sulfur and charcoal | exile_core:ultramarine, the pigment rare ink takes in lapis's place (exile_core:pigments/ultramarine); it cuts nothing | 7 |
 | **Ruby** | the laser's ruby rod, its gain medium (Act 7) | flame fusion (Verneuil): alumina with a pinch of chromium oxide builds a red boule on a seed | Create's superheated mixer | alumina (alum spun in Oritech's centrifuge, then calcined) and chromium oxide (washed out of nickel ore, Act 7) | quark:red_corundum_cluster | 7 |
 | **Sapphire** | sapphire glass: a laser beam passes through it unburnt (Act 7) | flame fusion, undoped: alumina melts in the flame and builds a colourless boule on a seed, which is what real sapphire windows are | Create's superheated mixer | alumina (alum spun in Oritech's centrifuge, then calcined) | quark:white_corundum_cluster | 7 |
+
+## Gem pockets
+
+A lit vug in the gem's home rock with crystal nests of it (#1513), written into Exile Wilderness's worldgen
+by `mods/exile-wilderness/tools/gen_gem_pockets.py`; a pocket whose gem the game lacks yet waits for it.
+
+| Gem | Act | Biome | Rock | Depth | Lining | Ring |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Fluorite** | 1 | `exile_wilderness:chalk_downs` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Spessartine** | 1 | `exile_wilderness:heathmoor` | `#exile_core:rockhound/granite` | y 0 to 96 | its own stone | any |
+| **Tourmaline** | 1 | `exile_wilderness:heathmoor` | `#exile_core:rockhound/granite` | y 0 to 96 | its own stone | any |
+| **Aquamarine** | 2 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 64 to 256 | its own stone | any |
+| **Black Star Sapphire** | 2 | `#c:is_swamp` | `#minecraft:base_stone_overworld` | y 0 to 48 | `quark:black_corundum` | any |
+| **Cat's Eye** | 2 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 48 to 200 | its own stone | any |
+| **Green Sapphire** | 2 | `#c:is_jungle` | `#minecraft:base_stone_overworld` | y 0 to 48 | `quark:green_corundum` | any |
+| **Heliodor** | 2 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 48 to 200 | its own stone | settling |
+| **Indigo Sapphire** | 2 | `#c:is_forest` | `#minecraft:base_stone_overworld` | y 0 to 48 | `quark:indigo_corundum` | any |
+| **Iolite** | 2 | `exile_wilderness:fogwood` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Moonstone** | 2 | `exile_wilderness:fogwood` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Morganite** | 2 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 48 to 200 | its own stone | settling |
+| **Padparadscha** | 2 | `#c:is_savanna` | `#minecraft:base_stone_overworld` | y 0 to 48 | `quark:orange_corundum` | any |
+| **Ruby** | 2 | `#c:is_badlands` | `#minecraft:base_stone_overworld` | y 0 to 48 | `quark:red_corundum` | any |
+| **Sapphire** | 2 | `#c:is_ocean` | `#minecraft:base_stone_overworld` | y 0 to 32 | `quark:blue_corundum` | any |
+| **Violet Sapphire** | 2 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 0 to 48 | `quark:violet_corundum` | any |
+| **White Sapphire** | 2 | `#c:is_snowy` | `#minecraft:base_stone_overworld` | y 0 to 48 | `quark:white_corundum` | any |
+| **Yellow Sapphire** | 2 | `#c:is_desert` | `#minecraft:base_stone_overworld` | y 0 to 48 | `quark:yellow_corundum` | any |
+| **Amethyst** | 3 | `#minecraft:is_overworld` | `#minecraft:base_stone_overworld` | y -48 to 24 | `minecraft:amethyst_block` | any |
+| **Aventurine** | 3 | `exile_wilderness:chalk_downs` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Bloodstone** | 3 | `exile_wilderness:blackmoss_fen` | `#minecraft:base_stone_overworld` | y 0 to 48 | its own stone | any |
+| **Celestine** | 3 | `exile_wilderness:saltcrust_flats` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Chrysoprase** | 3 | `minecraft:lush_caves` | `#minecraft:base_stone_overworld` | y -32 to 48 | its own stone | any |
+| **Citrine** | 3 | `#c:is_desert` | `#minecraft:base_stone_overworld` | y 0 to 56 | `minecraft:quartz_block` | any |
+| **Onyx** | 3 | `#c:is_badlands` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Rutilated Quartz** | 3 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 32 to 200 | `minecraft:quartz_block` | any |
+| **Smoky Quartz** | 3 | `exile_wilderness:heathmoor` | `#exile_core:rockhound/granite` | y 0 to 96 | `minecraft:quartz_block` | any |
+| **Snow Quartz** | 3 | `#c:is_snowy` | `#minecraft:base_stone_overworld` | y 32 to 200 | `minecraft:quartz_block` | any |
+| **Sunstone** | 3 | `#exile_wilderness:has_microbiome/cinder_cone` | `#minecraft:base_stone_nether` | y 40 to 200 | its own stone | any |
+| **Tsavorite** | 3 | `#c:is_savanna` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Amazonite** | 4 | `exile_wilderness:sinkwater_karst` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Fire Agate** | 4 | `exile_wilderness:stormglass_erg` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Fire Opal** | 4 | `minecraft:basalt_deltas` | `#minecraft:base_stone_nether` | y 8 to 120 | its own stone | any |
+| **Garnet** | 4 | `minecraft:crimson_forest` | `#c:netherracks` | y 8 to 120 | its own stone | any |
+| **Labradorite** | 4 | `twilightforest:glacier` | `#minecraft:base_stone_overworld` | y -64 to 64 | its own stone | any |
+| **Moss Agate** | 4 | `#twilightforest:in_twilight_forest` | `#minecraft:base_stone_overworld` | y -64 to 64 | its own stone | any |
+| **Peridot** | 4 | `minecraft:basalt_deltas` | `#minecraft:base_stone_nether` | y 8 to 120 | its own stone | any |
+| **Rhodonite** | 4 | `minecraft:crimson_forest` | `#c:netherracks` | y 8 to 120 | its own stone | any |
+| **Selenite** | 4 | `exile_wilderness:saltcrust_flats` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Tiger's Eye** | 4 | `exile_wilderness:banded_scarps` | `#exile_core:rockhound/banded_stone` | y 0 to 160 | its own stone | any |
+| **Zircon** | 4 | `minecraft:soul_sand_valley` | `#minecraft:base_stone_nether` | y 8 to 120 | its own stone | any |
+| **Charoite** | 5 | `exile_wilderness:tusk_steppe` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Demantoid** | 5 | `exile_wilderness:tusk_steppe` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Kyanite** | 5 | `exile_wilderness:smokewater_hollows` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Tanzanite** | 5 | `exile_wilderness:smokewater_hollows` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Alexandrite** | 6 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 0 to 160 | its own stone | hardlands |
+| **Imperial Topaz** | 6 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 0 to 200 | its own stone | hardlands |
+| **Kunzite** | 6 | `#c:is_mountain` | `#minecraft:base_stone_overworld` | y 0 to 160 | its own stone | hardlands |
+| **Red Beryl** | 7 | `exile_wilderness:stonewood_barrens` | `#minecraft:base_stone_overworld` | y 0 to 96 | its own stone | any |
+| **Spinel** | 7 | `#minecraft:is_overworld` | `#minecraft:base_stone_overworld` | y -48 to 64 | its own stone | outlands |
+| **Purpurite** | 8 | `#c:is_outer_end_island` | `#c:end_stones` | y 0 to 80 | its own stone | any |

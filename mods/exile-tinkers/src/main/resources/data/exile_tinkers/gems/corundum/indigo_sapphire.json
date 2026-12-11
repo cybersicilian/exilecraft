@@ -1,0 +1,37 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "frontier": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:enchantment",
+      "gem_class": "apotheosis:shield",
+      "enchantment": "apothic_enchanting:shield_bash",
+      "mode": "single",
+      "values": {
+        "cracked": 1,
+        "chipped": 2,
+        "flawed": 2,
+        "normal": 3,
+        "flawless": 4,
+        "perfect": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "apotheosis:gem",
+  "constraints": {
+    "dimensions": [
+      "minecraft:the_nether"
+    ]
+  },
+  "weights": {
+    "ascent": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 25,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 25,
+      "quality": 1.0
+    }
+  },
+  "bonuses": [
+    {
+      "type": "exile_tinkers:aura",
+      "gem_class": "apotheosis:chestplate",
+      "effect": "minecraft:regeneration",
+      "targets": "allies",
+      "on_hurt": true,
+      "radius": 8,
+      "values": {
+        "cracked": 0,
+        "chipped": 0,
+        "flawed": 0,
+        "normal": 0,
+        "flawless": 0,
+        "perfect": 1
+      }
+    }
+  ]
+}
