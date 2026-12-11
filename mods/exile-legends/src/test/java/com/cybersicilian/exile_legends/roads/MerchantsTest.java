@@ -78,6 +78,23 @@ class MerchantsTest {
         assertTrue(MerchantRules.next(m, here, List.of(here), List.of()).isEmpty(), "no roads, nowhere to go");
     }
 
+    /** A feast pulls a merchant off their round (#1181): the festive town first, even with grain paying elsewhere. */
+    @Test
+    void aFestivalDrawsAMerchant() {
+        RoadPlanner.TownView here = town("Here", 0, Map.of("grain", 40.0), Map.of("grain", 2L));
+        RoadPlanner.TownView dear = town("Dear", 200, Map.of("grain", -40.0), Map.of("grain", 6L));
+        RoadPlanner.TownView feast = town("Feast", 200, Map.of("grain", 0.0), Map.of("grain", 2L));
+        List<RoadPlanner.TownView> towns = List.of(here, dear, feast);
+        List<RoadPlanner.LinkView> links = List.of(link(here, dear), link(here, feast));
+        Merchant m = at(here, 1000);
+        assertEquals("Dear", MerchantRules.next(m, here, towns, links).orElseThrow().to().name());
+        assertEquals("Feast", MerchantRules.next(m, here, towns, links, MerchantRules.Law.FREE, feast.id()::equals)
+                .orElseThrow().to().name());
+        RoadPlanner.TownView far = town("Far", 900, Map.of(), Map.of());
+        assertEquals("Dear", MerchantRules.next(m, here, towns, links, MerchantRules.Law.FREE, far.id()::equals)
+                .orElseThrow().to().name(), "a feast off their roads doesn't pull them");
+    }
+
     @Test
     void aLoadIsTrimmedToThePurse() {
         Map<String, Integer> load = MerchantRules.afford(Map.of("grain", 30), Map.of("grain", 5L), 52);

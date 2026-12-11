@@ -293,7 +293,7 @@ public final class FolkHooks implements TownEvents.Listener {
             e.setCanceled(true);
             return;
         }
-        if (!stack.isEmpty() && likes(f, stack)) {
+        if (!stack.isEmpty() && (likes(f, stack) || com.cybersicilian.exile_legends.calendar.HarvestHome.giftable(server, found.get().town(), stack))) {
             Component what = stack.getHoverName();
             if (FolkRules.gift(f, me, what.getString(), day)) {
                 p.feel(me, Relationship.Event.LIKED_GIFT);
