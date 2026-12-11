@@ -1,0 +1,12 @@
+{
+  "entity": "tide:largemouth_bass",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_river"
+  ],
+  "drops": "tide:entities/largemouth_bass",
+  "lore": "exile_bestiary.account.tide.largemouth_bass",
+  "behaviour": "exile_core.bestiary.tide.largemouth_bass.behaviour"
+}

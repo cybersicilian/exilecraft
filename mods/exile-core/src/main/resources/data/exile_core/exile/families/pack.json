@@ -11300,237 +11300,677 @@
           }
         },
         "crab": {
-          "open": "#3127",
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "naturalist:crab_meat"
+            },
+            "cooked": {
+              "item": "naturalist:cooked_crab_meat"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/naturalist/exile/bestiary/crab.json"
+            }
+          }
         },
         "lobster": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "amcdelight:lobster_meat"
             },
             "cooked": {
               "item": "amcdelight:cooked_lobster_meat"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/alexsmobs/exile/bestiary/lobster.json"
             }
           }
         },
         "clam": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "crabbersdelight:raw_clam_meat"
             },
             "cooked": {
-              "item": "spawn:cooked_clam"
+              "item": "crabbersdelight:cooked_clam_meat"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/naturalist/exile/bestiary/clam.json"
             }
           }
         },
         "mussel": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "beachparty:raw_mussel_meat"
             },
             "cooked": {
               "item": "alexscaves:cooked_mussel"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "cut": "cut: mussels are harvested from shoreline blocks rather than a mob with a bestiary page"
             }
           }
         },
         "squid": {
-          "open": "#3127",
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "amcdelight:calamari"
+            },
+            "cooked": {
+              "item": "amcdelight:fried_calamari"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/minecraft/exile/bestiary/squid.json"
+            }
+          }
         },
         "bushmeat": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "naturalist:bushmeat"
             },
             "cooked": {
               "item": "naturalist:cooked_bushmeat"
+            },
+            "cured": {
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land and monster meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
+            },
+            "smoked": {
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
+            },
+            "jerky_or_salted": {
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/naturalist/exile/bestiary/lion.json"
             }
           }
         },
         "naga": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "twilightdelight:raw_naga_meat"
             },
             "cooked": {
               "item": "twilightdelight:cooked_naga_meat"
+            },
+            "cured": {
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land and monster meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
+            },
+            "smoked": {
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
+            },
+            "jerky_or_salted": {
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/twilightforest/exile/bestiary/naga.json"
             }
           }
         },
         "yeti": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "twilightdelight:raw_yeti_meat"
             },
             "cooked": {
               "item": "twilightdelight:cooked_yeti_meat"
+            },
+            "cured": {
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land and monster meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
+            },
+            "smoked": {
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
+            },
+            "jerky_or_salted": {
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/twilightforest/exile/bestiary/yeti.json"
             }
           }
         },
         "tenebrous": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "garnished:raw_tenebrous_meat"
             },
             "cooked": {
               "item": "garnished:cooked_tenebrous_meat"
+            },
+            "cured": {
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land and monster meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
+            },
+            "smoked": {
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
+            },
+            "jerky_or_salted": {
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "cut": "cut: Create: Garnished's tenebrous meat is processed rather than dropped by a bestiary mob"
             }
           }
         },
         "chupacabra": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "mobs_of_mythology:chupacabra_meat"
             },
             "cooked": {
               "item": "mobs_of_mythology:cooked_chupacabra_meat"
+            },
+            "cured": {
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land and monster meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
+            },
+            "smoked": {
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
+            },
+            "jerky_or_salted": {
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/mobs_of_mythology/exile/bestiary/chupacabra.json"
             }
           }
         },
         "trilocaris": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "accdelight:trilocaris_meat"
             },
             "cooked": {
               "item": "accdelight:cooked_trilocaris_meat"
+            },
+            "cured": {
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land and monster meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
+            },
+            "smoked": {
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
+            },
+            "jerky_or_salted": {
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/alexscaves/exile/bestiary/trilocaris.json"
             }
           }
         },
         "grub": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "accdelight:grub_meat"
+            },
+            "cooked": {
+              "item": "accdelight:roasted_grub_meat"
+            },
+            "cured": {
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land and monster meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
+            },
+            "smoked": {
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
+            },
+            "jerky_or_salted": {
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/alexscaves/exile/bestiary/gossamer_worm.json"
             }
           }
         },
         "dweller": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "undergarden:raw_dweller_meat"
+            },
+            "cooked": {
+              "item": "undergarden:dweller_steak"
+            },
+            "cured": {
+              "cut": "merged: Wok and Bowl's cured meat (wok_and_bowl:cured_meat) is the one cured cut; every land and monster meat dries into it on Farm & Charm's drying rack (datapacks exile-progression farm_and_charm/recipe/drying/exile/cured_*). A cured cut per animal would differ only in name (rules 2, 11)"
+            },
+            "smoked": {
+              "cut": "merged into cured: the drying rack's cure is the one way to keep meat, so a smoked cut would differ from the cured one only in name (rules 2, 11). Pork keeps Farmer's Delight's smoked ham, which is a ham, not a second cure"
+            },
+            "jerky_or_salted": {
+              "cut": "merged: past Twilight Forest's jerkies, a dried strip is the cured cut (wok_and_bowl:cured_meat off the drying rack); a jerky per animal would differ only in name (rules 2, 11)"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/undergarden/exile/bestiary/dweller.json"
             }
           }
         },
         "brook_trout": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:brook_trout"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/brook_trout.json"
             }
           }
         },
         "rainbow_trout": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:rainbow_trout"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/rainbow_trout.json"
             }
           }
         },
         "smallmouth_bass": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:smallmouth_bass"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/smallmouth_bass.json"
             }
           }
         },
         "largemouth_bass": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:largemouth_bass"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/largemouth_bass.json"
             }
           }
         },
         "blossom_bass": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:blossom_bass"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/blossom_bass.json"
             }
           }
         },
         "windbass": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:windbass"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/windbass.json"
             }
           }
         },
         "chorus_cod": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:chorus_cod"
+            },
+            "cooked": {
+              "cut": "cut: chorus cod is a teleporting void fish eaten raw like chorus fruit (TideFish.CHORUS_COD has no cooked form, rule 11)"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/chorus_cod.json"
             }
           }
         },
         "slimy_salmon": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:slimy_salmon"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/slimy_salmon.json"
             }
           }
         },
         "cave_eel": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:cave_eel"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/cave_eel.json"
             }
           }
         },
         "chasm_eel": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:chasm_eel"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/chasm_eel.json"
             }
           }
         },
         "mirage_catfish": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:mirage_catfish"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/mirage_catfish.json"
             }
           }
         },
         "volcano_tuna": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:volcano_tuna"
+            },
+            "cooked": {
+              "cut": "cut: volcano tuna is already fireproof lava-caught fiery fish (TideFish.VOLCANO_TUNA has no cooked form, rule 11)"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/volcano_tuna.json"
             }
           }
         },
         "elytrout": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:elytrout"
+            },
+            "cooked": {
+              "item": "tide:cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/elytrout.json"
             }
           }
         },
         "snatcher_squid": {
-          "open": "#3127",
           "members": {
             "raw": {
               "item": "tide:snatcher_squid"
+            },
+            "cooked": {
+              "item": "tide:large_cooked_fish"
+            },
+            "cured": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "smoked": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "jerky_or_salted": {
+              "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
+            },
+            "stock": {
+              "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
+            },
+            "bestiary_drop": {
+              "source": "mods/exile-core/src/main/resources/data/tide/exile/bestiary/snatcher_squid.json"
             }
           }
         }
