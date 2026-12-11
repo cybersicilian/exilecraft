@@ -13,12 +13,6 @@
       "maxCount": 6,
       "minCount": 3,
       "weight": 8
-    },
-    {
-      "type": "alexsmobs:warthog",
-      "maxCount": 3,
-      "minCount": 1,
-      "weight": 5
     }
   ]
 }

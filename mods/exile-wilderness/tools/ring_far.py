@@ -48,7 +48,7 @@ biome("termite_savanna", "Termite Savanna", "frontier", "bloomingnature:baobab_s
       add={LOCAL: [landform("termite_cathedral", 2, shape="column", radius=(1, 3), height=(3, 7),
                             body=mix(terracotta=3, red_terracotta=1, packed_mud=1), inner=one("wildernature:termite_mound"),
                             inner_chance=0.3, dressing=mix(short_grass=3, dead_bush=1), dressing_chance=0.3)],
-           VEGETAL: [scatter("termite_tall_grass", "patch_tall_grass", 6), scatter("termite_grass", "patch_grass_savanna", 8)],
+           VEGETAL: [scatter("termite_tall_grass", "patch_tall_grass", 6), scatter("termite_grass", "patch_grass", 8)],
            TOP: [ground("termite_ground", "termite_savanna",
                         [layer(patches(1674, "grass_block", "coarse_dirt", "grass_block", "red_sand"), 1),
                          layer("terracotta", (1, 2))])]},
@@ -77,7 +77,7 @@ biome("cork_dehesa", "Cork Dehesa", "frontier", "terralith:hot_shrubland", "sava
       drop=["trees_savanna", "patch_sugar_cane", "patch_pumpkin"],
       # Open wood pasture: wide oaks far apart (Dynamic Trees; the cork oak is #3269) over grazed grass and
       # summer flowers; pigs on the acorns, sheep.
-      add={VEGETAL: [scatter("dehesa_grass", "patch_grass_savanna", 10),
+      add={VEGETAL: [scatter("dehesa_grass", "patch_grass", 10),
                      flowers("dehesa_flowers", mix(poppy=3, cornflower=1, allium=1, short_grass=4), 24, 2)]},
       creatures=[mob("minecraft:pig", 8, 2, 4), mob("minecraft:sheep", 6, 2, 4), mob("minecraft:cow", 3, 1, 3)],
       mods={"naturalist": [mob("naturalist:boar", 4, 1, 3), mob("naturalist:deer", 3, 1, 2)]},
