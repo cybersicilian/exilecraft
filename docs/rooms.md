@@ -81,6 +81,7 @@ Room, Apiary, Cold Store, Dining Room, Library, Bathroom, Stable, Mine. Their ru
 | Dance Hall | 2 |  | a disco ball; a floor of 80 blocks or more | bed | **Hold Dances** (Town): dances on festival nights |
 | Gallery | 0 |  | four paintings | bed, stove | **Hang Paintings** (Realtor): the Realtor buys and sells paintings |
 | Menagerie | 2 | Museum | a cage | bed | **Keep Critters** (Zoologist): the Zoologist breeds critters for jars and cages |
+| Terrarium | 0 | Menagerie | three jars, cages or tanks with a live creature; a potted plant; at most 80 blocks | bed, stove | **Study Critters** (Zoologist): live critters kept at home among plants (#1181); the Curating perks read it |
 
 ### Shops and services
 

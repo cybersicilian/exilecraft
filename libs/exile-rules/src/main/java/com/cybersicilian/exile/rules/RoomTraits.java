@@ -23,6 +23,8 @@ public final class RoomTraits {
     public static final String HIVE = "hive";
     /** Farm animals standing in the room. */
     public static final String ANIMAL = "animal";
+    /** Jars, cages and tanks in the room holding a live creature (a critter, a bird, a fish): a terrarium's keep. */
+    public static final String KEPT = "kept";
     /** Percent of its walls, floor and ceiling that are bare ground nobody worked ({@link BlockGrid#unworked}). */
     public static final String ROUGH = "rough";
     /** Percent of its floor no more than {@link #NARROW_WIDTH} across, one way or the other: a tunnel's floor. */

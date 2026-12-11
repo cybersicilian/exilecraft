@@ -59,6 +59,8 @@ public enum RoomType {
     // Civic
     ARMOURY(GUARDHOUSE), BARRACKS(GUARDHOUSE), SCHOOLHOUSE, POST_HOUSE, TOLL_HOUSE, WELL_HOUSE,
     FEAST_HALL(DINING_ROOM), MUSIC_ROOM, DANCE_HALL, GALLERY, MENAGERIE(MUSEUM),
+    /** Live critters kept at home: jars, cages or tanks among plants (#1181). A small menagerie, so its own kind of one. */
+    TERRARIUM(MENAGERIE),
     // Shops and services
     STRONGROOM(STOREHOUSE), TACKLE_ROOM(FARMHOUSE),
     // Faith

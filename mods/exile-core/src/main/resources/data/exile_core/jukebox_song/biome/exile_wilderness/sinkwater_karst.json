@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_core:music.o12"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_core.biome.sinkwater_karst"
+  },
+  "length_in_seconds": 180.0,
+  "comparator_output": 9
+}

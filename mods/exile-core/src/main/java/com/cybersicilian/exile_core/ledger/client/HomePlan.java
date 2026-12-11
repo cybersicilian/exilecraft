@@ -56,7 +56,7 @@ final class HomePlan {
             Map.entry("barracks", 0xFFC4A49C), Map.entry("schoolhouse", 0xFFCDC3A0), Map.entry("post_house", 0xFFD2C08E),
             Map.entry("toll_house", 0xFFC9B796), Map.entry("well_house", 0xFFA9C4D2), Map.entry("feast_hall", 0xFFE0B993),
             Map.entry("music_room", 0xFFC7B0C9), Map.entry("dance_hall", 0xFFD4B4D4), Map.entry("gallery", 0xFFD8CDB4),
-            Map.entry("menagerie", 0xFFB8CBA8), Map.entry("strongroom", 0xFFA9A6A0), Map.entry("tackle_room", 0xFFAFC6C4),
+            Map.entry("menagerie", 0xFFB8CBA8), Map.entry("terrarium", 0xFFA8C9A0), Map.entry("strongroom", 0xFFA9A6A0), Map.entry("tackle_room", 0xFFAFC6C4),
             Map.entry("chapel", 0xFFC6D0E2), Map.entry("ossuary", 0xFFA49C9C), Map.entry("mortuary", 0xFFB0ACA8),
             Map.entry("granary", 0xFFD9C88E), Map.entry("tool_shed", 0xFFBDB2A2), Map.entry("drive_room", 0xFFA6B0C0),
             Map.entry("hayloft", 0xFFD9CC8C), Map.entry("potting_shed", 0xFFB9CF9E),

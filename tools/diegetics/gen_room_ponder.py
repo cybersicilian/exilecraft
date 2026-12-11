@@ -69,7 +69,8 @@ WORK = {"_drying_rack": "twilightforest:oak_drying_rack", "_mould": "exile_core:
         "enchanting_apparatus": "ars_nouveau:enchanting_apparatus", "imbuement_chamber": "ars_nouveau:imbuement_chamber"}
 TRAITS = {"workroom/arcana": "exile_core:arcana_bench", "workroom/smithy": "exile_tinkers:iron_anvil",
           "workroom/joinery": "exile_core:workbench", "workroom/apothecary": "exile_core:alchemy_bench",
-          "workroom/lab": "exile_core:chemists_bench", "workroom/textile": "chipped:loom_table"}
+          "workroom/lab": "exile_core:chemists_bench", "workroom/textile": "chipped:loom_table",
+          "kept": "supplementaries:jar"}
 # The rooms whose needs live in RoomTypeNeeds.java: need id -> (block, count). Keep in step with that file.
 ENUM_ROOMS = {
     "bedroom": [("bed", "bed", 1)], "kitchen": [("stove", "stove", 1), ("counter", "counter", 1)],
@@ -119,9 +120,9 @@ def group_blocks(g: dict, fm: dict[str, list[str]]) -> tuple[list[tuple[str, int
     for frag in g.get("work", []):
         if frag in WORK:
             return [(WORK[frag], 1)], {}
-    for trait in g.get("traits", {}):
+    for trait, n in g.get("traits", {}).items():
         if trait in TRAITS:
-            return [(TRAITS[trait], 1)], {}
+            return [(TRAITS[trait], n)], {}
     if "shape" in g:
         return [], dict(g["shape"])
     if "materials" in g:

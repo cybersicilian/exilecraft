@@ -42,7 +42,7 @@ class RoomCatalogTest {
         try (var in = RoomCatalogTest.class.getResourceAsStream("/assets/exile_commons/lang/en_us.json")) {
             lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }
-        assertEquals(50, RoomCatalog.types().size());
+        assertEquals(51, RoomCatalog.types().size());
         RoomSummary empty = room(Map.of(), Set.of());
         Set<String> names = new HashSet<>();
         for (RoomType t : RoomCatalog.types()) {
@@ -119,5 +119,26 @@ class RoomCatalogTest {
         RoomSummary block = new RoomSummary(80, Map.of("bed", 4, "toilet", 2), Map.of(), Map.of("iron_bars", 12), Set.of(), 10, 0, 1, 0);
         assertEquals(RoomType.PRISON_BLOCK, best(block));
         assertEquals(RoomType.CELL, RoomType.PRISON_BLOCK.parent());
+    }
+
+    /** Live critters kept among plants (#1181): three kept and a plant make a terrarium; a big room stays a menagerie. */
+    @Test
+    void terrarium() {
+        Map<String, Integer> kept = Map.of(RoomTraits.KEPT, 3);
+        RoomSummary jars = room(Map.of("plant", 1), Set.of("supplementaries:jar"), Map.of("oak_planks", 60), 2, kept);
+        assertEquals(RoomType.TERRARIUM, best(jars));
+        RoomSummary cages = room(Map.of("plant", 2), Set.of("supplementaries:cage"), Map.of("oak_planks", 60), 2, kept);
+        assertEquals(RoomType.TERRARIUM, best(cages));   // the menagerie steps aside for its own kind
+        assertEquals(RoomType.MENAGERIE, RoomType.TERRARIUM.parent());
+        RoomSummary two = room(Map.of("plant", 1), Set.of("supplementaries:jar"), Map.of("oak_planks", 60), 2,
+                Map.of(RoomTraits.KEPT, 2));
+        assertEquals(0, RoomCatalog.get(RoomType.TERRARIUM).score(two));
+        RoomSummary bare = room(Map.of(), Set.of("supplementaries:jar"), Map.of("oak_planks", 60), 2, kept);
+        assertEquals(0, RoomCatalog.get(RoomType.TERRARIUM).score(bare));   // no plant
+        RoomSummary hall = new RoomSummary(120, Map.of("plant", 2), Map.of(), Map.of(), Set.of("supplementaries:cage"), 12, 2, 1, 0)
+                .withTraits(kept);
+        assertEquals(RoomType.MENAGERIE, best(hall));
+        RoomSummary cot = room(Map.of("plant", 1, "bed", 1), Set.of("supplementaries:jar"), Map.of("oak_planks", 60), 2, kept);
+        assertEquals(RoomType.BEDROOM, best(cot));   // a jar by the cot keeps the bedroom a bedroom
     }
 }
