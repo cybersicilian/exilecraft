@@ -424,7 +424,7 @@
     {
       "id": "alexsmobs:fish_oil",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "alexsmobs:flying_fish",

@@ -120,8 +120,8 @@ row another table already has.
 - **The scorpion** is tamed (fed until it trusts a player) and drops the scorpion poison gland at Naturalist's
   scorpions' odds (`wildernature/loot_table/entities/scorpion.json`), so every scorpion feeds the same reagent. **The
   termite** works a mound: it carries woodmeal, a small furnace fuel, into the mound's store.
-- **Fish oil** is a furnace fuel (1600 ticks, set in WilderNature's code) and the Clean Gut perk's yield. Alex's Mobs
-  has its own fish oil, which tames the bald eagle; both are kept with their own verbs (a merge is a design call).
+- **Fish oil** is a furnace fuel (1600 ticks, set in WilderNature's code), the Clean Gut perk's yield, and the
+  bald eagle's taming treat. It is the pack's one fish oil: Alex's Mobs' is merged into it (#1650).
 - **Tea cups** are poured from the placed tea jug. **Meadow's photo** comes from its camera block and hangs as a photo
   frame (a second camera beside Exposure's: a design call).
 - **Structures** with a row now: Blooming Nature's cottage, little house and tree stump, Brewery's brewfest tent,
@@ -189,9 +189,9 @@ Not merges, each checked in data or the jar:
   the bowl fed to a wolf by hand.
 - **Quiche, bag of strawberries.** `bakery:quiche` and `bakery:strawberry_crate` are names left in Bakery's lang
   file; the jar registers neither.
-- **Tray, canvas, jar, sausage, toast, pretzel, pudding, fish oil.** One name on two different things: a baker's
+- **Tray, canvas, jar, sausage, toast, pretzel, pudding.** One name on two different things: a baker's
   tray and a skewer tray, cloth and a painter's canvas, a jam jar and a storage jar, a plate and a Simple Hats hat or
-  a DecoCraft prop, a fuel and an eagle's treat.
+  a DecoCraft prop.
 - **Salad.** Candlelight's is cabbage, tomato and cheese in the mixing bowl; Garnished's is leaves, nuts and berries
   in the pot.
 

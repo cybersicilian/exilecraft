@@ -282,7 +282,7 @@ stays as a disguise; Spectralibur stays as the chamber's prize until its modifie
 
 Every flagged fauna item and mob has a call (`check_purpose.py`; the uses below were read in the mods' jars).
 
-- **Verbs written:** Alex's fish oil (tames the bald eagle), ancient dart (a tamed capuchin throws it), mungal spores
+- **Verbs written:** ancient dart (a tamed capuchin throws it), mungal spores
   (a Mungus sheds them and breeds on them), the potted flutter (its bucket), Spawn's dodo translator and bottle of
   flies; the leaf insect, ant, hamster, iguana, marine iguana, seal, snail, sunfish and treeper (jarred or caged,
   tamed, bred, ridden or bucketed: each row says which); the octopolis.
@@ -324,6 +324,9 @@ Every flagged fauna item and mob has a call (`check_purpose.py`; the uses below 
   them; the rows said `keep`). The automaton's table and the two block tables name Alloyed's outright, the cut bronze
   block (uncraftable once its only input was unified) merges into Alloyed's cut bronze, and the gear's recipe takes
   `#c:ingots/bronze`. `bronze_block_cut` is a stray item model, not an item: `hide`.
+- **Fish oil.** Alex's is Wilder Nature's (#1650): the bald eagle takes Wilder Nature's oil
+  (`alexsmobs/tags/item/bald_eagle_tameables.json`), and the bottle-and-four-blobfish recipe is off, since Wilder
+  Nature's two-fish press already takes blobfish (`#minecraft:fishes`).
 - **Bananas feed the apes.** `#alexsmobs:bananas` held only Alex's banana; Fish of Thieves' and Oritech's are in it.
 
 Not merged, with the reason: Alex's banana (the leaf drop and the gorilla's foraging name it in code); the river
