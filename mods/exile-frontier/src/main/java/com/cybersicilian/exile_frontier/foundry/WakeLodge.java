@@ -93,8 +93,9 @@ public final class WakeLodge {
                 b.set(x, y + HEIGHT + 1, z, Blocks.DEEPSLATE_TILES);
             }
         }
-        // A slit window each side of the door, barred, so the room isn't black by day.
-        for (int x : new int[]{DOOR - 3, DOOR + 3}) b.set(x, y + 2, SOUTH, Blocks.IRON_BARS);
+        // A slit window of amber glass each side of the door, so the room isn't black by day. Glass, not bars: iron
+        // bars in the wall make a room a cell, and ruled the lodge out of the Bunkroom it is (Ian, 2026-12-11).
+        for (int x : new int[]{DOOR - 3, DOOR + 3}) b.set(x, y + 2, SOUTH, Blocks.BROWN_STAINED_GLASS);
     }
 
     /** Two wide, under a lintel of stairs, with a lantern hung from the eave beside it. */
