@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cgs"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/route_steel",
+  "display": {
+    "icon": {
+      "id": "cgs:gatling"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_gatling"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_gatling.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:gunsmithing/gatling"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

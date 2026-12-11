@@ -1,0 +1,109 @@
+[
+  {
+    "root": "exile_core:landfall/root",
+    "act": 0
+  },
+  {
+    "root": "exile_frontier:tolling_ring/root",
+    "act": 1
+  },
+  {
+    "root": "exile_frontier:shards_and_steam/root",
+    "act": 2
+  },
+  {
+    "root": "exile_frontier:first_spark/root",
+    "act": 3
+  },
+  {
+    "root": "exile_frontier:foundry_keeper/root",
+    "act": 4
+  },
+  {
+    "root": "exile_frontier:slag_regent/root",
+    "act": 5
+  },
+  {
+    "root": "exile_frontier:warden/root",
+    "act": 6
+  },
+  {
+    "root": "exile_frontier:wither/root",
+    "act": 7
+  },
+  {
+    "root": "exile_frontier:ender_dragon/root",
+    "act": 8
+  },
+  {
+    "root": "exile_frontier:above_the_sky/root",
+    "act": 9
+  },
+  {
+    "root": "exile_frontier:hollow_star/root",
+    "act": 10
+  },
+  {
+    "root": "exile_core:alchemy/root"
+  },
+  {
+    "root": "exile_core:apiary/root"
+  },
+  {
+    "root": "exile_core:botany/root"
+  },
+  {
+    "root": "exile_commons:commons/root"
+  },
+  {
+    "root": "exile_core:construction/root"
+  },
+  {
+    "root": "exile_core:critters/root"
+  },
+  {
+    "root": "exile_core:dark_arts/root"
+  },
+  {
+    "root": "exile_core:engineering/root"
+  },
+  {
+    "root": "exile_core:fields/root"
+  },
+  {
+    "root": "exile_core:fishing/root"
+  },
+  {
+    "root": "exile_core:foraging/root"
+  },
+  {
+    "root": "exile_core:gemcutting/root"
+  },
+  {
+    "root": "exile_core:glyphcraft/root"
+  },
+  {
+    "root": "exile_core:gunsmithing/root"
+  },
+  {
+    "root": "exile_core:hunting/root"
+  },
+  {
+    "root": "exile_core:husbandry/root"
+  },
+  {
+    "root": "exile_core:kitchen/root"
+  },
+  {
+    "root": "exile_core:library/root"
+  },
+  {
+    "root": "exile_core:mining/root"
+  },
+  {
+    "root": "exile_core:smithing/root"
+  },
+  {
+    "root": "exile_core:spellcraft/root"
+  }
+]

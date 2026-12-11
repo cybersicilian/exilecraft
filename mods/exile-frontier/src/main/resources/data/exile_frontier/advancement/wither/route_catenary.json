@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pantographsandwires"
+    }
+  ],
+  "parent": "exile_frontier:wither/route_current",
+  "display": {
+    "icon": {
+      "id": "pantographsandwires:pantograph"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.route_catenary"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.route_catenary.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/catenary"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

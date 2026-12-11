@@ -4,7 +4,7 @@
       "model": "exile_core:block/upgrade_extender"
     },
     "addon_used=true": {
-      "model": "exile_core:block/upgrade_extender"
+      "model": "exile_core:block/upgrade_extender_lit"
     }
   }
 }

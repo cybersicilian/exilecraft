@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mobs_of_mythology"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/root",
+  "display": {
+    "icon": {
+      "id": "mobs_of_mythology:gear"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.route_crews"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.route_crews.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/engine_crews"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/route_harrier"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

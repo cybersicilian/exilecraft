@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:gearwork_heart"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/root",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:gearwork_heart"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.route_mossback"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.route_mossback.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/mossback"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_shrine",
+          "exile_frontier:first_spark/route_monument"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

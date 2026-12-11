@@ -4,7 +4,7 @@
       "model": "exile_core:block/cobalt_processing_upgrade"
     },
     "addon_used=true": {
-      "model": "exile_core:block/cobalt_processing_upgrade"
+      "model": "exile_core:block/cobalt_processing_upgrade_lit"
     }
   }
 }

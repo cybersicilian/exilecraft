@@ -1,0 +1,48 @@
+{
+  "parent": "exile_core:landfall/route_food",
+  "display": {
+    "icon": {
+      "id": "exile_core:ash_flatbread"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.route_eat"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.route_eat.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/table",
+          "exile_core:kitchen/board"
+        ],
+        "any": true
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/route_food",
+          "exile_core:landfall/route_fire"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

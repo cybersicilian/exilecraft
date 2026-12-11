@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/root",
+  "display": {
+    "icon": {
+      "id": "ars_nouveau:enchanting_apparatus"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_apparatus"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_apparatus.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/apparatus",
+          "exile_core:glyphcraft/apparatus"
+        ],
+        "any": true
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/route_mana"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "exile_frontier:foundry_keeper/route_steel",
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_obsidian"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.route_obsidian.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/obsidian"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

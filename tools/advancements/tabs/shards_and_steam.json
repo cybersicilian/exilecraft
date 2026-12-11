@@ -32,7 +32,8 @@
           "match": "exile_frontier:tuned_core",
           "say": "The Tuned Core"
         }
-      ]
+      ],
+      "required": false
     },
     "backpack": {
       "pillar": "store",
@@ -52,7 +53,7 @@
     "precision": {
       "pillar": "power",
       "parent": "bellbronze",
-      "required": true,
+      "required": false,
       "icon": "create:precision_mechanism",
       "title": "Precision Mechanism",
       "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets; on a depot, deployers add a cogwheel, a large cogwheel and an iron nugget, round and round. A deployer's tube is glass pane, copper wire, iron sheet.",
@@ -98,12 +99,13 @@
       "flags": [
         "steam"
       ],
-      "parent": "precision"
+      "parent": "precision",
+      "required": true
     },
     "arm": {
       "pillar": "store",
       "parent": "steam",
-      "required": true,
+      "required": false,
       "icon": "create:mechanical_arm",
       "title": "Mechanical Arm",
       "description": "Make one at the Workbench from brass sheets and casings, an electron tube (glass pane, copper wire, iron sheet) and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
@@ -129,7 +131,8 @@
           "match": "create:weighted_ejector",
           "say": "Place a weighted ejector"
         }
-      ]
+      ],
+      "required": false
     },
     "battery": {
       "pillar": "power",
@@ -144,7 +147,8 @@
           "match": "create_connected:kinetic_battery",
           "say": "Place a kinetic battery"
         }
-      ]
+      ],
+      "required": false
     },
     "grey_metals": {
       "pillar": "make",
@@ -166,7 +170,8 @@
           "say": "A silver ingot"
         }
       ],
-      "parent": "bellbronze"
+      "parent": "bellbronze",
+      "required": false
     },
     "cupel": {
       "pillar": "make",
@@ -206,7 +211,7 @@
         "bellbronze"
       ],
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "alexscaves:cave_map",
       "title": "Cave Biome Map",
       "description": "Find an Underground Cabin near y 0 (mineshaft chests and cartographers sell maps). Solve a Cave Tablet at its Spelunkery Table, make the codex into a map, and follow it down.",
@@ -294,7 +299,8 @@
           "match": "minecraft:conduit",
           "say": "Place a conduit"
         }
-      ]
+      ],
+      "required": false
     },
     "ancient_guardian": {
       "pillar": "fight",
@@ -373,7 +379,7 @@
         "bellbronze"
       ],
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "farmersdelight:roast_chicken_block",
       "title": "A Feast",
       "description": "Make a feast at the Prep Table (Cooking 15), such as Roast Chicken, or a Stuffed Pumpkin in the Cooking Pot, and set it down for everyone to share.",
@@ -404,7 +410,7 @@
     "quicksilver": {
       "pillar": "magic",
       "parent": "grey_metals",
-      "required": true,
+      "required": false,
       "icon": "chemlib:mercury",
       "title": "Quicksilver",
       "description": "Crush redstone ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
@@ -428,7 +434,8 @@
           "match": "irons_spellbooks:iron_spell_book",
           "say": "An ironbound tome"
         }
-      ]
+      ],
+      "required": false
     },
     "ward_ring": {
       "pillar": "magic",
@@ -442,7 +449,8 @@
           "match": "irons_spellbooks:frostward_ring|irons_spellbooks:poisonward_ring",
           "say": "A ward ring"
         }
-      ]
+      ],
+      "required": false
     },
     "islands": {
       "pillar": "explore",
@@ -526,7 +534,8 @@
           "match": "tconstruct:crossbow",
           "say": "A crossbow"
         }
-      ]
+      ],
+      "required": false
     },
     "discord_hearts": {
       "pillar": "explore",
@@ -543,7 +552,8 @@
           "count": 3,
           "say": "Three Discord Hearts"
         }
-      ]
+      ],
+      "required": false
     },
     "matriarch": {
       "pillar": "fight",
@@ -578,6 +588,564 @@
           "match": "exile_frontier:splinter_matriarch",
           "say": "Kill the Splinter Matriarch"
         }
+      ],
+      "required": false
+    },
+    "tunnel": {
+      "pillar": "store",
+      "parent": "arm",
+      "required": false,
+      "frame": "task",
+      "icon": "create:brass_tunnel",
+      "title": "Splitting the Belt",
+      "description": "One belt rarely feeds just one machine. A brass tunnel over a belt shares what passes with the belts beside it; a brass funnel takes only what its filter names.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:brass_tunnel|create:brass_funnel",
+          "say": "Place a brass tunnel or funnel"
+        }
+      ]
+    },
+    "speed_controller": {
+      "pillar": "power",
+      "parent": "precision",
+      "required": false,
+      "frame": "task",
+      "icon": "create:rotation_speed_controller",
+      "title": "Speed to Order",
+      "description": "Machines want different speeds from one shaft. A rotation speed controller (a precision mechanism) sets the large cogwheel on top of it to the speed you choose.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:rotation_speed_controller",
+          "say": "Place a speed controller"
+        }
+      ]
+    },
+    "display": {
+      "pillar": "store",
+      "parent": "precision",
+      "required": false,
+      "frame": "task",
+      "icon": "create:display_link",
+      "title": "Reading at a Glance",
+      "description": "Walking round to check every tank wastes the day. A display link fixed to a depot, tank or gauge writes what it reads onto a display board or nixie tubes you link it to.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:display_link",
+          "say": "Place a display link"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:display_board|create:nixie_tube",
+          "say": "Place a display board or nixie tube"
+        }
+      ]
+    },
+    "whistle": {
+      "pillar": "settle",
+      "parent": "steam",
+      "required": false,
+      "frame": "task",
+      "icon": "create:steam_whistle",
+      "title": "A Call Across the Yard",
+      "description": "A steam whistle (gold sheet) on a fluid tank sounds while it gets a redstone signal: a call the whole yard can hear.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:steam_whistle",
+          "say": "Place a steam whistle"
+        }
+      ]
+    },
+    "sequenced": {
+      "pillar": "power",
+      "parent": "precision",
+      "required": false,
+      "frame": "task",
+      "icon": "create:sequenced_gearshift",
+      "title": "One Step, Then the Next",
+      "description": "A sequenced gearshift turns its shaft by set angles or distances, step after step, on one redstone pulse: doors, lifts and presses that do things in order.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:sequenced_gearshift",
+          "say": "Place a sequenced gearshift"
+        }
+      ]
+    },
+    "silky": {
+      "pillar": "make",
+      "parent": "bellbronze",
+      "required": false,
+      "frame": "task",
+      "icon": "tconstruct:silky_cloth",
+      "title": "Silky Cloth",
+      "description": "Some blocks break into nothing useful. Cobweb soaked in molten rose gold makes silky cloth, the stuff of the silky modifier: a tool that lifts glass and ore whole.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:silky_cloth",
+          "say": "Silky cloth"
+        }
+      ]
+    },
+    "route_bellbronze": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:bellbronze_ingot",
+      "title": "Bellbronze and the Tuned Core",
+      "frame": "task",
+      "description": "Core step 1 of 25. Any one way does it: Bellbronze (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/bellbronze",
+          "say": "Any way: Bellbronze"
+        }
+      ],
+      "after": [
+        "exile_frontier:tolling_ring/route_ring"
+      ]
+    },
+    "route_precision": {
+      "pillar": "power",
+      "required": true,
+      "icon": "create:precision_mechanism",
+      "title": "Precision mechanism",
+      "frame": "task",
+      "description": "Core step 2 of 25. Any one way does it: Precision Mechanism (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/precision",
+          "say": "Any way: Precision Mechanism"
+        }
+      ],
+      "parent": "route_bellbronze",
+      "after": [
+        "exile_frontier:tolling_ring/route_brass"
+      ]
+    },
+    "route_grey": {
+      "pillar": "make",
+      "required": true,
+      "icon": "chemlib:lead_ingot",
+      "title": "Lead and silver",
+      "frame": "task",
+      "description": "Core step 3 of 25. Any one way does it: Lead and Silver (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/grey_metals",
+          "say": "Any way: Lead and Silver"
+        }
+      ],
+      "after": [
+        "exile_frontier:tolling_ring/route_iron_tool"
+      ]
+    },
+    "route_cupel": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:cupel_hearth",
+      "title": "Refine silver on a cupel",
+      "frame": "task",
+      "description": "Core step 4 of 25. Any one way does it: Cupel Hearth (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/cupel",
+          "say": "Any way: Cupel Hearth"
+        }
+      ],
+      "parent": "route_grey",
+      "after": [
+        "exile_frontier:tolling_ring/route_fireclay"
+      ]
+    },
+    "route_alloys": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:rose_gold_ingot",
+      "title": "Rose gold and electrum",
+      "frame": "task",
+      "description": "Core step 5 of 25. Any one way does it: Alloys (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/alloys",
+          "say": "Any way: Alloys"
+        }
+      ],
+      "parent": "route_cupel",
+      "after": [
+        "exile_frontier:tolling_ring/route_smeltery"
+      ]
+    },
+    "route_boiler": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "A boiler with water and heat",
+      "frame": "task",
+      "description": "Core step 6 of 25, not in the pack yet: Boiler as its own node (split from Steam Engine).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_2_boiler_pending"
+      ],
+      "after": [
+        "exile_frontier:tolling_ring/route_fluids",
+        "exile_frontier:tolling_ring/route_cast_iron"
+      ]
+    },
+    "route_steam": {
+      "pillar": "power",
+      "required": true,
+      "icon": "create:fluid_tank",
+      "title": "Steam engine",
+      "frame": "challenge",
+      "description": "Core step 7 of 25. Any one way does it: Steam Engine (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/steam",
+          "say": "Any way: Steam Engine"
+        }
+      ],
+      "parent": "route_precision",
+      "after": [
+        "route_boiler"
+      ]
+    },
+    "route_battery": {
+      "pillar": "power",
+      "required": true,
+      "icon": "create_connected:kinetic_battery",
+      "title": "Kinetic battery",
+      "frame": "task",
+      "description": "Core step 8 of 25. Any one way does it: Kinetic Battery (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/battery",
+          "say": "Any way: Kinetic Battery"
+        }
+      ],
+      "parent": "route_steam"
+    },
+    "route_arm": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:mechanical_arm",
+      "title": "Mechanical arm",
+      "frame": "task",
+      "description": "Core step 9 of 25. Any one way does it: Mechanical Arm (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/arm",
+          "say": "Any way: Mechanical Arm"
+        }
+      ],
+      "parent": "route_precision"
+    },
+    "route_ejector": {
+      "pillar": "store",
+      "required": true,
+      "icon": "create:weighted_ejector",
+      "title": "Weighted ejector",
+      "frame": "task",
+      "description": "Core step 10 of 25. Any one way does it: Weighted Ejector (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/ejector",
+          "say": "Any way: Weighted Ejector"
+        }
+      ],
+      "parent": "route_arm"
+    },
+    "route_crafter": {
+      "pillar": "make",
+      "required": true,
+      "icon": "create:mechanical_crafter",
+      "title": "Mechanical crafter",
+      "frame": "task",
+      "description": "Core step 11 of 25. Any one way does it: Mechanical crafters (Engineering).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:engineering/crafter",
+          "say": "Any way: Mechanical crafters"
+        }
+      ],
+      "parent": "route_precision"
+    },
+    "route_backpack": {
+      "pillar": "store",
+      "required": true,
+      "icon": "sophisticatedbackpacks:backpack",
+      "title": "A backpack",
+      "frame": "task",
+      "description": "Core step 12 of 25. Any one way does it: Backpack (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/backpack",
+          "say": "Any way: Backpack"
+        }
+      ],
+      "after": [
+        "exile_frontier:tolling_ring/route_anvil",
+        "exile_core:landfall/route_leather"
+      ]
+    },
+    "route_mercury": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "chemlib:mercury",
+      "title": "Quicksilver",
+      "frame": "task",
+      "description": "Core step 13 of 25. Any one way does it: Quicksilver (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/quicksilver",
+          "say": "Any way: Quicksilver"
+        }
+      ],
+      "parent": "route_grey"
+    },
+    "route_tome": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "irons_spellbooks:iron_spell_book",
+      "title": "Ironbound tome",
+      "frame": "task",
+      "description": "Core step 14 of 25. Any one way does it: Ironbound Tome (Shards and Steam), A tome (Spellcraft).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/tome|exile_core:spellcraft/tome",
+          "say": "Any way: Ironbound Tome / A tome"
+        }
+      ],
+      "parent": "route_mercury"
+    },
+    "route_ward": {
+      "pillar": "magic",
+      "required": true,
+      "icon": "irons_spellbooks:frostward_ring",
+      "title": "Ward ring",
+      "frame": "task",
+      "description": "Core step 15 of 25. Any one way does it: Ward Ring (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/ward_ring",
+          "say": "Any way: Ward Ring"
+        }
+      ],
+      "parent": "route_tome"
+    },
+    "route_ranged": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "tconstruct:crossbow",
+      "title": "A crossbow or revolver",
+      "frame": "task",
+      "description": "Core step 16 of 25. Any one way does it: Crossbow (Shards and Steam), Six chambers (Gunsmithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/crossbow|exile_core:gunsmithing/revolver",
+          "say": "Any way: Crossbow / Six chambers"
+        }
+      ],
+      "parent": "route_alloys",
+      "after": [
+        "exile_frontier:tolling_ring/route_arms"
+      ]
+    },
+    "route_corundum": {
+      "pillar": "make",
+      "required": true,
+      "icon": "quark:red_corundum_cluster",
+      "title": "Cut corundum",
+      "frame": "task",
+      "description": "Core step 17 of 25. Any one way does it: Corundum (Gemcutting), Raising a cut (Gemcutting).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:gemcutting/corundum|exile_core:gemcutting/cutting",
+          "say": "Any way: Corundum / Raising a cut"
+        }
+      ],
+      "after": [
+        "exile_frontier:tolling_ring/route_socket"
+      ]
+    },
+    "route_cave_map": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "alexscaves:cave_map",
+      "title": "A cave biome map",
+      "frame": "task",
+      "description": "Core step 18 of 25. Any one way does it: Cave Biome Map (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/deep_map",
+          "say": "Any way: Cave Biome Map"
+        }
+      ],
+      "after": [
+        "exile_frontier:tolling_ring/route_survey"
+      ]
+    },
+    "route_cave": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "alexscaves:amber_curiosity",
+      "title": "Enter a cave biome",
+      "frame": "task",
+      "description": "Core step 19 of 25. Any one way does it: Cave Biomes (Shards and Steam), Subterranodon (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/cave_biomes|exile_frontier:shards_and_steam/flight",
+          "say": "Any way: Cave Biomes / Subterranodon"
+        }
+      ],
+      "parent": "route_cave_map"
+    },
+    "route_conduit": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:heart_of_the_sea",
+      "title": "Heart of the sea and a conduit",
+      "frame": "task",
+      "description": "Core step 20 of 25. Any one way does it: Heart of the Sea (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/heart_of_the_sea",
+          "say": "Any way: Heart of the Sea"
+        }
+      ],
+      "parent": "route_cave"
+    },
+    "route_feast": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "farmersdelight:roast_chicken_block",
+      "title": "Set out a feast",
+      "frame": "task",
+      "description": "Core step 21 of 25. Any one way does it: A Feast (Shards and Steam), Outpost Deed (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/feast|exile_frontier:shards_and_steam/deed",
+          "say": "Any way: A Feast / Outpost Deed"
+        }
+      ],
+      "after": [
+        "exile_frontier:tolling_ring/route_market"
+      ]
+    },
+    "route_raid": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:bell",
+      "title": "Hold the line",
+      "frame": "task",
+      "description": "Core step 22 of 25. Any one way does it: Held the Line (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/raid",
+          "say": "Any way: Held the Line"
+        }
+      ],
+      "parent": "route_ranged"
+    },
+    "route_dissonance": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Find the Dissonance",
+      "frame": "task",
+      "description": "Core step 23 of 25, not in the pack yet: The Dissonance biome (#3003).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_2_dissonance_pending"
+      ],
+      "after": [
+        "route_cave"
+      ]
+    },
+    "route_hearts": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "exile_frontier:discord_heart",
+      "title": "Three Discord Hearts",
+      "frame": "task",
+      "description": "Core step 24 of 25. Any one way does it: Discord Hearts (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/discord_hearts",
+          "say": "Any way: Discord Hearts"
+        }
+      ],
+      "exists": [
+        "exile_frontier:discord_heart"
+      ],
+      "after": [
+        "route_dissonance"
+      ]
+    },
+    "route_matriarch": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "exile_frontier:splinter_core",
+      "title": "The Splinter Matriarch falls",
+      "frame": "challenge",
+      "description": "Core step 25 of 25. Any one way does it: The Splinter Matriarch (Shards and Steam).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:shards_and_steam/matriarch",
+          "say": "Any way: The Splinter Matriarch"
+        }
+      ],
+      "exists": [
+        "exile_frontier:splinter_core"
+      ],
+      "after": [
+        "route_hearts",
+        "route_steam"
       ]
     }
   }

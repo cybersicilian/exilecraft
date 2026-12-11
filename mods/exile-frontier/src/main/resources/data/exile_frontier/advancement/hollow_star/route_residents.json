@@ -1,0 +1,88 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:route_10_residents_pending"
+    }
+  ],
+  "parent": "exile_frontier:hollow_star/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.route_residents"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.route_residents.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/route_escapement": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/route_escapement"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/route_wyrm": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/route_wyrm"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/route_tyrant": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/route_tyrant"
+        ],
+        "any": false
+      }
+    },
+    "after:exile_frontier:hollow_star/route_choir": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/route_choir"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after:exile_frontier:hollow_star/route_escapement"
+    ],
+    [
+      "after:exile_frontier:hollow_star/route_wyrm"
+    ],
+    [
+      "after:exile_frontier:hollow_star/route_tyrant"
+    ],
+    [
+      "after:exile_frontier:hollow_star/route_choir"
+    ]
+  ]
+}

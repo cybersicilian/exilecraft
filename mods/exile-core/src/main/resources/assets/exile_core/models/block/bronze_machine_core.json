@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "minecraft:block/lodestone_top",
-    "side": "minecraft:block/raw_copper_block"
+    "end": "exile_core:block/upgrade/bronze_core",
+    "side": "exile_core:block/upgrade/casing"
   }
 }

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/route_press",
+  "display": {
+    "icon": {
+      "id": "create:crushed_raw_iron"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.route_crush"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.route_crush.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/crushing"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

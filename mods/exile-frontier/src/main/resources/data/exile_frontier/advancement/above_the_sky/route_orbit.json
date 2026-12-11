@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rocketnautics"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/route_rocket",
+  "display": {
+    "icon": {
+      "id": "rocketnautics:rocket_thruster"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.route_orbit"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.route_orbit.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/orbit"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

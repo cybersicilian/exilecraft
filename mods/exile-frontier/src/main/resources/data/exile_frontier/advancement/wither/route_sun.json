@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "exile_frontier:wither/route_castle",
+  "display": {
+    "icon": {
+      "id": "aether:hellfire_stone"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.route_sun"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.route_sun.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/sun_spirit"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

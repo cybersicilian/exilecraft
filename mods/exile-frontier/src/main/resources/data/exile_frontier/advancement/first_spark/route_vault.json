@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/route_controller",
+  "display": {
+    "icon": {
+      "id": "create:item_vault"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.route_vault"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.route_vault.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/vault"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

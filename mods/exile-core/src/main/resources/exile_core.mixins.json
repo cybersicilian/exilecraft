@@ -187,6 +187,7 @@
     "reading.BookLegibleMixin",
     "reading.BookPageAccessor",
     "AdvancementToastAccessor",
+    "ClientAdvancementsAccessor",
     "ArrivalHushMixin",
     "DebugInstrumentsMixin",
     "character.SleeperSkinMixin",

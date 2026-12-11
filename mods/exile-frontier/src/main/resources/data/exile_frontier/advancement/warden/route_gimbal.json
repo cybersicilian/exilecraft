@@ -1,0 +1,46 @@
+{
+  "parent": "exile_frontier:warden/root",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:orrery_gimbal"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.route_gimbal"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.route_gimbal.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/gimbal"
+        ],
+        "any": false
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/route_orrery"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

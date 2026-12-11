@@ -1,0 +1,34 @@
+{
+  "parent": "exile_frontier:ender_dragon/route_end",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_egg"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.route_dragon"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.route_dragon.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/dragon_falls"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

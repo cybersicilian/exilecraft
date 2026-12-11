@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/steel",
+  "display": {
+    "icon": {
+      "id": "createbigcannons:quickfiring_mechanism"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.quickfire"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.quickfire.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "createbigcannons:quickfiring_mechanism",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

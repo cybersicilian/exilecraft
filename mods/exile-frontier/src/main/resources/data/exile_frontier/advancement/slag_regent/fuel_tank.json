@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railways"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/timetable",
+  "display": {
+    "icon": {
+      "id": "railways:fuel_tank"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.fuel_tank"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.fuel_tank.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "railways:fuel_tank",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

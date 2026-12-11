@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    }
+  ],
+  "parent": "exile_frontier:wither/route_oil",
+  "display": {
+    "icon": {
+      "id": "createdieselgenerators:diesel_engine"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.route_engine"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.route_engine.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/diesel_engine"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

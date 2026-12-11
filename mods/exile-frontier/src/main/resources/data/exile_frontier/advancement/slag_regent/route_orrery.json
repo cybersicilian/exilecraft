@@ -1,0 +1,34 @@
+{
+  "parent": "exile_frontier:slag_regent/route_lens",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:storm_lens"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_orrery"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_orrery.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/orrery"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -33,7 +33,8 @@
           "match": "minecraft:nether_star",
           "say": "The Nether Star"
         }
-      ]
+      ],
+      "required": false
     },
     "beacon": {
       "pillar": "survive",
@@ -49,7 +50,8 @@
           "match": "minecraft:beacon",
           "say": "Place a beacon"
         }
-      ]
+      ],
+      "required": false
     },
     "geiger": {
       "pillar": "survive",
@@ -65,7 +67,8 @@
           "match": "exile_core:geiger_counter",
           "say": "A Geiger counter"
         }
-      ]
+      ],
+      "required": false
     },
     "lead_lining": {
       "pillar": "survive",
@@ -80,7 +83,8 @@
           "match": "exile_tinkers:lead_lined",
           "say": "Wear lead-lined armour"
         }
-      ]
+      ],
+      "required": false
     },
     "essence_seeds": {
       "pillar": "settle",
@@ -96,7 +100,8 @@
           "match": "mysticalagriculture:infusion_altar",
           "say": "Place an infusion altar"
         }
-      ]
+      ],
+      "required": false
     },
     "network": {
       "pillar": "store",
@@ -121,7 +126,8 @@
       ],
       "flags": [
         "me_network"
-      ]
+      ],
+      "required": false
     },
     "storage_bus": {
       "pillar": "store",
@@ -135,7 +141,8 @@
           "match": "ae2:storage_bus",
           "say": "A storage bus"
         }
-      ]
+      ],
+      "required": false
     },
     "autocraft": {
       "pillar": "store",
@@ -158,7 +165,8 @@
           "say": "Place a factory gauge"
         }
       ],
-      "any": true
+      "any": true,
+      "required": true
     },
     "requester": {
       "pillar": "store",
@@ -173,7 +181,8 @@
           "match": "merequester:requester",
           "say": "Place a requester"
         }
-      ]
+      ],
+      "required": false
     },
     "bulk_cell": {
       "pillar": "store",
@@ -187,7 +196,8 @@
           "match": "megacells:bulk_item_cell",
           "say": "A bulk item cell"
         }
-      ]
+      ],
+      "required": false
     },
     "cannon_interface": {
       "pillar": "build",
@@ -202,7 +212,8 @@
           "match": "schematicenergistics:cannon_interface",
           "say": "Place a cannon interface"
         }
-      ]
+      ],
+      "required": false
     },
     "eyes": {
       "pillar": "explore",
@@ -219,7 +230,8 @@
           "count": 12,
           "say": "12 eyes of ender"
         }
-      ]
+      ],
+      "required": false
     },
     "stronghold": {
       "pillar": "explore",
@@ -246,7 +258,8 @@
           },
           "say": "Find the Sealed Gate"
         }
-      ]
+      ],
+      "required": false
     },
     "the_end": {
       "pillar": "explore",
@@ -261,7 +274,8 @@
           "match": "minecraft:the_end",
           "say": "Enter the End"
         }
-      ]
+      ],
+      "required": false
     },
     "shipyard": {
       "pillar": "explore",
@@ -410,7 +424,8 @@
         "eyes",
         "stronghold",
         "the_end"
-      ]
+      ],
+      "required": false
     },
     "eclipse": {
       "pillar": "fight",
@@ -428,6 +443,528 @@
           "say": "Repel the Eclipse"
         }
       ]
+    },
+    "condenser": {
+      "pillar": "make",
+      "parent": "network",
+      "required": false,
+      "frame": "task",
+      "icon": "ae2:condenser",
+      "title": "Matter Condensed",
+      "description": "Matter can be packed past sense. A matter condenser crushes what it is fed into matter balls, and enough of it into a singularity.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:condenser",
+          "say": "Place a matter condenser"
+        },
+        {
+          "kind": "have",
+          "match": "ae2:singularity",
+          "say": "A singularity"
+        }
+      ]
+    },
+    "compression": {
+      "pillar": "store",
+      "parent": "bulk_cell",
+      "required": false,
+      "frame": "task",
+      "icon": "megacells:compression_card",
+      "title": "Ingot or Block, as Asked",
+      "description": "A compression card (a matter ball) lets a bulk cell hand out what it holds as nuggets, ingots or blocks, whichever is asked for.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "megacells:compression_card",
+          "say": "A compression card"
+        }
+      ]
+    },
+    "atomic_forge": {
+      "pillar": "make",
+      "parent": "reactor",
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:atomic_forge_block",
+      "title": "The Atomic Forge",
+      "description": "Some parts only a beam can make. The atomic forge (grand assembly table), fed by lasers, fuses dusts into the hardest parts.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "oritech:atomic_forge_block",
+          "say": "Place an atomic forge"
+        }
+      ]
+    },
+    "machine_addons": {
+      "pillar": "make",
+      "parent": "reactor",
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:machine_processing_addon",
+      "title": "Bigger Machines",
+      "description": "A processing addon set on a machine's frame widens what it does at once; a machine extender carries addons further out from the core.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:machine_processing_addon|oritech:machine_extender",
+          "say": "An addon or extender"
+        }
+      ]
+    },
+    "receiver": {
+      "pillar": "power",
+      "parent": "battery",
+      "required": false,
+      "frame": "task",
+      "icon": "oritech:laser_receiver",
+      "title": "Light to Current",
+      "description": "A laser receiver takes a beam in and gives three quarters of it out to the wires around it: the step down from light to current.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "oritech:laser_receiver",
+          "say": "Place a laser receiver"
+        }
+      ]
+    },
+    "dragon_scale": {
+      "pillar": "fight",
+      "parent": "dragon_falls",
+      "required": false,
+      "frame": "task",
+      "icon": "tconstruct:dragon_scale",
+      "title": "Dragon Scale",
+      "description": "The Dragon sheds scales when an explosion hurts it. 5 make a level of the dragonborn armour modifier.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:dragon_scale",
+          "say": "A dragon scale"
+        }
+      ]
+    },
+    "gas_centrifuge": {
+      "pillar": "make",
+      "parent": "network",
+      "required": false,
+      "frame": "task",
+      "icon": "celestech:gas_centrifuge",
+      "title": "Air, Divided",
+      "description": "Air is three gases. A gas centrifuge splits it by weight into nitrogen, oxygen and argon, and nebula gas into hydrogen and helium.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "celestech:gas_centrifuge",
+          "say": "Place a gas centrifuge"
+        }
+      ]
+    },
+    "route_star": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:nether_star",
+      "title": "The Nether Star",
+      "frame": "task",
+      "description": "Core step 1 of 24. Any one way does it: The Star (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/nether_star",
+          "say": "Any way: The Star"
+        }
+      ],
+      "after": [
+        "exile_frontier:wither/route_wither"
+      ]
+    },
+    "route_beacon": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "minecraft:beacon",
+      "title": "A beacon",
+      "frame": "task",
+      "description": "Core step 2 of 24. Any one way does it: A Light Upward (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/beacon",
+          "say": "Any way: A Light Upward"
+        }
+      ],
+      "parent": "route_star"
+    },
+    "route_starsteel": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_tinkers:starsteel_ingot",
+      "title": "Starsteel",
+      "frame": "task",
+      "description": "Core step 3 of 24. Any one way does it: Starsteel (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/starsteel",
+          "say": "Any way: Starsteel"
+        }
+      ],
+      "parent": "route_star"
+    },
+    "route_seeds": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "mysticalagriculture:infusion_altar",
+      "title": "Ore from a seed",
+      "frame": "task",
+      "description": "Core step 4 of 24. Any one way does it: Ore from a seed (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/essence_seeds",
+          "say": "Any way: Ore from a seed"
+        }
+      ],
+      "parent": "route_star"
+    },
+    "route_geiger": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "exile_core:geiger_counter",
+      "title": "Clicks: a Geiger counter",
+      "frame": "task",
+      "description": "Core step 5 of 24. Any one way does it: Clicks (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/geiger",
+          "say": "Any way: Clicks"
+        }
+      ],
+      "after": [
+        "exile_frontier:wither/route_processor"
+      ]
+    },
+    "route_lining": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "chemlib:lead_ingot",
+      "title": "Lined with lead",
+      "frame": "task",
+      "description": "Core step 6 of 24. Any one way does it: Lined with lead (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/lead_lining",
+          "say": "Any way: Lined with lead"
+        }
+      ],
+      "parent": "route_geiger"
+    },
+    "route_network": {
+      "pillar": "store",
+      "required": true,
+      "icon": "ae2:certus_quartz_crystal",
+      "title": "The ME network",
+      "frame": "task",
+      "description": "Core step 7 of 24. Any one way does it: The Network (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/network",
+          "say": "Any way: The Network"
+        }
+      ],
+      "parent": "route_star",
+      "after": [
+        "exile_frontier:wither/route_fluix"
+      ]
+    },
+    "route_bus": {
+      "pillar": "store",
+      "required": true,
+      "icon": "ae2:storage_bus",
+      "title": "Every store, one index",
+      "frame": "task",
+      "description": "Core step 8 of 24. Any one way does it: Every store, one index (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/storage_bus",
+          "say": "Any way: Every store, one index"
+        }
+      ],
+      "parent": "route_network"
+    },
+    "route_bulk": {
+      "pillar": "store",
+      "required": true,
+      "icon": "megacells:bulk_item_cell",
+      "title": "A bulk cell",
+      "frame": "task",
+      "description": "Core step 9 of 24. Any one way does it: One thing, without end (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/bulk_cell",
+          "say": "Any way: One thing, without end"
+        }
+      ],
+      "parent": "route_network"
+    },
+    "route_autocraft": {
+      "pillar": "store",
+      "required": true,
+      "icon": "ae2:molecular_assembler",
+      "title": "Made to order",
+      "frame": "challenge",
+      "description": "Core step 10 of 24. Any one way does it: Made to order (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/autocraft",
+          "say": "Any way: Made to order"
+        }
+      ],
+      "parent": "route_network"
+    },
+    "route_requester": {
+      "pillar": "store",
+      "required": true,
+      "icon": "merequester:requester",
+      "title": "Kept in stock",
+      "frame": "task",
+      "description": "Core step 11 of 24. Any one way does it: Kept in stock (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/requester",
+          "say": "Any way: Kept in stock"
+        }
+      ],
+      "parent": "route_autocraft"
+    },
+    "route_printer": {
+      "pillar": "build",
+      "required": true,
+      "icon": "schematicenergistics:cannon_interface",
+      "title": "Printed from the network",
+      "frame": "task",
+      "description": "Core step 12 of 24. Any one way does it: Printed from the network (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/cannon_interface",
+          "say": "Any way: Printed from the network"
+        }
+      ],
+      "parent": "route_network"
+    },
+    "route_uranium": {
+      "pillar": "make",
+      "required": true,
+      "icon": "oritech:raw_uranium",
+      "title": "Uranium",
+      "frame": "task",
+      "description": "Core step 13 of 24. Any one way does it: Hot rock (Mining).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:mining/uranium",
+          "say": "Any way: Hot rock"
+        }
+      ],
+      "parent": "route_lining"
+    },
+    "route_reactor": {
+      "pillar": "power",
+      "required": true,
+      "icon": "oritech:reactor_controller",
+      "title": "Fission",
+      "frame": "task",
+      "description": "Core step 14 of 24. Any one way does it: Fission (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/reactor",
+          "say": "Any way: Fission"
+        }
+      ],
+      "parent": "route_uranium"
+    },
+    "route_drill": {
+      "pillar": "make",
+      "required": true,
+      "icon": "oritech:deep_drill_block",
+      "title": "Ore from the bedrock",
+      "frame": "task",
+      "description": "Core step 15 of 24. Any one way does it: Ore from the bedrock (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/deep_drill",
+          "say": "Any way: Ore from the bedrock"
+        }
+      ],
+      "parent": "route_reactor"
+    },
+    "route_cell": {
+      "pillar": "power",
+      "required": true,
+      "icon": "oritech:advanced_battery",
+      "title": "Power to carry",
+      "frame": "task",
+      "description": "Core step 16 of 24. Any one way does it: Power to carry (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/battery",
+          "say": "Any way: Power to carry"
+        }
+      ],
+      "parent": "route_reactor"
+    },
+    "route_airship": {
+      "pillar": "move",
+      "required": true,
+      "icon": "aeronautics:levitite",
+      "title": "An airship",
+      "frame": "task",
+      "description": "Core step 17 of 24. Any one way does it: Airship (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/airship",
+          "say": "Any way: Airship"
+        }
+      ],
+      "parent": "route_starsteel"
+    },
+    "route_archmage": {
+      "pillar": "make",
+      "required": true,
+      "icon": "ars_nouveau:archmage_spell_book",
+      "title": "Archmage's book",
+      "frame": "task",
+      "description": "Core step 18 of 24. Any one way does it: The archmage book (Glyphcraft), The netherite tome (Spellcraft).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:glyphcraft/archmage|exile_core:spellcraft/netherite_book",
+          "say": "Any way: The archmage book / The nether…"
+        }
+      ],
+      "parent": "route_beacon",
+      "after": [
+        "exile_frontier:wither/route_ink"
+      ]
+    },
+    "route_eyes": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:ender_eye",
+      "title": "Eyes in the frame",
+      "frame": "task",
+      "description": "Core step 19 of 24. Any one way does it: Eyes in the Frame (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/eyes",
+          "say": "Any way: Eyes in the Frame"
+        }
+      ],
+      "parent": "route_star"
+    },
+    "route_stronghold": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:mossy_stone_bricks",
+      "title": "The stronghold",
+      "frame": "task",
+      "description": "Core step 20 of 24. Any one way does it: The stronghold (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/stronghold",
+          "say": "Any way: The stronghold"
+        }
+      ],
+      "parent": "route_eyes"
+    },
+    "route_gate": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Pass the Sealed Gate",
+      "frame": "task",
+      "description": "Core step 21 of 24, not in the pack yet: Sealed Gate guardian (#2849).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_8_gate_pending"
+      ],
+      "after": [
+        "route_stronghold"
+      ]
+    },
+    "route_end": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:end_stone",
+      "title": "The End",
+      "frame": "task",
+      "description": "Core step 22 of 24. Any one way does it: The End (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/the_end",
+          "say": "Any way: The End"
+        }
+      ],
+      "after": [
+        "route_gate"
+      ]
+    },
+    "route_dragon": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:dragon_egg",
+      "title": "The Ender Dragon falls",
+      "frame": "challenge",
+      "description": "Core step 23 of 24. Any one way does it: The Ender Dragon (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/dragon_falls",
+          "say": "Any way: The Ender Dragon"
+        }
+      ],
+      "parent": "route_end"
+    },
+    "route_eclipse": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:end_crystal",
+      "title": "Repel the Eclipse",
+      "frame": "challenge",
+      "description": "Core step 24 of 24. Any one way does it: The Eclipse (The Ender Dragon).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/eclipse",
+          "say": "Any way: The Eclipse"
+        }
+      ],
+      "parent": "route_dragon"
     }
   }
 }

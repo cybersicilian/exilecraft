@@ -36,7 +36,8 @@
       ],
       "notes": [
         "exile_frontier:wake_barrels"
-      ]
+      ],
+      "required": false
     },
     "hands": {
       "pillar": "make",
@@ -67,7 +68,8 @@
       "notes": [
         "exile_core:first_log",
         "exile_core:first_plant_fibre"
-      ]
+      ],
+      "required": false
     },
     "first_night": {
       "pillar": "survive",
@@ -84,7 +86,8 @@
       ],
       "notes": [
         "exile_core:first_night"
-      ]
+      ],
+      "required": false
     },
     "first_kill": {
       "pillar": "fight",
@@ -211,7 +214,8 @@
       ],
       "notes": [
         "exile_core:first_knap_stone"
-      ]
+      ],
+      "required": false
     },
     "stump": {
       "pillar": "make",
@@ -239,7 +243,8 @@
       ],
       "flags": [
         "stump"
-      ]
+      ],
+      "required": false
     },
     "twist": {
       "pillar": "make",
@@ -257,7 +262,8 @@
       ],
       "notes": [
         "exile_core:first_plant_fibre"
-      ]
+      ],
+      "required": false
     },
     "hafted": {
       "pillar": "make",
@@ -274,7 +280,8 @@
       ],
       "notes": [
         "exile_core:first_tool_head"
-      ]
+      ],
+      "required": false
     },
     "bound": {
       "pillar": "fight",
@@ -302,7 +309,8 @@
       "notes": [
         "exile_core:first_tool",
         "exile_core:first_bark_strip"
-      ]
+      ],
+      "required": false
     },
     "fire": {
       "pillar": "survive",
@@ -334,7 +342,8 @@
       ],
       "flags": [
         "fire"
-      ]
+      ],
+      "required": false
     },
     "keep": {
       "pillar": "store",
@@ -363,12 +372,13 @@
       ],
       "flags": [
         "stockpile"
-      ]
+      ],
+      "required": false
     },
     "inlay": {
       "pillar": "make",
       "parent": "fire",
-      "required": true,
+      "required": false,
       "icon": "exile_commons:garnet_bead",
       "title": "Inlay the Stump",
       "description": "The stump's grid starts at 2x2. Sneak-use a bare outer cell with 3 Garnet Beads to inlay it; 5 cells make a full 3x3. Monsters drop beads. Beds and paragliders need it.",
@@ -387,7 +397,7 @@
         "keep",
         "inlay"
       ],
-      "required": true,
+      "required": false,
       "icon": "minecraft:red_bed",
       "title": "A Home",
       "description": "Build a room with walls, a roof and a door, and put a bed in it (3 wool over 3 planks, on an inlaid stump). Shear sheep with a Kama for wool. Use the bed to make the room your home.",
@@ -427,7 +437,8 @@
       "notes": [
         "exile_core:first_rawhide",
         "exile_core:first_hide"
-      ]
+      ],
+      "required": false
     },
     "table": {
       "pillar": "survive",
@@ -446,13 +457,14 @@
       "notes": [
         "exile_core:first_meal",
         "exile_core:first_hunger"
-      ]
+      ],
+      "required": false
     },
     "dry": {
       "pillar": "make",
       "parent": "hunt",
       "frame": "goal",
-      "required": true,
+      "required": false,
       "icon": "minecraft:leather",
       "title": "Leather",
       "description": "Make a Drying Rack (a stick and cordage over 2 planks) and place it. Hang a Barked Hide (raw hide and 2 bark strips) on it: leather in about 8 minutes. Sun, wind and a fire below help.",
@@ -473,7 +485,7 @@
     "glide": {
       "pillar": "move",
       "parent": "dry",
-      "required": true,
+      "required": false,
       "icon": "paraglider:paraglider",
       "title": "Paraglider",
       "description": "On an inlaid stump: 3 wool, then stick, string, stick, then leather. String comes from spiders and cobwebs, wool from sheep. Heat rising off a fire lifts it.",
@@ -525,7 +537,7 @@
     "sown": {
       "pillar": "settle",
       "parent": "fire",
-      "required": true,
+      "required": false,
       "icon": "minecraft:wheat_seeds",
       "title": "Something Growing",
       "description": "Make a Kama (a knapped hoe blade on a handle) and till soil near water. Plant 4 crops: wheat seeds from grass, or the carrots and potatoes from the barrels.",
@@ -542,7 +554,7 @@
     "petals": {
       "pillar": "magic",
       "parent": "fire",
-      "required": true,
+      "required": false,
       "icon": "botania:white_mystical_petal",
       "title": "Glowing Petals",
       "description": "Mystical Flowers grow wild in 16 bright colours. Pick one and put it on the stump: each flower gives 2 Mystical Petals.",
@@ -583,7 +595,8 @@
           "match": "minecraft:charcoal",
           "say": "Charcoal"
         }
-      ]
+      ],
+      "required": false
     },
     "clay": {
       "pillar": "make",
@@ -622,7 +635,8 @@
       ],
       "flags": [
         "pottery"
-      ]
+      ],
+      "required": false
     },
     "copper": {
       "pillar": "make",
@@ -662,7 +676,8 @@
       ],
       "flags": [
         "casting"
-      ]
+      ],
+      "required": false
     },
     "turning": {
       "pillar": "power",
@@ -911,6 +926,525 @@
           },
           "say": "Find an abandoned ruin"
         }
+      ]
+    },
+    "alloy": {
+      "pillar": "make",
+      "parent": "copper",
+      "required": false,
+      "frame": "task",
+      "icon": "create:andesite_alloy",
+      "title": "Andesite Alloy",
+      "description": "Every machine here is cased in it. Andesite and copper nuggets make andesite alloy; alloy on a stripped log makes an andesite casing, the shell of a gearbox, depot or millstone.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:andesite_alloy",
+          "say": "Andesite alloy"
+        },
+        {
+          "kind": "have",
+          "match": "create:andesite_casing",
+          "say": "An andesite casing"
+        }
+      ]
+    },
+    "gearbox": {
+      "pillar": "power",
+      "parent": "turning",
+      "required": false,
+      "frame": "task",
+      "icon": "create:gearbox",
+      "title": "Round the Corner",
+      "description": "A shaft only turns straight on. A gearbox (andesite casing and cogwheels) takes the turning round a corner or splits it four ways.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:gearbox",
+          "say": "Place a gearbox"
+        }
+      ]
+    },
+    "belt": {
+      "pillar": "store",
+      "parent": "turning",
+      "required": false,
+      "frame": "task",
+      "icon": "create:belt_connector",
+      "title": "A Belt Between Shafts",
+      "description": "Carrying everything by hand wears you out. Dried kelp makes a belt connector: click one shaft, then another in line, and the belt turns with them and carries what lies on it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:belt_connector",
+          "say": "A belt connector"
+        }
+      ]
+    },
+    "depot": {
+      "pillar": "store",
+      "parent": "belt",
+      "required": false,
+      "frame": "task",
+      "icon": "create:depot",
+      "title": "Depot and Funnel",
+      "description": "A depot holds one stack where a machine can reach it. An andesite funnel on a block's face pulls items out of it, or pushes them in when it faces the other way.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:depot",
+          "say": "Place a depot"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:andesite_funnel",
+          "say": "Place an andesite funnel"
+        }
+      ]
+    },
+    "mattock": {
+      "pillar": "make",
+      "parent": "bound",
+      "required": false,
+      "frame": "task",
+      "icon": "tconstruct:mattock",
+      "title": "No Shovel Needed",
+      "description": "There are no shovels to be had. A mattock, an axe head and an adze head on one handle, digs earth and chops wood alike. Put it together at the Crafting Stump.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:mattock",
+          "say": "A mattock"
+        }
+      ]
+    },
+    "route_awake": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "minecraft:barrel",
+      "title": "Wake in the pod",
+      "frame": "task",
+      "description": "Core step 1 of 25. Any one way does it: Awake (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/awake",
+          "say": "Any way: Awake"
+        }
+      ]
+    },
+    "route_hands": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_tinkers:plant_fibre",
+      "title": "Gather by hand: logs, fibre, a loose stone",
+      "frame": "task",
+      "description": "Core step 2 of 25. Any one way does it: With Bare Hands (Landfall), Herbs (Foraging).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/hands|exile_core:foraging/herbs",
+          "say": "Any way: With Bare Hands / Herbs"
+        }
+      ],
+      "parent": "route_awake"
+    },
+    "route_edge": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:small_blade",
+      "title": "Knap an edge",
+      "frame": "task",
+      "description": "Core step 3 of 25. Any one way does it: An Edge (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/edge",
+          "say": "Any way: An Edge"
+        }
+      ],
+      "parent": "route_hands"
+    },
+    "route_stump": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:oak_crafting_stump",
+      "title": "Cut a crafting stump",
+      "frame": "task",
+      "description": "Core step 4 of 25. Any one way does it: The Crafting Stump (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/stump",
+          "say": "Any way: The Crafting Stump"
+        }
+      ],
+      "parent": "route_edge"
+    },
+    "route_cordage": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_tinkers:cordage",
+      "title": "Twist cordage",
+      "frame": "task",
+      "description": "Core step 5 of 25. Any one way does it: Cordage (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/twist",
+          "say": "Any way: Cordage"
+        }
+      ],
+      "parent": "route_hands"
+    },
+    "route_first_tool": {
+      "pillar": "make",
+      "required": true,
+      "icon": "tconstruct:dagger",
+      "title": "A first tool: knife, hand axe or spear",
+      "frame": "task",
+      "description": "Core step 6 of 25. Any one way does it: A Hafted Knife (Landfall), A Bound Axe (Landfall), A Longer Reach (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/hafted|exile_core:landfall/bound|exile_core:landfall/spear",
+          "say": "Any way: A Hafted Knife / A Bound Axe /…"
+        }
+      ],
+      "parent": "route_stump",
+      "after": [
+        "route_cordage"
+      ]
+    },
+    "route_fire": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "exile_core:bow_drill",
+      "title": "Make fire",
+      "frame": "task",
+      "description": "Core step 7 of 25. Any one way does it: Fire (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/fire",
+          "say": "Any way: Fire"
+        }
+      ],
+      "parent": "route_first_tool"
+    },
+    "route_night": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "minecraft:torch",
+      "title": "Live through the first night",
+      "frame": "task",
+      "description": "Core step 8 of 25. Any one way does it: The First Night (Landfall), First Kill (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/first_night|exile_core:landfall/first_kill",
+          "say": "Any way: The First Night / First Kill"
+        }
+      ],
+      "parent": "route_fire"
+    },
+    "route_home": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "minecraft:red_bed",
+      "title": "Claim a home",
+      "frame": "task",
+      "description": "Core step 9 of 25. Any one way does it: A Home (Landfall), A bedroom (Construction).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/roof|exile_core:construction/bedroom",
+          "say": "Any way: A Home / A bedroom"
+        }
+      ],
+      "parent": "route_fire"
+    },
+    "route_keep": {
+      "pillar": "store",
+      "required": true,
+      "icon": "exile_core:basket",
+      "title": "Set up a stockpile",
+      "frame": "task",
+      "description": "Core step 10 of 25. Any one way does it: A Stockpile (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/keep",
+          "say": "Any way: A Stockpile"
+        }
+      ],
+      "parent": "route_home"
+    },
+    "route_food": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:leather",
+      "title": "Get food: hunt, forage or fish",
+      "frame": "task",
+      "description": "Core step 11 of 25. Any one way does it: The Hunt (Landfall), Mushrooms (Foraging), A bite (Fishing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/hunt|exile_core:foraging/mushrooms|exile_core:fishing/rod",
+          "say": "Any way: The Hunt / Mushrooms / A bite"
+        }
+      ],
+      "parent": "route_first_tool"
+    },
+    "route_eat": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "exile_core:ash_flatbread",
+      "title": "Eat well",
+      "frame": "task",
+      "description": "Core step 12 of 25. Any one way does it: Eat Well (Landfall), The cutting board (The Kitchen).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/table|exile_core:kitchen/board",
+          "say": "Any way: Eat Well / The cutting board"
+        }
+      ],
+      "parent": "route_food",
+      "after": [
+        "route_fire"
+      ]
+    },
+    "route_leather": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:leather",
+      "title": "Make leather",
+      "frame": "task",
+      "description": "Core step 13 of 25. Any one way does it: Leather (Landfall), A pelt (Hunting).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/dry|exile_core:hunting/pelt",
+          "say": "Any way: Leather / A pelt"
+        }
+      ],
+      "parent": "route_food",
+      "after": [
+        "route_cordage"
+      ]
+    },
+    "route_inlay": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_commons:garnet_bead",
+      "title": "Inlay the stump",
+      "frame": "task",
+      "description": "Core step 14 of 25. Any one way does it: Inlay the Stump (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/inlay",
+          "say": "Any way: Inlay the Stump"
+        }
+      ],
+      "parent": "route_stump"
+    },
+    "route_sow": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "minecraft:wheat_seeds",
+      "title": "Plant crops",
+      "frame": "task",
+      "description": "Core step 15 of 25. Any one way does it: Something Growing (Landfall), Sown (The Fields).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/sown|exile_core:fields/sow",
+          "say": "Any way: Something Growing / Sown"
+        }
+      ],
+      "parent": "route_first_tool"
+    },
+    "route_charcoal": {
+      "pillar": "power",
+      "required": true,
+      "icon": "minecraft:charcoal",
+      "title": "Burn charcoal",
+      "frame": "task",
+      "description": "Core step 16 of 25. Any one way does it: Charcoal (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/charcoal",
+          "say": "Any way: Charcoal"
+        }
+      ],
+      "parent": "route_fire"
+    },
+    "route_clay": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:clay_ball",
+      "title": "Fire clay in a pit kiln",
+      "frame": "task",
+      "description": "Core step 17 of 25. Any one way does it: Clay (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/clay",
+          "say": "Any way: Clay"
+        }
+      ],
+      "parent": "route_charcoal"
+    },
+    "route_find_copper": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:raw_copper",
+      "title": "Find copper",
+      "frame": "task",
+      "description": "Core step 18 of 25. Any one way does it: Copper (Mining).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:mining/copper",
+          "say": "Any way: Copper"
+        }
+      ],
+      "parent": "route_first_tool"
+    },
+    "route_smelt_copper": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:crucible",
+      "title": "Smelt copper in a crucible",
+      "frame": "task",
+      "description": "Core step 19 of 25. Any one way does it: Copper (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/copper",
+          "say": "Any way: Copper"
+        }
+      ],
+      "parent": "route_find_copper",
+      "after": [
+        "route_clay",
+        "route_charcoal"
+      ]
+    },
+    "route_cast_part": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_core:ingot_mould",
+      "title": "Cast a tool part in copper",
+      "frame": "task",
+      "description": "Core step 20 of 25. Any one way does it: Cast in clay (Smithing).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/cast",
+          "say": "Any way: Cast in clay"
+        }
+      ],
+      "parent": "route_smelt_copper"
+    },
+    "route_bellows": {
+      "pillar": "power",
+      "required": true,
+      "icon": "exile_core:bellows",
+      "title": "Hotter fire: bellows",
+      "frame": "task",
+      "description": "Core step 21 of 25. Any one way does it: Bellows (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/bellows",
+          "say": "Any way: Bellows"
+        }
+      ],
+      "parent": "route_leather",
+      "after": [
+        "route_charcoal"
+      ]
+    },
+    "route_gear_up": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "tconstruct:travelers_chestplate",
+      "title": "Dress for the road",
+      "frame": "task",
+      "description": "Core step 22 of 25. Any one way does it: Traveler's Gear (Landfall), Paraglider (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/dressed|exile_core:landfall/glide",
+          "say": "Any way: Traveler's Gear / Paraglider"
+        }
+      ],
+      "parent": "route_leather"
+    },
+    "route_alloy": {
+      "pillar": "make",
+      "required": true,
+      "icon": "minecraft:map",
+      "title": "Andesite alloy",
+      "frame": "task",
+      "description": "Core step 23 of 25, not in the pack yet: Andesite alloy as its own node (split from The Wheel Turns).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/root",
+          "say": "Not in the pack yet"
+        }
+      ],
+      "exists": [
+        "exile_core:route_0_alloy_pending"
+      ],
+      "after": [
+        "route_cast_part"
+      ]
+    },
+    "route_wheel": {
+      "pillar": "power",
+      "required": true,
+      "icon": "create:water_wheel",
+      "title": "The Wheel Turns",
+      "frame": "challenge",
+      "description": "Core step 24 of 25. Any one way does it: The Wheel Turns (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/turning",
+          "say": "Any way: The Wheel Turns"
+        }
+      ],
+      "parent": "route_inlay",
+      "after": [
+        "route_alloy"
+      ]
+    },
+    "route_flour": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "create:wheat_flour",
+      "title": "Grind flour at the millstone",
+      "frame": "task",
+      "description": "Core step 25 of 25. Any one way does it: Flour (Landfall), Windmill (Landfall).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:landfall/flour|exile_core:landfall/windmill",
+          "say": "Any way: Flour / Windmill"
+        }
+      ],
+      "parent": "route_wheel",
+      "after": [
+        "route_sow"
       ]
     }
   }

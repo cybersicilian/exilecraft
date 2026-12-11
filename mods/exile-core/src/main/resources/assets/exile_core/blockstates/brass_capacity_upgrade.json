@@ -4,7 +4,7 @@
       "model": "exile_core:block/brass_capacity_upgrade"
     },
     "addon_used=true": {
-      "model": "exile_core:block/brass_capacity_upgrade"
+      "model": "exile_core:block/brass_capacity_upgrade_lit"
     }
   }
 }

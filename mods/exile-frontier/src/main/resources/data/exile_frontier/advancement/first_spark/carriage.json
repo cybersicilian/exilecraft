@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/cannon",
+  "display": {
+    "icon": {
+      "id": "createbigcannons:cannon_carriage"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.carriage"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.carriage.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "createbigcannons:cannon_carriage",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

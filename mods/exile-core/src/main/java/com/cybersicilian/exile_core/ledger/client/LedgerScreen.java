@@ -43,7 +43,8 @@ import org.lwjgl.glfw.GLFW;
  * by the tab's fan ({@link LedgerBook}, which draws the book). It stays the full-screen menu Ian chose over the held
  * book on 2026-12-01 (#1503: too many bookmarks, text spilling off the pages, too much prose). A page shows only once it
  * has something on it (Skills once you train one, Fish once you land one, and so on), so an early Ledger
- * is short. The Tree opens the advancement tree, where progression is recorded ({@code docs/progression/advancements.md}).
+ * is short. The Advancements page writes the progression tree into the book ({@link AdvancementsPage}) and opens the whole
+ * tree from a link ({@code docs/progression/advancements.md}).
  * The game's settings are the last chapter ({@link SettingsPages}), and the pause menu's and title screen's Options open on them. The
  * scroll wheel, the arrow keys and the pages' lower corners step through the pages.
  *
@@ -136,6 +137,7 @@ public final class LedgerScreen extends Screen {
     private final BrewsPage brewsPage = new BrewsPage();
     private final ProcessesPage processesPage = new ProcessesPage();
     private final MarksPage marksPage = new MarksPage();
+    private final AdvancementsPage advancementsPage = new AdvancementsPage();
     private final WorksPage worksPage = new WorksPage();
     private final ChartSpread chartSpread = new ChartSpread();
     private final HistorySpread historySpread = new HistorySpread();
@@ -349,7 +351,7 @@ public final class LedgerScreen extends Screen {
             case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
             case ADDED_NATURE, ADDED_WORLD -> LedgerPages.draw(spread, c);
-            case TREE -> { }
+            case TREE -> advancementsPage.draw(c, this::openTree);
         }
         g.disableScissor();
         Hotspot under = under(overX, overY);
@@ -403,7 +405,7 @@ public final class LedgerScreen extends Screen {
         int n = 1;
         for (Spread s : Spread.values()) {
             if (s == spread) break;
-            if (s != Spread.TREE && shown(s)) n += 2;
+            if (shown(s)) n += 2;
         }
         return n;
     }
@@ -442,13 +444,14 @@ public final class LedgerScreen extends Screen {
         };
     }
 
-    void turnTo(Spread s, Skill skill) {
-        if (s == Spread.TREE) {   // the record of progression is the advancement tree; back here when it closes
-            if (minecraft != null && minecraft.player != null) {
-                minecraft.setScreen(new AdvancementsScreen(minecraft.player.connection.getAdvancements(), this));
-            }
-            return;
+    /** The whole advancement tree, a screen of its own; back here when it closes. */
+    private void openTree() {
+        if (minecraft != null && minecraft.player != null) {
+            minecraft.setScreen(new AdvancementsScreen(minecraft.player.connection.getAdvancements(), this));
         }
+    }
+
+    void turnTo(Spread s, Skill skill) {
         if (s == spread && skill == open) return;
         settings.turned();
         if (s != spread) book.turned(s.ordinal() > spread.ordinal());
@@ -525,14 +528,14 @@ public final class LedgerScreen extends Screen {
         return true;
     }
 
-    /** Steps to the next or previous page showing, passing over the Tree (a screen of its own). */
+    /** Steps to the next or previous page showing. */
     private void turn(int dir) {
         if (search() != null) search().focus(false);
         int n = Spread.values().length;
         Spread next = spread;
         for (int i = 0; i < n; i++) {
             next = Spread.values()[Math.floorMod(next.ordinal() + dir, n)];
-            if (next != Spread.TREE && shown(next)) break;
+            if (shown(next)) break;
         }
         turnTo(next, null);
     }

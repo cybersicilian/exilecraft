@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railways"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/rails",
+  "display": {
+    "icon": {
+      "id": "railways:handcar"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.handcar"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.handcar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "railways:handcar",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

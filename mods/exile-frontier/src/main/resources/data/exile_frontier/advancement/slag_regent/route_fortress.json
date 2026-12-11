@@ -1,0 +1,34 @@
+{
+  "parent": "exile_frontier:slag_regent/route_nether",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_bricks"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.route_fortress"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.route_fortress.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/fortress"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}
