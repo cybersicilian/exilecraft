@@ -5,7 +5,11 @@ import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +27,10 @@ import net.minecraft.world.item.component.CustomData;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -50,6 +58,8 @@ public final class GunPerks implements ItemFitter {
         ITEMS.register(modBus);
         Vise.register(INSTANCE);
         NeoForge.EVENT_BUS.addListener(GunPerks::onHurt);
+        NeoForge.EVENT_BUS.addListener(GunPerks::onImpact);
+        NeoForge.EVENT_BUS.addListener(GunPerks::onDeath);
         NeoForge.EVENT_BUS.addListener(GunPerks::onTooltip);
     }
 
@@ -81,11 +91,52 @@ public final class GunPerks implements ItemFitter {
         return out;
     }
 
-    /** How much harder a round from {@code gun} hits {@code target}: every seated perk's multiplier, together. */
-    public static double damage(ItemStack gun, LivingEntity target) {
+    /** How long a kill opens the kill window (Kill Clip), in ticks. */
+    static final int KILL_WINDOW = 100;
+    /** Where each round last struck an entity (a projectile impact event), for the headshot test; weak, so rounds go. */
+    private static final Map<Entity, Vec3> IMPACTS = java.util.Collections.synchronizedMap(new WeakHashMap<>());
+    /** Per shooter: the game time their kill window shuts. */
+    private static final Map<UUID, Long> KILLS = new ConcurrentHashMap<>();
+
+    /** How much harder a round from {@code gun} lands for this hit: every seated perk's multiplier, together. */
+    public static double damage(ItemStack gun, GunPerk.Hit hit) {
         double m = 1.0;
-        for (GunPerk p : on(gun)) m *= p.damage().against(target);
+        for (GunPerk p : on(gun)) m *= p.damage().against(hit);
         return m;
+    }
+
+    /** The same, for a plain body shot on {@code target} by no one (no headshot, no kill window). */
+    public static double damage(ItemStack gun, LivingEntity target) {
+        return damage(gun, new GunPerk.Hit(target, null, false, false));
+    }
+
+    /** Whether {@code shooter}'s kill window is open now. */
+    static boolean afterKill(LivingEntity shooter) {
+        if (shooter == null) {
+            return false;
+        }
+        Long until = KILLS.get(shooter.getUUID());
+        return until != null && shooter.level().getGameTime() < until;
+    }
+
+    /** {@code shooter} has just killed with a round: opens their kill window. */
+    static void killed(LivingEntity shooter) {
+        KILLS.put(shooter.getUUID(), shooter.level().getGameTime() + KILL_WINDOW);
+    }
+
+    /**
+     * A headshot: the round struck at or above the target's eyes less a quarter block. The impact point comes from the
+     * projectile impact event when the gun mod posts one (Iron's does); else the round's own position is used.
+     */
+    static boolean headshot(Entity round, LivingEntity target) {
+        Vec3 at = IMPACTS.getOrDefault(round, round.position());
+        return at.y >= target.getEyeY() - 0.25;
+    }
+
+    static void onImpact(ProjectileImpactEvent e) {
+        if (e.getRayTraceResult() instanceof EntityHitResult hit) {
+            IMPACTS.put(e.getProjectile(), hit.getLocation());
+        }
     }
 
     static void onHurt(LivingIncomingDamageEvent e) {
@@ -95,10 +146,22 @@ public final class GunPerks implements ItemFitter {
         }
         ItemStack gun = Gunsmith.firedFrom(round);
         if (!gun.isEmpty()) {
-            double m = damage(gun, e.getEntity());
+            LivingEntity shooter = e.getSource().getEntity() instanceof LivingEntity l ? l : null;
+            double m = damage(gun, new GunPerk.Hit(e.getEntity(), shooter, headshot(round, e.getEntity()), afterKill(shooter)));
             if (m != 1.0) {
                 e.setAmount((float) (e.getAmount() * m));
             }
+        }
+    }
+
+    /** A kill by a round from a gun with Kill Clip opens the shooter's kill window (later on-kill perks hook here too). */
+    static void onDeath(LivingDeathEvent e) {
+        Entity round = e.getSource().getDirectEntity();
+        if (round == null || e.getEntity().level().isClientSide || !(e.getSource().getEntity() instanceof LivingEntity shooter)) {
+            return;
+        }
+        if (on(Gunsmith.firedFrom(round)).contains(GunPerk.KILL_CLIP)) {
+            killed(shooter);
         }
     }
 

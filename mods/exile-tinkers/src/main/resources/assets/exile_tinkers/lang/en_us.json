@@ -2164,5 +2164,9 @@
   "item.exile_tinkers.monster_hunter.description": "Gun perk: a fifth more against anything hostile.",
   "exile_tinkers.gun_perk.kind.ammo": "Ammo perk: seat it in a gun at the vise; one per gun",
   "exile_tinkers.gun_perk.kind.function": "Function perk: seat it in a gun at the vise; one per gun",
-  "exile_tinkers.gun_perk.kind.damage": "Damage perk: seat it in a gun at the vise; one per gun"
+  "exile_tinkers.gun_perk.kind.damage": "Damage perk: seat it in a gun at the vise; one per gun",
+  "item.exile_tinkers.head_seeker": "Head Seeker",
+  "item.exile_tinkers.head_seeker.description": "Gun perk: a third more on a headshot.",
+  "item.exile_tinkers.kill_clip": "Kill Clip",
+  "item.exile_tinkers.kill_clip.description": "Gun perk: for five seconds after a kill with this gun, its rounds hit a quarter harder."
 }

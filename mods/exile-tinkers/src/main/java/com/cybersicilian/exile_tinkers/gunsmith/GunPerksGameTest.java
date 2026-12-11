@@ -16,7 +16,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Gun perks (#609) on a real Iron's Arms musket, headless with {@code ORG_GRADLE_PROJECT_withGuns=true} (skipped
  * without it): a silver round seats, a second ammo perk does not, and the musket's rounds then hit a zombie half
- * again as hard and a cow no harder; taking the perk out puts it back to plain.
+ * again as hard and a cow no harder; taking the perk out puts it back to plain. Kill Clip's window opens on a kill
+ * and shuts after {@link GunPerks#KILL_WINDOW} ticks.
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -57,5 +58,38 @@ public final class GunPerksGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    /** The on-kill path: Kill Clip adds nothing until its shooter kills, then a quarter for the window, then nothing. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void killClipOpensAfterAKill(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("irons_artifice")) {
+            helper.succeed();
+            return;
+        }
+        ItemStack musket = new ItemStack(item("irons_artifice:musket"));
+        ItemStack clip = new ItemStack(item("exile_tinkers:kill_clip"));
+        GunPerks perks = (GunPerks) com.cybersicilian.exile_tinkers.vise.Vise.fitter(musket, clip).orElse(null);
+        if (perks == null || !perks.seat(musket, clip, null)) {
+            helper.fail("a kill clip did not seat in a musket");
+            return;
+        }
+        net.minecraft.server.level.ServerPlayer shooter =
+                net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
+        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, 1, 2, 1);
+        double before = GunPerks.damage(musket, new GunPerk.Hit(zombie, shooter, false, GunPerks.afterKill(shooter)));
+        GunPerks.killed(shooter);
+        double after = GunPerks.damage(musket, new GunPerk.Hit(zombie, shooter, false, GunPerks.afterKill(shooter)));
+        if (before != 1.0 || Math.abs(after - 1.25) > 1e-9) {
+            helper.fail("kill clip: before a kill x" + before + ", after x" + after);
+            return;
+        }
+        helper.runAfterDelay(GunPerks.KILL_WINDOW + 1, () -> {
+            if (GunPerks.afterKill(shooter)) {
+                helper.fail("the kill window stayed open past " + GunPerks.KILL_WINDOW + " ticks");
+            } else {
+                helper.succeed();
+            }
+        });
     }
 }
