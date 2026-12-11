@@ -11,6 +11,10 @@
     {
       "id": "exile_tinkers:elementium",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:valkyrie_silver",
+      "required": false
     }
   ]
 }

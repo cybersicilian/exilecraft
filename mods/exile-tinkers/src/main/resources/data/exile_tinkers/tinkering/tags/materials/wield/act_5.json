@@ -51,6 +51,18 @@
     {
       "id": "exile_tinkers:dragonbone",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:dead_kings_bone",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:slag_maw",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:slider_stone",
+      "required": false
     }
   ]
 }

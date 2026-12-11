@@ -7,7 +7,8 @@ For each boss in TROPHIES it writes into exile-tinkers: the trophy material (def
 act; its trait, the trophy's verb; a recolour), its name, its rung on the Tinker-Smith's swap ladder
 (exile_tinkers/trophies/<boss>.json), a trophy loot table (loot_table/trophies/<boss>.json: one part for each fighter
 within 48 blocks whose most-trained archetype it is, exile_frontier:trained_fighters) and the loot modifier that adds
-that table to the boss's own. A boss of ours sets its flag on its kill, so its first kill always drops and repeats 10%;
+that table to the boss's own, and a head part's material into its act's wield tag (tinkering/tags/materials/wield/
+act_N, #241). A boss of ours sets its flag on its kill, so its first kill always drops and repeats 10%;
 a boss of another mod sets none, so it drops every kill. Then the boss's trophy slot in ledger/bosses.csv is filled.
 The Tolling Ring's (hand-written, in its own loot table) and the Dead King's (made from his core, #3045) are not here.
 """
@@ -27,6 +28,8 @@ GLM_LIST = RES / "data/neoforge/loot_modifiers/global_loot_modifiers.json"
 LANG = ASSETS / "lang/en_us.json"
 BOSSES = ROOT / "docs/progression/ledger/bosses.csv"
 TODO = "trophy=todo #2984"
+WIELD = DATA / "tinkering/tags/materials/wield"
+ACTS = range(11)   # compat/TinkersWield reads #exile_tinkers:wield/act_0 to act_10
 
 HEAD, LIMB, CRYSTAL = "tconstruct:head", "tconstruct:limb", "exile_tinkers:crystal"
 PART_STAT = {"tconstruct:broad_blade": HEAD, "tconstruct:small_blade": HEAD, "tconstruct:large_plate": HEAD,
@@ -244,12 +247,27 @@ def bosses_text(current: str) -> str:
     return "\n".join(out)
 
 
+def wield_texts() -> dict[Path, str]:
+    """Each trophy head material in its act's wield tag (#241) and no other; a material outside TROPHIES stays put."""
+    ours = {f"exile_tinkers:{t.material}": t.act for t in TROPHIES if PART_STAT[t.part] == HEAD}
+    out = {}
+    for act in ACTS:
+        path = WIELD / f"act_{act}.json"
+        values = json.loads(path.read_text())["values"] if path.exists() else []
+        kept = [v for v in values if v["id"] not in ours]
+        add = [{"id": m, "required": False} for m, a in ours.items() if a == act]
+        if kept or add:
+            out[path] = text({"values": kept + add})
+    return out
+
+
 def main() -> None:
     check = "--check" in sys.argv
     want = {p: text(d) for p, d in files().items()}
     want[LANG] = lang_text(LANG.read_text())
     want[GLM_LIST] = glm_text(GLM_LIST.read_text())
     want[BOSSES] = bosses_text(BOSSES.read_text())
+    want.update(wield_texts())
     stale = [p for p, s in want.items() if not p.exists() or p.read_text() != s]
     if check:
         for p in stale:

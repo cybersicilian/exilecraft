@@ -11,6 +11,10 @@
     {
       "id": "exile_tinkers:verdigris_alloy",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:mossback_plate",
+      "required": false
     }
   ]
 }

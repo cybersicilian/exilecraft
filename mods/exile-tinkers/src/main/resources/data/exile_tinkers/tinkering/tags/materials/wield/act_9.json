@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:sappers_jaw",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:wrecking_iron",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:charons_edge",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:concord_bronze",
+      "required": false
+    }
+  ]
+}

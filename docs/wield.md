@@ -42,6 +42,6 @@ axes), mace 35, trident 30, bow 1, crossbow 15. A weapon with no level has no re
 (`compat/TinkersWield`) asks the default skill level of the latest act among a tool's head materials (README § Acts:
 1, 5, 10, 15, 22, 30, 38, 46, 55, 65, 75 for Acts 0-10); a material's act is the Tinkers material tag
 `#exile_tinkers:wield/act_N` it is in. A head in no such tag asks nothing, so every kept head material sits in one
-(Act 0's wood, rock, flint, bone and copper too); `tools/progression/check_wield_acts.py` fails on one left out, and
+(Act 0's wood, rock, flint, bone and copper too). The bosses' trophy heads take their boss's act: `tools/progression/trophies.py` writes them into the tags, and the Tolling Bell (Act 1) and Dead King's Bone (Act 5) are tagged by hand. `tools/progression/check_wield_acts.py` fails on one left out, and
 lists the cut materials (no live material recipe) that need none. Sources win over the table; earlier sources win over later ones. Exile Core has
 no Tinkers dependency.

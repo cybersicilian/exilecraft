@@ -23,6 +23,10 @@
     {
       "id": "exile_tinkers:bellbronze",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:tolling_bell",
+      "required": false
     }
   ]
 }

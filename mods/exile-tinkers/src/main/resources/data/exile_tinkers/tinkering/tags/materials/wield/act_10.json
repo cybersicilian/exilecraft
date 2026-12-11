@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:escapement_plate",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:hollow_star",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:archons_edge",
+      "required": false
+    }
+  ]
+}
