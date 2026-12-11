@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-10 21:35 MST, by codex-mcp-client: Fix atlas sheet edge coverage and sync carried atlas sheets for the Ledger (#520). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-10 23:40 MST, by Claude (Opus 5.5): the pack's scenes, falls, vistas, arrivals, S2/S3/S5/S6 and credits written, uncompiled (#1257). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 **2026-12-10 the pack's scenes (#1257, open):** falls, vistas, arrivals, story scenes and credits written; nothing compiled or booted. Every Frontier boss's death plays its fall (`<boss>_fall`, else the `boss_fall` template; the Ring has its own) in place of the kill cam (`KillCams.replaced`); acts 1-10 have their own vistas (V1 and V8 send stars over); eight dimensions have arrival vistas (Wilderness `Arrivals`); S2 on the Dragon's death, S3 before the war engines' reveals (`preludeScene`), S5 as the Hollow Star's fall, then the credits (`exile_core/credits/`, `/exile credits`), S6 as the Archon's reveal. Table in docs/score-and-scenes.md § Scene files. To verify (#1257's done criteria): build Core, Frontier and Wilderness, then in a dev world W1, V1 (`/exile scene play exile_core:act_vista_1`), the Ring's reveal and fall, the Hollow Star's fall and the credits. Left: #3250 (S1), #3251 (S4), #3252 (13 reveals, glances), #3253 (title panorama), #3254 (music cues, S5's pods).
+
 **2026-12-10 Curating reads displays (#1008, closed):** all nine skills #1008 listed already train (follow-ups #3014-#3017 closed). The last partial hook is done: a home rescan pays Curating for items held by `#exile_core:niche/displays` (trophy stands, item shelf, jar, display case, fish tank) and for creatures kept in them, through a new mod-agnostic reader `storage/ShownThings` that `hunt/TrophyStands` now uses too. Two GameTests added in `NicheSkillsGameTest`. Not compiled (no-build rule); on `docs/changelog/2026-12-10-to-check.md`.
 
 **2026-12-10 atlas continuity (#520, open):** Atlas sheet coverage now uses half-open boundaries so adjacent sheets cover their common edge once, and the carried atlas sends distant sheets to the Ledger even from its inventory or Curios slot. A boundary regression test is written; neither it nor the Java changes were compiled. Dev-client acceptance and per-pixel saved survey detail remain open on #520. The game-slot guard refused status because this sandbox cannot inspect processes.
