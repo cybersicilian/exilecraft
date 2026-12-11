@@ -1,12 +1,11 @@
 package com.cybersicilian.exile_legends.record;
 
-import com.cybersicilian.exile.rules.names.Peoples;
+import com.cybersicilian.exile.rules.story.facts.SiteAccount;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
-import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
-import com.cybersicilian.exile_legends.world.ChronicleTemplates;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -20,13 +19,11 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Writes the Founding Record once per world: on the first server start, as soon as Frontier has built the Foundry,
- * the simulation runs on a background thread (it takes milliseconds), then its result is applied on the main thread:
- * the cast and books go into {@link RecordData}, the events into the Chronicle dated in years 1 to 60 of the Fall, and
- * then the Wake itself (docs/calendar.md).
- *
- * <p>Every prehistory entry is placed at the Foundry (where the order's archive was kept); its {@code site} arg names
- * the Record slot it happened at, which {@link RecordData#siteAt} resolves once that slot binds to a real place.
+ * Writes the Founding Record once per world (#3277): on the first server start, as soon as Frontier has built the
+ * Foundry (and after {@code RealmHistory} / {@code RealmSitesShown} have installed the ledger's {@link SiteAccount}s),
+ * the Record is built from those ledger accounts on a background thread, then applied on the main thread: the ledger
+ * cast, site slots and account-rendered books go into {@link RecordData}, the authored Starfall spine into the
+ * Chronicle, and then the Wake itself (docs/calendar.md).
  */
 public final class RecordJob {
     private static volatile boolean running;
@@ -62,11 +59,11 @@ public final class RecordJob {
         waitingForFoundry = false;
         running = true;
         long seed = server.overworld().getSeed();
-        Peoples peoples = PeopleNames.peoples();
-        Map<String, String> templates = ChronicleTemplates.INSTANCE.templates();
+        List<SiteAccount> accounts = ExileServices.realmSites().sites().stream()
+                .flatMap(p -> p.account().stream()).toList();
         CompletableFuture.supplyAsync(() -> {
-            FoundingRecord.Result r = FoundingRecord.generate(seed, peoples);
-            return new Done(r, LoreBooks.write(r, templates));
+            FoundingRecord.Result r = FoundingRecord.fromLedger(seed, accounts);
+            return new Done(r, LoreBooks.write(r));
         }, Util.backgroundExecutor()).whenCompleteAsync((done, error) -> {
             running = false;
             if (error != null) {
@@ -93,8 +90,8 @@ public final class RecordJob {
         // The Chronicle's first line of the players' years: the pods opened on the day this world began.
         ChronicleData.recordOn(server, WorldCalendar.wakeDay(server), "the_wake", overworld,
                 server.overworld().getSharedSpawnPos(), Map.of(), List.of(), true);
-        ExileLegends.LOG.info("The Founding Record is written: {} figures, {} events, {} books",
-                done.record().figures().size(), done.record().events().size(), done.books().size());
+        ExileLegends.LOG.info("The Founding Record is written from the ledger: {} figures, {} sites, {} books",
+                done.record().figures().size(), done.record().sites().size(), done.books().size());
         RecordSites.drainPending(server);
         RecordShelves.install(server);
     }
