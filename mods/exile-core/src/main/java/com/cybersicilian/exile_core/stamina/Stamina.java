@@ -43,6 +43,8 @@ public final class Stamina {
     public static final String HOP_TO_IT = "jumping.hop_to_it";
     /** A swing at the reference speed (a sword's 1.6 attacks a second); other weapons scale from it (#2966). */
     public static final float MELEE_COST = 4.0F;
+    /** A dodge roll (Monster Expansion's, the pack's one dodge; #325, #1474). */
+    public static final float ROLL_COST = 15.0F;
     static final double MELEE_REFERENCE_SPEED = 1.6;
     /** A swing never costs less than half the reference nor more than three times it (fists, sledges). */
     static final float MELEE_MIN_FACTOR = 0.5F, MELEE_MAX_FACTOR = 3.0F;
