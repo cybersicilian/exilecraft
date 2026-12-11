@@ -12682,3 +12682,20 @@ scope as data now; the city waits.** Defaults under README rule 10; Ian can over
   drops at death), fertility (average, fecund: twins one birth in four), temper, hardiness and coat (read only until
   their effects land). The yield gene scales every drop of the grown animal rather than meat alone, so hide, wool and
   feathers follow it too. Landraces follow the crop kind: cold places frost-hardy, dry places drought-hardy.
+
+## The lapidary wheel's rule (2026-12-11, #683, agent defaults)
+
+- **Build the wheel, rule first.** The plan row asked "build the lapidary wheel or cut gemcutting"; Ian's own ask
+  ("Gemcutting and Jewelery should be tinkers inspired and diegetic", 2026-11-29) and the gemcutting defaults above
+  lean to building it, so it is built. The pure rule lands first, unit-tested: `libs/exile-rules`
+  `rules/gemcutting/LapGrid` (`LapGridTest`). The block, its renderer and the rough/cut component follow in #683.
+- **Patterns.** The rough stone is a disc filling the 16x16 face; the four centre cells are its heart. Cabochon: a
+  dome of radius 5.5, plus a ring at flawed and a second at flawless for cabochon-cut minerals. Table (flawed): an
+  octagon with the table's square edge. Step (normal): the table plus a second step. Rose (flawless): a disc of
+  radius 6 with eight spokes. Brilliant (perfect): both steps plus the spokes. Drilled (pearl): one hole. Better
+  stones take more grinding (table 72 cells, step 104, brilliant more).
+- **Losses.** Three cells ground off the gem's body (`DROP_AT`) cut it a purity smaller, graded Rough; one lost is
+  Fine, two Plain, none Superior (Masterwork on the cutter's chance). A cracked stone has nothing smaller: three
+  losses leave dust. Grinding the heart shatters any stone into gem dust.
+- **Skill.** Step, rose and brilliant need Gemcutting 45 (the doc names step and rose; brilliant, above them, is
+  gated the same).
