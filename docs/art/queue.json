@@ -1,0 +1,543 @@
+{
+ "_doc": "The art queue (docs/systems/art.md). tools/textures/art_queue.py joins these entries with plan-100.csv's art rows and the art lines of docs/systems/*.md, and writes docs/art/queue.md; --check fails when an art row or issue has no entry. Order is the drawing order: wave, then position. draws = image-generation calls the entry spends (Codex image_gen or PixelLab), an estimate; 0 = no quota. Kept by hand; edit, then rerun the script.",
+ "pipelines": {
+  "check": "No drawing: look, or run a script. Spends nothing.",
+  "procedural": "Drawn by a script from data. Spends nothing.",
+  "item-sheet": "tools/textures/item_drafts/draft.sh NAME (Codex image_gen, 1 call a sheet of up to 20 icons), then item_drafts_bind.py NAME 5 item_drafts/NAME_cells.json, item_drafts.py, and point each model at its new texture.",
+  "perk-sheet": "tools/skills/icons/perk_sheets.py pack / draw perks_NN (Codex image_gen), then tools/textures/whole_icons.py and tools/skills/skill_icons.py --check.",
+  "tinkers-sheet": "tools/textures/tinkers_tool_drafts.py with tinkers_tool_drafts.json (Codex image_gen, a sheet a part family).",
+  "block-sheet": "tools/textures/block_drafts/draft.sh NAME (Codex image_gen, a sheet of faces), then block_fit.py / block_faces.py with faces.json.",
+  "formed-model": "Cuboid model written as code (tools/multiblocks/*.py, works_models.py) on textures from a block sheet. Only the texture sheet spends quota.",
+  "creature": "tools/textures/creature_drafts: concept sheet (Codex image_gen, 1-2 calls), then <name>_build.py writes geo, skin and clips from cuboids.",
+  "boss": "tools/textures/boss_drafts: concept sheet (1-3 calls), then <boss>_build.py. Art only: the fight code belongs to the bosses thread.",
+  "pixellab-inpaint": "PixelLab inpaint_image on a base per form (PixelLab credits, one call a part).",
+  "scene": "Scene stills for the scene player (docs/score-and-scenes.md): Codex image_gen, one call a still.",
+  "music": "Tracks per docs/music.md: Suno takes, cut with cut.py; PixelLab create_music drafts are references only."
+ },
+ "entries": [
+  {
+   "id": "alchemy-nine",
+   "wave": 0,
+   "issues": [],
+   "match": [
+    "nine new ingredient items"
+   ],
+   "title": "Alchemy's nine new ingredients: already drawn from ChatGPT drafts (alchemy_stock, alchemy_stock2, in 0197750b); look in a client only",
+   "pipeline": "check",
+   "draws": 0,
+   "owner": "Ian's build",
+   "status": "drawn"
+  },
+  {
+   "id": "gems-procedural",
+   "wave": 0,
+   "issues": [
+    1508
+   ],
+   "title": "Rough and cut gem sprites: tools/textures/gems.py generates all 79 pairs from docs/progression/gems.json (contact sheet docs/art/gems-contact-sheet.png); the combat gems need a cut model predicate (#683), not drawing",
+   "pipeline": "procedural",
+   "draws": 0,
+   "owner": "forging lane",
+   "status": "no quota needed"
+  },
+  {
+   "id": "sprite-batch-look",
+   "wave": 0,
+   "issues": [
+    1794
+   ],
+   "title": "Look at the 12-10 sprite and block-face batch in a client; file misfits",
+   "pipeline": "check",
+   "draws": 0,
+   "owner": "Ian's build",
+   "status": "waits on a build"
+  },
+  {
+   "id": "boss-asset-size",
+   "wave": 0,
+   "issues": [
+    2725
+   ],
+   "title": "Boss skin size against the memory budget: Ian's call (a 1024 all, b 2048 skins + 1024 glow and cracks, c 2048 all, d try one boss first). Gate for wave 5",
+   "pipeline": "check",
+   "draws": 0,
+   "owner": "Ian's call",
+   "status": "waits on Ian"
+  },
+  {
+   "id": "standins-06",
+   "wave": 1,
+   "issues": [
+    3255,
+    3344
+   ],
+   "match": [
+    "research kits"
+   ],
+   "title": "Sheet standins_06: nine research kits (#3255), two discs, five Reach dusts, rock flour, route slip, grave key, Focus lens (20 icons)",
+   "pipeline": "item-sheet",
+   "draws": 1,
+   "prompt": "tools/textures/item_drafts/standins_06_prompt.txt",
+   "cells": "tools/textures/item_drafts/standins_06_cells.json",
+   "owner": "art lane",
+   "status": "prompt ready",
+   "after": "route_slip and grave_key need item models; focus_lens needs its item registered (#3344, magic lane) before the model points at it"
+  },
+  {
+   "id": "standins-07",
+   "wave": 1,
+   "issues": [
+    3298,
+    3315
+   ],
+   "title": "Sheet standins_07: four Reach keys, three boss cores, cask, lure, work order, prismium raw and ingot, starlit lens, seven biome endemics (20 icons)",
+   "pipeline": "item-sheet",
+   "draws": 1,
+   "prompt": "tools/textures/item_drafts/standins_07_prompt.txt",
+   "cells": "tools/textures/item_drafts/standins_07_cells.json",
+   "owner": "art lane",
+   "status": "prompt ready",
+   "after": "#3298's cannon_frame block faces are in block-era-sheets' sibling entry reach-cannon-frame"
+  },
+  {
+   "id": "room-card-glyphs",
+   "wave": 1,
+   "issues": [],
+   "match": [
+    "room card"
+   ],
+   "title": "The room card's ~27 glyphs and emblems (docs/systems/hud.md row 8, DESIGN-CALLS 'The room card's defaults' 3)",
+   "pipeline": "item-sheet",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "prompt to write from room_icons.py's glyph list"
+  },
+  {
+   "id": "perk-near-repeats",
+   "wave": 1,
+   "issues": [
+    2384
+   ],
+   "title": "Redraw near-repeat and muddy 16 px perk icons (ear trumpet x5, whistle x7, bear trap x4 ...): rewrite the objects in whole_drafts/perks/objects.json, then repack",
+   "pipeline": "perk-sheet",
+   "draws": 4,
+   "owner": "art lane",
+   "status": "objects to rewrite (no quota), then draw"
+  },
+  {
+   "id": "trophy-materials",
+   "wave": 1,
+   "issues": [
+    3236
+   ],
+   "title": "Draw the 31 trophy materials' part sprites instead of Tinkers recolours",
+   "pipeline": "tinkers-sheet",
+   "draws": 6,
+   "owner": "art lane",
+   "status": "prompt to write (31 materials x part shapes; list in tools/progression/trophies.py)"
+  },
+  {
+   "id": "blade-profiles",
+   "wave": 1,
+   "issues": [
+    2912
+   ],
+   "title": "Blade and plate profiles (straight, curved, leaf, broad), their own part sprites",
+   "pipeline": "tinkers-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "citrine-rough",
+   "wave": 1,
+   "issues": [
+    3260
+   ],
+   "title": "Redraw rough citrine (exile_core:item/rough_citrine)",
+   "pipeline": "item-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "prompt to write; one icon, ride on the next sheet with room"
+  },
+  {
+   "id": "bloom-stages",
+   "wave": 1,
+   "issues": [
+    1781
+   ],
+   "title": "Wildflowers' bud and seed-head stages (bloom is vanilla's)",
+   "pipeline": "block-sheet",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "prompt to write from the climate lane's flower list"
+  },
+  {
+   "id": "vehicle-parts",
+   "wave": 1,
+   "issues": [
+    958
+   ],
+   "title": "Vehicle parts in each wood and metal: draw grey and tint, one drawing a part",
+   "pipeline": "item-sheet",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "block-era-sheets",
+   "wave": 2,
+   "issues": [
+    2546
+   ],
+   "title": "Four era texture sheets (Hearth, Mill, Foundry, Star) for formed models, and look_check.py",
+   "pipeline": "block-sheet",
+   "draws": 4,
+   "owner": "art lane",
+   "status": "prompt to write from docs/multiblock-look-and-panels.md"
+  },
+  {
+   "id": "reach-cannon-frame",
+   "wave": 2,
+   "issues": [],
+   "match": [
+    "Cannon frame"
+   ],
+   "title": "The Stellar Cannon frame block, both lens states (#3298)",
+   "pipeline": "block-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "oritech-role-marks",
+   "wave": 2,
+   "issues": [
+    2971,
+    268
+   ],
+   "title": "Oritech port: retexture (#268) and a mark on the model for each role",
+   "pipeline": "block-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "electrolysis-cell",
+   "wave": 2,
+   "issues": [
+    2294
+   ],
+   "title": "Electrolysis cell art pass (textures are placeholders)",
+   "pipeline": "block-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "coal-burner",
+   "wave": 2,
+   "issues": [
+    917
+   ],
+   "title": "The coal burner's look (docs/systems/power.md row 9)",
+   "pipeline": "block-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "royal-chamber",
+   "wave": 2,
+   "issues": [
+    2656
+   ],
+   "title": "Thrummother Royal Chamber block and knife art (vanilla stand-ins)",
+   "pipeline": "block-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "end-restyle",
+   "wave": 2,
+   "issues": [
+    2380
+   ],
+   "title": "The End restyled at Act 8 with the eldritch palette and shapes",
+   "pipeline": "block-sheet",
+   "draws": 3,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "formed-models",
+   "wave": 3,
+   "issues": [
+    3210
+   ],
+   "match": [
+    "formed models: power loom",
+    "great cauldron's formed model"
+   ],
+   "title": "Formed models: power loom, great cauldron, observatory, gas-wash, dissolving, fusion",
+   "pipeline": "formed-model",
+   "draws": 0,
+   "owner": "art lane",
+   "status": "after block-era-sheets"
+  },
+  {
+   "id": "latex-works",
+   "wave": 3,
+   "issues": [
+    2727
+   ],
+   "title": "Latex works formed model (tank, racks, press), Act 7",
+   "pipeline": "formed-model",
+   "draws": 0,
+   "owner": "art lane",
+   "status": "after block-era-sheets"
+  },
+  {
+   "id": "teleporter-pad",
+   "wave": 3,
+   "issues": [
+    3118
+   ],
+   "title": "Teleporter pad formed model (pad, coil pillars, ring), Act 9",
+   "pipeline": "formed-model",
+   "draws": 0,
+   "owner": "art lane",
+   "status": "after block-era-sheets"
+  },
+  {
+   "id": "scp-specimens",
+   "wave": 4,
+   "issues": [
+    3281
+   ],
+   "match": [
+    "SCP, sky critters"
+   ],
+   "title": "SCP textures: gem crab (two), pest, pest_volatile, power leech; the stalker's own model and the glowbulb's",
+   "pipeline": "creature",
+   "draws": 3,
+   "owner": "art lane",
+   "status": "UV layouts in the model javadocs (#3281)"
+  },
+  {
+   "id": "rats-weak-mobs",
+   "wave": 4,
+   "issues": [
+    2710
+   ],
+   "title": "Remodel rats and weak mobs on GeckoLib",
+   "pipeline": "creature",
+   "draws": 4,
+   "owner": "art lane",
+   "status": "rat palettes exist in palette.json"
+  },
+  {
+   "id": "moon-fauna",
+   "wave": 4,
+   "issues": [
+    2660
+   ],
+   "title": "Moon fauna models, clips and skins (regolith skippers, Moon rams)",
+   "pipeline": "creature",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "werewolf",
+   "wave": 4,
+   "issues": [
+    2837,
+    3059
+   ],
+   "title": "Werewolf beast shape on GeckoLib; affliction fangs and eyes",
+   "pipeline": "creature",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "wyrmling",
+   "wave": 4,
+   "issues": [
+    3355
+   ],
+   "title": "Artefact summons: the Wyrmling and the Wyrm Bead serpent",
+   "pipeline": "creature",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "legends-art",
+   "wave": 4,
+   "issues": [
+    2941
+   ],
+   "title": "Legends art: shade, coffin, headstone, boards, wanderer bodies, wet stone, seep, rat trap",
+   "pipeline": "creature",
+   "draws": 3,
+   "owner": "art lane",
+   "status": "prompt to write"
+  },
+  {
+   "id": "townsfolk-outfits",
+   "wave": 4,
+   "issues": [
+    2274,
+    2995
+   ],
+   "title": "Rhev Boul's own model and skin; outfits for the Wallwright and the Hollowed defector",
+   "pipeline": "creature",
+   "draws": 3,
+   "owner": "art lane",
+   "status": "prompt to write; skins follow the clothes pipeline (tools/skins)"
+  },
+  {
+   "id": "boss-tolling-ring",
+   "wave": 5,
+   "issues": [],
+   "match": [
+    "Embers in the joints"
+   ],
+   "title": "Tolling Ring: embers in the joints; the noisy bell skins redone",
+   "pipeline": "boss",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "after #2725"
+  },
+  {
+   "id": "boss-matriarch",
+   "wave": 5,
+   "issues": [
+    2050,
+    3130
+   ],
+   "title": "Splinter Matriarch: drops, reveal, peg model, bestiary art; legs, body mass on a bigger sheet",
+   "pipeline": "boss",
+   "draws": 3,
+   "owner": "art lane",
+   "status": "after #2725"
+  },
+  {
+   "id": "boss-thrummother",
+   "wave": 5,
+   "issues": [
+    3093
+   ],
+   "title": "Thrummother concept-led remodel (body, comb crust, size 5.4 blocks)",
+   "pipeline": "boss",
+   "draws": 3,
+   "owner": "art lane",
+   "status": "after #2725"
+  },
+  {
+   "id": "boss-mossback",
+   "wave": 5,
+   "issues": [
+    2648,
+    2062
+   ],
+   "title": "Mossback Engine: cog model, heart plinth, shrine tile; the living woodlouse under the casing",
+   "pipeline": "boss",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "after #2725; sounds are not image quota"
+  },
+  {
+   "id": "boss-lich",
+   "wave": 5,
+   "issues": [
+    2536
+   ],
+   "title": "Dread Lich: rig, bestiary page, finisher clip",
+   "pipeline": "boss",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "after #2725"
+  },
+  {
+   "id": "boss-act9",
+   "wave": 5,
+   "issues": [
+    3001,
+    2999,
+    3094
+   ],
+   "title": "Act 9 bosses: Harrier's wings and hull, Leviathan's taper and head, Selenarch as a colossal ram",
+   "pipeline": "boss",
+   "draws": 6,
+   "owner": "art lane",
+   "status": "after #2725"
+  },
+  {
+   "id": "artifact-parts",
+   "wave": 6,
+   "issues": [
+    3285
+   ],
+   "title": "The 357-part artifact library by inpainting on a base per form",
+   "pipeline": "pixellab-inpaint",
+   "draws": 357,
+   "owner": "art lane",
+   "status": "the contract and tools exist (#1425); spread over several days of quota"
+  },
+  {
+   "id": "scenes",
+   "wave": 6,
+   "issues": [
+    1257
+   ],
+   "title": "The pack's scenes: act vistas, boss reveals and falls, story scenes, credits",
+   "pipeline": "scene",
+   "draws": 30,
+   "owner": "art lane",
+   "status": "shot list in docs/score-and-scenes.md"
+  },
+  {
+   "id": "music",
+   "wave": 6,
+   "issues": [
+    1245
+   ],
+   "title": "Soundtrack: the five anchors (F01, O01, U02, B01, T03) for Ian's approval, then priority-1 tracks",
+   "pipeline": "music",
+   "draws": 10,
+   "owner": "music lane",
+   "status": "Ian ruled go 2026-12-11; Suno, not image quota"
+  },
+  {
+   "id": "reaches-antigravity",
+   "wave": 9,
+   "issues": [
+    3303
+   ],
+   "title": "Act 10 Reaches: sprites, ladder cells, foci, stabilizer GameTest (label antigravity: Antigravity owns it; standins-07 draws the keys)",
+   "pipeline": "check",
+   "draws": 0,
+   "owner": "Antigravity",
+   "status": "not ours"
+  },
+  {
+   "id": "obol",
+   "wave": 9,
+   "issues": [
+    2071
+   ],
+   "title": "Charon's Obol sprite: #2071 is closed; the plan-100 row is stale",
+   "pipeline": "check",
+   "draws": 0,
+   "owner": "done",
+   "status": "drawn"
+  }
+ ],
+ "ignore": {
+  "_doc": "Issues that docs/systems/*.md name on an art line but that are not art work, with why."
+ }
+}
