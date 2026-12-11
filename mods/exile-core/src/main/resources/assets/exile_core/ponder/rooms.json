@@ -584,6 +584,30 @@
         {"focus": [3, 1, 3], "say": "Prison Block. Watch: Hold Prisoners."}
       ]
     },
+    "room_bell_tower": {
+      "family": "rooms", "requires": "exile_commons", "title": "Bell Tower", "components": ["minecraft:bell"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a bell", "show": [{"id": "minecraft:bell", "at": [1, 1, 1]}], "item": "minecraft:bell"},
+        {"focus": [3, 1, 3], "say": "Bell Tower. Town: Ring The Hours."}
+      ]
+    },
+    "room_scriptorium": {
+      "family": "rooms", "requires": "exile_commons", "title": "Scriptorium", "components": ["ars_nouveau:scribes_table"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a scribe's table", "show": [{"id": "ars_nouveau:scribes_table", "at": [1, 1, 1]}], "item": "ars_nouveau:scribes_table"},
+        {"focus": [3, 1, 3], "say": "Scriptorium. Scribe: Copy Books."}
+      ]
+    },
+    "room_press_house": {
+      "family": "rooms", "requires": "exile_commons", "title": "Press House", "components": ["vinery:apple_press"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a fruit or olive press", "show": [{"id": "vinery:apple_press", "at": [1, 1, 1]}], "item": "vinery:apple_press"},
+        {"focus": [3, 1, 3], "say": "Press House. Gardener: Press Fruit."}
+      ]
+    },
     "room_mess_hall": {
       "family": "rooms", "requires": "exile_commons", "title": "Mess Hall", "components": ["farmersdelight:stove", "handcrafted:oak_table"], "plate": 7, "ground": ["minecraft:oak_planks"],
       "beats": [
@@ -592,6 +616,14 @@
         {"focus": [2, 1, 1], "say": "two tables", "show": [{"id": "handcrafted:oak_table", "at": [2, 1, 1]}, {"id": "handcrafted:oak_table", "at": [3, 1, 1]}], "item": "handcrafted:oak_table"},
         {"focus": [4, 1, 1], "say": "six seats", "show": [{"id": "handcrafted:oak_chair", "at": [4, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [5, 1, 1]}, {"id": "handcrafted:oak_chair", "at": [1, 1, 2]}, {"id": "handcrafted:oak_chair", "at": [2, 1, 2]}, {"id": "handcrafted:oak_chair", "at": [3, 1, 2]}, {"id": "handcrafted:oak_chair", "at": [4, 1, 2]}], "item": "handcrafted:oak_chair"},
         {"focus": [3, 1, 3], "say": "Mess Hall. Cook: Cook For The Hands."}
+      ]
+    },
+    "room_fishers_hut": {
+      "family": "rooms", "requires": "exile_commons", "title": "Fisher's Hut", "components": ["crabbersdelight:crab_trap"], "plate": 7, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "minecraft:oak_door[half=lower,facing=south]", "at": [3, 1, 6]}, {"id": "minecraft:oak_door[half=upper,facing=south]", "at": [3, 2, 6]}, {"id": "minecraft:lantern", "at": [1, 1, 5]}, {"id": "minecraft:air", "from": [1, 1, 1], "to": [5, 3, 5]}, {"id": "minecraft:spruce_planks", "from": [0, 1, 0], "to": [6, 3, 6]}], "item": "minecraft:spruce_planks", "focus": [3, 2, 6]},
+        {"focus": [1, 1, 1], "say": "a crab trap or fishing net", "show": [{"id": "crabbersdelight:crab_trap", "at": [1, 1, 1]}], "item": "crabbersdelight:crab_trap"},
+        {"focus": [3, 1, 3], "say": "Fisher's Hut. Fisher: Hang The Catch."}
       ]
     }
   }

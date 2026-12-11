@@ -56,6 +56,10 @@ jobs:
           fi
       - name: Every pillar has a verb at every act, every material a job (tier ladder)
         run: python3 tools/progression/check_ladder.py --check
+      - name: Ponder scenes are current (frames, rooms, skills, schematics and their lang lines) (docs/systems/ponder.md)
+        run: |
+          python3 tools/diegetics/gen_form_ponder.py --check && python3 tools/diegetics/gen_room_ponder.py --check
+          python3 tools/diegetics/gen_skill_ponder.py --check && python3 tools/diegetics/gen_ponder.py --check
       - name: Advancement tabs are current, and every act tab moves every pillar its ladder builds (#1410)
         run: python3 tools/advancements/gen.py --check
       - name: Skald's Curve module matches its sources and receipt (#1723)
@@ -84,7 +88,7 @@ jobs:
         run: python3 tools/progression/big_recipes.py --check
       - name: Data packs parse, and each ore block is placed once
         run: python3 datapacks/tools/check_datapacks.py
-      - name: Data packs: every placed feature a biome modifier adds is in the baseline or a world update (#1568)
+      - name: Data packs, every placed feature a biome modifier adds is in the baseline or a world update (#1568)
         run: python3 datapacks/tools/check_world_updates.py
       - name: Recipe rules have no unfolded removal file, and the matcher agrees with exile-rules (#606)
         run: python3 tools/progression/recipe_rules.py check && python3 tools/progression/test_recipe_rules.py

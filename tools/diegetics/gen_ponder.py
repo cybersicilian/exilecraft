@@ -9,7 +9,8 @@ card says. A beat with a why-mark adds one line after its step's: the mark's two
 
     gen_ponder.py                      write the schematics; print the lang lines
     gen_ponder.py --lang out.json      also write the lang lines to out.json
-    gen_ponder.py --check              exit non-zero if a scene's beats don't match its card or a schematic is stale
+    gen_ponder.py --check              exit non-zero if a scene's beats don't match its card, a schematic is stale
+                                       or exile_core en_us.json lacks or differs in a scene's lines
 
 Two more scene files sit beside scenes.json, written from data: forms.json (gen_form_ponder.py, every formed frame)
 and rooms.json (gen_room_ponder.py, every Commons room type). Their scenes have no card: a "title" and each beat's
@@ -234,6 +235,19 @@ def lang_lines(scenes: dict, lang: dict) -> dict[str, str]:
     return out
 
 
+def lang_problems(want: dict[str, str], have: dict[str, str]) -> list[str]:
+    """Scene text missing from, differing in or left over in exile_core's en_us.json: Ponder shows a raw key for any."""
+    missing = [k for k in want if k not in have]
+    differ = [k for k in want if k in have and have[k] != want[k]]
+    stale = [k for k in have if k.startswith("exile_core.ponder.") and k not in want]
+    bad = []
+    for what, keys in (("missing from", missing), ("differ in", differ), ("left over in", stale)):
+        if keys:
+            bad.append(f"{len(keys)} ponder lang lines {what} en_us.json (first: {keys[0]}); run gen_ponder.py"
+                       " --lang OUT and land OUT's lines with land.py --compose")
+    return bad
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -250,6 +264,7 @@ def main() -> int:
         bad = card_bad + problems(scenes, lang)
         if json.dumps(scenes, sort_keys=True) != before:
             bad.append("a card's words changed: run gen_ponder.py to copy them into the scenes")
+        bad += lang_problems(lang_lines(scenes, lang), json.load(open(LANG, encoding="utf-8")))
         print("\n".join(bad) if bad else f"{len(scenes)} ponder scenes match their cards")
         return 1 if bad else 0
     if card_bad:

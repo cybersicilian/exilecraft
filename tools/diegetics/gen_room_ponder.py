@@ -66,7 +66,9 @@ WORK = {"_drying_rack": "twilightforest:oak_drying_rack", "_mould": "exile_core:
         "stamp_mill": "exile_core:crank_stamp_mill", "stone_saw": "exile_core:stone_saw", "sawmill": "exile_core:crank_sawmill",
         "smeltery": "tconstruct:smeltery_controller", "generator": "exile_core:generator",
         "rocker_box": "exile_core:rocker_box", "toll_bar": "exile_legends:toll_bar",
-        "enchanting_apparatus": "ars_nouveau:enchanting_apparatus", "imbuement_chamber": "ars_nouveau:imbuement_chamber"}
+        "enchanting_apparatus": "ars_nouveau:enchanting_apparatus", "imbuement_chamber": "ars_nouveau:imbuement_chamber",
+        "minecraft:bell": "minecraft:bell", "ars_nouveau:scribes_table": "ars_nouveau:scribes_table",
+        "apple_press": "vinery:apple_press", "crab_trap": "crabbersdelight:crab_trap"}
 TRAITS = {"workroom/arcana": "exile_core:arcana_bench", "workroom/smithy": "exile_tinkers:iron_anvil",
           "workroom/joinery": "exile_core:workbench", "workroom/apothecary": "exile_core:alchemy_bench",
           "workroom/lab": "exile_core:chemists_bench", "workroom/textile": "chipped:loom_table",
