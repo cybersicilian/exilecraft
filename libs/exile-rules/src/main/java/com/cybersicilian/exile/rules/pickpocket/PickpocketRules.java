@@ -39,6 +39,13 @@ public final class PickpocketRules {
     public static final double SHADOW_NEAR = 4, SHADOW_FAR = 16;
     /** A lift's length at level 0 and 99, in ticks; Bump halves it. */
     public static final int SLOWEST = 40, FASTEST = 16;
+    /** Once in a pocket, how far round the mark may turn before the thief is in its view ({@link #stillBehind}). */
+    public static final double STAY_BEHIND = -0.2;
+    /**
+     * Ticks a thief may slip out of position (a step too far, a stood-up moment, the mark half turning) before the
+     * pocket view shuts; back in position within them, the lift goes on.
+     */
+    public static final int SLIP_TICKS = 10;
     /** Lowest and highest chance that a watcher catches a lift. */
     public static final double FLOOR = 0.02, CEILING = 0.95;
 
@@ -67,11 +74,24 @@ public final class PickpocketRules {
      * the mark to the thief.
      */
     public static boolean behind(float yaw, double dx, double dz) {
+        return facing(yaw, dx, dz) <= -0.5;
+    }
+
+    /**
+     * Whether a thief already in the mark's pocket is still out of its sight: anywhere past the edge of its view
+     * (about 100 degrees off where it faces), so a mark that only turns its shoulder doesn't end the lift. Same
+     * arguments as {@link #behind}.
+     */
+    public static boolean stillBehind(float yaw, double dx, double dz) {
+        return facing(yaw, dx, dz) <= STAY_BEHIND;
+    }
+
+    /** Cosine of the angle between where the mark faces and the thief: 1 dead ahead, -1 straight behind. */
+    static double facing(float yaw, double dx, double dz) {
         double len = Math.sqrt(dx * dx + dz * dz);
-        if (len < 1e-6) return true; // standing inside them: nobody looks there
+        if (len < 1e-6) return -1; // standing inside them: nobody looks there
         double rad = Math.toRadians(yaw);
-        double facing = (-Math.sin(rad) * dx + Math.cos(rad) * dz) / len;
-        return facing <= -0.5;
+        return (-Math.sin(rad) * dx + Math.cos(rad) * dz) / len;
     }
 
     /** How long a lift (or a plant) takes, in ticks: 40 at level 0 to 16 at 99, halved with Bump. */

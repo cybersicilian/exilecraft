@@ -40,6 +40,17 @@ class PickpocketRulesTest {
     }
 
     @Test
+    void onceInAPocketAHalfTurnDoesNotEndIt() {
+        // yaw 0 faces +z. Back over the mark's shoulder is too far round to open a pocket, but a thief already in it stays.
+        assertFalse(behind(0, 2, -1));
+        assertTrue(stillBehind(0, 2, -1));
+        assertTrue(stillBehind(0, 0, -2));
+        // square to its side or ahead is in its view: not
+        assertFalse(stillBehind(0, 2, 0));
+        assertFalse(stillBehind(0, 0, 2));
+    }
+
+    @Test
     void bumpAndBossesNeedNoBack() {
         assertTrue(needsBehind(Mark.TOWNSFOLK, false));
         assertFalse(needsBehind(Mark.TOWNSFOLK, true));

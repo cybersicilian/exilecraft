@@ -59,13 +59,24 @@ public final class Wariness {
         return !Alert.lost(mob.level().getGameTime() - w.lastNoticed());
     }
 
+    /**
+     * How alert {@code mob} is to {@code player} by its last look, 0..1 (1: spotted), without looking again; 0 when it
+     * hasn't looked lately. The stealth eye reads it ({@code stealth.Stealth}).
+     */
+    public static double alertness(Mob mob, LivingEntity player) {
+        Map<UUID, Watch> mine = WATCHES.get(mob);
+        Watch w = mine == null ? null : mine.get(player.getUUID());
+        if (w == null || mob.level().getGameTime() - w.looked() > 4L * NaturalMotion.LOOK_EVERY) return 0;
+        return w.alert();
+    }
+
     /** The reading, taken afresh at most every {@link NaturalMotion#LOOK_EVERY} ticks (a look casts rays). */
     private static Watch look(Mob mob, LivingEntity player) {
         long now = mob.level().getGameTime();
         Map<UUID, Watch> mine = WATCHES.computeIfAbsent(mob, m -> new HashMap<>());
         Watch w = mine.get(player.getUUID());
         if (w != null && now - w.looked() < NaturalMotion.LOOK_EVERY) return w;
-        double notice = ExileServices.sight().noticed(mob, player) * ExileServices.sightFactor(mob, player);
+        double notice = ExileServices.sight().noticed(mob, player); // the real Sight already applies every damp
         long gap = w == null ? NaturalMotion.LOOK_EVERY : now - w.looked();
         double alert = Alert.next(w == null ? 0 : w.alert(), notice, gap / 20.0);
         long lastNoticed = notice >= Alert.FAINT || w == null ? now : w.lastNoticed();

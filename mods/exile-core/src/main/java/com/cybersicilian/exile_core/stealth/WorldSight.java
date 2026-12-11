@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.stealth;
 
 import com.cybersicilian.exile.rules.stealth.Glimpse;
 import com.cybersicilian.exile.rules.stealth.Notice;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.Sight;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import net.minecraft.core.BlockPos;
@@ -37,7 +38,9 @@ final class WorldSight implements Sight {
         double distance = eyes.distanceTo(target.getEyePosition());
         if (distance > REACH) return 0;
         if (com.cybersicilian.exile_core.explosive.Lingering.hides(target.level(), eyes, target.getEyePosition())) return 0;   // a smoke bomb's cloud
-        return Notice.of(glimpse(observer, target, eyes, distance));
+        // Every damp (gem bonuses, cloaks, the Sneaking skill) lands here, so crime, pickpocketing, hostiles and the
+        // stealth eye all read the same figure.
+        return Notice.of(glimpse(observer, target, eyes, distance)) * ExileServices.sightFactor(observer, target);
     }
 
     static Glimpse glimpse(LivingEntity observer, LivingEntity target, Vec3 eyes, double distance) {
