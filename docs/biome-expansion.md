@@ -237,8 +237,14 @@ icicles from ice ceilings), Selenite Caves deep under hot, dry ground (depth 0.6
 calcite columns for the crystals), Guano Caves under hot, wet ground (many bats; Alex's Caves' guano block and layer on
 the floors), Brine Caves under the coast (water pools in calcite basins; Meadow's alpine salt ore in the walls).
 Feature lists are dripstone caves' without the dripstone. Stand-ins and verbs: the selenite crystal and plaster #3383,
-guano to saltpetre #3384, brine to salt #3385; Terralith's eleven #3386. Check with `tools/worldgen/cave_volume.py`
-on a full export.
+guano to saltpetre #3384, brine to salt #3385. Check with `tools/worldgen/cave_volume.py` on a full export.
+
+**Terralith's eleven (#3386, uncompiled):** `TerraBlenderCompat.terralith` fills the inland cells the four and the hollows
+leave. Shallow: granite, diorite and andesite caves under mild, dry ground by erosion (mountains, hills, flats: a
+stand-in for the country rock), fungal caves under mild, wet ground, tuff caves under hot, dry ground. Deep: frostfire
+under the cold, thermal and the underground jungle under hot ground beside the Selenite Caves, deep caves under mild,
+dry ground, infested caves under cool, wet ground beside the hollows. Mantle caves at the bottom under hot ground, clear
+of the deep dark. Lush caves keep the wettest temperate deep cell. Skipped when Terralith is absent.
 
 Like the Foxfire Hollows, each lies under the surface climate that suits it, by depth. Caves still cross rings,
 because depth is their gate. Terralith's eleven cave biomes get the same placement instead of almost never

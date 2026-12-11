@@ -2,10 +2,12 @@ package com.cybersicilian.exile_wilderness.world;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.mojang.datafixers.util.Pair;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import terrablender.api.ParameterUtils;
@@ -67,6 +69,7 @@ public final class TerraBlenderCompat {
                     Climate.Parameter.span(-0.11F, 1.0F), Climate.Parameter.span(0.2F, 0.55F));
             cave(overlay, BRINE_CAVES, Climate.Parameter.span(-0.45F, 0.55F), Climate.Parameter.span(-1.0F, 1.0F),
                     Climate.Parameter.span(-0.455F, -0.11F), Climate.Parameter.span(0.25F, 0.55F));
+            terralith(registry, overlay);
             overlay.build().forEach(mapper);
             registry.getTag(WildBiomes.PALETTE_ONLY).ifPresent(tag -> tag.forEach(biome -> biome.unwrapKey()
                     .ifPresent(key -> mapper.accept(Pair.of(PALETTE_POINT, key)))));
@@ -75,14 +78,64 @@ public final class TerraBlenderCompat {
         /** A cave biome's points: its temperature, humidity, continentalness and depth, any erosion and weirdness. */
         private static void cave(VanillaParameterOverlayBuilder overlay, ResourceKey<Biome> biome, Climate.Parameter temperature,
                                  Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter depth) {
+            cave(overlay, biome, temperature, humidity, continentalness, Climate.Parameter.span(-1.0F, 1.0F), depth);
+        }
+
+        private static void cave(VanillaParameterOverlayBuilder overlay, ResourceKey<Biome> biome, Climate.Parameter temperature,
+                                 Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion,
+                                 Climate.Parameter depth) {
             new ParameterUtils.ParameterPointListBuilder()
                     .temperature(temperature)
                     .humidity(humidity)
                     .continentalness(continentalness)
-                    .erosion(Climate.Parameter.span(-1.0F, 1.0F))
+                    .erosion(erosion)
                     .weirdness(Climate.Parameter.span(-1.0F, 1.0F))
                     .depth(depth)
                     .build().forEach(point -> overlay.add(point, biome));
+        }
+
+        /**
+         * Terralith's eleven cave biomes under the ground that suits them (#3386, docs/biome-expansion.md 3e), filling the
+         * cells the Exile caves and the hollows leave, so each appears in our region instead of almost never. Inland
+         * only (the coast's shallow cells are the Brine Caves'). Shallow means depth 0.2 to 0.55 (about y 40 to 0),
+         * deep 0.6 to 1 (y 0 to about -50), the mantle under that. Lush caves keep the wettest temperate deep cell and
+         * the deep dark its low-erosion bottom. Skipped when Terralith is absent.
+         */
+        private static void terralith(Registry<Biome> registry, VanillaParameterOverlayBuilder overlay) {
+            Climate.Parameter inland = Climate.Parameter.span(-0.11F, 1.0F);
+            Climate.Parameter shallow = Climate.Parameter.span(0.2F, 0.55F);
+            Climate.Parameter deep = Climate.Parameter.span(0.6F, 1.0F);
+            Climate.Parameter cold = Climate.Parameter.span(-1.0F, -0.45F);
+            Climate.Parameter mild = Climate.Parameter.span(-0.45F, 0.55F);
+            Climate.Parameter hot = Climate.Parameter.span(0.55F, 1.0F);
+            Climate.Parameter dry = Climate.Parameter.span(-1.0F, 0.3F);
+            Climate.Parameter wet = Climate.Parameter.span(0.3F, 1.0F);
+            BiConsumer<String, Climate.Parameter[]> put = (name, p) -> {
+                ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME,
+                        ResourceLocation.fromNamespaceAndPath("terralith", "cave/" + name));
+                if (registry.containsKey(key)) {
+                    cave(overlay, key, p[0], p[1], inland, p[2], p[3]);
+                }
+            };
+            Climate.Parameter anyErosion = Climate.Parameter.span(-1.0F, 1.0F);
+            // Shallow: under mild, dry ground the rock follows the land (erosion stands in for the country rock: granite
+            // under mountains, diorite under hills, andesite under flats); mild, wet ground grows fungi; hot, dry ground tuff.
+            put.accept("granite_caves", new Climate.Parameter[] {mild, dry, Climate.Parameter.span(-1.0F, -0.375F), shallow});
+            put.accept("diorite_caves", new Climate.Parameter[] {mild, dry, Climate.Parameter.span(-0.375F, 0.05F), shallow});
+            put.accept("andesite_caves", new Climate.Parameter[] {mild, dry, Climate.Parameter.span(0.05F, 1.0F), shallow});
+            put.accept("fungal_caves", new Climate.Parameter[] {mild, wet, anyErosion, shallow});
+            put.accept("tuff_caves", new Climate.Parameter[] {hot, dry, anyErosion, shallow});
+            // Deep: frostfire under the cold; thermal and the underground jungle under hot ground, beside the selenite;
+            // mild ground's deep caves, and its infested caves under cool, wet ground beside the hollows.
+            put.accept("frostfire_caves", new Climate.Parameter[] {cold, Climate.Parameter.span(-1.0F, 1.0F), anyErosion, deep});
+            put.accept("thermal_caves", new Climate.Parameter[] {hot, Climate.Parameter.span(-0.1F, 0.3F), anyErosion, deep});
+            put.accept("underground_jungle", new Climate.Parameter[] {hot, wet, anyErosion, deep});
+            put.accept("deep_caves", new Climate.Parameter[] {mild, dry, anyErosion, deep});
+            put.accept("infested_caves", new Climate.Parameter[] {Climate.Parameter.span(-0.45F, -0.15F),
+                    Climate.Parameter.span(0.3F, 0.7F), anyErosion, deep});
+            // The mantle: under hot ground at the bottom, clear of the deep dark's low erosion.
+            put.accept("mantle_caves", new Climate.Parameter[] {hot, Climate.Parameter.span(-1.0F, 1.0F),
+                    Climate.Parameter.span(-0.375F, 1.0F), Climate.Parameter.span(1.0F, 1.5F)});
         }
 
         /** Past every reachable climate on all six axes, with an offset no real slot pays (PaletteOnly). */
