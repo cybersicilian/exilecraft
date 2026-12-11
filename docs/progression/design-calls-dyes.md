@@ -74,3 +74,9 @@ below took the sensible default (rule 10); Ian can overturn any of them.
 19. **Unmordanted cloth does not fade.** Fading would decay every wool build in a pack played multiplayer, and makes
     the mordant a tax rather than a verb. Ian may reverse this; it would want a per-block mark the chunk keeps, as paint
     does.
+20. **The loom and the dye vat take no mordant step (2026-12-11, agent default).** The loom is Chipped's loom table
+    (one input, pick a variant), and the textile room's vat dyes through the hand's use of a good on Amendments' dye
+    cauldron (DESIGN-CALLS.md § Textile hub). A mordant acts on what comes out: used on the placed cloth (call 18) or
+    bottled into a wearable dye (call 4). A mordant in the vat would only lighten or darken its colour, which mixing
+    dyes in the cauldron already does, so it would duplicate vanilla-style dye mixing (#985's own limit). Reopen if a
+    woven good gets a colour of its own that the 16 cannot hold.
