@@ -196,6 +196,9 @@ public final class Bestiary {
             int seenLevel = studies(p).level(e.getKey());   // the last one studied in the flesh, else the usual level
             int level = seenLevel > 0 ? seenLevel : entry.level();
             List<String> eats = Diet.known(entry, studies(p), entry.stageReached(count, fill, one) >= entry.stages().size());
+            EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.getOptional(e.getKey()).orElse(null);
+            String abundance = entityType != null && com.cybersicilian.exile_core.world.AnimalPopulations.isTracked(entityType)
+                    ? com.cybersicilian.exile_core.world.AnimalPopulations.abundance(p.serverLevel(), p.blockPosition(), e.getKey()).id() : "";
             pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), StudyTrack.of(entry, count, fill, one),
                     BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? level : 0,
                     com.cybersicilian.exile.rules.LevelGap.readForSkill(level, yours).ordinal(),
@@ -206,7 +209,7 @@ public final class Bestiary {
                     shown.contains(Field.TRAITS) ? BestiaryNature.traits(entry.entity()) : List.of(),
                     shown.contains(Field.ECOLOGY) ? BestiaryNature.ecology(entry.entity()).seen(known, here) : Ecology.NONE,
                     shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : "",
-                    eats, BestiaryNature.foods(entry.entity()).size() - eats.size(), studies(p).death(e.getKey())));
+                    eats, BestiaryNature.foods(entry.entity()).size() - eats.size(), studies(p).death(e.getKey()), abundance));
         }
         return new BestiaryView(pages, unstudied);
     }

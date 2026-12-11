@@ -146,6 +146,7 @@ public final class BestiaryPage {
         for (Drop d : p.drops()) item(d).ifPresent(i -> out.append(' ').append(i.getDescription().getString()));
         for (String harm : p.weaknesses()) out.append(' ').append(kind(harm).getString());
         for (String trait : p.traits()) BodyTrait.byId(trait).ifPresent(t -> out.append(' ').append(BestiaryEcology.name(t).getString()));
+        if (p.abundance() != null && !p.abundance().isEmpty()) out.append(' ').append(tr("bestiary.abundance." + p.abundance()).getString());
         return out.toString();
     }
 
@@ -282,7 +283,19 @@ public final class BestiaryPage {
             hot.add(fx - 11, top + 11, 24, 10, null, List.of(tr("bestiary.damage", read(p.damage()))));
             fx -= 17;
         }
-        if (p.health() > 0) figure(g, font, p.health(), fx, top + 12, "hud/heart/full", hot, "bestiary.health");
+        if (p.health() > 0) fx = figure(g, font, p.health(), fx, top + 12, "hud/heart/full", hot, "bestiary.health");
+        if (p.abundance() != null && !p.abundance().isEmpty()) {
+            MutableComponent word = tr("bestiary.abundance." + p.abundance());
+            int aw = font.width(word);
+            int colour = switch (p.abundance()) {
+                case "gone" -> RED_INK;
+                case "scarce" -> GOLD;
+                case "plenty" -> TEXT_GREEN;
+                default -> FADED;
+            };
+            LedgerInk.right(g, font, word.getString(), fx, top + 13, colour);
+            hot.add(fx - aw, top + 12, aw, 10, null, List.of(tr("bestiary.abundance.tip", word)));
+        }
         g.fill(x, top + 23, x1, top + 24, PAPER_EDGE);
     }
 
