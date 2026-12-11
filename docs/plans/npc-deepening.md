@@ -172,6 +172,13 @@ stories need people to pass.
 the time scale and who is spared (docs/plans/npc-deepening.md § Calls).
 **Done when.** A pure test runs a seeded town for 300 seen days: it stays within its bedrooms, no specialist dies of
 age, every death of age leaves grief memories and a coffin; in a client an elder says so before they die.
+**Built (2026-12-11, not compiled):** `libs/exile-rules` `folk/Ageing` (stages, odds, arrival age, heir; `AgeingTest`)
+and Legends `folk/AgeHooks`. Age is `Folk.age`, seen days grown, counted on a town day when `TownPace` saw a player
+near; newcomers arrive aged by a draw (folk saved before this too). Turning elder leaves a "slowing down" memory said
+in talk; an elder works at half (Commons' `Settlement.WORK` hook) and mentors at half the gap; death of age runs
+through `FolkHooks.die(..., "of old age", bed)` and a loaded body is discarded. A founder's trade passes to the
+eldest grown child in town. Specialists never age. Not done: the 300-day seeded town test (needs Commons'
+`Settlement.step` in a test, #3329), and towns the economy database runs (`Settlement.SIMULATED`) skip the half output.
 
 ### Townsfolk wants: one hope each, said in talk (phase 2) · [#1899](https://github.com/cybersicilian/exilecraft/issues/1899)
 

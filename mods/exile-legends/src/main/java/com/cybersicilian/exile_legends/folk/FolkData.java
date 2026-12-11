@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -84,6 +85,8 @@ public final class FolkData extends SavedData {
             if (f.looming != null) t.put("looming", saveLooming(f.looming));
             if (f.breaking != null) t.put("breaking", saveBreaking(f.breaking));
             if (f.moves > 0) t.putInt("moves", f.moves);
+            t.putInt("age", f.age);
+            t.putLong("agedOn", f.agedOn);
             if (!f.words.isEmpty()) t.put("words", WordHooks.save(f.words));
             list.add(t);
         }
@@ -171,6 +174,10 @@ public final class FolkData extends SavedData {
             if (t.contains("looming", Tag.TAG_COMPOUND)) f.looming = loadLooming(t.getCompound("looming"));
             if (t.contains("breaking", Tag.TAG_COMPOUND)) f.breaking = loadBreaking(t.getCompound("breaking"));
             f.moves = t.getInt("moves");
+            // Folk saved before ageing (#1898) arrive with a drawn age, as a newcomer does.
+            f.age = t.contains("age") ? t.getInt("age")
+                    : com.cybersicilian.exile.rules.folk.Ageing.arrivalAge(new Random(f.id.getLeastSignificantBits() ^ 0x5eed_a9e1L));
+            f.agedOn = t.contains("agedOn") ? t.getLong("agedOn") : -1;
             f.words = WordHooks.load(t.getList("words", Tag.TAG_COMPOUND));
             d.folk.put(f.id, f);
         }

@@ -213,6 +213,9 @@ public final class Settlement {
      */
     public static java.util.function.BiPredicate<Settlement, String> REAL_WORK = (s, trade) -> false;
 
+    /** A person's share of a day's work past trade, skill and mood; Legends' elders work at half (#1898). */
+    public static java.util.function.ToDoubleBiFunction<Settlement, Townsperson> WORK = (s, p) -> 1;
+
     /** Everything that happened in one daily step. */
     public record DayReport(Map<String, Double> produced, double fedFraction, int foodVariety,
                             Optional<UUID> newcomer, Optional<UUID> migrant, Tier tier, boolean tierChanged) {
@@ -320,7 +323,8 @@ public final class Settlement {
             }
             Map.Entry<String, Double> work = today(goods, job);
             double amount = job.output() * Profession.levelFactor(p.level(job.skill())) * Mood.outputFactor(p.needs.mood())
-                    * RoomVerbs.yieldFactor(this, p.profession);   // a sawmill's boards, a smeltery's ingots (#3198)
+                    * RoomVerbs.yieldFactor(this, p.profession)   // a sawmill's boards, a smeltery's ingots (#3198)
+                    * WORK.applyAsDouble(this, p);
             for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
                 if (in.getValue() > 0) {
                     double spare = market.stock(in.getKey())
@@ -495,8 +499,7 @@ public final class Settlement {
 
     /**
      * Feelings fade a point a day ({@link Relationship.Event#DAILY_DRIFT}) back toward the first impression (neutral,
-     * or a prejudice), except where a bond keeps them; a feeling back at its first impression is forgotten. A prejudice
-     * that was won over (regard brought up to {@link Relationship.Level#WARY}) fades only to wary, and is kept there.
+     * or a prejudice), except where a bond keeps them; a feeling back at its first impression is forgotten.
      */
     public void drift() {
         for (Townsperson p : people) {
@@ -504,13 +507,9 @@ public final class Settlement {
             while (it.hasNext()) {
                 var e = it.next();
                 if (Relationship.bond.keeps(p.id, e.getKey())) continue;
-                int first = Relationship.firstImpression.of(p, e.getKey());
-                // A prejudice below the trade floor, once won over, fades only to the floor and is kept there: won over
-                // stays won over (an Illager's "won't serve you until you win them over"), not refused a day later.
-                boolean wonOver = first < Relationship.Level.WARY.from && e.getValue() >= Relationship.Level.WARY.from;
-                int base = wonOver ? Relationship.Level.WARY.from : first;
+                int base = Relationship.firstImpression.of(p, e.getKey());
                 int v = base + Relationship.apply(e.getValue() - base, Relationship.Event.DAILY_DRIFT);
-                if (v == first) it.remove();
+                if (v == base) it.remove();
                 else e.setValue(v);
             }
         }

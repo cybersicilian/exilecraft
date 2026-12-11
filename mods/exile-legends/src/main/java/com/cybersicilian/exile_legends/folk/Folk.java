@@ -42,6 +42,10 @@ public final class Folk {
     public int moves;
     /** What they know players' characters did, first-hand or heard ({@link WordHooks}); replaced, never edited. */
     public List<com.cybersicilian.exile.rules.folk.Word> words = List.of();
+    /** Seen days lived grown (#1898, {@link com.cybersicilian.exile.rules.folk.Ageing}); an elder from 168. */
+    public int age;
+    /** The Legends day they last aged, so a day counts once. */
+    public long agedOn = -1;
 
     public Folk(UUID id, UUID town, String name) {
         this.id = id;

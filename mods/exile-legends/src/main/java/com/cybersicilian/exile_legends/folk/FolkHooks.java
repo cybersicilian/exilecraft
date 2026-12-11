@@ -81,6 +81,7 @@ public final class FolkHooks implements TownEvents.Listener {
         Folk f = data.folk.get(p.id);
         if (f == null) {
             f = FolkRules.create(p.id, s.id, localBook(server, s), new Random(p.id.getMostSignificantBits()), drawnFemale(p));
+            f.age = AgeHooks.arrival(s, p);
             data.folk.put(p.id, f);
             data.setDirty();
         } else if (!s.id.equals(f.town)) {
@@ -229,6 +230,7 @@ public final class FolkHooks implements TownEvents.Listener {
             }
         }
         for (Breaks.Event b : result.breaks()) BreakHooks.happened(server, town.get(), b, day);
+        AgeHooks.day(server, s, data, day);   // last: the dead of age leave the ledger (#1898)
     }
 
     // --- names ---

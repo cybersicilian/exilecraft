@@ -53,18 +53,8 @@ public final class FolkInit {
 
         TownEvents.register(FolkHooks.INSTANCE);
         MoodModifiers.register(FolkHooks::moodOffset);
+        Settlement.WORK = AgeHooks::work;   // elders work at half (#1898)
         Relationship.witness = WordHooks::felt;   // deeds become word of the player (§ Word gets around)
-        // A refusal's Ledger line names the person and a gift they like (Commons' RefusalNotes).
-        com.cybersicilian.exile_commons.world.RefusalNotes.folk = new com.cybersicilian.exile_commons.world.RefusalNotes.Folk() {
-            public java.util.Optional<String> name(net.minecraft.server.MinecraftServer server, java.util.UUID person) {
-                return java.util.Optional.ofNullable(FolkData.get(server).folk.get(person)).map(f -> f.name);
-            }
-
-            public java.util.Optional<String> liked(net.minecraft.server.MinecraftServer server, java.util.UUID person) {
-                return java.util.Optional.ofNullable(FolkData.get(server).folk.get(person)).map(f -> f.likes)
-                        .map(l -> !l.foodName().isEmpty() ? l.foodName() : l.materialName()).filter(s -> !s.isEmpty());
-            }
-        };
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(FolkTraits.INSTANCE));

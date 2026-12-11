@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile.rules.folk.Ageing;
 import com.cybersicilian.exile.rules.economy.Provisioning;
 import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_commons.look.Looks;
@@ -266,7 +267,8 @@ public final class FolkRules {
             Profession job = jobs.get(pa.profession);
             if (job != null) {
                 int la = pa.level(job.skill()), lb = pb.level(job.skill());
-                if (Math.abs(la - lb) >= MENTOR_GAP && roll < 0.1) {
+                int gap = Ageing.mentorGap(MENTOR_GAP, (la > lb ? a : b).age);   // an elder teaches sooner (#1898)
+                if (Math.abs(la - lb) >= gap && roll < 0.1) {
                     return la > lb ? tie(a, b, Tie.Kind.MENTOR, Tie.Kind.APPRENTICE, day)
                             : tie(b, a, Tie.Kind.MENTOR, Tie.Kind.APPRENTICE, day);
                 }
