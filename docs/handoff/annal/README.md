@@ -344,6 +344,9 @@ campaign runs with no Exilecraft content.
   game-side work there keeps going against the rules crate, which moves into Annal. When U2 lands, update that lane's
   brief to point at the daemon. Settlement, economy and realm rules written meanwhile go in `libs/exile-sim/rules`
   so U9 ports them once.
+- **Town growth** ([../../town-growth.md](../../town-growth.md)): away growth's rules are `annal-std-building`
+  (kinds 2600-2604). Exile Command's `AwayGrowth` runs the same rules on its own books until U2; #3353 hands them to
+  the daemon and adds the pack to `annal-std-wasm`.
 - **Exile AI** ([../../exile-ai.md](../../exile-ai.md)): generated text must pass Tier 2 verification before it is
   shown; the writer reads handles, never writes facts.
 - **Manifold** lives both in `mods/manifold` and `~/Documents/Projects/manifold`; check which is canonical before U3

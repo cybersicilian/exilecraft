@@ -16,7 +16,7 @@ Kept cheap: nothing in an unloaded town is touched, and no chunk is loaded for i
 | When | What happens |
 |---|---|
 | Hall loaded | `seen` is now; once a minute the town's **tally** is what its stores hold (`TownGrowth.stores`) |
-| Hall unloaded, each minute | With a work under way (or a building chosen away), the builders are **owed** 48 steps (cap 4,096, about a day and a half) |
+| Hall unloaded, each minute | With a work under way (or a building chosen away), the builders are **owed** 48 steps (capped at seven days' worth, Annal's fine window; the stores bound it long before) |
 | Hall unloaded, every 5 minutes | With room for a work, `VillageGrowth.evaluate` picks the next building, paid from the tally (its cost comes off the tally). An upgrade starts at once; a new building is remembered (`awayPick`) |
 | Hall loads again | The away pick is sited (`Sites.find`) as a loaded pick would be; then the owed steps are set in the world, 96 a pass (once a second): ground cut and filled, then each step in order, **each block taken from the stores**. A block the stores lack stops that work's catch-up; the menders carry on from there as always |
 
@@ -73,11 +73,31 @@ fits, paid at the market's price out of the town's treasury (never more than it 
   else a market town. Growth weighs the specialty's trades as trades the town is short of, so two towns of one layout
   grow apart. Pure rule `Specialty.choose`, unit-tested in `SpecialtyTest`.
 
+## In the simulation layer (Annal, #3353)
+
+Ian (2026-12-11): "make sure the offscreen development happens in the simulation layer". The rules of away growth
+live in Annal as a setting-free standard pack, [`annal-std-building`](../libs/annal/crates/annal-std-building/src/lib.rs)
+(T4; events `building.planned`, `laid`, `stalled`, `raised`, `stocked`, kinds 2600-2604):
+
+- A place has stores and works. A crew lays `rate` steps a day, each step one good from the stores, or none for a
+  cut. A step whose good is short **stalls only its own work**; the crew goes on with the next. A work whose last
+  step is laid is **raised**.
+- The place chooses its next work from candidates the game gives it: the **most wanted** one whose goods the free
+  stores cover (the stores less what open works still owe). The pack knows no buildings or styles; the game's plans
+  are numbers to it.
+- **Catch-up is exact:** n days at once lay what n single days lay (tested over 200 seeds), so the seven-day switch
+  changes how often the record is written, never what gets built.
+
+Until the game has a socket to the Annal daemon (U2, #3166), `AwayGrowth` runs the same rules on its own books and
+applies them on load. #3353 hands the books over: the game sends stocked goods and candidates, the daemon decides,
+and the game only sets the raised steps in the world when the hall loads, counting server-off time too.
+
 ## Open
 
 - #3336 compile, GameTest and look.
 - #3338 taking from a town's yard is theft.
 - #3339 peoples and styles: written (below); compile with #3336.
+- #3353 hand away growth to Annal's daemon once U2 lands.
 - #3340 storehouses (a town whose stores are full raises one) and the new rooms as buildings towns raise.
 
 ## Peoples and styles (#3339)
