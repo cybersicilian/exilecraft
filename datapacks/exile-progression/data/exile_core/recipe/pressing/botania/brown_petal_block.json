@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "botania:brown_mystical_petal"
+    },
+    {
+      "item": "botania:brown_mystical_petal"
+    },
+    {
+      "item": "botania:brown_mystical_petal"
+    },
+    {
+      "item": "botania:brown_mystical_petal"
+    },
+    {
+      "item": "botania:brown_mystical_petal"
+    },
+    {
+      "item": "botania:brown_mystical_petal"
+    },
+    {
+      "item": "botania:brown_mystical_petal"
+    },
+    {
+      "item": "botania:brown_mystical_petal"
+    },
+    {
+      "item": "botania:brown_mystical_petal"
+    }
+  ],
+  "results": [
+    {
+      "id": "botania:brown_petal_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ]
+}

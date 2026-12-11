@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    },
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    },
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    },
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    },
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    },
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    },
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    },
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    },
+    {
+      "item": "wok_and_bowl:sticky_rice"
+    }
+  ],
+  "results": [
+    {
+      "id": "wok_and_bowl:sticky_rice_bag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wok_and_bowl"
+    }
+  ]
+}

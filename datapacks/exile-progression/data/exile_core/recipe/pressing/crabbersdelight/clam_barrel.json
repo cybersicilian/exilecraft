@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "item": "crabbersdelight:clam"
+    },
+    {
+      "item": "crabbersdelight:clam"
+    }
+  ],
+  "results": [
+    {
+      "id": "crabbersdelight:clam_barrel"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "chemlib:lead_ingot"
+    },
+    {
+      "item": "chemlib:lead_ingot"
+    },
+    {
+      "item": "chemlib:lead_ingot"
+    },
+    {
+      "item": "chemlib:lead_ingot"
+    },
+    {
+      "item": "chemlib:lead_ingot"
+    },
+    {
+      "item": "chemlib:lead_ingot"
+    },
+    {
+      "item": "chemlib:lead_ingot"
+    },
+    {
+      "item": "chemlib:lead_ingot"
+    },
+    {
+      "item": "chemlib:lead_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:lead_metal_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ]
+}

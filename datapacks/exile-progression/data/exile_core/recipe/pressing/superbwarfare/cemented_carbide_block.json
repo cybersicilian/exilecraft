@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    },
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "superbwarfare:cemented_carbide_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
+    }
+  ]
+}

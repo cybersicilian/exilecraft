@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "undergarden:cloggrum_ingot"
+    },
+    {
+      "item": "undergarden:cloggrum_ingot"
+    },
+    {
+      "item": "undergarden:cloggrum_ingot"
+    },
+    {
+      "item": "undergarden:cloggrum_ingot"
+    },
+    {
+      "item": "undergarden:cloggrum_ingot"
+    },
+    {
+      "item": "undergarden:cloggrum_ingot"
+    },
+    {
+      "item": "undergarden:cloggrum_ingot"
+    },
+    {
+      "item": "undergarden:cloggrum_ingot"
+    },
+    {
+      "item": "undergarden:cloggrum_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "undergarden:cloggrum_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ]
+}

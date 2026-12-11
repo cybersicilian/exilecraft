@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "kaleidoscope_cookery:oil"
+    },
+    {
+      "item": "kaleidoscope_cookery:oil"
+    },
+    {
+      "item": "kaleidoscope_cookery:oil"
+    },
+    {
+      "item": "kaleidoscope_cookery:oil"
+    },
+    {
+      "item": "kaleidoscope_cookery:oil"
+    },
+    {
+      "item": "kaleidoscope_cookery:oil"
+    },
+    {
+      "item": "kaleidoscope_cookery:oil"
+    },
+    {
+      "item": "kaleidoscope_cookery:oil"
+    },
+    {
+      "item": "kaleidoscope_cookery:oil"
+    }
+  ],
+  "results": [
+    {
+      "id": "kaleidoscope_cookery:oil_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ]
+}

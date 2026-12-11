@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "botania:lime_mystical_petal"
+    },
+    {
+      "item": "botania:lime_mystical_petal"
+    },
+    {
+      "item": "botania:lime_mystical_petal"
+    },
+    {
+      "item": "botania:lime_mystical_petal"
+    },
+    {
+      "item": "botania:lime_mystical_petal"
+    },
+    {
+      "item": "botania:lime_mystical_petal"
+    },
+    {
+      "item": "botania:lime_mystical_petal"
+    },
+    {
+      "item": "botania:lime_mystical_petal"
+    },
+    {
+      "item": "botania:lime_mystical_petal"
+    }
+  ],
+  "results": [
+    {
+      "id": "botania:lime_petal_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ]
+}

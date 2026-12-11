@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    }
+  ],
+  "results": [
+    {
+      "id": "expandeddelight:chili_pepper_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "expandeddelight"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:mango"
+    },
+    {
+      "item": "fruitsdelight:mango"
+    },
+    {
+      "item": "fruitsdelight:mango"
+    },
+    {
+      "item": "fruitsdelight:mango"
+    },
+    {
+      "item": "fruitsdelight:mango"
+    },
+    {
+      "item": "fruitsdelight:mango"
+    },
+    {
+      "item": "fruitsdelight:mango"
+    },
+    {
+      "item": "fruitsdelight:mango"
+    },
+    {
+      "item": "fruitsdelight:mango"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:mango_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    },
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    },
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    },
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    },
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    },
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    },
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    },
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    },
+    {
+      "item": "trailandtales_delight:pitcher_taro"
+    }
+  ],
+  "results": [
+    {
+      "id": "trailandtales_delight:pitcher_taro_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "trailandtales_delight"
+    }
+  ]
+}

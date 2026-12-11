@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "garnished:dried_dulse_kelp"
+    },
+    {
+      "item": "garnished:dried_dulse_kelp"
+    },
+    {
+      "item": "garnished:dried_dulse_kelp"
+    },
+    {
+      "item": "garnished:dried_dulse_kelp"
+    },
+    {
+      "item": "garnished:dried_dulse_kelp"
+    },
+    {
+      "item": "garnished:dried_dulse_kelp"
+    },
+    {
+      "item": "garnished:dried_dulse_kelp"
+    },
+    {
+      "item": "garnished:dried_dulse_kelp"
+    },
+    {
+      "item": "garnished:dried_dulse_kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "garnished:dried_dulse_kelp_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "garnished"
+    }
+  ]
+}

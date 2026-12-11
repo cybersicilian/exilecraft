@@ -1,0 +1,2583 @@
+{
+ "about": "The core route: one linear spine of 20 to 30 steps per act (Ian, 2026-12-10), each step with the ways to do it. A way is a tree step (tab/node), an extra (extra/<name>), or {\"new\": ...} for content that doesn't exist yet. build.py checks every ref and puts the spine on the map.",
+ "acts": {
+  "0": [
+   {
+    "id": "awake",
+    "title": "Wake in the pod",
+    "ways": [
+     {
+      "ref": "landfall/awake"
+     }
+    ]
+   },
+   {
+    "id": "hands",
+    "title": "Gather by hand: logs, fibre, a loose stone",
+    "ways": [
+     {
+      "ref": "landfall/hands"
+     },
+     {
+      "ref": "foraging/herbs"
+     }
+    ]
+   },
+   {
+    "id": "edge",
+    "title": "Knap an edge",
+    "ways": [
+     {
+      "ref": "landfall/edge"
+     }
+    ]
+   },
+   {
+    "id": "stump",
+    "title": "Cut a crafting stump",
+    "ways": [
+     {
+      "ref": "landfall/stump"
+     }
+    ]
+   },
+   {
+    "id": "cordage",
+    "title": "Twist cordage",
+    "ways": [
+     {
+      "ref": "landfall/twist"
+     }
+    ]
+   },
+   {
+    "id": "first_tool",
+    "title": "A first tool: knife, hand axe or spear",
+    "ways": [
+     {
+      "ref": "landfall/hafted"
+     },
+     {
+      "ref": "landfall/bound"
+     },
+     {
+      "ref": "landfall/spear"
+     }
+    ]
+   },
+   {
+    "id": "fire",
+    "title": "Make fire",
+    "ways": [
+     {
+      "ref": "landfall/fire"
+     }
+    ]
+   },
+   {
+    "id": "night",
+    "title": "Live through the first night",
+    "ways": [
+     {
+      "ref": "landfall/first_night"
+     },
+     {
+      "ref": "landfall/first_kill"
+     }
+    ]
+   },
+   {
+    "id": "home",
+    "title": "Claim a home",
+    "ways": [
+     {
+      "ref": "landfall/roof"
+     },
+     {
+      "ref": "construction/bedroom"
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "title": "Set up a stockpile",
+    "ways": [
+     {
+      "ref": "landfall/keep"
+     }
+    ]
+   },
+   {
+    "id": "food",
+    "title": "Get food: hunt, forage or fish",
+    "ways": [
+     {
+      "ref": "landfall/hunt"
+     },
+     {
+      "ref": "foraging/mushrooms"
+     },
+     {
+      "ref": "fishing/rod"
+     }
+    ]
+   },
+   {
+    "id": "eat",
+    "title": "Eat well",
+    "ways": [
+     {
+      "ref": "landfall/table"
+     },
+     {
+      "ref": "kitchen/board"
+     }
+    ]
+   },
+   {
+    "id": "leather",
+    "title": "Make leather",
+    "ways": [
+     {
+      "ref": "landfall/dry"
+     },
+     {
+      "ref": "hunting/pelt"
+     }
+    ]
+   },
+   {
+    "id": "inlay",
+    "title": "Inlay the stump",
+    "ways": [
+     {
+      "ref": "landfall/inlay"
+     }
+    ]
+   },
+   {
+    "id": "sow",
+    "title": "Plant crops",
+    "ways": [
+     {
+      "ref": "landfall/sown"
+     },
+     {
+      "ref": "fields/sow"
+     }
+    ]
+   },
+   {
+    "id": "charcoal",
+    "title": "Burn charcoal",
+    "ways": [
+     {
+      "ref": "landfall/charcoal"
+     }
+    ]
+   },
+   {
+    "id": "clay",
+    "title": "Fire clay in a pit kiln",
+    "ways": [
+     {
+      "ref": "landfall/clay"
+     }
+    ]
+   },
+   {
+    "id": "find_copper",
+    "title": "Find copper",
+    "ways": [
+     {
+      "ref": "mining/copper"
+     },
+     {
+      "new": "Surface ore samples as a node (#792)"
+     }
+    ]
+   },
+   {
+    "id": "smelt_copper",
+    "title": "Smelt copper in a crucible",
+    "ways": [
+     {
+      "ref": "landfall/copper"
+     }
+    ]
+   },
+   {
+    "id": "cast_part",
+    "title": "Cast a tool part in copper",
+    "ways": [
+     {
+      "ref": "smithing/cast"
+     }
+    ]
+   },
+   {
+    "id": "bellows",
+    "title": "Hotter fire: bellows",
+    "ways": [
+     {
+      "ref": "landfall/bellows"
+     }
+    ]
+   },
+   {
+    "id": "gear_up",
+    "title": "Dress for the road",
+    "ways": [
+     {
+      "ref": "landfall/dressed"
+     },
+     {
+      "ref": "landfall/glide"
+     }
+    ]
+   },
+   {
+    "id": "alloy",
+    "title": "Andesite alloy",
+    "ways": [
+     {
+      "new": "Andesite alloy as its own node (split from The Wheel Turns)"
+     }
+    ]
+   },
+   {
+    "id": "wheel",
+    "title": "The Wheel Turns (signature)",
+    "ways": [
+     {
+      "ref": "landfall/turning"
+     }
+    ]
+   },
+   {
+    "id": "flour",
+    "title": "Grind flour at the millstone",
+    "ways": [
+     {
+      "ref": "landfall/flour"
+     },
+     {
+      "ref": "landfall/windmill"
+     }
+    ]
+   }
+  ],
+  "1": [
+   {
+    "id": "coke",
+    "title": "Coal coke",
+    "ways": [
+     {
+      "ref": "tolling_ring/heat"
+     },
+     {
+      "ref": "tolling_ring/coke_oven"
+     }
+    ]
+   },
+   {
+    "id": "fireclay",
+    "title": "Fireclay bricks",
+    "ways": [
+     {
+      "ref": "tolling_ring/fireclay"
+     }
+    ]
+   },
+   {
+    "id": "bloom",
+    "title": "First iron: a bloom or a blast furnace",
+    "ways": [
+     {
+      "ref": "smithing/bloomery"
+     },
+     {
+      "ref": "tolling_ring/blast"
+     }
+    ]
+   },
+   {
+    "id": "anvil",
+    "title": "Work iron on an anvil",
+    "ways": [
+     {
+      "ref": "smithing/anvil"
+     },
+     {
+      "ref": "smithing/quench"
+     }
+    ]
+   },
+   {
+    "id": "smeltery",
+    "title": "The Tinkers smeltery",
+    "ways": [
+     {
+      "ref": "tolling_ring/smeltery"
+     }
+    ]
+   },
+   {
+    "id": "cast_iron",
+    "title": "Cast iron",
+    "ways": [
+     {
+      "ref": "tolling_ring/coke"
+     }
+    ]
+   },
+   {
+    "id": "iron_tool",
+    "title": "An iron Tinkers tool from the tool station",
+    "ways": [
+     {
+      "new": "Tool station and an iron tool as a node"
+     }
+    ]
+   },
+   {
+    "id": "zinc",
+    "title": "Mine zinc and tin",
+    "ways": [
+     {
+      "ref": "mining/zinc"
+     },
+     {
+      "ref": "mining/iron"
+     }
+    ]
+   },
+   {
+    "id": "press",
+    "title": "Mechanical press",
+    "ways": [
+     {
+      "ref": "tolling_ring/press"
+     }
+    ]
+   },
+   {
+    "id": "pack_goods",
+    "title": "Press goods into blocks (cold, wet, hot)",
+    "ways": [
+     {
+      "ref": "extra/press_goods"
+     }
+    ]
+   },
+   {
+    "id": "crush",
+    "title": "Crush ore for more metal",
+    "ways": [
+     {
+      "ref": "tolling_ring/crushing"
+     }
+    ]
+   },
+   {
+    "id": "brass",
+    "title": "Brass (signature)",
+    "ways": [
+     {
+      "ref": "tolling_ring/brass"
+     }
+    ]
+   },
+   {
+    "id": "wire",
+    "title": "Copper wire",
+    "ways": [
+     {
+      "ref": "tolling_ring/wire"
+     }
+    ]
+   },
+   {
+    "id": "fluids",
+    "title": "Pipes and tanks",
+    "ways": [
+     {
+      "ref": "tolling_ring/pipes"
+     }
+    ]
+   },
+   {
+    "id": "fan",
+    "title": "Encased fan: wash and bulk-smelt",
+    "ways": [
+     {
+      "ref": "tolling_ring/fan"
+     }
+    ]
+   },
+   {
+    "id": "road",
+    "title": "Take to the road with a cart",
+    "ways": [
+     {
+      "ref": "tolling_ring/cart"
+     },
+     {
+      "ref": "tolling_ring/horse_crank"
+     }
+    ],
+    "lock": false
+   },
+   {
+    "id": "market",
+    "title": "Trade in town",
+    "ways": [
+     {
+      "ref": "tolling_ring/market"
+     },
+     {
+      "ref": "commons/town"
+     }
+    ]
+   },
+   {
+    "id": "delve",
+    "title": "Go underground",
+    "ways": [
+     {
+      "ref": "tolling_ring/delve"
+     },
+     {
+      "ref": "tolling_ring/brush"
+     }
+    ]
+   },
+   {
+    "id": "arms",
+    "title": "Arm yourself: a gun or an iron blade",
+    "ways": [
+     {
+      "ref": "tolling_ring/first_gun"
+     },
+     {
+      "ref": "gunsmithing/flintlock"
+     },
+     {
+      "new": "Iron Tinkers weapon as a node"
+     }
+    ]
+   },
+   {
+    "id": "socket",
+    "title": "Set a gem in a socket",
+    "ways": [
+     {
+      "ref": "tolling_ring/socket"
+     },
+     {
+      "ref": "gemcutting/socket"
+     }
+    ]
+   },
+   {
+    "id": "draught",
+    "title": "Brew a draught",
+    "ways": [
+     {
+      "ref": "tolling_ring/brew"
+     },
+     {
+      "ref": "alchemy/flask"
+     }
+    ]
+   },
+   {
+    "id": "survey",
+    "title": "Survey the ground",
+    "ways": [
+     {
+      "ref": "tolling_ring/survey"
+     }
+    ]
+   },
+   {
+    "id": "amethyst",
+    "title": "Find an amethyst shard",
+    "ways": [
+     {
+      "ref": "landfall/hum"
+     }
+    ]
+   },
+   {
+    "id": "fork",
+    "title": "Make the Cracked Tuning Fork",
+    "ways": [
+     {
+      "ref": "tolling_ring/night_bells"
+     }
+    ]
+   },
+   {
+    "id": "ring",
+    "title": "The Tolling Ring falls",
+    "ways": [
+     {
+      "ref": "tolling_ring/ring_falls"
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "id": "bellbronze",
+    "title": "Bellbronze and the Tuned Core",
+    "ways": [
+     {
+      "ref": "shards_and_steam/bellbronze"
+     }
+    ]
+   },
+   {
+    "id": "precision",
+    "title": "Precision mechanism",
+    "ways": [
+     {
+      "ref": "shards_and_steam/precision"
+     }
+    ]
+   },
+   {
+    "id": "grey",
+    "title": "Lead and silver",
+    "ways": [
+     {
+      "ref": "shards_and_steam/grey_metals"
+     }
+    ]
+   },
+   {
+    "id": "cupel",
+    "title": "Refine silver on a cupel",
+    "ways": [
+     {
+      "ref": "shards_and_steam/cupel"
+     }
+    ]
+   },
+   {
+    "id": "alloys",
+    "title": "Rose gold and electrum",
+    "ways": [
+     {
+      "ref": "smithing/alloys"
+     }
+    ]
+   },
+   {
+    "id": "boiler",
+    "title": "A boiler with water and heat",
+    "ways": [
+     {
+      "new": "Boiler as its own node (split from Steam Engine)"
+     }
+    ]
+   },
+   {
+    "id": "steam",
+    "title": "Steam engine (signature)",
+    "ways": [
+     {
+      "ref": "shards_and_steam/steam"
+     }
+    ]
+   },
+   {
+    "id": "battery",
+    "title": "Kinetic battery",
+    "ways": [
+     {
+      "ref": "shards_and_steam/battery"
+     }
+    ]
+   },
+   {
+    "id": "arm",
+    "title": "Mechanical arm",
+    "ways": [
+     {
+      "ref": "shards_and_steam/arm"
+     }
+    ]
+   },
+   {
+    "id": "ejector",
+    "title": "Weighted ejector",
+    "ways": [
+     {
+      "ref": "shards_and_steam/ejector"
+     }
+    ]
+   },
+   {
+    "id": "crafter",
+    "title": "Mechanical crafter",
+    "ways": [
+     {
+      "ref": "engineering/crafter"
+     }
+    ]
+   },
+   {
+    "id": "backpack",
+    "title": "A backpack",
+    "ways": [
+     {
+      "ref": "shards_and_steam/backpack"
+     }
+    ]
+   },
+   {
+    "id": "mercury",
+    "title": "Quicksilver",
+    "ways": [
+     {
+      "ref": "shards_and_steam/quicksilver"
+     }
+    ]
+   },
+   {
+    "id": "tome",
+    "title": "Ironbound tome",
+    "ways": [
+     {
+      "ref": "shards_and_steam/tome"
+     },
+     {
+      "ref": "spellcraft/tome"
+     }
+    ]
+   },
+   {
+    "id": "ward",
+    "title": "Ward ring",
+    "ways": [
+     {
+      "ref": "shards_and_steam/ward_ring"
+     }
+    ]
+   },
+   {
+    "id": "ranged",
+    "title": "A crossbow or revolver",
+    "ways": [
+     {
+      "ref": "shards_and_steam/crossbow"
+     },
+     {
+      "ref": "gunsmithing/revolver"
+     }
+    ]
+   },
+   {
+    "id": "corundum",
+    "title": "Cut corundum",
+    "ways": [
+     {
+      "ref": "gemcutting/corundum"
+     },
+     {
+      "ref": "gemcutting/cutting"
+     }
+    ]
+   },
+   {
+    "id": "cave_map",
+    "title": "A cave biome map",
+    "ways": [
+     {
+      "ref": "shards_and_steam/deep_map"
+     }
+    ]
+   },
+   {
+    "id": "cave",
+    "title": "Enter a cave biome",
+    "ways": [
+     {
+      "ref": "shards_and_steam/cave_biomes"
+     },
+     {
+      "ref": "shards_and_steam/flight"
+     }
+    ]
+   },
+   {
+    "id": "conduit",
+    "title": "Heart of the sea and a conduit",
+    "ways": [
+     {
+      "ref": "shards_and_steam/heart_of_the_sea"
+     }
+    ]
+   },
+   {
+    "id": "feast",
+    "title": "Set out a feast",
+    "ways": [
+     {
+      "ref": "shards_and_steam/feast"
+     },
+     {
+      "ref": "shards_and_steam/deed"
+     }
+    ]
+   },
+   {
+    "id": "raid",
+    "title": "Hold the line",
+    "ways": [
+     {
+      "ref": "shards_and_steam/raid"
+     }
+    ]
+   },
+   {
+    "id": "dissonance",
+    "title": "Find the Dissonance",
+    "ways": [
+     {
+      "new": "The Dissonance biome (#3003)"
+     }
+    ]
+   },
+   {
+    "id": "hearts",
+    "title": "Three Discord Hearts",
+    "ways": [
+     {
+      "ref": "shards_and_steam/discord_hearts"
+     }
+    ]
+   },
+   {
+    "id": "matriarch",
+    "title": "The Splinter Matriarch falls",
+    "ways": [
+     {
+      "ref": "shards_and_steam/matriarch"
+     }
+    ]
+   }
+  ],
+  "3": [
+   {
+    "id": "core",
+    "title": "The Splinter Core",
+    "ways": [
+     {
+      "ref": "first_spark/splinter_core"
+     }
+    ]
+   },
+   {
+    "id": "spark",
+    "title": "First spark",
+    "ways": [
+     {
+      "ref": "first_spark/spark"
+     }
+    ]
+   },
+   {
+    "id": "bronze",
+    "title": "Bronze",
+    "ways": [
+     {
+      "ref": "first_spark/bronze"
+     },
+     {
+      "ref": "smithing/bronze"
+     }
+    ]
+   },
+   {
+    "id": "wires",
+    "title": "Energy wires",
+    "ways": [
+     {
+      "ref": "first_spark/wiring"
+     }
+    ]
+   },
+   {
+    "id": "overhead",
+    "title": "Power across the yard (signature)",
+    "ways": [
+     {
+      "ref": "first_spark/overhead"
+     }
+    ]
+   },
+   {
+    "id": "generator",
+    "title": "Burn plant oil for power",
+    "ways": [
+     {
+      "ref": "first_spark/diesel"
+     }
+    ]
+   },
+   {
+    "id": "facade",
+    "title": "Conduit facade",
+    "ways": [
+     {
+      "ref": "first_spark/facade"
+     }
+    ]
+   },
+   {
+    "id": "drawers",
+    "title": "Drawers",
+    "ways": [
+     {
+      "ref": "first_spark/drawers"
+     }
+    ]
+   },
+   {
+    "id": "controller",
+    "title": "Drawer controller",
+    "ways": [
+     {
+      "ref": "first_spark/drawer_controller"
+     }
+    ]
+   },
+   {
+    "id": "vault",
+    "title": "Item vault",
+    "ways": [
+     {
+      "ref": "first_spark/vault"
+     }
+    ]
+   },
+   {
+    "id": "computer",
+    "title": "A computer",
+    "ways": [
+     {
+      "ref": "first_spark/computer"
+     }
+    ]
+   },
+   {
+    "id": "logic",
+    "title": "Logic: breakers and gates",
+    "ways": [
+     {
+      "ref": "engineering/logic"
+     },
+     {
+      "ref": "engineering/breaker"
+     }
+    ]
+   },
+   {
+    "id": "wheels",
+    "title": "On wheels",
+    "ways": [
+     {
+      "ref": "first_spark/wheels"
+     }
+    ]
+   },
+   {
+    "id": "magnet",
+    "title": "Magnets",
+    "ways": [
+     {
+      "ref": "first_spark/magnet"
+     }
+    ]
+   },
+   {
+    "id": "magnetic",
+    "title": "The Magnetic Caves",
+    "ways": [
+     {
+      "ref": "first_spark/magnetic"
+     }
+    ]
+   },
+   {
+    "id": "cannon",
+    "title": "Fire a cannon",
+    "ways": [
+     {
+      "ref": "first_spark/cannon"
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "title": "Machine kitchen",
+    "ways": [
+     {
+      "ref": "first_spark/machine_kitchen"
+     }
+    ]
+   },
+   {
+    "id": "novice",
+    "title": "Novice spell book",
+    "ways": [
+     {
+      "ref": "first_spark/novice"
+     },
+     {
+      "ref": "glyphcraft/source"
+     }
+    ]
+   },
+   {
+    "id": "library",
+    "title": "A library",
+    "ways": [
+     {
+      "ref": "library/library"
+     }
+    ]
+   },
+   {
+    "id": "mana",
+    "title": "A mana pool",
+    "ways": [
+     {
+      "ref": "botany/mana_pool"
+     }
+    ]
+   },
+   {
+    "id": "upgrade",
+    "title": "Bronze machine upgrade",
+    "ways": [
+     {
+      "ref": "engineering/bronze_upgrade"
+     }
+    ]
+   },
+   {
+    "id": "monument",
+    "title": "The Monument",
+    "ways": [
+     {
+      "ref": "first_spark/monument"
+     }
+    ]
+   },
+   {
+    "id": "shrine",
+    "title": "Find the Mossback shrine",
+    "ways": [
+     {
+      "new": "Mossback shrine found as a node"
+     }
+    ]
+   },
+   {
+    "id": "mossback",
+    "title": "The Mossback Engine falls",
+    "ways": [
+     {
+      "ref": "first_spark/mossback"
+     }
+    ]
+   }
+  ],
+  "4": [
+   {
+    "id": "heart",
+    "title": "The Gearwork Heart",
+    "ways": [
+     {
+      "ref": "foundry_keeper/gearwork_heart"
+     }
+    ]
+   },
+   {
+    "id": "steel",
+    "title": "Steel",
+    "ways": [
+     {
+      "ref": "foundry_keeper/steel"
+     },
+     {
+      "ref": "smithing/steel"
+     }
+    ]
+   },
+   {
+    "id": "forge",
+    "title": "A hotter Tinkers forge",
+    "ways": [
+     {
+      "ref": "smithing/foundry"
+     }
+    ]
+   },
+   {
+    "id": "superheat_press",
+    "title": "Superheat the press for gem blocks",
+    "ways": [
+     {
+      "ref": "extra/superheated_press"
+     }
+    ]
+   },
+   {
+    "id": "obsidian",
+    "title": "Obsidian",
+    "ways": [
+     {
+      "ref": "foundry_keeper/obsidian"
+     }
+    ]
+   },
+   {
+    "id": "hardened",
+    "title": "Walls that stand",
+    "ways": [
+     {
+      "ref": "foundry_keeper/blast_proof"
+     }
+    ]
+   },
+   {
+    "id": "packager",
+    "title": "Packager",
+    "ways": [
+     {
+      "ref": "foundry_keeper/packager"
+     }
+    ]
+   },
+   {
+    "id": "frogport",
+    "title": "Parcel post (signature)",
+    "ways": [
+     {
+      "ref": "foundry_keeper/frogport"
+     }
+    ]
+   },
+   {
+    "id": "ticker",
+    "title": "Stock ticker",
+    "ways": [
+     {
+      "ref": "foundry_keeper/stock_ticker"
+     }
+    ]
+   },
+   {
+    "id": "hv",
+    "title": "High voltage",
+    "ways": [
+     {
+      "ref": "foundry_keeper/pylons"
+     },
+     {
+      "ref": "engineering/transformer"
+     }
+    ]
+   },
+   {
+    "id": "turtle",
+    "title": "A program on legs",
+    "ways": [
+     {
+      "ref": "foundry_keeper/turtle"
+     }
+    ]
+   },
+   {
+    "id": "fly",
+    "title": "Leave the ground",
+    "ways": [
+     {
+      "ref": "foundry_keeper/hover_pack"
+     },
+     {
+      "ref": "foundry_keeper/balloon"
+     }
+    ]
+   },
+   {
+    "id": "apparatus",
+    "title": "Enchanting apparatus",
+    "ways": [
+     {
+      "ref": "foundry_keeper/apparatus"
+     },
+     {
+      "ref": "glyphcraft/apparatus"
+     }
+    ]
+   },
+   {
+    "id": "manasteel",
+    "title": "Manasteel",
+    "ways": [
+     {
+      "ref": "foundry_keeper/manasteel"
+     },
+     {
+      "ref": "botany/runes"
+     }
+    ]
+   },
+   {
+    "id": "enchanter",
+    "title": "Blaze enchanter",
+    "ways": [
+     {
+      "ref": "library/blaze_enchanter"
+     }
+    ]
+   },
+   {
+    "id": "gatling",
+    "title": "A gatling",
+    "ways": [
+     {
+      "ref": "gunsmithing/gatling"
+     }
+    ]
+   },
+   {
+    "id": "armour",
+    "title": "A full steel armour set",
+    "ways": [
+     {
+      "new": "Steel armour set as a node"
+     }
+    ]
+   },
+   {
+    "id": "foundry",
+    "title": "Find the Sunken Foundry",
+    "ways": [
+     {
+      "new": "Sunken Foundry found as a node"
+     }
+    ]
+   },
+   {
+    "id": "stair",
+    "title": "The sealed stair",
+    "ways": [
+     {
+      "ref": "foundry_keeper/sealed_door"
+     }
+    ]
+   },
+   {
+    "id": "call",
+    "title": "Call the Keeper",
+    "ways": [
+     {
+      "new": "The Keeper's summon as a node"
+     }
+    ]
+   },
+   {
+    "id": "keeper",
+    "title": "The Foundry Keeper falls",
+    "ways": [
+     {
+      "ref": "foundry_keeper/keeper"
+     }
+    ]
+   }
+  ],
+  "5": [
+   {
+    "id": "scorch",
+    "title": "Scorchsteel and the Crucible",
+    "ways": [
+     {
+      "ref": "slag_regent/scorchsteel"
+     }
+    ]
+   },
+   {
+    "id": "under",
+    "title": "Into the Undergarden",
+    "ways": [
+     {
+      "ref": "foundry_keeper/undergarden"
+     }
+    ]
+   },
+   {
+    "id": "under_food",
+    "title": "Eat what grows below",
+    "ways": [
+     {
+      "ref": "foundry_keeper/under_table"
+     },
+     {
+      "ref": "foraging/undergarden"
+     }
+    ]
+   },
+   {
+    "id": "froststeel",
+    "title": "Froststeel",
+    "ways": [
+     {
+      "ref": "foundry_keeper/froststeel"
+     }
+    ]
+   },
+   {
+    "id": "nether",
+    "title": "Into the Nether",
+    "ways": [
+     {
+      "ref": "slag_regent/nether"
+     }
+    ]
+   },
+   {
+    "id": "nether_food",
+    "title": "Eat the Nether",
+    "ways": [
+     {
+      "ref": "slag_regent/far_cuisine"
+     }
+    ]
+   },
+   {
+    "id": "fireproof",
+    "title": "Wood that won't burn",
+    "ways": [
+     {
+      "ref": "slag_regent/fireproof"
+     }
+    ]
+   },
+   {
+    "id": "blaze",
+    "title": "Blazing",
+    "ways": [
+     {
+      "ref": "slag_regent/blazing"
+     }
+    ]
+   },
+   {
+    "id": "foundry",
+    "title": "Tinkers foundry",
+    "ways": [
+     {
+      "ref": "slag_regent/foundry"
+     }
+    ]
+   },
+   {
+    "id": "cobalt",
+    "title": "Cobalt",
+    "ways": [
+     {
+      "ref": "slag_regent/cobalt"
+     }
+    ]
+   },
+   {
+    "id": "manyullyn",
+    "title": "Manyullyn",
+    "ways": [
+     {
+      "ref": "slag_regent/manyullyn"
+     }
+    ]
+   },
+   {
+    "id": "netherite",
+    "title": "Netherite",
+    "ways": [
+     {
+      "ref": "slag_regent/netherite"
+     }
+    ]
+   },
+   {
+    "id": "apprentice",
+    "title": "Apprentice spell book",
+    "ways": [
+     {
+      "ref": "slag_regent/apprentice"
+     }
+    ]
+   },
+   {
+    "id": "dark",
+    "title": "The dead, kept",
+    "ways": [
+     {
+      "ref": "slag_regent/servant"
+     },
+     {
+      "ref": "dark_arts/dark_altar"
+     }
+    ]
+   },
+   {
+    "id": "fortress",
+    "title": "A Nether fortress",
+    "ways": [
+     {
+      "ref": "slag_regent/fortress"
+     }
+    ]
+   },
+   {
+    "id": "twilight",
+    "title": "The Twilight Forest",
+    "ways": [
+     {
+      "ref": "slag_regent/twilight"
+     }
+    ]
+   },
+   {
+    "id": "rails",
+    "title": "Running a line",
+    "ways": [
+     {
+      "ref": "slag_regent/rails"
+     }
+    ]
+   },
+   {
+    "id": "timetable",
+    "title": "On a timetable (signature)",
+    "ways": [
+     {
+      "ref": "slag_regent/timetable"
+     }
+    ]
+   },
+   {
+    "id": "rail_town",
+    "title": "Link two towns by rail",
+    "ways": [
+     {
+      "ref": "commons/rail_town"
+     }
+    ]
+   },
+   {
+    "id": "cobalt_up",
+    "title": "Cobalt machine upgrade",
+    "ways": [
+     {
+      "ref": "engineering/cobalt_upgrade"
+     }
+    ]
+   },
+   {
+    "id": "kindled",
+    "title": "The Kindled Crucible",
+    "ways": [
+     {
+      "ref": "slag_regent/kindled"
+     }
+    ]
+   },
+   {
+    "id": "regent",
+    "title": "The Slag Regent falls",
+    "ways": [
+     {
+      "ref": "slag_regent/regent"
+     }
+    ]
+   },
+   {
+    "id": "lens",
+    "title": "A storm lens",
+    "ways": [
+     {
+      "ref": "slag_regent/lens"
+     }
+    ]
+   },
+   {
+    "id": "orrery",
+    "title": "The Gale Orrery falls",
+    "ways": [
+     {
+      "ref": "slag_regent/orrery"
+     }
+    ]
+   }
+  ],
+  "6": [
+   {
+    "id": "cinderite",
+    "title": "Cinderite",
+    "ways": [
+     {
+      "ref": "warden/cinderite"
+     }
+    ]
+   },
+   {
+    "id": "gimbal",
+    "title": "The Orrery's gimbal",
+    "ways": [
+     {
+      "ref": "warden/gimbal"
+     }
+    ]
+   },
+   {
+    "id": "sample",
+    "title": "A core sample",
+    "ways": [
+     {
+      "ref": "warden/core_sample"
+     }
+    ]
+   },
+   {
+    "id": "richness",
+    "title": "How much is down there",
+    "ways": [
+     {
+      "ref": "warden/rich_ground"
+     }
+    ]
+   },
+   {
+    "id": "excavator",
+    "title": "The bucket wheel (signature)",
+    "ways": [
+     {
+      "ref": "warden/excavator"
+     }
+    ]
+   },
+   {
+    "id": "aether",
+    "title": "Above the clouds",
+    "ways": [
+     {
+      "ref": "warden/aether"
+     }
+    ]
+   },
+   {
+    "id": "ambrosium",
+    "title": "The only flame",
+    "ways": [
+     {
+      "ref": "warden/ambrosium"
+     }
+    ]
+   },
+   {
+    "id": "skyroot",
+    "title": "Build in the sky",
+    "ways": [
+     {
+      "ref": "warden/skyroot"
+     }
+    ]
+   },
+   {
+    "id": "cold",
+    "title": "A cold room",
+    "ways": [
+     {
+      "ref": "warden/icestone_room"
+     }
+    ]
+   },
+   {
+    "id": "zanite",
+    "title": "Zanite",
+    "ways": [
+     {
+      "ref": "warden/zanite"
+     }
+    ]
+   },
+   {
+    "id": "gravitite",
+    "title": "Gravitite",
+    "ways": [
+     {
+      "ref": "warden/gravitite"
+     }
+    ]
+   },
+   {
+    "id": "moa",
+    "title": "Ride a moa",
+    "ways": [
+     {
+      "ref": "warden/moa"
+     }
+    ]
+   },
+   {
+    "id": "slider",
+    "title": "The Slider",
+    "ways": [
+     {
+      "ref": "warden/aether_dungeons"
+     }
+    ]
+   },
+   {
+    "id": "queen",
+    "title": "The Valkyrie Queen",
+    "ways": [
+     {
+      "ref": "warden/valkyrie_queen"
+     }
+    ]
+   },
+   {
+    "id": "terrasteel",
+    "title": "Terrasteel",
+    "ways": [
+     {
+      "ref": "botany/terrasteel"
+     }
+    ]
+   },
+   {
+    "id": "deep_dark",
+    "title": "The Listening Dark",
+    "ways": [
+     {
+      "ref": "warden/deep_dark"
+     }
+    ]
+   },
+   {
+    "id": "echo",
+    "title": "Echo shards",
+    "ways": [
+     {
+      "ref": "warden/echo_shards"
+     }
+    ]
+   },
+   {
+    "id": "soundproof",
+    "title": "Build silent",
+    "ways": [
+     {
+      "ref": "warden/soundproof"
+     }
+    ]
+   },
+   {
+    "id": "eldritch",
+    "title": "The forbidden school",
+    "ways": [
+     {
+      "ref": "warden/eldritch"
+     }
+    ]
+   },
+   {
+    "id": "shelf",
+    "title": "Shelves that listen",
+    "ways": [
+     {
+      "ref": "warden/echo_shelf"
+     },
+     {
+      "ref": "warden/listening_shelf"
+     }
+    ]
+   },
+   {
+    "id": "radar",
+    "title": "Listening back",
+    "ways": [
+     {
+      "ref": "warden/sculk_radar"
+     }
+    ]
+   },
+   {
+    "id": "bell",
+    "title": "The Sculk Tuning Bell",
+    "ways": [
+     {
+      "new": "Sculk Tuning Bell (#2292)"
+     }
+    ]
+   },
+   {
+    "id": "warden",
+    "title": "The Warden falls",
+    "ways": [
+     {
+      "ref": "warden/warden_falls"
+     }
+    ]
+   },
+   {
+    "id": "delver",
+    "title": "Free the Delver",
+    "ways": [
+     {
+      "ref": "warden/delver_home"
+     }
+    ]
+   }
+  ],
+  "7": [
+   {
+    "id": "heart",
+    "title": "The Heart of the Deep",
+    "ways": [
+     {
+      "ref": "wither/heart_of_the_deep"
+     }
+    ]
+   },
+   {
+    "id": "otherside",
+    "title": "The Otherside",
+    "ways": [
+     {
+      "ref": "wither/otherside"
+     }
+    ]
+   },
+   {
+    "id": "otherside_food",
+    "title": "Forage the Otherside",
+    "ways": [
+     {
+      "ref": "foraging/otherside"
+     }
+    ]
+   },
+   {
+    "id": "certus",
+    "title": "Certus",
+    "ways": [
+     {
+      "ref": "wither/certus"
+     }
+    ]
+   },
+   {
+    "id": "fluix",
+    "title": "Fluix",
+    "ways": [
+     {
+      "ref": "wither/fluix"
+     }
+    ]
+   },
+   {
+    "id": "current",
+    "title": "Current",
+    "ways": [
+     {
+      "ref": "wither/current"
+     }
+    ]
+   },
+   {
+    "id": "nickel",
+    "title": "Nickel",
+    "ways": [
+     {
+      "ref": "mining/nickel"
+     }
+    ]
+   },
+   {
+    "id": "oil",
+    "title": "Crude oil and a refinery",
+    "ways": [
+     {
+      "ref": "wither/refinery"
+     }
+    ]
+   },
+   {
+    "id": "engine",
+    "title": "Combustion",
+    "ways": [
+     {
+      "ref": "wither/diesel_engine"
+     }
+    ]
+   },
+   {
+    "id": "asphalt",
+    "title": "A paved road",
+    "ways": [
+     {
+      "ref": "wither/asphalt"
+     }
+    ]
+   },
+   {
+    "id": "catenary",
+    "title": "Under the wire",
+    "ways": [
+     {
+      "ref": "wither/catenary"
+     }
+    ]
+   },
+   {
+    "id": "laser",
+    "title": "Power as light",
+    "ways": [
+     {
+      "ref": "wither/laser"
+     }
+    ]
+   },
+   {
+    "id": "silicon",
+    "title": "Silicon",
+    "ways": [
+     {
+      "ref": "wither/silicon"
+     }
+    ]
+   },
+   {
+    "id": "cleanroom",
+    "title": "Seal a clean room",
+    "ways": [
+     {
+      "new": "Clean room as its own node (split from the processor)"
+     }
+    ]
+   },
+   {
+    "id": "processor",
+    "title": "Printed in a clean room (signature)",
+    "ways": [
+     {
+      "ref": "wither/processor"
+     }
+    ]
+   },
+   {
+    "id": "extruder",
+    "title": "Stone without end",
+    "ways": [
+     {
+      "ref": "wither/extruder"
+     }
+    ]
+   },
+   {
+    "id": "hammer",
+    "title": "Trip hammer",
+    "ways": [
+     {
+      "ref": "smithing/trip_hammer"
+     }
+    ]
+   },
+   {
+    "id": "assembly",
+    "title": "Grand assembly",
+    "ways": [
+     {
+      "ref": "engineering/grand_assembly"
+     }
+    ]
+   },
+   {
+    "id": "ink",
+    "title": "Legendary ink",
+    "ways": [
+     {
+      "ref": "wither/legendary_ink"
+     },
+     {
+      "ref": "spellcraft/legendary_ink"
+     }
+    ]
+   },
+   {
+    "id": "opal",
+    "title": "Opal",
+    "ways": [
+     {
+      "ref": "gemcutting/opal"
+     }
+    ]
+   },
+   {
+    "id": "castle",
+    "title": "The Lost Castle",
+    "ways": [
+     {
+      "ref": "wither/lost_castle"
+     }
+    ]
+   },
+   {
+    "id": "sun",
+    "title": "The Sun Spirit",
+    "ways": [
+     {
+      "ref": "wither/sun_spirit"
+     }
+    ]
+   },
+   {
+    "id": "court",
+    "title": "Find the Tithe Court",
+    "ways": [
+     {
+      "new": "Tithe Court (#2293)"
+     }
+    ]
+   },
+   {
+    "id": "skulls",
+    "title": "Three skulls",
+    "ways": [
+     {
+      "ref": "wither/three_skulls"
+     }
+    ]
+   },
+   {
+    "id": "wither",
+    "title": "The Wither falls",
+    "ways": [
+     {
+      "ref": "wither/wither_falls"
+     }
+    ]
+   }
+  ],
+  "8": [
+   {
+    "id": "star",
+    "title": "The Nether Star",
+    "ways": [
+     {
+      "ref": "ender_dragon/nether_star"
+     }
+    ]
+   },
+   {
+    "id": "beacon",
+    "title": "A beacon",
+    "ways": [
+     {
+      "ref": "ender_dragon/beacon"
+     }
+    ]
+   },
+   {
+    "id": "starsteel",
+    "title": "Starsteel",
+    "ways": [
+     {
+      "ref": "smithing/starsteel"
+     }
+    ]
+   },
+   {
+    "id": "seeds",
+    "title": "Ore from a seed",
+    "ways": [
+     {
+      "ref": "ender_dragon/essence_seeds"
+     }
+    ]
+   },
+   {
+    "id": "geiger",
+    "title": "Clicks: a Geiger counter",
+    "ways": [
+     {
+      "ref": "ender_dragon/geiger"
+     }
+    ]
+   },
+   {
+    "id": "lining",
+    "title": "Lined with lead",
+    "ways": [
+     {
+      "ref": "ender_dragon/lead_lining"
+     }
+    ]
+   },
+   {
+    "id": "network",
+    "title": "The ME network",
+    "ways": [
+     {
+      "ref": "ender_dragon/network"
+     }
+    ]
+   },
+   {
+    "id": "bus",
+    "title": "Every store, one index",
+    "ways": [
+     {
+      "ref": "ender_dragon/storage_bus"
+     }
+    ]
+   },
+   {
+    "id": "bulk",
+    "title": "A bulk cell",
+    "ways": [
+     {
+      "ref": "ender_dragon/bulk_cell"
+     }
+    ]
+   },
+   {
+    "id": "autocraft",
+    "title": "Made to order (signature)",
+    "ways": [
+     {
+      "ref": "ender_dragon/autocraft"
+     }
+    ]
+   },
+   {
+    "id": "requester",
+    "title": "Kept in stock",
+    "ways": [
+     {
+      "ref": "ender_dragon/requester"
+     }
+    ]
+   },
+   {
+    "id": "printer",
+    "title": "Printed from the network",
+    "ways": [
+     {
+      "ref": "ender_dragon/cannon_interface"
+     }
+    ]
+   },
+   {
+    "id": "uranium",
+    "title": "Uranium",
+    "ways": [
+     {
+      "ref": "mining/uranium"
+     }
+    ]
+   },
+   {
+    "id": "reactor",
+    "title": "Fission",
+    "ways": [
+     {
+      "ref": "ender_dragon/reactor"
+     }
+    ]
+   },
+   {
+    "id": "drill",
+    "title": "Ore from the bedrock",
+    "ways": [
+     {
+      "ref": "ender_dragon/deep_drill"
+     }
+    ]
+   },
+   {
+    "id": "cell",
+    "title": "Power to carry",
+    "ways": [
+     {
+      "ref": "ender_dragon/battery"
+     }
+    ]
+   },
+   {
+    "id": "airship",
+    "title": "An airship",
+    "ways": [
+     {
+      "ref": "ender_dragon/airship"
+     }
+    ]
+   },
+   {
+    "id": "archmage",
+    "title": "Archmage's book",
+    "ways": [
+     {
+      "ref": "glyphcraft/archmage"
+     },
+     {
+      "ref": "spellcraft/netherite_book"
+     }
+    ]
+   },
+   {
+    "id": "eyes",
+    "title": "Eyes in the frame",
+    "ways": [
+     {
+      "ref": "ender_dragon/eyes"
+     }
+    ]
+   },
+   {
+    "id": "stronghold",
+    "title": "The stronghold",
+    "ways": [
+     {
+      "ref": "ender_dragon/stronghold"
+     }
+    ]
+   },
+   {
+    "id": "gate",
+    "title": "Pass the Sealed Gate",
+    "ways": [
+     {
+      "new": "Sealed Gate guardian (#2849)"
+     }
+    ]
+   },
+   {
+    "id": "end",
+    "title": "The End",
+    "ways": [
+     {
+      "ref": "ender_dragon/the_end"
+     }
+    ]
+   },
+   {
+    "id": "dragon",
+    "title": "The Ender Dragon falls",
+    "ways": [
+     {
+      "ref": "ender_dragon/dragon_falls"
+     }
+    ]
+   },
+   {
+    "id": "eclipse",
+    "title": "Repel the Eclipse",
+    "ways": [
+     {
+      "ref": "ender_dragon/eclipse"
+     }
+    ]
+   }
+  ],
+  "9": [
+   {
+    "id": "breath",
+    "title": "Dragon's breath",
+    "ways": [
+     {
+      "ref": "above_the_sky/dragons_breath"
+     }
+    ]
+   },
+   {
+    "id": "outer",
+    "title": "The outer islands",
+    "ways": [
+     {
+      "ref": "above_the_sky/outer_end"
+     }
+    ]
+   },
+   {
+    "id": "ender_chest",
+    "title": "One chest, everywhere",
+    "ways": [
+     {
+      "ref": "above_the_sky/ender_chest"
+     }
+    ]
+   },
+   {
+    "id": "shulker",
+    "title": "A shulker box",
+    "ways": [
+     {
+      "ref": "above_the_sky/shulker"
+     }
+    ]
+   },
+   {
+    "id": "jar",
+    "title": "One pool, everywhere",
+    "ways": [
+     {
+      "ref": "above_the_sky/ender_jar"
+     }
+    ]
+   },
+   {
+    "id": "enderite",
+    "title": "Enderite",
+    "ways": [
+     {
+      "ref": "above_the_sky/enderite"
+     },
+     {
+      "ref": "smithing/enderite"
+     }
+    ]
+   },
+   {
+    "id": "titanium",
+    "title": "A hull for the sky",
+    "ways": [
+     {
+      "ref": "above_the_sky/titanium_alloy"
+     }
+    ]
+   },
+   {
+    "id": "shipyard",
+    "title": "A rocket shipyard",
+    "ways": [
+     {
+      "ref": "ender_dragon/shipyard"
+     }
+    ]
+   },
+   {
+    "id": "implant",
+    "title": "An implant",
+    "ways": [
+     {
+      "ref": "above_the_sky/implant"
+     }
+    ]
+   },
+   {
+    "id": "seal",
+    "title": "The hermetic seal",
+    "ways": [
+     {
+      "ref": "above_the_sky/hermetic_seal"
+     }
+    ]
+   },
+   {
+    "id": "rocket",
+    "title": "A crewed rocket (signature)",
+    "ways": [
+     {
+      "ref": "above_the_sky/rocket"
+     }
+    ]
+   },
+   {
+    "id": "orbit",
+    "title": "Orbit",
+    "ways": [
+     {
+      "ref": "above_the_sky/orbit"
+     }
+    ]
+   },
+   {
+    "id": "radar",
+    "title": "Listen to the stars",
+    "ways": [
+     {
+      "ref": "above_the_sky/star_radar"
+     }
+    ]
+   },
+   {
+    "id": "spatial",
+    "title": "A room in a cell",
+    "ways": [
+     {
+      "ref": "above_the_sky/spatial"
+     }
+    ]
+   },
+   {
+    "id": "moon",
+    "title": "The Moon",
+    "ways": [
+     {
+      "ref": "above_the_sky/moon"
+     }
+    ]
+   },
+   {
+    "id": "moon_home",
+    "title": "A sealed home on the Moon",
+    "ways": [
+     {
+      "new": "Moon home as a node (#1075 is built)"
+     }
+    ]
+   },
+   {
+    "id": "carbide",
+    "title": "Tungsten carbide",
+    "ways": [
+     {
+      "new": "Carbide (#1080)"
+     }
+    ]
+   },
+   {
+    "id": "factory",
+    "title": "Bigger on the inside",
+    "ways": [
+     {
+      "ref": "above_the_sky/factory_building"
+     }
+    ]
+   },
+   {
+    "id": "ward",
+    "title": "A ward over the yard",
+    "ways": [
+     {
+      "ref": "above_the_sky/ward_torch"
+     }
+    ]
+   },
+   {
+    "id": "leviathan",
+    "title": "The Sapper Leviathan falls",
+    "ways": [
+     {
+      "ref": "above_the_sky/sapper_leviathan"
+     }
+    ]
+   },
+   {
+    "id": "foreman",
+    "title": "The Crane Foreman falls",
+    "ways": [
+     {
+      "ref": "above_the_sky/crane_foreman"
+     }
+    ]
+   },
+   {
+    "id": "harrier",
+    "title": "The Iron Harrier falls",
+    "ways": [
+     {
+      "ref": "above_the_sky/iron_harrier"
+     }
+    ]
+   },
+   {
+    "id": "crews",
+    "title": "Repel the engine crews",
+    "ways": [
+     {
+      "ref": "above_the_sky/engine_crews"
+     }
+    ]
+   },
+   {
+    "id": "lure",
+    "title": "An Air Lure",
+    "ways": [
+     {
+      "new": "Air Lure as a node"
+     }
+    ]
+   },
+   {
+    "id": "selenarch",
+    "title": "The Selenarch falls",
+    "ways": [
+     {
+      "ref": "extra/selenarch"
+     }
+    ]
+   }
+  ],
+  "10": [
+   {
+    "id": "cores",
+    "title": "The three engine cores",
+    "ways": [
+     {
+      "ref": "hollow_star/leviathan_core"
+     },
+     {
+      "ref": "hollow_star/foreman_core"
+     },
+     {
+      "ref": "hollow_star/harrier_core"
+     }
+    ]
+   },
+   {
+    "id": "lodestar",
+    "title": "The Lodestar",
+    "ways": [
+     {
+      "new": "Lodestar as a node"
+     }
+    ]
+   },
+   {
+    "id": "cannon",
+    "title": "Reach the Stellar Cannon",
+    "ways": [
+     {
+      "ref": "hollow_star/stellar_cannon"
+     }
+    ]
+   },
+   {
+    "id": "frame",
+    "title": "Build the Cannon's frame from the cores",
+    "ways": [
+     {
+      "new": "Cannon frame (#1962)"
+     }
+    ]
+   },
+   {
+    "id": "coil",
+    "title": "A Pyrrhium coil",
+    "ways": [
+     {
+      "new": "Pyrrhium coils (#448)"
+     }
+    ]
+   },
+   {
+    "id": "rifts",
+    "title": "Rifts erupt; ward your base",
+    "ways": [
+     {
+      "ref": "extra/rifts"
+     }
+    ]
+   },
+   {
+    "id": "stabilizer",
+    "title": "Stabilize a rift",
+    "ways": [
+     {
+      "new": "Rift stabilizer (#2378)"
+     }
+    ]
+   },
+   {
+    "id": "reach_motion",
+    "title": "Enter the Reach of motion",
+    "ways": [
+     {
+      "ref": "extra/reaches"
+     },
+     {
+      "new": "Reach of motion (#2286)"
+     }
+    ]
+   },
+   {
+    "id": "escapement",
+    "title": "The Escapement falls",
+    "ways": [
+     {
+      "ref": "hollow_star/escapement"
+     }
+    ]
+   },
+   {
+    "id": "reach_heat",
+    "title": "Enter the Reach of heat",
+    "ways": [
+     {
+      "new": "Reach of heat (#2286)"
+     }
+    ]
+   },
+   {
+    "id": "wyrm",
+    "title": "The Crucible Wyrm falls",
+    "ways": [
+     {
+      "ref": "hollow_star/crucible_wyrm"
+     }
+    ]
+   },
+   {
+    "id": "reach_current",
+    "title": "Enter the Reach of current",
+    "ways": [
+     {
+      "new": "Reach of current (#2286)"
+     }
+    ]
+   },
+   {
+    "id": "tyrant",
+    "title": "The Arc Tyrant falls",
+    "ways": [
+     {
+      "ref": "hollow_star/arc_tyrant"
+     }
+    ]
+   },
+   {
+    "id": "reach_light",
+    "title": "Enter the Reach of light",
+    "ways": [
+     {
+      "new": "Reach of light (#2286)"
+     }
+    ]
+   },
+   {
+    "id": "choir",
+    "title": "The Prism Choir falls",
+    "ways": [
+     {
+      "ref": "hollow_star/prism_choir"
+     }
+    ]
+   },
+   {
+    "id": "residents",
+    "title": "Bring the Reach residents home",
+    "ways": [
+     {
+      "new": "Reach residents (#1074)"
+     }
+    ]
+   },
+   {
+    "id": "prismium",
+    "title": "Prismium",
+    "ways": [
+     {
+      "new": "Prismium alloy (#2284)"
+     }
+    ]
+   },
+   {
+    "id": "lens",
+    "title": "The Starlit Lens (signature)",
+    "ways": [
+     {
+      "ref": "hollow_star/lens"
+     },
+     {
+      "ref": "extra/starlit_lens"
+     }
+    ]
+   },
+   {
+    "id": "chargers",
+    "title": "Set the four keys in the chargers",
+    "ways": [
+     {
+      "ref": "extra/cannon_chargers"
+     }
+    ]
+   },
+   {
+    "id": "fire",
+    "title": "Fire the Cannon",
+    "ways": [
+     {
+      "new": "The Cannon's shot (#1962)"
+     }
+    ]
+   },
+   {
+    "id": "landing",
+    "title": "Cross to the Landing",
+    "ways": [
+     {
+      "new": "The approach and the Landing (#3200)"
+     }
+    ]
+   },
+   {
+    "id": "star",
+    "title": "The Hollow Star falls",
+    "ways": [
+     {
+      "ref": "hollow_star/hollow_star"
+     }
+    ]
+   }
+  ],
+  "11": [
+   {
+    "id": "close",
+    "title": "The world closes",
+    "ways": [
+     {
+      "ref": "extra/end_fall"
+     }
+    ]
+   },
+   {
+    "id": "sky",
+    "title": "The sky mends",
+    "ways": [
+     {
+      "ref": "extra/end_sky"
+     }
+    ]
+   },
+   {
+    "id": "ledger",
+    "title": "The Ledger's last page",
+    "ways": [
+     {
+      "ref": "extra/end_ledger"
+     }
+    ]
+   },
+   {
+    "id": "credits",
+    "title": "The ending and credits",
+    "ways": [
+     {
+      "ref": "extra/end_scene"
+     }
+    ]
+   }
+  ]
+ }
+}

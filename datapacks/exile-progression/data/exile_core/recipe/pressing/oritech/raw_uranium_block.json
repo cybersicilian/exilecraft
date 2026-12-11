@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/uranium"
+    },
+    {
+      "tag": "c:raw_materials/uranium"
+    },
+    {
+      "tag": "c:raw_materials/uranium"
+    },
+    {
+      "tag": "c:raw_materials/uranium"
+    },
+    {
+      "tag": "c:raw_materials/uranium"
+    },
+    {
+      "tag": "c:raw_materials/uranium"
+    },
+    {
+      "tag": "c:raw_materials/uranium"
+    },
+    {
+      "tag": "c:raw_materials/uranium"
+    },
+    {
+      "tag": "c:raw_materials/uranium"
+    }
+  ],
+  "results": [
+    {
+      "id": "oritech:raw_uranium_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

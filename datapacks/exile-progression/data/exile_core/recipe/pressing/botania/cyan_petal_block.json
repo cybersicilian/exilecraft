@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "botania:cyan_mystical_petal"
+    },
+    {
+      "item": "botania:cyan_mystical_petal"
+    },
+    {
+      "item": "botania:cyan_mystical_petal"
+    },
+    {
+      "item": "botania:cyan_mystical_petal"
+    },
+    {
+      "item": "botania:cyan_mystical_petal"
+    },
+    {
+      "item": "botania:cyan_mystical_petal"
+    },
+    {
+      "item": "botania:cyan_mystical_petal"
+    },
+    {
+      "item": "botania:cyan_mystical_petal"
+    },
+    {
+      "item": "botania:cyan_mystical_petal"
+    }
+  ],
+  "results": [
+    {
+      "id": "botania:cyan_petal_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "crabbersdelight:clawster"
+    },
+    {
+      "item": "crabbersdelight:clawster"
+    },
+    {
+      "item": "crabbersdelight:clawster"
+    },
+    {
+      "item": "crabbersdelight:clawster"
+    },
+    {
+      "item": "crabbersdelight:clawster"
+    },
+    {
+      "item": "crabbersdelight:clawster"
+    },
+    {
+      "item": "crabbersdelight:clawster"
+    },
+    {
+      "item": "crabbersdelight:clawster"
+    },
+    {
+      "item": "crabbersdelight:clawster"
+    }
+  ],
+  "results": [
+    {
+      "id": "crabbersdelight:clawster_barrel"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    }
+  ]
+}

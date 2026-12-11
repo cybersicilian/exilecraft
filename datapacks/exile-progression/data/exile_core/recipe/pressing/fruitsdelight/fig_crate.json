@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:fig"
+    },
+    {
+      "item": "fruitsdelight:fig"
+    },
+    {
+      "item": "fruitsdelight:fig"
+    },
+    {
+      "item": "fruitsdelight:fig"
+    },
+    {
+      "item": "fruitsdelight:fig"
+    },
+    {
+      "item": "fruitsdelight:fig"
+    },
+    {
+      "item": "fruitsdelight:fig"
+    },
+    {
+      "item": "fruitsdelight:fig"
+    },
+    {
+      "item": "fruitsdelight:fig"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:fig_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

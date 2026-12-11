@@ -1,0 +1,33 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:slimeball/earth"
+    },
+    {
+      "tag": "c:slimeball/earth"
+    },
+    {
+      "tag": "c:slimeball/earth"
+    },
+    {
+      "tag": "c:slimeball/earth"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "tconstruct:earth_congealed_slime"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ]
+}

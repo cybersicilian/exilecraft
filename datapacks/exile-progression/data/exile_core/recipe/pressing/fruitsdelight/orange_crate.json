@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:orange"
+    },
+    {
+      "item": "fruitsdelight:orange"
+    },
+    {
+      "item": "fruitsdelight:orange"
+    },
+    {
+      "item": "fruitsdelight:orange"
+    },
+    {
+      "item": "fruitsdelight:orange"
+    },
+    {
+      "item": "fruitsdelight:orange"
+    },
+    {
+      "item": "fruitsdelight:orange"
+    },
+    {
+      "item": "fruitsdelight:orange"
+    },
+    {
+      "item": "fruitsdelight:orange"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:orange_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

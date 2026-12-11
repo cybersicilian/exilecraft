@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "aether:zanite_gemstone"
+    },
+    {
+      "item": "aether:zanite_gemstone"
+    },
+    {
+      "item": "aether:zanite_gemstone"
+    },
+    {
+      "item": "aether:zanite_gemstone"
+    },
+    {
+      "item": "aether:zanite_gemstone"
+    },
+    {
+      "item": "aether:zanite_gemstone"
+    },
+    {
+      "item": "aether:zanite_gemstone"
+    },
+    {
+      "item": "aether:zanite_gemstone"
+    },
+    {
+      "item": "aether:zanite_gemstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "aether:zanite_block"
+    }
+  ],
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:persimmon"
+    },
+    {
+      "item": "fruitsdelight:persimmon"
+    },
+    {
+      "item": "fruitsdelight:persimmon"
+    },
+    {
+      "item": "fruitsdelight:persimmon"
+    },
+    {
+      "item": "fruitsdelight:persimmon"
+    },
+    {
+      "item": "fruitsdelight:persimmon"
+    },
+    {
+      "item": "fruitsdelight:persimmon"
+    },
+    {
+      "item": "fruitsdelight:persimmon"
+    },
+    {
+      "item": "fruitsdelight:persimmon"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:persimmon_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

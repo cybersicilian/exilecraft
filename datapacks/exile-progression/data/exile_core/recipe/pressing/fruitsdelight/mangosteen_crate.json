@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:mangosteen"
+    },
+    {
+      "item": "fruitsdelight:mangosteen"
+    },
+    {
+      "item": "fruitsdelight:mangosteen"
+    },
+    {
+      "item": "fruitsdelight:mangosteen"
+    },
+    {
+      "item": "fruitsdelight:mangosteen"
+    },
+    {
+      "item": "fruitsdelight:mangosteen"
+    },
+    {
+      "item": "fruitsdelight:mangosteen"
+    },
+    {
+      "item": "fruitsdelight:mangosteen"
+    },
+    {
+      "item": "fruitsdelight:mangosteen"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:mangosteen_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

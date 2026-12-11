@@ -20,6 +20,7 @@
     "MobEffectInstanceAccess",
     "EnchantActMixin",
     "CraftedByActMixin",
+    "StepLockResultMixin",
     "RecipeCraftedActMixin",
     "PiglinBarterMixin",
     "MelodyPlayMixin",

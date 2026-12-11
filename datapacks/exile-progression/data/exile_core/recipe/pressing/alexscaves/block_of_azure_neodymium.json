@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    {
+      "item": "alexscaves:azure_neodymium_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "alexscaves:block_of_azure_neodymium"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ]
+}

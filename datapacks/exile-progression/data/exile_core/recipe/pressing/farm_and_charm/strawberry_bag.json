@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "farm_and_charm:strawberry"
+    },
+    {
+      "item": "farm_and_charm:strawberry"
+    },
+    {
+      "item": "farm_and_charm:strawberry"
+    },
+    {
+      "item": "farm_and_charm:strawberry"
+    },
+    {
+      "item": "farm_and_charm:strawberry"
+    },
+    {
+      "item": "farm_and_charm:strawberry"
+    },
+    {
+      "item": "farm_and_charm:strawberry"
+    },
+    {
+      "item": "farm_and_charm:strawberry"
+    },
+    {
+      "item": "farm_and_charm:strawberry"
+    }
+  ],
+  "results": [
+    {
+      "id": "farm_and_charm:strawberry_bag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farm_and_charm"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "alexsmobs:bison_fur"
+    },
+    {
+      "item": "alexsmobs:bison_fur"
+    },
+    {
+      "item": "alexsmobs:bison_fur"
+    },
+    {
+      "item": "alexsmobs:bison_fur"
+    },
+    {
+      "item": "alexsmobs:bison_fur"
+    },
+    {
+      "item": "alexsmobs:bison_fur"
+    },
+    {
+      "item": "alexsmobs:bison_fur"
+    },
+    {
+      "item": "alexsmobs:bison_fur"
+    },
+    {
+      "item": "alexsmobs:bison_fur"
+    }
+  ],
+  "results": [
+    {
+      "id": "alexsmobs:bison_fur_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ]
+}

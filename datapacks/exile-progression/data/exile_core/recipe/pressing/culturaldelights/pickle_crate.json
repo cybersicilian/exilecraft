@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    }
+  ],
+  "results": [
+    {
+      "id": "culturaldelights:pickle_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ]
+}

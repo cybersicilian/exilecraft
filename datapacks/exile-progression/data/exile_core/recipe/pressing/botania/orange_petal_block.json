@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "botania:orange_mystical_petal"
+    },
+    {
+      "item": "botania:orange_mystical_petal"
+    },
+    {
+      "item": "botania:orange_mystical_petal"
+    },
+    {
+      "item": "botania:orange_mystical_petal"
+    },
+    {
+      "item": "botania:orange_mystical_petal"
+    },
+    {
+      "item": "botania:orange_mystical_petal"
+    },
+    {
+      "item": "botania:orange_mystical_petal"
+    },
+    {
+      "item": "botania:orange_mystical_petal"
+    },
+    {
+      "item": "botania:orange_mystical_petal"
+    }
+  ],
+  "results": [
+    {
+      "id": "botania:orange_petal_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ]
+}

@@ -446,6 +446,46 @@
       "commands": [
         "exile scene list"
       ]
+    },
+    {
+      "node": "press_goods",
+      "act": 1,
+      "route": "core",
+      "boss": false,
+      "title": "Press goods into blocks: cold, wet and hot",
+      "after": "exile_frontier:tolling_ring/press",
+      "status": "built",
+      "issues": [],
+      "description": "No block of anything is crafted by hand. A Mechanical Press over a Basin packs nine (or four) into a block: crops, hides and coins cold; powders with a water line feeding the basin; ingots and raw ore over a lit blaze burner. docs/progression/pressing.md lists every block.",
+      "commands": [
+        "function exile_stage:act/1",
+        "give @s create:mechanical_press 1",
+        "give @s create:basin 1",
+        "give @s create:blaze_burner 1",
+        "give @s minecraft:water_bucket 1",
+        "give @s minecraft:wheat 9",
+        "give @s minecraft:redstone 9",
+        "give @s minecraft:iron_ingot 9"
+      ]
+    },
+    {
+      "node": "superheated_press",
+      "act": 4,
+      "route": "core",
+      "boss": false,
+      "title": "Superheat the press for gem and crystal blocks",
+      "after": "extra:press_goods",
+      "status": "built",
+      "issues": [],
+      "description": "Gem, crystal and magic blocks (diamond, emerald, quartz, fluix, zanite...) sinter only on a blaze burner fed a blaze cake.",
+      "commands": [
+        "function exile_stage:act/4",
+        "give @s create:mechanical_press 1",
+        "give @s create:basin 1",
+        "give @s create:blaze_burner 1",
+        "give @s create:blaze_cake 2",
+        "give @s minecraft:emerald 9"
+      ]
     }
   ],
   "gaps": [

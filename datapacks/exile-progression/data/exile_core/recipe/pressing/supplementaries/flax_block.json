@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    },
+    {
+      "item": "supplementaries:flax"
+    }
+  ],
+  "results": [
+    {
+      "id": "supplementaries:flax_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supplementaries"
+    }
+  ]
+}

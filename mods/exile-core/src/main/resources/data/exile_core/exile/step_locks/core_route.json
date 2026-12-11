@@ -1,0 +1,254 @@
+{
+ "_comment": "Written by tools/stages/build.py from tools/stages/spine.json; never edit. Exile Core StepLocks: an item here can't be placed, used or taken from a grid until the player has any advancement in needs.",
+ "locks": [
+  {
+   "key": "0/stump",
+   "step": "Act 0, core step 4: Cut a crafting stump",
+   "needs": [
+    "exile_core:landfall/edge"
+   ],
+   "items": [
+    "*:*crafting_stump*"
+   ]
+  },
+  {
+   "key": "0/leather",
+   "step": "Act 0, core step 13: Make leather",
+   "needs": [
+    "exile_core:landfall/hafted",
+    "exile_core:landfall/bound",
+    "exile_core:landfall/spear"
+   ],
+   "items": [
+    "twilightforest:*_drying_rack"
+   ]
+  },
+  {
+   "key": "0/charcoal",
+   "step": "Act 0, core step 16: Burn charcoal",
+   "needs": [
+    "exile_core:landfall/inlay"
+   ],
+   "items": [
+    "exile_core:charcoal_pit|exile_core:charcoal_pile"
+   ]
+  },
+  {
+   "key": "0/clay",
+   "step": "Act 0, core step 17: Fire clay in a pit kiln",
+   "needs": [
+    "exile_core:landfall/charcoal"
+   ],
+   "items": [
+    "exile_core:pit_kiln"
+   ]
+  },
+  {
+   "key": "0/wheel",
+   "step": "Act 0, core step 24: The Wheel Turns (signature)",
+   "needs": [
+    "exile_core:landfall/bellows"
+   ],
+   "items": [
+    "create:water_wheel|create:large_water_wheel",
+    "create:millstone"
+   ]
+  },
+  {
+   "key": "1/bloom",
+   "step": "Act 1, core step 3: First iron: a bloom or a blast furnace",
+   "needs": [
+    "exile_frontier:tolling_ring/fireclay"
+   ],
+   "items": [
+    "exile_core:blast_furnace"
+   ]
+  },
+  {
+   "key": "1/smeltery",
+   "step": "Act 1, core step 5: The Tinkers smeltery",
+   "needs": [
+    "exile_core:smithing/bloomery",
+    "exile_frontier:tolling_ring/blast"
+   ],
+   "items": [
+    "tconstruct:smeltery_controller"
+   ]
+  },
+  {
+   "key": "1/press",
+   "step": "Act 1, core step 9: Mechanical press",
+   "needs": [
+    "exile_frontier:tolling_ring/coke"
+   ],
+   "items": [
+    "create:mechanical_press"
+   ]
+  },
+  {
+   "key": "1/brass",
+   "step": "Act 1, core step 12: Brass (signature)",
+   "needs": [
+    "exile_frontier:tolling_ring/crushing"
+   ],
+   "items": [
+    "create:blaze_burner",
+    "create:mechanical_mixer"
+   ]
+  },
+  {
+   "key": "1/wire",
+   "step": "Act 1, core step 13: Copper wire",
+   "needs": [
+    "exile_frontier:tolling_ring/brass"
+   ],
+   "items": [
+    "createaddition:rolling_mill"
+   ]
+  },
+  {
+   "key": "1/fan",
+   "step": "Act 1, core step 15: Encased fan: wash and bulk-smelt",
+   "needs": [
+    "exile_frontier:tolling_ring/wire"
+   ],
+   "items": [
+    "create:encased_fan"
+   ]
+  },
+  {
+   "key": "2/cupel",
+   "step": "Act 2, core step 4: Refine silver on a cupel",
+   "needs": [
+    "exile_frontier:shards_and_steam/grey_metals"
+   ],
+   "items": [
+    "exile_core:cupel_hearth"
+   ]
+  },
+  {
+   "key": "2/steam",
+   "step": "Act 2, core step 7: Steam engine (signature)",
+   "needs": [
+    "exile_frontier:shards_and_steam/cupel"
+   ],
+   "items": [
+    "create:steam_engine"
+   ]
+  },
+  {
+   "key": "2/battery",
+   "step": "Act 2, core step 8: Kinetic battery",
+   "needs": [
+    "exile_frontier:shards_and_steam/steam"
+   ],
+   "items": [
+    "create_connected:kinetic_battery"
+   ]
+  },
+  {
+   "key": "3/overhead",
+   "step": "Act 3, core step 5: Power across the yard (signature)",
+   "needs": [
+    "exile_frontier:first_spark/wiring"
+   ],
+   "items": [
+    "createaddition:alternator",
+    "immersiveengineering:treated_post"
+   ]
+  },
+  {
+   "key": "3/generator",
+   "step": "Act 3, core step 6: Burn plant oil for power",
+   "needs": [
+    "exile_frontier:first_spark/overhead"
+   ],
+   "items": [
+    "createdieselgenerators:burner"
+   ]
+  },
+  {
+   "key": "3/computer",
+   "step": "Act 3, core step 11: A computer",
+   "needs": [
+    "exile_frontier:first_spark/diesel"
+   ],
+   "items": [
+    "computercraft:computer_normal",
+    "computercraft:monitor_normal"
+   ]
+  },
+  {
+   "key": "4/hv",
+   "step": "Act 4, core step 10: High voltage",
+   "needs": [
+    "exile_frontier:foundry_keeper/obsidian"
+   ],
+   "items": [
+    "light_bulb_addon_create_crafts_and__addions:pylon_foot",
+    "immersiveengineering:transformer",
+    "immersiveengineering:transformer|immersiveengineering:current_transformer"
+   ]
+  },
+  {
+   "key": "7/oil",
+   "step": "Act 7, core step 8: Crude oil and a refinery",
+   "needs": [
+    "exile_frontier:wither/current"
+   ],
+   "items": [
+    "oritech:refinery_block"
+   ]
+  },
+  {
+   "key": "7/engine",
+   "step": "Act 7, core step 9: Combustion",
+   "needs": [
+    "exile_frontier:wither/refinery"
+   ],
+   "items": [
+    "createdieselgenerators:diesel_engine|createdieselgenerators:large_diesel_engine"
+   ]
+  },
+  {
+   "key": "7/laser",
+   "step": "Act 7, core step 12: Power as light",
+   "needs": [
+    "exile_frontier:wither/diesel_engine"
+   ],
+   "items": [
+    "oritech:laser_arm_block"
+   ]
+  },
+  {
+   "key": "7/extruder",
+   "step": "Act 7, core step 16: Stone without end",
+   "needs": [
+    "exile_frontier:wither/processor"
+   ],
+   "items": [
+    "create_mechanical_extruder:mechanical_extruder|create_mechanical_extruder:mechanical_brass_extruder"
+   ]
+  },
+  {
+   "key": "8/drill",
+   "step": "Act 8, core step 15: Ore from the bedrock",
+   "needs": [
+    "exile_frontier:ender_dragon/reactor"
+   ],
+   "items": [
+    "oritech:deep_drill_block"
+   ]
+  },
+  {
+   "key": "9/radar",
+   "step": "Act 9, core step 13: Listen to the stars",
+   "needs": [
+    "exile_frontier:above_the_sky/titanium_alloy"
+   ],
+   "items": [
+    "celestech:star_radar"
+   ]
+  }
+ ]
+}

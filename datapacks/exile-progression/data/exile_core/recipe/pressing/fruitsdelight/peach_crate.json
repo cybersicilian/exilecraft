@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:peach"
+    },
+    {
+      "item": "fruitsdelight:peach"
+    },
+    {
+      "item": "fruitsdelight:peach"
+    },
+    {
+      "item": "fruitsdelight:peach"
+    },
+    {
+      "item": "fruitsdelight:peach"
+    },
+    {
+      "item": "fruitsdelight:peach"
+    },
+    {
+      "item": "fruitsdelight:peach"
+    },
+    {
+      "item": "fruitsdelight:peach"
+    },
+    {
+      "item": "fruitsdelight:peach"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:peach_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

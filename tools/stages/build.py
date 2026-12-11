@@ -179,6 +179,45 @@ def route_of(t, n, boss):
     return "core" if n.get("required", True) else "alternate"
 
 
+LOCKS = os.path.join(ROOT, "mods", "exile-core", "src", "main", "resources", "data", "exile_core", "exile", "step_locks",
+                     "core_route.json")
+
+
+TECH = {"make", "power"}
+
+
+def core_route_locks(tabs, spine):
+    """One lock per core step: the blocks its ways have you place stay held until any way of the step before is earned.
+
+    Only the tech chain locks (steps with a make or power way): food, home and travel steps stay advice, so the survival
+    basics never wall. A block that an earlier core step already asks for is never held (that would wall the route), and a step whose
+    ways are all new content holds nothing and passes its needs on to the next. "lock": false on a spine step opts out."""
+    nodes = {f"{t['tab']}/{nid}": (t, n) for t in tabs for nid, n in t["nodes"].items()}
+    seen, needs, out = set(), [], []
+    for a in sorted(spine, key=int):
+        needs = []   # an act's opening is gated by its root (the boss before); locks chain within the act
+        for i, st in enumerate(spine[a]):
+            refs = [nodes[w["ref"]] for w in st["ways"] if w.get("ref") in nodes]
+            tech = st.get("lock", True) and any(n.get("pillar") in TECH for t, n in refs)
+            placed = []
+            for t, n in refs:
+                for c in n.get("criteria", []):
+                    m = c.get("match")
+                    if tech and isinstance(m, str) and not m.startswith("#") and c.get("trigger") == "place" \
+                            and m not in seen and m not in placed:
+                        placed.append(m)
+            if placed and needs:
+                out.append({"key": f"{a}/{st['id']}", "step": f"Act {a}, core step {i + 1}: {st['title']}" if int(a) < 11
+                            else f"The end: {st['title']}", "needs": list(needs), "items": placed})
+            for t, n in refs:
+                for c in n.get("criteria", []):
+                    if isinstance(c.get("match"), str):
+                        seen.add(c["match"])
+            if refs and tech:
+                needs = [qual(t, nid) for t, n in refs for nid, nn in t["nodes"].items() if nn is n]
+    return out
+
+
 def build():
     tabs = load_tabs()
     extras = json.load(open(os.path.join(HERE, "extras.json"), encoding="utf-8"))
@@ -231,6 +270,26 @@ def build():
             "\n".join([f"# {x['title']} (extra, act {x['act']})"] + x["commands"]) + "\n"
     files[os.path.join(PACK, "pack.mcmeta")] = json.dumps(
         {"pack": {"pack_format": 48, "description": "Exilecraft test stages (tools/stages; test worlds only)"}}, indent=2) + "\n"
+    # the core route: one linear spine per act, each step with the ways to do it (spine.json)
+    spine = json.load(open(os.path.join(HERE, "spine.json"), encoding="utf-8"))
+    known = {f"{s['tab']}/{s['node']}" for s in graph["steps"]} | {"extra/" + x["node"] for x in extras["steps"]}
+    bad = [f"act {a} {st['id']}: {w['ref']}" for a, sts in spine["acts"].items() for st in sts
+           for w in st["ways"] if "ref" in w and w["ref"] not in known]
+    if bad:
+        sys.exit("spine.json names steps that don't exist:\n  " + "\n  ".join(bad))
+    graph["spine"] = spine["acts"]
+    locks = core_route_locks(tabs, spine["acts"])
+    files[LOCKS] = json.dumps({"_comment": "Written by tools/stages/build.py from tools/stages/spine.json; never edit. "
+                               "Exile Core StepLocks: an item here can't be placed, used or taken from a grid until "
+                               "the player has any advancement in needs.", "locks": locks}, indent=1, ensure_ascii=False) + "\n"
+    by_step = {l["key"]: l for l in locks}
+    for a_, sts in spine["acts"].items():
+        for st in sts:
+            l = by_step.get(f"{a_}/{st['id']}")
+            if l:
+                st["locks"] = l["items"]
+    for l in locks:
+        del l["key"]
     graph_text = json.dumps(graph, indent=1, ensure_ascii=False)
     files[os.path.join(OUT, "graph.json")] = graph_text + "\n"
     page = open(os.path.join(HERE, "flowchart.html"), encoding="utf-8").read()

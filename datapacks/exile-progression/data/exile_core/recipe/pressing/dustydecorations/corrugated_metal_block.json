@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    },
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    },
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    },
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    },
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    },
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    },
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    },
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    },
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "dustydecorations:corrugated_metal_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "dustydecorations"
+    }
+  ]
+}

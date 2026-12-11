@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:lemon"
+    },
+    {
+      "item": "fruitsdelight:lemon"
+    },
+    {
+      "item": "fruitsdelight:lemon"
+    },
+    {
+      "item": "fruitsdelight:lemon"
+    },
+    {
+      "item": "fruitsdelight:lemon"
+    },
+    {
+      "item": "fruitsdelight:lemon"
+    },
+    {
+      "item": "fruitsdelight:lemon"
+    },
+    {
+      "item": "fruitsdelight:lemon"
+    },
+    {
+      "item": "fruitsdelight:lemon"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:lemon_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "garnished:ethereal_compound"
+    },
+    {
+      "item": "garnished:ethereal_compound"
+    },
+    {
+      "item": "garnished:ethereal_compound"
+    },
+    {
+      "item": "garnished:ethereal_compound"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "garnished:ethereal_compound_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "garnished"
+    }
+  ]
+}

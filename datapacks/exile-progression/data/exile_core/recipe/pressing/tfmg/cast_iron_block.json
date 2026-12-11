@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:cast_iron_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ]
+}

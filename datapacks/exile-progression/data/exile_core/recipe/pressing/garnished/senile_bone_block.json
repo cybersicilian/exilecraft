@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "garnished:senile_spread"
+    },
+    {
+      "item": "garnished:senile_spread"
+    },
+    {
+      "item": "garnished:senile_spread"
+    },
+    {
+      "item": "garnished:senile_spread"
+    },
+    {
+      "item": "garnished:senile_spread"
+    },
+    {
+      "item": "garnished:senile_spread"
+    },
+    {
+      "item": "garnished:senile_spread"
+    },
+    {
+      "item": "garnished:senile_spread"
+    },
+    {
+      "item": "garnished:senile_spread"
+    }
+  ],
+  "results": [
+    {
+      "id": "garnished:senile_bone_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "garnished"
+    }
+  ]
+}

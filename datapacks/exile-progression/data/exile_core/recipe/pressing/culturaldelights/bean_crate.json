@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:bean_pod"
+    }
+  ],
+  "results": [
+    {
+      "id": "culturaldelights:bean_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ]
+}

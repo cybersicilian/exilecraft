@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    },
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    },
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    },
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    },
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    },
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    },
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    },
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    },
+    {
+      "item": "crabbersdelight:raw_frog_leg"
+    }
+  ],
+  "results": [
+    {
+      "id": "crabbersdelight:frog_leg_barrel"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    }
+  ]
+}

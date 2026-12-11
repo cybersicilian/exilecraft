@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    {
+      "item": "createbigcannons:nethersteel_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "createbigcannons:nethersteel_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ]
+}

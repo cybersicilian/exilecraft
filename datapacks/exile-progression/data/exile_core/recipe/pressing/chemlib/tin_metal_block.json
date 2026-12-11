@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "chemlib:tin_ingot"
+    },
+    {
+      "item": "chemlib:tin_ingot"
+    },
+    {
+      "item": "chemlib:tin_ingot"
+    },
+    {
+      "item": "chemlib:tin_ingot"
+    },
+    {
+      "item": "chemlib:tin_ingot"
+    },
+    {
+      "item": "chemlib:tin_ingot"
+    },
+    {
+      "item": "chemlib:tin_ingot"
+    },
+    {
+      "item": "chemlib:tin_ingot"
+    },
+    {
+      "item": "chemlib:tin_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:tin_metal_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ]
+}

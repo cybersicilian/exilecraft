@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:bayberry"
+    },
+    {
+      "item": "fruitsdelight:bayberry"
+    },
+    {
+      "item": "fruitsdelight:bayberry"
+    },
+    {
+      "item": "fruitsdelight:bayberry"
+    },
+    {
+      "item": "fruitsdelight:bayberry"
+    },
+    {
+      "item": "fruitsdelight:bayberry"
+    },
+    {
+      "item": "fruitsdelight:bayberry"
+    },
+    {
+      "item": "fruitsdelight:bayberry"
+    },
+    {
+      "item": "fruitsdelight:bayberry"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:bayberry_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

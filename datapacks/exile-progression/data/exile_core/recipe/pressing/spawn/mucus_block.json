@@ -1,0 +1,48 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "item": "spawn:mucus"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "spawn:mucus_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spawn"
+    }
+  ]
+}

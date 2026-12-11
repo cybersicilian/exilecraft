@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "expandeddelight:asparagus"
+    },
+    {
+      "item": "expandeddelight:asparagus"
+    },
+    {
+      "item": "expandeddelight:asparagus"
+    },
+    {
+      "item": "expandeddelight:asparagus"
+    },
+    {
+      "item": "expandeddelight:asparagus"
+    },
+    {
+      "item": "expandeddelight:asparagus"
+    },
+    {
+      "item": "expandeddelight:asparagus"
+    },
+    {
+      "item": "expandeddelight:asparagus"
+    },
+    {
+      "item": "expandeddelight:asparagus"
+    }
+  ],
+  "results": [
+    {
+      "id": "expandeddelight:asparagus_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "expandeddelight"
+    }
+  ]
+}
