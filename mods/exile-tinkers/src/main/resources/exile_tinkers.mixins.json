@@ -10,6 +10,7 @@
     "IronsModifierMenuMixin",
     "AlloyingModuleMixin",
     "FuelUpgradesMixin",
+    "FuelCoilsMixin",
     "HeaterUpgradesMixin",
     "FurLinedFreezeMixin",
     "ImmovablePushMixin",

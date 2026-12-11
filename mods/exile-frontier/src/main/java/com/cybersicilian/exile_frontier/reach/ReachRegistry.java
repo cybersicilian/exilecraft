@@ -24,6 +24,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class ReachRegistry {
     public static final DeferredHolder<Block, Block> PRISMIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("prismium_ore"));
+    public static final DeferredHolder<Block, Block> PYRRHIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("pyrrhium_ore"));
     public static final DeferredHolder<Item, Item> RAW_PRISMIUM = DeferredHolder.create(Registries.ITEM, id("raw_prismium"));
     public static final DeferredHolder<Item, Item> PRISMIUM_INGOT = DeferredHolder.create(Registries.ITEM, id("prismium_ingot"));
     public static final DeferredHolder<Item, Item> STARLIT_LENS = DeferredHolder.create(Registries.ITEM, id("starlit_lens"));
@@ -47,6 +48,9 @@ public final class ReachRegistry {
             h.register(id("prismium_ore"), new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ).strength(5.0F, 9.0F).requiresCorrectToolForDrops()
                     .sound(SoundType.AMETHYST).lightLevel(s -> 3)));
+            h.register(id("pyrrhium_ore"), new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE).strength(5.0F, 9.0F).requiresCorrectToolForDrops()
+                    .sound(SoundType.BASALT).lightLevel(s -> 7)));
             for (Reach r : Reach.values()) {
                 h.register(id(r.id + "_rift"), new RiftBlock(BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3_600_000.0F).noLootTable().noCollission()
@@ -56,6 +60,7 @@ public final class ReachRegistry {
         });
         e.register(Registries.ITEM, h -> {
             h.register(id("prismium_ore"), new BlockItem(PRISMIUM_ORE.get(), new Item.Properties()));
+            h.register(id("pyrrhium_ore"), new BlockItem(PYRRHIUM_ORE.get(), new Item.Properties().fireResistant()));
             h.register(id("raw_prismium"), new Item(new Item.Properties()));
             h.register(id("prismium_ingot"), new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
             h.register(id("starlit_lens"), new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));

@@ -10,7 +10,17 @@
     "ambient_sound": "minecraft:ambient.nether_wastes.loop"
   },
   "carvers": {},
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "exile_frontier:pyrrhium_ore"
+    ]
+  ],
   "spawners": {},
   "spawn_costs": {}
 }
