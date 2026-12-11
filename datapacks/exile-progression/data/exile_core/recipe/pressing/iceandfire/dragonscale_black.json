@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "iceandfire:dragonscales_black"
+    },
+    {
+      "item": "iceandfire:dragonscales_black"
+    },
+    {
+      "item": "iceandfire:dragonscales_black"
+    },
+    {
+      "item": "iceandfire:dragonscales_black"
+    },
+    {
+      "item": "iceandfire:dragonscales_black"
+    },
+    {
+      "item": "iceandfire:dragonscales_black"
+    },
+    {
+      "item": "iceandfire:dragonscales_black"
+    },
+    {
+      "item": "iceandfire:dragonscales_black"
+    },
+    {
+      "item": "iceandfire:dragonscales_black"
+    }
+  ],
+  "results": [
+    {
+      "id": "iceandfire:dragonscale_black"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ]
+}

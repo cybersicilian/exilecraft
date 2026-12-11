@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "undergarden:regalium_block"
+    }
+  ],
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ]
+}

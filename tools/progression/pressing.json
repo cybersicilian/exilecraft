@@ -1,0 +1,59 @@
+{
+  "_comment": "Pressing goods (Ian, 2026-12-11): every compressed block is made by a Mechanical Press over a Basin (create:compacting), never in a 3x3 grid. tools/progression/pressing.py reads this file. 'tiers' is checked in order against the input's path (the part after the colon) (regex, first match wins; 'cold' is the fallback). 'not_goods' are uniform grids that are not packed goods (decor, leaves, ammunition): their recipes stay. 'tier_of' pins a block's tier by hand. Edit here, then rerun pressing.py.",
+  "tiers": [
+    {
+      "tier": "cold",
+      "why": "fuel: the burner is made from a coal block, so coal can't need a burner",
+      "match": "(^|[/:_])(coal|charcoal|coal_coke|coke)$|_coal$"
+    },
+    {
+      "tier": "superheated",
+      "why": "gems, crystals and magic stock sinter only on a blaze cake",
+      "match": "gem|diamond|emerald|quartz|crystal|amethyst|lapis|dragonstone|source|fluix|zanite|jade|regalium|utherium|ambrosium|fluxite|prosperity_shard|experience|straddlite|enderitium|magic_emerald|celestial"
+    },
+    {
+      "tier": "hot",
+      "why": "metal is hot-pressed on a lit blaze burner",
+      "match": "ingot|^raw_(?!frog)|/raw_|raw_materials|_metal|steel|bronze|brass|silicon|plastic|graphite|rogdorium|slag|blaze_rod|andesite_alloy"
+    },
+    {
+      "tier": "wet",
+      "why": "powders hold together only with water in the basin as a binder",
+      "match": "dust|meal|salt|sugar$|gunpowder|redstone|flour|powder|glowstone|soap|mulch|compound|essence|(^|_)goo(_|$)|mucus|slime|gel|biomass"
+    }
+  ],
+  "wet_binder_mb": 100,
+  "not_goods": [
+    "dndecor:*_lamp",
+    "autumnity:*maple_leaves",
+    "superbwarfare:medium_aerial_bomb",
+    "farmersdelight:safety_net",
+    "dustydecorations:carved_beetroot",
+    "minecraft:pumpkin",
+    "spawn:big_sea_pickle",
+    "spawn:big_snail_shell",
+    "goety:void_major_spread",
+    "goety:end_limestone",
+    "goety:forbidden_fragment",
+    "minecraft:moss_block",
+    "create_confectionery:*_bricks",
+    "exile_core:basket",
+    "brewery:barrel_main",
+    "framedblocks:*",
+    "minecraft:quartz_block",
+    "dustydecorations:burlap_block"
+  ],
+  "tier_of": {
+    "farmers_spell:amethyst_beetroot_crate": "cold",
+    "ars_nouveau:sourceberry_sack": "cold",
+    "iceandfire:dragonscale_amethyst": "cold",
+    "iceandfire:dragonscale_bronze": "cold",
+    "iceandfire:sea_serpent_scale_block_bronze": "cold",
+    "ars_nouveau:source_gem_block": "hot",
+    "minecraft:lapis_block": "wet"
+  },
+  "_tier_of_why": {
+    "ars_nouveau:source_gem_block": "Ars uses the block at Act 3 (redstone relay), before blaze cakes",
+    "minecraft:lapis_block": "lapis is a soft pigment stone used at Act 3: a powder, bound wet"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "crabbersdelight:coconut"
+    },
+    {
+      "item": "crabbersdelight:coconut"
+    },
+    {
+      "item": "crabbersdelight:coconut"
+    },
+    {
+      "item": "crabbersdelight:coconut"
+    },
+    {
+      "item": "crabbersdelight:coconut"
+    },
+    {
+      "item": "crabbersdelight:coconut"
+    },
+    {
+      "item": "crabbersdelight:coconut"
+    },
+    {
+      "item": "crabbersdelight:coconut"
+    },
+    {
+      "item": "crabbersdelight:coconut"
+    }
+  ],
+  "results": [
+    {
+      "id": "crabbersdelight:coconut_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    }
+  ]
+}

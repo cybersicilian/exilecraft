@@ -1,0 +1,48 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "item": "eternalnether:withered_bone_meal"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "eternalnether:withered_bone_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "eternalnether"
+    }
+  ]
+}

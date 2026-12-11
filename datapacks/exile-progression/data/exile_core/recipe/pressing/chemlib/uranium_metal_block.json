@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "chemlib:uranium_ingot"
+    },
+    {
+      "item": "chemlib:uranium_ingot"
+    },
+    {
+      "item": "chemlib:uranium_ingot"
+    },
+    {
+      "item": "chemlib:uranium_ingot"
+    },
+    {
+      "item": "chemlib:uranium_ingot"
+    },
+    {
+      "item": "chemlib:uranium_ingot"
+    },
+    {
+      "item": "chemlib:uranium_ingot"
+    },
+    {
+      "item": "chemlib:uranium_ingot"
+    },
+    {
+      "item": "chemlib:uranium_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:uranium_metal_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ]
+}

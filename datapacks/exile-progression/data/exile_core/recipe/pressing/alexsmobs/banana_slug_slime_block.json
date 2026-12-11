@@ -1,0 +1,48 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "item": "alexsmobs:banana_slug_slime"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "alexsmobs:banana_slug_slime_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ]
+}

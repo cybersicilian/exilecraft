@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "chemlib:nickel_ingot"
+    },
+    {
+      "item": "chemlib:nickel_ingot"
+    },
+    {
+      "item": "chemlib:nickel_ingot"
+    },
+    {
+      "item": "chemlib:nickel_ingot"
+    },
+    {
+      "item": "chemlib:nickel_ingot"
+    },
+    {
+      "item": "chemlib:nickel_ingot"
+    },
+    {
+      "item": "chemlib:nickel_ingot"
+    },
+    {
+      "item": "chemlib:nickel_ingot"
+    },
+    {
+      "item": "chemlib:nickel_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:nickel_metal_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ]
+}

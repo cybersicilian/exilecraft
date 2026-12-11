@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "expandeddelight:cranberries"
+    },
+    {
+      "item": "expandeddelight:cranberries"
+    },
+    {
+      "item": "expandeddelight:cranberries"
+    },
+    {
+      "item": "expandeddelight:cranberries"
+    },
+    {
+      "item": "expandeddelight:cranberries"
+    },
+    {
+      "item": "expandeddelight:cranberries"
+    },
+    {
+      "item": "expandeddelight:cranberries"
+    },
+    {
+      "item": "expandeddelight:cranberries"
+    },
+    {
+      "item": "expandeddelight:cranberries"
+    }
+  ],
+  "results": [
+    {
+      "id": "expandeddelight:cranberry_bag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "expandeddelight"
+    }
+  ]
+}

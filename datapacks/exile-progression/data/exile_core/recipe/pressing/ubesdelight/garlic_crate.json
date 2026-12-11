@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "ubesdelight:garlic"
+    },
+    {
+      "item": "ubesdelight:garlic"
+    },
+    {
+      "item": "ubesdelight:garlic"
+    },
+    {
+      "item": "ubesdelight:garlic"
+    },
+    {
+      "item": "ubesdelight:garlic"
+    },
+    {
+      "item": "ubesdelight:garlic"
+    },
+    {
+      "item": "ubesdelight:garlic"
+    },
+    {
+      "item": "ubesdelight:garlic"
+    },
+    {
+      "item": "ubesdelight:garlic"
+    }
+  ],
+  "results": [
+    {
+      "id": "ubesdelight:garlic_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ubesdelight"
+    }
+  ]
+}

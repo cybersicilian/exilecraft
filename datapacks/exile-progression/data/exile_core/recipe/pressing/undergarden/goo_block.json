@@ -1,0 +1,48 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "item": "undergarden:goo_ball"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "undergarden:goo_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ]
+}

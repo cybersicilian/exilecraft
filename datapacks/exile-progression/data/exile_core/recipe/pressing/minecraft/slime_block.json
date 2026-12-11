@@ -1,0 +1,37 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "aether:swet_balls"
+    },
+    {
+      "tag": "aether:swet_balls"
+    },
+    {
+      "tag": "aether:swet_balls"
+    },
+    {
+      "tag": "aether:swet_balls"
+    },
+    {
+      "tag": "aether:swet_balls"
+    },
+    {
+      "tag": "aether:swet_balls"
+    },
+    {
+      "tag": "aether:swet_balls"
+    },
+    {
+      "tag": "aether:swet_balls"
+    },
+    {
+      "tag": "aether:swet_balls"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:slime_block"
+    }
+  ]
+}

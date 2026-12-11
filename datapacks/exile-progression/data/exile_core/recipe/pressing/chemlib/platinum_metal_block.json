@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "chemlib:platinum_ingot"
+    },
+    {
+      "item": "chemlib:platinum_ingot"
+    },
+    {
+      "item": "chemlib:platinum_ingot"
+    },
+    {
+      "item": "chemlib:platinum_ingot"
+    },
+    {
+      "item": "chemlib:platinum_ingot"
+    },
+    {
+      "item": "chemlib:platinum_ingot"
+    },
+    {
+      "item": "chemlib:platinum_ingot"
+    },
+    {
+      "item": "chemlib:platinum_ingot"
+    },
+    {
+      "item": "chemlib:platinum_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:platinum_metal_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ]
+}

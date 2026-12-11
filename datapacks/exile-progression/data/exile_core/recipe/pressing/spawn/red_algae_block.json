@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "spawn:red_algae"
+    },
+    {
+      "item": "spawn:red_algae"
+    },
+    {
+      "item": "spawn:red_algae"
+    },
+    {
+      "item": "spawn:red_algae"
+    },
+    {
+      "item": "spawn:red_algae"
+    },
+    {
+      "item": "spawn:red_algae"
+    },
+    {
+      "item": "spawn:red_algae"
+    },
+    {
+      "item": "spawn:red_algae"
+    },
+    {
+      "item": "spawn:red_algae"
+    }
+  ],
+  "results": [
+    {
+      "id": "spawn:red_algae_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spawn"
+    }
+  ]
+}

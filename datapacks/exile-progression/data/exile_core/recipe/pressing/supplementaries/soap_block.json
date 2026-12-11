@@ -1,0 +1,48 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "item": "supplementaries:soap"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "supplementaries:soap_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supplementaries"
+    }
+  ]
+}

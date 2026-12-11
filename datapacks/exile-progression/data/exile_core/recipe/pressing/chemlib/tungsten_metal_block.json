@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    },
+    {
+      "item": "chemlib:tungsten_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:tungsten_metal_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ]
+}

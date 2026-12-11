@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "tfmg:coal_coke"
+    },
+    {
+      "item": "tfmg:coal_coke"
+    },
+    {
+      "item": "tfmg:coal_coke"
+    },
+    {
+      "item": "tfmg:coal_coke"
+    },
+    {
+      "item": "tfmg:coal_coke"
+    },
+    {
+      "item": "tfmg:coal_coke"
+    },
+    {
+      "item": "tfmg:coal_coke"
+    },
+    {
+      "item": "tfmg:coal_coke"
+    },
+    {
+      "item": "tfmg:coal_coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:coal_coke_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ]
+}

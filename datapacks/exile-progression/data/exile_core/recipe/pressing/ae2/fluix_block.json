@@ -1,0 +1,29 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "ae2:fluix_crystal"
+    },
+    {
+      "item": "ae2:fluix_crystal"
+    },
+    {
+      "item": "ae2:fluix_crystal"
+    },
+    {
+      "item": "ae2:fluix_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "ae2:fluix_block"
+    }
+  ],
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

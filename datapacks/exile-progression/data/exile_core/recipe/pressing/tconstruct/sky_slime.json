@@ -1,0 +1,48 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "tag": "c:slimeball/sky"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "tconstruct:sky_slime"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ]
+}

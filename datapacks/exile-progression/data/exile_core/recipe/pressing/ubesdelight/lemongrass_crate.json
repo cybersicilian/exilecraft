@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "ubesdelight:lemongrass"
+    },
+    {
+      "item": "ubesdelight:lemongrass"
+    },
+    {
+      "item": "ubesdelight:lemongrass"
+    },
+    {
+      "item": "ubesdelight:lemongrass"
+    },
+    {
+      "item": "ubesdelight:lemongrass"
+    },
+    {
+      "item": "ubesdelight:lemongrass"
+    },
+    {
+      "item": "ubesdelight:lemongrass"
+    },
+    {
+      "item": "ubesdelight:lemongrass"
+    },
+    {
+      "item": "ubesdelight:lemongrass"
+    }
+  ],
+  "results": [
+    {
+      "id": "ubesdelight:lemongrass_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ubesdelight"
+    }
+  ]
+}

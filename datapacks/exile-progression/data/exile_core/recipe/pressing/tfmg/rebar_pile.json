@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "tfmg:rebar"
+    },
+    {
+      "item": "tfmg:rebar"
+    },
+    {
+      "item": "tfmg:rebar"
+    },
+    {
+      "item": "tfmg:rebar"
+    },
+    {
+      "item": "tfmg:rebar"
+    },
+    {
+      "item": "tfmg:rebar"
+    },
+    {
+      "item": "tfmg:rebar"
+    },
+    {
+      "item": "tfmg:rebar"
+    },
+    {
+      "item": "tfmg:rebar"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:rebar_pile"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ]
+}

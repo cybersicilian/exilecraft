@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "goety:jade"
+    },
+    {
+      "item": "goety:jade"
+    },
+    {
+      "item": "goety:jade"
+    },
+    {
+      "item": "goety:jade"
+    },
+    {
+      "item": "goety:jade"
+    },
+    {
+      "item": "goety:jade"
+    },
+    {
+      "item": "goety:jade"
+    },
+    {
+      "item": "goety:jade"
+    },
+    {
+      "item": "goety:jade"
+    }
+  ],
+  "results": [
+    {
+      "id": "goety:jade_block"
+    }
+  ],
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ]
+}

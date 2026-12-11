@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    },
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    },
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    },
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    },
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    },
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    },
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    },
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    },
+    {
+      "item": "iceandfire:dragonscales_bronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "iceandfire:dragonscale_bronze"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ]
+}

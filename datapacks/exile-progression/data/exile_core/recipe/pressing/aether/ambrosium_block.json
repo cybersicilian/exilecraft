@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "aether:ambrosium_shard"
+    },
+    {
+      "item": "aether:ambrosium_shard"
+    },
+    {
+      "item": "aether:ambrosium_shard"
+    },
+    {
+      "item": "aether:ambrosium_shard"
+    },
+    {
+      "item": "aether:ambrosium_shard"
+    },
+    {
+      "item": "aether:ambrosium_shard"
+    },
+    {
+      "item": "aether:ambrosium_shard"
+    },
+    {
+      "item": "aether:ambrosium_shard"
+    },
+    {
+      "item": "aether:ambrosium_shard"
+    }
+  ],
+  "results": [
+    {
+      "id": "aether:ambrosium_block"
+    }
+  ],
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ]
+}

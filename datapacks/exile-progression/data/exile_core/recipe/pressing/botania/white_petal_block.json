@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "botania:white_mystical_petal"
+    },
+    {
+      "item": "botania:white_mystical_petal"
+    },
+    {
+      "item": "botania:white_mystical_petal"
+    },
+    {
+      "item": "botania:white_mystical_petal"
+    },
+    {
+      "item": "botania:white_mystical_petal"
+    },
+    {
+      "item": "botania:white_mystical_petal"
+    },
+    {
+      "item": "botania:white_mystical_petal"
+    },
+    {
+      "item": "botania:white_mystical_petal"
+    },
+    {
+      "item": "botania:white_mystical_petal"
+    }
+  ],
+  "results": [
+    {
+      "id": "botania:white_petal_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ]
+}

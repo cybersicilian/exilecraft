@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    }
+  ],
+  "results": [
+    {
+      "id": "culturaldelights:eggplant_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ]
+}

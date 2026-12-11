@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "farm_and_charm:oat"
+    },
+    {
+      "item": "farm_and_charm:oat"
+    },
+    {
+      "item": "farm_and_charm:oat"
+    },
+    {
+      "item": "farm_and_charm:oat"
+    },
+    {
+      "item": "farm_and_charm:oat"
+    },
+    {
+      "item": "farm_and_charm:oat"
+    },
+    {
+      "item": "farm_and_charm:oat"
+    },
+    {
+      "item": "farm_and_charm:oat"
+    },
+    {
+      "item": "farm_and_charm:oat"
+    }
+  ],
+  "results": [
+    {
+      "id": "farm_and_charm:oat_ball"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farm_and_charm"
+    }
+  ]
+}

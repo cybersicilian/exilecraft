@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "undergarden:raw_froststeel"
+    },
+    {
+      "item": "undergarden:raw_froststeel"
+    },
+    {
+      "item": "undergarden:raw_froststeel"
+    },
+    {
+      "item": "undergarden:raw_froststeel"
+    },
+    {
+      "item": "undergarden:raw_froststeel"
+    },
+    {
+      "item": "undergarden:raw_froststeel"
+    },
+    {
+      "item": "undergarden:raw_froststeel"
+    },
+    {
+      "item": "undergarden:raw_froststeel"
+    },
+    {
+      "item": "undergarden:raw_froststeel"
+    }
+  ],
+  "results": [
+    {
+      "id": "undergarden:raw_froststeel_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ]
+}

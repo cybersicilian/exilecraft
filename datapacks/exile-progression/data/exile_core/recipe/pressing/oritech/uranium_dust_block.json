@@ -1,0 +1,48 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "oritech:uranium_dust_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "farmers_spell:decrepit_scrap"
+    },
+    {
+      "item": "farmers_spell:decrepit_scrap"
+    },
+    {
+      "item": "farmers_spell:decrepit_scrap"
+    },
+    {
+      "item": "farmers_spell:decrepit_scrap"
+    }
+  ],
+  "results": [
+    {
+      "id": "farmers_spell:ember_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmers_spell"
+    }
+  ]
+}

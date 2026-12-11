@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:lychee"
+    },
+    {
+      "item": "fruitsdelight:lychee"
+    },
+    {
+      "item": "fruitsdelight:lychee"
+    },
+    {
+      "item": "fruitsdelight:lychee"
+    },
+    {
+      "item": "fruitsdelight:lychee"
+    },
+    {
+      "item": "fruitsdelight:lychee"
+    },
+    {
+      "item": "fruitsdelight:lychee"
+    },
+    {
+      "item": "fruitsdelight:lychee"
+    },
+    {
+      "item": "fruitsdelight:lychee"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:lychee_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

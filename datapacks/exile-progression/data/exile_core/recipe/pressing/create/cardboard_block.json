@@ -1,0 +1,28 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:cardboard_block"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

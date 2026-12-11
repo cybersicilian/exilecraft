@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:pear"
+    },
+    {
+      "item": "fruitsdelight:pear"
+    },
+    {
+      "item": "fruitsdelight:pear"
+    },
+    {
+      "item": "fruitsdelight:pear"
+    },
+    {
+      "item": "fruitsdelight:pear"
+    },
+    {
+      "item": "fruitsdelight:pear"
+    },
+    {
+      "item": "fruitsdelight:pear"
+    },
+    {
+      "item": "fruitsdelight:pear"
+    },
+    {
+      "item": "fruitsdelight:pear"
+    }
+  ],
+  "results": [
+    {
+      "id": "fruitsdelight:pear_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fruitsdelight"
+    }
+  ]
+}

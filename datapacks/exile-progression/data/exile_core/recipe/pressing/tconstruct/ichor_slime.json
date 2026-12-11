@@ -1,0 +1,48 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "tconstruct:ichor_slime"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ]
+}

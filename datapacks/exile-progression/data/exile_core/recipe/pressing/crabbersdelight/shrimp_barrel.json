@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "crabbersdelight:shrimp"
+    },
+    {
+      "item": "crabbersdelight:shrimp"
+    },
+    {
+      "item": "crabbersdelight:shrimp"
+    },
+    {
+      "item": "crabbersdelight:shrimp"
+    },
+    {
+      "item": "crabbersdelight:shrimp"
+    },
+    {
+      "item": "crabbersdelight:shrimp"
+    },
+    {
+      "item": "crabbersdelight:shrimp"
+    },
+    {
+      "item": "crabbersdelight:shrimp"
+    },
+    {
+      "item": "crabbersdelight:shrimp"
+    }
+  ],
+  "results": [
+    {
+      "id": "crabbersdelight:shrimp_barrel"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crabbersdelight"
+    }
+  ]
+}

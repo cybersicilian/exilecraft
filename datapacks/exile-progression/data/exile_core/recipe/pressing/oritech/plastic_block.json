@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:plates/plastic"
+    }
+  ],
+  "results": [
+    {
+      "id": "oritech:plastic_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

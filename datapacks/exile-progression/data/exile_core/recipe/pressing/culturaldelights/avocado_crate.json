@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    }
+  ],
+  "results": [
+    {
+      "id": "culturaldelights:avocado_crate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ]
+}

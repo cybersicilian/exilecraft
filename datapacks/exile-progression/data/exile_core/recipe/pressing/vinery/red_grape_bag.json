@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "vinery:red_grape"
+    },
+    {
+      "item": "vinery:red_grape"
+    },
+    {
+      "item": "vinery:red_grape"
+    },
+    {
+      "item": "vinery:red_grape"
+    },
+    {
+      "item": "vinery:red_grape"
+    },
+    {
+      "item": "vinery:red_grape"
+    },
+    {
+      "item": "vinery:red_grape"
+    },
+    {
+      "item": "vinery:red_grape"
+    },
+    {
+      "item": "vinery:red_grape"
+    }
+  ],
+  "results": [
+    {
+      "id": "vinery:red_grape_bag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vinery"
+    }
+  ]
+}
