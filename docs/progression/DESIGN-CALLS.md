@@ -12758,3 +12758,16 @@ Defaults under README rule 10; Ian can overrule any.
   A rebuild would leave a second grave kind with nothing of its own to say, so the set is switched off: frequency 0
   through `tools/worldgen/structure_spread.py` `SWITCHED_OFF`, ledger row cut. Nothing is lost: the butterfly sherd
   still comes from the Lepidopterist's gift, and bottled butterflies are caught and bottled by hand.
+
+## Implant frame slots (#2968, 2026-12-11, HUD lane default)
+
+The records lean one way: Ian's 29 Nov call put every accessory in one generic pool, and his 30 Nov "only these" list
+gives players no slot kinds beyond it. So the frame cannot add a ring, belt or charm slot (options a and b) or a slot
+kind of its own (option c).
+
+1. **The fitted frame adds two accessory pool slots** (`Accessories.FRAME_POOL`), never past the pool's six; a
+   Mantlefolk body, already at six, gains none. Two, as every option on the issue offered two. The frame is fitted once
+   and kept through death, so the slots are too; nothing takes the frame off today, and if a way comes the slots go
+   with it (`Implants.framePool` sets them from the frame flag). Declined: cutting the frame's slot verb (option d).
+   Ian can overrule on #2968; only the constant, or the call in `Implants.framePool`, changes.
+
