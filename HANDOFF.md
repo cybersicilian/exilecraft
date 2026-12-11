@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-11 12:45 MST, by me: Reviewed existing collier and bookbinder implementation (#1526) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-11 14:13 MST, by antigravity: Distant Horizons missing-chunks fix (`SURFACE_THEN_CHUNKS` + `FEATURES` in `DistantHorizons.toml`, refs #2877, #3153) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-12-11 Distant Horizons missing chunks fixed (`pack/config/DistantHorizons.toml`; refs #2877, #3153):** `PRE_EXISTING_ONLY` under DH 3.4.1's default `generatorPlan = "SURFACE_THEN_CHUNKS"` disabled DH's chunk LOD builder, leaving unvisited columns in partially-loaded 64x64 sections as missing-chunk holes into mountain cross-sections and caves, and leaving cold peaks as solid-white rough `snow_block` monoliths. Switched `[common.worldGenerator]` to `generatorPlan = "SURFACE_THEN_CHUNKS"` + `chunkGeneratorMode = "FEATURES"` (Ian's pick; saves no `.mca` chunks, keeps 2 threads at half duty and DH's server-health/fast-movement pauses), pinned in `pack/tools/test_pack_configs.py`, and refreshed packwiz hashes. Existing test instances keep their own `config/DistantHorizons.toml` and `Distant_Horizons_server_data` SQLite DB until synced/cleared.
 
 **2026-12-11 towns grow while away; stockpile yards and notice boards (#3336; written unbuilt):** an unloaded town keeps building on its books (owed builder steps, choices paid from its last-seen stores) and its works are set in the world block by block from its stores when it loads; works stand in style-wood scaffolding; every town ropes a stockpile yard and stands a notice board where its builders' missing goods are pinned and paid for; books' goods are carried out to the stores and goods gone from them struck off; layouts borrow their style's other buildings and towns take a specialty from their ground. [docs/town-growth.md](docs/town-growth.md). Not compiled. Away growth's rules now live in Annal's `annal-std-building` (cargo-tested); the game's books mirror them until U2, then #3353 hands them to the daemon.
 
@@ -241,6 +243,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-11 (Ian: "chunks are missing"; refs #2877, #3153): Distant Horizons sets `generatorPlan = "SURFACE_THEN_CHUNKS"` and `chunkGeneratorMode = "FEATURES"` in `pack/config/DistantHorizons.toml` (replacing `PRE_EXISTING_ONLY`, which disabled DH 3.4.1's chunk LOD builder under `SURFACE_THEN_CHUNKS` and left missing-chunk holes and rough snow monoliths), keeping 2 threads at 0.5 duty and DH's built-in server-lag / fast-movement pauses.
 - 2026-12-11 (Ian: structures "should develop over time, even if the player isn't around"; "shouldn't settlements have physical stockpiles?"; "we probably will want noticeboards"; #3336): offscreen growth runs on the town's books and is applied when its chunks load (never by loading chunks); every block is still paid from the physical stores. Books stay the truth of what a town has, but their goods are carried out into a roped yard every town has, and what leaves the stores is struck from the books. Building needs are asks on a notice board every town stands. Variety from the existing Millénaire plans first (sister layouts, unused plans, ground specialties); new authored plans wait for a look pass (#3340).
 - 2026-12-11 (Ian: "make sure they don't provide an undue storage boon ... rework how loot is stored and presented throughout the world in all structures"): nothing a structure places is storage. Every container becomes a find (four looks chosen by context, rolled per player, take-only, breaks into rubble) or a fixture (furniture that never drops itself), at the structure rewrite hook, so every mod is covered. Lootr stays as the backstop. The loot tables are unchanged. docs/loot-finds.md.
 - 2026-12-11 (Ian: "give different races different starting languages", "make localization files in those languages and use them as wholesale dialogue replacements", "start making a dialogue script for all the core bits"): species' starting tongues are data (`species`/`cultures` in tongue files); line files hold whole lines in a tongue's grammar, words coined by the game; machines don't talk, the Caretaker and towns witness for them; defaults in DESIGN-CALLS § Dialogue script.

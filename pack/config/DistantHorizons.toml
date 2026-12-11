@@ -1,8 +1,12 @@
 # Pack defaults (Ian, 2026-12-08: "budgeted client only but make it an option that can be configured").
-# Distant Horizons is back, client only, under the 8 GB heap. Far terrain is drawn only from chunks that already
-# exist (loaded here or sent by a server running DH); it never generates terrain on the integrated server, which
-# is what made singleplayer fall behind and crashed world creation through Chunky (#151). Few threads at half
-# duty keep its workers off the game's cores. Every key here is an ordinary DH setting: a player changes or turns
+# Distant Horizons is back, client only, under the 8 GB heap. Far terrain generates rough surface first and then fills
+# in chunks with FEATURES (`generatorPlan = "SURFACE_THEN_CHUNKS"`, `chunkGeneratorMode = "FEATURES"`), without saving
+# generated chunks into Minecraft's region files (unlike INTERNAL_SERVER). `PRE_EXISTING_ONLY` left unvisited columns in
+# partially-loaded 64x64 sections as missing-chunk holes exposing cross-sections and caves, and under DH 3.4.1's default
+# `SURFACE_THEN_CHUNKS` disabled chunk LOD building altogether so cold mountain peaks stayed solid-white rough snow
+# monoliths (Ian, 2026-12-11 playtest). Chunky stays server-only (#151), and 2 threads at half duty plus DH's default
+# server-health and fast-movement pauses (`limitIfServerUnhealthy`, `pauseIfMovingQuickly`) keep workers off the game's
+# cores. Every key here is an ordinary DH setting: a player changes or turns
 # it off in Video Settings (the DH button) or in this file. Keys not listed keep DH's defaults.
 # Key names checked against the config DH 3.4.1 writes (2026-12-09, #2877).
 # Quality cap: the LOD radius is half DH's default (128 of 256 chunks, about 2 km) and horizontal quality, which DH
@@ -35,7 +39,8 @@
 		threadRunTimeRatio = "0.5"
 
 	[common.worldGenerator]
-		chunkGeneratorMode = "PRE_EXISTING_ONLY"
+		generatorPlan = "SURFACE_THEN_CHUNKS"
+		chunkGeneratorMode = "FEATURES"
 
 	[common.logging]
 

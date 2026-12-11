@@ -10533,12 +10533,15 @@ rotational, absent things that take an electrical signal".
 ## Mods asked for 2026-12-08 (Ian)
 
 1. **Distant Horizons back, budgeted** (card: "budgeted client only but make it an option that can be configured").
-   Client only; `config/DistantHorizons.toml` draws far terrain only from chunks that exist (`PRE_EXISTING_ONLY`) on 2
-   threads at half duty. Every key is a normal DH setting a player can change in Video Settings. The 8 GB heap stays
+   Client only; `config/DistantHorizons.toml` runs `generatorPlan = "SURFACE_THEN_CHUNKS"` with
+   `chunkGeneratorMode = "FEATURES"` on 2 threads at half duty (Ian, 2026-12-11: `PRE_EXISTING_ONLY` disabled DH 3.4.1's
+   chunk LOD builder under `SURFACE_THEN_CHUNKS`, leaving missing-chunk holes in partially-visited 64x64 sections and
+   solid-white rough snow monoliths on cold peaks; `FEATURES` saves no `.mca` chunks, and Chunky stays server-only, #151).
+   Every key is a normal DH setting a player can change in Video Settings. The 8 GB heap stays
    hard; the heap check is #2877. Reverses "Distant Horizons cut (30 Nov 2026)" above. Key names checked against
-   the file 3.4.1 writes (2026-12-09); the cap (agent default) is an LOD radius of 128 chunks (half DH's 256) and
-   vertical and horizontal quality at DH's LOW preset (its default is MEDIUM). Options were: (a) that cap; (b) DH's
-   defaults. Default applied: (a), raised only if the smooth-tour heap run shows room.
+   the file 3.4.1 writes (2026-12-09); the cap (agent default) is an LOD radius of 128 chunks (half DH's 256),
+   horizontal quality LOW, and vertical quality MEDIUM (restored 2026-12-11 for minor floating islands, #3153). Options
+   were: (a) that cap; (b) DH's defaults. Default applied: (a), raised only if the smooth-tour heap run shows room.
 2. **Seamless Ores** is Ian's "Universal Ores" (card). Look only; it must never move ore off the globe's table (#2878).
 3. **Vampirism and Werewolves are afflictions** (card): caught in play on top of any species, never a creation pick;
    their progress through our skills, their clans and hunters as factions, their looks through the one character
