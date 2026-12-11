@@ -132,6 +132,10 @@ came first because other work already waited on them:
 
 ### 3b. New land biomes (#1661 for Wake and Settling, #1663 for the rest)
 
+**Wake and Settling built (#1661, 2026-12-11, uncompiled):** the first eight rows, as biomes.md "The Wake and Settling's
+eight: as built" describes, with Gorse Common on Terralith steppe ground (design call 20). Gorse, the resin tap and oak
+galls are #3266-#3268. The rest wait on #1663.
+
 | Biome | Ring | Like | The one thing it gives | Plugs into | New blocks |
 |---|---|---|---|---|---|
 | **Orchard Vale** | Wake | flower forest | Wild apple, pear and plum standing in old grass: scions before anyone plants an orchard | Grafting (#696), foraging | None (Fruits Delight trees) |
@@ -140,8 +144,8 @@ came first because other work already waited on them:
 | **Gall-Oak Pasture** | Wake | forest | Wide old oaks over grazed grass; oak galls make iron-gall ink | Black dye's plant source (dyes.md), written maps | None (an item) |
 | **Pinewood Barrens** | Settling | taiga | Fire-scarred pines on sand, tapped for resin and boiled to pitch | Waterproofing boats and barrels, chemistry (rosin) | Resin tap |
 | **Wild Rice Mere** | Settling | swamp | Shallow lakes with stands of wild rice, gathered from a boat | Rice before paddies (Farmer's Delight), fishing | None |
-| **Loess Bluffs** | Settling | Terralith highlands | Wind-laid silt in steep, easily dug bluffs: the richest soil | Exile Core soil and farming (#21) | Loess |
-| **Gorse Common** | Settling | Terralith shrubland | Gorse burns fast and hot: faggots that fire an oven or kiln quickly | Kitchen ovens, kilns, yellow dye | Gorse |
+| **Loess Bluffs** | Settling | Terralith highlands | Wind-laid silt in steep, easily dug bluffs: the richest soil | Exile Core soil and farming (#21) | None (Immersive Weathering's silt) |
+| **Gorse Common** | Settling | Terralith steppe | Gorse burns fast and hot: faggots that fire an oven or kiln quickly | Kitchen ovens, kilns, yellow dye | Gorse |
 | **Tepui** | Frontier | Terralith jungle mountains | Sheer table mountains whose tops hold plants and critters found nowhere else | Collecting (#314), alchemy reagents | None |
 | **Termite Savanna** | Frontier | savanna | Cathedral mounds of baked clay; the clay is the best refractory | Kiln and smeltery linings, pottery | Termite mound |
 | **Cactus Forest** | Frontier | desert | Saguaro and prickly pear: cochineal and cactus water | Dyes (cochineal, #1584), desert travel | Saguaro |
