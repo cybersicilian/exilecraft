@@ -164,12 +164,22 @@ public class QuietTownFeature extends Feature<NoneFeatureConfiguration> {
         }
         for (int i = 0; i < chests; i++) {
             BlockPos chest = new BlockPos(ax + 1 + random.nextInt(w - 2), G + 1, az + d - 2);
-            put(level, chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH));
+            put(level, chest, find(Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH)));
             RandomizableContainer.setBlockEntityLootTable(level, random, chest, loot);
         }
         // Clutter: an overturned barrel and a little carpet left behind.
-        put(level, new BlockPos(ax + 1, G + 1, az + 1 + random.nextInt(d - 2)), Blocks.BARREL.defaultBlockState());
+        put(level, new BlockPos(ax + 1, G + 1, az + 1 + random.nextInt(d - 2)), find(Blocks.BARREL.defaultBlockState()));
         put(level, new BlockPos(ax + w / 2, G + 1, az + d / 2), Blocks.RED_CARPET.defaultBlockState());
+    }
+
+    /**
+     * Exile Core's nailed crate, a find, where it is installed (docs/loot-finds.md: nothing a structure places is
+     * storage); else {@code fallback}. Looked up by id, since this mod does not compile against Exile Core.
+     */
+    private static BlockState find(BlockState fallback) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "find_crate"))
+                .map(Block::defaultBlockState).orElse(fallback);
     }
 
     private static void put(WorldGenLevel level, BlockPos pos, BlockState state) {

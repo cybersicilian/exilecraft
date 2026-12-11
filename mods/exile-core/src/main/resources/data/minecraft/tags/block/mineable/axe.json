@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "exile_core:find_crate",
+    "exile_core:find_sack",
+    "exile_core:find_coffer",
     "exile_core:cooks_table",
     "exile_core:alchemy_bench",
     "exile_core:basket",

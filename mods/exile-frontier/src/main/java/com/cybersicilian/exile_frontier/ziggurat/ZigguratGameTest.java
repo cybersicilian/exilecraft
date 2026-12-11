@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
@@ -101,12 +100,12 @@ public final class ZigguratGameTest {
                         helper.assertTrue(level.getBlockState(p).isAir(), "the stair up is still sealed at " + p);
                     }
                     helper.assertTrue(level.getBlockState(zg.egress(1)).getValue(EgressStoneBlock.LIT), "the Egress Stone did not light");
-                    helper.assertTrue(level.getBlockEntity(zg.rewardSpot(1)) instanceof ChestBlockEntity c
-                            && ZigguratRuns.loot(1).equals(c.getLootTable()), "no reward chest with floor 1's band");
+                    helper.assertTrue(level.getBlockEntity(zg.rewardSpot(1)) instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity c
+                            && ZigguratRuns.loot(1).equals(c.getLootTable()), "no reward coffer with floor 1's band");
                     ZigguratRuns.egress(level, who[0], zg.egress(1));
                     helper.assertTrue(zg.run.state() == State.ABANDONED, "the lit Egress Stone did not let the party out");
-                    helper.assertTrue(level.getBlockEntity(zg.rewardSpot(1)) instanceof ChestBlockEntity c
-                            && c.getLootTable() == null && c.isEmpty(), "loot was left behind in an abandoned ziggurat");
+                    helper.assertTrue(level.getBlockEntity(zg.rewardSpot(1)) instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity c
+                            && !c.holdsAnything(), "loot was left behind in an abandoned ziggurat");
                     helper.assertFalse(level.getBlockState(zg.gate().get(0)).is(ZigguratRegistry.ZIGGURAT_SEAL.get()), "the gate stayed sealed");
                     helper.assertTrue(who[0].gameMode.destroyBlock(wallAt[0]), "the abandoned ruin can't be quarried");
                     TestPlayers.remove(who[0]);

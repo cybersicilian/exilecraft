@@ -1,0 +1,88 @@
+# Finds: how loot sits in the world
+
+Ian, 2026-12-11: "Let's make sure chests that are generated in the world are updated aesthetically, but also make sure
+they don't provide an undue storage boon. I would actually strongly prefer it if you reworked how loot is stored and
+presented throughout the world in all structures just because we've moved away from chests."
+
+## The problem
+
+The pack moved away from chests: storage is a premium (a basket holds 3, a crate 6), blocks go in stockpiles, and
+chests hold non-placeables only (docs/progression/README.md, `storage/StorageRules`). Structures still placed vanilla
+chests and barrels. Lootr made each one per-player (docs/structure-rewrites.md, "Loot holds"), which fixed the race
+for loot but not the rest:
+
+- A Lootr chest looks like a vanilla chest, in every mod's structures, in every culture.
+- Broken, it drops a plain `minecraft:chest` (Lootr's `blocks/lootr_chest` table): 27 free slots per ruin.
+- Its per-player inventory takes deposits, so every looted chest is also a private 27-slot locker.
+- Empty and decorative containers (a chest with fixed items, a barrel as set dressing, a cupboard) were never touched.
+
+## The rule
+
+**Nothing a structure placed is storage.** What a structure keeps for a player is a **find**: something to search,
+take from and leave. A find is never a container to carry home or to fill.
+
+1. **Finds.** Every chest, barrel, shulker box and other loot container a structure places becomes a find, chosen by
+   what it was and the building around it:
+
+   | Find | Stands in for | Looks like |
+   |---|---|---|
+   | **Crate** | chests and barrels, by default | a battered, nailed-shut crate of weathered planks |
+   | **Sack** | baskets and hide sacks (`#exile_core:finds/as_sack`), and a chest or barrel touching wool, carpet, hay or a bed (camps, tents, holds, stables) | a slumped, tied hide sack |
+   | **Urn** | urns, amphorae and pots (`#exile_core:loot_holds/as_pot`) | a sealed clay urn |
+   | **Coffer** | shulker boxes and Goety's crypt chests (`#exile_core:finds/as_coffer`), a chest touching dressed stone (`#exile_core:finds/vault_stone`: stone, deepslate, blackstone and nether bricks, prismarine, purpur, end stone bricks), ziggurat rewards and buried grave goods | a low iron-bound coffer |
+
+   A find's loot is rolled per player from its table, like Lootr's (what one takes the others never lose). It is
+   **take-only**: its slots refuse every item, by click, drag or shift-click, and hoppers, pipes and funnels see no
+   slots at all. A template's fixed items become every player's share. An empty find is set dressing: searched, it
+   knocks dully and shows nothing (`Cue.no`).
+2. **Breaking a find never yields a container.** A find breaks only when sneaking (as Lootr's chests did), slowly,
+   and comes apart: the breaker's own untaken share spills out, and the find leaves rubble (a crate and a coffer a
+   stick or two, a sack a little string, an urn a brick). It never drops itself, and silk touch does nothing.
+3. **Fixtures.** Storage furniture a structure places without loot (a Handcrafted cupboard, a drawer, a nightstand, a
+   Let's Do cabinet) keeps its look, since it is the room's furniture, but it is a fixture: broken, it drops its
+   contents and rubble, never itself. It can be used where it stands; it can't be carried home.
+4. **Lootr is the backstop.** What still reaches Lootr (code-built pieces, chest minecarts, trapped chests kept for
+   their traps, decorated pots) can't be broken (`disable_break`), and its block tables drop nothing but rubble.
+
+What stays: suspicious sand and gravel (brushing is already the verb), decorated pots (one stack; smashing is the
+verb), the loot-holds `kept` list (locked treasure chests, spawners, cannons), traps' dispensers and droppers, and
+the looted corpses (`exile_frontier:looted_corpse`, a find of its own).
+
+Which blocks: storage in `#exile_core:finds/from` (vanilla chests and barrels, `#c:chests/wooden`, `#c:barrels`, the
+pack's own crates, baskets and hide sacks) always becomes a find, loot or not (an empty one is set dressing); any
+other container with a loot table becomes a find; any other container placed empty becomes a fixture, unless it is in
+`#exile_core:finds/not_fixtures` (furnaces, brewing stands and smokers the station rules rebuild, hoppers, dispensers
+and droppers, jukeboxes, crafters, lecterns). Trapped chests stay trapped chests (with loot, Lootr's; empty, a
+fixture).
+
+## Where it runs
+
+One place covers every mod: the structure rewrite stage (`world/rewrite/StructureRewrites`, a return-value modifier on
+`StructureTemplate.processBlockInfos`, docs/structure-rewrites.md). `LootHolds` now turns every generated container
+into a find or a fixture; it ran only on containers Lootr could not take before. The pack's own builders
+call the same rule: `LootHolds.forLoot` where they put loot (landmarks' `Placer.loot`, capitals, the Foundry's
+chests and stores, the Wake Hall's supplies, ziggurat rewards, redwood hollows, wayside carts' cargo, raid lairs, the
+Quiet Town), `LootHolds.place` where they set storage down as furniture (`Placer.set`, `decor`, `furnish`, the
+Emporium's counter, deep camps), and their hand-filled chests (Einhar's lodge, the colliers' reckoning, delve grave
+goods) are finds with fixed items (`FindBlockEntity.setFixed`), so each player finds their own. Loot
+tables are not touched: the remap onto the acts (`tools/progression/structure_loot.py`) still decides what is inside.
+
+Code: `exile_core/loot/find/` (`FindBlock`, `FindBlockEntity`, `FindMenu`, `Fixtures`), the look rule in
+`world/rewrite/LootHolds`. Data: `#exile_core:finds/*` tags, the finds' block tables (rubble), and the Lootr block
+tables and config in the pack.
+
+Integrations kept: a first search counts as Rummaging, as Lootr's looted stat did (`NicheMods.rummaged`); Nose for It
+rustles from finds the player hasn't searched (`SensePerks`); rolls go through global loot modifiers (Rummaging's
+extra finds and Jackpot); a razed ziggurat's `clearContent` empties every share.
+
+Status (2026-12-11): written, not compiled or seen in a game ([#3322](https://github.com/cybersicilian/exilecraft/issues/3322)).
+
+## Later
+
+- **Loot shown in the world.** Loot laid out on tables and shelves, in item frames and on display stands, rolled once
+  for the place and taken per player; bodies and caches placed by hand in our landmarks. Phase 2:
+  [#3324](https://github.com/cybersicilian/exilecraft/issues/3324).
+- **Find art.** The finds borrow the crate, hide sack and crock models for now; their own sprites by the style guide:
+  [#3323](https://github.com/cybersicilian/exilecraft/issues/3323).
+- **Chest minecarts** in mineshafts and code-built pieces' chests (`StructurePiece.createChest`) still go to Lootr: a
+  minecart drops a minecart with chest, and a Lootr chest still takes deposits (#3324).

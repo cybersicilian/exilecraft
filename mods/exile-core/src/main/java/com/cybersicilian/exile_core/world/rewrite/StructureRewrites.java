@@ -35,8 +35,8 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
  * <ol>
  *   <li><b>Swaps.</b> A block the pack cut, merged or hid becomes the block that replaced it, keeping its facing and
  *   other shared properties ({@code "swaps"}, generated from the ledger by tools/structures/gen_ledger_swaps.py).
- *   Then a container with a loot table that Lootr would not make per-player becomes the vanilla stand-in Lootr takes,
- *   keeping the table ({@link LootHolds}).</li>
+ *   Then every container becomes a find or a fixture: nothing a structure places is storage ({@link LootHolds},
+ *   docs/loot-finds.md).</li>
  *   <li><b>Stations</b>, in file order: a cut work station becomes the pack's own, chosen by the building around it
  *   (a crafting table is the stump of the building's wood, a furnace a stove of its stone): {@link Rule}.</li>
  * </ol>
@@ -160,7 +160,7 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
         @Override
         public boolean wants(List<StructureBlockInfo> infos) {
             Table t = INSTANCE.table;
-            return infos.stream().anyMatch(info -> t.touches(info.state()) || LootHolds.standIn(info, info.state()) != null);
+            return infos.stream().anyMatch(info -> t.touches(info.state()) || LootHolds.touches(info));
         }
 
         @Override
@@ -181,8 +181,7 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
         for (int i = 0; i < p.size(); i++) {
             Block to = t.swaps().get(p.world(i).getBlock());
             if (to != null) p.set(i, Rule.carry(p.world(i), to), true);
-            BlockState hold = LootHolds.standIn(p.info(i), p.world(i));
-            if (hold != null) p.set(i, hold, true);
+            LootHolds.rewrite(p, i);
         }
         Predicate<BlockState> guarded = s -> s.hasBlockEntity() || s.is(GUARDED) || t.isStation(s);
         for (Rule rule : t.rules()) {

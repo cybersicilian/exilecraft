@@ -65,6 +65,12 @@ public final class DelveGoods {
 
     /** Puts {@code stacks} into the container at {@code at}, slot by slot; what does not fit is left out. */
     static void fill(ServerLevel level, BlockPos at, List<ItemStack> stacks) {
+        if (level.getBlockEntity(at) instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity find) { // each player's own
+            for (int i = 0; i < Math.min(stacks.size(), com.cybersicilian.exile_core.loot.find.FindBlockEntity.SLOTS); i++) {
+                find.setFixed(i, stacks.get(i));
+            }
+            return;
+        }
         if (!(level.getBlockEntity(at) instanceof Container box)) return;
         int slot = 0;
         for (ItemStack s : stacks) {

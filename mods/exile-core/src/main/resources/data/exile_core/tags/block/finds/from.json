@@ -1,0 +1,33 @@
+{
+  "_comment": "Storage a structure places that always becomes a find, loot or not (docs/loot-finds.md). Trapped chests are judged apart (their traps); furniture with drawers or doors becomes a fixture instead.",
+  "replace": false,
+  "values": [
+    "minecraft:chest",
+    "minecraft:barrel",
+    {
+      "id": "#c:chests/wooden",
+      "required": false
+    },
+    {
+      "id": "#c:barrels",
+      "required": false
+    },
+    "exile_core:basket",
+    "exile_core:hide_sack",
+    "#exile_core:fruit_wood_crates",
+    "#exile_core:pack_wood_crates",
+    "exile_core:oak_crate",
+    "exile_core:spruce_crate",
+    "exile_core:birch_crate",
+    "exile_core:jungle_crate",
+    "exile_core:acacia_crate",
+    "exile_core:dark_oak_crate",
+    "exile_core:mangrove_crate",
+    "exile_core:redwood_crate",
+    "exile_core:cherry_crate",
+    "exile_core:bamboo_crate",
+    "exile_core:crimson_crate",
+    "exile_core:warped_crate",
+    "exile_core:ammo_crate"
+  ]
+}

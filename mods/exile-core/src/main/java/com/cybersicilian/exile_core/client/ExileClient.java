@@ -69,6 +69,8 @@ public final class ExileClient {
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> e.register(
                 com.cybersicilian.exile_core.vehicle.HoldMenu.TYPE.get(), com.cybersicilian.exile_core.vehicle.client.HoldScreen::new));
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> e.register(
+                com.cybersicilian.exile_core.loot.find.Finds.MENU.get(), net.minecraft.client.gui.screens.inventory.ContainerScreen::new));
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
         }

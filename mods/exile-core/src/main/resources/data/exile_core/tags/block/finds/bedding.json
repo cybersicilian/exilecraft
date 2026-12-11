@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:wool",
+    "#minecraft:wool_carpets",
+    "#minecraft:beds",
+    "minecraft:hay_block",
+    {
+      "id": "#exile_core:bedrolls",
+      "required": false
+    }
+  ]
+}

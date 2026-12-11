@@ -495,7 +495,8 @@ public final class DelveBuilder {
     private void bury(Cell grave, Content.Grave dead) {
         BlockPos at = pos(grave.x(), grave.y() - 2, grave.z());
         List<ItemStack> goods = DelveGoods.of(level, at, planned, dead);
-        if (goods.isEmpty() || !set(grave.x(), grave.y() - 2, grave.z(), Blocks.CHEST.defaultBlockState())) return;
+        if (goods.isEmpty() || !set(grave.x(), grave.y() - 2, grave.z(), com.cybersicilian.exile_core.world.rewrite.LootHolds.find(
+                Blocks.CHEST.defaultBlockState(), com.cybersicilian.exile_core.loot.find.FindBlock.Look.COFFER))) return; // a find (docs/loot-finds.md)
         DelveGoods.fill(level, at, goods);
     }
 

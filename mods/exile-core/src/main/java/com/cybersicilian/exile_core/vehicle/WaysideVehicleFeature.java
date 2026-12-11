@@ -95,7 +95,8 @@ public final class WaysideVehicleFeature extends Feature<WaysideVehicleFeature.C
                         || !level.getFluidState(p).isEmpty() || !level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) {
                     continue;
                 }
-                level.setBlock(p, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), Block.UPDATE_CLIENTS);
+                level.setBlock(p, com.cybersicilian.exile_core.world.rewrite.LootHolds.find(Blocks.BARREL.defaultBlockState(),
+                        com.cybersicilian.exile_core.loot.find.FindBlock.Look.SACK), Block.UPDATE_CLIENTS); // the cargo, a find
                 RandomizableContainer.setBlockEntityLootTable(level, random, p, table);
                 return;
             }

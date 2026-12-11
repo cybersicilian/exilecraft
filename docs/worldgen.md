@@ -1103,6 +1103,8 @@ about one per 420 blocks of its biomes; the rarest (relay pylon line) one per 64
 world (#632) says whether they read as alive without being a theme park, and the numbers move in
 `worldgen/structure_set/<kind>.json`.
 
+**Containers** (2026-12-11): no structure places a chest or barrel any more; loot sits in finds (crates, sacks, urns,
+coffers: per player, take-only, never a container to carry home), docs/loot-finds.md.
 **Loot.** Every chest of ours (wayside, landmarks, elder redwoods) goes through the pack's loot rules:
 `mods/exile-wilderness/tools/wild_loot.py` runs the vanilla family's `fix_table` (act-correct items, no vanilla gear,
 emeralds, XP bottles, enchanted books or potions) at each chest's act and adds the structure-chest coin pools. A new

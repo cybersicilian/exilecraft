@@ -68,9 +68,9 @@ final class EmporiumRoom {
         }
         // A runner down the middle, a counter across the back.
         for (int z = -D + 3; z < D; z++) level.setBlock(new BlockPos(0, FLOOR + 1, z), Blocks.RED_CARPET.defaultBlockState(), 2);
-        for (int x = -W; x <= W; x++) level.setBlock(new BlockPos(x, FLOOR + 1, -D + 2), Blocks.BARREL.defaultBlockState(), 2);
+        for (int x = -W; x <= W; x++) com.cybersicilian.exile_core.world.rewrite.LootHolds.place(level, new BlockPos(x, FLOOR + 1, -D + 2), Blocks.BARREL.defaultBlockState(), 2); // crates, not storage (docs/loot-finds.md)
         // He's short: he stands on a crate behind the counter.
-        level.setBlock(COUNTER_SPOT.below(), Blocks.BARREL.defaultBlockState(), 2);
+        com.cybersicilian.exile_core.world.rewrite.LootHolds.place(level, COUNTER_SPOT.below(), Blocks.BARREL.defaultBlockState(), 2);
         sundries(level);
         door(level);
     }

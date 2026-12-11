@@ -274,7 +274,8 @@ final class WakeHall {
     /** Supply barrels and the wake log by the door, the devices, the bays and corners, and the crypt's dust. */
     private void furnish(int y, List<CryoData.Pod> pods) {
         for (BlockPos at : supplies(y)) {
-            b.set(at.getX(), at.getY(), at.getZ(), Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
+            b.set(at.getX(), at.getY(), at.getZ(), com.cybersicilian.exile_core.world.rewrite.LootHolds.forLoot(
+                    Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP))); // a find (docs/loot-finds.md)
             RandomizableContainer.setBlockEntityLootTable(level, level.random, at, FoundryBuilder.WAKE_SUPPLIES);
         }
         wakeLog(new BlockPos(-2, y + 1, R - 2));

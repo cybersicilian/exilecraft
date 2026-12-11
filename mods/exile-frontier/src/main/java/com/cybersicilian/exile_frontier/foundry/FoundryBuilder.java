@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.world.rewrite.LootHolds;
 import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
 import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity;
 import com.cybersicilian.exile_frontier.mixin.ChunkAccessAccessor;
@@ -297,7 +298,7 @@ public final class FoundryBuilder {
 
     void chest(int x, int y, int z, ResourceKey<LootTable> loot) {
         BlockPos pos = new BlockPos(x, y, z);
-        level.setBlock(pos, Blocks.CHEST.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(pos, LootHolds.forLoot(Blocks.CHEST.defaultBlockState()), Block.UPDATE_CLIENTS); // a find (docs/loot-finds.md)
         RandomizableContainer.setBlockEntityLootTable(level, level.random, pos, loot);
     }
 

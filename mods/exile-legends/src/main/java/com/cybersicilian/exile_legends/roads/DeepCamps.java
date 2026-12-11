@@ -145,7 +145,7 @@ public final class DeepCamps extends SavedData {
         DeepCamps data = get(level.getServer());
         level.setBlockAndUpdate(at.east(), Blocks.BROWN_CARPET.defaultBlockState());
         level.setBlockAndUpdate(at.east().south(), Blocks.BROWN_CARPET.defaultBlockState());
-        if (level.getBlockState(at.west()).isAir()) level.setBlockAndUpdate(at.west(), Blocks.BARREL.defaultBlockState());
+        if (level.getBlockState(at.west()).isAir()) com.cybersicilian.exile_core.world.rewrite.LootHolds.place(level, at.west(), Blocks.BARREL.defaultBlockState(), 3); // a find, not storage
         BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("supplementaries", "rope"))
                 .filter(b -> level.getBlockState(at.north()).isAir()).ifPresent(b -> level.setBlockAndUpdate(at.north(), b.defaultBlockState()));
         WanderingTrader trader = EntityType.WANDERING_TRADER.create(level);

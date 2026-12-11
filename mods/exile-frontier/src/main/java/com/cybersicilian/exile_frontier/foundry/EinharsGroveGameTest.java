@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -39,7 +38,8 @@ public final class EinharsGroveGameTest {
         int lz = origin.getZ() + EinharsGrove.LODGE_Z;
         int floor = Earthworks.bed(level, lx + 3, lz + 1); // under the fallen half of the roof: open to the sky
         helper.assertTrue(level.getBlockEntity(new BlockPos(lx + 1, floor + 1, lz + EinharsGrove.LODGE - 2))
-                instanceof ChestBlockEntity chest && holdsTally(chest.getItem(0)), "no tally in the lodge's chest");
+                instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity chest && holdsTally(chest.fixed(0)),
+                "no tally in the lodge's crate");
         int sx = origin.getX() + EinharsGrove.STONE_X;
         int sz = origin.getZ() + EinharsGrove.STONE_Z;
         int stone = Earthworks.bed(level, sx, sz);

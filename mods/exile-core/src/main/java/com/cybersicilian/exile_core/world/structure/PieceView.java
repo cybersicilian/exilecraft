@@ -268,6 +268,14 @@ public final class PieceView {
         writes.put(i, new Write(state, keepData ? Data.KEEP_FOR_ENTITY : Data.KEEP_IF_SAME, null));
     }
 
+    /**
+     * Sets index {@code i} to {@code state} with block-entity data {@code tag}, unclaimed: a later rule that replaces
+     * the block drops the data with it (a fixture's mark on a station the rules rebuild).
+     */
+    public void setData(int i, BlockState state, @Nullable CompoundTag tag) {
+        writes.put(i, new Write(state, Data.GIVEN, tag));
+    }
+
     /** Sets {@code i} (keeping entity data only for the same block) and claims it. */
     public void claim(int i, BlockState state) {
         set(i, state, false);
