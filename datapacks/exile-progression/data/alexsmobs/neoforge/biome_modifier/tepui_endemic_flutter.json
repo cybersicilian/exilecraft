@@ -1,0 +1,6 @@
+{
+  "_comment": "Tepui endemics (#3275): Alex's Mobs' Flutter is endemic to the mossy sandstone table tops of the Tepui (placed persistently by tepui_table's LandformFinds.critters). remove_spawns strips its lush-cave spawn across the overworld so Tepui summits are its only wild home.",
+  "type": "neoforge:remove_spawns",
+  "biomes": "#minecraft:is_overworld",
+  "entity_types": "alexsmobs:flutter"
+}

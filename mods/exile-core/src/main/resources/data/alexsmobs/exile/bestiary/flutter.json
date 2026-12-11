@@ -4,7 +4,7 @@
   "act": 3,
   "level": 300,
   "habitat": [
-    "minecraft:lush_caves"
+    "exile_wilderness:tepui"
   ],
   "drops": "alexsmobs:entities/flutter",
   "weaknesses": [

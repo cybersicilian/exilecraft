@@ -1,0 +1,20 @@
+{
+  "_comment": "Tepui endemic flora on the Alchemy map (#3275): Bird of Paradise (Strelitzia reginae, bloomingnature:bird_of_paradise) grows only on the mossy sandstone table tops of the Tepui (Act 3). Its soaring two-leg path climbs north-northeast without crossing any curdle or creating a one-use shortcut.",
+  "ingredients": {
+    "bird_of_paradise": {
+      "items": [
+        "bloomingnature:bird_of_paradise"
+      ],
+      "path": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          1.0,
+          1.5
+        ]
+      ]
+    }
+  }
+}
