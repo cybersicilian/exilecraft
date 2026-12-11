@@ -2,7 +2,7 @@
   "tab": "kitchen",
   "mod": "exile_core",
   "title": "The Kitchen",
-  "description": "Cook on a stove, salt meat, brew in a keg, age wine, bake, and set out feasts.",
+  "description": "Cure meat on a larder, pickle in a crock, cook on a stove, brew in a keg, age wine, bake, and set out feasts.",
   "icon": "farmersdelight:skillet",
   "background": "exile_core:textures/gui/advancements/backgrounds/kitchen.png",
   "opens": [
@@ -281,6 +281,82 @@
           "kind": "have",
           "match": "garnished:cracked_almond|garnished:cracked_cashew|garnished:cracked_hazelnut|garnished:cracked_pecan|garnished:cracked_walnut|garnished:cracked_pistachio",
           "say": "Cracked nuts"
+        }
+      ]
+    },
+    "cooks_table": {
+      "icon": "exile_core:cooks_table",
+      "title": "The Cook's Table",
+      "description": "Set a Cook's Table among your stove, counters and storage. It reads the kitchen touching it and works its dishes there.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:cooks_table",
+          "say": "Place a Cook's Table"
+        }
+      ]
+    },
+    "larder": {
+      "icon": "exile_core:larder",
+      "title": "The larder",
+      "description": "Hang a salted cut on a larder in a cool room and take it down cured after three cool days. Cured meat keeps eight times as long and needs no fire.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:cured",
+          "say": "Cure a cut on a larder"
+        }
+      ]
+    },
+    "pickling": {
+      "parent": "larder",
+      "after": [
+        "exile_frontier:tolling_ring/root"
+      ],
+      "icon": "exile_core:pickling_crock",
+      "title": "Pickling",
+      "description": "Pour vinegar into an empty crock, fill it with produce and lid it. Three days later the batch comes out pickled: it keeps six times as long, safe raw.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:pickled",
+          "say": "Take a pickled batch from a crock"
+        }
+      ]
+    },
+    "curing_chamber": {
+      "parent": "larder",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "frame": "goal",
+      "icon": "minecraft:chain",
+      "title": "The curing chamber",
+      "description": "Wall a 5 by 5 room, hang nine chains from its ceiling and strike the ridge beam with a hammer. Every chain cures four cuts, as a larder's hooks do.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:curing_chamber",
+          "say": "Form a curing chamber"
+        }
+      ]
+    },
+    "grain_silo": {
+      "parent": "cooks_table",
+      "after": [
+        "exile_frontier:shards_and_steam/root"
+      ],
+      "icon": "minecraft:hay_block",
+      "title": "The grain silo",
+      "description": "Build a round silo and strike it with a hammer to form it. It holds one grain in bulk, sealed from rot.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:grain_silo_5|exile_core:grain_silo_7|exile_core:grain_silo_9",
+          "say": "Form a grain silo"
         }
       ]
     }

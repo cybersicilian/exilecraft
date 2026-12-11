@@ -153,6 +153,8 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_core:replant` | a right-click harvest puts the seed back | the crop block |
 | `exile_core:stomp` | grapes stomped in Vinery's grapevine pot turn to juice (`VineryStompMixin`) | the pot block |
 | `exile_core:salted` | a raw cut is salted at the crafting grid | the salted item |
+| `exile_core:cured` | a player takes a cured cut down from a larder hook or a curing chamber chain (`CuringRack.cure`) | the cured item |
+| `exile_core:pickled` | a player takes a pickled batch out of a pickling crock (`PicklingCrockBlockEntity.pickle`) | the pickled item |
 | `exile_core:cannon_fired` | a Create Big Cannons round leaves a cannon the player sits at (`CannonShots`; at most once a second) | the round's entity id |
 | `exile_legends:ask_done` | the player's goods close an ask on the reeve's notice board (`ReeveHooks`) | the commodity |
 | `exile_frontier:harmonized` | a running Harmonizer tunes sour ground back; fires for every player within its reach + 4 (`HarmonizerBlockEntity`; at most once in 5 s) | the Harmonizer block |

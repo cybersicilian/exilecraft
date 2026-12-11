@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:kitchen/root",
+  "display": {
+    "icon": {
+      "id": "exile_core:larder"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.larder"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.larder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:cured",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -208,6 +208,7 @@ public final class CuringRack {
             int grade = Math.min(ExileFood.CFG.maxGrade(), flavoured + aged);
             Cooking.dishCooked(cook, cut, level, null, grade, Cooking.baseLevel(cook));
             NicheActs.credit(cook, NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(cut.getItem()), 0);
+            com.cybersicilian.exile_core.hints.ExileHints.fire(cook, "exile_core:cured", cut);   // Kitchen's The larder
         }
         Food food = FoodStacks.food(cut);
         FoodStamp s = cut.get(ExileFood.STAMP.get());

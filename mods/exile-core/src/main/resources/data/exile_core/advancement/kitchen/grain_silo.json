@@ -1,0 +1,45 @@
+{
+  "parent": "exile_core:kitchen/cooks_table",
+  "display": {
+    "icon": {
+      "id": "minecraft:hay_block"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.grain_silo"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.grain_silo.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:formed",
+        "match": "exile_core:grain_silo_5|exile_core:grain_silo_7|exile_core:grain_silo_9",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:shards_and_steam/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

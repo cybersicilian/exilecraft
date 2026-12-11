@@ -1,0 +1,33 @@
+{
+  "parent": "exile_core:kitchen/root",
+  "display": {
+    "icon": {
+      "id": "exile_core:cooks_table"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.cooks_table"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.cooks_table.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:cooks_table",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

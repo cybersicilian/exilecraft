@@ -16,7 +16,12 @@
     "exile_core:kitchen/spirits",
     "exile_core:kitchen/sky_larder",
     "exile_core:kitchen/dross",
-    "exile_core:kitchen/nutwork"
+    "exile_core:kitchen/nutwork",
+    "exile_core:kitchen/cooks_table",
+    "exile_core:kitchen/larder",
+    "exile_core:kitchen/pickling",
+    "exile_core:kitchen/curing_chamber",
+    "exile_core:kitchen/grain_silo"
   ],
   "required": [
     "exile_core:kitchen/stove",
@@ -34,7 +39,12 @@
     "exile_core:kitchen/spirits",
     "exile_core:kitchen/sky_larder",
     "exile_core:kitchen/dross",
-    "exile_core:kitchen/nutwork"
+    "exile_core:kitchen/nutwork",
+    "exile_core:kitchen/cooks_table",
+    "exile_core:kitchen/larder",
+    "exile_core:kitchen/pickling",
+    "exile_core:kitchen/curing_chamber",
+    "exile_core:kitchen/grain_silo"
   ],
   "notes": {},
   "flags": {},
