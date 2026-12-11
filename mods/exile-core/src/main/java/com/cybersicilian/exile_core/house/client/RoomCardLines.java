@@ -25,6 +25,12 @@ final class RoomCardLines {
 
         int height();
 
+        /** Its width when the card may be at most {@code max} wide inside; a row that wraps narrows to fit. */
+        default int width(Font font, int max) { return Math.min(width(font), max); }
+
+        /** Its height when drawn {@code w} wide; a row that wraps grows a line for each it needs. */
+        default int height(Font font, int w) { return height(); }
+
         void draw(GuiGraphics g, Font font, int x, int y, int w);
     }
 
@@ -45,7 +51,7 @@ final class RoomCardLines {
     }
 
     static List<Row> folded(RoomCard card) {
-        return List.of(title(card), icons(card.facts()));
+        return List.of(title(card), new RoomIconFlow(card.facts()));
     }
 
     /** Whether the room is no type yet, so the card shows what it could become. */
@@ -135,32 +141,6 @@ final class RoomCardLines {
                 g.drawString(font, need.done() ? "+" : "x", x + 2, y + 1, DuskArt.opaque(need.done() ? GOOD : LACK), false);
                 g.drawString(font, font.substrByWidth(line, w - 10).getString(), x + 10, y + 1,
                         DuskArt.opaque(need.done() ? Dusk.TEXT : Dusk.MUTED), false);
-            }
-        };
-    }
-
-    /** The folded row: each fact's icon and figure. */
-    private static Row icons(List<RoomCard.Fact> facts) {
-        return new Row() {
-            public int width(Font font) {
-                int w = -GAP;
-                for (RoomCard.Fact f : facts) w += ICON + (f.figure().isEmpty() ? 0 : 2 + font.width(f.figure())) + GAP;
-                return Math.max(0, w);
-            }
-
-            public int height() { return facts.isEmpty() ? 0 : ROW; }
-
-            public void draw(GuiGraphics g, Font font, int x, int y, int w) {
-                int tx = x;
-                for (RoomCard.Fact f : facts) {
-                    RoomGlyphs.draw(g, f.icon(), tx, y, ICON);
-                    tx += ICON;
-                    if (!f.figure().isEmpty()) {
-                        g.drawString(font, f.figure(), tx + 2, y + 1, DuskArt.opaque(colour(f.tone())), false);
-                        tx += 2 + font.width(f.figure());
-                    }
-                    tx += GAP;
-                }
             }
         };
     }

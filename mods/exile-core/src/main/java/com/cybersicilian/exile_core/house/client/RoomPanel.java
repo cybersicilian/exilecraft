@@ -26,7 +26,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * ({@link RoomGlyphs}).
  */
 public final class RoomPanel {
-    private static final int MARGIN = 4, PAD = 7;
+    private static final int MARGIN = 4, PAD = 7, MIN_W = 120;
     /** How long the card stays open after it changes, how long it takes to fold, and to come in. */
     private static final long OPEN_MS = 7000, FOLD_MS = 250, IN_MS = 200;
     /** Under the banner: below the compass bar and the GPS line ({@code CompassBar}: 3 + 11 + 4 + 10), and boss bars. */
@@ -75,19 +75,20 @@ public final class RoomPanel {
     public static Rect2i area() {
         Minecraft mc = Minecraft.getInstance();
         Shown s = shown(mc);
-        return s == null ? null : place(mc.getWindow().getGuiScaledWidth(), size(mc.font, s));
+        int gw = mc.getWindow().getGuiScaledWidth();
+        return s == null ? null : place(gw, size(mc.font, s, gw));
     }
 
     private static void render(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         Shown s = shown(mc);
         if (s == null) return;
-        Rect2i at = place(g.guiWidth(), size(mc.font, s));
+        Rect2i at = place(g.guiWidth(), size(mc.font, s, g.guiWidth()));
         DuskArt.panel(g, at.getX(), at.getY(), at.getWidth(), at.getHeight(), s.alpha());
         int x = at.getX() + PAD, y = at.getY() + PAD, w = at.getWidth() - PAD * 2;
         for (RoomCardLines.Row r : rows(s)) {
             r.draw(g, mc.font, x, y, w);
-            y += r.height();
+            y += r.height(mc.font, w);
         }
     }
 
@@ -96,14 +97,18 @@ public final class RoomPanel {
         return s.open() ? RoomCardLines.open(s.card()) : RoomCardLines.folded(s.card());
     }
 
-    /** The card's width and height, open or folded. */
-    private static int[] size(Font font, Shown s) {
+    /**
+     * The card's width and height, open or folded: as wide as its widest row, but never wider than {@link
+     * RoomCardLines#MAX_W} or half the screen ({@link #MIN_W} at least), so long rows wrap inside the frame; as tall as
+     * its rows are at that width.
+     */
+    private static int[] size(Font font, Shown s, int guiWidth) {
+        int max = Math.min(RoomCardLines.MAX_W, Math.max(MIN_W, guiWidth / 2 - PAD * 2));
+        List<RoomCardLines.Row> rows = rows(s);
         int w = 0, h = 0;
-        for (RoomCardLines.Row r : rows(s)) {
-            w = Math.max(w, r.width(font));
-            h += r.height();
-        }
-        return new int[] {Math.min(RoomCardLines.MAX_W, w) + PAD * 2, h + PAD * 2};
+        for (RoomCardLines.Row r : rows) w = Math.max(w, r.width(font, max));
+        for (RoomCardLines.Row r : rows) h += r.height(font, w);
+        return new int[] {w + PAD * 2, h + PAD * 2};
     }
 
     /** The card's place for its {@code size}, as the player's placement puts it on a screen {@code guiWidth} wide. */
