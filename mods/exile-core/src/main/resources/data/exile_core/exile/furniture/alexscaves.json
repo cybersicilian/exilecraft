@@ -38,7 +38,7 @@
   "alexscaves:siren_light": {
     "category": "lamp",
     "value": 1,
-    "room": "workshop",
+    "room": "any",
     "act": 8
   },
   "alexscaves:gingerbarrel": {

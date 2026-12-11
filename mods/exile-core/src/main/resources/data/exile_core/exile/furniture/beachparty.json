@@ -88,5 +88,17 @@
     "value": 2,
     "room": "any",
     "act": 1
+  },
+  "beachparty:palm_bar": {
+    "category": "bar",
+    "value": 3,
+    "room": "tavern",
+    "act": 0
+  },
+  "beachparty:mini_fridge": {
+    "category": "food_storage",
+    "value": 2,
+    "room": "kitchen",
+    "act": 0
   }
 }

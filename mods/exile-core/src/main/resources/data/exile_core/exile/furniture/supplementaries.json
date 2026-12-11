@@ -318,7 +318,7 @@
     "act": 8
   },
   "supplementaries:fire_pit": {
-    "category": "stove",
+    "category": "hearth",
     "value": 2,
     "room": "any",
     "act": 0

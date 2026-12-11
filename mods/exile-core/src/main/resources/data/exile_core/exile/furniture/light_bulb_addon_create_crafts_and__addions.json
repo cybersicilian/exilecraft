@@ -14,7 +14,7 @@
   "light_bulb_addon_create_crafts_and__addions:industrial_lamp": {
     "category": "lamp",
     "value": 1,
-    "room": "workshop",
+    "room": "any",
     "act": 3
   },
   "light_bulb_addon_create_crafts_and__addions:power_meter": {
