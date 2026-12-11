@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2026-12-11 materials #1371 (open for checks):** Earlier work settled tungsten dust, CelesTech gas fluids, the gear hook and radon; corrected the stale pyrium role note. `build.py --check` finds 13 stale generated files and `check_datapacks.py` reports unrelated ore and cut-recipe conflicts; `check_merges.py --check` passes. Re-run the checks after those shared progression issues are resolved.
+
 **2026-12-11 dev pack client (#1588, open for boot verification):** Exile Lens already sets Seamless Loading Screen aside for `-PlensPack` and excludes it from `-PlensJars`; the original jar is restored after a normal or failed Gradle run. The client has not been booted to verify this: the game-slot status check could not inspect processes in this sandbox and refused to start.
 
 **2026-12-11 Glow Coat (#1596, reopened):** terrain emission is implemented in Iris and Exile Lantern, but the Java is uncompiled and the earlier paint tour checked only lamplight. A night screenshot of painted stone and glass is still needed; the game-slot status check could not inspect processes in this sandbox, so no client was launched. Block entities and Flywheel parts remain lamplight. See [paint](docs/dyes.md#how-paint-is-drawn).
