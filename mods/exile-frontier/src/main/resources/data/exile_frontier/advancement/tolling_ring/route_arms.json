@@ -6,13 +6,13 @@
     },
     {
       "type": "neoforge:mod_loaded",
-      "modid": "irons_artifice"
+      "modid": "tconstruct"
     }
   ],
   "parent": "exile_frontier:tolling_ring/route_anvil",
   "display": {
     "icon": {
-      "id": "irons_artifice:flintlock"
+      "id": "tconstruct:sword"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_arms"
@@ -30,6 +30,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:tolling_ring/iron_blade",
           "exile_frontier:tolling_ring/first_gun",
           "exile_core:gunsmithing/flintlock"
         ],

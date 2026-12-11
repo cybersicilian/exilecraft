@@ -5,7 +5,7 @@
       "modid": "magnumtorch"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/root",
+  "parent": "exile_frontier:above_the_sky/route_moon_home",
   "display": {
     "icon": {
       "id": "magnumtorch:diamond_magnum_torch"
@@ -30,23 +30,11 @@
         ],
         "any": false
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:above_the_sky/route_moon_home"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

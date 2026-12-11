@@ -269,6 +269,250 @@
         }
       ]
     },
+    "cannon_frame": {
+      "pillar": "build",
+      "after": [
+        "stellar_cannon"
+      ],
+      "required": false,
+      "frame": "goal",
+      "exists": [
+        "exile_frontier:cannon_frame"
+      ],
+      "icon": "exile_frontier:cannon_frame",
+      "title": "The Cannon's Frame",
+      "description": "Cage the three war engines' cores in tungsten and seat the frame on the Stellar Cannon's crown. It is the gun's firing seat, and the Starlit Lens is set in it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:cannon",
+          "match": "frame",
+          "say": "Seat the frame on the Cannon's crown"
+        }
+      ]
+    },
+    "cannon_charged": {
+      "pillar": "power",
+      "after": [
+        "cannon_frame",
+        "escapement",
+        "crucible_wyrm",
+        "arc_tyrant",
+        "prism_choir"
+      ],
+      "required": false,
+      "frame": "goal",
+      "exists": [
+        "exile_frontier:key_of_motion"
+      ],
+      "icon": "exile_frontier:key_of_light",
+      "title": "Four Keys, Four Chargers",
+      "description": "Wake each of the crown's four chargers with star matter, then set a Reach key in each cradle: Motion, Heat, Current and Light.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:cannon",
+          "match": "charged",
+          "say": "Set the four keys in the chargers"
+        }
+      ]
+    },
+    "cannon_fired": {
+      "pillar": "fight",
+      "after": [
+        "cannon_charged",
+        "lens"
+      ],
+      "required": false,
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:cannon_frame"
+      ],
+      "icon": "minecraft:end_rod",
+      "title": "The Stellar Cannon Fires",
+      "description": "With the lens in the frame and the four keys in the chargers, fire the Stellar Cannon from its frame. The shot opens the way to the Hollow Star.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:cannon_fired",
+          "match": "stellar_cannon",
+          "say": "Fire the Stellar Cannon"
+        }
+      ]
+    },
+    "draconic_reactor": {
+      "pillar": "power",
+      "icon": "draconicevolution:reactor_core",
+      "title": "A held star",
+      "description": "Build the chaos-fed reactor and keep its field and heat in balance. Let either slip and it leaves a crater.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "draconicevolution:reactor_core",
+          "say": "A reactor core"
+        }
+      ],
+      "required": false
+    },
+    "starseed": {
+      "pillar": "make",
+      "icon": "avaritia:infinity_catalyst",
+      "title": "The Starseed",
+      "description": "Fuse one singularity of every metal around a chaotic core into the Starseed. Loaded into the Stellar Cannon after the Archon, it starts the Recurrence.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "avaritia:infinity_catalyst",
+          "say": "The Starseed"
+        }
+      ],
+      "required": false
+    },
+    "pyrrhium_coil": {
+      "pillar": "make",
+      "required": false,
+      "exists": [
+        "exile_core:pyrrhium_coil"
+      ],
+      "icon": "exile_core:pyrrhium_coil",
+      "title": "Heat without fuel",
+      "description": "Wind Pyrrhium dust round a copper spool at the Engineering bench. Close eight coils round one block and every coil of the ring burns at Starfire with nothing to feed it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:pyrrhium_coil",
+          "say": "A Pyrrhium coil"
+        }
+      ]
+    },
+    "rift_stabilizer": {
+      "pillar": "build",
+      "required": false,
+      "icon": "minecraft:crying_obsidian",
+      "title": "Hold the tear open",
+      "description": "Build a rift stabilizer round a rift: a 7x7 iron footing, four crying-obsidian anchors round a window, an iron lintel with a laser port, struck with any hammer. Feed it a laser and use its plate to step through.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:rift_stabilizer",
+          "say": "Use a formed rift stabilizer"
+        }
+      ]
+    },
+    "reach_stillwork": {
+      "pillar": "explore",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:clock",
+      "title": "The Stillwork, Reach of the Hour",
+      "description": "Step through a stabilized rift into the Stillwork, a plain of stopped clockwork where the great wheels move one tooth an hour. Only rotation works well here.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "say": "Cross into The Stillwork",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:stillwork"
+          }
+        }
+      ]
+    },
+    "reach_glassmelt": {
+      "pillar": "explore",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:magma_block",
+      "title": "The Glassmelt, Reach of the Hearth",
+      "description": "Step through a stabilized rift into the Glassmelt, a crust of dark glass over a molten floor. Heat is free here; cooling is the cost.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "say": "Cross into The Glassmelt",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:glassmelt"
+          }
+        }
+      ]
+    },
+    "reach_strikefields": {
+      "pillar": "explore",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:lightning_rod",
+      "title": "The Strikefields, Reach of the Word",
+      "description": "Step through a stabilized rift into the Strikefields, copper country under a storm that never ends. Current comes only from the sky.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "say": "Cross into The Strikefields",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:strikefields"
+          }
+        }
+      ]
+    },
+    "reach_long_noon": {
+      "pillar": "explore",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:smooth_quartz",
+      "title": "The Long Noon, Reach of the Way",
+      "description": "Step through a stabilized rift into the Long Noon, a salt flat where the sun stands at noon. Power travels only as light.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "say": "Cross into The Long Noon",
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "exile_frontier:long_noon"
+          }
+        }
+      ]
+    },
+    "prismium": {
+      "pillar": "make",
+      "after": [
+        "reach_long_noon"
+      ],
+      "required": false,
+      "icon": "exile_frontier:prismium_ingot",
+      "title": "Prismium",
+      "description": "Mine Prismium ore in the Long Noon's crust and alloy four raw Prismium with Pyrrhium dust at a roasting hearth standing at Starfire heat: only a closed ring of Pyrrhium coils gives it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:prismium_ingot",
+          "say": "Prismium"
+        }
+      ]
+    },
+    "reach_residents": {
+      "pillar": "settle",
+      "after": [
+        "rift_stabilizer"
+      ],
+      "required": false,
+      "icon": "minecraft:clock",
+      "title": "Stranded Iterations",
+      "description": "Each Reach holds one Iteration who fell with its star: the Horologist, the Glassblower, the Lineman and the Lens-grinder. Once the Reach's keeper falls, talk to them and they come home to a town.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:reach_rescued",
+          "say": "Free a Reach's resident"
+        }
+      ]
+    },
     "route_cores": {
       "pillar": "fight",
       "required": true,
@@ -293,21 +537,18 @@
       ]
     },
     "route_lodestar": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:lodestar",
       "title": "The Lodestar",
       "frame": "task",
-      "description": "Core step 2 of 22, not in the pack yet: Lodestar as a node.",
+      "description": "Core step 2 of 22. Any one way does it: The Lodestar (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/lodestar",
+          "say": "Any way: The Lodestar"
         }
-      ],
-      "exists": [
-        "exile_core:route_10_lodestar_pending"
       ],
       "after": [
         "exile_frontier:above_the_sky/route_selenarch"
@@ -327,26 +568,24 @@
           "say": "Any way: The Stellar Cannon"
         }
       ],
-      "after": [
-        "route_lodestar"
-      ]
+      "parent": "route_lodestar"
     },
     "route_frame": {
-      "pillar": "make",
+      "pillar": "build",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:cannon_frame",
       "title": "Build the Cannon's frame from the cores",
       "frame": "task",
-      "description": "Core step 4 of 22, not in the pack yet: Cannon frame (#1962).",
+      "description": "Core step 4 of 22. Any one way does it: The Cannon's Frame (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/cannon_frame",
+          "say": "Any way: The Cannon's Frame"
         }
       ],
       "exists": [
-        "exile_core:route_10_frame_pending"
+        "exile_frontier:cannon_frame"
       ],
       "after": [
         "route_cannon",
@@ -356,19 +595,19 @@
     "route_coil": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_core:pyrrhium_coil",
       "title": "A Pyrrhium coil",
       "frame": "task",
-      "description": "Core step 5 of 22, not in the pack yet: Pyrrhium coils (#448).",
+      "description": "Core step 5 of 22. Any one way does it: Heat without fuel (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/pyrrhium_coil",
+          "say": "Any way: Heat without fuel"
         }
       ],
       "exists": [
-        "exile_core:route_10_coil_pending"
+        "exile_core:pyrrhium_coil"
       ],
       "after": [
         "route_frame"
@@ -635,7 +874,7 @@
     "route_lens": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:amethyst_shard",
+      "icon": "exile_frontier:starlit_lens",
       "title": "The Starlit Lens",
       "frame": "challenge",
       "description": "Core step 18 of 22. Any one way does it: The Cannon's Lens (The Hollow Star).",
@@ -677,21 +916,21 @@
       ]
     },
     "route_fire": {
-      "pillar": "make",
+      "pillar": "fight",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:end_rod",
       "title": "Fire the Cannon",
-      "frame": "task",
-      "description": "Core step 20 of 22, not in the pack yet: The Cannon's shot (#1962).",
+      "frame": "challenge",
+      "description": "Core step 20 of 22. Any one way does it: The Stellar Cannon Fires (The Hollow Star).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:hollow_star/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:hollow_star/cannon_fired",
+          "say": "Any way: The Stellar Cannon Fires"
         }
       ],
       "exists": [
-        "exile_core:route_10_fire_pending"
+        "exile_frontier:cannon_frame"
       ],
       "after": [
         "route_chargers"
@@ -737,162 +976,6 @@
       ],
       "after": [
         "route_landing"
-      ]
-    },
-    "draconic_reactor": {
-      "pillar": "power",
-      "icon": "draconicevolution:reactor_core",
-      "title": "A held star",
-      "description": "Build the chaos-fed reactor and keep its field and heat in balance. Let either slip and it leaves a crater.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "draconicevolution:reactor_core",
-          "say": "A reactor core"
-        }
-      ],
-      "required": false
-    },
-    "starseed": {
-      "pillar": "make",
-      "icon": "avaritia:infinity_catalyst",
-      "title": "The Starseed",
-      "description": "Fuse one singularity of every metal around a chaotic core into the Starseed. Loaded into the Stellar Cannon after the Archon, it starts the Recurrence.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "avaritia:infinity_catalyst",
-          "say": "The Starseed"
-        }
-      ],
-      "required": false
-    },
-    "rift_stabilizer": {
-      "pillar": "build",
-      "required": false,
-      "icon": "minecraft:crying_obsidian",
-      "title": "Hold the tear open",
-      "description": "Build a rift stabilizer round a rift: a 7x7 iron footing, four crying-obsidian anchors round a window, an iron lintel with a laser port, struck with any hammer. Feed it a laser and use its plate to step through.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_frontier:rift_stabilizer",
-          "say": "Use a formed rift stabilizer"
-        }
-      ]
-    },
-    "reach_stillwork": {
-      "pillar": "explore",
-      "after": [
-        "rift_stabilizer"
-      ],
-      "required": false,
-      "icon": "minecraft:clock",
-      "title": "The Stillwork, Reach of the Hour",
-      "description": "Step through a stabilized rift into the Stillwork, a plain of stopped clockwork where the great wheels move one tooth an hour. Only rotation works well here.",
-      "criteria": [
-        {
-          "kind": "raw",
-          "say": "Cross into The Stillwork",
-          "trigger": "minecraft:changed_dimension",
-          "conditions": {
-            "to": "exile_frontier:stillwork"
-          }
-        }
-      ]
-    },
-    "reach_glassmelt": {
-      "pillar": "explore",
-      "after": [
-        "rift_stabilizer"
-      ],
-      "required": false,
-      "icon": "minecraft:magma_block",
-      "title": "The Glassmelt, Reach of the Hearth",
-      "description": "Step through a stabilized rift into the Glassmelt, a crust of dark glass over a molten floor. Heat is free here; cooling is the cost.",
-      "criteria": [
-        {
-          "kind": "raw",
-          "say": "Cross into The Glassmelt",
-          "trigger": "minecraft:changed_dimension",
-          "conditions": {
-            "to": "exile_frontier:glassmelt"
-          }
-        }
-      ]
-    },
-    "reach_strikefields": {
-      "pillar": "explore",
-      "after": [
-        "rift_stabilizer"
-      ],
-      "required": false,
-      "icon": "minecraft:lightning_rod",
-      "title": "The Strikefields, Reach of the Word",
-      "description": "Step through a stabilized rift into the Strikefields, copper country under a storm that never ends. Current comes only from the sky.",
-      "criteria": [
-        {
-          "kind": "raw",
-          "say": "Cross into The Strikefields",
-          "trigger": "minecraft:changed_dimension",
-          "conditions": {
-            "to": "exile_frontier:strikefields"
-          }
-        }
-      ]
-    },
-    "reach_long_noon": {
-      "pillar": "explore",
-      "after": [
-        "rift_stabilizer"
-      ],
-      "required": false,
-      "icon": "minecraft:smooth_quartz",
-      "title": "The Long Noon, Reach of the Way",
-      "description": "Step through a stabilized rift into the Long Noon, a salt flat where the sun stands at noon. Power travels only as light.",
-      "criteria": [
-        {
-          "kind": "raw",
-          "say": "Cross into The Long Noon",
-          "trigger": "minecraft:changed_dimension",
-          "conditions": {
-            "to": "exile_frontier:long_noon"
-          }
-        }
-      ]
-    },
-    "prismium": {
-      "pillar": "make",
-      "after": [
-        "reach_long_noon"
-      ],
-      "required": false,
-      "icon": "exile_frontier:prismium_ingot",
-      "title": "Prismium",
-      "description": "Mine Prismium ore in the Long Noon's crust and alloy four raw Prismium with Pyrrhium dust at a roasting hearth standing at Starfire heat: only a closed ring of Pyrrhium coils gives it.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_frontier:prismium_ingot",
-          "say": "Prismium"
-        }
-      ]
-    },
-    "reach_residents": {
-      "pillar": "settle",
-      "after": [
-        "rift_stabilizer"
-      ],
-      "required": false,
-      "icon": "minecraft:clock",
-      "title": "Stranded Iterations",
-      "description": "Each Reach holds one Iteration who fell with its star: the Horologist, the Glassblower, the Lineman and the Lens-grinder. Once the Reach's keeper falls, talk to them and they come home to a town.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_frontier:reach_rescued",
-          "say": "Free a Reach's resident"
-        }
       ]
     }
   }

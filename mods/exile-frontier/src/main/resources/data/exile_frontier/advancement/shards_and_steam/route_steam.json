@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/route_precision",
+  "parent": "exile_frontier:shards_and_steam/route_boiler",
   "display": {
     "icon": {
       "id": "create:fluid_tank"
@@ -35,7 +35,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/route_boiler"
+          "exile_frontier:shards_and_steam/route_precision"
         ],
         "any": false
       }

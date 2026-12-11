@@ -190,10 +190,10 @@
     "title": "Find copper",
     "ways": [
      {
-      "ref": "mining/copper"
+      "ref": "landfall/samples"
      },
      {
-      "new": "Surface ore samples as a node (#792)"
+      "ref": "mining/copper"
      }
     ]
    },
@@ -241,7 +241,7 @@
     "title": "Andesite alloy",
     "ways": [
      {
-      "new": "Andesite alloy as its own node (split from The Wheel Turns)"
+      "ref": "landfall/alloy"
      }
     ]
    },
@@ -336,7 +336,7 @@
     "title": "An iron Tinkers tool from the tool station",
     "ways": [
      {
-      "new": "Tool station and an iron tool as a node"
+      "ref": "tolling_ring/iron_tool"
      }
     ]
    },
@@ -457,13 +457,13 @@
     "title": "Arm yourself: a gun or an iron blade",
     "ways": [
      {
+      "ref": "tolling_ring/iron_blade"
+     },
+     {
       "ref": "tolling_ring/first_gun"
      },
      {
       "ref": "gunsmithing/flintlock"
-     },
-     {
-      "new": "Iron Tinkers weapon as a node"
      }
     ]
    },
@@ -579,7 +579,7 @@
     "title": "A boiler with water and heat",
     "ways": [
      {
-      "new": "Boiler as its own node (split from Steam Engine)"
+      "ref": "shards_and_steam/boiler"
      }
     ]
    },
@@ -747,7 +747,7 @@
     "title": "Find the Dissonance",
     "ways": [
      {
-      "new": "The Dissonance biome (#3003)"
+      "ref": "shards_and_steam/dissonance"
      }
     ]
    },
@@ -983,7 +983,7 @@
     "title": "Find the Mossback shrine",
     "ways": [
      {
-      "new": "Mossback shrine found as a node"
+      "ref": "first_spark/shrine"
      }
     ]
    },
@@ -1162,7 +1162,7 @@
     "title": "A full steel armour set",
     "ways": [
      {
-      "new": "Steel armour set as a node"
+      "ref": "foundry_keeper/steel_plate"
      }
     ]
    },
@@ -1171,7 +1171,7 @@
     "title": "Find the Sunken Foundry",
     "ways": [
      {
-      "new": "Sunken Foundry found as a node"
+      "ref": "foundry_keeper/foundry"
      }
     ]
    },
@@ -1189,7 +1189,7 @@
     "title": "Call the Keeper",
     "ways": [
      {
-      "new": "The Keeper's summon as a node"
+      "ref": "foundry_keeper/keeper_call"
      }
     ]
    },
@@ -1864,7 +1864,7 @@
     "title": "Seal a clean room",
     "ways": [
      {
-      "new": "Clean room as its own node (split from the processor)"
+      "ref": "wither/clean_room"
      }
     ]
    },
@@ -2336,7 +2336,7 @@
     "title": "A sealed home on the Moon",
     "ways": [
      {
-      "new": "Moon home as a node (#1075 is built)"
+      "ref": "above_the_sky/moon_home"
      }
     ]
    },
@@ -2345,7 +2345,7 @@
     "title": "Tungsten carbide",
     "ways": [
      {
-      "new": "Carbide (#1080)"
+      "ref": "above_the_sky/carbide"
      }
     ]
    },
@@ -2408,7 +2408,7 @@
     "title": "An Air Lure",
     "ways": [
      {
-      "new": "Air Lure as a node"
+      "ref": "above_the_sky/air_lure"
      }
     ]
    },
@@ -2443,7 +2443,7 @@
     "title": "The Lodestar",
     "ways": [
      {
-      "new": "Lodestar as a node"
+      "ref": "hollow_star/lodestar"
      }
     ]
    },
@@ -2461,7 +2461,7 @@
     "title": "Build the Cannon's frame from the cores",
     "ways": [
      {
-      "new": "Cannon frame (#1962)"
+      "ref": "hollow_star/cannon_frame"
      }
     ]
    },
@@ -2470,7 +2470,7 @@
     "title": "A Pyrrhium coil",
     "ways": [
      {
-      "new": "Pyrrhium coils (#448)"
+      "ref": "hollow_star/pyrrhium_coil"
      }
     ]
    },
@@ -2611,7 +2611,7 @@
     "title": "Fire the Cannon",
     "ways": [
      {
-      "new": "The Cannon's shot (#1962)"
+      "ref": "hollow_star/cannon_fired"
      }
     ]
    },

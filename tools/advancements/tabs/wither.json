@@ -833,25 +833,20 @@
       "parent": "route_current"
     },
     "route_cleanroom": {
-      "pillar": "make",
+      "pillar": "build",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "ae2:inscriber",
       "title": "Seal a clean room",
       "frame": "task",
-      "description": "Core step 14 of 25, not in the pack yet: Clean room as its own node (split from the processor).",
+      "description": "Core step 14 of 25. Any one way does it: A Clean Room (The Wither).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:wither/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:wither/clean_room",
+          "say": "Any way: A Clean Room"
         }
       ],
-      "exists": [
-        "exile_core:route_7_cleanroom_pending"
-      ],
-      "after": [
-        "route_silicon"
-      ]
+      "parent": "route_silicon"
     },
     "route_processor": {
       "pillar": "make",
@@ -867,9 +862,9 @@
           "say": "Any way: Printed in a clean room"
         }
       ],
-      "parent": "route_fluix",
+      "parent": "route_cleanroom",
       "after": [
-        "route_cleanroom"
+        "route_fluix"
       ]
     },
     "route_extruder": {

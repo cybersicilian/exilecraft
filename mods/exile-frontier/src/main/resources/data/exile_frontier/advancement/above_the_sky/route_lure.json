@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_9_lure_pending"
-    }
-  ],
-  "parent": "exile_frontier:above_the_sky/root",
+  "parent": "exile_frontier:above_the_sky/route_carbide",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "exile_frontier:air_lure"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_lure"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:above_the_sky/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:above_the_sky/route_carbide"
+          "exile_frontier:above_the_sky/air_lure"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

@@ -1,14 +1,18 @@
 {
   "neoforge:conditions": [
     {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
       "type": "neoforge:item_exists",
-      "item": "exile_core:route_10_coil_pending"
+      "item": "exile_core:pyrrhium_coil"
     }
   ],
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "exile_core:pyrrhium_coil"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_coil"
@@ -26,7 +30,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/root"
+          "exile_frontier:hollow_star/pyrrhium_coil"
         ],
         "any": false
       }

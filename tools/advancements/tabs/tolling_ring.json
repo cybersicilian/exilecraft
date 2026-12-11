@@ -1009,22 +1009,19 @@
     "route_iron_tool": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "tconstruct:pickaxe",
       "title": "An iron Tinkers tool from the tool station",
       "frame": "task",
-      "description": "Core step 7 of 25, not in the pack yet: Tool station and an iron tool as a node.",
+      "description": "Core step 7 of 25. Any one way does it: Iron at the Anvil (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:tolling_ring/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:tolling_ring/iron_tool",
+          "say": "Any way: Iron at the Anvil"
         }
       ],
-      "exists": [
-        "exile_core:route_1_iron_tool_pending"
-      ],
+      "parent": "route_smeltery",
       "after": [
-        "route_smeltery",
         "route_anvil"
       ]
     },
@@ -1042,9 +1039,7 @@
           "say": "Any way: Zinc / Iron"
         }
       ],
-      "after": [
-        "route_iron_tool"
-      ]
+      "parent": "route_iron_tool"
     },
     "route_press": {
       "pillar": "make",
@@ -1219,22 +1214,20 @@
           "say": "Any way: Underground / Brushed Clean"
         }
       ],
-      "after": [
-        "route_iron_tool"
-      ]
+      "parent": "route_iron_tool"
     },
     "route_arms": {
       "pillar": "fight",
       "required": true,
-      "icon": "irons_artifice:flintlock",
+      "icon": "tconstruct:sword",
       "title": "Arm yourself: a gun or an iron blade",
       "frame": "task",
-      "description": "Core step 19 of 25. Any one way does it: Powder and Shot (The Tolling Ring), A flintlock (Gunsmithing).",
+      "description": "Core step 19 of 25. Any one way does it: An Iron Edge (The Tolling Ring), Powder and Shot (The Tolling Ring), A flintlock (Gunsmithing).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:tolling_ring/first_gun|exile_core:gunsmithing/flintlock",
-          "say": "Any way: Powder and Shot / A flintlock"
+          "match": "exile_frontier:tolling_ring/iron_blade|exile_frontier:tolling_ring/first_gun|exile_core:gunsmithing/flintlock",
+          "say": "Any way: An Iron Edge / Powder and Shot…"
         }
       ],
       "parent": "route_anvil",

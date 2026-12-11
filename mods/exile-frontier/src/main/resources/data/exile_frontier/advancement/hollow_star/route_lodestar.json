@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_10_lodestar_pending"
-    }
-  ],
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "exile_frontier:lodestar"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_lodestar"
@@ -26,7 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/root"
+          "exile_frontier:hollow_star/lodestar"
         ],
         "any": false
       }

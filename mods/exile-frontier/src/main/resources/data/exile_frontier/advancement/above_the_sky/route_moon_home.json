@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_9_moon_home_pending"
-    }
-  ],
-  "parent": "exile_frontier:above_the_sky/root",
+  "parent": "exile_frontier:above_the_sky/route_moon",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:red_bed"
     },
     "title": {
       "translate": "exile_frontier.adv.above_the_sky.route_moon_home"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:above_the_sky/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:above_the_sky/route_moon"
+          "exile_frontier:above_the_sky/moon_home"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

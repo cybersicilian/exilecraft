@@ -1,14 +1,14 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_1_iron_tool_pending"
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/root",
+  "parent": "exile_frontier:tolling_ring/route_smeltery",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "tconstruct:pickaxe"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.route_iron_tool"
@@ -26,7 +26,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/root"
+          "exile_frontier:tolling_ring/iron_tool"
         ],
         "any": false
       }
@@ -35,7 +35,6 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/route_smeltery",
           "exile_frontier:tolling_ring/route_anvil"
         ],
         "any": false

@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:tolling_ring/root",
+  "parent": "exile_frontier:tolling_ring/route_iron_tool",
   "display": {
     "icon": {
       "id": "minecraft:rail"
@@ -25,23 +25,11 @@
         ],
         "any": true
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:tolling_ring/route_iron_tool"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

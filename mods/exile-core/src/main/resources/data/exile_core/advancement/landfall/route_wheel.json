@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_core:landfall/route_inlay",
+  "parent": "exile_core:landfall/route_alloy",
   "display": {
     "icon": {
       "id": "create:water_wheel"
@@ -35,8 +35,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/route_inlay",
-          "exile_core:landfall/route_alloy"
+          "exile_core:landfall/route_alloy",
+          "exile_core:landfall/route_inlay"
         ],
         "any": false
       }

@@ -2,13 +2,13 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:item_exists",
-      "item": "exile_core:route_2_dissonance_pending"
+      "item": "exile_frontier:sour_turf"
     }
   ],
   "parent": "exile_frontier:shards_and_steam/root",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "exile_frontier:sour_turf"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.route_dissonance"
@@ -26,7 +26,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/root"
+          "exile_frontier:shards_and_steam/dissonance"
         ],
         "any": false
       }

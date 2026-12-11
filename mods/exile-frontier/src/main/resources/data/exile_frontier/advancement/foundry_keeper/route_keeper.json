@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:foundry_keeper/route_gatling",
+  "parent": "exile_frontier:foundry_keeper/route_call",
   "display": {
     "icon": {
       "id": "exile_frontier:keepers_crucible"
@@ -29,7 +29,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/route_call"
+          "exile_frontier:foundry_keeper/route_gatling"
         ],
         "any": false
       }

@@ -743,6 +743,34 @@
         }
       ]
     },
+    "harmonizer": {
+      "pillar": "settle",
+      "parent": "matriarch",
+      "after": [
+        "matriarch"
+      ],
+      "required": false,
+      "exists": [
+        "exile_frontier:splinter_core",
+        "exile_frontier:harmonizer"
+      ],
+      "icon": "exile_frontier:harmonizer",
+      "title": "The Harmonizer",
+      "description": "Craft a Harmonizer around the Splinter Matriarch's core and set it against a turning fan or shaft. Stand by while it tunes sour ground back.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_frontier:harmonizer",
+          "say": "Place a Harmonizer"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:harmonized",
+          "say": "Watch it tune sour ground back"
+        }
+      ]
+    },
     "route_bellbronze": {
       "pillar": "fight",
       "required": true,
@@ -837,21 +865,18 @@
       ]
     },
     "route_boiler": {
-      "pillar": "make",
+      "pillar": "power",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "create:fluid_tank",
       "title": "A boiler with water and heat",
       "frame": "task",
-      "description": "Core step 6 of 25, not in the pack yet: Boiler as its own node (split from Steam Engine).",
+      "description": "Core step 6 of 25. Any one way does it: A Boiler (Shards and Steam).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:shards_and_steam/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:shards_and_steam/boiler",
+          "say": "Any way: A Boiler"
         }
-      ],
-      "exists": [
-        "exile_core:route_2_boiler_pending"
       ],
       "after": [
         "exile_frontier:tolling_ring/route_fluids",
@@ -872,9 +897,9 @@
           "say": "Any way: Steam Engine"
         }
       ],
-      "parent": "route_precision",
+      "parent": "route_boiler",
       "after": [
-        "route_boiler"
+        "route_precision"
       ]
     },
     "route_battery": {
@@ -1130,21 +1155,21 @@
       "parent": "route_ranged"
     },
     "route_dissonance": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:sour_turf",
       "title": "Find the Dissonance",
       "frame": "task",
-      "description": "Core step 23 of 25, not in the pack yet: The Dissonance biome (#3003).",
+      "description": "Core step 23 of 25. Any one way does it: The Dissonance (Shards and Steam).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:shards_and_steam/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:shards_and_steam/dissonance",
+          "say": "Any way: The Dissonance"
         }
       ],
       "exists": [
-        "exile_core:route_2_dissonance_pending"
+        "exile_frontier:sour_turf"
       ],
       "after": [
         "route_cave"
@@ -1191,34 +1216,6 @@
       "after": [
         "route_hearts",
         "route_steam"
-      ]
-    },
-    "harmonizer": {
-      "pillar": "settle",
-      "parent": "matriarch",
-      "after": [
-        "matriarch"
-      ],
-      "required": false,
-      "exists": [
-        "exile_frontier:splinter_core",
-        "exile_frontier:harmonizer"
-      ],
-      "icon": "exile_frontier:harmonizer",
-      "title": "The Harmonizer",
-      "description": "Craft a Harmonizer around the Splinter Matriarch's core and set it against a turning fan or shaft. Stand by while it tunes sour ground back.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "exile_frontier:harmonizer",
-          "say": "Place a Harmonizer"
-        },
-        {
-          "kind": "hint",
-          "trigger": "exile_frontier:harmonized",
-          "say": "Watch it tune sour ground back"
-        }
       ]
     }
   }

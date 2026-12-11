@@ -1720,6 +1720,287 @@
    ]
   },
   {
+   "id": "exile_frontier:above_the_sky/carbide",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "carbide",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Harder Than the Rock",
+   "description": "Tungsten dust from the Moon, pressed with iron and coal in a compactor, is fired under argon in the plasma arc furnace. It never melts. It sinters into carbide.",
+   "pillar": "make",
+   "criteria": [
+    "Tungsten carbide"
+   ],
+   "parent": "exile_frontier:above_the_sky/plasma_arc",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/carbide",
+   "commands": [
+    "# Harder Than the Rock (exile_frontier:above_the_sky/carbide), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/plasma_arc",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "give @s celestech:plasma_arc_furnace 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Harder Than the Rock\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/moon_home",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "moon_home",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Home on the Moon",
+   "description": "On the Moon a room counts only when it is sealed: enclosed, with an airlock of one or two doors. Put a bed in one and make it your home.",
+   "pillar": "settle",
+   "criteria": [
+    "Make a sealed home on the Moon"
+   ],
+   "parent": "exile_frontier:above_the_sky/moon",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/moon_home",
+   "commands": [
+    "# A Home on the Moon (exile_frontier:above_the_sky/moon_home), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/moon",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Home on the Moon\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/air_lure",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "air_lure",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Air Lure",
+   "description": "A sealed-air tank, three titanium alloy sheets and a prometheum ingot on the stump. Opened at the Shelf's tether stone, it calls the Selenarch.",
+   "pillar": "fight",
+   "criteria": [
+    "An Air Lure"
+   ],
+   "parent": "exile_frontier:above_the_sky/moon",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/air_lure",
+   "commands": [
+    "# The Air Lure (exile_frontier:above_the_sky/air_lure), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/moon",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Air Lure\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/awakened",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "awakened",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The heart wakes",
+   "description": "Fuse draconium with the Dragon's heart into awakened draconium, the draconic tier's metal.",
+   "pillar": "make",
+   "criteria": [
+    "Awakened draconium"
+   ],
+   "parent": "exile_frontier:above_the_sky/dragons_breath",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/awakened",
+   "commands": [
+    "# The heart wakes (exile_frontier:above_the_sky/awakened), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/dragons_breath",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "give @s minecraft:dragon_breath 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The heart wakes\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/extreme_table",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "extreme_table",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Room for everything",
+   "description": "Fuse a Sculk Crafting Table at an awakened core, then build each larger table on the one before, up to the Extreme Crafting Table.",
+   "pillar": "make",
+   "criteria": [
+    "Extreme Crafting Table"
+   ],
+   "parent": "exile_frontier:above_the_sky/awakened",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/extreme_table",
+   "commands": [
+    "# Room for everything (exile_frontier:above_the_sky/extreme_table), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/awakened",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "give @s draconicevolution:awakened_draconium_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Room for everything\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/chaos_guardian",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "chaos_guardian",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Chaos Guardian",
+   "description": "Far out in the End, a guardian keeps an island and a crystal. Break its crystals' shields, then the guardian, and take the chaos shards.",
+   "pillar": "fight",
+   "criteria": [
+    "Slay the Chaos Guardian"
+   ],
+   "parent": "exile_frontier:above_the_sky/outer_end",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/chaos_guardian",
+   "commands": [
+    "# The Chaos Guardian (exile_frontier:above_the_sky/chaos_guardian), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/outer_end",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "give @s minecraft:shulker_shell 1",
+    "summon draconicevolution:draconic_guardian ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Chaos Guardian\"}]"
+   ]
+  },
+  {
    "id": "exile_core:alchemy/cauldron",
    "tab": "alchemy",
    "tabTitle": "Alchemy",
@@ -3059,10 +3340,11 @@
    "exists": false,
    "hidden": false,
    "title": "Towns by rail",
-   "description": "Place train stations in two towns and run a train between them.",
+   "description": "Place train stations in two towns and ride a train from one town's station to the other's.",
    "pillar": "",
    "criteria": [
-    "Place 2 train stations"
+    "Place 2 train stations",
+    "Ride a train from one town to another"
    ],
    "parent": "exile_commons:commons/shop",
    "after": [
@@ -3820,10 +4102,10 @@
    "exists": false,
    "hidden": false,
    "title": "The terrarium",
-   "description": "Place a terrarium: glass walls, soil and a plant make a home for something small.",
+   "description": "Keep three critters (in jars, cages or a terrarium) in a small room with a plant, and no bed or stove: it is a terrarium.",
    "pillar": "",
    "criteria": [
-    "Place a terrarium"
+    "Make a terrarium room"
    ],
    "parent": "exile_core:critters/jar",
    "after": [],
@@ -5283,10 +5565,10 @@
    "exists": false,
    "hidden": false,
    "title": "Airship",
-   "description": "Place levitite in a ship. It floats on its own and holds the ship up with no burner lit.",
+   "description": "Place levitite in an assembled ship. It floats on its own and holds the ship up with no burner lit.",
    "pillar": "move",
    "criteria": [
-    "Place levitite"
+    "Place levitite aboard a ship"
    ],
    "parent": "exile_frontier:ender_dragon/root",
    "after": [
@@ -5315,7 +5597,6 @@
     "advancement grant @s until exile_frontier:foundry_keeper/balloon",
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
-    "give @s aeronautics:adjustable_burner 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Airship\"}]"
    ]
   },
@@ -5920,6 +6201,189 @@
     "give @s ae2:controller 1",
     "give @s ae2:drive 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Air, Divided\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/draconium",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "draconium",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Draconium",
+   "description": "Mine draconium in the End and smelt it. It holds charge and throws it: the Energy Core, the crystals and the fusion injectors are made of it.",
+   "pillar": "make",
+   "criteria": [
+    "A draconium ingot"
+   ],
+   "parent": "exile_frontier:ender_dragon/the_end",
+   "after": [],
+   "stage": "/function exile_stage:ender_dragon/draconium",
+   "commands": [
+    "# Draconium (exile_frontier:ender_dragon/draconium), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/the_end",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Draconium\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/fusion",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "fusion",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fusion",
+   "description": "Set injectors around a fusion core, lay the ingredients on them and charge it. Each injector tier fuses its own tier of recipe.",
+   "pillar": "make",
+   "criteria": [
+    "A fusion crafting core"
+   ],
+   "parent": "exile_frontier:ender_dragon/draconium",
+   "after": [],
+   "stage": "/function exile_stage:ender_dragon/fusion",
+   "commands": [
+    "# Fusion (exile_frontier:ender_dragon/fusion), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/draconium",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s draconicevolution:draconium_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fusion\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/energy_core",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "energy_core",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Energy Core",
+   "description": "Build the Energy Core: a store for the whole grid that grows tier by tier as you build it larger.",
+   "pillar": "power",
+   "criteria": [
+    "An Energy Core"
+   ],
+   "parent": "exile_frontier:ender_dragon/draconium",
+   "after": [],
+   "stage": "/function exile_stage:ender_dragon/energy_core",
+   "commands": [
+    "# The Energy Core (exile_frontier:ender_dragon/energy_core), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/draconium",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s draconicevolution:draconium_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Energy Core\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:ender_dragon/singularity",
+   "tab": "ender_dragon",
+   "tabTitle": "The Ender Dragon",
+   "node": "singularity",
+   "act": 8,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A pure feed",
+   "description": "Feed a Neutronium Compressor 4,096 ingots of one metal, and nothing else, until it closes into that metal's singularity.",
+   "pillar": "store",
+   "criteria": [
+    "A singularity"
+   ],
+   "parent": "exile_frontier:ender_dragon/fusion",
+   "after": [],
+   "stage": "/function exile_stage:ender_dragon/singularity",
+   "commands": [
+    "# A pure feed (exile_frontier:ender_dragon/singularity), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s only exile_frontier:ender_dragon/root",
+    "advancement grant @s until exile_frontier:ender_dragon/fusion",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s draconicevolution:crafting_core 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A pure feed\"}]"
    ]
   },
   {
@@ -6579,11 +7043,11 @@
    "exists": false,
    "hidden": false,
    "title": "The vineyard",
-   "description": "Pick grapes off a vine and press them into grape juice.",
+   "description": "Pick grapes off a vine, put them in a grapevine pot and stomp them into juice.",
    "pillar": "",
    "criteria": [
     "Grapes",
-    "Grape juice"
+    "Stomp grapes into juice"
    ],
    "parent": "exile_core:fields/sow",
    "after": [],
@@ -8328,6 +8792,39 @@
    ]
   },
   {
+   "id": "exile_frontier:first_spark/shrine",
+   "tab": "first_spark",
+   "tabTitle": "First Spark",
+   "node": "shrine",
+   "act": 3,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Sunken Shrine",
+   "description": "In the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, a mossy shrine sinks into the ground. A great boulder lies curled on it.",
+   "pillar": "explore",
+   "criteria": [
+    "Find the Mossback shrine"
+   ],
+   "parent": "exile_frontier:first_spark/root",
+   "after": [],
+   "stage": "/function exile_stage:first_spark/shrine",
+   "commands": [
+    "# The Sunken Shrine (exile_frontier:first_spark/shrine), act 3",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s only exile_frontier:first_spark/root",
+    "exile trial skill all 15",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Sunken Shrine\"}]"
+   ]
+  },
+  {
    "id": "exile_core:fishing/rod",
    "tab": "fishing",
    "tabTitle": "Fishing",
@@ -9488,11 +9985,10 @@
    "exists": false,
    "hidden": false,
    "title": "Boxed and labelled",
-   "description": "Place a Packager on a chest or vault. Fed items, it boxes them into a package with an address on the label.",
+   "description": "Place a Packager on a chest or vault and have it box items from it into a package with an address on the label.",
    "pillar": "store",
    "criteria": [
-    "Place a packager",
-    "A package"
+    "Package items with a packager"
    ],
    "parent": "exile_frontier:foundry_keeper/root",
    "after": [
@@ -9552,7 +10048,6 @@
     "advancement grant @s until exile_frontier:foundry_keeper/packager",
     "advancement grant @s until exile_frontier:foundry_keeper/packager",
     "exile trial skill all 22",
-    "give @s create:packager 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Parcel post\"}]"
    ]
   },
@@ -9609,11 +10104,10 @@
    "exists": false,
    "hidden": false,
    "title": "Hot air",
-   "description": "Place envelope blocks over an Adjustable Burner on a contraption. The hot air lifts it.",
+   "description": "Seal envelope blocks over an Adjustable Burner on a contraption and fill them with hot air. The hot air lifts it.",
    "pillar": "move",
    "criteria": [
-    "Place an envelope",
-    "Place an adjustable burner"
+    "Fill a sealed envelope with hot air"
    ],
    "parent": "exile_frontier:foundry_keeper/root",
    "after": [
@@ -10142,7 +10636,6 @@
     "exile trial skill all 22",
     "give @s exile_frontier:gearwork_heart 1",
     "give @s alloyed:steel_ingot 1",
-    "give @s create:packager 1",
     "give @s create:package_frogport 1",
     "give @s light_bulb_addon_create_crafts_and__addions:pylon_foot 1",
     "give @s immersiveengineering:transformer 1",
@@ -10336,7 +10829,6 @@
     "advancement grant @s only exile_frontier:foundry_keeper/root",
     "advancement grant @s until exile_frontier:foundry_keeper/packager",
     "exile trial skill all 22",
-    "give @s create:packager 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Signal Without Wire\"}]"
    ]
   },
@@ -10373,7 +10865,6 @@
     "advancement grant @s only exile_frontier:foundry_keeper/root",
     "advancement grant @s until exile_frontier:foundry_keeper/packager",
     "exile trial skill all 22",
-    "give @s create:packager 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Full Enough\"}]"
    ]
   },
@@ -10558,6 +11049,117 @@
     "advancement grant @s until exile_frontier:foundry_keeper/undergarden",
     "exile trial skill all 22",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Utherium\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/steel_plate",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "steel_plate",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Steel Plate",
+   "description": "Cast steel plating and maille and assemble a full set of plate armour on the crafting stump: helmet, chestplate, leggings and boots.",
+   "pillar": "fight",
+   "criteria": [
+    "A steel plate helmet",
+    "A steel plate chestplate",
+    "A steel plate leggings",
+    "A steel plate boots"
+   ],
+   "parent": "exile_frontier:foundry_keeper/steel",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/steel_plate",
+   "commands": [
+    "# Steel Plate (exile_frontier:foundry_keeper/steel_plate), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/steel",
+    "exile trial skill all 22",
+    "give @s alloyed:steel_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Steel Plate\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/foundry",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "foundry",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Sunken Foundry",
+   "description": "The stair in the Wake Hall goes down into the Foundry the order sank. The Archive is its first hall; the Keeper's Hall lies below it.",
+   "pillar": "explore",
+   "criteria": [
+    "Go down into the Foundry"
+   ],
+   "parent": "exile_frontier:foundry_keeper/root",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/foundry",
+   "commands": [
+    "# The Sunken Foundry (exile_frontier:foundry_keeper/foundry), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Sunken Foundry\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:foundry_keeper/keeper_call",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "keeper_call",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Keeper Wakes",
+   "description": "At night, talk to the Archivist bound in the Archive. The Keeper wakes at its bench in the hall below. By day he will not call it.",
+   "pillar": "fight",
+   "criteria": [
+    "Wake the Keeper"
+   ],
+   "parent": "exile_frontier:foundry_keeper/sealed_door",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/keeper_call",
+   "commands": [
+    "# The Keeper Wakes (exile_frontier:foundry_keeper/keeper_call), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/sealed_door",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Keeper Wakes\"}]"
    ]
   },
   {
@@ -12368,7 +12970,7 @@
    "exists": true,
    "hidden": false,
    "title": "The Cannon's Lens",
-   "description": "Alloy Prismium from the Prism at Starfire heat, in a furnace ringed with Pyrrhium coils, and grind it in a clean room into the lens the Cannon's crown is missing.",
+   "description": "Alloy Prismium from the Long Noon at Starfire heat, then grind it on an inscriber in a clean room between Tensium and Fulgurium dust: the lens the Cannon's crown is missing.",
    "pillar": "make",
    "criteria": [
     "The Starlit Lens"
@@ -12524,6 +13126,730 @@
     "advancement grant @s until exile_frontier:hollow_star/hollow_star",
     "exile trial skill all 75",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Nullium bin\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/lodestar",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "lodestar",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Lodestar",
+   "description": "The Selenarch's core: every fighter at its first kill gets one. It points like a compass to the four Reach stars.",
+   "pillar": "explore",
+   "criteria": [
+    "The Lodestar"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [],
+   "stage": "/function exile_stage:hollow_star/lodestar",
+   "commands": [
+    "# The Lodestar (exile_frontier:hollow_star/lodestar), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Lodestar\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/cannon_frame",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "cannon_frame",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "The Cannon's Frame",
+   "description": "Cage the three war engines' cores in tungsten and seat the frame on the Stellar Cannon's crown. It is the gun's firing seat, and the Starlit Lens is set in it.",
+   "pillar": "build",
+   "criteria": [
+    "Seat the frame on the Cannon's crown"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/stellar_cannon"
+   ],
+   "stage": "/function exile_stage:hollow_star/cannon_frame",
+   "commands": [
+    "# The Cannon's Frame (exile_frontier:hollow_star/cannon_frame), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/stellar_cannon",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Cannon's Frame\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/cannon_charged",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "cannon_charged",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Four Keys, Four Chargers",
+   "description": "Wake each of the crown's four chargers with star matter, then set a Reach key in each cradle: Motion, Heat, Current and Light.",
+   "pillar": "power",
+   "criteria": [
+    "Set the four keys in the chargers"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/cannon_frame",
+    "exile_frontier:hollow_star/escapement",
+    "exile_frontier:hollow_star/crucible_wyrm",
+    "exile_frontier:hollow_star/arc_tyrant",
+    "exile_frontier:hollow_star/prism_choir"
+   ],
+   "stage": "/function exile_stage:hollow_star/cannon_charged",
+   "commands": [
+    "# Four Keys, Four Chargers (exile_frontier:hollow_star/cannon_charged), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/cannon_frame",
+    "advancement grant @s until exile_frontier:hollow_star/escapement",
+    "advancement grant @s until exile_frontier:hollow_star/crucible_wyrm",
+    "advancement grant @s until exile_frontier:hollow_star/arc_tyrant",
+    "advancement grant @s until exile_frontier:hollow_star/prism_choir",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Four Keys, Four Chargers\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/cannon_fired",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "cannon_fired",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": true,
+   "hidden": false,
+   "title": "The Stellar Cannon Fires",
+   "description": "With the lens in the frame and the four keys in the chargers, fire the Stellar Cannon from its frame. The shot opens the way to the Hollow Star.",
+   "pillar": "fight",
+   "criteria": [
+    "Fire the Stellar Cannon"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/cannon_charged",
+    "exile_frontier:hollow_star/lens"
+   ],
+   "stage": "/function exile_stage:hollow_star/cannon_fired",
+   "commands": [
+    "# The Stellar Cannon Fires (exile_frontier:hollow_star/cannon_fired), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/cannon_charged",
+    "advancement grant @s until exile_frontier:hollow_star/lens",
+    "exile trial skill all 75",
+    "give @s exile_frontier:starlit_lens 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Stellar Cannon Fires\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/draconic_reactor",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "draconic_reactor",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A held star",
+   "description": "Build the chaos-fed reactor and keep its field and heat in balance. Let either slip and it leaves a crater.",
+   "pillar": "power",
+   "criteria": [
+    "A reactor core"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [],
+   "stage": "/function exile_stage:hollow_star/draconic_reactor",
+   "commands": [
+    "# A held star (exile_frontier:hollow_star/draconic_reactor), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A held star\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/starseed",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "starseed",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Starseed",
+   "description": "Fuse one singularity of every metal around a chaotic core into the Starseed. Loaded into the Stellar Cannon after the Archon, it starts the Recurrence.",
+   "pillar": "make",
+   "criteria": [
+    "The Starseed"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [],
+   "stage": "/function exile_stage:hollow_star/starseed",
+   "commands": [
+    "# The Starseed (exile_frontier:hollow_star/starseed), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Starseed\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/pyrrhium_coil",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "pyrrhium_coil",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Heat without fuel",
+   "description": "Wind Pyrrhium dust round a copper spool at the Engineering bench. Close eight coils round one block and every coil of the ring burns at Starfire with nothing to feed it.",
+   "pillar": "make",
+   "criteria": [
+    "A Pyrrhium coil"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [],
+   "stage": "/function exile_stage:hollow_star/pyrrhium_coil",
+   "commands": [
+    "# Heat without fuel (exile_frontier:hollow_star/pyrrhium_coil), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Heat without fuel\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/rift_stabilizer",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "rift_stabilizer",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Hold the tear open",
+   "description": "Build a rift stabilizer round a rift: a 7x7 iron footing, four crying-obsidian anchors round a window, an iron lintel with a laser port, struck with any hammer. Feed it a laser and use its plate to step through.",
+   "pillar": "build",
+   "criteria": [
+    "Use a formed rift stabilizer"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [],
+   "stage": "/function exile_stage:hollow_star/rift_stabilizer",
+   "commands": [
+    "# Hold the tear open (exile_frontier:hollow_star/rift_stabilizer), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Hold the tear open\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/reach_stillwork",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "reach_stillwork",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Stillwork, Reach of the Hour",
+   "description": "Step through a stabilized rift into the Stillwork, a plain of stopped clockwork where the great wheels move one tooth an hour. Only rotation works well here.",
+   "pillar": "explore",
+   "criteria": [
+    "Cross into The Stillwork"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/rift_stabilizer"
+   ],
+   "stage": "/function exile_stage:hollow_star/reach_stillwork",
+   "commands": [
+    "# The Stillwork, Reach of the Hour (exile_frontier:hollow_star/reach_stillwork), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/rift_stabilizer",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Stillwork, Reach of the Hour\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/reach_glassmelt",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "reach_glassmelt",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Glassmelt, Reach of the Hearth",
+   "description": "Step through a stabilized rift into the Glassmelt, a crust of dark glass over a molten floor. Heat is free here; cooling is the cost.",
+   "pillar": "explore",
+   "criteria": [
+    "Cross into The Glassmelt"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/rift_stabilizer"
+   ],
+   "stage": "/function exile_stage:hollow_star/reach_glassmelt",
+   "commands": [
+    "# The Glassmelt, Reach of the Hearth (exile_frontier:hollow_star/reach_glassmelt), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/rift_stabilizer",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Glassmelt, Reach of the Hearth\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/reach_strikefields",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "reach_strikefields",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Strikefields, Reach of the Word",
+   "description": "Step through a stabilized rift into the Strikefields, copper country under a storm that never ends. Current comes only from the sky.",
+   "pillar": "explore",
+   "criteria": [
+    "Cross into The Strikefields"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/rift_stabilizer"
+   ],
+   "stage": "/function exile_stage:hollow_star/reach_strikefields",
+   "commands": [
+    "# The Strikefields, Reach of the Word (exile_frontier:hollow_star/reach_strikefields), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/rift_stabilizer",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Strikefields, Reach of the Word\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/reach_long_noon",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "reach_long_noon",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Long Noon, Reach of the Way",
+   "description": "Step through a stabilized rift into the Long Noon, a salt flat where the sun stands at noon. Power travels only as light.",
+   "pillar": "explore",
+   "criteria": [
+    "Cross into The Long Noon"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/rift_stabilizer"
+   ],
+   "stage": "/function exile_stage:hollow_star/reach_long_noon",
+   "commands": [
+    "# The Long Noon, Reach of the Way (exile_frontier:hollow_star/reach_long_noon), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/rift_stabilizer",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Long Noon, Reach of the Way\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/prismium",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "prismium",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Prismium",
+   "description": "Mine Prismium ore in the Long Noon's crust and alloy four raw Prismium with Pyrrhium dust at a roasting hearth standing at Starfire heat: only a closed ring of Pyrrhium coils gives it.",
+   "pillar": "make",
+   "criteria": [
+    "Prismium"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/reach_long_noon"
+   ],
+   "stage": "/function exile_stage:hollow_star/prismium",
+   "commands": [
+    "# Prismium (exile_frontier:hollow_star/prismium), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/reach_long_noon",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Prismium\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/reach_residents",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "reach_residents",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Stranded Iterations",
+   "description": "Each Reach holds one Iteration who fell with its star: the Horologist, the Glassblower, the Lineman and the Lens-grinder. Once the Reach's keeper falls, talk to them and they come home to a town.",
+   "pillar": "settle",
+   "criteria": [
+    "Free a Reach's resident"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/rift_stabilizer"
+   ],
+   "stage": "/function exile_stage:hollow_star/reach_residents",
+   "commands": [
+    "# Stranded Iterations (exile_frontier:hollow_star/reach_residents), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/rift_stabilizer",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Stranded Iterations\"}]"
    ]
   },
   {
@@ -15483,6 +16809,35 @@
    ]
   },
   {
+   "id": "exile_core:landfall/samples",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "samples",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Ore Samples",
+   "description": "Loose stones lie over shallow veins: green-flecked ones over copper. Break one by hand and keep it. Dig down where they lie.",
+   "pillar": "explore",
+   "criteria": [
+    "A copper sample"
+   ],
+   "parent": "exile_core:landfall/hands",
+   "after": [],
+   "stage": "/function exile_stage:landfall/samples",
+   "commands": [
+    "# Ore Samples (exile_core:landfall/samples), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/hands",
+    "exile trial skill all 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ore Samples\"}]"
+   ]
+  },
+  {
    "id": "exile_core:library/library",
    "tab": "library",
    "tabTitle": "The Library",
@@ -17279,6 +18634,38 @@
    ]
   },
   {
+   "id": "exile_frontier:shards_and_steam/dissonance",
+   "tab": "shards_and_steam",
+   "tabTitle": "Shards and Steam",
+   "node": "dissonance",
+   "act": 2,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "The Dissonance",
+   "description": "In the Settling, find the violet country where the ground has gone sour. It creeps into the soil and stone it touches; water, an air gap, bellbronze edging or a planted chime lily stops it; a Harmonizer tunes it back.",
+   "pillar": "explore",
+   "criteria": [
+    "Enter the Dissonance"
+   ],
+   "parent": "exile_frontier:shards_and_steam/root",
+   "after": [],
+   "stage": "/function exile_stage:shards_and_steam/dissonance",
+   "commands": [
+    "# The Dissonance (exile_frontier:shards_and_steam/dissonance), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s only exile_frontier:shards_and_steam/root",
+    "exile trial skill all 10",
+    "locate biome exile_frontier:dissonance",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Dissonance\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:shards_and_steam/discord_hearts",
    "tab": "shards_and_steam",
    "tabTitle": "Shards and Steam",
@@ -17592,6 +18979,77 @@
     "give @s exile_frontier:bellbronze_ingot 1",
     "give @s exile_frontier:tuned_core 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Silky Cloth\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:shards_and_steam/boiler",
+   "tab": "shards_and_steam",
+   "tabTitle": "Shards and Steam",
+   "node": "boiler",
+   "act": 2,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Boiler",
+   "description": "A Fluid Tank becomes a boiler with water pumped in and heat under it: a Blaze Burner, or a fire or lava below. Its gauge says what it lacks.",
+   "pillar": "power",
+   "criteria": [
+    "Place a fluid tank",
+    "Place a pump",
+    "Put heat under it"
+   ],
+   "parent": "exile_frontier:shards_and_steam/precision",
+   "after": [],
+   "stage": "/function exile_stage:shards_and_steam/boiler",
+   "commands": [
+    "# A Boiler (exile_frontier:shards_and_steam/boiler), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s only exile_frontier:shards_and_steam/root",
+    "advancement grant @s until exile_frontier:shards_and_steam/precision",
+    "exile trial skill all 10",
+    "give @s create:precision_mechanism 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Boiler\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:shards_and_steam/harmonizer",
+   "tab": "shards_and_steam",
+   "tabTitle": "Shards and Steam",
+   "node": "harmonizer",
+   "act": 2,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "The Harmonizer",
+   "description": "Craft a Harmonizer around the Splinter Matriarch's core and set it against a turning fan or shaft. Stand by while it tunes sour ground back.",
+   "pillar": "settle",
+   "criteria": [
+    "Place a Harmonizer",
+    "Watch it tune sour ground back"
+   ],
+   "parent": "exile_frontier:shards_and_steam/matriarch",
+   "after": [
+    "exile_frontier:shards_and_steam/matriarch"
+   ],
+   "stage": "/function exile_stage:shards_and_steam/harmonizer",
+   "commands": [
+    "# The Harmonizer (exile_frontier:shards_and_steam/harmonizer), act 2",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s only exile_frontier:shards_and_steam/root",
+    "advancement grant @s until exile_frontier:shards_and_steam/matriarch",
+    "advancement grant @s until exile_frontier:shards_and_steam/matriarch",
+    "exile trial skill all 10",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Harmonizer\"}]"
    ]
   },
   {
@@ -21427,6 +22885,67 @@
    ]
   },
   {
+   "id": "exile_frontier:tolling_ring/iron_tool",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "iron_tool",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Iron at the Anvil",
+   "description": "Pour iron parts in the smeltery or forge them on an Iron Anvil, then assemble a pick, axe or shovel at the anvil. An iron head breaks what copper can't.",
+   "pillar": "make",
+   "criteria": [
+    "An iron Tinkers tool"
+   ],
+   "parent": "exile_frontier:tolling_ring/smeltery",
+   "after": [],
+   "stage": "/function exile_stage:tolling_ring/iron_tool",
+   "commands": [
+    "# Iron at the Anvil (exile_frontier:tolling_ring/iron_tool), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/smeltery",
+    "exile trial skill all 5",
+    "give @s tconstruct:smeltery_controller 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Iron at the Anvil\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:tolling_ring/iron_blade",
+   "tab": "tolling_ring",
+   "tabTitle": "The Tolling Ring",
+   "node": "iron_blade",
+   "act": 1,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "An Iron Edge",
+   "description": "Cast or forge an iron blade and assemble a sword, cleaver or dagger at the anvil. Iron holds an edge copper loses.",
+   "pillar": "fight",
+   "criteria": [
+    "An iron Tinkers weapon"
+   ],
+   "parent": "exile_frontier:tolling_ring/iron_tool",
+   "after": [],
+   "stage": "/function exile_stage:tolling_ring/iron_blade",
+   "commands": [
+    "# An Iron Edge (exile_frontier:tolling_ring/iron_blade), act 1",
+    "gamemode survival @s",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s only exile_frontier:tolling_ring/root",
+    "advancement grant @s until exile_frontier:tolling_ring/iron_tool",
+    "exile trial skill all 5",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"An Iron Edge\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:warden/cinderite",
    "tab": "warden",
    "tabTitle": "The Warden",
@@ -24249,6 +25768,50 @@
     "give @s oritech:laser_arm_block 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Aimed\"}]"
    ]
+  },
+  {
+   "id": "exile_frontier:wither/clean_room",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "clean_room",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Clean Room",
+   "description": "Seal a room with few doors, filter its air, and line it with plastic, concrete, glass or sheet metal. The scan names it a clean room.",
+   "pillar": "build",
+   "criteria": [
+    "Make a clean room"
+   ],
+   "parent": "exile_frontier:wither/silicon",
+   "after": [],
+   "stage": "/function exile_stage:wither/clean_room",
+   "commands": [
+    "# A Clean Room (exile_frontier:wither/clean_room), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/silicon",
+    "exile trial skill all 46",
+    "give @s ae2:silicon 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Clean Room\"}]"
+   ]
   }
  ],
  "extras": {
@@ -25197,10 +26760,10 @@
     "title": "Find copper",
     "ways": [
      {
-      "ref": "mining/copper"
+      "ref": "landfall/samples"
      },
      {
-      "new": "Surface ore samples as a node (#792)"
+      "ref": "mining/copper"
      }
     ],
     "needs": [
@@ -25266,7 +26829,7 @@
     "title": "Andesite alloy",
     "ways": [
      {
-      "new": "Andesite alloy as its own node (split from The Wheel Turns)"
+      "ref": "landfall/alloy"
      }
     ],
     "needs": [
@@ -25408,7 +26971,7 @@
     "title": "An iron Tinkers tool from the tool station",
     "ways": [
      {
-      "new": "Tool station and an iron tool as a node"
+      "ref": "tolling_ring/iron_tool"
      }
     ],
     "needs": [
@@ -25583,13 +27146,13 @@
     "title": "Arm yourself: a gun or an iron blade",
     "ways": [
      {
+      "ref": "tolling_ring/iron_blade"
+     },
+     {
       "ref": "tolling_ring/first_gun"
      },
      {
       "ref": "gunsmithing/flintlock"
-     },
-     {
-      "new": "Iron Tinkers weapon as a node"
      }
     ],
     "needs": [
@@ -25751,12 +27314,15 @@
     "title": "A boiler with water and heat",
     "ways": [
      {
-      "new": "Boiler as its own node (split from Steam Engine)"
+      "ref": "shards_and_steam/boiler"
      }
     ],
     "needs": [
      "1/fluids",
      "1/cast_iron"
+    ],
+    "locks": [
+     "create:blaze_burner|#create:passive_boiler_heaters"
     ]
    },
    {
@@ -25980,7 +27546,7 @@
     "title": "Find the Dissonance",
     "ways": [
      {
-      "new": "The Dissonance biome (#3003)"
+      "ref": "shards_and_steam/dissonance"
      }
     ],
     "needs": [
@@ -26310,7 +27876,7 @@
     "title": "Find the Mossback shrine",
     "ways": [
      {
-      "new": "Mossback shrine found as a node"
+      "ref": "first_spark/shrine"
      }
     ],
     "needs": [
@@ -26552,7 +28118,7 @@
     "title": "A full steel armour set",
     "ways": [
      {
-      "new": "Steel armour set as a node"
+      "ref": "foundry_keeper/steel_plate"
      }
     ],
     "needs": [
@@ -26564,7 +28130,7 @@
     "title": "Find the Sunken Foundry",
     "ways": [
      {
-      "new": "Sunken Foundry found as a node"
+      "ref": "foundry_keeper/foundry"
      }
     ],
     "needs": [
@@ -26588,7 +28154,7 @@
     "title": "Call the Keeper",
     "ways": [
      {
-      "new": "The Keeper's summon as a node"
+      "ref": "foundry_keeper/keeper_call"
      }
     ],
     "needs": [
@@ -27497,7 +29063,7 @@
     "title": "Seal a clean room",
     "ways": [
      {
-      "new": "Clean room as its own node (split from the processor)"
+      "ref": "wither/clean_room"
      }
     ],
     "needs": [
@@ -28140,7 +29706,7 @@
     "title": "A sealed home on the Moon",
     "ways": [
      {
-      "new": "Moon home as a node (#1075 is built)"
+      "ref": "above_the_sky/moon_home"
      }
     ],
     "needs": [
@@ -28152,7 +29718,7 @@
     "title": "Tungsten carbide",
     "ways": [
      {
-      "new": "Carbide (#1080)"
+      "ref": "above_the_sky/carbide"
      }
     ],
     "needs": [
@@ -28236,7 +29802,7 @@
     "title": "An Air Lure",
     "ways": [
      {
-      "new": "Air Lure as a node"
+      "ref": "above_the_sky/air_lure"
      }
     ],
     "needs": [
@@ -28282,7 +29848,7 @@
     "title": "The Lodestar",
     "ways": [
      {
-      "new": "Lodestar as a node"
+      "ref": "hollow_star/lodestar"
      }
     ],
     "needs": [
@@ -28306,7 +29872,7 @@
     "title": "Build the Cannon's frame from the cores",
     "ways": [
      {
-      "new": "Cannon frame (#1962)"
+      "ref": "hollow_star/cannon_frame"
      }
     ],
     "needs": [
@@ -28319,7 +29885,7 @@
     "title": "A Pyrrhium coil",
     "ways": [
      {
-      "new": "Pyrrhium coils (#448)"
+      "ref": "hollow_star/pyrrhium_coil"
      }
     ],
     "needs": [
@@ -28513,7 +30079,7 @@
     "title": "Fire the Cannon",
     "ways": [
      {
-      "new": "The Cannon's shot (#1962)"
+      "ref": "hollow_star/cannon_fired"
      }
     ],
     "needs": [

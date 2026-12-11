@@ -2,13 +2,13 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:item_exists",
-      "item": "exile_core:route_10_fire_pending"
+      "item": "exile_frontier:cannon_frame"
     }
   ],
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:end_rod"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_fire"
@@ -16,9 +16,9 @@
     "description": {
       "translate": "exile_frontier.adv.hollow_star.route_fire.desc"
     },
-    "frame": "task",
+    "frame": "challenge",
     "show_toast": true,
-    "announce_to_chat": false,
+    "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
@@ -26,7 +26,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:hollow_star/root"
+          "exile_frontier:hollow_star/cannon_fired"
         ],
         "any": false
       }

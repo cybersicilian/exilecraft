@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_4_call_pending"
-    }
-  ],
-  "parent": "exile_frontier:foundry_keeper/root",
+  "parent": "exile_frontier:foundry_keeper/route_stair",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "exile_frontier:keepers_crucible"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_call"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/route_stair"
+          "exile_frontier:foundry_keeper/keeper_call"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

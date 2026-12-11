@@ -962,46 +962,36 @@
       "parent": "route_steel"
     },
     "route_armour": {
-      "pillar": "make",
+      "pillar": "fight",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "tconstruct:plate_chestplate",
       "title": "A full steel armour set",
       "frame": "task",
-      "description": "Core step 17 of 21, not in the pack yet: Steel armour set as a node.",
+      "description": "Core step 17 of 21. Any one way does it: Steel Plate (The Foundry Keeper).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:foundry_keeper/steel_plate",
+          "say": "Any way: Steel Plate"
         }
       ],
-      "exists": [
-        "exile_core:route_4_armour_pending"
-      ],
-      "after": [
-        "route_forge"
-      ]
+      "parent": "route_forge"
     },
     "route_foundry": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:foundry_bricks",
       "title": "Find the Sunken Foundry",
       "frame": "task",
-      "description": "Core step 18 of 21, not in the pack yet: Sunken Foundry found as a node.",
+      "description": "Core step 18 of 21. Any one way does it: The Sunken Foundry (The Foundry Keeper).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:foundry_keeper/foundry",
+          "say": "Any way: The Sunken Foundry"
         }
       ],
-      "exists": [
-        "exile_core:route_4_foundry_pending"
-      ],
-      "after": [
-        "route_armour"
-      ]
+      "parent": "route_armour"
     },
     "route_stair": {
       "pillar": "explore",
@@ -1017,30 +1007,23 @@
           "say": "Any way: The sealed stair"
         }
       ],
-      "after": [
-        "route_foundry"
-      ]
+      "parent": "route_foundry"
     },
     "route_call": {
-      "pillar": "make",
+      "pillar": "fight",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:keepers_crucible",
       "title": "Call the Keeper",
       "frame": "task",
-      "description": "Core step 20 of 21, not in the pack yet: The Keeper's summon as a node.",
+      "description": "Core step 20 of 21. Any one way does it: The Keeper Wakes (The Foundry Keeper).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:foundry_keeper/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:foundry_keeper/keeper_call",
+          "say": "Any way: The Keeper Wakes"
         }
       ],
-      "exists": [
-        "exile_core:route_4_call_pending"
-      ],
-      "after": [
-        "route_stair"
-      ]
+      "parent": "route_stair"
     },
     "route_keeper": {
       "pillar": "fight",
@@ -1056,9 +1039,9 @@
           "say": "Any way: The Keeper"
         }
       ],
-      "parent": "route_gatling",
+      "parent": "route_call",
       "after": [
-        "route_call"
+        "route_gatling"
       ]
     }
   }

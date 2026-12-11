@@ -5,7 +5,7 @@
       "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:wither/route_fluix",
+  "parent": "exile_frontier:wither/route_cleanroom",
   "display": {
     "icon": {
       "id": "ae2:logic_processor"
@@ -35,7 +35,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/route_cleanroom"
+          "exile_frontier:wither/route_fluix"
         ],
         "any": false
       }

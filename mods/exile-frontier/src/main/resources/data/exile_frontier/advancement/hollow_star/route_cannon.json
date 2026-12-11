@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:hollow_star/root",
+  "parent": "exile_frontier:hollow_star/route_lodestar",
   "display": {
     "icon": {
       "id": "minecraft:lodestone"
@@ -24,23 +24,11 @@
         ],
         "any": false
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:hollow_star/route_lodestar"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

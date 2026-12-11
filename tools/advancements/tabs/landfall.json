@@ -1317,17 +1317,17 @@
       "parent": "route_charcoal"
     },
     "route_find_copper": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:raw_copper",
+      "icon": "exile_core:loose_copper",
       "title": "Find copper",
       "frame": "task",
-      "description": "Core step 18 of 25. Any one way does it: Copper (Mining).",
+      "description": "Core step 18 of 25. Any one way does it: Ore Samples (Landfall), Copper (Mining).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_core:mining/copper",
-          "say": "Any way: Copper"
+          "match": "exile_core:landfall/samples|exile_core:mining/copper",
+          "say": "Any way: Ore Samples / Copper"
         }
       ],
       "parent": "route_first_tool"
@@ -1406,23 +1406,18 @@
     "route_alloy": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "create:andesite_alloy",
       "title": "Andesite alloy",
       "frame": "task",
-      "description": "Core step 23 of 25, not in the pack yet: Andesite alloy as its own node (split from The Wheel Turns).",
+      "description": "Core step 23 of 25. Any one way does it: Andesite Alloy (Landfall).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_core:landfall/root",
-          "say": "Not in the pack yet"
+          "match": "exile_core:landfall/alloy",
+          "say": "Any way: Andesite Alloy"
         }
       ],
-      "exists": [
-        "exile_core:route_0_alloy_pending"
-      ],
-      "after": [
-        "route_cast_part"
-      ]
+      "parent": "route_cast_part"
     },
     "route_wheel": {
       "pillar": "power",
@@ -1438,9 +1433,9 @@
           "say": "Any way: The Wheel Turns"
         }
       ],
-      "parent": "route_inlay",
+      "parent": "route_alloy",
       "after": [
-        "route_alloy"
+        "route_inlay"
       ]
     },
     "route_flour": {

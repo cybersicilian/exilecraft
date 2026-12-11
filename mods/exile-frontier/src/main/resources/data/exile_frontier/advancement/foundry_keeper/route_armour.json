@@ -1,14 +1,14 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_4_armour_pending"
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/root",
+  "parent": "exile_frontier:foundry_keeper/route_forge",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "tconstruct:plate_chestplate"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.route_armour"
@@ -26,16 +26,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/route_forge"
+          "exile_frontier:foundry_keeper/steel_plate"
         ],
         "any": false
       }
@@ -44,9 +35,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/route_first_tool",
   "display": {
     "icon": {
-      "id": "minecraft:raw_copper"
+      "id": "exile_core:loose_copper"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_find_copper"
@@ -20,9 +20,10 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_core:landfall/samples",
           "exile_core:mining/copper"
         ],
-        "any": false
+        "any": true
       }
     },
     "after": {

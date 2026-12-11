@@ -38,6 +38,7 @@
     "exile_frontier:shards_and_steam/sequenced",
     "exile_frontier:shards_and_steam/silky",
     "exile_frontier:shards_and_steam/boiler",
+    "exile_frontier:shards_and_steam/harmonizer",
     "exile_frontier:shards_and_steam/route_bellbronze",
     "exile_frontier:shards_and_steam/route_precision",
     "exile_frontier:shards_and_steam/route_grey",
@@ -62,8 +63,7 @@
     "exile_frontier:shards_and_steam/route_raid",
     "exile_frontier:shards_and_steam/route_dissonance",
     "exile_frontier:shards_and_steam/route_hearts",
-    "exile_frontier:shards_and_steam/route_matriarch",
-    "exile_frontier:shards_and_steam/harmonizer"
+    "exile_frontier:shards_and_steam/route_matriarch"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",

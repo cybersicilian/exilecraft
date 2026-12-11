@@ -23,7 +23,6 @@ advancement grant @s until exile_frontier:foundry_keeper/apparatus
 exile trial skill all 22
 give @s exile_frontier:gearwork_heart 1
 give @s alloyed:steel_ingot 1
-give @s create:packager 1
 give @s create:package_frogport 1
 give @s light_bulb_addon_create_crafts_and__addions:pylon_foot 1
 give @s immersiveengineering:transformer 1

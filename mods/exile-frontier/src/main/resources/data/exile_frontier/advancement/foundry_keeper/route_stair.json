@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:foundry_keeper/root",
+  "parent": "exile_frontier:foundry_keeper/route_foundry",
   "display": {
     "icon": {
       "id": "exile_frontier:chiseled_foundry_stone"
@@ -24,23 +24,11 @@
         ],
         "any": false
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/route_foundry"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

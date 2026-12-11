@@ -641,6 +641,51 @@
         }
       ]
     },
+    "awakened": {
+      "pillar": "make",
+      "parent": "dragons_breath",
+      "icon": "draconicevolution:awakened_draconium_ingot",
+      "title": "The heart wakes",
+      "description": "Fuse draconium with the Dragon's heart into awakened draconium, the draconic tier's metal.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "draconicevolution:awakened_draconium_ingot",
+          "say": "Awakened draconium"
+        }
+      ],
+      "required": false
+    },
+    "extreme_table": {
+      "pillar": "make",
+      "parent": "awakened",
+      "icon": "avaritia:extreme_crafting_table",
+      "title": "Room for everything",
+      "description": "Fuse a Sculk Crafting Table at an awakened core, then build each larger table on the one before, up to the Extreme Crafting Table.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "avaritia:extreme_crafting_table",
+          "say": "Extreme Crafting Table"
+        }
+      ],
+      "required": false
+    },
+    "chaos_guardian": {
+      "pillar": "fight",
+      "parent": "outer_end",
+      "icon": "draconicevolution:chaos_shard",
+      "title": "The Chaos Guardian",
+      "description": "Far out in the End, a guardian keeps an island and a crystal. Break its crystals' shields, then the guardian, and take the chaos shards.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "draconicevolution:draconic_guardian",
+          "say": "Slay the Chaos Guardian"
+        }
+      ],
+      "required": false
+    },
     "route_breath": {
       "pillar": "fight",
       "required": true,
@@ -892,46 +937,36 @@
       "parent": "route_orbit"
     },
     "route_moon_home": {
-      "pillar": "make",
+      "pillar": "settle",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:red_bed",
       "title": "A sealed home on the Moon",
       "frame": "task",
-      "description": "Core step 16 of 25, not in the pack yet: Moon home as a node (#1075 is built).",
+      "description": "Core step 16 of 25. Any one way does it: A Home on the Moon (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:above_the_sky/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:above_the_sky/moon_home",
+          "say": "Any way: A Home on the Moon"
         }
       ],
-      "exists": [
-        "exile_core:route_9_moon_home_pending"
-      ],
-      "after": [
-        "route_moon"
-      ]
+      "parent": "route_moon"
     },
     "route_carbide": {
       "pillar": "make",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "superbwarfare:cemented_carbide_ingot",
       "title": "Tungsten carbide",
       "frame": "task",
-      "description": "Core step 17 of 25, not in the pack yet: Carbide (#1080).",
+      "description": "Core step 17 of 25. Any one way does it: Harder Than the Rock (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:above_the_sky/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:above_the_sky/carbide",
+          "say": "Any way: Harder Than the Rock"
         }
       ],
-      "exists": [
-        "exile_core:route_9_carbide_pending"
-      ],
-      "after": [
-        "route_moon"
-      ]
+      "parent": "route_moon"
     },
     "route_factory": {
       "pillar": "build",
@@ -963,9 +998,7 @@
           "say": "Any way: A ward over the whole yard"
         }
       ],
-      "after": [
-        "route_moon_home"
-      ]
+      "parent": "route_moon_home"
     },
     "route_leviathan": {
       "pillar": "fight",
@@ -1049,25 +1082,20 @@
       ]
     },
     "route_lure": {
-      "pillar": "make",
+      "pillar": "fight",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:air_lure",
       "title": "An Air Lure",
       "frame": "task",
-      "description": "Core step 24 of 25, not in the pack yet: Air Lure as a node.",
+      "description": "Core step 24 of 25. Any one way does it: The Air Lure (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:above_the_sky/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:above_the_sky/air_lure",
+          "say": "Any way: The Air Lure"
         }
       ],
-      "exists": [
-        "exile_core:route_9_lure_pending"
-      ],
-      "after": [
-        "route_carbide"
-      ]
+      "parent": "route_carbide"
     },
     "route_selenarch": {
       "pillar": "make",
@@ -1089,51 +1117,6 @@
       "after": [
         "route_lure"
       ]
-    },
-    "awakened": {
-      "pillar": "make",
-      "parent": "dragons_breath",
-      "icon": "draconicevolution:awakened_draconium_ingot",
-      "title": "The heart wakes",
-      "description": "Fuse draconium with the Dragon's heart into awakened draconium, the draconic tier's metal.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "draconicevolution:awakened_draconium_ingot",
-          "say": "Awakened draconium"
-        }
-      ],
-      "required": false
-    },
-    "extreme_table": {
-      "pillar": "make",
-      "parent": "awakened",
-      "icon": "avaritia:extreme_crafting_table",
-      "title": "Room for everything",
-      "description": "Fuse a Sculk Crafting Table at an awakened core, then build each larger table on the one before, up to the Extreme Crafting Table.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "avaritia:extreme_crafting_table",
-          "say": "Extreme Crafting Table"
-        }
-      ],
-      "required": false
-    },
-    "chaos_guardian": {
-      "pillar": "fight",
-      "parent": "outer_end",
-      "icon": "draconicevolution:chaos_shard",
-      "title": "The Chaos Guardian",
-      "description": "Far out in the End, a guardian keeps an island and a crystal. Break its crystals' shields, then the guardian, and take the chaos shards.",
-      "criteria": [
-        {
-          "kind": "kill",
-          "match": "draconicevolution:draconic_guardian",
-          "say": "Slay the Chaos Guardian"
-        }
-      ],
-      "required": false
     }
   }
 }

@@ -59,7 +59,7 @@
    "step": "Act 0, core step 24: The Wheel Turns (signature)",
    "needs": [
     [
-     "exile_core:smithing/cast"
+     "exile_core:landfall/alloy"
     ],
     [
      "exile_core:landfall/inlay"
@@ -192,14 +192,26 @@
    ]
   },
   {
-   "key": "2/steam",
-   "step": "Act 2, core step 7: Steam engine (signature)",
+   "key": "2/boiler",
+   "step": "Act 2, core step 6: A boiler with water and heat",
    "needs": [
     [
      "exile_frontier:tolling_ring/pipes"
     ],
     [
      "exile_frontier:tolling_ring/coke"
+    ]
+   ],
+   "items": [
+    "create:blaze_burner|#create:passive_boiler_heaters"
+   ]
+  },
+  {
+   "key": "2/steam",
+   "step": "Act 2, core step 7: Steam engine (signature)",
+   "needs": [
+    [
+     "exile_frontier:shards_and_steam/boiler"
     ],
     [
      "exile_frontier:shards_and_steam/precision"

@@ -1,14 +1,14 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_7_cleanroom_pending"
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:wither/root",
+  "parent": "exile_frontier:wither/route_silicon",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "ae2:inscriber"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_cleanroom"
@@ -26,16 +26,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:wither/route_silicon"
+          "exile_frontier:wither/clean_room"
         ],
         "any": false
       }
@@ -44,9 +35,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

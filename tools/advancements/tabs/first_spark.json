@@ -1111,25 +1111,20 @@
       ]
     },
     "route_shrine": {
-      "pillar": "make",
+      "pillar": "explore",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "minecraft:mossy_cobblestone",
       "title": "Find the Mossback shrine",
       "frame": "task",
-      "description": "Core step 23 of 24, not in the pack yet: Mossback shrine found as a node.",
+      "description": "Core step 23 of 24. Any one way does it: The Sunken Shrine (First Spark).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:first_spark/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:first_spark/shrine",
+          "say": "Any way: The Sunken Shrine"
         }
       ],
-      "exists": [
-        "exile_core:route_3_shrine_pending"
-      ],
-      "after": [
-        "route_magnetic"
-      ]
+      "parent": "route_magnetic"
     },
     "route_mossback": {
       "pillar": "fight",

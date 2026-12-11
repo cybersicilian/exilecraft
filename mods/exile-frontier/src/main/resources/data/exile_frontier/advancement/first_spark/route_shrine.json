@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_3_shrine_pending"
-    }
-  ],
-  "parent": "exile_frontier:first_spark/root",
+  "parent": "exile_frontier:first_spark/route_magnetic",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:mossy_cobblestone"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.route_shrine"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:first_spark/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:first_spark/route_magnetic"
+          "exile_frontier:first_spark/shrine"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

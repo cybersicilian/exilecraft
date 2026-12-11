@@ -35,6 +35,9 @@
     "exile_frontier:above_the_sky/carbide",
     "exile_frontier:above_the_sky/moon_home",
     "exile_frontier:above_the_sky/air_lure",
+    "exile_frontier:above_the_sky/awakened",
+    "exile_frontier:above_the_sky/extreme_table",
+    "exile_frontier:above_the_sky/chaos_guardian",
     "exile_frontier:above_the_sky/route_breath",
     "exile_frontier:above_the_sky/route_outer",
     "exile_frontier:above_the_sky/route_ender_chest",
@@ -59,10 +62,7 @@
     "exile_frontier:above_the_sky/route_harrier",
     "exile_frontier:above_the_sky/route_crews",
     "exile_frontier:above_the_sky/route_lure",
-    "exile_frontier:above_the_sky/route_selenarch",
-    "exile_frontier:above_the_sky/awakened",
-    "exile_frontier:above_the_sky/extreme_table",
-    "exile_frontier:above_the_sky/chaos_guardian"
+    "exile_frontier:above_the_sky/route_selenarch"
   ],
   "required": [
     "exile_frontier:above_the_sky/rocket",

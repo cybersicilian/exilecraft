@@ -19,5 +19,4 @@ advancement grant @s only exile_frontier:ender_dragon/root
 advancement grant @s until exile_frontier:foundry_keeper/balloon
 exile trial skill all 55
 give @s minecraft:nether_star 1
-give @s aeronautics:adjustable_burner 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Airship"}]

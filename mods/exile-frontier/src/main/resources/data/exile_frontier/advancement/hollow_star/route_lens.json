@@ -8,7 +8,7 @@
   "parent": "exile_frontier:hollow_star/root",
   "display": {
     "icon": {
-      "id": "minecraft:amethyst_shard"
+      "id": "exile_frontier:starlit_lens"
     },
     "title": {
       "translate": "exile_frontier.adv.hollow_star.route_lens"
