@@ -44,6 +44,7 @@ public final class RiftEruptions {
         if (!level.getBlockState(at).isAir() || RiftWards.warded(level, at)) return;
         Reach reach = Reach.values()[random.nextInt(Reach.values().length)];
         level.setBlockAndUpdate(at, ReachRegistry.rift(reach).defaultBlockState());
+        RiftFinds.opened(level, at, reach);
         level.playSound(null, at, SoundEvents.BELL_RESONATE, SoundSource.AMBIENT, 2.0f, 0.5f);   // the Draw, until music.md's
     }
 }

@@ -46,6 +46,7 @@ public class RiftBlock extends Block {
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (anchored(level, pos) || random.nextInt(CLOSE_CHANCE) != 0) return;
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        RiftFinds.closed(level, pos);
         level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.BLOCKS, 1.0f, 0.6f);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 32, 0.3, 0.6, 0.3, 0.05);
     }
