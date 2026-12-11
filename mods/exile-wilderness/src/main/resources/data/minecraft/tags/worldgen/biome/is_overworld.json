@@ -47,6 +47,10 @@
     "exile_wilderness:sargasso",
     "exile_wilderness:salt_marsh",
     "exile_wilderness:tidal_flats",
-    "exile_wilderness:black_sand_coast"
+    "exile_wilderness:black_sand_coast",
+    "exile_wilderness:rime_caves",
+    "exile_wilderness:selenite_caves",
+    "exile_wilderness:guano_caves",
+    "exile_wilderness:brine_caves"
   ]
 }

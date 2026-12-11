@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "meadow"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "exile_wilderness:brine_caves",
+  "features": [
+    "exile_wilderness:brine_halite"
+  ],
+  "step": "underground_ores"
+}
