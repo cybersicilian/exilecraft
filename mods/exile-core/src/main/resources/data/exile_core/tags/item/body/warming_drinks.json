@@ -1,10 +1,237 @@
 {
   "replace": false,
   "values": [
-    {"id": "exile_core:herb_tea", "required": false},
-    {"id": "farmersdelight:hot_cocoa", "required": false},
-    {"id": "create_confectionery:hot_chocolate_bottle", "required": false},
-    {"id": "alexscaves:hot_chocolate_bottle", "required": false},
-    {"id": "displaydelight:hot_cocoa", "required": false}
+    {
+      "id": "accdelight:deepsight_broth",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hot_chocolate_bottle",
+      "required": false
+    },
+    {
+      "id": "amcdelight:soul_broth",
+      "required": false
+    },
+    {
+      "id": "create:builders_tea",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:hot_chocolate_bottle",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:soothing_hot_chocolate",
+      "required": false
+    },
+    {
+      "id": "displaydelight:hot_cocoa",
+      "required": false
+    },
+    {
+      "id": "exile_core:herb_tea",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:nettle_tea_cup",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:ribwort_tea_cup",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:strawberry_tea_cup",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:arcane_cocoa",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:apple_cider",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bone_broth",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:hot_cocoa",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lychee_cherry_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mangosteen_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:peach_tea",
+      "required": false
+    },
+    {
+      "id": "garnished:bitter_apple_cider",
+      "required": false
+    },
+    {
+      "id": "garnished:cryptic_apple_cider",
+      "required": false
+    },
+    {
+      "id": "garnished:sweet_tea",
+      "required": false
+    },
+    {
+      "id": "goetydelight:liquid_void_tea_drink",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:black_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:green_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:herbal_infusion",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:hibiscus_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:lavender_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:oolong_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:rooibos_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:yerba_mate_tea",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:butter_tea",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:flower_tea",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:mystery_tea",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:hotteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:applecideritem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:chaiteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:coffeeconlecheitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:dandelionteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:earlgreyteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:espressoitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:greenteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:hazelnutcoffeeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:pumpkinspicelatteitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:rosepetalteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:sundayhighteaitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2foodextended:sweetteaitem",
+      "required": false
+    },
+    {
+      "id": "seeddelight:rosehip_tea",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:ancient_coffee",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_petal_tea",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_cider",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:torchflower_tea",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:phantom_bone_broth",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:thorn_rose_tea",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:witchcraft_bone_broth",
+      "required": false
+    },
+    {
+      "id": "vinery:kelp_cider",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:broth",
+      "required": false
+    }
   ]
 }
