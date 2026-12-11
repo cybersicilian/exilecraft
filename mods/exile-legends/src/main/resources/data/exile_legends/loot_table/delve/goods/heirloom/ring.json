@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "exile_legends"
-    }
-  ],
   "type": "minecraft:chest",
   "pools": [
     {
@@ -13,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_legends:betrothal_ring"
+          "name": "exile_legends:heirloom"
         }
       ]
     }

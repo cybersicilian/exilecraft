@@ -596,5 +596,6 @@
   "exile_legends.relief.struck.sack": "%s has been sacked. Its notice board asks for relief.",
   "message.exile_legends.peddler.held_up": "Easy with that! Easy. Give me a moment...",
   "message.exile_legends.peddler.held_up.refused": "My friends here say no. Walk on.",
-  "message.exile_legends.peddler.held_up.delivered": "Take it, take it. Just let me go."
+  "message.exile_legends.peddler.held_up.delivered": "Take it, take it. Just let me go.",
+  "item.exile_legends.heirloom": "Heirloom"
 }
