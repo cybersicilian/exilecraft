@@ -1729,6 +1729,12 @@
       "Lapidiformes",
       "Lithogenidae"
     ],
+    "Lithosorex": [
+      "Animalia",
+      "Mammalia",
+      "Eulipotyphla",
+      "Soricidae"
+    ],
     "Loligo": [
       "Animalia",
       "Cephalopoda",
@@ -3977,6 +3983,7 @@
     "exile_wilderness:cicada": "Lyristes plebejus",
     "exile_wilderness:crane": "Grus grus",
     "exile_wilderness:cricket": "Gryllus campestris",
+    "exile_wilderness:crystalback": "Lithosorex gemmifer",
     "exile_wilderness:finch": "Fringilla coelebs",
     "exile_wilderness:fire_salamander": "Salamandra salamandra",
     "exile_wilderness:glowworm": "Arachnocampa luminosa",

@@ -1,0 +1,104 @@
+{
+  "epoch": 5,
+  "note": "Gem pockets (#1513, docs/gemstones.md \u00a7 Gem pockets): a lit vug of crystal nests in each gem's home rock. A pocket digs a hollow, so it keeps out of land lived in for more than five minutes.",
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "twilightforest:twilight_forest"
+  ],
+  "replay": [
+    {
+      "feature": "exile_wilderness:gem_pocket/amethyst",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/aquamarine",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/black_star_sapphire",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/citrine",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/fire_opal",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/garnet",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/green_sapphire",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/indigo_sapphire",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/labradorite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/moonstone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/moss_agate",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/padparadscha",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/purpurite",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/ruby",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/sapphire",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/sunstone",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/tigers_eye",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/topaz",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/tourmaline",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/violet_sapphire",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/white_sapphire",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/yellow_sapphire",
+      "max_inhabited_ticks": 6000
+    },
+    {
+      "feature": "exile_wilderness:gem_pocket/zircon",
+      "max_inhabited_ticks": 6000
+    }
+  ]
+}

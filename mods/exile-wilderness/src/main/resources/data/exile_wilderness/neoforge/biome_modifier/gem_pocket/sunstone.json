@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/cinder_cone",
+  "features": "exile_wilderness:gem_pocket/sunstone",
+  "step": "underground_decoration"
+}

@@ -12141,3 +12141,22 @@ four blobfish) is off: Wilder Nature's press makes two oil from any two fish, bl
 stays. Container: Wilder Nature's press takes no bottle, so no glass bottle goes in or should come back. Not taken:
 making it lamp oil for the rushlight (a third verb on one item; file it if the lantern line wants one). The cooking-oil
 half of #1650 landed in fe3873ba.
+
+### Gem critters: the crystalback (#1514, 2026-12-11, agent default)
+
+The gem critter is one creature, the **crystalback** (*Lithosorex gemmifer*, Exile Wilderness), a pale cave shrew
+whose back grows a crystal of its home's gem, drawn in the gem's roster colour. Its gem is the place's, picked when it
+spawns from `exile_wilderness/exile/gem_critters/gems.json`, whose rows read as rockhounding rows (the block it stands
+on, depth, biome, ring; Exile Core's `SpecimenTable.parse`), so homes and finds stay in one schema. Defaults taken:
+
+- **Name and body.** A shrew, not a bunny or squirrel: Terraria's gem bunnies are the idea, not the look. Shown as
+  "Ruby Crystalback".
+- **Which gems.** The 34 gems with a rough item or an Apotheosis gem today. The new kinds (#1509) get rows when their
+  gems exist; gems whose home is no cave (pearl, jet's peat, carnelian aside) wait for pockets (#1513).
+- **Finite early (rule 5).** It spawns only in the dark (no sky light, lamp light 7 or less), drops its find only to a
+  player's kill (no mob farm), never breeds and never regrows its crystal before Act 7. A gem whose rough is a bulk
+  material with another job (diamond, emerald) drops its socket gem uncut at the floor purity instead, so hunting
+  them never makes diamonds; lapis has no critter.
+- **Narrow homes win.** Where a climate's gem and an any-stone gem both fit (ruby and rock crystal in the Badlands),
+  the climate's gem is picked.
+- **Caught** with the net or a jar it keeps its gem in its save data, so the terrarium shows its crystal.

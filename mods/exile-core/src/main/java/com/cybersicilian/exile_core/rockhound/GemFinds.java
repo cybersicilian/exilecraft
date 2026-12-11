@@ -46,11 +46,16 @@ public final class GemFinds {
 
     /** The purity step a find rolls here (class note), a heart's one up, never below the row's floor. */
     static int purity(ServerPlayer player, ServerLevel level, BlockPos pos, SpecimenTable.Row row, RandomSource random) {
+        return purity(player, level, pos, row.minPurity(), row.heart() > 0 ? 1 : 0, random);
+    }
+
+    /** The purity step a find rolls here (class note), {@code bonus} steps up, never below {@code floor}. */
+    static int purity(ServerPlayer player, ServerLevel level, BlockPos pos, int floor, int bonus, RandomSource random) {
         double depth = Mth.clamp((SEA - pos.getY()) / DEPTH_STEP, 0, MOST_DEPTH);
         double ring = RingActs.firstAct(ExileServices.ring(level, pos)).orElse(0) / ACTS_A_STEP;
         double hand = (ExileSkills.level(player, Skill.MINING) + ExileSkills.level(player, Skill.GEMCUTTING)) / LEVELS_A_STEP;
-        int step = Mth.floor(depth + ring + hand + random.nextDouble() * LUCK) + (row.heart() > 0 ? 1 : 0);
-        return Mth.clamp(Math.max(step, row.minPurity()), 0, GemStacks.PURITIES.size() - 1);
+        int step = Mth.floor(depth + ring + hand + random.nextDouble() * LUCK) + bonus;
+        return Mth.clamp(Math.max(step, floor), 0, GemStacks.PURITIES.size() - 1);
     }
 
     /** Whether this break is a Heartstone find: the player holds the perk and the block was a heart of the row's ore. */

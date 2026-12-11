@@ -76,6 +76,7 @@ public final class Specimens {
 
     public static void init(IEventBus modBus) {
         Assay.init(modBus);   // registers the assay kit into ITEMS first (#983)
+        CrystalNests.init(modBus);   // gem pockets' crystal nests (#1513)
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         LOOT_MODIFIERS.register(modBus);

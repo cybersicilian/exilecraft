@@ -1,0 +1,26 @@
+{
+  "type": "exile_wilderness:gem_pocket",
+  "config": {
+    "in": "#minecraft:base_stone_overworld",
+    "nest": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "nests": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "cover": 8,
+    "lining": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:amethyst_block"
+      }
+    }
+  }
+}

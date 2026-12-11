@@ -76,6 +76,7 @@ public final class WildClient {
         event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.TREE_FROG.get(), TreeFrogRenderer::new);
         com.cybersicilian.exile_wilderness.entity.WildEntities.SKY_CRITTERS.forEach((kind, type) ->
                 event.registerEntityRenderer(type.get(), ctx -> new SkyCritterRenderer(ctx, kind))); // placeholder look (#2703)
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.CRYSTALBACK.get(), CrystalbackRenderer::new); // placeholder look (#1514)
     }
 
     @SubscribeEvent
@@ -85,6 +86,7 @@ public final class WildClient {
         WildInsectRenderer.LAYERS.forEach((kind, layer) -> event.registerLayerDefinition(layer, () -> WildInsectRenderer.Model.layer(kind)));
         event.registerLayerDefinition(SalamanderRenderer.LAYER, SalamanderRenderer.Model::layer);
         SkyCritterRenderer.LAYERS.forEach((kind, layer) -> event.registerLayerDefinition(layer, () -> SkyCritterRenderer.Model.layer(kind)));
+        event.registerLayerDefinition(CrystalbackRenderer.LAYER, CrystalbackRenderer.Model::layer);
     }
 
     @SubscribeEvent

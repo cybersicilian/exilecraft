@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_desert",
+  "features": "exile_wilderness:gem_pocket/citrine",
+  "step": "underground_decoration"
+}

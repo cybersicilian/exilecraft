@@ -15,7 +15,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Exile Wilderness's creatures: the glowworm of the Foxfire Hollows and the overworld's birds (#1777),
- * insects (#1778), salamanders and tree frogs (#1779), and the sky critters of the floating islands (#2703). */
+ * insects (#1778), salamanders and tree frogs (#1779), the sky critters of the floating islands (#2703), and the
+ * crystalback, the gem critter of the caves (#1514). */
 public final class WildEntities {
     public static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, ExileWilderness.MODID);
 
@@ -71,6 +72,11 @@ public final class WildEntities {
         }
     }
 
+    /** The crystalback (#1514): one cave critter for every gem, its gem the place's ({@link GemCritterHomes}). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Crystalback>> CRYSTALBACK = TYPES.register("crystalback",
+            () -> EntityType.Builder.<Crystalback>of(Crystalback::new, MobCategory.AMBIENT).sized(0.4F, 0.35F).eyeHeight(0.2F)
+                    .clientTrackingRange(8).build(ExileWilderness.id("crystalback").toString()));
+
     /** The amphibians' reagents (#1779): each one road on the Alchemy map (exile/alchemy_ingredients/amphibians.json). */
     public static final java.util.List<net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item>> REAGENTS =
             java.util.stream.Stream.of("salamander_milk", "eye_of_newt", "tree_frog_slime")
@@ -111,6 +117,10 @@ public final class WildEntities {
                 SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (t, level, reason, pos, random) -> SkyCritter.checkSpawnRules(kind, level, reason, pos, random),
                 RegisterSpawnPlacementsEvent.Operation.REPLACE)));
+        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(CRYSTALBACK.get(), Crystalback.attributes().build()));
+        modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(CRYSTALBACK.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Crystalback::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        GemCritterHomes.register();
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(GLOWWORM.get(), Glowworm.attributes().build()));
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(GLOWWORM.get(), SpawnPlacementTypes.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Glowworm::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE));
