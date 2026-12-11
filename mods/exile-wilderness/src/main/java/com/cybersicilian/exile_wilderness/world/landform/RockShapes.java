@@ -77,11 +77,13 @@ final class RockShapes {
     /**
      * A stand of columns, each a hexagon-ish tile of {@code body} rising to its own step, tallest in the middle and
      * down to the ground's level at the edge; {@code inner} caps the broken ones. They stand on the ground or the sea
-     * bed, so a stand on a beach walks out into the water.
+     * bed, so a stand on a beach walks out into the water. Capped tops also carry any endemic plants ({@code finds}
+     * specimens keyed by the cap block) and critters ({@code finds} critters, up to two per stand; #3275).
      */
     static void columns(LandformFeature.Site s) {
         int h = s.c.height().sample(s.random);
         long seed = s.random.nextLong();
+        java.util.List<BlockPos> caps = new java.util.ArrayList<>();
         for (int dx = -s.span; dx <= s.span; dx++) {
             for (int dz = -s.span; dz <= s.span; dz++) {
                 if (s.d(dx, dz) > 1) {
@@ -95,11 +97,37 @@ final class RockShapes {
                 int px = s.x + dx;
                 int pz = s.z + dz;
                 boolean broken = Seeded.unit(Seeded.hash(seed, cx, cz, 3)) < s.c.innerChance();
+                BlockState cap = null;
                 for (int y = Math.max(s.ground(px, pz), top - h - FOOT); y <= top; y++) {
                     BlockPos pos = new BlockPos(px, y, pz);
-                    s.set(pos, s.pick(broken && y == top ? s.c.inner() : s.c.body(), pos));
+                    BlockState placed = s.pick(broken && y == top ? s.c.inner() : s.c.body(), pos);
+                    s.set(pos, placed);
+                    if (broken && y == top) {
+                        cap = placed;
+                    }
                 }
-                s.dress(px, pz, top + 1);
+                BlockPos topPos = new BlockPos(px, top, pz);
+                boolean placedEndemic = false;
+                if (cap != null) {
+                    caps.add(topPos);
+                    BlockState endemic = s.c.finds().specimen(cap, s.random).orElse(null);
+                    BlockPos above = topPos.above();
+                    if (endemic != null && s.level.isEmptyBlock(above) && endemic.canSurvive(s.level, above)) {
+                        s.set(above, endemic);
+                        placedEndemic = true;
+                    }
+                }
+                if (!placedEndemic) {
+                    s.dress(px, pz, top + 1);
+                }
+            }
+        }
+        if (!caps.isEmpty()) {
+            for (int tries = 0, placed = 0; tries < 4 && placed < 2; tries++) {
+                BlockPos cap = caps.get(s.random.nextInt(caps.size()));
+                if (s.c.finds().critter(s.level, s.random, cap)) {
+                    placed++;
+                }
             }
         }
     }

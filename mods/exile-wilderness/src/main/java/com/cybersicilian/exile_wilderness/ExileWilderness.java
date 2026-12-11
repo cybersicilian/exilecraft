@@ -102,6 +102,9 @@ public final class ExileWilderness {
         com.cybersicilian.exile_core.skills.SocialUnlocks.onWelcome(LandmarkDiscovery::share);   // Social's Warm Welcome (#2104)
         // A bowl at a full tap point on a living rubber tree (Dynamic Trees pod, #7, #812).
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.RubberTapping::onRightClickBlock);
+        // Cork oak bark stripping and regrowth on living Dynamic Trees trunks (#3269).
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.CorkStripping::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.CorkStripping::onLevelTick);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
         com.cybersicilian.exile_wilderness.world.landmark.BladeStone.init();   // the blade in the stone (#1181)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.capital.Capitals::onAddReloadListeners);

@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in until ChatGPT item draft (#3315).",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/clay_ball"
+  }
+}

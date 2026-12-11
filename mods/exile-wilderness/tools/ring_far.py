@@ -23,11 +23,15 @@ biome("tepui", "Tepui", "frontier", "terralith:jungle_mountains", "jungle", 0.9,
       {"fog": 0xC8D6CE, "grass_color": 0x4FA85A, "foliage_color": 0x3E9A48, "water": 0x3FA9B0, "water_fog": 0x0F3E42},
       drop=["bamboo_light", "patch_sugar_cane", "patch_pumpkin", "patch_melon"],
       # Sheer sandstone table mountains (landform columns) whose flat, mossy tops carry what grows nowhere below:
-      # pitcher plants and the tree frog (endemics: #3275). The jungle mountain is the ground; the tepuis stand on it.
+      # Bird of Paradise (bloomingnature:bird_of_paradise) and Flutter (alexsmobs:flutter) are endemic to the moss
+      # caps (#3275; Flutter removed from lush caves by tepui_endemic_flutter.json).
       add={LOCAL: [landform("tepui_table", 5, site="tepui", shape="column", radius=(5, 9), height=(14, 28),
                             body=mix(sandstone=4, smooth_sandstone=1, create__limestone=1), inner=one("moss_block"),
                             inner_chance=0.85, dressing=mix(lily_of_the_valley=1, fern=3, moss_carpet=4, short_grass=2),
-                            dressing_chance=0.5)],
+                            dressing_chance=0.5,
+                            specimens={"minecraft:moss_block": ["bloomingnature:bird_of_paradise"]},
+                            specimen_chance=0.06,
+                            critters=["alexsmobs:flutter"], critter_chance=0.5)],
            # Pitcher plants (two blocks tall, so vanilla simple_block places them, not the landform's dressing).
            VEGETAL: [scatter("tepui_grass", "patch_grass_jungle", 6), flowers("tepui_pitchers", one("pitcher_plant"), 12, 1)],
            TOP: [ground("tepui_ground", "tepui",

@@ -142,9 +142,9 @@ Termite Savanna on Blooming Nature's baobab savanna, the Cactus Forest on savann
 steppe, Lichen Woodland and the Outwash Plain on taiga (the Hardlands export has almost no snowy ground, so the three
 are cold but not snowy, like the Tusk Steppe), Obsidian Flows on volcanic crater and Titan's Rest on arid highlands
 (the Outlands has no desert or ashen savanna). Most "New blocks" are the pack's: Wilder Nature's termite mound, Dynamic
-Trees Plus' saguaro, Immersive Weathering's permafrost. Still to come: the cork oak (#3269), reindeer lichen (#3270),
-rock flour (#3271), black opal and the other pebbles (#3272), the tar pits (#3273), termite clay (#3274) and tepui
-endemics (#3275).
+Trees Plus' saguaro, Immersive Weathering's permafrost, plus our own cork oak (#3269), reindeer lichen (#3270),
+rock flour (#3271), tar pits (#3273), termite clay (#3274) and tepui endemics (#3275). Still to come: black opal and
+the other pebbles (#3272).
 
 | Biome | Ring | Like | The one thing it gives | Plugs into | New blocks |
 |---|---|---|---|---|---|

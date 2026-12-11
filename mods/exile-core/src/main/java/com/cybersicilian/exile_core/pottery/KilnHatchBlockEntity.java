@@ -154,7 +154,24 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     private int volume() { return box == null ? 0 : box.volume(); }
 
-    /** The fuel this firing needs: the hungriest piece's pit need, scaled by the chamber. */
+    /**
+     * Refractory lining (#3274): a kiln whose walls are at least half {@link PotteryRegistry#REFRACTORY_WALLS}
+     * (seared/fireproof bricks or termite mounds) holds heat better and needs 25% less fuel per firing.
+     */
+    private double liningFactor() {
+        if (level == null || box == null) return 1.0;
+        int walls = 0, refractory = 0;
+        for (BlockPos p : MachineUpgradeHost.shell(box)) {
+            if (p.equals(worldPosition)) continue;
+            BlockState s = level.getBlockState(p);
+            if (!s.is(PotteryRegistry.KILN_WALLS)) continue;
+            walls++;
+            if (s.is(PotteryRegistry.REFRACTORY_WALLS)) refractory++;
+        }
+        return walls > 0 && refractory * 2 >= walls ? 0.75 : 1.0;
+    }
+
+    /** The fuel this firing needs: the hungriest piece's pit need, scaled by the chamber, upgrades and lining. */
     int need() {
         int base = 0;
         for (ItemStack s : pieces) {
@@ -162,7 +179,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             if (f != null) base = Math.max(base, f.energy() > 0 ? f.energy() : FuelTable.kilnDefaultEnergy());
         }
         int need = KilnRules.need(base > 0 ? base : FuelTable.kilnDefaultEnergy(), Math.max(1, volume()));
-        return Math.max(1, (int) Math.ceil(need * upgrades().fuel()));
+        return Math.max(1, (int) Math.ceil(need * upgrades().fuel() * liningFactor()));
     }
 
     // --- loading: the player's clicks and a worker's actions both come here (docs/station-work.md) --------------

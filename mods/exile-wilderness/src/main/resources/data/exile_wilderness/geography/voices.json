@@ -60,7 +60,8 @@
         "flowstone": ["%s Curtains", "%s Grotto", "%s Organ"],
         "tepui": ["%s Table", "%s Tepui", "%s Mesa"],
         "lava_skylight": ["%s Skylight", "%s Eye", "%s Vent"],
-        "titan_bones": ["%s Bones", "%s Ribs", "%s Ossuary"]
+        "titan_bones": ["%s Bones", "%s Ribs", "%s Ossuary"],
+        "tar_pit": ["%s Pits", "%s Tar", "%s Pitchwell"]
       }
     },
     "starwatch": {
@@ -103,7 +104,8 @@
         "crater_lake": ["Eye of %s", "Lake %s"],
         "warm_spring": ["Baths of %s", "%s Spring"],
         "tor": ["Stones of %s", "%s Tor"],
-        "fumarole_field": ["Breath of %s", "%s Vents"]
+        "fumarole_field": ["Breath of %s", "%s Vents"],
+        "tar_pit": ["Pitch of %s", "%s Mire"]
       }
     },
     "artificer": {
@@ -146,7 +148,8 @@
         "crater_lake": ["%s Caldera", "Lake %s"],
         "dry_basin": ["%s Playa", "%s Pan"],
         "sinkhole": ["%s Shaft", "%s Sink"],
-        "fumarole_field": ["%s Vents", "%s Fumaroles"]
+        "fumarole_field": ["%s Vents", "%s Fumaroles"],
+        "tar_pit": ["%s Seeps", "%s Bitumen"]
       }
     },
     "hollowed": {

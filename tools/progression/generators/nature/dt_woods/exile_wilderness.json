@@ -1,14 +1,20 @@
 {
   "_comment": "Exile Wilderness' rubber tree as a Dynamic Trees species (#7, #812; Ian, 30 Nov 2026). A rubber log trunk under jungle leaves, wild-only as before (DESIGN-CALLS, rubber trees): it drops jungle seeds, never its own, and its seed is hidden. Tapping moves onto the trunk as Dynamic Trees pods (exile_core:latex_tap, like cocoa on a jungle trunk): a tap point on a thick trunk fills over time and shows the latex drip when full; a bowl takes a bowl of latex and empties it (exile_wilderness RubberTapping, #exile_wilderness:latex_taps). Felled logs are rubber logs, tapped as before once placed. Jungles (#c:is_jungle); world generation in trees/exile_core/world_gen/default.json. Numbers start from Dynamic Trees' jungle.",
   "_comment_redwood": "Young and mature redwoods (#1374; Ian's split by size, #71): the redwood family under redwood leaves (spruce's conifer kit), species redwood (spruce's numbers, a little taller) and mature_redwood (mega spruce's: a thick trunk, its JoCodes). The redwood grove's populator (trees/exile_core/world_gen/default.json) grows them, and so does a single redwood sapling or a 3x3 square of them (exile_wilderness RedwoodSaplingBlock, through exile_core:species/redwood and species/mature_redwood). Great (5x5) and elder (7x7) redwoods stay Exile Wilderness' own. Neither species has a seed or sapling of its own (the redwood sapling's squares are the one way to plant a redwood), so the leaves drop redwood saplings and the species do not claim the sapling as their primitive. Tune in playtest (rule 10).",
+  "_comment_cork_oak": "Cork Dehesa cork oak (#3269; design call 9): its own Dynamic Trees family on oak logs with thick fissured cork bark (exile_wilderness:block/cork_oak_bark) and warm terracotta-brown stripped inner bark (exile_wilderness:block/stripped_cork_oak_bark). Stripping a mature living trunk with an axe pops exile_wilderness:cork and schedules bark regrowth (CorkStripping); felling gives plain oak logs. Grows in the Cork Dehesa (trees/exile_core/world_gen/default.json) and drops its own seed so players can raise a cork orchard at home.",
   "families": {
     "rubber": {"mod": "exile_wilderness", "log": "exile_wilderness:rubber_log", "name": "Rubber Tree"},
     "redwood": {"mod": "exile_wilderness", "log": "exile_wilderness:redwood_log", "stripped_log": "exile_wilderness:stripped_redwood_log", "name": "Redwood",
-      "extra": {"max_branch_radius": 24, "generate_surface_root": true}}
+      "extra": {"max_branch_radius": 24, "generate_surface_root": true}},
+    "cork_oak": {"mod": "exile_wilderness", "log": "minecraft:oak_log", "stripped_log": "minecraft:stripped_oak_log",
+      "bark": "exile_wilderness:block/cork_oak_bark", "rings": "minecraft:block/oak_log_top",
+      "stripped_bark": "exile_wilderness:block/stripped_cork_oak_bark", "stripped_rings": "minecraft:block/stripped_oak_log_top",
+      "name": "Cork Oak"}
   },
   "leaves": {
     "rubber": {"primitive": "minecraft:jungle_leaves", "mod": "exile_wilderness"},
-    "redwood": {"primitive": "exile_wilderness:redwood_leaves", "mod": "exile_wilderness", "extra": {"cell_kit": "dynamictrees:conifer", "smother": 3}}
+    "redwood": {"primitive": "exile_wilderness:redwood_leaves", "mod": "exile_wilderness", "extra": {"cell_kit": "dynamictrees:conifer", "smother": 3}},
+    "cork_oak": {"primitive": "minecraft:oak_leaves", "mod": "exile_wilderness"}
   },
   "species": {
     "rubber": {"family": "rubber", "leaves": "rubber", "name": "Rubber", "seed_name": "Rubber Seed", "seed_drop": "dynamictrees:jungle_seed", "extra": {"tapering": 0.2, "signal_energy": 16.0, "up_probability": 3, "lowest_branch_height": 5, "growth_rate": 0.8, "preferred_climate": "tropical", "climate_tolerance": 0.3, "pods": ["exile_core:latex_tap"], "features": [{"name": "pod", "properties": {"pod": "exile_core:latex_tap", "fruiting_radius": 3, "blocks_per_pod": 6}}]}},
@@ -19,7 +25,10 @@
       "extra": {"tapering": 0.25, "signal_energy": 28.0, "up_probability": 7, "lowest_branch_height": 7, "growth_rate": 0.8, "soil_longevity": 16, "max_branch_radius": 24,
         "growth_logic_kit": {"name": "conifer", "properties": {"energy_divisor": 5}}, "preferred_climate": "cold", "climate_tolerance": 0.6,
         "generate_seed": false, "generate_sapling": false,
-        "features": ["conifer_topper", {"name": "mound", "properties": {"mound_cutoff_radius": 999}}, "clear_volume", "podzol"]}}
+        "features": ["conifer_topper", {"name": "mound", "properties": {"mound_cutoff_radius": 999}}, "clear_volume", "podzol"]}},
+    "cork_oak": {"family": "cork_oak", "leaves": "cork_oak", "name": "Cork Oak", "seed_name": "Cork Acorn", "jo_codes": "dynamictrees:oak",
+      "extra": {"tapering": 0.35, "signal_energy": 14.0, "up_probability": 1, "lowest_branch_height": 3, "growth_rate": 0.7,
+        "preferred_climate": "temperate", "climate_tolerance": 0.7}}
   },
   "pods": {
     "latex_tap": {"name": "Rubber Tap Point", "minimum_radius": 3, "extra": {"can_bone_meal": false}, "ages": [null, null, {"texture": "exile_wilderness:block/rubber_log_weeping", "uv": [10, 8, 13, 14], "size": [3, 6]}]}

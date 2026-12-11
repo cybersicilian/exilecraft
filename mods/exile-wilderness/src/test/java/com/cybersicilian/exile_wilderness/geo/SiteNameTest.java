@@ -16,7 +16,7 @@ class SiteNameTest {
     /** The microbiomes gen_microbiomes.py records as sites (all but the deadfalls). */
     static final List<String> KINDS = List.of("cinder_cone", "crater_lake", "kettle_pond", "dry_basin", "warm_spring",
             "spring_head", "sinkhole", "tor", "erratic", "salt_lick", "fumarole_field", "travertine_terraces",
-            "basalt_causeway", "flowstone");
+            "basalt_causeway", "flowstone", "tar_pit");
 
     private final Geography g = GeoFixtures.geography(GeoFixtures.riverland());
 

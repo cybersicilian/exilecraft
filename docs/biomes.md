@@ -229,14 +229,14 @@ it holds, so a player comes back to it. The calls behind the picks are in
 |---|---|---|---|---|
 | 5 | **Smokewater Hollows** | Hardlands | yes (#1659) | Kyanite and tanzanite (Act 5 gems, [gems.md](progression/gems.md)); Rimebloom, the ring's dye plant; snow leopards; warm pools where crops grow and fish bite all winter |
 | 6 | **Outwash Plain** | Hardlands | yes (#1663; rock flour #3271, alexandrite and kunzite #3272) | Rock flour, the gem-cutter's polish; the plain lies under the Hardlands mountains, and its gravel bars carry worn pebbles of their Act 6 gems (alexandrite, imperial topaz, kunzite), a second road to them that needs no climb |
-| 7 | **Obsidian Flows** | Outlands | yes (#1663; tar pits #3273) | Obsidian and lava-tube skylights; the Collapsed Kingdom (Act 7, the Possessed Paladin) in its volcanic ground; the tar pits microbiome (crude seeps, so Act 7's oil has a place) by the flows' edge |
+| 7 | **Obsidian Flows** | Outlands | yes (#1663, tar pits #3273) | Obsidian and lava-tube skylights; the Collapsed Kingdom (Act 7, the Possessed Paladin) in its volcanic ground; the tar pits microbiome (`exile_wilderness:tar_pit`, Oritech crude oil seeps, so Act 7's oil has a place) by the flows' edge |
 | 8 | **Titan's Rest** | Outlands | yes (#1663; black opal #3272) | Black opal (Act 8): the giants' bones lie opalised, and a bone broken with a pick may give a rough black opal, as opal comes from petrified wood in the Barrens |
 | 9 | **Stonewood Barrens** | Outlands | yes (#1659) | The Sapper Leviathan's Stall under it (Act 9, [bosses/13](bosses/13-sapper-leviathan.md)), and the Pilot, Act 9's resident, found there; its petrified wood, opal, red beryl and Ghostbriar open earlier, with the ring at Act 7 |
 
 Tusk Steppe opens at Act 5 too (its demantoid and charoite are Act 5 gems), and the Iron Harrier's shaft lies under
-it at Act 9. The three places are built (#1663, uncompiled): the Collapsed Kingdom's biome list includes the Obsidian Flows, and
-the plain's gravel gives Imperial Topaz pebbles. Alexandrite, kunzite and black opal have no gem yet (#1509), so their
-finds wait (#3272), as do rock flour (#3271) and the tar pits (#3273); until then those finds keep their old homes.
+it at Act 9. The three places are built (#1663, uncompiled): the Collapsed Kingdom's biome list includes the Obsidian Flows, the
+tar pits microbiome seeps Oritech crude oil by its edge (#3273), and the plain's gravel gives Rock Flour (#3271) and Imperial Topaz pebbles. Alexandrite, kunzite and black opal have no gem yet (#1509), so their
+finds wait (#3272); until then those finds keep their old homes.
 
 ## Foxfire Hollows: the glowing mushroom caves (built 2026-11-30)
 
@@ -301,6 +301,7 @@ counts as a place the Lens can tour.
 | **Travertine terraces** (#1783) | Hills, mountain slopes, Sinkwater Karst, Terralith's Yellowstone, Settling outward | Four to six stepped rings of pools in calcite rims, the spring's own pool on top | Warm pools to camp by (the same warmth as a warm spring, over a whole hillside) | Climate (#21), masonry |
 | **Basalt causeway** (#1783) | Beaches and stony shores, every ring | A stand of stepped basalt columns walking out into the sea (the column shape, #1671's) | Basalt on the coast, and a way out over the water | Masonry, fishing |
 | **Flowstone** (#1783) | Caves under limestone, travertine or chalk, y 8 to 90, every ring | Calcite curtains and columns, and pools with cave pearls (dripstone nubs) | Calcite and dripstone; a named cave | Masonry, named geography (#485) |
+| **Tar pit** (#3273) | Obsidian Flows and Outlands volcanic/badlands edges, Outlands ring | A dark blackstone and basalt bowl rimmed with bones, filled with Oritech crude oil | Surface crude oil seeps (`oritech:still_oil_block`, the `#c:crude_oil` Act 7 refines) | Act 7 oil refining (Oritech) |
 
 **Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
 (`world/landform/`), shapes (cone, bowl, shaft, boulders, log, vents; since #1783 terraces, column and flowstone, in

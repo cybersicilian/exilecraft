@@ -46,6 +46,10 @@
       "required": false
     },
     {
+      "id": "exile_core:cork_oak_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:crystal_crabapple_branch",
       "required": false
     },

@@ -139,6 +139,7 @@
   "exile_wilderness.site.salt_lick": "Salt lick",
   "exile_wilderness.site.fumarole_field": "Fumarole field",
   "exile_wilderness.site.travertine_terraces": "Travertine terraces",
+  "exile_wilderness.site.tar_pit": "Tar pit",
   "exile_wilderness.site.basalt_causeway": "Basalt causeway",
   "exile_wilderness.site.flowstone": "Flowstone cave",
   "biome.exile_wilderness.foxfire_hollows": "Foxfire Hollows",
@@ -788,5 +789,7 @@
   "item.exile_wilderness.pine_resin": "Pine Resin",
   "item.exile_wilderness.pitch": "Pitch",
   "item.exile_wilderness.oak_gall": "Oak Gall",
-  "block.exile_wilderness.reindeer_lichen": "Reindeer Lichen"
+  "block.exile_wilderness.reindeer_lichen": "Reindeer Lichen",
+  "item.exile_wilderness.termite_clay": "Termite Clay",
+  "item.exile_wilderness.cork": "Cork"
 }

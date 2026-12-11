@@ -143,7 +143,7 @@ alexsmobs,mob:alexsmobs:emu,Emu,mob,3,Found in badlands; level band 300,,,,keep,
 alexsmobs,mob:alexsmobs:endergrade,Endergrade,mob,8,Found in the end; level band 800,,,,keep,none,,"verb: mount: saddled, and steered with a chorus on a stick (Act 8; Alex's Mobs code, #1237); Scientific name Tardivacuus endericus"
 alexsmobs,mob:alexsmobs:enderiophage,Enderiophage,mob,8,Found in the end; level band 800,,,,keep,none,,Scientific name Phagovacuus endericus
 alexsmobs,mob:alexsmobs:farseer,Farseer,mob,6,Found in overworld; level band 600,,,,keep,none,,Scientific name Speculator remotus
-alexsmobs,mob:alexsmobs:flutter,Flutter,mob,3,Found in lush caves; level band 300,,,,keep,none,,Scientific name Azaleptera florens
+alexsmobs,mob:alexsmobs:flutter,Flutter,mob,3,"Found only on mossy Tepui table tops (exile_wilderness:tepui); level band 300",,,,keep,none,,"Tepui endemic critter (#3275): removed from lush caves by tepui_endemic_flutter.json and placed persistently on tepui_table moss caps; caught in a jar or flower pot. Scientific name Azaleptera florens"
 alexsmobs,mob:alexsmobs:fly,Fly,mob,0,Found in overworld; level band 1,,,,keep,none,,Scientific name Musca domestica
 alexsmobs,mob:alexsmobs:flying_fish,Flying Fish,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Exocoetus volitans
 alexsmobs,mob:alexsmobs:frilled_shark,Frilled Shark,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Chlamydoselachus anguineus

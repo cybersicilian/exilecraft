@@ -1112,7 +1112,7 @@
    "acts": "5",
    "role": "The trophy metal: proof of the Echo of Tyros, found only in his citadel's vault and drops, cast into his statue and the disc \"Flame Still Burns\". No gear, no crop, no nugget or block (DESIGN-CALLS, the mithril and pyrium call, #545); it melts and casts as ingots only",
    "where": "world",
-   "status": "ok (#1386); the gear ledger's `mod_metals` hook still names it as a future Tinkers material, which would need a trait"
+   "status": "ok (#1386); excluded from the gear ledger's `mod_metals` hook (#1371)"
   },
   {
    "material": "Manyullyn",
@@ -33079,9 +33079,9 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 25799,
+   "rows": 25803,
    "byChange": {
-    "keep": 12807,
+    "keep": 12810,
     "loot": 548,
     "cut": 5544,
     "hide": 2565,
@@ -33091,7 +33091,7 @@
     "config": 100,
     "gate": 925,
     "hook": 138,
-    "worldgen": 172
+    "worldgen": 173
    },
    "byActChange": {
     "1": {
@@ -33163,7 +33163,7 @@
     },
     "0": {
      "hide": 1143,
-     "keep": 4037,
+     "keep": 4035,
      "merge": 476,
      "hook": 6,
      "loot": 53,
@@ -33175,7 +33175,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1221,
+     "keep": 1226,
      "merge": 71,
      "recipe": 171,
      "gate": 116,
@@ -33204,7 +33204,7 @@
      "loot": 35,
      "hide": 139,
      "recipe": 97,
-     "worldgen": 4,
+     "worldgen": 5,
      "hook": 5,
      "gate": 46,
      "config": 1,
@@ -33497,10 +33497,10 @@
      "10": 56
     },
     "letsdo": {
-     "0": 1508,
+     "0": 1506,
      "1": 402,
      "4": 10,
-     "3": 68,
+     "3": 70,
      "2": 131,
      "8": 2,
      "6": 1
@@ -33539,8 +33539,8 @@
      "1": 166,
      "8": 222,
      "2": 57,
-     "3": 45,
-     "7": 241,
+     "3": 48,
+     "7": 242,
      "5": 23,
      "6": 7,
      "10": 21,

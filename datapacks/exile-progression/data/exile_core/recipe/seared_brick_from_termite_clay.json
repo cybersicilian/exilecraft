@@ -1,0 +1,19 @@
+{
+  "_comment": "Termite clay smelts directly into a Tinkers seared brick without grout (#3274); firing it in a kiln yields two seared bricks.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 160,
+  "experience": 0.3,
+  "ingredient": {
+    "item": "exile_wilderness:termite_clay"
+  },
+  "result": {
+    "id": "tconstruct:seared_brick"
+  }
+}

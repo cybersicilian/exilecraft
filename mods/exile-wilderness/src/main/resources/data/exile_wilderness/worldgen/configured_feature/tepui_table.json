@@ -72,6 +72,16 @@
       ]
     },
     "dressing_chance": 0.5,
+    "specimens": {
+      "minecraft:moss_block": [
+        "bloomingnature:bird_of_paradise"
+      ]
+    },
+    "specimen_chance": 0.06,
+    "critters": [
+      "alexsmobs:flutter"
+    ],
+    "critter_chance": 0.5,
     "site": "tepui"
   }
 }

@@ -66,6 +66,10 @@
       "required": false
     },
     {
+      "id": "exile_core:cork_oak_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:crystal_crabapple_leaves",
       "required": false
     },

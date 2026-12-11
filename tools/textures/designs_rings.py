@@ -158,4 +158,43 @@ def reindeer_lichen(seed=3270):
     return c, None
 
 
-DESIGNS = {f.__name__: f for f in (peat, gorse, pine_resin_drip, reindeer_lichen)}
+def cork_oak_bark(seed=3269):
+    """Deeply fissured grey-brown cork oak bark (#3269): thick vertical spongy plates separated by dark craggy
+    fissures with lit top-left ridges, reading clearly as cork bark on a Dynamic Trees trunk."""
+    c = Canvas("cork_bark", 3)
+    c.set(ALL, streaks(seed, 0, [2, 3, 4, 5], [2, 5, 5, 2], run=(3, 7)))
+    # Vertical craggy fissures every few columns, slightly staggered, with a pale spongy lip on the left edge
+    r = rng(seed + 1)
+    for col in (1, 5, 9, 13):
+        x = col
+        for y in range(N):
+            if r.random() < 0.25:
+                x = (x + int(r.choice([-1, 1]))) % N
+            c.idx[y, x] = int(r.choice([0, 1]))
+            c.idx[y, (x - 1) % N] = min(5, max(c.idx[y, (x - 1) % N], 4))
+            if r.random() < 0.45:
+                c.idx[y, (x + 1) % N] = 1
+    # Horizontal cork lenticel cracks across plates
+    for _ in range(8):
+        x, y = int(r.integers(N)), int(r.integers(N))
+        c.idx[y, x] = 1
+        c.idx[y, (x + 1) % N] = 2
+    return c, None
+
+
+def stripped_cork_oak_bark(seed=32690):
+    """Freshly stripped cork oak inner bark (#3269): smooth warm terracotta-cinnamon cambium with fine vertical
+    fibres, immediately distinguishable from the pale fissured outer cork."""
+    c = Canvas("stripped_cork", 3)
+    c.set(ALL, streaks(seed, 0, [2, 3, 4], [3, 6, 3], run=(4, 9)))
+    soft = clumps(seed + 1, [-1, 0, 1], [2, 6, 2], grain=1)
+    c.idx = np.clip(c.idx + soft, 1, 5)
+    r = rng(seed + 2)
+    for _ in range(10):
+        x, y = int(r.integers(N)), int(r.integers(N))
+        c.idx[y, x] = 1
+        c.idx[(y + 1) % N, x] = 2
+    return c, None
+
+
+DESIGNS = {f.__name__: f for f in (peat, gorse, pine_resin_drip, reindeer_lichen, cork_oak_bark, stripped_cork_oak_bark)}

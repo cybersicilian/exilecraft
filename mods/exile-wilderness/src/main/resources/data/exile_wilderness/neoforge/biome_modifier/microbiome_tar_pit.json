@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/tar_pit",
+  "features": "exile_wilderness:tar_pit",
+  "step": "local_modifications"
+}

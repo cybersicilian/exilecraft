@@ -1,0 +1,22 @@
+{
+  "_comment": "Best refractory kiln and blast-furnace linings (#3274): seared/scorched bricks (fired 2:1 from Termite Clay), fireproof bricks, and cathedral termite mounds. Lining at least half a kiln's walls cuts fuel need by 25%.",
+  "replace": false,
+  "values": [
+    {
+      "id": "tconstruct:seared_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_bricks",
+      "required": false
+    },
+    {
+      "id": "tfmg:fireproof_bricks",
+      "required": false
+    },
+    {
+      "id": "wildernature:termite_mound",
+      "required": false
+    }
+  ]
+}

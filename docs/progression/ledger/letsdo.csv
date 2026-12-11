@@ -311,7 +311,7 @@ bloomingnature,bloomingnature:baobab_window,Baobab Window,block,0,"Act 0 carpent
 bloomingnature,bloomingnature:baobab_wood,Baobab Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:barrel_cactus,Barrel Cactus,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:begonie,Begonie,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:bird_of_paradise,Bird of Paradise,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+bloomingnature,bloomingnature:bird_of_paradise,Bird of Paradise,block,3,"Grows only on mossy Tepui table tops (exile_wilderness:tepui)",,,,keep,none,,"Tepui endemic flower (#3275): herbarium specimen (Strelitzia reginae) and Alchemy reagent (alchemy_ingredients/tepui.json)"
 bloomingnature,bloomingnature:blooming_oak_leaves,Blooming Oak Leaves,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:blooming_oak_sapling,Blooming Oak Sapling,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:bloomingnature_banner,Completionist Banner: BloomingNature,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
@@ -628,7 +628,7 @@ bloomingnature,bloomingnature:potted_aspen_sapling,Potted Aspen Sapling,block,0,
 bloomingnature,bloomingnature:potted_baobab_sapling,Potted Baobab Sapling,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:potted_barrel_cactus,Potted Barrel Cactus,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:potted_begonie,Potted Begonie,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:potted_bird_of_paradise,Potted Bird of Paradise,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+bloomingnature,bloomingnature:potted_bird_of_paradise,Potted Bird of Paradise,block,3,"Bird of Paradise placed in a flower pot (Tepui endemic, #3275)",,,,keep,none,,
 bloomingnature,bloomingnature:potted_blooming_oak_sapling,Potted Blooming Oak,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:potted_bluebell,Potted Bluebell,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:potted_bottlebrushes,Potted Bottlebrushes,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

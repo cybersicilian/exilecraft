@@ -1,0 +1,12 @@
+{
+  "_comment": "Termite clay (#3274): fires directly into 2 Tinkers seared bricks per lump in a kiln (no grout).",
+  "entries": [
+    {
+      "input": "exile_wilderness:termite_clay",
+      "result": "tconstruct:seared_brick",
+      "count": 2,
+      "ticks": 12000,
+      "energy": 1600
+    }
+  ]
+}
