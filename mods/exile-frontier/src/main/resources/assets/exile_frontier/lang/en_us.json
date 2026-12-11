@@ -3429,5 +3429,14 @@
   "exile_frontier.verb.repair_reach_gear": "Repair Gear",
   "exile_frontier.verb.repair_reach_gear.none": "Hold a damaged tool or piece of gear to have it mended.",
   "exile_frontier.verb.repair_reach_gear.short": "Not enough coin to cover the bench fee.",
-  "exile_frontier.verb.repair_reach_gear.done": "Mended %s back to full strength."
+  "exile_frontier.verb.repair_reach_gear.done": "Mended %s back to full strength.",
+  "entity.exile_frontier.prism_grazer": "Prism Grazer",
+  "entity.exile_frontier.glint_hunter": "Glint Hunter",
+  "entity.exile_frontier.mirror_raider": "Mirror Raider",
+  "exile_frontier.bestiary.prism_grazer.lore": "A salt-flat grazer whose horns grow in clear faceted crystal under the unmoving sun. Its shedings are ground straight into prismium dust.",
+  "exile_frontier.bestiary.prism_grazer.behaviour": "Sure-footed and calm across the mirror flats; yields raw prismium and prismium dust.",
+  "exile_frontier.bestiary.glint_hunter.lore": "A tall pale stalker adapted to perpetual noon. Sunlight passes cleanly off its crystal ribs instead of burning it.",
+  "exile_frontier.bestiary.glint_hunter.behaviour": "Hunts across open flats without burning at noon; drops raw prismium and prismium dust.",
+  "exile_frontier.bestiary.mirror_raider.lore": "A winged shard-spirit drawn to focused sunbeams, swarming any mirror array raised in the Long Noon.",
+  "exile_frontier.bestiary.mirror_raider.behaviour": "Fliers that target optical lines and beam sinks; drops prismium dust and quartz."
 }

@@ -20,6 +20,29 @@
       "exile_frontier:prismium_ore"
     ]
   ],
-  "spawners": {},
+  "spawners": {
+    "creature": [
+      {
+        "type": "exile_frontier:prism_grazer",
+        "weight": 12,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "monster": [
+      {
+        "type": "exile_frontier:glint_hunter",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "exile_frontier:mirror_raider",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
   "spawn_costs": {}
 }

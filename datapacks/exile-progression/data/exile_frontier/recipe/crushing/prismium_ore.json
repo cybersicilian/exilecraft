@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/prismium"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:prismium_dust",
+      "count": 2
+    },
+    {
+      "id": "exile_core:prismium_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:calcite",
+      "chance": 0.12
+    }
+  ]
+}

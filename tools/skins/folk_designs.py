@@ -475,6 +475,16 @@ def lineman(L: Layer, s: int):
     boots(L, "dark_leather", s + 4, height=6, cuff="iron")
 
 
+def lens_grinder(L: Layer, s: int):
+    """Prismatic-white linen smock, tinted leather apron, and clean optical cuffs (#3300)."""
+    trousers(L, "cream", s)
+    shirt(L, "linen", s + 1, sleeves="rolled", collar="round")
+    apron(L, "slate", s + 2, top=3, to=8, pocket=True)
+    strap(L, "leather", bag="glass")
+    belt(L, "leather", row=8, pouches="oat", buckle="iron")
+    boots(L, "leather", s + 3, height=4)
+
+
 # Weights are (female, male): how often each sex wears it.
 BOTH = (1, 1)
 
@@ -502,4 +512,4 @@ OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerk
 SPECIALISTS = {"mender": mender, "mechanist": mechanist, "peddler": shopkeeper, "wayfinder": wayfinder,
                "archivist": archivist, "builder": master_builder, "angler": angler, "arcanist": arcanist,
                "gunsmith": gunsmith, "herbalist": herbalist, "hexer": hexer, "sapper": sapper, "zoologist": zoologist,
-               "lineman": lineman}
+               "lineman": lineman, "lens_grinder": lens_grinder}

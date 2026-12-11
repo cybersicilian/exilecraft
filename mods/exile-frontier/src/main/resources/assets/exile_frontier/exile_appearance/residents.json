@@ -209,6 +209,21 @@
    "species": [
     "townsfolk"
    ]
+  },
+  {
+   "id": "lens_grinder",
+   "name": "Lens grinder",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/lens_grinder.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/lens_grinder_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
   }
  ]
 }

@@ -22,7 +22,7 @@ public final class ReachHalls {
      * Reaches without a custom hall fall back to the landing offset.
      */
     public static BlockPos ensureHall(ServerLevel level, Reach reach, BlockPos landing) {
-        if (reach != Reach.STRIKEFIELDS) {
+        if (reach != Reach.STRIKEFIELDS && reach != Reach.LONG_NOON) {
             int x = landing.getX() + 6, z = landing.getZ();
             return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
         }
@@ -35,10 +35,65 @@ public final class ReachHalls {
         FoundryData data = FoundryData.get(level.getServer());
         String flag = "reach/" + reach.id + "/hall_built";
         if (!data.hasFlag(flag)) {
-            buildStrikefieldsHall(level, center);
+            if (reach == Reach.STRIKEFIELDS) buildStrikefieldsHall(level, center);
+            else if (reach == Reach.LONG_NOON) buildLongNoonHall(level, center);
             data.setFlag(flag);
         }
         return center.offset(0, 1, -10);
+    }
+
+    /**
+     * Builds the Prism Choir's Keeper Hall in the Long Noon (#3300): a 25x25 quartz and calcite mirror court ringed
+     * by eight glass-and-end-rod reflector columns, a central Prismium Ore choir dais, and a shaded north alcove
+     * seating the Lens-grinder.
+     */
+    public static void buildLongNoonHall(ServerLevel level, BlockPos center) {
+        int flags = Block.UPDATE_CLIENTS;
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -12; dz <= 12; dz++) {
+                boolean rim = Math.abs(dx) == 12 || Math.abs(dz) == 12;
+                boolean innerRing = Math.abs(dx) <= 3 && Math.abs(dz) <= 3;
+                Block floor = rim ? Blocks.QUARTZ_BRICKS
+                        : (innerRing ? Blocks.SMOOTH_QUARTZ : Blocks.CALCITE);
+                level.setBlock(center.offset(dx, 0, dz), floor.defaultBlockState(), flags);
+                for (int dy = 1; dy <= 10; dy++) {
+                    level.setBlock(center.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), flags);
+                }
+            }
+        }
+        // Central Prismium Ore choir dais topped with a beacon reflector
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                level.setBlock(center.offset(dx, 0, dz), ReachRegistry.PRISMIUM_ORE.get().defaultBlockState(), flags);
+            }
+        }
+        level.setBlock(center.offset(0, 1, 0), Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState(), flags);
+        level.setBlock(center.offset(0, 2, 0), Blocks.BEACON.defaultBlockState(), flags);
+
+        // Eight reflector columns around the perimeter
+        int[][] cols = {{-11, -11}, {0, -11}, {11, -11}, {-11, 0}, {11, 0}, {-11, 11}, {0, 11}, {11, 11}};
+        for (int[] c : cols) {
+            int sx = c[0], sz = c[1];
+            for (int dy = 1; dy <= 5; dy++) {
+                Block b = (dy % 2 == 0) ? Blocks.GLASS : Blocks.QUARTZ_PILLAR;
+                level.setBlock(center.offset(sx, dy, sz), b.defaultBlockState(), flags);
+            }
+            level.setBlock(center.offset(sx, 6, sz), Blocks.END_ROD.defaultBlockState(), flags);
+        }
+
+        // Shaded north alcove for the Lens-grinder
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -12; dz <= -9; dz++) {
+                level.setBlock(center.offset(dx, 4, dz), Blocks.SMOOTH_QUARTZ_SLAB.defaultBlockState(), flags);
+            }
+            level.setBlock(center.offset(dx, 1, -12), Blocks.QUARTZ_BRICKS.defaultBlockState(), flags);
+            level.setBlock(center.offset(dx, 2, -12), Blocks.QUARTZ_BRICKS.defaultBlockState(), flags);
+            level.setBlock(center.offset(dx, 3, -12), Blocks.QUARTZ_BRICKS.defaultBlockState(), flags);
+        }
+        level.setBlock(center.offset(-2, 1, -9), Blocks.WHITE_STAINED_GLASS.defaultBlockState(), flags);
+        level.setBlock(center.offset(2, 1, -9), Blocks.WHITE_STAINED_GLASS.defaultBlockState(), flags);
+        level.setBlock(center.offset(-2, 2, -9), Blocks.END_ROD.defaultBlockState(), flags);
+        level.setBlock(center.offset(2, 2, -9), Blocks.END_ROD.defaultBlockState(), flags);
     }
 
     /**

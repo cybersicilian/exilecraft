@@ -734,6 +734,36 @@
      }
     ]
    }
+  },
+  "exile_frontier:lens_grinder": {
+   "look": {
+    "tone": "fair",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "silver"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "lens_grinder"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/spectacles",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/spectacles_trim.png"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }
